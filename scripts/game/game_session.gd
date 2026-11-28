@@ -730,6 +730,10 @@ func process(real_delta: float) -> void:
 	pet.update(real_delta)
 	creatures.update(real_delta)
 	vehicles.update()
+	if not is_indoors() and not in_town:
+		var seen := park.spot_oddballs(outdoor_pos, tuning.num("visitors.oddball_seen_reach"))
+		if seen != "":
+			message.emit(content.text("msg_oddball_seen", {"name": content.text("oddball_name_" + seen).to_lower(), "n": park.oddballs_seen.size(), "of": content.rows("oddballs").size()}))
 	var walked_into := areas.update()
 	if walked_into != "":
 		area_entered.emit(walked_into)

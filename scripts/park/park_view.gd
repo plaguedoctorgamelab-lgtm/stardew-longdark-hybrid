@@ -245,6 +245,44 @@ func _draw_people() -> void:
 			_people.erase(key)
 
 
+## Mark's whole patrons (Art Request 30), by who they are in a party. A
+## party bigger than its pool, or a pool with no pictures, falls back to the
+## people put together from parts.
+const POOLS := {
+	"day_hiker": ["patron_hiker_pack", "patron_poles_man", "patron_poles_woman", "patron_runner", "patron_birder", "patron_photographer", "patron_wheelchair"],
+	"cryptid_hunter": ["patron_cryptid_hunter", "patron_photographer"],
+	"family": ["patron_mum", "patron_dad_carrier"],
+	"family_kid": ["patron_kid_boots", "patron_kid_net"],
+	"campers": ["patron_camper_chair", "patron_camper_guitar", "patron_hiker_pack"],
+	"anglers": ["patron_angler"],
+	"tour_group": ["patron_tourist", "patron_poles_man", "patron_poles_woman", "patron_photographer", "patron_birder"],
+	"guide": ["patron_tour_guide"],
+	"scout": ["patron_scout"],
+	"scout_leader": ["patron_scout_leader"],
+}
+
+
+## Which of Mark's patrons person i of a party is, or "".
+func patron_sheet(p: Dictionary, i: int) -> String:
+	var kind: String = p["kind"]
+	if kind == "oddball":
+		return "oddball_" + str(p.get("oddball", "banana"))
+	var guide := i >= int(p["size"])
+	var leader := (kind == "scout_troop" or kind == "summer_camp") and i == int(p["size"]) - 1
+	var pool := kind
+	if guide:
+		pool = "guide"
+	elif kind == "scout_troop" or kind == "summer_camp":
+		pool = "scout_leader" if leader else "scout"
+	elif kind == "family" and i >= 2:
+		pool = "family_kid"
+	var names: Array = POOLS.get(pool, [])
+	if names.is_empty():
+		return ""
+	var pick := str(names[posmod(hash([int(p["look"]), i]), names.size())])
+	return pick if Art.has_picture(pick) else ""
+
+
 func _make_person(p: Dictionary, i: int) -> Node2D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([int(p["look"]), i])
@@ -252,8 +290,21 @@ func _make_person(p: Dictionary, i: int) -> Node2D:
 	sort_root.add_child(node)
 	var kind: String = p["kind"]
 	var guide := i >= int(p["size"])
-	var leader := kind == "scout_troop" and i == int(p["size"]) - 1
-	var kid := (kind == "family" and i >= 2) or (kind == "scout_troop" and not leader)
+	var leader := (kind == "scout_troop" or kind == "summer_camp") and i == int(p["size"]) - 1
+	var kid := (kind == "family" and i >= 2) or ((kind == "scout_troop" or kind == "summer_camp") and not leader)
+	var whole := patron_sheet(p, i)
+	if whole != "":
+		var one := Sprite2D.new()
+		one.centered = false
+		one.texture = Art.texture(whole)
+		one.hframes = 4
+		one.vframes = 4
+		one.offset = Vector2(-8, -30)
+		node.add_child(one)
+		if kid:
+			node.scale = Vector2(0.75, 0.75)
+		node.set_meta("jitter", Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.25, 0.25)))
+		return node
 	var shirt := CLOTH[rng.randi() % CLOTH.size()]
 	var pants := PANTS[rng.randi() % PANTS.size()]
 	var hat := HATS[rng.randi() % HATS.size()]

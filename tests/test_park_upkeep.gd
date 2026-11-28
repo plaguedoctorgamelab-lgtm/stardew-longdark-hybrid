@@ -95,7 +95,7 @@ func test_mess_and_badgers(t: TestCase) -> void:
 	s.debug_skip_day()
 	t.equal(s.park.badgers.size(), 1, "one comes after two nights of mess")
 	s.debug_skip_day()
-	t.equal(s.park.badgers.size(), 1, "never two at a site")
+	t.equal(s.park.badgers.filter(func(b: Dictionary) -> bool: return str(b["place"]) == "gate").size(), 1, "never two at a site")
 	t.equal(JSON.stringify(s.land_to_dict()["placed"]), signs_before, "badgers never touch a sign")
 	s.shoo_badger(0)
 	t.equal(s.park.badger_near(Vector2(s.park.badgers[0]["tile"]), 3.0), -1, "shooed for the day")

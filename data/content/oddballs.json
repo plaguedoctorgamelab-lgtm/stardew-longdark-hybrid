@@ -1,0 +1,53 @@
+{
+ "note": "0.9.7 (Improvements Spec, section 2): the oddballs, cheerful and harmless and not magic. Each has Mark's walking sheet (oddball_<id>), a polaroid for the Log (log_oddball_<id>) and one suggestion card.",
+ "rows": [
+  {
+   "id": "banana",
+   "name": "oddball_name_banana",
+   "sheet": "oddball_banana",
+   "photo": "log_oddball_banana"
+  },
+  {
+   "id": "armour",
+   "name": "oddball_name_armour",
+   "sheet": "oddball_armour",
+   "photo": "log_oddball_armour"
+  },
+  {
+   "id": "ball_gown",
+   "name": "oddball_name_ball_gown",
+   "sheet": "oddball_ball_gown",
+   "photo": "log_oddball_ball_gown"
+  },
+  {
+   "id": "dinosaur",
+   "name": "oddball_name_dinosaur",
+   "sheet": "oddball_dinosaur",
+   "photo": "log_oddball_dinosaur"
+  },
+  {
+   "id": "wizard",
+   "name": "oddball_name_wizard",
+   "sheet": "oddball_wizard",
+   "photo": "log_oddball_wizard"
+  },
+  {
+   "id": "beekeeper",
+   "name": "oddball_name_beekeeper",
+   "sheet": "oddball_beekeeper",
+   "photo": "log_oddball_beekeeper"
+  },
+  {
+   "id": "tuxedo",
+   "name": "oddball_name_tuxedo",
+   "sheet": "oddball_tuxedo",
+   "photo": "log_oddball_tuxedo"
+  },
+  {
+   "id": "mime",
+   "name": "oddball_name_mime",
+   "sheet": "oddball_mime",
+   "photo": "log_oddball_mime"
+  }
+ ]
+}

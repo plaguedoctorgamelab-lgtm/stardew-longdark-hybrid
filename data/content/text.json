@@ -11722,6 +11722,86 @@
   {
    "id": "recipe_use_mushroom_toast",
    "text": "Forest mushrooms on buttered toast"
+  },
+  {
+   "id": "visitor_oddball",
+   "text": "an oddball"
+  },
+  {
+   "id": "log_seen_in_park",
+   "text": "Seen in the park"
+  },
+  {
+   "id": "badge_nothing_surprises",
+   "text": "Nothing Surprises Me Anymore: every oddball seen"
+  },
+  {
+   "id": "msg_oddball_seen",
+   "text": "Well. That's {name}. Nobody in town will believe this. (Seen in the park: {n} of {of})"
+  },
+  {
+   "id": "oddball_name_banana",
+   "text": "Banana Man"
+  },
+  {
+   "id": "card_oddball_banana",
+   "text": "More bananas. 5 stars. - B.M."
+  },
+  {
+   "id": "oddball_name_armour",
+   "text": "The knight"
+  },
+  {
+   "id": "card_oddball_armour",
+   "text": "Excellent quest. Trail a bit loud in places. That may have been me."
+  },
+  {
+   "id": "oddball_name_ball_gown",
+   "text": "The lady in the ball gown"
+  },
+  {
+   "id": "card_oddball_ball_gown",
+   "text": "Lovely ball. Could use a few more mirrors by the pond."
+  },
+  {
+   "id": "oddball_name_dinosaur",
+   "text": "The dinosaur"
+  },
+  {
+   "id": "card_oddball_dinosaur",
+   "text": "RAWR. (Benches too high for tiny arms.)"
+  },
+  {
+   "id": "oddball_name_wizard",
+   "text": "The wizard"
+  },
+  {
+   "id": "card_oddball_wizard",
+   "text": "The forest is perfectly ordinary. I checked. Twice."
+  },
+  {
+   "id": "oddball_name_beekeeper",
+   "text": "The beekeeper"
+  },
+  {
+   "id": "card_oddball_beekeeper",
+   "text": "Not one bee all day. Very relaxing. Slightly worrying."
+  },
+  {
+   "id": "oddball_name_tuxedo",
+   "text": "The man in the tuxedo"
+  },
+  {
+   "id": "card_oddball_tuxedo",
+   "text": "Is this the Hendersons' wedding? Lovely trees, anyway."
+  },
+  {
+   "id": "oddball_name_mime",
+   "text": "The mime"
+  },
+  {
+   "id": "card_oddball_mime",
+   "text": "(The card is blank, but somehow it's very enthusiastic.)"
   }
  ]
 }

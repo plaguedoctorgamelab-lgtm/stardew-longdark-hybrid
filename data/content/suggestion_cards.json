@@ -150,6 +150,54 @@
    "event": "weather",
    "text": "card_weather",
    "asks": false
+  },
+  {
+   "id": "oddball_banana",
+   "event": "oddball_banana",
+   "text": "card_oddball_banana",
+   "asks": false
+  },
+  {
+   "id": "oddball_armour",
+   "event": "oddball_armour",
+   "text": "card_oddball_armour",
+   "asks": false
+  },
+  {
+   "id": "oddball_ball_gown",
+   "event": "oddball_ball_gown",
+   "text": "card_oddball_ball_gown",
+   "asks": false
+  },
+  {
+   "id": "oddball_dinosaur",
+   "event": "oddball_dinosaur",
+   "text": "card_oddball_dinosaur",
+   "asks": false
+  },
+  {
+   "id": "oddball_wizard",
+   "event": "oddball_wizard",
+   "text": "card_oddball_wizard",
+   "asks": false
+  },
+  {
+   "id": "oddball_beekeeper",
+   "event": "oddball_beekeeper",
+   "text": "card_oddball_beekeeper",
+   "asks": false
+  },
+  {
+   "id": "oddball_tuxedo",
+   "event": "oddball_tuxedo",
+   "text": "card_oddball_tuxedo",
+   "asks": false
+  },
+  {
+   "id": "oddball_mime",
+   "event": "oddball_mime",
+   "text": "card_oddball_mime",
+   "asks": false
   }
  ]
 }

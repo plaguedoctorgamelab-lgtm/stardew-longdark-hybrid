@@ -54,6 +54,8 @@ var met_badger: bool = false
 var hints_used: Array = []
 var morning_lines: PackedStringArray = []
 var offered: Dictionary = {}     # 0.9.6: pads the Chief has offered (the big summer campground)
+var oddballs_seen: Dictionary = {}   # 0.9.7: oddball -> the day the ranger first saw them
+var oddball_week: int = -1           # the week an oddball last came
 var raid_today: Dictionary = {} # place -> true: a badger will raid a picnic there today
 
 var rng := RandomNumberGenerator.new()
@@ -100,6 +102,8 @@ func week_day(day: int = -1) -> int:
 
 func new_game() -> void:
 	offered = {}
+	oddballs_seen = {}
+	oddball_week = -1
 	_clear_footprints()
 	money.reset(tuning.integer("money.start"))
 	pads = {}
@@ -205,6 +209,8 @@ func to_dict() -> Dictionary:
 		"money": money.to_dict(),
 		"pads": pads.duplicate(true),
 		"offered": offered.keys(),
+		"oddballs_seen": oddballs_seen.duplicate(),
+		"oddball_week": oddball_week,
 		"things": th,
 		"litter": li,
 		"parties": ps,
@@ -251,6 +257,10 @@ func from_dict(d: Dictionary) -> void:
 	offered = {}
 	for id: Variant in d.get("offered", []):
 		offered[str(id)] = true
+	oddballs_seen = {}
+	for k: String in d.get("oddballs_seen", {}):
+		oddballs_seen[k] = int(d["oddballs_seen"][k])
+	oddball_week = int(d.get("oddball_week", -1))
 	for id: String in d.get("pads", {}):
 		var p: Dictionary = d["pads"][id]
 		pads[id] = {"state": str(p["state"]), "done": int(p.get("done", 0)), "clean": float(p.get("clean", 100.0))}
@@ -957,6 +967,8 @@ func eligible_kinds() -> Array:
 				ok = hike and s().creatures.shown_count() > 0
 		if ok and r.has("season") and str(r["season"]) != s().clock.season_name():
 			ok = false
+		if ok and str(r["id"]) == "oddball":
+			ok = hike and oddball_week != int(today() / 7)
 		if ok and r.has("most_at_once"):
 			var n := 0
 			for p: Dictionary in parties:
@@ -1083,6 +1095,11 @@ func spawn(kind: String, size: int, home: String = "", nights: int = 0) -> Dicti
 		"look": rng.randi(), "arrived": today(), "lost": false,
 	}
 	next_id += 1
+	if kind == "oddball":
+		var odd: Array = content.rows("oddballs").map(func(o: Dictionary) -> String: return str(o["id"]))
+		p["oddball"] = odd[rng.randi() % odd.size()]
+		oddball_week = int(today() / 7)
+		events.append({"type": "oddball_" + str(p["oddball"]), "place": "gate"})
 	parties.append(p)
 	# Fees at the kiosk.
 	var day := sim_day
@@ -2339,6 +2356,22 @@ func _offer_in_season() -> void:
 		if f.has("offered_season") and int(f["offered_season"]) == c.season and not offered.has(str(r["id"])) and pad_state(str(r["id"])) == "":
 			offered[str(r["id"])] = true
 			_send_letter(content.text("chief_offer_" + str(r["facility"])))
+
+
+## 0.9.7: an oddball in sight of the ranger is seen, once, for the Log's
+## "Seen in the park" page; all of them is a badge.
+func spot_oddballs(at: Vector2, reach: float) -> String:
+	for p: Dictionary in parties:
+		if str(p["kind"]) != "oddball" or oddballs_seen.has(str(p.get("oddball", ""))):
+			continue
+		if (p["pos"] as Vector2).distance_to(at) <= reach:
+			oddballs_seen[str(p["oddball"])] = today()
+			return str(p["oddball"])
+	return ""
+
+
+func all_oddballs_seen() -> bool:
+	return content.rows("oddballs").all(func(o: Dictionary) -> bool: return oddballs_seen.has(str(o["id"])))
 
 
 func _send_letter(text: String) -> void:

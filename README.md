@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.6** (see [Version history](#version-history)). The
+**Current version: 0.9.7** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,25 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.7 (28 November 2026): park patrons and oddballs
+
+Built to `docs/Improvements Spec.md`, section 2, with Mark's Art Request 30 patrons and oddballs.
+
+- **Whole patrons:** visitors are now Mark's 18 patrons, not people put together from parts. Each kind of party draws from its own people:
+  - **Day hikers:** a backpacker, an older couple with poles, a runner, a birdwatcher, a photographer, and a hiker in an all-terrain wheelchair.
+  - **Families:** a mum, and a dad with a baby carrier, with kids in rain boots or with a butterfly net.
+  - **Campers:** a folding chair or a guitar.
+  - **Anglers** in waders.
+  - **Tour groups:** a guide with her flag.
+  - **Scouts and summer camp:** their leader with a clipboard.
+  - Parts-built people still fill in where a pool runs out.
+- **Oddballs:** at most once a week, one of Mark's eight oddballs wanders in alone, by day: the banana suit, the knight, the ball gown, the dinosaur, the wizard, the beekeeper, the lost man in a tuxedo, and the mime.
+  - Walk within 8 tiles of one and it's seen ("Well. That's the wizard. Nobody in town will believe this.").
+  - Each leaves one card in the suggestion box.
+  - They're strange, but not magic.
+- **"Seen in the park":** a new section on the Log's badges page, with a polaroid for each oddball seen. Seeing all eight earns **Nothing Surprises Me Anymore**.
+- **Tests:** `tests/test_patrons_097.gd` has 2 new tests. One badger test now counts only the gate's badgers, as it says: changed visitor luck had let a second badger turn up at the outlook.
 
 ### 0.9.6 (28 November 2026): the grocery, the wood shop's move, the packs and the big campground
 

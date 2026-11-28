@@ -216,8 +216,37 @@ func _draw() -> void:
 			_spots.append([at, c.text("badge_strange_hidden")])
 		x += STEP
 	y += R + 6
+	y = _draw_oddballs(y)
 	if custom_minimum_size.y != y:
 		custom_minimum_size.y = y
+
+
+## 0.9.7: "Seen in the park": a polaroid for each oddball seen, a blank one
+## for the rest, and the badge for all of them.
+func _draw_oddballs(y: float) -> float:
+	var c := session.content
+	_heading(c.text("log_seen_in_park"), y)
+	y += HEAD + 2
+	var x := 4.0
+	var w := 30.0
+	for o: Dictionary in c.rows("oddballs"):
+		var id := str(o["id"])
+		var r := Rect2(x, y, w, w)
+		if session.park.oddballs_seen.has(id) and Art.has_picture(str(o["photo"])):
+			draw_texture_rect(Art.texture(str(o["photo"])), r, false)
+			_spots.append([r.get_center(), c.text("oddball_name_" + id)])
+		else:
+			draw_rect(r, PAPER)
+			draw_rect(r, LOCKED, false, 1.0)
+			_glyph("?", r.get_center(), WOOD_DARK)
+		x += w + 4
+	var at := Vector2(x + R + 4, y + w / 2.0)
+	var got := session.park.all_oddballs_seen()
+	if not _art("badge_nothing_surprises", at, got):
+		_patch(at, Color8(56, 142, 76), got)
+	_spots.append([at, c.text("badge_nothing_surprises") if got else c.text("badge_nothing_surprises") + "
+" + c.text("badge_locked")])
+	return y + w + 6
 
 
 ## The guide's and creatures' badges (Phase 5 Spec, Badges): [[id, earned]].

@@ -639,7 +639,8 @@
     "storm_weathers": [
       "storm",
       "blizzard"
-    ]
+    ],
+    "oddball_seen_reach": 8
   },
   "upkeep": {
     "bathroom_per_visit": 4,

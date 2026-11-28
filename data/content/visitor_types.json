@@ -144,6 +144,24 @@
    "waves": true,
    "week_fee": 300,
    "_096": "a week of summer camp at the Gate Meadow Campground"
+  },
+  {
+   "id": "oddball",
+   "name": "visitor_oddball",
+   "party": [
+    1,
+    1
+   ],
+   "nights": [
+    0,
+    0
+   ],
+   "weight": 0.5,
+   "plan": "hike",
+   "looks": "oddball",
+   "most_per_week": 1,
+   "day_only": true,
+   "_097": "Improvements Spec, section 2: now and then one cheerful, harmless oddball. Not magic."
   }
  ]
 }
