@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.1** (see [Version history](#version-history)). The
+**Current version: 0.9.2** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,21 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.2 (28 November 2026): the improvements spec and Art Request 30
+
+No change to the game. All the split station's suggested answers were approved, and Mark's split station sheet is saved as `art/raw/raw_ar29_split_station.png`.
+
+- **`docs/Improvements Spec.md`:**
+  - The ranger's name, and names for the park's three areas, with banners and map lettering.
+  - Whole-person art for park patrons, plus oddballs and their Log page.
+  - The kiosk moved east of the station.
+  - A big summer campground north of the station.
+  - A grocery run by Dot Ferreira, with ingredients and six recipes.
+  - The wood shop moved to the town hall's street.
+  - The pack frame and an expedition pack (36 slots) at the Outfitters.
+- **`docs/art/art_request_30_improvements.md`:** five sheets.
+- **Building:** all of it, the split station first, starts once Mark's sheets arrive.
 
 ### 0.9.1 (28 November 2026): the split station spec and Art Request 29
 
