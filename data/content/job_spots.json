@@ -65,8 +65,8 @@
    "id": "station_can",
    "where": "ranger_station",
    "pos": [
-    3,
-    6
+    7,
+    4
    ],
    "size": [
     1,

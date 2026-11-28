@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.3** (see [Version history](#version-history)). The
+**Current version: 0.9.4** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,24 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.4 (28 November 2026): the ranger's name, and the park's named areas
+
+Built to `docs/Improvements Spec.md`, section 1, with Mark's Art Request 30 pictures. All suggested answers were approved.
+
+- **The sign-in sheet:** after New Game (and the playtest start), you sign the park's sheet with the ranger's name, up to 16 letters. Enter goes on once there's a name, and Esc goes back to the title. The name is saved and can't be changed. A save from before has no name and reads as before.
+- **Where the name shows:**
+  - The Chief's weekly report and his notes ("WEEKLY REPORT for Ranger Robin").
+  - A few townsfolk lines, and four new lines that friends say once the hearts are up.
+  - The Pack sheet ("Ranger Robin, Dusk River Park").
+- **Named areas:** the park's three big areas are named, with their borders the rings' own:
+  - **Lantern Meadows:** the entrance.
+  - **The Hollowpine Woods:** the huge first forest, out to the Dusk River.
+  - **Skull Lake Country:** the far bank.
+- **The banner:** walking into an area shows its name on Mark's hanging trail sign for a few seconds, at most once an hour for each area. It never shows over a menu.
+- **The map:** each area has Mark's emblem, with its name underneath.
+- **Fix:** the job's bin in the station moved off the living half's rug.
+- **Code:** `scripts/ui/sign_in_sheet.gd` and `scripts/world/areas.gd` are new. Any text can now use `{ranger}` and `{ranger_title}`. `tests/test_names_094.gd` has 3 new tests.
 
 ### 0.9.3 (28 November 2026): the split station
 

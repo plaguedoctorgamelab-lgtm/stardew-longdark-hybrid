@@ -140,6 +140,9 @@ var _traveling: bool = false
 var _reach_cache: Dictionary = {}   # "station" -> the tiles trail joins to the station, until the land changes
 var last_collapse_cause: String = ""   # why the ranger last passed out
 var bench_boxes: Dictionary = {}       # structure id -> Inventory: each workbench's own small box
+var ranger_name: String = ""            # signed on the sign-in sheet (0.9.4)
+var areas: Areas                        # the park's three named areas (0.9.4)
+signal area_entered(area: String)
 var recipes_new: Array[String] = []    # recipes learned since the last "you can make this now" pop-up
 var shelf_seen: Dictionary = {}      # structure id -> the supply shelf as last looked at
 # Phase 4: Humdrum, outside the gate. While in town the park still has the
@@ -227,6 +230,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	pet = Pet.new(self)
 	creatures = Creatures.new(self)
 	vehicles = Vehicles.new(self)
+	areas = Areas.new(self)
+	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
 
 
@@ -255,6 +260,8 @@ func new_game(new_seed: int = -1) -> void:
 	pet.from_dict({})
 	creatures.from_dict({})
 	vehicles.new_game()
+	areas.from_dict({})
+	set_ranger_name("")
 	map.wipe()
 	# The ground around the station starts mapped, so home is never lost.
 	map.reveal_circle(door_front("ranger_station"), tuning.num("map.home_reveal_radius"))
@@ -378,6 +385,8 @@ func to_dict() -> Dictionary:
 		"pet": pet.to_dict(),
 		"creatures": creatures.to_dict(),
 		"vehicles": vehicles.to_dict(),
+		"areas": areas.to_dict(),
+		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
 		"piles": piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()]),
 	}
@@ -516,6 +525,8 @@ func from_dict(d: Dictionary) -> void:
 	pet.from_dict(d.get("pet", {}))
 	creatures.from_dict(d.get("creatures", {}))
 	vehicles.from_dict(d.get("vehicles", {}))
+	areas.from_dict(d.get("areas", {}))
+	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
 		interior_pos = clear_spot(interiors[location], (interiors[location] as InteriorLayout).entry)
@@ -715,6 +726,9 @@ func process(real_delta: float) -> void:
 	pet.update(real_delta)
 	creatures.update(real_delta)
 	vehicles.update()
+	var walked_into := areas.update()
+	if walked_into != "":
+		area_entered.emit(walked_into)
 
 
 ## The clock's minute with the part of the current ten minutes gone by, so
@@ -1075,6 +1089,13 @@ func wake_lines() -> PackedStringArray:
 
 
 # --- buildings ----------------------------------------------------------------
+
+## The ranger's name, as signed (0.9.4); "" for a save from before.
+func set_ranger_name(n: String) -> void:
+	ranger_name = n
+	content.globals["ranger"] = n if n != "" else "Ranger"
+	content.globals["ranger_title"] = "Ranger " + n if n != "" else "Ranger"
+
 
 func door_front(structure_id: String) -> Vector2:
 	var p: Dictionary = world.structure_placement(structure_id)

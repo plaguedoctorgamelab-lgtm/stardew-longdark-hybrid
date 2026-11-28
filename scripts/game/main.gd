@@ -27,6 +27,11 @@ var dialog: Panel
 var dialog_label: Label
 var dialog_face: TextureRect   # the speaker's portrait in the talk box (Phase 4)
 var title_screen: TitleScreen
+var sign_in: SignInSheet                 # 0.9.4: the ranger signs in after New Game
+var area_banner: Control                 # 0.9.4: the named area walked into
+var _area_label: Label
+var _area_sub: Label
+var _after_sign_in: Callable
 var title_note: Label
 var pause_menu: Panel
 var book_screen: BookScreen
@@ -337,6 +342,15 @@ func _build_menus() -> void:
 	title_actions.append(["ui_quit", func() -> void: get_tree().quit()])
 	title_screen.setup(session.content, version_text(), title_actions)
 	title_note = title_screen.note
+	sign_in = SignInSheet.new()
+	root.add_child(sign_in)
+	sign_in.setup(session.content)
+	sign_in.signed.connect(func(n: String) -> void:
+		session.set_ranger_name(n)
+		_after_sign_in.call())
+	sign_in.cancelled.connect(func() -> void: title_screen.visible = true)
+	_build_area_banner(root)
+	session.area_entered.connect(_show_area_banner)
 	_build_pause_menu(root)
 
 
@@ -574,7 +588,65 @@ func _dress_ranger() -> void:
 
 func _start_new() -> void:
 	session.new_game()
-	_begin()
+	_sign_in_then(_begin)
+
+
+## The sign-in sheet, then on (0.9.4).
+func _sign_in_then(next: Callable) -> void:
+	_after_sign_in = next
+	title_screen.visible = false
+	sign_in.open()
+
+
+func _build_area_banner(root: Node) -> void:
+	area_banner = Control.new()
+	area_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex: Texture2D = Art.texture("ui_area_banner")
+	var sz := Vector2(tex.get_width(), tex.get_height()) if tex != null else Vector2(144, 68)
+	area_banner.size = sz
+	area_banner.position = Vector2((480.0 - sz.x) / 2.0, 6)
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	area_banner.add_child(pic)
+	_area_label = Label.new()
+	_area_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_area_label.add_theme_color_override("font_color", Color8(252, 240, 214))
+	_area_label.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
+	_area_label.add_theme_constant_override("outline_size", 3)
+	_area_label.add_theme_font_size_override("font_size", 12)
+	_area_label.position = Vector2(0, sz.y * 0.44)
+	_area_label.size = Vector2(sz.x, 14)
+	area_banner.add_child(_area_label)
+	_area_sub = Label.new()
+	_area_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_area_sub.add_theme_color_override("font_color", Color8(252, 240, 214))
+	_area_sub.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
+	_area_sub.add_theme_constant_override("outline_size", 2)
+	_area_sub.add_theme_font_size_override("font_size", 7)
+	_area_sub.position = Vector2(0, sz.y * 0.44 + 14)
+	_area_sub.size = Vector2(sz.x, 10)
+	area_banner.add_child(_area_sub)
+	area_banner.modulate.a = 0.0
+	area_banner.visible = false
+	root.add_child(area_banner)
+	# Under every sheet and menu.
+	root.move_child(area_banner, 0)
+
+
+## A named area walked into: its sign fades in, waits, and fades out.
+func _show_area_banner(area: String) -> void:
+	if menu_open():
+		return
+	_area_label.text = session.areas.name_of(area)
+	_area_sub.text = session.content.text("area_sub_" + area)
+	area_banner.visible = true
+	var tw := create_tween()
+	tw.tween_property(area_banner, "modulate:a", 1.0, 0.6)
+	tw.tween_interval(2.4)
+	tw.tween_property(area_banner, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(func() -> void: area_banner.visible = false)
 
 
 ## Playtest builds: a new game with the station shipshape and the cabin,
@@ -585,7 +657,7 @@ func _start_playtest() -> void:
 	job_note._waiting.clear()
 	_map_changes = []
 	_map_lines = PackedStringArray()
-	_begin()
+	_sign_in_then(_begin)
 
 
 func _continue() -> void:

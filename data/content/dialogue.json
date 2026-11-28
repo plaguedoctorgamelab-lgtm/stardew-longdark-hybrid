@@ -216,7 +216,7 @@
   {
    "id": "marge_01",
    "speaker": "marge",
-   "text": "Ranger. Good. About time the park had one. Boots off the mat, please, I just swept.",
+   "text": "{ranger_title}. Good. About time the park had one. Boots off the mat, please, I just swept.",
    "intro": true
   },
   {
@@ -1157,7 +1157,7 @@
   {
    "id": "lyle_notice_many",
    "speaker": "lyle",
-   "text": "Ranger, a word. Humdrum is a town of simple arrangements. One sweetheart each is the custom.",
+   "text": "{ranger_title}, a word. Humdrum is a town of simple arrangements. One sweetheart each is the custom.",
    "notice_many": true,
    "_4b": "4b"
   },
@@ -1503,6 +1503,34 @@
    "text": "I'm a ghost! Boo! That's the whole costume. Grandma did the eye holes.",
    "festival": "samhain",
    "_086": "0.8.6"
+  },
+  {
+   "id": "wren_name_1",
+   "speaker": "wren",
+   "text": "{ranger}! The usual? I don't know what your usual is. Pick one and I'll remember it.",
+   "min_hearts": 4,
+   "_094": "a friend uses the ranger's name"
+  },
+  {
+   "id": "gus_name_1",
+   "speaker": "gus",
+   "text": "{ranger}. Station holding up? Good. Good wood, that.",
+   "min_hearts": 4,
+   "_094": "a friend uses the ranger's name"
+  },
+  {
+   "id": "bev_name_1",
+   "speaker": "bev",
+   "text": "Oh, {ranger}, I put something by for you. No, it's not for sale. Yes, you can look.",
+   "min_hearts": 4,
+   "_094": "a friend uses the ranger's name"
+  },
+  {
+   "id": "marge_name_1",
+   "speaker": "marge",
+   "text": "{ranger}, you're thin again. Here. No, don't argue.",
+   "min_hearts": 5,
+   "_094": "a friend uses the ranger's name"
   }
  ]
 }

@@ -2250,12 +2250,12 @@
   },
   {
    "id": "chief_report",
-   "text": "WEEKLY REPORT, from the Chief\n\nVisitors this week: {visitors}\nMoney in: {income} gold   Money out: {spending} gold\n{lines}\nVisitors' mood: {mood}\nBest card: {card}\n\n{line}",
+   "text": "WEEKLY REPORT for {ranger_title}, from the Chief\n\nVisitors this week: {visitors}\nMoney in: {income} gold   Money out: {spending} gold\n{lines}\nVisitors' mood: {mood}\nBest card: {card}\n\n{line}",
    "placeholder": true
   },
   {
    "id": "chief_line_1",
-   "text": "Keep it up, Ranger. The park's in good boots.",
+   "text": "Keep it up, {ranger_title}. The park's in good boots.",
    "placeholder": true
   },
   {
@@ -4940,7 +4940,7 @@
   },
   {
    "id": "jnote_scouts_badge",
-   "text": "Dear Ranger, my troop is working on the Litter badge and they need a real ranger to see them do it. We are at the campground. - Troop Leader",
+   "text": "Dear {ranger_title}, my troop is working on the Litter badge and they need a real ranger to see them do it. We are at the campground. - Troop Leader",
    "placeholder": true
   },
   {
@@ -6676,7 +6676,7 @@
   },
   {
    "id": "ui_pack_park",
-   "text": "Dusk River Park"
+   "text": "{ranger_title}, Dusk River Park"
   },
   {
    "id": "ui_pack_wallet",
@@ -7064,7 +7064,7 @@
   },
   {
    "id": "fvnote_agnes_pressed_flowers",
-   "text": "\"Dear Ranger, the archive's flower book has gaps. Two pressed flower cards would fill them nicely. With thanks, A. Thistlewood\""
+   "text": "\"Dear {ranger_title}, the archive's flower book has gaps. Two pressed flower cards would fill them nicely. With thanks, A. Thistlewood\""
   },
   {
    "id": "fvs_bev_candles",
@@ -11458,6 +11458,50 @@
    "id": "fb_freeze",
    "text": "Skull Lake has frozen over.",
    "_6a": "0.9.0"
+  },
+  {
+   "id": "chief_dear",
+   "text": "Dear {ranger_title},"
+  },
+  {
+   "id": "sign_in_prompt",
+   "text": "Ranger's name:"
+  },
+  {
+   "id": "sign_in_placeholder",
+   "text": "your name"
+  },
+  {
+   "id": "sign_in_hint",
+   "text": "Type your name, then Enter. Esc goes back."
+  },
+  {
+   "id": "sign_in_needs_name",
+   "text": "The park needs a name on the sheet. Type one, then Enter."
+  },
+  {
+   "id": "area_lantern_meadows",
+   "text": "Lantern Meadows"
+  },
+  {
+   "id": "area_hollowpine_woods",
+   "text": "The Hollowpine Woods"
+  },
+  {
+   "id": "area_skull_lake_country",
+   "text": "Skull Lake Country"
+  },
+  {
+   "id": "area_sub_lantern_meadows",
+   "text": "Dusk River Park, the entrance"
+  },
+  {
+   "id": "area_sub_hollowpine_woods",
+   "text": "Dusk River Park, the first forest"
+  },
+  {
+   "id": "area_sub_skull_lake_country",
+   "text": "Dusk River Park, the far bank"
   }
  ]
 }

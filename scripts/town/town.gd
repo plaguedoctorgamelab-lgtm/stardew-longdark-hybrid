@@ -382,7 +382,7 @@ func talk(person: String) -> Dictionary:
 	if not line.is_empty():
 		heard[str(line["id"])] = day
 		today_line[person] = [day, str(line["id"])]
-	return {"name": str(content.row("townsfolk", person)["name"]), "text": str(line.get("text", "")), "hearts": hearts(person), "mood": mood_of(line, first)}
+	return {"name": str(content.row("townsfolk", person)["name"]), "text": content.fill(str(line.get("text", ""))), "hearts": hearts(person), "mood": mood_of(line, first)}
 
 
 ## The face a person makes saying a line, for their portrait: glad to meet
