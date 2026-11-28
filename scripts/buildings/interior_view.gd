@@ -144,8 +144,15 @@ func _draw_room() -> void:
 		_floor.draw_texture_rect(trim, Rect2(right, -k, k, bottom + 2 * k), true)
 		_floor.draw_texture_rect(trim, Rect2(left, -k, right - left + k, k), true)
 		_floor.draw_texture_rect(trim, Rect2(left, bottom, right - left + k, k), true)
-	if layout.door_tile.x >= 0:
-		_floor.draw_texture(Art.texture("furniture_door"), Vector2(layout.door_tile * TILE))
+	# The split station's inside wall, from the ceiling to the floor's end,
+	# with its doorway (Art Request 29).
+	if layout.inner_x >= 0:
+		var iw := Art.texture("interior_inner_wall")
+		var idw := Art.texture("interior_inner_doorway")
+		for y in range(0, h - 1):
+			_floor.draw_texture(idw if y == layout.inner_door_y else iw, Vector2(layout.inner_x, y) * TILE)
+	for t: Vector2i in layout.doors:
+		_floor.draw_texture(Art.texture("furniture_door"), Vector2(t * TILE))
 
 
 ## Decorating: the held piece, faint, where C would put it, edged green if it

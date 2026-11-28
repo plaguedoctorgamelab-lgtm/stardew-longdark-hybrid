@@ -26,6 +26,11 @@ func _init(c: ContentDB, t: Tuning) -> void:
 		if not (r.get("shelf_stock", []) as Array).is_empty():
 			shelves[id] = Inventory.new(content, maxi((r["shelf_stock"] as Array).size(), tuning.integer("money.supply_shelf_slots")))
 		stove_minutes[id] = 0
+		# A second chest in the room keeps its own things (the split
+		# station's living half, 0.9.3).
+		for f: Dictionary in (r.get("interior", {}) as Dictionary).get("furniture", []):
+			if f.has("store") and not chests.has(str(f["store"])):
+				chests[str(f["store"])] = Inventory.new(content, tuning.integer("storage.chest_slots"))
 
 
 func row(id: String) -> Dictionary:

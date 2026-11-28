@@ -215,10 +215,14 @@ func refresh_buildings() -> void:
 		var spr: Sprite2D = building_sprites[id]
 		spr.texture = Art.texture(art_name)
 		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
-		# The station's second room is added on the right: its door stays put.
+		# The station's bigger office is added on the right and its living
+		# wing on the left (0.9.3): its own door stays put, so the picture is
+		# placed by where that door is in it.
 		if id == Home.STATION:
-			var fw := float(session.world.structure_placement(id)["size"][0]) * TILE
-			spr.offset.x = -fw / 2.0
+			var place: Dictionary = session.world.structure_placement(id)
+			var fw := float(place["size"][0]) * TILE
+			var door_px := float(int(place["door"][0]) - int(place["pos"][0])) * TILE + TILE / 2.0
+			spr.offset.x = -fw / 2.0 + door_px - float(row.get("art_door_px", door_px))
 			# Scaffolding while Gus's crew is at work (Art Request 23).
 			var sc := spr.get_node_or_null("Scaffold") as Sprite2D
 			if sc == null and Art.has_picture("building_station_scaffold"):
@@ -230,7 +234,7 @@ func refresh_buildings() -> void:
 			if sc != null:
 				# Centred on the station's picture, which starts at its left edge.
 				var mid := roundf((spr.texture.get_width() - sc.texture.get_width()) / 2.0)
-				sc.offset = Vector2(-fw / 2.0 + mid, -sc.texture.get_height())
+				sc.offset = Vector2(spr.offset.x + mid, -sc.texture.get_height())
 				sc.visible = session.home.building != ""
 
 

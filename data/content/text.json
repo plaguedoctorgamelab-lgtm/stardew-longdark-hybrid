@@ -471,7 +471,7 @@
   },
   {
    "id": "ui_shelf",
-   "text": "Supply shelf",
+   "text": "Supply closet",
    "placeholder": true
   },
   {
@@ -5858,7 +5858,7 @@
   },
   {
    "id": "furn_shelf",
-   "text": "Supply shelf"
+   "text": "Supply closet"
   },
   {
    "id": "furn_radio",
@@ -8483,17 +8483,17 @@
   },
   {
    "id": "home_kitchen_desc",
-   "text": "A cooking range and a pantry",
+   "text": "A cooking range in the woodstove's place, and a pantry",
    "_4b": "4b"
   },
   {
    "id": "home_second_room",
-   "text": "A second room",
+   "text": "A bigger office",
    "_4b": "4b"
   },
   {
    "id": "home_second_room_desc",
-   "text": "Twice the room, a window and a reading chair",
+   "text": "The station half grows: a window, a bookcase and a reading chair",
    "_4b": "4b"
   },
   {
@@ -8535,6 +8535,10 @@
    "id": "home_busy",
    "text": "Gus's crew is still on the last one.",
    "_4b": "4b"
+  },
+  {
+   "id": "home_rearranged",
+   "text": "The station's been rearranged: the living half is through the left door."
   },
   {
    "id": "home_finished",

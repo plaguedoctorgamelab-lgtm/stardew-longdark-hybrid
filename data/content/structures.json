@@ -18,7 +18,7 @@
    "has_bed": true,
    "interior": {
     "size": [
-     13,
+     22,
      11
     ],
     "floor": "interior_plank_floor",
@@ -27,21 +27,24 @@
     "trim": "interior_trim",
     "wall_height": 3,
     "entry": [
-     6,
+     15,
      9
     ],
+    "entries": {
+     "side": [
+      4,
+      9
+     ]
+    },
+    "inner_wall": {
+     "x": 8,
+     "door_y": 7
+    },
     "decor": [
      {
       "sprite": "interior_window_curtains",
       "pos": [
-       3,
-       0
-      ]
-     },
-     {
-      "sprite": "interior_window_curtains",
-      "pos": [
-       8,
+       4,
        0
       ]
      },
@@ -53,18 +56,46 @@
       ]
      },
      {
+      "sprite": "interior_window_curtains",
+      "pos": [
+       11,
+       0
+      ]
+     },
+     {
+      "sprite": "interior_picture",
+      "pos": [
+       13,
+       1
+      ]
+     },
+     {
       "sprite": "furniture_coat_hook",
       "pos": [
-       5,
+       16,
        1
+      ]
+     },
+     {
+      "sprite": "interior_window_curtains",
+      "pos": [
+       18,
+       0
       ]
      }
     ],
     "rugs": [
      {
+      "sprite": "interior_rug_round",
+      "pos": [
+       3,
+       6
+      ]
+     },
+     {
       "sprite": "interior_rug",
       "pos": [
-       5,
+       13,
        5
       ]
      }
@@ -84,50 +115,52 @@
       "sprite": "int_bed"
      },
      {
-      "id": "note_board",
-      "kind": "note_board",
+      "id": "nightstand",
+      "kind": "decor",
       "pos": [
-       7,
+       3,
        3
       ],
       "size": [
        1,
        1
       ],
-      "sprite": "furniture_note_board"
+      "sprite": "furniture_nightstand"
      },
      {
-      "id": "radio",
-      "kind": "radio",
+      "id": "table",
+      "kind": "decor",
       "pos": [
        5,
        3
       ],
       "size": [
-       1,
-       1
+       2,
+       2
       ],
-      "sprite": "furniture_radio"
+      "sprite": "furniture_table_chairs"
      },
      {
-      "id": "shelf",
-      "kind": "shelf",
+      "id": "stove",
+      "kind": "stove",
       "pos": [
-       9,
-       3
+       1,
+       8
       ],
       "size": [
        2,
        1
       ],
-      "sprite": "int_supply_shelf"
+      "sprite": "furniture_stove",
+      "_why": "the woodstove: cooks the berry preserves (tracker #64) and warms the room"
      },
      {
-      "id": "chest",
+      "id": "chest_home",
       "kind": "chest",
+      "store": "ranger_station_home",
       "pos": [
-       1,
-       9
+       5,
+       8
       ],
       "size": [
        2,
@@ -136,10 +169,11 @@
       "sprite": "int_chest"
      },
      {
-      "id": "door",
+      "id": "door_home",
       "kind": "exit",
+      "door": "side",
       "pos": [
-       6,
+       4,
        10
       ],
       "size": [
@@ -149,36 +183,49 @@
       "sprite": "furniture_door"
      },
      {
-      "id": "workbench",
-      "kind": "workbench",
+      "id": "radio",
+      "kind": "radio",
       "pos": [
-       1,
-       7
+       10,
+       3
       ],
       "size": [
-       3,
+       1,
        1
       ],
-      "sprite": "int_workbench"
+      "sprite": "furniture_radio"
      },
      {
-      "id": "catalog_desk",
-      "kind": "catalog",
+      "id": "note_board",
+      "kind": "note_board",
       "pos": [
-       9,
-       6
+       12,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_note_board"
+     },
+     {
+      "id": "shelf",
+      "kind": "shelf",
+      "pos": [
+       14,
+       3
       ],
       "size": [
        2,
        1
       ],
-      "sprite": "furniture_catalog_desk"
+      "sprite": "furniture_supply_closet"
      },
      {
       "id": "staff_board",
       "kind": "staff_board",
       "pos": [
-       11,
+       17,
        3
       ],
       "size": [
@@ -191,7 +238,7 @@
       "id": "lamp",
       "kind": "decor",
       "pos": [
-       3,
+       19,
        3
       ],
       "size": [
@@ -201,34 +248,59 @@
       "sprite": "furniture_oil_lamp"
      },
      {
-      "id": "table",
-      "kind": "decor",
+      "id": "catalog_desk",
+      "kind": "catalog",
       "pos": [
-       8,
-       8
+       17,
+       6
       ],
       "size": [
        2,
-       2
+       1
       ],
-      "sprite": "furniture_table_chairs"
+      "sprite": "furniture_catalog_desk"
      },
      {
-      "id": "stove",
-      "kind": "stove",
+      "id": "workbench",
+      "kind": "workbench",
       "pos": [
-       5,
+       10,
+       7
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_workbench"
+     },
+     {
+      "id": "chest",
+      "kind": "chest",
+      "pos": [
+       18,
        8
       ],
       "size": [
        2,
        1
       ],
-      "sprite": "int_stove",
-      "_why": "tracker #64: cooking (berry preserves) at home before the kitchen"
+      "sprite": "int_chest_station"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       15,
+       10
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
      }
     ],
-    "note": "Laid out like the old cabin (tracker #27, 22 Nov 2026): a sleeping corner, a work corner, the office on the right, a table by the door, a clear way from the door to the back wall, and a tile between pieces."
+    "note": "The split station (0.9.3, docs/Split Station Spec.md): the Stardew two-room house turned round. The living half on the left (bed, nightstand, table, woodstove, its chest, its own door), an inside wall at x 8 with a doorway at y 7, and the station half on the right (radio, note board, supply closet, employee board, desk, workbench, the station chest, the front door). A tile between pieces and a clear way from both doors."
    },
    "repair_steps": [],
    "shelf_stock": [
@@ -283,7 +355,14 @@
      "item": "shovel",
      "count": 1
     }
-   ]
+   ],
+   "side_door": [
+    -2,
+    3
+   ],
+   "wing_tiles": 3,
+   "_why_wing": "The split station (0.9.3, docs/Split Station Spec.md): the living wing stands on the footprint's left, 3 tiles wide, with its own door; the picture starts that far left.",
+   "art_door_px": 107
   },
   {
    "id": "test_cabin",

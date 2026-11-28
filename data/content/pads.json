@@ -5,28 +5,30 @@
    "site": "gate",
    "facility": "kiosk",
    "pos": [
-    9,
-    1437
+    27,
+    1436
    ],
    "size": [
     3,
     2
    ],
-   "built": true
+   "built": true,
+   "_why": "0.9.3: moved east of the station, past the mailbox, for the living wing"
   },
   {
    "id": "gate_box",
    "site": "gate",
    "facility": "suggestion_box",
    "pos": [
-    12,
-    1438
+    30,
+    1437
    ],
    "size": [
     1,
     1
    ],
-   "built": true
+   "built": true,
+   "_why": "0.9.3: beside the kiosk"
   },
   {
    "id": "gate_bathroom",

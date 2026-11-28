@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.2** (see [Version history](#version-history)). The
+**Current version: 0.9.3** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,23 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.3 (28 November 2026): the split station
+
+Built to `docs/Split Station Spec.md`, with Mark's Art Request 29 sheet. All six suggested answers were approved.
+
+- **One room, two halves:** the station is now 22 × 11 tiles, with an inside wall at x 8 and an open doorway through it.
+  - **The living half (left):** the bed, a nightstand whose lamp is lit at night, the table and chairs, the woodstove, and its own chest (12 slots, starting empty).
+  - **The station half (right):** the radio, note board, supply closet (the old supply shelf, renamed) and employee board along the back wall, then the desk, the workbench and the station chest, a green park footlocker that holds the starting tools.
+- **Two doors:** outside, the living wing on the station's left has its own door, and each door leads into its own half. The front door hasn't moved, so the yard trail and mailbox stay put.
+- **Station upgrades:**
+  - The kitchen's range takes the woodstove's place, and the pantry stands by the inside wall.
+  - The second room is now **a bigger office**: the station half grows 8 tiles to the right, with a window, a bookcase and the reading chair. Outside, the building is 4 tiles wider.
+- **The kiosk and the suggestion box** moved east of the station, past the mailbox and the bigger office.
+- **Decorating:** nothing can go in the inside wall or its doorway, and both doors must stay reachable.
+- **Old saves:** the station's own pieces go to their new places, and placed furniture keeps its spot if it fits; anything else moves to the nearest clear spot. A note says the station's been rearranged.
+- **The jobs' small things** in the station (papers, shelf, boots, bin) moved to fit.
+- **Art:** `tools/cut_ar30.py` cuts Mark's AR29 sheet and all three AR30 sheets. The AR30 pictures are used from 0.9.4 on. `tests/test_split_station_093.gd` has 6 new tests.
 
 ### 0.9.2 (28 November 2026): the improvements spec and Art Request 30
 

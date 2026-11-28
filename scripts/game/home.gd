@@ -8,8 +8,13 @@ extends RefCounted
 ## 1. Shipshape: the roof and shutters mended; warmer inside.
 ## 2. A proper kitchen: a cooking range (the cooking recipes, no fire) and a
 ##    pantry of 24 slots for food.
-## 3. A second room: the station grows to the right, doubling the floor, with
-##    a second window and a reading chair that restores energy.
+## 3. A bigger office (the split station, 0.9.3; it was "a second room"):
+##    the station half grows to the right, with a window, a bookcase and a
+##    reading chair that restores energy.
+##
+## The split station (docs/Split Station Spec.md): the living half on the
+## left has its own door and chest; the kitchen's range takes the
+## woodstove's place and the pantry stands by the inside wall.
 ##
 ## Decorating: furniture held in the item bar is set down with C on the floor
 ## in front of the ranger, or hung on the back wall when facing it; C with an
@@ -38,6 +43,9 @@ var carrying: Dictionary = {}    # a piece lifted to move: its furniture row
 var pantry: Inventory
 var _next_id: int = 1
 var _base: Dictionary = {}       # the station's interior row, as built
+## The station's room plan: 2 is the split station (0.9.3).
+const LAYOUT := 2
+var rearranged: bool = false     # an old save was moved to the split station
 
 
 func _init(session: GameSession) -> void:
@@ -161,9 +169,9 @@ func station_sprite() -> String:
 	return out
 
 
-## Extra tiles of station to the right of its footprint (the second room).
+## Extra tiles of station to the right of its footprint (the bigger office).
 func extra_width() -> int:
-	return 2 if has("second_room") else 0
+	return int(upgrade("second_room").get("outside_width", 4)) if has("second_room") else 0
 
 
 ## Warmth each ten minutes inside, once Shipshape.
@@ -189,17 +197,22 @@ func apply() -> void:
 	lay.size = Vector2i(w, int(_base["size"][1]))
 	# The small things jobs put in the room, and a kit's workbench, stay.
 	var furn: Array = lay.furniture.filter(func(f: Dictionary) -> bool: return str(f["kind"]) == "job_spot" or bool(f.get("from_kit", false)))
+	var k: Dictionary = _base.get("kitchen", {})
 	for f: Dictionary in _base["furniture"]:
-		# The small stove stands where the kitchen's range goes, until then
-		# (tracker #64).
+		# The woodstove stands where the kitchen's range goes, until then
+		# (tracker #64); the range takes its place, moved or not.
 		if str(f["id"]) == "stove" and has("kitchen"):
+			var rp: Array = moved.get("stove", f["pos"])
+			moved["range"] = moved.get("range", rp.duplicate())
 			continue
 		furn.append(f.duplicate(true))
 	if has("kitchen"):
-		furn.append({"id": "range", "kind": "range", "pos": [4, 5], "size": [2, 1], "sprite": "furniture_cooking_range"})
-		furn.append({"id": "pantry", "kind": "pantry", "pos": [10, 8], "size": [2, 1], "sprite": "furniture_pantry"})
+		furn.append({"id": "range", "kind": "range", "pos": k.get("range", [1, 8]), "size": [2, 1], "sprite": "furniture_cooking_range"})
+		furn.append({"id": "pantry", "kind": "pantry", "pos": k.get("pantry", [5, 6]), "size": [2, 1], "sprite": "furniture_pantry"})
 	if has("second_room"):
-		furn.append({"id": "reading_chair", "kind": "reading_chair", "pos": [16, 4], "size": [2, 1], "sprite": "furniture_reading_chair"})
+		var o: Dictionary = _base.get("office", {})
+		furn.append({"id": "reading_chair", "kind": "reading_chair", "pos": o.get("reading_chair", [23, 5]), "size": [2, 1], "sprite": "furniture_reading_chair"})
+		furn.append({"id": "bookcase", "kind": "decor", "pos": o.get("bookcase", [26, 3]), "size": [2, 1], "sprite": "int_bookcase"})
 	for f: Dictionary in furn:
 		if moved.has(str(f["id"])):
 			f["pos"] = (moved[str(f["id"])] as Array).duplicate()
@@ -210,6 +223,7 @@ func apply() -> void:
 		if str(r["place"]) == "floor":
 			furn.append({"id": str(p["id"]), "kind": "decor", "pos": (p["pos"] as Array).duplicate(), "size": (r["size"] as Array).duplicate(), "sprite": sprite_of(str(p["item"])), "item": str(p["item"])})
 	lay.furniture = furn
+	lay.find_doors()
 	s()._refresh_spot_rooms()
 
 
@@ -229,7 +243,7 @@ func inside_row() -> Dictionary:
 		d.erase("floor_alts")
 	var decor: Array = d.get("decor", [])
 	if has("second_room"):
-		decor.append({"sprite": "interior_window_curtains", "pos": [15, 0]})
+		decor.append({"sprite": "interior_window_curtains", "pos": (_base.get("office", {}) as Dictionary).get("window", [24, 0])})
 	var rugs: Array = d.get("rugs", [])
 	for p: Dictionary in placed:
 		var r := content.row("furniture", str(p["item"]))
@@ -279,10 +293,19 @@ func floor_problem(r: Rect2i, ignore: String = "") -> String:
 	var lay := layout()
 	if not _floor_rect().encloses(r):
 		return "home_cant_place"
-	var door := lay.door_tile
-	var entry := Vector2i(floori(lay.entry.x), floori(lay.entry.y))
-	if r.has_point(door) or r.has_point(entry) or r.has_point(door + Vector2i(0, -1)):
-		return "home_blocks"
+	for door: Vector2i in lay.doors:
+		if r.has_point(door) or r.has_point(door + Vector2i(0, -1)):
+			return "home_blocks"
+	for e: Vector2 in lay.entries.values():
+		if r.has_point(Vector2i(floori(e.x), floori(e.y))):
+			return "home_blocks"
+	# The inside wall's doorway, and a tile either side of it, stay clear.
+	if lay.inner_x >= 0:
+		for dx in [-1, 0, 1]:
+			if r.has_point(Vector2i(lay.inner_x + dx, lay.inner_door_y)):
+				return "home_blocks"
+	if lay.inner_x >= 0 and r.position.x <= lay.inner_x and r.end.x > lay.inner_x:
+		return "home_cant_place"
 	var t := s().interior_pos
 	if s().location == STATION and r.has_point(Vector2i(floori(t.x), floori(t.y))):
 		return "home_cant_place"
@@ -300,7 +323,7 @@ func floor_problem(r: Rect2i, ignore: String = "") -> String:
 func way_problem(r: Rect2i, ignore: String = "") -> String:
 	var lay := layout()
 	var solid := func(t: Vector2i) -> bool:
-		if r.has_point(t):
+		if r.has_point(t) or lay.is_inner_wall(t):
 			return true
 		for f: Dictionary in lay.furniture:
 			if str(f["kind"]) != "exit" and str(f["id"]) != ignore and lay.furniture_rect(f).has_point(t):
@@ -318,6 +341,10 @@ func way_problem(r: Rect2i, ignore: String = "") -> String:
 			if not seen.has(n) and not solid.call(n):
 				seen[n] = true
 				q.append(n)
+	# Both doors stay reachable from each other.
+	for e: Vector2 in lay.entries.values():
+		if not seen.has(Vector2i(floori(e.x), floori(e.y))):
+			return "home_blocks"
 	for f: Dictionary in lay.furniture:
 		if not USED_KINDS.has(str(f["kind"])) or str(f["id"]) == ignore:
 			continue
@@ -516,7 +543,7 @@ func way_ok() -> bool:
 # --- saving ---------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id}
+	return {"level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id, "layout": LAYOUT}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -536,7 +563,57 @@ func from_dict(d: Dictionary) -> void:
 	pantry.from_array(d.get("pantry", []))
 	_next_id = int(d.get("next_id", placed.size() + 1))
 	carrying = {}
+	rearranged = false
+	if not d.is_empty() and int(d.get("layout", 1)) < LAYOUT:
+		# A save from before the split station: the station's own pieces go
+		# to their new places, and placed furniture keeps its spot if it fits.
+		moved = {}
+		rearranged = true
 	apply()
+	if rearranged:
+		_settle_placed()
+
+
+## After the split station: a placed piece that no longer fits moves to the
+## nearest clear spot, or into the station chest if there's none.
+func _settle_placed() -> void:
+	var g := s()
+	var lay := layout()
+	for p: Dictionary in placed.duplicate():
+		var r := content.row("furniture", str(p["item"]))
+		var sz := Vector2i(int(r["size"][0]), int(r["size"][1]))
+		var place := str(r["place"])
+		var at := Rect2i(Vector2i(int(p["pos"][0]), int(p["pos"][1])), sz)
+		var why := ""
+		match place:
+			"wall":
+				why = wall_problem(at)
+			"rug":
+				why = rug_problem(at)
+			_:
+				why = floor_problem(at, str(p["id"]))
+		if why == "":
+			continue
+		placed.erase(p)
+		apply()
+		var best := Vector2i(-1, -1)
+		var best_d := INF
+		var y0 := 0 if place == "wall" else lay.wall_height
+		var y1 := lay.wall_height - sz.y + 1 if place == "wall" else lay.size.y - 1
+		for y in range(y0, y1):
+			for x in range(1, lay.size.x - 1):
+				var rr := Rect2i(Vector2i(x, y), sz)
+				var w2 := wall_problem(rr) if place == "wall" else (rug_problem(rr) if place == "rug" else floor_problem(rr))
+				var dd := Vector2(at.position).distance_to(Vector2(x, y))
+				if w2 == "" and dd < best_d:
+					best_d = dd
+					best = Vector2i(x, y)
+		if best.x >= 0:
+			p["pos"] = [best.x, best.y]
+			placed.append(p)
+		else:
+			(g.structures.chests[STATION] as Inventory).add(str(p["item"]), 1)
+		apply()
 
 
 func new_game() -> void:

@@ -273,11 +273,11 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	t.check(s.home.way_ok(), "the kitchen blocks nothing")
 	s.debug_finish_upgrade()
 	t.check(s.home.has("second_room"), "the second room")
-	t.equal(s.home.layout().size.x, 21, "the floor is twice as wide")
+	t.equal(s.home.layout().size.x, 30, "the station half grows: a bigger office")
 	t.check(not s.home.layout().find("reading_chair").is_empty(), "with a reading chair")
 	t.check(s.home.way_ok(), "and nothing blocked")
 	t.check(s.world.is_solid(Vector2i(20, 1437)), "the new room is solid outside")
-	t.equal(s.mailbox_pos().x, 23.5, "the mailbox moves along")
+	t.equal(s.mailbox_pos().x, 25.5, "the mailbox moves along")
 
 
 func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
@@ -303,15 +303,15 @@ func test_placing_and_picking_up_furniture(t: TestCase) -> void:
 	var s := _session()
 	_in_station(s)
 	s.backpack.add("deco_fern", 1)
-	s.interior_pos = Vector2(6.5, 6.5)
+	s.interior_pos = Vector2(13.5, 7.5)
 	s.facing = GameSession.FACING_RIGHT
 	t.equal(s.home.place_held("deco_fern"), "", "the fern goes down")
 	t.equal(s.backpack.count("deco_fern"), 0, "out of the backpack")
-	t.check(s.home.layout().is_solid(Vector2i(7, 6)), "it stands there")
+	t.check(s.home.layout().is_solid(Vector2i(14, 7)), "it stands there")
 	t.equal(s.home.use_empty_hand(), "picked", "and comes back up")
 	t.equal(s.backpack.count("deco_fern"), 1, "into the backpack")
 	# The doorway is never blocked.
-	s.interior_pos = Vector2(6.5, 8.5)
+	s.interior_pos = Vector2(15.5, 8.5)
 	s.facing = GameSession.FACING_DOWN
 	t.check(s.home.place_held("deco_fern") != "", "not on the doorway")
 	# Wall pieces hang on the wall.
@@ -513,7 +513,7 @@ func test_everything_saves_and_loads_exactly(t: TestCase) -> void:
 	s.debug_finish_upgrade()
 	_in_station(s)
 	s.backpack.add("deco_fern", 1)
-	s.interior_pos = Vector2(6.5, 6.5)
+	s.interior_pos = Vector2(13.5, 7.5)
 	s.facing = GameSession.FACING_RIGHT
 	s.home.place_held("deco_fern")
 	s.home.pantry.add("tomato", 3)
@@ -549,4 +549,4 @@ func test_a_save_from_before_4b_loads(t: TestCase) -> void:
 	t.equal(s2.home.level, 0, "no upgrades")
 	t.equal(s2.life.seen.size(), 0, "no events seen")
 	t.equal(s2.garden.tiles.size(), 0, "an empty garden")
-	t.equal(s2.home.layout().size, Vector2i(13, 11), "the station as it was")
+	t.equal(s2.home.layout().size, Vector2i(22, 11), "the station as it is now")

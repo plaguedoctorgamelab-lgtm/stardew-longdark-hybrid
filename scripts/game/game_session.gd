@@ -519,6 +519,8 @@ func from_dict(d: Dictionary) -> void:
 	_after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
 		interior_pos = clear_spot(interiors[location], (interiors[location] as InteriorLayout).entry)
+	if home.rearranged:
+		message.emit.call_deferred(content.text("home_rearranged"))
 
 
 func save_game() -> bool:
@@ -756,8 +758,9 @@ func move(direction: Vector2, real_delta: float) -> void:
 		var layout: InteriorLayout = interiors[location]
 		interior_pos = Mover.move(interior_pos, motion, box, layout.is_solid)
 		var t := Vector2i(floori(interior_pos.x), floori(interior_pos.y))
-		if t == layout.door_tile:
-			leave_building()
+		var way_out := layout.door_at(t)
+		if way_out != "":
+			leave_building(way_out)
 		return
 	# Phase 6a: in the canoe or the cart, the vehicle's speed and ground.
 	if vehicles.riding != "":
@@ -989,7 +992,7 @@ func clear_spot(layout: InteriorLayout, p: Vector2) -> Vector2:
 	for y in layout.size.y:
 		for x in layout.size.x:
 			var c := Vector2(x + 0.5, y + 0.5)
-			if Mover.box_hits(c, half, layout.is_solid) or Vector2i(x, y) == layout.door_tile:
+			if Mover.box_hits(c, half, layout.is_solid) or layout.door_at(Vector2i(x, y)) != "":
 				continue
 			var d := c.distance_squared_to(p)
 			if d < best_d:
@@ -1078,11 +1081,37 @@ func door_front(structure_id: String) -> Vector2:
 	return Vector2(float(p["door"][0]) + 0.5, float(p["door"][1]) + 1.5)
 
 
+## The split station's living wing has its own door (0.9.3): its tile, from
+## the structure row's side_door (tiles from the footprint's corner), or
+## (-1, -1) where a building has none.
+func side_door_tile(structure_id: String) -> Vector2i:
+	var r := content.row("structures", structure_id)
+	if not r.has("side_door"):
+		return Vector2i(-1, -1)
+	var p: Dictionary = world.structure_placement(structure_id)
+	return Vector2i(int(p["pos"][0]) + int(r["side_door"][0]), int(p["pos"][1]) + int(r["side_door"][1]))
+
+
+func side_door_front(structure_id: String) -> Vector2:
+	var t := side_door_tile(structure_id)
+	return Vector2(float(t.x) + 0.5, float(t.y) + 1.5)
+
+
+## The building whose door is in reach, or "". door_in says which door:
+## "main" or "side".
+var door_in: String = "main"
+
+
 func structure_at_door(pos: Vector2) -> String:
 	var reach := tuning.num("world.interact_reach_tiles")
 	for s: Dictionary in world.meta["structures"]:
 		var door := Vector2(float(s["door"][0]) + 0.5, float(s["door"][1]) + 1.0)
 		if pos.distance_to(door) <= reach:
+			door_in = "main"
+			return s["id"]
+		var side := side_door_tile(str(s["id"]))
+		if side.x >= 0 and pos.distance_to(Vector2(float(side.x) + 0.5, float(side.y) + 1.0)) <= reach:
+			door_in = "side"
 			return s["id"]
 	return ""
 
@@ -1096,7 +1125,7 @@ func near_structure(structure_id: String, reach: float) -> bool:
 	return closest.distance_to(outdoor_pos) <= reach
 
 
-func enter_building(structure_id: String) -> bool:
+func enter_building(structure_id: String, door: String = "") -> bool:
 	if not structures.is_open(structure_id):
 		var names: PackedStringArray = []
 		for step in structures.steps_remaining(structure_id):
@@ -1108,18 +1137,22 @@ func enter_building(structure_id: String) -> bool:
 		message.emit(content.text("msg_cabin_booked_note", {"party": park.booked_by}))
 	location = structure_id
 	creatures.on_enter(structure_id)
-	interior_pos = (interiors[structure_id] as InteriorLayout).entry
+	var lay: InteriorLayout = interiors[structure_id]
+	if door == "":
+		door = door_in
+	door_in = "main"
+	interior_pos = lay.entries.get(door, lay.entry)
 	facing = FACING_UP
 	location_changed.emit(location)
 	return true
 
 
-func leave_building() -> void:
+func leave_building(door: String = "main") -> void:
 	if not is_indoors():
 		return
 	if location == Home.STATION:
 		home.drop_carrying()
-	outdoor_pos = door_front(location)
+	outdoor_pos = side_door_front(location) if door == "side" and side_door_tile(location).x >= 0 else door_front(location)
 	location = ""
 	facing = FACING_DOWN
 	_last_tile = Vector2i(-9999, -9999)
@@ -1635,7 +1668,7 @@ func _interact_inside() -> void:
 		"chest":
 			# The chest stays the ranger's while guests have the bed, so it can
 			# be stocked for them (tracker #57).
-			storage_opened.emit(content.text("ui_chest"), structures.chests[location])
+			storage_opened.emit(content.text("ui_chest"), structures.chests[str(f.get("store", location))])
 		"stove":
 			if structures.stove_lit(location):
 				cooking_opened.emit()
@@ -4993,9 +5026,15 @@ func debug_run_unattended(days: int) -> String:
 func _after_home() -> void:
 	var p: Dictionary = world.structure_placement(Home.STATION)
 	var w := int(p["size"][0])
-	for x in range(w, w + 2):
+	var most := int(home.upgrade("second_room").get("outside_width", 4))
+	for x in range(w, w + most):
 		for y in int(p["size"][1]):
 			world.set_blocked(Vector2i(int(p["pos"][0]) + x, int(p["pos"][1]) + y), x < w + home.extra_width())
+	# The living wing on the station's left (0.9.3) is always there.
+	var wing := int(content.row("structures", Home.STATION).get("wing_tiles", 0))
+	for x in range(-wing, 0):
+		for y in int(p["size"][1]):
+			world.set_blocked(Vector2i(int(p["pos"][0]) + x, int(p["pos"][1]) + y), true)
 	structures.changed.emit(Home.STATION)
 
 

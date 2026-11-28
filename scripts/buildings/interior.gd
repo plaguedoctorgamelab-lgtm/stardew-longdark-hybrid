@@ -14,6 +14,13 @@ var door_tile: Vector2i = Vector2i(-1, -1)
 var wall_height: int = 1
 var kit_spot: Dictionary = {}   # where a workbench kit is set up, if one can be
 var hidden: Dictionary = {}     # furniture id -> true: a job's small thing, done and gone
+## The split station (0.9.3): more than one way out, each a door name
+## ("main" for the front door, "side" for the living wing's), and an inside
+## wall with a doorway through it.
+var doors: Dictionary = {}      # door tile -> door name
+var entries: Dictionary = {}    # door name -> where you stand coming in
+var inner_x: int = -1           # the inside wall's column, or -1
+var inner_door_y: int = -1      # the inside wall's doorway row
 
 
 
@@ -26,9 +33,39 @@ func _init(row: Dictionary) -> void:
 	kit_spot = inside.get("kit_spot", {})
 	wall_height = int(inside.get("wall_height", 1))
 	entry = Vector2(float(inside["entry"][0]) + 0.5, float(inside["entry"][1]) + 0.5)
+	entries["main"] = entry
+	for k: String in inside.get("entries", {}):
+		var e: Array = inside["entries"][k]
+		entries[k] = Vector2(float(e[0]) + 0.5, float(e[1]) + 0.5)
+	var wall: Dictionary = inside.get("inner_wall", {})
+	if not wall.is_empty():
+		inner_x = int(wall["x"])
+		inner_door_y = int(wall["door_y"])
+	find_doors()
+
+
+## The ways out, from the exit pieces: the first "main" one is door_tile.
+func find_doors() -> void:
+	doors = {}
+	door_tile = Vector2i(-1, -1)
 	for f: Dictionary in furniture:
 		if f["kind"] == "exit":
-			door_tile = Vector2i(int(f["pos"][0]), int(f["pos"][1]))
+			var t := Vector2i(int(f["pos"][0]), int(f["pos"][1]))
+			var nm := str(f.get("door", "main"))
+			doors[t] = nm
+			if nm == "main" and door_tile.x < 0:
+				door_tile = t
+	if door_tile.x < 0 and not doors.is_empty():
+		door_tile = doors.keys()[0]
+
+
+## The door at tile t ("main", "side"...), or "".
+func door_at(t: Vector2i) -> String:
+	return str(doors.get(t, ""))
+
+
+func is_inner_wall(t: Vector2i) -> bool:
+	return inner_x >= 0 and t.x == inner_x and t.y != inner_door_y and t.y < size.y - 1
 
 
 func furniture_rect(f: Dictionary) -> Rect2i:
@@ -36,8 +73,10 @@ func furniture_rect(f: Dictionary) -> Rect2i:
 
 
 func is_solid(t: Vector2i) -> bool:
-	if t == door_tile:
+	if doors.has(t):
 		return false
+	if is_inner_wall(t):
+		return true
 	if t.x <= 0 or t.y < wall_height or t.x >= size.x - 1 or t.y >= size.y - 1:
 		return true
 	for f: Dictionary in furniture:

@@ -29,7 +29,9 @@
     "roofing": 20
    },
    "sprite": "building_station_two_rooms",
-   "extra_width": 8
+   "extra_width": 8,
+   "outside_width": 4,
+   "_why": "0.9.3: now a bigger office: the station half grows right inside (extra_width tiles) and the picture 4 tiles outside."
   }
  ]
 }

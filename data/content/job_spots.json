@@ -5,8 +5,8 @@
    "id": "station_papers",
    "where": "ranger_station",
    "pos": [
-    3,
-    5
+    13,
+    8
    ],
    "size": [
     2,
@@ -18,14 +18,15 @@
    "verb": "jt_verb_tidy",
    "done_text": "jt_spot_papers_done",
    "minutes": 10,
-   "solid": true
+   "solid": true,
+   "_093": "moved for the split station"
   },
   {
    "id": "station_shelf",
    "where": "ranger_station",
    "pos": [
-    11,
-    5
+    20,
+    3
    ],
    "size": [
     1,
@@ -37,13 +38,14 @@
    "verb": "jt_verb_dust",
    "done_text": "jt_spot_shelf_done",
    "minutes": 10,
-   "solid": true
+   "solid": true,
+   "_093": "moved for the split station"
   },
   {
    "id": "station_boots",
    "where": "ranger_station",
    "pos": [
-    11,
+    16,
     8
    ],
    "size": [
@@ -56,14 +58,15 @@
    "verb": "jt_verb_hang",
    "done_text": "jt_spot_boots_done",
    "minutes": 10,
-   "solid": true
+   "solid": true,
+   "_093": "moved for the split station"
   },
   {
    "id": "station_can",
    "where": "ranger_station",
    "pos": [
-    4,
-    8
+    3,
+    6
    ],
    "size": [
     1,
@@ -78,7 +81,8 @@
    },
    "done_text": "jt_spot_can_done",
    "minutes": 0,
-   "solid": true
+   "solid": true,
+   "_093": "moved for the split station"
   },
   {
    "id": "station_branch",
