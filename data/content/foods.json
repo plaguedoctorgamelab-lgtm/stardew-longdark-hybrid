@@ -1,32 +1,280 @@
 {
-  "note": "What each food gives. raw: forage eaten as picked. cooked: made at a fire (the Camp hand specialty adds to it).",
-  "rows": [
-    {"id": "tin_of_beans", "item": "tin_of_beans", "energy": 60, "warmth": 0},
-    {"id": "apple", "item": "apple", "energy": 25, "warmth": 0},
-    {"id": "sweets", "item": "sweets", "energy": 10, "warmth": 0},
-    {"id": "sandwich", "item": "sandwich", "energy": 50, "warmth": 0},
-    {"id": "berries", "item": "berries", "energy": 10, "warmth": 0, "raw": true},
-    {"id": "hazelnuts", "item": "hazelnuts", "energy": 8, "warmth": 0, "raw": true},
-    {"id": "mushrooms", "item": "mushrooms", "energy": 6, "warmth": 0, "raw": true},
-    {"id": "wild_onion", "item": "wild_onion", "energy": 5, "warmth": 0, "raw": true},
-    {"id": "fiddleheads", "item": "fiddleheads", "energy": 7, "warmth": 0, "raw": true},
-    {"id": "rose_hips", "item": "rose_hips", "energy": 6, "warmth": 0, "raw": true},
-    {"id": "trail_mix", "item": "trail_mix", "energy": 45, "warmth": 0},
-    {"id": "hot_soup", "item": "hot_soup", "energy": 70, "warmth": 35, "cooked": true},
-    {"id": "fiddlehead_fry", "item": "fiddlehead_fry", "energy": 55, "warmth": 0, "cooked": true},
-    {"id": "berry_preserve", "item": "berry_preserve", "energy": 40, "warmth": 0, "cooked": true},
-    {"id": "roast_hazelnuts", "item": "roast_hazelnuts", "energy": 30, "warmth": 5, "cooked": true},
-    {"id": "rose_hip_tea", "item": "rose_hip_tea", "energy": 10, "warmth": 25, "cooked": true},
-    {"id": "coffee", "item": "coffee", "energy": 0, "warmth": 0, "boost": "coffee"},
-    {"id": "hot_chocolate", "item": "hot_chocolate", "energy": 0, "warmth": 20},
-    {"id": "muffin", "item": "muffin", "energy": 40, "warmth": 0},
-    {"id": "trail_breakfast", "item": "trail_breakfast", "energy": 90, "warmth": 0},
-    {"id": "tamales", "item": "tamales", "energy": 120, "warmth": 20},
-    {"id": "pozole", "item": "pozole", "energy": 100, "warmth": 40},
-    {"id": "enchiladas", "item": "enchiladas", "energy": 140, "warmth": 0},
-    {"id": "churros", "item": "churros", "energy": 30, "warmth": 0},
-    {"id": "tomato_soup", "item": "tomato_soup", "energy": 120, "warmth": 60, "_4b": "4b"},
-    {"id": "pumpkin_pie", "item": "pumpkin_pie", "energy": 220, "warmth": 20, "_4b": "4b"},
-    {"id": "garden_salad", "item": "garden_salad", "energy": 90, "warmth": 0, "_4b": "4b"}
-  ]
+ "note": "What each food gives. raw: forage eaten as picked. cooked: made at a fire (the Camp hand specialty adds to it).",
+ "rows": [
+  {
+   "id": "tin_of_beans",
+   "item": "tin_of_beans",
+   "energy": 60,
+   "warmth": 0
+  },
+  {
+   "id": "apple",
+   "item": "apple",
+   "energy": 25,
+   "warmth": 0
+  },
+  {
+   "id": "sweets",
+   "item": "sweets",
+   "energy": 10,
+   "warmth": 0
+  },
+  {
+   "id": "sandwich",
+   "item": "sandwich",
+   "energy": 50,
+   "warmth": 0
+  },
+  {
+   "id": "berries",
+   "item": "berries",
+   "energy": 10,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "hazelnuts",
+   "item": "hazelnuts",
+   "energy": 8,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "mushrooms",
+   "item": "mushrooms",
+   "energy": 6,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "wild_onion",
+   "item": "wild_onion",
+   "energy": 5,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "fiddleheads",
+   "item": "fiddleheads",
+   "energy": 7,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "rose_hips",
+   "item": "rose_hips",
+   "energy": 6,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "trail_mix",
+   "item": "trail_mix",
+   "energy": 45,
+   "warmth": 0
+  },
+  {
+   "id": "hot_soup",
+   "item": "hot_soup",
+   "energy": 70,
+   "warmth": 35,
+   "cooked": true
+  },
+  {
+   "id": "fiddlehead_fry",
+   "item": "fiddlehead_fry",
+   "energy": 55,
+   "warmth": 0,
+   "cooked": true
+  },
+  {
+   "id": "berry_preserve",
+   "item": "berry_preserve",
+   "energy": 40,
+   "warmth": 0,
+   "cooked": true
+  },
+  {
+   "id": "roast_hazelnuts",
+   "item": "roast_hazelnuts",
+   "energy": 30,
+   "warmth": 5,
+   "cooked": true
+  },
+  {
+   "id": "rose_hip_tea",
+   "item": "rose_hip_tea",
+   "energy": 10,
+   "warmth": 25,
+   "cooked": true
+  },
+  {
+   "id": "coffee",
+   "item": "coffee",
+   "energy": 0,
+   "warmth": 0,
+   "boost": "coffee"
+  },
+  {
+   "id": "hot_chocolate",
+   "item": "hot_chocolate",
+   "energy": 0,
+   "warmth": 20
+  },
+  {
+   "id": "muffin",
+   "item": "muffin",
+   "energy": 40,
+   "warmth": 0
+  },
+  {
+   "id": "trail_breakfast",
+   "item": "trail_breakfast",
+   "energy": 90,
+   "warmth": 0
+  },
+  {
+   "id": "tamales",
+   "item": "tamales",
+   "energy": 120,
+   "warmth": 20
+  },
+  {
+   "id": "pozole",
+   "item": "pozole",
+   "energy": 100,
+   "warmth": 40
+  },
+  {
+   "id": "enchiladas",
+   "item": "enchiladas",
+   "energy": 140,
+   "warmth": 0
+  },
+  {
+   "id": "churros",
+   "item": "churros",
+   "energy": 30,
+   "warmth": 0
+  },
+  {
+   "id": "tomato_soup",
+   "item": "tomato_soup",
+   "energy": 120,
+   "warmth": 60,
+   "_4b": "4b"
+  },
+  {
+   "id": "pumpkin_pie",
+   "item": "pumpkin_pie",
+   "energy": 220,
+   "warmth": 20,
+   "_4b": "4b"
+  },
+  {
+   "id": "garden_salad",
+   "item": "garden_salad",
+   "energy": 90,
+   "warmth": 0,
+   "_4b": "4b"
+  },
+  {
+   "id": "flour",
+   "item": "flour",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "eggs",
+   "item": "eggs",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "milk",
+   "item": "milk",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "butter",
+   "item": "butter",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "sugar",
+   "item": "sugar",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "oats",
+   "item": "oats",
+   "energy": 4,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "cheese",
+   "item": "cheese",
+   "energy": 8,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "honey",
+   "item": "honey",
+   "energy": 8,
+   "warmth": 0,
+   "raw": true
+  },
+  {
+   "id": "pancakes",
+   "item": "pancakes",
+   "energy": 60,
+   "warmth": 5,
+   "cooked": true
+  },
+  {
+   "id": "oat_porridge",
+   "item": "oat_porridge",
+   "energy": 45,
+   "warmth": 25,
+   "cooked": true
+  },
+  {
+   "id": "bannock",
+   "item": "bannock",
+   "energy": 40,
+   "warmth": 0,
+   "cooked": true
+  },
+  {
+   "id": "wild_omelette",
+   "item": "wild_omelette",
+   "energy": 55,
+   "warmth": 5,
+   "cooked": true
+  },
+  {
+   "id": "berry_pie",
+   "item": "berry_pie",
+   "energy": 50,
+   "warmth": 0,
+   "cooked": true
+  },
+  {
+   "id": "mushroom_toast",
+   "item": "mushroom_toast",
+   "energy": 50,
+   "warmth": 5,
+   "cooked": true
+  }
+ ]
 }

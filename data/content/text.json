@@ -11502,6 +11502,226 @@
   {
    "id": "area_sub_skull_lake_country",
    "text": "Dusk River Park, the far bank"
+  },
+  {
+   "id": "item_flour",
+   "text": "Flour"
+  },
+  {
+   "id": "item_eggs",
+   "text": "Eggs"
+  },
+  {
+   "id": "item_milk",
+   "text": "Milk"
+  },
+  {
+   "id": "item_butter",
+   "text": "Butter"
+  },
+  {
+   "id": "item_sugar",
+   "text": "Sugar"
+  },
+  {
+   "id": "item_oats",
+   "text": "Oats"
+  },
+  {
+   "id": "item_cheese",
+   "text": "Cheese"
+  },
+  {
+   "id": "item_honey",
+   "text": "Honey"
+  },
+  {
+   "id": "item_pancakes",
+   "text": "Pancakes"
+  },
+  {
+   "id": "item_card_pancakes",
+   "text": "Recipe card: pancakes"
+  },
+  {
+   "id": "item_oat_porridge",
+   "text": "Oat porridge"
+  },
+  {
+   "id": "item_card_oat_porridge",
+   "text": "Recipe card: oat porridge"
+  },
+  {
+   "id": "item_bannock",
+   "text": "Bannock"
+  },
+  {
+   "id": "item_card_bannock",
+   "text": "Recipe card: bannock"
+  },
+  {
+   "id": "item_wild_omelette",
+   "text": "Wild omelette"
+  },
+  {
+   "id": "item_card_wild_omelette",
+   "text": "Recipe card: wild omelette"
+  },
+  {
+   "id": "item_berry_pie",
+   "text": "Berry pie"
+  },
+  {
+   "id": "item_card_berry_pie",
+   "text": "Recipe card: berry pie"
+  },
+  {
+   "id": "item_mushroom_toast",
+   "text": "Mushroom toast"
+  },
+  {
+   "id": "item_card_mushroom_toast",
+   "text": "Recipe card: mushroom toast"
+  },
+  {
+   "id": "item_pack_frame_kit",
+   "text": "Pack frame"
+  },
+  {
+   "id": "item_expedition_pack",
+   "text": "Expedition pack"
+  },
+  {
+   "id": "recipe_pancakes",
+   "text": "Pancakes"
+  },
+  {
+   "id": "recipe_oat_porridge",
+   "text": "Oat porridge"
+  },
+  {
+   "id": "recipe_bannock",
+   "text": "Bannock"
+  },
+  {
+   "id": "recipe_wild_omelette",
+   "text": "Wild omelette"
+  },
+  {
+   "id": "recipe_berry_pie",
+   "text": "Berry pie"
+  },
+  {
+   "id": "recipe_mushroom_toast",
+   "text": "Mushroom toast"
+  },
+  {
+   "id": "facility_campground_big",
+   "text": "Gate Meadow Campground"
+  },
+  {
+   "id": "facility_campground_big_does",
+   "text": "Three camping parties at once, staying 2 to 5 nights; summer camp comes for a week. Closed in winter."
+  },
+  {
+   "id": "cat_kit_campground_big",
+   "text": "Gate Meadow Campground kit"
+  },
+  {
+   "id": "visitor_summer_camp",
+   "text": "summer camp"
+  },
+  {
+   "id": "chief_offer_campground_big",
+   "text": "Summer's here, {ranger_title}, and the board has money for a big campground on the meadow north of the station: the Gate Meadow Campground. Room for three camping parties, and a summer camp wants a week of it. 2,500 gold for the kit, from the catalog. Your call."
+  },
+  {
+   "id": "shop_learned_card",
+   "text": "You read the card through twice: {recipe}, learned. ({price} gold)"
+  },
+  {
+   "id": "shop_bought_pack",
+   "text": "The {item} fits like it was made for you. The pack holds {slots} now. ({price} gold)"
+  },
+  {
+   "id": "item_use_pack_frame_kit",
+   "text": "the pack holds 27"
+  },
+  {
+   "id": "item_use_expedition_pack",
+   "text": "the pack holds 36"
+  },
+  {
+   "id": "fv_dot_berries",
+   "text": "Berries for Dot's pies"
+  },
+  {
+   "id": "fvnote_dot_berries",
+   "text": "Dot wants a dozen wild berries for the pies she sells on Saturdays. \"Store berries taste like the store.\""
+  },
+  {
+   "id": "fvs_dot_berries",
+   "text": "Bring Dot 12 berries"
+  },
+  {
+   "id": "fv_dot_shelves",
+   "text": "Restock the grocery"
+  },
+  {
+   "id": "fvnote_dot_shelves",
+   "text": "The delivery came all at once and Dot's back says no. An hour of lifting crates onto shelves."
+  },
+  {
+   "id": "fvs_help_dot",
+   "text": "Help Dot stock the shelves for an hour"
+  },
+  {
+   "id": "item_use_card_pancakes",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "item_use_card_oat_porridge",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "item_use_card_bannock",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "item_use_card_wild_omelette",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "item_use_card_berry_pie",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "item_use_card_mushroom_toast",
+   "text": "Teaches the recipe when bought"
+  },
+  {
+   "id": "recipe_use_pancakes",
+   "text": "A stack for big mornings: lots of energy"
+  },
+  {
+   "id": "recipe_use_oat_porridge",
+   "text": "Warm oats with milk and honey: energy, and warm right through"
+  },
+  {
+   "id": "recipe_use_bannock",
+   "text": "Trail bread that keeps: good in the pack"
+  },
+  {
+   "id": "recipe_use_wild_omelette",
+   "text": "Eggs, cheese and wild onion: a hearty plate"
+  },
+  {
+   "id": "recipe_use_berry_pie",
+   "text": "A fine gift, and a fine slice"
+  },
+  {
+   "id": "recipe_use_mushroom_toast",
+   "text": "Forest mushrooms on buttered toast"
   }
  ]
 }

@@ -302,8 +302,8 @@
    ]
   },
   {
-   "id": "carpentry",
-   "sprite": "town_carpentry",
+   "id": "grocery",
+   "sprite": "town_grocery",
    "pos": [
     78,
     22
@@ -319,6 +319,26 @@
    "front": [
     81,
     28
+   ]
+  },
+  {
+   "id": "carpentry",
+   "sprite": "town_carpentry",
+   "pos": [
+    65,
+    40
+   ],
+   "size": [
+    7,
+    6
+   ],
+   "door": [
+    68,
+    45
+   ],
+   "front": [
+    68,
+    46
    ]
   },
   {
@@ -5350,10 +5370,10 @@
    "flat": true
   },
   {
-   "sprite": "town_tuft_3",
+   "sprite": "town_flowers_white",
    "pos": [
-    67,
-    43.25
+    16.25,
+    37.5
    ],
    "solid": false,
    "flat": true
@@ -5582,15 +5602,6 @@
    ],
    "solid": false,
    "flat": true
-  },
-  {
-   "sprite": "town_flowers_blue",
-   "pos": [
-    57,
-    21.25
-   ],
-   "solid": false,
-   "flat": true
   }
  ],
  "places": {
@@ -5638,9 +5649,13 @@
    73,
    28
   ],
-  "carpentry": [
+  "grocery": [
    81,
    28
+  ],
+  "carpentry": [
+   68,
+   46
   ],
   "house_arden": [
    10,

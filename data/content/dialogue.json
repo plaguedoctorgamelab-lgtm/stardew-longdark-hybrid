@@ -1531,6 +1531,164 @@
    "text": "{ranger}, you're thin again. Here. No, don't argue.",
    "min_hearts": 5,
    "_094": "a friend uses the ranger's name"
+  },
+  {
+   "id": "dot_01",
+   "speaker": "dot",
+   "text": "You're the new ranger! I'm Dot. Ferreira's Grocery, flour to fiddleheads. Well, not fiddleheads. You pick those.",
+   "_095": "Dot, the grocer",
+   "intro": true
+  },
+  {
+   "id": "dot_02",
+   "speaker": "dot",
+   "text": "Morning! Eggs came in fresh. Gus bought six. Gus never buys six. Something's going on with Gus.",
+   "_095": "Dot, the grocer",
+   "time": "morning"
+  },
+  {
+   "id": "dot_03",
+   "speaker": "dot",
+   "text": "I know everyone's shopping list in this town. Not on purpose. People just say them out loud.",
+   "_095": "Dot, the grocer"
+  },
+  {
+   "id": "dot_04",
+   "speaker": "dot",
+   "text": "Seeds are in! Radishes if you're impatient, rhubarb if you're a saint.",
+   "_095": "Dot, the grocer",
+   "season": "spring"
+  },
+  {
+   "id": "dot_05",
+   "speaker": "dot",
+   "text": "Summer means tomatoes. Summer also means Lyle asking if the tomatoes are local. They're local, Lyle.",
+   "_095": "Dot, the grocer",
+   "season": "summer"
+  },
+  {
+   "id": "dot_06",
+   "speaker": "dot",
+   "text": "Pumpkin season. I sell the seeds and then I buy the pumpkins back. It's a beautiful little circle.",
+   "_095": "Dot, the grocer",
+   "season": "autumn"
+  },
+  {
+   "id": "dot_07",
+   "speaker": "dot",
+   "text": "Winter's for oatmeal. Honey on top. Don't let anyone tell you otherwise.",
+   "_095": "Dot, the grocer",
+   "season": "winter"
+  },
+  {
+   "id": "dot_08",
+   "speaker": "dot",
+   "text": "Rain's good for business. Everyone suddenly remembers they're out of milk.",
+   "_095": "Dot, the grocer",
+   "weather": "rain"
+  },
+  {
+   "id": "dot_09",
+   "speaker": "dot",
+   "text": "Pancakes for supper. Nobody can stop you. You're a grown ranger.",
+   "_095": "Dot, the grocer",
+   "time": "evening"
+  },
+  {
+   "id": "dot_10",
+   "speaker": "dot",
+   "text": "I put a bit of extra honey by for you. Don't tell Wren, she'll want it for her tea.",
+   "_095": "Dot, the grocer",
+   "min_hearts": 3
+  },
+  {
+   "id": "dot_11",
+   "speaker": "dot",
+   "text": "My mother ran this shop, and her mother before. I'm the first one who likes the customers.",
+   "_095": "Dot, the grocer",
+   "min_hearts": 5
+  },
+  {
+   "id": "dot_12",
+   "speaker": "dot",
+   "text": "Bannock! Flour, butter, a hot pan. My grandad lived on it in the woods for a whole summer. Or so he said.",
+   "_095": "Dot, the grocer"
+  },
+  {
+   "id": "dot_13",
+   "speaker": "dot",
+   "text": "The milk truck's late again. I could set my watch by it if my watch were also late.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_14",
+   "speaker": "dot",
+   "text": "If you see Lyle, tell him the cheese is local. He'll ask. He always asks.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_15",
+   "speaker": "dot",
+   "text": "Oats are the most honest food. They don't pretend to be anything. Respect the oat.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_16",
+   "speaker": "dot",
+   "text": "Esme came in for eggs and told me I'd meet a tall stranger. Then Gus walked in. So.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_17",
+   "speaker": "dot",
+   "text": "Pip asked me if carrots can see in the dark. I said ask a carrot.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_18",
+   "speaker": "dot",
+   "text": "Shelves are full, till's balanced, floor's swept. Now I'm bored. Tell me something.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_19",
+   "speaker": "dot",
+   "text": "Sugar's on special. Not because I'm generous. Because the sack's split.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_20",
+   "speaker": "dot",
+   "text": "Marge buys one lemon every Friday. Just one. Fifteen years. I've never asked.",
+   "_096": "Dot, the grocer"
+  },
+  {
+   "id": "dot_fest_lantern",
+   "speaker": "dot",
+   "text": "I brought candles for everyone and forgot matches. Sell me a match, ranger.",
+   "_096": "Dot, the grocer",
+   "festival": "lantern_night"
+  },
+  {
+   "id": "dot_fest_midsummer",
+   "speaker": "dot",
+   "text": "Midsummer! I made forty pies. I'll be eating thirty of them.",
+   "_096": "Dot, the grocer",
+   "festival": "midsummer"
+  },
+  {
+   "id": "dot_fest_samhain",
+   "speaker": "dot",
+   "text": "I'm a pumpkin. Well, I'm wearing orange. It's close enough, it's Samhain.",
+   "_096": "Dot, the grocer",
+   "festival": "samhain"
+  },
+  {
+   "id": "dot_fest_bigfoot",
+   "speaker": "dot",
+   "text": "Big Foot Supper's the best night of the year for the grocery. Everyone's out of potatoes.",
+   "_096": "Dot, the grocer",
+   "festival": "big_foot_supper"
   }
  ]
 }

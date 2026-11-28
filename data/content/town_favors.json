@@ -840,6 +840,79 @@
      }
     }
    ]
+  },
+  {
+   "id": "dot_berries",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "dot",
+   "offer": "board",
+   "appears": "met:dot",
+   "name": "fv_dot_berries",
+   "note": "fvnote_dot_berries",
+   "size": "small",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_dot_berries",
+     "person": "dot",
+     "item": "berries",
+     "n": 12
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "dot",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 40
+    },
+    {
+     "kind": "things",
+     "items": {
+      "flour": 3,
+      "butter": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dot_shelves",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "dot",
+   "offer": "ask",
+   "appears": "met:dot and hearts:dot:1",
+   "name": "fv_dot_shelves",
+   "note": "fvnote_dot_shelves",
+   "size": "small",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "help",
+     "label": "fvs_help_dot",
+     "place": "grocery",
+     "minutes": 60
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "dot",
+     "n": 200
+    },
+    {
+     "kind": "things",
+     "items": {
+      "honey": 2,
+      "eggs": 6
+     }
+    }
+   ]
   }
  ]
 }

@@ -149,6 +149,8 @@ func buy_options(place: String) -> Array:
 		# Phase 5b: Gord's coat is stocked once you've met him.
 		if it.has("fact") and session().creatures.fact(str(it["fact"])) <= 0:
 			continue
+		if not _stocked(it):
+			continue
 		var name := content.item_name(item)
 		var count := int(it.get("count", 1))
 		if count > 1:
@@ -202,6 +204,20 @@ func sell_options(place: String) -> Array:
 	return out
 
 
+## 0.9.5 and 0.9.6: a recipe card is sold until its recipe is known; the
+## pack frame until it's had, and the expedition pack only after it.
+func _stocked(it: Dictionary) -> bool:
+	var s := session()
+	if it.has("learn"):
+		return not s.recipes_known.has(str(it["learn"]))
+	match str(it.get("pack", "")):
+		"frame":
+			return not s.pack_frame
+		"expedition":
+			return s.pack_frame and not s.expedition_pack
+	return true
+
+
 ## Buys one line. kind is "here", "away" or "buy". Returns "" or the text
 ## id of why not; the message for the ranger is emitted here.
 func buy(place: String, kind: String, item: String) -> String:
@@ -211,7 +227,7 @@ func buy(place: String, kind: String, item: String) -> String:
 	for x: Dictionary in r.get("sells", []):
 		if str(x["item"]) == item and (not x.has("season") or str(x["season"]) == s.clock.season_name()):
 			it = x
-	if it.is_empty():
+	if it.is_empty() or not _stocked(it):
 		return "shop_away"
 	if it.has("before") and s.clock.minute >= int(it["before"]):
 		s.message.emit(content.text("shop_too_late", {"item": content.item_name(item), "time": GameClock.time_of(int(it["before"]))}))
@@ -222,6 +238,19 @@ func buy(place: String, kind: String, item: String) -> String:
 	if not s.park.money.can_afford(price):
 		s.message.emit(content.text("shop_cant_afford"))
 		return "shop_cant_afford"
+	# A recipe card is read on the spot, and a pack is worn: nothing to carry.
+	if it.has("learn") or it.has("pack"):
+		if not s.park.money.can_afford(price):
+			s.message.emit(content.text("shop_cant_afford"))
+			return "shop_cant_afford"
+		s.park.money.spend(s.clock.absolute_day(), "shops", price)
+		if it.has("learn"):
+			s.learn_recipe(str(it["learn"]))
+			s.message.emit(content.text("shop_learned_card", {"recipe": content.text("recipe_" + str(it["learn"])).to_lower(), "price": price}))
+		else:
+			s.buy_pack(str(it["pack"]))
+			s.message.emit(content.text("shop_bought_pack", {"item": content.item_name(item).to_lower(), "slots": s.backpack.size(), "price": price}))
+		return ""
 	var count := int(it.get("count", 1))
 	var clothes := s.wardrobe.is_clothing(item)
 	if kind != "here" and not clothes and s.backpack.room_for(item) < count:

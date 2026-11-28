@@ -141,6 +141,13 @@
    "facility": "tower_lookout",
    "price": 200,
    "name": "cat_kit_tower_lookout"
+  },
+  {
+   "id": "kit_campground_big",
+   "kind": "kit",
+   "facility": "campground_big",
+   "price": 2500,
+   "name": "cat_kit_campground_big"
   }
  ]
 }

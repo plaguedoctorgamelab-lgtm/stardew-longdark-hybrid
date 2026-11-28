@@ -118,6 +118,7 @@ var skills: Skills
 var recipes_known: Dictionary = {}   # recipe id -> true
 var ideas_had: Dictionary = {}       # idea id -> true
 var pack_frame: bool = false         # the pack frame is made: the backpack is bigger
+var expedition_pack: bool = false    # 0.9.6: bought at the Outfitters, once the frame is had: 36 slots
 var kits_set: Dictionary = {}        # structure id -> true: a workbench set up there from a kit
 var boardwalk: Dictionary = {}       # tile -> true: boardwalk the ranger laid
 var pending_wake: Array = []         # [skill id, level]: level-ups told on waking
@@ -249,6 +250,7 @@ func new_game(new_seed: int = -1) -> void:
 	needs.refill()
 	_loading = true
 	ideas_had = {}
+	expedition_pack = false
 	_set_pack_frame(false)
 	backpack.clear()
 	_loading = false
@@ -369,6 +371,7 @@ func to_dict() -> Dictionary:
 			"recipes": recipes_known.keys(),
 			"ideas": ideas_had.keys(),
 			"pack_frame": pack_frame,
+			"expedition_pack": expedition_pack,
 			"kits": kits_set.keys(),
 			"wake": pending_wake.duplicate(true),
 		},
@@ -434,6 +437,7 @@ func from_dict(d: Dictionary) -> void:
 	for id: Variant in lv.get("ideas", []):
 		if content.has("ideas", str(id)):
 			ideas_had[str(id)] = true
+	expedition_pack = bool(lv.get("expedition_pack", false))
 	_set_pack_frame(bool(lv.get("pack_frame", false)))
 	backpack.from_array(d["backpack"])
 	_loading = false
@@ -2788,9 +2792,18 @@ func bar_slots() -> int:
 	return mini(tuning.integer("storage.bar_slots"), backpack.size())
 
 
+## A pack bought at the Outfitters (0.9.6): "frame" or "expedition".
+func buy_pack(kind: String) -> void:
+	if kind == "expedition":
+		expedition_pack = true
+	_set_pack_frame(true)
+
+
 func _set_pack_frame(on: bool) -> void:
 	pack_frame = on
 	var n := tuning.integer("crafting.pack_frame_slots") if on else tuning.integer("storage.backpack_slots")
+	if on and expedition_pack:
+		n = tuning.integer("storage.expedition_pack_slots")
 	if backpack.size() != n:
 		if n < backpack.size():
 			backpack.clear()

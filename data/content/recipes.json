@@ -402,6 +402,96 @@
    },
    "learned": "garden",
    "_4b": "4b"
+  },
+  {
+   "id": "pancakes",
+   "name": "recipe_pancakes",
+   "station": "fire",
+   "inputs": {
+    "flour": 1,
+    "eggs": 1,
+    "milk": 1
+   },
+   "result": {
+    "item": "pancakes",
+    "count": 1
+   },
+   "learned": "card"
+  },
+  {
+   "id": "oat_porridge",
+   "name": "recipe_oat_porridge",
+   "station": "fire",
+   "inputs": {
+    "oats": 1,
+    "milk": 1,
+    "honey": 1
+   },
+   "result": {
+    "item": "oat_porridge",
+    "count": 1
+   },
+   "learned": "card"
+  },
+  {
+   "id": "bannock",
+   "name": "recipe_bannock",
+   "station": "fire",
+   "inputs": {
+    "flour": 1,
+    "butter": 1
+   },
+   "result": {
+    "item": "bannock",
+    "count": 1
+   },
+   "learned": "card"
+  },
+  {
+   "id": "wild_omelette",
+   "name": "recipe_wild_omelette",
+   "station": "fire",
+   "inputs": {
+    "eggs": 2,
+    "cheese": 1,
+    "wild_onion": 1
+   },
+   "result": {
+    "item": "wild_omelette",
+    "count": 1
+   },
+   "learned": "card"
+  },
+  {
+   "id": "berry_pie",
+   "name": "recipe_berry_pie",
+   "station": "fire",
+   "inputs": {
+    "flour": 1,
+    "butter": 1,
+    "sugar": 1,
+    "berries": 3
+   },
+   "result": {
+    "item": "berry_pie",
+    "count": 1
+   },
+   "learned": "card"
+  },
+  {
+   "id": "mushroom_toast",
+   "name": "recipe_mushroom_toast",
+   "station": "fire",
+   "inputs": {
+    "flour": 1,
+    "butter": 1,
+    "mushrooms": 2
+   },
+   "result": {
+    "item": "mushroom_toast",
+    "count": 1
+   },
+   "learned": "card"
   }
  ]
 }

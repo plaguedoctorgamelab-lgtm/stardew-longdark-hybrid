@@ -121,6 +121,29 @@
    "plan": "hike",
    "needs": "creature_hint",
    "looks": "hiker"
+  },
+  {
+   "id": "summer_camp",
+   "name": "visitor_summer_camp",
+   "party": [
+    8,
+    10
+   ],
+   "nights": [
+    6,
+    6
+   ],
+   "weight": 0.6,
+   "plan": "camp",
+   "needs": "campground_big",
+   "season": "summer",
+   "leader": true,
+   "looks": "scout",
+   "most_at_once": 1,
+   "litter_badge": true,
+   "waves": true,
+   "week_fee": 300,
+   "_096": "a week of summer camp at the Gate Meadow Campground"
   }
  ]
 }

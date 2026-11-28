@@ -46,7 +46,7 @@ func _put(s: GameSession, where: String) -> void:
 func test_every_event_is_well_made(t: TestCase) -> void:
 	var s := _session()
 	var rows := s.content.rows("spoiler_heart_events")
-	t.equal(rows.size(), 52, "52 heart events: 4 romances of 5, 8 friends of 4")
+	t.equal(rows.size(), 56, "56 heart events: 4 romances of 5, 9 friends of 4 (Dot since 0.9.6)")
 	var per := {}
 	for r: Dictionary in rows:
 		var who := str(r["person"])

@@ -436,6 +436,20 @@
      104
     ]
    }
+  },
+  {
+   "id": "dot",
+   "name": "Dot Ferreira",
+   "age": "50s",
+   "role": "Runs the grocery",
+   "home": "grocery",
+   "romance": false,
+   "birthday": {
+    "season": 2,
+    "day": 3
+   },
+   "sprite": "npc_dot",
+   "look": {}
   }
  ]
 }

@@ -153,7 +153,9 @@
     "bar_slots": 10,
     "chest_slots": 12,
     "pile_slots": 20,
-    "bench_slots": 10
+    "bench_slots": 10,
+    "expedition_pack_slots": 36,
+    "_why_expedition": "0.9.6: the Outfitters' expedition pack, four rows"
   },
   "world": {
     "chunk_size": 32,
@@ -1190,8 +1192,14 @@
   "pet": {
     "note": "Phase 5a: the dog or the cat. The Chief offers one from offer_from_season (1: summer) of the first year. Its bed and bowl sit east of the station, from the mailbox.",
     "offer_from_season": 1,
-    "home_from_mailbox": [3.5, -0.5],
-    "bowl_from_mailbox": [5.0, -0.5],
+    "home_from_mailbox": [
+      3.5,
+      -0.5
+    ],
+    "bowl_from_mailbox": [
+      5.0,
+      -0.5
+    ],
     "follow_tiles": 1.6,
     "speed": 4.2,
     "pet_points": 15,
@@ -1207,17 +1215,29 @@
       "cat": "Soot"
     },
     "second_from_season": 3,
-    "spare_home_from_mailbox": [3.5, 1.5],
-    "spare_bowl_from_mailbox": [5.0, 1.5]
+    "spare_home_from_mailbox": [
+      3.5,
+      1.5
+    ],
+    "spare_bowl_from_mailbox": [
+      5.0,
+      1.5
+    ]
   },
   "moon": {
     "note": "Phase 5b: two full moons a season, on the 7th and 21st (Mark's answer to question 1).",
-    "full_days": [7, 21],
+    "full_days": [
+      7,
+      21
+    ],
     "cycle_days": 14
   },
   "aurora": {
     "note": "Phase 5b: aurora nights, picked each year from the seed: per_year of them, min_gap_days apart, one in winter, never on a full moon.",
-    "per_year": [2, 3],
+    "per_year": [
+      2,
+      3
+    ],
     "min_gap_days": 20
   },
   "creatures": {
@@ -1240,10 +1260,19 @@
     "trail_spots": 5,
     "deer_every_nights": 3,
     "bell_energy": 10,
-    "gord_meadow_plan": [600, 505],
-    "jack_meadow_plan": [385, 395],
+    "gord_meadow_plan": [
+      600,
+      505
+    ],
+    "jack_meadow_plan": [
+      385,
+      395
+    ],
     "gord_until": 1560,
-    "gord_cafe_hours": [1200, 1380],
+    "gord_cafe_hours": [
+      1200,
+      1380
+    ],
     "late_until": 1500,
     "wren_hearts": 2,
     "esme_hears_days": 14

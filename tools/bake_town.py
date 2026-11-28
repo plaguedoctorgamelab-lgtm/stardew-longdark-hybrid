@@ -92,7 +92,10 @@ def main():
         ("casa_luna", "town_casa_luna", (55, 23), (6, 5)),
         ("outfitters", "town_outfitters", (63, 22), (6, 6)),
         ("gifts", "town_gifts", (71, 23), (5, 5)),
-        ("carpentry", "town_carpentry", (78, 22), (7, 6)),
+        # 0.9.5: Dot's grocery in the wood shop's old spot; the wood shop
+        # moved down to the town hall's street.
+        ("grocery", "town_grocery", (78, 22), (7, 6)),
+        ("carpentry", "town_carpentry", (65, 40), (7, 6)),
         ("house_arden", "town_house_studio", (8, 41), (5, 5)),
         ("library", "town_library", (46, 39), (7, 7)),
         ("town_hall", "town_hall", (55, 40), (7, 6)),

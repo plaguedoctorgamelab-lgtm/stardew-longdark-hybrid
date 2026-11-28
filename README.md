@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.4** (see [Version history](#version-history)). The
+**Current version: 0.9.6** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,30 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.6 (28 November 2026): the grocery, the wood shop's move, the packs and the big campground
+
+This is 0.9.5 and 0.9.6 together: the grocery's recipe cards and the Outfitters' packs share the same new shop code. It's built to `docs/Improvements Spec.md`, sections 4 to 7, with Mark's Art Request 30 pictures.
+
+- **Dot's grocery:** Ferreira's Grocery stands in the wood shop's old spot at the east end of Main Street. It's open 8 a.m. to 6 p.m. and closed Mondays, with fridges, a produce stand and Dot's counter inside.
+  - **Dot Ferreira** is a new townsperson, cheerful and nosy, with everything the others have:
+    - 20 everyday lines and one for each festival
+    - her own walks, gift tastes and a birthday (autumn 3)
+    - two favors (berries for her pies, and restocking the shelves)
+    - four heart events
+  - **What it sells:** eight ingredients (flour, eggs, milk, butter, sugar, oats, cheese and honey), all the seeds in their seasons, and **recipe cards** at $25 each. A card is learned the moment it's bought and isn't sold again.
+  - **Six new dishes**, cooked at a fire, the woodstove or the range: pancakes, oat porridge, bannock, wild omelette, berry pie and mushroom toast.
+  - Dot also buys forage and crops.
+- **The Outfitters** no longer sells seeds, but keeps the watering can, the clothes and the gear.
+- **The wood shop** moved down to the town hall's street, onto the lot east of the town hall. It's the same Gus and the same orders. The town was re-baked.
+- **The packs:** the Outfitters sells the **pack frame** for $400 (27 slots, the same as the made one) and, once you have a frame, the **expedition pack** for $1,500 (36 slots). Both are worn rather than carried, and are saved.
+- **The Gate Meadow Campground:** on the 1st of summer, every year until it's built, the Chief offers it in a letter. It's a 12 × 6 pad on the open meadow at the north of the gate area, by the trail north.
+  - $2,500 and 15 hammer actions.
+  - Campers are three times as likely to choose it, and stay 2 to 5 nights.
+  - A new **summer camp** comes in summer only: 8 to 10 kids and a counsellor for six nights, paying $300 for the week.
+  - It's closed in winter, with Mark's snowed-in picture.
+- **Mark's campground scene** was a full picture with sky, so its arch, tents, fire ring and benches are cut out and laid on the pad. The green pump went with the grass and is left out.
+- **Tests:** `tests/test_town_095.gd` and `tests/test_packs_camp_096.gd` have 6 new tests.
 
 ### 0.9.4 (28 November 2026): the ranger's name, and the park's named areas
 

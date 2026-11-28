@@ -75,6 +75,26 @@
    "solid": false,
    "needs_open": "static_tower",
    "text": "facility_tower_lookout_does"
+  },
+  {
+   "id": "campground_big",
+   "name": "facility_campground_big",
+   "price": 2500,
+   "actions": 15,
+   "appeal": 0.8,
+   "sprite": "fac_campground_big",
+   "sprite_closed": "fac_campground_big_winter",
+   "solid": false,
+   "camp": true,
+   "parties": 3,
+   "nights": [
+    2,
+    5
+   ],
+   "offered_season": 1,
+   "closed_season": 3,
+   "text": "facility_campground_big_does",
+   "_096": "Improvements Spec, section 4: the Gate Meadow Campground"
   }
  ]
 }

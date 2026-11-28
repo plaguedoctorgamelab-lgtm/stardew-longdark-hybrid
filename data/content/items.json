@@ -1569,6 +1569,182 @@
    "icon": "item_feather_magic_owl",
    "sell": 45,
    "_086": "0.8.6"
+  },
+  {
+   "id": "flour",
+   "name": "item_flour",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_flour",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "eggs",
+   "name": "item_eggs",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_eggs",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "milk",
+   "name": "item_milk",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_milk",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "butter",
+   "name": "item_butter",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_butter",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "sugar",
+   "name": "item_sugar",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_sugar",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "oats",
+   "name": "item_oats",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_oats",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "cheese",
+   "name": "item_cheese",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_cheese",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "honey",
+   "name": "item_honey",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_honey",
+   "_095": "a grocery ingredient"
+  },
+  {
+   "id": "pancakes",
+   "name": "item_pancakes",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_pancakes",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_pancakes",
+   "name": "item_card_pancakes",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "oat_porridge",
+   "name": "item_oat_porridge",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_oat_porridge",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_oat_porridge",
+   "name": "item_card_oat_porridge",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "bannock",
+   "name": "item_bannock",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_bannock",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_bannock",
+   "name": "item_card_bannock",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "wild_omelette",
+   "name": "item_wild_omelette",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_wild_omelette",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_wild_omelette",
+   "name": "item_card_wild_omelette",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "berry_pie",
+   "name": "item_berry_pie",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_berry_pie",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_berry_pie",
+   "name": "item_card_berry_pie",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "mushroom_toast",
+   "name": "item_mushroom_toast",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_mushroom_toast",
+   "_095": "a grocery recipe"
+  },
+  {
+   "id": "card_mushroom_toast",
+   "name": "item_card_mushroom_toast",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_095": "a recipe card: bought, it is learned"
+  },
+  {
+   "id": "pack_frame_kit",
+   "name": "item_pack_frame_kit",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_pack_frame",
+   "_095": "bought at the Outfitters: the backpack grows"
+  },
+  {
+   "id": "expedition_pack",
+   "name": "item_expedition_pack",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_expedition_pack",
+   "_095": "bought at the Outfitters: the backpack grows"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

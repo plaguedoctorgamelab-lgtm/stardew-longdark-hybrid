@@ -62,7 +62,7 @@
   },
   {
    "id": "outfitters",
-   "note": "Clothing (4a step 6) and the big bedroll; seeds and the watering can in 4b.",
+   "note": "Clothing (4a step 6), the big bedroll and the watering can; the seeds moved to the grocery and the packs came in 0.9.5.",
    "sells": [
     {
      "item": "rope",
@@ -110,51 +110,6 @@
      "price": 50
     },
     {
-     "item": "seeds_peas",
-     "price": 20,
-     "season": "spring"
-    },
-    {
-     "item": "seeds_radish",
-     "price": 10,
-     "season": "spring"
-    },
-    {
-     "item": "seeds_rhubarb",
-     "price": 30,
-     "season": "spring"
-    },
-    {
-     "item": "seeds_tomato",
-     "price": 25,
-     "season": "summer"
-    },
-    {
-     "item": "seeds_beans",
-     "price": 20,
-     "season": "summer"
-    },
-    {
-     "item": "seeds_corn",
-     "price": 30,
-     "season": "summer"
-    },
-    {
-     "item": "seeds_pumpkin",
-     "price": 40,
-     "season": "autumn"
-    },
-    {
-     "item": "seeds_squash",
-     "price": 25,
-     "season": "autumn"
-    },
-    {
-     "item": "seeds_kale",
-     "price": 15,
-     "season": "autumn"
-    },
-    {
      "item": "camera",
      "price": 120
     },
@@ -167,6 +122,16 @@
      "item": "big_coat",
      "price": 90,
      "fact": "gord_met"
+    },
+    {
+     "item": "pack_frame_kit",
+     "price": 400,
+     "pack": "frame"
+    },
+    {
+     "item": "expedition_pack",
+     "price": 1500,
+     "pack": "expedition"
     }
    ]
   },
@@ -457,6 +422,136 @@
    "id": "town_hall",
    "sells": [],
    "catalog": true
+  },
+  {
+   "id": "grocery",
+   "note": "0.9.5: Dot's grocery. Ingredients all year, the seeds in their seasons, and recipe cards (bought, a card is learned).",
+   "sells": [
+    {
+     "item": "flour",
+     "price": 6
+    },
+    {
+     "item": "eggs",
+     "price": 8
+    },
+    {
+     "item": "milk",
+     "price": 5
+    },
+    {
+     "item": "butter",
+     "price": 7
+    },
+    {
+     "item": "sugar",
+     "price": 5
+    },
+    {
+     "item": "oats",
+     "price": 5
+    },
+    {
+     "item": "cheese",
+     "price": 9
+    },
+    {
+     "item": "honey",
+     "price": 10
+    },
+    {
+     "item": "seeds_peas",
+     "price": 20,
+     "season": "spring"
+    },
+    {
+     "item": "seeds_radish",
+     "price": 10,
+     "season": "spring"
+    },
+    {
+     "item": "seeds_rhubarb",
+     "price": 30,
+     "season": "spring"
+    },
+    {
+     "item": "seeds_tomato",
+     "price": 25,
+     "season": "summer"
+    },
+    {
+     "item": "seeds_beans",
+     "price": 20,
+     "season": "summer"
+    },
+    {
+     "item": "seeds_corn",
+     "price": 30,
+     "season": "summer"
+    },
+    {
+     "item": "seeds_pumpkin",
+     "price": 40,
+     "season": "autumn"
+    },
+    {
+     "item": "seeds_squash",
+     "price": 25,
+     "season": "autumn"
+    },
+    {
+     "item": "seeds_kale",
+     "price": 15,
+     "season": "autumn"
+    },
+    {
+     "item": "card_pancakes",
+     "price": 25,
+     "learn": "pancakes"
+    },
+    {
+     "item": "card_oat_porridge",
+     "price": 25,
+     "learn": "oat_porridge"
+    },
+    {
+     "item": "card_bannock",
+     "price": 25,
+     "learn": "bannock"
+    },
+    {
+     "item": "card_wild_omelette",
+     "price": 25,
+     "learn": "wild_omelette"
+    },
+    {
+     "item": "card_berry_pie",
+     "price": 25,
+     "learn": "berry_pie"
+    },
+    {
+     "item": "card_mushroom_toast",
+     "price": 25,
+     "learn": "mushroom_toast"
+    }
+   ],
+   "buys": {
+    "prices": {
+     "berries": 3,
+     "mushrooms": 4,
+     "wild_onion": 3,
+     "fiddleheads": 4,
+     "tomato": 6,
+     "radish": 4,
+     "peas": 4,
+     "pumpkin": 12,
+     "corn": 6,
+     "beans": 4,
+     "squash": 6,
+     "kale": 4,
+     "rhubarb": 6
+    }
+   }
   }
  ]
 }

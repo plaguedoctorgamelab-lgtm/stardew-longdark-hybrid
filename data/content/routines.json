@@ -562,6 +562,55 @@
      "house_abernathy"
     ]
    ]
+  },
+  {
+   "id": "dot",
+   "default": [
+    [
+     0,
+     "grocery"
+    ],
+    [
+     1080,
+     "main_street"
+    ],
+    [
+     1140,
+     "square_bench"
+    ],
+    [
+     1230,
+     "grocery"
+    ]
+   ],
+   "mon": [
+    [
+     0,
+     "grocery"
+    ],
+    [
+     600,
+     "square_green"
+    ],
+    [
+     780,
+     "casa_luna"
+    ],
+    [
+     900,
+     "creek_path"
+    ],
+    [
+     1080,
+     "grocery"
+    ]
+   ],
+   "rain": [
+    [
+     0,
+     "grocery"
+    ]
+   ]
   }
  ]
 }

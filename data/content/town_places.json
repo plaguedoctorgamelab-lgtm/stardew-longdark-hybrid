@@ -55,7 +55,8 @@
     "sat",
     "sun"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_why": "0.9.5: moved down to the town hall's street"
   },
   {
    "id": "library",
@@ -133,6 +134,17 @@
    "id": "house_arden",
    "name": "Sol's house and studio",
    "kind": "home"
+  },
+  {
+   "id": "grocery",
+   "name": "Ferreira's Grocery",
+   "keeper": "dot",
+   "open": 480,
+   "close": 1080,
+   "closed": [
+    "mon"
+   ],
+   "kind": "shop"
   }
  ]
 }

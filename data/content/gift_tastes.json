@@ -255,6 +255,29 @@
    "hate": [
     "rose_hip_tea"
    ]
+  },
+  {
+   "id": "dot",
+   "love": [
+    "berry_pie",
+    "pancakes",
+    "honey",
+    "pumpkin_pie"
+   ],
+   "like": [
+    "apple",
+    "tomato",
+    "berries",
+    "wildflowers",
+    "mushrooms"
+   ],
+   "dislike": [
+    "sticks",
+    "stones"
+   ],
+   "hate": [
+    "nails"
+   ]
   }
  ]
 }

@@ -2864,6 +2864,178 @@
      -1
     ]
    ]
+  },
+  {
+   "id": "he_dot_2",
+   "person": "dot",
+   "hearts": 2,
+   "where": "room:grocery",
+   "from": 480,
+   "to": 720,
+   "steps": [
+    [
+     "do",
+     "Dot is weighing out flour into paper bags, one scoop at a time, and doesn't look up."
+    ],
+    [
+     "say",
+     "dot",
+     "Gus. Six eggs on a Tuesday. Agnes. Oats, no sugar, because of her doctor, but she buys the honey anyway.",
+     "neutral"
+    ],
+    [
+     "say",
+     "dot",
+     "And you. Trail mix, beans, and something sweet you hide under the beans.",
+     "happy"
+    ],
+    [
+     "do",
+     "She slides a bag of sugared almonds across the counter."
+    ],
+    [
+     "say",
+     "dot",
+     "On the house. You look like you sleep in a tree.",
+     "happy"
+    ],
+    [
+     "pts",
+     20
+    ]
+   ],
+   "cast": [
+    [
+     "dot",
+     1,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "he_dot_4",
+   "person": "dot",
+   "hearts": 4,
+   "where": "room:grocery",
+   "from": 1020,
+   "to": 1080,
+   "steps": [
+    [
+     "do",
+     "Closing time. Dot is counting the till, and then counting it again."
+    ],
+    [
+     "say",
+     "dot",
+     "Every Thursday someone leaves a dollar too much. Every Thursday. Fifteen years.",
+     "surprised"
+    ],
+    [
+     "do",
+     "She opens a tin under the counter. It's full of dollar coins, each one with a date scratched on it."
+    ],
+    [
+     "say",
+     "dot",
+     "I keep them. Whoever it is, I'm giving it all back one day. With interest. And a scolding.",
+     "happy"
+    ],
+    [
+     "pts",
+     20
+    ]
+   ],
+   "cast": [
+    [
+     "dot",
+     1,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "he_dot_6",
+   "person": "dot",
+   "hearts": 6,
+   "where": "town:square_bench",
+   "from": 1140,
+   "to": 1290,
+   "steps": [
+    [
+     "do",
+     "Dot is on the square bench in her coat, a paper bag of crusts in her lap for the pigeons."
+    ],
+    [
+     "say",
+     "dot",
+     "My mother ran the shop. Her mother before. I used to say I'd leave. Go to the city, sell something nobody eats.",
+     "sad"
+    ],
+    [
+     "pause",
+     1.2
+    ],
+    [
+     "say",
+     "dot",
+     "Then Mum got sick, and I came back to mind the till for a month. That was twenty-two years ago.",
+     "sad"
+    ],
+    [
+     "do",
+     "A pigeon lands on her shoe. She gives it the biggest crust."
+    ],
+    [
+     "say",
+     "dot",
+     "Turns out I like knowing everyone's shopping list. Don't tell them.",
+     "happy"
+    ],
+    [
+     "pts",
+     30
+    ]
+   ],
+   "cast": [
+    [
+     "dot",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "he_dot_8",
+   "person": "dot",
+   "hearts": 8,
+   "where": "park:station",
+   "from": 360,
+   "to": 720,
+   "steps": [
+    [
+     "do",
+     "On the station step there's a paper grocery bag, folded over twice at the top."
+    ],
+    [
+     "do",
+     "Inside: a jar of honey with a hand-written label. FOR THE RANGER. NOT FOR WREN."
+    ],
+    [
+     "do",
+     "And a recipe card, in a careful hand, with a heart in the corner: Dot's mother's bannock."
+    ],
+    [
+     "give",
+     "honey"
+    ]
+   ],
+   "cast": [
+    [
+     "dot",
+     0,
+     0
+    ]
+   ]
   }
  ]
 }

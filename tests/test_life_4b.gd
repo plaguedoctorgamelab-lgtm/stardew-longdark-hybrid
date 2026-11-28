@@ -486,13 +486,16 @@ func test_picking_a_first_tomato_gives_an_idea(t: TestCase) -> void:
 func test_seeds_are_sold_in_season(t: TestCase) -> void:
 	var s := _session()
 	var spring := ""
-	for o: Dictionary in s.shops.buy_options("outfitters"):
+	for o: Dictionary in s.shops.buy_options("grocery"):
 		spring += str(o["id"]) + " "
-	t.check(spring.contains("seeds_peas") and not spring.contains("seeds_tomato"), "spring seeds in spring")
-	t.check(spring.contains("watering_can"), "and the watering can")
+	t.check(spring.contains("seeds_peas") and not spring.contains("seeds_tomato"), "spring seeds in spring (at Dot's grocery since 0.9.5)")
+	var outfit := ""
+	for o: Dictionary in s.shops.buy_options("outfitters"):
+		outfit += str(o["id"]) + " "
+	t.check(outfit.contains("watering_can"), "and the watering can at the Outfitters")
 	s.clock.season = 1
 	var summer := ""
-	for o: Dictionary in s.shops.buy_options("outfitters"):
+	for o: Dictionary in s.shops.buy_options("grocery"):
 		summer += str(o["id"]) + " "
 	t.check(summer.contains("seeds_tomato") and not summer.contains("seeds_peas"), "summer's in summer")
 

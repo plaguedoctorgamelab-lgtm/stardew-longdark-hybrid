@@ -23,7 +23,7 @@ func test_each_favor_is_well_made(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("town_favors"):
 		per[str(r["from"])] = int(per.get(str(r["from"]), 0)) + 1
 		t.check(str(r["offer"]) in ["board", "ask", "mail"], "%s comes by board, asking or mail" % r["id"])
-	t.equal(s.content.rows("town_favors").size(), 24, "24 hand-written favors")
+	t.equal(s.content.rows("town_favors").size(), 26, "26 hand-written favors (Dot's two since 0.9.6)")
 	for r: Dictionary in s.content.rows("townsfolk"):
 		t.equal(int(per.get(str(r["id"]), 0)), 2, "two from %s" % r["id"])
 

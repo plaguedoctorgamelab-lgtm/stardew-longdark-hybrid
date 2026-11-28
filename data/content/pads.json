@@ -81,6 +81,20 @@
     4,
     2
    ]
+  },
+  {
+   "id": "gate_campground_big",
+   "site": "gate",
+   "facility": "campground_big",
+   "pos": [
+    53,
+    1421
+   ],
+   "size": [
+    12,
+    6
+   ],
+   "_why": "0.9.6: the open meadow at the north of the gate area, by the trail north"
   }
  ]
 }

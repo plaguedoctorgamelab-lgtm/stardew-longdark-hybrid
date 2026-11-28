@@ -53,6 +53,7 @@ var next_id: int = 1
 var met_badger: bool = false
 var hints_used: Array = []
 var morning_lines: PackedStringArray = []
+var offered: Dictionary = {}     # 0.9.6: pads the Chief has offered (the big summer campground)
 var raid_today: Dictionary = {} # place -> true: a badger will raid a picnic there today
 
 var rng := RandomNumberGenerator.new()
@@ -98,6 +99,7 @@ func week_day(day: int = -1) -> int:
 # --- starting, saving and loading ---------------------------------------------
 
 func new_game() -> void:
+	offered = {}
 	_clear_footprints()
 	money.reset(tuning.integer("money.start"))
 	pads = {}
@@ -202,6 +204,7 @@ func to_dict() -> Dictionary:
 	return {
 		"money": money.to_dict(),
 		"pads": pads.duplicate(true),
+		"offered": offered.keys(),
 		"things": th,
 		"litter": li,
 		"parties": ps,
@@ -245,6 +248,9 @@ func from_dict(d: Dictionary) -> void:
 	_undo_diggings()
 	money.from_dict(d.get("money", {}))
 	pads = {}
+	offered = {}
+	for id: Variant in d.get("offered", []):
+		offered[str(id)] = true
 	for id: String in d.get("pads", {}):
 		var p: Dictionary = d["pads"][id]
 		pads[id] = {"state": str(p["state"]), "done": int(p.get("done", 0)), "clean": float(p.get("clean", 100.0))}
@@ -432,8 +438,22 @@ func pad_shown(pad_id: String) -> bool:
 	var r := pad_row(pad_id)
 	if not site_ready(r["site"]):
 		return false
+	if not pad_offered(pad_id):
+		return false
 	var need := str(fac_row(pad_id).get("needs_open", ""))
 	return need == "" or s().structures.is_open(need)
+
+
+## A facility the Chief offers in its season (the big summer campground) is
+## there only once offered; the rest always are.
+func pad_offered(pad_id: String) -> bool:
+	return not fac_row(pad_id).has("offered_season") or offered.has(pad_id) or pad_state(pad_id) != ""
+
+
+## A campground is shut in its closed season (the big one in winter).
+func fac_closed(pad_id: String) -> bool:
+	var f := fac_row(pad_id)
+	return f.has("closed_season") and s().clock.season == int(f["closed_season"])
 
 
 func pad_state(pad_id: String) -> String:
@@ -827,7 +847,9 @@ func sites_in_reach(from: Vector2i, t0: float) -> Array:
 func camp_homes() -> Dictionary:
 	var out := {}
 	var g := gate_node()
-	for pad: String in built_pads("campground"):
+	for pad: String in built_pads("campground") + built_pads("campground_big"):
+		if fac_closed(pad):
+			continue
 		var n := pad_node(pad)
 		if n.x >= 0 and travel(g, n) != INF:
 			out[pad] = n
@@ -925,12 +947,16 @@ func eligible_kinds() -> Array:
 				ok = not picnic_places(g, start).is_empty()
 			"camp", "campground":
 				ok = camps
+			"campground_big":
+				ok = camp_homes().keys().any(func(k: String) -> bool: return str(pad_row(k)["facility"]) == "campground_big")
 			"dock":
 				ok = not dock_pads(g, start).is_empty()
 			"tour":
 				ok = sites_in_reach(g, start).size() >= 2
 			"creature_hint":
 				ok = hike and s().creatures.shown_count() > 0
+		if ok and r.has("season") and str(r["season"]) != s().clock.season_name():
+			ok = false
 		if ok and r.has("most_at_once"):
 			var n := 0
 			for p: Dictionary in parties:
@@ -1025,7 +1051,17 @@ func _plan_arrivals() -> void:
 				n += size
 				kinds.erase(kind)
 				continue
-			home = homes[rng.randi() % homes.size()]
+			# The big campground has room for three parties: three times the chance.
+			var homes_w := []
+			for hk: String in homes:
+				for i in int(fac_row(hk).get("parties", 1)):
+					homes_w.append(hk)
+			if str(r.get("needs", "")) == "campground_big":
+				homes_w = homes_w.filter(func(k: String) -> bool: return str(pad_row(k)["facility"]) == "campground_big")
+			home = homes_w[rng.randi() % homes_w.size()]
+			var fn: Array = fac_row(home).get("nights", [])
+			if fn.size() == 2 and str(r.get("needs", "")) != "campground_big":
+				nights = rng.randi_range(int(fn[0]), int(fn[1]))
 		schedule.append({"minute": rng.randi_range(tuning.integer("visitors.arrive_from"), latest), "kind": kind, "size": size, "home": home, "nights": nights})
 	schedule.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minute"]) < int(b["minute"]))
 
@@ -1051,6 +1087,8 @@ func spawn(kind: String, size: int, home: String = "", nights: int = 0) -> Dicti
 	# Fees at the kiosk.
 	var day := sim_day
 	money.earn(day, "entrance", _price("entrance") * size)
+	if r.has("week_fee"):
+		money.earn(day, "camping", int(r["week_fee"]))
 	var gear := 0
 	var maps := 0
 	var mapped := 0
@@ -2077,6 +2115,7 @@ func _morning() -> void:
 		_pay_wages()
 		_weekly_report()
 		_refresh_board()
+	_offer_in_season()
 	_check_praise()
 	_check_grumbles()
 	_staff_work()
@@ -2287,6 +2326,19 @@ func _milestone(id: String) -> void:
 	for r: Dictionary in content.rows("chief_letters"):
 		if r["kind"] == "praise" and r.get("trigger", "") == id:
 			_send_letter(content.text(r["text"]))
+
+
+## On the 1st of its season, every year until it's built, the Chief offers a
+## seasonal facility (0.9.6: the Gate Meadow Campground in summer).
+func _offer_in_season() -> void:
+	var c := s().clock
+	if c.day != 1:
+		return
+	for r: Dictionary in pad_rows():
+		var f: Dictionary = content.row("facilities", r["facility"])
+		if f.has("offered_season") and int(f["offered_season"]) == c.season and not offered.has(str(r["id"])) and pad_state(str(r["id"])) == "":
+			offered[str(r["id"])] = true
+			_send_letter(content.text("chief_offer_" + str(r["facility"])))
 
 
 func _send_letter(text: String) -> void:

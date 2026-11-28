@@ -121,6 +121,8 @@ func refresh() -> void:
 			art = f["sprite"]
 			if f.has("sprite_badger") and park._badger_napping(id):
 				art = f["sprite_badger"]
+			if f.has("sprite_closed") and park.fac_closed(id):
+				art = f["sprite_closed"]
 		want[id] = art
 	for id: String in _fac.keys():
 		if not want.has(id):
