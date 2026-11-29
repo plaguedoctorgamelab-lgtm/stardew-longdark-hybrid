@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.8** (see [Version history](#version-history)). The
+**Current version: 0.9.9** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.9 (29 November 2026): the Phase 6b spec and Art Request 31
+
+No game changes. `docs/Phase 6b Spec.md` fills in the middle of Phase 6: the fifteen far-bank sites still to build, in four waves (0.9.10 to 0.9.17), the five new creatures, the new pieces at old sites, and eight questions with suggested answers. `docs/art/art_request_31_phase_6b.md` asks Mark only for what AR28 didn't cover: the Hollow Giant's and Hemlock Tower's insides, a few site pieces, the sprites' goods and two kinds of visitor.
 
 ### 0.9.8 (28 November 2026): tracker fixes from the 0.9.7 play test
 
