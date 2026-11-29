@@ -31,12 +31,12 @@ Every play checklist from the Phase 5, 5b, 6 and 6b specs, in one list. Goes out
 
 ## Phase 6b: the far bank's sites
 
-Only wave 1 is built so far (0.9.10). The rest come with later builds.
+Waves 1 to 3 are built (0.9.10, 0.9.11, 0.9.13). Wave 4, the islands on the ice, comes next.
 
 - Sleep at the Hollow Giant. Does the far bank feel like it has a home now? *(ready now)*
 - Do the Beaver Ponds' boardwalk jobs. Too fiddly or too quick? *(ready now)*
-- Settle one of the new creatures. Are the steps clear about when they count? *(the beavers now; more later)*
-- Watch the Upfalls turn at dusk and ride it up. *(0.9.13)*
-- Find a lost visitor. Charming, or a chore? *(0.9.13)*
-- Walk to Right Eye Island on the ice at night. *(0.9.17)*
+- Settle one of the new creatures. Are the steps clear about when they count? *(ready now: bears, wisps, sprites, raccoons, elves)*
+- Watch the Upfalls turn at dusk and ride it up. *(ready now)*
+- Find a lost visitor. Charming, or a chore? *(ready now)*
+- Walk to Right Eye Island on the ice at night. *(next build)*
 - Is there enough to do on the far bank in each season?

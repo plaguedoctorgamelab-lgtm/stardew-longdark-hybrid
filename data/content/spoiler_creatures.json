@@ -114,6 +114,70 @@
     "coffee"
    ],
    "_6b": "0.9.11"
+  },
+  {
+   "id": "sprites",
+   "loves": [
+    "lost_button",
+    "odd_sock",
+    "bottle_cap"
+   ],
+   "likes": [
+    "lost_mitten",
+    "feather_blue_jay",
+    "feather_crow"
+   ],
+   "wont": [
+    "nails",
+    "hammer"
+   ],
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "raccoons",
+   "loves": [
+    "churros",
+    "muffin"
+   ],
+   "likes": [
+    "sandwich",
+    "trail_mix",
+    "apple"
+   ],
+   "wont": [
+    "rose_hip_tea"
+   ],
+   "offerings": [
+    {
+     "id": "leftovers",
+     "label": "crs_deal_leftovers"
+    },
+    {
+     "id": "caps",
+     "label": "crs_deal_caps"
+    },
+    {
+     "id": "naming",
+     "label": "crs_deal_naming"
+    }
+   ],
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "elves",
+   "loves": [
+    "honey",
+    "muffin"
+   ],
+   "likes": [
+    "berries",
+    "hazelnuts",
+    "sweets"
+   ],
+   "wont": [
+    "tin_of_beans"
+   ],
+   "_6b": "0.9.12"
   }
  ]
 }

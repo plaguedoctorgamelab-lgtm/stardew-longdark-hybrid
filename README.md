@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.12** (see [Version history](#version-history)). The
+**Current version: 0.9.13** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,29 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.13 (29 November 2026): Phase 6b, wave 3: autumn and the stranger sites
+
+Built to `docs/Phase 6b Spec.md`, section 4. Wave 3's jobs reach the clipboard from the 1st of autumn.
+
+- **The Sprite Market:** an empty fairy ring by day. At night the caps glow and three stalls open.
+  - The sprites' job: visit at night, bring three odd things, an hour near them on three nights, two paw hearts.
+  - Once they're settled, each stall trades one odd thing a night (a button, an odd sock, a bottle cap, a lost mitten) for one of six sprite goods, which change with the moon.
+- **Raccoon Camp:** tents, the misspelled RACOON TOWN sign, the raccoons and their mayor at dusk and night.
+  - Their job: meet the mayor, an hour near them twice, then choose one of three deals: a leftovers bin, a bottle-cap toll, or calling it Racoon Town.
+  - Keep the deal two weeks running.
+  - Like the badgers, they get no stamp.
+- **The Elf Post Office:**
+  - The elves' job: find the doors at dusk, leave a letter, an hour near them three times, mend the smallest hinge (1 nail), then promise to keep their secret.
+  - Then every open shelter gets an elf mailbox. Post up to three things to another shelter and they're in its chest by morning.
+- **The Ring of Nine:**
+  - The four turning days are the 14th of each season.
+  - At dawn on one of them, at the ring, the tall stone's shadow points somewhere. X there to find what it points to.
+  - Dawn tours run on those days.
+- **The Teeth:**
+  - Seven standing stones on the lake's south shore, glowing on aurora nights.
+  - Touch the stones in the order they light, half the tune a night. The wrong stone starts that half again.
+  - The whole tune settles the site. Aurora viewings earn.
 
 ### 0.9.12 (29 November 2026): screenshots on the tracker, and F9 reports
 

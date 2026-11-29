@@ -1048,6 +1048,79 @@
    "_6b": "0.9.11"
   },
   {
+   "id": "sprite_folk",
+   "kind": "cousin",
+   "cousin_of": "",
+   "hours": [
+    "night"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "chance": 0.0,
+   "shy": 0.0,
+   "speed": 1.0,
+   "frame": [
+    16,
+    16
+   ],
+   "cols": 4,
+   "sprite": "animal_sprite_folk",
+   "park": true,
+   "chips": [
+    "chip_night"
+   ],
+   "name": "animal_sprite_folk",
+   "line": "guide_line_sprite_folk",
+   "ground": [],
+   "group": [
+    1,
+    1
+   ],
+   "homes": 0,
+   "eats": "",
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "elf",
+   "kind": "cousin",
+   "cousin_of": "",
+   "hours": [
+    "dusk"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "chance": 0.0,
+   "shy": 0.0,
+   "speed": 1.0,
+   "frame": [
+    16,
+    16
+   ],
+   "cols": 4,
+   "sprite": "animal_elf",
+   "park": true,
+   "chips": [
+    "chip_night"
+   ],
+   "name": "animal_elf",
+   "line": "guide_line_elf",
+   "ground": [],
+   "group": [
+    1,
+    1
+   ],
+   "homes": 0,
+   "eats": "",
+   "_6b": "0.9.12"
+  },
+  {
    "id": "beaver",
    "kind": "animal",
    "cousin_of": "",

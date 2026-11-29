@@ -12249,6 +12249,251 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "landmark_sprite_market",
+   "text": "The Sprite Market",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_sprite_market",
+   "text": "Mushrooms?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_sprite_market",
+   "text": "Find the Sprite Market",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_sprite_market",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_sprite_market",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_sprite_market",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_sprite_market",
+   "text": "Earn the sprites' trust",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_sprite_market",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_sprite_market",
+   "text": "Open the Sprite Market",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_sprite_market",
+   "text": "A page of the last ranger's journal: \"Fairy ring in the meadow north of the lake. Empty by day. I went back at night. There were STALLS. Somebody sold me a jar of starlight for a button. I have no buttons left.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_raccoon_camp",
+   "text": "Raccoon Camp",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_raccoon_camp",
+   "text": "Camp?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_raccoon_camp",
+   "text": "Find Raccoon Camp",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_raccoon_camp",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_raccoon_camp",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_raccoon_camp",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_raccoon_camp",
+   "text": "Strike a deal with the raccoons",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_raccoon_camp",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_raccoon_camp",
+   "text": "Open Raccoon Camp",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_raccoon_camp",
+   "text": "A page of the last ranger's journal: \"Old campground on the north shore. Raccoons live in the tents. They have a mayor. He wears a bottle cap. Do not laugh at the bottle cap.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_elf_post",
+   "text": "The Elf Post Office",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_elf_post",
+   "text": "Old oak?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_elf_post",
+   "text": "Find the Elf Post Office",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_elf_post",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_elf_post",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_elf_post",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_elf_post",
+   "text": "Win the elves over",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_elf_post",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_elf_post",
+   "text": "Open the Elf Post Office",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_elf_post",
+   "text": "A page of the last ranger's journal: \"Big oak by the Hollow Giant has three doors at the bottom the size of my hand. One has a mailbox. I left a note. Next morning my boots were laced.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_ring_of_nine",
+   "text": "The Ring of Nine",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_ring_of_nine",
+   "text": "Stones?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_ring_of_nine",
+   "text": "Find the Ring of Nine",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_ring_of_nine",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_ring_of_nine",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_ring_of_nine",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_ring_of_nine",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_ring_of_nine",
+   "text": "Open the Ring of Nine",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_ring_of_nine",
+   "text": "A page of the last ranger's journal: \"Stone circle on the bald hill. Nine stones, one tall with a sun on it. On the turning days at dawn its shadow points somewhere it shouldn't reach.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_teeth",
+   "text": "The Teeth",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_teeth",
+   "text": "Stones?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_teeth",
+   "text": "Find the Teeth",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_teeth",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_teeth",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_teeth",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_teeth",
+   "text": "Learn the Teeth's tune on aurora nights",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_teeth",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_teeth",
+   "text": "Open the Teeth",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_teeth",
+   "text": "A page of the last ranger's journal: \"Standing stones along the lake's south shore, curved like teeth. On aurora nights they HUM. One at a time. Like they're spelling something.\"",
+   "_6b": "0.9.10"
+  },
+  {
    "id": "fb_verb_pond_dock",
    "text": "Build",
    "_6b": "0.9.10"
@@ -12481,6 +12726,196 @@
   {
    "id": "guide_line_wisp",
    "text": "Little drifting lights over Wisp Fen. They find lost things, and give them back folded.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_name_sprites",
+   "text": "The sprites",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_sprites_0",
+   "text": "Visit the ring at night",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_sprites_1",
+   "text": "Bring them odd things: three gifts",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_sprites_2",
+   "text": "Spend an hour at the market, three nights",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_sprites_3",
+   "text": "Two paw hearts with the sprites",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cj_sprites",
+   "text": "Earn the sprites' trust",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjnote_sprites",
+   "text": "The empty fairy ring north of the lake is a market after dark. The sellers don't trust rangers yet.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_hint_sprites",
+   "text": "Strange lights and small voices are reported on the far bank.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_public_sprites",
+   "text": "See the sprites on the far bank!",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_five_sprites",
+   "text": "Five paw hearts. The sprites treat you as one of their own now. Something small and kind is waiting at the nearest shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "animal_sprite_folk",
+   "text": "Sprites",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "guide_line_sprite_folk",
+   "text": "Small, winged, keen traders. They want odd things and they want them now.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_name_raccoons",
+   "text": "The raccoons",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_raccoons_0",
+   "text": "Meet the mayor: X at him at dusk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_raccoons_1",
+   "text": "Spend an hour at the camp at night, twice",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_raccoons_2",
+   "text": "Agree a deal with the mayor",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_raccoons_3",
+   "text": "Keep the deal two weeks running",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cj_raccoons",
+   "text": "A deal with Raccoon Town",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjnote_raccoons",
+   "text": "The raccoons will share the old campground. For a price. The mayor will tell you the price.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_deal_leftovers",
+   "text": "A leftovers bin by the bathroom, filled once a week (any food)",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_deal_caps",
+   "text": "A bottle-cap toll: one bottle cap a week",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_deal_naming",
+   "text": "Call it Racoon Town on the brochure, spelled their way (stop by the sign weekly)",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_hint_raccoons",
+   "text": "Raccoon Camp: please respect the residents.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_public_raccoons",
+   "text": "See the raccoons on the far bank!",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_five_raccoons",
+   "text": "Five paw hearts. The raccoons treat you as one of their own now. Something small and kind is waiting at the nearest shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_name_elves",
+   "text": "The elves",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_elves_0",
+   "text": "Find the doors at dusk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_elves_1",
+   "text": "Leave a letter in the tiny mailbox",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_elves_2",
+   "text": "Spend an hour near them at dusk, three times",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_elves_3",
+   "text": "A small kindness: mend the smallest door's hinge (1 nail)",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_elves_4",
+   "text": "Promise to keep their secret",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cj_elves",
+   "text": "The Elf Post Office",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjnote_elves",
+   "text": "Three tiny doors at the foot of the old oak, and a mailbox. Somebody here delivers things.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_hint_elves",
+   "text": "Strange lights and small voices are reported on the far bank.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_public_elves",
+   "text": "See the elves on the far bank!",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_five_elves",
+   "text": "Five paw hearts. The elves treat you as one of their own now. Something small and kind is waiting at the nearest shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "animal_elf",
+   "text": "Elves",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "guide_line_elf",
+   "text": "Tiny, red-capped, always carrying a letter bigger than themselves.",
    "_6b": "0.9.10"
   },
   {

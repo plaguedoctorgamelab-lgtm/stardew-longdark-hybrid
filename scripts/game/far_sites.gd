@@ -976,7 +976,8 @@ func tune_stone() -> int:
 	var g := s()
 	if not g.creatures.aurora_now() or fact("teeth_tune") > 0:
 		return -1
-	if tune_night == today() and tune_pos >= tune_half_end():
+	# Half the tune a night: the second half waits for another aurora.
+	if tune_half == 1 and tune_pos == tune().size() / 2 and tune_night == today():
 		return -1
 	return int(tune()[tune_pos])
 

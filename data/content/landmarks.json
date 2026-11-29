@@ -236,6 +236,86 @@
     "rumor": true
    },
    "_6b": "0.9.11"
+  },
+  {
+   "id": "sprite_market",
+   "name": "landmark_sprite_market",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_sprite_market",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "raccoon_camp",
+   "name": "landmark_raccoon_camp",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_raccoon_camp",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "elf_post",
+   "name": "landmark_elf_post",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_elf_post",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "ring_of_nine",
+   "name": "landmark_ring_of_nine",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_ring_of_nine",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "teeth",
+   "name": "landmark_teeth",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_teeth",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.12"
   }
  ]
 }

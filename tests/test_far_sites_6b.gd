@@ -312,3 +312,146 @@ func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
 func test_wisp_lanterns_are_made(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(s.content.has("recipes", "wisp_lantern"), "a recipe for wisp lanterns")
+
+
+# --- wave 3 (0.9.12) ----------------------------------------------------------------------------
+
+## Walks a creature's job through its steps by their facts (for the steps
+## that aren't under test).
+func _facts(s: GameSession, pairs: Dictionary) -> void:
+	for k: String in pairs:
+		s.creatures.facts[k] = int(pairs[k])
+	s.jobs.update(true)
+
+
+func test_the_sprite_market_at_night(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_set_phase(s, "day")
+	var stalls := 0
+	for p: Dictionary in s.far.props_now():
+		if str(p["sprite"]).begins_with("obj_sprite_stall"):
+			stalls += 1
+	t.equal(stalls, 0, "no stalls by day")
+	_set_phase(s, "night")
+	stalls = 0
+	for p: Dictionary in s.far.props_now():
+		if str(p["sprite"]).begins_with("obj_sprite_stall"):
+			stalls += 1
+	t.equal(stalls, 3, "three stalls at night")
+	# Not settled: the stall-keepers take gifts but won't trade.
+	s.backpack.add("bottle_cap", 1)
+	s.far._stall(1, "bottle_cap")
+	t.equal(s.backpack.count("bottle_cap"), 0, "a gift for the sprites")
+	t.check(s.creatures.fact("fed:sprites") > 0, "counted")
+	# Settled: a night shop, odd things for sprite goods.
+	s.sites_found["sprite_market"] = true
+	s.jobs.update(true)
+	_facts(s, {"sprites_visited": 1, "fed:sprites": 3, "near:sprites": 3})
+	s.creatures.points["sprites"] = 250
+	s.jobs.update(true)
+	t.check(s.creatures.settled("sprites"), "two hearts: their trust")
+	s.backpack.add("odd_sock", 2)
+	s.far._stall(1, "odd_sock")
+	var goods: Array = s.tuning.value("far_sites.sprite_goods")
+	var got := 0
+	for g: String in goods:
+		got += s.backpack.count(g)
+	t.equal(got, 1, "an odd sock for a sprite good")
+	s.far._stall(1, "odd_sock")
+	t.equal(s.backpack.count("odd_sock"), 1, "one trade a stall a night")
+
+
+func test_raccoon_camp_and_its_deal(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.sites_found["raccoon_camp"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.is_active("cj_raccoons"), "the raccoons' job")
+	s.far._mayor("")
+	t.equal(s.creatures.fact("raccoons_met"), 1, "met the mayor")
+	_facts(s, {"near:raccoons": 2})
+	s.far.on_choice("far:deal", "leftovers")
+	t.equal(s.far.deal, "leftovers", "the leftovers deal")
+	t.check(s.far.cond("deal:leftovers"), "the bin goes up")
+	s.jobs.update(true)
+	s.creatures.points["raccoons"] = 250
+	s.backpack.add("apple", 3)
+	s.far._bin("apple")
+	t.equal(s.creatures.fact("raccoons_weeks"), 1, "a week's due")
+	s.far._bin("apple")
+	t.equal(s.creatures.fact("raccoons_weeks"), 1, "once a week")
+	s.clock.start_next_day()
+	for i in 7:
+		s.clock.start_next_day()
+	s.far._bin("apple")
+	s.jobs.update(true)
+	t.check(s.jobs.is_done("cj_raccoons"), "two weeks kept: a deal")
+	t.check(not s.creatures.choice.has("raccoons"), "no stamp for the raccoons (like the badgers)")
+
+
+func test_the_elves_and_their_post(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.sites_found["elf_post"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.is_active("cj_elves"), "the elves' job")
+	_facts(s, {"elves_found": 1})
+	s.far.on_choice("far:letter", "0")
+	_facts(s, {"near:elves": 3})
+	s.backpack.add("nails", 2)
+	s.far._elf_doors("")
+	t.equal(s.creatures.fact("elves_hinge"), 1, "the hinge mended with a nail")
+	s.creatures.points["elves"] = 250
+	s.jobs.update(true)
+	s.far.on_choice("far:secret", "0")
+	s.jobs.update(true)
+	t.check(s.creatures.settled("elves"), "the secret kept: settled")
+	# The post: from the station to the Old Cabin, by morning.
+	s.debug_repair_all("test_cabin", true)
+	s.backpack.add("apple", 1)
+	s.far._post("test_cabin", "apple")
+	t.equal(s.backpack.count("apple"), 0, "posted")
+	var inv: Inventory = s.structures.chests["test_cabin"]
+	var before := inv.count("apple")
+	s.clock.start_next_day()
+	t.equal(inv.count("apple"), before + 1, "arrived in the cabin's chest")
+
+
+func test_the_ring_of_nine_shadows(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_open(s, "ring_of_nine")
+	var stones := 0
+	for p: Dictionary in s.far.props_now():
+		if str(p["site"]) == "ring_of_nine":
+			stones += 1
+	t.equal(stones, 9, "nine stones")
+	s.clock.season = 0
+	s.debug_far_site("", "turning")
+	s.outdoor_pos = s.far.spot("ring_of_nine")
+	s.far._shadow_tick()
+	t.check(s.far.shadow_target.has("pos"), "dawn on the equinox: the shadow points somewhere")
+	s.outdoor_pos = s.far._v(s.far.shadow_target["pos"])
+	t.check(s.far.interact(s.outdoor_pos, 1.0), "X where it points")
+	t.equal(s.creatures.fact("shadow:spring_equinox"), 1, "found")
+	t.check(s.backpack.has("lost_button"), "a ranger's old button")
+	var r := s.far.row("ring_of_nine")
+	t.check(s.far.earn_for(r, 13) > 0, "dawn tours on the turning day")
+	t.equal(s.far.earn_for(r, 12), 0, "and not the day before")
+
+
+func test_the_teeth_tune(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var tune: Array = s.tuning.value("far_sites.teeth_tune")
+	t.equal(s.far.tune_stone(), -1, "quiet without an aurora")
+	s.creatures.forced_aurora = s.clock.absolute_day()
+	_set_phase(s, "night")
+	t.check(s.far.tune_stone() >= 0, "a stone glows on an aurora night")
+	s.far._tooth((int(tune[0]) + 1) % 7)
+	t.equal(s.far.tune_pos, 0, "the wrong stone: start again")
+	for k in tune.size() / 2:
+		s.far._tooth(s.far.tune_stone())
+	t.equal(s.far.tune_stone(), -1, "half the tune, then quiet till the next aurora")
+	s.creatures.forced_aurora = s.clock.absolute_day() + 1
+	s.clock.start_next_day()
+	_set_phase(s, "night")
+	for k in tune.size() - tune.size() / 2:
+		s.far._tooth(s.far.tune_stone())
+	t.check(s.far.site_settled("teeth"), "the whole tune: the Teeth are settled")

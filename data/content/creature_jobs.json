@@ -342,6 +342,170 @@
     }
    ],
    "_6b": "0.9.11"
+  },
+  {
+   "id": "cj_sprites",
+   "type": "creature",
+   "giver": "creature",
+   "appears": "site_found:sprite_market",
+   "name": "cj_sprites",
+   "note": "cjnote_sprites",
+   "size": "large",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "wait_at",
+     "label": "cjs_sprites_0",
+     "fact": "sprites_visited",
+     "phase": "night",
+     "at": "site:sprite_market"
+    },
+    {
+     "kind": "feed",
+     "label": "cjs_sprites_1",
+     "fact": "fed:sprites",
+     "n": 3,
+     "at": "site:sprite_market"
+    },
+    {
+     "kind": "be_near",
+     "label": "cjs_sprites_2",
+     "fact": "near:sprites",
+     "n": 3,
+     "at": "site:sprite_market"
+    },
+    {
+     "kind": "hearts",
+     "label": "cjs_sprites_3",
+     "creature": "sprites",
+     "n": 2,
+     "at": "site:sprite_market",
+     "fact": "hearts:sprites"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 50
+    },
+    {
+     "kind": "money",
+     "n": 60
+    }
+   ],
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "cj_raccoons",
+   "type": "creature",
+   "giver": "creature",
+   "appears": "site_found:raccoon_camp",
+   "name": "cj_raccoons",
+   "note": "cjnote_raccoons",
+   "size": "large",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "wait_at",
+     "label": "cjs_raccoons_0",
+     "fact": "raccoons_met",
+     "phase": "x",
+     "at": "site:raccoon_camp"
+    },
+    {
+     "kind": "be_near",
+     "label": "cjs_raccoons_1",
+     "fact": "near:raccoons",
+     "n": 2,
+     "at": "site:raccoon_camp"
+    },
+    {
+     "kind": "choose",
+     "label": "cjs_raccoons_2",
+     "fact": "raccoons_deal",
+     "at": "site:raccoon_camp"
+    },
+    {
+     "kind": "keep",
+     "label": "cjs_raccoons_3",
+     "fact": "raccoons_weeks",
+     "n": 2,
+     "gate": true,
+     "at": "site:raccoon_camp"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 50
+    },
+    {
+     "kind": "money",
+     "n": 60
+    }
+   ],
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "cj_elves",
+   "type": "creature",
+   "giver": "creature",
+   "appears": "site_found:elf_post",
+   "name": "cj_elves",
+   "note": "cjnote_elves",
+   "size": "large",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "wait_at",
+     "label": "cjs_elves_0",
+     "fact": "elves_found",
+     "phase": "dusk",
+     "at": "site:elf_post"
+    },
+    {
+     "kind": "choose",
+     "label": "cjs_elves_1",
+     "fact": "elves_letter",
+     "at": "site:elf_post"
+    },
+    {
+     "kind": "be_near",
+     "label": "cjs_elves_2",
+     "fact": "near:elves",
+     "n": 3,
+     "at": "site:elf_post"
+    },
+    {
+     "kind": "bring",
+     "label": "cjs_elves_3",
+     "fact": "elves_hinge",
+     "item": "nails",
+     "count": 1,
+     "at": "site:elf_post"
+    },
+    {
+     "kind": "choose",
+     "label": "cjs_elves_4",
+     "fact": "elves_secret",
+     "gate": true,
+     "at": "site:elf_post"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 50
+    },
+    {
+     "kind": "money",
+     "n": 60
+    }
+   ],
+   "_6b": "0.9.12"
   }
  ]
 }

@@ -77,6 +77,79 @@
     ]
    },
    "_6b": "0.9.11"
+  },
+  {
+   "id": "sprites",
+   "name": "cr_name_sprites",
+   "animal": "sprite_folk",
+   "job": "cj_sprites",
+   "stays": "stay",
+   "far": true,
+   "site": "sprite_market",
+   "choice": true,
+   "out": {
+    "sprite": "npc_sprite",
+    "alt": "npc_sprite_b",
+    "n": 4,
+    "phases": [
+     "night"
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "raccoons",
+   "name": "cr_name_raccoons",
+   "animal": "raccoon",
+   "job": "cj_raccoons",
+   "stays": "stay",
+   "far": true,
+   "site": "raccoon_camp",
+   "choice": false,
+   "out": {
+    "sprite": "animal_raccoon",
+    "n": 4,
+    "phases": [
+     "dusk",
+     "night"
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ],
+    "mayor": "npc_raccoon_mayor"
+   },
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "elves",
+   "name": "cr_name_elves",
+   "animal": "elf",
+   "job": "cj_elves",
+   "stays": "stay",
+   "far": true,
+   "site": "elf_post",
+   "choice": true,
+   "out": {
+    "sprite": "npc_elf",
+    "n": 3,
+    "phases": [
+     "dusk"
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "_6b": "0.9.12"
   }
  ]
 }

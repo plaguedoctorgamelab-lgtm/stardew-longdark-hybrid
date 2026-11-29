@@ -178,6 +178,80 @@
    "reach": "trail",
    "settle": "job:cj_wisps",
    "_6b": "0.9.11"
+  },
+  {
+   "id": "sprite_market",
+   "name": "landmark_sprite_market",
+   "structure": "",
+   "landmark": "sprite_market",
+   "spot": [
+    1284,
+    650
+   ],
+   "magic": true,
+   "wave": 3,
+   "reach": "trail",
+   "settle": "job:cj_sprites",
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "raccoon_camp",
+   "name": "landmark_raccoon_camp",
+   "structure": "",
+   "landmark": "raccoon_camp",
+   "spot": [
+    1302,
+    690
+   ],
+   "magic": true,
+   "wave": 3,
+   "reach": "trail",
+   "settle": "job:cj_raccoons",
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "elf_post",
+   "name": "landmark_elf_post",
+   "structure": "",
+   "landmark": "elf_post",
+   "spot": [
+    1026,
+    660
+   ],
+   "magic": true,
+   "wave": 3,
+   "reach": "trail",
+   "settle": "job:cj_elves",
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "ring_of_nine",
+   "name": "landmark_ring_of_nine",
+   "structure": "",
+   "landmark": "ring_of_nine",
+   "spot": [
+    1102,
+    622
+   ],
+   "magic": false,
+   "wave": 3,
+   "reach": "trail",
+   "_6b": "0.9.12"
+  },
+  {
+   "id": "teeth",
+   "name": "landmark_teeth",
+   "structure": "",
+   "landmark": "teeth",
+   "spot": [
+    1168,
+    1025
+   ],
+   "magic": true,
+   "wave": 3,
+   "reach": "trail",
+   "settle": "fact:teeth_tune",
+   "_6b": "0.9.12"
   }
  ]
 }
