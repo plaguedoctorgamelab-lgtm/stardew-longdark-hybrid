@@ -23,7 +23,6 @@ var choice_screen: ChoiceScreen
 var make_sheet: MakeSheet   # crafting, the workbench and cooking on the clipboard (0.7.15)
 var shop_sheet: ShopSheet   # a shop on the clipboard (0.7.19)
 var debug_panel: DebugPanel
-var report_box: ReportBox            # F9 in debug builds: a report onto the tracker
 var dialog: Panel
 var dialog_label: Label
 var dialog_face: TextureRect   # the speaker's portrait in the talk box (Phase 4)
@@ -334,12 +333,6 @@ func _build_menus() -> void:
 	debug_panel.on_teleport = func() -> void:
 		_on_location_changed(session.location)
 		world_view.reset_chunks()
-	report_box = ReportBox.new()
-	root.add_child(report_box)
-	report_box.setup(session)
-	report_box.finished.connect(func(t: String) -> void:
-		if t != "":
-			session.message.emit(t))
 	title_screen = TitleScreen.new()
 	root.add_child(title_screen)
 	var title_actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
@@ -804,7 +797,7 @@ func menu_open() -> bool:
 		return true
 	if fortune_screen != null and fortune_screen.visible:
 		return true
-	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or (report_box != null and report_box.visible)
+	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible
 
 
 ## The speaker's portrait for the talk box: Mark's portrait in the mood
@@ -940,11 +933,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("debug_panel") and OS.is_debug_build():
 		debug_panel.visible = not debug_panel.visible
-		return
-	if event.is_action_pressed("report_bug") and OS.is_debug_build() and not report_box.visible:
-		report_box.open(get_viewport())
-		return
-	if report_box.visible:
 		return
 	if event.is_action_pressed("show_version"):
 		session.message.emit(version_text())
