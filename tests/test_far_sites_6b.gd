@@ -455,3 +455,66 @@ func test_the_teeth_tune(t: TestCase) -> void:
 	for k in tune.size() - tune.size() / 2:
 		s.far._tooth(s.far.tune_stone())
 	t.check(s.far.site_settled("teeth"), "the whole tune: the Teeth are settled")
+
+
+# --- wave 4 (0.9.14) ----------------------------------------------------------------------------
+
+func test_wave_four_jobs_come_in_winter(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.jobs.add("mend_bridge", "given")
+	s.jobs.known["mend_bridge"]["finished"] = true
+	s.clock.season = 2
+	s.jobs.update(true)
+	t.check(not s.jobs.known.has("open_right_eye_island"), "not in autumn")
+	s.clock.season = 3
+	s.jobs.update(true)
+	for id: String in ["right_eye_island", "nose_island"]:
+		t.check(s.jobs.known.has("open_" + id), "%s's job in winter" % id)
+
+
+func test_right_eye_and_its_lighthouse(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_set_phase(s, "night")
+	var lit := false
+	for p: Dictionary in s.far.props_now():
+		if str(p["sprite"]) == "building_lighthouse_night" and int(p["frames"]) == 4:
+			lit = true
+	t.check(lit, "the light turns every night")
+	t.check(not s.far.site_settled("right_eye_island"), "the logbook not read yet")
+	s.outdoor_pos = s.far.spot("right_eye_island") + Vector2(0, 2)
+	t.check(s.far.interact(s.outdoor_pos, 1.0), "X at the lighthouse")
+	t.check(s.backpack.has("lighthouse_logbook"), "the logbook")
+	t.check(s.far.site_settled("right_eye_island"), "read: the site is settled")
+	_open(s, "right_eye_island")
+	var dps := s.clock.days_per_season()
+	var r := s.far.row("right_eye_island")
+	s.clock.season = 3
+	s.clock.day = 20
+	s._apply_seasons()
+	t.check(s.far.earn_for(r, 3 * dps + 19) > 0, "ice walks to the lighthouse in winter")
+	t.equal(s.far.earn_for(r, dps + 5), 0, "none in summer")
+
+
+func test_nose_island_says_not_yet(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var said: Array[String] = []
+	s.message.connect(func(m: String) -> void: said.append(m))
+	s.outdoor_pos = s.far.spot("nose_island") + Vector2(0, 0.5)
+	t.check(s.far.interact(s.outdoor_pos, 1.0), "X at the cave")
+	t.check(said.has(s.content.text("far_cave_not_yet")), "the steps go down further than the lantern reaches")
+
+
+func test_a_sign_can_stand_on_an_island(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var p := Vector2i(s.far.spot("nose_island")) + Vector2i(2, 2)
+	t.check(s.near_trail(p), "no trail, but a sign may stand by an island site")
+
+
+func test_every_far_site_can_be_opened(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	for id: String in s.far.rows().map(func(r: Dictionary) -> String: return str(r["id"])):
+		if not s.content.has("sites", id):
+			continue
+		_open(s, id)
+		t.check(s.sites_open.has(id), "%s opens" % id)
+	t.equal(s.content.rows("sites").filter(func(r: Dictionary) -> bool: return int(r.get("wave", 0)) > 0).size(), 15, "fifteen new sites")

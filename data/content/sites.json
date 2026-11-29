@@ -192,7 +192,7 @@
    "wave": 3,
    "reach": "trail",
    "settle": "job:cj_sprites",
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "raccoon_camp",
@@ -207,7 +207,7 @@
    "wave": 3,
    "reach": "trail",
    "settle": "job:cj_raccoons",
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "elf_post",
@@ -222,7 +222,7 @@
    "wave": 3,
    "reach": "trail",
    "settle": "job:cj_elves",
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "ring_of_nine",
@@ -236,7 +236,7 @@
    "magic": false,
    "wave": 3,
    "reach": "trail",
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "teeth",
@@ -251,7 +251,36 @@
    "wave": 3,
    "reach": "trail",
    "settle": "fact:teeth_tune",
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
+  },
+  {
+   "id": "right_eye_island",
+   "name": "landmark_right_eye_island",
+   "structure": "",
+   "landmark": "right_eye_island",
+   "spot": [
+    1262,
+    787
+   ],
+   "magic": true,
+   "wave": 4,
+   "reach": "water",
+   "settle": "fact:logbook_read",
+   "_6b": "0.9.14"
+  },
+  {
+   "id": "nose_island",
+   "name": "landmark_nose_island",
+   "structure": "",
+   "landmark": "nose_island",
+   "spot": [
+    1202,
+    862
+   ],
+   "magic": false,
+   "wave": 4,
+   "reach": "water",
+   "_6b": "0.9.14"
   }
  ]
 }

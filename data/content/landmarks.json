@@ -251,7 +251,7 @@
     "radius": 30,
     "rumor": true
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "raccoon_camp",
@@ -267,7 +267,7 @@
     "radius": 30,
     "rumor": true
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "elf_post",
@@ -283,7 +283,7 @@
     "radius": 30,
     "rumor": true
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "ring_of_nine",
@@ -299,7 +299,7 @@
     "radius": 30,
     "rumor": true
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "teeth",
@@ -315,7 +315,39 @@
     "radius": 30,
     "rumor": true
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
+  },
+  {
+   "id": "right_eye_island",
+   "name": "landmark_right_eye_island",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_right_eye_island",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.14"
+  },
+  {
+   "id": "nose_island",
+   "name": "landmark_nose_island",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_nose_island",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.14"
   }
  ]
 }

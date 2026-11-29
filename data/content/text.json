@@ -12494,6 +12494,91 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "landmark_right_eye_island",
+   "text": "Right Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_right_eye_island",
+   "text": "Lighthouse?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_right_eye_island",
+   "text": "Find Right Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_right_eye_island",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_right_eye_island",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_right_eye_island",
+   "text": "Read the lighthouse's logbook",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_right_eye_island",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_right_eye_island",
+   "text": "Open Right Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_right_eye_island",
+   "text": "A page of the last ranger's journal: \"There is a lighthouse on the right eye island. I didn't build it. Nobody I've asked built it. It's lit every night.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_nose_island",
+   "text": "Nose Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_nose_island",
+   "text": "Cave?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_nose_island",
+   "text": "Find Nose Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_nose_island",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_nose_island",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_nose_island",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_nose_island",
+   "text": "Open Nose Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_nose_island",
+   "text": "A page of the last ranger's journal: \"Cave in the nose island. Steps going down, rope rail. Old. Older than the park. I'm going to look.\"",
+   "_6b": "0.9.10"
+  },
+  {
    "id": "fb_verb_pond_dock",
    "text": "Build",
    "_6b": "0.9.10"

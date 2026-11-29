@@ -1824,7 +1824,7 @@
    "on_add": {
     "rumor": "sprite_market"
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "open_raccoon_camp",
@@ -1888,7 +1888,7 @@
    "on_add": {
     "rumor": "raccoon_camp"
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "open_elf_post",
@@ -1952,7 +1952,7 @@
    "on_add": {
     "rumor": "elf_post"
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "open_ring_of_nine",
@@ -2011,7 +2011,7 @@
    "on_add": {
     "rumor": "ring_of_nine"
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
   },
   {
    "id": "open_teeth",
@@ -2075,7 +2075,120 @@
    "on_add": {
     "rumor": "teeth"
    },
-   "_6b": "0.9.12"
+   "_6b": "0.9.13"
+  },
+  {
+   "id": "open_right_eye_island",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_right_eye_island",
+   "note": "jnote_open_right_eye_island",
+   "size": "large",
+   "appears": "far:wave:4 or site_found:right_eye_island",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_right_eye_island",
+     "site": "right_eye_island"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_right_eye_island",
+     "site": "right_eye_island"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_right_eye_island",
+     "site": "right_eye_island"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_right_eye_island",
+     "site": "right_eye_island"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_right_eye_island",
+     "site": "right_eye_island"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "right_eye_island"
+   },
+   "_6b": "0.9.14"
+  },
+  {
+   "id": "open_nose_island",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_nose_island",
+   "note": "jnote_open_nose_island",
+   "size": "large",
+   "appears": "far:wave:4 or site_found:nose_island",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_nose_island",
+     "site": "nose_island"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_nose_island",
+     "site": "nose_island"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_nose_island",
+     "site": "nose_island"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_nose_island",
+     "site": "nose_island"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 80
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "nose_island"
+   },
+   "_6b": "0.9.14"
   },
   {
    "id": "piece_pond_dock",

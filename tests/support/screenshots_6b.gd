@@ -60,6 +60,10 @@ func _run() -> void:
 		await _wave2(s)
 		quit(0)
 		return
+	if wave == 4:
+		await _wave4(s)
+		quit(0)
+		return
 	if wave == 3:
 		await _wave3(s)
 		quit(0)
@@ -125,3 +129,15 @@ func _wave3(s: GameSession) -> void:
 	s.creatures.forced_aurora = s.clock.absolute_day()
 	_at(s, "teeth", Vector2(0, 3), 23 * 60)
 	await _shot("w3_5_teeth_aurora")
+
+
+func _wave4(s: GameSession) -> void:
+	_season(s, 3, 20)
+	_at(s, "right_eye_island", Vector2(0, 5), 23 * 60)
+	await _shot("w4_1_lighthouse_night")
+	_at(s, "nose_island", Vector2(0, 3), 12 * 60)
+	await _shot("w4_2_nose_cave")
+	_at(s, "birch_point", Vector2(2, 0), 12 * 60)
+	s.debug_far_site("birch_point", "open")
+	s.far.changed.emit()
+	await _shot("w4_3_birch_point_skating")

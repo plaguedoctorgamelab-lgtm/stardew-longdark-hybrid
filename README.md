@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.13** (see [Version history](#version-history)). The
+**Current version: 0.9.14** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.14 (29 November 2026): Phase 6b, wave 4: the islands on the ice, and the 6b play test build
+
+Built to `docs/Phase 6b Spec.md`, section 5. Wave 4's jobs reach the clipboard from the 1st of winter. All fifteen far-bank sites are now in.
+
+- **Right Eye Island:** a small lighthouse whose light turns every night (Mark's four beam frames; his first frame with the beam taken out for day). The door is unlocked: X reads the keeper's logbook, which settles the site, and the logbook goes in the pack. Once open, ice walks to the lighthouse earn in winter.
+- **Nose Island:** the cave mouth and its old steps. For now they "go down further than your lantern reaches". The way down comes in 6c.
+- **Both are reached over the ice** (from winter 7) or by canoe. Their signs can stand anywhere near them.
+- `tools/gen_6b.py 4` now writes every wave. Tests cover each site opening, wave timing, and each creature, shelter and small thing.
 
 ### 0.9.13 (29 November 2026): Phase 6b, wave 3: autumn and the stranger sites
 
