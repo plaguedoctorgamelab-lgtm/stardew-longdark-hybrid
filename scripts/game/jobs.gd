@@ -415,6 +415,12 @@ func _atom(a: String) -> bool:
 			return g.town_open
 		"creature":
 			return g.creatures.cond(arg)
+		"far":
+			return g.far.cond(arg)
+		"not":
+			return not _atom(arg)
+		"spot_done":
+			return spots_done.has(arg)
 	push_error("Jobs: unknown condition %s" % a)
 	return false
 
@@ -836,6 +842,8 @@ func check(key: String, i: int) -> Dictionary:
 			return {"done": n >= bs.size() and not bs.is_empty(), "n": n, "total": bs.size() if bs.size() > 1 else 0}
 		"open":
 			return {"done": g.sites_open.has(stp["site"]), "n": 0, "total": 0}
+		"settle":
+			return {"done": g.site_step_done(str(stp["site"]), "settle"), "n": 0, "total": 0}
 		"give_to":
 			var n := int(st["counts"].get(str(i), 0))
 			var want := int(stp["n"])

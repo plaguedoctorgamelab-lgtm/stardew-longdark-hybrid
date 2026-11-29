@@ -1745,6 +1745,102 @@
    "stack": 1,
    "icon": "item_expedition_pack",
    "_095": "bought at the Outfitters: the backpack grows"
+  },
+  {
+   "id": "starlight_jar",
+   "name": "item_starlight_jar",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_starlight_jar",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "dew_pearl",
+   "name": "item_dew_pearl",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_dew_pearl",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "moonmoss",
+   "name": "item_moonmoss",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_moonmoss",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "echo_shell",
+   "name": "item_echo_shell",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_echo_shell",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "thistle_silk",
+   "name": "item_thistle_silk",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_thistle_silk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "mushroom_lantern",
+   "name": "item_mushroom_lantern",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_mushroom_lantern",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "lost_button",
+   "name": "item_lost_button",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_lost_button",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "odd_sock",
+   "name": "item_odd_sock",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_odd_sock",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "bottle_cap",
+   "name": "item_bottle_cap",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_bottle_cap",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "wisp_lantern",
+   "name": "item_wisp_lantern",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_wisp_lantern",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "heron_feather",
+   "name": "item_heron_feather",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_feather_owl",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "lighthouse_logbook",
+   "name": "item_lighthouse_logbook",
+   "kind": "material",
+   "stack": 20,
+   "icon": "item_lighthouse_logbook",
+   "_6b": "0.9.10"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

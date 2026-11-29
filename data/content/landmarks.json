@@ -108,6 +108,38 @@
     "rumor": true
    },
    "_6a": "0.9.0"
+  },
+  {
+   "id": "hollow_giant",
+   "name": "landmark_hollow_giant",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_hollow_giant",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "beaver_ponds",
+   "name": "landmark_beaver_ponds",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_beaver_ponds",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.10"
   }
  ]
 }

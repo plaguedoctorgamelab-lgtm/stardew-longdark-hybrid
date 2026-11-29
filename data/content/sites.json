@@ -63,6 +63,34 @@
    ],
    "magic": false,
    "_6a": "0.9.0"
+  },
+  {
+   "id": "hollow_giant",
+   "name": "landmark_hollow_giant",
+   "structure": "hollow_giant",
+   "landmark": "hollow_giant",
+   "spot": [
+    1007,
+    680
+   ],
+   "magic": false,
+   "wave": 1,
+   "reach": "trail",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "beaver_ponds",
+   "name": "landmark_beaver_ponds",
+   "structure": "",
+   "landmark": "beaver_ponds",
+   "spot": [
+    932,
+    770
+   ],
+   "magic": false,
+   "wave": 1,
+   "reach": "trail",
+   "_6b": "0.9.10"
   }
  ]
 }

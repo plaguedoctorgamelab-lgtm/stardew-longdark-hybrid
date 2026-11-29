@@ -185,8 +185,8 @@ def main():
             ref("items", m, "recipes/%s inputs" % r["id"])
         if r["station"] not in ("anywhere", "workbench", "fire"):
             problems.append("recipes/%s: station must be anywhere, workbench or fire" % r["id"])
-        if r.get("learned") not in ("start", "skill", "idea"):
-            problems.append("recipes/%s: learned must be start, skill or idea" % r["id"])
+        if r.get("learned") not in ("start", "skill", "idea", "garden", "card"):
+            problems.append("recipes/%s: learned must be start, skill, idea, garden or card" % r["id"])
         if "tool" in r:
             ref("items", r["tool"], "recipes/%s tool" % r["id"])
         if "refit" in r:
@@ -254,6 +254,20 @@ def main():
         ref("text", r["name"], "specialties/%s" % r["id"])
         ref("text", r["desc"], "specialties/%s desc" % r["id"])
         effects(r["effects"], "specialties/%s" % r["id"])
+    # Recipe cards are sold at the shops (0.9.6); garden recipes are learned
+    # by harvesting a crop they use (scripts/game/garden.gd).
+    for t in ("shops", "crops"):
+        if t not in data:
+            with open(os.path.join(CONTENT, t + ".json"), encoding="utf-8") as f:
+                data[t] = {r["id"]: r for r in json.load(f)["rows"]}
+    for shop in data["shops"].values():
+        for row in shop.get("sells", []):
+            if "learn" in row:
+                taught.add(row["learn"])
+    crops = {c.get("item", c["id"]) for c in data["crops"].values()}
+    for r in data.get("recipes", {}).values():
+        if r["learned"] == "garden" and any(m in crops for m in r["inputs"]):
+            taught.add(r["id"])
     for r in data.get("recipes", {}).values():
         if r["learned"] != "start" and r["id"] not in taught:
             problems.append("recipes/%s: learned by %s, but nothing teaches it" % (r["id"], r["learned"]))

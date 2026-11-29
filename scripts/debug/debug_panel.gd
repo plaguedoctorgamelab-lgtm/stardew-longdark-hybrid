@@ -4,6 +4,7 @@ extends Panel
 ## game session, and the automated tests call the same methods.
 
 var _creature_pick: OptionButton
+var _far_pick: OptionButton
 var _creature_hearts: SpinBox
 var session: GameSession
 var _vbox: VBoxContainer
@@ -282,7 +283,7 @@ func setup(s: GameSession) -> void:
 		session.debug_next_full_moon()
 		on_teleport.call())
 	_btn(r, "Aurora tonight", func() -> void: session.creatures.forced_aurora = session.clock.absolute_day())
-	_creature_pick = _pick(r, Creatures.IDS)
+	_creature_pick = _pick(r, session.creatures.all_ids)
 	_creature_hearts = _spin(r, 0, 5, 2)
 	_btn(r, "Set paw hearts", func() -> void: session.debug_creature_hearts(_creature_pick.get_item_text(_creature_pick.selected), int(_creature_hearts.value)))
 	_btn(r, "Next creature step", func() -> void: session.message.emit(session.debug_creature_step(_creature_pick.get_item_text(_creature_pick.selected))))
@@ -305,6 +306,22 @@ func setup(s: GameSession) -> void:
 	_btn(r, "Spring melt", func() -> void: session.message.emit(session.debug_far_bank("melt")))
 	_btn(r, "Summer low water", func() -> void: session.message.emit(session.debug_far_bank("summer")))
 	_btn(r, "Lake frozen", func() -> void: session.message.emit(session.debug_far_bank("freeze")))
+
+	# Phase 6b: the far bank's sites (go to, open), the time of day, a lost visitor.
+	r = _row()
+	var far_ids: Array[String] = []
+	for fr: Dictionary in session.far.rows():
+		if session.content.has("sites", str(fr["id"])):
+			far_ids.append(str(fr["id"]))
+	_far_pick = _pick(r, far_ids)
+	_btn(r, "Go to site", func() -> void:
+		session.message.emit(session.debug_far_site(_far_pick.get_item_text(_far_pick.selected), "go"))
+		on_teleport.call())
+	_btn(r, "Open it", func() -> void: session.message.emit(session.debug_far_site(_far_pick.get_item_text(_far_pick.selected), "open")))
+	for ph: String in ["dawn", "day", "dusk", "night"]:
+		_btn(r, ph.capitalize(), func() -> void: session.message.emit(session.debug_far_site("", ph)))
+	_btn(r, "Lost visitor", func() -> void: session.message.emit(session.far.debug_lose()))
+	_btn(r, "Turning day", func() -> void: session.message.emit(session.debug_far_site("", "turning")))
 
 	r = _row()
 	_btn(r, "Reveal map", session.debug_reveal_map)

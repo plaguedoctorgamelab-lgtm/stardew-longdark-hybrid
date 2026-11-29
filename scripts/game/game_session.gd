@@ -172,6 +172,7 @@ var pet: Pet
 # Phase 5b, Gord and the night: the magical creatures, the moon, auroras.
 var creatures: Creatures
 var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the land's seasons
+var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
@@ -231,6 +232,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	pet = Pet.new(self)
 	creatures = Creatures.new(self)
 	vehicles = Vehicles.new(self)
+	far = FarSites.new(self)
+	far.apply_solid()
 	areas = Areas.new(self)
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
@@ -262,6 +265,7 @@ func new_game(new_seed: int = -1) -> void:
 	pet.from_dict({})
 	creatures.from_dict({})
 	vehicles.new_game()
+	far.new_game()
 	areas.from_dict({})
 	set_ranger_name("")
 	map.wipe()
@@ -388,6 +392,7 @@ func to_dict() -> Dictionary:
 		"pet": pet.to_dict(),
 		"creatures": creatures.to_dict(),
 		"vehicles": vehicles.to_dict(),
+		"far": far.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
@@ -529,6 +534,7 @@ func from_dict(d: Dictionary) -> void:
 	pet.from_dict(d.get("pet", {}))
 	creatures.from_dict(d.get("creatures", {}))
 	vehicles.from_dict(d.get("vehicles", {}))
+	far.from_dict(d.get("far", {}))
 	areas.from_dict(d.get("areas", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
@@ -729,6 +735,7 @@ func process(real_delta: float) -> void:
 	wildlife.update(real_delta)
 	pet.update(real_delta)
 	creatures.update(real_delta)
+	far.update(real_delta)
 	vehicles.update()
 	if not is_indoors() and not in_town:
 		var seen := park.spot_oddballs(outdoor_pos, tuning.num("visitors.oddball_seen_reach"))
@@ -907,6 +914,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	garden.morning(int(jobs.flags.get("rain_day", -9)) == clock.absolute_day() - 1)
 	wildlife.morning()
 	pet.morning()
+	far.morning()
 	day_began.emit()
 
 
@@ -1516,6 +1524,9 @@ func interact() -> void:
 	# Phase 5b: a creature, its stone, burrows, trail, the bell's hook, Gord.
 	if not at_door and creatures.interact(outdoor_pos, reach):
 		return
+	# Phase 6b: the far bank's creatures, springs, stalls, stones and post.
+	if not at_door and far.interact(outdoor_pos, reach):
+		return
 	var nf := wildlife.night_find_in_reach(outdoor_pos, reach)
 	if nf != "":
 		wildlife.take_night_find(nf)
@@ -1718,7 +1729,17 @@ func _interact_inside() -> void:
 				else:
 					message.emit(content.text("jt_radio_hiss"))
 				return
+			# Phase 6b: Static Tower's dial, mended, tunes in the quiet station.
+			if location == "static_tower" and jobs.is_active("piece_tower_dial") and jobs.spot_open("tower_dial"):
+				work_job_spot("tower_dial")
+				return
+			if location == "static_tower" and jobs.unlocks.has("radio_dial"):
+				use_radio()
+				far.turn_dial()
+				return
 			use_radio()
+		"radio_lake":
+			far.lake_forecast()
 		"job_spot":
 			work_job_spot(str(f["id"]))
 		"shelf":
@@ -3033,7 +3054,7 @@ func near_trail(t: Vector2i) -> bool:
 		for dx in range(-r, r + 1):
 			if (tuning.value("sites.reach_grounds") as Array).has(world.ground_at(t + Vector2i(dx, dy))):
 				return true
-	return false
+	return far != null and far.sign_ok(t)
 
 
 func place_name(place_id: String) -> String:
@@ -3129,6 +3150,10 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("creature"):
 		if option_id != "":
 			creatures.on_choice(kind, option_id)
+		return
+	if kind.begins_with("far:"):
+		if option_id != "":
+			far.on_choice(kind, option_id)
 		return
 	if kind == "pin_card" and option_id != "":
 		park.pin_card(int(option_id))
@@ -3401,12 +3426,17 @@ func site_step_done(site_id: String, step: String) -> bool:
 		"map":
 			return map.is_landmark_mapped(row["landmark"])
 		"reach":
+			# Islands are reached by canoe or over the ice: no trail to join.
+			if str(row.get("reach", "trail")) == "water":
+				return sites_found.has(site_id)
 			return site_reached(site_id)
 		"repair":
 			return str(row["structure"]) == "" or structures.is_open(row["structure"])
 		"sign":
 			return site_signed(site_id)
 		"settle":
+			if row.has("settle"):
+				return far.site_settled(site_id)
 			return not bool(row.get("magic", false))
 	return false
 
@@ -5265,6 +5295,39 @@ func debug_far_bank(what: String) -> String:
 			clock.day = {"melt": 2, "summer": 10, "freeze": 20}[what]
 			_apply_seasons()
 			return "Season set: %s %d." % [clock.season_name(), clock.day]
+	return ""
+
+
+## Phase 6b debug tools (F1): go to a far-bank site or open it; set dawn,
+## day, dusk or night; jump to the season's turning day (the Ring of Nine).
+func debug_far_site(site: String, what: String) -> String:
+	match what:
+		"go":
+			if in_town:
+				leave_town()
+			if is_indoors():
+				leave_building()
+			jobs.spots_done["bridge_mend"] = true
+			vehicles.update()
+			outdoor_pos = site_door(site) + Vector2(0, 1.5)
+			sites_found[site] = true
+			jobs.mark_dirty()
+			return "At %s." % site
+		"open":
+			sites_found[site] = true
+			debug_open_site(site)
+			return "Opened %s." % site
+		"dawn", "day", "dusk", "night":
+			var sun: Array = tuning.value("light.sun." + clock.season_name())
+			var m: int = {"dawn": int(sun[0]) + 10, "day": 720, "dusk": int(sun[1]) + 10, "night": 1380}[what]
+			clock.set_minute(m)
+			wildlife.refresh_creatures()
+			return "It's %s." % what
+		"turning":
+			clock.day = tuning.integer("far_sites.turning_day")
+			var sun2: Array = tuning.value("light.sun." + clock.season_name())
+			clock.set_minute(int(sun2[0]) + 10)
+			return "A turning day, at dawn."
 	return ""
 
 

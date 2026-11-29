@@ -308,6 +308,10 @@ def bake(R, G, r1, ox, oy):
     R.extra["river_flow"] = [[round(p[0], 1), round(p[1], 1)] for p in flow]
     R.extra["far_bank_box"] = [bx0, by0, bx1, by1]
 
+    # --- Phase 6b: the far bank's sites ---------------------------------------------------------
+    if "sites" in C:
+        _place_sites(R, C, P, ground, r3, (hx, hy))
+
     # --- checks --------------------------------------------------------------------------------
     gap = set()
     for e in range(br["gap"][0], br["gap"][1] + 1):
@@ -338,6 +342,106 @@ def bake(R, G, r1, ox, oy):
     if (int(lcs[0]), int(lcs[1])) not in reach3:
         R.problems.append("ring three: the logging camp cannot be reached from the station")
     return otypes
+
+
+TREES = ("tree_birch", "tree_hemlock", "tree_fir", "tree_pine", "tree_oak", "boulder", "bush")
+WET = ("deep_water", "lake", "shallows")
+
+
+def _place_sites(R, C, P, ground, r3, hill):
+    """Phase 6b (Phase 6b Spec, sections 2 to 5): each far-bank site gets
+    its spot (a landmark), a clearing, and its building if it has one. A
+    shore site's spot moves to the nearest dry tile. The props are drawn by
+    the game from far_sites.json, standing around the spot."""
+    import json
+    with open(bw.STRUCTURES, encoding="utf-8") as f:
+        structures = {r["id"]: r for r in json.load(f)["rows"]}
+    S = C["sites"]
+    pts = R.extra.setdefault("trail_job_points", {})
+
+    def clear(cx, cy, r, gname="grass"):
+        for t in disc(cx, cy, r):
+            if not r3(*t) or ground[t[1]][t[0]] in WET or ground[t[1]][t[0]] == "rock":
+                continue
+            if R.objects.get(t) in TREES:
+                R.objects.pop(t)
+            if ground[t[1]][t[0]] in ("forest_floor", "grass", "trail") and ground[t[1]][t[0]] != "trail":
+                ground[t[1]][t[0]] = gname
+            R.solid[t[1]][t[0]] = False
+
+    def dry_near(x, y):
+        best = None
+        for r in range(0, 30):
+            for dy in range(-r, r + 1):
+                for dx in range(-r, r + 1):
+                    if max(abs(dx), abs(dy)) != r:
+                        continue
+                    t = (x + dx, y + dy)
+                    if r3(*t) and ground[t[1]][t[0]] not in WET and ground[t[1]][t[0]] != "rock":
+                        best = t
+                        break
+                if best:
+                    break
+            if best:
+                return best
+        return (x, y)
+
+    for sid, cfg in S.items():
+        if sid == "note":
+            continue
+        if "island" in cfg:
+            p = R.landmarks[cfg["island"]]
+            pts["site_" + sid] = [int(p[0]), int(p[1])]
+            continue
+        if cfg.get("hill"):
+            pts["site_" + sid] = [int(hill[0]), int(hill[1])]
+            R.landmarks[sid] = [round(hill[0], 2), round(hill[1], 2)]
+            continue
+        cx, cy = P(*cfg["c"])
+        cx, cy = int(cx), int(cy)
+        if cfg.get("shore"):
+            cx, cy = dry_near(cx, cy)
+        clear(cx, cy, cfg.get("clear", 5))
+        if "ground" in cfg:
+            for t in disc(cx, cy, cfg.get("ground_r", 4)):
+                if r3(*t) and ground[t[1]][t[0]] not in WET:
+                    ground[t[1]][t[0]] = cfg["ground"]
+        for (e, n, r) in cfg.get("ponds", []):
+            px, py = P(e, n)
+            for t in disc(px, py, r):
+                if r3(*t):
+                    ground[t[1]][t[0]] = "shallows"
+                    R.objects.pop(t, None)
+                    R.solid[t[1]][t[0]] = False
+        if "arc" in cfg:
+            a = cfg["arc"]
+            stones = []
+            for k in range(a["n"]):
+                f = k / (a["n"] - 1)
+                e = a["from"] + (a["to"] - a["from"]) * f
+                dip = a["dip"] * (1 - (2 * f - 1) ** 2)
+                x, y = P(e, cfg["c"][1] - dip)
+                x, y = dry_near(int(x), int(y))
+                clear(x, y, 1)
+                stones.append([x, y])
+            pts["teeth_stones"] = stones
+        if "structure" in cfg:
+            row = structures[cfg["structure"]]
+            fw, fh = row["footprint"]
+            door = row["door"]
+            x0, y0 = cx - door[0], cy - door[1]
+            for yy in range(y0, y0 + fh):
+                for xx in range(x0, x0 + fw):
+                    R.objects.pop((xx, yy), None)
+                    if ground[yy][xx] == "forest_floor":
+                        ground[yy][xx] = "grass"
+                    R.solid[yy][xx] = True
+            R.structures.append({"id": cfg["structure"], "pos": [x0, y0], "size": [fw, fh], "door": [x0 + door[0], y0 + door[1]]})
+            # The ground in front of the door stays clear.
+            for xx in range(cx - 1, cx + 2):
+                R.objects.pop((xx, cy + 1), None)
+        R.landmarks[sid] = [cx + 0.5, cy + 0.5]
+        pts["site_" + sid] = [cx, cy]
 
 
 def _cross(P, c, rv):

@@ -567,6 +567,124 @@
   "edge": {
    "rock": 3,
    "trees": 4
+  },
+  "sites": {
+   "note": "Phase 6b: the far bank's sites. c is the site's spot (plan coordinates); clear clears trees and lays grass in a radius; ground lays another ground; structure places a building with its door at c; shore moves the spot to the nearest dry tile.",
+   "hollow_giant": {
+    "c": [
+     1005,
+     762
+    ],
+    "clear": 7,
+    "structure": "hollow_giant"
+   },
+   "beaver_ponds": {
+    "c": [
+     930,
+     672
+    ],
+    "clear": 8,
+    "ponds": [
+     [
+      924,
+      666,
+      3
+     ],
+     [
+      936,
+      664,
+      2
+     ]
+    ]
+   },
+   "elf_post": {
+    "c": [
+     1024,
+     782
+    ],
+    "clear": 5
+   },
+   "birch_point": {
+    "c": [
+     1090,
+     472
+    ],
+    "clear": 7,
+    "shore": true
+   },
+   "jawbone_campground": {
+    "c": [
+     1310,
+     470
+    ],
+    "clear": 9,
+    "shore": true
+   },
+   "hemlock_tower": {
+    "c": [
+     1172,
+     772
+    ],
+    "clear": 6,
+    "structure": "hemlock_tower"
+   },
+   "left_eye_island": {
+    "island": "left_eye_island"
+   },
+   "upfalls": {
+    "c": [
+     894,
+     800
+    ],
+    "clear": 4
+   },
+   "wisp_fen": {
+    "c": [
+     968,
+     690
+    ],
+    "clear": 6,
+    "ground": "fen",
+    "ground_r": 5
+   },
+   "sprite_market": {
+    "c": [
+     1282,
+     792
+    ],
+    "clear": 7
+   },
+   "raccoon_camp": {
+    "c": [
+     1300,
+     752
+    ],
+    "clear": 8,
+    "shore": true
+   },
+   "ring_of_nine": {
+    "hill": true
+   },
+   "teeth": {
+    "c": [
+     1200,
+     413
+    ],
+    "clear": 5,
+    "shore": true,
+    "arc": {
+     "from": 1176,
+     "to": 1224,
+     "n": 7,
+     "dip": 3
+    }
+   },
+   "right_eye_island": {
+    "island": "right_eye_island"
+   },
+   "nose_island": {
+    "island": "nose_island"
+   }
   }
  }
 }

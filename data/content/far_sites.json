@@ -1,0 +1,180 @@
+{
+ "note": "Phase 6b: the far bank's sites, as the game draws and pays them (written by tools/gen_6b.py; do not edit by hand). props: pictures around a site, at in tiles; shows is a jobs condition, with far: atoms (scripts/game/far_sites.gd).",
+ "rows": [
+  {
+   "id": "hollow_giant",
+   "wave": 1,
+   "spot": [
+    1007,
+    680
+   ],
+   "props": [],
+   "earn": null,
+   "name": "landmark_hollow_giant"
+  },
+  {
+   "id": "beaver_ponds",
+   "wave": 1,
+   "spot": [
+    932,
+    770
+   ],
+   "props": [
+    {
+     "sprite": "obj_beaver_dam",
+     "at": [
+      0,
+      7
+     ],
+     "size": [
+      3,
+      1
+     ]
+    },
+    {
+     "sprite": "obj_beaver_lodge",
+     "at": [
+      -6,
+      5
+     ],
+     "size": [
+      2,
+      1
+     ]
+    },
+    {
+     "sprite": "obj_beaver_lodge",
+     "at": [
+      6,
+      7
+     ],
+     "size": [
+      2,
+      1
+     ]
+    }
+   ],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     3
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "name": "landmark_beaver_ponds"
+  },
+  {
+   "id": "piece_pond_dock",
+   "piece": true,
+   "spot": [
+    427,
+    1107
+   ],
+   "props": [],
+   "earn": {
+    "source": "fishing",
+    "n": [
+     1,
+     3
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "needs_unlock": "pond_dock",
+   "name": "jn_piece_pond_dock"
+  },
+  {
+   "id": "piece_outlook_telescope",
+   "piece": true,
+   "spot": [
+    283,
+    1246
+   ],
+   "props": [],
+   "earn": {
+    "source": "gift_shelf",
+    "n": [
+     2,
+     5
+    ],
+    "price": 1
+   },
+   "needs_unlock": "telescope",
+   "name": "jn_piece_outlook_telescope"
+  },
+  {
+   "id": "piece_cabin_woodshed",
+   "piece": true,
+   "spot": [
+    361,
+    1258
+   ],
+   "props": [],
+   "earn": {
+    "source": "camping",
+    "n": [
+     0,
+     2
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "needs_unlock": "cabin_pads",
+   "name": "jn_piece_cabin_woodshed"
+  },
+  {
+   "id": "piece_tower_dial",
+   "piece": true,
+   "spot": null,
+   "props": [],
+   "earn": null,
+   "needs_unlock": "radio_dial",
+   "name": "jn_piece_tower_dial"
+  },
+  {
+   "id": "piece_gord_loop",
+   "piece": true,
+   "spot": [
+    605,
+    939
+   ],
+   "props": [],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     3
+    ],
+    "only_days": "full_moon"
+   },
+   "needs_unlock": "gord_loop",
+   "name": "jn_piece_gord_loop"
+  }
+ ],
+ "sprite_goods": [
+  "starlight_jar",
+  "dew_pearl",
+  "moonmoss",
+  "echo_shell",
+  "thistle_silk",
+  "mushroom_lantern"
+ ],
+ "odd_things": [
+  "lost_button",
+  "odd_sock",
+  "bottle_cap",
+  "lost_mitten"
+ ],
+ "wave": 1
+}

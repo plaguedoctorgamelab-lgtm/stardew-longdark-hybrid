@@ -415,7 +415,7 @@ func _notes() -> void:
 func _creatures() -> void:
 	var c := session.content
 	var cr := session.creatures
-	var ids: Array = Creatures.IDS.filter(func(id: String) -> bool: return session.jobs.known.has(str(cr.row(id).get("job", ""))))
+	var ids: Array = cr.all_ids.filter(func(id: String) -> bool: return session.jobs.known.has(str(cr.row(id).get("job", ""))))
 	if ids.is_empty():
 		empty_label.visible = true
 		empty_label.text = c.text("log_creatures_none")

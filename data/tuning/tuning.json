@@ -1278,5 +1278,75 @@
     "late_until": 1500,
     "wren_hearts": 2,
     "esme_hears_days": 14
+  },
+  "far_sites": {
+    "note": "Phase 6b: the far bank's sites (docs/Phase 6b Spec.md). turning_day: the day of each season the Ring of Nine's shadow falls (equinoxes and solstices). shadows: plan points (east, north of the gate) each turning day's shadow points to; shadow_finds: what's found there. teeth_tune: the order the Teeth light in, by stone. lost_off_tiles: how far off a lost visitor sits; lost_tip their thanks.",
+    "sprite_goods": [
+      "starlight_jar",
+      "dew_pearl",
+      "moonmoss",
+      "echo_shell",
+      "thistle_silk",
+      "mushroom_lantern"
+    ],
+    "odd_things": [
+      "lost_button",
+      "odd_sock",
+      "bottle_cap",
+      "lost_mitten"
+    ],
+    "ledge_reveal": 40,
+    "post_slots": 3,
+    "lost_off_tiles": [
+      8,
+      14
+    ],
+    "lost_tip": 15,
+    "turning_day": 14,
+    "shadows": {
+      "spring_equinox": [
+        925,
+        560
+      ],
+      "midsummer": [
+        893,
+        804
+      ],
+      "autumn_equinox": [
+        752,
+        600
+      ],
+      "midwinter": [
+        16,
+        6
+      ]
+    },
+    "shadow_finds": {
+      "spring_equinox": {
+        "item": "lost_button",
+        "n": 1
+      },
+      "midsummer": {
+        "item": "heron_feather",
+        "n": 1
+      },
+      "autumn_equinox": {
+        "item": "planks",
+        "n": 6
+      },
+      "midwinter": {}
+    },
+    "teeth_tune": [
+      0,
+      3,
+      3,
+      6,
+      1,
+      4,
+      2,
+      5,
+      6,
+      0
+    ]
   }
 }

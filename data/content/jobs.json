@@ -1254,6 +1254,314 @@
    ],
    "season": "until_done",
    "_6a": "0.9.0"
+  },
+  {
+   "id": "open_hollow_giant",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_hollow_giant",
+   "note": "jnote_open_hollow_giant",
+   "size": "large",
+   "appears": "job_done:mend_bridge or site_found:hollow_giant",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_hollow_giant",
+     "site": "hollow_giant"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_hollow_giant",
+     "site": "hollow_giant"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_hollow_giant",
+     "structure": "hollow_giant"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_hollow_giant",
+     "site": "hollow_giant"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_hollow_giant",
+     "site": "hollow_giant"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_hollow_giant",
+     "site": "hollow_giant"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "hollow_giant"
+   },
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "open_beaver_ponds",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_beaver_ponds",
+   "note": "jnote_open_beaver_ponds",
+   "size": "large",
+   "appears": "job_done:mend_bridge or site_found:beaver_ponds",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_beaver_ponds",
+     "site": "beaver_ponds"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_beaver_ponds",
+     "site": "beaver_ponds"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_beaver_ponds",
+     "spot": "beaver_boardwalk"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_beaver_ponds",
+     "site": "beaver_ponds"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_beaver_ponds",
+     "site": "beaver_ponds"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_beaver_ponds",
+     "site": "beaver_ponds"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "beaver_ponds"
+   },
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "piece_pond_dock",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_piece_pond_dock",
+   "note": "jnote_piece_pond_dock",
+   "size": "small",
+   "appears": "job_done:mend_bridge and site_open:kettle_pond",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack",
+     "items": {
+      "planks": 6,
+      "nails": 6
+     }
+    },
+    {
+     "kind": "repair",
+     "label": "js_piece_pond_dock",
+     "spot": "pond_dock"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "pond_dock"
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "piece_outlook_telescope",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_piece_outlook_telescope",
+   "note": "jnote_piece_outlook_telescope",
+   "size": "small",
+   "appears": "job_done:mend_bridge and site_open:outlook",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack",
+     "items": {
+      "nails": 4,
+      "repair_kit": 1
+     }
+    },
+    {
+     "kind": "repair",
+     "label": "js_piece_outlook_telescope",
+     "spot": "outlook_telescope"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "telescope"
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "piece_cabin_woodshed",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_piece_cabin_woodshed",
+   "note": "jnote_piece_cabin_woodshed",
+   "size": "small",
+   "appears": "job_done:mend_bridge and site_open:old_cabin",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack",
+     "items": {
+      "planks": 8,
+      "nails": 6,
+      "roofing": 2
+     }
+    },
+    {
+     "kind": "repair",
+     "label": "js_piece_cabin_woodshed",
+     "spot": "cabin_woodshed"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "cabin_pads"
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "piece_tower_dial",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_piece_tower_dial",
+   "note": "jnote_piece_tower_dial",
+   "size": "small",
+   "appears": "job_done:tower_radio and job_done:mend_bridge",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack",
+     "items": {
+      "nails": 2
+     }
+    },
+    {
+     "kind": "repair",
+     "label": "js_piece_tower_dial",
+     "spot": "tower_dial"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "radio_dial"
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "piece_gord_loop",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_piece_gord_loop",
+   "note": "jnote_piece_gord_loop",
+   "size": "small",
+   "appears": "creature:gord_shown",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack",
+     "items": {
+      "planks": 4,
+      "nails": 4
+     }
+    },
+    {
+     "kind": "repair",
+     "label": "js_piece_gord_loop",
+     "spot": "gord_loop"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "gord_loop"
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_6b": "0.9.10"
   }
  ]
 }

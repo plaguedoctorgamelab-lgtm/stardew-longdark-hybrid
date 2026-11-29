@@ -185,6 +185,12 @@
    "id": "have",
    "stays_done": true,
    "label": "jt_kind_have"
+  },
+  {
+   "id": "settle",
+   "stays_done": true,
+   "label": "jt_kind_settle",
+   "_6b": "0.9.10"
   }
  ]
 }

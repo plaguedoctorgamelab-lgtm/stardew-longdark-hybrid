@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.9** (see [Version history](#version-history)). The
+**Current version: 0.9.10** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,25 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.10 (29 November 2026): Phase 6b, wave 1: the Hollow Giant and the Beaver Ponds
+
+Built to `docs/Phase 6b Spec.md` (all eight suggested answers approved), with Mark's AR28 sheets G4 to G7 and his Art Request 31 sheets, all cut by `tools/cut_ar31.py`. 6b comes one build per wave: 0.9.10 to 0.9.13.
+
+- **The far bank's sites are placed.** `tools/ring_three.py` clears a spot for each of the fifteen, builds the Hollow Giant and Hemlock Tower into the land, and lays the Teeth's arc. `tools/gen_6b.py` writes each wave's sites, opening jobs, spots, creatures and text from one description.
+- **Waves.** A wave's opening jobs reach the clipboard from its season once the bridge is mended. Finding a site earlier always puts its job up.
+- **The Hollow Giant** (north woods): mend the round door and the window, sweep it out, and it's a shelter. It has a round room with a bed, a stove and a pantry chest.
+- **The Beaver Ponds**: two ponds, the dam and two lodges, and beavers by day (new in the guide). Building the boardwalk is the repair step. Once open, it earns wildlife tours from spring to autumn.
+- **Open far-bank sites earn each morning** ("The far bank earned..."), through the park's own income lines.
+- **The new pieces at old sites**, each a small job:
+  - Kettle Pond's fishing dock earns fishing permits.
+  - The Scenic Outlook's coin telescope earns a coin a look. X at it marks a far site you haven't found on the map.
+  - The Old Cabin's woodshed and tent pads bring a few campers.
+  - Static Tower's tuning dial picks up a second, very quiet station.
+  - Gord's Meadow loop trail is only offered if Gord's stamp is hint or public.
+- **New module:** `scripts/game/far_sites.gd` (the far bank's rules), drawn by `scripts/world/far_view.gd`.
+- **Debug (F1):** go to or open any far site; set dawn, day, dusk or night; make a visitor lost; jump to a turning day.
+- **Tests:** `tests/test_far_sites_6b.gd`. `tools/check_data.py` now accepts recipes learned from cards and from the garden (it had been flagging them since 0.9.6).
 
 ### 0.9.9 (29 November 2026): the Phase 6b spec and Art Request 31
 

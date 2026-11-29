@@ -11822,6 +11822,781 @@
   {
    "id": "guide_nudge_chest",
    "text": "{name} nearby! The last ranger's binoculars are in the station chest: look through them to put it in your field guide."
+  },
+  {
+   "id": "landmark_hollow_giant",
+   "text": "The Hollow Giant",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_hollow_giant",
+   "text": "Big tree?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_hollow_giant",
+   "text": "Find the Hollow Giant",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_hollow_giant",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_repair_hollow_giant",
+   "text": "Mend the door and window, and sweep it out: hammer",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_hollow_giant",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_hollow_giant",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_hollow_giant",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_hollow_giant",
+   "text": "Open the Hollow Giant",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_hollow_giant",
+   "text": "A page of the last ranger's journal: \"Somebody built a room inside the biggest hemlock on the far bank. Round door. Stove. I slept better there than at the station. Don't tell the station.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_beaver_ponds",
+   "text": "The Beaver Ponds",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_beaver_ponds",
+   "text": "Ponds?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_beaver_ponds",
+   "text": "Find the Beaver Ponds",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_beaver_ponds",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_repair_beaver_ponds",
+   "text": "Build a boardwalk over the wet ground: hammer",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_beaver_boardwalk",
+   "text": "Build",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_beaver_boardwalk",
+   "text": "A boardwalk crosses the wet ground. The beavers watch it go in, unimpressed.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_beaver_ponds",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_beaver_ponds",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_beaver_ponds",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_beaver_ponds",
+   "text": "Open the Beaver Ponds",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_beaver_ponds",
+   "text": "A page of the last ranger's journal: \"Beavers have dammed the creek below the landing into three ponds and a swamp. Boardwalk across would make the best wildlife watching in the park. Bring boots.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_pond_dock",
+   "text": "Build",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_pond_dock",
+   "text": "A fishing dock with a rod rack. Anglers will pay for this.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_piece_pond_dock",
+   "text": "A dock for Kettle Pond",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_piece_pond_dock",
+   "text": "From the Chief: \"Anglers keep asking for a dock at Kettle Pond. If you've the planks, they've the money.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_piece_pond_dock",
+   "text": "Build: 6 planks, 6 nails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_outlook_telescope",
+   "text": "Set up",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_outlook_telescope",
+   "text": "The coin telescope turns smoothly. You can see a very long way.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_piece_outlook_telescope",
+   "text": "A telescope for the outlook",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_piece_outlook_telescope",
+   "text": "From the Chief: \"Found a coin telescope in the stores. Put it on the outlook. Visitors love paying a coin to look at things they could see for free.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_piece_outlook_telescope",
+   "text": "Set up: 4 nails, 1 repair kit",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_cabin_woodshed",
+   "text": "Build",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_cabin_woodshed",
+   "text": "A woodshed, and two tent pads cleared beside it. The Old Cabin has a little campground now.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_piece_cabin_woodshed",
+   "text": "A woodshed and tent pads",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_piece_cabin_woodshed",
+   "text": "From the Chief: \"Campers keep pitching by the Old Cabin anyway. Give them a woodshed and two proper pads.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_piece_cabin_woodshed",
+   "text": "Build: 8 planks, 6 nails, 2 roofing",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_tower_dial",
+   "text": "Fix the dial",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_tower_dial",
+   "text": "The tuning dial turns freely now. Turn it with X at the radio.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_piece_tower_dial",
+   "text": "Tune Static Tower's radio",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_piece_tower_dial",
+   "text": "A page of the last ranger's journal: \"The tower radio's dial is stuck. There's a second station somewhere past the park one, very quiet. I want to hear it properly.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_piece_tower_dial",
+   "text": "Fix the dial: 2 nails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_gord_loop",
+   "text": "Build",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_gord_loop",
+   "text": "A loop trail and two benches at Gord's Meadow. Visitors walk it on full-moon nights.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_piece_gord_loop",
+   "text": "A loop trail for Gord's Meadow",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_piece_gord_loop",
+   "text": "From the Chief: \"Folk keep asking about the meadow by the old burn. If it's all right to send them, give them a loop and somewhere to sit.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_piece_gord_loop",
+   "text": "Build: 4 planks, 4 nails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "animal_beaver",
+   "text": "Beaver",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "guide_line_beaver",
+   "text": "Busy, flat-tailed, and convinced every stream wants to be a pond.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_starlight_jar",
+   "text": "Jar of starlight",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_dew_pearl",
+   "text": "Dew pearl",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_moonmoss",
+   "text": "Moonmoss",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_echo_shell",
+   "text": "Echo shell",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_thistle_silk",
+   "text": "Thistle silk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_mushroom_lantern",
+   "text": "Mushroom lantern",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_lost_button",
+   "text": "Lost button",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_odd_sock",
+   "text": "Odd sock",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_bottle_cap",
+   "text": "Bottle cap",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_wisp_lantern",
+   "text": "Wisp lantern",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_heron_feather",
+   "text": "Heron feather",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_lighthouse_logbook",
+   "text": "Lighthouse logbook",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_earned",
+   "text": "The far bank earned {money} today: {list}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lift_up",
+   "text": "The water lifts you, slow and cold and gentle, all the way to the ledge.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lift_down",
+   "text": "You step off the edge and float down with the spray.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lift_day",
+   "text": "By day it's just a waterfall. A very pretty one.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_ledge",
+   "text": "On the ledge: an old heron's nest the size of a bathtub, and a view right up the river. Your map fills in to the north.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_ledge_feather",
+   "text": "There's a long grey feather in the nest. You take it.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_spring_warm",
+   "text": "You soak in the spring until you're warm right through.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_spring_bears",
+   "text": "The bears look at you. It's their day. You back away politely.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_spring_visitors",
+   "text": "Visitors' day at the spring. The bears are sulking in the trees.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_timetable",
+   "text": "The timetable: paw prints on odd days, boots on even days. The bears study it gravely.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_bears_learned",
+   "text": "A bear taps the rock where a sign might go, then points at the sun. Then at you. Then at the sun again. They want to know whose day it is.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_den",
+   "text": "A bear's sleeping bottom fills the den's doorway. It snores.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lost_visitor",
+   "text": "Someone's lost on the far bank, near {place}. They'll be sitting somewhere waiting.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lost_found",
+   "text": "Found! They were sitting on a log, perfectly fine and very glad to see you. They leave a {money} tip at the box.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lost_wisps",
+   "text": "The wisps led a lost visitor back to the trail near {place}. They left a {money} tip and a card about the \"nice lights\".",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lost_here",
+   "text": "\"Oh thank goodness. I followed some very pretty lights and then I didn't.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_market_closed",
+   "text": "An empty fairy ring. Pale mushrooms, nothing else. By day.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_market_wants",
+   "text": "The sprites look at what you're holding. Then at you. They want something odd.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_market_trade",
+   "text": "The sprite takes the {item} and hands over {good}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_market_traded",
+   "text": "This stall has traded with you tonight. Come back tomorrow night.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_market_not_yet",
+   "text": "The stall-keepers turn their backs. They don't trade with strangers.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lantern_laid",
+   "text": "Wisp lantern set on the pool ({n} of {of}).",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lantern_wants",
+   "text": "A wisp lantern would sit nicely on this pool.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_mayor",
+   "text": "The mayor adjusts his bottle cap and looks at you down his nose, which is hard, because he's very short.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_mayor_met",
+   "text": "\"Racoon Town,\" says the mayor's whole manner. \"Population: us. State your business.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_deal_title",
+   "text": "The mayor's terms",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_deal_agreed",
+   "text": "The mayor shakes your finger. A deal.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_deal_kept",
+   "text": "The raccoons accept this week's due.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_deal_wants",
+   "text": "The deal's due this week: {what}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_deal_done",
+   "text": "Already settled this week.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_bin",
+   "text": "The leftovers bin. The lid is held down with a rock the raccoons can lift easily.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_elves_doors",
+   "text": "Three tiny doors at the foot of the oak. One has a mailbox.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_letter_title",
+   "text": "A letter for the elves",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_letter_0",
+   "text": "\"Hello. I'm the new ranger. Is there anything you need?\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_letter_1",
+   "text": "\"Thank you for lacing my boots.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_letter_2",
+   "text": "\"Dear post office: what's your opening hours?\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_letter_left",
+   "text": "You fold the letter very small and post it. Something inside says \"ooh\".",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_secret_title",
+   "text": "The elves' secret",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_secret_0",
+   "text": "\"I promise.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_secret_1",
+   "text": "\"Cross my heart.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_secret_kept",
+   "text": "A tiny voice: \"Good. Then you can have the post.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_hinge",
+   "text": "You fix the smallest door's hinge with the smallest nail you own. It swings without a squeak.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_post_title",
+   "text": "Elf post: send up to three things",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_post_sent",
+   "text": "Posted to {where}. It'll be there by morning.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_post_arrived",
+   "text": "The elf post brought {n} things to {where}'s mailbox.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_post_empty",
+   "text": "The elf mailbox. Put something in from your hands to send it to another shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_ring_quiet",
+   "text": "Nine stones on a bald hill. The tall one has a sun carved in it.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_ring_shadow",
+   "text": "Dawn on a turning day. The tall stone's shadow stretches impossibly far across the land, and ends in a circle on your map.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_ring_found",
+   "text": "This is where the shadow pointed. {what}",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_teeth_quiet",
+   "text": "A curved standing stone. On aurora nights, people say, they hum.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_teeth_hum",
+   "text": "The stone hums under your hand. One note. Another stone further along begins to glow.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_teeth_wrong",
+   "text": "Silence. That wasn't the stone that was glowing.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_teeth_half",
+   "text": "Half the tune. The stones go quiet. The rest will have to wait for another aurora.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_teeth_learned",
+   "text": "The whole tune, long notes and short. It goes in the Log.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_logbook",
+   "text": "A lighthouse keeper's logbook, in neat handwriting. Every entry is dated the day after it was written.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_cave_not_yet",
+   "text": "The steps go down further than your lantern reaches. Not yet.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lighthouse",
+   "text": "A small white and red lighthouse. The door is unlocked. Nobody's home.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_telescope",
+   "text": "You look through the coin telescope. Far off, something you haven't found yet: it goes on your map.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_telescope_none",
+   "text": "You look through the coin telescope. Everything out there is already on your map.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_forecast",
+   "text": "Lake forecast: {line}",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_open",
+   "text": "Open water. The lake freezes on winter {day}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_frozen",
+   "text": "The ice is thick and safe. Walk to the islands.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_melt",
+   "text": "The melt is on. Fords run deep until spring {day}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_storm",
+   "text": "Wind on the lake today. Stay off it in a canoe.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_dial",
+   "text": "You turn the dial past the park station. Static, static... and then, very quietly, a voice reading tomorrow's weather: {weather}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_dial_stuck",
+   "text": "The tuning dial is stuck fast.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jt_kind_settle",
+   "text": "Settle",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_starlight_jar",
+   "text": "A few points of starlight, corked. Sprite goods: a magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_dew_pearl",
+   "text": "Morning dew that forgot to evaporate. Sprite goods: a magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_moonmoss",
+   "text": "Pale silver moss that grows only where moonlight pools. A magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_echo_shell",
+   "text": "Hold it to your ear and it says back whatever you said yesterday. A magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_thistle_silk",
+   "text": "Thistledown spun into shining thread. A magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_mushroom_lantern",
+   "text": "A glowing mushroom cap with a loop to carry it by. A magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_lost_button",
+   "text": "Somebody's coat button. The sprites would love it.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_odd_sock",
+   "text": "One striped sock. Its partner is out there somewhere. The sprites would love it.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_bottle_cap",
+   "text": "A bent bottle cap. Raccoon currency, and sprites like them too.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_wisp_lantern",
+   "text": "A small glass lantern on a stake. Set one on a fen pool at Wisp Fen.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_heron_feather",
+   "text": "A long grey feather from the nest on the Upfalls ledge. A magic ingredient.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "item_desc_lighthouse_logbook",
+   "text": "The Right Eye lighthouse's logbook. Every entry is dated the day after it was written.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "structure_hollow_giant",
+   "text": "The Hollow Giant",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "structure_hemlock_tower",
+   "text": "Hemlock Tower",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "repair_step_hg_door",
+   "text": "Rehang the round door",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "repair_step_hg_window",
+   "text": "Glaze the little window",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "repair_step_hg_sweep",
+   "text": "Sweep out the leaves",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_step_counted",
+   "text": "That counts, for {name}.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_bring_needs",
+   "text": "You'll need {n} {item} for this.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_due_leftovers",
+   "text": "any food, in the bin",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_post_full",
+   "text": "That shelter's mailbox is full until morning.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_logbook_entries",
+   "text": "\"Clear. Light lit at dusk.\" \"Wind from the north. Ice by the seventh, I'd say.\" \"A ranger crossed the bridge today. Good.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_lake_header",
+   "text": "Lake weather, from Hemlock Tower:",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_shadow_spring_equinox",
+   "text": "Half-buried in the mud by the beaver ponds: a brass button off an old ranger's coat.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_shadow_midsummer",
+   "text": "On the Upfalls ledge, at noon: a date cut in the rock, 1961, and a long grey feather.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_shadow_autumn_equinox",
+   "text": "At the logging camp: a cache of old trail markers and good planks, wrapped in oilcloth.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "far_shadow_midwinter",
+   "text": "The shadow points to the station itself.",
+   "_6b": "0.9.10"
   }
  ]
 }

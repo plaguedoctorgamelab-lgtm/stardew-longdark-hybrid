@@ -4781,6 +4781,14 @@
   "w": "deep_water"
  },
  "landmarks": {
+  "beaver_ponds": [
+   932.5,
+   770.5
+  ],
+  "birch_point": [
+   1092.5,
+   970.5
+  ],
   "broken_bridge": [
    881,
    822.5
@@ -4788,6 +4796,22 @@
   "dusk_river_landing": [
    948,
    831
+  ],
+  "elf_post": [
+   1026.5,
+   660.5
+  ],
+  "hemlock_tower": [
+   1174.5,
+   670.5
+  ],
+  "hollow_giant": [
+   1007.5,
+   680.5
+  ],
+  "jawbone_campground": [
+   1312.5,
+   972.5
   ],
   "kettle_pond": [
    426,
@@ -4805,11 +4829,19 @@
    1202,
    862
   ],
+  "raccoon_camp": [
+   1302.5,
+   690.5
+  ],
   "right_eye_island": [
    1262,
    787
   ],
   "ring_hill": [
+   1102,
+   622
+  ],
+  "ring_of_nine": [
    1102,
    622
   ],
@@ -4821,13 +4853,29 @@
    1202,
    827
   ],
+  "sprite_market": [
+   1284.5,
+   650.5
+  ],
   "static_tower": [
    643.5,
    882.5
   ],
+  "teeth": [
+   1201.5,
+   1030.5
+  ],
   "test_cabin": [
    354.5,
    1254.5
+  ],
+  "upfalls": [
+   896.5,
+   642.5
+  ],
+  "wisp_fen": [
+   970.5,
+   752.5
   ]
  },
  "note": "Baked by tools/bake_world.py from layout.json and region.json. Do not edit by hand.",
@@ -41701,6 +41749,36 @@
     3,
     3
    ]
+  },
+  {
+   "door": [
+    1007,
+    680
+   ],
+   "id": "hollow_giant",
+   "pos": [
+    1005,
+    678
+   ],
+   "size": [
+    5,
+    3
+   ]
+  },
+  {
+   "door": [
+    1174,
+    670
+   ],
+   "id": "hemlock_tower",
+   "pos": [
+    1173,
+    668
+   ],
+   "size": [
+    3,
+    3
+   ]
   }
  ],
  "trail_job_gaps": {
@@ -42798,6 +42876,66 @@
    754,
    850
   ],
+  "site_beaver_ponds": [
+   932,
+   770
+  ],
+  "site_birch_point": [
+   1092,
+   970
+  ],
+  "site_elf_post": [
+   1026,
+   660
+  ],
+  "site_hemlock_tower": [
+   1174,
+   670
+  ],
+  "site_hollow_giant": [
+   1007,
+   680
+  ],
+  "site_jawbone_campground": [
+   1312,
+   972
+  ],
+  "site_left_eye_island": [
+   1142,
+   787
+  ],
+  "site_nose_island": [
+   1202,
+   862
+  ],
+  "site_raccoon_camp": [
+   1302,
+   690
+  ],
+  "site_right_eye_island": [
+   1262,
+   787
+  ],
+  "site_ring_of_nine": [
+   1102,
+   622
+  ],
+  "site_sprite_market": [
+   1284,
+   650
+  ],
+  "site_teeth": [
+   1201,
+   1030
+  ],
+  "site_upfalls": [
+   896,
+   642
+  ],
+  "site_wisp_fen": [
+   970,
+   752
+  ],
   "stake_end": [
    612,
    912
@@ -42809,6 +42947,36 @@
   "stake_start": [
    459,
    1076
+  ],
+  "teeth_stones": [
+   [
+    1178,
+    1029
+   ],
+   [
+    1186,
+    1030
+   ],
+   [
+    1194,
+    1031
+   ],
+   [
+    1201,
+    1031
+   ],
+   [
+    1210,
+    1031
+   ],
+   [
+    1218,
+    1030
+   ],
+   [
+    1226,
+    1029
+   ]
   ],
   "toll_box": [
    900,

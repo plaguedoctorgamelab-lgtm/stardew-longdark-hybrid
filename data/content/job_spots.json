@@ -359,6 +359,141 @@
    "done_text": "fb_cart_fixed",
    "minutes": 120,
    "_6a": "0.9.0"
+  },
+  {
+   "id": "beaver_boardwalk",
+   "where": "outdoor",
+   "pos": [
+    931,
+    775
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_boardwalk",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 4
+   },
+   "verb": "fb_verb_beaver_boardwalk",
+   "done_text": "fb_done_beaver_boardwalk",
+   "minutes": 90,
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "pond_dock",
+   "where": "outdoor",
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_fishing_dock",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 6
+   },
+   "verb": "fb_verb_pond_dock",
+   "done_text": "fb_done_pond_dock",
+   "minutes": 60,
+   "pos": [
+    427,
+    1107
+   ],
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "outlook_telescope",
+   "where": "outdoor",
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_coin_telescope",
+   "action": "hammer",
+   "needs": {
+    "nails": 4,
+    "repair_kit": 1
+   },
+   "verb": "fb_verb_outlook_telescope",
+   "done_text": "fb_done_outlook_telescope",
+   "minutes": 60,
+   "pos": [
+    283,
+    1246
+   ],
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cabin_woodshed",
+   "where": "outdoor",
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_woodshed",
+   "action": "hammer",
+   "needs": {
+    "planks": 8,
+    "nails": 6,
+    "roofing": 2
+   },
+   "verb": "fb_verb_cabin_woodshed",
+   "done_text": "fb_done_cabin_woodshed",
+   "minutes": 60,
+   "pos": [
+    361,
+    1258
+   ],
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "tower_dial",
+   "where": "static_tower",
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {
+    "nails": 2
+   },
+   "verb": "fb_verb_tower_dial",
+   "done_text": "fb_done_tower_dial",
+   "minutes": 60,
+   "furniture": "radio",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "gord_loop",
+   "where": "outdoor",
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_bench",
+   "action": "hammer",
+   "needs": {
+    "planks": 4,
+    "nails": 4
+   },
+   "verb": "fb_verb_gord_loop",
+   "done_text": "fb_done_gord_loop",
+   "minutes": 60,
+   "pos": [
+    605,
+    939
+   ],
+   "_6b": "0.9.10"
   }
  ]
 }

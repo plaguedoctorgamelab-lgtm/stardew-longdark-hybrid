@@ -57,12 +57,20 @@ var _day: int = -1
 var _last_minute: int = -1
 var _said: Dictionary = {}         # one-off messages today: key -> day
 var _aurora: Dictionary = {}       # year -> Array of absolute days
+var all_ids: Array[String] = []    # IDS and Phase 6b's far-bank creatures (far_sites.gd)
+var animal_of: Dictionary = {}     # ANIMAL, and the far-bank creatures' animals
 
 
 func _init(session: GameSession) -> void:
 	_s = weakref(session)
 	content = session.content
 	tuning = session.tuning
+	all_ids = IDS.duplicate()
+	animal_of = ANIMAL.duplicate()
+	for r: Dictionary in content.rows("creatures"):
+		if bool(r.get("far", false)):
+			all_ids.append(str(r["id"]))
+			animal_of[str(r["id"])] = str(r["animal"])
 
 
 func s() -> GameSession:
@@ -486,7 +494,7 @@ func _jack_trouble() -> void:
 func _gifts() -> void:
 	var g := s()
 	var week := today() / 7
-	for c: String in IDS:
+	for c: String in all_ids:
 		if not settled(c):
 			continue
 		if str(choice.get(c, "")) != "secret" and not g.skills.flag("creature_gifts"):
@@ -937,7 +945,7 @@ func _settle_badgers() -> void:
 ## A creature job finished: the badge, Lore, and the choice.
 func on_job_done(key: String) -> void:
 	var g := s()
-	for c: String in IDS:
+	for c: String in all_ids:
 		if str(row(c).get("job", "")) == key:
 			g.skills.act("settle_creature")
 			if c == "troll_badgers":
@@ -946,6 +954,10 @@ func on_job_done(key: String) -> void:
 				for t: Vector2i in burrows:
 					filled[t] = true
 			g.wildlife.refresh_creatures()
+			# The bears and raccoons are part of the park, like the badgers:
+			# no secret, hint or public choice (Phase 6b Spec, question 3).
+			if not bool(row(c).get("choice", true)):
+				return
 			var opts := []
 			for ch: String in CHOICES:
 				opts.append({"id": ch, "label": _t("cr_choice_" + ch)})
@@ -976,7 +988,7 @@ func set_choice(c: String, ch: String) -> void:
 ## season each.
 func change_options() -> Array:
 	var out := []
-	for c: String in IDS:
+	for c: String in all_ids:
 		if not choice.has(c):
 			continue
 		if int(choice_turn.get(c, -1)) == season_number():
@@ -1021,7 +1033,7 @@ func calm(animal: String) -> bool:
 ## The brochure's lines for hint and public creatures.
 func brochure_lines() -> PackedStringArray:
 	var out := PackedStringArray()
-	for c: String in IDS:
+	for c: String in all_ids:
 		match str(choice.get(c, "")):
 			"hint":
 				out.append(_t("cr_brochure_hint_" + c))
@@ -1048,6 +1060,8 @@ func step_check(stp: Dictionary) -> Dictionary:
 		want = maxi(1, burrows.size())
 	if f == "trail":
 		want = trail_spots().size() if not trail_spots().is_empty() else want
+	if stp.has("spots"):
+		want = s().far.step_total(stp)
 	var n := fact(f)
 	return {"done": n >= want, "n": mini(n, want), "total": want if want > 1 else 0}
 
@@ -1078,7 +1092,7 @@ func step_pos(stp: Dictionary) -> Vector2:
 			return gord_meadow()
 		"percolator", "station":
 			return Vector2.INF
-	return Vector2.INF
+	return s().far.step_pos(stp)
 
 
 ## Conditions for jobs appearing (creature: atoms).
@@ -1098,6 +1112,8 @@ func cond(arg: String) -> bool:
 			return (g.clock.season >= 2 or g.clock.year > 1) and g.wildlife.level_of("magic_deer") != ""
 		"gord_seen":
 			return g.wildlife.level_of("gord_moose") != ""
+		"gord_shown":
+			return str(choice.get("gord", "")) in ["hint", "public"]
 	return fact(arg) > 0
 
 
