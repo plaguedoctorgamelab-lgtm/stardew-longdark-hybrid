@@ -185,7 +185,7 @@ func props_now() -> Array:
 
 func _prop_pos(site: String, p: Dictionary, c: Vector2) -> Vector2:
 	var at: Variant = p.get("at", [0, 0])
-	if at is String and at == "water":
+	if at is String and at in ["water", "river"]:
 		return water_near(site)
 	return c + Vector2(float(at[0]), float(at[1])) + Vector2(0.0, 0.5)
 

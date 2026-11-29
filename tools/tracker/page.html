@@ -64,6 +64,17 @@ textarea { min-height: 70px; resize: vertical; }
 .edit { margin-top: 10px; display: none; }
 .item.open-edit .edit { display: block; }
 .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+.shots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.shot { position: relative; }
+.shot img { display: block; height: 84px; max-width: 160px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; image-rendering: pixelated; }
+.shot button { position: absolute; top: 2px; right: 2px; padding: 0 6px; font-size: 12px; line-height: 18px; background: var(--card); }
+.drop { border: 1px dashed var(--line); border-radius: 7px; padding: 8px 10px; color: var(--muted); font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.drop.over { border-color: var(--accent); color: var(--accent); }
+.drop input[type=file] { display: none; }
+.tag.gametag { color: var(--accent); border-color: var(--accent); }
+.viewer { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 9; cursor: zoom-out; }
+.viewer.show { display: flex; }
+.viewer img { max-width: 96vw; max-height: 92vh; image-rendering: pixelated; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: .92; }
 </style>
@@ -86,6 +97,9 @@ textarea { min-height: 70px; resize: vertical; }
         <div><label for="a-who">From</label><input id="a-who" name="who" placeholder="your name"></div>
         <div class="wide"><label for="a-notes">Notes (how to make it happen, where, what you expected)</label>
           <textarea id="a-notes" name="notes"></textarea></div>
+        <div class="wide"><label>Screenshots</label>
+          <div class="drop" id="a-drop">Paste a picture here (Ctrl+V), drop one on, or <button type="button" data-pick>pick a file</button><input type="file" accept="image/*" multiple></div>
+          <div class="shots" id="a-shots"></div></div>
       </div>
       <div class="row" style="margin-top:10px"><button class="primary" type="submit">Add</button></div>
     </form>
@@ -101,6 +115,7 @@ textarea { min-height: 70px; resize: vertical; }
   <div id="list"></div>
 </main>
 <div class="toast" id="toast"></div>
+<div class="viewer" id="viewer"><img alt=""></div>
 
 <script>
 let state = { items: [], choices: { kind: [], priority: [], status: [] }, version: "" };
@@ -110,6 +125,30 @@ const CLOSED = ["fixed", "won't fix"];
 const PRANK = { high: 0, medium: 1, low: 2 };
 const SRANK = { "in progress": 0, open: 1, fixed: 2, "won't fix": 3 };
 let openEdit = null;
+let pending = [];   // pictures waiting to go with the next Add
+
+async function uploadShot(id, blob) {
+  const r = await fetch(`/api/items/${id}/shots`, { method: "POST", headers: { "Content-Type": blob.type || "image/png" }, body: blob });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+
+function imagesFrom(list) { return [...(list || [])].filter((f) => f.type && f.type.startsWith("image/")); }
+
+function showPending() {
+  $("a-shots").innerHTML = pending.map((b, i) => `<div class="shot"><img src="${URL.createObjectURL(b)}" alt="screenshot ${i + 1}"><button type="button" data-unpend="${i}" title="Remove">×</button></div>`).join("");
+}
+
+// A drop box: paste, drop or pick. `take` gets the image files.
+function wireDrop(box, take) {
+  const input = box.querySelector("input[type=file]");
+  box.querySelector("[data-pick]").addEventListener("click", () => input.click());
+  input.addEventListener("change", () => { take(imagesFrom(input.files)); input.value = ""; });
+  box.addEventListener("dragover", (e) => { e.preventDefault(); box.classList.add("over"); });
+  box.addEventListener("dragleave", () => box.classList.remove("over"));
+  box.addEventListener("drop", (e) => { e.preventDefault(); box.classList.remove("over"); take(imagesFrom(e.dataTransfer.files)); });
+}
 
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
@@ -143,6 +182,7 @@ async function refresh() {
        <a class="btn primary" href="/download">Download zip</a>`
     : `<div><b>No build yet</b><div class="meta">The zip appears here once one is exported.</div></div>`;
   render();
+  wireEditDrops();
 }
 
 function render() {
@@ -174,6 +214,8 @@ function row(it) {
       <span class="tag">${esc(it.created)}</span>
     </div>
     ${it.notes ? `<div class="notes">${esc(it.notes)}</div>` : ""}
+    ${(it.shots || []).length ? `<div class="shots">${it.shots.map((n) => `<div class="shot"><img src="/shots/${esc(n)}" loading="lazy" alt="screenshot" data-view="/shots/${esc(n)}">${openEdit === it.id ? `<button type="button" data-act="unshot" data-shot="${esc(n)}" title="Remove">×</button>` : ""}</div>`).join("")}</div>` : ""}
+    ${it.report ? `<div class="tags"><a class="tag gametag" href="/reports/${esc(it.report)}" target="_blank">game state and save (F9)</a></div>` : ""}
     ${fixed || it.fix || it.check ? `<div class="fixbox">
       <div class="head">${fixed ? `✓ Fixed${it.fixed_in ? " in " + esc(it.fixed_in) : ""}` : "Lab notes"}</div>
       ${it.fix ? `<div class="lbl">What was changed</div><div class="txt">${esc(it.fix)}</div>` : ""}
@@ -189,6 +231,8 @@ function row(it) {
         <div class="wide"><label>Notes</label><textarea name="notes">${esc(it.notes)}</textarea></div>
         <div class="wide"><label>What was changed</label><textarea name="fix">${esc(it.fix || "")}</textarea></div>
         <div class="wide"><label>How to check</label><textarea name="check">${esc(it.check || "")}</textarea></div>
+        <div class="wide"><label>Add screenshots</label>
+          <div class="drop" data-drop="${it.id}">Paste (Ctrl+V), drop, or <button type="button" data-pick>pick a file</button><input type="file" accept="image/*" multiple></div></div>
       </div>
       <div class="row" style="margin-top:8px">
         <button class="primary" type="submit">Save</button>
@@ -204,17 +248,23 @@ $("add").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   try {
-    await api("POST", "/api/items", f);
+    const item = await api("POST", "/api/items", f);
     try { localStorage.setItem("tracker-who", f.who || ""); } catch (err) {}
+    let failed = 0;
+    for (const b of pending) { try { await uploadShot(item.id, b); } catch (err) { failed++; } }
+    pending = []; showPending();
     $("a-title").value = ""; $("a-notes").value = "";
-    toast("Added"); refresh();
+    toast(failed ? `Added, but ${failed} picture(s) didn't send` : "Added"); refresh();
   } catch (err) { toast(err.message); }
 });
 
 $("list").addEventListener("click", async (e) => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const id = +e.target.closest(".item").dataset.id;
-  if (el.dataset.act === "toggle") { openEdit = openEdit === id ? null : id; render(); }
+  if (el.dataset.act === "toggle") { openEdit = openEdit === id ? null : id; render(); wireEditDrops(); }
+  if (el.dataset.act === "unshot" && confirm("Take this picture off the item?")) {
+    await api("DELETE", `/api/items/${id}/shots/${el.dataset.shot}`); toast("Picture removed"); await refresh(); wireEditDrops();
+  }
   if (el.dataset.act === "delete" && confirm(`Delete #${id}? This can't be undone.`)) {
     await api("DELETE", `/api/items/${id}`); openEdit = null; toast("Deleted"); refresh();
   }
@@ -235,6 +285,35 @@ $("list").addEventListener("submit", async (e) => {
   try { await api("PUT", `/api/items/${id}`, Object.fromEntries(new FormData(e.target))); openEdit = null; toast("Saved"); refresh(); }
   catch (err) { toast(err.message); }
 });
+
+async function addToItem(id, files) {
+  if (!files.length) return;
+  try { for (const b of files) await uploadShot(id, b); toast(files.length > 1 ? `${files.length} pictures added` : "Picture added"); }
+  catch (err) { toast(err.message); }
+  await refresh(); wireEditDrops();
+}
+
+function wireEditDrops() {
+  document.querySelectorAll("[data-drop]").forEach((box) => { if (!box.dataset.wired) { box.dataset.wired = "1"; wireDrop(box, (fs) => addToItem(+box.dataset.drop, fs)); } });
+}
+
+wireDrop($("a-drop"), (fs) => { pending.push(...fs); showPending(); });
+$("a-shots").addEventListener("click", (e) => { const b = e.target.closest("[data-unpend]"); if (b) { pending.splice(+b.dataset.unpend, 1); showPending(); } });
+
+// Ctrl+V anywhere: into the open item if one is being edited, else the new one.
+document.addEventListener("paste", (e) => {
+  const files = imagesFrom([...(e.clipboardData?.items || [])].filter((i) => i.kind === "file").map((i) => i.getAsFile()));
+  if (!files.length) return;
+  e.preventDefault();
+  if (openEdit !== null) addToItem(openEdit, files);
+  else { pending.push(...files); showPending(); toast("Picture ready: it goes with Add"); }
+});
+
+document.addEventListener("click", (e) => {
+  const img = e.target.closest("[data-view]");
+  if (img) { $("viewer").querySelector("img").src = img.dataset.view; $("viewer").classList.add("show"); }
+});
+$("viewer").addEventListener("click", () => $("viewer").classList.remove("show"));
 
 ["f-q", "f-kind", "f-status", "f-priority"].forEach((id) => $(id).addEventListener("input", render));
 refresh();

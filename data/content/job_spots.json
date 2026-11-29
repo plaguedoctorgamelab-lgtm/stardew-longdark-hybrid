@@ -384,6 +384,53 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "birch_float",
+   "where": "outdoor",
+   "pos": [
+    1092,
+    972
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {
+    "planks": 4,
+    "rope": 2
+   },
+   "verb": "fb_verb_birch_float",
+   "done_text": "fb_done_birch_float",
+   "minutes": 90,
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "jawbone_bathroom",
+   "where": "outdoor",
+   "pos": [
+    1316,
+    970
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "sprite": "",
+   "sprite_done": "fac_bathroom",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 6,
+    "roofing": 2
+   },
+   "verb": "fb_verb_jawbone_bathroom",
+   "done_text": "fb_done_jawbone_bathroom",
+   "minutes": 90,
+   "_6b": "0.9.11"
+  },
+  {
    "id": "pond_dock",
    "where": "outdoor",
    "size": [

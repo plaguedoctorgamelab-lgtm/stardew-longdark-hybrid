@@ -54,6 +54,12 @@ func _run() -> void:
 	main.dialog.visible = false
 	_season(s, 1, 5)
 	s.debug_far_bank("bridge")
+	var args := OS.get_cmdline_user_args()
+	var wave := int(args[0]) if not args.is_empty() else 1
+	if wave == 2:
+		await _wave2(s)
+		quit(0)
+		return
 	# Wave 1: the Hollow Giant, mended, and inside.
 	s.debug_repair_all("hollow_giant", true)
 	_at(s, "hollow_giant", Vector2(0, 3), 11 * 60)
@@ -80,3 +86,22 @@ func _run() -> void:
 	s.outdoor_pos = s.jobs.spot_pos("outlook_telescope") + Vector2(-2, 1)
 	await _shot("5_telescope")
 	quit(0)
+
+
+func _wave2(s: GameSession) -> void:
+	_season(s, 1, 5)
+	s.debug_repair_all("hemlock_tower", true)
+	_at(s, "hemlock_tower", Vector2(0, 3), 11 * 60)
+	await _shot("w2_1_hemlock_tower")
+	s.debug_far_site("birch_point", "open")
+	s.jobs.spots_done["birch_float"] = true
+	s.jobs.spots_changed.emit()
+	_at(s, "birch_point", Vector2(0, 1), 13 * 60)
+	await _shot("w2_2_birch_point")
+	s.clock.day = 5
+	_at(s, "left_eye_island", Vector2(-2, 3), 7 * 60)
+	await _shot("w2_3_left_eye_bears")
+	_at(s, "upfalls", Vector2(1, 2), 23 * 60)
+	await _shot("w2_4_upfalls_night")
+	_at(s, "wisp_fen", Vector2(0, 2), int((s.tuning.value("light.sun.summer") as Array)[1]) + 15)
+	await _shot("w2_5_wisp_fen_dusk")

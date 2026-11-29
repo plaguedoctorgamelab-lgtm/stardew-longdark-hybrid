@@ -392,6 +392,11 @@ def _place_sites(R, C, P, ground, r3, hill):
         if "island" in cfg:
             p = R.landmarks[cfg["island"]]
             pts["site_" + sid] = [int(p[0]), int(p[1])]
+            # A glade round the island's spot, for its spring, light or cave.
+            for t in disc(p[0], p[1], cfg.get("clear", 0)):
+                if R.objects.get(t) in TREES and ground[t[1]][t[0]] not in WET:
+                    R.objects.pop(t)
+                    R.solid[t[1]][t[0]] = False
             continue
         if cfg.get("hill"):
             pts["site_" + sid] = [int(hill[0]), int(hill[1])]

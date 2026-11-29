@@ -492,6 +492,21 @@
     "count": 1
    },
    "learned": "card"
+  },
+  {
+   "id": "wisp_lantern",
+   "name": "recipe_wisp_lantern",
+   "station": "anywhere",
+   "inputs": {
+    "window_glass": 1,
+    "pine_resin_candle": 1
+   },
+   "result": {
+    "item": "wisp_lantern",
+    "count": 3
+   },
+   "learned": "start",
+   "_6b": "0.9.11"
   }
  ]
 }

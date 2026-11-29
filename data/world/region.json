@@ -629,11 +629,12 @@
     "structure": "hemlock_tower"
    },
    "left_eye_island": {
-    "island": "left_eye_island"
+    "island": "left_eye_island",
+    "clear": 7
    },
    "upfalls": {
     "c": [
-     894,
+     874,
      800
     ],
     "clear": 4
@@ -680,10 +681,12 @@
     }
    },
    "right_eye_island": {
-    "island": "right_eye_island"
+    "island": "right_eye_island",
+    "clear": 6
    },
    "nose_island": {
-    "island": "nose_island"
+    "island": "nose_island",
+    "clear": 5
    }
   }
  }

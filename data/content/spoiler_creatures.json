@@ -84,6 +84,36 @@
     "hot_chocolate"
    ],
    "wont": []
+  },
+  {
+   "id": "bears",
+   "loves": [
+    "berry_pie"
+   ],
+   "likes": [
+    "berries",
+    "apple",
+    "honey"
+   ],
+   "wont": [
+    "coffee",
+    "hot_soup"
+   ],
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "wisps",
+   "loves": [
+    "pine_resin_candle"
+   ],
+   "likes": [
+    "glowcap_lantern",
+    "honey"
+   ],
+   "wont": [
+    "coffee"
+   ],
+   "_6b": "0.9.11"
   }
  ]
 }

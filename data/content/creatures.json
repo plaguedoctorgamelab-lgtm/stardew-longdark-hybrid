@@ -28,6 +28,55 @@
    "animal": "gord_moose",
    "job": "cj_gord",
    "stays": "stay"
+  },
+  {
+   "id": "bears",
+   "name": "cr_name_bears",
+   "animal": "bear",
+   "job": "cj_bears",
+   "stays": "stay",
+   "far": true,
+   "site": "left_eye_island",
+   "choice": false,
+   "out": {
+    "sprite": "animal_bear",
+    "n": 2,
+    "phases": [
+     "dawn",
+     "day"
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "wisps",
+   "name": "cr_name_wisps",
+   "animal": "wisp",
+   "job": "cj_wisps",
+   "stays": "stay",
+   "far": true,
+   "site": "wisp_fen",
+   "choice": true,
+   "out": {
+    "sprite": "creature_wisp",
+    "n": 5,
+    "phases": [
+     "dusk",
+     "night"
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "_6b": "0.9.11"
   }
  ]
 }

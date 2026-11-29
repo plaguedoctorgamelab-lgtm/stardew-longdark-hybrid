@@ -167,10 +167,21 @@ def do_H4(folder):
     P.person(s, [901, 8, 1305, 1011], "patron_skater")
 
 
+def guide_sheets():
+    """The guide's sheets for the new creatures: the animals' layout, a row
+    of frames for each of three facings (from the pictures cut above)."""
+    from pngio import read_png
+    for src, name, fw, fh in (("creature_wisp", "animal_wisp", 8, 12), ("npc_elf", "animal_elf", 16, 16), ("npc_sprite", "animal_sprite_folk", 16, 16)):
+        w, h, px = read_png(os.path.join(C.FINAL, src + ".png"))
+        row = bytes(px[:w * fh * 4])
+        C.save(name, w, fh * 3, bytearray(row * 3))
+
+
 def main():
     folder = sys.argv[1]
     for f in (do_G4, do_G5, do_G6, do_G7, do_H1, do_H2, do_H3, do_H4):
         f(folder)
+    guide_sheets()
 
 
 if __name__ == "__main__":

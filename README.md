@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.10** (see [Version history](#version-history)). The
+**Current version: 0.9.11** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,23 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.11 (29 November 2026): Phase 6b, wave 2: summer on the far bank
+
+Built to `docs/Phase 6b Spec.md`, section 3. Wave 2's jobs reach the clipboard from the 1st of summer.
+
+- **Birch Point:** raise the old swim raft (planks and rope). Umbrellas go up in summer, and a skating sign once the lake freezes. Day visitors come in summer and winter.
+- **Jawbone Campground:** mend the bathroom. The park's biggest campground (closed in winter) earns camping permits.
+- **Hemlock Tower:** a second fire tower with a stone base, a bunk and the lake's radio. X at the radio gives the lake's forecast: when it freezes, when the ice is safe, the melt, wind on the lake.
+- **Left Eye Island and the bears:**
+  - Odd days are the bears' and even days the visitors'.
+  - The bears' job: watch at two different hours, an hour near them on three dawns, work out what they want (X at the spring), then put up the timetable (2 planks).
+  - In winter they sleep in their den, and a soak in the spring warms the ranger right through.
+  - It's reached by canoe or over the ice: an island's reach step is done once it's found, and its sign can stand anywhere near it.
+- **Upfalls** (on the river above the bridge): after dark, X at the falls lifts you to the ledge, and X again floats you down. The first time, the ledge's view maps the river to the north, and there's a heron feather in the nest.
+- **Wisp Fen and the wisps:** the wisps' job ends with a wisp lantern on each of the three fen pools. Wisp lanterns are made anywhere: a pane of glass and a pine-resin candle make three.
+- **Lost visitors:** now and then in summer and autumn, at dusk, a visitor on the far bank wanders off and sits on a log. Find them for a tip. Once the wisps are settled, they lead them back at night.
+- The islands are cleared round their spots, and the guide has sheets for the new creatures.
 
 ### 0.9.10 (29 November 2026): Phase 6b, wave 1: the Hollow Giant and the Beaver Ponds
 

@@ -1384,6 +1384,385 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "open_birch_point",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_birch_point",
+   "note": "jnote_open_birch_point",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:birch_point",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_birch_point",
+     "site": "birch_point"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_birch_point",
+     "site": "birch_point"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_birch_point",
+     "spot": "birch_float"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_birch_point",
+     "site": "birch_point"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_birch_point",
+     "site": "birch_point"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_birch_point",
+     "site": "birch_point"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "birch_point"
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "open_jawbone_campground",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_jawbone_campground",
+   "note": "jnote_open_jawbone_campground",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:jawbone_campground",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_jawbone_campground",
+     "site": "jawbone_campground"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_jawbone_campground",
+     "site": "jawbone_campground"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_jawbone_campground",
+     "spot": "jawbone_bathroom"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_jawbone_campground",
+     "site": "jawbone_campground"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_jawbone_campground",
+     "site": "jawbone_campground"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_jawbone_campground",
+     "site": "jawbone_campground"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "jawbone_campground"
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "open_hemlock_tower",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_hemlock_tower",
+   "note": "jnote_open_hemlock_tower",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:hemlock_tower",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_hemlock_tower",
+     "site": "hemlock_tower"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_hemlock_tower",
+     "site": "hemlock_tower"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_hemlock_tower",
+     "structure": "hemlock_tower"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_hemlock_tower",
+     "site": "hemlock_tower"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_hemlock_tower",
+     "site": "hemlock_tower"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_hemlock_tower",
+     "site": "hemlock_tower"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "hemlock_tower"
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "open_left_eye_island",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_left_eye_island",
+   "note": "jnote_open_left_eye_island",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:left_eye_island",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_left_eye_island",
+     "site": "left_eye_island"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_left_eye_island",
+     "site": "left_eye_island"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_left_eye_island",
+     "site": "left_eye_island"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_left_eye_island",
+     "site": "left_eye_island"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_left_eye_island",
+     "site": "left_eye_island"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "left_eye_island"
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "open_upfalls",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_upfalls",
+   "note": "jnote_open_upfalls",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:upfalls",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_upfalls",
+     "site": "upfalls"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_upfalls",
+     "site": "upfalls"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_upfalls",
+     "site": "upfalls"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_upfalls",
+     "site": "upfalls"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_upfalls",
+     "site": "upfalls"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_upfalls",
+     "site": "upfalls"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "upfalls"
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "open_wisp_fen",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_wisp_fen",
+   "note": "jnote_open_wisp_fen",
+   "size": "large",
+   "appears": "far:wave:2 or site_found:wisp_fen",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_wisp_fen",
+     "site": "wisp_fen"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_wisp_fen",
+     "site": "wisp_fen"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_wisp_fen",
+     "site": "wisp_fen"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_wisp_fen",
+     "site": "wisp_fen"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_wisp_fen",
+     "site": "wisp_fen"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_wisp_fen",
+     "site": "wisp_fen"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": {
+    "rumor": "wisp_fen"
+   },
+   "_6b": "0.9.11"
+  },
+  {
    "id": "piece_pond_dock",
    "type": "exploring",
    "giver": "chief",

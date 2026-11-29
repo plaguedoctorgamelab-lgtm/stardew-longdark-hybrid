@@ -140,6 +140,102 @@
     "rumor": true
    },
    "_6b": "0.9.10"
+  },
+  {
+   "id": "birch_point",
+   "name": "landmark_birch_point",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_birch_point",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "jawbone_campground",
+   "name": "landmark_jawbone_campground",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_jawbone_campground",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "hemlock_tower",
+   "name": "landmark_hemlock_tower",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_hemlock_tower",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "left_eye_island",
+   "name": "landmark_left_eye_island",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_left_eye_island",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "upfalls",
+   "name": "landmark_upfalls",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_upfalls",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "wisp_fen",
+   "name": "landmark_wisp_fen",
+   "kind": "site",
+   "reveal_radius": 20,
+   "hint": {
+    "text": "landmark_hint_wisp_fen",
+    "offset": [
+     7,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_6b": "0.9.11"
   }
  ]
 }

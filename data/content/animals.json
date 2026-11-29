@@ -1010,6 +1010,44 @@
    "glow": "creature_magic_owl_glow"
   },
   {
+   "id": "wisp",
+   "kind": "cousin",
+   "cousin_of": "",
+   "hours": [
+    "dusk",
+    "night"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "chance": 0.0,
+   "shy": 0.0,
+   "speed": 1.0,
+   "frame": [
+    8,
+    12
+   ],
+   "cols": 4,
+   "sprite": "animal_wisp",
+   "park": true,
+   "chips": [
+    "chip_night"
+   ],
+   "name": "animal_wisp",
+   "line": "guide_line_wisp",
+   "ground": [],
+   "group": [
+    1,
+    1
+   ],
+   "homes": 0,
+   "eats": "",
+   "_6b": "0.9.11"
+  },
+  {
    "id": "beaver",
    "kind": "animal",
    "cousin_of": "",

@@ -234,6 +234,114 @@
      "n": 50
     }
    ]
+  },
+  {
+   "id": "cj_bears",
+   "type": "creature",
+   "giver": "creature",
+   "appears": "site_found:left_eye_island",
+   "name": "cj_bears",
+   "note": "cjnote_bears",
+   "size": "large",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "wait_at",
+     "label": "cjs_bears_0",
+     "fact": "bears_watched",
+     "n": 2,
+     "phase": "distinct",
+     "at": "site:left_eye_island"
+    },
+    {
+     "kind": "be_near",
+     "label": "cjs_bears_1",
+     "fact": "near:bears",
+     "n": 3,
+     "at": "site:left_eye_island"
+    },
+    {
+     "kind": "wait_at",
+     "label": "cjs_bears_2",
+     "fact": "bears_learned",
+     "phase": "x",
+     "at": "site:left_eye_island"
+    },
+    {
+     "kind": "bring",
+     "label": "cjs_bears_3",
+     "fact": "bears_timetable",
+     "item": "planks",
+     "count": 2,
+     "gate": true,
+     "at": "site:left_eye_island"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 50
+    },
+    {
+     "kind": "money",
+     "n": 60
+    }
+   ],
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "cj_wisps",
+   "type": "creature",
+   "giver": "creature",
+   "appears": "site_found:wisp_fen",
+   "name": "cj_wisps",
+   "note": "cjnote_wisps",
+   "size": "large",
+   "season": "until_done",
+   "steps": [
+    {
+     "kind": "wait_at",
+     "label": "cjs_wisps_0",
+     "fact": "wisps_watched",
+     "phase": "dusk",
+     "at": "site:wisp_fen"
+    },
+    {
+     "kind": "feed",
+     "label": "cjs_wisps_1",
+     "fact": "fed_love:wisps",
+     "at": "site:wisp_fen"
+    },
+    {
+     "kind": "lay_trail",
+     "label": "cjs_wisps_2",
+     "fact": "wisp_lanterns",
+     "item": "wisp_lantern",
+     "spots": "fen_pools",
+     "at": "site:wisp_fen"
+    },
+    {
+     "kind": "wait_at",
+     "label": "cjs_wisps_3",
+     "fact": "wisps_gathered",
+     "phase": "dusk",
+     "gate": true,
+     "at": "site:wisp_fen"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 50
+    },
+    {
+     "kind": "money",
+     "n": 60
+    }
+   ],
+   "_6b": "0.9.11"
   }
  ]
 }

@@ -77,7 +77,7 @@ SITES = [
      "earn": {"source": "tour", "n": [1, 3], "seasons": ["summer", "autumn"], "days": "even"}, "rewards_money": 120},
     {"id": "upfalls", "wave": 2, "name": "Upfalls", "hint": "Falls?", "settle": "fact:upfalls_ledge",
      "note": "A page of the last ranger's journal: \"Waterfall on the river above the bridge. Pretty by day. Do not go there after dark unless you want to go UP.\"",
-     "props": [{"sprite": "obj_upfalls_day", "frames": 4, "fps": 6, "night": "obj_upfalls_night", "at": [-5, 0], "size": [0, 0]},
+     "props": [{"sprite": "obj_upfalls_day", "frames": 4, "fps": 6, "night": "obj_upfalls_night", "at": "river", "size": [0, 0]},
                {"sprite": "obj_upfalls_ledge", "at": [0, -4], "size": [0, 0]}],
      "earn": {"source": "tour", "n": [1, 3], "seasons": ["spring", "summer", "autumn"]}, "rewards_money": 100},
     {"id": "wisp_fen", "wave": 2, "name": "Wisp Fen", "hint": "Lights?", "settle": "job:cj_wisps",
@@ -411,7 +411,7 @@ def main():
         if c["animal"] not in ("bear", "raccoon"):
             fw, fh, cols = {"sprite_folk": (16, 16, 4), "elf": (16, 16, 4), "wisp": (8, 12, 4)}[c["animal"]]
             animals["rows"].append(tagged({"id": c["animal"], "kind": "cousin", "cousin_of": "", "hours": c["out"]["phases"], "seasons": c["out"]["seasons"],
-                                           "chance": 0.0, "shy": 0.0, "speed": 1.0, "frame": [fw, fh], "cols": cols, "sprite": c["out"]["sprite"], "park": True,
+                                           "chance": 0.0, "shy": 0.0, "speed": 1.0, "frame": [fw, fh], "cols": cols, "sprite": "animal_" + c["animal"], "park": True,
                                            "chips": ["chip_night"], "name": text("animal_" + c["animal"], c["name"][4:].capitalize() if c["name"].startswith("The ") else c["name"]),
                                            "line": text("guide_line_" + c["animal"], c["line"]), "ground": [], "group": [1, 1], "homes": 0, "eats": ""}, b))
     if wave >= 1:
@@ -524,6 +524,7 @@ FAR_TEXT = {
     "far_dial": "You turn the dial past the park station. Static, static... and then, very quietly, a voice reading tomorrow's weather: {weather}.",
     "far_dial_stuck": "The tuning dial is stuck fast.",
     "jt_kind_settle": "Settle",
+    "recipe_use_wisp_lantern": "Three lanterns to set on Wisp Fen's pools, for the wisps.",
     "item_desc_starlight_jar": "A few points of starlight, corked. Sprite goods: a magic ingredient.",
     "item_desc_dew_pearl": "Morning dew that forgot to evaporate. Sprite goods: a magic ingredient.",
     "item_desc_moonmoss": "Pale silver moss that grows only where moonlight pools. A magic ingredient.",
@@ -541,7 +542,7 @@ FAR_TEXT = {
     "repair_step_hg_door": "Rehang the round door",
     "repair_step_hg_window": "Glaze the little window",
     "repair_step_hg_sweep": "Sweep out the leaves",
-    "far_step_counted": "That counts, for {name}.",
+    "far_step_counted": "That counts ({name}).",
     "far_bring_needs": "You'll need {n} {item} for this.",
     "far_due_leftovers": "any food, in the bin",
     "far_post_full": "That shelter's mailbox is full until morning.",

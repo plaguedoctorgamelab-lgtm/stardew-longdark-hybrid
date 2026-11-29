@@ -91,6 +91,93 @@
    "wave": 1,
    "reach": "trail",
    "_6b": "0.9.10"
+  },
+  {
+   "id": "birch_point",
+   "name": "landmark_birch_point",
+   "structure": "",
+   "landmark": "birch_point",
+   "spot": [
+    1092,
+    970
+   ],
+   "magic": false,
+   "wave": 2,
+   "reach": "trail",
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "jawbone_campground",
+   "name": "landmark_jawbone_campground",
+   "structure": "",
+   "landmark": "jawbone_campground",
+   "spot": [
+    1312,
+    972
+   ],
+   "magic": false,
+   "wave": 2,
+   "reach": "trail",
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "hemlock_tower",
+   "name": "landmark_hemlock_tower",
+   "structure": "hemlock_tower",
+   "landmark": "hemlock_tower",
+   "spot": [
+    1174,
+    670
+   ],
+   "magic": false,
+   "wave": 2,
+   "reach": "trail",
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "left_eye_island",
+   "name": "landmark_left_eye_island",
+   "structure": "",
+   "landmark": "left_eye_island",
+   "spot": [
+    1142,
+    787
+   ],
+   "magic": true,
+   "wave": 2,
+   "reach": "water",
+   "settle": "job:cj_bears",
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "upfalls",
+   "name": "landmark_upfalls",
+   "structure": "",
+   "landmark": "upfalls",
+   "spot": [
+    876,
+    642
+   ],
+   "magic": true,
+   "wave": 2,
+   "reach": "trail",
+   "settle": "fact:upfalls_ledge",
+   "_6b": "0.9.11"
+  },
+  {
+   "id": "wisp_fen",
+   "name": "landmark_wisp_fen",
+   "structure": "",
+   "landmark": "wisp_fen",
+   "spot": [
+    970,
+    752
+   ],
+   "magic": true,
+   "wave": 2,
+   "reach": "trail",
+   "settle": "job:cj_wisps",
+   "_6b": "0.9.11"
   }
  ]
 }

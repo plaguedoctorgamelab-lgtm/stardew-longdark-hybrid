@@ -69,6 +69,328 @@
    "name": "landmark_beaver_ponds"
   },
   {
+   "id": "birch_point",
+   "wave": 2,
+   "spot": [
+    1092,
+    970
+   ],
+   "props": [
+    {
+     "sprite": "obj_beach_umbrella",
+     "at": [
+      -3,
+      1
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "season:summer and site_open:birch_point"
+    },
+    {
+     "sprite": "obj_beach_umbrella",
+     "at": [
+      2,
+      2
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "season:summer and site_open:birch_point"
+    },
+    {
+     "sprite": "obj_swim_float",
+     "at": "water",
+     "size": [
+      0,
+      0
+     ],
+     "shows": "spot_done:birch_float and far:not_frozen"
+    },
+    {
+     "sprite": "obj_sign_skating",
+     "at": [
+      3,
+      -1
+     ],
+     "size": [
+      1,
+      1
+     ],
+     "shows": "far:frozen and site_open:birch_point"
+    }
+   ],
+   "earn": {
+    "source": "entrance",
+    "n": [
+     2,
+     5
+    ],
+    "seasons": [
+     "summer",
+     "winter"
+    ]
+   },
+   "name": "landmark_birch_point"
+  },
+  {
+   "id": "jawbone_campground",
+   "wave": 2,
+   "spot": [
+    1312,
+    972
+   ],
+   "props": [
+    {
+     "sprite": "fac_campground_big",
+     "at": [
+      -1,
+      1
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "site_open:jawbone_campground and not:season:winter"
+    },
+    {
+     "sprite": "fac_campground_big_winter",
+     "at": [
+      -1,
+      1
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "site_open:jawbone_campground and season:winter"
+    }
+   ],
+   "earn": {
+    "source": "camping",
+    "n": [
+     3,
+     8
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "name": "landmark_jawbone_campground"
+  },
+  {
+   "id": "hemlock_tower",
+   "wave": 2,
+   "spot": [
+    1174,
+    670
+   ],
+   "props": [],
+   "earn": null,
+   "name": "landmark_hemlock_tower"
+  },
+  {
+   "id": "left_eye_island",
+   "wave": 2,
+   "spot": [
+    1142,
+    787
+   ],
+   "props": [
+    {
+     "sprite": "obj_hot_spring",
+     "frames": 2,
+     "fps": 1.5,
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      3,
+      1
+     ],
+     "shows": "not:far:bears_bathing"
+    },
+    {
+     "sprite": "obj_hot_spring_bear",
+     "frames": 2,
+     "fps": 0.7,
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      3,
+      1
+     ],
+     "shows": "far:bears_bathing"
+    },
+    {
+     "sprite": "obj_spa_timetable",
+     "at": [
+      3,
+      1
+     ],
+     "size": [
+      1,
+      1
+     ],
+     "shows": "far:fact:bears_timetable"
+    },
+    {
+     "sprite": "obj_bear_den",
+     "at": [
+      -4,
+      -3
+     ],
+     "size": [
+      3,
+      1
+     ],
+     "shows": "season:winter"
+    },
+    {
+     "sprite": "obj_island_rock_1",
+     "at": [
+      5,
+      -2
+     ],
+     "size": [
+      1,
+      1
+     ]
+    },
+    {
+     "sprite": "obj_island_rock_3",
+     "at": [
+      -6,
+      2
+     ],
+     "size": [
+      1,
+      1
+     ]
+    }
+   ],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     3
+    ],
+    "seasons": [
+     "summer",
+     "autumn"
+    ],
+    "days": "even"
+   },
+   "name": "landmark_left_eye_island"
+  },
+  {
+   "id": "upfalls",
+   "wave": 2,
+   "spot": [
+    876,
+    642
+   ],
+   "props": [
+    {
+     "sprite": "obj_upfalls_day",
+     "frames": 4,
+     "fps": 6,
+     "night": "obj_upfalls_night",
+     "at": "river",
+     "size": [
+      0,
+      0
+     ]
+    },
+    {
+     "sprite": "obj_upfalls_ledge",
+     "at": [
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      0
+     ]
+    }
+   ],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     3
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "name": "landmark_upfalls"
+  },
+  {
+   "id": "wisp_fen",
+   "wave": 2,
+   "spot": [
+    970,
+    752
+   ],
+   "props": [
+    {
+     "sprite": "obj_fen_pool",
+     "at": [
+      -3,
+      1
+     ],
+     "size": [
+      2,
+      1
+     ]
+    },
+    {
+     "sprite": "obj_fen_pool",
+     "at": [
+      3,
+      -2
+     ],
+     "size": [
+      2,
+      1
+     ]
+    },
+    {
+     "sprite": "obj_fen_pool",
+     "at": [
+      1,
+      3
+     ],
+     "size": [
+      2,
+      1
+     ]
+    }
+   ],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     2
+    ],
+    "seasons": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "name": "landmark_wisp_fen"
+  },
+  {
    "id": "piece_pond_dock",
    "piece": true,
    "spot": [
@@ -176,5 +498,5 @@
   "bottle_cap",
   "lost_mitten"
  ],
- "wave": 1
+ "wave": 2
 }

@@ -11934,6 +11934,321 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "landmark_birch_point",
+   "text": "Birch Point",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_birch_point",
+   "text": "Beach?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_birch_point",
+   "text": "Find Birch Point",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_birch_point",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_repair_birch_point",
+   "text": "Raise the old swim raft: planks and rope",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_birch_float",
+   "text": "Raise the raft",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_birch_float",
+   "text": "The swim raft floats again, anchored off the beach.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_birch_point",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_birch_point",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_birch_point",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_birch_point",
+   "text": "Open Birch Point",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_birch_point",
+   "text": "A page of the last ranger's journal: \"West end of the lake's jaw: white birches, a sand beach, the warmest water in the park. Somebody's old swim raft is sunk off the point.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_jawbone_campground",
+   "text": "Jawbone Campground",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_jawbone_campground",
+   "text": "Campground?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_jawbone_campground",
+   "text": "Find Jawbone Campground",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_jawbone_campground",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_repair_jawbone_campground",
+   "text": "Mend the bathroom: hammer",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_verb_jawbone_bathroom",
+   "text": "Repair",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "fb_done_jawbone_bathroom",
+   "text": "The campground's bathroom has a roof again.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_jawbone_campground",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_jawbone_campground",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_jawbone_campground",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_jawbone_campground",
+   "text": "Open Jawbone Campground",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_jawbone_campground",
+   "text": "A page of the last ranger's journal: \"Along the jaw of the lake: a campground, the biggest the park ever had. Fire rings still there. Bathroom roof is in the lake.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hemlock_tower",
+   "text": "Hemlock Tower",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_hemlock_tower",
+   "text": "Tower?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_hemlock_tower",
+   "text": "Find Hemlock Tower",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_hemlock_tower",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_repair_hemlock_tower",
+   "text": "Mend the stair and the cab: hammer",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_hemlock_tower",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_hemlock_tower",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_hemlock_tower",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_hemlock_tower",
+   "text": "Open Hemlock Tower",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_hemlock_tower",
+   "text": "A page of the last ranger's journal: \"Second fire tower, on the rise above the lake. Stone bottom, fish on the roof. From the cab you can see the whole lake. The radio picks up the lake's weather, which is its own thing.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_left_eye_island",
+   "text": "Left Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_left_eye_island",
+   "text": "Hot spring?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_left_eye_island",
+   "text": "Find Left Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_left_eye_island",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_left_eye_island",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_left_eye_island",
+   "text": "Settle things with the bears",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_left_eye_island",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_left_eye_island",
+   "text": "Open Left Eye Island",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_left_eye_island",
+   "text": "A page of the last ranger's journal: \"Hot spring on the left eye island. Never freezes. Bears think it's theirs. They are not wrong.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_upfalls",
+   "text": "Upfalls",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_upfalls",
+   "text": "Falls?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_upfalls",
+   "text": "Find Upfalls",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_upfalls",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_upfalls",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_upfalls",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_upfalls",
+   "text": "Ride the falls up to the ledge, after dark",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_upfalls",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_upfalls",
+   "text": "Open Upfalls",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_upfalls",
+   "text": "A page of the last ranger's journal: \"Waterfall on the river above the bridge. Pretty by day. Do not go there after dark unless you want to go UP.\"",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_wisp_fen",
+   "text": "Wisp Fen",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "landmark_hint_wisp_fen",
+   "text": "Lights?",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_find_wisp_fen",
+   "text": "Find Wisp Fen",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_map_wisp_fen",
+   "text": "Map it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_join_wisp_fen",
+   "text": "Join it to the park's trails",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_sign_wisp_fen",
+   "text": "Put up a sign naming it",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_settle_wisp_fen",
+   "text": "Settle the wisps",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "js_open_wisp_fen",
+   "text": "Declare it open",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jn_open_wisp_fen",
+   "text": "Open Wisp Fen",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "jnote_open_wisp_fen",
+   "text": "A page of the last ranger's journal: \"Little lights over the fen east of the beaver ponds, at dusk. I lost my good gloves on the far bank. Found them at the fen three days later, folded.\"",
+   "_6b": "0.9.10"
+  },
+  {
    "id": "fb_verb_pond_dock",
    "text": "Build",
    "_6b": "0.9.10"
@@ -12059,6 +12374,116 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "cr_name_bears",
+   "text": "The bears at the spring",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_bears_0",
+   "text": "Watch the spring at two different hours",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_bears_1",
+   "text": "Spend an hour near the bears at dawn, three days",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_bears_2",
+   "text": "Work out what they want: X at the spring",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_bears_3",
+   "text": "Put up a timetable they can read: 2 planks",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cj_bears",
+   "text": "The bears' timetable",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjnote_bears",
+   "text": "The bears at the hot spring chase visitors off. Politely. Firmly. Find out what they want.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_hint_bears",
+   "text": "Strange lights and small voices are reported on the far bank.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_public_bears",
+   "text": "See the bears at the spring on the far bank!",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_five_bears",
+   "text": "Five paw hearts. The bears at the spring treat you as one of their own now. Something small and kind is waiting at the nearest shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_name_wisps",
+   "text": "The wisps",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_wisps_0",
+   "text": "Watch the lights at dusk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_wisps_1",
+   "text": "Find what draws them: give them something",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_wisps_2",
+   "text": "Set a wisp lantern on each fen pool",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjs_wisps_3",
+   "text": "Wait at the fen at dusk",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cj_wisps",
+   "text": "Coax the wisps",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cjnote_wisps",
+   "text": "Things lost on the far bank turn up at the fen. So, perhaps, could people.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_hint_wisps",
+   "text": "Strange lights and small voices are reported on the far bank.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "cr_brochure_public_wisps",
+   "text": "See the wisps on the far bank!",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "crs_five_wisps",
+   "text": "Five paw hearts. The wisps treat you as one of their own now. Something small and kind is waiting at the nearest shelter.",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "animal_wisp",
+   "text": "Wisps",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "guide_line_wisp",
+   "text": "Little drifting lights over Wisp Fen. They find lost things, and give them back folded.",
+   "_6b": "0.9.10"
+  },
+  {
    "id": "animal_beaver",
    "text": "Beaver",
    "_6b": "0.9.10"
@@ -12126,6 +12551,11 @@
   {
    "id": "item_lighthouse_logbook",
    "text": "Lighthouse logbook",
+   "_6b": "0.9.10"
+  },
+  {
+   "id": "recipe_wisp_lantern",
+   "text": "Wisp lantern",
    "_6b": "0.9.10"
   },
   {
@@ -12464,6 +12894,11 @@
    "_6b": "0.9.10"
   },
   {
+   "id": "recipe_use_wisp_lantern",
+   "text": "Three lanterns to set on Wisp Fen's pools, for the wisps.",
+   "_6b": "0.9.10"
+  },
+  {
    "id": "item_desc_starlight_jar",
    "text": "A few points of starlight, corked. Sprite goods: a magic ingredient.",
    "_6b": "0.9.10"
@@ -12550,7 +12985,7 @@
   },
   {
    "id": "far_step_counted",
-   "text": "That counts, for {name}.",
+   "text": "That counts ({name}).",
    "_6b": "0.9.10"
   },
   {
