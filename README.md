@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.11** (see [Version history](#version-history)). The
+**Current version: 0.9.12** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -18,6 +18,17 @@ entry has a type, priority, status, the version it was found in and the one
 it was fixed in. The **Download zip** button gives the latest playtest build,
 named with its version from `export/build_info.json`. The list itself is kept
 in `tracker_data/items.json`, on this computer only, not in git.
+
+**Screenshots:** paste one (Ctrl+V), drop one on, or pick a file, when adding
+an item or editing one. They're kept in `tracker_data/shots`.
+
+**F9 in the game** (debug builds) sends a report straight to the tracker: a
+line saying what happened, optional notes, the screen as it was when F9 was
+pressed, and the game's state (day, time, weather, where, active jobs, and a
+copy of the save, in `tracker_data/reports`). The game sends to
+`http://192.168.50.209:8080`, or the address in `tracker_address.txt` in its
+user folder. A copy always stays in the user folder's `reports` folder, so a
+report isn't lost when the tracker can't be reached.
 
 ## Running the game
 
@@ -38,6 +49,7 @@ Needs Godot 4.7.2 stable (the lab's build uses
 | Escape | Closes the open screen; with none open, the pause menu (resume, quit to title, quit game) |
 | M | Map |
 | J | The clipboard (Jobs page): Q/E change tab, W/S move through the jobs, P pins one to the screen, M shows it on the map, X follows a step's link, Escape closes |
+| F9 | Report a bug straight to the tracker, with a screenshot and the save (test builds only) |
 | B | The book: the park today, the ledger, suggestion cards, the Chief's letters, the notebook, badges |
 | K | Crafting page: things made anywhere |
 | L | Skills page (and choose a waiting specialty) |
@@ -119,6 +131,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.12 (29 November 2026): screenshots on the tracker, and F9 reports
+
+- The tracker takes screenshots: paste (Ctrl+V), drop or pick them when adding or editing an item. They show as thumbnails; click one to see it full size.
+- F9 in the game (debug builds) opens a small report box, drawn like the area signs. Type what happened, Enter, optional notes, Enter: it goes onto the tracker as a new item with the screen as it was, when and where it happened, and a copy of the save, so the lab can load the exact spot. Escape cancels. If the tracker can't be reached, the report is kept in the game's user folder under `reports`.
 
 ### 0.9.11 (29 November 2026): Phase 6b, wave 2: summer on the far bank
 
