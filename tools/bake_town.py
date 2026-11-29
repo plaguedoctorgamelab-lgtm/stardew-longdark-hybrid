@@ -75,9 +75,9 @@ def main():
     fill(21, 48, 23, 53, "b")
     fill(21, 54, 23, 57, "g")
     fill(23, 56, 27, 57, "g")
-    # Flower beds at the square's corners, three by two so their edges fit.
-    for x0, y0 in ((27, 19), (42, 19), (27, 40), (42, 40)):
-        fill(x0, y0, x0 + 2, y0 + 1, "f")
+    # The square's corners: wooden planters stand on the cobbles (below).
+    # Tracker #70: flower-bed ground there drew a grass rim on the paving.
+    SQUARE_CORNERS = ((27, 19), (42, 19), (27, 40), (42, 40))
 
     buildings = [
         # id, sprite, pos, size
@@ -165,6 +165,8 @@ def main():
     put("town_crates", 85, 27, True)
     put("town_barrel", 77, 27, True)
     put("town_planter", 45, 44)
+    for x0, y0 in SQUARE_CORNERS:
+        put("town_planter", x0 + 1, y0 + 1, True)
     put("town_planter", 53, 44)
     put("town_bike_rack", 53, 45)
     lamps = [[46, 33], [54, 33], [62, 33], [70, 33], [78, 33], [86, 33], [26, 17], [44, 17], [26, 43], [44, 43], [20, 15], [60, 15], [30, 48], [60, 48]]

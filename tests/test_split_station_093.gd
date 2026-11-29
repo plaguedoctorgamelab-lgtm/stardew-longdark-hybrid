@@ -15,7 +15,7 @@ func test_one_room_two_halves(t: TestCase) -> void:
 	var s := _session()
 	var lay: InteriorLayout = s.interiors["ranger_station"]
 	t.equal(lay.size, Vector2i(22, 11), "one room, 22 by 11")
-	t.check(lay.is_solid(Vector2i(8, 5)), "the inside wall is solid")
+	t.check(lay.is_solid(Vector2i(8, 4)), "the inside wall is solid (its gap is rows 5-8 since 0.9.8)")
 	t.check(not lay.is_solid(Vector2i(8, 7)), "but its doorway is open")
 	t.equal(lay.doors.size(), 2, "two doors out")
 	t.equal(lay.door_at(Vector2i(4, 10)), "side", "the living half's door")

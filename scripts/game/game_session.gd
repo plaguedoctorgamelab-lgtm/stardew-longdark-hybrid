@@ -1573,6 +1573,12 @@ func interact() -> void:
 			if not (seasonal_hidden.has(Vector2i(floori(lm["pos"].x), floori(lm["pos"].y))) or _hidden_near(lm["pos"])):
 				_interact_landmark(lid0)
 				return
+	# A site with no building and no post (the logging camp, the landing)
+	# is mapped and declared open at its spot (tracker #68).
+	var bare := bare_site_in_reach(reach)
+	if bare != "":
+		_interact_landmark(str(content.row("sites", bare)["landmark"]))
+		return
 	var js := jobs.spot_in_reach("x", outdoor_pos, reach)
 	if js != "":
 		work_job_spot(js)
@@ -1634,6 +1640,30 @@ func _interact_landmark(lid: String) -> void:
 		confirm_requested.emit("open_site", content.text("msg_open_site_confirm", {"name": content.text(content.row("sites", site)["name"])}))
 		return
 	message.emit(content.text(content.row("landmarks", lid)["name"]))
+
+
+## A found site with no building and no post of its own, in reach, still to
+## map or ready to declare open: X there does it. Or "".
+func bare_site_in_reach(reach: float) -> String:
+	for r: Dictionary in content.rows("sites"):
+		var id := str(r["id"])
+		if str(r["structure"]) != "" or not sites_found.has(id) or sites_open.has(id):
+			continue
+		if _landmark_has_post(str(r["landmark"])):
+			continue
+		if outdoor_pos.distance_to(site_door(id)) > reach + 1.0:
+			continue
+		if not map.is_landmark_mapped(str(r["landmark"])) or site_ready(id):
+			return id
+	return ""
+
+
+func _landmark_has_post(lid: String) -> bool:
+	var types: Dictionary = world.meta.get("object_types", {})
+	for k: String in types:
+		if str(types[k].get("interact", "")) == "landmark:" + lid:
+			return true
+	return false
 
 
 ## The site a landmark belongs to, or "".

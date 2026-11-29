@@ -11802,6 +11802,26 @@
   {
    "id": "card_oddball_mime",
    "text": "(The card is blank, but somehow it's very enthusiastic.)"
+  },
+  {
+   "id": "jt_spot_short",
+   "text": "{verb} takes {needs}. You're short {short}."
+  },
+  {
+   "id": "jt_spot_used",
+   "text": "(Used {needs}.)"
+  },
+  {
+   "id": "ui_and",
+   "text": "and"
+  },
+  {
+   "id": "guide_nudge",
+   "text": "{name} nearby! Look at it through the binoculars, or take a photo, to put it in your field guide."
+  },
+  {
+   "id": "guide_nudge_chest",
+   "text": "{name} nearby! The last ranger's binoculars are in the station chest: look through them to put it in your field guide."
   }
  ]
 }

@@ -54,6 +54,9 @@ func x_hint() -> String:
 		return _t("hint_x_" + nf.get_slice(":", 0))
 	if s.wildlife.feather_in_reach(s.outdoor_pos, reach) >= 0:
 		return _t("hint_x_feather")
+	var bare := s.bare_site_in_reach(reach)
+	if bare != "":
+		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")
 	var js := s.jobs.spot_in_reach("x", s.outdoor_pos, reach)
 	if js != "":
 		return _t(str(s.jobs.spot_row(js)["verb"]))
@@ -67,7 +70,11 @@ func x_hint() -> String:
 	for tool: String in ([] if lm_first else ["hammer", "axe"]):
 		var ts := s.jobs.spot_in_reach(tool, s.outdoor_pos, reach)
 		if ts != "":
-			return _t("hint_x_spot_tool", {"verb": _t(str(s.jobs.spot_row(ts)["verb"])), "tool": s.content.item_name(tool).to_lower()})
+			var verb := _t(str(s.jobs.spot_row(ts)["verb"]))
+			var nd: Dictionary = s.jobs.spot_row(ts).get("needs", {})
+			if not nd.is_empty():
+				verb += " (" + s.jobs.needs_text(nd) + ")"
+			return _t("hint_x_spot_tool", {"verb": verb, "tool": s.content.item_name(tool).to_lower()})
 	var park := _x_park(s, reach)
 	if park != "":
 		return park

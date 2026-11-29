@@ -24,8 +24,8 @@
   "dddlllgglllllllllllllllllllllllllccccllllllllllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllgglllllllllllllllllllllllllccccllllllllllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
-  "dddlllggllllllllllllllllllcfffccccccccccccfffllllllllllllllllllllllllllllllllllllllllllddd",
-  "dddlllggllllllllllllllllllcfffccccccccccccfffllllllllllllllllllllllllllllllllllllllllllddd",
+  "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
+  "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllccclllllllllllllcccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllccclllllllllllllcccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllccclllllllllllllcccllllllllllllllllllllllllllllllllllllllllllddd",
@@ -45,8 +45,8 @@
   "dddlllggllllllllllllllllllcccpppppppppppppcccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllcccpppppppppppppcccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllcccpppppppppppppcccllllllllllllllllllllllllllllllllllllllllllddd",
-  "dddlllggllllllllllllllllllcfffccccccccccccfffllllllllllllllllllllllllllllllllllllllllllddd",
-  "dddlllggllllllllllllllllllcfffccccccccccccfffllllllllllllllllllllllllllllllllllllllllllddd",
+  "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
+  "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllggllllllllllllllllllcccccccccccccccccccllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllgglllllllllllllllllllllllllccccllllllllllllllllllllllllllllllllllllllllllllllllllddd",
   "dddlllgglllllllllllllllllllllllllccccllllllllllllllllllllllllllllllllllllllllllllllllllddd",
@@ -3362,6 +3362,38 @@
     44
    ],
    "solid": false
+  },
+  {
+   "sprite": "town_planter",
+   "pos": [
+    28,
+    20
+   ],
+   "solid": true
+  },
+  {
+   "sprite": "town_planter",
+   "pos": [
+    43,
+    20
+   ],
+   "solid": true
+  },
+  {
+   "sprite": "town_planter",
+   "pos": [
+    28,
+    41
+   ],
+   "solid": true
+  },
+  {
+   "sprite": "town_planter",
+   "pos": [
+    43,
+    41
+   ],
+   "solid": true
   },
   {
    "sprite": "town_planter",

@@ -302,8 +302,9 @@ func floor_problem(r: Rect2i, ignore: String = "") -> String:
 	# The inside wall's doorway, and a tile either side of it, stay clear.
 	if lay.inner_x >= 0:
 		for dx in [-1, 0, 1]:
-			if r.has_point(Vector2i(lay.inner_x + dx, lay.inner_door_y)):
-				return "home_blocks"
+			for dy in lay.inner_door_h:
+				if r.has_point(Vector2i(lay.inner_x + dx, lay.inner_door_y + dy)):
+					return "home_blocks"
 	if lay.inner_x >= 0 and r.position.x <= lay.inner_x and r.end.x > lay.inner_x:
 		return "home_cant_place"
 	var t := s().interior_pos

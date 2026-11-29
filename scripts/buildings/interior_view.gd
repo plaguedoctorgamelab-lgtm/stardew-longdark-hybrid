@@ -150,7 +150,12 @@ func _draw_room() -> void:
 		var iw := Art.texture("interior_inner_wall")
 		var idw := Art.texture("interior_inner_doorway")
 		for y in range(0, h - 1):
-			_floor.draw_texture(idw if y == layout.inner_door_y else iw, Vector2(layout.inner_x, y) * TILE)
+			if layout.in_inner_doorway(y):
+				# A one-row doorway keeps its frame; a wide one is just open floor.
+				if layout.inner_door_h == 1:
+					_floor.draw_texture(idw, Vector2(layout.inner_x, y) * TILE)
+				continue
+			_floor.draw_texture(iw, Vector2(layout.inner_x, y) * TILE)
 	for t: Vector2i in layout.doors:
 		_floor.draw_texture(Art.texture("furniture_door"), Vector2(t * TILE))
 

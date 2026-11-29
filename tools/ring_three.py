@@ -266,7 +266,9 @@ def bake(R, G, r1, ox, oy):
     gap_list = sorted((int(P(e, 0)[0]), y) for e in range(br["gap"][0], br["gap"][1] + 1) for y in range(bry - 1, bry + 2))
     far_end = (int(P(br["deck"][1], 0)[0]) + 2, bry - 1)
     pts = R.extra.setdefault("trail_job_points", {})
-    pts["bridge_gap"] = list(gap_list[len(gap_list) // 2])
+    # The mend spot stands on the near bank, in hammer reach (tracker #69:
+    # in the middle of the gap it was four tiles out over the water).
+    pts["bridge_gap"] = [gap_list[0][0] - 1, bry]
     pts["toll_box"] = list(far_end)
     pts["landing_boathouse"] = [put_in[0] - 4, put_in[1]]
     pts["canoe_build"] = [put_in[0] + 2, put_in[1] - 2]

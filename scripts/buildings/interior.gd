@@ -20,7 +20,8 @@ var hidden: Dictionary = {}     # furniture id -> true: a job's small thing, don
 var doors: Dictionary = {}      # door tile -> door name
 var entries: Dictionary = {}    # door name -> where you stand coming in
 var inner_x: int = -1           # the inside wall's column, or -1
-var inner_door_y: int = -1      # the inside wall's doorway row
+var inner_door_y: int = -1      # the inside wall's doorway: its top row
+var inner_door_h: int = 1       # and how many rows it is open
 
 
 
@@ -41,6 +42,7 @@ func _init(row: Dictionary) -> void:
 	if not wall.is_empty():
 		inner_x = int(wall["x"])
 		inner_door_y = int(wall["door_y"])
+		inner_door_h = int(wall.get("door_h", 1))
 	find_doors()
 
 
@@ -65,7 +67,12 @@ func door_at(t: Vector2i) -> String:
 
 
 func is_inner_wall(t: Vector2i) -> bool:
-	return inner_x >= 0 and t.x == inner_x and t.y != inner_door_y and t.y < size.y - 1
+	return inner_x >= 0 and t.x == inner_x and not in_inner_doorway(t.y) and t.y < size.y - 1
+
+
+## Whether row y is open in the inside wall (a wide gap, as in Stardew).
+func in_inner_doorway(y: int) -> bool:
+	return y >= inner_door_y and y < inner_door_y + inner_door_h
 
 
 func furniture_rect(f: Dictionary) -> Rect2i:

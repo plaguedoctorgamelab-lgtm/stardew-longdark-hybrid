@@ -214,6 +214,10 @@ func _fill_template(r: Dictionary, blanks: Dictionary) -> Dictionary:
 	if blanks.has("_giver"):
 		d["giver_name"] = str(blanks["_giver"])
 	d["steps"] = _fill(d["steps"], args)
+	# The rewards' blanks too: "friendship with {person}" stopped a parcel
+	# favor dead as it paid (tracker #71).
+	if d.has("rewards"):
+		d["rewards"] = _fill(d["rewards"], args)
 	d["season"] = "template"
 	return d
 
@@ -615,10 +619,15 @@ func work_spot(id: String) -> String:
 	if r.is_empty() or spots_done.has(id):
 		return ""
 	var needs: Dictionary = r.get("needs", {})
+	# Say everything it takes and what's short, not just the first thing
+	# missing (tracker #69: the sawmill took its things without a word).
+	var short := {}
 	for it: String in needs:
 		if g.backpack.count(it) < int(needs[it]):
-			g.message.emit(_t("jt_spot_need", {"what": g.content.item_name(it).to_lower()}))
-			return ""
+			short[it] = int(needs[it]) - g.backpack.count(it)
+	if not short.is_empty():
+		g.message.emit(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
+		return ""
 	for it: String in needs:
 		g.backpack.remove(it, int(needs[it]))
 	spots_done[id] = true
@@ -627,12 +636,24 @@ func work_spot(id: String) -> String:
 		if g.backpack.add(it, int(gives[it])) > 0:
 			g.message.emit(_t("msg_backpack_full"))
 	var text := _t(str(r["done_text"])) if str(r.get("done_text", "")) != "" else ""
+	if not needs.is_empty():
+		text = (text + " " if text != "" else "") + _t("jt_spot_used", {"needs": needs_text(needs)})
 	_dirty = true
 	spots_changed.emit()
 	if int(r.get("minutes", 0)) > 0:
 		g.pass_minutes(int(r["minutes"]))
 	update()
 	return text
+
+
+## "6 nails and 3 roofing" for a {item: n} list.
+func needs_text(items: Dictionary) -> String:
+	var parts: Array[String] = []
+	for it: String in items:
+		parts.append("%d %s" % [int(items[it]), s().content.item_name(it).to_lower()])
+	if parts.size() <= 1:
+		return "".join(parts)
+	return ", ".join(parts.slice(0, parts.size() - 1)) + " " + _t("ui_and") + " " + parts[-1]
 
 
 ## Whether a spot that blocks digging stands on a tile.

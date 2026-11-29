@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.7** (see [Version history](#version-history)). The
+**Current version: 0.9.8** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -119,6 +119,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.8 (28 November 2026): tracker fixes from the 0.9.7 play test
+
+Mark's tracker items #66 to #71.
+
+- **#66, the station's inside doorway:** now a gap four tiles tall, as in the Stardew picture, so walking between the halves is easy. Nothing can be placed in it.
+- **#67, animals:** the binoculars and the camera always logged animals, but nothing said so. Now the first time each day an animal not yet in the field guide is close by, a line says how to log it, and where the binoculars are if they're still in the station chest.
+- **#68, the logging camp:** it has no door or post, so there was nowhere to declare it open. X at its spot now maps it, then declares it open once it's ready. The river landing works the same way.
+- **#69, the sawmill and the bridge:**
+  - The bridge's mend spot was in the middle of the river, out of hammer reach. It's on the near bank now.
+  - A repair now says what it takes and what you're short. When it's done it says what it used.
+  - The hint names the materials too.
+- **#70, the square's corners:** the flower beds drew a grass rim on the cobbles. They're now wooden planters standing on the cobbles.
+- **#71, the parcel:** favors from the board had their person filled in for their steps but not their rewards, so finishing one stopped with an error and nothing was paid. Fixed for every board favor.
 
 ### 0.9.7 (28 November 2026): park patrons and oddballs
 

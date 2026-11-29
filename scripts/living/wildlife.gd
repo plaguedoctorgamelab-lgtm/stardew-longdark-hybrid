@@ -55,6 +55,7 @@ var _seen_badger: Dictionary = {}
 var flowers: Array[Vector2i] = []
 var paths: Array = []           # [{stones: Array[Vector2i], spot: Vector2i, site}]
 var feathers: Array = []        # today's dropped feathers: {pos: Vector2, item}
+var _nudged: Dictionary = {}    # kind -> day the ranger was told how to log it
 
 
 func _init(session: GameSession) -> void:
@@ -230,7 +231,30 @@ func update(real_delta: float) -> void:
 		_move(a, real_delta)
 	if looking:
 		_look(real_delta)
+	else:
+		_nudge()
 	_see_badgers()
+
+
+## An animal not yet in the guide, close by: say how to log it, once a day
+## for each kind (tracker #67: seeing them did nothing, and nothing said
+## the binoculars or the camera were how).
+func _nudge() -> void:
+	var g := s()
+	var near := tuning.num("wildlife.nudge_tiles")
+	for a: Dictionary in visible_animals():
+		var id := str(a["id"])
+		if level_of(id) != "" or int(_nudged.get(id, -1)) == _day:
+			continue
+		if Vector2(a["pos"]).distance_to(g.outdoor_pos) > near:
+			continue
+		_nudged[id] = _day
+		var nm := content.text(str(row(id)["name"]))
+		if g.backpack.has("binoculars") or g.backpack.has("camera"):
+			g.message.emit(content.text("guide_nudge", {"name": nm}))
+		else:
+			g.message.emit(content.text("guide_nudge_chest", {"name": nm}))
+		return
 
 
 ## Puts out the animals whose hours have come, and sends home the rest.

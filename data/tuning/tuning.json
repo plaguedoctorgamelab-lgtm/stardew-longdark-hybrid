@@ -1180,6 +1180,7 @@
     "flee_seconds": 3.0,
     "back_after_minutes": 60,
     "binocular_range": 16,
+    "nudge_tiles": 7,
     "binocular_zoom": 0.5,
     "sketch_seconds": 1.0,
     "camera_range": 6,
