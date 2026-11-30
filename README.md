@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.15** (see [Version history](#version-history)). The
+**Current version: 0.9.16** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.16 (30 November 2026): the Phase 6c spec and Art Request 32
+
+- `docs/Phase 6c Spec.md`: the year. The three mysteries, cabins and towers as homes, park status and Humdrum's four additions, the yearly review, the twelve badges, the hidden things and Bigfoot's glimpse. Builds 0.9.17 to 0.9.23; Phase 6 ends at 0.10.0. Eight questions with suggested answers.
+- `docs/art/art_request_32_phase_6c.md`: only what AR28 didn't cover, in four sheets (J1 mysteries, J2 home pieces, J3 Humdrum grows, J4 small odd things).
 
 ### 0.9.15 (29 November 2026): tracker fixes #72 to #80 from the 0.9.8 play test
 
