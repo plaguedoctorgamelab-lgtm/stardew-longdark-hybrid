@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.17** (see [Version history](#version-history)). The
+**Current version: 0.9.18** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.18 (30 November 2026): the Phase 7 spec and Art Request 33
+
+- `docs/Phase 7 Spec.md`: Mark's spec for Phase 7, A full life (Body, Mind and Heart, the day off, the weekly page, quiet activities, books, the journal, kindness both ways). It comes before Year one polish, which becomes Phase 8. Its spoiler addendum is in `docs/spoilers/` (not in git).
+- `docs/art/art_request_33_phase_7.md`: the art for it, in five sheets: K1 the face and the check-in page, K2 the weekly page pictures, K3 sixteen vignettes, K4 the handbook and the journal, K5 things to hold, give and find. Only what the game doesn't have already.
+- No game changes. Building starts with the spec's step zero: the impact survey and the voice guide, for Mark to approve.
 
 ### 0.9.17 (30 November 2026): all of Phase 6c, the year
 
