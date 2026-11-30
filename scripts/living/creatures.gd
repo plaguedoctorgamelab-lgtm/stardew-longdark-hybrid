@@ -830,7 +830,9 @@ func talk_gord() -> void:
 		mood = "happy"
 	elif f in ["gord_words", "gord_coat", "wren_late"]:
 		line = "crs_gord_waiting"
-	g.townsperson_spoke.emit({"name": _t("cr_name_gord_man"), "text": _t(line), "hearts": hearts("gord"), "mood": mood, "person": "gord", "paw": true})
+	# Phase 6c: his first full moon after Midsummer's wicker moose.
+	var moose := g.year.gord_moose_line() if line in ["crs_gord_hello", "crs_gord_after", "crs_gord_waiting"] else ""
+	g.townsperson_spoke.emit({"name": _t("cr_name_gord_man"), "text": moose if moose != "" else _t(line), "hearts": hearts("gord"), "mood": mood, "person": "gord", "paw": true})
 
 
 ## Talking to someone in town: Wren tells you the words, and agrees to stay

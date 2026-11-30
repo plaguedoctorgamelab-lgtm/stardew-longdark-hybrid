@@ -507,6 +507,38 @@
    },
    "learned": "start",
    "_6b": "0.9.11"
+  },
+  {
+   "id": "signal_lamp",
+   "name": "recipe_signal_lamp",
+   "station": "workbench",
+   "inputs": {
+    "window_glass": 1,
+    "rope": 1,
+    "planks": 2,
+    "nails": 4
+   },
+   "result": {
+    "item": "signal_lamp",
+    "count": 1
+   },
+   "learned": "start",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "thermos_coffee",
+   "name": "recipe_thermos_coffee",
+   "station": "anywhere",
+   "inputs": {
+    "thermos_empty": 1,
+    "coffee": 1
+   },
+   "result": {
+    "item": "thermos_coffee",
+    "count": 1
+   },
+   "learned": "start",
+   "_6c": "0.9.17"
   }
  ]
 }

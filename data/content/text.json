@@ -8606,11 +8606,6 @@
    "_4b": "4b"
   },
   {
-   "id": "home_only_station",
-   "text": "Decorating is for the station. Take it home.",
-   "_4b": "4b"
-  },
-  {
    "id": "home_carrying",
    "text": "You lift the {item}. C to set it down somewhere else.",
    "_4b": "4b"
@@ -13577,6 +13572,701 @@
    "id": "far_shadow_midwinter",
    "text": "The shadow points to the station itself.",
    "_6b": "0.9.10"
+  },
+  {
+   "id": "item_thermos",
+   "text": "Washed thermos",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_thermos_empty",
+   "text": "Thermos",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_thermos_coffee",
+   "text": "Thermos of coffee",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_signal_lamp",
+   "text": "Signal lamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_elf_stamp",
+   "text": "Elf stamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_old_tin",
+   "text": "Old biscuit tin",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_old_badge",
+   "text": "Old ranger badge",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_old_photo",
+   "text": "Old photo",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_postcard_sites",
+   "text": "Postcard: the trailhead",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_postcard_map",
+   "text": "Postcard: the map",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_postcard_visitors",
+   "text": "Postcard: the picnic",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_postcard_upkeep",
+   "text": "Postcard: the tidy camp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_postcard_wildlife",
+   "text": "Postcard: the moose",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_thermos",
+   "text": "Empty, and washed by somebody else. A keepsake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_thermos_empty",
+   "text": "A green steel thermos. Fill it with coffee to take somewhere cold.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_thermos_coffee",
+   "text": "Hot coffee in a thermos, for a cold night somewhere.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_signal_lamp",
+   "text": "A hand-cranked lamp on a tripod. Set it up beside Static Tower to signal across the lake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_elf_stamp",
+   "text": "A tiny wooden stamp. Stamp a sign with it, and it stays put.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_old_tin",
+   "text": "A dented biscuit tin with a lake on the lid. A keepsake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_old_badge",
+   "text": "An old brass ranger badge, older than yours. A keepsake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_old_photo",
+   "text": "Two young rangers at Skull Lake, squinting into the sun. A keepsake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_postcard_sites",
+   "text": "A framed postcard from the Chief. Hang it on a wall.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_postcard_map",
+   "text": "A framed postcard from the Chief. Hang it on a wall.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_postcard_visitors",
+   "text": "A framed postcard from the Chief. Hang it on a wall.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_postcard_upkeep",
+   "text": "A framed postcard from the Chief. Hang it on a wall.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "item_desc_postcard_wildlife",
+   "text": "A framed postcard from the Chief. Hang it on a wall.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "recipe_signal_lamp",
+   "text": "Signal lamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "recipe_use_signal_lamp",
+   "text": "A lamp to signal across the lake from beside Static Tower.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "recipe_use_thermos_coffee",
+   "text": "Hot coffee to carry somewhere cold.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "recipe_thermos_coffee",
+   "text": "Fill the thermos with coffee",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "structure_nose_landing",
+   "text": "The landing",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "book_mysteries",
+   "text": "Mysteries",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_mystery_ranger",
+   "text": "The last ranger",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_mystery_lighthouse",
+   "text": "The lighthouse keeper",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_mystery_signs",
+   "text": "The wandering signs",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_clue_logged",
+   "text": "A clue for {mystery}. It's in the Log.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_found",
+   "text": "Journal page {n} of {of}.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_cave_almost",
+   "text": "The steps go down further than your lantern reaches. With {n} of the last ranger's pages, you feel you're close to knowing where they lead.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_mystery_clues",
+   "text": "{n} of {of} found",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_mystery_done",
+   "text": "Solved",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_mystery_open",
+   "text": "Still a mystery",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_page_missing",
+   "text": "A page still to find",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_page_n",
+   "text": "Page {n}",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_clue_missing",
+   "text": "A clue still to find",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_lh_radio",
+   "text": "Static Tower's radio has a second, very quiet station that reads tomorrow's weather.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_lh_tune",
+   "text": "The Teeth play a tune of long and short notes.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_lh_logbook",
+   "text": "Right Eye's logbook is dated a day ahead.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_lh_answered",
+   "text": "You flashed the tune back.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_signs_none",
+   "text": "Signs sometimes point somewhere else by morning.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_signs_badgers",
+   "text": "The badgers say it wasn't them.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_sightings",
+   "text": "Odd sightings",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_sighting_bigfoot",
+   "text": "A tall shape at the tree line, deep in winter. Footprints. ?",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_up",
+   "text": "The signal lamp is up beside Static Tower, pointed at the lake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_day",
+   "text": "The lamp is for after dark.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_unsure",
+   "text": "You don't know what to say to the lighthouse yet. ({n} of 3 clues)",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_ask",
+   "text": "Flash the Teeth's tune back to the lighthouse?",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_wandered",
+   "text": "Somewhere in the park, a sign has wandered overnight.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_wandered_note",
+   "text": "A sign was pointing somewhere else this morning. Nobody saw it move.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_turned",
+   "text": "You turn the sign back the right way.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_stamped",
+   "text": "You stamp the sign post. It looks very settled.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_stamped_already",
+   "text": "This sign has the stamp already.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_0",
+   "text": "Forgotten backwater",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_1",
+   "text": "Local secret",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_2",
+   "text": "Weekend favourite",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_3",
+   "text": "Regional gem",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_4",
+   "text": "Famous destination",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_up",
+   "text": "The park is now a {status}.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_status",
+   "text": "Park status",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_status_next",
+   "text": "Next: {status}",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_second_home",
+   "text": "Second home: {place}",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_no_second_home",
+   "text": "No second home yet. Sleep in a cabin or tower to make one yours.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_letter_1",
+   "text": "From the Chief\n\nPeople in Humdrum have started saying the park's name like it's a secret worth keeping. The general store has put up a postcard rack. Don't let it go to your head.\n\nThe Chief",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_letter_2",
+   "text": "From the Chief\n\nWord is out: the park is a weekend favourite. There's a Saturday stall in the square now, and they'll pay fair for what you forage. Expect more visitors on weekends.\n\nThe Chief",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_letter_3",
+   "text": "From the Chief\n\nA regional gem, the paper says. Someone new has moved to Humdrum to open a bed and breakfast: a mapmaker, of all things. More campers will be coming.\n\nThe Chief",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_status_letter_4",
+   "text": "From the Chief\n\nA famous destination. The town has bought a bus. It stops at the park gate twice a day, and it is very yellow. Well done, ranger.\n\nThe Chief",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_review",
+   "text": "The Chief's review",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "log_review_none",
+   "text": "The Chief writes his review on the evening of winter 28.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_open",
+   "text": "THE CHIEF'S REVIEW, year {year}\n\n{ranger},",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_ranger",
+   "text": "Ranger",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_line",
+   "text": "{stamp}: {level}.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stamp_sites",
+   "text": "Sites open",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stamp_map",
+   "text": "Map complete",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stamp_visitors",
+   "text": "Visitors happy",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stamp_upkeep",
+   "text": "Upkeep",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stamp_wildlife",
+   "text": "Wildlife and the strange",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_level_1",
+   "text": "A start",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_level_2",
+   "text": "Coming along",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_level_3",
+   "text": "Good work",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_level_4",
+   "text": "Fine work",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_level_5",
+   "text": "Outstanding",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_sites_1",
+   "text": "There's more park out there than we've opened. It'll keep.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_sites_2",
+   "text": "A good many sites open. People notice.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_sites_3",
+   "text": "I don't think I've seen this much of the park open at once.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_map_1",
+   "text": "The map has a lot of white on it still.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_map_2",
+   "text": "The map is filling in nicely.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_map_3",
+   "text": "Your map is better than mine ever was.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_visitors_1",
+   "text": "The visitors are patient with us. Let's give them reasons.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_visitors_2",
+   "text": "Visitors are leaving happy, mostly.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_visitors_3",
+   "text": "I keep getting letters from visitors. Nice ones.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_upkeep_1",
+   "text": "Mind the litter.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_upkeep_2",
+   "text": "The park is kept well.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_upkeep_3",
+   "text": "Spotless. I checked.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_wildlife_1",
+   "text": "Keep your eyes open out there.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_wildlife_2",
+   "text": "You know the park's creatures better than most.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_wildlife_3",
+   "text": "The park's creatures trust you. That's rare.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_close",
+   "text": "Another year. Same time next winter.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_sign",
+   "text": "The Chief",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_postcard_gift",
+   "text": "With it, a framed postcard: {what}. It's in the station chest.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_bigfoot",
+   "text": "Something very tall moved at the tree line. When you look again, there are only footprints.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_bigfoot_note",
+   "text": "In the snow on the far bank: footprints much too big. Something tall at the tree line. ?",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badges_far_bank",
+   "text": "The far bank and the year",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_far_bank_found",
+   "text": "Every site on the far bank found",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_skull_on_map",
+   "text": "The skull on the map",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_first_canoe",
+   "text": "First canoe trip",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_first_cart",
+   "text": "First drive on cart trail",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_nose_on_ice",
+   "text": "Walked to Nose Island on the ice",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_nine_pages",
+   "text": "All nine journal pages",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_lighthouse_answered",
+   "text": "The lighthouse answered",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_sign_stayed",
+   "text": "A sign that stayed",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_four_shadows",
+   "text": "The Ring's four shadows read",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_sprite_night",
+   "text": "A night at the Sprite Market",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_five_star",
+   "text": "Five-star review stamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "badge_tip_famous",
+   "text": "Famous destination",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_postcards",
+   "text": "A rack of park postcards. Somebody has bought the moose.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_saturday_closed",
+   "text": "A market stall, shut up. A chalkboard says SATURDAYS.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_saturday",
+   "text": "The Saturday stall buys forage at a better price.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_bnb_sign",
+   "text": "FAIRWEATHER B&B. A compass rose is painted on the sign.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "park_bus_stop",
+   "text": "THE PARK BUS. Twice a day, from Humdrum.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "park_bus_here",
+   "text": "The Humdrummer is at the gate, letting visitors off.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "home_only_station",
+   "text": "Decorating is for the station and the shelters. Take it home.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_saturday_title",
+   "text": "The Saturday stall",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_empty_house",
+   "text": "An empty blue house. The curtains are drawn and the garden's gone wild.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_saturday_none",
+   "text": "You have nothing the stall buys. Forage from the park, they say.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_name",
+   "text": "Ottoline Fairweather",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_1",
+   "text": "Oh! The ranger. I'm Ottoline. I made maps for forty years, and then I retired, and then I read about your park in the paper and bought a house. Is your map really shaped like a skull? I must see it.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_2",
+   "text": "How much of the park have you mapped now? About {percent} in a hundred? Splendid. Most people never finish anything.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_3",
+   "text": "My guests ask me which way to go. I tell them: follow the ranger's signs. Unless they've wandered.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_4",
+   "text": "I've put a compass rose on the sign. Old habit. A house ought to know which way it faces.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "town_ottoline_5",
+   "text": "A good map is a kind of promise, I always say. It says: this is here, and you can come back to it.",
+   "_6c": "0.9.17"
   }
  ]
 }

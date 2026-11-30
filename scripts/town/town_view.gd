@@ -236,6 +236,39 @@ static func person_node(session: GameSession, r: Dictionary) -> Node2D:
 	return node
 
 
+## Phase 6c: Humdrum's additions for the park's status, built again when
+## what should stand changes.
+var _year_nodes: Array[Sprite2D] = []
+var _year_key: String = ""
+
+
+func _update_year() -> void:
+	var props: Array = session.year.town_props()
+	var key := ""
+	for p: Dictionary in props:
+		key += str(p["id"]) + ";"
+	if key == _year_key:
+		return
+	_year_key = key
+	for n in _year_nodes:
+		n.queue_free()
+	_year_nodes.clear()
+	for p: Dictionary in props:
+		var spr := Sprite2D.new()
+		spr.centered = false
+		spr.texture = Art.texture(str(p["sprite"]))
+		spr.hframes = int(p.get("frames", 1))
+		spr.vframes = int(p.get("vframes", 1))
+		spr.frame = int(p.get("frame", 0))
+		var fw := spr.texture.get_width() / spr.hframes
+		var fh := spr.texture.get_height() / spr.vframes
+		spr.position = (Vector2(p["foot"]) * TILE).round()
+		spr.offset = Vector2(-fw / 2.0, -fh)
+		sort_root.add_child(spr)
+		Shadow.attach(spr, minf(fw, 3 * TILE), session.tuning)
+		_year_nodes.append(spr)
+
+
 func _process(delta: float) -> void:
 	glow_layer.visible = visible and _night
 	if not visible:
@@ -243,6 +276,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_update_lights(false)
 	_update_festival()
+	_update_year()
 	for id: String in _people:
 		var node: Node2D = _people[id]
 		# Someone in a heart event is drawn by the scene instead.

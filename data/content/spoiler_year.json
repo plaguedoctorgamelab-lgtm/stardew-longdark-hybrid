@@ -1,0 +1,100 @@
+{
+ "note": "SPOILERS. Phase 6c: where the last ranger's journal pages are. where: a room, outdoor (a site's spot + at, the Upfalls ledge for upfalls), raccoon (the mayor trades it), post (comes by elf post once the elves are settled) or landing (under Nose Island).",
+ "rows": [
+  {
+   "id": "page_1",
+   "kind": "page",
+   "n": 1,
+   "where": "test_cabin",
+   "pos": [
+    6,
+    8
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_2",
+   "kind": "page",
+   "n": 2,
+   "where": "static_tower",
+   "pos": [
+    6,
+    6
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_3",
+   "kind": "page",
+   "n": 3,
+   "where": "hollow_giant",
+   "pos": [
+    7,
+    6
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_4",
+   "kind": "page",
+   "n": 4,
+   "where": "hemlock_tower",
+   "pos": [
+    1,
+    6
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_5",
+   "kind": "page",
+   "n": 5,
+   "where": "outdoor",
+   "site": "logging_camp",
+   "at": [
+    2,
+    1
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_6",
+   "kind": "page",
+   "n": 6,
+   "where": "outdoor",
+   "site": "upfalls",
+   "at": [
+    1,
+    0
+   ],
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_7",
+   "kind": "page",
+   "n": 7,
+   "where": "raccoon",
+   "site": "raccoon_camp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_8",
+   "kind": "page",
+   "n": 8,
+   "where": "post",
+   "site": "elf_post",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "page_9",
+   "kind": "page",
+   "n": 9,
+   "where": "landing",
+   "pos": [
+    2,
+    6
+   ],
+   "_6c": "0.9.17"
+  }
+ ]
+}

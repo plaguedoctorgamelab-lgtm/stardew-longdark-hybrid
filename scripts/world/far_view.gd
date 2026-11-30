@@ -56,6 +56,11 @@ func _rebuild() -> void:
 	for p: Dictionary in f.props_now():
 		var spr := _sprite(str(p["sprite"]), int(p["frames"]))
 		spr.position = (Vector2(p["pos"]) * TILE).round()
+		# A prop with a set frame (6c: a lamp lit or not) doesn't animate.
+		if p.has("frame"):
+			spr.frame = int(p["frame"])
+			_extra.append(spr)
+			continue
 		_props.append({"spr": spr, "frames": int(p["frames"]), "fps": float(p["fps"])})
 	# Wisp lanterns laid on the fen pools: lit at dusk and after.
 	var spots := f.lantern_spots()
@@ -91,7 +96,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	var outside := not session.is_indoors() and not session.in_town
 	visible = outside
-	var key := "%s:%s:%d:%d" % [session.wildlife.phase(), session.clock.season_name(), session.clock.absolute_day(), 1 if session.creatures.aurora_now() else 0]
+	var key := "%s:%s:%d:%d:%d" % [session.wildlife.phase(), session.clock.season_name(), session.clock.absolute_day(), 1 if session.creatures.aurora_now() else 0, session.clock.minute / 30]
 	if key != _key:
 		_key = key
 		_dirty = true

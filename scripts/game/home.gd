@@ -46,10 +46,14 @@ var _base: Dictionary = {}       # the station's interior row, as built
 ## The station's room plan: 2 is the split station (0.9.3).
 const LAYOUT := 2
 var rearranged: bool = false     # an old save was moved to the split station
+## Phase 6c: the shelters are furnished the same way, each with a Home of its
+## own (no upgrades, no pantry): the room it furnishes.
+var room_id: String = STATION
 
 
-func _init(session: GameSession) -> void:
+func _init(session: GameSession, room: String = STATION) -> void:
 	_s = weakref(session)
+	room_id = room
 	content = session.content
 	tuning = session.tuning
 	pantry = Inventory.new(content, tuning.integer("home.pantry_slots"))
@@ -57,7 +61,7 @@ func _init(session: GameSession) -> void:
 	for r: Dictionary in content.rows("items"):
 		if str(r["kind"]) in ["food", "crop"]:
 			pantry.only[str(r["id"])] = true
-	_base = (content.row("structures", STATION)["interior"] as Dictionary).duplicate(true)
+	_base = (content.row("structures", room_id)["interior"] as Dictionary).duplicate(true)
 
 
 func s() -> GameSession:
@@ -69,7 +73,7 @@ func upgrade(id: String) -> Dictionary:
 
 
 func has(id: String) -> bool:
-	return level >= int(upgrade(id)["order"])
+	return room_id == STATION and level >= int(upgrade(id)["order"])
 
 
 func upgrades_in_order() -> Array:
@@ -186,7 +190,7 @@ func warmth_bonus() -> float:
 # --- the room -----------------------------------------------------------------------
 
 func layout() -> InteriorLayout:
-	return s().interiors[STATION]
+	return s().interiors[room_id]
 
 
 ## Builds the station's room from its row, the upgrades, the pieces moved and
@@ -196,7 +200,7 @@ func apply() -> void:
 	var w := int(_base["size"][0]) + (int(upgrade("second_room").get("extra_width", 8)) if has("second_room") else 0)
 	lay.size = Vector2i(w, int(_base["size"][1]))
 	# The small things jobs put in the room, and a kit's workbench, stay.
-	var furn: Array = lay.furniture.filter(func(f: Dictionary) -> bool: return str(f["kind"]) == "job_spot" or bool(f.get("from_kit", false)))
+	var furn: Array = lay.furniture.filter(func(f: Dictionary) -> bool: return str(f["kind"]) in ["job_spot", "page", "floorboard"] or bool(f.get("from_kit", false)))
 	var k: Dictionary = _base.get("kitchen", {})
 	for f: Dictionary in _base["furniture"]:
 		# The woodstove stands where the kitchen's range goes, until then
@@ -308,7 +312,7 @@ func floor_problem(r: Rect2i, ignore: String = "") -> String:
 	if lay.inner_x >= 0 and r.position.x <= lay.inner_x and r.end.x > lay.inner_x:
 		return "home_cant_place"
 	var t := s().interior_pos
-	if s().location == STATION and r.has_point(Vector2i(floori(t.x), floori(t.y))):
+	if s().location == room_id and r.has_point(Vector2i(floori(t.x), floori(t.y))):
 		return "home_cant_place"
 	for f: Dictionary in lay.furniture:
 		if str(f["kind"]) == "exit" or str(f["id"]) == ignore:
@@ -390,7 +394,7 @@ func rug_problem(r: Rect2i) -> String:
 ## Where the held piece would go now and whether it fits, for the ghost.
 func preview(item: String) -> Dictionary:
 	var g := s()
-	if g.location != STATION or not content.has("furniture", item):
+	if g.location != room_id or not content.has("furniture", item):
 		return {}
 	var r := content.row("furniture", item)
 	if bool(r.get("surface", false)):
@@ -407,7 +411,7 @@ func preview(item: String) -> Dictionary:
 ## the text id of why not.
 func place_held(item: String) -> String:
 	var g := s()
-	if g.location != STATION:
+	if g.location != room_id:
 		return "home_only_station"
 	var r := content.row("furniture", item)
 	if bool(r.get("surface", false)):
@@ -433,7 +437,7 @@ func put_up_surface(item: String) -> String:
 	var old := wall if is_wall else floor_item
 	if old != "":
 		if g.backpack.add(old, 1) > 0:
-			(g.structures.chests[STATION] as Inventory).add(old, 1)
+			(g.structures.chests[room_id] as Inventory).add(old, 1)
 	if is_wall:
 		wall = item
 	else:
@@ -613,7 +617,7 @@ func _settle_placed() -> void:
 			p["pos"] = [best.x, best.y]
 			placed.append(p)
 		else:
-			(g.structures.chests[STATION] as Inventory).add(str(p["item"]), 1)
+			(g.structures.chests[room_id] as Inventory).add(str(p["item"]), 1)
 		apply()
 
 

@@ -732,7 +732,9 @@ func _draw_job_marks() -> void:
 	var fill := Color8(int(c[0]), int(c[1]), int(c[2]))
 	for m: Dictionary in _marks:
 		var p: Vector2 = m["pos"] * TILE - Vector2(0, t.num("look.job_marks.lift_px") + bob)
-		if not p.is_finite():
+		# A mark with no real place (INF, or INF made a huge whole number)
+		# draws nothing.
+		if not p.is_finite() or absf(p.x) > 1e6 or absf(p.y) > 1e6:
 			continue
 		var pts := PackedVector2Array([p + Vector2(-sz, -sz), p + Vector2(sz, -sz), p])
 		_job_marks.draw_colored_polygon(pts, ink)

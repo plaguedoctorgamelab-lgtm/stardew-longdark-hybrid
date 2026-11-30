@@ -87,7 +87,7 @@ func is_solid(t: Vector2i) -> bool:
 	if t.x <= 0 or t.y < wall_height or t.x >= size.x - 1 or t.y >= size.y - 1:
 		return true
 	for f: Dictionary in furniture:
-		if f["kind"] != "exit" and not hidden.has(str(f["id"])) and furniture_rect(f).has_point(t):
+		if f["kind"] != "exit" and not bool(f.get("walk", false)) and not hidden.has(str(f["id"])) and furniture_rect(f).has_point(t):
 			return true
 	return false
 

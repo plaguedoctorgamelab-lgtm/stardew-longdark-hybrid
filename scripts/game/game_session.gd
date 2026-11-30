@@ -173,6 +173,8 @@ var pet: Pet
 var creatures: Creatures
 var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the land's seasons
 var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
+var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
+var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
@@ -227,6 +229,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	fortune = Fortune.new(self)
 	festivals = Festivals.new(self)
 	home = Home.new(self)
+	for sh: String in Year.SHELTERS:
+		shelter_homes[sh] = Home.new(self, sh)
 	garden = Garden.new(self)
 	wildlife = Wildlife.new(self)
 	pet = Pet.new(self)
@@ -234,6 +238,13 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	vehicles = Vehicles.new(self)
 	far = FarSites.new(self)
 	far.apply_solid()
+	year = Year.new(self)
+	# The journal pages' glints and the station's loose floorboard stand in
+	# their rooms like the jobs' small things.
+	for pc: Dictionary in year.room_pieces():
+		if interiors.has(pc["room"]):
+			(interiors[pc["room"]] as InteriorLayout).furniture.append(pc["row"])
+	(interiors[Home.STATION] as InteriorLayout).furniture.append({"id": "floorboard", "kind": "floorboard", "pos": [8, 9], "size": [1, 1], "sprite": "obj_loose_board", "walk": true})
 	areas = Areas.new(self)
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
@@ -267,6 +278,7 @@ func new_game(new_seed: int = -1) -> void:
 	creatures.from_dict({})
 	vehicles.new_game()
 	far.new_game()
+	year.new_game()
 	areas.from_dict({})
 	set_ranger_name("")
 	map.wipe()
@@ -321,6 +333,8 @@ func new_game(new_seed: int = -1) -> void:
 	fortune.new_game()
 	festivals.new_game()
 	home.new_game()
+	for sh: String in shelter_homes:
+		(shelter_homes[sh] as Home).new_game()
 	garden.new_game()
 	_after_home()
 
@@ -332,6 +346,10 @@ func _refresh_spot_rooms() -> void:
 		layout.hidden = {}
 		for f: Dictionary in layout.furniture:
 			if str(f["kind"]) == "job_spot" and not jobs.spot_shown(str(f["id"])):
+				layout.hidden[str(f["id"])] = true
+			elif year != null and str(f["kind"]) == "page" and not year.page_shown(int(f["page"])):
+				layout.hidden[str(f["id"])] = true
+			elif year != null and str(f["kind"]) == "floorboard" and not year.floorboard_shown():
 				layout.hidden[str(f["id"])] = true
 
 
@@ -388,12 +406,14 @@ func to_dict() -> Dictionary:
 		"fortune": fortune.to_dict(),
 		"festivals": festivals.to_dict(),
 		"home": home.to_dict(),
+		"shelter_homes": _shelter_homes_dict(),
 		"garden": garden.to_dict(),
 		"wildlife": wildlife.to_dict(),
 		"pet": pet.to_dict(),
 		"creatures": creatures.to_dict(),
 		"vehicles": vehicles.to_dict(),
 		"far": far.to_dict(),
+		"year": year.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
@@ -532,12 +552,18 @@ func from_dict(d: Dictionary) -> void:
 	if festivals.active != "" and not (in_town and festivals.on_now()):
 		festivals.active = ""
 	home.from_dict(d.get("home", {}))
+	var shd: Dictionary = d.get("shelter_homes", {})
+	for sh: String in shelter_homes:
+		(shelter_homes[sh] as Home).from_dict(shd.get(sh, {}))
 	garden.from_dict(d.get("garden", {}))
 	wildlife.from_dict(d.get("wildlife", {}))
 	pet.from_dict(d.get("pet", {}))
 	creatures.from_dict(d.get("creatures", {}))
 	vehicles.from_dict(d.get("vehicles", {}))
 	far.from_dict(d.get("far", {}))
+	year.from_dict(d.get("year", {}))
+	year.catch_up()
+	_refresh_spot_rooms()
 	areas.from_dict(d.get("areas", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
@@ -589,6 +615,8 @@ func room_inside(id: String) -> Dictionary:
 		return shops.inside_row(id)
 	if id == Home.STATION:
 		return home.inside_row()
+	if shelter_homes.has(id):
+		return (shelter_homes[id] as Home).inside_row()
 	return content.row("structures", id)["interior"]
 
 
@@ -682,8 +710,7 @@ func lantern_radius() -> float:
 ## fog, off the trail too; only the weathers tuned for it hide it.
 func marker_visible() -> bool:
 	if is_indoors():
-		var p: Dictionary = world.structure_placement(location)
-		return map.is_revealed(Vector2i(int(p["door"][0]), int(p["door"][1])))
+		return map.is_revealed(door_tile_of(location))
 	if not map.is_revealed(ranger_tile()):
 		return false
 	if refit_of(tool_in_pack("compass")) == "lodestone_sliver":
@@ -739,6 +766,7 @@ func process(real_delta: float) -> void:
 	pet.update(real_delta)
 	creatures.update(real_delta)
 	far.update(real_delta)
+	year.update(real_delta)
 	vehicles.update()
 	if not is_indoors() and not in_town:
 		var seen := park.spot_oddballs(outdoor_pos, tuning.num("visitors.oddball_seen_reach"))
@@ -918,6 +946,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	wildlife.morning()
 	pet.morning()
 	far.morning()
+	year.morning()
 	day_began.emit()
 
 
@@ -943,8 +972,8 @@ func _check_collapse() -> void:
 func nearest_bed() -> String:
 	var here := outdoor_pos
 	if is_indoors():
-		var p: Dictionary = world.structure_placement(location)
-		here = Vector2(float(p["door"][0]) + 0.5, float(p["door"][1]) + 1.0)
+		var dt := door_tile_of(location)
+		here = Vector2(float(dt.x) + 0.5, float(dt.y) + 1.0)
 	var best := ""
 	var best_d := INF
 	for r: Dictionary in content.rows("structures"):
@@ -1045,6 +1074,9 @@ func answer_confirm(yes: bool) -> void:
 	if kind.begins_with("favor:"):
 		message.emit(favors.answer(kind.substr(6), yes))
 		return
+	if kind == "yr_answer":
+		year.answer_light(yes)
+		return
 	if kind == "fest_leave":
 		if yes:
 			festivals.end()
@@ -1083,6 +1115,7 @@ func answer_confirm(yes: bool) -> void:
 
 
 func sleep() -> void:
+	year.on_sleep(location)
 	clock.start_next_day(tuning.integer("time.day_start_minute"))
 	needs.refill()
 	var woke := wake_lines()
@@ -1123,8 +1156,18 @@ func set_ranger_name(n: String) -> void:
 
 
 func door_front(structure_id: String) -> Vector2:
+	var t := door_tile_of(structure_id)
+	return Vector2(float(t.x) + 0.5, float(t.y) + 1.5)
+
+
+## A building's door tile in the world. The landing under Nose Island (6c)
+## stands nowhere of its own: its way out is the cave's mouth.
+func door_tile_of(structure_id: String) -> Vector2i:
+	if structure_id == Year.LANDING:
+		var c := year.landing_return()
+		return Vector2i(floori(c.x - 0.5), floori(c.y - 1.5))
 	var p: Dictionary = world.structure_placement(structure_id)
-	return Vector2(float(p["door"][0]) + 0.5, float(p["door"][1]) + 1.5)
+	return Vector2i(int(p["door"][0]), int(p["door"][1]))
 
 
 ## The split station's living wing has its own door (0.9.3): its tile, from
@@ -1196,8 +1239,8 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 func leave_building(door: String = "main") -> void:
 	if not is_indoors():
 		return
-	if location == Home.STATION:
-		home.drop_carrying()
+	if location == Home.STATION or shelter_homes.has(location):
+		home_here().drop_carrying()
 	outdoor_pos = side_door_front(location) if door == "side" and side_door_tile(location).x >= 0 else door_front(location)
 	location = ""
 	facing = FACING_DOWN
@@ -1275,6 +1318,9 @@ func _interact_town() -> void:
 	var person := town.person_near(town_pos, tuning.num("town.talk_reach_tiles"))
 	if person != "":
 		_talk_to(person)
+		return
+	# Phase 6c: the postcard rack, the Saturday stall, the B&B and Ottoline.
+	if year.town_interact(town_pos):
 		return
 	# The caravan's door, while Esme reads: a reading.
 	if town.door_at(town_pos, tuning.num("town.door_reach_tiles")) == "caravan" and fortune.open_now():
@@ -1364,6 +1410,7 @@ func _talk_to(person: String) -> void:
 		creatures.talk_gord()
 		return
 	creatures.on_talk(person)
+	year.on_talk(person)
 	creatures.on_chat(person)
 	var talk := town.talk(person)
 	talk["person"] = person
@@ -1387,6 +1434,8 @@ func offer_favor() -> void:
 
 ## A building's door: its name, and whether it is open.
 func place_line(place: String) -> String:
+	if place == "house_fairweather":
+		return content.text("town_bnb_sign" if year.has_addition("bnb") else "town_empty_house")
 	var r := content.row("town_places", place)
 	if not r.has("open"):
 		if str(r["kind"]) == "home" and shops.has_room(place):
@@ -1504,6 +1553,9 @@ func interact() -> void:
 		return
 	if outdoor_pos.distance_to(vehicles.toll_box_pos()) <= reach + 0.5:
 		message.emit(vehicles.pay_toll())
+		return
+	# Phase 6c: journal pages, the signal lamp, a door's wisp lantern, the badgers asked.
+	if year.interact(outdoor_pos, reach):
 		return
 	# The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
 	if town_open and outdoor_pos.distance_to(mailbox_pos()) <= 1.5:
@@ -1631,6 +1683,9 @@ func interact() -> void:
 		return
 	var sign_t := placed_in_reach()
 	if sign_t.x >= 0:
+		# Phase 6c: a sign that wandered is turned back; the elf stamp keeps one put.
+		if year.turn_back(sign_t) or year.stamp_sign(sign_t):
+			return
 		read_placed(sign_t)
 		return
 	var obj := world.interactive_near(outdoor_pos, reach + 0.5)
@@ -1722,6 +1777,8 @@ func _interact_inside() -> void:
 	var layout: InteriorLayout = interiors[location]
 	var f := layout.furniture_near(interior_pos, tuning.num("world.interact_reach_tiles"))
 	if f.is_empty():
+		return
+	if year.interact_inside(f):
 		return
 	match str(f["kind"]):
 		"bed":
@@ -1873,7 +1930,7 @@ func use_item() -> void:
 		return
 	var item := selected_item()
 	# Decorating the station (Phase 4b): set down, pick up, move.
-	if location == Home.STATION and (item == "" or content.has("furniture", item) or not home.carrying.is_empty()):
+	if (location == Home.STATION or shelter_homes.has(location)) and (item == "" or content.has("furniture", item) or not home_here().carrying.is_empty()):
 		decorate(item)
 		return
 	if item == "":
@@ -3185,6 +3242,10 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("far:"):
 		if option_id != "":
 			far.on_choice(kind, option_id)
+		return
+	if kind == "yr_wisp":
+		if option_id != "":
+			year.travel(option_id)
 		return
 	if kind == "pin_card" and option_id != "":
 		park.pin_card(int(option_id))
@@ -4947,6 +5008,8 @@ func list_options(kind: String) -> Array:
 		return shops.book_options()
 	if kind == "fstall":
 		return festivals.stall_options()
+	if kind == "yr_stall":
+		return year.stall_options()
 	if kind == "home":
 		return home.order_options()
 	if kind == "catalog":
@@ -4968,6 +5031,8 @@ func list_title(kind: String) -> String:
 		return content.text("books_title")
 	if kind == "fstall":
 		return content.text("fest_stall_title") + "  ·  %dg" % park.money.wallet
+	if kind == "yr_stall":
+		return content.text("town_saturday_title") + "  ·  %dg" % park.money.wallet
 	if kind == "home":
 		return content.text("home_menu") + "  ·  %dg" % park.money.wallet
 	if kind == "catalog":
@@ -5035,6 +5100,11 @@ func answer_list(kind: String, option_id: String) -> String:
 		else:
 			shops.buy(place, how, item)
 		return ""
+	if kind == "yr_stall":
+		if option_id == "back":
+			return "close"
+		year.stall_sell(option_id)
+		return "yr_stall"
 	if kind == "books":
 		var text := shops.read_book(option_id)
 		if text != "":
@@ -5167,17 +5237,31 @@ func _after_home() -> void:
 	structures.changed.emit(Home.STATION)
 
 
-## C in the station with furniture held, or an empty hand.
+## The Home of the room the ranger is in: the station's, or a shelter's (6c).
+func home_here() -> Home:
+	return shelter_homes.get(location, home)
+
+
+func _shelter_homes_dict() -> Dictionary:
+	var out := {}
+	for sh: String in shelter_homes:
+		out[sh] = (shelter_homes[sh] as Home).to_dict()
+	return out
+
+
+## C in the station (or a shelter, 6c) with furniture held, or an empty hand.
 func decorate(item: String) -> void:
 	var args := {"what": content.text("home_way_door")}
-	if not home.carrying.is_empty() or item == "" or not content.has("furniture", item):
-		var r0 := home.use_empty_hand()
-		structures.changed.emit(Home.STATION)
+	var h := home_here()
+	var room := h.room_id
+	if not h.carrying.is_empty() or item == "" or not content.has("furniture", item):
+		var r0 := h.use_empty_hand()
+		structures.changed.emit(room)
 		if r0 != "" and r0 != "picked" and r0 != "lifted":
 			message.emit(content.text(r0, args))
 		return
-	var why := home.place_held(item)
-	structures.changed.emit(Home.STATION)
+	var why := h.place_held(item)
+	structures.changed.emit(room)
 	if why != "":
 		message.emit(content.text(why, args))
 		return
@@ -5331,6 +5415,75 @@ func debug_far_bank(what: String) -> String:
 
 ## Phase 6b debug tools (F1): go to a far-bank site or open it; set dawn,
 ## day, dusk or night; jump to the season's turning day (the Ring of Nine).
+## Phase 6c's F1 tools: journal pages, a wandering sign, the review now,
+## park status, a creature settled, the hidden things' days.
+func debug_year(what: String, arg: int = 0) -> String:
+	match what:
+		"page":
+			year.take_page(arg)
+			return "Page %d." % arg
+		"pages":
+			for n in range(1, tuning.integer("year.pages")):
+				year.pages[str(n)] = clock.absolute_day()
+				year.clue("ranger", "page_%d" % n)
+			_refresh_spot_rooms()
+			far.changed.emit()
+			return "Pages 1 to 8."
+		"sign":
+			year.wander_week = -1
+			var was := year.wandered.size()
+			year.call("_wander")
+			return "A sign wandered." if year.wandered.size() > was else "No sign could wander (6 signs up, from summer)."
+		"review":
+			clock.season = 3
+			clock.day = tuning.integer("year.review_day")
+			clock.set_minute(tuning.integer("year.review_minute"))
+			year.reviews.erase(str(clock.year))
+			year.deliver_review()
+			return "The Chief's review."
+		"status":
+			year.status = clampi(arg, 0, 4)
+			year.status_day[str(year.status)] = clock.absolute_day()
+			far.changed.emit()
+			return "Status: %s." % year.status_name()
+		"midsummer":
+			clock.season = 1
+			clock.day = tuning.integer("year.midsummer_day")
+			clock.set_minute(tuning.integer("year.heron_from") + 5)
+			_apply_seasons()
+			far.ledge_done = true
+			far.changed.emit()
+			return "Midsummer night."
+		"bigfoot":
+			clock.season = 3
+			clock.day = tuning.integer("year.bigfoot_from_day")
+			clock.set_minute(1320)
+			_apply_seasons()
+			year.flags.erase("bigfoot")
+			outdoor_pos = year.bigfoot_pos() + Vector2(0, 8)
+			far.changed.emit()
+			return "Deep winter, by the tree line."
+		"solstice":
+			far.shadows_read["midwinter"] = true
+			_refresh_spot_rooms()
+			return "The midwinter shadow is read."
+	return ""
+
+
+## Settles a creature at once (its creature job finished), for F1 and tests.
+func debug_settle(c: String) -> String:
+	if not content.has("creatures", c):
+		return "No creature %s." % c
+	var key := str(creatures.row(c).get("job", ""))
+	if key == "":
+		return "No job."
+	if not jobs.known.has(key):
+		jobs.add(key, "given")
+	jobs.known[key]["finished"] = true
+	jobs.mark_dirty()
+	return "%s settled." % c
+
+
 func debug_far_site(site: String, what: String) -> String:
 	match what:
 		"go":

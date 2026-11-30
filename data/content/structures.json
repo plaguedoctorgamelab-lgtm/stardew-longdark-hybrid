@@ -1308,6 +1308,101 @@
    ],
    "starting_chest": [],
    "_6b": "0.9.11"
+  },
+  {
+   "id": "nose_landing",
+   "name": "structure_nose_landing",
+   "kind": "cave",
+   "sprite": "building_nose_cave",
+   "sprite_repaired": "building_nose_cave",
+   "footprint": [
+    1,
+    1
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "starts_repaired": true,
+   "has_bed": false,
+   "interior": {
+    "size": [
+     12,
+     9
+    ],
+    "floor": "interior_floor_cave",
+    "wall": "interior_wall_cave",
+    "wall_base": "interior_wall_cave_base",
+    "trim": "interior_trim",
+    "wall_height": 3,
+    "entry": [
+     9,
+     6
+    ],
+    "decor": [],
+    "rugs": [],
+    "furniture": [
+     {
+      "id": "pool",
+      "kind": "decor",
+      "pos": [
+       2,
+       3
+      ],
+      "size": [
+       6,
+       2
+      ],
+      "sprite": "int_still_pool"
+     },
+     {
+      "id": "chair",
+      "kind": "decor",
+      "pos": [
+       2,
+       6
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "obj_old_camp_chair"
+     },
+     {
+      "id": "top_step",
+      "kind": "top_step",
+      "pos": [
+       8,
+       3
+      ],
+      "size": [
+       2,
+       2
+      ],
+      "sprite": "int_cave_steps"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       9,
+       8
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
+     }
+    ],
+    "note": "Phase 6c: the landing at the bottom of Nose Island's steps (spoilers). It stands nowhere in the world: its way out is the cave's mouth."
+   },
+   "repair_steps": [],
+   "repair_tool": "hammer",
+   "shelf_stock": [],
+   "found_supplies": [],
+   "starting_chest": [],
+   "_6c": "0.9.17"
   }
  ]
 }

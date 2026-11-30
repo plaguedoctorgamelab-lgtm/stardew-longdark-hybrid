@@ -585,6 +585,281 @@
    "id": "crs_five_gord",
    "text": "\"I knew someone who worked in this park,\" Gord says. \"Wore a hat like yours.\" He doesn't say who.",
    "placeholder": true
+  },
+  {
+   "id": "yr_page_1",
+   "text": "\"Day one. The Chief drove me to the gate, wished me luck, and didn't get out of the truck. I asked why. He said the park and he have an understanding. I said what kind. He said the kind where I don't come in. Then he drove off. Cheerful man.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_2",
+   "text": "\"The radio here picks up two stations. One is ours. The other is so quiet I thought I'd made it up. It reads the weather. It was right about Tuesday, which it read on Monday, which is normal, and about Wednesday, which it also read on Monday, which is not.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_3",
+   "text": "\"Built a room in the big hollow tree. It's warm. It smells like pencils. The badgers have been inside twice and rearranged the cups.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_4",
+   "text": "\"From this tower you can see the whole lake. It's shaped like a skull. I'm not sure it was, last year.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_5",
+   "text": "\"Somebody lit the lighthouse on Right Eye. Nobody lives there. I rowed out: the lamp was warm and the door was unlocked and the logbook was filled in for tomorrow.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_6",
+   "text": "\"From up here, at night, I can see the lighthouse flashing. Long, short, long. It's not random. It's pointed at Static Tower. It's pointed at me.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_7",
+   "text": "\"The stones on the south shore hum when the sky lights up. Long and short. The same as the lighthouse. Somebody is calling somebody.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_8",
+   "text": "\"The steps on Nose Island go down under the lake. I'm going to have a look. Just a look. If I'm not back for supper, don't worry, and don't send the Chief: he isn't allowed in anyway.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_page_9",
+   "text": "\"If you're reading this, you came the long way. Bring coffee.\" — H.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_pages_eight",
+   "text": "The last ranger's pages all lead one way: down the steps on Nose Island.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_mayor_has_page",
+   "text": "The mayor pats a folded paper under their bottle-cap crown. It looks like a journal page. They look at your empty hands, then pointedly at the camp's bottle caps.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_step_cold",
+   "text": "The top step is cold and very quiet.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_step_hint",
+   "text": "There's a ring on the step, the size of a cup. Someone used to sit here with something warm.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_step_not_now",
+   "text": "Not now. Something says: a winter night.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_thermos_left",
+   "text": "You set the thermos on the top step, and climb back up into the cold.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_thermos_waiting",
+   "text": "The thermos waits on the step.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_thermos_back",
+   "text": "On the top step of Nose Island, where you left it: your thermos, empty and washed. Tucked under it, a damp folded note.\n\n\"Better than mine.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_step_quiet",
+   "text": "The step is quiet. Somewhere below, a kettle ticks as it cools.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_4",
+   "text": "\"Snow tomorrow. The kind that stays.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_5",
+   "text": "\"The lake will be solid by morning. The new ranger will walk out on it, I expect.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_6",
+   "text": "\"Someone new in the tower. Waved the light. Nothing back yet.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_7",
+   "text": "\"Clear and cold. The stones will sing tonight.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_8",
+   "text": "\"Thermos would be nice.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_logbook_9",
+   "text": "\"They'll answer soon. About time.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_answered",
+   "text": "You crank the signal lamp and flash the Teeth's tune across the dark lake: long, short, long.\n\nOn Right Eye Island the lighthouse stops turning. Then it flashes back. Long, short, long.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_radio_reply",
+   "text": "The radio in the station crackles, and the very quiet voice comes in between forecasts: \"Heard you. Kettle's on.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lamp_hello",
+   "text": "Across the lake, the lighthouse blinks once at you. Hello.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_1",
+   "text": "Caught on the sign post: a crumb of honey cake. Badgers don't bake.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_2",
+   "text": "Tied round the post: one fine red thread.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_3",
+   "text": "In the mud at the foot of the sign: a footprint the size of your thumbnail.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_4",
+   "text": "A smudge of red ink on the post, like a stamp half-pressed.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_5",
+   "text": "Tucked behind the sign: a letter with no stamp, addressed to \"The Hollow Giant, round the back\".",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_sign_clue_6",
+   "text": "On the back of a park brochure, a route drawn in tiny careful lines: from shelter to shelter, the quickest way.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_badgers_asked",
+   "text": "You ask the badgers about the signs.\n\nThey deny it at once, proudly, at length, and then deny it again in case you missed it. It's clear they wish very much that they had done it.\n\nOne adds, helpfully: \"We can't reach that high anyway.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_elves_confess",
+   "text": "You show the elves the thread, the cake crumb and the brochure.\n\nThe smallest door opens a crack. A very small voice explains: the signs pointed the long way round. The elves only turned them to the post routes, which are better.\n\nThey give you a tiny wooden stamp. \"A sign with this on it,\" says the voice, \"we leave alone.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_done_note_ranger",
+   "text": "The last ranger's journal: done. They're fine. They like it there. They liked the coffee.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_done_note_lighthouse",
+   "text": "The lighthouse answered. Somebody is keeping the light.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_done_note_signs",
+   "text": "The wandering signs: it was the elves, turning them to their post routes. The badgers are disappointed.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_wisp_road_found",
+   "text": "You hang the wisp lantern by the door. At once, little lights gather in it, then drift away toward the other shelters, and back.\n\nAt dusk, step into the glow of a lantern like this, and the wisps can take you to another one.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lantern_hung",
+   "text": "You hang the wisp lantern by the door.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lantern_quiet",
+   "text": "The lantern is quiet. The wisps only travel at dusk.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_lantern_alone",
+   "text": "The wisps circle, and settle. There's no other lantern for them to go to yet.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_wisp_title",
+   "text": "The wisps can take you to...",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_wisp_inside",
+   "text": "No thanks: go inside",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_wisp_arrived",
+   "text": "Green-gold lights spin round you, and then you're at {place}, a little dizzy.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_review_close_1",
+   "text": "That's year one. You've done the park proud.\n\nSay hello to the lighthouse for me.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_heron",
+   "text": "On the ledge stands a heron as big as a house, quite still in the moonlight. It looks at you for a long moment, and then back at the river.\n\nSol's painting was right.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_floorboard",
+   "text": "One floorboard is loose. Under it: a dented biscuit tin. Inside, an old brass ranger badge, and a faded photo of two young rangers at Skull Lake, squinting into the sun.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_floorboard_empty",
+   "text": "Just the loose board, and the dust where the tin was.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_vane",
+   "text": "A copper fish on a spike, pointing at the lake. The wind's from somewhere else entirely.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_vane_aurora",
+   "text": "The copper fish has turned nose-up to the north, though there's no wind. Tonight, or tomorrow night, the sky will light up there.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stall13",
+   "text": "There's a thirteenth stall tonight, draped in dark blue. On it: a glove, keys, a hair ribbon, a pencil... everything anyone lost this year. Your {item} is there. The stallholder hands it back and won't take anything for it.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_stall13_again",
+   "text": "The thirteenth stall has nothing more of yours.",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_library_card",
+   "text": "Nell lowers her voice. \"One of the raccoons from the far bank has a library card. Before you ask: yes, it's legitimate. They return things on time, which is more than I can say for the mayor.\"",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "yr_gord_moose",
+   "text": "\"That was a very large man made of sticks,\" says Gord. He holds his coffee in both hands. \"I am fine. Is it every year?\"",
+   "_6c": "0.9.17"
   }
  ]
 }

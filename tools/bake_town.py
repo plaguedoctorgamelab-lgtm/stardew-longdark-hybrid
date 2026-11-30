@@ -97,6 +97,9 @@ def main():
         ("grocery", "town_grocery", (78, 22), (7, 6)),
         ("carpentry", "town_carpentry", (65, 40), (7, 6)),
         ("house_arden", "town_house_studio", (8, 41), (5, 5)),
+        # 0.9.21 (Phase 6c): the house that becomes the Fairweather B&B when
+        # the park is a regional gem; empty and shut until then.
+        ("house_fairweather", "town_house_blue", (16, 41), (5, 5)),
         ("library", "town_library", (46, 39), (7, 7)),
         ("town_hall", "town_hall", (55, 40), (7, 6)),
         ("caravan", "town_caravan", (24, 53), (4, 3)),

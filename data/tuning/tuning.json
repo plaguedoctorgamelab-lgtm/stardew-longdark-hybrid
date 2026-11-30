@@ -1349,5 +1349,87 @@
       6,
       0
     ]
+  },
+  "year": {
+    "note": "Phase 6c, the year (docs/Phase 6c Spec.md). pages: journal pages in all; steps_open_pages: pages that open Nose Island's way down. signs_*: the wandering signs start in this season (0 spring) once this many signs are up; sign_clues: clues turned signs leave; sign_clues_needed before the elves own up. second_home_nights: nights counted for the second home. wisp_*: the Wisp Road's cost. status: each step's needs (sites open, map share, nights with campers in the last 7, best stamp level); status_visitors: visitors added a step. bus_times: minutes the park bus reaches the gate; bus_stays its minutes there. review_day / review_minute: winter's day and the time the Chief's letter is on the desk. stamps: each stamp's cut-offs (a measure 0..1 at or over each is a level up from A start). litter_bad: litter a day that makes upkeep nil; wildlife_full: guide entries (a settled creature counts settled_counts) for a full measure. heron_from: midsummer's minute the heron stands on the ledge; bigfoot_*: when and how near Bigfoot is glimpsed.",
+    "pages": 9,
+    "steps_open_pages": 8,
+    "signs_from_season": 1,
+    "signs_min": 6,
+    "sign_clues": 6,
+    "sign_clues_needed": 4,
+    "second_home_nights": 14,
+    "wisp_energy": 10,
+    "wisp_minutes": 10,
+    "status": [
+      {
+        "sites": 0
+      },
+      {
+        "sites": 4
+      },
+      {
+        "sites": 8,
+        "camp_nights": 3
+      },
+      {
+        "sites": 14,
+        "map": 0.75
+      },
+      {
+        "sites": 18,
+        "stamp": 4
+      }
+    ],
+    "status_visitors": 0.25,
+    "bus_times": [
+      540,
+      900
+    ],
+    "bus_stays": 40,
+    "saturday_price": 1.25,
+    "review_day": 28,
+    "review_minute": 1080,
+    "stamps": {
+      "sites": [
+        0.15,
+        0.35,
+        0.55,
+        0.8
+      ],
+      "map": [
+        0.2,
+        0.4,
+        0.6,
+        0.85
+      ],
+      "visitors": [
+        0.35,
+        0.5,
+        0.62,
+        0.75
+      ],
+      "upkeep": [
+        0.3,
+        0.55,
+        0.75,
+        0.9
+      ],
+      "wildlife": [
+        0.15,
+        0.35,
+        0.6,
+        0.85
+      ]
+    },
+    "litter_bad": 30,
+    "wildlife_full": 40,
+    "settled_counts": 3,
+    "midsummer_day": 14,
+    "solstice_shadow": "midwinter",
+    "heron_from": 1380,
+    "bigfoot_from_day": 15,
+    "bigfoot_seen_tiles": 14,
+    "ottoline_lines": 5
   }
 }

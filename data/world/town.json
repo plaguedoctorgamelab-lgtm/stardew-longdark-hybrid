@@ -362,6 +362,26 @@
    ]
   },
   {
+   "id": "house_fairweather",
+   "sprite": "town_house_blue",
+   "pos": [
+    16,
+    41
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "door": [
+    18,
+    45
+   ],
+   "front": [
+    18,
+    46
+   ]
+  },
+  {
    "id": "library",
    "sprite": "town_library",
    "pos": [
@@ -4358,6 +4378,14 @@
    "solid": false
   },
   {
+   "sprite": "town_house_mailbox",
+   "pos": [
+    15,
+    45
+   ],
+   "solid": false
+  },
+  {
    "sprite": "town_reeds",
    "pos": [
     10,
@@ -5330,10 +5358,10 @@
    "flat": true
   },
   {
-   "sprite": "town_tuft_4",
+   "sprite": "town_flowers_white",
    "pos": [
-    19,
-    42.25
+    55.25,
+    22.25
    ],
    "solid": false,
    "flat": true
@@ -5438,46 +5466,46 @@
    "flat": true
   },
   {
+   "sprite": "town_flowers_blue",
+   "pos": [
+    82.5,
+    35.5
+   ],
+   "solid": false,
+   "flat": true
+  },
+  {
    "sprite": "town_tuft_1",
    "pos": [
-    20.25,
-    45.5
+    40.25,
+    30
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_tuft_3",
+   "sprite": "town_tuft_1",
    "pos": [
-    83,
-    21.25
+    81.5,
+    35.25
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_flowers_pink",
+   "sprite": "town_tuft_1",
    "pos": [
-    68,
-    6.25
+    22.25,
+    26.5
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_tuft_3",
+   "sprite": "town_tuft_1",
    "pos": [
-    24.25,
-    38.5
-   ],
-   "solid": false,
-   "flat": true
-  },
-  {
-   "sprite": "town_flowers_yellow",
-   "pos": [
-    14.25,
-    32.5
+    81,
+    13
    ],
    "solid": false,
    "flat": true
@@ -5485,8 +5513,17 @@
   {
    "sprite": "town_flowers_pink",
    "pos": [
-    28.25,
-    55
+    74.5,
+    53.25
+   ],
+   "solid": false,
+   "flat": true
+  },
+  {
+   "sprite": "town_flowers_white",
+   "pos": [
+    38.25,
+    4.25
    ],
    "solid": false,
    "flat": true
@@ -5494,8 +5531,8 @@
   {
    "sprite": "town_tuft_2",
    "pos": [
-    86,
-    34.25
+    22,
+    44.25
    ],
    "solid": false,
    "flat": true
@@ -5627,10 +5664,10 @@
    "flat": true
   },
   {
-   "sprite": "town_tuft_4",
+   "sprite": "town_flowers_blue",
    "pos": [
-    18.5,
-    44.5
+    80,
+    15.25
    ],
    "solid": false,
    "flat": true
@@ -5691,6 +5728,10 @@
   ],
   "house_arden": [
    10,
+   46
+  ],
+  "house_fairweather": [
+   18,
    46
   ],
   "library": [

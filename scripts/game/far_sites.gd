@@ -180,6 +180,9 @@ func props_now() -> Array:
 			if str(p.get("glow", "")) != "" and g.creatures.aurora_now():
 				art = str(p["glow"])
 			out.append({"sprite": art, "pos": pos, "frames": frames, "fps": float(p.get("fps", 2.0)), "site": str(r["id"])})
+	# Phase 6c: journal pages' glints, the signal lamp, door lanterns, the heron, Bigfoot.
+	if g.year != null:
+		out.append_array(g.year.props())
 	return out
 
 
@@ -525,7 +528,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 		"lighthouse":
 			_lighthouse()
 		"cave":
-			g.message.emit(_t("far_cave_not_yet"))
+			g.year.cave()
 		"telescope":
 			_telescope()
 	return true
@@ -671,6 +674,8 @@ func _stall(i: int, item: String) -> void:
 
 func _mayor(item: String) -> void:
 	var g := s()
+	if g.year.mayor_trade(item):
+		return
 	var st := current_step("raccoons")
 	if not st.is_empty():
 		match str(st["fact"]):
@@ -744,6 +749,8 @@ func _pay_deal(item: String) -> void:
 
 func _elf_doors(item: String) -> void:
 	var g := s()
+	if g.year.ask_elves():
+		return
 	var st := current_step("elves")
 	if not st.is_empty():
 		match str(st["fact"]):
@@ -1002,6 +1009,7 @@ func _tooth(i: int) -> void:
 	tune_pos += 1
 	if tune_pos >= tune().size():
 		count("teeth_tune")
+		g.year.clue("lighthouse", "tune")
 		g.note_read.emit(_t("far_teeth_learned"))
 		changed.emit()
 		return
@@ -1022,9 +1030,9 @@ func _lighthouse() -> void:
 		count("logbook_read")
 		if not g.backpack.has("lighthouse_logbook"):
 			g.backpack.add("lighthouse_logbook", 1)
-		g.note_read.emit(_t("far_lighthouse") + "\n\n" + _t("far_logbook") + "\n\n" + _t("far_logbook_entries"))
-		return
-	g.note_read.emit(_t("far_lighthouse"))
+	# Phase 6c: the logbook grows a page each week of winter.
+	g.year.clue("lighthouse", "logbook")
+	g.note_read.emit(_t("far_lighthouse") + "\n\n" + g.year.logbook_text())
 
 
 # --- the coin telescope, the lake's forecast, Static Tower's dial --------------------------------
@@ -1065,6 +1073,8 @@ func lake_forecast() -> PackedStringArray:
 func turn_dial() -> void:
 	var g := s()
 	var fc := g.weather.forecast(today())
+	count("dial_heard")
+	g.year.clue("lighthouse", "radio")
 	g.note_read.emit(_t("far_dial", {"weather": content.text(g.weather.row(fc["tomorrow"])["name"]).to_lower()}))
 
 

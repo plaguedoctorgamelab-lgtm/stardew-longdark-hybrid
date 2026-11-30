@@ -1841,6 +1841,110 @@
    "stack": 20,
    "icon": "item_lighthouse_logbook",
    "_6b": "0.9.10"
+  },
+  {
+   "id": "thermos",
+   "name": "item_thermos",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "item_thermos",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "thermos_coffee",
+   "name": "item_thermos_coffee",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_thermos",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "signal_lamp",
+   "name": "item_signal_lamp",
+   "kind": "material",
+   "stack": 1,
+   "icon": "obj_signal_lamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "elf_stamp",
+   "name": "item_elf_stamp",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_elf_stamp",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "old_tin",
+   "name": "item_old_tin",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "item_old_tin",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "old_badge",
+   "name": "item_old_badge",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "item_old_badge",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "old_photo",
+   "name": "item_old_photo",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "item_old_photo",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_sites",
+   "name": "item_postcard_sites",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "decor_postcard_sites",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_map",
+   "name": "item_postcard_map",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "decor_postcard_map",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_visitors",
+   "name": "item_postcard_visitors",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "decor_postcard_visitors",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_upkeep",
+   "name": "item_postcard_upkeep",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "decor_postcard_upkeep",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_wildlife",
+   "name": "item_postcard_wildlife",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "decor_postcard_wildlife",
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "thermos_empty",
+   "name": "item_thermos_empty",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_thermos",
+   "_6c": "0.9.17"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

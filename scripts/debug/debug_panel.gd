@@ -321,6 +321,23 @@ func setup(s: GameSession) -> void:
 	for ph: String in ["dawn", "day", "dusk", "night"]:
 		_btn(r, ph.capitalize(), func() -> void: session.message.emit(session.debug_far_site("", ph)))
 	_btn(r, "Lost visitor", func() -> void: session.message.emit(session.far.debug_lose()))
+	# Phase 6c: the year's mysteries, status, the review, the hidden things.
+	r = _row()
+	_btn(r, "Pages 1-8", func() -> void: session.message.emit(session.debug_year("pages")))
+	_btn(r, "Page 9", func() -> void: session.message.emit(session.debug_year("page", 9)))
+	_btn(r, "Sign wanders", func() -> void: session.message.emit(session.debug_year("sign")))
+	_btn(r, "Review now", func() -> void: session.message.emit(session.debug_year("review")))
+	r = _row()
+	for k in 5:
+		var lv := k
+		_btn(r, "Status %d" % lv, func() -> void: session.message.emit(session.debug_year("status", lv)))
+	r = _row()
+	for c: String in ["wisps", "elves", "raccoons"]:
+		var cc := c
+		_btn(r, "Settle " + c, func() -> void: session.message.emit(session.debug_settle(cc)))
+	_btn(r, "Midsummer night", func() -> void: session.message.emit(session.debug_year("midsummer")))
+	_btn(r, "Bigfoot", func() -> void: session.message.emit(session.debug_year("bigfoot")))
+	_btn(r, "Midwinter shadow", func() -> void: session.message.emit(session.debug_year("solstice")))
 	_btn(r, "Turning day", func() -> void: session.message.emit(session.debug_far_site("", "turning")))
 
 	r = _row()

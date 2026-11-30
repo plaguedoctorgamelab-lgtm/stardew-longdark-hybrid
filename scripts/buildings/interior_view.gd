@@ -140,6 +140,11 @@ func refresh() -> void:
 			spr.visible = art_name != "" and not session.room_layout(current).hidden.has(id)
 			if not spr.visible:
 				continue
+		if f["kind"] in ["page", "floorboard"]:
+			spr.visible = not session.room_layout(current).hidden.has(id)
+			spr.z_index = 1
+			if not spr.visible:
+				continue
 		spr.texture = Art.texture(art_name)
 		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
 
@@ -218,19 +223,20 @@ func _draw_room() -> void:
 ## Decorating: the held piece, faint, where C would put it, edged green if it
 ## fits and red if not; a lifted station piece the same way.
 func _draw_ghost() -> void:
-	if session.location != Home.STATION or current != Home.STATION:
+	var h := session.home_here()
+	if session.location != h.room_id or current != h.room_id:
 		return
 	var item := session.selected_item()
 	var p := {}
 	var art := ""
-	if not session.home.carrying.is_empty():
-		var c: Dictionary = session.home.carrying
+	if not h.carrying.is_empty():
+		var c: Dictionary = h.carrying
 		var sz := Vector2i(int(c["size"][0]), int(c["size"][1]))
-		var rect := session.home.target_rect(session.interior_pos, session.facing, sz, "floor")
-		p = {"rect": rect, "why": session.home.floor_problem(rect, str(c["id"])), "place": "floor"}
+		var rect := h.target_rect(session.interior_pos, session.facing, sz, "floor")
+		p = {"rect": rect, "why": h.floor_problem(rect, str(c["id"])), "place": "floor"}
 		art = str(c["sprite"])
 	elif item != "" and session.content.has("furniture", item):
-		p = session.home.preview(item)
+		p = h.preview(item)
 		art = str(p.get("sprite", ""))
 	if not p.has("rect"):
 		return

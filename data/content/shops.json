@@ -132,6 +132,10 @@
      "item": "expedition_pack",
      "price": 1500,
      "pack": "expedition"
+    },
+    {
+     "item": "thermos_empty",
+     "price": 25
     }
    ]
   },

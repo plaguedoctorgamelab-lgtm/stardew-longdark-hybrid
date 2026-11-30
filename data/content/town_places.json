@@ -145,6 +145,12 @@
     "mon"
    ],
    "kind": "shop"
+  },
+  {
+   "id": "house_fairweather",
+   "name": "The empty blue house",
+   "kind": "bnb",
+   "_6c": "0.9.17"
   }
  ]
 }

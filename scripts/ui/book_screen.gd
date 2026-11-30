@@ -14,8 +14,8 @@ extends Sheet
 ##   each is about (strange ones on purple paper); the chosen one large.
 ## - Badges: the patches earned.
 
-const PAGES: Array[String] = ["park", "ledger", "cards", "letters", "notes", "creatures", "badges"]
-const TAB_PICTURES := {"park": ["log_site", "ui_tab_book"], "ledger": ["icon_coin", "ui_tab_ledger"], "cards": ["log_card"], "letters": ["log_envelope"], "notes": ["log_note_yellow"], "creatures": ["job_type_creature", "guide_tab_strange"], "badges": ["badge_locked"]}
+const PAGES: Array[String] = ["park", "ledger", "cards", "letters", "notes", "creatures", "mysteries", "badges"]
+const TAB_PICTURES := {"park": ["log_site", "ui_tab_book"], "ledger": ["icon_coin", "ui_tab_ledger"], "cards": ["log_card"], "letters": ["log_envelope"], "notes": ["log_note_yellow"], "creatures": ["job_type_creature", "guide_tab_strange"], "mysteries": ["log_mystery_ranger", "item_journal_page"], "badges": ["badge_locked"]}
 const NOTE_PAPER := {"strange": "log_note_purple", "badger": "log_note_green", "story": "log_note_blue", "heart": "log_note_yellow", "found": "log_note_yellow", "": "log_note_yellow"}
 const NOTE_INK := {"strange": Color8(47, 38, 80), "badger": Color8(30, 70, 30), "story": Color8(30, 50, 90), "": Color8(70, 52, 20)}
 
@@ -98,7 +98,7 @@ func refresh() -> void:
 	if _badges.get_parent() != null:
 		_badges.get_parent().remove_child(_badges)
 	clear(_full_box)
-	var listed := page in ["cards", "letters", "notes", "creatures"]
+	var listed := page in ["cards", "letters", "notes", "creatures", "mysteries"]
 	list_scroll.visible = listed
 	detail_scroll.visible = listed
 	_full.visible = not listed
@@ -116,6 +116,8 @@ func refresh() -> void:
 			_notes()
 		"creatures":
 			_creatures()
+		"mysteries":
+			_mysteries()
 		"badges":
 			_full_box.add_child(_badges)
 			_badges.refresh()
@@ -213,6 +215,51 @@ func _park() -> void:
 	if fl.get_child_count() > 0:
 		_full_box.add_child(heading(c.text("park_facilities").trim_suffix(":")))
 		_full_box.add_child(fl)
+	_year_strip()
+
+
+## Phase 6c: the park's status ribbon, the second home, the Chief's review.
+func _year_strip() -> void:
+	var c := session.content
+	var y := session.year
+	_full_box.add_child(heading(c.text("log_status")))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var rib := "ui_status_%d" % (y.status + 1)
+	if Art.has_picture(rib):
+		var tr := TextureRect.new()
+		tr.texture = Art.texture(rib)
+		tr.custom_minimum_size = Vector2(96, 20)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.tooltip_text = y.status_name()
+		row.add_child(tr)
+	var words := y.status_name()
+	if y.status < 4:
+		words += " · " + c.text("log_status_next", {"status": y.status_name(y.status + 1)})
+	row.add_child(text(words, 7, KitStyle.TEXT_DARK, 230))
+	_full_box.add_child(row)
+	var sh := y.second_home()
+	_full_box.add_child(text(c.text("log_second_home", {"place": session.place_name(sh)}) if sh != "" else c.text("log_no_second_home"), 7, Color(KitStyle.TEXT_DARK, 0.8), PAPER.size.x - 20))
+	_full_box.add_child(heading(c.text("log_review")))
+	var got: Dictionary = y.reviews.get(str(session.clock.year), y.reviews.get(str(session.clock.year - 1), {}))
+	if got.is_empty():
+		_full_box.add_child(text(c.text("log_review_none"), 7, Color(KitStyle.TEXT_DARK, 0.8), PAPER.size.x - 20))
+		return
+	var stamps := HFlowContainer.new()
+	stamps.add_theme_constant_override("h_separation", 4)
+	stamps.custom_minimum_size = Vector2(PAPER.size.x - 14, 0)
+	for st: String in Year.STAMPS:
+		var box := VBoxContainer.new()
+		var pic := "stamp_review_%d" % int(got[st])
+		if Art.has_picture(pic):
+			var tr := TextureRect.new()
+			tr.texture = Art.texture(pic)
+			tr.custom_minimum_size = Vector2(64, 24)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			box.add_child(tr)
+		box.add_child(text(c.text("yr_stamp_" + st), 6, KitStyle.TEXT_DARK, 66))
+		stamps.add_child(box)
+	_full_box.add_child(stamps)
 
 
 # --- ledger ---------------------------------------------------------------------------
@@ -452,6 +499,65 @@ func _creatures() -> void:
 			detail.add_child(b)
 		if ch != "secret":
 			detail.add_child(voice(c.text("cr_brochure_%s_%s" % [ch, id])))
+
+
+## Phase 6c: the three mysteries, each with its clues so far, and the odd sightings.
+func _mysteries() -> void:
+	var c := session.content
+	var y := session.year
+	var ids: Array = []
+	for m: String in Year.MYSTERIES:
+		if y.clue_count(m) > 0 or y.done.has(m):
+			ids.append(m)
+	if y.flags.has("bigfoot"):
+		ids.append("sightings")
+	if ids.is_empty():
+		empty_label.visible = true
+		empty_label.text = c.text("log_signs_none")
+		return
+	selected = clampi(selected, 0, ids.size() - 1)
+	for i in ids.size():
+		var mm: String = ids[i]
+		if mm == "sightings":
+			list.add_child(_small(pick(["obj_bigfoot_prints", "doodle_footprint"]), c.text("log_sightings"), "?", i))
+			continue
+		var foot := c.text("log_mystery_done") if y.done.has(mm) else c.text("log_mystery_open")
+		list.add_child(_small(pick(["log_mystery_" + mm, "doodle_question"]), c.text("yr_mystery_" + mm), foot, i))
+	var m: String = ids[selected]
+	if m == "sightings":
+		detail.add_child(text(c.text("log_sightings"), 10, KitStyle.TEXT_DARK, DETAIL_W - 10))
+		detail.add_child(voice(c.text("log_sighting_bigfoot")))
+		return
+	detail.add_child(text(c.text("yr_mystery_" + m), 10, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	if y.done.has(m):
+		detail.add_child(Sheet.chip(pick(["log_stamp_done", "icon_have"]), c.text("log_mystery_done"), "good"))
+	match m:
+		"ranger":
+			var of := session.tuning.integer("year.pages")
+			detail.add_child(Sheet.chip(pick(["item_journal_page"]), c.text("log_mystery_clues", {"n": y.page_count(), "of": of})))
+			for n in range(1, of + 1):
+				if y.has_page(n):
+					detail.add_child(voice(c.text("log_page_n", {"n": n}) + ": " + c.text("yr_page_%d" % n)))
+				else:
+					detail.add_child(text(c.text("log_page_n", {"n": n}) + ": " + c.text("log_page_missing"), 7, Color(KitStyle.TEXT_DARK, 0.5), DETAIL_W - 10))
+		"lighthouse":
+			detail.add_child(Sheet.chip(pick(["log_mystery_lighthouse"]), c.text("log_mystery_clues", {"n": y.lighthouse_clues(), "of": 3})))
+			for k: String in ["radio", "tune", "logbook", "answered"]:
+				if y.has_clue("lighthouse", k):
+					detail.add_child(voice(c.text("log_lh_" + k)))
+				elif k != "answered":
+					detail.add_child(text(c.text("log_clue_missing"), 7, Color(KitStyle.TEXT_DARK, 0.5), DETAIL_W - 10))
+		"signs":
+			var of := session.tuning.integer("year.sign_clues")
+			detail.add_child(Sheet.chip(pick(["log_mystery_signs"]), c.text("log_mystery_clues", {"n": y.sign_clues(), "of": of})))
+			detail.add_child(voice(c.text("log_signs_none")))
+			for n in range(1, of + 1):
+				if y.has_clue("signs", "clue_%d" % n):
+					detail.add_child(voice(c.text("yr_sign_clue_%d" % n)))
+			if y.has_clue("signs", "badgers"):
+				detail.add_child(voice(c.text("log_signs_badgers")))
+	if y.done.has(m):
+		detail.add_child(voice(c.text("yr_done_note_" + m)))
 
 
 ## Keys while the Log is open. True when the key was used.

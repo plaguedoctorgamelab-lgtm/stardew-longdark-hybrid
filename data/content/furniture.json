@@ -799,6 +799,61 @@
     1
    ],
    "price": 0
+  },
+  {
+   "id": "postcard_sites",
+   "sprite": "decor_postcard_sites",
+   "place": "wall",
+   "size": [
+    1,
+    1
+   ],
+   "price": 0,
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_map",
+   "sprite": "decor_postcard_map",
+   "place": "wall",
+   "size": [
+    1,
+    1
+   ],
+   "price": 0,
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_visitors",
+   "sprite": "decor_postcard_visitors",
+   "place": "wall",
+   "size": [
+    1,
+    1
+   ],
+   "price": 0,
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_upkeep",
+   "sprite": "decor_postcard_upkeep",
+   "place": "wall",
+   "size": [
+    1,
+    1
+   ],
+   "price": 0,
+   "_6c": "0.9.17"
+  },
+  {
+   "id": "postcard_wildlife",
+   "sprite": "decor_postcard_wildlife",
+   "place": "wall",
+   "size": [
+    1,
+    1
+   ],
+   "price": 0,
+   "_6c": "0.9.17"
   }
  ]
 }

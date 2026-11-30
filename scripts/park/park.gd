@@ -922,6 +922,9 @@ func expected_visitors() -> float:
 	# Phase 4b: festival weekends bring twice the visitors, the week before more.
 	if s().festivals != null:
 		n *= s().festivals.visitor_mult()
+	# Phase 6c: each step of park status brings more.
+	if s().year != null:
+		n *= s().year.visitor_mult()
 	return n
 
 

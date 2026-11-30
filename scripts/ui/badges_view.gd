@@ -182,6 +182,21 @@ func _draw() -> void:
 			x = 4.0 + R
 			y += STEP
 	y += R + 10
+	# Phase 6c: the far bank's and the year's badges.
+	_heading(c.text("badges_far_bank"), y)
+	y += HEAD + R + 2
+	x = 4.0 + R
+	for b: Array in session.year.badges():
+		var at := Vector2(x, y)
+		if not _art("badge_" + str(b[0]), at, bool(b[1])):
+			_patch(at, Color8(38, 112, 157), bool(b[1]))
+		var tip := c.text("badge_tip_" + str(b[0]))
+		_spots.append([at, tip if bool(b[1]) else tip + "\n" + c.text("badge_locked")])
+		x += STEP
+		if x > size.x - R:
+			x = 4.0 + R
+			y += STEP
+	y += R + 10
 	# Strange badges: what earns them stays a secret.
 	var ids: Array[String] = []
 	for f: Dictionary in c.rows("spoiler_finds"):

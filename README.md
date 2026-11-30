@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.16** (see [Version history](#version-history)). The
+**Current version: 0.9.17** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.17 (30 November 2026): all of Phase 6c, the year
+
+Built in one go from `docs/Phase 6c Spec.md` (all eight answers approved) and Mark's Art Request 32 sheets, with his AR28 G8 sheet. The spec's seven builds (0.9.17 to 0.9.23) came together as this one; it is the 6c play test build.
+
+- **The three mysteries,** each with a page in the Log's new Mysteries tab, its clues as they're found, and a done stamp:
+  - The last ranger: nine journal pages, glinting in the four shelters and at five places on the far bank. Eight open Nose Island's steps down to a landing.
+  - The lighthouse keeper: the radio's second station, the Teeth's tune and Right Eye's logbook (now a page more each week of winter). Then a signal lamp by Static Tower, made at a workbench, to answer the light.
+  - The wandering signs: from summer, with six signs up, one turns overnight each week. X turns it back and finds a clue. Then ask the badgers, then the right creature. An elf stamp keeps a sign put.
+- **Cabins and towers as homes:** the Old Cabin, Static Tower, the Hollow Giant and Hemlock Tower are furnished like the station, each keeping its own furniture. The second home is where you slept most in 14 nights (the Log says which). The something magical arrives once a certain site is settled.
+- **Park status:** a ribbon on the Log's front page, five steps. Each brings the Chief's letter, a quarter more visitors and something in Humdrum: a postcard rack, a Saturday stall that pays better for forage, the Fairweather B&B with Ottoline (no hearts in year one), and the park bus at the gate twice a day.
+- **The yearly review:** on winter 28's evening, at the station, the Chief's letter with five stamps from "A start" to "Outstanding". It comes every winter and keeps each stamp's best. A framed postcard for each stamp at Fine work or better.
+- **Twelve badges** for the far bank and the year, with Mark's G8 pictures. Canoe, cart and Nose Island badges are given to older saves.
+- **The hidden things** (in the spoiler notes) and Bigfoot's glimpse in deep winter.
+- **Fix:** 0.9.15's "leave the square?" at a festival never took its answer, and X stopped working after it. Any question the game waits on now gets its answer.
+- **New tools:** `tools/gen_6c.py` and `tools/gen_6c_text.py` write 6c's rows; `tools/cut_ar32.py` cuts G8 and AR32. F1 has a Phase 6c row (pages, a wandering sign, the review, status, settle a creature, midsummer, Bigfoot, the midwinter shadow).
 
 ### 0.9.16 (30 November 2026): the Phase 6c spec and Art Request 32
 

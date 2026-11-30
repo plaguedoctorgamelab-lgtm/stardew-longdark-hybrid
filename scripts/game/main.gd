@@ -117,6 +117,10 @@ func _ready() -> void:
 		if bool(talk.get("paw", false)):
 			hearts = session.content.text("town_paw_hearts", {"n": h})
 		_face(str(talk.get("person", "")), str(talk.get("mood", "neutral")))
+		# Phase 6c: Ottoline, the newcomer, has no hearts in year one.
+		if bool(talk.get("no_hearts", false)):
+			_show_dialog("talk", "%s\n\n%s" % [talk["name"], talk["text"]])
+			return
 		_show_dialog("talk", "%s  ·  %s\n\n%s" % [talk["name"], hearts, talk["text"]]))
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.radio_heard.connect(func(lines: PackedStringArray) -> void: _show_dialog("radio", "\n".join(lines)))
@@ -124,8 +128,8 @@ func _ready() -> void:
 	session.structures.changed.connect(func(id: String) -> void:
 		if interior_view.visible:
 			# Decorating changes the station's furniture: build the room again.
-			if id == "ranger_station" and interior_view.current == "ranger_station" and session.location == "ranger_station":
-				interior_view.show_room("ranger_station", ranger)
+			if interior_view.current == id and session.location == id and (id == "ranger_station" or session.shelter_homes.has(id)):
+				interior_view.show_room(id, ranger)
 			else:
 				interior_view.refresh())
 	scene_player = ScenePlayer.new()
@@ -812,7 +816,7 @@ func menu_open() -> bool:
 ## drawn. "" hides it.
 func _face(person: String, mood: String) -> void:
 	dialog_face.texture = null
-	if person == "" or (not session.content.has("townsfolk", person) and person != "gord"):
+	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline"):
 		return
 	var pic := "portrait_%s_%s" % [person, mood]
 	if not Art.has_picture(pic):
@@ -902,7 +906,9 @@ func _close_dialog(yes: bool) -> void:
 	dialog.visible = false
 	var kind := _dialog_kind
 	_dialog_kind = ""
-	if kind in ["sleep", "camp_sleep", "open_site", "rent_sign", "fortune"] or kind.begins_with("take_down:") or kind.begins_with("favor:") or kind.begins_with("friends:"):
+	# Any question the session is waiting on gets its answer (0.9.17: the
+	# festival's "leave the square?" from 0.9.15 never did, and X stuck).
+	if kind in ["sleep", "camp_sleep", "open_site", "rent_sign", "fortune"] or kind.begins_with("take_down:") or kind.begins_with("favor:") or kind.begins_with("friends:") or (kind != "" and kind == session.pending_confirm):
 		session.answer_confirm(yes)
 	# A heart event's line was read: on to the next.
 	if kind == "scene":
