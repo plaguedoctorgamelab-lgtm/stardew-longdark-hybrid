@@ -649,6 +649,7 @@
     "can_capacity": 20,
     "can_reach_tiles": 15,
     "litter_chance": 0.5,
+    "litter_door_clear_tiles": 3.5,
     "belonging_chance": 0.02,
     "belongings": 6,
     "clean_minutes": 20,

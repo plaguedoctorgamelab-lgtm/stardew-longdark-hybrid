@@ -732,6 +732,8 @@ func _draw_job_marks() -> void:
 	var fill := Color8(int(c[0]), int(c[1]), int(c[2]))
 	for m: Dictionary in _marks:
 		var p: Vector2 = m["pos"] * TILE - Vector2(0, t.num("look.job_marks.lift_px") + bob)
+		if not p.is_finite():
+			continue
 		var pts := PackedVector2Array([p + Vector2(-sz, -sz), p + Vector2(sz, -sz), p])
 		_job_marks.draw_colored_polygon(pts, ink)
 		var inner := PackedVector2Array([p + Vector2(-sz + 2.0, -sz + 1.25), p + Vector2(sz - 2.0, -sz + 1.25), p + Vector2(0, -2.5)])

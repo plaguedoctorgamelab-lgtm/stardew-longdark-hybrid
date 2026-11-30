@@ -257,7 +257,8 @@ func new_game(new_seed: int = -1) -> void:
 	_set_pack_frame(false)
 	backpack.clear()
 	_loading = false
-	for item in ["hammer", "lantern", "map", "compass", "pencil"]:
+	# Mapping needs only the map and compass (tracker #76: no pencil).
+	for item in ["hammer", "lantern", "map", "compass"]:
 		backpack.add(item)
 	structures.place_found_supplies(seed_value)
 	structures.restock_shelves()
@@ -445,6 +446,8 @@ func from_dict(d: Dictionary) -> void:
 	expedition_pack = bool(lv.get("expedition_pack", false))
 	_set_pack_frame(bool(lv.get("pack_frame", false)))
 	backpack.from_array(d["backpack"])
+	# The pencil is gone (tracker #76): an old save's frees its slot.
+	backpack.remove("pencil", backpack.count("pencil"))
 	_loading = false
 	structures.from_dict(d["structures"])
 	map.from_dict(d["map"])
@@ -1042,6 +1045,12 @@ func answer_confirm(yes: bool) -> void:
 	if kind.begins_with("favor:"):
 		message.emit(favors.answer(kind.substr(6), yes))
 		return
+	if kind == "fest_leave":
+		if yes:
+			festivals.end()
+		else:
+			festivals.stay()
+		return
 	if kind == "fortune":
 		if yes:
 			read_fortune()
@@ -1521,6 +1530,14 @@ func interact() -> void:
 	if not at_door and pet.spare_in_reach(outdoor_pos, reach):
 		pet.swap()
 		return
+	# A site with no building and no post (the logging camp, the landing,
+	# the far bank's sites) is mapped and declared open at its spot or by
+	# its landmark (tracker #68, #77). It comes before the far bank's pieces,
+	# which stand on the same spots and took the press.
+	var bare := "" if at_door else bare_site_in_reach(reach)
+	if bare != "":
+		_interact_landmark(str(content.row("sites", bare)["landmark"]))
+		return
 	# Phase 5b: a creature, its stone, burrows, trail, the bell's hook, Gord.
 	if not at_door and creatures.interact(outdoor_pos, reach):
 		return
@@ -1584,12 +1601,6 @@ func interact() -> void:
 			if not (seasonal_hidden.has(Vector2i(floori(lm["pos"].x), floori(lm["pos"].y))) or _hidden_near(lm["pos"])):
 				_interact_landmark(lid0)
 				return
-	# A site with no building and no post (the logging camp, the landing)
-	# is mapped and declared open at its spot (tracker #68).
-	var bare := bare_site_in_reach(reach)
-	if bare != "":
-		_interact_landmark(str(content.row("sites", bare)["landmark"]))
-		return
 	var js := jobs.spot_in_reach("x", outdoor_pos, reach)
 	if js != "":
 		work_job_spot(js)
@@ -1662,7 +1673,7 @@ func bare_site_in_reach(reach: float) -> String:
 			continue
 		if _landmark_has_post(str(r["landmark"])):
 			continue
-		if outdoor_pos.distance_to(site_door(id)) > reach + 1.0:
+		if outdoor_pos.distance_to(site_door(id)) > reach + 1.0 and outdoor_pos.distance_to(site_pos(id)) > reach + 1.5:
 			continue
 		if not map.is_landmark_mapped(str(r["landmark"])) or site_ready(id):
 			return id
@@ -2185,12 +2196,12 @@ func chop() -> Dictionary:
 	var left := backpack.add("firewood", n)
 	needs.spend(tuning.num("axe.energy") * skills.energy_for("chop"))
 	skills.act("chop")
-	message.emit(content.text("msg_chopped", {"n": n - left}))
+	message.emit(content.text("msg_chopped", {"n": n}))
 	if left > 0:
-		message.emit(content.text("msg_backpack_full"))
+		left = to_ground("firewood", left)
 	pass_minutes(tuning.integer("axe.minutes"))
 	_check_collapse()
-	return {"ok": true, "tile": t, "firewood": n - left}
+	return {"ok": true, "tile": t, "firewood": n}
 
 
 func _regrow_trees() -> void:
@@ -2348,8 +2359,9 @@ func clear_obstacle() -> Dictionary:
 		message.emit(content.text("msg_cleared", {"what": what}))
 		var gives: Dictionary = row.get("gives", {})
 		for item: String in gives:
-			if backpack.add(item, int(gives[item])) > 0:
-				message.emit(content.text("msg_backpack_full"))
+			var over := backpack.add(item, int(gives[item]))
+			if over > 0:
+				to_ground(item, over)
 	else:
 		clearing_progress[origin] = done
 		message.emit(content.text("msg_clear_progress", {"what": what, "done": done, "total": total}))
@@ -2572,6 +2584,25 @@ func travel_to(id: String) -> bool:
 
 
 # --- dropping and throwing away ------------------------------------------------
+
+## What won't fit in the backpack lands on the ground where the ranger
+## stands, as a pile to pick up later (tracker #74). Returns what didn't fit
+## even there.
+func to_ground(item: String, n: int) -> int:
+	if n <= 0 or is_indoors():
+		return n
+	var t := ranger_tile()
+	if not piles.has(t):
+		piles[t] = Inventory.new(content, tuning.integer("storage.pile_slots"))
+	var left := (piles[t] as Inventory).add(item, n)
+	if left < n:
+		message.emit(content.text("msg_full_to_ground", {"n": n - left, "item": content.item_name(item).to_lower()}))
+		piles_changed.emit()
+	else:
+		message.emit(content.text("msg_backpack_full"))
+	tidy_piles()
+	return left
+
 
 ## Drops the stack in slot i of an inventory: on the ground where the ranger
 ## stands, or, indoors, into the building's chest. Returns true if it went.
@@ -3720,7 +3751,7 @@ func in_tower() -> bool:
 func _survey_conditions_ok() -> String:
 	if is_indoors() and not in_tower():
 		return "msg_survey_weather"
-	if not (backpack.has("map") and backpack.find_family("compass") >= 0 and backpack.has("pencil")):
+	if not (backpack.has("map") and backpack.find_family("compass") >= 0):
 		return "msg_survey_need_tools"
 	if is_night():
 		# Surveying 4: dawn and dusk are light enough.

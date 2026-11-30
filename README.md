@@ -4,7 +4,7 @@ A cozy top-down pixel game about a park ranger in a vast, quietly magical
 wilderness. This repository holds phases one, 2a, 2b and 3. See `docs/` for the
 game bible, roadmap, phase specs and working rules.
 
-**Current version: 0.9.14** (see [Version history](#version-history)). The
+**Current version: 0.9.15** (see [Version history](#version-history)). The
 version shows on the title screen and in the debug panel, and V shows it in
 play.
 
@@ -131,6 +131,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.10.x | Phase 7, Year one polish |
 | 0.11.x to 0.14.x | Phases 8 to 11, one region each |
 | 1.0.0 | every phase done |
+
+### 0.9.15 (29 November 2026): tracker fixes #72 to #80 from the 0.9.8 play test
+
+- #77: every site with no building (the landing, the logging camp, the far bank's sites) maps, and is declared open, with X at its spot or by its landmark. X there now comes before the far bank's stalls, doors and creatures, which took the press.
+- #79: Lantern Night starts on spring 20 at 7 pm in the square (checked in a test). A step out of the square ended it at once and jumped the clock to 11 pm; now it asks first.
+- #80: the broken cart, and any other spot a job's next step wants fixed, has the gold arrow over it.
+- #78: litter never lands within a few tiles of a door; old litter by doors is cleared on load.
+- #74: firewood or wood that won't fit in a full backpack lands in a pile at your feet.
+- #72: the calendar says what's on the day under the mouse, festivals with their hours.
+- #73: by day, windows show the weather: grey, rain, snow or fog in the glass.
+- #75: the title screen's buttons hang higher, just under the sign.
+- #76: no pencil: mapping needs only the map and compass, and old saves drop it.
 
 ### 0.9.14 (29 November 2026): Phase 6b, wave 4: the islands on the ice, and the 6b play test build
 

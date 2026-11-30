@@ -97,8 +97,14 @@ func in_area(id: String, pos: Vector2) -> bool:
 func update() -> void:
 	var g := s()
 	if active != "":
-		if not g.in_town or g.in_town_room() or not in_area(active, g.town_pos):
+		if not g.in_town or g.in_town_room():
 			end()
+		elif not in_area(active, g.town_pos) and g.pending_confirm == "":
+			# A step out of the square asks first: ending at once jumped the
+			# clock to the festival's end, and read as a festival that never
+			# started (tracker #79).
+			g.pending_confirm = "fest_leave"
+			g.confirm_requested.emit("fest_leave", content.text("fest_leave_confirm", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))}))
 		return
 	if not g.in_town or g.in_town_room() or not on_now():
 		return
@@ -114,6 +120,15 @@ func start(id: String) -> void:
 	g.town.place_everyone()
 	g.message.emit(content.text("fest_start", {"name": name_of(id)}))
 	g.clothes_changed.emit()   # the judge's sash, at the Big Foot Supper
+
+
+## Stay after all: back a step into the square.
+func stay() -> void:
+	var g := s()
+	if active == "":
+		return
+	var c: Array = row(active)["center"]
+	g.town_pos = g.town_pos.move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5)
 
 
 ## Out of the square: the clock jumps to the festival's end.

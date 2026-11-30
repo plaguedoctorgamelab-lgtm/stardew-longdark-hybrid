@@ -285,7 +285,7 @@
   },
   {
    "id": "msg_survey_need_tools",
-   "text": "Surveying needs the map, compass and pencil in your backpack.",
+   "text": "Surveying needs the map and compass in your backpack.",
    "placeholder": true
   },
   {
@@ -4465,7 +4465,7 @@
   },
   {
    "id": "jnote_open_outlook",
-   "text": "North of the fork, the trail climbs to a rock with the best view this side of the river. Bring a pencil. You'll want to draw it.",
+   "text": "North of the fork, the trail climbs to a rock with the best view this side of the river. Bring the map. You'll want to draw it.",
    "placeholder": true
   },
   {
@@ -8649,6 +8649,31 @@
    "id": "fest_end",
    "text": "You leave {name}. It's {time}.",
    "_4b": "4b"
+  },
+  {
+   "id": "msg_full_to_ground",
+   "text": "Your backpack is full: {n} {item} on the ground at your feet.",
+   "_0915": "0.9.15"
+  },
+  {
+   "id": "cal_festival_when",
+   "text": "{name}, {from} to {to} in the town square",
+   "_0915": "0.9.15"
+  },
+  {
+   "id": "cal_day",
+   "text": "{season} {day}",
+   "_0915": "0.9.15"
+  },
+  {
+   "id": "cal_nothing",
+   "text": "nothing on",
+   "_0915": "0.9.15"
+  },
+  {
+   "id": "fest_leave_confirm",
+   "text": "Leave {name}? It goes on without you, and the evening runs on to {time}.",
+   "_0915": "0.9.15"
   },
   {
    "id": "fest_stall_title",

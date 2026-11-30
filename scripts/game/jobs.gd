@@ -1135,7 +1135,7 @@ func needs(key: String) -> Dictionary:
 			"light":
 				need["firewood"] = int(need.get("firewood", 0)) + maxi(1, _open_buildings().size())
 			"survey":
-				for it in ["map", "compass", "pencil"]:
+				for it in ["map", "compass"]:
 					need[it] = 1
 	return need
 
@@ -2093,6 +2093,17 @@ func clear_marks() -> Array:
 		if not is_active(k):
 			continue
 		var d := def(k)
+		# The next step's spot to fix (the cart, the boathouse): an arrow
+		# over it too, so it can be found on the ground (tracker #80).
+		var ni := next_step(k)
+		if ni >= 0:
+			var ns: Dictionary = d["steps"][ni]
+			var sid := str(ns.get("spot", ""))
+			if str(ns["kind"]) == "repair" and sid != "" and not spots_done.has(sid) and spot_shown(sid) and not seen.has(sid):
+				seen[sid] = true
+				var sp0 := spot_pos(sid)
+				if sp0 != Vector2.INF and str(spot_row(sid)["where"]) == "outdoor":
+					out.append({"pos": sp0 - Vector2(0, 0.5)})
 		for i in (d["steps"] as Array).size():
 			var stp: Dictionary = d["steps"][i]
 			if str(stp["kind"]) != "clear" or bool(check(k, i)["done"]):

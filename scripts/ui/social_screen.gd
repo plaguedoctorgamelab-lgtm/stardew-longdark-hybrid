@@ -24,6 +24,7 @@ var people_page: int = 0
 var selected: String = ""
 var _rows: Array = []
 var _cal: Control
+var _cal_hover: int = -1   # the day under the mouse, or -1
 
 
 func setup(s: GameSession) -> void:
@@ -32,7 +33,12 @@ func setup(s: GameSession) -> void:
 	_cal = Control.new()
 	_cal.position = PAPER.position + Vector2(2, 16)
 	_cal.size = Vector2(PAPER.size.x - 4, PAPER.size.y - 20)
-	_cal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The mouse over a day says what's on (tracker #72).
+	_cal.mouse_filter = Control.MOUSE_FILTER_PASS
+	_cal.gui_input.connect(_on_cal_input)
+	_cal.mouse_exited.connect(func() -> void:
+		_cal_hover = -1
+		_cal.queue_redraw())
 	_cal.draw.connect(_draw_calendar)
 	add_child(_cal)
 
@@ -207,6 +213,42 @@ func _fill_detail() -> void:
 
 # --- the calendar ---------------------------------------------------------------------
 
+## The day under a point on the calendar, or -1.
+func _cal_day_at(p: Vector2) -> int:
+	var days := session.town.calendar(session.clock.season).size()
+	var rows := ceili(float(days) / CAL_COLS)
+	var cw := _cal.size.x / CAL_COLS
+	var ch := (_cal.size.y - 26) / rows
+	if p.y < 12 or p.x < 0 or p.x >= _cal.size.x:
+		return -1
+	var i := int(p.x / cw) + int((p.y - 12) / ch) * CAL_COLS
+	return i + 1 if i >= 0 and i < days and int((p.y - 12) / ch) < rows else -1
+
+
+func _on_cal_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var d := _cal_day_at((event as InputEventMouseMotion).position)
+		if d != _cal_hover:
+			_cal_hover = d
+			_cal.queue_redraw()
+
+
+## What's on a day of the calendar, as short notes.
+func cal_notes(d: Dictionary) -> PackedStringArray:
+	var c := session.content
+	var notes := PackedStringArray()
+	for id: String in d.get("birthdays", []):
+		notes.append(c.text("cal_birthday", {"name": str(c.row("townsfolk", id)["name"]).get_slice(" ", 0)}))
+	if str(d.get("festival", "")) != "":
+		var f := c.row("festivals", str(d["festival"]))
+		notes.append(c.text("cal_festival_when", {"name": c.text(str(f["name"])), "from": GameClock.time_of(int(f["start"])), "to": GameClock.time_of(int(f["end"]))}))
+	if bool(d.get("moon", false)):
+		notes.append(c.text("cal_full_moon"))
+	for ev: String in d.get("events", []):
+		notes.append(c.text(str(c.row("calendar_events", ev)["name"])))
+	return notes
+
+
 func _draw_calendar() -> void:
 	var on := _cal
 	var c := session.clock
@@ -224,6 +266,8 @@ func _draw_calendar() -> void:
 		on.draw_rect(cell, Color(KitStyle.WOOD, 0.5), false, 1.0)
 		if int(d["day"]) == c.day:
 			on.draw_rect(cell.grow(-1), Color(0.95, 0.75, 0.3, 0.45))
+		if int(d["day"]) == _cal_hover:
+			on.draw_rect(cell.grow(-1), Color(KitStyle.WOOD, 0.9), false, 1.0)
 		on.draw_string(f, cell.position + Vector2(3, 8), str(d["day"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, KitStyle.TEXT_DARK)
 		var bx := cell.end.x - 2
 		for id: String in d["birthdays"]:
@@ -242,19 +286,15 @@ func _draw_calendar() -> void:
 			on.draw_texture_rect(Art.texture("ui_cal_moon"), Rect2(Vector2(cell.end.x - 11, cell.position.y + 1), Vector2(10, 10)), false)
 		if not (d.get("events", []) as Array).is_empty() and Art.has_picture("ui_cal_event"):
 			on.draw_texture_rect(Art.texture("ui_cal_event"), Rect2(Vector2(cell.end.x - 11, cell.end.y - 11), Vector2(10, 10)), false)
-	# Today's events, under the grid.
-	var today: Dictionary = days[c.day - 1] if c.day - 1 < days.size() else {}
-	var notes := PackedStringArray()
-	for id: String in today.get("birthdays", []):
-		notes.append(session.content.text("cal_birthday", {"name": str(session.content.row("townsfolk", id)["name"]).get_slice(" ", 0)}))
-	if str(today.get("festival", "")) != "":
-		notes.append(session.content.text("cal_festival", {"name": session.content.text(str(session.content.row("festivals", today["festival"])["name"]))}))
-	if bool(today.get("moon", false)):
-		notes.append(session.content.text("cal_full_moon"))
-	for ev: String in today.get("events", []):
-		notes.append(session.content.text(str(session.content.row("calendar_events", ev)["name"])))
+	# Under the grid: the day under the mouse, or today (tracker #72).
+	var shown := _cal_hover if _cal_hover > 0 and _cal_hover <= days.size() else c.day
+	var day: Dictionary = days[shown - 1] if shown - 1 < days.size() else {}
+	var notes := cal_notes(day)
+	var head := session.content.text("cal_today") if shown == c.day else session.content.text("cal_day", {"season": season_name, "day": shown})
+	if notes.is_empty() and shown != c.day:
+		notes.append(session.content.text("cal_nothing"))
 	if not notes.is_empty():
-		on.draw_string(f, Vector2(0, on.size.y - 3), session.content.text("cal_today") + ": " + ", ".join(notes), HORIZONTAL_ALIGNMENT_CENTER, on.size.x, 7, KitStyle.TEXT_DARK)
+		on.draw_string(f, Vector2(0, on.size.y - 3), head + ": " + ", ".join(notes), HORIZONTAL_ALIGNMENT_CENTER, on.size.x, 7, KitStyle.TEXT_DARK)
 
 
 ## Keys while the sheet is open. True when the key was used.

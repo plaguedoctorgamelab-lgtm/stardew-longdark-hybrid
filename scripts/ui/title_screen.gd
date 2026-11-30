@@ -79,7 +79,7 @@ func setup(c: ContentDB, version_text: String, actions: Array) -> void:
 	for i in 18:
 		_flies.append(Vector3(rng.randf_range(20, W - 20), rng.randf_range(170, H - 10), rng.randf() * TAU))
 	buttons = VBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 5)
+	buttons.add_theme_constant_override("separation", 4)
 	add_child(buttons)
 	for pair: Array in actions:
 		var b := Button.new()
@@ -91,7 +91,9 @@ func setup(c: ContentDB, version_text: String, actions: Array) -> void:
 		buttons.add_child(b)
 	buttons.reset_size()
 	var under := _sign_rect()
-	buttons.position = Vector2(under.get_center().x - buttons.get_combined_minimum_size().x / 2.0, under.end.y + 8)
+	# Hung just under the board, between its posts (tracker #75: they sat
+	# too near the bottom of the screen).
+	buttons.position = Vector2(under.get_center().x - buttons.get_combined_minimum_size().x / 2.0, under.end.y - 20)
 	note = Label.new()
 	note.position = Vector2(110, 252)
 	note.size = Vector2(260, 16)

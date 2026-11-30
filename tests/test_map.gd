@@ -67,8 +67,8 @@ func test_survey_needs_tools(t: TestCase) -> void:
 	s.backpack.remove("compass")
 	t.check(not s.start_survey(), "no survey without the compass")
 	s.debug_add_item("compass")
-	s.backpack.remove("pencil")
-	t.check(not s.start_survey(), "no survey without the pencil")
+	t.check(not s.backpack.has("pencil"), "no pencil")
+	t.check(s.start_survey(), "the map and compass are enough (tracker #76)")
 
 
 func test_survey_refused_at_night_and_in_bad_weather(t: TestCase) -> void:

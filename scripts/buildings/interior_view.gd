@@ -12,6 +12,8 @@ var _furniture_sprites: Dictionary = {}   # furniture id -> {"sprite", "row"}
 var _floor: Node2D
 var current: String = ""
 var _night: bool = false   # last drawn as night: lamps lit, night windows
+var _sky: String = ""      # the weather last drawn in the windows (tracker #73)
+var _window_cache: Dictionary = {}   # "picture:sky" -> the window with that weather in its glass
 var _people: Dictionary = {}   # townsperson id -> Node2D, in a town shop's room
 
 
@@ -30,6 +32,55 @@ func _process(_delta: float) -> void:
 		_night = n
 		refresh()
 		_floor.queue_redraw()
+	var k := _sky_kind()
+	if k != _sky:
+		_sky = k
+		_floor.queue_redraw()
+
+
+## What the windows show of the weather by day: "" (the picture's own blue
+## sky), or grey, rain, snow or fog. Night windows are their own pictures.
+func _sky_kind() -> String:
+	if _night:
+		return ""
+	match session.current_weather():
+		"overcast":
+			return "grey"
+		"rain", "storm":
+			return "rain"
+		"snow", "blizzard":
+			return "snow"
+		"fog":
+			return "fog"
+	return ""
+
+
+## A window picture with the weather in its glass: the sky-blue pixels
+## recoloured, with streaks of rain or flakes of snow. Made once and kept.
+func _weather_window(name: String, kind: String) -> Texture2D:
+	var key := name + ":" + kind
+	if _window_cache.has(key):
+		return _window_cache[key]
+	var img := Art.texture(name).get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var base: Color = {"grey": Color(0.62, 0.66, 0.72), "rain": Color(0.5, 0.56, 0.66), "snow": Color(0.8, 0.83, 0.88), "fog": Color(0.84, 0.85, 0.86)}[kind]
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5 or not (c.b > c.r + 0.08 and c.b >= c.g - 0.02 and c.v > 0.45):
+				continue
+			var o := base.lerp(Color(c.v, c.v, c.v), 0.25)
+			if kind == "rain" and posmod(x * 2 + y, 5) == 0 and posmod(y, 3) != 0:
+				o = o.lightened(0.3)
+			elif kind == "snow" and posmod(x * 7 + y * 11, 9) == 0:
+				o = Color(1, 1, 1)
+			o.a = c.a
+			img.set_pixel(x, y, o)
+	var tex := ImageTexture.create_from_image(img)
+	_window_cache[key] = tex
+	return tex
 
 
 var _ghost: Node2D   # where held furniture would go, in the station (Phase 4b)
@@ -70,6 +121,7 @@ func show_room(structure_id: String, ranger_node: Node2D) -> void:
 		_furniture_sprites[f["id"]] = {"sprite": spr, "row": f}
 	ranger_node.reparent(sort_root)
 	_night = _is_night()
+	_sky = _sky_kind()
 	refresh()
 	_floor.queue_redraw()
 
@@ -130,7 +182,10 @@ func _draw_room() -> void:
 		var dn := str(d["sprite"])
 		if _night and Art.has_picture(dn + "_night"):
 			dn += "_night"
-		_floor.draw_texture(Art.texture(dn), Vector2(float(d["pos"][0]), float(d["pos"][1])) * TILE)
+		var tex := Art.texture(dn)
+		if _sky != "" and dn.contains("window") and not dn.contains("seat"):
+			tex = _weather_window(dn, _sky)
+		_floor.draw_texture(tex, Vector2(float(d["pos"][0]), float(d["pos"][1])) * TILE)
 	for r: Dictionary in inside.get("rugs", []):
 		_floor.draw_texture(Art.texture(r["sprite"]), Vector2(float(r["pos"][0]), float(r["pos"][1])) * TILE)
 	# Thin trim round the room, on the inside edge of the border tiles.

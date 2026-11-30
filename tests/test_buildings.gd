@@ -28,8 +28,9 @@ func test_stacking_and_slot_limits(t: TestCase) -> void:
 
 func test_starting_backpack(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	for item in ["hammer", "lantern", "map", "compass", "pencil"]:
+	for item in ["hammer", "lantern", "map", "compass"]:
 		t.check(s.backpack.has(item), "starts with %s" % item)
+	t.check(not s.backpack.has("pencil"), "and no pencil (tracker #76)")
 	t.equal(s.backpack.size(), s.tuning.integer("storage.backpack_slots"), "the tuned number of slots")
 
 

@@ -270,7 +270,8 @@ func from_dict(d: Dictionary) -> void:
 		things[_tparse(k)] = {"id": str(th["id"]), "trash": int(th.get("trash", 0)), "lit": int(th.get("lit", 0)), "tipped": bool(th.get("tipped", false))}
 	litter = {}
 	for k: String in d.get("litter", {}):
-		litter[_tparse(k)] = int(d["litter"][k])
+		if not near_door(_tparse(k)):
+			litter[_tparse(k)] = int(d["litter"][k])
 	parties = []
 	for c: Dictionary in d.get("parties", []):
 		var p := c.duplicate(true)
@@ -1737,13 +1738,29 @@ func scatter_litter(at: Vector2, n: int, r: float, seed_value: int) -> void:
 		if put >= n:
 			break
 		var c := Vector2i(at + Vector2(g.randf_range(-r, r), g.randf_range(-r, r)))
-		if litter.has(c) or things.has(c) or world.is_solid(c) or Vector2(c).distance_to(at) > r:
+		if litter.has(c) or things.has(c) or world.is_solid(c) or Vector2(c).distance_to(at) > r or near_door(c):
 			continue
 		if world.ground_at(c) in ["shallows", "deep_water", "rock"]:
 			continue
 		litter[c] = g.randi() % 3
 		put += 1
 	changed.emit()
+
+
+## Whether a tile is too near a building's door for litter: X there opens
+## the door, so the litter could never be picked up (tracker #78).
+func near_door(t: Vector2i) -> bool:
+	var g: GameSession = _s.get_ref() if _s != null else null
+	var r := tuning.num("upkeep.litter_door_clear_tiles")
+	for st: Dictionary in world.meta.get("structures", []):
+		var door := Vector2(float(st["door"][0]) + 0.5, float(st["door"][1]) + 1.0)
+		if (Vector2(t) + Vector2(0.5, 0.5)).distance_to(door) <= r:
+			return true
+		if g != null:
+			var side := g.side_door_tile(str(st["id"]))
+			if side.x >= 0 and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(Vector2(float(side.x) + 0.5, float(side.y) + 1.0)) <= r:
+				return true
+	return false
 
 
 ## Litter lying within r tiles of a point.
@@ -1775,7 +1792,7 @@ func visits_week(_place: String) -> int:
 func _drop_litter_near(t: Vector2i) -> bool:
 	for attempt in 12:
 		var c := t + Vector2i(rng.randi_range(-2, 2), rng.randi_range(-2, 2))
-		if litter.has(c) or things.has(c) or world.is_solid(c):
+		if litter.has(c) or things.has(c) or world.is_solid(c) or near_door(c):
 			continue
 		if world.ground_at(c) in ["shallows", "deep_water", "rock"]:
 			continue
