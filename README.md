@@ -133,6 +133,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.4 (1 December 2026): Art Request 35 for Phase 7c
+
+- `docs/art/art_request_35_phase_7c.md`: only what Art Request 33 didn't cover for stage three, the people. N1 is eight more vignettes: three for the cat (the pet vignettes only showed the dog), a walk with a friend, the porch at dusk with a friend, a fishing invitation, a picnic for two and the book club. N2 is a thank-you card, a family recipe card, a birthday card and the picture for the yearly review's "The ranger's year".
+- No game changes. 7c is built once the sheets come back.
+
 ### 0.10.3 (1 December 2026): Phase 7b, the pleasures
 
 Built from the Phase 7 spec's stage two (all suggestions taken) with Mark's Art Request 33 K3 to K5 and Art Request 34 sheets. Details and what to test: `docs/status/phase_7b_status.md`.

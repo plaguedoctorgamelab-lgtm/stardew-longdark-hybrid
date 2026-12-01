@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "1 December 2026",
- "now": "7b, the pleasures (0.10.3), is built and out for play testing alongside 7a.",
- "next": "Mark's play test of 7a and 7b, then 7c, the people: kindness both ways, first names, the Chief's and family letters, the pet's comfort, memories of what helped, the seasonal check-in and the new yearly review.",
+ "now": "7a (0.10.0) and 7b (0.10.3) are out for play testing. Art Request 35 went to Mark for 7c.",
+ "next": "When Mark's AR35 sheets arrive: build 7c, the people: kindness both ways, first names, the Chief's and family letters, the pet's comfort and walks, memories of what helped, the book club, the seasonal check-in and the new yearly review.",
  "phases": [
   {
    "n": "1",
@@ -80,8 +80,8 @@
     },
     {
      "name": "7c: the people (kindness, letters, the pet, memories, the yearly review)",
-     "status": "planned",
-     "version": ""
+     "status": "art",
+     "version": "Art Request 35"
     }
    ]
   },
