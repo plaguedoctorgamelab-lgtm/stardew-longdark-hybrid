@@ -1190,7 +1190,12 @@ func _process(delta: float) -> void:
 		session.recipes_new.clear()
 	# Phase 7: the weekly page, on a week's first morning, once the
 	# wake-up note is read.
-	if not menu_open() and session.pending_confirm == "" and session.wellbeing.weekly_due:
+	# Phase 7c: a new season's page first, and the ranger's year after the review.
+	if not menu_open() and session.pending_confirm == "" and session.people.season_due:
+		journal.open_page("season")
+	elif not menu_open() and session.pending_confirm == "" and session.people.year_page_due:
+		journal.open_page("year")
+	elif not menu_open() and session.pending_confirm == "" and session.wellbeing.weekly_due:
 		journal.open_weekly()
 	# Finishing cards wait until play resumes: never over a dialog, menu,
 	# sleep or a collapse. Several show one after another, then one map.

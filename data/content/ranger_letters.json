@@ -1,0 +1,289 @@
+{
+ "note": "Phase 7c: letters from the Chief and from home, and the yearly review's new section (spoiler: never sampled). Written by tools/gen_7c.py.",
+ "rows": [
+  {
+   "id": "chief_welcome_1",
+   "from": "chief",
+   "kind": "welcome",
+   "text": "Welcome to Dusk River, Ranger {ranger}.\n\nThe station's yours. The radio works when it feels like it, the stove is good, and the roof only leaks over the boots. The park needs a great deal doing; you'll find the clipboard by the door.\n\nLook after yourself out there. The last ranger forgot to, sometimes.\n\nThere's a handbook in your journal. Read it or don't. I wrote half of it.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_season_spring_1",
+   "from": "chief",
+   "kind": "season_spring",
+   "text": "Spring. The park wakes up whether we're ready or not. Visitors will follow the thaw, so keep an eye on the trails.\n\nAnd you? Write and tell me how you're keeping. Properly, not the official version.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_season_summer_1",
+   "from": "chief",
+   "kind": "season_summer",
+   "text": "Summer's here. Busy months: more visitors, longer days, more ways to wear yourself thin.\n\nTake the long evenings. That's what they're for. How are you doing?",
+   "spoiler": true
+  },
+  {
+   "id": "chief_season_autumn_1",
+   "from": "chief",
+   "kind": "season_autumn",
+   "text": "Autumn. The visitors thin out and the colours come in. My favourite season, not that anyone asked.\n\nHow are you keeping? Eat something hot.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_season_winter_1",
+   "from": "chief",
+   "kind": "season_winter",
+   "text": "Winter. The park goes quiet, and some of the sites close. Spend more time in town; that's not slacking, that's sense.\n\nHow are you doing out there? Keep warm.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_days_off_1",
+   "from": "chief",
+   "kind": "days_off",
+   "text": "You took your day off nearly every week this season. That's rarer than you'd think. Good.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_care_1",
+   "from": "chief",
+   "kind": "care",
+   "text": "Just a note. No reports needed.\n\nThe work will keep. Eat something warm, see someone, sleep. In that order, if you can.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_care_2",
+   "from": "chief",
+   "kind": "care",
+   "text": "Thinking of the station today. The stove does better if you sit by it now and then. So do rangers.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_extra_off_1",
+   "from": "chief",
+   "kind": "extra_off",
+   "text": "Take tomorrow. I've arranged cover.\n\nDon't argue. The park will be fine. Go and do nothing in particular.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_good_weeks_1",
+   "from": "chief",
+   "kind": "good_weeks",
+   "text": "Your reports have sounded like someone who sleeps. Keep it up.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_good_weeks_2",
+   "from": "chief",
+   "kind": "good_weeks",
+   "text": "Six good weeks in a row. I noticed. That's all.",
+   "spoiler": true
+  },
+  {
+   "id": "chief_parcel_1",
+   "from": "chief",
+   "kind": "parcel",
+   "text": "Something for the cupboard. Cocoa's the good kind. Don't share it with the badgers.",
+   "spoiler": true,
+   "items": [
+    "cocoa_tin"
+   ]
+  },
+  {
+   "id": "chief_parcel_2",
+   "from": "chief",
+   "kind": "parcel",
+   "text": "A book from my own shelf. It's been read by better rangers than either of us. Pass it on when you're done.",
+   "spoiler": true,
+   "items": [
+    "book_the_old_park_service"
+   ]
+  },
+  {
+   "id": "chief_parcel_3",
+   "from": "chief",
+   "kind": "parcel",
+   "text": "Socks. Good wool. You'll thank me in February.",
+   "spoiler": true,
+   "items": [
+    "wool_socks"
+   ]
+  },
+  {
+   "id": "family_season_1",
+   "from": "family",
+   "kind": "season",
+   "text": "Dear {ranger},\n\nThe garden here is doing its best. Your father has opinions about the tomatoes. {news}\n\nWrite when you can. No need for anything long.",
+   "spoiler": true
+  },
+  {
+   "id": "family_season_2",
+   "from": "family",
+   "kind": "season",
+   "text": "Dear {ranger},\n\nIt rained all week here, so we read your last letter twice. {news}\n\nWe think of you out there with all those trees.",
+   "spoiler": true
+  },
+  {
+   "id": "family_season_3",
+   "from": "family",
+   "kind": "season",
+   "text": "Dear {ranger},\n\nYour father found your old canoe paddle in the garage and got very quiet for a minute. {news}\n\nAll our love to the park.",
+   "spoiler": true
+  },
+  {
+   "id": "family_season_4",
+   "from": "family",
+   "kind": "season",
+   "text": "Dear {ranger},\n\nThe neighbour's dog still waits by our gate in the mornings, like yours used to. {news}\n\nKeep warm, eat well, you know the rest.",
+   "spoiler": true
+  },
+  {
+   "id": "family_birthday_1",
+   "from": "family",
+   "kind": "birthday",
+   "text": "Dear {ranger},\n\nHappy birthday, from both of us. We'd send a cake but it would arrive as crumbs. There's a card instead.\n\nYour father says to tell you you were born on a day very like this one.",
+   "spoiler": true
+  },
+  {
+   "id": "family_birthday_2",
+   "from": "family",
+   "kind": "birthday",
+   "text": "Dear {ranger},\n\nHappy birthday. We lit a candle at supper and sang, badly. The cat left the room.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_site",
+   "from": "family",
+   "kind": "news",
+   "news": "site",
+   "text": "So the park has a new place open. Your father wants a map with an X on it.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_friend",
+   "from": "family",
+   "kind": "news",
+   "news": "friend",
+   "text": "You mention {friend} a lot. We're glad you've a friend there.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_hobby",
+   "from": "family",
+   "kind": "news",
+   "news": "hobby",
+   "text": "So you're a {hobby} now. Your grandmother would have liked that.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_festival",
+   "from": "family",
+   "kind": "news",
+   "news": "festival",
+   "text": "The {festival} sounds wonderful. Did you dance? Your father says you won't tell us.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_pet",
+   "from": "family",
+   "kind": "news",
+   "news": "pet",
+   "text": "Give {pet} a scratch from us.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_heron",
+   "from": "family",
+   "kind": "news",
+   "news": "heron",
+   "text": "Your father wants to know if the heron is still on the lake.",
+   "spoiler": true
+  },
+  {
+   "id": "family_news_none",
+   "from": "family",
+   "kind": "news",
+   "news": "none",
+   "text": "Tell us about your lake. You used to swim in ours till your lips went blue.",
+   "spoiler": true
+  },
+  {
+   "id": "family_parcel_1",
+   "from": "family",
+   "kind": "parcel",
+   "items": [
+    "knitted_hat"
+   ],
+   "text": "Your mother knitted a hat. It's not lopsided, it's 'characterful'.",
+   "spoiler": true
+  },
+  {
+   "id": "family_parcel_2",
+   "from": "family",
+   "kind": "parcel",
+   "items": [
+    "recipe_card_family"
+   ],
+   "text": "Grandma's pancake recipe, on the old card. Mind the stain, it's historic.",
+   "spoiler": true
+  },
+  {
+   "id": "family_parcel_3",
+   "from": "family",
+   "kind": "parcel",
+   "items": [
+    "book_north_by_canoe"
+   ],
+   "text": "A book from your old shelf. You read it under the covers with a torch, we know you did.",
+   "spoiler": true
+  },
+  {
+   "id": "year_open_1",
+   "from": "chief",
+   "kind": "year_open",
+   "text": "And now the other review. The one that isn't about the park.",
+   "spoiler": true
+  },
+  {
+   "id": "year_days_off_most_1",
+   "from": "chief",
+   "kind": "year_days_off_most",
+   "text": "You took your day off nearly every week this year. That's rarer than you'd think.",
+   "spoiler": true
+  },
+  {
+   "id": "year_days_off_some_1",
+   "from": "chief",
+   "kind": "year_days_off_some",
+   "text": "You took your days off more often than not. Do it more next year.",
+   "spoiler": true
+  },
+  {
+   "id": "year_friends_1",
+   "from": "chief",
+   "kind": "year_friends",
+   "text": "You've friends in Humdrum now. I hear things.",
+   "spoiler": true
+  },
+  {
+   "id": "year_hobby_1",
+   "from": "chief",
+   "kind": "year_hobby",
+   "text": "Someone tells me you've taken up {hobby}. Good. Every ranger needs something that isn't the park.",
+   "spoiler": true
+  },
+  {
+   "id": "year_close_good_1",
+   "from": "chief",
+   "kind": "year_close_good",
+   "text": "The park grew well, and so did you.",
+   "spoiler": true
+  },
+  {
+   "id": "year_close_plain_1",
+   "from": "chief",
+   "kind": "year_close_plain",
+   "text": "The park did well. Next year, let it do well with you in it a bit more.",
+   "spoiler": true
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "note": "Phase 7c: the surprise kindnesses, person by person (spoiler: never sampled). kind: porch, made, passing, invite. notice: only when they've noticed the ranger is low. Written by tools/gen_7c.py.",
+ "rows": [
+  {
+   "id": "wren_1",
+   "person": "wren",
+   "kind": "porch",
+   "note": "Made too many. Thought of you. W.",
+   "spoiler": true,
+   "item": "cinnamon_rolls",
+   "count": 2
+  },
+  {
+   "id": "wren_2",
+   "person": "wren",
+   "kind": "porch",
+   "note": "The good ones, before the regulars got to them. W.",
+   "spoiler": true,
+   "item": "muffin",
+   "count": 2
+  },
+  {
+   "id": "wren_3",
+   "person": "wren",
+   "kind": "porch",
+   "note": "For the cold walk home. W.",
+   "spoiler": true,
+   "item": "hot_chocolate",
+   "count": 1,
+   "notice": true,
+   "season": "winter"
+  },
+  {
+   "id": "wren_4",
+   "person": "wren",
+   "kind": "passing",
+   "note": "Wren saved you the last cinnamon roll. It's wrapped on the counter with your name on it.",
+   "spoiler": true
+  },
+  {
+   "id": "wren_invite",
+   "person": "wren",
+   "kind": "invite",
+   "invite": "cards",
+   "spoiler": true
+  },
+  {
+   "id": "rosa_1",
+   "person": "rosa",
+   "kind": "porch",
+   "note": "Still warm if you're quick. Rosa.",
+   "spoiler": true,
+   "item": "tamales",
+   "count": 2
+  },
+  {
+   "id": "rosa_2",
+   "person": "rosa",
+   "kind": "porch",
+   "note": "Soup for a long week. Rosa.",
+   "spoiler": true,
+   "item": "pozole",
+   "count": 1,
+   "notice": true
+  },
+  {
+   "id": "rosa_3",
+   "person": "rosa",
+   "kind": "porch",
+   "note": "From the window boxes. They were showing off. R.",
+   "spoiler": true,
+   "item": "wildflower_bunch",
+   "count": 1,
+   "season": "summer"
+  },
+  {
+   "id": "rosa_invite",
+   "person": "rosa",
+   "kind": "invite",
+   "invite": "supper",
+   "spoiler": true
+  },
+  {
+   "id": "teo_1",
+   "person": "teo",
+   "kind": "porch",
+   "note": "Low and slow, like I said. Teo.",
+   "spoiler": true,
+   "item": "bean_chili",
+   "count": 1
+  },
+  {
+   "id": "teo_2",
+   "person": "teo",
+   "kind": "porch",
+   "note": "Practice batch. Be honest. T.",
+   "spoiler": true,
+   "item": "churros",
+   "count": 2
+  },
+  {
+   "id": "teo_invite",
+   "person": "teo",
+   "kind": "invite",
+   "invite": "fishing",
+   "spoiler": true
+  },
+  {
+   "id": "marge_1",
+   "person": "marge",
+   "kind": "made",
+   "note": "These are the good ones. Don't tell the customers. Marge.",
+   "spoiler": true,
+   "item": "wool_socks",
+   "count": 1,
+   "season": "autumn"
+  },
+  {
+   "id": "marge_2",
+   "person": "marge",
+   "kind": "made",
+   "note": "Nell found this in the back. It wants walking with. M.",
+   "spoiler": true,
+   "item": "walking_stick",
+   "count": 1
+  },
+  {
+   "id": "marge_3",
+   "person": "marge",
+   "kind": "passing",
+   "note": "Someone has already shovelled the station path. The boot prints look like Marge's.",
+   "spoiler": true,
+   "season": "winter"
+  },
+  {
+   "id": "marge_invite",
+   "person": "marge",
+   "kind": "invite",
+   "invite": "walk",
+   "spoiler": true
+  },
+  {
+   "id": "nell_1",
+   "person": "nell",
+   "kind": "made",
+   "note": "Practice knitting. The bobble is on purpose. Nell.",
+   "spoiler": true,
+   "item": "knitted_hat",
+   "count": 1,
+   "season": "winter"
+  },
+  {
+   "id": "nell_2",
+   "person": "nell",
+   "kind": "porch",
+   "note": "Picked these on my way past. Nell.",
+   "spoiler": true,
+   "item": "wildflower_bunch",
+   "count": 1,
+   "season": "spring"
+  },
+  {
+   "id": "nell_invite",
+   "person": "nell",
+   "kind": "invite",
+   "invite": "stars",
+   "spoiler": true
+  },
+  {
+   "id": "agnes_1",
+   "person": "agnes",
+   "kind": "porch",
+   "note": "Overdue, and nobody's asking for it back. Agnes.",
+   "spoiler": true,
+   "item": "book_tales_from_the_dusk_river",
+   "count": 1
+  },
+  {
+   "id": "agnes_2",
+   "person": "agnes",
+   "kind": "porch",
+   "note": "I thought of you on page twelve. A.",
+   "spoiler": true,
+   "item": "book_small_hours",
+   "count": 1,
+   "notice": true
+  },
+  {
+   "id": "agnes_invite",
+   "person": "agnes",
+   "kind": "invite",
+   "invite": "walk",
+   "spoiler": true
+  },
+  {
+   "id": "bev_1",
+   "person": "bev",
+   "kind": "made",
+   "note": "First frost tonight. Wrap up. Bev.",
+   "spoiler": true,
+   "item": "knitted_scarf",
+   "count": 1,
+   "season": "winter"
+  },
+  {
+   "id": "bev_2",
+   "person": "bev",
+   "kind": "porch",
+   "note": "Strawberry. The good batch. Bev.",
+   "spoiler": true,
+   "item": "jam_jar",
+   "count": 1
+  },
+  {
+   "id": "bev_3",
+   "person": "bev",
+   "kind": "porch",
+   "note": "Biscuits for a long week. No need to return the plate. Bev.",
+   "spoiler": true,
+   "item": "cookies_note",
+   "count": 1,
+   "notice": true
+  },
+  {
+   "id": "bev_invite",
+   "person": "bev",
+   "kind": "invite",
+   "invite": "supper",
+   "spoiler": true
+  },
+  {
+   "id": "gus_1",
+   "person": "gus",
+   "kind": "made",
+   "note": "Had a bit of ash left over. Seemed a shame. Gus.",
+   "spoiler": true,
+   "item": "walking_stick",
+   "count": 1
+  },
+  {
+   "id": "gus_2",
+   "person": "gus",
+   "kind": "passing",
+   "note": "The porch step that wobbled doesn't any more. A curl of fresh shaving says Gus was here.",
+   "spoiler": true
+  },
+  {
+   "id": "gus_invite",
+   "person": "gus",
+   "kind": "invite",
+   "invite": "fishing",
+   "spoiler": true
+  },
+  {
+   "id": "sol_1",
+   "person": "sol",
+   "kind": "porch",
+   "note": "Painted these, then thought you should have the real ones. Sol.",
+   "spoiler": true,
+   "item": "wildflower_bunch",
+   "count": 1
+  },
+  {
+   "id": "sol_2",
+   "person": "sol",
+   "kind": "porch",
+   "note": "Baked when I should have been painting. Sol.",
+   "spoiler": true,
+   "item": "loaf",
+   "count": 1,
+   "notice": true
+  },
+  {
+   "id": "sol_invite",
+   "person": "sol",
+   "kind": "invite",
+   "invite": "walk",
+   "spoiler": true
+  },
+  {
+   "id": "lyle_1",
+   "person": "lyle",
+   "kind": "porch",
+   "note": "On behalf of a grateful town. Personally, also. L. Pruitt.",
+   "spoiler": true,
+   "item": "jam_jar",
+   "count": 1
+  },
+  {
+   "id": "lyle_2",
+   "person": "lyle",
+   "kind": "passing",
+   "note": "A memo from the Mayor's office, under the door: \"Well done. That is all.\"",
+   "spoiler": true
+  },
+  {
+   "id": "lyle_invite",
+   "person": "lyle",
+   "kind": "invite",
+   "invite": "supper",
+   "spoiler": true
+  },
+  {
+   "id": "esme_1",
+   "person": "esme",
+   "kind": "porch",
+   "note": "The cards said you'd want this. Esme.",
+   "spoiler": true,
+   "item": "rose_hip_tea",
+   "count": 2,
+   "notice": true
+  },
+  {
+   "id": "esme_2",
+   "person": "esme",
+   "kind": "passing",
+   "note": "A single tarot card is tucked in the door frame: the Star. Esme's handwriting on the back: \"Keep this one.\"",
+   "spoiler": true
+  },
+  {
+   "id": "esme_invite",
+   "person": "esme",
+   "kind": "invite",
+   "invite": "stars",
+   "spoiler": true
+  },
+  {
+   "id": "pip_1",
+   "person": "pip",
+   "kind": "porch",
+   "note": "I made these for the ranger. That's you. From Pip.",
+   "spoiler": true,
+   "item": "cookies_note",
+   "count": 1
+  },
+  {
+   "id": "pip_2",
+   "person": "pip",
+   "kind": "porch",
+   "note": "For the station. Pip.",
+   "spoiler": true,
+   "item": "wildflower_bunch",
+   "count": 1,
+   "season": "spring"
+  },
+  {
+   "id": "pip_invite",
+   "person": "pip",
+   "kind": "invite",
+   "invite": "fishing",
+   "spoiler": true
+  },
+  {
+   "id": "dot_1",
+   "person": "dot",
+   "kind": "porch",
+   "note": "Day-old is the best for toast. Dot.",
+   "spoiler": true,
+   "item": "loaf",
+   "count": 1
+  },
+  {
+   "id": "dot_2",
+   "person": "dot",
+   "kind": "porch",
+   "note": "Bruised, but they've got a lot of life in them. Like the rest of us. Dot.",
+   "spoiler": true,
+   "item": "apple",
+   "count": 4,
+   "notice": true
+  },
+  {
+   "id": "dot_invite",
+   "person": "dot",
+   "kind": "invite",
+   "invite": "supper",
+   "spoiler": true
+  }
+ ]
+}

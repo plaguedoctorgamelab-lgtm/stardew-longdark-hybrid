@@ -350,6 +350,34 @@
    "warmth": 5,
    "cooked": true,
    "_7b": "0.10.3"
+  },
+  {
+   "id": "loaf",
+   "item": "loaf",
+   "energy": 45,
+   "warmth": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "jam_jar",
+   "item": "jam_jar",
+   "energy": 30,
+   "warmth": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cookies_note",
+   "item": "cookies_note",
+   "energy": 35,
+   "warmth": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cocoa_tin",
+   "item": "cocoa_tin",
+   "energy": 10,
+   "warmth": 30,
+   "_7b": "0.10.3"
   }
  ]
 }

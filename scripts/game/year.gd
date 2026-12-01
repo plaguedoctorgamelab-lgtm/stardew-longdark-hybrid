@@ -841,6 +841,10 @@ func review_text(year: int = -1) -> String:
 		parts.append(_t("yr_review_line", {"stamp": _t("yr_stamp_" + st), "level": _t("yr_level_%d" % int(got[st]))}) + " " + _t("yr_review_%s_%d" % [st, mini(3, (int(got[st]) + 1) / 2)]))
 	parts.append(_t("yr_review_close_1" if year == 1 else "yr_review_close"))
 	parts.append(_t("yr_review_sign"))
+	# Phase 7c: in A full life, the ranger's year as well as the park's.
+	var mine := g.people.year_section() if g.people != null else ""
+	if mine != "":
+		parts.append(mine)
 	return "\n\n".join(parts)
 
 
@@ -866,6 +870,9 @@ func deliver_review(year: int = -1) -> void:
 	if not gifts.is_empty():
 		text += "\n\n" + "\n".join(gifts)
 	g.park.letters.append({"day": g.park.today(), "text": text, "read": true})
+	# Phase 7c: the ranger's year gets its own page in the journal too.
+	if g.people != null and g.wellbeing.is_full():
+		g.people.year_page_due = true
 	g.note_read.emit(text)
 
 

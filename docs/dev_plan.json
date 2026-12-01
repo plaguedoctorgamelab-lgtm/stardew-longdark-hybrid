@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "1 December 2026",
- "now": "7a (0.10.0) and 7b (0.10.3) are out for play testing. Art Request 35 went to Mark for 7c.",
- "next": "When Mark's AR35 sheets arrive: build 7c, the people: kindness both ways, first names, the Chief's and family letters, the pet's comfort and walks, memories of what helped, the book club, the seasonal check-in and the new yearly review.",
+ "now": "All three stages of Phase 7, A full life, are built (0.10.5) and out for play testing.",
+ "next": "Mark's play test of Phase 7, fixes from the tracker, then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -65,7 +65,7 @@
   {
    "n": "7",
    "name": "A full life",
-   "status": "building",
+   "status": "testing",
    "summary": "Body, Mind and Heart, the day off and the week, quiet pleasures, kindness both ways. Optional: Just the job keeps today's game.",
    "stages": [
     {
@@ -80,8 +80,8 @@
     },
     {
      "name": "7c: the people (kindness, letters, the pet, memories, the yearly review)",
-     "status": "art",
-     "version": "Art Request 35"
+     "status": "testing",
+     "version": "0.10.5"
     }
    ]
   },

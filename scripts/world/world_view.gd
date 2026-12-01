@@ -702,11 +702,22 @@ func _draw_ripple() -> void:
 
 
 var _closed_sign: Sprite2D
+var _porch_gift: Sprite2D
 
 
 func _process(delta: float) -> void:
 	if _closed_sign != null:
 		_closed_sign.visible = session.wellbeing.park_closed()
+	# Phase 7c: something left on the porch, by the station's door.
+	if _porch_gift == null and Art.has_picture("obj_porch_gift"):
+		_porch_gift = Sprite2D.new()
+		_porch_gift.texture = Art.texture("obj_porch_gift")
+		_porch_gift.centered = false
+		_porch_gift.position = (session.door_front(Home.STATION) + Vector2(1.2, -0.2)) * TILE
+		_porch_gift.offset = Vector2(-8, -16)
+		sort_root.add_child(_porch_gift)
+	if _porch_gift != null:
+		_porch_gift.visible = not session.people.porch.is_empty()
 	if session == null or not visible:
 		return
 	_time += delta

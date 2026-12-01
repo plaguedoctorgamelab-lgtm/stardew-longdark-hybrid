@@ -210,6 +210,90 @@
    "text": "Rangers who rest are rangers who last.",
    "by": "The Chief",
    "unlock": "town_open"
+  },
+  {
+   "id": "family_01",
+   "season": "any",
+   "text": "Put the kettle on first. Then decide.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_02",
+   "season": "any",
+   "text": "Leave every campsite better than you found it.",
+   "by": "Dad always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_03",
+   "season": "any",
+   "text": "Nobody ever regretted an early night.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_04",
+   "season": "any",
+   "text": "If you can't fix it, sit with it a minute. Then fix it.",
+   "by": "Dad always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_05",
+   "season": "any",
+   "text": "Wear the hat. Your ears will thank you.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_06",
+   "season": "any",
+   "text": "A good walk sorts most things out.",
+   "by": "Dad always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_07",
+   "season": "any",
+   "text": "Eat something green. A pickle doesn't count.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_08",
+   "season": "any",
+   "text": "The fish don't care what time you got up.",
+   "by": "Dad always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_09",
+   "season": "any",
+   "text": "Call someone. They're probably wondering about you too.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_10",
+   "season": "any",
+   "text": "Measure twice. Then have a sandwich.",
+   "by": "Dad always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_11",
+   "season": "any",
+   "text": "Rain's just weather. Go anyway.",
+   "by": "Mom always said",
+   "unlock": "family"
+  },
+  {
+   "id": "family_12",
+   "season": "any",
+   "text": "There's always time for pie.",
+   "by": "Dad always said",
+   "unlock": "family"
   }
  ]
 }

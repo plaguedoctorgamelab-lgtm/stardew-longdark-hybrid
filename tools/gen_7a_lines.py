@@ -516,11 +516,24 @@ def main():
     import lines_7b
     for kind, slots in lines_7b.LINES.items():
         LINES.setdefault(kind, {}).update(slots)
+    # Phase 7c's (tools/lines_7c.py): the surprises are marked spoiler, and
+    # never go in the designer's sample sheets.
+    import lines_7c
+    for kind, slots in lines_7c.LINES.items():
+        LINES.setdefault(kind, {}).update(slots)
+    LINES["drift"].update(lines_7c.MORE_DRIFT)
+    spoiler = {}
+    for kind, slots in lines_7c.LINES_SPOILER.items():
+        LINES.setdefault(kind, {}).update(slots)
+        spoiler[kind] = True
     rows = []
     for kind, slots in LINES.items():
         for slot, lines in slots.items():
             for i, text in enumerate(lines):
-                rows.append({"id": "%s.%s.%d" % (kind, slot, i + 1), "kind": kind, "slot": slot, "text": text, "draft": True})
+                r = {"id": "%s.%s.%d" % (kind, slot, i + 1), "kind": kind, "slot": slot, "text": text, "draft": True}
+                if kind in spoiler:
+                    r["spoiler"] = True
+                rows.append(r)
     out = {"note": "Phase 7 lines (docs/Phase 7 Voice Guide.md): kind and slot pick where a line shows. Drafts by the lab, for the designer to sample. Written by tools/gen_7a_lines.py.", "rows": rows}
     with open(os.path.join(ROOT, "data", "content", "wellbeing_lines.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
@@ -528,6 +541,9 @@ def main():
     qrows = []
     for i, (season, text, by, unlock) in enumerate(QUOTES):
         qrows.append({"id": "quote_%02d" % (i + 1), "season": season, "text": text, "by": by, "unlock": unlock})
+    # Family sayings, after the first letter from home (Phase 7c).
+    for i, (by, text) in enumerate(lines_7c.FAMILY_SAYINGS):
+        qrows.append({"id": "family_%02d" % (i + 1), "season": "any", "text": text, "by": by, "unlock": "family"})
     q = {"note": "The weekly page's quotes: public-domain writers by season, and words from the game's world once unlocked. Never repeated within a year. Written by tools/gen_7a_lines.py.", "rows": qrows}
     with open(os.path.join(ROOT, "data", "content", "weekly_quotes.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(q, f, indent=1, ensure_ascii=False)

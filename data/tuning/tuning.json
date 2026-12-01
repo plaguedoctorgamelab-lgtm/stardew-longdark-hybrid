@@ -1527,7 +1527,8 @@
     "mind_journal": 0.05,
     "mind_hobby": 0.05,
     "pleasure_most": 0.45,
-    "completion_chance": 0.6
+    "completion_chance": 0.6,
+    "heart_kindness": 0.1
   },
   "pastimes": {
     "_note": "Phase 7b, the pleasures. Hidden from the player; starting points for play tests.",
@@ -1551,5 +1552,41 @@
     "seconds_per_step": 0.6,
     "cook_minutes": 30,
     "cook_meal_minutes": 50
+  },
+  "people": {
+    "_note": "Phase 7c, the people. Hidden from the player; starting points for play tests.",
+    "friend_hearts": 3,
+    "invite_hearts": 2,
+    "kindness_friends": 2,
+    "kindness_chance": 0.13,
+    "notice_chance": 0.25,
+    "kindness_repeat_days": 14,
+    "porch_reach": 2.5,
+    "greet_chance": 0.6,
+    "greet_close_chance": 0.25,
+    "gift_points": 20,
+    "bench_hearts": 4,
+    "picnic_chance": 0.5,
+    "invite_chance": 0.12,
+    "winter_invites": 1.6,
+    "day_off_invites": 2.5,
+    "book_club_readers": 3,
+    "invite_points": 30,
+    "host_points": 20,
+    "pet_rare_chance": 0.04,
+    "pet_bed_chance": 0.2,
+    "visitor_card_chance": 0.35,
+    "days_off_praise": 3,
+    "care_low_mornings": 4,
+    "good_week_mean": 0.15,
+    "parcel_chance": 0.018,
+    "family_day": 3,
+    "family_parcel_chance": 0.5,
+    "birthday_day": 10,
+    "aim_minutes": 120,
+    "good_year_mean": 0.2,
+    "rare_drift_chance": 0.02,
+    "staff_minute": 1020,
+    "meaning_chance": 0.25
   }
 }

@@ -2424,6 +2424,62 @@
    "draft": true
   },
   {
+   "id": "drift.pet.1",
+   "kind": "drift",
+   "slot": "pet",
+   "text": "{pet} brings the ball back, very pleased with themselves.",
+   "draft": true
+  },
+  {
+   "id": "drift.pet.2",
+   "kind": "drift",
+   "slot": "pet",
+   "text": "{pet} has decided your lap is theirs now.",
+   "draft": true
+  },
+  {
+   "id": "drift.pet.3",
+   "kind": "drift",
+   "slot": "pet",
+   "text": "{pet} chases a leaf with total commitment.",
+   "draft": true
+  },
+  {
+   "id": "drift.pet.4",
+   "kind": "drift",
+   "slot": "pet",
+   "text": "{pet} sneezes, then looks at you as if it was your fault.",
+   "draft": true
+  },
+  {
+   "id": "drift.writing.1",
+   "kind": "drift",
+   "slot": "writing",
+   "text": "You chew the end of the pencil, thinking what to say.",
+   "draft": true
+  },
+  {
+   "id": "drift.writing.2",
+   "kind": "drift",
+   "slot": "writing",
+   "text": "You decide not to mention the bear. Or maybe just a little.",
+   "draft": true
+  },
+  {
+   "id": "drift.writing.3",
+   "kind": "drift",
+   "slot": "writing",
+   "text": "You cross a word out, then write it back in.",
+   "draft": true
+  },
+  {
+   "id": "drift.writing.4",
+   "kind": "drift",
+   "slot": "writing",
+   "text": "The lamp hums. The page fills slowly.",
+   "draft": true
+  },
+  {
    "id": "after.read.1",
    "kind": "after",
    "slot": "read",
@@ -3542,6 +3598,813 @@
    "slot": "hard",
    "text": "Not much to say about today. Tomorrow's new.",
    "draft": true
+  },
+  {
+   "id": "journal.gift_received.1",
+   "kind": "journal",
+   "slot": "gift_received",
+   "text": "Found something on the porch from {friend}.",
+   "draft": true
+  },
+  {
+   "id": "journal.gift_received.2",
+   "kind": "journal",
+   "slot": "gift_received",
+   "text": "{friend} left me something. Just because.",
+   "draft": true
+  },
+  {
+   "id": "journal.book_club.1",
+   "kind": "journal",
+   "slot": "book_club",
+   "text": "Book club on the green. Someone still hadn't finished the book.",
+   "draft": true
+  },
+  {
+   "id": "journal.book_club.2",
+   "kind": "journal",
+   "slot": "book_club",
+   "text": "Talked books on the green all afternoon.",
+   "draft": true
+  },
+  {
+   "id": "journal.wrote_home.1",
+   "kind": "journal",
+   "slot": "wrote_home",
+   "text": "Wrote home. Kept it short. Mostly about the lake.",
+   "draft": true
+  },
+  {
+   "id": "journal.wrote_home.2",
+   "kind": "journal",
+   "slot": "wrote_home",
+   "text": "Wrote to Mom and Dad.",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.1",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"{ranger}! A day off? Good for you.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.2",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"Look who's out of uniform. Morning, {ranger}.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.3",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"{ranger}! Nice to see you with nowhere to be.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.4",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"Day off, {ranger}? Don't let anyone hand you a clipboard.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.5",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"Well, if it isn't {ranger}, off duty.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.day_off.6",
+   "kind": "greet",
+   "slot": "day_off",
+   "text": "\"{ranger}. You look rested. Suits you.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.close.1",
+   "kind": "greet",
+   "slot": "close",
+   "text": "\"There you are, {ranger}.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.close.2",
+   "kind": "greet",
+   "slot": "close",
+   "text": "\"Hello, {ranger}.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.close.3",
+   "kind": "greet",
+   "slot": "close",
+   "text": "\"{ranger}! Just the person.\"",
+   "draft": true
+  },
+  {
+   "id": "greet.close.4",
+   "kind": "greet",
+   "slot": "close",
+   "text": "\"Morning, {ranger}.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.supper.1",
+   "kind": "missed",
+   "slot": "supper",
+   "text": "\"We figured you got caught out there. Saved you a plate.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.supper.2",
+   "kind": "missed",
+   "slot": "supper",
+   "text": "\"No harm done. The stew's better on the second day anyway.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.supper.3",
+   "kind": "missed",
+   "slot": "supper",
+   "text": "\"Thought you might be stuck behind the weather. Glad you're back.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.cards.1",
+   "kind": "missed",
+   "slot": "cards",
+   "text": "\"We played without you. You'd have won, probably.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.cards.2",
+   "kind": "missed",
+   "slot": "cards",
+   "text": "\"No cards last night? Next time. I'll deal you a good hand.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.walk.1",
+   "kind": "missed",
+   "slot": "walk",
+   "text": "\"I went the long way anyway. It was nice. Next time, with you.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.walk.2",
+   "kind": "missed",
+   "slot": "walk",
+   "text": "\"Busy week? Come by whenever suits.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.fishing.1",
+   "kind": "missed",
+   "slot": "fishing",
+   "text": "\"Fish weren't biting anyway. Another morning.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.fishing.2",
+   "kind": "missed",
+   "slot": "fishing",
+   "text": "\"I kept your spot on the dock warm. There'll be other times.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.stars.1",
+   "kind": "missed",
+   "slot": "stars",
+   "text": "\"Clouded over half the night anyway. We'll try again.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.stars.2",
+   "kind": "missed",
+   "slot": "stars",
+   "text": "\"We missed you, but there'll be other nights.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.picnic.1",
+   "kind": "missed",
+   "slot": "picnic",
+   "text": "\"I sat by the lake anyway. It was nice. Next time, with you.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.picnic.2",
+   "kind": "missed",
+   "slot": "picnic",
+   "text": "\"I heard the day ran away from you. Another day off, then.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.book_club.1",
+   "kind": "missed",
+   "slot": "book_club",
+   "text": "\"We saved the best argument for when you're there.\"",
+   "draft": true
+  },
+  {
+   "id": "missed.book_club.2",
+   "kind": "missed",
+   "slot": "book_club",
+   "text": "\"You didn't miss much. Someone still hasn't finished the book.\"",
+   "draft": true
+  },
+  {
+   "id": "invite.supper.1",
+   "kind": "invite",
+   "slot": "supper",
+   "text": "{name} has asked you to supper this evening.",
+   "draft": true
+  },
+  {
+   "id": "invite.supper.2",
+   "kind": "invite",
+   "slot": "supper",
+   "text": "A note from {name}: supper tonight, if you're free.",
+   "draft": true
+  },
+  {
+   "id": "invite.supper.3",
+   "kind": "invite",
+   "slot": "supper",
+   "text": "{name} would like you over for supper this evening.",
+   "draft": true
+  },
+  {
+   "id": "invite.cards.1",
+   "kind": "invite",
+   "slot": "cards",
+   "text": "{name} wonders if you'd like a game of cards this evening.",
+   "draft": true
+  },
+  {
+   "id": "invite.cards.2",
+   "kind": "invite",
+   "slot": "cards",
+   "text": "A note from {name}: cards tonight, bring nothing.",
+   "draft": true
+  },
+  {
+   "id": "invite.walk.1",
+   "kind": "invite",
+   "slot": "walk",
+   "text": "{name} asks if you'd walk out with them this afternoon.",
+   "draft": true
+  },
+  {
+   "id": "invite.walk.2",
+   "kind": "invite",
+   "slot": "walk",
+   "text": "A note from {name}: a walk this afternoon, if you're about.",
+   "draft": true
+  },
+  {
+   "id": "invite.fishing.1",
+   "kind": "invite",
+   "slot": "fishing",
+   "text": "{name} asks if you'd like to go fishing this afternoon.",
+   "draft": true
+  },
+  {
+   "id": "invite.fishing.2",
+   "kind": "invite",
+   "slot": "fishing",
+   "text": "A note from {name}: \"Fishing, later? I've a spare rod.\"",
+   "draft": true
+  },
+  {
+   "id": "invite.stars.1",
+   "kind": "invite",
+   "slot": "stars",
+   "text": "{name} says there should be shooting stars tonight, from the town green.",
+   "draft": true
+  },
+  {
+   "id": "invite.stars.2",
+   "kind": "invite",
+   "slot": "stars",
+   "text": "A note from {name}: meteor shower tonight, on the green.",
+   "draft": true
+  },
+  {
+   "id": "invite.picnic.1",
+   "kind": "invite",
+   "slot": "picnic",
+   "text": "{name} wonders if you'd share your day off with a picnic by the lake.",
+   "draft": true
+  },
+  {
+   "id": "invite.picnic.2",
+   "kind": "invite",
+   "slot": "picnic",
+   "text": "A note from {name}: \"A picnic? Your day off, our lake.\"",
+   "draft": true
+  },
+  {
+   "id": "thanks.any.1",
+   "kind": "thanks",
+   "slot": "any",
+   "text": "\"Was that you, with the {item} on my step? Thank you.\"",
+   "draft": true
+  },
+  {
+   "id": "thanks.any.2",
+   "kind": "thanks",
+   "slot": "any",
+   "text": "\"Those {item} made my whole day. Don't think I don't know who.\"",
+   "draft": true
+  },
+  {
+   "id": "thanks.any.3",
+   "kind": "thanks",
+   "slot": "any",
+   "text": "\"Somebody left me {item}. I have my suspicions.\"",
+   "draft": true
+  },
+  {
+   "id": "thanks.any.4",
+   "kind": "thanks",
+   "slot": "any",
+   "text": "\"The {item} on my step. That was kind.\"",
+   "draft": true
+  },
+  {
+   "id": "thanks.any.5",
+   "kind": "thanks",
+   "slot": "any",
+   "text": "\"Thank you for the {item}. It's the little things.\"",
+   "draft": true
+  },
+  {
+   "id": "host.any.1",
+   "kind": "host",
+   "slot": "any",
+   "text": "{name} heads home in the last of the light.",
+   "draft": true
+  },
+  {
+   "id": "host.any.2",
+   "kind": "host",
+   "slot": "any",
+   "text": "You wave {name} off down the road.",
+   "draft": true
+  },
+  {
+   "id": "host.any.3",
+   "kind": "host",
+   "slot": "any",
+   "text": "The porch is quiet again, in a nice way.",
+   "draft": true
+  },
+  {
+   "id": "memory.read.1",
+   "kind": "memory",
+   "slot": "read",
+   "text": "Last time I felt this way, an afternoon with a book helped. Maybe read for a while?",
+   "draft": true
+  },
+  {
+   "id": "memory.read.2",
+   "kind": "memory",
+   "slot": "read",
+   "text": "A good book helped before. Might again.",
+   "draft": true
+  },
+  {
+   "id": "memory.sit_while.1",
+   "kind": "memory",
+   "slot": "sit_while",
+   "text": "When I was this tired before, a long sit by the water set me right.",
+   "draft": true
+  },
+  {
+   "id": "memory.sit_while.2",
+   "kind": "memory",
+   "slot": "sit_while",
+   "text": "Sitting a while helped, last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.sit_quietly.1",
+   "kind": "memory",
+   "slot": "sit_quietly",
+   "text": "Ten quiet minutes helped, last time. Worth a try.",
+   "draft": true
+  },
+  {
+   "id": "memory.sit_quietly.2",
+   "kind": "memory",
+   "slot": "sit_quietly",
+   "text": "Sitting quietly helped before.",
+   "draft": true
+  },
+  {
+   "id": "memory.swim.1",
+   "kind": "memory",
+   "slot": "swim",
+   "text": "A swim set me right last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.swim.2",
+   "kind": "memory",
+   "slot": "swim",
+   "text": "The lake helped, last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.walk.1",
+   "kind": "memory",
+   "slot": "walk",
+   "text": "A walk with someone helped before.",
+   "draft": true
+  },
+  {
+   "id": "memory.walk.2",
+   "kind": "memory",
+   "slot": "walk",
+   "text": "Last time, getting out with a friend helped.",
+   "draft": true
+  },
+  {
+   "id": "memory.friend.1",
+   "kind": "memory",
+   "slot": "friend",
+   "text": "Supper with {friend} helped last time. Maybe drop by?",
+   "draft": true
+  },
+  {
+   "id": "memory.friend.2",
+   "kind": "memory",
+   "slot": "friend",
+   "text": "Seeing {friend} helped before.",
+   "draft": true
+  },
+  {
+   "id": "memory.stargaze.1",
+   "kind": "memory",
+   "slot": "stargaze",
+   "text": "Last time, a night under the stars helped.",
+   "draft": true
+  },
+  {
+   "id": "memory.stargaze.2",
+   "kind": "memory",
+   "slot": "stargaze",
+   "text": "The stars helped before.",
+   "draft": true
+  },
+  {
+   "id": "memory.garden_time.1",
+   "kind": "memory",
+   "slot": "garden_time",
+   "text": "Pottering in the garden helped last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.garden_time.2",
+   "kind": "memory",
+   "slot": "garden_time",
+   "text": "Getting my hands in the dirt helped before.",
+   "draft": true
+  },
+  {
+   "id": "memory.nap.1",
+   "kind": "memory",
+   "slot": "nap",
+   "text": "A proper nap helped, last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.nap.2",
+   "kind": "memory",
+   "slot": "nap",
+   "text": "Sleep helped before. It usually does.",
+   "draft": true
+  },
+  {
+   "id": "memory.pet_play.1",
+   "kind": "memory",
+   "slot": "pet_play",
+   "text": "Playing with {pet} helped last time.",
+   "draft": true
+  },
+  {
+   "id": "memory.pet_play.2",
+   "kind": "memory",
+   "slot": "pet_play",
+   "text": "{pet} helped, last time. {pet} usually does.",
+   "draft": true
+  },
+  {
+   "id": "season.helped.1",
+   "kind": "season",
+   "slot": "helped",
+   "text": "Most of all, {what} helped this {season}.",
+   "draft": true
+  },
+  {
+   "id": "season.helped.2",
+   "kind": "season",
+   "slot": "helped",
+   "text": "Looking back, it was {what} that did me good.",
+   "draft": true
+  },
+  {
+   "id": "season.helped.3",
+   "kind": "season",
+   "slot": "helped",
+   "text": "This {season} it was {what}, more than anything.",
+   "draft": true
+  },
+  {
+   "id": "season.aim_did.1",
+   "kind": "season",
+   "slot": "aim_did",
+   "text": "I said I'd {aim} more this {season}, and I did.",
+   "draft": true
+  },
+  {
+   "id": "season.aim_did.2",
+   "kind": "season",
+   "slot": "aim_did",
+   "text": "I meant to {aim} more this {season}. I managed it, too.",
+   "draft": true
+  },
+  {
+   "id": "season.aim_not.1",
+   "kind": "season",
+   "slot": "aim_not",
+   "text": "I meant to {aim} more this {season}. There's always next time.",
+   "draft": true
+  },
+  {
+   "id": "season.aim_not.2",
+   "kind": "season",
+   "slot": "aim_not",
+   "text": "Didn't {aim} as much as I hoped. The {season} was busy. That's alright.",
+   "draft": true
+  },
+  {
+   "id": "season.quiet.1",
+   "kind": "season",
+   "slot": "quiet",
+   "text": "A quiet {season}, mostly. That's alright.",
+   "draft": true
+  },
+  {
+   "id": "season.quiet.2",
+   "kind": "season",
+   "slot": "quiet",
+   "text": "A busy {season}. The next one can be gentler.",
+   "draft": true
+  },
+  {
+   "id": "staff.tired.1",
+   "kind": "staff",
+   "slot": "tired",
+   "text": "{name} catches your eye. \"Go home, we'll finish up here.\"",
+   "draft": true
+  },
+  {
+   "id": "staff.tired.2",
+   "kind": "staff",
+   "slot": "tired",
+   "text": "\"You look done in,\" says {name}. \"Go on, we've got it.\"",
+   "draft": true
+  },
+  {
+   "id": "staff.tired.3",
+   "kind": "staff",
+   "slot": "tired",
+   "text": "{name} takes the toolbag off you. \"Home. Now. Nicely.\"",
+   "draft": true
+  },
+  {
+   "id": "visitor.card.1",
+   "kind": "visitor",
+   "slot": "card",
+   "text": "There's a thank-you card in the suggestion box, with a tent drawn on it.",
+   "draft": true
+  },
+  {
+   "id": "visitor.card.2",
+   "kind": "visitor",
+   "slot": "card",
+   "text": "A visitor left a card in the box: \"Best trip ever. Thank you, Ranger.\"",
+   "draft": true
+  },
+  {
+   "id": "visitor.card.3",
+   "kind": "visitor",
+   "slot": "card",
+   "text": "A child's card in the suggestion box: a sun, a tent, and a very tall ranger.",
+   "draft": true
+  },
+  {
+   "id": "completion_meaning.any.1",
+   "kind": "completion_meaning",
+   "slot": "any",
+   "text": "A family stops to thank you for the new bench.",
+   "draft": true
+  },
+  {
+   "id": "completion_meaning.any.2",
+   "kind": "completion_meaning",
+   "slot": "any",
+   "text": "That family said it was their best trip ever. Worth it.",
+   "draft": true
+  },
+  {
+   "id": "completion_meaning.any.3",
+   "kind": "completion_meaning",
+   "slot": "any",
+   "text": "A hiker nods as they pass. \"Nice work, Ranger.\"",
+   "draft": true
+  },
+  {
+   "id": "pet.greet.1",
+   "kind": "pet",
+   "slot": "greet",
+   "text": "{pet} meets you at the door.",
+   "draft": true
+  },
+  {
+   "id": "pet.greet.2",
+   "kind": "pet",
+   "slot": "greet",
+   "text": "{pet} is very glad you're home.",
+   "draft": true
+  },
+  {
+   "id": "pet.greet.3",
+   "kind": "pet",
+   "slot": "greet",
+   "text": "{pet} has been waiting by the door, by the look of it.",
+   "draft": true
+  },
+  {
+   "id": "pet.bed.1",
+   "kind": "pet",
+   "slot": "bed",
+   "text": "{pet} slept at the foot of the bed again.",
+   "draft": true
+  },
+  {
+   "id": "pet.bed.2",
+   "kind": "pet",
+   "slot": "bed",
+   "text": "You wake with {pet} warm against your feet.",
+   "draft": true
+  },
+  {
+   "id": "pet.after_play.1",
+   "kind": "pet",
+   "slot": "after_play",
+   "text": "{pet} flops down, very pleased with the whole business.",
+   "draft": true
+  },
+  {
+   "id": "pet.after_play.2",
+   "kind": "pet",
+   "slot": "after_play",
+   "text": "{pet} would happily go again.",
+   "draft": true
+  },
+  {
+   "id": "rare.fav_first_winter.1",
+   "kind": "rare",
+   "slot": "fav_first_winter",
+   "text": "First snow! Your favorite. The whole meadow's gone quiet and new.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.fav_first_summer.1",
+   "kind": "rare",
+   "slot": "fav_first_summer",
+   "text": "The first proper swimming day. Your favorite season, at its best.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.fav_first_spring.1",
+   "kind": "rare",
+   "slot": "fav_first_spring",
+   "text": "First flowers by the trail! Your favorite season, starting properly.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.fav_first_autumn.1",
+   "kind": "rare",
+   "slot": "fav_first_autumn",
+   "text": "The first turning leaves. Your favorite season, right on time.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.good_year.1",
+   "kind": "rare",
+   "slot": "good_year",
+   "text": "A whole year of early nights and good company. You can feel it in your bones.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.hundred_moments.1",
+   "kind": "rare",
+   "slot": "hundred_moments",
+   "text": "The journal's getting full. A lot of small good things, written down.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.sit_water.1",
+   "kind": "rare",
+   "slot": "sit_water",
+   "text": "A heron lands close, closer than they ever come, and stays a long while.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.sit_water.2",
+   "kind": "rare",
+   "slot": "sit_water",
+   "text": "For a moment the whole lake is pink and gold, and nobody else is here to see it.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.sit_night.1",
+   "kind": "rare",
+   "slot": "sit_night",
+   "text": "The aurora, faint and green, right over the water. Lucky.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.sit_night.2",
+   "kind": "rare",
+   "slot": "sit_night",
+   "text": "An owl lands on the branch above you and looks down, unbothered.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "rare.fresh_after_chief.1",
+   "kind": "rare",
+   "slot": "fresh_after_chief",
+   "text": "You feel sharper than you have in weeks. The Chief knew what they were doing.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "pet_rare.any.1",
+   "kind": "pet_rare",
+   "slot": "any",
+   "text": "{pet} brings you a perfectly round grey stone, and seems very proud of it.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "pet_rare.any.2",
+   "kind": "pet_rare",
+   "slot": "any",
+   "text": "{pet} falls asleep halfway through playing, mid-pounce.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "pet_rare.any.3",
+   "kind": "pet_rare",
+   "slot": "any",
+   "text": "{pet} drops a single blue feather at your feet. Where from, you couldn't say.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "last_ranger.bench.1",
+   "kind": "last_ranger",
+   "slot": "bench",
+   "text": "\"The last ranger used to sit on that bench by the lake,\" Wren says. \"Same one you like.\" Then she changes the subject.",
+   "draft": true,
+   "spoiler": true
+  },
+  {
+   "id": "last_ranger.book.1",
+   "kind": "last_ranger",
+   "slot": "book",
+   "text": "Inside the cover, in tidy pencil: a name you don't know, and a pressed fern. Someone loved this book before you.",
+   "draft": true,
+   "spoiler": true
   }
  ]
 }

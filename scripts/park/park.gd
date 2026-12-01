@@ -2207,6 +2207,9 @@ func _staff_work() -> void:
 	for st: Dictionary in staff:
 		if bool(st["off"]) or int(st.get("from", 0)) > today():
 			continue
+		# Phase 7c: staff take their own day off (A full life).
+		if s().wellbeing != null and s().wellbeing.staff_off(st):
+			continue
 		var role := content.row("staff_roles", st["role"])
 		if st["role"] == "custodian":
 			for key: String in st["assigned"]:

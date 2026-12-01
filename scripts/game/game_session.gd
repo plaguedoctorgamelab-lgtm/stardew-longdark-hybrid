@@ -176,6 +176,7 @@ var far: FarSites                # Phase 6b: the far bank's sites, creatures and
 var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
 var wellbeing: Wellbeing         # Phase 7: A full life, Body, Mind and Heart, the week and its day off
 var pastimes: Pastimes           # Phase 7b: quiet activities, books, hobbies, the evening journal
+var people: People               # Phase 7c: kindness both ways, invitations, letters, the season and the year
 signal evening_journal           # Phase 7b: the evening page, before bed (the game shows it)
 var _sleep_after_journal: String = ""
 var _pastime_pick: String = ""
@@ -287,6 +288,11 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	areas = Areas.new(self)
 	wellbeing = Wellbeing.new(self)
 	pastimes = Pastimes.new(self)
+	people = People.new(self)
+	location_changed.connect(func(loc: String) -> void:
+		var l := people.on_location(loc)
+		if l != "":
+			message.emit.call_deferred(l))
 	clock.hour_passed.connect(_on_hour_wellbeing)
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
@@ -381,6 +387,7 @@ func new_game(new_seed: int = -1) -> void:
 	garden.new_game()
 	wellbeing.new_game()
 	pastimes.new_game()
+	people.new_game()
 	_after_home()
 
 
@@ -461,6 +468,7 @@ func to_dict() -> Dictionary:
 		"year": year.to_dict(),
 		"wellbeing": wellbeing.to_dict(),
 		"pastimes": pastimes.to_dict(),
+		"people": people.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
@@ -615,6 +623,7 @@ func from_dict(d: Dictionary) -> void:
 	# Phase 7: a save from before has none of it, and plays Just the job.
 	wellbeing.from_dict(d.get("wellbeing", {}))
 	pastimes.from_dict(d.get("pastimes", {}))
+	people.from_dict(d.get("people", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
@@ -902,6 +911,11 @@ func move(direction: Vector2, real_delta: float) -> void:
 func _on_hour_wellbeing(h: int) -> void:
 	if h * 60 == tuning.integer("wellbeing.midday_minute"):
 		wellbeing.midday()
+	# Phase 7c: late on a hard day, staff send the ranger home.
+	if h * 60 == tuning.integer("people.staff_minute"):
+		var l := people.staff_line()
+		if l != "":
+			message.emit(l)
 
 
 ## Phase 7b: T, pass some time quietly: what can be done here and now.
@@ -930,6 +944,8 @@ func finish_evening(lines: Array) -> void:
 func _on_job_done_7b(key: String) -> void:
 	pastimes.moment("job", {"job": str(jobs.def(key).get("name", ""))})
 	var l := wellbeing.completion_line()
+	if l != "" and wellbeing.is_full() and park.visitors_in_park() > 0 and randf() < tuning.num("people.meaning_chance"):
+		l = wellbeing.pick("completion_meaning", "any")
 	if l != "":
 		message.emit(l)
 
@@ -1053,6 +1069,9 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	pastimes.new_day()
 	for l: String in pastimes.morning():
 		wellbeing.morning_lines.append(l)
+	for l: String in people.morning():
+		if l != "":
+			wellbeing.morning_lines.append(l)
 	# The park finishes yesterday first, under yesterday's weather.
 	park.on_new_day()
 	# Yesterday's weather is still in place: remember a wet day for the
@@ -1579,7 +1598,18 @@ func _talk_to(person: String) -> void:
 	creatures.on_talk(person)
 	year.on_talk(person)
 	creatures.on_chat(person)
+	# Phase 7c: close friends, and everyone on the day off, use the ranger's
+	# first name; others say "Ranger".
+	var was_name: String = content.globals["ranger"]
+	if ranger_name != "" and not people.uses_first_name(person):
+		content.globals["ranger"] = "Ranger"
+	var greet := people.greeting(person)
 	var talk := town.talk(person)
+	content.globals["ranger"] = was_name
+	if greet != "":
+		talk["text"] = greet + "\n\n" + str(talk.get("text", ""))
+	for extra: String in people.on_talk(person):
+		talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
 	talk["person"] = person
 	wellbeing.on_talk(person)
 	if content.has("townsfolk", person) and town.hearts(person) >= 1:
@@ -1695,6 +1725,14 @@ func _use_in_town() -> void:
 	if item != "" and person == "" and wardrobe.is_clothing(item):
 		put_on(item)
 		return
+	# Phase 7c: something left on a friend's step.
+	if item != "" and person == "" and not in_town_room():
+		var door := town.door_at(town_pos, tuning.num("town.talk_reach_tiles") + 0.5)
+		if door != "":
+			var left := people.leave_gift(door, item)
+			if left != "":
+				message.emit(left)
+				return
 	if person == "" or item == "":
 		return
 	if person == "gord":
@@ -1746,6 +1784,10 @@ func interact() -> void:
 		_interact_inside()
 		return
 	var reach := tuning.num("world.interact_reach_tiles")
+	# Phase 7c: something left on the porch.
+	if people.porch_in_reach():
+		note_read.emit(people.take_porch())
+		return
 	# Phase 6a: out of the canoe or the cart, or into one; the bridge's toll box.
 	if vehicles.riding != "":
 		message.emit(vehicles.leave())

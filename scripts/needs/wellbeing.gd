@@ -65,6 +65,10 @@ var _turned_back_at: int = -999      # the last "it's your day off" line, to say
 var low_streak: int = 0              # Phase 7b: mornings in a row at the low face
 var warned: int = 0                  # mornings the slow day's warning has been given, this low spell
 var slow_day: int = -99              # the absolute day of the last slow day
+var extra_off: int = -1              # Phase 7c: the Chief's extra day off (the park stays open)
+var days_off_taken: int = 0          # days off rested this season (the Chief notices)
+var days_off_year: int = 0           # and this year, for the yearly review
+var _year_of_days: int = 1
 var _rng := RandomNumberGenerator.new()
 
 
@@ -102,7 +106,7 @@ func _reset_values() -> void:
 
 func _fresh_today() -> Dictionary:
 	return {"meals": {}, "late_lunch": false, "steps": 0, "chilled": 0, "contacts": {}, "friend_meal": "", "festival": "",
-		"worked": 0.0, "nature": 0.0, "nature_place": "", "town_steps": 0, "pleasures": {}, "exercise": 0, "journal": false}
+		"worked": 0.0, "nature": 0.0, "nature_place": "", "town_steps": 0, "pleasures": {}, "exercise": 0, "journal": false, "kindness": false}
 
 
 # --- starting -------------------------------------------------------------------------
@@ -133,6 +137,10 @@ func new_game(chosen_mode: String = "") -> void:
 	low_streak = 0
 	warned = 0
 	slow_day = -99
+	extra_off = -1
+	days_off_taken = 0
+	days_off_year = 0
+	_year_of_days = 1
 	_reset_values()
 	var g := s()
 	_rng.seed = g.seed_value + 7
@@ -151,6 +159,9 @@ func sign_in(chosen_mode: String, day_off: int, season: int) -> void:
 	favorite_season = clampi(season, -1, 3)
 	off_day = week_start + usual_day_off
 	started_day = s().clock.absolute_day()
+	# Phase 7c: the Chief's welcome letter.
+	if s().people != null:
+		s().people.welcome()
 
 
 ## The mode chosen in the settings: it starts at the next week's start.
@@ -366,6 +377,12 @@ func morning() -> void:
 	var was_off := is_day_off_on(d - 1)
 	var was_slow := slow_day == d - 1
 	var rested := (was_off or was_slow) and float(today.get("worked", 0.0)) < w("rested_work_minutes")
+	if s().clock.year != _year_of_days:
+		_year_of_days = s().clock.year
+		days_off_year = 0
+	if was_off and rested and is_full():
+		days_off_taken += 1
+		days_off_year += 1
 	if is_full():
 		_close_day(d - 1, sleep, was_off, rested)
 		# A slow day spent gently lifts the next morning noticeably.
@@ -622,6 +639,8 @@ func _pleasure_lift(f: Dictionary) -> Dictionary:
 		out["body"] = float(out["body"]) + w("nap_after_poor_night")
 	if bool(f.get("journal", false)):
 		out["mind"] = float(out["mind"]) + w("mind_journal")
+	if bool(f.get("kindness", false)):
+		out["heart"] = float(out["heart"]) + w("heart_kindness")
 	if g.pastimes != null:
 		var kept := g.pastimes.kept_up()
 		if kept >= 1:
@@ -783,7 +802,33 @@ func _turn_week(d: int) -> void:
 
 
 func is_day_off_on(d: int) -> bool:
-	return is_full() and d == off_day
+	return is_full() and (d == off_day or d == extra_off)
+
+
+## Phase 7c: kindness given (a gift left on a step, a friend had over).
+func on_kindness() -> void:
+	if is_full():
+		today["kindness"] = true
+
+
+## Phase 7c: a meal shared at an invitation: it counts as that meal, with a friend.
+func on_shared_meal(person: String) -> void:
+	if not is_full():
+		return
+	var m := s().clock.minute
+	var meals: Dictionary = today["meals"]
+	meals["supper" if m >= tuning.integer("wellbeing.supper_from") else "lunch"] = true
+	today["friend_meal"] = person
+
+
+## Phase 7c: staff take their own day off, never the ranger's.
+func staff_off(st: Dictionary, weekday: int = -1) -> bool:
+	if not is_full():
+		return false
+	if weekday < 0:
+		weekday = s().clock.weekday()
+	var i := s().park.staff.find(st)
+	return weekday == (usual_day_off + 3 + maxi(0, i) * 2) % 7
 
 
 ## Today is the ranger's day off (A full life only).
@@ -794,8 +839,11 @@ func is_day_off() -> bool:
 ## Staff on duty today cover the park on the ranger's day off.
 func covered() -> bool:
 	var g := s()
+	# The Chief's extra day off: cover is arranged.
+	if g.clock.absolute_day() == extra_off:
+		return true
 	for st: Dictionary in g.park.staff:
-		if not bool(st.get("off", false)) and int(st.get("from", 0)) <= g.park.today():
+		if not bool(st.get("off", false)) and int(st.get("from", 0)) <= g.park.today() and not staff_off(st):
 			return true
 	return false
 
@@ -916,6 +964,9 @@ func weekly_quote() -> Dictionary:
 			continue
 		var unlock := str(r.get("unlock", ""))
 		if unlock == "town_open" and not g.town_open:
+			continue
+		# Phase 7c: the family's sayings, once a letter from home has come.
+		if unlock == "family" and (g.people == null or g.people.family_letters < 1):
 			continue
 		if str(r["season"]) == season or str(r["season"]) == "any":
 			fits.append(r)
@@ -1038,6 +1089,8 @@ func checkin() -> Dictionary:
 	out["trend"] = pick("trend", trend())
 	var ahead := _slipping()
 	out["ahead"] = pick("ahead", ahead) if ahead != "" else ""
+	# Phase 7c: what helped last time, when the ranger is tired or low.
+	out["memory"] = s().people.memory_line() if s().people != null else ""
 	_checkin = out
 	return out
 
@@ -1308,6 +1361,7 @@ func to_dict() -> Dictionary:
 		"mean_history": mean_history.duplicate(true), "pending_sleep": pending_sleep.duplicate(), "bedtimes": bedtimes.duplicate(),
 		"fresh_left": fresh_left, "work_carry": work_carry, "lines_used": lines_used.duplicate(), "quotes_used": quotes_used.duplicate(),
 		"fed_until": fed_until, "low_streak": low_streak, "warned": warned, "slow_day": slow_day,
+		"extra_off": extra_off, "days_off_taken": days_off_taken, "days_off_year": days_off_year, "year_of_days": _year_of_days,
 	}
 
 
@@ -1368,6 +1422,10 @@ func from_dict(d: Dictionary) -> void:
 	low_streak = int(d.get("low_streak", 0))
 	warned = int(d.get("warned", 0))
 	slow_day = int(d.get("slow_day", -99))
+	extra_off = int(d.get("extra_off", -1))
+	days_off_taken = int(d.get("days_off_taken", 0))
+	days_off_year = int(d.get("days_off_year", 0))
+	_year_of_days = int(d.get("year_of_days", 1))
 	g.needs.cap_mult = energy_mult()
 
 

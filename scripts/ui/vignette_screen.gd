@@ -177,11 +177,30 @@ func _move_bits(delta: float) -> void:
 	_bits = keep
 
 
+## Where the picture sits: the whole screen for Mark's wide vignettes; for
+## his near-square ones (Art Request 35), framed on a cream mat in the middle
+## of a warm dark ground, so nothing is stretched.
+func pic_rect() -> Rect2:
+	if _tex == null:
+		return Rect2(Vector2.ZERO, size)
+	var ts := Vector2(_tex.get_size())
+	if ts.x / ts.y >= 1.5:
+		return Rect2(Vector2.ZERO, size)
+	var h := H - 30.0
+	var wd := roundf(h * ts.x / ts.y)
+	return Rect2(Vector2(roundf((W - wd) / 2.0), 12.0), Vector2(wd, h))
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.04, 0.06))
+	var pr := pic_rect()
+	if pr.size.x < W:
+		draw_rect(Rect2(Vector2.ZERO, size), Color8(46, 36, 30))
+		draw_rect(pr.grow(7), Color8(246, 236, 214))
+		draw_rect(pr.grow(1), Color8(120, 96, 76))
 	if _tex != null:
-		draw_texture_rect(_tex, Rect2(Vector2.ZERO, size), false)
-	var c := Vector2(_spot.x * W, _spot.y * H)
+		draw_texture_rect(_tex, pr, false)
+	var c := pr.position + Vector2(_spot.x * pr.size.x, _spot.y * pr.size.y)
 	match _touch:
 		"fire", "lamp":
 			var f := 0.55 + 0.25 * sin(_t * 9.0) + 0.15 * sin(_t * 23.0)
@@ -206,6 +225,11 @@ func _draw() -> void:
 			if s < 0.6:
 				var from := Vector2(W * 0.2, H * 0.1)
 				draw_line(from + Vector2(s * 300, s * 80), from + Vector2(s * 300 - 18, s * 80 - 5), Color(1, 1, 0.95, 0.8), 2.0)
+		"fireflies":
+			for k in 12:
+				var p := pr.position + Vector2(fposmod(k * 53.7 + _t * (3.0 + k % 3), pr.size.x), pr.size.y * (0.35 + 0.4 * fposmod(k * 0.37, 1.0)) + 4.0 * sin(_t + k))
+				var a := maxf(0.0, sin(_t * (1.2 + (k % 4) * 0.3) + k * 1.7))
+				draw_rect(Rect2(p.round(), Vector2(2, 2)), Color(1.0, 0.95, 0.45, 0.9 * a))
 		"butterfly":
 			var p := Vector2(W * 0.5 + 70.0 * sin(_t * 0.6), H * 0.45 + 30.0 * sin(_t * 1.3))
 			var flap := 1.0 + absf(sin(_t * 14.0)) * 2.0

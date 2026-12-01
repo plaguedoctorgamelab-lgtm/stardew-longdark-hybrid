@@ -21,7 +21,7 @@ const LEFT := Rect2(98, 56, 132, 150)    # the left page's writing space
 const RIGHT := Rect2(250, 56, 134, 150)
 
 var session: GameSession
-var kind: String = "checkin"   # "checkin", "weekly", "evening", "entries" or "handbook"
+var kind: String = "checkin"   # "checkin", "weekly", "evening", "entries", "handbook", "season" or "year"
 var _chosen: Array = []        # the evening page's lines picked
 var _hb_page: String = "welcome"
 const HANDBOOK_PAGES: Array[String] = ["welcome", "body", "mind", "heart", "low_day", "day_off"]
@@ -90,6 +90,10 @@ func close() -> void:
 		return
 	if kind == "weekly":
 		_finish_weekly()
+	if kind == "season" and session.people.season_due:
+		session.people.choose_aim("")
+	if kind == "year":
+		session.people.year_page_due = false
 	if kind == "evening":
 		visible = false
 		session.finish_evening(_chosen.duplicate())
@@ -111,6 +115,10 @@ func _build() -> void:
 		_entries()
 	elif kind == "handbook":
 		_handbook()
+	elif kind == "season":
+		_season()
+	elif kind == "year":
+		_year()
 	elif session.wellbeing.is_full():
 		_checkin()
 	else:
@@ -213,7 +221,7 @@ func _checkin() -> void:
 		var lines: Array = data[th]["lines"]
 		if lines.size() > 1 and more.is_empty():
 			more.append(str(lines[1]))
-	for t: String in more + [str(data["trend"]), str(data["ahead"])]:
+	for t: String in more + [str(data["trend"]), str(data["ahead"]), str(data.get("memory", ""))]:
 		if t == "":
 			continue
 		var l := _label(t, Vector2(r.x, ry), RIGHT.size.x, 7)
@@ -335,6 +343,52 @@ func _entries() -> void:
 	_button(c.text("wb_btn_back"), Vector2(RIGHT.position.x + RIGHT.size.x - 40, RIGHT.end.y - 12), 40, false, func() -> void: open_page("checkin"))
 
 
+# --- the season page (7c) -----------------------------------------------------------------
+
+func _season() -> void:
+	var c := session.content
+	var pp := session.people
+	_pic("week_%s_1" % session.clock.season_name(), Vector2(LEFT.position.x + (LEFT.size.x - 96) / 2.0, LEFT.position.y), Vector2(96, 64))
+	_label(c.text("wb_season_last"), Vector2(LEFT.position.x, LEFT.position.y + 70), LEFT.size.x, 9, INK, true)
+	var y := LEFT.position.y + 84
+	for l: String in pp.season_lines():
+		var lb := _label(l, Vector2(LEFT.position.x, y), LEFT.size.x, 7)
+		y += _h(lb) + 3
+	var r := RIGHT.position
+	_label(c.text("wb_season_title"), r + Vector2(0, -2), RIGHT.size.x, 10, INK, true)
+	_label(c.text("wb_season_aim"), Vector2(r.x, r.y + 14), RIGHT.size.x, 7, SOFT)
+	var ry := r.y + 34
+	for id: String in pp.aim_options():
+		var aid := id
+		var b := _button(c.text("pt_aim_" + id).left(1).to_upper() + c.text("pt_aim_" + id).substr(1), Vector2(r.x, ry), RIGHT.size.x, false, func() -> void:
+			pp.choose_aim(aid)
+			close())
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		ry += 12
+	_button(c.text("wb_season_none"), Vector2(r.x, RIGHT.end.y - 16), RIGHT.size.x, false, func() -> void:
+		pp.choose_aim("")
+		close())
+
+
+# --- the ranger's year (7c) ------------------------------------------------------------------
+
+func _year() -> void:
+	var c := session.content
+	_pic("review_ranger_year", Vector2(LEFT.position.x + (LEFT.size.x - 96) / 2.0, LEFT.position.y + 4), Vector2(96, 64))
+	_label(c.text("wb_year_title"), Vector2(LEFT.position.x, LEFT.position.y + 74), LEFT.size.x, 10, INK, true)
+	var lines: Array = []
+	for e: Dictionary in session.pastimes.entries.slice(maxi(0, session.pastimes.entries.size() - 3)):
+		lines.append_array(e["lines"])
+	var y := LEFT.position.y + 92
+	for l: Variant in lines.slice(0, 4):
+		var lb := _label(str(l), Vector2(LEFT.position.x, y), LEFT.size.x, 7, SOFT)
+		y += _h(lb) + 2
+	var text := session.people.year_section()
+	var parts := text.split("\n\n")
+	var body := "\n\n".join(Array(parts).slice(1, parts.size()).filter(func(p: String) -> bool: return not p.begins_with("\"")))
+	_label(body, RIGHT.position, RIGHT.size.x, 7)
+
+
 # --- the handbook (7b) ----------------------------------------------------------------------
 
 func _handbook() -> void:
@@ -430,6 +484,10 @@ func handle(event: InputEvent) -> bool:
 		return false
 	if _intent != null and _intent.has_focus() and not event.is_action_pressed("ui_cancel"):
 		return false
+	if kind == "season" and event.is_action_pressed("cancel"):
+		session.people.choose_aim("")
+		close()
+		return true
 	if kind in ["entries", "handbook"] and event.is_action_pressed("cancel"):
 		open_page("checkin")
 		return true

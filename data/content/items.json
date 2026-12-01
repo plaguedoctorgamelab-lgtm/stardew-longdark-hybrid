@@ -2198,6 +2198,110 @@
    "stack": 2,
    "icon": "obj_free_library",
    "_7b": "0.10.3"
+  },
+  {
+   "id": "loaf",
+   "name": "item_loaf",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_loaf",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "jam_jar",
+   "name": "item_jam_jar",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_jam_jar",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cookies_note",
+   "name": "item_cookies_note",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_cookies_note",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cocoa_tin",
+   "name": "item_cocoa_tin",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_cocoa_tin",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wildflower_bunch",
+   "name": "item_wildflower_bunch",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_wildflower_bunch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "knitted_scarf",
+   "name": "item_knitted_scarf",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_knitted_scarf",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "knitted_hat",
+   "name": "item_knitted_hat",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_knitted_hat",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wool_socks",
+   "name": "item_wool_socks",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_wool_socks",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "walking_stick",
+   "name": "item_walking_stick",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_walking_stick",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "thank_you_card",
+   "name": "item_thank_you_card",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_thank_you_card",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_card_family",
+   "name": "item_recipe_card_family",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_recipe_card_family",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "birthday_card",
+   "name": "item_birthday_card",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_birthday_card",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "letter_home",
+   "name": "item_letter_home",
+   "kind": "keepsake",
+   "stack": 5,
+   "icon": "item_letter_home",
+   "_7b": "0.10.3"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

@@ -1,5 +1,5 @@
 {
- "note": "Phase 7b's quiet activities (passing time). threads: each thread's lift for a full day's worth; full: minutes for that (more adds nothing). places: where it can be done. vignettes: place -> picture ('any' for the rest). Written by tools/gen_7b.py.",
+ "note": "Phase 7b's quiet activities (passing time). threads: each thread's lift for a full day's worth; full: minutes for that (more adds nothing). places: where it can be done. vignettes: place -> picture ('any' for the rest). Written by tools/gen_7b.py (and 7c's from tools/lines_7c.py).",
  "rows": [
   {
    "id": "read",
@@ -338,6 +338,137 @@
     "garden": "butterfly"
    },
    "hobby": "gardening"
+  },
+  {
+   "id": "invite",
+   "threads": {
+    "heart": 0.35,
+    "mind": 0.05
+   },
+   "full": 60,
+   "places": [
+    "town",
+    "water",
+    "porch",
+    "home"
+   ],
+   "social": true,
+   "vignettes": {
+    "any": "supper_friend"
+   },
+   "drift": "town",
+   "touch": {
+    "supper_friend": "lamp",
+    "walk_friend": "leaves",
+    "fishing_invite": "ripples",
+    "stargaze": "stars",
+    "picnic_two": "ripples"
+   }
+  },
+  {
+   "id": "book_club",
+   "threads": {
+    "heart": 0.3,
+    "mind": 0.1
+   },
+   "full": 60,
+   "places": [
+    "town"
+   ],
+   "social": true,
+   "from": 840,
+   "to": 1020,
+   "vignettes": {
+    "any": "book_club"
+   },
+   "drift": "town",
+   "touch": {
+    "book_club": "bunting"
+   }
+  },
+  {
+   "id": "have_friend_over",
+   "threads": {
+    "heart": 0.3
+   },
+   "full": 60,
+   "places": [
+    "porch",
+    "home"
+   ],
+   "social": true,
+   "from": 1020,
+   "to": 1290,
+   "vignettes": {
+    "any": "porch_two"
+   },
+   "drift": "porch",
+   "touch": {
+    "porch_two": "fireflies"
+   }
+  },
+  {
+   "id": "pet_play",
+   "threads": {
+    "heart": 0.2,
+    "mind": 0.05
+   },
+   "full": 30,
+   "places": [
+    "home",
+    "porch",
+    "meadow"
+   ],
+   "needs": "pet",
+   "vignettes": {
+    "any": "pet_play"
+   },
+   "drift": "pet",
+   "touch": {
+    "pet_play": "tail",
+    "cat_play": "tail"
+   }
+  },
+  {
+   "id": "pet_walk",
+   "threads": {
+    "heart": 0.15,
+    "body": 0.1
+   },
+   "full": 60,
+   "places": [
+    "outdoors",
+    "meadow",
+    "porch",
+    "water"
+   ],
+   "needs": "dog",
+   "exercise": true,
+   "nature": true,
+   "vignettes": {
+    "any": "pet_walk"
+   },
+   "drift": "pet",
+   "touch": {
+    "pet_walk": "leaves"
+   }
+  },
+  {
+   "id": "write_home",
+   "threads": {
+    "heart": 0.25
+   },
+   "full": 30,
+   "places": [
+    "home"
+   ],
+   "vignettes": {
+    "any": "letters"
+   },
+   "drift": "writing",
+   "touch": {
+    "letters": "lamp"
+   }
   }
  ]
 }

@@ -210,6 +210,28 @@ def do_AR34(folder):
         C.cut_piece(s, drawn(s, [0, 0, s.w, s.h]), "item_" + name, 16, 16)
 
 
+# --- Art Request 35: the people (stage three) -----------------------------------------------
+
+AR35_VIGS = ["cat_play", "cat_lap", "slow_morning_cat", "walk_friend", "porch_two", "fishing_invite", "picnic_two", "book_club"]
+AR35_COLS = [[12, 424], [439, 853], [868, 1282], [1298, 1709]]
+AR35_ROWS = [[12, 449], [464, 905]]
+
+
+def do_AR35(folder):
+    # Mark drew these nearly square, so they keep their shape: the game shows
+    # them framed on journal paper (scripts/ui/vignette_screen.gd).
+    s = load(folder, "raw_ar35_N1_vignettes.png")
+    for i, name in enumerate(AR35_VIGS):
+        x0, x1 = AR35_COLS[i % 4]
+        y0, y1 = AR35_ROWS[i // 4]
+        fill(s, [x0, y0, x1, y1], "vig_" + name, 128, 136)
+    s = load(folder, "raw_ar35_N2_things.png")
+    piece(s, [92, 26, 502, 440], "item_thank_you_card", 16, 16)
+    piece(s, [562, 26, 974, 440], "item_recipe_card_family", 16, 16)
+    piece(s, [1034, 26, 1446, 440], "item_birthday_card", 16, 16)
+    fill(s, [330, 490, 1110, 1000], "review_ranger_year", 96, 64)
+
+
 def main():
     folder = sys.argv[1]
     do_K1(folder)
@@ -218,6 +240,7 @@ def main():
     do_K4(folder)
     do_K5(folder)
     do_AR34(folder)
+    do_AR35(folder)
 
 
 if __name__ == "__main__":

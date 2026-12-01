@@ -133,6 +133,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.5 (1 December 2026): Phase 7c, the people, and all of Phase 7
+
+Built from the Phase 7 spec's stage three and its spoiler addendum (all suggestions taken), with Mark's Art Request 35 sheets. Details without spoilers, and what to test: `docs/status/phase_7c_status.md`. With this, all three stages of Phase 7 are built.
+
+- **Kindness both ways:** surprises from townsfolk (on the porch, made for you, in passing; more from closer friends; some when they notice), **invitations** (supper, cards, a walk, fishing, shooting stars, a partner's picnic on the day off) taken up with T, missed plans met with understanding, things left on a friend's step (C at their door), friends had over on the porch.
+- **First names** from close friends, and from everyone on the day off; **the book club** on the green.
+- **Letters** from the Chief and from home, parcels, writing home; the family's sayings in the weekly quotes.
+- **The pet** (play, walks, the cat's own pictures, a greeting at the door), **staff** days off and care, **visitor** thank-you cards.
+- **Memories of what helped**, **the season page**, **the ranger's year** in the yearly review, rare moments.
+- Mark's near-square vignettes are framed on a mat. Content from `tools/gen_7c.py` and `tools/lines_7c.py` (44 kindness rows, 37 letters, 121 new lines). Tests: `tests/test_people_7c.gd`.
+
 ### 0.10.4 (1 December 2026): Art Request 35 for Phase 7c
 
 - `docs/art/art_request_35_phase_7c.md`: only what Art Request 33 didn't cover for stage three, the people. N1 is eight more vignettes: three for the cat (the pet vignettes only showed the dog), a walk with a friend, the porch at dusk with a friend, a fishing invitation, a picnic for two and the book club. N2 is a thank-you card, a family recipe card, a birthday card and the picture for the yearly review's "The ranger's year".

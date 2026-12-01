@@ -48,7 +48,7 @@ def add_rows(name, rows):
 
 
 def main():
-    table("wellbeing_activities", "Phase 7b's quiet activities (passing time). threads: each thread's lift for a full day's worth; full: minutes for that (more adds nothing). places: where it can be done. vignettes: place -> picture ('any' for the rest). Written by tools/gen_7b.py.", L.ACTIVITIES)
+    table("wellbeing_activities", "Phase 7b's quiet activities (passing time). threads: each thread's lift for a full day's worth; full: minutes for that (more adds nothing). places: where it can be done. vignettes: place -> picture ('any' for the rest). Written by tools/gen_7b.py (and 7c's from tools/lines_7c.py).", L.ACTIVITIES + __import__("lines_7c").ACTIVITIES)
     books = []
     for bid, title, genre, chapters, reflection, skill, teaches in L.BOOKS:
         r = {"id": bid, "title": title, "genre": genre, "chapters": chapters, "reflection": reflection, "item": "book_" + bid}

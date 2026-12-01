@@ -439,6 +439,9 @@ func test_no_common_line_repeats_in_two_weeks(t: TestCase) -> void:
 	for i in 14:
 		_well(s, "wren" if i % 3 else "rosa")
 		for l: String in wb.morning_lines:
+			# Notices (a letter has come, something's on the porch) aren't lines.
+			if l in [s.content.text("msg_letter"), s.content.text("pt_letter_home"), s.content.text("pt_porch_gift")]:
+				continue
 			t.check(not shown.has(l), "repeated within two weeks: " + l)
 			shown[l] = true
 

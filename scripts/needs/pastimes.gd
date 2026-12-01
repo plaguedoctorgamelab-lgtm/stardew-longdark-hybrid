@@ -20,9 +20,9 @@ const PLACES: Array[String] = ["home", "shelter", "porch", "water", "view", "mea
 const WATER: Array[String] = ["lake", "shallows", "deep_water", "ice"]
 const JOURNAL_GROUPS := {
 	"nature": ["water", "view", "meadow", "birds", "stars", "rain", "snow", "swim", "skate", "garden"],
-	"people": ["friend_meal", "talk", "gift", "lent", "festival"],
+	"people": ["friend_meal", "talk", "gift", "lent", "festival", "gift_received", "book_club"],
 	"work": ["job"],
-	"small": ["book_done", "wash", "meal_made", "hobby"],
+	"small": ["book_done", "wash", "meal_made", "hobby", "wrote_home"],
 }
 
 var _s: WeakRef
@@ -162,6 +162,17 @@ func problem(id: String) -> String:
 	var place := _place_for(r, here)
 	if place == "":
 		return "pt_why_place"
+	# Phase 7c: the people's activities.
+	match id:
+		"invite":
+			if g.people.invite_now().is_empty():
+				return "pt_why_place"
+		"book_club":
+			if not g.people.book_club_on():
+				return "pt_why_place"
+		"have_friend_over":
+			if g.people.friend_to_host() == "":
+				return "pt_why_friend"
 	var seasons: Array = r.get("seasons", [])
 	if not seasons.is_empty() and not seasons.has(g.clock.season_name()):
 		return "pt_why_season"
@@ -180,6 +191,12 @@ func problem(id: String) -> String:
 		"book":
 			if book_to_read() == "":
 				return "pt_why_book"
+		"pet":
+			if g.pet.kind == "":
+				return "pt_why_pet"
+		"dog":
+			if g.pet.kind != "dog":
+				return "pt_why_dog"
 		"":
 			pass
 		var item:
@@ -208,6 +225,12 @@ func options() -> Array:
 		if id == "read" and why == "":
 			var b := book_to_read()
 			label = content.text("pt_read_book", {"book": content.row("ranger_books", b)["title"]})
+		elif id == "invite" and why == "":
+			label = s().people.invite_label(s().people.invite_now())
+		elif id == "have_friend_over":
+			label = content.text("pt_have_friend_over", {"name": s().people._first(s().people.friend_to_host())}) if why == "" else content.text("pt_have_friend_over", {"name": "a friend"})
+		elif id in ["pet_play", "pet_walk"]:
+			label = content.text("pt_" + id, {"pet": s().people.pet_name() if s().pet.kind != "" else "the pet"})
 		if why == "":
 			out.append({"id": id, "label": label})
 		elif why != "pt_why_place":
@@ -247,12 +270,27 @@ func begin(id: String, minutes: int) -> bool:
 	var night := Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute)
 	if id == "read" and night and not g.is_indoors() and place != "town":
 		vig = "campfire"
+	var extra := {}
+	# Phase 7c: whose invitation, which friend, the cat's own pictures, the
+	# slow morning on the porch.
+	if id == "invite":
+		var inv := g.people.invite_now()
+		extra["invite"] = inv
+		vig = str(People.INVITE_KINDS[str(inv["kind"])][0])
+		minutes = int(People.INVITE_KINDS[str(inv["kind"])][3])
+	elif id == "have_friend_over":
+		extra["friend"] = g.people.friend_to_host()
+	if g.pet.kind == "cat":
+		vig = {"pet_play": "cat_play", "read_stove": "cat_lap", "slow_morning": "slow_morning_cat"}.get(vig, vig)
+	if id == "sit_while" and g.wellbeing.is_slow_day() and place in ["porch", "home"]:
+		vig = "slow_morning_cat" if g.pet.kind == "cat" else "slow_morning"
 	var drift := str(r.get("drift", ""))
 	if drift == "":
 		drift = str((r.get("drift_by_place", {}) as Dictionary).get(place, "meadow"))
 	var touches: Dictionary = r.get("touch", {})
 	active = {"id": id, "place": place, "left": maxi(10, minutes), "done": 0, "vignette": "vig_" + vig,
-		"touch": str(touches.get(vig, "")), "drift": drift, "since": 0, "book": book_to_read() if id == "read" else "", "day": g.clock.absolute_day()}
+		"touch": str(touches.get(vig, {"cat_lap": "fire", "cat_play": "tail", "slow_morning": "steam", "slow_morning_cat": "steam"}.get(vig, ""))), "drift": drift, "since": 0, "book": book_to_read() if id == "read" else "", "day": g.clock.absolute_day()}
+	active.merge(extra)
 	started.emit()
 	return true
 
@@ -276,8 +314,10 @@ func tick() -> String:
 	var line := ""
 	if int(active["since"]) >= int(w("drift_every")):
 		active["since"] = 0
-		if _rng.randf() < w("drift_chance"):
-			line = g.wellbeing.pick("drift", str(active["drift"]))
+		if str(active["id"]) == "sit_while":
+			line = g.people.rare_drift(str(active["place"]))
+		if line == "" and _rng.randf() < w("drift_chance"):
+			line = g.wellbeing.pick("drift", str(active["drift"]), {"pet": g.people.pet_name()})
 	# Time's up, the day is over, or the ranger collapsed into tomorrow.
 	if int(active["left"]) <= 0 or g.clock.is_day_over() or g.clock.absolute_day() != int(active["day"]):
 		end(false)
@@ -315,6 +355,9 @@ func _credit(a: Dictionary) -> String:
 	if mins <= 0:
 		return ""
 	var r := row(id)
+	g.people.on_pastime(id, mins)
+	if id == "sit_while" and str(a["place"]) == "water":
+		tries["sat_water"] = int(tries.get("sat_water", 0)) + 1
 	g.wellbeing.on_pastime(id, mins, bool(r.get("nature", false)) or str(a["place"]) in ["water", "view", "meadow", "outdoors", "camp", "ice", "porch"], bool(r.get("exercise", false)))
 	var said: Array[String] = []
 	if r.has("hobby"):
@@ -330,6 +373,9 @@ func _credit(a: Dictionary) -> String:
 	var cat: String = {"sit_while": str(a["place"]), "swim": "swim", "skate": "skate", "wash": "wash", "stargaze": "stars", "garden_time": "garden", "sit_quietly": str(a["place"])}.get(id, "")
 	if cat in JOURNAL_GROUPS["nature"] or cat in JOURNAL_GROUPS["small"]:
 		moment(str(cat))
+	var pl := g.people.on_activity(id, a)
+	if pl != "":
+		said.append(pl)
 	if said.is_empty() and _rng.randf() < w("after_chance"):
 		var l := g.wellbeing.pick("after", id)
 		if l != "":
@@ -483,9 +529,14 @@ func use_library() -> String:
 	var id: String = library_stock.pop_front()
 	g.backpack.add(str(book_row(id)["item"]), 1)
 	var took := str(book_row(id)["title"])
+	# Phase 7c: the first book from the box has someone's name inside (once).
+	var touch := ""
+	if not g.people.rare.has("lr_book"):
+		g.people.rare["lr_book"] = g.clock.year
+		touch = " " + g.wellbeing.pick("last_ranger", "book")
 	if left != "":
-		return content.text("pt_library_swap", {"left": left, "took": took})
-	return content.text("pt_library_took", {"book": took})
+		return content.text("pt_library_swap", {"left": left, "took": took}) + touch
+	return content.text("pt_library_took", {"book": took}) + touch
 
 
 # --- hobbies --------------------------------------------------------------------------------

@@ -15232,6 +15232,481 @@
    "id": "kind_book",
    "text": "Book",
    "_7b": "0.10.3"
+  },
+  {
+   "id": "item_loaf",
+   "text": "Loaf of bread",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_loaf",
+   "text": "A round loaf. Good with anything.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_jam_jar",
+   "text": "Jar of jam",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_jam_jar",
+   "text": "Homemade, with a gingham lid.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_cookies_note",
+   "text": "Plate of cookies",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_cookies_note",
+   "text": "Under a cloth, with a note.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_cocoa_tin",
+   "text": "Tin of cocoa",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_cocoa_tin",
+   "text": "The good kind. Makes a mug of something warm.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_wildflower_bunch",
+   "text": "Bunch of wildflowers",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_wildflower_bunch",
+   "text": "Tied with string. Somebody thought of you.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_knitted_scarf",
+   "text": "Knitted scarf",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_knitted_scarf",
+   "text": "Striped, warm, and made for you.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_knitted_hat",
+   "text": "Knitted hat",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_knitted_hat",
+   "text": "With a bobble. Made with love, if not with symmetry.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_wool_socks",
+   "text": "Wool socks",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_wool_socks",
+   "text": "Thick and warm. You'll be glad of them.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_walking_stick",
+   "text": "Walking stick",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_walking_stick",
+   "text": "Carved by hand. It wants walking with.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_thank_you_card",
+   "text": "Thank-you card",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_thank_you_card",
+   "text": "From a visitor, with a tent drawn on the front.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_recipe_card_family",
+   "text": "Family recipe card",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_recipe_card_family",
+   "text": "Grandma's handwriting, and a historic stain.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_birthday_card",
+   "text": "Birthday card",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_birthday_card",
+   "text": "With a little cake on the front.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_letter_home",
+   "text": "Letter from home",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_letter_home",
+   "text": "Mom and Dad's handwriting. Read and reread.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "chief_sign",
+   "text": "Keep the kettle on,\nThe Chief",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "family_sign",
+   "text": "Love,\nMom and Dad",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_read",
+   "text": "afternoons with a book",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_read",
+   "text": "read",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_sit_while",
+   "text": "sitting by the water",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_sit_while",
+   "text": "sit by the water",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_sit_quietly",
+   "text": "a few quiet minutes",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_sit_quietly",
+   "text": "sit quietly",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_nap",
+   "text": "the odd nap",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_nap",
+   "text": "nap",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_stretch",
+   "text": "morning stretches",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_stretch",
+   "text": "stretch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_swim",
+   "text": "swimming",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_swim",
+   "text": "swim",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_skate",
+   "text": "skating",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_skate",
+   "text": "skate",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_snowshoe",
+   "text": "snowshoeing",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_snowshoe",
+   "text": "snowshoe",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_wash",
+   "text": "a hot wash",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_wash",
+   "text": "wash up",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_birdwatch",
+   "text": "the birds",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_birdwatch",
+   "text": "watch the birds",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_sketch",
+   "text": "sketching",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_sketch",
+   "text": "sketch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_stargaze",
+   "text": "the stars",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_stargaze",
+   "text": "look at the stars",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_garden_time",
+   "text": "the garden",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_garden_time",
+   "text": "potter in the garden",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_invite",
+   "text": "time with friends",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_invite",
+   "text": "see friends",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_book_club",
+   "text": "the book club",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_book_club",
+   "text": "go to the book club",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_have_friend_over",
+   "text": "friends on the porch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_have_friend_over",
+   "text": "have friends over",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_pet_play",
+   "text": "playing with the pet",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_pet_play",
+   "text": "play with the pet",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_pet_walk",
+   "text": "walks with the dog",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_pet_walk",
+   "text": "walk the dog",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_phrase_write_home",
+   "text": "writing home",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_aim_write_home",
+   "text": "write home",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_supper",
+   "text": "Supper with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_cards",
+   "text": "Cards with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_walk",
+   "text": "A walk with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_fishing",
+   "text": "Fishing with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_stars",
+   "text": "Shooting stars with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite_picnic",
+   "text": "A picnic with {name}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_book_club",
+   "text": "The book club, on the green",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_have_friend_over",
+   "text": "Have {name} over",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_pet_play",
+   "text": "Play with {pet}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_pet_walk",
+   "text": "Walk {pet}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_write_home",
+   "text": "Write home",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_invite",
+   "text": "An invitation",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_pet",
+   "text": "no pet yet",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_dog",
+   "text": "needs a dog",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_friend",
+   "text": "a good friend first",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_left_gift",
+   "text": "You leave the {item} on {name}'s step.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_porch_gift",
+   "text": "There's something on the porch.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_porch_take",
+   "text": "From {name}:",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_letter_home",
+   "text": "A letter from home is on the desk.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_wrote_home",
+   "text": "You write home, and seal the envelope.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_season_title",
+   "text": "A new season",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_season_last",
+   "text": "Last season",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_season_aim",
+   "text": "Something I'd like to do more of this season:",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_season_none",
+   "text": "Nothing in particular",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_year_title",
+   "text": "The ranger's year",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_btn_season_done",
+   "text": "Begin",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_memory_try",
+   "text": "Pass some time (T)",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_birthday_note",
+   "text": "Happy birthday, {ranger}! From {names}.",
+   "_7c": "0.10.5"
+  },
+  {
+   "id": "wb_staff",
+   "text": "Staff",
+   "_7c": "0.10.5"
   }
  ]
 }
