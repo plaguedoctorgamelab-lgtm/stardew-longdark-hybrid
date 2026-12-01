@@ -619,6 +619,14 @@ func evening_lines() -> Array:
 		while by_group.has(grp) and not (by_group[grp] as Array).is_empty() and picks.size() < 3:
 			picks.append(by_group[grp].pop_back())
 	var out: Array = []
+	# 0.10.6: a day without proper meals is noticed here, gently, first
+	# (A full life; the voice guide's "Didn't stop for lunch today").
+	if g.wellbeing.is_full() and (g.wellbeing.today["meals"] as Dictionary).size() <= 1:
+		var ml := g.wellbeing.pick("journal", "meals_missed")
+		if ml != "":
+			out.append(ml)
+			if picks.size() > 2:
+				picks.pop_back()
 	for m: Dictionary in picks:
 		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"])
 		if l != "" and not out.has(l):

@@ -3642,6 +3642,41 @@
    "draft": true
   },
   {
+   "id": "journal.meals_missed.1",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Didn't stop for lunch today.",
+   "draft": true
+  },
+  {
+   "id": "journal.meals_missed.2",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Ate on the move all day. Supper was a handful of trail mix.",
+   "draft": true
+  },
+  {
+   "id": "journal.meals_missed.3",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Not much of a proper meal today. Tomorrow, something hot.",
+   "draft": true
+  },
+  {
+   "id": "journal.meals_missed.4",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Lived on snacks today. The stove's been feeling left out.",
+   "draft": true
+  },
+  {
+   "id": "journal.meals_missed.5",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Beans from the tin, standing up. That was supper.",
+   "draft": true
+  },
+  {
    "id": "greet.day_off.1",
    "kind": "greet",
    "slot": "day_off",

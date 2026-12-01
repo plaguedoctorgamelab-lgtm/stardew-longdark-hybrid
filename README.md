@@ -133,6 +133,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.6 (1 December 2026): the way to play, made a clear choice
+
+From the first play test of Phase 7: the choice of how to play was easy to miss, and skipping meals seemed to do nothing.
+
+- **The way to play is its own step.** After the name, two big cards: *A full life* and *Just the job*, each saying what it means (click one, or arrow keys and Enter). A full life then asks for the usual day off and a favourite season, with a note that both can change later. Esc goes back a step. (In 0.10.0 to 0.10.5 this was a line on the sign-in sheet that didn't look clickable.)
+- **A day without proper meals is noticed.** In A full life, the evening journal now opens with a gentle line about it ("Didn't stop for lunch today."), as the voice guide has it: the journal and check-in only, never a pop-up. Skipping meals still never causes hunger or collapse; a pattern of it clouds Body over a few days.
+- Tests: `tests/test_choice_0106.gd`.
+
 ### 0.10.5 (1 December 2026): Phase 7c, the people, and all of Phase 7
 
 Built from the Phase 7 spec's stage three and its spoiler addendum (all suggestions taken), with Mark's Art Request 35 sheets. Details without spoilers, and what to test: `docs/status/phase_7c_status.md`. With this, all three stages of Phase 7 are built.

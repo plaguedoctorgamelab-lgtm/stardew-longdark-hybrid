@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "1 December 2026",
- "now": "All three stages of Phase 7, A full life, are built (0.10.5) and out for play testing.",
+ "now": "Phase 7 is out for play testing; 0.10.6 makes the choice of how to play a clear step and notices skipped meals in the journal.",
  "next": "Mark's play test of Phase 7, fixes from the tracker, then Phase 8, Year one polish.",
  "phases": [
   {

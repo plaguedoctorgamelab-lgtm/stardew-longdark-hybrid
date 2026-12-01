@@ -15707,6 +15707,51 @@
    "id": "wb_staff",
    "text": "Staff",
    "_7c": "0.10.5"
+  },
+  {
+   "id": "sign_in_hint_choose",
+   "text": "Click one, or use the arrow keys and Enter. Esc goes back.",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_how",
+   "text": "How would you like to play, {name}?",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_desc_full",
+   "text": "Look after the ranger as well as the park: sleep, proper meals, friends, a day off each week. Slower and cozier. The face by the clock shows how they're doing.",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_desc_job",
+   "text": "The park and nothing but the park. No check-ins, no set day off. Meals leave you well fed for a while. The game as it was.",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_life_title",
+   "text": "A full life",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_day_off_q",
+   "text": "Your usual day off:",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_season_q",
+   "text": "Your favorite season:",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_life_note",
+   "text": "You can change the day off each week, and switch the way to play from the journal (H) at any time.",
+   "_7": "0.10.6"
+  },
+  {
+   "id": "sign_in_begin",
+   "text": "Begin",
+   "_7": "0.10.6"
   }
  ]
 }
