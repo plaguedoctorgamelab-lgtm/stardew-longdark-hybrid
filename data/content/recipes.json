@@ -554,6 +554,121 @@
    },
    "learned": "start",
    "_7a": "0.10.0"
+  },
+  {
+   "id": "hearty_stew",
+   "name": "recipe_hearty_stew",
+   "station": "fire",
+   "inputs": {
+    "kale": 1,
+    "squash": 1,
+    "wild_onion": 1
+   },
+   "result": {
+    "item": "hearty_stew",
+    "count": 1
+   },
+   "learned": "book",
+   "teacher": "one_pot_suppers",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "corn_chowder",
+   "name": "recipe_corn_chowder",
+   "station": "fire",
+   "inputs": {
+    "corn": 2,
+    "milk": 1
+   },
+   "result": {
+    "item": "corn_chowder",
+    "count": 1
+   },
+   "learned": "person",
+   "teacher": "dot",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "bean_chili",
+   "name": "recipe_bean_chili",
+   "station": "fire",
+   "inputs": {
+    "beans": 2,
+    "tomato": 1
+   },
+   "result": {
+    "item": "bean_chili",
+    "count": 1
+   },
+   "learned": "person",
+   "teacher": "teo",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "apple_crisp",
+   "name": "recipe_apple_crisp",
+   "station": "fire",
+   "inputs": {
+    "apple": 2,
+    "oats": 1,
+    "butter": 1
+   },
+   "result": {
+    "item": "apple_crisp",
+    "count": 1
+   },
+   "learned": "book",
+   "teacher": "the_orchard_kitchen",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wild_rice_soup",
+   "name": "recipe_wild_rice_soup",
+   "station": "fire",
+   "inputs": {
+    "mushrooms": 2,
+    "wild_onion": 1,
+    "kale": 1
+   },
+   "result": {
+    "item": "wild_rice_soup",
+    "count": 1
+   },
+   "learned": "person",
+   "teacher": "agnes",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cinnamon_rolls",
+   "name": "recipe_cinnamon_rolls",
+   "station": "fire",
+   "inputs": {
+    "flour": 1,
+    "butter": 1,
+    "sugar": 1
+   },
+   "result": {
+    "item": "cinnamon_rolls",
+    "count": 1
+   },
+   "learned": "person",
+   "teacher": "wren",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "free_library",
+   "name": "recipe_free_library",
+   "station": "workbench",
+   "inputs": {
+    "planks": 2,
+    "nails": 2
+   },
+   "result": {
+    "item": "free_library",
+    "count": 1
+   },
+   "learned": "start",
+   "_7b": "0.10.3"
   }
  ]
 }

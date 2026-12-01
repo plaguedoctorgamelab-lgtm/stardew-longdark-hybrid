@@ -72,6 +72,12 @@ func setup(s: GameSession) -> void:
 	_wb_value.step = 0.05
 	_btn(r, "Set thread", func() -> void: session.wellbeing.debug_set_thread(_wb_pick.get_item_text(_wb_pick.selected), _wb_value.value))
 	_btn(r, "Threads?", func() -> void: session.message.emit(session.wellbeing.debug_text()))
+	# Phase 7b: a low spell (the slow day's warnings follow on waking), or a
+	# slow day at once.
+	r = _row()
+	_btn(r, "Low spell", func() -> void: session.wellbeing.debug_low_spell())
+	_btn(r, "Slow day now", func() -> void: session.wellbeing.debug_slow_day())
+	_btn(r, "Pass time (T)", func() -> void: session.request_pastime())
 
 	r = _row()
 	_hour = _spin(r, 6, 26, 6)

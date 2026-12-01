@@ -10,6 +10,7 @@ Run: python -I tools/gen_7a_lines.py
 """
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -510,6 +511,11 @@ QUOTES = [
 
 
 def main():
+    # Phase 7b's lines join these (tools/lines_7b.py).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lines_7b
+    for kind, slots in lines_7b.LINES.items():
+        LINES.setdefault(kind, {}).update(slots)
     rows = []
     for kind, slots in LINES.items():
         for slot, lines in slots.items():

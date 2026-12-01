@@ -62,6 +62,9 @@ var quotes_used: Dictionary = {}     # quote id -> year last shown
 var morning_lines: Array = []        # told on waking
 var fed_until: int = -1              # Just the job: the meal buff wears off (absolute minute)
 var _turned_back_at: int = -999      # the last "it's your day off" line, to say it once a while
+var low_streak: int = 0              # Phase 7b: mornings in a row at the low face
+var warned: int = 0                  # mornings the slow day's warning has been given, this low spell
+var slow_day: int = -99              # the absolute day of the last slow day
 var _rng := RandomNumberGenerator.new()
 
 
@@ -99,7 +102,7 @@ func _reset_values() -> void:
 
 func _fresh_today() -> Dictionary:
 	return {"meals": {}, "late_lunch": false, "steps": 0, "chilled": 0, "contacts": {}, "friend_meal": "", "festival": "",
-		"worked": 0.0, "nature": 0.0, "nature_place": "", "town_steps": 0}
+		"worked": 0.0, "nature": 0.0, "nature_place": "", "town_steps": 0, "pleasures": {}, "exercise": 0, "journal": false}
 
 
 # --- starting -------------------------------------------------------------------------
@@ -127,6 +130,9 @@ func new_game(chosen_mode: String = "") -> void:
 	switched_off = false
 	fed_until = -1
 	started_day = 0
+	low_streak = 0
+	warned = 0
+	slow_day = -99
 	_reset_values()
 	var g := s()
 	_rng.seed = g.seed_value + 7
@@ -239,13 +245,28 @@ func on_step(walked: bool, outdoors: bool, chilled: bool) -> void:
 			today["town_steps"] = int(today["town_steps"]) + 1
 	if chilled:
 		today["chilled"] = int(today["chilled"]) + 1
-	if outdoors:
+	if outdoors and not (g.pastimes != null and g.pastimes.is_active()):
 		var mins := w("nature_work_minutes")
 		if is_day_off() or g.walking_slow:
 			mins = w("nature_full_minutes_step")
 		today["nature"] = float(today["nature"]) + mins
 		if mins >= w("nature_full_minutes_step") and not g.in_town:
 			today["nature_place"] = g.areas.name_of(g.areas.area_at(g.outdoor_pos)) if g.areas != null else ""
+
+
+## Phase 7b: a quiet activity's time. Pleasures only lift: their share
+## of the day grows with the minutes up to a full day's worth, and no more.
+func on_pastime(id: String, minutes: int, nature: bool, exercise: bool) -> void:
+	if not is_full():
+		return
+	var p: Dictionary = today["pleasures"]
+	p[id] = int(p.get(id, 0)) + minutes
+	if nature:
+		today["nature"] = float(today["nature"]) + minutes
+		if not s().in_town and not s().is_indoors():
+			today["nature_place"] = s().areas.name_of(s().areas.area_at(s().outdoor_pos))
+	if exercise:
+		today["exercise"] = int(today["exercise"]) + minutes
 
 
 ## Work done (timed work actions): counts toward a long day, and uses up
@@ -343,9 +364,15 @@ func morning() -> void:
 		# ordinary night.
 		sleep = {"place": "own", "bed": 1320, "hours": 8.0, "collapsed": false, "unknown": true}
 	var was_off := is_day_off_on(d - 1)
-	var rested := was_off and float(today.get("worked", 0.0)) < w("rested_work_minutes")
+	var was_slow := slow_day == d - 1
+	var rested := (was_off or was_slow) and float(today.get("worked", 0.0)) < w("rested_work_minutes")
 	if is_full():
 		_close_day(d - 1, sleep, was_off, rested)
+		# A slow day spent gently lifts the next morning noticeably.
+		if was_slow and rested and not days.is_empty():
+			var sc: Dictionary = days[-1]["score"]
+			for th: String in THREADS:
+				sc[th] = maxf(float(sc[th]), w("slow_restore"))
 	today = _fresh_today()
 	_turn_week(d)
 	if not is_full():
@@ -363,11 +390,74 @@ func morning() -> void:
 	else:
 		fresh_left = 0.0
 	_morning_lines(sleep, before)
+	if was_slow and rested:
+		var l := pick("slow", "after")
+		if l != "":
+			morning_lines.append(l)
+	_slow_spell(d)
 	if is_day_off():
 		morning_lines.append(pick("day_off", "staff_note" if covered() else "closed_note"))
 		if not g.is_indoors() and not g.in_town:
 			morning_lines.append(pick("day_off", "wake_away"))
 	face_changed.emit(face, FACES.find(face) < FACES.find(before))
+
+
+## Phase 7b: the slow day. Only after the face has been low for three
+## mornings running, always warned on at least two mornings first, never two
+## in a row, at most one a week, and never on the day off (that's rest
+## already). The ranger wakes late and the clipboard stays shut.
+func _slow_spell(d: int) -> void:
+	var g := s()
+	if face != "low":
+		low_streak = 0
+		warned = 0
+		return
+	low_streak += 1
+	var ok := low_streak >= tuning.integer("wellbeing.slow_after_low_mornings") and warned >= tuning.integer("wellbeing.slow_warning_days") \
+		and d - slow_day >= 7 and not is_day_off()
+	if not ok:
+		var l := pick("warning", "any")
+		if l != "":
+			morning_lines.append(l)
+			warned += 1
+		elif warned < 9:
+			morning_lines.append(content.text("wb_warning_plain"))
+			warned += 1
+		return
+	slow_day = d
+	low_streak = 0
+	warned = 0
+	g.clock.set_minute(tuning.integer("wellbeing.slow_wake_minute"))
+	morning_lines.clear()
+	morning_lines.append(pick("slow", "wake"))
+	if g.pet.kind != "":
+		var l := pick("slow", "pet", {"pet": g.pet.name if g.pet.name != "" else content.text("wb_your_" + g.pet.kind)})
+		if l != "":
+			morning_lines.append(l)
+
+
+func is_slow_day() -> bool:
+	return is_full() and slow_day == s().clock.absolute_day()
+
+
+## A day the clipboard stays shut: the day off, or a slow day.
+func is_rest_day() -> bool:
+	return is_day_off() or is_slow_day()
+
+
+## A short line when a job finishes (A full life only): bright when Mind
+## is bright, flat when it's stormy, quick after a break; often nothing.
+func completion_line() -> String:
+	if not is_full() or _rng.randf() > w("completion_chance"):
+		return ""
+	if fresh_left > 0.0:
+		return pick("completion", "fresh")
+	match sky_of("mind"):
+		"clear":
+			return pick("completion", "bright")
+		"stormy", "drizzly":
+			return pick("completion", "flat")
+	return pick("completion", "neutral")
 
 
 func _morning_lines(sleep: Dictionary, before: String) -> void:
@@ -467,9 +557,10 @@ func _score_day(f: Dictionary, sleep: Dictionary, was_off: bool, rested: bool, p
 			if bool(f.get("regular", false)):
 				body += w("body_regular")
 		body += w("body_meals_%d" % clampi(meal_n, 0, 3))
-		if int(f["steps"]) >= tuning.integer("wellbeing.active_steps"):
+		var moved := int(f["steps"]) + int(f.get("exercise", 0)) / 10
+		if moved >= tuning.integer("wellbeing.active_steps") or int(f.get("exercise", 0)) >= tuning.integer("wellbeing.exercise_minutes"):
 			body += w("body_active")
-		elif int(f["steps"]) < tuning.integer("wellbeing.idle_steps"):
+		elif moved < tuning.integer("wellbeing.idle_steps"):
 			body += w("body_idle")
 		if int(f["chilled"]) >= tuning.integer("wellbeing.cold_steps"):
 			body += w("body_cold")
@@ -486,6 +577,10 @@ func _score_day(f: Dictionary, sleep: Dictionary, was_off: bool, rested: bool, p
 	elif meal_n >= 1:
 		body += w("body_meals_3") * 0.5
 	# The good things, at any time of day.
+	var lift := _pleasure_lift(f)
+	body += float(lift["body"])
+	mind += float(lift["mind"])
+	heart += float(lift["heart"])
 	var nature := float(f["nature"])
 	var full := w("nature_full_minutes")
 	if _window_nature() < w("nature_week_flat"):
@@ -503,6 +598,37 @@ func _score_day(f: Dictionary, sleep: Dictionary, was_off: bool, rested: bool, p
 		mind += w("favorite_season")
 		heart += w("favorite_season")
 	return {"body": clampf(body, -1.0, 1.0), "mind": clampf(mind, -1.0, 1.0), "heart": clampf(heart, -1.0, 1.0)}
+
+
+## Phase 7b: what the day's quiet activities, the journal and hobbies kept
+## up add to each thread. Each activity counts up to its full minutes; the
+## pleasures together add no more than a set amount to a thread.
+func _pleasure_lift(f: Dictionary) -> Dictionary:
+	var g := s()
+	var out := {"body": 0.0, "mind": 0.0, "heart": 0.0}
+	var hard := SKIES.find(sky_of("mind")) <= SKIES.find("cloudy")
+	for id: String in f.get("pleasures", {}):
+		if not content.has("wellbeing_activities", id):
+			continue
+		var r := content.row("wellbeing_activities", id)
+		var share := minf(float(f["pleasures"][id]), float(r["full"])) / float(r["full"])
+		for th: String in r["threads"]:
+			var v := float(r["threads"][th]) * share
+			# Sitting quietly counts most on hard days.
+			if id == "sit_quietly" and hard:
+				v *= w("quiet_hard_day")
+			out[th] = float(out[th]) + v
+	if (f.get("pleasures", {}) as Dictionary).has("nap") and float(f.get("sleep_h", 8.0)) < w("good_sleep_hours"):
+		out["body"] = float(out["body"]) + w("nap_after_poor_night")
+	if bool(f.get("journal", false)):
+		out["mind"] = float(out["mind"]) + w("mind_journal")
+	if g.pastimes != null:
+		var kept := g.pastimes.kept_up()
+		if kept >= 1:
+			out["mind"] = float(out["mind"]) + w("mind_hobby")
+	for th: String in out:
+		out[th] = minf(float(out[th]), w("pleasure_most"))
+	return out
 
 
 func _off_in_window(today_off: bool) -> bool:
@@ -1134,6 +1260,20 @@ func debug_set_thread(thread: String, v: float) -> void:
 	face_changed.emit(face, false)
 
 
+## Phase 7b: the last week all low days, so the next mornings are low.
+func debug_low_spell() -> void:
+	var d := s().clock.absolute_day()
+	days = []
+	for i in 7:
+		days.append({"abs": d - 7 + i, "score": {"body": -1.0, "mind": -1.0, "heart": -1.0}, "f": _fresh_today()})
+	_compute({})
+	face_changed.emit(face, true)
+
+
+func debug_slow_day() -> void:
+	slow_day = s().clock.absolute_day()
+
+
 func debug_mode_now(m: String) -> void:
 	if not m in MODES:
 		return
@@ -1167,7 +1307,7 @@ func to_dict() -> Dictionary:
 		"days": days.duplicate(true), "today": today.duplicate(true), "values": values.duplicate(), "face": face,
 		"mean_history": mean_history.duplicate(true), "pending_sleep": pending_sleep.duplicate(), "bedtimes": bedtimes.duplicate(),
 		"fresh_left": fresh_left, "work_carry": work_carry, "lines_used": lines_used.duplicate(), "quotes_used": quotes_used.duplicate(),
-		"fed_until": fed_until,
+		"fed_until": fed_until, "low_streak": low_streak, "warned": warned, "slow_day": slow_day,
 	}
 
 
@@ -1200,8 +1340,9 @@ func from_dict(d: Dictionary) -> void:
 		days.append(_int_keys(e))
 	today = _fresh_today()
 	today.merge(d.get("today", {}), true)
-	for k: String in ["steps", "chilled", "town_steps"]:
+	for k: String in ["steps", "chilled", "town_steps", "exercise"]:
 		today[k] = int(today[k])
+	today["pleasures"] = _int_values(today["pleasures"])
 	today["contacts"] = _int_values(today["contacts"])
 	today["meals"] = (today["meals"] as Dictionary).duplicate()
 	values = {}
@@ -1224,6 +1365,9 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in d.get("quotes_used", {}):
 		quotes_used[k] = int(d["quotes_used"][k])
 	fed_until = int(d.get("fed_until", -1))
+	low_streak = int(d.get("low_streak", 0))
+	warned = int(d.get("warned", 0))
+	slow_day = int(d.get("slow_day", -99))
 	g.needs.cap_mult = energy_mult()
 
 
@@ -1231,9 +1375,11 @@ func _int_keys(e: Dictionary) -> Dictionary:
 	var out := e.duplicate(true)
 	out["abs"] = int(out["abs"])
 	var f: Dictionary = out.get("f", {})
-	for k: String in ["steps", "chilled", "town_steps", "meal_n"]:
+	for k: String in ["steps", "chilled", "town_steps", "meal_n", "exercise"]:
 		if f.has(k):
 			f[k] = int(f[k])
+	if f.has("pleasures"):
+		f["pleasures"] = _int_values(f["pleasures"])
 	if f.has("contacts"):
 		f["contacts"] = _int_values(f["contacts"])
 	return out

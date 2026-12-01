@@ -1953,6 +1953,251 @@
    "stack": 5,
    "icon": "item_packed_lunch",
    "_7a": "0.10.0"
+  },
+  {
+   "id": "book_the_lighthouse_ledger",
+   "name": "item_book_the_lighthouse_ledger",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_mystery",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_murder_at_moose_lodge",
+   "name": "item_book_murder_at_moose_lodge",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_mystery",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_letters_to_a_lighthouse",
+   "name": "item_book_letters_to_a_lighthouse",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_romance",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_ferryman_s_daughter",
+   "name": "item_book_the_ferryman_s_daughter",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_romance",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_north_by_canoe",
+   "name": "item_book_north_by_canoe",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_adventure",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_last_fire_tower",
+   "name": "item_book_the_last_fire_tower",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_adventure",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_small_hours",
+   "name": "item_book_small_hours",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_poetry",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_rain_on_tin",
+   "name": "item_book_rain_on_tin",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_poetry",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_fox_who_kept_time",
+   "name": "item_book_the_fox_who_kept_time",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_folk_tales",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_tales_from_the_dusk_river",
+   "name": "item_book_tales_from_the_dusk_river",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_folk_tales",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_a_field_guide_to_small_things",
+   "name": "item_book_a_field_guide_to_small_things",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_nature",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_trees_of_the_north_woods",
+   "name": "item_book_trees_of_the_north_woods",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_nature",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_humdrum_before_the_railway",
+   "name": "item_book_humdrum_before_the_railway",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_local_history",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_old_park_service",
+   "name": "item_book_the_old_park_service",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_local_history",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_one_pot_suppers",
+   "name": "item_book_one_pot_suppers",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_cookbook",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_orchard_kitchen",
+   "name": "item_book_the_orchard_kitchen",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_cookbook",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_trail_building_by_hand",
+   "name": "item_book_trail_building_by_hand",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_how_to",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "book_the_handy_woodworker",
+   "name": "item_book_the_handy_woodworker",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_how_to",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "sketchbook",
+   "name": "item_sketchbook",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_sketchbook",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "bird_list",
+   "name": "item_bird_list",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_bird_list",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "star_chart",
+   "name": "item_star_chart",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "item_star_chart",
+   "sell": 0,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "hearty_stew",
+   "name": "item_hearty_stew",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_hearty_stew",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "corn_chowder",
+   "name": "item_corn_chowder",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_corn_chowder",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "bean_chili",
+   "name": "item_bean_chili",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_bean_chili",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "apple_crisp",
+   "name": "item_apple_crisp",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_apple_crisp",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wild_rice_soup",
+   "name": "item_wild_rice_soup",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_wild_rice_soup",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cinnamon_rolls",
+   "name": "item_cinnamon_rolls",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_cinnamon_rolls",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "free_library",
+   "name": "item_free_library",
+   "kind": "park_thing",
+   "stack": 2,
+   "icon": "obj_free_library",
+   "_7b": "0.10.3"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

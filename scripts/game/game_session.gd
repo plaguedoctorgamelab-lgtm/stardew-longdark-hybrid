@@ -175,6 +175,10 @@ var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the 
 var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
 var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
 var wellbeing: Wellbeing         # Phase 7: A full life, Body, Mind and Heart, the week and its day off
+var pastimes: Pastimes           # Phase 7b: quiet activities, books, hobbies, the evening journal
+signal evening_journal           # Phase 7b: the evening page, before bed (the game shows it)
+var _sleep_after_journal: String = ""
+var _pastime_pick: String = ""
 var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
@@ -282,9 +286,11 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	(interiors[Home.STATION] as InteriorLayout).furniture.append({"id": "floorboard", "kind": "floorboard", "pos": [8, 9], "size": [1, 1], "sprite": "obj_loose_board", "walk": true})
 	areas = Areas.new(self)
 	wellbeing = Wellbeing.new(self)
+	pastimes = Pastimes.new(self)
 	clock.hour_passed.connect(_on_hour_wellbeing)
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
+	jobs.job_done.connect(_on_job_done_7b)
 
 
 # --- starting and loading ---------------------------------------------------
@@ -374,6 +380,7 @@ func new_game(new_seed: int = -1) -> void:
 		(shelter_homes[sh] as Home).new_game()
 	garden.new_game()
 	wellbeing.new_game()
+	pastimes.new_game()
 	_after_home()
 
 
@@ -453,6 +460,7 @@ func to_dict() -> Dictionary:
 		"far": far.to_dict(),
 		"year": year.to_dict(),
 		"wellbeing": wellbeing.to_dict(),
+		"pastimes": pastimes.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
@@ -606,6 +614,7 @@ func from_dict(d: Dictionary) -> void:
 	areas.from_dict(d.get("areas", {}))
 	# Phase 7: a save from before has none of it, and plays Just the job.
 	wellbeing.from_dict(d.get("wellbeing", {}))
+	pastimes.from_dict(d.get("pastimes", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
@@ -895,6 +904,50 @@ func _on_hour_wellbeing(h: int) -> void:
 		wellbeing.midday()
 
 
+## Phase 7b: T, pass some time quietly: what can be done here and now.
+func request_pastime() -> void:
+	if pastimes.is_active():
+		return
+	var opts := pastimes.options()
+	if opts.is_empty() or not bool((opts[0] as Dictionary).get("enabled", true)):
+		message.emit(content.text("pt_nothing_here"))
+		return
+	choice_requested.emit("pastime", content.text("pt_title"), opts)
+
+
+## After the evening page: the lines chosen are written, then bed.
+func finish_evening(lines: Array) -> void:
+	pastimes.write(lines)
+	var kind := _sleep_after_journal
+	_sleep_after_journal = ""
+	if kind == "sleep":
+		sleep()
+	elif kind == "camp_sleep":
+		camp_sleep()
+
+
+## Phase 7b: a job done: a short line in A full life, and a moment.
+func _on_job_done_7b(key: String) -> void:
+	pastimes.moment("job", {"job": str(jobs.def(key).get("name", ""))})
+	var l := wellbeing.completion_line()
+	if l != "":
+		message.emit(l)
+
+
+## Phase 7b: cooking at a fire: a little time in A full life, the cooking
+## hobby, and a moment for the journal.
+func _cooked_7b(r: Dictionary) -> void:
+	var item := str(r["result"]["item"])
+	if not content.has("foods", item):
+		return
+	if wellbeing.is_full():
+		pass_minutes(tuning.integer("pastimes.cook_meal_minutes" if bool(content.row("foods", item).get("meal", false)) else "pastimes.cook_minutes"))
+	pastimes.moment("meal_made", {"meal": content.item_name(item).to_lower()})
+	var h := pastimes.try_hobby("cooking")
+	if h != "":
+		message.emit.call_deferred(h)
+
+
 func _say_turn_back() -> void:
 	var tb := wellbeing.turn_back_line()
 	if tb != "":
@@ -997,6 +1050,9 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	# Phase 7: yesterday closes for Body, Mind and Heart, and the week turns
 	# (its day off), before the park and the jobs start their day.
 	wellbeing.morning()
+	pastimes.new_day()
+	for l: String in pastimes.morning():
+		wellbeing.morning_lines.append(l)
 	# The park finishes yesterday first, under yesterday's weather.
 	park.on_new_day()
 	# Yesterday's weather is still in place: remember a wet day for the
@@ -1184,6 +1240,10 @@ func answer_confirm(yes: bool) -> void:
 		if yes:
 			park.rent_mode = "ranger" if park.rent_mode == "rent" else "rent"
 			message.emit(content.text("msg_rent_now", {"mode": content.text("rent_for_rent" if park.rent_mode == "rent" else "rent_ranger_only")}))
+		return
+	if yes and (kind == "sleep" or kind == "camp_sleep") and evening_journal.get_connections().size() > 0 and pastimes.journal_due():
+		_sleep_after_journal = kind
+		evening_journal.emit()
 		return
 	if yes and kind == "sleep":
 		sleep()
@@ -1522,6 +1582,10 @@ func _talk_to(person: String) -> void:
 	var talk := town.talk(person)
 	talk["person"] = person
 	wellbeing.on_talk(person)
+	if content.has("townsfolk", person) and town.hearts(person) >= 1:
+		pastimes.moment("talk", {"friend": shops.first_name(person)})
+	for extra: String in pastimes.on_talk(person):
+		talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
 	# Phase 7: Heart bright, folk are more forthcoming: a tip about a gift
 	# they'd love, now and then.
 	if wellbeing.heart_tip():
@@ -1643,6 +1707,12 @@ func _use_in_town() -> void:
 		if key != "":
 			message.emit(content.text(key, {"name": shops.first_name(person)}))
 		return
+	# Phase 7b: a book is lent, not given.
+	if str(content.row("items", item).get("kind", "")) == "book" and content.has("townsfolk", person):
+		var said := pastimes.lend(person, item)
+		if said != "":
+			message.emit(said)
+		return
 	var want := jobs.wants(person, item)
 	# Something a favor pinned on the board asks of this person: take the
 	# favor on and hand it over, rather than it going as a gift (tracker #60).
@@ -1654,6 +1724,7 @@ func _use_in_town() -> void:
 	var res := town.give(person, item)
 	if bool(res.get("ok", false)):
 		wellbeing.on_contact(person)
+		pastimes.moment("gift", {"friend": shops.first_name(person)})
 	var who := str(content.row("townsfolk", person)["name"]).get_slice(" ", 0)
 	if str(person) == "lyle":
 		who = "Mayor Pruitt"
@@ -2178,6 +2249,8 @@ func meal_eaten(item: String, food: Dictionary) -> String:
 		where = "home"
 	elif not is_indoors():
 		where = "outdoors"
+	if with_person != "" and bool(food.get("meal", false)):
+		pastimes.moment("friend_meal", {"friend": shops.first_name(with_person)})
 	return wellbeing.on_eat(item, food, with_person, where)
 
 
@@ -3087,6 +3160,7 @@ func craft(recipe_id: String) -> bool:
 	_hold_ideas = false
 	if r["station"] == "fire":
 		skills.act("cook")
+		_cooked_7b(r)
 	elif r["station"] == "workbench":
 		skills.act("workbench")
 	_check_ideas()
@@ -3178,6 +3252,13 @@ func learn_hint(recipe_id: String) -> String:
 				for p: Dictionary in s.get("perks", []):
 					if (p.get("recipes", []) as Array).has(recipe_id):
 						return content.text("ui_learn_skill", {"skill": content.text(s["name"]), "level": int(p["level"])})
+		"book":
+			for b: Dictionary in content.rows("ranger_books"):
+				if str(b.get("teaches", "")) == recipe_id:
+					return content.text("ui_learn_book", {"book": b["title"]})
+		"person":
+			if content.has("townsfolk", str(r.get("teacher", ""))):
+				return content.text("ui_learn_person", {"name": shops.first_name(str(r["teacher"]))})
 		"idea":
 			for idea: Dictionary in content.rows("ideas"):
 				if (idea["recipes"] as Array).has(recipe_id):
@@ -3412,6 +3493,17 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind == "yr_wisp":
 		if option_id != "":
 			year.travel(option_id)
+		return
+	if kind == "pastime":
+		_pastime_pick = option_id
+		if option_id != "":
+			choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + option_id)}), pastimes.length_options())
+		return
+	if kind == "pastime_len":
+		if option_id != "" and _pastime_pick != "":
+			if not pastimes.begin(_pastime_pick, pastimes.minutes_for(option_id)):
+				message.emit(content.text("pt_cant_now"))
+		_pastime_pick = ""
 		return
 	if kind == "pin_card" and option_id != "":
 		park.pin_card(int(option_id))
@@ -4910,6 +5002,8 @@ func _park_interact() -> bool:
 				light_fire_ring(th)
 		elif id == "bench":
 			pass
+		elif id == "free_library":
+			message.emit(pastimes.use_library())
 		return true
 	if structures.is_open("test_cabin") and outdoor_pos.distance_to(Vector2(rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
 		pending_confirm = "rent_sign"

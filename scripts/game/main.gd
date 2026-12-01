@@ -39,6 +39,7 @@ var book_screen: BookScreen
 var social_screen: SocialScreen
 var guide_screen: GuideScreen   # the field guide (Phase 5a), on G
 var journal: JournalScreen      # Phase 7: the check-in page (H) and the weekly page
+var vignette: VignetteScreen    # Phase 7b: passing time (T), a still picture while the clock runs
 var lens: LensView              # binoculars and camera over the screen (Phase 5a)
 var menu_tabs: MenuTabs   # the game menu's picture tabs over the open page (0.7.9)
 var scene_player: ScenePlayer     # heart events (Phase 4b)
@@ -301,6 +302,15 @@ func _build_menus() -> void:
 	journal = JournalScreen.new()
 	root.add_child(journal)
 	journal.setup(session)
+	vignette = VignetteScreen.new()
+	root.add_child(vignette)
+	vignette.setup(session)
+	session.pastimes.started.connect(func() -> void: vignette.open())
+	session.pastimes.finished.connect(vignette.note_line)
+	vignette.closed.connect(func(line: String) -> void:
+		if line != "":
+			session.message.emit(line))
+	session.evening_journal.connect(func() -> void: journal.open_evening())
 	clipboard = ClipboardScreen.new()
 	root.add_child(clipboard)
 	clipboard.setup(session)
@@ -820,7 +830,7 @@ func menu_open() -> bool:
 		return true
 	if fortune_screen != null and fortune_screen.visible:
 		return true
-	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or (report_box != null and report_box.visible)
+	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
 
 
 ## The speaker's portrait for the talk box: Mark's portrait in the mood
@@ -996,6 +1006,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if clipboard.visible:
 		clipboard.handle(event)
 		return
+	# Phase 7b: passing time. Esc stops, Enter skips to the end.
+	if vignette.visible:
+		vignette.handle(event)
+		return
 	# Phase 7: the journal. The weekly page closes in one tap.
 	if journal.visible and not dialog.visible:
 		journal.handle(event)
@@ -1099,6 +1113,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("journal") and not menu_open():
 		journal.open_checkin()
+		return
+	if event.is_action_pressed("pass_time") and not menu_open():
+		session.request_pastime()
 		return
 	if event.is_action_pressed("guide") and not menu_open():
 		guide_screen.open()

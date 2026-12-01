@@ -14482,6 +14482,756 @@
    "id": "recipe_use_packed_lunch",
    "text": "A proper lunch to eat out on the trail",
    "_7a": "0.10.0"
+  },
+  {
+   "id": "item_book_the_lighthouse_ledger",
+   "text": "The Lighthouse Ledger",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_murder_at_moose_lodge",
+   "text": "Murder at Moose Lodge",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_letters_to_a_lighthouse",
+   "text": "Letters to a Lighthouse",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_ferryman_s_daughter",
+   "text": "The Ferryman's Daughter",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_north_by_canoe",
+   "text": "North by Canoe",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_last_fire_tower",
+   "text": "The Last Fire Tower",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_small_hours",
+   "text": "Small Hours",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_rain_on_tin",
+   "text": "Rain on Tin",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_fox_who_kept_time",
+   "text": "The Fox Who Kept Time",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_tales_from_the_dusk_river",
+   "text": "Tales from the Dusk River",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_a_field_guide_to_small_things",
+   "text": "A Field Guide to Small Things",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_trees_of_the_north_woods",
+   "text": "Trees of the North Woods",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_humdrum_before_the_railway",
+   "text": "Humdrum Before the Railway",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_old_park_service",
+   "text": "The Old Park Service",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_one_pot_suppers",
+   "text": "One-Pot Suppers",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_orchard_kitchen",
+   "text": "The Orchard Kitchen",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_trail_building_by_hand",
+   "text": "Trail Building by Hand",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_book_the_handy_woodworker",
+   "text": "The Handy Woodworker",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_sketchbook",
+   "text": "Sketchbook",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_bird_list",
+   "text": "Bird list",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_star_chart",
+   "text": "Star chart",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_hearty_stew",
+   "text": "Hearty stew",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_hearty_stew",
+   "text": "Hearty stew",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_hearty_stew",
+   "text": "A thick, warming supper",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_corn_chowder",
+   "text": "Corn chowder",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_corn_chowder",
+   "text": "Corn chowder",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_corn_chowder",
+   "text": "A creamy soup for a cold evening",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_bean_chili",
+   "text": "Bean chili",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_bean_chili",
+   "text": "Bean chili",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_bean_chili",
+   "text": "A filling supper with some kick",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_apple_crisp",
+   "text": "Apple crisp",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_apple_crisp",
+   "text": "Apple crisp",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_apple_crisp",
+   "text": "A sweet treat, warm from the pan",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_wild_rice_soup",
+   "text": "Wild rice soup",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_wild_rice_soup",
+   "text": "Wild rice soup",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_wild_rice_soup",
+   "text": "A nourishing bowl for a long day",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_cinnamon_rolls",
+   "text": "Cinnamon rolls",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_cinnamon_rolls",
+   "text": "Cinnamon rolls",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_cinnamon_rolls",
+   "text": "A treat for a slow morning",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_teach_dot",
+   "text": "Dot writes out her corn chowder recipe on the back of a receipt. \"Don't skimp on the milk.\"",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_teach_teo",
+   "text": "Teo shows you his bean chili, start to finish. \"Low and slow. That's the secret.\"",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_teach_agnes",
+   "text": "Agnes copies her mother's wild rice soup from a card in a library book. \"It's been waiting for someone.\"",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_teach_wren",
+   "text": "Wren slips you her cinnamon roll recipe. \"Not a word to the regulars.\"",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_free_library",
+   "text": "Little free library",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_free_library",
+   "text": "Little free library",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "recipe_use_free_library",
+   "text": "A book box for a campground: visitors swap books",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_mystery",
+   "text": "mystery",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_romance",
+   "text": "love story",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_adventure",
+   "text": "adventure",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_poetry",
+   "text": "book of poems",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_folk_tales",
+   "text": "book of folk tales",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_nature",
+   "text": "nature book",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_local_history",
+   "text": "local history",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_cookbook",
+   "text": "cookbook",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_genre_how_to",
+   "text": "how-to book",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_welcome_title",
+   "text": "From the Chief",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_welcome_text",
+   "text": "Welcome to the park service. You'll find the work hard and the hours odd, and you'll love most of it. This little book is about the rest of you: the part that has to keep going all year. Read it when you like. Keep it in your pack.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_body_title",
+   "text": "Your body",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_body_text",
+   "text": "Sleep is the first tool in the kit. Most rangers find that going to bed at about the same time each night does them more good than any one long lie-in. Eat proper meals, hot ones when you can; a packed lunch on a log is a proper meal. Walking keeps you going; a swim, a skate or a stretch on the porch keeps you glad of it. A hot wash after a long trip is worth the walk home.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_mind_title",
+   "text": "Your mind",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_mind_text",
+   "text": "Nobody can work every day and stay sharp. Take your day off, and take it properly. Most rangers find that a little time by the water, a few times a week, does them good. So does a book, a hobby kept up, or ten quiet minutes doing nothing at all. Stop at the views. That's what they're for.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_heart_title",
+   "text": "Your heart",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_heart_text",
+   "text": "A park is lonely work if you let it be. See people. Eat with them when you can. Lend a book, leave some berries on a step, write home. You'll find the town is glad of you, and you of it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_low_day_title",
+   "text": "On a low day",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_low_day_text",
+   "text": "Eat something warm. Step outside, even for a minute. See someone, or let someone see you. Go easy on yourself: the park will keep. And know that it passes. It always does.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_day_off_title",
+   "text": "Why we insist on the day off",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hb_day_off_text",
+   "text": "The park service has learned this the long way: rangers who rest are rangers who last. The trails don't mind waiting a day. You'll come back to them quicker for it, and see them better too.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_title",
+   "text": "Pass some time",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_how_long",
+   "text": "{what}: how long?",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_len_little",
+   "text": "A little while",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_len_hour",
+   "text": "An hour",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_until_lunch",
+   "text": "Until lunch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_until_supper",
+   "text": "Until supper",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_until_evening",
+   "text": "Until evening",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_read",
+   "text": "Read",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_read_book",
+   "text": "Read {book}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_sit_while",
+   "text": "Sit a while",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_sit_quietly",
+   "text": "Sit quietly",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_nap",
+   "text": "Have a nap",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_stretch",
+   "text": "Stretch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_swim",
+   "text": "Go for a swim",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_skate",
+   "text": "Go skating",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_snowshoe",
+   "text": "Go snowshoeing",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_wash",
+   "text": "Wash up",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_birdwatch",
+   "text": "Watch the birds",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_sketch",
+   "text": "Sketch",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_stargaze",
+   "text": "Look at the stars",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_garden_time",
+   "text": "Potter in the garden",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_place",
+   "text": "not here",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_season",
+   "text": "not this season",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_time",
+   "text": "not at this hour",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_night",
+   "text": "after dark",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_sky",
+   "text": "on a clear night",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_weather",
+   "text": "not in this weather",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_book",
+   "text": "no book to read",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_binoculars",
+   "text": "needs binoculars",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_why_sketchbook",
+   "text": "needs a sketchbook",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_nothing_here",
+   "text": "Nothing quiet to do just here. A bench, the porch or the water would do.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_cant_now",
+   "text": "Not just now.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_book_skill",
+   "text": "Learned a thing or two about {skill}.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_lent",
+   "text": "You lend {book} to {name}.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_book_back",
+   "text": "{name} left {book} on the porch, with a note.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_taste_note",
+   "text": "{name} loves a good {kinds}.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_library_empty",
+   "text": "The little library's empty for now.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_library_left",
+   "text": "You leave {book} in the little library for a visitor.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_library_took",
+   "text": "You take {book} from the little library.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_library_swap",
+   "text": "You leave {left} and take {took}.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_skip",
+   "text": "Skip to the end (Enter)",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "pt_stop",
+   "text": "Stop here (Esc)",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_warning_plain",
+   "text": "You've been low a few mornings now.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_your_dog",
+   "text": "dog",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_your_cat",
+   "text": "cat",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "ui_learn_book",
+   "text": "Learned from a book: {book}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "ui_learn_person",
+   "text": "Learned from {name}, at three hearts",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_evening_title",
+   "text": "Tonight",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_evening_prompt",
+   "text": "Pick what to write. One is plenty.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_evening_write",
+   "text": "Write it",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_evening_skip",
+   "text": "Not tonight",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_entries_title",
+   "text": "Earlier pages",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_entries_none",
+   "text": "Nothing written yet. The pages are waiting.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_btn_entries",
+   "text": "Earlier pages",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_btn_handbook",
+   "text": "The handbook",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_btn_back",
+   "text": "Back",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_handbook_title",
+   "text": "Looking After Yourself",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_handbook_sub",
+   "text": "A Ranger's Handbook",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_reading_now",
+   "text": "Reading: {book}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wb_hobbies",
+   "text": "Hobbies: {list}",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_lighthouse_ledger",
+   "text": "A mystery, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_murder_at_moose_lodge",
+   "text": "A mystery, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_letters_to_a_lighthouse",
+   "text": "A love story, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_ferryman_s_daughter",
+   "text": "A love story, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_north_by_canoe",
+   "text": "A adventure, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_last_fire_tower",
+   "text": "A adventure, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_small_hours",
+   "text": "A book of poems, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_rain_on_tin",
+   "text": "A book of poems, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_fox_who_kept_time",
+   "text": "A book of folk tales, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_tales_from_the_dusk_river",
+   "text": "A book of folk tales, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_a_field_guide_to_small_things",
+   "text": "A nature book, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_trees_of_the_north_woods",
+   "text": "A nature book, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_humdrum_before_the_railway",
+   "text": "A local history, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_old_park_service",
+   "text": "A local history, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_one_pot_suppers",
+   "text": "A cookbook, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_orchard_kitchen",
+   "text": "A cookbook, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_trail_building_by_hand",
+   "text": "A how-to book, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_book_the_handy_woodworker",
+   "text": "A how-to book, read a chapter at a sitting (T). Lend it to someone who'd love it.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_sketchbook",
+   "text": "For sketching (T) by the water, at a view or in the meadow.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_bird_list",
+   "text": "A little list to tick off the birds you see.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_star_chart",
+   "text": "The night sky, mapped. For clear nights at the outlook.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_free_library",
+   "text": "Put it up by a campground. Visitors leave books in it, and swap them.",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "kind_book",
+   "text": "Book",
+   "_7b": "0.10.3"
   }
  ]
 }

@@ -133,6 +133,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.3 (1 December 2026): Phase 7b, the pleasures
+
+Built from the Phase 7 spec's stage two (all suggestions taken) with Mark's Art Request 33 K3 to K5 and Art Request 34 sheets. Details and what to test: `docs/status/phase_7b_status.md`.
+
+- **Passing time (T):** thirteen quiet activities, each with its own places, hours and seasons (reading, sitting a while, sitting quietly, a nap, stretching, swimming, skating, snowshoeing, a wash, birds, sketching, stars, the garden). Mark's 24 vignettes fill the screen with one moving touch while the clock runs on; Esc stops, Enter skips. Longer isn't better past a point.
+- **Books:** eighteen invented books, read a chapter an hour; skill books help once, cookbooks teach. **Lending** to townsfolk, whose tastes slip out in talk. **The little free library box** for campgrounds.
+- **Hobbies** found by trying and noticed by the journal; **the evening journal** before bed, with earlier pages to read back; **the slow day**, always warned, never two in a row; **cooking with time**, and six new dishes from cookbooks and townsfolk; **the handbook** in the journal; job **completion lines**.
+- 230 new draft lines (`tools/lines_7b.py`) and the content from `tools/gen_7b.py`; `tools/cut_ar33.py` cuts AR33's K3 to K5 and AR34. Tests: `tests/test_pleasures_7b.gd`. F1 has a Phase 7b row (low spell, slow day now, pass time).
+
 ### 0.10.2 (1 December 2026): the Dev page
 
 - The tracker has a **Dev page** at `/dev` (http://192.168.50.209:8080/dev), linked from its front page. It shows how the game is coming along: what's happening now and next, the plan phase by phase with each stage's status, how many versions were built each day, the latest build's screenshots, and every version from this history. It checks for changes every minute.

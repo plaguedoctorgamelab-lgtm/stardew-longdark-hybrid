@@ -678,7 +678,7 @@ func spot_blocks_dig(t: Vector2i) -> bool:
 ## a can emptied. data: {pos, pad, place, structure, party}.
 func event(kind: String, data: Dictionary) -> void:
 	# Phase 7: on a day off no job is given, finished or rewarded.
-	if s() != null and s().wellbeing != null and s().wellbeing.is_day_off():
+	if s() != null and s().wellbeing != null and s().wellbeing.is_rest_day():
 		return
 	for k: String in order:
 		if not is_active(k):
@@ -1189,7 +1189,7 @@ func update(_force: bool = false) -> void:
 	if g == null:
 		return
 	_watch_landmarks()
-	if g.wellbeing != null and g.wellbeing.is_day_off():
+	if g.wellbeing != null and g.wellbeing.is_rest_day():
 		return
 	_appear()
 	_notice()
@@ -1578,7 +1578,7 @@ func morning(first_of_season: bool) -> void:
 	var g := s()
 	# Phase 7: a day off holds the morning's new jobs (and a season's turn)
 	# until the next working morning.
-	if g.wellbeing != null and g.wellbeing.is_day_off():
+	if g.wellbeing != null and g.wellbeing.is_rest_day():
 		if first_of_season:
 			flags["held_season_turn"] = true
 		flags["held_morning"] = true

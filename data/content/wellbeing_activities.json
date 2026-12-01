@@ -1,0 +1,343 @@
+{
+ "note": "Phase 7b's quiet activities (passing time). threads: each thread's lift for a full day's worth; full: minutes for that (more adds nothing). places: where it can be done. vignettes: place -> picture ('any' for the rest). Written by tools/gen_7b.py.",
+ "rows": [
+  {
+   "id": "read",
+   "threads": {
+    "mind": 0.25
+   },
+   "full": 60,
+   "places": [
+    "home",
+    "shelter",
+    "porch",
+    "town",
+    "camp",
+    "water",
+    "meadow",
+    "view"
+   ],
+   "needs": "book",
+   "vignettes": {
+    "home": "read_stove",
+    "shelter": "read_stove",
+    "camp": "campfire",
+    "any": "porch"
+   },
+   "drift": "reading",
+   "touch": {
+    "read_stove": "fire",
+    "campfire": "fire",
+    "porch": "leaves"
+   },
+   "hobby": "reading"
+  },
+  {
+   "id": "sit_while",
+   "threads": {
+    "mind": 0.2
+   },
+   "full": 60,
+   "places": [
+    "porch",
+    "water",
+    "view",
+    "meadow",
+    "town",
+    "camp",
+    "home"
+   ],
+   "nature": true,
+   "vignettes": {
+    "porch": "porch",
+    "water": "lakeshore",
+    "view": "meadow",
+    "meadow": "meadow",
+    "town": "town_green",
+    "camp": "campfire",
+    "home": "winter_window"
+   },
+   "drift_by_place": {
+    "porch": "porch",
+    "water": "water",
+    "view": "meadow",
+    "meadow": "meadow",
+    "town": "town",
+    "camp": "camp",
+    "home": "winter"
+   },
+   "touch": {
+    "porch": "leaves",
+    "lakeshore": "ripples",
+    "meadow": "grass",
+    "town_green": "bunting",
+    "campfire": "fire",
+    "winter_window": "snow"
+   }
+  },
+  {
+   "id": "sit_quietly",
+   "threads": {
+    "mind": 0.35
+   },
+   "full": 20,
+   "places": [
+    "home",
+    "shelter",
+    "porch",
+    "water",
+    "view",
+    "meadow",
+    "camp",
+    "outdoors"
+   ],
+   "nature": true,
+   "vignettes": {
+    "any": "sit_quietly"
+   },
+   "drift": "quiet",
+   "touch": {
+    "sit_quietly": "breath"
+   }
+  },
+  {
+   "id": "nap",
+   "threads": {
+    "body": 0.1
+   },
+   "full": 30,
+   "places": [
+    "home",
+    "shelter"
+   ],
+   "from": 660,
+   "to": 1020,
+   "vignettes": {
+    "any": "nap"
+   },
+   "drift": "nap",
+   "touch": {
+    "nap": "fire"
+   }
+  },
+  {
+   "id": "stretch",
+   "threads": {
+    "body": 0.15
+   },
+   "full": 20,
+   "places": [
+    "porch",
+    "home",
+    "meadow",
+    "camp"
+   ],
+   "to": 660,
+   "exercise": true,
+   "vignettes": {
+    "any": "stretch"
+   },
+   "drift": "porch",
+   "touch": {
+    "stretch": "mist"
+   }
+  },
+  {
+   "id": "swim",
+   "threads": {
+    "body": 0.2,
+    "mind": 0.1
+   },
+   "full": 30,
+   "places": [
+    "water"
+   ],
+   "seasons": [
+    "summer"
+   ],
+   "exercise": true,
+   "wash": true,
+   "warm_weather": true,
+   "vignettes": {
+    "any": "swim"
+   },
+   "drift": "swim",
+   "touch": {
+    "swim": "ripples"
+   }
+  },
+  {
+   "id": "skate",
+   "threads": {
+    "body": 0.2,
+    "mind": 0.1
+   },
+   "full": 30,
+   "places": [
+    "ice"
+   ],
+   "seasons": [
+    "winter"
+   ],
+   "exercise": true,
+   "nature": true,
+   "vignettes": {
+    "any": "skate"
+   },
+   "drift": "winter",
+   "touch": {
+    "skate": "snow"
+   }
+  },
+  {
+   "id": "snowshoe",
+   "threads": {
+    "body": 0.2,
+    "mind": 0.1
+   },
+   "full": 60,
+   "places": [
+    "outdoors",
+    "meadow",
+    "view",
+    "water"
+   ],
+   "seasons": [
+    "winter"
+   ],
+   "exercise": true,
+   "nature": true,
+   "vignettes": {
+    "any": "snowshoe"
+   },
+   "drift": "winter",
+   "touch": {
+    "snowshoe": "snow"
+   }
+  },
+  {
+   "id": "wash",
+   "threads": {
+    "body": 0.15
+   },
+   "full": 20,
+   "places": [
+    "home",
+    "shelter",
+    "bath"
+   ],
+   "wash": true,
+   "vignettes": {
+    "any": "shower"
+   },
+   "drift": "wash",
+   "touch": {
+    "shower": "steam"
+   }
+  },
+  {
+   "id": "birdwatch",
+   "threads": {
+    "mind": 0.2
+   },
+   "full": 60,
+   "places": [
+    "outdoors",
+    "meadow",
+    "water",
+    "view",
+    "porch"
+   ],
+   "needs": "binoculars",
+   "from": 300,
+   "to": 1200,
+   "nature": true,
+   "vignettes": {
+    "any": "birdwatch"
+   },
+   "drift": "birds",
+   "touch": {
+    "birdwatch": "leaves"
+   },
+   "hobby": "birdwatching"
+  },
+  {
+   "id": "sketch",
+   "threads": {
+    "mind": 0.2
+   },
+   "full": 60,
+   "places": [
+    "water",
+    "view",
+    "meadow",
+    "porch",
+    "outdoors"
+   ],
+   "needs": "sketchbook",
+   "from": 360,
+   "to": 1260,
+   "nature": true,
+   "vignettes": {
+    "any": "sketch"
+   },
+   "drift": "sketch",
+   "touch": {
+    "sketch": "ripples"
+   },
+   "hobby": "sketching"
+  },
+  {
+   "id": "stargaze",
+   "threads": {
+    "mind": 0.25
+   },
+   "full": 60,
+   "places": [
+    "view",
+    "meadow",
+    "outdoors",
+    "water",
+    "porch",
+    "camp"
+   ],
+   "night": true,
+   "clear_sky": true,
+   "nature": true,
+   "vignettes": {
+    "any": "stargaze"
+   },
+   "drift": "stars",
+   "touch": {
+    "stargaze": "stars"
+   },
+   "hobby": "stargazing"
+  },
+  {
+   "id": "garden_time",
+   "threads": {
+    "body": 0.1,
+    "mind": 0.15
+   },
+   "full": 60,
+   "places": [
+    "garden"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "from": 360,
+   "to": 1200,
+   "vignettes": {
+    "any": "garden"
+   },
+   "drift": "garden",
+   "touch": {
+    "garden": "butterfly"
+   },
+   "hobby": "gardening"
+  }
+ ]
+}

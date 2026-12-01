@@ -433,7 +433,11 @@ func test_each_recipe_uses_and_gives_what_its_row_says(t: TestCase) -> void:
 		t.equal(s.backpack.count(res["item"]) - before, int(res["count"]), "%s gives %d %s" % [r["id"], int(res["count"]), res["item"]])
 		if r.has("tool"):
 			t.equal(s.backpack.count(r["tool"]), 1, "%s keeps the %s" % [r["id"], r["tool"]])
-		t.equal(s.clock.minute - m0, s.tuning.integer("crafting.minutes"), "%s takes %d minutes" % [r["id"], s.tuning.integer("crafting.minutes")])
+		# Phase 7b: in A full life, cooking a dish takes a little longer.
+		var want := s.tuning.integer("crafting.minutes")
+		if s.wellbeing.is_full() and r["station"] == "fire" and s.content.has("foods", str(res["item"])):
+			want += s.tuning.integer("pastimes.cook_meal_minutes" if bool(s.content.row("foods", str(res["item"])).get("meal", false)) else "pastimes.cook_minutes")
+		t.equal(s.clock.minute - m0, want, "%s takes %d minutes" % [r["id"], want])
 		t.check(s.needs.energy >= e0 - 0.01 - s.needs.walk_cost(s.needs_context()) * 2.0, "%s costs no energy of its own" % r["id"])
 
 

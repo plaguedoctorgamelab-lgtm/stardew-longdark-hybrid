@@ -131,18 +131,93 @@ def do_K2(folder):
             fill(s, [x0, top, x1, top + h], "week_%s_%d" % (season, c + 1), 96, 64)
 
 
-# --- K5: things to hold (only what stage one uses so far) ---------------------------------
+# --- K3: the sixteen vignettes (stage two) ------------------------------------------------
+
+VIG_COLS = [[16, 416], [430, 829], [843, 1242], [1257, 1655]]
+VIG_ROWS = [[48, 240], [272, 465], [497, 688], [719, 908]]
+VIGS = ["read_stove", "porch", "lakeshore", "meadow", "sit_quietly", "cooking", "letters", "shower",
+        "swim", "stretch", "pet_play", "pet_walk", "supper_friend", "town_green", "winter_window", "campfire"]
+
+
+def do_K3(folder):
+    s = load(folder, "raw_ar33_K3_vignettes.png")
+    for i, name in enumerate(VIGS):
+        x0, x1 = VIG_COLS[i % 4]
+        y0, y1 = VIG_ROWS[i // 4]
+        # Mark's frames are a little wider than the screen: the middle, at 16:9.
+        w = round((y1 - y0) * 16 / 9)
+        left = x0 + ((x1 - x0) - w) // 2
+        fill(s, [left, y0, left + w, y1], "vig_" + name, 240, 135)
+
+
+# --- K4: the handbook and the journal ----------------------------------------------------
+
+HANDBOOK = [("body", [622, 94, 900, 372]), ("mind", [927, 94, 1203, 372]), ("heart", [1228, 94, 1506, 372]),
+            ("low_day", [622, 452, 900, 728]), ("day_off", [927, 452, 1203, 728]), ("welcome", [1228, 452, 1506, 728])]
+
+
+def do_K4(folder):
+    s = load(folder, "raw_ar33_K4_handbook.png")
+    piece(s, [20, 90, 592, 912], "handbook_cover", 128, 160)
+    for name, b in HANDBOOK:
+        fill(s, [b[0] + 4, b[1] + 4, b[2] - 4, b[3] - 4], "handbook_" + name, 48, 48)
+    piece(s, [630, 840, 752, 982], "item_handbook", 16, 16)
+    piece(s, [992, 838, 1140, 982], "item_ranger_journal", 16, 16)
+
+
+# --- K5: things to hold, give and find -------------------------------------------------------
+
+BOOKS = ["mystery", "romance", "adventure", "poetry", "folk_tales", "nature", "local_history", "cookbook", "how_to"]
+BOOK_X = [[18, 176], [200, 352], [372, 522], [545, 694], [712, 866], [882, 1036], [1050, 1204], [1210, 1366], [1366, 1520]]
+
 
 def do_K5(folder):
     s = load(folder, "raw_ar33_K5_things.png")
+    for name, (x0, x1) in zip(BOOKS, BOOK_X):
+        piece(s, [x0, 10, x1, 192], "item_book_" + name, 16, 16)
     piece(s, [18, 218, 256, 396], "item_packed_lunch", 16, 16)
+    for name, b in [("cookies_note", [262, 212, 540, 400]), ("jam_jar", [545, 212, 725, 400]), ("loaf", [745, 212, 980, 400]),
+                    ("wildflower_bunch", [982, 196, 1232, 410]), ("care_package", [1248, 212, 1512, 410]),
+                    ("letter_home", [12, 448, 206, 608]), ("knitted_scarf", [212, 418, 422, 640]), ("knitted_hat", [424, 418, 606, 618]),
+                    ("wool_socks", [610, 430, 796, 618]), ("cocoa_tin", [818, 430, 972, 618]), ("walking_stick", [978, 412, 1070, 640]),
+                    ("pet_ball", [1148, 460, 1288, 600]), ("tug_toy", [1300, 448, 1530, 620])]:
+        piece(s, b, "item_" + name, 16, 16)
+    piece(s, [36, 636, 280, 1012], "obj_free_library", 16, 32)
+    piece(s, [322, 696, 598, 1012], "obj_porch_chair", 16, 24)
+    piece(s, [608, 692, 858, 1012], "obj_wash_basin", 16, 24)
+    piece(s, [900, 636, 1200, 1012], "obj_station_shower", 16, 32)
+    piece(s, [1228, 730, 1520, 1012], "obj_porch_gift", 16, 16)
+
+
+# --- Art Request 34: eight more vignettes, and the hobby and recipe things -------------------
+
+AR34_VIGS = ["birdwatch", "sketch", "stargaze", "garden", "skate", "snowshoe", "nap", "slow_morning"]
+AR34_ITEMS = ["sketchbook", "star_chart", "bird_list", "hearty_stew", "corn_chowder", "bean_chili", "apple_crisp", "wild_rice_soup", "cinnamon_rolls"]
+
+
+def do_AR34(folder):
+    for name in AR34_VIGS:
+        s = load(folder, "raw_ar34_vig_%s.png" % name)
+        h = round(s.w * 9 / 16)
+        top = (s.h - h) // 2
+        fill(s, [0, top, s.w, top + h], "vig_" + name, 240, 135)
+    for name in AR34_ITEMS:
+        s = load(folder, "raw_ar34_item_%s.png" % name)
+        # A soft dark glow round some pieces: only the solid picture is kept.
+        for k in range(3, len(s.px), 4):
+            if s.px[k] < 200:
+                s.px[k] = 0
+        C.cut_piece(s, drawn(s, [0, 0, s.w, s.h]), "item_" + name, 16, 16)
 
 
 def main():
     folder = sys.argv[1]
     do_K1(folder)
     do_K2(folder)
+    do_K3(folder)
+    do_K4(folder)
     do_K5(folder)
+    do_AR34(folder)
 
 
 if __name__ == "__main__":

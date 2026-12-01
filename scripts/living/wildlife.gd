@@ -526,6 +526,9 @@ func record(id: String, level: String, good: bool = false) -> bool:
 	guide[id] = e
 	if better:
 		guide_changed.emit()
+	# Phase 7b: a sighting for the evening journal, and the hobbies it feeds.
+	if g.pastimes != null:
+		g.pastimes.on_seen(id, level)
 	if before == "":
 		_maybe_letter()
 	return better

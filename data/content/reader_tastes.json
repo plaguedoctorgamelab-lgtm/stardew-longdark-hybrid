@@ -1,0 +1,109 @@
+{
+ "note": "Phase 7b: the kinds of book each townsperson loves, and how they let it slip. Written by tools/gen_7b.py.",
+ "rows": [
+  {
+   "id": "wren",
+   "loves": [
+    "mystery",
+    "poetry"
+   ],
+   "line": "I can't resist a good mystery. Don't tell me the ending."
+  },
+  {
+   "id": "rosa",
+   "loves": [
+    "romance",
+    "cookbook"
+   ],
+   "line": "Give me a love story and a quiet evening, and I'm happy."
+  },
+  {
+   "id": "teo",
+   "loves": [
+    "adventure",
+    "cookbook"
+   ],
+   "line": "Anything with a map in the front. That's my kind of book."
+  },
+  {
+   "id": "marge",
+   "loves": [
+    "how_to",
+    "adventure"
+   ],
+   "line": "Books that teach you to do something. Novels make me fidget."
+  },
+  {
+   "id": "nell",
+   "loves": [
+    "romance",
+    "folk_tales"
+   ],
+   "line": "I like the old stories. Foxes and wishes and all that."
+  },
+  {
+   "id": "agnes",
+   "loves": [
+    "local_history",
+    "poetry"
+   ],
+   "line": "Local history, every time. You'd be amazed what Humdrum got up to."
+  },
+  {
+   "id": "bev",
+   "loves": [
+    "mystery",
+    "romance"
+   ],
+   "line": "A whodunit with a bit of romance. Perfect."
+  },
+  {
+   "id": "gus",
+   "loves": [
+    "how_to",
+    "local_history"
+   ],
+   "line": "Something practical. I like learning how things were built."
+  },
+  {
+   "id": "sol",
+   "loves": [
+    "poetry",
+    "nature"
+   ],
+   "line": "Poems, mostly. And anything about birds."
+  },
+  {
+   "id": "lyle",
+   "loves": [
+    "local_history",
+    "mystery"
+   ],
+   "line": "Town histories. Strictly professional interest, of course."
+  },
+  {
+   "id": "esme",
+   "loves": [
+    "folk_tales",
+    "poetry"
+   ],
+   "line": "Old tales. The truer the better, if you know what I mean."
+  },
+  {
+   "id": "pip",
+   "loves": [
+    "adventure",
+    "nature"
+   ],
+   "line": "Adventure books! Ones with rangers in."
+  },
+  {
+   "id": "dot",
+   "loves": [
+    "cookbook",
+    "mystery"
+   ],
+   "line": "Cookbooks. I read them like novels."
+  }
+ ]
+}

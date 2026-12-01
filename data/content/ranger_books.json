@@ -1,0 +1,157 @@
+{
+ "note": "Phase 7b: the ranger's own books, all invented. Read a chapter an hour; finishing gives the reflection. skill: helps that skill once; teaches: a recipe. Written by tools/gen_7b.py.",
+ "rows": [
+  {
+   "id": "the_lighthouse_ledger",
+   "title": "The Lighthouse Ledger",
+   "genre": "mystery",
+   "chapters": 5,
+   "reflection": "The keeper did it. I should have known from chapter two.",
+   "item": "book_the_lighthouse_ledger"
+  },
+  {
+   "id": "murder_at_moose_lodge",
+   "title": "Murder at Moose Lodge",
+   "genre": "mystery",
+   "chapters": 4,
+   "reflection": "Nobody at Moose Lodge was who they said. Least of all the moose.",
+   "item": "book_murder_at_moose_lodge"
+  },
+  {
+   "id": "letters_to_a_lighthouse",
+   "title": "Letters to a Lighthouse",
+   "genre": "romance",
+   "chapters": 4,
+   "reflection": "They found each other in the end. I may have cheered.",
+   "item": "book_letters_to_a_lighthouse"
+  },
+  {
+   "id": "the_ferryman_s_daughter",
+   "title": "The Ferryman's Daughter",
+   "genre": "romance",
+   "chapters": 5,
+   "reflection": "A slow, sweet book. I'll think about the last page for a while.",
+   "item": "book_the_ferryman_s_daughter"
+  },
+  {
+   "id": "north_by_canoe",
+   "title": "North by Canoe",
+   "genre": "adventure",
+   "chapters": 5,
+   "reflection": "Three hundred miles of river and one very stubborn cook.",
+   "item": "book_north_by_canoe"
+  },
+  {
+   "id": "the_last_fire_tower",
+   "title": "The Last Fire Tower",
+   "genre": "adventure",
+   "chapters": 4,
+   "reflection": "A storm, a tower and a radio that wouldn't quit. Good stuff.",
+   "item": "book_the_last_fire_tower"
+  },
+  {
+   "id": "small_hours",
+   "title": "Small Hours",
+   "genre": "poetry",
+   "chapters": 3,
+   "reflection": "Short poems about mornings. A few of them stuck.",
+   "item": "book_small_hours"
+  },
+  {
+   "id": "rain_on_tin",
+   "title": "Rain on Tin",
+   "genre": "poetry",
+   "chapters": 3,
+   "reflection": "I read the one about the kettle twice.",
+   "item": "book_rain_on_tin"
+  },
+  {
+   "id": "the_fox_who_kept_time",
+   "title": "The Fox Who Kept Time",
+   "genre": "folk_tales",
+   "chapters": 4,
+   "reflection": "Old stories, and the fox always wins. Fair enough.",
+   "item": "book_the_fox_who_kept_time"
+  },
+  {
+   "id": "tales_from_the_dusk_river",
+   "title": "Tales from the Dusk River",
+   "genre": "folk_tales",
+   "chapters": 4,
+   "reflection": "Half of these I'd swear happened here.",
+   "item": "book_tales_from_the_dusk_river"
+  },
+  {
+   "id": "a_field_guide_to_small_things",
+   "title": "A Field Guide to Small Things",
+   "genre": "nature",
+   "chapters": 4,
+   "reflection": "I'll never look at moss the same way.",
+   "item": "book_a_field_guide_to_small_things",
+   "skill": "foraging"
+  },
+  {
+   "id": "trees_of_the_north_woods",
+   "title": "Trees of the North Woods",
+   "genre": "nature",
+   "chapters": 5,
+   "reflection": "Turns out I'd been calling half the trees by the wrong name.",
+   "item": "book_trees_of_the_north_woods",
+   "skill": "lore"
+  },
+  {
+   "id": "humdrum_before_the_railway",
+   "title": "Humdrum Before the Railway",
+   "genre": "local_history",
+   "chapters": 4,
+   "reflection": "Humdrum was very nearly called Grumble. I'm glad it isn't.",
+   "item": "book_humdrum_before_the_railway",
+   "skill": "surveying"
+  },
+  {
+   "id": "the_old_park_service",
+   "title": "The Old Park Service",
+   "genre": "local_history",
+   "chapters": 4,
+   "reflection": "Rangers have been doing this a long time. Nice to know.",
+   "item": "book_the_old_park_service",
+   "skill": "trailcraft"
+  },
+  {
+   "id": "one_pot_suppers",
+   "title": "One-Pot Suppers",
+   "genre": "cookbook",
+   "chapters": 3,
+   "reflection": "Everything in one pot, and the pot does the work.",
+   "item": "book_one_pot_suppers",
+   "teaches": "hearty_stew"
+  },
+  {
+   "id": "the_orchard_kitchen",
+   "title": "The Orchard Kitchen",
+   "genre": "cookbook",
+   "chapters": 3,
+   "reflection": "Apples, it turns out, go with everything.",
+   "item": "book_the_orchard_kitchen",
+   "teaches": "apple_crisp"
+  },
+  {
+   "id": "trail_building_by_hand",
+   "title": "Trail Building by Hand",
+   "genre": "how_to",
+   "chapters": 4,
+   "reflection": "A dozen tricks for laying trail I wish I'd known last spring.",
+   "item": "book_trail_building_by_hand",
+   "skill": "trailcraft"
+  },
+  {
+   "id": "the_handy_woodworker",
+   "title": "The Handy Woodworker",
+   "genre": "how_to",
+   "chapters": 4,
+   "reflection": "Measure twice, cut once. Now I know why.",
+   "item": "book_the_handy_woodworker",
+   "skill": "woodcraft"
+  }
+ ]
+}

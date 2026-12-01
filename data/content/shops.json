@@ -136,6 +136,18 @@
     {
      "item": "thermos_empty",
      "price": 25
+    },
+    {
+     "item": "sketchbook",
+     "price": 18
+    },
+    {
+     "item": "bird_list",
+     "price": 6
+    },
+    {
+     "item": "star_chart",
+     "price": 12
     }
    ]
   },
@@ -537,6 +549,78 @@
      "item": "card_mushroom_toast",
      "price": 25,
      "learn": "mushroom_toast"
+    },
+    {
+     "item": "book_the_lighthouse_ledger",
+     "price": 14
+    },
+    {
+     "item": "book_murder_at_moose_lodge",
+     "price": 14
+    },
+    {
+     "item": "book_letters_to_a_lighthouse",
+     "price": 14
+    },
+    {
+     "item": "book_the_ferryman_s_daughter",
+     "price": 14
+    },
+    {
+     "item": "book_north_by_canoe",
+     "price": 14
+    },
+    {
+     "item": "book_the_last_fire_tower",
+     "price": 14
+    },
+    {
+     "item": "book_small_hours",
+     "price": 14
+    },
+    {
+     "item": "book_rain_on_tin",
+     "price": 14
+    },
+    {
+     "item": "book_the_fox_who_kept_time",
+     "price": 14
+    },
+    {
+     "item": "book_tales_from_the_dusk_river",
+     "price": 14
+    },
+    {
+     "item": "book_a_field_guide_to_small_things",
+     "price": 14
+    },
+    {
+     "item": "book_trees_of_the_north_woods",
+     "price": 14
+    },
+    {
+     "item": "book_humdrum_before_the_railway",
+     "price": 14
+    },
+    {
+     "item": "book_the_old_park_service",
+     "price": 14
+    },
+    {
+     "item": "book_one_pot_suppers",
+     "price": 14
+    },
+    {
+     "item": "book_the_orchard_kitchen",
+     "price": 14
+    },
+    {
+     "item": "book_trail_building_by_hand",
+     "price": 14
+    },
+    {
+     "item": "book_the_handy_woodworker",
+     "price": 14
     }
    ],
    "buys": {

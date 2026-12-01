@@ -185,8 +185,8 @@ def main():
             ref("items", m, "recipes/%s inputs" % r["id"])
         if r["station"] not in ("anywhere", "workbench", "fire"):
             problems.append("recipes/%s: station must be anywhere, workbench or fire" % r["id"])
-        if r.get("learned") not in ("start", "skill", "idea", "garden", "card"):
-            problems.append("recipes/%s: learned must be start, skill, idea, garden or card" % r["id"])
+        if r.get("learned") not in ("start", "skill", "idea", "garden", "card", "book", "person"):
+            problems.append("recipes/%s: learned must be start, skill, idea, garden, card, book or person" % r["id"])
         if "tool" in r:
             ref("items", r["tool"], "recipes/%s tool" % r["id"])
         if "refit" in r:
@@ -268,6 +268,19 @@ def main():
     for r in data.get("recipes", {}).values():
         if r["learned"] == "garden" and any(m in crops for m in r["inputs"]):
             taught.add(r["id"])
+    # Phase 7b: the ranger's own cookbooks teach a recipe; townsfolk teach
+    # theirs at a few hearts (scripts/needs/pastimes.gd).
+    with open(os.path.join(CONTENT, "ranger_books.json"), encoding="utf-8") as f:
+        for b in json.load(f)["rows"]:
+            if b.get("teaches"):
+                taught.add(b["teaches"])
+    with open(os.path.join(CONTENT, "townsfolk.json"), encoding="utf-8") as f:
+        people = {r["id"] for r in json.load(f)["rows"]}
+    for r in data.get("recipes", {}).values():
+        if r["learned"] == "person" and r.get("teacher") in people:
+            taught.add(r["id"])
+        if r["learned"] == "book" and r["id"] not in taught:
+            problems.append("recipes/%s: learned from a book, but no book teaches it" % r["id"])
     for r in data.get("recipes", {}).values():
         if r["learned"] != "start" and r["id"] not in taught:
             problems.append("recipes/%s: learned by %s, but nothing teaches it" % (r["id"], r["learned"]))

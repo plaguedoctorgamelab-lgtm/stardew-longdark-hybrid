@@ -1,0 +1,641 @@
+class_name Pastimes
+extends RefCounted
+## Phase 7b, the pleasures (docs/Phase 7 Spec.md, stage two):
+## - passing time: a quiet activity chosen where it suits (T), how long (a
+##   little while, an hour, or until a set time), then a still vignette
+##   while the clock runs on; stop at any moment, or skip to the end;
+## - the ranger's own books, read a chapter an hour; lending them to
+##   townsfolk, whose tastes slip out in talk; skill books help once;
+##   cookbooks teach a recipe; the little free library box at a campground;
+## - hobbies, found by trying and noticed by the journal;
+## - the evening journal: three small moments from the day, before bed;
+## - recipes learned from townsfolk, and cooking that takes a little time.
+## Everything here is a pleasure: in Just the job it's an optional comfort,
+## and only A full life's threads notice it (Wellbeing).
+
+signal started
+signal finished(line: String)
+
+const PLACES: Array[String] = ["home", "shelter", "porch", "water", "view", "meadow", "outdoors", "town", "garden", "camp", "ice", "bath"]
+const WATER: Array[String] = ["lake", "shallows", "deep_water", "ice"]
+const JOURNAL_GROUPS := {
+	"nature": ["water", "view", "meadow", "birds", "stars", "rain", "snow", "swim", "skate", "garden"],
+	"people": ["friend_meal", "talk", "gift", "lent", "festival"],
+	"work": ["job"],
+	"small": ["book_done", "wash", "meal_made", "hobby"],
+}
+
+var _s: WeakRef
+var tuning: Tuning
+var content: ContentDB
+var _rng := RandomNumberGenerator.new()
+
+var active: Dictionary = {}         # the activity under way: {id, place, left, done, vignette, touch, drift, since, book}
+var chapters: Dictionary = {}       # book id -> chapters read (halves count)
+var finished_books: Dictionary = {} # book id -> absolute day finished
+var lent: Array = []                # {person, book, back}
+var verdicts: Dictionary = {}       # person -> [book id, loved]: said when next talked to
+var tastes_known: Dictionary = {}   # person -> true
+var library_stock: Array = []       # book ids waiting in the little free library
+var library_week: int = -1
+var tries: Dictionary = {}          # hobby -> times tried
+var hobbies: Dictionary = {}        # hobby -> absolute day the journal noticed it
+var practised: Dictionary = {}      # hobby -> absolute day last practised
+var moments: Array = []             # today's small moments: {cat, args}
+var entries: Array = []             # the journal: {day, lines}
+var written_day: int = -1
+var taught: Dictionary = {}         # person -> true: their recipe is learned
+var _offer: Array = []              # tonight's offered lines, kept while the page is open
+
+
+func _init(session: GameSession) -> void:
+	_s = weakref(session)
+	tuning = session.tuning
+	content = session.content
+
+
+func s() -> GameSession:
+	return _s.get_ref()
+
+
+func w(key: String) -> float:
+	return tuning.num("pastimes." + key)
+
+
+func new_game() -> void:
+	active = {}
+	chapters = {}
+	finished_books = {}
+	lent = []
+	verdicts = {}
+	tastes_known = {}
+	library_stock = []
+	library_week = -1
+	tries = {}
+	hobbies = {}
+	practised = {}
+	moments = []
+	entries = []
+	written_day = -1
+	taught = {}
+	_offer = []
+	_rng.seed = s().seed_value + 77
+
+
+# --- where the ranger is -----------------------------------------------------------------
+
+## The kinds of place here, for quiet activities.
+func places_here() -> Array[String]:
+	var g := s()
+	var out: Array[String] = []
+	if g.in_town:
+		if not g.in_town_room():
+			out.append("town")
+		return out
+	if g.is_indoors():
+		if g.location == Home.STATION:
+			out.append("home")
+		elif bool(content.row("structures", g.location).get("has_bed", false)):
+			out.append("shelter")
+		return out
+	var p := g.outdoor_pos
+	var t := g.ranger_tile()
+	out.append("outdoors")
+	if p.distance_to(g.door_front(Home.STATION)) <= w("porch_tiles"):
+		out.append("porch")
+	if g.garden.in_plot(t) or _near_plot(t):
+		out.append("garden")
+	if g.ground_here() == "ice":
+		out.append("ice")
+	var r := int(w("water_tiles"))
+	var wet := false
+	for dy in range(-r, r + 1):
+		for dx in range(-r, r + 1):
+			if WATER.has(g.world.ground_at(t + Vector2i(dx, dy))):
+				wet = true
+	if wet:
+		out.append("water")
+	if g.on_outlook():
+		out.append("view")
+	if g.ground_here() in ["grass", "tall_grass"] and g.areas.area_at(p) == "lantern_meadows":
+		out.append("meadow")
+	if g.near_warm_camp() or g.near_lit_fire():
+		out.append("camp")
+	for pad: String in g.park.built_pads("bathroom"):
+		if p.distance_to(g.park.pad_center(pad)) <= w("bath_tiles"):
+			out.append("bath")
+	return out
+
+
+func _near_plot(t: Vector2i) -> bool:
+	var g := s()
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		if g.garden.in_plot(t + d):
+			return true
+	return false
+
+
+func row(id: String) -> Dictionary:
+	return content.row("wellbeing_activities", id)
+
+
+## The book the ranger would read now: one already started first.
+func book_to_read() -> String:
+	var g := s()
+	var best := ""
+	for r: Dictionary in content.rows("ranger_books"):
+		var id := str(r["id"])
+		if finished_books.has(id) or not g.backpack.has(str(r["item"])):
+			continue
+		if chapters.has(id):
+			return id
+		if best == "":
+			best = id
+	return best
+
+
+## Why an activity can't be done here and now, or "".
+func problem(id: String) -> String:
+	var g := s()
+	var r := row(id)
+	var here := places_here()
+	var place := _place_for(r, here)
+	if place == "":
+		return "pt_why_place"
+	var seasons: Array = r.get("seasons", [])
+	if not seasons.is_empty() and not seasons.has(g.clock.season_name()):
+		return "pt_why_season"
+	var m := g.clock.minute
+	if m < int(r.get("from", 0)) or m >= int(r.get("to", 99999)):
+		return "pt_why_time"
+	var night := Daylight.is_night(tuning, g.clock.season_name(), m)
+	if bool(r.get("night", false)) and not night:
+		return "pt_why_night"
+	var sky := g.current_weather()
+	if bool(r.get("clear_sky", false)) and sky != "clear":
+		return "pt_why_sky"
+	if bool(r.get("warm_weather", false)) and sky in ["rain", "storm", "fog", "snow", "blizzard"]:
+		return "pt_why_weather"
+	match str(r.get("needs", "")):
+		"book":
+			if book_to_read() == "":
+				return "pt_why_book"
+		"":
+			pass
+		var item:
+			if not g.backpack.has(item):
+				return "pt_why_" + item
+	if id == "sit_while" and place == "home" and g.clock.season != 3:
+		return "pt_why_place"
+	return ""
+
+
+func _place_for(r: Dictionary, here: Array[String]) -> String:
+	for p: String in r["places"]:
+		if here.has(p):
+			return p
+	return ""
+
+
+## The quiet activities, for the list: those that can be done now first.
+func options() -> Array:
+	var out := []
+	var later := []
+	for r: Dictionary in content.rows("wellbeing_activities"):
+		var id := str(r["id"])
+		var why := problem(id)
+		var label := content.text("pt_" + id)
+		if id == "read" and why == "":
+			var b := book_to_read()
+			label = content.text("pt_read_book", {"book": content.row("ranger_books", b)["title"]})
+		if why == "":
+			out.append({"id": id, "label": label})
+		elif why != "pt_why_place":
+			later.append({"id": id, "label": label + "  (" + content.text(why) + ")", "enabled": false})
+	return out + later
+
+
+## How long: a little while, an hour, or until the next set time.
+func length_options() -> Array:
+	var g := s()
+	var out := [{"id": "30", "label": content.text("pt_len_little")}, {"id": "60", "label": content.text("pt_len_hour")}]
+	var m := g.clock.minute
+	for stop: Array in [[720, "pt_until_lunch"], [1020, "pt_until_supper"], [1260, "pt_until_evening"]]:
+		if int(stop[0]) - m >= 90:
+			out.append({"id": "until:%d" % int(stop[0]), "label": content.text(str(stop[1]))})
+			break
+	return out
+
+
+func minutes_for(choice: String) -> int:
+	if choice.begins_with("until:"):
+		return maxi(10, int(choice.substr(6)) - s().clock.minute)
+	return int(choice)
+
+
+# --- passing time -----------------------------------------------------------------------
+
+## Starts an activity for some minutes. False if it can't be done here.
+func begin(id: String, minutes: int) -> bool:
+	var g := s()
+	if not active.is_empty() or not content.has("wellbeing_activities", id) or problem(id) != "":
+		return false
+	var r := row(id)
+	var place := _place_for(r, places_here())
+	var vigs: Dictionary = r["vignettes"]
+	var vig := str(vigs.get(place, vigs.get("any", "porch")))
+	var night := Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute)
+	if id == "read" and night and not g.is_indoors() and place != "town":
+		vig = "campfire"
+	var drift := str(r.get("drift", ""))
+	if drift == "":
+		drift = str((r.get("drift_by_place", {}) as Dictionary).get(place, "meadow"))
+	var touches: Dictionary = r.get("touch", {})
+	active = {"id": id, "place": place, "left": maxi(10, minutes), "done": 0, "vignette": "vig_" + vig,
+		"touch": str(touches.get(vig, "")), "drift": drift, "since": 0, "book": book_to_read() if id == "read" else "", "day": g.clock.absolute_day()}
+	started.emit()
+	return true
+
+
+func is_active() -> bool:
+	return not active.is_empty()
+
+
+## One step of passing time (ten minutes). Returns a drift line now and
+## then, or "". The activity ends itself when its time is up, the day ends
+## or the ranger collapses.
+func tick() -> String:
+	if active.is_empty():
+		return ""
+	var g := s()
+	var step := g.clock.step_minutes()
+	g.pass_minutes(step)
+	active["done"] = int(active["done"]) + step
+	active["left"] = int(active["left"]) - step
+	active["since"] = int(active["since"]) + step
+	var line := ""
+	if int(active["since"]) >= int(w("drift_every")):
+		active["since"] = 0
+		if _rng.randf() < w("drift_chance"):
+			line = g.wellbeing.pick("drift", str(active["drift"]))
+	# Time's up, the day is over, or the ranger collapsed into tomorrow.
+	if int(active["left"]) <= 0 or g.clock.is_day_over() or g.clock.absolute_day() != int(active["day"]):
+		end(false)
+	return line
+
+
+func done_now() -> bool:
+	return active.is_empty()
+
+
+## Ends the activity. skip: the rest of its time passes at once. Returns
+## the line to say, or "".
+func end(skip: bool) -> String:
+	if active.is_empty():
+		return ""
+	var g := s()
+	if skip and int(active["left"]) > 0:
+		var before := g.clock.absolute_day()
+		g.pass_minutes(int(active["left"]))
+		if g.clock.absolute_day() == before:
+			active["done"] = int(active["done"]) + int(active["left"])
+	var a := active
+	active = {}
+	var line := _credit(a)
+	finished.emit(line)
+	return line
+
+
+## What the time spent did: the threads, the hobby, the book's chapters, a
+## moment for the journal, and a line now and then.
+func _credit(a: Dictionary) -> String:
+	var g := s()
+	var id := str(a["id"])
+	var mins := int(a["done"])
+	if mins <= 0:
+		return ""
+	var r := row(id)
+	g.wellbeing.on_pastime(id, mins, bool(r.get("nature", false)) or str(a["place"]) in ["water", "view", "meadow", "outdoors", "camp", "ice", "porch"], bool(r.get("exercise", false)))
+	var said: Array[String] = []
+	if r.has("hobby"):
+		var h := try_hobby(str(r["hobby"]))
+		if h != "":
+			said.append(h)
+	if id == "nap":
+		g.needs.add_energy(w("nap_energy") * minf(1.0, mins / 30.0))
+	if id == "read" and str(a["book"]) != "":
+		var b := read_chapters(str(a["book"]), mins / 60.0)
+		if b != "":
+			said.append(b)
+	var cat: String = {"sit_while": str(a["place"]), "swim": "swim", "skate": "skate", "wash": "wash", "stargaze": "stars", "garden_time": "garden", "sit_quietly": str(a["place"])}.get(id, "")
+	if cat in JOURNAL_GROUPS["nature"] or cat in JOURNAL_GROUPS["small"]:
+		moment(str(cat))
+	if said.is_empty() and _rng.randf() < w("after_chance"):
+		var l := g.wellbeing.pick("after", id)
+		if l != "":
+			said.append(l)
+	return " ".join(said)
+
+
+# --- books --------------------------------------------------------------------------------
+
+func book_row(id: String) -> Dictionary:
+	return content.row("ranger_books", id)
+
+
+func book_of_item(item: String) -> String:
+	for r: Dictionary in content.rows("ranger_books"):
+		if str(r["item"]) == item:
+			return str(r["id"])
+	return ""
+
+
+## Reads on in a book. Returns the line for finishing it, or "".
+func read_chapters(id: String, n: float) -> String:
+	var g := s()
+	var r := book_row(id)
+	var total := float(r["chapters"])
+	var was := float(chapters.get(id, 0.0))
+	var now := minf(total, was + snappedf(n, 0.5))
+	chapters[id] = now
+	if now < total or finished_books.has(id):
+		return ""
+	finished_books[id] = g.clock.absolute_day()
+	moment("book_done", {"book": str(r["title"])})
+	var out: Array[String] = [str(r["reflection"])]
+	if r.has("skill"):
+		g.skills.add_xp(str(r["skill"]), tuning.integer("pastimes.skill_book_xp"))
+		out.append(content.text("pt_book_skill", {"skill": content.text(str(content.row("skills", str(r["skill"]))["name"]))}))
+	if r.has("teaches") and g.learn_recipe(str(r["teaches"])):
+		out.append(content.text("book_teaches", {"name": content.text(str(content.row("recipes", str(r["teaches"]))["name"]))}))
+	return " ".join(out)
+
+
+## Lends a book to someone in town. Returns what's said.
+func lend(person: String, item: String) -> String:
+	var g := s()
+	var id := book_of_item(item)
+	if id == "" or not g.backpack.remove(item, 1):
+		return ""
+	var days := tuning.integer("pastimes.lend_days_min") + _rng.randi_range(0, tuning.integer("pastimes.lend_days_extra"))
+	lent.append({"person": person, "book": id, "back": g.clock.absolute_day() + days})
+	g.wellbeing.on_contact(person)
+	moment("lent", {"book": str(book_row(id)["title"]), "friend": g.shops.first_name(person)})
+	return content.text("pt_lent", {"name": g.shops.first_name(person), "book": str(book_row(id)["title"])})
+
+
+func loves(person: String, book: String) -> bool:
+	if not content.has("reader_tastes", person):
+		return false
+	return (content.row("reader_tastes", person)["loves"] as Array).has(str(book_row(book)["genre"]))
+
+
+## Each morning: lent books come back to the station, with a note.
+func morning() -> Array[String]:
+	var g := s()
+	var out: Array[String] = []
+	var keep: Array = []
+	for e: Dictionary in lent:
+		if int(e["back"]) > g.clock.absolute_day():
+			keep.append(e)
+			continue
+		var person := str(e["person"])
+		var loved := loves(person, str(e["book"]))
+		(g.structures.chests[Home.STATION] as Inventory).add(str(book_row(str(e["book"]))["item"]), 1)
+		g.town.add_points(person, tuning.integer("pastimes.lend_points_loved" if loved else "pastimes.lend_points"))
+		verdicts[person] = [str(e["book"]), loved]
+		out.append(content.text("pt_book_back", {"name": g.shops.first_name(person), "book": str(book_row(str(e["book"]))["title"])}))
+	lent = keep
+	_stock_library()
+	return out
+
+
+## Talking to someone: their verdict on a lent book, a taste let slip, or
+## the recipe they'd teach. Returns lines to add to what they say.
+func on_talk(person: String) -> Array[String]:
+	var g := s()
+	var out: Array[String] = []
+	if not content.has("townsfolk", person):
+		return out
+	if verdicts.has(person):
+		var v: Array = verdicts[person]
+		verdicts.erase(person)
+		var l := g.wellbeing.pick("book", "loved" if bool(v[1]) else "liked", {"name": g.shops.first_name(person), "book": str(book_row(str(v[0]))["title"])})
+		if l != "":
+			out.append(l)
+	if not tastes_known.has(person) and content.has("reader_tastes", person) and g.town.hearts(person) >= 1 and _rng.randf() < w("taste_chance"):
+		tastes_known[person] = true
+		var tr := content.row("reader_tastes", person)
+		out.append("\"" + str(tr["line"]) + "\"")
+		var words: Array[String] = []
+		for gnr: String in tr["loves"]:
+			words.append(content.text("wb_genre_" + gnr))
+		g.park.add_note(content.text("pt_taste_note", {"name": g.shops.first_name(person), "kinds": " and ".join(words)}), "heart")
+	if not taught.has(person) and g.town.hearts(person) >= tuning.integer("pastimes.teach_hearts"):
+		for r: Dictionary in content.rows("recipes"):
+			if str(r.get("teacher", "")) == person and str(r["learned"]) == "person":
+				taught[person] = true
+				if g.learn_recipe(str(r["id"])):
+					out.append(content.text("wb_teach_" + person))
+				break
+	return out
+
+
+## The little free library: a book turns up now and then while visitors
+## come; X takes one, leaving a finished book of the ranger's in its place.
+func _stock_library() -> void:
+	var g := s()
+	var wk := g.clock.absolute_day() / 7
+	if wk == library_week or _library_boxes().is_empty():
+		return
+	library_week = wk
+	if library_stock.size() >= 3:
+		return
+	var pool: Array = []
+	for r: Dictionary in content.rows("ranger_books"):
+		var id := str(r["id"])
+		if not library_stock.has(id) and not g.backpack.has(str(r["item"])) and not finished_books.has(id):
+			pool.append(id)
+	if not pool.is_empty():
+		library_stock.append(pool[_rng.randi_range(0, pool.size() - 1)])
+		g.park.morning_lines.append(g.wellbeing.pick("book", "library_new"))
+
+
+func _library_boxes() -> Array:
+	var out := []
+	for t: Vector2i in s().park.things:
+		if str(s().park.things[t]["id"]) == "free_library":
+			out.append(t)
+	return out
+
+
+func use_library() -> String:
+	var g := s()
+	var left := ""
+	for id: String in finished_books:
+		var item := str(book_row(id)["item"])
+		if g.backpack.has(item):
+			g.backpack.remove(item, 1)
+			left = str(book_row(id)["title"])
+			break
+	if library_stock.is_empty():
+		return content.text("pt_library_left", {"book": left}) if left != "" else content.text("pt_library_empty")
+	var id: String = library_stock.pop_front()
+	g.backpack.add(str(book_row(id)["item"]), 1)
+	var took := str(book_row(id)["title"])
+	if left != "":
+		return content.text("pt_library_swap", {"left": left, "took": took})
+	return content.text("pt_library_took", {"book": took})
+
+
+# --- hobbies --------------------------------------------------------------------------------
+
+## A try at a hobby. Returns the journal's line when it's first noticed, or
+## a line as it deepens now and then; "" otherwise.
+func try_hobby(h: String) -> String:
+	var g := s()
+	if not content.has("hobbies", h):
+		return ""
+	tries[h] = int(tries.get(h, 0)) + 1
+	practised[h] = g.clock.absolute_day()
+	if not hobbies.has(h):
+		if int(tries[h]) >= tuning.integer("pastimes.hobby_tries"):
+			hobbies[h] = g.clock.absolute_day()
+			moment("hobby", {"hobby_person": str(content.row("hobbies", h)["person"])})
+			return g.wellbeing.pick("hobby_notice", h)
+		return ""
+	if int(tries[h]) % tuning.integer("pastimes.hobby_deepen_every") == 0:
+		return g.wellbeing.pick("hobby_deepen", h)
+	return ""
+
+
+## Something seen and put in the field guide: a moment for the journal; a
+## photo is a try at photography.
+func on_seen(id: String, level: String) -> void:
+	var g := s()
+	var r: Dictionary = g.wildlife.row(id)
+	if r.is_empty():
+		return
+	moment("birds", {"creature": content.text(str(r["name"])).to_lower()})
+	if level == "photo":
+		var h := try_hobby("photography")
+		if h != "":
+			g.message.emit.call_deferred(h)
+
+
+## Hobbies kept up lately (practised in the last week).
+func kept_up() -> int:
+	var n := 0
+	for h: String in hobbies:
+		if s().clock.absolute_day() - int(practised.get(h, -99)) <= 7:
+			n += 1
+	return n
+
+
+# --- the evening journal ---------------------------------------------------------------
+
+## A small moment today, for the evening journal.
+func moment(cat: String, args: Dictionary = {}) -> void:
+	for m: Dictionary in moments:
+		if str(m["cat"]) == cat and m["args"] == args:
+			return
+	moments.append({"cat": cat, "args": args})
+
+
+## Up to three lines for tonight, from different parts of the day. The same
+## while the page is open.
+func evening_lines() -> Array:
+	if not _offer.is_empty():
+		return _offer
+	var g := s()
+	for wid: String in g.weather.today:
+		if wid in ["rain", "storm"]:
+			moment("rain")
+		elif wid in ["snow", "blizzard"]:
+			moment("snow")
+	var by_group := {}
+	for m: Dictionary in moments:
+		for grp: String in JOURNAL_GROUPS:
+			if (JOURNAL_GROUPS[grp] as Array).has(str(m["cat"])):
+				if not by_group.has(grp):
+					by_group[grp] = []
+				by_group[grp].append(m)
+	var picks: Array = []
+	for grp: String in ["people", "nature", "small", "work"]:
+		if by_group.has(grp) and picks.size() < 3:
+			picks.append(by_group[grp].pop_back())
+	for grp: String in ["nature", "people", "small", "work"]:
+		while by_group.has(grp) and not (by_group[grp] as Array).is_empty() and picks.size() < 3:
+			picks.append(by_group[grp].pop_back())
+	var out: Array = []
+	for m: Dictionary in picks:
+		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"])
+		if l != "" and not out.has(l):
+			out.append(l)
+	if out.is_empty():
+		var l := g.wellbeing.pick("journal", "hard")
+		if l != "":
+			out.append(l)
+	_offer = out
+	return out
+
+
+## Writes the chosen lines (one or more); none writes nothing.
+func write(lines: Array) -> void:
+	var g := s()
+	_offer = []
+	if lines.is_empty():
+		return
+	entries.append({"day": g.clock.absolute_day(), "lines": lines.duplicate()})
+	written_day = g.clock.absolute_day()
+	g.wellbeing.today["journal"] = true
+
+
+## The evening page is offered: once a day, in the evening.
+func journal_due() -> bool:
+	var g := s()
+	return written_day != g.clock.absolute_day() and g.clock.minute >= tuning.integer("pastimes.journal_from")
+
+
+## A new day: yesterday's moments are gone.
+func new_day() -> void:
+	moments = []
+	_offer = []
+
+
+# --- saving -------------------------------------------------------------------------------
+
+func to_dict() -> Dictionary:
+	return {"chapters": chapters.duplicate(), "finished": finished_books.duplicate(), "lent": lent.duplicate(true), "verdicts": verdicts.duplicate(true),
+		"tastes": tastes_known.keys(), "library": library_stock.duplicate(), "library_week": library_week, "tries": tries.duplicate(),
+		"hobbies": hobbies.duplicate(), "practised": practised.duplicate(), "moments": moments.duplicate(true), "entries": entries.duplicate(true),
+		"written_day": written_day, "taught": taught.keys()}
+
+
+func from_dict(d: Dictionary) -> void:
+	new_game()
+	for k: String in d.get("chapters", {}):
+		chapters[k] = float(d["chapters"][k])
+	for k: String in d.get("finished", {}):
+		finished_books[k] = int(d["finished"][k])
+	for e: Dictionary in d.get("lent", []):
+		lent.append({"person": str(e["person"]), "book": str(e["book"]), "back": int(e["back"])})
+	for k: String in d.get("verdicts", {}):
+		verdicts[k] = [str(d["verdicts"][k][0]), bool(d["verdicts"][k][1])]
+	for k: Variant in d.get("tastes", []):
+		tastes_known[str(k)] = true
+	for k: Variant in d.get("library", []):
+		library_stock.append(str(k))
+	library_week = int(d.get("library_week", -1))
+	for k: String in d.get("tries", {}):
+		tries[k] = int(d["tries"][k])
+	for k: String in d.get("hobbies", {}):
+		hobbies[k] = int(d["hobbies"][k])
+	for k: String in d.get("practised", {}):
+		practised[k] = int(d["practised"][k])
+	moments = (d.get("moments", []) as Array).duplicate(true)
+	for e: Dictionary in d.get("entries", []):
+		entries.append({"day": int(e["day"]), "lines": (e["lines"] as Array).duplicate()})
+	written_day = int(d.get("written_day", -1))
+	for k: Variant in d.get("taught", []):
+		taught[str(k)] = true

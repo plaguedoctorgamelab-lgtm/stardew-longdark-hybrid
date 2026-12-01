@@ -1,0 +1,33 @@
+{
+ "note": "Phase 7b: hobbies found by trying (no levels). person: the word the journal uses. Written by tools/gen_7b.py.",
+ "rows": [
+  {
+   "id": "birdwatching",
+   "person": "birdwatcher"
+  },
+  {
+   "id": "sketching",
+   "person": "sketcher"
+  },
+  {
+   "id": "photography",
+   "person": "photographer"
+  },
+  {
+   "id": "gardening",
+   "person": "gardener"
+  },
+  {
+   "id": "stargazing",
+   "person": "stargazer"
+  },
+  {
+   "id": "cooking",
+   "person": "cook"
+  },
+  {
+   "id": "reading",
+   "person": "reader"
+  }
+ ]
+}

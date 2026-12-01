@@ -31,6 +31,14 @@
    "sprite_lit": "obj_fire_ring_lit",
    "effect": "fire",
    "solid": false
+  },
+  {
+   "id": "free_library",
+   "item": "free_library",
+   "sprite": "obj_free_library",
+   "effect": "library",
+   "solid": true,
+   "_7b": "0.10.3"
   }
  ]
 }

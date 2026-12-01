@@ -298,6 +298,58 @@
    "warmth": 0,
    "meal": true,
    "_7a": "0.10.0"
+  },
+  {
+   "id": "hearty_stew",
+   "item": "hearty_stew",
+   "energy": 100,
+   "warmth": 40,
+   "cooked": true,
+   "meal": true,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "corn_chowder",
+   "item": "corn_chowder",
+   "energy": 90,
+   "warmth": 35,
+   "cooked": true,
+   "meal": true,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "bean_chili",
+   "item": "bean_chili",
+   "energy": 110,
+   "warmth": 30,
+   "cooked": true,
+   "meal": true,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "apple_crisp",
+   "item": "apple_crisp",
+   "energy": 60,
+   "warmth": 10,
+   "cooked": true,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "wild_rice_soup",
+   "item": "wild_rice_soup",
+   "energy": 90,
+   "warmth": 40,
+   "cooked": true,
+   "meal": true,
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "cinnamon_rolls",
+   "item": "cinnamon_rolls",
+   "energy": 50,
+   "warmth": 5,
+   "cooked": true,
+   "_7b": "0.10.3"
   }
  ]
 }

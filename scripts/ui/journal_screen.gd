@@ -21,7 +21,10 @@ const LEFT := Rect2(98, 56, 132, 150)    # the left page's writing space
 const RIGHT := Rect2(250, 56, 134, 150)
 
 var session: GameSession
-var kind: String = "checkin"   # "checkin" or "weekly"
+var kind: String = "checkin"   # "checkin", "weekly", "evening", "entries" or "handbook"
+var _chosen: Array = []        # the evening page's lines picked
+var _hb_page: String = "welcome"
+const HANDBOOK_PAGES: Array[String] = ["welcome", "body", "mind", "heart", "low_day", "day_off"]
 var _box: Control              # everything written on the pages, rebuilt each time
 var _intent: LineEdit
 var _quote_id: String = ""
@@ -68,11 +71,30 @@ func open_weekly() -> void:
 	_build()
 
 
+## Phase 7b: the evening page, before bed. Writing (or not) goes on to sleep.
+func open_evening() -> void:
+	kind = "evening"
+	_chosen = []
+	visible = true
+	_build()
+
+
+func open_page(k: String) -> void:
+	kind = k
+	visible = true
+	_build()
+
+
 func close() -> void:
 	if not visible:
 		return
 	if kind == "weekly":
 		_finish_weekly()
+	if kind == "evening":
+		visible = false
+		session.finish_evening(_chosen.duplicate())
+		closed.emit()
+		return
 	visible = false
 	closed.emit()
 
@@ -83,6 +105,12 @@ func _build() -> void:
 	_intent = null
 	if kind == "weekly":
 		_weekly()
+	elif kind == "evening":
+		_evening()
+	elif kind == "entries":
+		_entries()
+	elif kind == "handbook":
+		_handbook()
 	elif session.wellbeing.is_full():
 		_checkin()
 	else:
@@ -199,6 +227,7 @@ func _checkin() -> void:
 	if wb.intention != "":
 		var l3 := _label(c.text("wb_carrying", {"text": wb.intention}), Vector2(r.x, ry), RIGHT.size.x, 7, SOFT)
 		ry += _h(l3) + 3
+	_comforts(Vector2(r.x, RIGHT.end.y - 60))
 	_mode_line(Vector2(r.x, RIGHT.end.y - 36))
 
 
@@ -222,7 +251,110 @@ func _job_page() -> void:
 	var c := session.content
 	_label(c.text("wb_journal_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
 	_label(c.text("wb_job_page"), LEFT.position + Vector2(0, 16), LEFT.size.x, 8)
+	_comforts(RIGHT.position + Vector2(0, 10))
 	_mode_line(RIGHT.position + Vector2(0, 40))
+
+
+## Phase 7b: what's being read, the hobbies, and the way to earlier pages
+## and the handbook.
+func _comforts(at: Vector2) -> void:
+	var c := session.content
+	var pt := session.pastimes
+	var y := at.y
+	var b := pt.book_to_read()
+	if b != "":
+		_label(c.text("wb_reading_now", {"book": c.row("ranger_books", b)["title"]}), Vector2(at.x, y), RIGHT.size.x, 7, SOFT)
+		y += 10
+	_button(c.text("wb_btn_entries"), Vector2(at.x, y), 66, false, func() -> void: open_page("entries"))
+	_button(c.text("wb_btn_handbook"), Vector2(at.x + 68, y), 66, false, func() -> void: open_page("handbook"))
+
+
+# --- the evening page (7b) ------------------------------------------------------------------
+
+func _evening() -> void:
+	var c := session.content
+	_label(c.text("wb_evening_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
+	_label(c.text("wb_evening_prompt"), LEFT.position + Vector2(0, 14), LEFT.size.x, 7, SOFT)
+	var y := LEFT.position.y + 30
+	for line: Variant in session.pastimes.evening_lines():
+		var l := str(line)
+		var on := _chosen.has(l)
+		var b := _button(("x  " if on else "o  ") + l, Vector2(LEFT.position.x, y), LEFT.size.x, on, func() -> void:
+			if _chosen.has(l):
+				_chosen.erase(l)
+			else:
+				_chosen.append(l)
+			_build())
+		b.clip_text = false
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(LEFT.size.x, 22)
+		b.size = Vector2(LEFT.size.x, 22)
+		y += 28
+	var r := RIGHT.position
+	var shown := 0
+	for e: Dictionary in session.pastimes.entries.slice(maxi(0, session.pastimes.entries.size() - 2)):
+		var l2 := _label(_day_label(int(e["day"])) + "\n" + "\n".join(e["lines"]), Vector2(r.x, r.y + shown), RIGHT.size.x, 7, SOFT)
+		shown += int(_h(l2)) + 6
+	_button(c.text("wb_evening_skip"), Vector2(r.x, RIGHT.end.y - 16), 60, false, func() -> void:
+		_chosen = []
+		close())
+	_button(c.text("wb_evening_write"), Vector2(r.x + RIGHT.size.x - 60, RIGHT.end.y - 16), 60, true, close)
+
+
+func _day_label(d: int) -> String:
+	var c := session.content
+	var dps := session.clock.days_per_season()
+	return "%s %d" % [c.text("season_" + GameClock.SEASONS[(d / dps) % 4]), d % dps + 1]
+
+
+# --- earlier pages (7b) ---------------------------------------------------------------------
+
+func _entries() -> void:
+	var c := session.content
+	_label(c.text("wb_entries_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
+	var es: Array = session.pastimes.entries
+	if es.is_empty():
+		_label(c.text("wb_entries_none"), LEFT.position + Vector2(0, 16), LEFT.size.x, 7, SOFT)
+	var pages := [[LEFT.position + Vector2(0, 14), LEFT.size.x, LEFT.end.y], [RIGHT.position, RIGHT.size.x, RIGHT.end.y - 16]]
+	var pi := 0
+	var y: float = (pages[0][0] as Vector2).y
+	for i in range(es.size() - 1, -1, -1):
+		var e: Dictionary = es[i]
+		var t := _day_label(int(e["day"])) + "\n" + "\n".join(e["lines"])
+		var at: Vector2 = pages[pi][0]
+		var l := _label(t, Vector2(at.x, y), float(pages[pi][1]), 7)
+		if y + _h(l) > float(pages[pi][2]):
+			l.queue_free()
+			pi += 1
+			if pi >= pages.size():
+				break
+			y = (pages[pi][0] as Vector2).y
+			l = _label(t, Vector2((pages[pi][0] as Vector2).x, y), float(pages[pi][1]), 7)
+		y += _h(l) + 6
+	_button(c.text("wb_btn_back"), Vector2(RIGHT.position.x + RIGHT.size.x - 40, RIGHT.end.y - 12), 40, false, func() -> void: open_page("checkin"))
+
+
+# --- the handbook (7b) ----------------------------------------------------------------------
+
+func _handbook() -> void:
+	var c := session.content
+	_pic("handbook_cover", LEFT.position, Vector2(28, 35))
+	_label(c.text("wb_handbook_title"), LEFT.position + Vector2(32, 0), LEFT.size.x - 32, 8, INK)
+	_label(c.text("wb_handbook_sub"), LEFT.position + Vector2(32, 22), LEFT.size.x - 32, 7, SOFT)
+	var y := LEFT.position.y + 40
+	for pg: String in HANDBOOK_PAGES:
+		var pp := pg
+		var b := _button(c.text("wb_hb_%s_title" % pg), Vector2(LEFT.position.x, y), LEFT.size.x, pg == _hb_page, func() -> void:
+			_hb_page = pp
+			_build())
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		y += 12
+	_pic("handbook_" + _hb_page, Vector2(LEFT.end.x - 34, LEFT.end.y - 34), Vector2(32, 32))
+	var r := RIGHT.position
+	_label(c.text("wb_hb_%s_title" % _hb_page), r + Vector2(0, -2), RIGHT.size.x, 9, INK, true)
+	_label(c.text("wb_hb_%s_text" % _hb_page), r + Vector2(0, 14), RIGHT.size.x, 7)
+	_button(c.text("wb_btn_back"), Vector2(r.x + RIGHT.size.x - 40, RIGHT.end.y - 12), 40, false, func() -> void: open_page("checkin"))
 
 
 # --- the weekly page ----------------------------------------------------------------------
@@ -298,6 +430,11 @@ func handle(event: InputEvent) -> bool:
 		return false
 	if _intent != null and _intent.has_focus() and not event.is_action_pressed("ui_cancel"):
 		return false
+	if kind in ["entries", "handbook"] and event.is_action_pressed("cancel"):
+		open_page("checkin")
+		return true
+	if kind == "evening" and event.is_action_pressed("cancel"):
+		_chosen = []
 	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("confirm") or event.is_action_pressed("journal") or event.is_action_pressed("ui_accept"):
 		close()
 		return true

@@ -1932,6 +1932,1616 @@
    "slot": "any",
    "text": "Time for a quiet moment with the journal, maybe.",
    "draft": true
+  },
+  {
+   "id": "drift.water.1",
+   "kind": "drift",
+   "slot": "water",
+   "text": "A heron lands on the far shore.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.2",
+   "kind": "drift",
+   "slot": "water",
+   "text": "Mist lifts off the water.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.3",
+   "kind": "drift",
+   "slot": "water",
+   "text": "A fish jumps, and the rings spread out to nothing.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.4",
+   "kind": "drift",
+   "slot": "water",
+   "text": "The wind changes, and the lake turns from silver to blue.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.5",
+   "kind": "drift",
+   "slot": "water",
+   "text": "A loon calls somewhere out of sight.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.6",
+   "kind": "drift",
+   "slot": "water",
+   "text": "Two ducks argue about something, then forget it.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.7",
+   "kind": "drift",
+   "slot": "water",
+   "text": "The water laps at the stones, patient as anything.",
+   "draft": true
+  },
+  {
+   "id": "drift.water.8",
+   "kind": "drift",
+   "slot": "water",
+   "text": "A dragonfly lands on your boot, thinks better of it.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.1",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "A chipmunk inspects your boot and leaves, unimpressed.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.2",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "The grass ripples like something is running through it. Only the wind.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.3",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "Somewhere, a woodpecker is hard at work.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.4",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "A bee works the clover, one flower at a time.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.5",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "A cloud the shape of a moose drifts over.",
+   "draft": true
+  },
+  {
+   "id": "drift.meadow.6",
+   "kind": "drift",
+   "slot": "meadow",
+   "text": "The smell of warm grass and pine.",
+   "draft": true
+  },
+  {
+   "id": "drift.porch.1",
+   "kind": "drift",
+   "slot": "porch",
+   "text": "The porch boards creak as they cool.",
+   "draft": true
+  },
+  {
+   "id": "drift.porch.2",
+   "kind": "drift",
+   "slot": "porch",
+   "text": "A jay lands on the rail and looks you over.",
+   "draft": true
+  },
+  {
+   "id": "drift.porch.3",
+   "kind": "drift",
+   "slot": "porch",
+   "text": "The light slides slowly across the meadow.",
+   "draft": true
+  },
+  {
+   "id": "drift.porch.4",
+   "kind": "drift",
+   "slot": "porch",
+   "text": "Somebody's dog barks, far off down the road.",
+   "draft": true
+  },
+  {
+   "id": "drift.porch.5",
+   "kind": "drift",
+   "slot": "porch",
+   "text": "The wind chimes find a tune, then lose it.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.1",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "You lose track of the page you were on.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.2",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "The stove ticks as it cools.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.3",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "One more chapter. Then maybe one more.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.4",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "You turn a page and the story turns with it.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.5",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "You read the same line twice, because it was good.",
+   "draft": true
+  },
+  {
+   "id": "drift.reading.6",
+   "kind": "drift",
+   "slot": "reading",
+   "text": "Somewhere in the book, it starts to rain.",
+   "draft": true
+  },
+  {
+   "id": "drift.quiet.1",
+   "kind": "drift",
+   "slot": "quiet",
+   "text": "The wind in the pines.",
+   "draft": true
+  },
+  {
+   "id": "drift.quiet.2",
+   "kind": "drift",
+   "slot": "quiet",
+   "text": "Your shoulders drop a little.",
+   "draft": true
+  },
+  {
+   "id": "drift.quiet.3",
+   "kind": "drift",
+   "slot": "quiet",
+   "text": "In, and out.",
+   "draft": true
+  },
+  {
+   "id": "drift.quiet.4",
+   "kind": "drift",
+   "slot": "quiet",
+   "text": "A bird, somewhere. Then quiet again.",
+   "draft": true
+  },
+  {
+   "id": "drift.quiet.5",
+   "kind": "drift",
+   "slot": "quiet",
+   "text": "Your hands rest open on your knees.",
+   "draft": true
+  },
+  {
+   "id": "drift.nap.1",
+   "kind": "drift",
+   "slot": "nap",
+   "text": "The fire settles with a soft crack.",
+   "draft": true
+  },
+  {
+   "id": "drift.nap.2",
+   "kind": "drift",
+   "slot": "nap",
+   "text": "Somewhere a clock you don't own is ticking.",
+   "draft": true
+  },
+  {
+   "id": "drift.nap.3",
+   "kind": "drift",
+   "slot": "nap",
+   "text": "The book slips a little on your chest.",
+   "draft": true
+  },
+  {
+   "id": "drift.wash.1",
+   "kind": "drift",
+   "slot": "wash",
+   "text": "The water runs hot, then hotter.",
+   "draft": true
+  },
+  {
+   "id": "drift.wash.2",
+   "kind": "drift",
+   "slot": "wash",
+   "text": "Steam fogs the little window.",
+   "draft": true
+  },
+  {
+   "id": "drift.wash.3",
+   "kind": "drift",
+   "slot": "wash",
+   "text": "Somewhere under the trail dust, there you are.",
+   "draft": true
+  },
+  {
+   "id": "drift.swim.1",
+   "kind": "drift",
+   "slot": "swim",
+   "text": "The cold water takes your breath away, then gives it back.",
+   "draft": true
+  },
+  {
+   "id": "drift.swim.2",
+   "kind": "drift",
+   "slot": "swim",
+   "text": "You float, and the sky is all there is.",
+   "draft": true
+  },
+  {
+   "id": "drift.swim.3",
+   "kind": "drift",
+   "slot": "swim",
+   "text": "A minnow nibbles your toe and darts off.",
+   "draft": true
+  },
+  {
+   "id": "drift.swim.4",
+   "kind": "drift",
+   "slot": "swim",
+   "text": "The sun is warm on your face, the lake cool on your back.",
+   "draft": true
+  },
+  {
+   "id": "drift.winter.1",
+   "kind": "drift",
+   "slot": "winter",
+   "text": "Your breath makes little clouds in the morning air.",
+   "draft": true
+  },
+  {
+   "id": "drift.winter.2",
+   "kind": "drift",
+   "slot": "winter",
+   "text": "Snow slides off a branch with a soft hush.",
+   "draft": true
+  },
+  {
+   "id": "drift.winter.3",
+   "kind": "drift",
+   "slot": "winter",
+   "text": "The ice sings, a long low note, somewhere out in the middle.",
+   "draft": true
+  },
+  {
+   "id": "drift.winter.4",
+   "kind": "drift",
+   "slot": "winter",
+   "text": "A chickadee follows you a while, curious.",
+   "draft": true
+  },
+  {
+   "id": "drift.winter.5",
+   "kind": "drift",
+   "slot": "winter",
+   "text": "The cold makes your cheeks burn, in a good way.",
+   "draft": true
+  },
+  {
+   "id": "drift.garden.1",
+   "kind": "drift",
+   "slot": "garden",
+   "text": "A worm surfaces, offended, and goes back down.",
+   "draft": true
+  },
+  {
+   "id": "drift.garden.2",
+   "kind": "drift",
+   "slot": "garden",
+   "text": "The seedlings lean toward the light.",
+   "draft": true
+  },
+  {
+   "id": "drift.garden.3",
+   "kind": "drift",
+   "slot": "garden",
+   "text": "A butterfly checks every flower, twice.",
+   "draft": true
+  },
+  {
+   "id": "drift.garden.4",
+   "kind": "drift",
+   "slot": "garden",
+   "text": "Your knees are muddy. The garden doesn't mind.",
+   "draft": true
+  },
+  {
+   "id": "drift.birds.1",
+   "kind": "drift",
+   "slot": "birds",
+   "text": "A flash of red in the alders. Gone before you're sure.",
+   "draft": true
+  },
+  {
+   "id": "drift.birds.2",
+   "kind": "drift",
+   "slot": "birds",
+   "text": "Two notes, again and again, from somewhere high up.",
+   "draft": true
+  },
+  {
+   "id": "drift.birds.3",
+   "kind": "drift",
+   "slot": "birds",
+   "text": "A bird lands close, cocks its head at you, and leaves.",
+   "draft": true
+  },
+  {
+   "id": "drift.birds.4",
+   "kind": "drift",
+   "slot": "birds",
+   "text": "The binoculars find a nest you'd walked past a dozen times.",
+   "draft": true
+  },
+  {
+   "id": "drift.sketch.1",
+   "kind": "drift",
+   "slot": "sketch",
+   "text": "The heron holds still for you. Good heron.",
+   "draft": true
+  },
+  {
+   "id": "drift.sketch.2",
+   "kind": "drift",
+   "slot": "sketch",
+   "text": "You rub out a line and try again.",
+   "draft": true
+  },
+  {
+   "id": "drift.sketch.3",
+   "kind": "drift",
+   "slot": "sketch",
+   "text": "The pencil finds the shape of the far bank.",
+   "draft": true
+  },
+  {
+   "id": "drift.sketch.4",
+   "kind": "drift",
+   "slot": "sketch",
+   "text": "The water won't sit still for its portrait.",
+   "draft": true
+  },
+  {
+   "id": "drift.stars.1",
+   "kind": "drift",
+   "slot": "stars",
+   "text": "The stars come out one at a time, then all at once.",
+   "draft": true
+  },
+  {
+   "id": "drift.stars.2",
+   "kind": "drift",
+   "slot": "stars",
+   "text": "A satellite crawls across the sky, minding its business.",
+   "draft": true
+  },
+  {
+   "id": "drift.stars.3",
+   "kind": "drift",
+   "slot": "stars",
+   "text": "A shooting star. You almost missed it.",
+   "draft": true
+  },
+  {
+   "id": "drift.stars.4",
+   "kind": "drift",
+   "slot": "stars",
+   "text": "The Milky Way spills across the sky like flour.",
+   "draft": true
+  },
+  {
+   "id": "drift.stars.5",
+   "kind": "drift",
+   "slot": "stars",
+   "text": "An owl calls, and another answers.",
+   "draft": true
+  },
+  {
+   "id": "drift.town.1",
+   "kind": "drift",
+   "slot": "town",
+   "text": "Someone laughs over by the bandstand.",
+   "draft": true
+  },
+  {
+   "id": "drift.town.2",
+   "kind": "drift",
+   "slot": "town",
+   "text": "The smell of coffee drifts from the Percolator.",
+   "draft": true
+  },
+  {
+   "id": "drift.town.3",
+   "kind": "drift",
+   "slot": "town",
+   "text": "A kid runs past with a kite that won't go up.",
+   "draft": true
+  },
+  {
+   "id": "drift.town.4",
+   "kind": "drift",
+   "slot": "town",
+   "text": "Bunting stirs in the breeze.",
+   "draft": true
+  },
+  {
+   "id": "drift.camp.1",
+   "kind": "drift",
+   "slot": "camp",
+   "text": "The fire pops and sends up a spark.",
+   "draft": true
+  },
+  {
+   "id": "drift.camp.2",
+   "kind": "drift",
+   "slot": "camp",
+   "text": "An owl calls, and another answers.",
+   "draft": true
+  },
+  {
+   "id": "drift.camp.3",
+   "kind": "drift",
+   "slot": "camp",
+   "text": "The stars come out one at a time, then all at once.",
+   "draft": true
+  },
+  {
+   "id": "drift.camp.4",
+   "kind": "drift",
+   "slot": "camp",
+   "text": "Something small rustles past in the dark. Probably small.",
+   "draft": true
+  },
+  {
+   "id": "after.read.1",
+   "kind": "after",
+   "slot": "read",
+   "text": "You mark your page and close the book.",
+   "draft": true
+  },
+  {
+   "id": "after.read.2",
+   "kind": "after",
+   "slot": "read",
+   "text": "You come back to the room slowly, the way you do after a good chapter.",
+   "draft": true
+  },
+  {
+   "id": "after.read.3",
+   "kind": "after",
+   "slot": "read",
+   "text": "The story will keep till next time.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_while.1",
+   "kind": "after",
+   "slot": "sit_while",
+   "text": "That was a good sit.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_while.2",
+   "kind": "after",
+   "slot": "sit_while",
+   "text": "You get up slowly, not quite ready to.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_while.3",
+   "kind": "after",
+   "slot": "sit_while",
+   "text": "The view will be there next time too.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_quietly.1",
+   "kind": "after",
+   "slot": "sit_quietly",
+   "text": "You open your eyes. Everything's where you left it.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_quietly.2",
+   "kind": "after",
+   "slot": "sit_quietly",
+   "text": "A little lighter than when you sat down.",
+   "draft": true
+  },
+  {
+   "id": "after.sit_quietly.3",
+   "kind": "after",
+   "slot": "sit_quietly",
+   "text": "Quiet, and then a little more quiet.",
+   "draft": true
+  },
+  {
+   "id": "after.nap.1",
+   "kind": "after",
+   "slot": "nap",
+   "text": "Twenty minutes in the armchair. You feel almost human.",
+   "draft": true
+  },
+  {
+   "id": "after.nap.2",
+   "kind": "after",
+   "slot": "nap",
+   "text": "You wake from the nap with the book still open on your chest.",
+   "draft": true
+  },
+  {
+   "id": "after.nap.3",
+   "kind": "after",
+   "slot": "nap",
+   "text": "A good nap. The afternoon looks brighter.",
+   "draft": true
+  },
+  {
+   "id": "after.stretch.1",
+   "kind": "after",
+   "slot": "stretch",
+   "text": "Everything creaks, then everything's fine.",
+   "draft": true
+  },
+  {
+   "id": "after.stretch.2",
+   "kind": "after",
+   "slot": "stretch",
+   "text": "Loosened up and ready.",
+   "draft": true
+  },
+  {
+   "id": "after.stretch.3",
+   "kind": "after",
+   "slot": "stretch",
+   "text": "You feel taller. You probably aren't.",
+   "draft": true
+  },
+  {
+   "id": "after.swim.1",
+   "kind": "after",
+   "slot": "swim",
+   "text": "You come out of the lake tingling all over.",
+   "draft": true
+  },
+  {
+   "id": "after.swim.2",
+   "kind": "after",
+   "slot": "swim",
+   "text": "Wet hair, warm sun, nowhere to be.",
+   "draft": true
+  },
+  {
+   "id": "after.swim.3",
+   "kind": "after",
+   "slot": "swim",
+   "text": "That swim was a good idea.",
+   "draft": true
+  },
+  {
+   "id": "after.skate.1",
+   "kind": "after",
+   "slot": "skate",
+   "text": "Pink-cheeked and pleased with yourself.",
+   "draft": true
+  },
+  {
+   "id": "after.skate.2",
+   "kind": "after",
+   "slot": "skate",
+   "text": "You only fell over once. Well, twice.",
+   "draft": true
+  },
+  {
+   "id": "after.skate.3",
+   "kind": "after",
+   "slot": "skate",
+   "text": "The ice holds a hundred loops behind you.",
+   "draft": true
+  },
+  {
+   "id": "after.snowshoe.1",
+   "kind": "after",
+   "slot": "snowshoe",
+   "text": "Your legs know they've been somewhere.",
+   "draft": true
+  },
+  {
+   "id": "after.snowshoe.2",
+   "kind": "after",
+   "slot": "snowshoe",
+   "text": "A long white quiet, and you in it.",
+   "draft": true
+  },
+  {
+   "id": "after.snowshoe.3",
+   "kind": "after",
+   "slot": "snowshoe",
+   "text": "Back with snow in your boot tops and a grin.",
+   "draft": true
+  },
+  {
+   "id": "after.wash.1",
+   "kind": "after",
+   "slot": "wash",
+   "text": "A hot shower after a long trip. The best thing.",
+   "draft": true
+  },
+  {
+   "id": "after.wash.2",
+   "kind": "after",
+   "slot": "wash",
+   "text": "Clean, warm, and smelling faintly of pine soap.",
+   "draft": true
+  },
+  {
+   "id": "after.wash.3",
+   "kind": "after",
+   "slot": "wash",
+   "text": "You feel like a new ranger. A damp one.",
+   "draft": true
+  },
+  {
+   "id": "after.birdwatch.1",
+   "kind": "after",
+   "slot": "birdwatch",
+   "text": "You lower the binoculars with a happy sigh.",
+   "draft": true
+  },
+  {
+   "id": "after.birdwatch.2",
+   "kind": "after",
+   "slot": "birdwatch",
+   "text": "Some birds came, some didn't. All good.",
+   "draft": true
+  },
+  {
+   "id": "after.birdwatch.3",
+   "kind": "after",
+   "slot": "birdwatch",
+   "text": "You add a little tick to the list.",
+   "draft": true
+  },
+  {
+   "id": "after.sketch.1",
+   "kind": "after",
+   "slot": "sketch",
+   "text": "The sketch isn't bad. The heron might disagree.",
+   "draft": true
+  },
+  {
+   "id": "after.sketch.2",
+   "kind": "after",
+   "slot": "sketch",
+   "text": "Another page filled.",
+   "draft": true
+  },
+  {
+   "id": "after.sketch.3",
+   "kind": "after",
+   "slot": "sketch",
+   "text": "Not perfect, but it's yours.",
+   "draft": true
+  },
+  {
+   "id": "after.stargaze.1",
+   "kind": "after",
+   "slot": "stargaze",
+   "text": "Your neck is stiff and your head is full of stars.",
+   "draft": true
+  },
+  {
+   "id": "after.stargaze.2",
+   "kind": "after",
+   "slot": "stargaze",
+   "text": "The sky was very big tonight.",
+   "draft": true
+  },
+  {
+   "id": "after.stargaze.3",
+   "kind": "after",
+   "slot": "stargaze",
+   "text": "You fold the blanket, still looking up.",
+   "draft": true
+  },
+  {
+   "id": "after.garden_time.1",
+   "kind": "after",
+   "slot": "garden_time",
+   "text": "The garden looks loved.",
+   "draft": true
+  },
+  {
+   "id": "after.garden_time.2",
+   "kind": "after",
+   "slot": "garden_time",
+   "text": "Dirt under your nails and a full watering can.",
+   "draft": true
+  },
+  {
+   "id": "after.garden_time.3",
+   "kind": "after",
+   "slot": "garden_time",
+   "text": "The seedlings seem pleased. Hard to tell with seedlings.",
+   "draft": true
+  },
+  {
+   "id": "completion.bright.1",
+   "kind": "completion",
+   "slot": "bright",
+   "text": "Done already. You're in the swing of it today.",
+   "draft": true
+  },
+  {
+   "id": "completion.bright.2",
+   "kind": "completion",
+   "slot": "bright",
+   "text": "That went well. You stand back and admire it a moment.",
+   "draft": true
+  },
+  {
+   "id": "completion.bright.3",
+   "kind": "completion",
+   "slot": "bright",
+   "text": "Easy work on a good day.",
+   "draft": true
+  },
+  {
+   "id": "completion.bright.4",
+   "kind": "completion",
+   "slot": "bright",
+   "text": "Good, honest work. It shows.",
+   "draft": true
+  },
+  {
+   "id": "completion.bright.5",
+   "kind": "completion",
+   "slot": "bright",
+   "text": "You whistle as you pack up the tools.",
+   "draft": true
+  },
+  {
+   "id": "completion.neutral.1",
+   "kind": "completion",
+   "slot": "neutral",
+   "text": "Done. One less thing.",
+   "draft": true
+  },
+  {
+   "id": "completion.neutral.2",
+   "kind": "completion",
+   "slot": "neutral",
+   "text": "Good enough to last the season.",
+   "draft": true
+  },
+  {
+   "id": "completion.neutral.3",
+   "kind": "completion",
+   "slot": "neutral",
+   "text": "You wipe your hands on your trousers. Next.",
+   "draft": true
+  },
+  {
+   "id": "completion.neutral.4",
+   "kind": "completion",
+   "slot": "neutral",
+   "text": "That's that.",
+   "draft": true
+  },
+  {
+   "id": "completion.neutral.5",
+   "kind": "completion",
+   "slot": "neutral",
+   "text": "Another one off the clipboard.",
+   "draft": true
+  },
+  {
+   "id": "completion.flat.1",
+   "kind": "completion",
+   "slot": "flat",
+   "text": "Finished. Didn't feel much about it.",
+   "draft": true
+  },
+  {
+   "id": "completion.flat.2",
+   "kind": "completion",
+   "slot": "flat",
+   "text": "Done, though your mind was somewhere else the whole time.",
+   "draft": true
+  },
+  {
+   "id": "completion.flat.3",
+   "kind": "completion",
+   "slot": "flat",
+   "text": "You finish, and stare at it for a moment, then move on.",
+   "draft": true
+  },
+  {
+   "id": "completion.flat.4",
+   "kind": "completion",
+   "slot": "flat",
+   "text": "It's done. You're not sure where the last hour went.",
+   "draft": true
+  },
+  {
+   "id": "completion.fresh.1",
+   "kind": "completion",
+   "slot": "fresh",
+   "text": "Quick work. The rest did you good.",
+   "draft": true
+  },
+  {
+   "id": "completion.fresh.2",
+   "kind": "completion",
+   "slot": "fresh",
+   "text": "You're sharper than you were last week.",
+   "draft": true
+  },
+  {
+   "id": "completion.fresh.3",
+   "kind": "completion",
+   "slot": "fresh",
+   "text": "That flew by. Rested hands work faster.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.birdwatching.1",
+   "kind": "hobby_notice",
+   "slot": "birdwatching",
+   "text": "I think I'm becoming a bit of a birdwatcher.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.birdwatching.2",
+   "kind": "hobby_notice",
+   "slot": "birdwatching",
+   "text": "I keep bringing the binoculars, just in case. That's a hobby now, apparently.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.sketching.1",
+   "kind": "hobby_notice",
+   "slot": "sketching",
+   "text": "I think I'm turning into someone who sketches.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.sketching.2",
+   "kind": "hobby_notice",
+   "slot": "sketching",
+   "text": "The sketchbook's filling up. I might be an artist. A small one.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.photography.1",
+   "kind": "hobby_notice",
+   "slot": "photography",
+   "text": "I take a lot of pictures these days. On purpose, even.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.photography.2",
+   "kind": "hobby_notice",
+   "slot": "photography",
+   "text": "I think I've got the photography bug.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.gardening.1",
+   "kind": "hobby_notice",
+   "slot": "gardening",
+   "text": "I think the garden's become my thing.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.gardening.2",
+   "kind": "hobby_notice",
+   "slot": "gardening",
+   "text": "I check on the seedlings before the coffee now. That's a gardener, isn't it.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.stargazing.1",
+   "kind": "hobby_notice",
+   "slot": "stargazing",
+   "text": "I keep finding reasons to be up after dark. Stargazer, I suppose.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.stargazing.2",
+   "kind": "hobby_notice",
+   "slot": "stargazing",
+   "text": "I know a few constellations by name now. Proud of that.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.cooking.1",
+   "kind": "hobby_notice",
+   "slot": "cooking",
+   "text": "I think I actually like cooking now.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.cooking.2",
+   "kind": "hobby_notice",
+   "slot": "cooking",
+   "text": "The station kitchen's starting to feel like mine.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.reading.1",
+   "kind": "hobby_notice",
+   "slot": "reading",
+   "text": "I'm reading more than I have in years.",
+   "draft": true
+  },
+  {
+   "id": "hobby_notice.reading.2",
+   "kind": "hobby_notice",
+   "slot": "reading",
+   "text": "There's always a book on the go now. Good.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.birdwatching.1",
+   "kind": "hobby_deepen",
+   "slot": "birdwatching",
+   "text": "A bird I couldn't name a month ago. I can now.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.birdwatching.2",
+   "kind": "hobby_deepen",
+   "slot": "birdwatching",
+   "text": "Heard it before I saw it. Knew it straight away.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.birdwatching.3",
+   "kind": "hobby_deepen",
+   "slot": "birdwatching",
+   "text": "The bird list's getting longer.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.birdwatching.4",
+   "kind": "hobby_deepen",
+   "slot": "birdwatching",
+   "text": "Spotted one I'd been hoping for.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.sketching.1",
+   "kind": "hobby_deepen",
+   "slot": "sketching",
+   "text": "The sketches are getting better. Even the trees look like trees.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.sketching.2",
+   "kind": "hobby_deepen",
+   "slot": "sketching",
+   "text": "Drew the heron. It looks like a heron this time.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.sketching.3",
+   "kind": "hobby_deepen",
+   "slot": "sketching",
+   "text": "Filled a whole page and liked most of it.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.photography.1",
+   "kind": "hobby_deepen",
+   "slot": "photography",
+   "text": "Got the light just right for once.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.photography.2",
+   "kind": "hobby_deepen",
+   "slot": "photography",
+   "text": "A picture worth keeping.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.photography.3",
+   "kind": "hobby_deepen",
+   "slot": "photography",
+   "text": "Waited for the moment, and it came.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.gardening.1",
+   "kind": "hobby_deepen",
+   "slot": "gardening",
+   "text": "The garden's doing better than ever.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.gardening.2",
+   "kind": "hobby_deepen",
+   "slot": "gardening",
+   "text": "Learned which bed gets the morning sun.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.gardening.3",
+   "kind": "hobby_deepen",
+   "slot": "gardening",
+   "text": "Something's coming up that I don't remember planting. Exciting.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.stargazing.1",
+   "kind": "hobby_deepen",
+   "slot": "stargazing",
+   "text": "Found a constellation by myself tonight.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.stargazing.2",
+   "kind": "hobby_deepen",
+   "slot": "stargazing",
+   "text": "The star chart's soft at the folds now.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.stargazing.3",
+   "kind": "hobby_deepen",
+   "slot": "stargazing",
+   "text": "Picked out a planet. Pretty sure it was a planet.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.cooking.1",
+   "kind": "hobby_deepen",
+   "slot": "cooking",
+   "text": "Made something without the recipe. It worked.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.cooking.2",
+   "kind": "hobby_deepen",
+   "slot": "cooking",
+   "text": "Got the seasoning right first time.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.cooking.3",
+   "kind": "hobby_deepen",
+   "slot": "cooking",
+   "text": "Cooked for one and it felt like a treat.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.reading.1",
+   "kind": "hobby_deepen",
+   "slot": "reading",
+   "text": "Another book finished. The shelf's filling up.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.reading.2",
+   "kind": "hobby_deepen",
+   "slot": "reading",
+   "text": "Reading a bit every evening now.",
+   "draft": true
+  },
+  {
+   "id": "hobby_deepen.reading.3",
+   "kind": "hobby_deepen",
+   "slot": "reading",
+   "text": "I read the end slowly so it would last.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.1",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "You don't feel up to much today. That's allowed.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.2",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "It's nearly eleven. The day can start slowly.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.3",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "A slow sort of day. Nothing needs doing that can't wait.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.4",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "The clipboard can stay on its nail today.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.5",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "You wake late, and let yourself.",
+   "draft": true
+  },
+  {
+   "id": "slow.wake.6",
+   "kind": "slow",
+   "slot": "wake",
+   "text": "Today's for small things: tea, the porch, a book maybe.",
+   "draft": true
+  },
+  {
+   "id": "slow.pet.1",
+   "kind": "slow",
+   "slot": "pet",
+   "text": "Your {pet} has decided you need company today.",
+   "draft": true
+  },
+  {
+   "id": "slow.pet.2",
+   "kind": "slow",
+   "slot": "pet",
+   "text": "{pet} curls up against your feet and stays there.",
+   "draft": true
+  },
+  {
+   "id": "slow.pet.3",
+   "kind": "slow",
+   "slot": "pet",
+   "text": "{pet} won't leave your side this morning. Fair enough.",
+   "draft": true
+  },
+  {
+   "id": "slow.pet.4",
+   "kind": "slow",
+   "slot": "pet",
+   "text": "{pet} brings you a toy, then decides your lap is better.",
+   "draft": true
+  },
+  {
+   "id": "slow.after.1",
+   "kind": "slow",
+   "slot": "after",
+   "text": "Yesterday was gentle. It helped.",
+   "draft": true
+  },
+  {
+   "id": "slow.after.2",
+   "kind": "slow",
+   "slot": "after",
+   "text": "A quiet day did what quiet days do.",
+   "draft": true
+  },
+  {
+   "id": "slow.after.3",
+   "kind": "slow",
+   "slot": "after",
+   "text": "You feel more like yourself this morning.",
+   "draft": true
+  },
+  {
+   "id": "slow.after.4",
+   "kind": "slow",
+   "slot": "after",
+   "text": "Rested. Properly rested.",
+   "draft": true
+  },
+  {
+   "id": "book.done.1",
+   "kind": "book",
+   "slot": "done",
+   "text": "Finished {book}. I'll miss it.",
+   "draft": true
+  },
+  {
+   "id": "book.done.2",
+   "kind": "book",
+   "slot": "done",
+   "text": "Closed {book} on the last page and sat a while.",
+   "draft": true
+  },
+  {
+   "id": "book.done.3",
+   "kind": "book",
+   "slot": "done",
+   "text": "{book}: done. What a good one.",
+   "draft": true
+  },
+  {
+   "id": "book.done.4",
+   "kind": "book",
+   "slot": "done",
+   "text": "Finished {book}. Already want someone to talk to about it.",
+   "draft": true
+  },
+  {
+   "id": "book.loved.1",
+   "kind": "book",
+   "slot": "loved",
+   "text": "{name} hands back {book} with a grin. \"Couldn't put it down.\"",
+   "draft": true
+  },
+  {
+   "id": "book.loved.2",
+   "kind": "book",
+   "slot": "loved",
+   "text": "{name} is still talking about {book}. \"How did you know?\"",
+   "draft": true
+  },
+  {
+   "id": "book.loved.3",
+   "kind": "book",
+   "slot": "loved",
+   "text": "\"{book} kept me up till all hours,\" says {name}. \"Thank you.\"",
+   "draft": true
+  },
+  {
+   "id": "book.loved.4",
+   "kind": "book",
+   "slot": "loved",
+   "text": "{name} gives {book} back like a treasure. \"Have you got another?\"",
+   "draft": true
+  },
+  {
+   "id": "book.liked.1",
+   "kind": "book",
+   "slot": "liked",
+   "text": "{name} gives back {book}. \"That was nice. Thanks for thinking of me.\"",
+   "draft": true
+  },
+  {
+   "id": "book.liked.2",
+   "kind": "book",
+   "slot": "liked",
+   "text": "\"{book} was good,\" says {name}. \"Not my usual, but good.\"",
+   "draft": true
+  },
+  {
+   "id": "book.liked.3",
+   "kind": "book",
+   "slot": "liked",
+   "text": "{name} returns {book} with a bookmark still in it. \"I enjoyed it.\"",
+   "draft": true
+  },
+  {
+   "id": "book.library_new.1",
+   "kind": "book",
+   "slot": "library_new",
+   "text": "Someone's left a new book in the free library.",
+   "draft": true
+  },
+  {
+   "id": "book.library_new.2",
+   "kind": "book",
+   "slot": "library_new",
+   "text": "A book's turned up in the little library box. A visitor's, probably.",
+   "draft": true
+  },
+  {
+   "id": "journal.water.1",
+   "kind": "journal",
+   "slot": "water",
+   "text": "The lake was very still today.",
+   "draft": true
+  },
+  {
+   "id": "journal.water.2",
+   "kind": "journal",
+   "slot": "water",
+   "text": "Sat by the water a while. Should do that more.",
+   "draft": true
+  },
+  {
+   "id": "journal.water.3",
+   "kind": "journal",
+   "slot": "water",
+   "text": "The heron came back to the lake.",
+   "draft": true
+  },
+  {
+   "id": "journal.view.1",
+   "kind": "journal",
+   "slot": "view",
+   "text": "The view from the outlook was clear all the way to the ridge.",
+   "draft": true
+  },
+  {
+   "id": "journal.view.2",
+   "kind": "journal",
+   "slot": "view",
+   "text": "Watched the light change over the valley.",
+   "draft": true
+  },
+  {
+   "id": "journal.meadow.1",
+   "kind": "journal",
+   "slot": "meadow",
+   "text": "The meadow was full of bees.",
+   "draft": true
+  },
+  {
+   "id": "journal.meadow.2",
+   "kind": "journal",
+   "slot": "meadow",
+   "text": "Lay in the grass and watched the clouds go over.",
+   "draft": true
+  },
+  {
+   "id": "journal.birds.1",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "Saw a {creature} today.",
+   "draft": true
+  },
+  {
+   "id": "journal.birds.2",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "Watched a {creature} for longer than I meant to.",
+   "draft": true
+  },
+  {
+   "id": "journal.stars.1",
+   "kind": "journal",
+   "slot": "stars",
+   "text": "The stars were out properly tonight.",
+   "draft": true
+  },
+  {
+   "id": "journal.stars.2",
+   "kind": "journal",
+   "slot": "stars",
+   "text": "Saw a shooting star. Made a wish. Not telling.",
+   "draft": true
+  },
+  {
+   "id": "journal.rain.1",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "Rain all day. The stove kept me company.",
+   "draft": true
+  },
+  {
+   "id": "journal.rain.2",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "Listened to the rain on the roof.",
+   "draft": true
+  },
+  {
+   "id": "journal.snow.1",
+   "kind": "journal",
+   "slot": "snow",
+   "text": "Snow all day. Everything went quiet.",
+   "draft": true
+  },
+  {
+   "id": "journal.snow.2",
+   "kind": "journal",
+   "slot": "snow",
+   "text": "The first snow I've had time to watch.",
+   "draft": true
+  },
+  {
+   "id": "journal.friend_meal.1",
+   "kind": "journal",
+   "slot": "friend_meal",
+   "text": "Ate supper with {friend}.",
+   "draft": true
+  },
+  {
+   "id": "journal.friend_meal.2",
+   "kind": "journal",
+   "slot": "friend_meal",
+   "text": "{friend} and I talked over lunch till the plates were cold.",
+   "draft": true
+  },
+  {
+   "id": "journal.talk.1",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "Good talk with {friend} today.",
+   "draft": true
+  },
+  {
+   "id": "journal.talk.2",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "{friend} laughed at my terrible joke. Twice.",
+   "draft": true
+  },
+  {
+   "id": "journal.gift.1",
+   "kind": "journal",
+   "slot": "gift",
+   "text": "Gave {friend} something they liked. Their face.",
+   "draft": true
+  },
+  {
+   "id": "journal.gift.2",
+   "kind": "journal",
+   "slot": "gift",
+   "text": "Made {friend}'s day, I think.",
+   "draft": true
+  },
+  {
+   "id": "journal.lent.1",
+   "kind": "journal",
+   "slot": "lent",
+   "text": "Lent {book} to {friend}. I think they'll love it.",
+   "draft": true
+  },
+  {
+   "id": "journal.lent.2",
+   "kind": "journal",
+   "slot": "lent",
+   "text": "{friend} has {book} now. Can't wait to hear.",
+   "draft": true
+  },
+  {
+   "id": "journal.festival.1",
+   "kind": "journal",
+   "slot": "festival",
+   "text": "The {festival}. What a day.",
+   "draft": true
+  },
+  {
+   "id": "journal.festival.2",
+   "kind": "journal",
+   "slot": "festival",
+   "text": "The whole town at the {festival}.",
+   "draft": true
+  },
+  {
+   "id": "journal.job.1",
+   "kind": "journal",
+   "slot": "job",
+   "text": "Finished {job}.",
+   "draft": true
+  },
+  {
+   "id": "journal.job.2",
+   "kind": "journal",
+   "slot": "job",
+   "text": "{job}: done, and done properly.",
+   "draft": true
+  },
+  {
+   "id": "journal.book_done.1",
+   "kind": "journal",
+   "slot": "book_done",
+   "text": "Finished {book}. I'll miss it.",
+   "draft": true
+  },
+  {
+   "id": "journal.book_done.2",
+   "kind": "journal",
+   "slot": "book_done",
+   "text": "Got to the end of {book}.",
+   "draft": true
+  },
+  {
+   "id": "journal.wash.1",
+   "kind": "journal",
+   "slot": "wash",
+   "text": "That hot shower after a long trip.",
+   "draft": true
+  },
+  {
+   "id": "journal.wash.2",
+   "kind": "journal",
+   "slot": "wash",
+   "text": "Washed the trail off. Bliss.",
+   "draft": true
+  },
+  {
+   "id": "journal.swim.1",
+   "kind": "journal",
+   "slot": "swim",
+   "text": "Swam in the lake. Cold, then perfect.",
+   "draft": true
+  },
+  {
+   "id": "journal.skate.1",
+   "kind": "journal",
+   "slot": "skate",
+   "text": "Skated on the lake. Fell over once. Worth it.",
+   "draft": true
+  },
+  {
+   "id": "journal.meal_made.1",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "Made {meal} and it actually worked.",
+   "draft": true
+  },
+  {
+   "id": "journal.meal_made.2",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "Cooked {meal} from scratch. Not bad at all.",
+   "draft": true
+  },
+  {
+   "id": "journal.hobby.1",
+   "kind": "journal",
+   "slot": "hobby",
+   "text": "I think I'm becoming a bit of a {hobby_person}.",
+   "draft": true
+  },
+  {
+   "id": "journal.garden.1",
+   "kind": "journal",
+   "slot": "garden",
+   "text": "The garden's coming along.",
+   "draft": true
+  },
+  {
+   "id": "journal.garden.2",
+   "kind": "journal",
+   "slot": "garden",
+   "text": "Got my hands in the dirt today.",
+   "draft": true
+  },
+  {
+   "id": "journal.hard.1",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Didn't do much today. The tea was good, though.",
+   "draft": true
+  },
+  {
+   "id": "journal.hard.2",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "A quiet day. That's alright.",
+   "draft": true
+  },
+  {
+   "id": "journal.hard.3",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Not much to say about today. Tomorrow's new.",
+   "draft": true
   }
  ]
 }
