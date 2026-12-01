@@ -133,6 +133,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.1 (1 December 2026): Art Request 34 for Phase 7b
+
+- `docs/art/art_request_34_phase_7b.md`: only what Art Request 33 didn't cover for stage two. M1 is eight more vignettes (birdwatching, sketching, stargazing, gardening, skating, snowshoeing, the nap, the slow day). M2 is three hobby items and six new home-cooked dishes.
+- The lab's proposed hobbies are birdwatching, sketching, photography, gardening, stargazing, cooking and reading: all from what the game already does. Whittling, fishing and an instrument are left for later.
+- No game changes. 7b is built once the sheets come back.
+
 ### 0.10.0 (30 November 2026): Phase 7a, A full life, stage one
 
 Built from `docs/Phase 7 Spec.md` and Mark's `docs/Phase 7 Voice Guide.md` (all suggestions taken), with his Art Request 33 sheets K1 and K2. Details, the impact survey and what to test: `docs/status/phase_7a_status.md`.
