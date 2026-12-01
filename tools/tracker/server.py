@@ -15,6 +15,10 @@ Screenshots (pasted or picked on the page) go in tracker_data/shots, named
 <item id>_<n>.png. The game's F9 report (debug builds) posts to /api/report:
 a title, notes, a screenshot and the game's state with a copy of the save.
 The state goes in tracker_data/reports/<item id>.json.
+
+The Dev page (/dev) shows how the game is coming along: the plan in
+docs/dev_plan.json (kept up to date by the lab), every version from the
+README's version history, and the newest build's screenshots.
 """
 
 import base64
@@ -58,6 +62,47 @@ def project_version():
         return m.group(1) if m else ""
     except OSError:
         return ""
+
+
+DEV_PAGE = os.path.join(os.path.dirname(__file__), "dev.html")
+DEV_PLAN = os.path.join(ROOT, "docs", "dev_plan.json")
+STATUS_DIR = os.path.join(ROOT, "docs", "status")
+
+
+def dev_history():
+    """Every version in the README's version history, newest first:
+    {version, date, title, lines}."""
+    try:
+        text = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    except OSError:
+        return []
+    out = []
+    cur = None
+    for line in text.splitlines():
+        m = re.match(r"### (\d+\.\d+\.\d+) \(([^)]*)\)+:?\s*(.*)", line)
+        if m:
+            cur = {"version": m.group(1), "date": m.group(2), "title": m.group(3).strip(), "lines": []}
+            out.append(cur)
+        elif line.startswith("## "):
+            cur = None
+        elif cur is not None and line.strip():
+            cur["lines"].append(line.rstrip())
+    return out
+
+
+def dev_shots():
+    """The newest folder of build screenshots in docs/status: {folder, files}."""
+    best = None
+    try:
+        for name in os.listdir(STATUS_DIR):
+            d = os.path.join(STATUS_DIR, name)
+            if os.path.isdir(d) and name.endswith("shots"):
+                pngs = sorted(f for f in os.listdir(d) if f.lower().endswith(".png"))
+                if pngs and (best is None or os.path.getmtime(d) > best[0]):
+                    best = (os.path.getmtime(d), name, pngs)
+    except OSError:
+        pass
+    return {"folder": best[1], "files": best[2]} if best else {"folder": "", "files": []}
 
 
 def load():
@@ -214,6 +259,21 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
             self._send(200, open(PAGE, encoding="utf-8").read(), "text/html; charset=utf-8")
+        elif path == "/dev":
+            self._send(200, open(DEV_PAGE, encoding="utf-8").read(), "text/html; charset=utf-8")
+        elif path == "/api/dev":
+            try:
+                plan = json.load(open(DEV_PLAN, encoding="utf-8"))
+            except (OSError, ValueError):
+                plan = {}
+            self._json(200, {"version": project_version(), "build": build_info(), "plan": plan,
+                             "history": dev_history(), "shots": dev_shots()})
+        elif path.startswith("/devshots/"):
+            parts = path[len("/devshots/"):].split("/")
+            if len(parts) == 2 and re.fullmatch(r"[\w.-]+", parts[0]) and parts[0].endswith("shots"):
+                self._file(os.path.join(STATUS_DIR, parts[0]), parts[1], IMAGE_TYPES.get(parts[1].rsplit(".", 1)[-1].lower(), "application/octet-stream"))
+            else:
+                self._send(404, "Not found", "text/plain")
         elif path == "/api/items":
             with _lock:
                 d = load()

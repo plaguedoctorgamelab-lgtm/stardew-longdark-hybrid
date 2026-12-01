@@ -1,0 +1,28 @@
+{
+ "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
+ "updated": "1 December 2026",
+ "now": "7a (0.10.0) is out for play testing. Art Request 34 went to Mark for 7b.",
+ "next": "When Mark's AR34 sheets arrive: build 7b, the pleasures (vignettes, reading and books, hobbies, the evening journal, the slow day, cooking with time, the handbook).",
+ "phases": [
+  {"n": "1", "name": "Bedrock", "status": "done", "summary": "Movement, clock and calendar, light, weather, energy and warmth, the backpack, a repairable cabin, sleep and save, the map."},
+  {"n": "2", "name": "Trail work", "status": "done", "summary": "Tools, gathering, crafting, clearing and building trail, signs, opening sites, skills, towers and outlooks."},
+  {"n": "3", "name": "The park runs", "status": "done", "summary": "Money, visitors, facilities, bathrooms and trash, the suggestion box, the Chief's letters, troll badgers, staff."},
+  {"n": "4", "name": "Humdrum", "status": "done", "summary": "The town, shops, townsfolk and friendship, favors, romance, the fortune teller, festivals, the station as a home, the garden."},
+  {"n": "5", "name": "Creatures and night", "status": "done", "summary": "Animals and their strange cousins, Lore, the camera and field guide, night magic, aurora nights, the pet."},
+  {"n": "6", "name": "The whole forest", "status": "testing", "summary": "The far bank and all the sites, seasons on the land, the canoe and cart, the three mysteries, homes, park status, the yearly review.",
+   "stages": [
+    {"name": "6a: far bank, canoe, cart, seasons", "status": "done", "version": "0.9.0"},
+    {"name": "Split station and improvements", "status": "done", "version": "0.9.3 to 0.9.8"},
+    {"name": "6b: the far bank's sites", "status": "testing", "version": "0.9.10 to 0.9.15"},
+    {"name": "6c: the year", "status": "testing", "version": "0.9.17"}
+   ]},
+  {"n": "7", "name": "A full life", "status": "building", "summary": "Body, Mind and Heart, the day off and the week, quiet pleasures, kindness both ways. Optional: Just the job keeps today's game.",
+   "stages": [
+    {"name": "7a: the foundations (modes, threads, face, check-in, the week and the day off)", "status": "testing", "version": "0.10.0"},
+    {"name": "7b: the pleasures (vignettes, books, hobbies, journal, slow day, cooking, handbook)", "status": "art", "version": "Art Request 34"},
+    {"name": "7c: the people (kindness, letters, the pet, memories, the yearly review)", "status": "planned", "version": ""}
+   ]},
+  {"n": "8", "name": "Year one polish", "status": "planned", "summary": "Balance, final art, sound and music, the opening minutes, play test fixes."},
+  {"n": "9-12", "name": "The regions", "status": "planned", "summary": "Swamp, plains, foothills and mountains: each with its own palette, creatures, sites, mysteries and a year of things to do."}
+ ]
+}

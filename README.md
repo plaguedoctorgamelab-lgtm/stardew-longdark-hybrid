@@ -133,6 +133,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.2 (1 December 2026): the Dev page
+
+- The tracker has a **Dev page** at `/dev` (http://192.168.50.209:8080/dev), linked from its front page. It shows how the game is coming along: what's happening now and next, the plan phase by phase with each stage's status, how many versions were built each day, the latest build's screenshots, and every version from this history. It checks for changes every minute.
+- The plan is in `docs/dev_plan.json`, and the lab updates it with every build. The version list is read from this README.
+- No game changes.
+
 ### 0.10.1 (1 December 2026): Art Request 34 for Phase 7b
 
 - `docs/art/art_request_34_phase_7b.md`: only what Art Request 33 didn't cover for stage two. M1 is eight more vignettes (birdwatching, sketching, stargazing, gardening, skating, snowshoeing, the nap, the slow day). M2 is three hobby items and six new home-cooked dishes.
