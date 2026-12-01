@@ -539,6 +539,21 @@
    },
    "learned": "start",
    "_6c": "0.9.17"
+  },
+  {
+   "id": "packed_lunch",
+   "name": "recipe_packed_lunch",
+   "station": "anywhere",
+   "inputs": {
+    "sandwich": 1,
+    "apple": 1
+   },
+   "result": {
+    "item": "packed_lunch",
+    "count": 1
+   },
+   "learned": "start",
+   "_7a": "0.10.0"
   }
  ]
 }

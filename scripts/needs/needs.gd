@@ -11,6 +11,8 @@ var energy: float = 270.0
 var warmth: float = 100.0
 var energy_drain_on: bool = true
 var warmth_drain_on: bool = true
+var cap_mult: float = 1.0    # Phase 7: Body's swing on the energy cap (A full life only)
+var walk_mult: float = 1.0   # Phase 7: well fed after a meal (Just the job only)
 
 
 func _init(t: Tuning) -> void:
@@ -20,7 +22,7 @@ func _init(t: Tuning) -> void:
 
 
 func max_energy() -> float:
-	return tuning.num("energy.max")
+	return tuning.num("energy.max") * cap_mult
 
 
 func max_warmth() -> float:
@@ -69,7 +71,7 @@ func walk_cost(ctx: Dictionary) -> float:
 		cost *= tuning.num("energy.bad_weather_multiplier")
 	if is_chilled():
 		cost *= tuning.num("warmth.chilled_energy_multiplier")
-	return cost
+	return cost * walk_mult
 
 
 func step(ctx: Dictionary) -> void:

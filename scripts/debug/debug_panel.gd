@@ -38,6 +38,8 @@ var _hearts: SpinBox
 var _event_pick: OptionButton
 var _fest_pick: OptionButton
 var _day_pick: OptionButton
+var _wb_pick: OptionButton
+var _wb_value: SpinBox
 
 
 func setup(s: GameSession) -> void:
@@ -55,7 +57,23 @@ func setup(s: GameSession) -> void:
 	title.text = s.content.text("ui_debug_title") + " (F1)  ·  " + s.content.text("ui_version", {"v": str(ProjectSettings.get_setting("application/config/version", "0.0.0"))})
 	_vbox.add_child(title)
 
+	# Phase 7: A full life. The hidden state shows here only, never in play.
 	var r := _row()
+	_btn(r, "Full life now", func() -> void: session.wellbeing.debug_mode_now("full"))
+	_btn(r, "Job now", func() -> void: session.wellbeing.debug_mode_now("job"))
+	_btn(r, "Day off today", func() -> void: session.wellbeing.debug_day_off_today(true))
+	_btn(r, "Work today", func() -> void: session.wellbeing.debug_day_off_today(false))
+	_btn(r, "Week page", func() -> void:
+		session.wellbeing.weeks_shown.erase(session.wellbeing.week_start)
+		session.wellbeing.weekly_due = true)
+	r = _row()
+	_wb_pick = _pick(r, ["body", "mind", "heart"])
+	_wb_value = _spin(r, -1.0, 1.0, 0.0)
+	_wb_value.step = 0.05
+	_btn(r, "Set thread", func() -> void: session.wellbeing.debug_set_thread(_wb_pick.get_item_text(_wb_pick.selected), _wb_value.value))
+	_btn(r, "Threads?", func() -> void: session.message.emit(session.wellbeing.debug_text()))
+
+	r = _row()
 	_hour = _spin(r, 6, 26, 6)
 	_btn(r, "Set hour", func() -> void: session.debug_set_time(int(_hour.value) * 60))
 	_btn(r, "+block", session.debug_skip_block)

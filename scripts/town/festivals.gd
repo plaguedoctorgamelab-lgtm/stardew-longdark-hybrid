@@ -117,6 +117,7 @@ func update() -> void:
 func start(id: String) -> void:
 	var g := s()
 	active = id
+	g.wellbeing.on_festival(id)
 	g.town.place_everyone()
 	g.message.emit(content.text("fest_start", {"name": name_of(id)}))
 	g.clothes_changed.emit()   # the judge's sash, at the Big Foot Supper

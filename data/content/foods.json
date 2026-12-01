@@ -5,7 +5,8 @@
    "id": "tin_of_beans",
    "item": "tin_of_beans",
    "energy": 60,
-   "warmth": 0
+   "warmth": 0,
+   "meal": true
   },
   {
    "id": "apple",
@@ -23,7 +24,8 @@
    "id": "sandwich",
    "item": "sandwich",
    "energy": 50,
-   "warmth": 0
+   "warmth": 0,
+   "meal": true
   },
   {
    "id": "berries",
@@ -78,14 +80,16 @@
    "item": "hot_soup",
    "energy": 70,
    "warmth": 35,
-   "cooked": true
+   "cooked": true,
+   "meal": true
   },
   {
    "id": "fiddlehead_fry",
    "item": "fiddlehead_fry",
    "energy": 55,
    "warmth": 0,
-   "cooked": true
+   "cooked": true,
+   "meal": true
   },
   {
    "id": "berry_preserve",
@@ -131,25 +135,29 @@
    "id": "trail_breakfast",
    "item": "trail_breakfast",
    "energy": 90,
-   "warmth": 0
+   "warmth": 0,
+   "meal": true
   },
   {
    "id": "tamales",
    "item": "tamales",
    "energy": 120,
-   "warmth": 20
+   "warmth": 20,
+   "meal": true
   },
   {
    "id": "pozole",
    "item": "pozole",
    "energy": 100,
-   "warmth": 40
+   "warmth": 40,
+   "meal": true
   },
   {
    "id": "enchiladas",
    "item": "enchiladas",
    "energy": 140,
-   "warmth": 0
+   "warmth": 0,
+   "meal": true
   },
   {
    "id": "churros",
@@ -162,21 +170,24 @@
    "item": "tomato_soup",
    "energy": 120,
    "warmth": 60,
-   "_4b": "4b"
+   "_4b": "4b",
+   "meal": true
   },
   {
    "id": "pumpkin_pie",
    "item": "pumpkin_pie",
    "energy": 220,
    "warmth": 20,
-   "_4b": "4b"
+   "_4b": "4b",
+   "meal": true
   },
   {
    "id": "garden_salad",
    "item": "garden_salad",
    "energy": 90,
    "warmth": 0,
-   "_4b": "4b"
+   "_4b": "4b",
+   "meal": true
   },
   {
    "id": "flour",
@@ -239,14 +250,16 @@
    "item": "pancakes",
    "energy": 60,
    "warmth": 5,
-   "cooked": true
+   "cooked": true,
+   "meal": true
   },
   {
    "id": "oat_porridge",
    "item": "oat_porridge",
    "energy": 45,
    "warmth": 25,
-   "cooked": true
+   "cooked": true,
+   "meal": true
   },
   {
    "id": "bannock",
@@ -260,7 +273,8 @@
    "item": "wild_omelette",
    "energy": 55,
    "warmth": 5,
-   "cooked": true
+   "cooked": true,
+   "meal": true
   },
   {
    "id": "berry_pie",
@@ -274,7 +288,16 @@
    "item": "mushroom_toast",
    "energy": 50,
    "warmth": 5,
-   "cooked": true
+   "cooked": true,
+   "meal": true
+  },
+  {
+   "id": "packed_lunch",
+   "item": "packed_lunch",
+   "energy": 80,
+   "warmth": 0,
+   "meal": true,
+   "_7a": "0.10.0"
   }
  ]
 }

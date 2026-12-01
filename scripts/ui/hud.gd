@@ -7,6 +7,8 @@ extends CanvasLayer
 const SLOT := 18
 
 var moon_icon: TextureRect
+var face: TextureButton          # Phase 7: the ranger's face beside the clock (A full life)
+signal face_clicked
 var session: GameSession
 var root: Control
 var date_label: Label
@@ -142,6 +144,18 @@ func setup(s: GameSession, theme: Theme) -> void:
 	weather_icon.position = Vector2(458, 19 if art_sign else 15)
 	_fit_icon(weather_icon)
 	root.add_child(weather_icon)
+	# Phase 7: the face, left of the clock's sign. A click opens the journal.
+	face = TextureButton.new()
+	face.position = Vector2(364, 4)
+	face.size = Vector2(32, 32)
+	face.ignore_texture_size = true
+	face.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	face.focus_mode = Control.FOCUS_NONE
+	face.tooltip_text = s.content.text("wb_face_tip")
+	face.pressed.connect(func() -> void: face_clicked.emit())
+	face.visible = false
+	root.add_child(face)
 
 	energy_bar = _bar(Vector2(462, 196), Color(0.95, 0.8, 0.2))
 	warmth_bar = _bar(Vector2(448, 196), Color(0.95, 0.4, 0.25))
@@ -331,6 +345,11 @@ func _process(delta: float) -> void:
 	var c := session.clock
 	date_label.text = session.content.text("hud_date", {"weekday": session.content.text("day_" + c.weekday_key()), "season": session.content.text("season_" + c.season_name()).substr(0, 3), "day": c.day, "year": c.year})
 	time_label.text = c.time_text()
+	face.visible = session.wellbeing.is_full()
+	if face.visible:
+		var pic := "face_ranger_" + session.wellbeing.face
+		if Art.has_picture(pic):
+			face.texture_normal = Art.texture(pic)
 	money_label.text = session.content.text("hud_money", {"n": session.park.money.wallet})
 	weather_icon.texture = Art.texture(session.weather_icon())
 	# Phase 5b: the moon's phase beside the clock at night.

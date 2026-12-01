@@ -157,6 +157,17 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	polish = Polish.new()
 	add_child(polish)
 	polish.setup(session, self)
+	# Phase 7: the Closed today sign, hung by the park gate on a day off
+	# with nobody to cover.
+	_closed_sign = Sprite2D.new()
+	_closed_sign.texture = Art.texture("obj_sign_closed_today") if Art.has_picture("obj_sign_closed_today") else null
+	_closed_sign.centered = false
+	var gt: Array = session.world.meta.get("gate", [2, 1442])
+	_closed_sign.position = Vector2(float(gt[0]) + 2.5, float(gt[1]) + 2.0) * TILE
+	if _closed_sign.texture != null:
+		_closed_sign.offset = Vector2(-_closed_sign.texture.get_width() / 2.0, -_closed_sign.texture.get_height())
+	_closed_sign.visible = false
+	sort_root.add_child(_closed_sign)
 
 
 var _spot_sprites: Array[Sprite2D] = []
@@ -690,7 +701,12 @@ func _draw_ripple() -> void:
 	_ripple.draw_arc(c, 8.0 + k * 300.0, 0.0, TAU, 64, Color(1, 1, 1, 0.5 * (1.0 - k)), 1.0)
 
 
+var _closed_sign: Sprite2D
+
+
 func _process(delta: float) -> void:
+	if _closed_sign != null:
+		_closed_sign.visible = session.wellbeing.park_closed()
 	if session == null or not visible:
 		return
 	_time += delta

@@ -14267,6 +14267,221 @@
    "id": "town_ottoline_5",
    "text": "A good map is a kind of promise, I always say. It says: this is here, and you can come back to it.",
    "_6c": "0.9.17"
+  },
+  {
+   "id": "item_packed_lunch",
+   "text": "Packed lunch",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "recipe_packed_lunch",
+   "text": "Packed lunch",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "menu_tab_journal",
+   "text": "Journal (H)",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "sign_in_mode",
+   "text": "Way to play: {mode}",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "sign_in_day_off",
+   "text": "Usual day off: {day}",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "sign_in_season",
+   "text": "Favorite season: {season}",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_mode_full",
+   "text": "A full life",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_mode_job",
+   "text": "Just the job",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_mode_is",
+   "text": "Playing: {mode}.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_mode_next",
+   "text": "Playing: {mode}. From next week: {next}.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_switch_to",
+   "text": "Switch to {mode} next week",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_now_job",
+   "text": "Starting this week: just the job.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_starting_full",
+   "text": "Starting this week: a full life.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_well_fed",
+   "text": "Well fed. The miles go easier for a while.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_not_today",
+   "text": "Not today. It's your day off.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_face_tip",
+   "text": "How I'm doing (H)",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_tip_love",
+   "text": "{name} lets slip they'd love some {item}, if you ever have any spare.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_favorite_season_spring",
+   "text": "Spring at last! Your favorite.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_favorite_season_summer",
+   "text": "First day of summer! Your favorite.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_favorite_season_autumn",
+   "text": "Autumn's here! Your favorite.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_favorite_season_winter",
+   "text": "First day of winter! Your favorite.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_journal_title",
+   "text": "My journal",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_job_page",
+   "text": "Just the job: the park, the work and the town. No check-ins here, and no set day off, though you can always take one.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_checkin_title",
+   "text": "How I'm doing",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_thread_body",
+   "text": "Body",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_thread_mind",
+   "text": "Mind",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_thread_heart",
+   "text": "Heart",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_lately",
+   "text": "Lately",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_today_off",
+   "text": "Today's my day off.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_week_off",
+   "text": "My day off this week: {day}.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_week_off_had",
+   "text": "Had my day off this week.",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_carrying",
+   "text": "Carrying this week: {text}",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_quote_by",
+   "text": "{by}",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_week_title",
+   "text": "A new week",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_choose_off",
+   "text": "My day off this week:",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_choose_off_fest",
+   "text": "The {festival} is this week. My day off:",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_off_festival",
+   "text": "The festival day ({day})",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_off_after",
+   "text": "The day after ({day})",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_off_usual",
+   "text": "My usual day ({day})",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_carry_prompt",
+   "text": "Something to carry this week:",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_carry_placeholder",
+   "text": "(if you like)",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "wb_week_done",
+   "text": "Begin",
+   "_7a": "0.10.0"
+  },
+  {
+   "id": "recipe_use_packed_lunch",
+   "text": "A proper lunch to eat out on the trail",
+   "_7a": "0.10.0"
   }
  ]
 }

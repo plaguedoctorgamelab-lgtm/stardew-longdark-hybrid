@@ -4,6 +4,9 @@ extends Control
 ## Spec, section 1; Mark's Art Request 30 picture). One line for the
 ## ranger's name, up to 16 letters. Enter goes on once there is a name;
 ## Escape goes back to the title.
+## Phase 7 adds three lines under the name, each a click to change: the way
+## to play (A full life, the default, or Just the job), the usual day off,
+## and a favourite season.
 
 signal signed(ranger_name: String)
 signal cancelled
@@ -17,6 +20,10 @@ var content: ContentDB
 var line: LineEdit
 var hint: Label
 var _sheet: TextureRect
+var mode: String = "full"
+var day_off: int = 6
+var season: int = 0
+var _choices: Array[Button] = []
 
 
 func setup(c: ContentDB) -> void:
@@ -51,6 +58,20 @@ func setup(c: ContentDB) -> void:
 		line.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	line.text_submitted.connect(_on_submit)
 	add_child(line)
+	for k in 3:
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.position = _sheet.position + Vector2(40, sz.y * 0.6 + k * 11)
+		b.size = Vector2(sz.x - 80, 11)
+		b.add_theme_font_size_override("font_size", 7)
+		for st: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(st, INK if st == "font_color" else Color8(40, 97, 67))
+		var kk := k
+		b.pressed.connect(func() -> void: _cycle(kk))
+		add_child(b)
+		_choices.append(b)
+	_show_choices()
 	hint = Label.new()
 	hint.text = content.text("sign_in_hint")
 	hint.add_theme_color_override("font_color", Color(1, 0.97, 0.9))
@@ -66,8 +87,34 @@ func setup(c: ContentDB) -> void:
 
 func open() -> void:
 	line.text = ""
+	mode = "full"
+	day_off = 6
+	season = 0
+	_show_choices()
 	visible = true
 	line.grab_focus.call_deferred()
+
+
+func _cycle(k: int) -> void:
+	match k:
+		0:
+			mode = "job" if mode == "full" else "full"
+		1:
+			day_off = (day_off + 1) % 7
+		2:
+			season = (season + 1) % 4
+	_show_choices()
+
+
+func _show_choices() -> void:
+	if _choices.is_empty() or content == null:
+		return
+	_choices[0].text = content.text("sign_in_mode", {"mode": content.text("wb_mode_" + mode)})
+	_choices[1].text = content.text("sign_in_day_off", {"day": content.text("day_" + Town.DAYS[day_off])})
+	_choices[2].text = content.text("sign_in_season", {"season": content.text("season_" + GameClock.SEASONS[season])})
+	# Just the job has no day off and no favourite season to choose.
+	_choices[1].visible = mode == "full"
+	_choices[2].visible = mode == "full"
 
 
 ## The name as signed: trimmed, the first letter a capital.

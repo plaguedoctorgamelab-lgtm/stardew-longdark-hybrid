@@ -1,0 +1,1937 @@
+{
+ "note": "Phase 7 lines (docs/Phase 7 Voice Guide.md): kind and slot pick where a line shows. Drafts by the lab, for the designer to sample. Written by tools/gen_7a_lines.py.",
+ "rows": [
+  {
+   "id": "morning.bright.1",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You wake before the alarm, and the day looks good from here.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.2",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "The light through the window is the color of honey. You feel ready for anything.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.3",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You stretch, and nothing creaks. A good sign.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.4",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You're humming before your boots are on.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.5",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You take the porch steps two at a time.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.6",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "Even the coffee tastes better than usual.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.7",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "The day has that clean, rinsed feeling. So do you.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.8",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You catch yourself whistling at the kettle.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.9",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "Up with the birds, and not even grumpy about it.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.10",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "Some mornings just fit. This is one.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.11",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "You feel like you could walk to the far ridge before lunch.",
+   "draft": true
+  },
+  {
+   "id": "morning.bright.12",
+   "kind": "morning",
+   "slot": "bright",
+   "text": "Your hat goes on at a jaunty angle all by itself.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.1",
+   "kind": "morning",
+   "slot": "content",
+   "text": "A good night's sleep. The kettle's already calling.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.2",
+   "kind": "morning",
+   "slot": "content",
+   "text": "You feel steady this morning, like the lake before the wind gets up.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.3",
+   "kind": "morning",
+   "slot": "content",
+   "text": "Nothing special about this morning, and that's fine by you.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.4",
+   "kind": "morning",
+   "slot": "content",
+   "text": "The stove ticks, the kettle hums. An ordinary good morning.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.5",
+   "kind": "morning",
+   "slot": "content",
+   "text": "You lace your boots without hurrying.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.6",
+   "kind": "morning",
+   "slot": "content",
+   "text": "A plain sort of morning. You like those.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.7",
+   "kind": "morning",
+   "slot": "content",
+   "text": "The day's waiting outside, patient as a dog.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.8",
+   "kind": "morning",
+   "slot": "content",
+   "text": "Coffee, boots, hat. The usual order of things.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.9",
+   "kind": "morning",
+   "slot": "content",
+   "text": "You wake easy, and lie there a moment just because you can.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.10",
+   "kind": "morning",
+   "slot": "content",
+   "text": "The window's gone pale gold. Time to see what's out there.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.11",
+   "kind": "morning",
+   "slot": "content",
+   "text": "Somewhere a woodpecker has already started work. You can catch up.",
+   "draft": true
+  },
+  {
+   "id": "morning.content.12",
+   "kind": "morning",
+   "slot": "content",
+   "text": "You feel about right. Not every day needs to be more than that.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.1",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "You're up. Coffee first, then the world.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.2",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "Not your best morning, not your worst.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.3",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "The day can't decide what it wants yet. Neither can you.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.4",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "You find one sock straight away. The other takes longer.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.5",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "A middling sort of morning. The coffee will help.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.6",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "You blink at the window for a while before it blinks back.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.7",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "The kettle takes its time. So do you.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.8",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "You get there. Slowly, but you get there.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.9",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "One boot on, a pause, then the other.",
+   "draft": true
+  },
+  {
+   "id": "morning.okay.10",
+   "kind": "morning",
+   "slot": "okay",
+   "text": "The morning's a bit gray round the edges.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.1",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "You feel a bit flat this morning.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.2",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "Your boots feel heavier than they did last week.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.3",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "You lie there a minute longer than usual, listening to the stove tick.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.4",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "The coffee works, eventually.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.5",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "You yawn at the kettle. It doesn't yawn back.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.6",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "Your shoulders are still carrying yesterday.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.7",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "Getting your hat on feels like a small project.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.8",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "The bed makes a good case for staying put.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.9",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "You stand at the window a while before the day lets you in.",
+   "draft": true
+  },
+  {
+   "id": "morning.tired.10",
+   "kind": "morning",
+   "slot": "tired",
+   "text": "Everything's a little slower this morning, you included.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.1",
+   "kind": "morning",
+   "slot": "low",
+   "text": "Getting up takes longer than it should.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.2",
+   "kind": "morning",
+   "slot": "low",
+   "text": "The morning feels gray, whatever the sky says.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.3",
+   "kind": "morning",
+   "slot": "low",
+   "text": "You'd rather stay under the blanket today. Maybe go easy.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.4",
+   "kind": "morning",
+   "slot": "low",
+   "text": "The kettle boils and you watch it, not quite ready to move.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.5",
+   "kind": "morning",
+   "slot": "low",
+   "text": "It's one of those mornings. They pass.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.6",
+   "kind": "morning",
+   "slot": "low",
+   "text": "You sit on the edge of the bed for a long while.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.7",
+   "kind": "morning",
+   "slot": "low",
+   "text": "The quiet in the station feels very big this morning.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.8",
+   "kind": "morning",
+   "slot": "low",
+   "text": "You make the coffee strong. It's that kind of day.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.9",
+   "kind": "morning",
+   "slot": "low",
+   "text": "Even the birds sound far away.",
+   "draft": true
+  },
+  {
+   "id": "morning.low.10",
+   "kind": "morning",
+   "slot": "low",
+   "text": "A heavy sort of morning. Go gently.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.1",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "You woke up stiff and foggy. Maybe head home earlier tonight.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.2",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "Your back has a few things to say about the last few days.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.3",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "Your stomach growls before you're fully awake.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.4",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "Your legs feel like they walked somewhere without you.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.5",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "Everything aches a little. Nothing in particular, just everything.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.low.6",
+   "kind": "morning_thread",
+   "slot": "body.low",
+   "text": "You're running on porridge and stubbornness.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.1",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "Your legs feel like they could walk to the far ridge and back.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.2",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "You feel strong this morning, wood-splitting strong.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.3",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "You slept like a stone and woke like a sparrow.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.4",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "There's a spring in your step before you've even stepped.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.5",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "Well fed, well slept, well everything.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.body.bright.6",
+   "kind": "morning_thread",
+   "slot": "body.bright",
+   "text": "You feel solid as a fence post this morning.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.1",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "Your head's still full of yesterday's to-do list.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.2",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "Your thoughts keep wandering back to the clipboard.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.3",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "It's hard to think past the next job this morning.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.4",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "Your head feels like a drawer that won't quite close.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.5",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "You can't remember when you last looked at the sky properly.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.low.6",
+   "kind": "morning_thread",
+   "slot": "mind.low",
+   "text": "The days have been running together lately.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.1",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "Your thoughts feel clear and quiet, like after rain.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.2",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "Your head's as clear as the lake on a still day.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.3",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "You notice the frost patterns on the window, every one.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.4",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "Your mind's rested and curious this morning.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.5",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "Everything looks sharper this morning, the trees especially.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.mind.bright.6",
+   "kind": "morning_thread",
+   "slot": "mind.bright",
+   "text": "You feel unhurried, all the way down.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.1",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "The station feels very quiet lately.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.2",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "You catch yourself talking to the kettle.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.3",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "It's been a while since anyone said your name out loud.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.4",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "You set out one mug, and notice it.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.5",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "The radio's the only voice you've heard in a while.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.low.6",
+   "kind": "morning_thread",
+   "slot": "heart.low",
+   "text": "You wonder what everyone in Humdrum is up to.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.1",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "You're still smiling about supper with {friend}.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.2",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "You wake with a bit of last night's laughter still in you.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.3",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "You think of the town and feel lucky to know it.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.4",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "Someone's joke is still rattling round your head.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.5",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "You feel warm, and not just from the stove.",
+   "draft": true
+  },
+  {
+   "id": "morning_thread.heart.bright.6",
+   "kind": "morning_thread",
+   "slot": "heart.bright",
+   "text": "The station feels like part of something bigger this morning.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.1",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "You feel sharp this morning, like the day off sharpened you.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.2",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "Rested and itching to get started.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.3",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "Your hands are ready for work before your boots are on.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.4",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "You feel like you could fix three bridges before lunch.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.5",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "The break did its job. Now you can do yours.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.6",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "Back at it, and glad to be.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.7",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "Your head's clear and the tools feel light.",
+   "draft": true
+  },
+  {
+   "id": "fresh.any.8",
+   "kind": "fresh",
+   "slot": "any",
+   "text": "You look at the clipboard and actually want to start.",
+   "draft": true
+  },
+  {
+   "id": "warning.any.1",
+   "kind": "warning",
+   "slot": "any",
+   "text": "You've been running on empty a few days now.",
+   "draft": true
+  },
+  {
+   "id": "warning.any.2",
+   "kind": "warning",
+   "slot": "any",
+   "text": "Something in you is asking for a quieter day soon.",
+   "draft": true
+  },
+  {
+   "id": "warning.any.3",
+   "kind": "warning",
+   "slot": "any",
+   "text": "You feel worn thin, like an old map.",
+   "draft": true
+  },
+  {
+   "id": "warning.any.4",
+   "kind": "warning",
+   "slot": "any",
+   "text": "A quiet day soon would go down well.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_good.1",
+   "kind": "checkin",
+   "slot": "body.sleep_good",
+   "text": "Slept well most nights. It shows.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_good.2",
+   "kind": "checkin",
+   "slot": "body.sleep_good",
+   "text": "Good nights lately. The bed and I are friends again.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_good.3",
+   "kind": "checkin",
+   "slot": "body.sleep_good",
+   "text": "Proper sleep this week. Everything works better.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_poor.1",
+   "kind": "checkin",
+   "slot": "body.sleep_poor",
+   "text": "Late nights are catching up with me.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_poor.2",
+   "kind": "checkin",
+   "slot": "body.sleep_poor",
+   "text": "Not much sleep lately. My eyes feel sandy.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_poor.3",
+   "kind": "checkin",
+   "slot": "body.sleep_poor",
+   "text": "Haven't had a real night's sleep in a while.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sleep_poor.4",
+   "kind": "checkin",
+   "slot": "body.sleep_poor",
+   "text": "That wasn't really sleep, out there. My back agrees.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.regular.1",
+   "kind": "checkin",
+   "slot": "body.regular",
+   "text": "Bed at the same time most nights. It suits me.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.regular.2",
+   "kind": "checkin",
+   "slot": "body.regular",
+   "text": "Turning in at a decent hour lately. Feels good.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_good.1",
+   "kind": "checkin",
+   "slot": "body.meals_good",
+   "text": "Eating properly this week. Hot food does wonders.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_good.2",
+   "kind": "checkin",
+   "slot": "body.meals_good",
+   "text": "Three square meals most days. Who knew.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_good.3",
+   "kind": "checkin",
+   "slot": "body.meals_good",
+   "text": "Good food lately. I can feel it in my legs.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_missed.1",
+   "kind": "checkin",
+   "slot": "body.meals_missed",
+   "text": "Haven't had a proper meal since {day}.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_missed.2",
+   "kind": "checkin",
+   "slot": "body.meals_missed",
+   "text": "Didn't stop for lunch much this week.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_missed.3",
+   "kind": "checkin",
+   "slot": "body.meals_missed",
+   "text": "Lunch at three again.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_missed.4",
+   "kind": "checkin",
+   "slot": "body.meals_missed",
+   "text": "I've been eating like a raccoon lately. Odd hours, odd things.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.meals_missed.5",
+   "kind": "checkin",
+   "slot": "body.meals_missed",
+   "text": "Beans from the tin, standing up, again.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.walked.1",
+   "kind": "checkin",
+   "slot": "body.walked",
+   "text": "Lots of walking this week. My legs know it, in a good way.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.walked.2",
+   "kind": "checkin",
+   "slot": "body.walked",
+   "text": "Covered a lot of ground lately. Feels right.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.walked.3",
+   "kind": "checkin",
+   "slot": "body.walked",
+   "text": "My boots have been busy. So have I.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sat_around.1",
+   "kind": "checkin",
+   "slot": "body.sat_around",
+   "text": "Mostly sat around in town. A walk wouldn't hurt.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.sat_around.2",
+   "kind": "checkin",
+   "slot": "body.sat_around",
+   "text": "Not much moving about lately. My knees are getting ideas.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.cold.1",
+   "kind": "checkin",
+   "slot": "body.cold",
+   "text": "Been cold through more than once this week.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.cold.2",
+   "kind": "checkin",
+   "slot": "body.cold",
+   "text": "Can't quite get warm lately. The stove's working overtime.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.fair.1",
+   "kind": "checkin",
+   "slot": "body.fair",
+   "text": "Body's ticking along. No complaints.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.fair.2",
+   "kind": "checkin",
+   "slot": "body.fair",
+   "text": "Feeling about as sturdy as usual.",
+   "draft": true
+  },
+  {
+   "id": "checkin.body.fair.3",
+   "kind": "checkin",
+   "slot": "body.fair",
+   "text": "Nothing hurts much. That counts.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.day_off.1",
+   "kind": "checkin",
+   "slot": "mind.day_off",
+   "text": "The day off felt like a real day off.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.day_off.2",
+   "kind": "checkin",
+   "slot": "mind.day_off",
+   "text": "Took my day off and did nothing useful. Perfect.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.day_off.3",
+   "kind": "checkin",
+   "slot": "mind.day_off",
+   "text": "A whole day without the clipboard. My head thanks me.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.no_day_off.1",
+   "kind": "checkin",
+   "slot": "mind.no_day_off",
+   "text": "Haven't stopped all week. My head's buzzing.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.no_day_off.2",
+   "kind": "checkin",
+   "slot": "mind.no_day_off",
+   "text": "Can't remember my last day off.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.no_day_off.3",
+   "kind": "checkin",
+   "slot": "mind.no_day_off",
+   "text": "Every day's been a work day lately.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.long_days.1",
+   "kind": "checkin",
+   "slot": "mind.long_days",
+   "text": "Long days lately. The clipboard follows me to bed.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.long_days.2",
+   "kind": "checkin",
+   "slot": "mind.long_days",
+   "text": "Working till dark most days. I keep forgetting to look up.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.nature.1",
+   "kind": "checkin",
+   "slot": "mind.nature",
+   "text": "That afternoon by the {place} did me good.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.nature.2",
+   "kind": "checkin",
+   "slot": "mind.nature",
+   "text": "Took the slow way home and watched the light change.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.nature.3",
+   "kind": "checkin",
+   "slot": "mind.nature",
+   "text": "Some time out there with nothing to do. Just right.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.nature.4",
+   "kind": "checkin",
+   "slot": "mind.nature",
+   "text": "Stopped a while and listened to the trees. Should do that more.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.no_nature.1",
+   "kind": "checkin",
+   "slot": "mind.no_nature",
+   "text": "I keep forgetting to look up.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.no_nature.2",
+   "kind": "checkin",
+   "slot": "mind.no_nature",
+   "text": "Out in the park all day and hardly saw it.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.fair.1",
+   "kind": "checkin",
+   "slot": "mind.fair",
+   "text": "Head's clear enough. Things are ticking along.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.fair.2",
+   "kind": "checkin",
+   "slot": "mind.fair",
+   "text": "Nothing much on my mind. That's nice, actually.",
+   "draft": true
+  },
+  {
+   "id": "checkin.mind.fair.3",
+   "kind": "checkin",
+   "slot": "mind.fair",
+   "text": "Steady in the head lately.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friends.1",
+   "kind": "checkin",
+   "slot": "heart.friends",
+   "text": "Saw a lot of {friend} this week. Lucky me.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friends.2",
+   "kind": "checkin",
+   "slot": "heart.friends",
+   "text": "Good company lately. The town feels like home.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friends.3",
+   "kind": "checkin",
+   "slot": "heart.friends",
+   "text": "Plenty of talk this week. My face hurts from smiling.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friend_meal.1",
+   "kind": "checkin",
+   "slot": "heart.friend_meal",
+   "text": "Supper with {friend} this week. Lucky me.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friend_meal.2",
+   "kind": "checkin",
+   "slot": "heart.friend_meal",
+   "text": "Shared a meal with {friend}. Best part of the week.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.friend_meal.3",
+   "kind": "checkin",
+   "slot": "heart.friend_meal",
+   "text": "Ate with friends. Food tastes better that way.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.festival.1",
+   "kind": "checkin",
+   "slot": "heart.festival",
+   "text": "The {festival} was wonderful. I'm glad I went.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.festival.2",
+   "kind": "checkin",
+   "slot": "heart.festival",
+   "text": "The whole town at the {festival}. What a day.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.quiet.1",
+   "kind": "checkin",
+   "slot": "heart.quiet",
+   "text": "It's been a while since I talked to anyone who wasn't a visitor.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.quiet.2",
+   "kind": "checkin",
+   "slot": "heart.quiet",
+   "text": "Quiet week. The radio's been my best company.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.quiet.3",
+   "kind": "checkin",
+   "slot": "heart.quiet",
+   "text": "Haven't been into town much lately.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.missing.1",
+   "kind": "checkin",
+   "slot": "heart.missing",
+   "text": "Haven't seen {friend} in a week. I should stop by.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.missing.2",
+   "kind": "checkin",
+   "slot": "heart.missing",
+   "text": "Wonder how {friend} is getting on.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.fair.1",
+   "kind": "checkin",
+   "slot": "heart.fair",
+   "text": "Getting along with folks fine.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.fair.2",
+   "kind": "checkin",
+   "slot": "heart.fair",
+   "text": "A few good chats this week. Enough to go on.",
+   "draft": true
+  },
+  {
+   "id": "checkin.heart.fair.3",
+   "kind": "checkin",
+   "slot": "heart.fair",
+   "text": "The town's friendly. That helps.",
+   "draft": true
+  },
+  {
+   "id": "trend.up.1",
+   "kind": "trend",
+   "slot": "up",
+   "text": "Things have been getting better this week.",
+   "draft": true
+  },
+  {
+   "id": "trend.up.2",
+   "kind": "trend",
+   "slot": "up",
+   "text": "Better than last week, which is something.",
+   "draft": true
+  },
+  {
+   "id": "trend.up.3",
+   "kind": "trend",
+   "slot": "up",
+   "text": "Things are looking up lately.",
+   "draft": true
+  },
+  {
+   "id": "trend.up.4",
+   "kind": "trend",
+   "slot": "up",
+   "text": "On the mend, I think.",
+   "draft": true
+  },
+  {
+   "id": "trend.steady.1",
+   "kind": "trend",
+   "slot": "steady",
+   "text": "Pretty steady lately.",
+   "draft": true
+  },
+  {
+   "id": "trend.steady.2",
+   "kind": "trend",
+   "slot": "steady",
+   "text": "Holding about level. Fair enough.",
+   "draft": true
+  },
+  {
+   "id": "trend.steady.3",
+   "kind": "trend",
+   "slot": "steady",
+   "text": "Much the same as last week. That's alright.",
+   "draft": true
+  },
+  {
+   "id": "trend.steady.4",
+   "kind": "trend",
+   "slot": "steady",
+   "text": "Even keel, more or less.",
+   "draft": true
+  },
+  {
+   "id": "trend.down.1",
+   "kind": "trend",
+   "slot": "down",
+   "text": "I've been running a bit low lately. Maybe a quiet evening?",
+   "draft": true
+  },
+  {
+   "id": "trend.down.2",
+   "kind": "trend",
+   "slot": "down",
+   "text": "Things have been slipping a little this week.",
+   "draft": true
+  },
+  {
+   "id": "trend.down.3",
+   "kind": "trend",
+   "slot": "down",
+   "text": "Not quite myself lately.",
+   "draft": true
+  },
+  {
+   "id": "trend.down.4",
+   "kind": "trend",
+   "slot": "down",
+   "text": "A bit worn down this week.",
+   "draft": true
+  },
+  {
+   "id": "ahead.meals.1",
+   "kind": "ahead",
+   "slot": "meals",
+   "text": "If I keep skipping supper, I'll feel it by the weekend.",
+   "draft": true
+  },
+  {
+   "id": "ahead.meals.2",
+   "kind": "ahead",
+   "slot": "meals",
+   "text": "A proper hot meal soon wouldn't go amiss.",
+   "draft": true
+  },
+  {
+   "id": "ahead.meals.3",
+   "kind": "ahead",
+   "slot": "meals",
+   "text": "Maybe I'll stop for lunch tomorrow, sit down and everything.",
+   "draft": true
+  },
+  {
+   "id": "ahead.sleep.1",
+   "kind": "ahead",
+   "slot": "sleep",
+   "text": "A few more nights like these and I'll be dragging.",
+   "draft": true
+  },
+  {
+   "id": "ahead.sleep.2",
+   "kind": "ahead",
+   "slot": "sleep",
+   "text": "An early night soon would do me good.",
+   "draft": true
+  },
+  {
+   "id": "ahead.sleep.3",
+   "kind": "ahead",
+   "slot": "sleep",
+   "text": "My bed's been lonely. Maybe tonight.",
+   "draft": true
+  },
+  {
+   "id": "ahead.people.1",
+   "kind": "ahead",
+   "slot": "people",
+   "text": "I'd like to see a friendly face before the week's out.",
+   "draft": true
+  },
+  {
+   "id": "ahead.people.2",
+   "kind": "ahead",
+   "slot": "people",
+   "text": "Maybe I'll head into town for supper.",
+   "draft": true
+  },
+  {
+   "id": "ahead.people.3",
+   "kind": "ahead",
+   "slot": "people",
+   "text": "Humdrum's only down the road.",
+   "draft": true
+  },
+  {
+   "id": "ahead.rest.1",
+   "kind": "ahead",
+   "slot": "rest",
+   "text": "A day off soon would go down well.",
+   "draft": true
+  },
+  {
+   "id": "ahead.rest.2",
+   "kind": "ahead",
+   "slot": "rest",
+   "text": "The clipboard can wait a day. Probably.",
+   "draft": true
+  },
+  {
+   "id": "ahead.rest.3",
+   "kind": "ahead",
+   "slot": "rest",
+   "text": "Maybe a quiet day by the water this week.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.own.1",
+   "kind": "wake_place",
+   "slot": "own",
+   "text": "Your own bed. Nothing beats it.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.own.2",
+   "kind": "wake_place",
+   "slot": "own",
+   "text": "You wake in your own bed, the quilt just so.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.own.3",
+   "kind": "wake_place",
+   "slot": "own",
+   "text": "The station's quilt. Best sleep in the park.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.own.4",
+   "kind": "wake_place",
+   "slot": "own",
+   "text": "Home bed, home pillow, home dent in the mattress.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.cabin.1",
+   "kind": "wake_place",
+   "slot": "cabin",
+   "text": "The cabin was snug all night.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.cabin.2",
+   "kind": "wake_place",
+   "slot": "cabin",
+   "text": "A borrowed bed, but a good one.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.cabin.3",
+   "kind": "wake_place",
+   "slot": "cabin",
+   "text": "The cabin creaked all night, the way old cabins do. You slept anyway.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.cabin.4",
+   "kind": "wake_place",
+   "slot": "cabin",
+   "text": "Warm walls and a roof. That's all a ranger needs.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll.1",
+   "kind": "wake_place",
+   "slot": "bedroll",
+   "text": "A good night under the stars. The ground was kinder than expected.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll.2",
+   "kind": "wake_place",
+   "slot": "bedroll",
+   "text": "You wake to birdsong and a pine cone under your hip.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll.3",
+   "kind": "wake_place",
+   "slot": "bedroll",
+   "text": "The fire's down to embers, and the morning smells of smoke and pine.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll.4",
+   "kind": "wake_place",
+   "slot": "bedroll",
+   "text": "A fair night out. The stars kept you company.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll_poor.1",
+   "kind": "wake_place",
+   "slot": "bedroll_poor",
+   "text": "A cold, damp night in the bedroll. You're glad of the coffee.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll_poor.2",
+   "kind": "wake_place",
+   "slot": "bedroll_poor",
+   "text": "Rain found its way into the bedroll. Of course it did.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll_poor.3",
+   "kind": "wake_place",
+   "slot": "bedroll_poor",
+   "text": "Not the best night out. Your boots are still damp.",
+   "draft": true
+  },
+  {
+   "id": "wake_place.bedroll_poor.4",
+   "kind": "wake_place",
+   "slot": "bedroll_poor",
+   "text": "The ground was hard and the night was long.",
+   "draft": true
+  },
+  {
+   "id": "collapse.any.1",
+   "kind": "collapse",
+   "slot": "any",
+   "text": "You woke up stiff and foggy. Maybe head home earlier tonight.",
+   "draft": true
+  },
+  {
+   "id": "collapse.any.2",
+   "kind": "collapse",
+   "slot": "any",
+   "text": "That wasn't really sleep. Your back has opinions about it.",
+   "draft": true
+  },
+  {
+   "id": "collapse.any.3",
+   "kind": "collapse",
+   "slot": "any",
+   "text": "You came to in a borrowed bed, feeling like a wrung-out sock.",
+   "draft": true
+  },
+  {
+   "id": "collapse.any.4",
+   "kind": "collapse",
+   "slot": "any",
+   "text": "Not your finest night. Tonight can be better.",
+   "draft": true
+  },
+  {
+   "id": "collapse.any.5",
+   "kind": "collapse",
+   "slot": "any",
+   "text": "Everything aches, and your hat's somewhere under you.",
+   "draft": true
+  },
+  {
+   "id": "meal.breakfast.1",
+   "kind": "meal",
+   "slot": "breakfast",
+   "text": "Porridge and coffee on the porch. A good start.",
+   "draft": true
+  },
+  {
+   "id": "meal.breakfast.2",
+   "kind": "meal",
+   "slot": "breakfast",
+   "text": "Breakfast, hot and on time. The day can begin.",
+   "draft": true
+  },
+  {
+   "id": "meal.breakfast.3",
+   "kind": "meal",
+   "slot": "breakfast",
+   "text": "You eat at the window and watch the light come up.",
+   "draft": true
+  },
+  {
+   "id": "meal.breakfast.4",
+   "kind": "meal",
+   "slot": "breakfast",
+   "text": "A proper breakfast. The trail can wait ten minutes.",
+   "draft": true
+  },
+  {
+   "id": "meal.hot.1",
+   "kind": "meal",
+   "slot": "hot",
+   "text": "{meal}, still hot. Exactly right.",
+   "draft": true
+  },
+  {
+   "id": "meal.hot.2",
+   "kind": "meal",
+   "slot": "hot",
+   "text": "{meal}, and a second helping of quiet.",
+   "draft": true
+  },
+  {
+   "id": "meal.hot.3",
+   "kind": "meal",
+   "slot": "hot",
+   "text": "Warm all the way down.",
+   "draft": true
+  },
+  {
+   "id": "meal.hot.4",
+   "kind": "meal",
+   "slot": "hot",
+   "text": "You scrape the bowl clean.",
+   "draft": true
+  },
+  {
+   "id": "meal.outdoors.1",
+   "kind": "meal",
+   "slot": "outdoors",
+   "text": "Lunch on a log with a view of the park. Best table there is.",
+   "draft": true
+  },
+  {
+   "id": "meal.outdoors.2",
+   "kind": "meal",
+   "slot": "outdoors",
+   "text": "A packed lunch tastes better after a long climb.",
+   "draft": true
+  },
+  {
+   "id": "meal.outdoors.3",
+   "kind": "meal",
+   "slot": "outdoors",
+   "text": "You eat with your boots off and your face in the sun.",
+   "draft": true
+  },
+  {
+   "id": "meal.outdoors.4",
+   "kind": "meal",
+   "slot": "outdoors",
+   "text": "Lunch with the chipmunks. They want the crusts.",
+   "draft": true
+  },
+  {
+   "id": "meal.town.1",
+   "kind": "meal",
+   "slot": "town",
+   "text": "The diner's pie is as good as everyone says.",
+   "draft": true
+  },
+  {
+   "id": "meal.town.2",
+   "kind": "meal",
+   "slot": "town",
+   "text": "Somebody else did the cooking. Wonderful.",
+   "draft": true
+  },
+  {
+   "id": "meal.town.3",
+   "kind": "meal",
+   "slot": "town",
+   "text": "You eat slowly, listening to the town go by.",
+   "draft": true
+  },
+  {
+   "id": "meal.friend.1",
+   "kind": "meal",
+   "slot": "friend",
+   "text": "Supper with {friend}. You stayed long after the plates were empty.",
+   "draft": true
+  },
+  {
+   "id": "meal.friend.2",
+   "kind": "meal",
+   "slot": "friend",
+   "text": "{friend} tells a story with their mouth full. You laugh anyway.",
+   "draft": true
+  },
+  {
+   "id": "meal.friend.3",
+   "kind": "meal",
+   "slot": "friend",
+   "text": "Good food, better company.",
+   "draft": true
+  },
+  {
+   "id": "meal.plain.1",
+   "kind": "meal",
+   "slot": "plain",
+   "text": "Not fancy, but it'll do the job.",
+   "draft": true
+  },
+  {
+   "id": "meal.plain.2",
+   "kind": "meal",
+   "slot": "plain",
+   "text": "That hit the spot.",
+   "draft": true
+  },
+  {
+   "id": "meal.plain.3",
+   "kind": "meal",
+   "slot": "plain",
+   "text": "Food. Good.",
+   "draft": true
+  },
+  {
+   "id": "meal.plain.4",
+   "kind": "meal",
+   "slot": "plain",
+   "text": "You eat standing at the counter. It still counts.",
+   "draft": true
+  },
+  {
+   "id": "lookback.suppers.1",
+   "kind": "lookback",
+   "slot": "suppers",
+   "text": "You had supper with friends and slept well most nights.",
+   "draft": true
+  },
+  {
+   "id": "lookback.suppers.2",
+   "kind": "lookback",
+   "slot": "suppers",
+   "text": "Suppers with friends, more than once. That's a good week.",
+   "draft": true
+  },
+  {
+   "id": "lookback.slept.1",
+   "kind": "lookback",
+   "slot": "slept",
+   "text": "A week of early nights. It suited you.",
+   "draft": true
+  },
+  {
+   "id": "lookback.slept.2",
+   "kind": "lookback",
+   "slot": "slept",
+   "text": "You slept well most nights last week.",
+   "draft": true
+  },
+  {
+   "id": "lookback.slept.3",
+   "kind": "lookback",
+   "slot": "slept",
+   "text": "Your bed saw a lot of you last week, in the best way.",
+   "draft": true
+  },
+  {
+   "id": "lookback.day_off.1",
+   "kind": "lookback",
+   "slot": "day_off",
+   "text": "You took your day off and actually rested. That's harder than it sounds.",
+   "draft": true
+  },
+  {
+   "id": "lookback.day_off.2",
+   "kind": "lookback",
+   "slot": "day_off",
+   "text": "A proper day off last week. The park managed fine.",
+   "draft": true
+  },
+  {
+   "id": "lookback.day_off.3",
+   "kind": "lookback",
+   "slot": "day_off",
+   "text": "You let the clipboard rest a day. So did you.",
+   "draft": true
+  },
+  {
+   "id": "lookback.walks.1",
+   "kind": "lookback",
+   "slot": "walks",
+   "text": "Long walks and fresh air most days.",
+   "draft": true
+  },
+  {
+   "id": "lookback.walks.2",
+   "kind": "lookback",
+   "slot": "walks",
+   "text": "You covered a lot of the park last week, and saw some of it too.",
+   "draft": true
+  },
+  {
+   "id": "lookback.meals.1",
+   "kind": "lookback",
+   "slot": "meals",
+   "text": "You ate well most days last week.",
+   "draft": true
+  },
+  {
+   "id": "lookback.meals.2",
+   "kind": "lookback",
+   "slot": "meals",
+   "text": "Hot meals, most days. Your legs noticed.",
+   "draft": true
+  },
+  {
+   "id": "lookback.people.1",
+   "kind": "lookback",
+   "slot": "people",
+   "text": "You saw plenty of {friend} last week.",
+   "draft": true
+  },
+  {
+   "id": "lookback.people.2",
+   "kind": "lookback",
+   "slot": "people",
+   "text": "Good company last week. Humdrum's glad of you.",
+   "draft": true
+  },
+  {
+   "id": "lookback.festival.1",
+   "kind": "lookback",
+   "slot": "festival",
+   "text": "The {festival} was the best part of the week, and you were there for all of it.",
+   "draft": true
+  },
+  {
+   "id": "lookback.festival.2",
+   "kind": "lookback",
+   "slot": "festival",
+   "text": "You were at the {festival}. That's what the week will be remembered for.",
+   "draft": true
+  },
+  {
+   "id": "lookback.nature.1",
+   "kind": "lookback",
+   "slot": "nature",
+   "text": "That time by the water was a good idea.",
+   "draft": true
+  },
+  {
+   "id": "lookback.nature.2",
+   "kind": "lookback",
+   "slot": "nature",
+   "text": "You found time to look up last week.",
+   "draft": true
+  },
+  {
+   "id": "lookback.mixed.1",
+   "kind": "lookback",
+   "slot": "mixed",
+   "text": "Busy, but you still found an evening for yourself.",
+   "draft": true
+  },
+  {
+   "id": "lookback.mixed.2",
+   "kind": "lookback",
+   "slot": "mixed",
+   "text": "Not every day went to plan, but {day} was a good one.",
+   "draft": true
+  },
+  {
+   "id": "lookback.mixed.3",
+   "kind": "lookback",
+   "slot": "mixed",
+   "text": "Some ups, some downs, and a few good suppers.",
+   "draft": true
+  },
+  {
+   "id": "lookback.hard.1",
+   "kind": "lookback",
+   "slot": "hard",
+   "text": "A busy week. This one could be gentler.",
+   "draft": true
+  },
+  {
+   "id": "lookback.hard.2",
+   "kind": "lookback",
+   "slot": "hard",
+   "text": "Last week asked a lot of you. Here's a fresh one.",
+   "draft": true
+  },
+  {
+   "id": "lookback.hard.3",
+   "kind": "lookback",
+   "slot": "hard",
+   "text": "Some weeks are like that. This one's new.",
+   "draft": true
+  },
+  {
+   "id": "day_off.staff_note.1",
+   "kind": "day_off",
+   "slot": "staff_note",
+   "text": "A note on the table: \"We've got this, enjoy your day.\"",
+   "draft": true
+  },
+  {
+   "id": "day_off.staff_note.2",
+   "kind": "day_off",
+   "slot": "staff_note",
+   "text": "Staff left a note: \"Park's covered. Go do nothing.\"",
+   "draft": true
+  },
+  {
+   "id": "day_off.staff_note.3",
+   "kind": "day_off",
+   "slot": "staff_note",
+   "text": "A note under the mug: \"Day off, boss. We mean it.\"",
+   "draft": true
+  },
+  {
+   "id": "day_off.staff_note.4",
+   "kind": "day_off",
+   "slot": "staff_note",
+   "text": "The staff have it in hand. Today's yours.",
+   "draft": true
+  },
+  {
+   "id": "day_off.closed_note.1",
+   "kind": "day_off",
+   "slot": "closed_note",
+   "text": "Your day off. The park's closed today, and the gate says so.",
+   "draft": true
+  },
+  {
+   "id": "day_off.closed_note.2",
+   "kind": "day_off",
+   "slot": "closed_note",
+   "text": "No visitors today. The sign's up on the gate, and the park's resting too.",
+   "draft": true
+  },
+  {
+   "id": "day_off.closed_note.3",
+   "kind": "day_off",
+   "slot": "closed_note",
+   "text": "A day off. The park can mind itself for once.",
+   "draft": true
+  },
+  {
+   "id": "day_off.closed_note.4",
+   "kind": "day_off",
+   "slot": "closed_note",
+   "text": "The CLOSED TODAY sign is up. Nobody's expecting you anywhere.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.1",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "It's your day off. The park can wait till tomorrow.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.2",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "The trail will still be there tomorrow.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.3",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "Not today. Today's yours.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.4",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "You stop at the edge of the meadow. Work can wait.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.5",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "The woods will keep. Home's the other way.",
+   "draft": true
+  },
+  {
+   "id": "day_off.turn_back.6",
+   "kind": "day_off",
+   "slot": "turn_back",
+   "text": "You turn round. It's a day off, after all.",
+   "draft": true
+  },
+  {
+   "id": "day_off.no_work.1",
+   "kind": "day_off",
+   "slot": "no_work",
+   "text": "Not today. It's your day off.",
+   "draft": true
+  },
+  {
+   "id": "day_off.no_work.2",
+   "kind": "day_off",
+   "slot": "no_work",
+   "text": "That can wait till tomorrow.",
+   "draft": true
+  },
+  {
+   "id": "day_off.no_work.3",
+   "kind": "day_off",
+   "slot": "no_work",
+   "text": "Your tools are taking the day off too.",
+   "draft": true
+  },
+  {
+   "id": "day_off.wake_away.1",
+   "kind": "day_off",
+   "slot": "wake_away",
+   "text": "Your day off, and you're out in the park. Time to wander home.",
+   "draft": true
+  },
+  {
+   "id": "day_off.wake_away.2",
+   "kind": "day_off",
+   "slot": "wake_away",
+   "text": "No work today. The walk home can be slow.",
+   "draft": true
+  },
+  {
+   "id": "day_off.wake_away.3",
+   "kind": "day_off",
+   "slot": "wake_away",
+   "text": "Day off. You pack up the bedroll and head home the long way, or the short way.",
+   "draft": true
+  },
+  {
+   "id": "nudge.any.1",
+   "kind": "nudge",
+   "slot": "any",
+   "text": "Maybe I should check in with myself.",
+   "draft": true
+  },
+  {
+   "id": "nudge.any.2",
+   "kind": "nudge",
+   "slot": "any",
+   "text": "Might be worth a look at the journal.",
+   "draft": true
+  },
+  {
+   "id": "nudge.any.3",
+   "kind": "nudge",
+   "slot": "any",
+   "text": "Time for a quiet moment with the journal, maybe.",
+   "draft": true
+  }
+ ]
+}

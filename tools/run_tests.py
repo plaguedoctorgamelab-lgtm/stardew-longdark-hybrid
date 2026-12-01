@@ -5,7 +5,8 @@
    the repository.
 3. The Godot tests, headless, with no window.
 
-Run: python tools/run_tests.py [--godot PATH] [filter]
+Run: python tools/run_tests.py [--godot PATH] [--mode job|full] [filter]
+--mode full starts every test's new game in A full life (Phase 7).
 The Godot path can also be set with the GODOT environment variable.
 """
 import argparse
@@ -99,6 +100,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
     ap.add_argument("filter", nargs="?", default="")
+    ap.add_argument("--mode", choices=["job", "full"], default="job", help="the way to play new test games start in (Phase 7: every test runs in both)")
     args = ap.parse_args()
     ok = True
 
@@ -112,7 +114,9 @@ def main():
     cmd = [args.godot, "--headless", "--path", ROOT, "-s", "tests/run_tests.gd"]
     if args.filter:
         cmd += ["--", args.filter]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
+    env = dict(os.environ, SR_MODE=args.mode)
+    print("   (new games start in %s)" % ("A full life" if args.mode == "full" else "Just the job"))
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
     noise = ("leaked", "PagedAllocator", "Unreferenced static", "Thread object", "wait_to_finish", "   at: ")
     for line in (r.stdout + r.stderr).splitlines():
         if line.strip() and not any(n in line for n in noise):

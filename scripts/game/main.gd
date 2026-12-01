@@ -38,6 +38,7 @@ var pause_menu: Panel
 var book_screen: BookScreen
 var social_screen: SocialScreen
 var guide_screen: GuideScreen   # the field guide (Phase 5a), on G
+var journal: JournalScreen      # Phase 7: the check-in page (H) and the weekly page
 var lens: LensView              # binoculars and camera over the screen (Phase 5a)
 var menu_tabs: MenuTabs   # the game menu's picture tabs over the open page (0.7.9)
 var scene_player: ScenePlayer     # heart events (Phase 4b)
@@ -103,6 +104,9 @@ func _ready() -> void:
 	hud.root.add_child(lens)
 	hud.root.move_child(lens, 0)
 	lens.setup(session)
+	hud.face_clicked.connect(func() -> void:
+		if not menu_open():
+			journal.open_checkin())
 	job_note.note_clicked.connect(func(key: String) -> void:
 		if not menu_open():
 			clipboard.open(key))
@@ -294,6 +298,9 @@ func _build_menus() -> void:
 	guide_screen = GuideScreen.new()
 	root.add_child(guide_screen)
 	guide_screen.setup(session)
+	journal = JournalScreen.new()
+	root.add_child(journal)
+	journal.setup(session)
 	clipboard = ClipboardScreen.new()
 	root.add_child(clipboard)
 	clipboard.setup(session)
@@ -358,6 +365,7 @@ func _build_menus() -> void:
 	sign_in.setup(session.content)
 	sign_in.signed.connect(func(n: String) -> void:
 		session.set_ranger_name(n)
+		session.wellbeing.sign_in(sign_in.mode, sign_in.day_off, sign_in.season)
 		_after_sign_in.call())
 	sign_in.cancelled.connect(func() -> void: title_screen.visible = true)
 	_build_area_banner(root)
@@ -760,12 +768,14 @@ func _update_look() -> void:
 func open_tab(id: String) -> void:
 	if inventory_screen.visible:
 		inventory_screen.close()
-	for scr: Control in [clipboard, map_screen, social_screen, book_screen, make_sheet, guide_screen]:
+	for scr: Control in [clipboard, map_screen, social_screen, book_screen, make_sheet, guide_screen, journal]:
 		if scr.visible:
 			scr.call("close")
 	if choice_screen.visible:
 		choice_screen.close()
 	match id:
+		"journal":
+			journal.open_checkin()
 		"backpack":
 			inventory_screen.open(null, "")
 		"jobs":
@@ -800,6 +810,8 @@ func _tab_page() -> Array:
 		return ["book", Sheet.FRAME.position + Vector2(24, 4)]
 	if guide_screen.visible:
 		return ["guide", Sheet.FRAME.position + Vector2(24, 4)]
+	if journal.visible and journal.kind == "checkin":
+		return ["journal", Sheet.FRAME.position + Vector2(24, 4)]
 	return []
 
 
@@ -808,7 +820,7 @@ func menu_open() -> bool:
 		return true
 	if fortune_screen != null and fortune_screen.visible:
 		return true
-	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or (report_box != null and report_box.visible)
+	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or (report_box != null and report_box.visible)
 
 
 ## The speaker's portrait for the talk box: Mark's portrait in the mood
@@ -976,13 +988,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_TAB:
 		var pg := _tab_page()
 		if not pg.is_empty():
-			var order := ["backpack", "jobs", "map", "people", "crafting", "book", "guide"]
+			var order := ["backpack", "jobs", "map", "people", "crafting", "book", "guide", "journal"]
 			var d := -1 if (event as InputEventKey).shift_pressed else 1
 			open_tab(order[(order.find(pg[0]) + order.size() + d) % order.size()])
 			get_viewport().set_input_as_handled()
 			return
 	if clipboard.visible:
 		clipboard.handle(event)
+		return
+	# Phase 7: the journal. The weekly page closes in one tap.
+	if journal.visible and not dialog.visible:
+		journal.handle(event)
 		return
 	if make_sheet.visible and not dialog.visible:
 		make_sheet.handle(event)
@@ -1081,6 +1097,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("book") and not menu_open():
 		book_screen.open()
 		return
+	if event.is_action_pressed("journal") and not menu_open():
+		journal.open_checkin()
+		return
 	if event.is_action_pressed("guide") and not menu_open():
 		guide_screen.open()
 		return
@@ -1152,6 +1171,10 @@ func _process(delta: float) -> void:
 		for id: String in session.recipes_new:
 			hud.show_toast(make_sheet.picture_of(id) if session.content.has("recipes", id) else "", session.content.text(session.content.row("recipes", id)["name"]))
 		session.recipes_new.clear()
+	# Phase 7: the weekly page, on a week's first morning, once the
+	# wake-up note is read.
+	if not menu_open() and session.pending_confirm == "" and session.wellbeing.weekly_due:
+		journal.open_weekly()
 	# Finishing cards wait until play resumes: never over a dialog, menu,
 	# sleep or a collapse. Several show one after another, then one map.
 	if not menu_open() and session.pending_confirm == "":

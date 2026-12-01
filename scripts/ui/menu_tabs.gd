@@ -16,6 +16,7 @@ const TABS := [
 	["crafting", ["ui_patch_make", "item_hammer"], "menu_tab_crafting", Color8(157, 102, 62)],
 	["book", ["ui_patch_book", "ui_tab_book"], "menu_tab_book", Color8(120, 92, 150)],
 	["guide", ["clip_guide", "guide_tab_animals"], "menu_tab_guide", Color8(70, 124, 96)],
+	["journal", ["face_ranger_content", "thread_mind"], "menu_tab_journal", Color8(214, 168, 96)],
 ]
 const R := 10.0          # a patch's radius
 const R_OPEN := 12.0
@@ -89,8 +90,9 @@ func _draw() -> void:
 		var open := str(TABS[i][0]) == current
 		var r := R_OPEN if open else R
 		var c := _center(i) + (Vector2(0, 0) if open else Vector2(0, 1))
-		var art: String = "ui_patch_" + str(["pack", "jobs", "map", "town", "make", "book", "guide"][i])
-		if Art.has_picture(art):
+		var patches := ["pack", "jobs", "map", "town", "make", "book", "guide"]
+		var art: String = "ui_patch_" + str(patches[i]) if i < patches.size() else ""
+		if art != "" and Art.has_picture(art):
 			# Mark's patches (Art Request 22): the open one bigger, the rest
 			# a touch dimmer until pointed at.
 			var s := 24.0   # pixel for pixel, so the stitching stays crisp

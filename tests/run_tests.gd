@@ -54,6 +54,9 @@ func _run() -> void:
 					print("        - %s" % msg)
 		if suite.has_method("cleanup"):
 			suite.call("cleanup")
+		# The file's games are done with: let them go (0.10.0).
+		suite = null
+		GameSession.release_all()
 	print("")
 	print("%d passed, %d failed  (%.1f s)" % [passed, failed.size(), (Time.get_ticks_msec() - started) / 1000.0])
 	for f in failed:

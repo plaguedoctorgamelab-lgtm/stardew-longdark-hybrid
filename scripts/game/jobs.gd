@@ -677,6 +677,9 @@ func spot_blocks_dig(t: Vector2i) -> bool:
 ## cleaned, a badger shooed, a survey done, a stove lit, a party talked to,
 ## a can emptied. data: {pos, pad, place, structure, party}.
 func event(kind: String, data: Dictionary) -> void:
+	# Phase 7: on a day off no job is given, finished or rewarded.
+	if s() != null and s().wellbeing != null and s().wellbeing.is_day_off():
+		return
 	for k: String in order:
 		if not is_active(k):
 			continue
@@ -1186,6 +1189,8 @@ func update(_force: bool = false) -> void:
 	if g == null:
 		return
 	_watch_landmarks()
+	if g.wellbeing != null and g.wellbeing.is_day_off():
+		return
 	_appear()
 	_notice()
 	_lost_party()
@@ -1571,10 +1576,28 @@ func retire(k: String) -> void:
 ## topped up to their targets.
 func morning(first_of_season: bool) -> void:
 	var g := s()
+	# Phase 7: a day off holds the morning's new jobs (and a season's turn)
+	# until the next working morning.
+	if g.wellbeing != null and g.wellbeing.is_day_off():
+		if first_of_season:
+			flags["held_season_turn"] = true
+		flags["held_morning"] = true
+		return
+	if flags.has("held_season_turn"):
+		flags.erase("held_season_turn")
+		first_of_season = true
+	flags.erase("held_morning")
 	if first_of_season and g.clock.absolute_day() > 1:
 		_season_turn()
 	_draw_templates()
 	update(true)
+
+
+## Phase 7: today stopped being a day off (the weekly page chose another
+## day): the morning that was held happens now.
+func release_held() -> void:
+	if flags.has("held_morning"):
+		morning(false)
 
 
 func _season_turn() -> void:

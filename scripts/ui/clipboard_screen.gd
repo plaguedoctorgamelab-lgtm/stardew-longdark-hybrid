@@ -130,6 +130,9 @@ func _button(pos: Vector2, action: Callable) -> Button:
 
 
 ## Opens at a job, or at the pinned job, or the first in the list.
+var _day_off_stamp: TextureRect
+
+
 func open(key: String = "") -> void:
 	visible = true
 	if key != "" and session.jobs.known.has(key):
@@ -173,6 +176,20 @@ func refresh() -> void:
 		b.add_theme_color_override("font_hover_color", KitStyle.TEXT_LIGHT if open_tab else KitStyle.INK)
 	_fill_list(keys)
 	_fill_detail()
+	# Phase 7: on the ranger's day off the clipboard is stamped Day off.
+	if _day_off_stamp == null:
+		_day_off_stamp = TextureRect.new()
+		_day_off_stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_day_off_stamp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if Art.has_picture("stamp_day_off"):
+			_day_off_stamp.texture = Art.texture("stamp_day_off")
+		_day_off_stamp.size = Vector2(96, 24)
+		_day_off_stamp.pivot_offset = Vector2(48, 12)
+		_day_off_stamp.rotation = -0.12
+		_day_off_stamp.position = Vector2(FRAME.get_center().x - 48 + 70, FRAME.position.y + 52)
+		add_child(_day_off_stamp)
+	_day_off_stamp.visible = session.wellbeing.is_day_off()
+	move_child(_day_off_stamp, get_child_count() - 1)
 	_empty.visible = keys.is_empty()
 	_empty.text = session.content.text("jt_empty_" + tab)
 	for st in _stamps.get_children():

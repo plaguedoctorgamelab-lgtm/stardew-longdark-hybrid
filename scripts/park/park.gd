@@ -2160,11 +2160,30 @@ func _morning() -> void:
 	for p: Dictionary in parties:
 		if p["state"] == "camp":
 			_plan_camp_day(p)
-	_plan_arrivals()
-	_book_cabin()
+	# Phase 7: the ranger's day off with nobody to cover: the gate is shut,
+	# no visitors come and nothing is earned.
+	if s().wellbeing != null and s().wellbeing.park_closed():
+		schedule = []
+	else:
+		_plan_arrivals()
+		_book_cabin()
 	if not unread_cards().is_empty():
 		morning_lines.append(content.text("msg_cards_waiting"))
 	changed.emit()
+
+
+## Phase 7: the weekly page made today the day off: nobody more arrives.
+func close_today() -> void:
+	if s().wellbeing.park_closed():
+		schedule = []
+		changed.emit()
+
+
+## Phase 7: today is a working day after all: the day's visitors are planned.
+func reopen_today() -> void:
+	if schedule.is_empty():
+		_plan_arrivals()
+		changed.emit()
 
 
 func _pay_wages() -> void:

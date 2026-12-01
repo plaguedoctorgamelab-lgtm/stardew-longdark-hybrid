@@ -1945,6 +1945,14 @@
    "stack": 1,
    "icon": "item_thermos",
    "_6c": "0.9.17"
+  },
+  {
+   "id": "packed_lunch",
+   "name": "item_packed_lunch",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_packed_lunch",
+   "_7a": "0.10.0"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

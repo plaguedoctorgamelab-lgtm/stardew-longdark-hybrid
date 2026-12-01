@@ -128,9 +128,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.7.x | the rest of Phase 4, Humdrum |
 | 0.8.x | Phase 5, Creatures and night |
 | 0.9.x | Phase 6, The whole forest |
-| 0.10.x | Phase 7, Year one polish |
-| 0.11.x to 0.14.x | Phases 8 to 11, one region each |
+| 0.10.x | Phase 7, A full life |
+| 0.11.x | Phase 8, Year one polish |
+| 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
+
+### 0.10.0 (30 November 2026): Phase 7a, A full life, stage one
+
+Built from `docs/Phase 7 Spec.md` and Mark's `docs/Phase 7 Voice Guide.md` (all suggestions taken), with his Art Request 33 sheets K1 and K2. Details, the impact survey and what to test: `docs/status/phase_7a_status.md`.
+
+- **Two ways to play,** chosen on the sign-in sheet with the usual day off and a favourite season: A full life (the default) or Just the job (today's game, plus a "well fed" meal buff). Switching takes effect next week. Old saves play Just the job.
+- **Body, Mind and Heart** over a rolling week, worked out on waking and at one o'clock; **the face** beside the clock (Mark's five); **How I'm doing** on Mark's notebook spread (H, the face, or the new eighth menu patch). No numbers anywhere.
+- **Sleep and meals:** bedtime, length and where; meals told apart from snacks; the **packed lunch** (a sandwich and an apple). Collapse counts as a poor night, rescue unchanged.
+- **The week:** the weekly page from week two (Mark's seasonal pictures, a quote, the week looked back on, the day off to choose, something to carry). **The day off:** the clipboard stamped, no jobs, the park beyond home closed to the ranger, the CLOSED TODAY sign and no visitors unless staff cover. Festival weeks offer the festival day or the day after.
+- **Bright and stormy sides:** Body's energy cap, Mind's work speed and fresh focus, Heart's gift tips.
+- 276 draft lines and 30 quotes (`tools/gen_7a_lines.py`); `tools/sample_lines.py` makes the 30-line sample sheet; `tools/cut_ar33.py` cuts AR33. Tests: `tests/test_full_life_7a.gd`, and `python tools/run_tests.py --mode full` runs the whole suite in A full life.
+- **Fix (tests):** every test game stayed in memory (about 24 MB each, held by its own signal links), and the full run had begun to crash near the end. The runner now lets each file's games go (`GameSession.release_all`); `tests/support/probe_memory.gd` measures it.
 
 ### 0.9.18 (30 November 2026): the Phase 7 spec and Art Request 33
 

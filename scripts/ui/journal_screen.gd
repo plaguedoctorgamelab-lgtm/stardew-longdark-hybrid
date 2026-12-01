@@ -1,0 +1,304 @@
+class_name JournalScreen
+extends Control
+## Phase 7, A full life: the ranger's journal, open on Mark's notebook
+## spread (Art Request 33, K1). Two pages it shows:
+## - "How I'm doing", the check-in page (H, the face by the clock, or the
+##   menu's Journal patch): a little sky for each of Body, Mind and Heart
+##   with a line or two in the ranger's own words, which way things are
+##   heading, a gentle look ahead when something is slipping, the week's day
+##   off, and the way to play.
+## - The weekly page, on waking on a week's first morning: a picture and a
+##   quote, the week just gone in a line or two, the day off to choose, and
+##   something to carry this week. Enter or the stamp closes it in one go.
+## No numbers anywhere: the page reads like a journal, never a dashboard.
+
+signal closed
+
+const PAGE_AT := Vector2(80, 44)
+const INK := Color8(58, 44, 40)
+const SOFT := Color8(110, 92, 80)
+const LEFT := Rect2(98, 56, 132, 150)    # the left page's writing space
+const RIGHT := Rect2(250, 56, 134, 150)
+
+var session: GameSession
+var kind: String = "checkin"   # "checkin" or "weekly"
+var _box: Control              # everything written on the pages, rebuilt each time
+var _intent: LineEdit
+var _quote_id: String = ""
+
+
+func setup(s: GameSession) -> void:
+	session = s
+	size = Vector2(480, 270)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	visible = false
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.size = size
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	var page := TextureRect.new()
+	page.position = PAGE_AT
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Art.has_picture("journal_page"):
+		page.texture = Art.texture("journal_page")
+	else:
+		var p := Panel.new()
+		p.position = PAGE_AT
+		p.size = Vector2(320, 173)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(p)
+	add_child(page)
+	_box = Control.new()
+	_box.size = size
+	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_box)
+
+
+func open_checkin() -> void:
+	kind = "checkin"
+	visible = true
+	_build()
+
+
+func open_weekly() -> void:
+	kind = "weekly"
+	visible = true
+	_build()
+
+
+func close() -> void:
+	if not visible:
+		return
+	if kind == "weekly":
+		_finish_weekly()
+	visible = false
+	closed.emit()
+
+
+func _build() -> void:
+	for c: Node in _box.get_children():
+		c.queue_free()
+	_intent = null
+	if kind == "weekly":
+		_weekly()
+	elif session.wellbeing.is_full():
+		_checkin()
+	else:
+		_job_page()
+
+
+# --- pieces ---------------------------------------------------------------------------------
+
+func _label(t: String, at: Vector2, w: float, sz: int = 8, col: Color = INK, centre: bool = false) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", sz)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_constant_override("line_spacing", -1)
+	if centre:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_box.add_child(l)
+	# Wrapping needs the width set once the label is in place.
+	l.custom_minimum_size = Vector2(w, 0)
+	l.position = at
+	l.size = Vector2(w, 0)
+	return l
+
+
+func _pic(name: String, at: Vector2, sz: Vector2) -> TextureRect:
+	var r := TextureRect.new()
+	r.position = at
+	r.size = sz
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Art.has_picture(name):
+		r.texture = Art.texture(name)
+	_box.add_child(r)
+	return r
+
+
+func _button(t: String, at: Vector2, w: float, on: bool, action: Callable, enabled: bool = true) -> Button:
+	var b := Button.new()
+	b.text = ("[" + t + "]") if on else t
+	b.focus_mode = Control.FOCUS_NONE
+	b.flat = true
+	b.disabled = not enabled
+	b.clip_text = true
+	for st: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.add_theme_font_size_override("font_size", 7)
+	b.add_theme_color_override("font_color", Color8(40, 97, 67) if on else INK)
+	b.add_theme_color_override("font_hover_color", Color8(40, 97, 67))
+	b.add_theme_color_override("font_pressed_color", Color8(40, 97, 67))
+	b.add_theme_color_override("font_disabled_color", Color(INK, 0.35))
+	b.pressed.connect(action)
+	_box.add_child(b)
+	b.custom_minimum_size = Vector2(w, 11)
+	b.position = at
+	b.size = Vector2(w, 11)
+	return b
+
+
+## How tall a label will be once wrapped, so the next can go under it.
+func _h(l: Label) -> float:
+	var f := l.get_theme_font("font")
+	var fs := l.get_theme_font_size("font_size")
+	if f == null:
+		return 10.0
+	return maxf(8.0, f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, l.size.x, fs).y - 1.0)
+
+
+func _day_name(weekday: int) -> String:
+	return session.content.text("day_" + Town.DAYS[posmod(weekday, 7)])
+
+
+# --- the check-in page ----------------------------------------------------------------------
+
+func _checkin() -> void:
+	var wb := session.wellbeing
+	var c := session.content
+	var data := wb.checkin()
+	_label(c.text("wb_checkin_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
+	var y := LEFT.position.y + 14
+	for th: String in Wellbeing.THREADS:
+		var row: Dictionary = data[th]
+		_pic("sky_thread_" + str(row["sky"]), Vector2(LEFT.position.x, y), Vector2(40, 20))
+		_pic("thread_" + th, Vector2(LEFT.position.x + 30, y + 12), Vector2(12, 12))
+		_label(c.text("wb_thread_" + th), Vector2(LEFT.position.x, y + 22), 40, 7, SOFT, true)
+		var lines: Array = row["lines"]
+		if not lines.is_empty():
+			_label(str(lines[0]), Vector2(LEFT.position.x + 45, y - 1), LEFT.size.x - 45, 7)
+		y += 46
+	# The right page: which way things are heading, a look ahead, the week.
+	var r := RIGHT.position
+	_label(c.text("wb_lately"), r + Vector2(0, -2), RIGHT.size.x, 10, INK, true)
+	var ry := r.y + 14
+	# A second line for one thread, when there is one, then the trend.
+	var more: Array = []
+	for th: String in Wellbeing.THREADS:
+		var lines: Array = data[th]["lines"]
+		if lines.size() > 1 and more.is_empty():
+			more.append(str(lines[1]))
+	for t: String in more + [str(data["trend"]), str(data["ahead"])]:
+		if t == "":
+			continue
+		var l := _label(t, Vector2(r.x, ry), RIGHT.size.x, 7)
+		ry += _h(l) + 4
+	ry = maxf(ry + 4, r.y + 68)
+	var off_line := c.text("wb_today_off") if wb.is_day_off() else c.text("wb_week_off", {"day": _day_name(wb.off_day - wb.week_start)})
+	if wb.off_day < session.clock.absolute_day():
+		off_line = c.text("wb_week_off_had")
+	var l2 := _label(off_line, Vector2(r.x, ry), RIGHT.size.x, 7)
+	ry += _h(l2) + 3
+	if wb.intention != "":
+		var l3 := _label(c.text("wb_carrying", {"text": wb.intention}), Vector2(r.x, ry), RIGHT.size.x, 7, SOFT)
+		ry += _h(l3) + 3
+	_mode_line(Vector2(r.x, RIGHT.end.y - 36))
+
+
+## The way to play, and the switch (it takes effect next week).
+func _mode_line(at: Vector2) -> void:
+	var wb := session.wellbeing
+	var c := session.content
+	var now := c.text("wb_mode_" + wb.mode)
+	var t := c.text("wb_mode_is", {"mode": now})
+	if wb.pending_mode != "":
+		t = c.text("wb_mode_next", {"mode": now, "next": c.text("wb_mode_" + wb.pending_mode)})
+	_label(t, at, RIGHT.size.x, 7, SOFT)
+	var other := "job" if wb.mode_shown() == "full" else "full"
+	_button(c.text("wb_switch_to", {"mode": c.text("wb_mode_" + other)}), at + Vector2(0, 14), RIGHT.size.x, false, func() -> void:
+		wb.choose_mode(other)
+		_build())
+
+
+## Just the job: no check-in, only the way to play and its switch.
+func _job_page() -> void:
+	var c := session.content
+	_label(c.text("wb_journal_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
+	_label(c.text("wb_job_page"), LEFT.position + Vector2(0, 16), LEFT.size.x, 8)
+	_mode_line(RIGHT.position + Vector2(0, 40))
+
+
+# --- the weekly page ----------------------------------------------------------------------
+
+func _weekly() -> void:
+	var wb := session.wellbeing
+	var c := session.content
+	var q := wb.weekly_quote()
+	_quote_id = str(q.get("id", ""))
+	_pic(wb.weekly_picture(), Vector2(LEFT.position.x + (LEFT.size.x - 96) / 2.0, LEFT.position.y), Vector2(96, 64))
+	if not q.is_empty():
+		var l := _label(str(q["text"]).replace(" / ", "\n"), Vector2(LEFT.position.x, LEFT.position.y + 70), LEFT.size.x, 7, INK, true)
+		_label(c.text("wb_quote_by", {"by": str(q["by"])}), Vector2(LEFT.position.x, LEFT.position.y + 72 + _h(l)), LEFT.size.x, 7, SOFT, true)
+	var r := RIGHT.position
+	_label(c.text("wb_week_title"), r + Vector2(0, -2), RIGHT.size.x, 10, INK, true)
+	var y := r.y + 13
+	if wb.switched_on:
+		var ls := _label(c.text("wb_starting_full"), Vector2(r.x, y), RIGHT.size.x, 7)
+		y += _h(ls) + 2
+	for line: String in wb.look_back():
+		var l := _label(line, Vector2(r.x, y), RIGHT.size.x, 7)
+		y += _h(l) + 2
+	y = maxf(y + 2, r.y + 52)
+	var fest := wb.festival_this_week()
+	_label(c.text("wb_choose_off_fest", {"festival": session.festivals.name_of(str(fest["id"]))}) if not fest.is_empty() else c.text("wb_choose_off"), Vector2(r.x, y), RIGHT.size.x, 7, SOFT)
+	y += 11
+	var chosen := wb.off_day - wb.week_start
+	if fest.is_empty():
+		for d in 7:
+			var dd := d
+			_button(_day_name(d).left(2), Vector2(r.x + d * 19, y), 18, d == chosen, func() -> void:
+				wb.choose_day_off(dd)
+				_build(), wb.week_start + d >= session.clock.absolute_day())
+		y += 15
+	else:
+		for o: Array in wb.week_options():
+			var dd := int(o[0])
+			_button(c.text(str(o[1]), {"day": _day_name(dd)}), Vector2(r.x, y), RIGHT.size.x, dd == chosen, func() -> void:
+				wb.choose_day_off(dd)
+				_build(), wb.week_start + dd >= session.clock.absolute_day())
+			y += 13
+		y += 2
+	_label(c.text("wb_carry_prompt"), Vector2(r.x, y), RIGHT.size.x, 7, SOFT)
+	y += 10
+	_intent = LineEdit.new()
+	_intent.position = Vector2(r.x, y)
+	_intent.size = Vector2(RIGHT.size.x, 12)
+	_intent.max_length = 60
+	_intent.placeholder_text = c.text("wb_carry_placeholder")
+	_intent.flat = true
+	_intent.text = wb.intention
+	_intent.add_theme_font_size_override("font_size", 7)
+	_intent.add_theme_color_override("font_color", INK)
+	_intent.add_theme_color_override("font_placeholder_color", Color(INK, 0.4))
+	for st: String in ["normal", "focus", "read_only"]:
+		_intent.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	_intent.text_submitted.connect(func(_t: String) -> void: close())
+	_box.add_child(_intent)
+	_button(c.text("wb_week_done"), Vector2(r.x + RIGHT.size.x - 50, RIGHT.end.y - 16), 50, true, close)
+
+
+func _finish_weekly() -> void:
+	var wb := session.wellbeing
+	if _quote_id != "":
+		wb.use_quote(_quote_id)
+	wb.weekly_done(_intent.text if _intent != null else "")
+
+
+## Keys while open: Enter or Escape closes (the weekly page in one tap);
+## H closes the check-in page.
+func handle(event: InputEvent) -> bool:
+	if not visible:
+		return false
+	if _intent != null and _intent.has_focus() and not event.is_action_pressed("ui_cancel"):
+		return false
+	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("confirm") or event.is_action_pressed("journal") or event.is_action_pressed("ui_accept"):
+		close()
+		return true
+	return false

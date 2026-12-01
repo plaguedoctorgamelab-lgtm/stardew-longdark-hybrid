@@ -1,0 +1,215 @@
+{
+ "note": "The weekly page's quotes: public-domain writers by season, and words from the game's world once unlocked. Never repeated within a year. Written by tools/gen_7a_lines.py.",
+ "rows": [
+  {
+   "id": "quote_01",
+   "season": "spring",
+   "text": "To me every hour of the light and dark is a miracle.",
+   "by": "Walt Whitman",
+   "unlock": ""
+  },
+  {
+   "id": "quote_02",
+   "season": "spring",
+   "text": "Come forth into the light of things, / Let Nature be your teacher.",
+   "by": "William Wordsworth",
+   "unlock": ""
+  },
+  {
+   "id": "quote_03",
+   "season": "spring",
+   "text": "If we had no winter, the spring would not be so pleasant.",
+   "by": "Anne Bradstreet",
+   "unlock": ""
+  },
+  {
+   "id": "quote_04",
+   "season": "spring",
+   "text": "Hope is the thing with feathers / That perches in the soul.",
+   "by": "Emily Dickinson",
+   "unlock": ""
+  },
+  {
+   "id": "quote_05",
+   "season": "spring",
+   "text": "Heaven is under our feet as well as over our heads.",
+   "by": "Henry David Thoreau",
+   "unlock": ""
+  },
+  {
+   "id": "quote_06",
+   "season": "spring",
+   "text": "To the attentive eye, each moment of the year has its own beauty.",
+   "by": "Ralph Waldo Emerson",
+   "unlock": ""
+  },
+  {
+   "id": "quote_07",
+   "season": "spring",
+   "text": "I go to nature to be soothed and healed, and to have my senses put in order.",
+   "by": "John Burroughs",
+   "unlock": ""
+  },
+  {
+   "id": "quote_08",
+   "season": "summer",
+   "text": "In every walk with nature one receives far more than he seeks.",
+   "by": "John Muir",
+   "unlock": ""
+  },
+  {
+   "id": "quote_09",
+   "season": "summer",
+   "text": "The mountains are calling and I must go.",
+   "by": "John Muir",
+   "unlock": ""
+  },
+  {
+   "id": "quote_10",
+   "season": "summer",
+   "text": "A lake is the landscape's most beautiful and expressive feature. It is earth's eye.",
+   "by": "Henry David Thoreau",
+   "unlock": ""
+  },
+  {
+   "id": "quote_11",
+   "season": "summer",
+   "text": "To make a prairie it takes a clover and one bee, / One clover, and a bee, / And revery.",
+   "by": "Emily Dickinson",
+   "unlock": ""
+  },
+  {
+   "id": "quote_12",
+   "season": "summer",
+   "text": "Now I see the secret of the making of the best persons, it is to grow in the open air and to eat and sleep with the earth.",
+   "by": "Walt Whitman",
+   "unlock": ""
+  },
+  {
+   "id": "quote_13",
+   "season": "summer",
+   "text": "I believe a leaf of grass is no less than the journey-work of the stars.",
+   "by": "Walt Whitman",
+   "unlock": ""
+  },
+  {
+   "id": "quote_14",
+   "season": "autumn",
+   "text": "Season of mists and mellow fruitfulness.",
+   "by": "John Keats",
+   "unlock": ""
+  },
+  {
+   "id": "quote_15",
+   "season": "autumn",
+   "text": "October is the month for painted leaves.",
+   "by": "Henry David Thoreau",
+   "unlock": ""
+  },
+  {
+   "id": "quote_16",
+   "season": "autumn",
+   "text": "Delicious autumn! My very soul is wedded to it.",
+   "by": "George Eliot",
+   "unlock": ""
+  },
+  {
+   "id": "quote_17",
+   "season": "autumn",
+   "text": "Loss is nothing else but change, and change is Nature's delight.",
+   "by": "Marcus Aurelius",
+   "unlock": ""
+  },
+  {
+   "id": "quote_18",
+   "season": "autumn",
+   "text": "As long as you live, keep learning how to live.",
+   "by": "Seneca",
+   "unlock": ""
+  },
+  {
+   "id": "quote_19",
+   "season": "autumn",
+   "text": "Nature always wears the colors of the spirit.",
+   "by": "Ralph Waldo Emerson",
+   "unlock": ""
+  },
+  {
+   "id": "quote_20",
+   "season": "winter",
+   "text": "If Winter comes, can Spring be far behind?",
+   "by": "Percy Bysshe Shelley",
+   "unlock": ""
+  },
+  {
+   "id": "quote_21",
+   "season": "winter",
+   "text": "The woods are lovely, dark and deep, / But I have promises to keep.",
+   "by": "Robert Frost",
+   "unlock": ""
+  },
+  {
+   "id": "quote_22",
+   "season": "winter",
+   "text": "Live in each season as it passes; breathe the air, drink the drink, taste the fruit.",
+   "by": "Henry David Thoreau",
+   "unlock": ""
+  },
+  {
+   "id": "quote_23",
+   "season": "winter",
+   "text": "Very little is needed to make a happy life.",
+   "by": "Marcus Aurelius",
+   "unlock": ""
+  },
+  {
+   "id": "quote_24",
+   "season": "winter",
+   "text": "We suffer more often in imagination than in reality.",
+   "by": "Seneca",
+   "unlock": ""
+  },
+  {
+   "id": "quote_25",
+   "season": "winter",
+   "text": "We need the tonic of wildness.",
+   "by": "Henry David Thoreau",
+   "unlock": ""
+  },
+  {
+   "id": "quote_26",
+   "season": "winter",
+   "text": "Forever is composed of nows.",
+   "by": "Emily Dickinson",
+   "unlock": ""
+  },
+  {
+   "id": "quote_27",
+   "season": "any",
+   "text": "Leave the trail a little better than you found it. That goes for you, too.",
+   "by": "The Chief",
+   "unlock": "town_open"
+  },
+  {
+   "id": "quote_28",
+   "season": "any",
+   "text": "My father always said: leave every campsite better than you found it.",
+   "by": "Dad, as I remember it",
+   "unlock": "town_open"
+  },
+  {
+   "id": "quote_29",
+   "season": "any",
+   "text": "Mom always said a cup of tea fixes most things, and the rest can wait till morning.",
+   "by": "Mom, as I remember it",
+   "unlock": "town_open"
+  },
+  {
+   "id": "quote_30",
+   "season": "any",
+   "text": "Rangers who rest are rangers who last.",
+   "by": "The Chief",
+   "unlock": "town_open"
+  }
+ ]
+}

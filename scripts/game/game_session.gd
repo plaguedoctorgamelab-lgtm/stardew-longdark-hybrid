@@ -174,12 +174,47 @@ var creatures: Creatures
 var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the land's seasons
 var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
 var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
+var wellbeing: Wellbeing         # Phase 7: A full life, Body, Mind and Heart, the week and its day off
 var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
 
+## Every game made, weakly, so the test runner can let them go (0.10.0):
+## the signal links a game makes to its own parts keep it alive otherwise,
+## about 24 MB a game, and a full test run ran out of memory.
+static var _made: Array = []
+
+
+## Cuts every signal link on this game and its parts, so it can be freed.
+## Only for games that are finished with (the test runner's).
+func release() -> void:
+	for p: Dictionary in get_property_list():
+		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE == 0:
+			continue
+		var v: Variant = get(p["name"])
+		if v is Object and is_instance_valid(v):
+			_cut_links(v)
+	_cut_links(self)
+
+
+static func _cut_links(o: Object) -> void:
+	for sig: Dictionary in o.get_signal_list():
+		for c: Dictionary in o.get_signal_connection_list(sig["name"]):
+			o.disconnect(sig["name"], c["callable"])
+
+
+## Lets go of every game made so far.
+static func release_all() -> void:
+	for w: WeakRef in _made:
+		var g: GameSession = w.get_ref()
+		if g != null:
+			g.release()
+	_made.clear()
+
+
 func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = ContentDB.CONTENT_DIR, world_dir: String = WorldData.WORLD_DIR) -> void:
+	_made.append(weakref(self))
 	tuning = Tuning.new(tuning_path)
 	content = ContentDB.new(content_dir)
 	world = WorldData.new(world_dir)
@@ -246,6 +281,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 			(interiors[pc["room"]] as InteriorLayout).furniture.append(pc["row"])
 	(interiors[Home.STATION] as InteriorLayout).furniture.append({"id": "floorboard", "kind": "floorboard", "pos": [8, 9], "size": [1, 1], "sprite": "obj_loose_board", "walk": true})
 	areas = Areas.new(self)
+	wellbeing = Wellbeing.new(self)
+	clock.hour_passed.connect(_on_hour_wellbeing)
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
 
@@ -336,6 +373,7 @@ func new_game(new_seed: int = -1) -> void:
 	for sh: String in shelter_homes:
 		(shelter_homes[sh] as Home).new_game()
 	garden.new_game()
+	wellbeing.new_game()
 	_after_home()
 
 
@@ -414,6 +452,7 @@ func to_dict() -> Dictionary:
 		"vehicles": vehicles.to_dict(),
 		"far": far.to_dict(),
 		"year": year.to_dict(),
+		"wellbeing": wellbeing.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
 		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
@@ -565,6 +604,8 @@ func from_dict(d: Dictionary) -> void:
 	year.catch_up()
 	_refresh_spot_rooms()
 	areas.from_dict(d.get("areas", {}))
+	# Phase 7: a save from before has none of it, and plays Just the job.
+	wellbeing.from_dict(d.get("wellbeing", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
 	_after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
@@ -827,17 +868,52 @@ func move(direction: Vector2, real_delta: float) -> void:
 		var vm := dir * vehicles.speed(dir) * real_delta
 		var was := outdoor_pos
 		outdoor_pos = Mover.move(outdoor_pos, vm, box, vehicles.blocks)
+		if wellbeing.turns_back(was, outdoor_pos):
+			outdoor_pos = was
+			_say_turn_back()
+			return
 		_walked_this_step += was.distance_to(outdoor_pos)
 		_update_trace()
 		return
 	var before := outdoor_pos
 	outdoor_pos = Mover.move(outdoor_pos, motion, box, world.is_solid)
+	# Phase 7: on a day off the park beyond home is closed to the ranger.
+	if wellbeing.turns_back(before, outdoor_pos):
+		outdoor_pos = before
+		_say_turn_back()
+		return
 	var moved := before.distance_to(outdoor_pos)
 	_walked_this_step += moved
 	var tuned_rough: Array = tuning.value("energy.rough_grounds")
 	if moved > 0.0 and tuned_rough.has(ground_here()):
 		_rough_this_step = true
 	_update_trace()
+
+
+func _on_hour_wellbeing(h: int) -> void:
+	if h * 60 == tuning.integer("wellbeing.midday_minute"):
+		wellbeing.midday()
+
+
+func _say_turn_back() -> void:
+	var tb := wellbeing.turn_back_line()
+	if tb != "":
+		message.emit(tb)
+
+
+## Phase 7: work out in the park on a day off is turned down with a line.
+## True when it is.
+func _day_off_refuses() -> bool:
+	var r := wellbeing.work_refusal()
+	if r == "":
+		return false
+	message.emit(r)
+	return true
+
+
+## A piece of work's time: Phase 7's Mind and fresh focus (A full life only).
+func work_minutes(minutes: int) -> void:
+	pass_minutes(wellbeing.work_minutes(minutes))
 
 
 func _update_trace() -> void:
@@ -876,7 +952,10 @@ func needs_context() -> Dictionary:
 
 func _on_step(_minute: int) -> void:
 	var step_minutes := clock.step_minutes()
-	needs.step(needs_context())
+	var ctx := needs_context()
+	needs.walk_mult = wellbeing.walk_mult()
+	needs.step(ctx)
+	wellbeing.on_step(bool(ctx["walked"]), not bool(ctx["indoors"]), needs.is_chilled())
 	if location == Home.STATION and home.warmth_bonus() > 0.0:
 		needs.add_warmth(home.warmth_bonus())
 	if in_town_room() and town.is_open(town_inside):
@@ -915,6 +994,9 @@ func pass_minutes(minutes: int) -> void:
 
 
 func _on_day_started(_day: int, _season: int, _year: int) -> void:
+	# Phase 7: yesterday closes for Body, Mind and Heart, and the week turns
+	# (its day off), before the park and the jobs start their day.
+	wellbeing.morning()
 	# The park finishes yesterday first, under yesterday's weather.
 	park.on_new_day()
 	# Yesterday's weather is still in place: remember a wet day for the
@@ -1006,6 +1088,7 @@ func collapse() -> void:
 	survey_steps_left = 0
 	pending_confirm = ""
 	var bed := nearest_bed()
+	wellbeing.on_sleep(wellbeing.place_of_bed(bed), true)
 	clock.start_next_day(tuning.integer("collapse.wake_minute"))
 	needs.set_values(needs.max_energy() * tuning.num("energy.collapse_wake_fraction"), needs.max_warmth())
 	_put_in_bed(bed)
@@ -1020,6 +1103,7 @@ func collapse() -> void:
 		park.money.spend(clock.absolute_day(), "rescue", fee)
 		text += " " + content.text("msg_rescue_fee", {"n": fee})
 	var woke := wake_lines()
+	woke.append_array(take_morning_lines())
 	save_game()
 	collapsed.emit(text if woke.is_empty() else text + "\n\n" + "\n".join(woke))
 	# The line over the item bar stays short: the note has the rest.
@@ -1116,13 +1200,36 @@ func answer_confirm(yes: bool) -> void:
 
 func sleep() -> void:
 	year.on_sleep(location)
+	wellbeing.on_sleep(wellbeing.place_of_bed(location))
 	clock.start_next_day(tuning.integer("time.day_start_minute"))
 	needs.refill()
 	var woke := wake_lines()
 	save_game()
 	message.emit(content.text("msg_saved"))
+	_tell_morning(woke)
+
+
+## The wake-up note. Phase 7's morning line alone goes over the item bar,
+## so an ordinary morning needs no key press.
+func _tell_morning(woke: PackedStringArray) -> void:
+	var wb := take_morning_lines()
+	if woke.is_empty():
+		if not wb.is_empty():
+			message.emit(" ".join(wb))
+		return
+	woke.append_array(wb)
 	if not woke.is_empty():
 		note_read.emit("\n".join(woke))
+
+
+## Phase 7's lines for this morning, once.
+func take_morning_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	for l: String in wellbeing.morning_lines:
+		if l != "":
+			out.append(l)
+	wellbeing.morning_lines = []
+	return out
 
 
 ## The level-ups since the ranger last slept, one line each (with the perk a
@@ -1414,11 +1521,34 @@ func _talk_to(person: String) -> void:
 	creatures.on_chat(person)
 	var talk := town.talk(person)
 	talk["person"] = person
+	wellbeing.on_talk(person)
+	# Phase 7: Heart bright, folk are more forthcoming: a tip about a gift
+	# they'd love, now and then.
+	if wellbeing.heart_tip():
+		var tip := _gift_tip(person)
+		if tip != "":
+			talk["text"] = str(talk.get("text", "")) + "
+
+" + tip
 	jobs.event("talk", {"person": person})
 	favor_offer = favors.ask_offer(person)
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
 	townsperson_spoke.emit(talk)
+
+
+## A thing someone would love that the ranger doesn't know yet, said as a
+## tip; it is noted as known. "" when there is none.
+func _gift_tip(person: String) -> String:
+	if not content.has("townsfolk", person):
+		return ""
+	var known: Dictionary = town.gifts_known.get(person, {})
+	for item: String in town.taste_list(person, "love"):
+		if not known.has(item) and content.has("items", item):
+			known[item] = "love"
+			town.gifts_known[person] = known
+			return content.text("wb_tip_love", {"name": shops.first_name(person), "item": content.item_name(item).to_lower()})
+	return ""
 
 
 ## After someone's line is read: the favor they ask, as a yes or no.
@@ -1522,6 +1652,8 @@ func _use_in_town() -> void:
 		_hand_over(person, item, want)
 		return
 	var res := town.give(person, item)
+	if bool(res.get("ok", false)):
+		wellbeing.on_contact(person)
 	var who := str(content.row("townsfolk", person)["name"]).get_slice(" ", 0)
 	if str(person) == "lyle":
 		who = "Mayor Pruitt"
@@ -1876,6 +2008,9 @@ func feed_stove() -> bool:
 
 ## Works a small thing a job asks about: tidies it, chops it, opens it.
 func work_job_spot(id: String) -> void:
+	if wellbeing.is_day_off():
+		message.emit(wellbeing.refusal_line())
+		return
 	var r := jobs.spot_row(id)
 	var tool := str(r.get("action", ""))
 	if tool in ["axe", "hammer"] and not backpack.has(tool):
@@ -2022,11 +2157,33 @@ func eat(item: String) -> bool:
 	var line := content.text("msg_ate", {"item": content.item_name(item).to_lower()})
 	if not gains.is_empty():
 		line += " " + content.text("msg_ate_gains", {"gains": ", ".join(gains)})
+	var said := meal_eaten(item, food)
+	if said != "":
+		line += " " + said
 	message.emit(line)
 	return true
 
 
+## Phase 7: a proper meal, as Body and Heart notice it (A full life), or
+## the meal buff (Just the job). Returns a line to add now and then.
+func meal_eaten(item: String, food: Dictionary) -> String:
+	var with_person := ""
+	var near := town_person_in_reach()
+	if near != "" and content.has("townsfolk", near) and town.hearts(near) >= tuning.integer("wellbeing.friend_hearts") - 1:
+		with_person = near
+	var where := "indoors"
+	if in_town or in_town_room():
+		where = "town"
+	elif location == Home.STATION:
+		where = "home"
+	elif not is_indoors():
+		where = "outdoors"
+	return wellbeing.on_eat(item, food, with_person, where)
+
+
 func hammer() -> Dictionary:
+	if _day_off_refuses():
+		return {"ok": false, "reason": "day_off"}
 	if not is_indoors():
 		# A sign or cairn in reach, not only the tile in front (tracker #56).
 		var pt := placed_in_reach()
@@ -2059,7 +2216,7 @@ func hammer() -> Dictionary:
 		message.emit(content.text("msg_repair_step_done", {"step": step_name}))
 	else:
 		message.emit(content.text("msg_repair_progress", {"step": step_name, "done": res["done"], "total": res["total"]}))
-	pass_minutes(tuning.integer("repair.minutes_per_action"))
+	work_minutes(tuning.integer("repair.minutes_per_action"))
 	_check_collapse()
 	return res
 
@@ -2167,6 +2324,7 @@ func feed_campfire() -> bool:
 ## ember bedroll or the Camp hand specialty). The ranger packs up the bedroll
 ## and puts out the fire, and the game saves.
 func camp_sleep() -> void:
+	wellbeing.on_sleep(wellbeing.bedroll_place())
 	clock.start_next_day(tuning.integer("time.day_start_minute"))
 	var ember := bool(camp.get("ember", false))
 	var ef := tuning.num("refits.ember_bedroll_restore") if ember else tuning.num("camp.wake_energy_fraction")
@@ -2186,8 +2344,7 @@ func camp_sleep() -> void:
 	var woke := wake_lines()
 	save_game()
 	message.emit(content.text("msg_camp_woke"))
-	if not woke.is_empty():
-		note_read.emit("\n".join(woke))
+	_tell_morning(woke)
 
 
 # --- chopping trees -------------------------------------------------------------
@@ -2240,6 +2397,8 @@ func _set_chopped(t: Vector2i, day: int) -> void:
 func chop() -> Dictionary:
 	if is_indoors():
 		return {"ok": false}
+	if _day_off_refuses():
+		return {"ok": false, "reason": "day_off"}
 	if not backpack.has("axe"):
 		message.emit(content.text("msg_chop_need_axe"))
 		return {"ok": false}
@@ -2256,7 +2415,7 @@ func chop() -> Dictionary:
 	message.emit(content.text("msg_chopped", {"n": n}))
 	if left > 0:
 		left = to_ground("firewood", left)
-	pass_minutes(tuning.integer("axe.minutes"))
+	work_minutes(tuning.integer("axe.minutes"))
 	_check_collapse()
 	return {"ok": true, "tile": t, "firewood": n}
 
@@ -2386,6 +2545,8 @@ func _set_cleared(origin: Vector2i, id: String, on: bool) -> void:
 ## One action on the obstacle in reach. Each obstacle needs its own tool and
 ## takes its set number of actions, each costing time and energy.
 func clear_obstacle() -> Dictionary:
+	if _day_off_refuses():
+		return {"ok": false, "reason": "day_off"}
 	var ob := obstacle_in_reach()
 	if ob.is_empty():
 		message.emit(content.text("msg_nothing_to_clear"))
@@ -2426,7 +2587,7 @@ func clear_obstacle() -> Dictionary:
 	if ob["id"] == "brush":
 		minutes = skills.value("brush_minutes", minutes)
 	if minutes > 0.0:
-		pass_minutes(roundi(minutes))
+		work_minutes(roundi(minutes))
 	_check_collapse()
 	return {"ok": true, "id": ob["id"], "origin": origin, "done": done, "total": total, "cleared": finished}
 
@@ -2459,6 +2620,8 @@ func _set_dug(t: Vector2i, on: bool) -> void:
 func dig() -> Dictionary:
 	if is_indoors():
 		return {"ok": false}
+	if _day_off_refuses():
+		return {"ok": false, "reason": "day_off"}
 	if not backpack.has("shovel"):
 		message.emit(content.text("msg_dig_need_shovel"))
 		return {"ok": false, "reason": "no_tool"}
@@ -2467,7 +2630,7 @@ func dig() -> Dictionary:
 	if park.diggings.has(t):
 		park.fill_digging(t)
 		message.emit(content.text("msg_badger_dig_filled"))
-		pass_minutes(tuning.integer("trail.minutes"))
+		work_minutes(tuning.integer("trail.minutes"))
 		return {"ok": true, "tiles": [t]}
 	# Something buried here comes up first.
 	if forage.magic_at(t) != "" and forage.has_magic(t, clock.absolute_day(), forage_ctx()):
@@ -2481,7 +2644,7 @@ func dig() -> Dictionary:
 		needs.spend(tuning.num("trail.energy") * skills.value("dig_energy", 1.0) * skills.energy_for("dig_tile"))
 		skills.act("dig_tile", wide.size())
 		message.emit(content.text("fb_widened"))
-		pass_minutes(tuning.integer("trail.minutes"))
+		work_minutes(tuning.integer("trail.minutes"))
 		_check_collapse()
 		return {"ok": true, "tiles": wide}
 	for i in dig_tiles():
@@ -2496,7 +2659,7 @@ func dig() -> Dictionary:
 	needs.spend(tuning.num("trail.energy") * skills.value("dig_energy", 1.0) * skills.energy_for("dig_tile"))
 	skills.act("dig_tile", made.size())
 	message.emit(content.text("msg_dug"))
-	pass_minutes(tuning.integer("trail.minutes"))
+	work_minutes(tuning.integer("trail.minutes"))
 	_check_collapse()
 	return {"ok": true, "tiles": made}
 
@@ -2626,6 +2789,9 @@ func travel_to(id: String) -> bool:
 			opt = o
 	if opt.is_empty():
 		message.emit(content.text("msg_travel_cant"))
+		return false
+	if wellbeing.is_day_off() and not wellbeing.near_home(travel_places()[id]):
+		message.emit(wellbeing.pick("day_off", "turn_back"))
 		return false
 	outdoor_pos = travel_places()[id]
 	facing = FACING_DOWN
@@ -2924,7 +3090,7 @@ func craft(recipe_id: String) -> bool:
 	elif r["station"] == "workbench":
 		skills.act("workbench")
 	_check_ideas()
-	pass_minutes(tuning.integer("crafting.minutes"))
+	work_minutes(tuning.integer("crafting.minutes"))
 	_check_collapse()
 	return true
 
@@ -3065,7 +3231,7 @@ func _set_kits(kits: Dictionary) -> void:
 ## Lays a stretch of boardwalk on the faced tile, on boggy ground or shallows.
 ## It counts as trail.
 func lay_boardwalk() -> bool:
-	if is_indoors():
+	if is_indoors() or _day_off_refuses():
 		return false
 	var t := ranger_tile() + facing_vector()
 	var on: Array = tuning.value("trail.boardwalk_on")
@@ -3078,7 +3244,7 @@ func lay_boardwalk() -> bool:
 	needs.spend(tuning.num("trail.boardwalk_energy") * skills.energy_for("boardwalk"))
 	skills.act("boardwalk")
 	message.emit(content.text("msg_boardwalk_laid"))
-	pass_minutes(tuning.integer("trail.boardwalk_minutes"))
+	work_minutes(tuning.integer("trail.boardwalk_minutes"))
 	_check_collapse()
 	return true
 
@@ -3203,7 +3369,7 @@ func _place_tile(item: String) -> Dictionary:
 ## Starts putting up the held sign or marker on the faced tile (or one
 ## beside it). A sign asks which place it should name first.
 func begin_place() -> bool:
-	if is_indoors():
+	if is_indoors() or _day_off_refuses():
 		return false
 	var item := selected_item()
 	var pick := _place_tile(item)
@@ -3283,7 +3449,7 @@ func put_up(t: Vector2i, item: String, place_id: String) -> bool:
 		message.emit(line)
 	if is_sign:
 		skills.act("sign")
-	pass_minutes(tuning.integer("signs.put_up_minutes"))
+	work_minutes(tuning.integer("signs.put_up_minutes"))
 	_check_collapse()
 	return true
 
@@ -3337,7 +3503,7 @@ func take_down(t: Vector2i) -> bool:
 	land_changed.emit(t)
 	map.touch(t)
 	message.emit(content.text("msg_taken_down", {"item": content.item_name(item).to_lower()}))
-	pass_minutes(tuning.integer("signs.take_down_minutes"))
+	work_minutes(tuning.integer("signs.take_down_minutes"))
 	return true
 
 
@@ -3826,6 +3992,8 @@ func _survey_conditions_ok() -> String:
 
 
 func start_survey() -> bool:
+	if _day_off_refuses():
+		return false
 	var why := _survey_conditions_ok()
 	if why != "":
 		message.emit(content.text(why))
@@ -3894,7 +4062,7 @@ func map_location(landmark_id: String) -> void:
 	needs.spend(tuning.num("energy.map_location") * skills.energy_for("map_location"))
 	skills.act("map_location")
 	message.emit(content.text("msg_map_location", {"name": content.text(row["name"])}))
-	pass_minutes(tuning.integer("map.location_minutes"))
+	work_minutes(tuning.integer("map.location_minutes"))
 	_update_trace()
 	_check_collapse()
 
@@ -4151,7 +4319,7 @@ func dig_up(t: Vector2i) -> Dictionary:
 		finds_found[item] = true
 		note_read.emit(content.text("find_" + item))
 	_check_ideas()
-	pass_minutes(tuning.integer("trail.minutes"))
+	work_minutes(tuning.integer("trail.minutes"))
 	_check_collapse()
 	return {"ok": true, "item": item, "dug_up": true}
 
@@ -4830,7 +4998,7 @@ func clean_bathroom(pad: String) -> void:
 	jobs.event("clean", {"pad": pad})
 	needs.spend(tuning.num("upkeep.clean_energy"))
 	message.emit(content.text("msg_bathroom_cleaned"))
-	pass_minutes(tuning.integer("upkeep.clean_minutes"))
+	work_minutes(tuning.integer("upkeep.clean_minutes"))
 	_check_collapse()
 
 
@@ -4842,7 +5010,7 @@ func empty_can(t: Vector2i) -> void:
 	jobs.event("empty", {"place": park.place_of(Vector2(t))})
 	needs.spend(tuning.num("upkeep.empty_energy"))
 	message.emit(content.text("msg_can_emptied"))
-	pass_minutes(tuning.integer("upkeep.empty_minutes"))
+	work_minutes(tuning.integer("upkeep.empty_minutes"))
 	_check_collapse()
 
 
@@ -4868,7 +5036,7 @@ func shoo_badger(i: int) -> void:
 	needs.spend(tuning.num("badgers.shoo_energy"))
 	if park.met_badger:
 		message.emit(content.text("msg_badger_shooed"))
-	pass_minutes(tuning.integer("badgers.shoo_minutes"))
+	work_minutes(tuning.integer("badgers.shoo_minutes"))
 	_check_collapse()
 
 
@@ -4908,7 +5076,7 @@ func place_park_thing() -> bool:
 	message.emit(content.text("msg_thing_placed", {"name": content.item_name(item).to_lower()}))
 	for line in said:
 		message.emit(line)
-	pass_minutes(tuning.integer("signs.put_up_minutes"))
+	work_minutes(tuning.integer("signs.put_up_minutes"))
 	return true
 
 
@@ -4945,7 +5113,7 @@ func hammer_pad(pad: String) -> Dictionary:
 		message.emit(content.text("msg_built", {"name": name}))
 	else:
 		message.emit(content.text("msg_build_progress", {"name": name, "done": res["done"], "total": res["total"]}))
-	pass_minutes(tuning.integer("facilities.minutes_per_action"))
+	work_minutes(tuning.integer("facilities.minutes_per_action"))
 	_check_collapse()
 	return res
 
