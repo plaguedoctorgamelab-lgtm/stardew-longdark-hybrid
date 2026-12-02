@@ -640,6 +640,126 @@
      "rhubarb": 6
     }
    }
+  },
+  {
+   "id": "moose_beaver",
+   "here_minutes": 20,
+   "takeaway_extra": 0,
+   "sells": [
+    {
+     "item": "poutine",
+     "price": 9,
+     "here": true
+    },
+    {
+     "item": "rotisserie_chicken",
+     "price": 12,
+     "here": true,
+     "from": 660
+    },
+    {
+     "item": "tourtiere",
+     "price": 10,
+     "here": true,
+     "from": 660
+    },
+    {
+     "item": "split_pea_soup",
+     "price": 8,
+     "here": true,
+     "from": 660
+    },
+    {
+     "item": "chicken_wrap",
+     "price": 8,
+     "here": true,
+     "from": 660,
+     "before": 1020
+    },
+    {
+     "item": "pancakes",
+     "price": 7,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "breakfast_sandwich",
+     "price": 7,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "oat_porridge",
+     "price": 6,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "beaver_tail",
+     "price": 4,
+     "here": true
+    },
+    {
+     "item": "beaver_tail_maple",
+     "price": 4,
+     "here": true
+    },
+    {
+     "item": "butter_tart",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "nanaimo_bar",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "coffee",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "tea",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "hot_chocolate",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "maple_taffy",
+     "price": 4,
+     "here": true,
+     "season": "winter"
+    },
+    {
+     "item": "maple_taffy",
+     "price": 4,
+     "here": true,
+     "season": "spring"
+    },
+    {
+     "item": "beaver_tail_strawberry",
+     "price": 5,
+     "here": true,
+     "season": "summer"
+    },
+    {
+     "item": "pumpkin_soup",
+     "price": 8,
+     "here": true,
+     "season": "autumn",
+     "from": 660
+    },
+    {
+     "item": "mb_mug",
+     "price": 15
+    }
+   ],
+   "_7d": "0.10.9"
   }
  ]
 }

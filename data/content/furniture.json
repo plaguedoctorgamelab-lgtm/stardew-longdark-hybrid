@@ -854,6 +854,28 @@
    ],
    "price": 0,
    "_6c": "0.9.17"
+  },
+  {
+   "id": "mb_mug",
+   "sprite": "item_mb_mug",
+   "place": "floor",
+   "size": [
+    1,
+    1
+   ],
+   "price": 15,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "gift_shelf",
+   "sprite": "furniture_gift_shelf",
+   "place": "floor",
+   "size": [
+    3,
+    1
+   ],
+   "price": 0,
+   "_7d": "0.10.9"
   }
  ]
 }

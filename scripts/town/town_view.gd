@@ -57,6 +57,22 @@ func setup(s: GameSession) -> void:
 	for b: Dictionary in town.buildings:
 		var spr := _stand(str(b["sprite"]), Vector2(float(b["pos"][0]) + float(b["size"][0]) / 2.0, float(b["pos"][1]) + float(b["size"][1])))
 		Shadow.attach(spr, float(b["size"][0]) * TILE, session.tuning)
+		# Phase 7d: Moose & Beaver has its own night picture (the neon on,
+		# the windows gold), so no glow is worked out for it.
+		if b.has("night"):
+			var night_tex := Art.texture(str(b["night"]))
+			_litable.append([spr, spr.texture, night_tex])
+			# Its neon and gold windows shine above the night's tint, so it's
+			# the brightest light on the edge of town.
+			var neon := night_glow(night_tex.get_image())
+			var ng := Sprite2D.new()
+			ng.centered = false
+			ng.texture = ImageTexture.create_from_image(neon)
+			ng.position = spr.position
+			ng.offset = spr.offset
+			glow_layer.add_child(ng)
+			_glows[str(b["id"])] = ng
+			continue
 		var glow := window_glow(spr.texture.get_image(), session.tuning, str(b["sprite"]))
 		if glow != null:
 			var g := Sprite2D.new()
@@ -598,6 +614,23 @@ func update_glows() -> void:
 ## A picture listed under window_glass.pictures has darker glass than the
 ## pale blue Art Request 19 asked for (the Percolator, Casa Luna): its glass
 ## is any bluish pixel inside its window boxes, within its own light range.
+## Phase 7d: the bright parts of a night picture drawn by hand (Moose &
+## Beaver's gold windows, lamps and red and green neon): every light, warm
+## or coloured pixel, the rest left clear.
+static func night_glow(src: Image) -> Image:
+	var img := src.duplicate() as Image
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			var lit := c.a > 0.5 and c.v > 0.72 and c.s > 0.35 and (c.r > c.b + 0.25 or c.g > c.b + 0.25)
+			if not lit:
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+	return img
+
+
 static func window_glow(img: Image, tuning: Tuning, art_name: String = "") -> Image:
 	var wg: Dictionary = tuning.value("town_look.window_glass")
 	var own: Dictionary = (wg.get("pictures", {}) as Dictionary).get(art_name, {})

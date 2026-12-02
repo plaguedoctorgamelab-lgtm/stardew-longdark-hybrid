@@ -2302,6 +2302,134 @@
    "stack": 5,
    "icon": "item_letter_home",
    "_7b": "0.10.3"
+  },
+  {
+   "id": "poutine",
+   "name": "item_poutine",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_poutine",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail",
+   "name": "item_beaver_tail",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_beaver_tail",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail_maple",
+   "name": "item_beaver_tail_maple",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_beaver_tail_maple",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "rotisserie_chicken",
+   "name": "item_rotisserie_chicken",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rotisserie_chicken",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "breakfast_sandwich",
+   "name": "item_breakfast_sandwich",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_breakfast_sandwich",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "split_pea_soup",
+   "name": "item_split_pea_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_split_pea_soup",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "tourtiere",
+   "name": "item_tourtiere",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_tourtiere",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "chicken_wrap",
+   "name": "item_chicken_wrap",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chicken_wrap",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "butter_tart",
+   "name": "item_butter_tart",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_butter_tart",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "nanaimo_bar",
+   "name": "item_nanaimo_bar",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_nanaimo_bar",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "tea",
+   "name": "item_tea",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_tea",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "maple_taffy",
+   "name": "item_maple_taffy",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_maple_taffy",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail_strawberry",
+   "name": "item_beaver_tail_strawberry",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_beaver_tail_strawberry",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "pumpkin_soup",
+   "name": "item_pumpkin_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_pumpkin_soup",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_mug",
+   "name": "item_mb_mug",
+   "kind": "furniture",
+   "stack": 1,
+   "icon": "item_mb_mug",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "gift_shelf",
+   "name": "item_gift_shelf",
+   "kind": "furniture",
+   "stack": 1,
+   "icon": "furniture_gift_shelf",
+   "_7d": "0.10.9"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

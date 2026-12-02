@@ -378,6 +378,111 @@
    "energy": 10,
    "warmth": 30,
    "_7b": "0.10.3"
+  },
+  {
+   "id": "poutine",
+   "item": "poutine",
+   "energy": 110,
+   "warmth": 15,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail",
+   "item": "beaver_tail",
+   "energy": 35,
+   "warmth": 5,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail_maple",
+   "item": "beaver_tail_maple",
+   "energy": 35,
+   "warmth": 5,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "rotisserie_chicken",
+   "item": "rotisserie_chicken",
+   "energy": 130,
+   "warmth": 10,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "breakfast_sandwich",
+   "item": "breakfast_sandwich",
+   "energy": 80,
+   "warmth": 5,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "split_pea_soup",
+   "item": "split_pea_soup",
+   "energy": 80,
+   "warmth": 30,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "tourtiere",
+   "item": "tourtiere",
+   "energy": 110,
+   "warmth": 15,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "chicken_wrap",
+   "item": "chicken_wrap",
+   "energy": 85,
+   "warmth": 0,
+   "meal": true,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "butter_tart",
+   "item": "butter_tart",
+   "energy": 25,
+   "warmth": 0,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "nanaimo_bar",
+   "item": "nanaimo_bar",
+   "energy": 30,
+   "warmth": 0,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "tea",
+   "item": "tea",
+   "energy": 0,
+   "warmth": 15,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "maple_taffy",
+   "item": "maple_taffy",
+   "energy": 20,
+   "warmth": 0,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "beaver_tail_strawberry",
+   "item": "beaver_tail_strawberry",
+   "energy": 40,
+   "warmth": 0,
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "pumpkin_soup",
+   "item": "pumpkin_soup",
+   "energy": 85,
+   "warmth": 30,
+   "meal": true,
+   "_7d": "0.10.9"
   }
  ]
 }

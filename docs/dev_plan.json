@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "2 December 2026",
- "now": "Phase 7 is out for play testing (0.10.7 fixed the first night's tracker items). Moose & Beaver joins Phase 7 as stage 7d; Art Request 36 has gone to Mark.",
- "next": "When Mark's AR36 sheets come back, build 7d, Moose & Beaver. Then Phase 8, Year one polish.",
+ "now": "All of Phase 7 is built and out for play testing: 0.10.9 adds 7d, Moose & Beaver.",
+ "next": "Mark's play test of Phase 7 (with Moose & Beaver), fixes from the tracker, then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -85,8 +85,8 @@
     },
     {
      "name": "7d: Moose & Beaver (24-hour restaurant, cheap meals, the night cook, seasonal gifts)",
-     "status": "art",
-     "version": "AR36, 0.10.8"
+     "status": "testing",
+     "version": "0.10.9"
     }
    ]
   },

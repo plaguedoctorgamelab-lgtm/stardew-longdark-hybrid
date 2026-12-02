@@ -199,6 +199,10 @@ func _move_bits(delta: float) -> void:
 		"snow":
 			if _bits.size() < 90 and _rng.randf() < 0.9:
 				_bits.append([Vector2(_rng.randf_range(0, W), -2), Vector2(_rng.randf_range(-6, 6), _rng.randf_range(14, 26)), 99.0])
+		"window_snow":
+			# Phase 7d: snow past Moose & Beaver's window only, not indoors.
+			if _bits.size() < 60 and _rng.randf() < 0.8:
+				_bits.append([Vector2(_rng.randf_range(W * 0.42, W), -2), Vector2(_rng.randf_range(-4, 4), _rng.randf_range(10, 18)), H * 0.55 / 12.0])
 		"leaves", "grass", "bunting":
 			if _bits.size() < 10 and _rng.randf() < 0.04:
 				_bits.append([Vector2(-4, _rng.randf_range(H * 0.2, H * 0.8)), Vector2(_rng.randf_range(18, 34), _rng.randf_range(-4, 4)), 99.0])
@@ -278,7 +282,7 @@ func _draw() -> void:
 	for b: Array in _bits:
 		var p: Vector2 = (b[0] as Vector2).round()
 		match _touch:
-			"snow":
+			"snow", "window_snow":
 				draw_rect(Rect2(p, Vector2(2, 2)), Color(1, 1, 1, 0.9))
 			"leaves", "grass":
 				draw_rect(Rect2(p, Vector2(3, 2)), Color(0.55, 0.75, 0.25, 0.9))

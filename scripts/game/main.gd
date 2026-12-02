@@ -844,7 +844,7 @@ func menu_open() -> bool:
 ## drawn. "" hides it.
 func _face(person: String, mood: String) -> void:
 	dialog_face.texture = null
-	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline"):
+	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline" and not MooseBeaver.is_staff(person)):
 		return
 	var pic := "portrait_%s_%s" % [person, mood]
 	if not Art.has_picture(pic):

@@ -460,6 +460,27 @@
     35,
     30
    ]
+  },
+  {
+   "id": "moose_beaver",
+   "sprite": "town_moose_beaver",
+   "pos": [
+    76,
+    38
+   ],
+   "size": [
+    8,
+    6
+   ],
+   "door": [
+    80,
+    43
+   ],
+   "front": [
+    80,
+    44
+   ],
+   "night": "town_moose_beaver_night"
   }
  ],
  "objects": [
@@ -3094,14 +3115,6 @@
    "solid": true
   },
   {
-   "sprite": "town_bush_medium",
-   "pos": [
-    79,
-    38
-   ],
-   "solid": true
-  },
-  {
    "sprite": "town_bush_small",
    "pos": [
     86,
@@ -4314,6 +4327,22 @@
    "solid": true
   },
   {
+   "sprite": "town_mascot_statue",
+   "pos": [
+    85,
+    41
+   ],
+   "solid": true
+  },
+  {
+   "sprite": "town_bench",
+   "pos": [
+    78,
+    44
+   ],
+   "solid": true
+  },
+  {
    "sprite": "town_house_mailbox",
    "pos": [
     7,
@@ -4602,10 +4631,10 @@
    "flat": true
   },
   {
-   "sprite": "town_tuft_3",
+   "sprite": "town_tuft_4",
    "pos": [
-    76.25,
-    41
+    38.25,
+    27.5
    ],
    "solid": false,
    "flat": true
@@ -5333,26 +5362,26 @@
   {
    "sprite": "town_flowers_white",
    "pos": [
-    78.5,
-    39.5
+    3,
+    54.25
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_tuft_3",
+   "sprite": "town_flowers_blue",
    "pos": [
-    17,
-    4.5
+    45,
+    17.5
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_tuft_1",
+   "sprite": "town_flowers_white",
    "pos": [
-    80,
-    38.5
+    73.5,
+    18
    ],
    "solid": false,
    "flat": true
@@ -5749,6 +5778,10 @@
   "bandstand": [
    35,
    30
+  ],
+  "moose_beaver": [
+   80,
+   44
   ],
   "square_bench": [
    36,

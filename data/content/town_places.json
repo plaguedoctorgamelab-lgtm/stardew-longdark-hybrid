@@ -151,6 +151,16 @@
    "name": "The empty blue house",
    "kind": "bnb",
    "_6c": "0.9.17"
+  },
+  {
+   "id": "moose_beaver",
+   "name": "Moose & Beaver",
+   "always": true,
+   "open": 0,
+   "close": 1440,
+   "kind": "shop",
+   "staff": true,
+   "_7d": "0.10.9"
   }
  ]
 }

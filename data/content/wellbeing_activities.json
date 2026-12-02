@@ -8,6 +8,7 @@
    },
    "full": 60,
    "places": [
+    "moose_beaver",
     "home",
     "shelter",
     "porch",
@@ -22,13 +23,15 @@
     "home": "read_stove",
     "shelter": "read_stove",
     "camp": "campfire",
-    "any": "porch"
+    "any": "porch",
+    "moose_beaver": "mb_booth_night"
    },
    "drift": "reading",
    "touch": {
     "read_stove": "fire",
     "campfire": "fire",
-    "porch": "leaves"
+    "porch": "leaves",
+    "mb_booth_night": "window_snow"
    },
    "hobby": "reading"
   },
@@ -39,6 +42,7 @@
    },
    "full": 60,
    "places": [
+    "moose_beaver",
     "porch",
     "water",
     "view",
@@ -55,7 +59,8 @@
     "meadow": "meadow",
     "town": "town_green",
     "camp": "campfire",
-    "home": "winter_window"
+    "home": "winter_window",
+    "moose_beaver": "mb_booth_night"
    },
    "drift_by_place": {
     "porch": "porch",
@@ -64,7 +69,8 @@
     "meadow": "meadow",
     "town": "town",
     "camp": "camp",
-    "home": "winter"
+    "home": "winter",
+    "moose_beaver": "diner"
    },
    "touch": {
     "porch": "leaves",
@@ -72,7 +78,8 @@
     "meadow": "grass",
     "town_green": "bunting",
     "campfire": "fire",
-    "winter_window": "snow"
+    "winter_window": "snow",
+    "mb_booth_night": "window_snow"
    }
   },
   {

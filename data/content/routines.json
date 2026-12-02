@@ -191,6 +191,28 @@
      900,
      "house_pelletier"
     ]
+   ],
+   "sat": [
+    [
+     0,
+     "house_pelletier"
+    ],
+    [
+     540,
+     "moose_beaver"
+    ],
+    [
+     630,
+     "outfitters"
+    ],
+    [
+     1050,
+     "square_bench"
+    ],
+    [
+     1140,
+     "house_pelletier"
+    ]
    ]
   },
   {
@@ -246,6 +268,28 @@
     ],
     [
      1020,
+     "house_pelletier"
+    ]
+   ],
+   "sat": [
+    [
+     0,
+     "house_pelletier"
+    ],
+    [
+     540,
+     "moose_beaver"
+    ],
+    [
+     630,
+     "outfitters"
+    ],
+    [
+     1020,
+     "creek_bridge"
+    ],
+    [
+     1140,
      "house_pelletier"
     ]
    ]
@@ -336,7 +380,11 @@
      "house_lindqvist"
     ],
     [
-     510,
+     420,
+     "moose_beaver"
+    ],
+    [
+     500,
      "carpentry"
     ],
     [
@@ -398,6 +446,14 @@
     ],
     [
      1080,
+     "house_arden"
+    ],
+    [
+     1260,
+     "moose_beaver"
+    ],
+    [
+     1350,
      "house_arden"
     ]
    ],

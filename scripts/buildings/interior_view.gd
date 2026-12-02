@@ -15,6 +15,12 @@ var _night: bool = false   # last drawn as night: lamps lit, night windows
 var _sky: String = ""      # the weather last drawn in the windows (tracker #73)
 var _window_cache: Dictionary = {}   # "picture:sky" -> the window with that weather in its glass
 var _people: Dictionary = {}   # townsperson id -> Node2D, in a town shop's room
+var _anim_t: float = 0.0       # Phase 7d: furniture with frames (the rotisserie) turns
+var _anim_k: int = 0
+# Phase 7d: where the gifts stand on the collector's shelf (its four
+# boards, top to bottom: spring, summer, autumn, winter), in the picture.
+const SHELF_BOARDS := [28, 38, 48, 57]
+const SHELF_X := [10, 19, 28, 37]
 
 
 ## Whether it is night now, for lamps and windows.
@@ -22,10 +28,18 @@ func _is_night() -> bool:
 	return Daylight.is_night(session.tuning, session.clock.season_name(), session.clock.minute)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if current == "" or not visible:
 		return
 	_place_people()
+	_anim_t += delta
+	if _anim_t >= 0.5:
+		_anim_t = 0.0
+		_anim_k += 1
+		for id: String in _furniture_sprites:
+			if (_furniture_sprites[id]["row"] as Dictionary).has("frames"):
+				refresh()
+				break
 	_ghost.queue_redraw()
 	var n := _is_night()
 	if n != _night:
@@ -131,6 +145,13 @@ func refresh() -> void:
 		var spr: Sprite2D = _furniture_sprites[id]["sprite"]
 		var f: Dictionary = _furniture_sprites[id]["row"]
 		var art_name: String = f["sprite"]
+		# Phase 7d: winter pictures (the coat rack heaped with parkas) and
+		# frames that take turns (the rotisserie).
+		if f.has("winter") and session.clock.season_name() == "winter":
+			art_name = str(f["winter"])
+		if f.has("frames"):
+			var fr: Array = f["frames"]
+			art_name = str(fr[_anim_k % fr.size()])
 		if f["kind"] == "stove" and session.structures.stove_lit(current):
 			art_name = art_name + "_lit" if Art.has_picture(art_name + "_lit") else "furniture_stove_lit"
 		elif _night and f["kind"] == "decor" and Art.has_picture(art_name + "_lit"):
@@ -147,6 +168,27 @@ func refresh() -> void:
 				continue
 		spr.texture = Art.texture(art_name)
 		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
+		if art_name == "furniture_gift_shelf":
+			_fill_shelf(spr)
+
+
+## Moose & Beaver's gifts on the collector's shelf, at half size, each
+## season on its own board.
+func _fill_shelf(spr: Sprite2D) -> void:
+	for c: Node in spr.get_children():
+		if c.name.begins_with("gift"):
+			c.queue_free()
+	var rows: Array = session.mb.shelf_rows()
+	for r in 4:
+		var row: Array = rows[r]
+		for k in row.size():
+			var g := Sprite2D.new()
+			g.name = "gift_%d_%d" % [r, k]
+			g.centered = false
+			g.texture = Art.texture(str(row[k]))
+			g.scale = Vector2(0.5, 0.5)
+			g.position = spr.offset + Vector2(SHELF_X[k], SHELF_BOARDS[r] - 8)
+			spr.add_child(g)
 
 
 func room_center_px() -> Vector2:
@@ -261,6 +303,8 @@ func _place_people() -> void:
 	for id: String in here:
 		if not _people.has(id):
 			var r := session.content.row("townsfolk", id) if session.content.has("townsfolk", id) else {"id": id, "sprite": "npc_gord_dressed", "look": {}}
+			if MooseBeaver.is_staff(id):
+				r = {"id": id, "sprite": "npc_" + id, "look": {}}
 			var node := TownView.person_node(session, r)
 			sort_root.add_child(node)
 			_people[id] = node

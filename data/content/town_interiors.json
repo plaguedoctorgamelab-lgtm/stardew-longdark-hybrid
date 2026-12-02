@@ -2542,6 +2542,244 @@
      ]
     ]
    }
+  },
+  {
+   "id": "moose_beaver",
+   "interior": {
+    "size": [
+     16,
+     10
+    ],
+    "floor": "interior_plank_floor",
+    "wall": "interior_wall_logs",
+    "trim": "interior_trim",
+    "wall_height": 3,
+    "entry": [
+     8,
+     8
+    ],
+    "decor": [
+     {
+      "sprite": "int_mb_window",
+      "pos": [
+       1,
+       0.6
+      ],
+      "winter": "int_mb_window_steamed"
+     },
+     {
+      "sprite": "int_mb_window",
+      "pos": [
+       4,
+       0.6
+      ],
+      "winter": "int_mb_window_steamed"
+     },
+     {
+      "sprite": "poster_mb_spring",
+      "pos": [
+       7.2,
+       0
+      ],
+      "season_art": "poster_mb_"
+     },
+     {
+      "sprite": "int_mb_menu_board",
+      "pos": [
+       9.5,
+       0.5
+      ]
+     },
+     {
+      "sprite": "int_mb_farm_photo",
+      "pos": [
+       12.8,
+       0.4
+      ]
+     },
+     {
+      "sprite": "int_mb_farm_photo_2",
+      "pos": [
+       12.8,
+       1.6
+      ]
+     },
+     {
+      "sprite": "int_mb_sourcing_sign",
+      "pos": [
+       14.4,
+       1.0
+      ]
+     },
+     {
+      "sprite": "int_mb_tip_jar",
+      "pos": [
+       12.2,
+       2.55
+      ]
+     }
+    ],
+    "rugs": [
+     {
+      "sprite": "interior_doormat",
+      "pos": [
+       8,
+       8
+      ]
+     }
+    ],
+    "furniture": [
+     {
+      "id": "counter",
+      "kind": "counter",
+      "pos": [
+       9,
+       4
+      ],
+      "size": [
+       4,
+       1
+      ],
+      "sprite": "int_mb_counter"
+     },
+     {
+      "id": "rotisserie",
+      "kind": "decor",
+      "pos": [
+       13,
+       3
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_mb_rotisserie",
+      "frames": [
+       "int_mb_rotisserie",
+       "int_mb_rotisserie_2"
+      ]
+     },
+     {
+      "id": "booth_1",
+      "kind": "decor",
+      "pos": [
+       1,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_mb_booth"
+     },
+     {
+      "id": "booth_2",
+      "kind": "decor",
+      "pos": [
+       4,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_mb_booth"
+     },
+     {
+      "id": "booth_3",
+      "kind": "decor",
+      "pos": [
+       1,
+       6
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_mb_booth"
+     },
+     {
+      "id": "booth_4",
+      "kind": "decor",
+      "pos": [
+       4,
+       6
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_mb_booth"
+     },
+     {
+      "id": "coat_rack",
+      "kind": "decor",
+      "pos": [
+       14,
+       7
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_mb_coat_rack",
+      "winter": "int_mb_coat_rack_winter"
+     },
+     {
+      "id": "plant",
+      "kind": "decor",
+      "pos": [
+       1,
+       8
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_plant_tall"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       8,
+       9
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
+     }
+    ],
+    "keeper_at": [
+     10,
+     3
+    ],
+    "guest_spots": [
+     [
+      2,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      12,
+      5
+     ]
+    ]
+   },
+   "_7d": "0.10.9"
   }
  ]
 }

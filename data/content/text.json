@@ -15832,6 +15832,451 @@
    "id": "pt_intro",
    "text": "T: pass some time here: read, sit a while, rest.",
    "_0107": "0.10.7"
+  },
+  {
+   "id": "item_poutine",
+   "text": "Poutine",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_poutine",
+   "text": "Fries, squeaky cheese curds and gravy. Moose & Beaver's signature dish.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_beaver_tail",
+   "text": "Beaver tail",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_beaver_tail",
+   "text": "Fried pastry with cinnamon sugar. A treat.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_beaver_tail_maple",
+   "text": "Maple beaver tail",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_beaver_tail_maple",
+   "text": "Fried pastry with a maple glaze. A treat.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_rotisserie_chicken",
+   "text": "Rotisserie chicken",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_rotisserie_chicken",
+   "text": "A quarter chicken off the spit, with fries. The other signature dish.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_breakfast_sandwich",
+   "text": "Breakfast sandwich",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_breakfast_sandwich",
+   "text": "Egg and back bacon on a bun. Good to go.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_split_pea_soup",
+   "text": "Split pea soup",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_split_pea_soup",
+   "text": "Thick and warming, with bread.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_tourtiere",
+   "text": "Tourtière",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_tourtiere",
+   "text": "A slice of spiced meat pie.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_chicken_wrap",
+   "text": "Chicken wrap",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_chicken_wrap",
+   "text": "Chicken and greens in a wrap. Good to go.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_butter_tart",
+   "text": "Butter tart",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_butter_tart",
+   "text": "Runny or firm is a matter of strong opinion.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_nanaimo_bar",
+   "text": "Nanaimo bar",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_nanaimo_bar",
+   "text": "Three layers, no baking, all sweetness.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_tea",
+   "text": "Tea",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_tea",
+   "text": "A paper cup of orange pekoe.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_maple_taffy",
+   "text": "Maple taffy",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_maple_taffy",
+   "text": "Hot syrup poured on snow and rolled up on a stick. A sugaring-season special.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_beaver_tail_strawberry",
+   "text": "Strawberry beaver tail",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_beaver_tail_strawberry",
+   "text": "The summer special: fresh strawberries on top.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_pumpkin_soup",
+   "text": "Pumpkin soup",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_pumpkin_soup",
+   "text": "The autumn special, with a swirl of cream.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_mb_mug",
+   "text": "Moose & Beaver mug",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_mb_mug",
+   "text": "Murray and Bev on a mug, for the station.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_gift_shelf",
+   "text": "Collector's shelf",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "item_desc_gift_shelf",
+   "text": "For Moose & Beaver's seasonal gifts. Set it down at the station and they'll go on it.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_promo_spring",
+   "text": "Murray and Bev's Spring Thaw",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_spring_1",
+   "text": "an enamel pin of Murray with a crocus",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_spring_2",
+   "text": "an enamel pin of Bev with a tulip",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_spring_3",
+   "text": "an enamel pin of Murray with a robin on his antler",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_spring_4",
+   "text": "an enamel pin of Bev with a trillium",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_promo_summer",
+   "text": "the Summer Paddle",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_summer_1",
+   "text": "a little figurine of Bev in a canoe",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_summer_2",
+   "text": "a little figurine of Murray fishing",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_summer_3",
+   "text": "a little figurine of the two of them at a campfire",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_summer_4",
+   "text": "a little figurine of Bev with a beaver tail",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_promo_autumn",
+   "text": "Harvest Days",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_autumn_1",
+   "text": "a glass with a maple leaf on it",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_autumn_2",
+   "text": "a glass with an oak leaf on it",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_autumn_3",
+   "text": "a glass with a birch leaf on it",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_autumn_4",
+   "text": "a glass with Murray kicking up leaves",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_promo_winter",
+   "text": "Bev's Big Winter Bake",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_winter_1",
+   "text": "a knitted Murray ornament in a toque",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_winter_2",
+   "text": "a knitted Bev ornament in a toque",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_winter_3",
+   "text": "a gingerbread moose ornament",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift_winter_4",
+   "text": "a tiny beaver tail ornament with a bow",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_0",
+   "text": "Morning, Ranger! The booth by the window's free. I saved it with a napkin.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_1",
+   "text": "Gus was in at seven, same as always. Black coffee, one butter tart, and an opinion about the weather.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_2",
+   "text": "If it's on the board, we've got it. If it's not on the board, ask anyway. You never know.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_3",
+   "text": "Those curds come from the dairy out past the creek. Squeaky means fresh.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_4",
+   "text": "Murray's scarf on the sign needs touching up every spring. I do it myself.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_5",
+   "text": "Bev from the gift shop says the beaver was named after her. I haven't the heart to tell her otherwise.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_6",
+   "text": "Take a beaver tail for the road. You look like someone who's been up a hill.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_line_7",
+   "text": "The photos on the wall are the farms that feed us. Good people, all of them.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_0",
+   "text": "Evening. Kitchen's warm. Sit wherever you like.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_1",
+   "text": "Quiet tonight. Just me and the rotisserie. It's good company.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_2",
+   "text": "Stay as long as you like. Nobody here is in a hurry.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_3",
+   "text": "A trucker came through an hour ago. Said the road's clear all the way to the pass.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_4",
+   "text": "Late one? I'll put extra gravy on.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_5",
+   "text": "Folks who come in at three in the morning usually need a kind word more than a menu.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_line_6",
+   "text": "The neon buzzes louder after midnight. Or maybe it's just quieter.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_day_name",
+   "text": "Lorraine",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_night_name",
+   "text": "Desmond",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_usual_ask",
+   "text": "{name} looks up from the grill. \"The usual? {dish}?\"",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_usual_yes",
+   "text": "Yes, please ({price}g)",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_usual_no",
+   "text": "Something else tonight",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_usual_served",
+   "text": "{name} nods. It's already on the grill.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_usual_other",
+   "text": "\"Menu's on the board,\" says {name}. \"Take your time.\"",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_gift",
+   "text": "{name} sets a little something beside your plate: {gift}, from {promo}.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_shelf_given",
+   "text": "\"Every collector needs a shelf,\" says {name}, and hands you one for the station.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_shelf_sent",
+   "text": "\"Every collector needs a shelf,\" says {name}. \"Your pack's full, so I'll send it up to the station.\"",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_set_done",
+   "text": "\"You've got the whole set!\" says {name}. \"Murray would be proud.\"",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_set_done_again",
+   "text": "You've got this season's whole set. Murray would be proud. I asked him.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_storm",
+   "text": "The whole town seems to be here, waiting out the weather.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_storm_enter",
+   "text": "The whole town seems to be in here, waiting out the weather. Somebody shuffles along to make room.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "mb_tipped",
+   "text": "You drop {price}g in the tip jar. {name} rings the little bell.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "shop_tip",
+   "text": "Leave a tip ({price}g)",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "fx_from",
+   "text": "from {time}",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "shop_too_early",
+   "text": "{item} is on from {time}.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "town_hours_always",
+   "text": "24 hours, every day",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "shop_served_until",
+   "text": "served until {time}",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "shop_served_from",
+   "text": "served from {time}",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "shop_stamp_tip",
+   "text": "Tip {price}g",
+   "_7d": "0.10.9"
   }
  ]
 }

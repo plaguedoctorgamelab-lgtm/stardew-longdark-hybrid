@@ -138,6 +138,9 @@ func is_open(place: String, minute: int = -1) -> bool:
 	var r := content.row("town_places", place)
 	if not r.has("open"):
 		return false
+	# Phase 7d: Moose & Beaver never closes.
+	if bool(r.get("always", false)):
+		return true
 	if minute < 0:
 		minute = session().clock.minute
 	# Phase 5b: Wren keeps the Percolator open late on full moons.

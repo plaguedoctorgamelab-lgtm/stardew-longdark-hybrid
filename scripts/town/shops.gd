@@ -36,7 +36,19 @@ func has_room(place: String) -> bool:
 
 
 func inside_row(place: String) -> Dictionary:
-	return content.row("town_interiors", place)["interior"]
+	var inside: Dictionary = content.row("town_interiors", place)["interior"]
+	# Phase 7d: Moose & Beaver's walls change with the season: the steamed
+	# windows in winter, and the season's promotion poster.
+	if place != MooseBeaver.PLACE:
+		return inside
+	var season := session().clock.season_name()
+	var out := inside.duplicate(true)
+	for d: Dictionary in out["decor"]:
+		if d.has("winter") and season == "winter":
+			d["sprite"] = d["winter"]
+		if d.has("season_art"):
+			d["sprite"] = str(d["season_art"]) + season
+	return out
 
 
 func shop(place: String) -> Dictionary:
@@ -44,10 +56,15 @@ func shop(place: String) -> Dictionary:
 
 
 func keeper(place: String) -> String:
+	# Phase 7d: whoever's on at Moose & Beaver, Lorraine or Desmond.
+	if place == MooseBeaver.PLACE:
+		return session().mb.on_duty()
 	return str(content.row("town_places", place).get("keeper", ""))
 
 
 func first_name(person: String) -> String:
+	if MooseBeaver.is_staff(person):
+		return session().mb.staff_name(person)
 	return str(content.row("townsfolk", person)["name"]).get_slice(" ", 0) if person != "lyle" else str(content.row("townsfolk", person)["name"])
 
 
@@ -82,6 +99,10 @@ func people_in(place: String) -> Dictionary:
 		elif gi < guests.size():
 			out[id] = Vector2(float(guests[gi][0]) + 0.5, float(guests[gi][1]) + 0.5)
 			gi += 1
+	# Phase 7d: the counter person on now, behind Moose & Beaver's counter.
+	if MooseBeaver.is_staff(k):
+		var ka: Array = inside["keeper_at"]
+		out[k] = Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
 	return out
 
 
@@ -119,6 +140,8 @@ func menu_options(place: String) -> Array:
 	# Gus takes orders for the station's upgrades (Phase 4b).
 	if bool(r.get("upgrades", false)):
 		out.append({"id": "home", "label": content.text("home_menu"), "enabled": here})
+	if place == MooseBeaver.PLACE:
+		out.append({"id": "tip", "label": content.text("shop_tip", {"price": tuning.integer("moose_beaver.tip")})})
 	return out
 
 
@@ -140,7 +163,7 @@ func buy_options(place: String) -> Array:
 	var out := []
 	var r := shop(place)
 	var wallet := session().park.money.wallet
-	var minute := session().clock.minute
+	var minute := posmod(session().clock.minute, 1440)
 	for it: Dictionary in r.get("sells", []):
 		var item := str(it["item"])
 		# Seeds are sold in their own season.
@@ -160,6 +183,9 @@ func buy_options(place: String) -> Array:
 		var late := it.has("before") and minute >= int(it["before"])
 		if late:
 			what = content.text("fx_before", {"time": GameClock.time_of(int(it["before"]))})
+		if it.has("from") and minute < int(it["from"]):
+			late = true
+			what = content.text("fx_from", {"time": GameClock.time_of(int(it["from"]))})
 		if bool(it.get("here", false)):
 			out.append({"id": "here:" + item, "label": content.text("shop_buy_here", {"name": name, "what": what, "price": price}), "enabled": price <= wallet and not late})
 			var away := price + int(r.get("takeaway_extra", 0))
@@ -229,7 +255,10 @@ func buy(place: String, kind: String, item: String) -> String:
 			it = x
 	if it.is_empty() or not _stocked(it):
 		return "shop_away"
-	if it.has("before") and s.clock.minute >= int(it["before"]):
+	if it.has("from") and posmod(s.clock.minute, 1440) < int(it["from"]):
+		s.message.emit(content.text("shop_too_early", {"item": content.item_name(item), "time": GameClock.time_of(int(it["from"]))}))
+		return "shop_too_early"
+	if it.has("before") and posmod(s.clock.minute, 1440) >= int(it["before"]):
 		s.message.emit(content.text("shop_too_late", {"item": content.item_name(item), "time": GameClock.time_of(int(it["before"]))}))
 		return "shop_too_late"
 	var price := int(it["price"])
@@ -274,6 +303,9 @@ func buy(place: String, kind: String, item: String) -> String:
 		var said := s.meal_eaten(item, food)
 		if said != "":
 			s.message.emit(said)
+		if place == MooseBeaver.PLACE:
+			for l: String in s.mb.on_meal(item, kind):
+				s.message.emit(l)
 	elif clothes:
 		# Clothes go with the spare clothes, not the backpack: R to put them on.
 		for i in count:
@@ -282,6 +314,9 @@ func buy(place: String, kind: String, item: String) -> String:
 	else:
 		s.backpack.add(item, count)
 		s.message.emit(content.text("shop_bought", {"item": content.item_name(item).to_lower(), "price": price}))
+		if place == MooseBeaver.PLACE and kind == "away":
+			for l: String in s.mb.on_meal(item, kind):
+				s.message.emit(l)
 	return ""
 
 

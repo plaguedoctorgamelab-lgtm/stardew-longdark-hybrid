@@ -10,7 +10,7 @@ extends Sheet
 
 signal handed_on(kind: String)   # "close" or a list kind (catalog, home) to show instead
 
-const CLIPS := {"percolator": "clip_percolator", "casa_luna": "clip_casa_luna", "outfitters": "clip_outfitters", "gifts": "clip_gifts", "carpentry": "clip_carpentry", "library": "clip_library"}
+const CLIPS := {"moose_beaver": "item_mb_bag", "percolator": "clip_percolator", "casa_luna": "clip_casa_luna", "outfitters": "clip_outfitters", "gifts": "clip_gifts", "carpentry": "clip_carpentry", "library": "clip_library"}
 
 var place: String = ""
 var tab: String = "buy"
@@ -49,11 +49,21 @@ func _keeper_here() -> bool:
 func goods() -> Array:
 	var out := []
 	var r := session.shops.shop(place)
-	var minute := session.clock.minute
+	var minute := posmod(session.clock.minute, 1440)
+	# Phase 7d: Moose & Beaver serves some dishes at some hours (breakfast
+	# until 11, lunch and supper from then): "not now" rather than sold out.
+	var hours := place == MooseBeaver.PLACE
 	for it: Dictionary in r.get("sells", []):
 		if it.has("season") and str(it["season"]) != session.clock.season_name():
 			continue
-		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": it.has("before") and minute >= int(it["before"]), "away": int(it["price"]) + int(r.get("takeaway_extra", 0))})
+		var late := it.has("before") and minute >= int(it["before"])
+		var when := ""
+		if hours and late:
+			when = session.content.text("shop_served_until", {"time": GameClock.time_of(int(it["before"]))})
+		if it.has("from") and minute < int(it["from"]):
+			late = true
+			when = session.content.text("shop_served_from", {"time": GameClock.time_of(int(it["from"]))})
+		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0))})
 	return out
 
 
@@ -137,7 +147,7 @@ func _buy() -> void:
 		var name := c.item_name(item) + (" ×%d" % int(g["count"]) if int(g["count"]) > 1 else "")
 		var ok := int(g["price"]) <= wallet and not bool(g["late"])
 		var cd := card(_icon(item), name, _price_chip(int(g["price"]), int(g["price"]) <= wallet), item == selected, func() -> void: _choose(item), not ok)
-		if bool(g["late"]) and Art.has_picture("shop_sold_out"):
+		if bool(g["late"]) and str(g["when"]) == "" and Art.has_picture("shop_sold_out"):
 			cd.add_child(Sheet._pic("shop_sold_out", Vector2(LIST_W - 38, 2), Vector2(22, 22)))
 		list.add_child(cd)
 		if item == selected:
@@ -153,7 +163,7 @@ func _buy() -> void:
 			detail.add_child(voice(c.text(key)))
 			break
 	if bool(chosen["late"]):
-		detail.add_child(Sheet.chip(pick(["icon_time"]), c.text("shop_sold_out_today"), "bad"))
+		detail.add_child(Sheet.chip(pick(["icon_time"]), str(chosen["when"]) if str(chosen["when"]) != "" else c.text("shop_sold_out_today"), "bad"))
 	detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
 	# 0.10.7 (tracker #85): say so here when the backpack can't take it.
 	var room := session.wardrobe.is_clothing(item) or session.backpack.room_for(item) >= int(chosen["count"])
@@ -213,8 +223,9 @@ func _extras() -> void:
 		var id := str(o["id"])
 		if id in ["buy", "sell"]:
 			continue
-		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench"}.get(id, "")
-		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home"}.get(id, "shop_back"))
+		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench", "tip": "icon_coin"}.get(id, "")
+		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home", "tip": "shop_stamp_tip"}.get(id, "shop_back"),
+			{"price": session.tuning.integer("moose_beaver.tip")})
 		add_stamp(pick([icon]), label, "", bool(o.get("enabled", true)), func() -> void: _hand_on(id))
 
 

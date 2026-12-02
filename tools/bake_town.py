@@ -104,12 +104,17 @@ def main():
         ("town_hall", "town_hall", (55, 40), (7, 6)),
         ("caravan", "town_caravan", (24, 53), (4, 3)),
         ("bandstand", "town_bandstand", (32, 25), (6, 5)),
+        # 0.10.9 (Phase 7d): Moose & Beaver, the 24-hour roadside
+        # restaurant, the first light coming in from the park road.
+        ("moose_beaver", "town_moose_beaver", (76, 38), (8, 6)),
     ]
     out_buildings = []
     for bid, sprite, (px, py), (sw, sh) in buildings:
         door = [px + sw // 2, py + sh - 1]
         out_buildings.append({"id": bid, "sprite": sprite, "pos": [px, py], "size": [sw, sh], "door": door,
                               "front": [door[0], door[1] + 1]})
+        if bid == "moose_beaver":
+            out_buildings[-1]["night"] = "town_moose_beaver_night"
 
     objects = []
 
@@ -146,7 +151,7 @@ def main():
     # Bushes in clumps on the lawns.
     for sprite, x, y in (
             ("town_bush_medium", 48, 35), ("town_bush_small", 56, 34), ("town_bush_large", 63, 37), ("town_bush_flowering", 71, 35),
-            ("town_bush_medium", 79, 38), ("town_bush_small", 86, 37), ("town_bush_medium", 50, 18), ("town_bush_flowering", 58, 19),
+            ("town_bush_small", 86, 37), ("town_bush_medium", 50, 18), ("town_bush_flowering", 58, 19),
             ("town_bush_large", 70, 19), ("town_bush_medium", 84, 18), ("town_bush_small", 45, 19), ("town_bush_medium", 12, 26),
             ("town_bush_flowering", 22, 24), ("town_bush_large", 16, 35), ("town_bush_small", 24, 32), ("town_bush_medium", 9, 18),
             ("town_bush_small", 11, 18), ("town_bush_large", 46, 56), ("town_bush_medium", 55, 57), ("town_bush_flowering", 68, 56),
@@ -216,6 +221,10 @@ def main():
             ("town_flower_bed", 9, 38), ("town_garden_bench", 11, 38)):                                # Sol
         # The washing line is a line and two posts: no block of shadow.
         put(sprite, x, y, True, **({"no_shadow": True} if sprite == "town_clothesline" else {}))
+    # Moose & Beaver: the carved statue of Murray and Bev by the lot, and a
+    # bench by the door.
+    put("town_mascot_statue", 85, 41, True)
+    put("town_bench", 78, 44, True)
     for b in out_buildings:
         if b["id"].startswith("house_"):
             put("town_house_mailbox", b["pos"][0] - 1, b["pos"][1] + b["size"][1] - 1)

@@ -1591,5 +1591,18 @@
     "rare_drift_chance": 0.02,
     "staff_minute": 1020,
     "meaning_chance": 0.25
+  },
+  "moose_beaver": {
+    "_note": "Phase 7d, Moose & Beaver (scripts/town/moose_beaver.gd). Minutes of the day: Lorraine from day_from, Desmond from night_from; a late visit is from late_from to late_to. usual_visits: late nights before Desmond knows the usual. tip: gold in the jar.",
+    "day_from": 360,
+    "night_from": 1320,
+    "late_from": 1320,
+    "late_to": 300,
+    "usual_visits": 3,
+    "tip": 1,
+    "storm_weathers": [
+      "storm",
+      "blizzard"
+    ]
   }
 }

@@ -133,6 +133,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.9 (2 December 2026): Phase 7d, Moose & Beaver, and all of Phase 7
+
+Built from `docs/Moose & Beaver Spec.md` with Mark's Art Request 36 sheets, taking all six suggested answers. Details and what to test: `docs/status/phase_7d_status.md`.
+
+- **Moose & Beaver**, a friendly roadside restaurant at the east end of Humdrum's main road, open every hour of every day. By night its neon and gold windows are the brightest light on that edge of town. Mark's carved statue of Murray and Bev stands outside.
+- **Lorraine** (day) and **Desmond** (night) at the counter, with their own lines and faces. They aren't townsfolk, so they have no hearts. After three late visits, Desmond asks **"The usual?"**
+- **The cheapest food in the game**, eaten here or taken away: poutine, rotisserie chicken, tourtière, soup, breakfasts until 11, beaver tails and other treats, and a special each season. Proper meals count for Body; treats don't.
+- **Seasonal gifts:** four per season, one with a proper meal at most once a day, never a duplicate, shown on a **collector's shelf** at the station. Missed ones come back next year, and a full set unlocks nothing.
+- The tip jar, a buyable mug, a storm-night line, winter's steamed windows and parkas, a booth to pass time in (**T**) with Mark's window-booth picture, and regulars (Gus, Marge and Nell, Sol).
+- Tools: `tools/cut_ar36.py`, `tools/gen_7d.py`. Tests: `tests/test_moose_beaver_7d.gd`.
+
 ### 0.10.8 (2 December 2026): Moose & Beaver joins Phase 7, and Art Request 36
 
 Mark's Moose & Beaver spec (`docs/Moose & Beaver Spec.md`) becomes the last part of Phase 7, stage **7d**: a friendly roadside restaurant at the east end of Humdrum's main road, open 24 hours, with the cheapest proper meals in the game, two counter people, a night cook who learns your usual, and four seasonal sets of collectible gifts for a shelf at the station.

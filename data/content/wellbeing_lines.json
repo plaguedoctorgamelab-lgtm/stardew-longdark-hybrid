@@ -4489,6 +4489,83 @@
    "text": "Inside the cover, in tidy pencil: a name you don't know, and a pressed fern. Someone loved this book before you.",
    "draft": true,
    "spoiler": true
+  },
+  {
+   "id": "journal.mb_late.1",
+   "kind": "journal",
+   "slot": "mb_late",
+   "text": "A late {meal} at Moose & Beaver. No regrets.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_late.2",
+   "kind": "journal",
+   "slot": "mb_late",
+   "text": "Desmond had the kettle on before I got my coat off.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_late.3",
+   "kind": "journal",
+   "slot": "mb_late",
+   "text": "The neon was the only light on the road home. It always is.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_late.4",
+   "kind": "journal",
+   "slot": "mb_late",
+   "text": "Poutine in the small hours is a kind of medicine. Or a {meal} is, anyway.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_meal.1",
+   "kind": "journal",
+   "slot": "mb_meal",
+   "text": "A {meal} at the window booth, watching the road.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_meal.2",
+   "kind": "journal",
+   "slot": "mb_meal",
+   "text": "Moose & Beaver for a {meal}. Cheap, hot, and nobody in a hurry.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.mb_meal.3",
+   "kind": "journal",
+   "slot": "mb_meal",
+   "text": "Lorraine knew my order before I'd sat down. A {meal}, as it happens.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "drift.diner.1",
+   "kind": "drift",
+   "slot": "diner",
+   "text": "The rotisserie turns. Somebody laughs at the counter.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "drift.diner.2",
+   "kind": "drift",
+   "slot": "diner",
+   "text": "A truck goes by on the road, its headlights sweeping the window.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "drift.diner.3",
+   "kind": "drift",
+   "slot": "diner",
+   "text": "The neon sign hums its one note.",
+   "_7d": "0.10.9"
+  },
+  {
+   "id": "drift.diner.4",
+   "kind": "drift",
+   "slot": "diner",
+   "text": "Steam from the mug fogs the glass a little.",
+   "_7d": "0.10.9"
   }
  ]
 }

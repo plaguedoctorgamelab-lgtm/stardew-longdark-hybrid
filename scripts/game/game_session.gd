@@ -157,6 +157,7 @@ var town_open: bool = false
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
 # in town). Inside a shop the ranger stands at interior_pos in its room.
 var shops: Shops
+var mb: MooseBeaver          # Phase 7d: Moose & Beaver's own parts
 var wardrobe: Wardrobe
 var town_inside: String = ""
 # Phase 4b, a life there: heart events and romance, Esme's readings, the
@@ -262,6 +263,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.spots_changed.connect(_refresh_spot_rooms)
 	town = Town.new(self)
 	shops = Shops.new(self)
+	mb = MooseBeaver.new(self)
 	wardrobe = Wardrobe.new(content)
 	clock.day_started.connect(func(_d: int, _s: int, _y: int) -> void: town.people = {})
 	life = HeartEvents.new(self)
@@ -372,6 +374,7 @@ func new_game(new_seed: int = -1) -> void:
 	favors.new_game()
 	town.new_game()
 	shops.new_game()
+	mb.new_game()
 	wardrobe.new_game()
 	clothes_changed.emit()
 	town_inside = ""
@@ -423,6 +426,7 @@ func to_dict() -> Dictionary:
 		},
 		"town": town.to_dict(),
 		"shops": shops.to_dict(),
+		"moose_beaver": mb.to_dict(),
 		"wardrobe": wardrobe.to_dict(),
 		"needs": needs.to_dict(),
 		"backpack": backpack.to_array(),
@@ -502,6 +506,7 @@ func from_dict(d: Dictionary) -> void:
 	if in_town and town.is_solid(Vector2i(floori(town_pos.x), floori(town_pos.y))):
 		town_pos = town.entry
 	shops.from_dict(d.get("shops", {}))
+	mb.from_dict(d.get("moose_beaver", {}))
 	wardrobe.from_dict(d.get("wardrobe", {}))
 	clothes_changed.emit()
 	town_inside = str(r.get("town_inside", ""))
@@ -1566,6 +1571,8 @@ func enter_town_room(place: String) -> void:
 	facing = FACING_UP
 	town_changed.emit(true)
 	message.emit(place_line(place))
+	if place == MooseBeaver.PLACE:
+		mb.on_enter()
 	creatures.on_enter_room(place)
 	# A favor's parcel waiting here is handed over.
 	for item: String in jobs.collect_here(place):
@@ -1594,7 +1601,7 @@ func _interact_town_room() -> void:
 	var kind := str(f.get("kind", ""))
 	if kind == "counter":
 		var k := shops.keeper(town_inside)
-		if not shops.people_in(town_inside).has(k):
+		if k != "" and not shops.people_in(town_inside).has(k):
 			if (shops.shop(town_inside).get("sells", []) as Array).is_empty():
 				message.emit(content.text("shop_away", {"name": shops.first_name(k)}))
 				return
@@ -1620,6 +1627,10 @@ func mailbox_pos() -> Vector2:
 ## Talks to someone in town. A favor step that wanted a word counts, and
 ## if they have a favor to ask, it waits until their line is read.
 func _talk_to(person: String) -> void:
+	# Moose & Beaver's counter people (Phase 7d).
+	if MooseBeaver.is_staff(person):
+		mb.talk(person)
+		return
 	# Gord at the Percolator's window on a full moon (Phase 5b).
 	if person == "gord":
 		creatures.talk_gord()
@@ -1697,6 +1708,8 @@ func place_line(place: String) -> String:
 			return content.text("town_home_too_late", {"name": r["name"]})
 		return content.text("town_door_home", {"name": r["name"]})
 	var hours := content.text("town_hours", {"open": GameClock.time_of(int(r["open"])), "close": GameClock.time_of(int(r["close"]))})
+	if bool(r.get("always", false)):
+		hours = content.text("town_hours_always")
 	# The days it shuts are part of its hours (tracker #30: the Percolator
 	# was shut on a Wednesday while its door said "open 5 am to 6 pm").
 	var shut: Array = r.get("closed", [])
@@ -3546,6 +3559,9 @@ func begin_place() -> bool:
 func answer_choice(kind: String, option_id: String) -> void:
 	if pending_confirm == kind:
 		pending_confirm = ""
+	if kind == "mb_usual":
+		mb.answer_usual(option_id)
+		return
 	if kind.begins_with("specialty:") and option_id != "":
 		choose_specialty(kind.split(":")[1], option_id)
 		return
@@ -5394,6 +5410,9 @@ func answer_list(kind: String, option_id: String) -> String:
 		match option_id:
 			"talk":
 				var who := shops.keeper(place)
+				if MooseBeaver.is_staff(who):
+					mb.talk(who)
+					return "close"
 				var talk := town.talk(who)
 				talk["person"] = who
 				townsperson_spoke.emit(talk)
@@ -5409,6 +5428,9 @@ func answer_list(kind: String, option_id: String) -> String:
 				return "catalog"
 			"home":
 				return "home"
+			"tip":
+				mb.tip()
+				return ""
 		return ""
 	if kind == "fstall":
 		if option_id == "back":

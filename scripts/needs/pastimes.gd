@@ -22,7 +22,7 @@ const JOURNAL_GROUPS := {
 	"nature": ["water", "view", "meadow", "birds", "stars", "rain", "snow", "swim", "skate", "garden"],
 	"people": ["friend_meal", "talk", "gift", "lent", "festival", "gift_received", "book_club"],
 	"work": ["job", "mapped", "site_opened"],
-	"small": ["book_done", "wash", "meal_made", "hobby", "wrote_home"],
+	"small": ["book_done", "wash", "meal_made", "hobby", "wrote_home", "mb_late", "mb_meal"],
 }
 
 var _s: WeakRef
@@ -95,6 +95,8 @@ func places_here() -> Array[String]:
 	if g.in_town:
 		if not g.in_town_room():
 			out.append("town")
+		elif g.town_inside == MooseBeaver.PLACE:
+			out.append(MooseBeaver.PLACE)
 		return out
 	if g.is_indoors():
 		if g.location == Home.STATION:
