@@ -102,10 +102,11 @@ func test_talking_and_gifts_give_their_points(t: TestCase) -> void:
 func test_hearts_never_go_down_and_caps_hold(t: TestCase) -> void:
 	var s := _session()
 	var tw := s.town
-	tw.add_points("marge", 260)
+	var per := s.tuning.integer("friendship.points_per_heart")
+	tw.add_points("marge", per + 10)
 	t.equal(tw.hearts("marge"), 1, "one heart")
 	tw.add_points("marge", -40)
-	t.equal(tw.points("marge"), 250, "a hated gift never takes a heart away")
+	t.equal(tw.points("marge"), per, "a hated gift never takes a heart away")
 	tw.add_points("wren", 5000)
 	t.equal(tw.hearts("wren"), 8, "a romance candidate stops at 8 hearts until dating")
 	tw.add_points("gus", 5000)
@@ -148,6 +149,9 @@ func test_no_line_repeats_within_a_week(t: TestCase) -> void:
 		var said := {}
 		var repeats := 0
 		var s2 := _session()
+		# 0.10.7: talked to where they work, so their shop lines count too.
+		s2.in_town = true
+		s2.town_inside = "somewhere"
 		for i in 7:
 			var a: String = s2.town.talk(person)["text"]
 			t.equal(s2.town.talk(person)["text"], a, "%s keeps to one line a day" % person)

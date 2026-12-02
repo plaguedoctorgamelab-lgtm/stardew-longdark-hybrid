@@ -21,7 +21,7 @@ const WATER: Array[String] = ["lake", "shallows", "deep_water", "ice"]
 const JOURNAL_GROUPS := {
 	"nature": ["water", "view", "meadow", "birds", "stars", "rain", "snow", "swim", "skate", "garden"],
 	"people": ["friend_meal", "talk", "gift", "lent", "festival", "gift_received", "book_club"],
-	"work": ["job"],
+	"work": ["job", "mapped", "site_opened"],
 	"small": ["book_done", "wash", "meal_made", "hobby", "wrote_home"],
 }
 
@@ -46,6 +46,8 @@ var entries: Array = []             # the journal: {day, lines}
 var written_day: int = -1
 var taught: Dictionary = {}         # person -> true: their recipe is learned
 var _offer: Array = []              # tonight's offered lines, kept while the page is open
+var prefer_book: String = ""        # the book picked up to read (C with it in hand)
+var intro_told: bool = false        # the T tip has been shown (tracker #83)
 
 
 func _init(session: GameSession) -> void:
@@ -64,6 +66,8 @@ func w(key: String) -> float:
 
 func new_game() -> void:
 	active = {}
+	intro_told = false
+	prefer_book = ""
 	chapters = {}
 	finished_books = {}
 	lent = []
@@ -142,6 +146,8 @@ func row(id: String) -> Dictionary:
 ## The book the ranger would read now: one already started first.
 func book_to_read() -> String:
 	var g := s()
+	if prefer_book != "" and not finished_books.has(prefer_book) and g.backpack.has(str(book_row(prefer_book)["item"])):
+		return prefer_book
 	var best := ""
 	for r: Dictionary in content.rows("ranger_books"):
 		var id := str(r["id"])
@@ -367,9 +373,12 @@ func _credit(a: Dictionary) -> String:
 	if id == "nap":
 		g.needs.add_energy(w("nap_energy") * minf(1.0, mins / 30.0))
 	if id == "read" and str(a["book"]) != "":
-		var b := read_chapters(str(a["book"]), mins / 60.0)
+		var bid := str(a["book"])
+		var b := read_chapters(bid, mins / 60.0)
 		if b != "":
 			said.append(b)
+		else:
+			said.append(content.text("pt_read_so_far", {"book": str(book_row(bid)["title"]), "where": reading_where(bid)}))
 	var cat: String = {"sit_while": str(a["place"]), "swim": "swim", "skate": "skate", "wash": "wash", "stargaze": "stars", "garden_time": "garden", "sit_quietly": str(a["place"])}.get(id, "")
 	if cat in JOURNAL_GROUPS["nature"] or cat in JOURNAL_GROUPS["small"]:
 		moment(str(cat))
@@ -384,6 +393,29 @@ func _credit(a: Dictionary) -> String:
 
 
 # --- books --------------------------------------------------------------------------------
+
+## How far into a book, in words (no numbers): "just started", "about a
+## third of the way", "halfway", "nearly at the end".
+func reading_where(id: String) -> String:
+	var r := book_row(id)
+	var f := float(chapters.get(id, 0.0)) / maxf(1.0, float(r["chapters"]))
+	if f <= 0.0:
+		return content.text("pt_where_0")
+	if f < 0.3:
+		return content.text("pt_where_1")
+	if f < 0.45:
+		return content.text("pt_where_2")
+	if f < 0.6:
+		return content.text("pt_where_3")
+	if f < 0.85:
+		return content.text("pt_where_4")
+	return content.text("pt_where_5")
+
+
+## A book's share read, 0 to 1, for the reading screen's bookmark.
+func reading_share(id: String) -> float:
+	return clampf(float(chapters.get(id, 0.0)) / maxf(1.0, float(book_row(id)["chapters"])), 0.0, 1.0)
+
 
 func book_row(id: String) -> Dictionary:
 	return content.row("ranger_books", id)
@@ -621,18 +653,24 @@ func evening_lines() -> Array:
 	var out: Array = []
 	# 0.10.6: a day without proper meals is noticed here, gently, first
 	# (A full life; the voice guide's "Didn't stop for lunch today").
-	if g.wellbeing.is_full() and (g.wellbeing.today["meals"] as Dictionary).size() <= 1:
-		var ml := g.wellbeing.pick("journal", "meals_missed")
+	var meals: Dictionary = g.wellbeing.today["meals"]
+	var missed_slot := ""
+	if meals.is_empty():
+		missed_slot = "meals_none"
+	elif not meals.has("lunch") and meals.size() <= 1:
+		missed_slot = "meals_missed"
+	if g.wellbeing.is_full() and missed_slot != "":
+		var ml := g.wellbeing.pick("journal", missed_slot, {}, true)
 		if ml != "":
 			out.append(ml)
 			if picks.size() > 2:
 				picks.pop_back()
 	for m: Dictionary in picks:
-		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"])
+		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"], true)
 		if l != "" and not out.has(l):
 			out.append(l)
 	if out.is_empty():
-		var l := g.wellbeing.pick("journal", "hard")
+		var l := g.wellbeing.pick("journal", "hard", {}, true)
 		if l != "":
 			out.append(l)
 	_offer = out
@@ -668,7 +706,7 @@ func to_dict() -> Dictionary:
 	return {"chapters": chapters.duplicate(), "finished": finished_books.duplicate(), "lent": lent.duplicate(true), "verdicts": verdicts.duplicate(true),
 		"tastes": tastes_known.keys(), "library": library_stock.duplicate(), "library_week": library_week, "tries": tries.duplicate(),
 		"hobbies": hobbies.duplicate(), "practised": practised.duplicate(), "moments": moments.duplicate(true), "entries": entries.duplicate(true),
-		"written_day": written_day, "taught": taught.keys()}
+		"written_day": written_day, "taught": taught.keys(), "intro_told": intro_told, "prefer_book": prefer_book}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -693,6 +731,8 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in d.get("practised", {}):
 		practised[k] = int(d["practised"][k])
 	moments = (d.get("moments", []) as Array).duplicate(true)
+	intro_told = bool(d.get("intro_told", false))
+	prefer_book = str(d.get("prefer_book", ""))
 	for e: Dictionary in d.get("entries", []):
 		entries.append({"day": int(e["day"]), "lines": (e["lines"] as Array).duplicate()})
 	written_day = int(d.get("written_day", -1))

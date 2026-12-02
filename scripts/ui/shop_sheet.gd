@@ -155,12 +155,16 @@ func _buy() -> void:
 	if bool(chosen["late"]):
 		detail.add_child(Sheet.chip(pick(["icon_time"]), c.text("shop_sold_out_today"), "bad"))
 	detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
+	# 0.10.7 (tracker #85): say so here when the backpack can't take it.
+	var room := session.wardrobe.is_clothing(item) or session.backpack.room_for(item) >= int(chosen["count"])
+	if not room:
+		detail.add_child(Sheet.chip(pick(["icon_backpack", "item_backpack"]), c.text("shop_no_room"), "bad"))
 	var late := bool(chosen["late"])
 	if bool(chosen["here"]):
 		add_stamp(pick(["verb_cook", "verb_buy"]), c.text("shop_eat_here", {"n": int(chosen["price"])}), "X", not late and int(chosen["price"]) <= wallet, func() -> void: _do_buy("here", item))
-		add_stamp(pick(["verb_buy"]), c.text("shop_take_away", {"n": int(chosen["away"])}), "", not late and int(chosen["away"]) <= wallet, func() -> void: _do_buy("away", item))
+		add_stamp(pick(["verb_buy"]), c.text("shop_take_away", {"n": int(chosen["away"])}), "", not late and room and int(chosen["away"]) <= wallet, func() -> void: _do_buy("away", item))
 	else:
-		add_stamp(pick(["verb_buy"]), c.text("shop_buy_for", {"n": int(chosen["price"])}), "X", int(chosen["price"]) <= wallet, func() -> void: _do_buy("buy", item))
+		add_stamp(pick(["verb_buy"]), c.text("shop_buy_for", {"n": int(chosen["price"])}), "X", room and int(chosen["price"]) <= wallet, func() -> void: _do_buy("buy", item))
 
 
 func _do_buy(kind: String, item: String) -> void:

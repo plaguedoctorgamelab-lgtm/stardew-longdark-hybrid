@@ -847,7 +847,7 @@
    "giver": "townsfolk",
    "from": "dot",
    "offer": "board",
-   "appears": "met:dot",
+   "appears": "met:dot and season:summer",
    "name": "fv_dot_berries",
    "note": "fvnote_dot_berries",
    "size": "small",

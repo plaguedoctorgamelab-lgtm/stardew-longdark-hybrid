@@ -703,6 +703,30 @@ func _draw_ripple() -> void:
 
 var _closed_sign: Sprite2D
 var _porch_gift: Sprite2D
+var _garden_mark: Node2D     # 0.10.7: the patch of soil seeds or water would go on
+
+
+## A square round the soil the held seeds, watering can or shovel would
+## work on, and a dark wet patch on soil watered today.
+func _draw_garden_mark() -> void:
+	var g := session.garden
+	for t: Vector2i in g.tiles:
+		if g.watered_today(t):
+			_garden_mark.draw_rect(Rect2(Vector2(t) * TILE + Vector2(1, 1), Vector2(TILE - 2, TILE - 2)), Color(0.18, 0.12, 0.08, 0.28))
+	if session.is_indoors() or session.in_town:
+		return
+	var item := session.selected_item()
+	if item == "":
+		return
+	var kind := str(session.content.row("items", item).get("kind", ""))
+	if not (kind == "seed" or item == "watering_can" or item == "shovel"):
+		return
+	var t := g.faced()
+	if t.x < 0:
+		return
+	var r := Rect2(Vector2(t) * TILE, Vector2(TILE, TILE))
+	var a := 0.6 + 0.3 * sin(Time.get_ticks_msec() / 200.0)
+	_garden_mark.draw_rect(r, Color(1.0, 0.97, 0.85, a), false, 1.0)
 
 
 func _process(delta: float) -> void:
@@ -718,6 +742,12 @@ func _process(delta: float) -> void:
 		sort_root.add_child(_porch_gift)
 	if _porch_gift != null:
 		_porch_gift.visible = not session.people.porch.is_empty()
+	if _garden_mark == null:
+		_garden_mark = Node2D.new()
+		_garden_mark.z_index = 20
+		_garden_mark.draw.connect(_draw_garden_mark)
+		add_child(_garden_mark)
+	_garden_mark.queue_redraw()
 	if session == null or not visible:
 		return
 	_time += delta

@@ -3652,28 +3652,77 @@
    "id": "journal.meals_missed.2",
    "kind": "journal",
    "slot": "meals_missed",
-   "text": "Ate on the move all day. Supper was a handful of trail mix.",
+   "text": "Lunch never quite happened today.",
    "draft": true
   },
   {
    "id": "journal.meals_missed.3",
    "kind": "journal",
    "slot": "meals_missed",
-   "text": "Not much of a proper meal today. Tomorrow, something hot.",
+   "text": "Too busy for lunch today. Tomorrow I'll stop.",
    "draft": true
   },
   {
-   "id": "journal.meals_missed.4",
+   "id": "journal.meals_none.1",
    "kind": "journal",
-   "slot": "meals_missed",
+   "slot": "meals_none",
    "text": "Lived on snacks today. The stove's been feeling left out.",
    "draft": true
   },
   {
-   "id": "journal.meals_missed.5",
+   "id": "journal.meals_none.2",
    "kind": "journal",
-   "slot": "meals_missed",
-   "text": "Beans from the tin, standing up. That was supper.",
+   "slot": "meals_none",
+   "text": "No proper meal today. Tomorrow, something hot.",
+   "draft": true
+  },
+  {
+   "id": "journal.meals_none.3",
+   "kind": "journal",
+   "slot": "meals_none",
+   "text": "Ate on the move all day, and not much of it.",
+   "draft": true
+  },
+  {
+   "id": "journal.mapped.1",
+   "kind": "journal",
+   "slot": "mapped",
+   "text": "Mapped {place} today. The map's getting fuller.",
+   "draft": true
+  },
+  {
+   "id": "journal.mapped.2",
+   "kind": "journal",
+   "slot": "mapped",
+   "text": "Put {place} on the map.",
+   "draft": true
+  },
+  {
+   "id": "journal.mapped.3",
+   "kind": "journal",
+   "slot": "mapped",
+   "text": "{place} is on the map now.",
+   "draft": true
+  },
+  {
+   "id": "journal.site_opened.1",
+   "kind": "journal",
+   "slot": "site_opened",
+   "text": "Opened {place} today. Visitors will be glad.",
+   "draft": true
+  },
+  {
+   "id": "journal.site_opened.2",
+   "kind": "journal",
+   "slot": "site_opened",
+   "text": "{place} is open again. It looks like itself.",
+   "draft": true
+  },
+  {
+   "id": "journal.site_opened.3",
+   "kind": "journal",
+   "slot": "site_opened",
+   "text": "Got {place} open. Good day's work.",
    "draft": true
   },
   {

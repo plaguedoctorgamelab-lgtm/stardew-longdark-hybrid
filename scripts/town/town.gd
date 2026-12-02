@@ -199,6 +199,19 @@ func residents(place: String) -> Array[String]:
 	return out
 
 
+## Whether a building's windows are lit at night (tracker #96): a shop
+## while it's open, a home while someone's in, anything else always.
+func lit(place: String) -> bool:
+	if not content.has("town_places", place):
+		return true
+	match str(content.row("town_places", place).get("kind", "")):
+		"shop", "caravan":
+			return is_open(place)
+		"home":
+			return someone_home(place) != ""
+	return true
+
+
 ## The first resident at home now, or "".
 func someone_home(place: String, minute: int = -1) -> String:
 	for id in residents(place):
@@ -316,6 +329,22 @@ func points(person: String) -> int:
 
 func hearts(person: String) -> int:
 	return points(person) / tuning.integer("friendship.points_per_heart")
+
+
+## How near the next heart is, in words ("halfway to the next heart"), or
+## "" when it's only just begun or the hearts are full (tracker #86).
+func heart_progress_text(person: String) -> String:
+	var per := tuning.integer("friendship.points_per_heart")
+	if points(person) >= cap(person):
+		return ""
+	var f := float(points(person) % per) / float(per)
+	if f >= 0.75:
+		return content.text("town_heart_nearly")
+	if f >= 0.45:
+		return content.text("town_heart_halfway")
+	if f >= 0.2:
+		return content.text("town_heart_some")
+	return ""
 
 
 ## The most points a person's friendship can reach now: romance candidates
@@ -458,6 +487,9 @@ func _line_by_id(id: String) -> Dictionary:
 func line_fits(person: String, r: Dictionary) -> bool:
 	var s := session()
 	if r.has("min_hearts") and hearts(person) < int(r["min_hearts"]):
+		return false
+	# 0.10.7 (tracker #95): a line about the shop is only said in it.
+	if bool(r.get("at_work", false)) and not s.in_town_room():
 		return false
 	if r.has("season") and str(r["season"]) != s.clock.season_name():
 		return false

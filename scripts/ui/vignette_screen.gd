@@ -23,6 +23,10 @@ var _tex: Texture2D
 var _line: Label
 var _hint: Label
 var _clock: Label
+var _bar: ProgressBar          # how much of the chosen time has passed (tracker #89)
+var _book: Label               # the book being read, and the bookmark under it
+var _book_bar: ProgressBar
+var _total: int = 60
 var _t: float = 0.0
 var _step_wait: float = 0.0
 var _line_time: float = 0.0
@@ -51,6 +55,23 @@ func setup(s: GameSession) -> void:
 	_hint = _label(Vector2(6, H - 13), 7)
 	_hint.text = s.content.text("pt_stop") + "   ·   " + s.content.text("pt_skip")
 	_hint.modulate.a = 0.75
+	_bar = ProgressBar.new()
+	_bar.show_percentage = false
+	_bar.position = Vector2(200, H - 22)
+	_bar.size = Vector2(80, 6)
+	_bar.max_value = 1.0
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bar)
+	_book = _label(Vector2(0, 4), 8)
+	_book.size = Vector2(W, 12)
+	_book.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_book_bar = ProgressBar.new()
+	_book_bar.show_percentage = false
+	_book_bar.position = Vector2(190, 18)
+	_book_bar.size = Vector2(100, 4)
+	_book_bar.max_value = 1.0
+	_book_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_book_bar)
 	_clock = _label(Vector2(W - 70, 4), 8)
 	_clock.size = Vector2(64, 12)
 	_clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -81,6 +102,13 @@ func open() -> void:
 	_line.text = ""
 	_line_time = 0.0
 	_step_wait = 0.0
+	_total = maxi(10, int(a["left"]))
+	var reading := str(a.get("book", "")) != ""
+	_book.visible = reading
+	_book_bar.visible = reading
+	if reading:
+		_book.text = str(session.content.row("ranger_books", str(a["book"]))["title"])
+	_update_bars()
 	modulate.a = 0.0
 	visible = true
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.5)
@@ -105,6 +133,7 @@ func _process(delta: float) -> void:
 	if not session.pastimes.is_active():
 		_close_with(session.pastimes.active)
 		return
+	_update_bars()
 	_move_bits(delta)
 	queue_redraw()
 
@@ -114,6 +143,18 @@ var _last_line: String = ""
 
 func _ready() -> void:
 	pass
+
+
+func _update_bars() -> void:
+	var a := session.pastimes.active
+	if a.is_empty():
+		return
+	_bar.value = clampf(float(a["done"]) / float(_total), 0.0, 1.0)
+	if _book_bar.visible:
+		var id := str(a["book"])
+		var r := session.content.row("ranger_books", id)
+		var done := float(session.pastimes.chapters.get(id, 0.0)) + float(a["done"]) / 60.0
+		_book_bar.value = clampf(done / maxf(1.0, float(r["chapters"])), 0.0, 1.0)
 
 
 ## Esc: stop here. Enter: skip to the end.

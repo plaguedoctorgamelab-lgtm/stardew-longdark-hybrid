@@ -759,7 +759,7 @@
   },
   "friendship": {
     "note": "Phase 4 Spec. Friendship never decays.",
-    "points_per_heart": 250,
+    "points_per_heart": 125,
     "max_hearts": 10,
     "talk_points": 20,
     "gift_points": {
@@ -771,7 +771,8 @@
     },
     "birthday_multiplier": 8,
     "gifts_per_week": 2,
-    "daily_decay": 0
+    "daily_decay": 0,
+    "_0107": "0.10.7: 250 to 125 points a heart (tracker #86): talking every day took two weeks a heart."
   },
   "romance": {
     "note": "Phase 4 Spec, Romance (4b).",
@@ -1528,7 +1529,9 @@
     "mind_hobby": 0.05,
     "pleasure_most": 0.45,
     "completion_chance": 0.6,
-    "heart_kindness": 0.1
+    "heart_kindness": 0.1,
+    "journal_repeat_days": 3,
+    "day_off_keeps_home": false
   },
   "pastimes": {
     "_note": "Phase 7b, the pleasures. Hidden from the player; starting points for play tests.",

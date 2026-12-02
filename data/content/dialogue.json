@@ -74,7 +74,8 @@
    "id": "wren_13",
    "speaker": "wren",
    "text": "You know, most people order and leave. You stay and talk. I like that.",
-   "min_hearts": 2
+   "min_hearts": 2,
+   "at_work": true
   },
   {
    "id": "wren_14",
@@ -91,7 +92,8 @@
   {
    "id": "rosa_02",
    "speaker": "rosa",
-   "text": "Teo is in the kitchen being quiet. He's always quiet. I'm loud enough for both of us."
+   "text": "Teo is in the kitchen being quiet. He's always quiet. I'm loud enough for both of us.",
+   "at_work": true
   },
   {
    "id": "rosa_03",
@@ -124,7 +126,8 @@
    "id": "rosa_08",
    "speaker": "rosa",
    "text": "Evening. The good tables are by the window. Sit anywhere, I'll move you.",
-   "time": "evening"
+   "time": "evening",
+   "at_work": true
   },
   {
    "id": "rosa_09",
@@ -801,7 +804,8 @@
   {
    "id": "rosa_13",
    "speaker": "rosa",
-   "text": "My mother's recipe, my grandmother's pot, my kitchen. Teo's apron. He'll grow into it."
+   "text": "My mother's recipe, my grandmother's pot, my kitchen. Teo's apron. He'll grow into it.",
+   "at_work": true
   },
   {
    "id": "rosa_14",
@@ -816,7 +820,8 @@
   {
    "id": "rosa_16",
    "speaker": "rosa",
-   "text": "Sit down for once. The forest isn't going anywhere. I checked."
+   "text": "Sit down for once. The forest isn't going anywhere. I checked.",
+   "at_work": true
   },
   {
    "id": "teo_12",
@@ -851,7 +856,8 @@
   {
    "id": "marge_13",
    "speaker": "marge",
-   "text": "Nell reorganised the rope wall by colour. It's lovely. Nobody can find anything."
+   "text": "Nell reorganised the rope wall by colour. It's lovely. Nobody can find anything.",
+   "at_work": true
   },
   {
    "id": "marge_14",
@@ -911,7 +917,8 @@
   {
    "id": "agnes_15",
    "speaker": "agnes",
-   "text": "If you're looking for something, look one shelf to the left. It's always there."
+   "text": "If you're looking for something, look one shelf to the left. It's always there.",
+   "at_work": true
   },
   {
    "id": "agnes_16",
@@ -936,7 +943,8 @@
   {
    "id": "bev_15",
    "speaker": "bev",
-   "text": "A ranger's hat would sell for a fortune in here. Just saying. Just mentioning it."
+   "text": "A ranger's hat would sell for a fortune in here. Just saying. Just mentioning it.",
+   "at_work": true
   },
   {
    "id": "bev_16",
@@ -1648,7 +1656,8 @@
    "id": "dot_18",
    "speaker": "dot",
    "text": "Shelves are full, till's balanced, floor's swept. Now I'm bored. Tell me something.",
-   "_096": "Dot, the grocer"
+   "_096": "Dot, the grocer",
+   "at_work": true
   },
   {
    "id": "dot_19",

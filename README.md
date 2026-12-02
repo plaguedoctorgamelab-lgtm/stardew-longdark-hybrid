@@ -133,6 +133,28 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.7 (1 December 2026): fixes from the first night of Phase 7 testing
+
+Tracker #81 to #101, from Mark's evening of play.
+
+- **Passing time works.** T's list opened a second "how long?" list that closed at once, so nothing ever started (#89, #90). It now stays up, and the quiet-time picture shows a bar for how much of the time has gone.
+- **Reading a bought book:** hold it and press C, then choose how long (#82, #91). The reading picture shows the book's title and a bookmark bar; stopping says how far in you are, in words. A finished book says so.
+- **A word about T** the first evening you come home (#83).
+- **Hearts come sooner** (half the points per heart), and talking says how close the next heart is, in words: "a little way", "halfway", "nearly" (#86, #101).
+- **The journal always has something to say** (#98, #100): lines can come back after three days rather than a week, and if every line has been used lately, the oldest is used again. Mapping a place and opening a site now count as moments for it.
+- **The meals lines match the day** (#81): the check-in's "eating badly lately" lines are no longer used on an evening after a proper supper (one said "beans from the tin" after tamales at Casa Luna), and the journal's own line tells no meals apart from a missed lunch.
+- **The garden:** planting now says to water each day (C with the watering can) or let the rain do it; a morning word when crops went thirsty; watered soil looks darker; and a square marks the soil the seeds, can or shovel will work on (#88, #97).
+- **The rain shell** goes on by itself when it rains and comes off when it stops, back to the coat you had on (#87).
+- **Messages** sit on a wooden sign, stay up longer for longer messages, and queue rather than replace each other (#92).
+- **The shop** says when the backpack has no room, and won't sell until there is (#85).
+- **Animals** stay out of the fenced garden (#99).
+- **Dot's berries favour** waits for summer, when berries can be picked (#94).
+- **Shop-counter lines** ("The good tables are by the window") are only said in the shop (#95).
+- **Closed shops and empty homes are dark at night**; open ones and homes with someone in still glow (#96).
+- **On a day off** in A full life, work is set aside but the whole park is open to walk and forage in; no more turning back at the gate (#93).
+- Station windows in rain (#84): in testing they do turn grey with rain streaks, by day; the small sky-blue squares beside them are paintings. Asked Mark which he saw.
+- Tests: `tests/test_tracker_0107.gd`.
+
 ### 0.10.6 (1 December 2026): the way to play, made a clear choice
 
 From the first play test of Phase 7: the choice of how to play was easy to miss, and skipping meals seemed to do nothing.

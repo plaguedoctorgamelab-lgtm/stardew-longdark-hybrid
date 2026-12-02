@@ -168,10 +168,18 @@ func setup(s: GameSession, theme: Theme) -> void:
 
 	rebuild_slots()
 
+	# 0.10.7 (tracker #92): messages sit on a small wooden plate, stay up
+	# longer for longer lines, and wait their turn instead of replacing
+	# each other.
+	_msg_plate = Panel.new()
+	_msg_plate.add_theme_stylebox_override("panel", KitStyle.wood_sign())
+	_msg_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_msg_plate.visible = false
+	root.add_child(_msg_plate)
 	message_label = _label(Vector2(0, 236))
 	message_label.size = Vector2(480, 10)
 	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	KitStyle.over_world(message_label)
+	message_label.add_theme_color_override("font_color", KitStyle.CREAM)
 	# The hover hint: what X does at the thing under the mouse, or what C does
 	# with the item-bar slot under it.
 	tip = Panel.new()
@@ -332,11 +340,39 @@ func _bar(pos: Vector2, color: Color) -> ProgressBar:
 	return b
 
 
+var _msg_plate: Panel
+var _msg_queue: Array[String] = []
+var _msg_shown: float = 0.0     # how long the current message has been up
+
+
 func show_message(text: String) -> void:
 	if text.is_empty():
 		return
+	if text == message_label.text and _message_time > 0.0:
+		_message_time = maxf(_message_time, _msg_length(text))
+		return
+	# Something already up for less than a moment waits for it (a few at most).
+	if _message_time > 0.0 and _msg_shown < 2.0 and _msg_queue.size() < 3:
+		if not _msg_queue.has(text):
+			_msg_queue.append(text)
+		return
+	_put_message(text)
+
+
+func _msg_length(text: String) -> float:
+	return clampf(3.0 + text.length() / 16.0, 3.5, 9.0)
+
+
+func _put_message(text: String) -> void:
 	message_label.text = text
-	_message_time = 4.0
+	_message_time = _msg_length(text)
+	_msg_shown = 0.0
+	var f := message_label.get_theme_font("font")
+	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, message_label.get_theme_font_size("font_size")).x if f != null else 200.0
+	w = minf(w + 16.0, 470.0)
+	_msg_plate.size = Vector2(w, 14)
+	_msg_plate.position = Vector2(roundf((480.0 - w) / 2.0), 234)
+	_msg_plate.visible = true
 
 
 func _process(delta: float) -> void:
@@ -391,7 +427,15 @@ func _process(delta: float) -> void:
 	_update_toast(delta)
 	if _message_time > 0.0:
 		_message_time -= delta
-		message_label.modulate.a = clampf(_message_time, 0.0, 1.0)
+		_msg_shown += delta
+		var a := clampf(_message_time, 0.0, 1.0)
+		message_label.modulate.a = a
+		_msg_plate.modulate.a = a
+		if _message_time <= 0.0:
+			_msg_plate.visible = false
+			message_label.text = ""
+	if not _msg_queue.is_empty() and (_message_time <= 0.0 or _msg_shown >= 2.0):
+		_put_message(_msg_queue.pop_front())
 	debug_label.visible = session.debug_overlay
 	if session.debug_overlay:
 		var t := session.ranger_tile()

@@ -349,22 +349,19 @@ func test_with_staff_the_park_stays_open(t: TestCase) -> void:
 	t.check(says, "a note from the staff")
 
 
-func test_the_ranger_stays_near_home_on_a_day_off(t: TestCase) -> void:
+func test_the_day_off_sets_work_aside_but_not_the_park(t: TestCase) -> void:
+	# 0.10.7 (tracker #93): the park is open to wander and forage on a day
+	# off; only work is set aside out there.
 	var s := _full()
 	var wb := s.wellbeing
 	while s.clock.weekday() != 6:
 		s.clock.start_next_day()
 	s.location = ""
 	var home := s.door_front(Home.STATION)
-	t.check(not wb.turns_back(home, home + Vector2(5, 0)), "the station's grounds are open")
-	var edge := home + Vector2(wb.w("home_radius_tiles") - 0.5, 0)
-	t.check(wb.turns_back(edge, edge + Vector2(1, 0)), "the park beyond is closed to the ranger")
-	# Waking out in the park: the way home is open, the way on is not.
 	var far := home + Vector2(80, 0)
-	t.check(not wb.turns_back(far, far - Vector2(1, 0)), "walking home is fine")
-	t.check(wb.turns_back(far, far + Vector2(1, 0)), "walking on isn't")
+	t.check(not wb.turns_back(far, far + Vector2(1, 0)), "the ranger can walk anywhere")
 	s.outdoor_pos = far
-	t.check(wb.work_refusal() != "", "and no work on the way")
+	t.check(wb.work_refusal() != "", "but work out there waits")
 	s.outdoor_pos = home
 	t.equal(wb.work_refusal(), "", "pottering at home is fine")
 

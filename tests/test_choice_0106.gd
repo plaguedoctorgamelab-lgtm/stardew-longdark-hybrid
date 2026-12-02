@@ -69,7 +69,7 @@ func test_a_day_without_meals_is_noticed_in_the_journal(t: TestCase) -> void:
 	var lines := s.pastimes.evening_lines()
 	var missed := []
 	for r: Dictionary in s.content.rows("wellbeing_lines"):
-		if str(r["kind"]) == "journal" and str(r["slot"]) == "meals_missed":
+		if str(r["kind"]) == "journal" and str(r["slot"]) in ["meals_missed", "meals_none"]:
 			missed.append(str(r["text"]))
 	t.check(not lines.is_empty() and missed.has(str(lines[0])), "the journal notices first: %s" % [lines])
 	t.check(lines.size() <= 3, "still three at most")

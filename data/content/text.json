@@ -9082,7 +9082,7 @@
   },
   {
    "id": "garden_planted",
-   "text": "You plant the {item}.",
+   "text": "You plant the {item}. Water them each day with the watering can (C), or let the rain do it.",
    "_4b": "4b"
   },
   {
@@ -15752,6 +15752,86 @@
    "id": "sign_in_begin",
    "text": "Begin",
    "_7": "0.10.6"
+  },
+  {
+   "id": "garden_thirsty",
+   "text": "The garden looks thirsty. Crops only grow on days they're watered.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "msg_rain_shell_on",
+   "text": "Rain. You pull on the rain shell.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "msg_rain_shell_off",
+   "text": "The rain's stopped. You roll the rain shell back into your pack.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "town_heart_some",
+   "text": "a little way to the next heart",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "town_heart_halfway",
+   "text": "halfway to the next heart",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "town_heart_nearly",
+   "text": "nearly another heart",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_book_finished_already",
+   "text": "You've finished {book}. Lend it to someone, or leave it in a little library box.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_cant_read_here",
+   "text": "Not here: {why}.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_read_so_far",
+   "text": "You mark your page in {book}: {where}.",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_0",
+   "text": "just started",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_1",
+   "text": "a little way in",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_2",
+   "text": "about a third of the way",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_3",
+   "text": "halfway through",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_4",
+   "text": "well into it",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_where_5",
+   "text": "nearly at the end",
+   "_0107": "0.10.7"
+  },
+  {
+   "id": "pt_intro",
+   "text": "T: pass some time here: read, sit a while, rest.",
+   "_0107": "0.10.7"
   }
  ]
 }

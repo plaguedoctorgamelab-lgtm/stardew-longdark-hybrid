@@ -314,7 +314,7 @@ func refresh_creatures() -> void:
 func _animal(id: String, kind: String, home: Vector2, rng: RandomNumberGenerator) -> Dictionary:
 	var r := tuning.num("wildlife.home_radius")
 	var p := home + Vector2(rng.randf_range(-r, r), rng.randf_range(-r, r))
-	if not s().world.in_bounds(Vector2i(p)) or s().world.is_solid(Vector2i(p)):
+	if not s().world.in_bounds(Vector2i(p)) or s().world.is_solid(Vector2i(p)) or s().garden.in_plot(Vector2i(p)):
 		p = home
 	return {"id": id, "kind": kind, "home": home, "pos": p, "target": p, "state": "eat", "facing": rng.randi() % 4, "t": rng.randf_range(0.5, 3.0), "gone_until": -1, "look": 0.0, "seed": rng.randi(), "key": rng.randi()}
 
@@ -407,7 +407,8 @@ func _decide(a: Dictionary) -> void:
 func _step(a: Dictionary, dir: Vector2, dist: float) -> void:
 	var g := s()
 	var p := Vector2(a["pos"]) + dir * dist
-	if g.world.in_bounds(Vector2i(p)) and (flies(str(a["id"])) or not g.world.is_solid(Vector2i(p))):
+	var in_garden := g.garden.in_plot(Vector2i(p)) and not g.garden.in_plot(Vector2i(Vector2(a["pos"])))
+	if g.world.in_bounds(Vector2i(p)) and not in_garden and (flies(str(a["id"])) or not g.world.is_solid(Vector2i(p))):
 		a["pos"] = p
 	elif str(a["state"]) == "walk":
 		a["target"] = a["pos"]

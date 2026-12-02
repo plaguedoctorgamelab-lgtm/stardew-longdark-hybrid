@@ -67,8 +67,12 @@ func _fill(options: Array) -> void:
 
 
 func _pick(option_id: String) -> void:
+	# A pick can open the next list in this same screen (passing time: the
+	# activity, then how long). Only close if it didn't (tracker #89).
+	var was := kind
+	var stayed := _stay_open
 	chosen.emit(kind, option_id)
-	if not _stay_open:
+	if not stayed and kind == was:
 		visible = false
 
 

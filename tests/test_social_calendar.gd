@@ -7,7 +7,7 @@ func test_people_page_lists_only_those_met(t: TestCase) -> void:
 	t.equal(s.town.social_rows().size(), 0, "nobody met at the start")
 	s.town.met["wren"] = true
 	s.town.met["gus"] = true
-	s.town.add_points("wren", 2 * 250 + 10)
+	s.town.add_points("wren", 2 * s.tuning.integer("friendship.points_per_heart") + 10)
 	s.town.talked_day["wren"] = s.clock.absolute_day()
 	var rows := s.town.social_rows()
 	t.equal(rows.size(), 2, "the two met")

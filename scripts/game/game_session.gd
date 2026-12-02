@@ -918,6 +918,24 @@ func _on_hour_wellbeing(h: int) -> void:
 			message.emit(l)
 
 
+## C with a book: read that book, if it can be read here, for as long as
+## chosen. Says why not otherwise.
+func read_book_item(item: String) -> void:
+	var id := pastimes.book_of_item(item)
+	if id == "":
+		return
+	if pastimes.finished_books.has(id):
+		message.emit(content.text("pt_book_finished_already", {"book": content.row("ranger_books", id)["title"]}))
+		return
+	pastimes.prefer_book = id
+	var why := pastimes.problem("read")
+	if why != "":
+		message.emit(content.text("pt_cant_read_here", {"why": content.text(why)}))
+		return
+	_pastime_pick = "read"
+	choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_read_book", {"book": content.row("ranger_books", id)["title"]})}), pastimes.length_options())
+
+
 ## Phase 7b: T, pass some time quietly: what can be done here and now.
 func request_pastime() -> void:
 	if pastimes.is_active():
@@ -1021,6 +1039,11 @@ func needs_context() -> Dictionary:
 
 func _on_step(_minute: int) -> void:
 	var step_minutes := clock.step_minutes()
+	# 0.10.7 (tracker #87): the rain shell looks after itself.
+	var shell := wardrobe.rain_shell_step(current_weather() in ["rain", "storm"])
+	if shell != "":
+		clothes_changed.emit()
+		message.emit(content.text("msg_rain_shell_" + shell))
 	var ctx := needs_context()
 	needs.walk_mult = wellbeing.walk_mult()
 	needs.step(ctx)
@@ -1100,6 +1123,8 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	home.morning()
 	_after_home()
 	garden.morning(int(jobs.flags.get("rain_day", -9)) == clock.absolute_day() - 1)
+	if garden.thirsty:
+		wellbeing.morning_lines.append(content.text("garden_thirsty"))
 	wildlife.morning()
 	pet.morning()
 	far.morning()
@@ -1419,6 +1444,10 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 	interior_pos = lay.entries.get(door, lay.entry)
 	facing = FACING_UP
 	location_changed.emit(location)
+	# 0.10.7 (tracker #83): the first evening home, a word about T.
+	if structure_id == Home.STATION and not pastimes.intro_told and clock.minute % 1440 >= 17 * 60:
+		pastimes.intro_told = true
+		message.emit(content.text("pt_intro"))
 	return true
 
 
@@ -2177,6 +2206,10 @@ func use_item() -> void:
 		_use_in_town()
 		return
 	var item := selected_item()
+	# A book in hand: read it, choosing how long (tracker #82, #90, #91).
+	if item != "" and str(content.row("items", item).get("kind", "")) == "book":
+		read_book_item(item)
+		return
 	# Decorating the station (Phase 4b): set down, pick up, move.
 	if (location == Home.STATION or shelter_homes.has(location)) and (item == "" or content.has("furniture", item) or not home_here().carrying.is_empty()):
 		decorate(item)
@@ -2905,7 +2938,7 @@ func travel_to(id: String) -> bool:
 	if opt.is_empty():
 		message.emit(content.text("msg_travel_cant"))
 		return false
-	if wellbeing.is_day_off() and not wellbeing.near_home(travel_places()[id]):
+	if wellbeing.turns_back(outdoor_pos, travel_places()[id]):
 		message.emit(wellbeing.pick("day_off", "turn_back"))
 		return false
 	outdoor_pos = travel_places()[id]
@@ -4009,6 +4042,7 @@ func open_site(site_id: String) -> bool:
 	if not site_ready(site_id):
 		return false
 	sites_open[site_id] = true
+	pastimes.moment("site_opened", {"place": content.text(str(content.row("sites", site_id)["name"]))})
 	map.mark_landmark(content.row("sites", site_id)["landmark"])
 	jobs.update()
 	return true
@@ -4188,6 +4222,7 @@ func _finish_survey() -> void:
 
 func map_location(landmark_id: String) -> void:
 	var row := content.row("landmarks", landmark_id)
+	pastimes.moment("mapped", {"place": content.text(str(row["name"]))})
 	jobs.seen_landmarks[landmark_id] = true
 	var radius := float(row.get("reveal_radius", tuning.num("map.location_radius")))
 	map.reveal_circle(world.landmark_pos(landmark_id), radius)

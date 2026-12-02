@@ -23,6 +23,8 @@ var glow_layer: CanvasLayer      # lit windows, above the night's tint
 var _seasonal: Array = []        # [sprite, seasons it shows in]
 var _litable: Array = []         # [sprite, day picture, night picture]
 var _night: bool = false
+var _glows: Dictionary = {}       # building id -> its lit-window sprite (0.10.7)
+var _glow_wait: float = 0.0
 var _season: String = ""
 # Phase 4b: the festival's dressing in the square, all festival day.
 var _fest_id: String = ""
@@ -63,6 +65,7 @@ func setup(s: GameSession) -> void:
 			g.position = spr.position
 			g.offset = spr.offset
 			glow_layer.add_child(g)
+			_glows[str(b["id"])] = g
 	for o: Dictionary in town.objects:
 		var art := str(o["sprite"])
 		var spr: Sprite2D
@@ -275,6 +278,10 @@ func _process(delta: float) -> void:
 		return
 	_time += delta
 	_update_lights(false)
+	_glow_wait -= delta
+	if _glow_wait <= 0.0 and _night:
+		_glow_wait = 1.0
+		update_glows()
 	_update_festival()
 	_update_year()
 	for id: String in _people:
@@ -576,6 +583,13 @@ func _update_lights(force: bool) -> void:
 	for e: Array in _seasonal:
 		(e[0] as Sprite2D).visible = (e[1] as Array).has(se)
 	glow_layer.visible = visible and n
+	update_glows()
+
+
+## Each building's windows lit only while it's open or someone's home.
+func update_glows() -> void:
+	for id: String in _glows:
+		(_glows[id] as Sprite2D).visible = town.lit(id)
 
 
 ## A building's lit windows: its window glass (pale, bluer than red, as Art

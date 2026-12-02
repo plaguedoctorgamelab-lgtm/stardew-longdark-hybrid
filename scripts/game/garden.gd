@@ -179,10 +179,14 @@ func pick(t: Vector2i) -> String:
 
 ## Each morning: crops watered yesterday (or rained on) grow a day; the old
 ## season's crops wither when the season turns.
+var thirsty: bool = false   # 0.10.7: crops went unwatered yesterday (a morning word)
+
+
 func morning(rained: bool) -> void:
 	var g := s()
 	var yesterday := g.clock.absolute_day() - 1
 	var season := g.clock.season_name()
+	thirsty = false
 	for t: Vector2i in tiles:
 		var d: Dictionary = tiles[t]
 		if str(d["crop"]) == "" or bool(d["withered"]):
@@ -192,6 +196,8 @@ func morning(rained: bool) -> void:
 			continue
 		if rained or int(d["watered"]) == yesterday:
 			d["grown"] = int(d["grown"]) + 1
+		elif int(d["grown"]) < int(d["ripe_at"]):
+			thirsty = true
 
 
 ## Grows every crop a day, as if watered (debug).

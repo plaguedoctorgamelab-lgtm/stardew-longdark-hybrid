@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "1 December 2026",
- "now": "Phase 7 is out for play testing; 0.10.6 makes the choice of how to play a clear step and notices skipped meals in the journal.",
+ "now": "Phase 7 is out for play testing; 0.10.7 fixes the first night's tracker items (#81-#101): passing time, reading, hearts, the journal, the garden and more.",
  "next": "Mark's play test of Phase 7, fixes from the tracker, then Phase 8, Year one polish.",
  "phases": [
   {

@@ -856,6 +856,11 @@ func park_closed() -> bool:
 ## On a day off the ranger stays near home: the station's grounds and the
 ## road to town. Whether a step from a to b is turned back.
 func turns_back(a: Vector2, b: Vector2) -> bool:
+	# 0.10.7 (tracker #93): the day off no longer keeps the ranger near home.
+	# It felt like a fence, and stopped foraging for townsfolk. The park is
+	# open to wander and forage; only work is set aside (work_refusal).
+	if not tuning.value("wellbeing.day_off_keeps_home"):
+		return false
 	if not is_day_off():
 		return false
 	var g := s()
@@ -1134,7 +1139,10 @@ func _cues(th: String, friend: String) -> Array[String]:
 		"body":
 			if short_nights * 2 > n:
 				out.append("sleep_poor")
-			if meals < n * 2:
+			# 0.10.7 (tracker #81): not on an evening after a proper supper,
+			# when "beans from the tin, again" would read as tonight's.
+			var today_meals: Dictionary = today["meals"]
+			if meals < n * 2 and not today_meals.has("supper") and today_meals.size() < 2:
 				out.append("meals_missed")
 			if chilled >= n * tuning.integer("wellbeing.cold_steps"):
 				out.append("cold")
@@ -1272,23 +1280,31 @@ func _day_name(abs_day: int) -> String:
 ## A line for a kind and slot, filled in, that hasn't shown for two game
 ## weeks; "" when every one has (silence is allowed) or the slot has none.
 ## Lines whose blanks can't be filled are passed over.
-func pick(kind: String, slot: String, args: Dictionary = {}) -> String:
+func pick(kind: String, slot: String, args: Dictionary = {}, never_silent: bool = false) -> String:
 	var g := s()
 	var d := g.clock.absolute_day()
 	var gap := tuning.integer("wellbeing.repeat_days")
+	if kind == "journal":
+		gap = tuning.integer("wellbeing.journal_repeat_days")
 	var fits: Array = []
+	var spare: Array = []
 	for r: Dictionary in content.rows("wellbeing_lines"):
 		if str(r["kind"]) != kind or str(r["slot"]) != slot:
-			continue
-		if lines_used.has(str(r["id"])) and d - int(lines_used[str(r["id"])]) < gap:
 			continue
 		var t := str(r["text"])
 		var ok := true
 		for k: String in ["friend", "day", "place", "festival", "meal"]:
 			if t.contains("{" + k + "}") and str(args.get(k, "")) == "":
 				ok = false
-		if ok:
-			fits.append(r)
+		if not ok:
+			continue
+		if lines_used.has(str(r["id"])) and d - int(lines_used[str(r["id"])]) < gap:
+			spare.append(r)
+			continue
+		fits.append(r)
+	if fits.is_empty() and never_silent and not spare.is_empty():
+		spare.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(lines_used.get(str(a["id"]), 0)) < int(lines_used.get(str(b["id"]), 0)))
+		fits = [spare[0]]
 	if fits.is_empty():
 		return ""
 	var r: Dictionary = fits[_rng.randi_range(0, fits.size() - 1)]

@@ -21,6 +21,7 @@ func _init(c: ContentDB) -> void:
 func new_game() -> void:
 	worn = {}
 	spare = []
+	coat_before = ""
 	for r: Dictionary in content.rows("clothing"):
 		if bool(r.get("start", false)):
 			worn[str(r["slot"])] = str(r["id"])
@@ -103,8 +104,32 @@ func overlays() -> Array[String]:
 	return out
 
 
+## 0.10.7 (tracker #87): the rain shell goes on by itself when it rains and
+## comes off when it stops, back to the coat that was on before. Returns
+## "on", "off" or "". A warmer coat than the shell (the parka) stays on.
+var coat_before: String = ""
+
+
+func rain_shell_step(raining: bool) -> String:
+	var owns := spare.has("rain_shell") or str(worn.get("coat", "")) == "rain_shell"
+	if not owns:
+		return ""
+	var coat := str(worn.get("coat", ""))
+	if raining and coat != "rain_shell":
+		if coat != "" and float(row(coat).get("warmth", 0)) > float(row("rain_shell").get("warmth", 0)) + 1.0:
+			return ""
+		coat_before = coat
+		put_on("rain_shell")
+		return "on"
+	if not raining and coat == "rain_shell" and coat_before != "" and spare.has(coat_before):
+		put_on(coat_before)
+		coat_before = ""
+		return "off"
+	return ""
+
+
 func to_dict() -> Dictionary:
-	return {"worn": worn.duplicate(), "spare": spare.duplicate()}
+	return {"worn": worn.duplicate(), "spare": spare.duplicate(), "coat_before": coat_before}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -116,3 +141,4 @@ func from_dict(d: Dictionary) -> void:
 	for id: Variant in (d.get("spare", []) as Array):
 		if is_clothing(str(id)):
 			spare.append(str(id))
+	coat_before = str(d.get("coat_before", ""))

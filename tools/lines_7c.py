@@ -145,14 +145,20 @@ LINES["journal"] = {
     "gift_received": ["Found something on the porch from {friend}.", "{friend} left me something. Just because."],
     "book_club": ["Book club on the green. Someone still hadn't finished the book.", "Talked books on the green all afternoon."],
     "wrote_home": ["Wrote home. Kept it short. Mostly about the lake.", "Wrote to Mom and Dad."],
-    # 0.10.6: a day without proper meals, noticed gently in the journal.
+    # 0.10.6/0.10.7: a day without proper meals, noticed gently in the
+    # journal. Never saying what was eaten (tracker #81).
     "meals_missed": [
         "Didn't stop for lunch today.",
-        "Ate on the move all day. Supper was a handful of trail mix.",
-        "Not much of a proper meal today. Tomorrow, something hot.",
-        "Lived on snacks today. The stove's been feeling left out.",
-        "Beans from the tin, standing up. That was supper.",
+        "Lunch never quite happened today.",
+        "Too busy for lunch today. Tomorrow I'll stop.",
     ],
+    "meals_none": [
+        "Lived on snacks today. The stove's been feeling left out.",
+        "No proper meal today. Tomorrow, something hot.",
+        "Ate on the move all day, and not much of it.",
+    ],
+    "mapped": ["Mapped {place} today. The map's getting fuller.", "Put {place} on the map.", "{place} is on the map now."],
+    "site_opened": ["Opened {place} today. Visitors will be glad.", "{place} is open again. It looks like itself.", "Got {place} open. Good day's work."],
 }
 
 # Kinds whose rows are spoilers (the surprises).

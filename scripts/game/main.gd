@@ -121,6 +121,12 @@ func _ready() -> void:
 		var hearts := session.content.text("town_heart_1") if h == 1 else session.content.text("town_hearts", {"n": h})
 		if bool(talk.get("paw", false)):
 			hearts = session.content.text("town_paw_hearts", {"n": h})
+		# 0.10.7 (tracker #86): how near the next heart is, in words.
+		var person := str(talk.get("person", ""))
+		if not bool(talk.get("paw", false)) and session.content.has("townsfolk", person):
+			var near := session.town.heart_progress_text(person)
+			if near != "":
+				hearts += "  ·  " + near
 		_face(str(talk.get("person", "")), str(talk.get("mood", "neutral")))
 		# Phase 6c: Ottoline, the newcomer, has no hearts in year one.
 		if bool(talk.get("no_hearts", false)):
