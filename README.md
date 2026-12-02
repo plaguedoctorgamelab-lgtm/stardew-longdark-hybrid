@@ -133,6 +133,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.8 (2 December 2026): Moose & Beaver joins Phase 7, and Art Request 36
+
+Mark's Moose & Beaver spec (`docs/Moose & Beaver Spec.md`) becomes the last part of Phase 7, stage **7d**: a friendly roadside restaurant at the east end of Humdrum's main road, open 24 hours, with the cheapest proper meals in the game, two counter people, a night cook who learns your usual, and four seasonal sets of collectible gifts for a shelf at the station.
+
+- **Art Request 36** (`docs/art/art_request_36_moose_beaver.md`) asks for what it needs in six sheets: the building by day and night and the mascot statue; the inside; the two counter people and Murray and Bev; fourteen menu icons with the to-go bag and the mug; the sixteen gifts and their shelf; the four promotion posters and a night-time booth vignette.
+- Building waits for the art. No game changes in this version.
+
 ### 0.10.7 (1 December 2026): fixes from the first night of Phase 7 testing
 
 Tracker #81 to #101, from Mark's evening of play.
