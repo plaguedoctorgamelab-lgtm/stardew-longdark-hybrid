@@ -133,6 +133,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.10 (3 December 2026): a draft spec for talking and favors
+
+From Mark's 0.10.9 tracker items (#102 to #106), about townsfolk favors, talking and hearts. The lab loaded Mark's saved games and found the causes:
+- on a day off, favor steps never count, and handing over an item takes it anyway;
+- talking at a shop counter skips favor steps;
+- asking someone something gives an ordinary line;
+- a parcel can vanish with a full pack;
+- hearts read differently on the talk box, the People page and reward cards;
+- reading the board takes every favor at once.
+
+`docs/Talking and Favors Spec (draft).md` sets out these findings and a first proposal (favors on the day off, one way to talk, favor exchanges or a small topic system, giving and collecting, fewer and clearer favors, hearts the same everywhere, repairing current saves, and the tests). Every design choice is marked **Mark to decide**. Mark is reworking it; the lab builds from his version. No game changes in this version.
+
 ### 0.10.9 (2 December 2026): Phase 7d, Moose & Beaver, and all of Phase 7
 
 Built from `docs/Moose & Beaver Spec.md` with Mark's Art Request 36 sheets, taking all six suggested answers. Details and what to test: `docs/status/phase_7d_status.md`.
