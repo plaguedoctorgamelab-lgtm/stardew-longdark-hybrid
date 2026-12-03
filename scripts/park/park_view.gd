@@ -239,6 +239,19 @@ func _draw_people() -> void:
 					node = _make_person(p, i)
 					_people[key] = node
 				_pose(node, p, i)
+				# Talking and Favors: a party with a ranger question shows a "?".
+				if i == 0:
+					var q := node.get_node_or_null("Ask") as Sprite2D
+					var asks := session.talking != null and session.talking.asking(str(p["id"])) and Art.has_picture("emote_question")
+					if asks and q == null:
+						q = Sprite2D.new()
+						q.name = "Ask"
+						q.texture = Art.texture("emote_question")
+						q.position = Vector2(0, -36)
+						q.z_index = 5
+						node.add_child(q)
+					if q != null:
+						q.visible = asks
 	for key: String in _people.keys():
 		if not used.has(key):
 			(_people[key] as Node).queue_free()

@@ -233,7 +233,8 @@ func _offer_def(o: Dictionary) -> Dictionary:
 
 
 func _offer_name(o: Dictionary) -> String:
-	return s().content.text(str(_offer_def(o)["name"]))
+	var n := str(_offer_def(o)["name"])
+	return s().content.text(n) if s().content.has("text", n) else n
 
 
 ## A note read close: who it's from, what it asks, its rewards, when it

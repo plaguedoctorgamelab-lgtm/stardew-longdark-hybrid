@@ -1,0 +1,88 @@
+{
+ "note": "Talking and Favors spec, stage 2: weather moods. places: who goes where between from and to (minutes) in that weather; shops_close: shops shut early; board_extra: more notes on the town board; first_snow: the first snow of winter only.",
+ "rows": [
+  {
+   "id": "rain",
+   "weather": [
+    "rain"
+   ],
+   "from": 600,
+   "to": 960,
+   "board_extra": 1,
+   "places": {
+    "marge": "percolator",
+    "agnes": "percolator",
+    "bev": "percolator",
+    "gus": "percolator",
+    "lyle": "percolator",
+    "pip": "percolator"
+   },
+   "note": "Rain: everyone who can crowds into the Percolator; the best day for gossip. The keepers stay in their shops.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "storm",
+   "weather": [
+    "storm",
+    "blizzard"
+   ],
+   "from": 900,
+   "to": 1260,
+   "shops_close": 900,
+   "places": {
+    "wren": "percolator",
+    "rosa": "percolator",
+    "teo": "percolator",
+    "marge": "percolator",
+    "nell": "percolator",
+    "agnes": "percolator",
+    "bev": "percolator",
+    "gus": "percolator",
+    "sol": "percolator",
+    "lyle": "percolator",
+    "dot": "percolator"
+   },
+   "note": "Storm: shops close early, and whoever is out shelters together at the Percolator and gets talking.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "summer_evening",
+   "weather": [
+    "clear"
+   ],
+   "season": "summer",
+   "from": 1080,
+   "to": 1260,
+   "places": {
+    "wren": "square_bench",
+    "rosa": "square_green",
+    "marge": "creek_path",
+    "sol": "creek_path",
+    "pip": "square_green",
+    "lyle": "bandstand_front",
+    "nell": "creek_path"
+   },
+   "note": "A clear summer evening: people linger outside, on the square and by the creek.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fog",
+   "weather": [
+    "fog"
+   ],
+   "places": {},
+   "note": "Fog: people speak quietly and say stranger things; more question-mark signs.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "first_snow",
+   "weather": [
+    "snow"
+   ],
+   "first_snow": true,
+   "places": {},
+   "note": "The first snow of winter: everyone goes sentimental.",
+   "_tf": "0.10.11"
+  }
+ ]
+}

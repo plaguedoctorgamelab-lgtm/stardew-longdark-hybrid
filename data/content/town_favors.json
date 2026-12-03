@@ -48,17 +48,20 @@
     {
      "kind": "talk_to",
      "label": "fvs_ask_bev",
-     "person": "bev"
+     "person": "bev",
+     "topic": "old_bridge"
     },
     {
      "kind": "talk_to",
      "label": "fvs_ask_agnes",
-     "person": "agnes"
+     "person": "agnes",
+     "topic": "old_bridge"
     },
     {
      "kind": "talk_to",
      "label": "fvs_tell_wren",
-     "person": "wren"
+     "person": "wren",
+     "topic": "old_bridge"
     }
    ],
    "rewards": [
@@ -72,7 +75,8 @@
      "landmark": "broken_bridge",
      "job": "find_bridge"
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "rosa_wild_onions",
@@ -134,7 +138,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_tell_rosa",
-     "person": "rosa"
+     "person": "rosa",
+     "topic": "marge_soup"
     }
    ],
    "rewards": [
@@ -148,7 +153,8 @@
      "person": "marge",
      "n": 50
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "teo_notebook",
@@ -273,7 +279,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_tell_marge",
-     "person": "marge"
+     "person": "marge",
+     "topic": "marge_route"
     }
    ],
    "rewards": [
@@ -287,7 +294,8 @@
      "skill": "surveying",
      "n": 80
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "nell_fiddleheads",
@@ -342,7 +350,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_tell_nell",
-     "person": "nell"
+     "person": "nell",
+     "topic": "nell_outlook"
     }
    ],
    "rewards": [
@@ -355,7 +364,8 @@
      "kind": "money",
      "n": 30
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "agnes_archive",
@@ -579,7 +589,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_tell_sol",
-     "person": "sol"
+     "person": "sol",
+     "topic": "pond_sketch"
     }
    ],
    "rewards": [
@@ -594,7 +605,8 @@
       "pond_painting": 1
      }
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "sol_wildflowers",
@@ -778,7 +790,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_pip_start",
-     "person": "pip"
+     "person": "pip",
+     "topic": "ranger_test"
     },
     {
      "kind": "survey",
@@ -790,7 +803,8 @@
     {
      "kind": "talk_to",
      "label": "fvs_pip_done",
-     "person": "pip"
+     "person": "pip",
+     "topic": "ranger_test"
     }
    ],
    "rewards": [
@@ -805,7 +819,8 @@
       "pip_drawing": 1
      }
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "pip_berries",

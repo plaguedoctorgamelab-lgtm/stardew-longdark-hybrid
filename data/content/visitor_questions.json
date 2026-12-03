@@ -1,0 +1,47 @@
+{
+ "note": "Talking and Favors spec, stage 3: a park visitor's one question. needs: what a good answer needs the ranger to know.",
+ "rows": [
+  {
+   "id": "vq_way",
+   "question": "vq_q_vq_way",
+   "needs": "site_trail",
+   "good": "vq_g_vq_way",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_far",
+   "question": "vq_q_vq_far",
+   "needs": "site_mapped",
+   "good": "vq_g_vq_far",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_bathroom",
+   "question": "vq_q_vq_bathroom",
+   "needs": "bathroom",
+   "good": "vq_g_vq_bathroom",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_weather",
+   "question": "vq_q_vq_weather",
+   "needs": "forecast",
+   "good": "vq_g_vq_weather",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_bird",
+   "question": "vq_q_vq_bird",
+   "needs": "guide",
+   "good": "vq_g_vq_bird",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_swim",
+   "question": "vq_q_vq_swim",
+   "needs": "lake",
+   "good": "vq_g_vq_swim",
+   "_tf": "0.10.11"
+  }
+ ]
+}

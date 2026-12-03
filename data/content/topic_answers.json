@@ -1,0 +1,863 @@
+{
+ "note": "Talking and Favors spec, stage 3: what people say when asked about a topic, in their own voice. favor and step: a favor's own exchange for that talk step. topic_gives: a topic it adds; rumor: whether it draws a rumor circle (place topics only).",
+ "rows": [
+  {
+   "id": "ta_wren_q_how_0",
+   "person": "wren",
+   "topic": "q_how",
+   "text": "Run off my feet, love, and wouldn't have it any other way. You've eaten?",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_wren_q_good_1",
+   "person": "wren",
+   "topic": "q_good",
+   "text": "The cinnamon twists on a Thursday. And the window seat when it rains. Don't tell anyone, they'll want it.",
+   "rumor": false,
+   "topic_gives": "percolator",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_wren_q_odd_2",
+   "person": "wren",
+   "topic": "q_odd",
+   "text": "Odd? In here? Everyone tells me everything. Ask me tomorrow, there'll be something.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_q_how_3",
+   "person": "rosa",
+   "topic": "q_how",
+   "text": "Busy, mija. Busy is good. Busy means people are eating.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_q_good_4",
+   "person": "rosa",
+   "topic": "q_good",
+   "text": "My pozole. Next question.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_q_odd_5",
+   "person": "rosa",
+   "topic": "q_odd",
+   "text": "Odd? The spices like to move about. I just cook. Eat.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_teo_q_how_6",
+   "person": "teo",
+   "topic": "q_how",
+   "text": "Oh. Fine. Good. I think. Mostly. How are you? Sorry, you asked first.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_teo_q_good_7",
+   "person": "teo",
+   "topic": "q_good",
+   "text": "The creek, late. It's quiet. Well, it's not quiet. It's the good kind of not quiet.",
+   "rumor": false,
+   "topic_gives": "creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_teo_q_odd_8",
+   "person": "teo",
+   "topic": "q_odd",
+   "text": "The creek sounds different at night. Like it's in a minor key. That's probably just me.",
+   "rumor": false,
+   "topic_gives": "creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_q_how_9",
+   "person": "marge",
+   "topic": "q_how",
+   "text": "Fine.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_q_good_10",
+   "person": "marge",
+   "topic": "q_good",
+   "text": "Boots that fit. Socks that dry. The outlook at six in the morning.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_q_odd_11",
+   "person": "marge",
+   "topic": "q_odd",
+   "text": "Wind backs west some mornings for no reason. Doesn't mean anything. Probably.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_q_how_12",
+   "person": "nell",
+   "topic": "q_how",
+   "text": "Restless. Same as always. You?",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_q_good_13",
+   "person": "nell",
+   "topic": "q_good",
+   "text": "Leaving. Kidding. Mostly. The roof at dusk. Don't tell Mom I go up there.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_q_odd_14",
+   "person": "nell",
+   "topic": "q_odd",
+   "text": "Everything in this town is odd and nobody notices. That's the oddest bit.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_q_how_15",
+   "person": "agnes",
+   "topic": "q_how",
+   "text": "Well, thank you. The rainfall records balance. It's been a good week.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_q_good_16",
+   "person": "agnes",
+   "topic": "q_good",
+   "text": "The archive. I am aware of my bias.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_q_odd_17",
+   "person": "agnes",
+   "topic": "q_odd",
+   "text": "The archive is full of odd things. Bring me something specific, and I'll find you its folder.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_q_how_18",
+   "person": "bev",
+   "topic": "q_how",
+   "text": "Oh, I'm wonderful, love, wonderful. Now, have you heard about the mayor's bunting?",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_q_good_19",
+   "person": "bev",
+   "topic": "q_good",
+   "text": "My window display. I change it every Tuesday. People come from miles. Well, from Main Street.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_q_odd_20",
+   "person": "bev",
+   "topic": "q_odd",
+   "text": "Don't tell anyone, but the old bridge didn't just fall down. Ask anyone. Ask Agnes, she'll argue.",
+   "rumor": false,
+   "topic_gives": "flood_72",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_q_how_21",
+   "person": "gus",
+   "topic": "q_how",
+   "text": "... Hm. Good.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_q_good_22",
+   "person": "gus",
+   "topic": "q_good",
+   "text": "... The cedars. Out past the cabin. Good wood.",
+   "rumor": false,
+   "topic_gives": "old_cabin",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_q_odd_23",
+   "person": "gus",
+   "topic": "q_odd",
+   "text": "... Hm.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_q_how_24",
+   "person": "sol",
+   "topic": "q_how",
+   "text": "Mixing greens. There are always more greens than you think.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_q_good_25",
+   "person": "sol",
+   "topic": "q_good",
+   "text": "The light at four, in autumn. It goes the color of honey and stays a while.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_q_odd_26",
+   "person": "sol",
+   "topic": "q_odd",
+   "text": "Some days the light's wrong. In a good way. I paint quickly then.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_q_how_27",
+   "person": "lyle",
+   "topic": "q_how",
+   "text": "Splendid, Ranger, splendid. Nothing whatever has happened today. Perfect.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_q_good_28",
+   "person": "lyle",
+   "topic": "q_good",
+   "text": "The bandstand. Freshly painted. A perfectly ordinary shade of green.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_q_odd_29",
+   "person": "lyle",
+   "topic": "q_odd",
+   "text": "Odd? In Humdrum? A fine local custom, I expect. Next question.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_q_how_30",
+   "person": "esme",
+   "topic": "q_how",
+   "text": "I'm as I was going to be. Thank you for asking. You were going to.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_q_good_31",
+   "person": "esme",
+   "topic": "q_good",
+   "text": "The willow, at dusk. And whatever you were about to suggest.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_q_odd_32",
+   "person": "esme",
+   "topic": "q_odd",
+   "text": "Ask the one who saw it twice. They'll have more to say the second time.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_q_how_33",
+   "person": "pip",
+   "topic": "q_how",
+   "text": "GREAT. I've got a new theory. Do you want to hear it? You do. Later.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_q_good_34",
+   "person": "pip",
+   "topic": "q_good",
+   "text": "The creek. There's a creek monster. Small one. About the size of a cat. A wet cat.",
+   "rumor": false,
+   "topic_gives": "creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_q_odd_35",
+   "person": "pip",
+   "topic": "q_odd",
+   "text": "Everything! Okay, not everything. But the beavers are up to something. Big plans.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_q_how_36",
+   "person": "dot",
+   "topic": "q_how",
+   "text": "Tidy, Ranger. (Humming.) Everything's where it should be, which is the best feeling there is.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_q_good_37",
+   "person": "dot",
+   "topic": "q_good",
+   "text": "A letter with a proper stamp on it. And the grocery's honour jar, which has never once been short.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_q_odd_38",
+   "person": "dot",
+   "topic": "q_odd",
+   "text": "Odd? A letter now and then comes with a postmark I can't quite read. I deliver it all the same.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_old_bridge_39",
+   "person": "marge",
+   "topic": "old_bridge",
+   "text": "The river took it because it wanted to. Rivers do.",
+   "rumor": true,
+   "topic_gives": "flood_72",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_old_bridge_40",
+   "person": "gus",
+   "topic": "old_bridge",
+   "text": "... Good oak, that bridge. Shame.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_old_bridge_41",
+   "person": "lyle",
+   "topic": "old_bridge",
+   "text": "A minor civic setback, Ranger. Utterly ordinary. We have a ferry. Well, we had a ferry.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_old_bridge_42",
+   "person": "pip",
+   "topic": "old_bridge",
+   "text": "A troll did it. Not a mean one. A tidy one. It was getting old.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_old_bridge_43",
+   "person": "esme",
+   "topic": "old_bridge",
+   "text": "It went when it was time. Bridges know.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_flood_72_44",
+   "person": "bev",
+   "topic": "flood_72",
+   "text": "Seventy-two, love. I'd stake my window display on it.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_flood_72_45",
+   "person": "agnes",
+   "topic": "flood_72",
+   "text": "Folder 14. A wet spring and a hard autumn, a year apart. Bev has merged them. Bev merges things.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_wren_t_park_46",
+   "person": "wren",
+   "topic": "t_park",
+   "text": "Weekend hikers want coffee. And news, finally, worth passing on.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_t_park_47",
+   "person": "rosa",
+   "topic": "t_park",
+   "text": "More tables full, mija. I'm thinking a takeaway window for the hikers.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_t_park_48",
+   "person": "marge",
+   "topic": "t_park",
+   "text": "Somebody's finally using it properly.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_t_park_49",
+   "person": "agnes",
+   "topic": "t_park",
+   "text": "The archive has been waiting a long time for new entries.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_t_park_50",
+   "person": "bev",
+   "topic": "t_park",
+   "text": "Souvenirs! Mugs, magnets, a tea towel with the tower on it.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_t_park_51",
+   "person": "lyle",
+   "topic": "t_park",
+   "text": "Visitors! Revenue! A ribbon-cutting! The Gazette has news!",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_t_park_52",
+   "person": "esme",
+   "topic": "t_park",
+   "text": "It's been waiting for you. Oh, don't look like that. Parks wait.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_t_park_53",
+   "person": "pip",
+   "topic": "t_park",
+   "text": "It's FULL of cryptids. Probably. Definitely probably.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_t_park_54",
+   "person": "sol",
+   "topic": "t_park",
+   "text": "I've only seen it in photographs. Tell me what the colors are really like.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_t_park_55",
+   "person": "dot",
+   "topic": "t_park",
+   "text": "Postcards! Proper ones, with proper stamps.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_t_town_56",
+   "person": "lyle",
+   "topic": "t_town",
+   "text": "The most ordinary town you'll ever have the pleasure of. I'm extremely proud of it.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_t_town_57",
+   "person": "nell",
+   "topic": "t_town",
+   "text": "Humdrum. It's in the name. Nothing happens, and then it happens again.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_t_town_58",
+   "person": "agnes",
+   "topic": "t_town",
+   "text": "Founded 1889. Folder 1. Unremarkable in every particular, which is itself remarkable.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_t_last_ranger_59",
+   "person": "rosa",
+   "topic": "t_last_ranger",
+   "text": "Ate here. Everyone ate here. That's all I'm saying with my hands full.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_t_last_ranger_60",
+   "person": "agnes",
+   "topic": "t_last_ranger",
+   "text": "You'd have liked them, I think. Odd thing to say. Still. The archive is silent on the rest, for now.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_t_last_ranger_61",
+   "person": "marge",
+   "topic": "t_last_ranger",
+   "text": "Good boots. Bad at maps. Came back, mostly.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_wren_t_last_ranger_62",
+   "person": "wren",
+   "topic": "t_last_ranger",
+   "text": "Took their coffee black and their gossip with sugar. I miss them, a bit.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_t_chief_63",
+   "person": "dot",
+   "topic": "t_chief",
+   "text": "Lovely hand. Old-fashioned. Never smudges. I've opinions about the ink, but they're mine.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_t_chief_64",
+   "person": "marge",
+   "topic": "t_chief",
+   "text": "Never met him. Knows the backcountry, though. You can tell from his letters.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_t_chief_65",
+   "person": "lyle",
+   "topic": "t_chief",
+   "text": "A most distinguished correspondent. We have never met. It's a very ordinary arrangement.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_outlook_66",
+   "person": "marge",
+   "topic": "outlook",
+   "text": "Good rock. Bad path. Fix the path.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_outlook_67",
+   "person": "nell",
+   "topic": "outlook",
+   "text": "Have you seen the face below it? Someone could climb that. Someone should.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_kettle_pond_68",
+   "person": "sol",
+   "topic": "kettle_pond",
+   "text": "In the photograph it's grey. That can't be right. Is it right?",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_teo_kettle_pond_69",
+   "person": "teo",
+   "topic": "kettle_pond",
+   "text": "I'd like to sit by it. Somewhere quiet. Somewhere with an echo.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_static_tower_70",
+   "person": "gus",
+   "topic": "static_tower",
+   "text": "... Tower stairs. Pegged, not nailed. Someone cared.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_static_tower_71",
+   "person": "agnes",
+   "topic": "static_tower",
+   "text": "Built 1931. Kept by one keeper for fifteen years. Folder 22, if you're curious.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_old_cabin_72",
+   "person": "gus",
+   "topic": "old_cabin",
+   "text": "... Show me the door sometime.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_logging_camp_73",
+   "person": "marge",
+   "topic": "logging_camp",
+   "text": "Across the river, north and a bit. Mind the old rails.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_logging_camp_74",
+   "person": "agnes",
+   "topic": "logging_camp",
+   "text": "Folder 31. Closed 1958. The archive has the payroll, which is less romantic than you'd think.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_logging_camp_75",
+   "person": "bev",
+   "topic": "logging_camp",
+   "text": "Haunted, love. By lumberjacks. Very polite ones.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_beaver_ponds_76",
+   "person": "pip",
+   "topic": "beaver_ponds",
+   "text": "The beavers built a whole CITY. With dams. It's basically a cryptid city.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_beaver_ponds_77",
+   "person": "marge",
+   "topic": "beaver_ponds",
+   "text": "Past the far bank. Wet feet. Worth it.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_upfalls_78",
+   "person": "nell",
+   "topic": "upfalls",
+   "text": "There's a waterfall out there somewhere that people say runs uphill. I want to see it before I believe it.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_upfalls_79",
+   "person": "esme",
+   "topic": "upfalls",
+   "text": "You'll find it when you stop looking for the bottom.",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_teo_creek_80",
+   "person": "teo",
+   "topic": "creek",
+   "text": "It sounds different at night. Like it's in a minor key. That's probably just me.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_creek_81",
+   "person": "pip",
+   "topic": "creek",
+   "text": "There's a creek monster. Small one. About the size of a cat. A wet cat.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_wren_p_bev_82",
+   "person": "wren",
+   "topic": "p_bev",
+   "text": "Bev? Heart of gold, facts of tin. Love her.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_bev_p_agnes_83",
+   "person": "bev",
+   "topic": "p_agnes",
+   "text": "Agnes is a lovely woman who is wrong about almost everything. Don't tell her I said lovely.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_agnes_p_bev_84",
+   "person": "agnes",
+   "topic": "p_bev",
+   "text": "Bev is a primary source. An unreliable one. The best kind.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_rosa_p_teo_85",
+   "person": "rosa",
+   "topic": "p_teo",
+   "text": "My Teo. He sings to the onions when he thinks I'm not listening. I'm always listening.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_marge_p_nell_86",
+   "person": "marge",
+   "topic": "p_nell",
+   "text": "Nell. Good climber. Restless. Like her dad.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_nell_p_marge_87",
+   "person": "nell",
+   "topic": "p_marge",
+   "text": "Mom shows she cares with socks. I've got forty pairs of socks.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_pip_p_esme_88",
+   "person": "pip",
+   "topic": "p_esme",
+   "text": "Esme knows EVERYTHING. She knew I'd say that.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_esme_p_pip_89",
+   "person": "esme",
+   "topic": "p_pip",
+   "text": "Pip will be a fine ranger. Pip knows. Pip just likes hearing it.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_dot_p_lyle_90",
+   "person": "dot",
+   "topic": "p_lyle",
+   "text": "The mayor posts the Gazette to himself every week. First class. I've never asked.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_gus_p_sol_91",
+   "person": "gus",
+   "topic": "p_sol",
+   "text": "... Sol. Paints the park. Never goes. Hm.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_sol_p_gus_92",
+   "person": "sol",
+   "topic": "p_gus",
+   "text": "Gus listens to wood. I listen to light. We don't talk much. We understand each other.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_lyle_p_wren_93",
+   "person": "lyle",
+   "topic": "p_wren",
+   "text": "Wren runs the finest coffee shop in the county, Ranger. Also the only one.",
+   "rumor": false,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_wren_rumor_run_0",
+   "person": "bev",
+   "topic": "old_bridge",
+   "favor": "wren_rumor_run",
+   "step": 0,
+   "text": "Bev leans right over the counter. \"Storm of '72, love. Took the planks clean off. I was there. Well, I was nearby. Well, I heard.\"",
+   "next": "\"Ask Agnes, she'll tell you I'm wrong. She's always telling me I'm wrong.\"",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_wren_rumor_run_1",
+   "person": "agnes",
+   "topic": "old_bridge",
+   "favor": "wren_rumor_run",
+   "step": 1,
+   "text": "\"Bev says 1972. Bev is wrong.\" Agnes doesn't look up. \"Folder 14. A flood, in 1971. Folder 14 is never wrong.\"",
+   "next": "\"Tell Wren the archive has spoken. She'll pretend not to care.\"",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_wren_rumor_run_2",
+   "person": "wren",
+   "topic": "old_bridge",
+   "favor": "wren_rumor_run",
+   "step": 2,
+   "text": "Wren listens to both versions with her chin in her hand, then laughs. \"A storm and a flood, a year apart? So everyone's right. Worst outcome.\" She draws the bridge on your map with a coffee stirrer.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_rosa_soup_for_marge_1",
+   "person": "rosa",
+   "topic": "marge_soup",
+   "favor": "rosa_soup_for_marge",
+   "step": 1,
+   "text": "\"She ate it? All of it?\" Rosa crosses herself. \"And she said she wasn't sick. Ha. Nobody eats all my soup unless they're sick, mijo.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_marge_old_route_1",
+   "person": "marge",
+   "topic": "marge_route",
+   "favor": "marge_old_route",
+   "step": 1,
+   "text": "Marge listens to the whole route, nodding at the bends. \"Still goes, then.\" A long pause. \"Good. That's good.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_nell_outlook_1",
+   "person": "nell",
+   "topic": "nell_outlook",
+   "favor": "nell_outlook",
+   "step": 1,
+   "text": "Nell makes you describe the face below the outlook twice. \"Someone could climb that. Someone should.\" She looks at the hills a long time.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_sol_pond_sketch_1",
+   "person": "sol",
+   "topic": "pond_sketch",
+   "favor": "sol_pond_sketch",
+   "step": 1,
+   "text": "Sol holds the sketch at arm's length, then close, then at arm's length again. \"It isn't grey. I knew it wasn't grey.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_pip_ranger_test_0",
+   "person": "pip",
+   "topic": "ranger_test",
+   "favor": "pip_ranger_test",
+   "step": 0,
+   "text": "\"Question one: what's the scariest thing in the park? Wrong! It's the NOT KNOWING. Question two is outside. Go survey something and come back.\"",
+   "next": "\"I'll be right here. I'll be timing you. Grandma's timing me timing you.\"",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_pip_ranger_test_2",
+   "person": "pip",
+   "topic": "ranger_test",
+   "favor": "pip_ranger_test",
+   "step": 2,
+   "text": "Pip checks your survey against a list only Pip can see. \"You PASSED. With distinction. I made a certificate. The distinction is the glitter.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  }
+ ]
+}

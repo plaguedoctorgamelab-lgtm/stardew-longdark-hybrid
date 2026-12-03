@@ -1,0 +1,318 @@
+{
+ "note": "Talking and Favors spec, stage 3: the notebook's Topics. kind: place, person, odd, mentioned or always; cond: when it joins (always, met:, site_found:, rumor:, favor:, or a job condition; 'given' when an answer gives it); landmark: a place rumor circles are drawn round; rkind: the kind of thing, for how reliable people are.",
+ "rows": [
+  {
+   "id": "q_how",
+   "kind": "always",
+   "name": "topic_q_how",
+   "cond": "given",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "q_good",
+   "kind": "always",
+   "name": "topic_q_good",
+   "cond": "given",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "q_odd",
+   "kind": "always",
+   "name": "topic_q_odd",
+   "cond": "given",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "t_park",
+   "kind": "place",
+   "name": "topic_t_park",
+   "cond": "always",
+   "note": "topic_note_t_park",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "t_town",
+   "kind": "place",
+   "name": "topic_t_town",
+   "cond": "always",
+   "note": "topic_note_t_town",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "t_last_ranger",
+   "kind": "person",
+   "name": "topic_t_last_ranger",
+   "cond": "always",
+   "note": "topic_note_t_last_ranger",
+   "rkind": "past",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "t_chief",
+   "kind": "person",
+   "name": "topic_t_chief",
+   "cond": "always",
+   "note": "topic_note_t_chief",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "creek",
+   "kind": "place",
+   "name": "topic_creek",
+   "cond": "always",
+   "note": "topic_note_creek",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "percolator",
+   "kind": "place",
+   "name": "topic_percolator",
+   "cond": "met:wren",
+   "note": "topic_note_percolator",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "old_bridge",
+   "kind": "place",
+   "name": "topic_old_bridge",
+   "cond": "favor:wren_rumor_run",
+   "note": "topic_note_old_bridge",
+   "landmark": "broken_bridge",
+   "rkind": "past",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "kettle_pond",
+   "kind": "place",
+   "name": "topic_kettle_pond",
+   "cond": "site_found:kettle_pond",
+   "note": "topic_note_kettle_pond",
+   "landmark": "kettle_pond",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "outlook",
+   "kind": "place",
+   "name": "topic_outlook",
+   "cond": "site_found:scenic_outlook",
+   "note": "topic_note_outlook",
+   "landmark": "scenic_outlook",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "old_cabin",
+   "kind": "place",
+   "name": "topic_old_cabin",
+   "cond": "site_found:test_cabin",
+   "note": "topic_note_old_cabin",
+   "landmark": "test_cabin",
+   "rkind": "buildings",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "static_tower",
+   "kind": "place",
+   "name": "topic_static_tower",
+   "cond": "site_found:static_tower",
+   "note": "topic_note_static_tower",
+   "landmark": "static_tower",
+   "rkind": "buildings",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "logging_camp",
+   "kind": "place",
+   "name": "topic_logging_camp",
+   "cond": "rumor:logging_camp",
+   "note": "topic_note_logging_camp",
+   "landmark": "logging_camp",
+   "rkind": "past",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "beaver_ponds",
+   "kind": "place",
+   "name": "topic_beaver_ponds",
+   "cond": "rumor:beaver_ponds",
+   "note": "topic_note_beaver_ponds",
+   "landmark": "beaver_ponds",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "upfalls",
+   "kind": "place",
+   "name": "topic_upfalls",
+   "cond": "rumor:upfalls",
+   "note": "topic_note_upfalls",
+   "landmark": "upfalls",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "flood_72",
+   "kind": "mentioned",
+   "name": "topic_flood_72",
+   "cond": "given",
+   "note": "topic_note_flood_72",
+   "rkind": "past",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "marge_route",
+   "kind": "mentioned",
+   "name": "topic_marge_route",
+   "cond": "favor:marge_old_route",
+   "note": "topic_note_marge_route",
+   "rkind": "backcountry",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "nell_outlook",
+   "kind": "mentioned",
+   "name": "topic_nell_outlook",
+   "cond": "favor:nell_outlook",
+   "note": "topic_note_nell_outlook",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pond_sketch",
+   "kind": "mentioned",
+   "name": "topic_pond_sketch",
+   "cond": "favor:sol_pond_sketch",
+   "note": "topic_note_pond_sketch",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ranger_test",
+   "kind": "mentioned",
+   "name": "topic_ranger_test",
+   "cond": "favor:pip_ranger_test",
+   "note": "topic_note_ranger_test",
+   "rkind": "park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "marge_soup",
+   "kind": "mentioned",
+   "name": "topic_marge_soup",
+   "cond": "favor:rosa_soup_for_marge",
+   "note": "topic_note_marge_soup",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_wren",
+   "kind": "person",
+   "name": "topic_p_wren",
+   "cond": "met:wren",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_rosa",
+   "kind": "person",
+   "name": "topic_p_rosa",
+   "cond": "met:rosa",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_teo",
+   "kind": "person",
+   "name": "topic_p_teo",
+   "cond": "met:teo",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_marge",
+   "kind": "person",
+   "name": "topic_p_marge",
+   "cond": "met:marge",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_nell",
+   "kind": "person",
+   "name": "topic_p_nell",
+   "cond": "met:nell",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_agnes",
+   "kind": "person",
+   "name": "topic_p_agnes",
+   "cond": "met:agnes",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_bev",
+   "kind": "person",
+   "name": "topic_p_bev",
+   "cond": "met:bev",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_gus",
+   "kind": "person",
+   "name": "topic_p_gus",
+   "cond": "met:gus",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_sol",
+   "kind": "person",
+   "name": "topic_p_sol",
+   "cond": "met:sol",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_lyle",
+   "kind": "person",
+   "name": "topic_p_lyle",
+   "cond": "met:lyle",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_esme",
+   "kind": "person",
+   "name": "topic_p_esme",
+   "cond": "met:esme",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_pip",
+   "kind": "person",
+   "name": "topic_p_pip",
+   "cond": "met:pip",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "p_dot",
+   "kind": "person",
+   "name": "topic_p_dot",
+   "cond": "met:dot",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "note": "Talking and Favors spec, stage 3: the Humdrum Gazette's ordinary news and classifieds. (Odd items come with stage 5, from the spoiler file.)",
+ "rows": [
+  {
+   "id": "gz_o_0",
+   "kind": "ordinary",
+   "text": "Bench Repainted. Residents Satisfied.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_1",
+   "kind": "ordinary",
+   "text": "Percolator Muffin Of The Week Is Bran.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_2",
+   "kind": "ordinary",
+   "text": "Square Swept Twice. Mayor: \"Magnificent.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_3",
+   "kind": "ordinary",
+   "text": "Library Extends Hours By Ten Minutes On Thursdays.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_4",
+   "kind": "ordinary",
+   "text": "Casa Luna Adds Fourth Salsa. Fifth Salsa Not Ruled Out.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_5",
+   "kind": "ordinary",
+   "text": "Outfitters Reports Steady Sock Sales.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_6",
+   "kind": "ordinary",
+   "text": "Carpentry Shop Makes Chair. Chair Described As \"A Chair\".",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_7",
+   "kind": "ordinary",
+   "text": "Bandstand Inspected; Found To Be A Bandstand.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_8",
+   "kind": "ordinary",
+   "text": "Gift Shop Changes Window Display. Again.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_9",
+   "kind": "ordinary",
+   "text": "Weather Occurs, As Expected.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_10",
+   "kind": "ordinary",
+   "text": "Grocery Honour Jar Balances To The Penny For 300th Week.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_11",
+   "kind": "ordinary",
+   "text": "Lost Glove Found On Fence; Owner Has Other Glove.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_12",
+   "kind": "ordinary",
+   "text": "Creek Remains Wet.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_13",
+   "kind": "ordinary",
+   "text": "Post Office Receives Record Number Of Seed Catalogs.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_14",
+   "kind": "ordinary",
+   "text": "New Pothole On Main Street Named After Nobody.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_15",
+   "kind": "ordinary",
+   "text": "Council Meets, Agrees, Goes Home Early.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_16",
+   "kind": "ordinary",
+   "text": "Mayor's Hat Cleaned. Public Notice Given.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_17",
+   "kind": "ordinary",
+   "text": "Percolator Window Seat Taken At 7:02 Am; Previous Record 7:04.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_18",
+   "kind": "ordinary",
+   "text": "Town Celebrates Another Week Without Incident.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_o_19",
+   "kind": "ordinary",
+   "text": "Library Book Returned On Time. Agnes \"Not Surprised, Exactly\".",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_0",
+   "kind": "classified",
+   "text": "FOR SALE: one rowboat, slightly sunk. Make an offer.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_1",
+   "kind": "classified",
+   "text": "WANTED: someone to help Gus carry a very long plank. Bring patience.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_2",
+   "kind": "classified",
+   "text": "LOST: reading glasses, last seen on the reader. Ask Agnes.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_3",
+   "kind": "classified",
+   "text": "NOTICE: the Percolator will close at four on Wednesday for a reason Wren declines to give.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_4",
+   "kind": "classified",
+   "text": "FOUND: one mitten, red. The other mitten may apply in person.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_c_5",
+   "kind": "classified",
+   "text": "FOR SWAP: Bev's eleventh postcard of the pond, for anyone's first.",
+   "_tf": "0.10.11"
+  }
+ ]
+}

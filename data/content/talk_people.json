@@ -1,0 +1,121 @@
+{
+ "note": "Talking and Favors spec, stage 3: how reliable each person is about each kind of thing (small, medium or large rumor circles); 'other' for everything else.",
+ "rows": [
+  {
+   "id": "wren",
+   "reliable": {
+    "town": "small",
+    "park": "medium",
+    "past": "large"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rosa",
+   "reliable": {
+    "town": "small",
+    "park": "large",
+    "past": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "teo",
+   "reliable": {
+    "town": "medium",
+    "park": "large",
+    "odd": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "marge",
+   "reliable": {
+    "backcountry": "small",
+    "weather": "small",
+    "park": "small",
+    "town": "large"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "nell",
+   "reliable": {
+    "park": "medium",
+    "town": "medium",
+    "odd": "large"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "agnes",
+   "reliable": {
+    "past": "small",
+    "town": "small",
+    "park": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bev",
+   "reliable": {
+    "other": "large"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gus",
+   "reliable": {
+    "buildings": "small",
+    "park": "medium",
+    "town": "medium",
+    "past": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "sol",
+   "reliable": {
+    "weather": "small",
+    "park": "large",
+    "odd": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "lyle",
+   "reliable": {
+    "past": "medium",
+    "odd": "large",
+    "town": "small"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "esme",
+   "reliable": {
+    "odd": "medium",
+    "town": "small",
+    "past": "medium",
+    "park": "medium"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pip",
+   "reliable": {
+    "odd": "small",
+    "other": "large"
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "dot",
+   "reliable": {
+    "town": "small",
+    "park": "large"
+   },
+   "_tf": "0.10.11"
+  }
+ ]
+}

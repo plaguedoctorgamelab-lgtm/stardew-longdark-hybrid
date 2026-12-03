@@ -1,0 +1,151 @@
+{
+ "note": "Talking and Favors spec, stage 3: stories the ranger tells. cond: what earns it (talk: ones are earned by the game); cares: who it means most to (friendship, once); reacts: their own lines; gives: a topic it gives them; topic: the place whose rumors it settles.",
+ "rows": [
+  {
+   "id": "st_pond",
+   "name": "story_st_pond",
+   "cond": "site_open:kettle_pond",
+   "cares": [
+    "sol",
+    "teo",
+    "dot"
+   ],
+   "reacts": {
+    "sol": "\"What color was it? Not grey. Tell me it wasn't grey.\"",
+    "teo": "\"Is it quiet there? Like, actually quiet?\"",
+    "bev": "\"I'll need postcards of it. And a magnet. Is it magnet-worthy? It's magnet-worthy.\"",
+    "lyle": "\"Splendid! Front page. Well, page one. It's a one-page paper.\""
+   },
+   "gives": {},
+   "topic": "kettle_pond",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_outlook",
+   "name": "story_st_outlook",
+   "cond": "site_open:outlook",
+   "cares": [
+    "marge",
+    "nell"
+   ],
+   "reacts": {
+    "marge": "\"Kept your feet dry? Then you did it right.\"",
+    "nell": "\"See, that's what I mean. There's always further.\""
+   },
+   "gives": {
+    "nell": "upfalls"
+   },
+   "topic": "outlook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_cabin",
+   "name": "story_st_cabin",
+   "cond": "site_open:old_cabin",
+   "cares": [
+    "gus"
+   ],
+   "reacts": {
+    "gus": "\"... Show me the door sometime.\"",
+    "agnes": "\"Write down exactly what you found inside. Exactly.\""
+   },
+   "gives": {},
+   "topic": "old_cabin",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_tower",
+   "name": "story_st_tower",
+   "cond": "site_open:static_tower",
+   "cares": [
+    "agnes",
+    "gus"
+   ],
+   "reacts": {
+    "agnes": "\"Hm. That's not the first time someone's said that about the tower.\"",
+    "gus": "\"... Pegged stairs. Told you.\"",
+    "wren": "\"Write it on the board, I'll put it in the Hour. People love a good-news Friday.\""
+   },
+   "gives": {
+    "agnes": "static_tower"
+   },
+   "topic": "static_tower",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_gord",
+   "name": "story_st_gord",
+   "cond": "creature:gord_shown",
+   "cares": [
+    "pip"
+   ],
+   "reacts": {
+    "pip": "\"Wait wait wait. Say it again, slower. I'm writing it down.\"",
+    "lyle": "\"A fine local custom, I'm sure.\""
+   },
+   "gives": {},
+   "topic": "",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_lost_party",
+   "name": "story_st_lost_party",
+   "cond": "talk:lost_found",
+   "cares": [
+    "marge",
+    "rosa"
+   ],
+   "reacts": {
+    "marge": "\"Brought them back? Good.\" That's all, but she says it twice.",
+    "rosa": "\"In the dark? Out there? You're eating twice tonight.\""
+   },
+   "gives": {},
+   "topic": "",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_friend",
+   "name": "story_st_friend",
+   "cond": "talk:friend",
+   "cares": [
+    "wren"
+   ],
+   "reacts": {
+    "wren": "\"Told you this town grows on you. Like moss. Nice moss.\""
+   },
+   "gives": {},
+   "topic": "",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_book",
+   "name": "story_st_book",
+   "cond": "talk:book",
+   "cares": [
+    "agnes"
+   ],
+   "reacts": {
+    "agnes": "\"And? Was the ending earned? Most aren't.\""
+   },
+   "gives": {},
+   "topic": "",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_winter",
+   "name": "story_st_winter",
+   "cond": "season:winter",
+   "cares": [
+    "rosa",
+    "marge"
+   ],
+   "reacts": {
+    "rosa": "\"Your first winter? You need a better coat and more soup. In that order.\"",
+    "marge": "\"Layers. Not cotton.\""
+   },
+   "gives": {},
+   "topic": "",
+   "_tf": "0.10.11"
+  }
+ ]
+}

@@ -133,6 +133,30 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.12 (3 December 2026): Talking and Favors, stages 2 and 3: meeting people and talking
+
+The second and third stages of Mark's Talking and Favors spec. Full notes in `docs/status/talking_stages_1_3_status.md`.
+
+**Meeting people** (`scripts/town/meeting.gd`):
+- **F waves.** Whoever you face, up to about half a screen away, answers in character and waits about 20 minutes. Visitors in the park wave back.
+- **People come to you.** A sign over someone's head means news, a favor, a thank-you or something odd. If you're near and not busy, they walk over and say your name, never while a menu, talk or card is open. Friends wave first, and close friends come over.
+- **The welcome.** On the first walk into Humdrum, Mayor Pruitt is waiting, and gives the Who's Who: a new page on the People screen, filled in as you meet people, with where each usually is at this hour.
+- **Introductions.** Each first meeting asks your name (first name or "Ranger") and one small question they remember. Most people give a welcome token.
+- **The town is glad of the park**, in lines that follow its growth.
+- **Weather moods.** Rain crowds the Percolator. Fog makes people quieter and stranger. The first snow makes everyone sentimental. A clear summer evening keeps people outdoors. A storm closes the shops early.
+
+**Talking** (`scripts/town/talking.gd`):
+- **Talking opens a small choice:** Chat, Ask about…, Tell about…, Give…, plus any favor thing to hand over. A chat can end with a quick two-choice reply.
+- **Topics** collect on the People screen.
+- **Ask about** works on anyone and any topic, each in their own voice. Three questions are always there. A favor's talk steps are asked about: the step ticks on screen ("Wren's Rumor Run · 1 of 3").
+- **Tell about.** Park stories and the ranger's own life. Telling the right person gives a little friendship and sometimes a new topic.
+- **The grapevine.** Public deeds spread over a day or two, and Bev gets them wrong. People remember your introduction answers.
+- **Rumors that narrow.** Each account of a place draws a labeled circle on the map, sized by how reliable the teller is. Overlaps narrow, never below 6 tiles.
+- **The Humdrum Gazette** comes on Sundays, in the mailbox and on the town board, and keeps its back issues.
+- **Park visitors** sometimes come over with one ranger question. A good week earns a line in the Chief's report.
+
+All the new lines are drafts from `docs/Townsfolk Voice Sheets.md`, written by `tools/gen_talk.py`; `docs/status/talking_sample_lines.md` has 30 of them to check. Tests: `tests/test_talking_s23.gd` (14 tests).
+
 ### 0.10.11 (3 December 2026): Talking and Favors, stage 1: make it work
 
 Mark's Talking and Favors spec (`docs/Talking and Favors Spec.md`, with `docs/Townsfolk Voice Sheets.md`) replaces the lab's draft. This is its first stage, which fixes everything broken with favors (tracker #102 to #106) before anything new is added:

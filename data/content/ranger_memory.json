@@ -1,0 +1,89 @@
+{
+ "note": "Talking and Favors spec, stage 3: what people remember of the ranger, said once. needs: answer:<id> (their introduction question) or told:<story>.",
+ "rows": [
+  {
+   "id": "mem_marge_hill",
+   "person": "marge",
+   "needs": "answer:hill",
+   "text": "\"Big hill counts. Outlook Saturday. Bring water.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_marge_notyet",
+   "person": "marge",
+   "needs": "answer:not_yet",
+   "text": "\"Still not been up a real mountain? We'll fix it. Outlook first.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_pip_lots",
+   "person": "pip",
+   "needs": "answer:lots",
+   "text": "\"You said you've seen LOTS. So I made you another sighting form. It has more boxes.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_rosa_yesterday",
+   "person": "rosa",
+   "needs": "answer:yesterday",
+   "text": "\"Yesterday, you told me. Yesterday! Here. Eat this. Now.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_wren_tea",
+   "person": "wren",
+   "needs": "answer:tea",
+   "text": "\"Your tea's in the good pot. It's stopped sulking.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_agnes_should",
+   "person": "agnes",
+   "needs": "answer:should",
+   "text": "\"You asked if you should have known the last ranger. I've been thinking about that. I think, yes.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_sol_changes",
+   "person": "sol",
+   "needs": "answer:changes",
+   "text": "\"You said the lake changes. I've been painting it three ways since.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_teo_hum",
+   "person": "teo",
+   "needs": "answer:hum",
+   "text": "\"You said you hum. I, um. I listened for it. I think I heard you on Main Street.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_nell_deciding",
+   "person": "nell",
+   "needs": "answer:deciding",
+   "text": "\"Still deciding? Me too. Let's be undecided together.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_dot_write",
+   "person": "dot",
+   "needs": "answer:write",
+   "text": "\"A correspondent, you said. I've kept the loon stamps by. Whenever you're ready.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_sol_pond",
+   "person": "sol",
+   "needs": "told:st_pond",
+   "text": "\"I've been thinking about your pond. Not grey. I keep saying it. Not grey.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mem_gus_cabin",
+   "person": "gus",
+   "needs": "told:st_cabin",
+   "text": "\"... Saw the cabin door. Good hinges.\"",
+   "_tf": "0.10.11"
+  }
+ ]
+}

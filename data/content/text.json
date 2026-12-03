@@ -16654,6 +16654,1466 @@
    "id": "hr_filled",
    "text": "A heart fills with {name}.",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_any",
+   "text": "{name} waves back.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_nobody",
+   "text": "You wave. Nobody's near enough to see. A bird might have.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_later",
+   "text": "\"Later!\" you call. {name} waves, and goes on.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_came_over",
+   "text": "{name} comes over. \"{ranger}!\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_friend_waves",
+   "text": "{name} waves as you pass.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_busy_wave",
+   "text": "{name} sees you're busy, and just waves.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_ask_name",
+   "text": "\"And what do I call you?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_name_first",
+   "text": "\"I'm {first}.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_name_ranger",
+   "text": "\"Just Ranger is fine.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_welcome_lyle",
+   "text": "A round man in a good hat hurries over, a little out of breath. He's been watching for you.\n\n\"Ranger! Lyle Pruitt, mayor. Welcome to Humdrum, the most ordinary town you'll ever have the pleasure of. And the park open again! Visitors! Customers! The first thing to happen here in years.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_whos_who_given",
+   "text": "He presses a folded paper into your hands: a hand-drawn Who's Who, a sketch map of town with a blank frame for each resident. \"Fill it in as you go. No hurry. Nothing here ever is.\" It goes in your notebook.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_whos_who_title",
+   "text": "Who's Who in Humdrum",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_whos_who_blank",
+   "text": "Not met yet",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_whos_who_none",
+   "text": "Mayor Pruitt will give you a Who's Who when you first walk into town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_token",
+   "text": "Welcome token: {token}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "where_until",
+   "text": "{name}, at {place} until {time}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "where_walking",
+   "text": "{name}, walking to {place}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "where_at",
+   "text": "{name}, at {place}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_wren",
+   "text": "Coffee person or tea person? I won't judge. Much.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_wren_coffee",
+   "text": "Coffee",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_wren_coffee",
+   "text": "\"Knew it. You've got the look. Back counter, every morning, I'll have it waiting.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_wren_tea",
+   "text": "Tea",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_wren_tea",
+   "text": "\"Tea. Lovely. I'll dust off the good pot, it's been sulking.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_wren_hot",
+   "text": "Whatever's hot",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_wren_hot",
+   "text": "\"A practical person. We'll get on, love.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tk_wren",
+   "text": "A free coffee",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tkt_wren",
+   "text": "Wren slides a cup across. \"First one's on the house. Don't tell anyone, they'll all want one.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_rosa",
+   "text": "When did you last eat something real?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_rosa_morning",
+   "text": "This morning",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_rosa_morning",
+   "text": "\"Good. Not good enough, but good.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_rosa_yesterday",
+   "text": "Yesterday?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_rosa_yesterday",
+   "text": "\"Yesterday? Ay. Sit. Don't move.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_rosa_define",
+   "text": "Define real",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_rosa_define",
+   "text": "\"Real is hot and on a plate and made by someone who loves you. So, here.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tk_rosa",
+   "text": "A plate from Rosa",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tkt_rosa",
+   "text": "Rosa puts a wrapped plate in your hands. \"Tamales. Eat them warm. Bring the plate back whenever.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_teo",
+   "text": "Do you, um. Do you listen to music out there? Or is it all, you know, birds?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_teo_birds",
+   "text": "Birds, mostly",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_teo_birds",
+   "text": "\"Birds are good. They don't, um. They don't mind if you get it wrong.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_teo_hum",
+   "text": "I hum",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_teo_hum",
+   "text": "\"Oh. Me too. Without noticing. Mom says I hum at the onions.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_teo_wind",
+   "text": "The wind's enough",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_teo_wind",
+   "text": "\"Yeah. Yeah, I get that. The wind's got good timing.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_marge",
+   "text": "Ever been up a real mountain?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_marge_yes",
+   "text": "Yes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_marge_yes",
+   "text": "\"Good. Then you know to bring a layer.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_marge_not_yet",
+   "text": "Not yet",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_marge_not_yet",
+   "text": "\"Not yet's honest. We'll fix it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_marge_hill",
+   "text": "Does a big hill count?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_marge_hill",
+   "text": "\"Big hill counts. We start small.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_nell",
+   "text": "So what made you pick here? Out of everywhere?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_nell_park",
+   "text": "The park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_nell_park",
+   "text": "\"Huh. Fair. It's the best thing here. Don't tell Mom I said that.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_nell_job",
+   "text": "The job found me",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_nell_job",
+   "text": "\"Lucky job. Mine just finds me behind a till.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_nell_deciding",
+   "text": "I'm still deciding",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_nell_deciding",
+   "text": "\"Same. Let me know if you figure it out.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_agnes",
+   "text": "Did you know the last ranger?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_agnes_no",
+   "text": "No",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_agnes_no",
+   "text": "\"No. Few did, properly. Odd thing to say. Still.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_agnes_name",
+   "text": "Only the name",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_agnes_name",
+   "text": "\"The name is where the archive starts. It rarely ends there.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_agnes_should",
+   "text": "Should I have?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_agnes_should",
+   "text": "\"A good question. The archive is silent on that, for now.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tk_agnes",
+   "text": "A library card",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tkt_agnes",
+   "text": "Agnes stamps a small card and hands it over. \"Your library card. Two weeks a book, and mind the corners.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_bev",
+   "text": "Now, is it true you sleep out there with the bears?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_bev_sometimes",
+   "text": "Sometimes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_bev_sometimes",
+   "text": "\"I knew it! Wait till I tell everyone.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_bev_no_bears",
+   "text": "There are no bears",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_bev_no_bears",
+   "text": "\"That's what they want you to think, love.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_bev_not_saying",
+   "text": "I'm not saying",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_bev_not_saying",
+   "text": "\"Ooh. A mystery. I like you already.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_gus",
+   "text": "... You build?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_gus_a_bit",
+   "text": "A bit",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_gus_a_bit",
+   "text": "... Good.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_gus_not_yet",
+   "text": "Not yet",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_gus_not_yet",
+   "text": "... You will.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_gus_fix",
+   "text": "I fix things",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_gus_fix",
+   "text": "\"Hm. Better.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_sol",
+   "text": "What color is the lake, really? The photographs never agree.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_sol_green",
+   "text": "Green",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_sol_green",
+   "text": "\"Green. I'd guessed blue. I'll mix both and see.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_sol_blue",
+   "text": "Blue",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_sol_blue",
+   "text": "\"Blue. Which blue, though? No, don't answer yet. Look again first.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_sol_changes",
+   "text": "It changes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_sol_changes",
+   "text": "\"Of course it does. That's why the photographs argue.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_lyle",
+   "text": "Tell me, Ranger, are you the sort who likes a quiet life?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_lyle_very",
+   "text": "Very",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_lyle_very",
+   "text": "\"Splendid! You'll fit right in. Nothing happens here, and we're very proud of it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_lyle_mostly",
+   "text": "Mostly",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_lyle_mostly",
+   "text": "\"Mostly is perfectly ordinary. We approve of mostly.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_lyle_not_really",
+   "text": "Not really",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_lyle_not_really",
+   "text": "\"Ah. Well. The park's very lively, I'm told. And Humdrum will be here when you need a rest.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_esme",
+   "text": "Do you want to know the weather, or would you rather be surprised?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_esme_tell",
+   "text": "Tell me",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_esme_tell",
+   "text": "\"Rain on a Thursday. You'll be glad of it. Don't ask me which Thursday.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_esme_surprise",
+   "text": "Surprise me",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_esme_surprise",
+   "text": "\"Good choice. You'd have chosen it anyway.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_pip",
+   "text": "Are you a REAL ranger? Have you seen anything? Like, anything anything?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_pip_lots",
+   "text": "Lots",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_pip_lots",
+   "text": "\"I KNEW it! You have to tell me everything. Not now. Later. But everything.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_pip_not_yet",
+   "text": "Not yet",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_pip_not_yet",
+   "text": "\"That's okay! It's early. Things hide at first. That's science.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_pip_cant_say",
+   "text": "I can't say",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_pip_cant_say",
+   "text": "\"Classified. Oh, that's SO good.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tk_pip",
+   "text": "A Cryptid Sighting Form",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tkt_pip",
+   "text": "Pip hands you a folded sheet with boxes on it. \"A Cryptid Sighting Form. Fill in the boxes. Grandma helped with the boxes.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_q_dot",
+   "text": "Do you write back, Ranger, or are you a reader?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_dot_write",
+   "text": "I write back",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_dot_write",
+   "text": "\"A correspondent! First class. I'll keep the nice stamps by.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_dot_read",
+   "text": "I read",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_dot_read",
+   "text": "\"A reader. Nothing wrong with that. Somebody has to.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_a_dot_depends",
+   "text": "Depends who",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_r_dot_depends",
+   "text": "\"Depends who. Spoken like someone with good taste in post.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tk_dot",
+   "text": "Your cubby key",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_tkt_dot",
+   "text": "Dot presses a small brass key into your hand. \"Your cubby key. Outside hours, your parcels wait in there. Don't lose it, I've only the one spare.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_wren",
+   "text": "\"And you are? Wait, don't tell me. You're the ranger. Which name do I put on your cup?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_rosa",
+   "text": "\"And what do I call you, mijo? Mija? What's your name?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_teo",
+   "text": "\"I'm, um. Teo. You probably knew that. What do I, um. What do I call you?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_marge",
+   "text": "\"Name?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_nell",
+   "text": "\"I'm Nell. What do people call you, when they're not calling you Ranger?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_agnes",
+   "text": "\"For the record, your name, please.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_bev",
+   "text": "\"And you're the ranger! Everyone says Ranger. What's your real name, love? I'll keep it a secret. I won't.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_gus",
+   "text": "\"... Name.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_sol",
+   "text": "\"What should I call you? Names have colors, a bit.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_lyle",
+   "text": "\"And whom do I have the pleasure of addressing?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_pip",
+   "text": "\"What's your name? Your REAL name. Rangers have code names, I know that.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "intro_name_dot",
+   "text": "\"Name for the register, please. Postal habit.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_pip",
+   "text": "Pip sees you and sprints over, arms going like windmills.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_marge",
+   "text": "Marge lifts two fingers without looking up.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_gus",
+   "text": "Gus nods slowly, and waits.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_wren",
+   "text": "Wren calls \"Be right with you!\" and finishes what she's doing first.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_rosa",
+   "text": "Rosa waves a tea towel at you like a flag.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_teo",
+   "text": "Teo half-waves, then waves properly, a bit late.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_nell",
+   "text": "Nell salutes, two fingers off the brow.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_agnes",
+   "text": "Agnes inclines her head, exactly one inch.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_bev",
+   "text": "Bev waves with both hands, and the shopping bag.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_sol",
+   "text": "Sol lifts a paint-stained hand and holds it there, as if measuring the light.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_lyle",
+   "text": "Mayor Pruitt raises his hat with ceremony.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_esme",
+   "text": "Esme was already waving.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "meet_wave_dot",
+   "text": "Dot waves an envelope, humming.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_ask",
+   "text": "Ask about…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_tell",
+   "text": "Tell about…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_give_menu",
+   "text": "Give…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ask_title",
+   "text": "Ask {name} about…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_title",
+   "text": "Tell {name} about…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "give_title",
+   "text": "Give {name}…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ask_favor_line",
+   "text": "{name}  (for {favor})",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ask_step_ticked",
+   "text": "{favor}  ·  {n} of {of}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_new",
+   "text": "New in your notebook: {name}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rumor_circle",
+   "text": "{name}'s account of {topic} goes on your map.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rumor_narrowed",
+   "text": "Two accounts of {topic} overlap. The circle on your map narrows.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rumor_label",
+   "text": "{name}: {topic}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_told_you",
+   "text": "{name} beams. \"Told you!\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_any",
+   "text": "\"{topic}? Can't say I know much about that.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_any",
+   "text": "\"You asked me that already today. Same answer, I'm afraid.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_favor_any",
+   "text": "{name} tells you what they know.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_masthead",
+   "text": "THE HUMDRUM GAZETTE  ·  No. {n}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_footer",
+   "text": "Edited by Mayor L. Pruitt. No news is good news, and this is very good news.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_title",
+   "text": "The Humdrum Gazette",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_deed_site_open",
+   "text": "{site} Open To Public; Mayor Approves",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_deed_lost_found",
+   "text": "Lost Party Found Safe; Ranger Modest About It",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_deed_favor_done",
+   "text": "Neighbor Helped; Neighbor Grateful",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_in_mail",
+   "text": "The Humdrum Gazette came with the post.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_none",
+   "text": "No Gazette yet. It comes on Sundays.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_board_line",
+   "text": "The Humdrum Gazette, this week's",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vis_wave",
+   "text": "{party} wave back.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vis_wave_kids",
+   "text": "{party} wave back, the kids hardest of all.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vis_not_sure",
+   "text": "\"Not sure yet, I'm still learning that bit.\" They don't mind.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vis_thing_jay",
+   "text": "A gray jay",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "chief_helpful_ranger",
+   "text": "P.S. Visitors keep mentioning a helpful ranger.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topics_none",
+   "text": "Nothing yet. Topics join as you hear about places, people and things.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kind_place",
+   "text": "Places",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kind_person",
+   "text": "People",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kind_odd",
+   "text": "Odd things",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kind_mentioned",
+   "text": "Things mentioned",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kind_always",
+   "text": "Always worth asking",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_heard",
+   "text": "{name}: {line}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "stories_title",
+   "text": "Stories to tell",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "town_tab_whos_who",
+   "text": "Who's Who",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "town_tab_topics",
+   "text": "Topics",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "town_tab_gazette",
+   "text": "Gazette",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_wren",
+   "text": "\"{topic}? Haven't heard a thing, love. Which means nobody's told me yet.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_rosa",
+   "text": "\"{topic}? Ask someone with time, mija. Sit, though.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_teo",
+   "text": "\"Oh. {topic}? I don't, um. I don't really know. Sorry.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_marge",
+   "text": "\"Never been up that way. Ask someone who has.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_nell",
+   "text": "\"{topic}? No idea. Sounds like somewhere else, though, so I'm interested.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_agnes",
+   "text": "\"{topic}. The archive is silent on that, for now.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_bev",
+   "text": "\"{topic}? Oh, I know all about that. Well. I'll find out and tell you.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_gus",
+   "text": "\"... Hm.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_sol",
+   "text": "\"{topic}? I couldn't tell you. What color is it?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_lyle",
+   "text": "\"{topic}? Nothing to report, Ranger. Which is how we like it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_esme",
+   "text": "\"You know more about that than you think. Ask yourself again on the way home.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_pip",
+   "text": "\"I don't know yet! But I'll make a theory.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_none_dot",
+   "text": "\"{topic}? Not my department, Ranger. I just deliver.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_wren",
+   "text": "\"You asked me that this morning, love. Same answer, I'm afraid.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_bev",
+   "text": "\"Didn't I tell you already? I'll tell you again, I don't mind.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_gus",
+   "text": "\"... Asked that.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_agnes",
+   "text": "\"Asked and answered, Ranger. The record stands.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_again_pip",
+   "text": "\"You ASKED that! Are you testing me? I passed.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_wren",
+   "text": "\"{story}? Oh, that's going round the Percolator by lunch. Tell me again, with the good bits.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_rosa",
+   "text": "\"{story}! Ay, look at you. Sit, eat, tell me properly.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_teo",
+   "text": "\"That's, um. That's really something. I'd write a song about it if I could.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_marge",
+   "text": "\"Hm. Good.\" A nod. From Marge, that's a parade.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_nell",
+   "text": "\"See? Things happen to people who go places.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_agnes",
+   "text": "\"Write it down exactly as it happened. Then come back. I'll want it for the archive.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_bev",
+   "text": "\"No! Really? Wait till I tell everyone. I'll make it better, don't worry.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_gus",
+   "text": "\"... Good work.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_sol",
+   "text": "\"What was the light like? Tell me the light first.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_lyle",
+   "text": "\"Splendid, Ranger! Utterly splendid. In a perfectly ordinary way.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_esme",
+   "text": "\"I know. But tell me anyway. I like how you tell it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_pip",
+   "text": "Pip writes it straight into the cryptid log. \"For the record. Go on.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tell_react_dot",
+   "text": "\"First class, that. You should write it down and post it to someone.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_q_how",
+   "text": "\"How are you?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_q_good",
+   "text": "\"What's good around here?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_q_odd",
+   "text": "\"Seen anything odd lately?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_t_park",
+   "text": "the park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_t_park",
+   "text": "The park itself: closed for years, open again since you came.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_t_town",
+   "text": "Humdrum",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_t_town",
+   "text": "The most ordinary town you'll ever have the pleasure of. Allegedly.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_t_last_ranger",
+   "text": "the last ranger",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_t_last_ranger",
+   "text": "Whoever had the job before you. Their notes are everywhere; they aren't.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_t_chief",
+   "text": "the Chief",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_t_chief",
+   "text": "The Chief, who writes every Sunday and never visits.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_creek",
+   "text": "Dusk Creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_creek",
+   "text": "The creek that runs past the edge of town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_percolator",
+   "text": "the Percolator",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_percolator",
+   "text": "Wren's coffee shop, where the town's news starts.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_old_bridge",
+   "text": "the old bridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_old_bridge",
+   "text": "The bridge over Dusk Creek that went out years ago. Everyone remembers it differently.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_kettle_pond",
+   "text": "Kettle Pond",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_kettle_pond",
+   "text": "A round pond in the forest, deep and still.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_outlook",
+   "text": "the outlook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_outlook",
+   "text": "The rocky outlook over the whole valley.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_old_cabin",
+   "text": "the old cabin",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_old_cabin",
+   "text": "The old ranger cabin in the woods.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_static_tower",
+   "text": "the Static Tower",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_static_tower",
+   "text": "The old fire lookout with the radio that hums.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_logging_camp",
+   "text": "the logging camp",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_logging_camp",
+   "text": "An old logging camp somewhere across the river.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_beaver_ponds",
+   "text": "the beaver ponds",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_beaver_ponds",
+   "text": "Ponds the beavers built, somewhere out past the far bank.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_upfalls",
+   "text": "the upfalls",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_upfalls",
+   "text": "A waterfall people talk about, somewhere in the far forest.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_flood_72",
+   "text": "the flood",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_flood_72",
+   "text": "The year the creek rose and took the bridge. Which year, depends who you ask.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_marge_route",
+   "text": "Marge's old route",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_marge_route",
+   "text": "The route Marge used to guide, up past the tower.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_nell_outlook",
+   "text": "the view from the outlook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_nell_outlook",
+   "text": "Nell wanted to know what the outlook's really like.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_pond_sketch",
+   "text": "Sol's pond sketch",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_pond_sketch",
+   "text": "Sol wants a sketch of Kettle Pond on a clear day.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_ranger_test",
+   "text": "Pip's ranger test",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_ranger_test",
+   "text": "Pip has made you a ranger test. It has questions on it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_marge_soup",
+   "text": "soup for Marge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_marge_soup",
+   "text": "Rosa sent soup to Marge, who is not ill. Marge says.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_wren",
+   "text": "Wren",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_rosa",
+   "text": "Rosa",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_teo",
+   "text": "Teo",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_marge",
+   "text": "Marge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_nell",
+   "text": "Nell",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_agnes",
+   "text": "Agnes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_bev",
+   "text": "Bev",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_gus",
+   "text": "Gus",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_sol",
+   "text": "Sol",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_lyle",
+   "text": "Mayor Pruitt",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_esme",
+   "text": "Esme",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_pip",
+   "text": "Pip",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_p_dot",
+   "text": "Dot",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_pond",
+   "text": "Opening Kettle Pond",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_outlook",
+   "text": "Opening the outlook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_cabin",
+   "text": "Mending the old cabin",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_tower",
+   "text": "Getting the tower open",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_gord",
+   "text": "Meeting Gord",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_lost_party",
+   "text": "Finding a lost party",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_friend",
+   "text": "A new friend in town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_book",
+   "text": "A book finished",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "story_st_winter",
+   "text": "My first winter here",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_way",
+   "text": "{party}: \"Which way to the nicest spot?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_way",
+   "text": "You point the way to {site}, along the trail. They head off happily.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_far",
+   "text": "{party}: \"How far is it to anything good?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_far",
+   "text": "\"{site}'s not far, and worth it.\" They thank you and go.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_bathroom",
+   "text": "{party}: \"Is there a bathroom, or a campground?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_bathroom",
+   "text": "You tell them where. Relief all round.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_weather",
+   "text": "{party}: \"What's the weather doing later?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_weather",
+   "text": "You pass on today's forecast from the radio. They zip their jackets, just in case.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_bird",
+   "text": "{party}: \"What's that bird?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_bird",
+   "text": "\"{thing}, I think.\" They're delighted, and write it down.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_q_vq_swim",
+   "text": "{party}: \"Is it safe to swim here?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vq_g_vq_swim",
+   "text": "\"Kettle Pond's lovely, and cold. Stay near the shore.\" They thank you.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_bye",
+   "text": "Never mind",
+   "_tf": "0.10.11"
   }
  ]
 }

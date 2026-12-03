@@ -148,6 +148,11 @@ func is_open(place: String, minute: int = -1) -> bool:
 		return true
 	if (r.get("closed", []) as Array).has(weekday()):
 		return false
+	# Talking and Favors: in a storm the shops close early.
+	if str(r.get("kind", "")) == "shop" and minute == session().clock.minute:
+		for m: Dictionary in weather_moods():
+			if m.has("shops_close") and minute >= int(m["shops_close"]):
+				return false
 	return minute >= int(r["open"]) and minute < int(r["close"])
 
 
@@ -167,12 +172,59 @@ func routine_place(person: String, minute: int = -1, day: String = "", rainy: Va
 		plan = r["rain"]
 	elif r.has(day):
 		plan = r[day]
+	# Talking and Favors: the weather's mood moves people (rain crowds the
+	# Percolator, a storm shelters everyone together, a clear summer evening
+	# keeps them out on the square).
+	var mood := mood_place(person, minute)
+	if mood != "":
+		return mood
 	# After midnight (the day runs past 24:00) the day's last place holds.
 	var at := str(plan[0][1])
 	for e: Array in plan:
 		if int(e[0]) <= minute:
 			at = str(e[1])
 	return at
+
+
+## Where today's weather mood puts someone at a minute, or "".
+func mood_place(person: String, minute: int) -> String:
+	var s := session()
+	if s == null or s.festivals == null or s.festivals.active != "":
+		return ""
+	for m: Dictionary in weather_moods():
+		var places: Dictionary = m.get("places", {})
+		if not places.has(person) or minute < int(m.get("from", 0)) or minute >= int(m.get("to", 1440)):
+			continue
+		var at := str(places[person])
+		# A keeper stays in their own open shop.
+		for r: Dictionary in content.rows("town_places"):
+			if str(r.get("keeper", "")) == person and is_open(str(r["id"]), minute) and str(r["id"]) != at:
+				return ""
+		return at
+	return ""
+
+
+## The weather moods holding now (rain, storm, a clear summer evening, fog,
+## the first snow).
+func weather_moods() -> Array:
+	var s := session()
+	var out := []
+	var w := s.current_weather()
+	for m: Dictionary in content.rows("weather_moods"):
+		if not (m.get("weather", []) as Array).has(w):
+			continue
+		if m.has("season") and str(m["season"]) != s.clock.season_name():
+			continue
+		if bool(m.get("first_snow", false)) and not first_snow_today():
+			continue
+		out.append(m)
+	return out
+
+
+## Whether today is the first snow of this winter.
+func first_snow_today() -> bool:
+	var s := session()
+	return s.clock.season_name() == "winter" and s.current_weather() == "snow" and int(s.talking.first_snow.get(str(s.clock.year), -1)) == s.clock.absolute_day()
 
 
 ## Whether a person at a place is inside (not seen): at home, or in a shop
@@ -267,12 +319,27 @@ func update(delta: float) -> void:
 	if session().festivals.active != "":
 		return
 	var speed := tuning.num("town.walk_tiles_per_second") * delta
+	var meet: Meeting = session().meet
 	for id: String in people:
 		var p: Dictionary = people[id]
-		var want := routine_place(id)
-		if want != str(p["goal"]):
-			p["goal"] = want
-			p["path"] = path_between(Vector2i(p["pos"]), places.get(want, places["square_green"]))
+		# Talking and Favors: someone waved to waits where they are; someone
+		# with something to say walks over to the ranger.
+		if meet != null and meet.holding(id):
+			p["path"] = []
+			continue
+		var to := meet.goal_tile(id) if meet != null else Vector2i(-1, -1)
+		if to.x >= 0:
+			var last: Array = p["path"]
+			if last.is_empty() or Vector2i(last[-1]) != to:
+				p["path"] = path_between(Vector2i(p["pos"]), to)
+				if not (p["path"] as Array).is_empty():
+					(p["path"] as Array).pop_back()
+			p["goal"] = "ranger"
+		else:
+			var want := routine_place(id)
+			if want != str(p["goal"]):
+				p["goal"] = want
+				p["path"] = path_between(Vector2i(p["pos"]), places.get(want, places["square_green"]))
 		var path: Array = p["path"]
 		var left := speed
 		while left > 0.0 and not path.is_empty():
@@ -428,6 +495,30 @@ static func mood_of(line: Dictionary, first: bool) -> String:
 	return "neutral"
 
 
+## The line someone is saying today (its row), or {}.
+func line_row(person: String) -> Dictionary:
+	var kept: Array = today_line.get(person, [-1, ""])
+	if int(kept[0]) != session().clock.absolute_day():
+		return {}
+	return _line_by_id(str(kept[1]))
+
+
+## Where someone is now, in words: "Teo, at Casa Luna until 10 pm", or
+## "Teo, walking to Casa Luna".
+func where_until(person: String) -> String:
+	var s := session()
+	var name := s.shops.first_name(person)
+	var at := routine_place(person)
+	var pname := str(content.row("town_places", at)["name"]) if content.has("town_places", at) else at.capitalize()
+	if people.has(person) and not (people[person]["path"] as Array).is_empty():
+		return content.text("where_walking", {"name": name, "place": pname})
+	var minute := s.clock.minute
+	for m in range(minute + 10, 1440, 10):
+		if routine_place(person, m) != at:
+			return content.text("where_until", {"name": name, "place": pname, "time": GameClock.time_of(m)})
+	return content.text("where_at", {"name": name, "place": pname})
+
+
 ## Every line a person could say now, best first: the first meeting, then
 ## lines about something done in the park, then heart lines, then the rest.
 ## No line said within the week, unless nothing else is left.
@@ -496,8 +587,20 @@ func line_fits(person: String, r: Dictionary) -> bool:
 		return false
 	if r.has("season") and str(r["season"]) != s.clock.season_name():
 		return false
-	if r.has("weather") and (str(r["weather"]) == "rain") != _rainy():
-		return false
+	if r.has("weather"):
+		match str(r["weather"]):
+			"rain":
+				if not _rainy():
+					return false
+			"first_snow":
+				if not first_snow_today():
+					return false
+			"summer_evening":
+				if not weather_moods().any(func(m: Dictionary) -> bool: return str(m["id"]) == "summer_evening") or s.clock.minute < 1080:
+					return false
+			var w:
+				if s.current_weather() != w:
+					return false
 	if r.has("time"):
 		var h := (s.clock.minute / 60) % 24
 		var part := "morning" if h < 12 else ("afternoon" if h < 18 else "evening")

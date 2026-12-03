@@ -69,14 +69,18 @@ func refresh() -> void:
 	set_index_tabs([
 		{"id": "people", "label": c.text("town_tab_people"), "icon": pick(["ui_heart_full"])},
 		{"id": "calendar", "label": c.text("town_tab_calendar"), "icon": pick(["icon_cake", "ui_cal_birthday"])},
+		{"id": "whos_who", "label": c.text("town_tab_whos_who"), "icon": pick(["map_town_icon", "icon_where", "icon_marks_map"])},
+		{"id": "topics", "label": c.text("town_tab_topics"), "icon": pick(["log_note_yellow", "verb_talk"])},
+		{"id": "gazette", "label": c.text("town_tab_gazette"), "icon": pick(["log_envelope", "log_card"])},
 	], page, func(t: String) -> void:
 		page = t
 		refresh())
 	var people := page == "people"
+	var pages := page in ["whos_who", "topics", "gazette"]
 	list_scroll.visible = people
-	detail_scroll.visible = people
+	detail_scroll.visible = people or pages
 	stamps.visible = people
-	_cal.visible = not people
+	_cal.visible = page == "calendar"
 	empty_label.visible = people and _rows.is_empty()
 	empty_label.text = c.text("social_none")
 	clear(list)
@@ -85,9 +89,75 @@ func refresh() -> void:
 	if people:
 		_fill_list()
 		_fill_detail()
+	elif page == "whos_who":
+		_fill_whos_who()
+	elif page == "topics":
+		_fill_topics()
+	elif page == "gazette":
+		_fill_gazette()
 	else:
 		_cal.queue_redraw()
 	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("town_key_turn")], [["W", "S"], c.text("key_list")], [["O", "Esc"], c.text("key_close")]])
+
+
+## The Who's Who: a frame for each resident, filled in as they're met,
+## with where they usually are at this hour.
+func _fill_whos_who() -> void:
+	var c := session.content
+	if not session.meet.whos_who:
+		detail.add_child(text(c.text("meet_whos_who_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
+		return
+	detail.add_child(text(c.text("meet_whos_who_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	for r: Dictionary in session.meet.whos_who_rows():
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		var f := TextureRect.new()
+		f.custom_minimum_size = Vector2(16, 16)
+		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		f.texture = face(str(r["sprite"])) if bool(r["met"]) else null
+		row.add_child(f)
+		var line := str(r["where"]) if bool(r["met"]) else c.text("meet_whos_who_blank")
+		if str(r["token"]) != "":
+			line += "\n" + c.text("meet_token", {"token": r["token"]})
+		row.add_child(text(line, 6, KitStyle.TEXT_DARK, DETAIL_W - 30))
+		detail.add_child(row)
+
+
+## Topics: what the ranger has heard of, by kind, with what's been said.
+func _fill_topics() -> void:
+	var c := session.content
+	var tk: Talking = session.talking
+	tk.update_topics()
+	if tk.topics.is_empty() and tk.stories.is_empty():
+		detail.add_child(text(c.text("topics_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	for kind: String in ["place", "person", "mentioned", "odd"]:
+		var ids := tk.known_topics(kind)
+		if ids.is_empty():
+			continue
+		detail.add_child(text(c.text("topic_kind_" + kind), 8, KitStyle.TEXT_DARK, DETAIL_W - 10))
+		for id: String in ids:
+			var r := c.row("topics", id)
+			var note := c.text(str(r["note"])) if r.has("note") else ""
+			detail.add_child(text("· " + tk.topic_name(id) + ("  " + note if note != "" else ""), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	var st := []
+	for r: Dictionary in c.rows("stories"):
+		if tk.stories.has(str(r["id"])):
+			st.append(c.text(str(r["name"])))
+	if not st.is_empty():
+		detail.add_child(text(c.text("stories_title"), 8, KitStyle.TEXT_DARK, DETAIL_W - 10))
+		for n: String in st:
+			detail.add_child(text("· " + n, 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
+
+
+## The Humdrum Gazette: this week's, then the older issues.
+func _fill_gazette() -> void:
+	var c := session.content
+	var tk: Talking = session.talking
+	if tk.gazettes.is_empty():
+		detail.add_child(text(c.text("gz_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
+		return
+	for i in range(tk.gazettes.size() - 1, -1, -1):
+		detail.add_child(text(tk.gazette_text(i), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
 
 
 ## A face: the top of the person's standing frame.

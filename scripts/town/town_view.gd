@@ -312,11 +312,37 @@ func _process(delta: float) -> void:
 			continue
 		var p: Dictionary = town.people[id]
 		node.position = ((p["pos"] as Vector2) * TILE).round()
+		_update_sign(id, node)
 		var walking := not (p["path"] as Array).is_empty()
 		var frame := int(_time * 6.0) % 4 if walking else 0
 		for c: Node in node.get_children():
 			if c is Sprite2D and (c as Sprite2D).hframes > 1:
 				(c as Sprite2D).frame = int(p["facing"]) * 4 + frame
+
+
+## Talking and Favors: the small sign over someone with something to say.
+const SIGNS := {"bubble": "emote_dots", "basket": "int_gift_basket", "heart": "emote_heart", "question": "emote_question"}
+
+
+func _update_sign(id: String, node: Node2D) -> void:
+	var spr := node.get_node_or_null("Sign") as Sprite2D
+	var kind := session.meet.sign_of(id) if session.meet != null else ""
+	if kind == "" or not Art.has_picture(str(SIGNS.get(kind, ""))):
+		if spr != null:
+			spr.visible = false
+		return
+	if spr == null:
+		spr = Sprite2D.new()
+		spr.name = "Sign"
+		spr.position = Vector2(0, -36)
+		spr.z_index = 5
+		node.add_child(spr)
+	var pic := str(SIGNS[kind])
+	spr.texture = Art.texture(pic)
+	var w := float(spr.texture.get_width())
+	spr.scale = Vector2.ONE * (10.0 / w if w > 12.0 else 1.0)
+	spr.position.y = -36 + sin(_time * 3.0) * 1.0
+	spr.visible = true
 
 
 ## The square dressed for today's festival: its tables, stalls, garlands and

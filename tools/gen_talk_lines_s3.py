@@ -355,6 +355,7 @@ CHAT_REPLIES = {
 }
 
 TEXT_S3 = {
+    "talk_bye": "Never mind",
     "talk_ask": "Ask about…",
     "talk_tell": "Tell about…",
     "talk_give_menu": "Give…",

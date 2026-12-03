@@ -1,0 +1,43 @@
+{
+ "note": "Talking and Favors spec, stage 3: public happenings as people bring them up. lines by person, 'any' for the rest; close_<person>: when it was someone close to them who was helped.",
+ "rows": [
+  {
+   "id": "site_open",
+   "lines": {
+    "any": "\"Heard you got {site} open. Good for you.\"",
+    "wren": "\"Half the town knows you opened {site}. The other half's here by lunch.\"",
+    "bev": "\"I heard you opened {site} single-handed, in a thunderstorm, at midnight.\"",
+    "lyle": "\"{site}, open! A triumph, Ranger. A perfectly ordinary triumph.\"",
+    "marge": "\"{site}. Heard. Good.\"",
+    "pip": "\"You opened {site}! Did you see anything? ANYTHING?\"",
+    "gus": "\"... Heard about {site}. Hm.\""
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "lost_found",
+   "lines": {
+    "any": "\"Heard you found that lost party. Good on you.\"",
+    "wren": "\"Half the town knows you found that lost family. The other half's here by lunch.\"",
+    "bev": "\"I heard you rescued twelve hikers from a cliff.\"",
+    "marge": "\"Brought them back. Good.\"",
+    "rosa": "\"Out in the dark, finding people. You need feeding.\""
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "favor_done",
+   "lines": {
+    "any": "\"Heard you've been helping {who}. That's nice of you.\"",
+    "bev": "\"I heard you did {who} an enormous favor. Enormous. That's what I heard.\"",
+    "close_rosa": "\"You helped my Teo. Sit. I'm feeding you extra.\"",
+    "close_teo": "\"Mom says you helped her. She's been, um. She's been humming.\"",
+    "close_marge": "\"Helped Nell. Good.\" She gives you a look that might be a smile.",
+    "close_nell": "\"You helped Mom? She won't say so, so I will. Thanks.\"",
+    "close_esme": "\"You helped Pip. Pip told me, then told me again, louder.\"",
+    "close_pip": "\"You helped Esme! Esme knew you would. Esme knows EVERYTHING.\""
+   },
+   "_tf": "0.10.11"
+  }
+ ]
+}

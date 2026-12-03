@@ -745,6 +745,9 @@ func _event_matches(key: String, stp: Dictionary, kind: String, data: Dictionary
 		"light":
 			return kind == "light"
 		"talk_to":
+			# Talking and Favors: a favor's talk step is asked about.
+			if stp.has("topic") and str(data.get("topic", "")) != str(stp["topic"]):
+				return false
 			if stp.has("person"):
 				return kind == "talk" and str(stp["person"]) == str(data.get("person", ""))
 			return kind == "talk" and (str(stp["party"]) == str(data.get("party", "")))
@@ -1260,11 +1263,17 @@ func _offer(o: Dictionary) -> void:
 	o["day"] = s().clock.absolute_day()
 	offers.append(o)
 	if not _quiet:
-		toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _t(str(_offer_def(o)["name"]))}), "paper")
+		toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _name_words(_offer_def(o))}), "paper")
 
 
 func _offer_key(o: Dictionary) -> String:
 	return str(o["id"]) if o.has("id") else "tpl:%s:%s" % [o["tpl"], str((o["blanks"] as Dictionary).get("_at", ""))]
+
+
+## A job's name as words: hand-written rows hold a text id.
+func _name_words(d: Dictionary) -> String:
+	var n := str(d["name"])
+	return _t(n) if s().content.has("text", n) else n
 
 
 func _offer_def(o: Dictionary) -> Dictionary:
@@ -1277,7 +1286,7 @@ func _offer_def(o: Dictionary) -> Dictionary:
 func offer_options() -> Array:
 	var out := []
 	for i in offers.size():
-		out.append({"id": str(i), "label": _t("jt_offer_line", {"name": _t(str(_offer_def(offers[i])["name"]))})})
+		out.append({"id": str(i), "label": _t("jt_offer_line", {"name": _name_words(_offer_def(offers[i]))})})
 	if lost_offer >= 0 and not s().park.lost.is_empty():
 		out.append({"id": "lost", "label": _t("jt_offer_lost", {"party": s().park.party_name(s().park.lost_party())})})
 	out.append({"id": "", "label": _t("ui_leave_it")})
@@ -1288,7 +1297,7 @@ func offer_options() -> Array:
 func offer_text(i: int) -> String:
 	var o: Dictionary = offers[i]
 	var d := _offer_def(o)
-	var parts := PackedStringArray([_t("jt_offer_head", {"name": _t(str(d["name"])), "who": giver_name_of(d)})])
+	var parts := PackedStringArray([_t("jt_offer_head", {"name": _name_words(d), "who": giver_name_of(d)})])
 	var note := ""
 	if o.has("id"):
 		note = _t(str(d.get("note", "")))

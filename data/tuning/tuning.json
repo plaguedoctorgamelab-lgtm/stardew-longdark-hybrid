@@ -1615,5 +1615,52 @@
     "not_now_days": 7,
     "down_days": 14,
     "glint_tiles": 3.0
+  },
+  "meet": {
+    "_note": "Talking and Favors spec, stage 2 (scripts/town/meeting.gd). wave_reach_tiles: how far a wave carries (about half a screen). wave_wait_minutes: how long someone waits after a wave, or after coming over. come_reach_tiles: how near someone with something to say walks over. busy_seconds: hurrying (not Shift) this long with no more than busy_free_slots free in the pack looks busy, and gets a wave instead. arrival_quiet_seconds: nobody comes over just as the ranger arrives. close_friend_hearts: close friends call the first name and come over. intro_points: friendship for an introduction.",
+    "wave_reach_tiles": 15.0,
+    "wave_wait_minutes": 20,
+    "come_reach_tiles": 10.0,
+    "busy_seconds": 3.0,
+    "busy_free_slots": 2,
+    "arrival_quiet_seconds": 8.0,
+    "close_friend_hearts": 6,
+    "intro_points": 20
+  },
+  "talk": {
+    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). no_repeat_days: an answer isn't repeated within this many days (a season). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. story_points: friendship for telling the right person a story, once per story. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line.",
+    "no_repeat_days": 28,
+    "rumor_radius": {
+      "small": 8.0,
+      "medium": 16.0,
+      "large": 30.0
+    },
+    "rumor_min_radius": 6.0,
+    "story_points": 15,
+    "spread_days": {
+      "wren": 0,
+      "bev": 0,
+      "esme": 0,
+      "rosa": 1,
+      "dot": 1,
+      "lyle": 1,
+      "gus": 2,
+      "sol": 2,
+      "agnes": 2
+    },
+    "news_fresh_days": 6,
+    "news_kept": 40,
+    "close_pairs": [
+      "rosa:teo",
+      "marge:nell",
+      "esme:pip"
+    ],
+    "gazette_weekday": 6,
+    "gazette_ordinary": 3,
+    "wave_mood": 1,
+    "answer_mood": 2,
+    "visitor_question_chance": 0.25,
+    "visitor_ask_tiles": 4.0,
+    "chief_notice": 6
   }
 }

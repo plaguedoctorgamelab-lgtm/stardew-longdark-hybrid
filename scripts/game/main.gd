@@ -972,12 +972,10 @@ func _close_dialog(yes: bool) -> void:
 	if kind == "scene":
 		scene_player.advance()
 		return
-	# After someone's line: a favor they'd like to ask.
+	# After someone's line: the next step of an introduction, a quick reply,
+	# a favor they'd like to ask, Esme's reading.
 	if kind == "talk" and not dialog.visible:
-		session.offer_favor()
-	# Esme at her caravan: a reading, once her line is read.
-	if kind == "talk" and not dialog.visible:
-		session.offer_reading()
+		session.after_talk()
 	# After reading the suggestion box: pin a card that asks for something.
 	if not dialog.visible and session.box_offer:
 		session.offer_pins()
@@ -1128,9 +1126,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("skills") and not menu_open():
 		if not session.offer_specialty():
-			_show_dialog("notice", session.content.text("ui_skills_title") + "
-
-" + "
+			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "
 ".join(session.skill_lines()))
 		return
 	if event.is_action_pressed("backpack"):
@@ -1174,6 +1170,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		session.interact()
 	elif event.is_action_pressed("use_item"):
 		session.use_item()
+	elif event.is_action_pressed("wave"):
+		session.wave()
 	# Number keys and the wheel reach the item bar's slots.
 	for i in session.bar_slots():
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):
@@ -1247,6 +1245,8 @@ func _process(delta: float) -> void:
 	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.is_indoors() and session.pet.offer_due():
 		session.pet.offered = true
 		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
+	# Talking and Favors: nobody comes over while a menu, talk or card is up.
+	session.meet.ui_busy = menu_open() or job_card.visible or session.pending_confirm != ""
 	if not menu_open():
 		session.walking_slow = Input.is_action_pressed("walk_slow")
 		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")

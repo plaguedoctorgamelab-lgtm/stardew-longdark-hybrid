@@ -1734,6 +1734,529 @@
    "festival": "big_foot_supper",
    "_095": "Dot, the postmistress",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_wren_0",
+   "speaker": "wren",
+   "event": "site:kettle_pond",
+   "text": "Weekend hikers in for coffee, and every one of them has a pond story. Best week the Percolator's had in years.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_rosa_1",
+   "speaker": "rosa",
+   "event": "site:kettle_pond",
+   "text": "Hikers at my tables, mijo. I need more chairs. I'm thinking a takeaway window. Don't tell Teo, he'll want to paint it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_bev_2",
+   "speaker": "bev",
+   "event": "site:old_cabin",
+   "text": "I've ordered park mugs. And magnets. And a tea towel with the cabin on it. It's going to be magnet-worthy, I can feel it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_lyle_3",
+   "speaker": "lyle",
+   "event": "site:old_cabin",
+   "text": "Visitors, Ranger. Visitors! I'm planning a ribbon-cutting. A modest ribbon. An ordinary pair of scissors.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_marge_4",
+   "speaker": "marge",
+   "event": "site:outlook",
+   "text": "Sold three pairs of boots this week. Somebody's finally using the park properly. You, mostly.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_nell_5",
+   "speaker": "nell",
+   "event": "site:outlook",
+   "text": "People are coming here on purpose now. Humdrum. On purpose. I don't know what to do with that.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_agnes_6",
+   "speaker": "agnes",
+   "event": "site:static_tower",
+   "text": "The archive has new entries for the first time in years. I've had to buy a new folder. A new folder, Ranger.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_gus_7",
+   "speaker": "gus",
+   "event": "site:old_cabin",
+   "text": "... Benches. Signs. A cabin roof. Proper work. Good.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_dot_8",
+   "speaker": "dot",
+   "event": "site:kettle_pond",
+   "text": "Postcards! Proper ones, with proper stamps. Bev's posted eleven. To herself.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_pip_9",
+   "speaker": "pip",
+   "event": "site:kettle_pond",
+   "text": "Everyone's going to the pond now. Which means more eyes. Which means MORE SIGHTINGS.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_sol_10",
+   "speaker": "sol",
+   "event": "site:kettle_pond",
+   "text": "People come back from the pond and I ask them what color it was. Nobody agrees. I love that.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_teo_11",
+   "speaker": "teo",
+   "event": "site:outlook",
+   "text": "It's busier in the kitchen now. Mom's happy. I'm, um. Happy for the noise. Nobody hears me practise.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_glad_esme_12",
+   "speaker": "esme",
+   "event": "site:static_tower",
+   "text": "The town's waking up. Towns do, now and then. It's been waiting for you. Oh, don't look like that. Parks wait.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_wren",
+   "speaker": "wren",
+   "weather": "fog",
+   "text": "Fog days, the regulars come in quiet. I keep the radio low. Feels rude not to.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_rosa",
+   "speaker": "rosa",
+   "weather": "fog",
+   "text": "Fog. Good soup weather. Bad sauce weather. Don't ask me why, it just is.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_teo",
+   "speaker": "teo",
+   "weather": "fog",
+   "text": "Everything sounds closer in fog. Like the town's whispering. That's probably just me.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_marge",
+   "speaker": "marge",
+   "weather": "fog",
+   "text": "Fog. Stay on trail. Don't be clever.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_nell",
+   "speaker": "nell",
+   "weather": "fog",
+   "text": "Fog makes the whole town look like it's somewhere else. I like it, honestly.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_agnes",
+   "speaker": "agnes",
+   "weather": "fog",
+   "text": "Fog. The archive's best visitors come in fog. Make of that what you will.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_bev",
+   "speaker": "bev",
+   "weather": "fog",
+   "text": "Don't tell anyone, but fog's when the interesting things happen. I read that somewhere. Well, I heard it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_gus",
+   "speaker": "gus",
+   "weather": "fog",
+   "text": "... Wood swells in fog. Quiet day.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_sol",
+   "speaker": "sol",
+   "weather": "fog",
+   "text": "Fog this morning. Everything went the color of milk.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_lyle",
+   "speaker": "lyle",
+   "weather": "fog",
+   "text": "A perfectly ordinary fog, Ranger. We have them often. Nothing to remark upon. Nothing at all.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_esme",
+   "speaker": "esme",
+   "weather": "fog",
+   "text": "Fog is the town thinking out loud. Listen, if you like.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_pip",
+   "speaker": "pip",
+   "weather": "fog",
+   "text": "Fog is the BEST time for cryptids. They think nobody can see them. But I can. Sort of.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_fog_dot",
+   "speaker": "dot",
+   "weather": "fog",
+   "text": "Fog days the post is quiet. Letters like to wait for clear weather. Sensible of them.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_wren",
+   "speaker": "wren",
+   "weather": "first_snow",
+   "text": "First snow. I always cry a little. Don't tell. Have a cocoa, it's on me.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_rosa",
+   "speaker": "rosa",
+   "weather": "first_snow",
+   "text": "First snow, mija. My mother used to make champurrado on the first snow. I still do.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_teo",
+   "speaker": "teo",
+   "weather": "first_snow",
+   "text": "First snow. It makes everything quiet enough to hear yourself. I wrote something. Maybe.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_marge",
+   "speaker": "marge",
+   "weather": "first_snow",
+   "text": "First snow. Nell used to catch it on her tongue. Still does, when she thinks I'm not looking.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_nell",
+   "speaker": "nell",
+   "weather": "first_snow",
+   "text": "First snow always makes me think I'll stay. Then spring comes.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_agnes",
+   "speaker": "agnes",
+   "weather": "first_snow",
+   "text": "The first snow is recorded every year since 1931. It has never once been on time. I find that comforting.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_bev",
+   "speaker": "bev",
+   "weather": "first_snow",
+   "text": "First snow! I've put the snow globes in the window. They always look so pleased with themselves.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_gus",
+   "speaker": "gus",
+   "weather": "first_snow",
+   "text": "... First snow. Hm. Good year.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_sol",
+   "speaker": "sol",
+   "weather": "first_snow",
+   "text": "First snow. The whole town turns into the paper before you paint on it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_lyle",
+   "speaker": "lyle",
+   "weather": "first_snow",
+   "text": "The first snow, Ranger. Utterly ordinary. Utterly beautiful. Both at once, which is rare.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_esme",
+   "speaker": "esme",
+   "weather": "first_snow",
+   "text": "First snow. Make a wish. No, the other one.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_pip",
+   "speaker": "pip",
+   "weather": "first_snow",
+   "text": "FIRST SNOW! Tracks! Everything leaves tracks in snow! Even things that don't want to!",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_snow_dot",
+   "speaker": "dot",
+   "weather": "first_snow",
+   "text": "First snow. The Christmas cards start tomorrow. I can feel it in the sorting bins.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_wren",
+   "speaker": "wren",
+   "weather": "summer_evening",
+   "text": "Evenings like this, I prop the door open and nobody goes home.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_rosa",
+   "speaker": "rosa",
+   "weather": "summer_evening",
+   "text": "Look at this evening. Sit with me a minute. The dishes will wait. Probably.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_marge",
+   "speaker": "marge",
+   "weather": "summer_evening",
+   "text": "Good evening for a walk. Light till nine.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_sol",
+   "speaker": "sol",
+   "weather": "summer_evening",
+   "text": "This light. Gold, but tired. Stand still a moment, will you?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_pip",
+   "speaker": "pip",
+   "weather": "summer_evening",
+   "text": "Grandma says I can stay out till the streetlights. The streetlights are SO slow tonight.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_summer_eve_lyle",
+   "speaker": "lyle",
+   "weather": "summer_evening",
+   "text": "The square on a summer evening, Ranger. Has there ever been anything more ordinary? I think not.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_wren_0",
+   "speaker": "wren",
+   "text": "Big day out there?",
+   "replies": [
+    {
+     "label": "Huge",
+     "answer": "Huge! I'll want details."
+    },
+    {
+     "label": "Just a stroll",
+     "answer": "Best kind of day."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_rosa_0",
+   "speaker": "rosa",
+   "text": "You look thin. Are you eating out there?",
+   "replies": [
+    {
+     "label": "Mostly",
+     "answer": "Mostly is not eating. Sit."
+    },
+    {
+     "label": "Like a king",
+     "answer": "Kings eat here. Sit anyway."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_teo_0",
+   "speaker": "teo",
+   "text": "Mom's on the warpath about onions again.",
+   "replies": [
+    {
+     "label": "Want help?",
+     "answer": "You're brave. Or new."
+    },
+    {
+     "label": "Good luck",
+     "answer": "Thanks. I'll need it."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_marge_0",
+   "speaker": "marge",
+   "text": "Wind's backing west. Rain by four.",
+   "replies": [
+    {
+     "label": "Thanks",
+     "answer": "Mm."
+    },
+    {
+     "label": "You sure?",
+     "answer": "Always sure."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_nell_0",
+   "speaker": "nell",
+   "text": "Mom thinks I'm going to leave town.",
+   "replies": [
+    {
+     "label": "Are you?",
+     "answer": "I don't know. Maybe."
+    },
+    {
+     "label": "She'd miss you",
+     "answer": "Yeah. That's the problem."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_agnes_0",
+   "speaker": "agnes",
+   "text": "I'm cataloguing rainfall since 1931. It's thrilling.",
+   "replies": [
+    {
+     "label": "Really?",
+     "answer": "Not remotely. But someone must."
+    },
+    {
+     "label": "Want a hand?",
+     "answer": "You'd regret it by Tuesday."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_bev_0",
+   "speaker": "bev",
+   "text": "Don't tell anyone, but the mayor's ordered new bunting. Pink.",
+   "replies": [
+    {
+     "label": "Pink?",
+     "answer": "Salmon, he says. It's pink."
+    },
+    {
+     "label": "Scandalous",
+     "answer": "I know!"
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_gus_0",
+   "speaker": "gus",
+   "text": "Cedar's in.",
+   "replies": [
+    {
+     "label": "Smells good",
+     "answer": "Mm. Does."
+    },
+    {
+     "label": "For what?",
+     "answer": "... Something."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_sol_0",
+   "speaker": "sol",
+   "text": "Fog this morning. Everything went the color of milk.",
+   "replies": [
+    {
+     "label": "Lovely",
+     "answer": "Yes. Both."
+    },
+    {
+     "label": "Eerie",
+     "answer": "Mm. Good eerie, though."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_lyle_0",
+   "speaker": "lyle",
+   "text": "The square has been swept. Twice. Magnificent.",
+   "replies": [
+    {
+     "label": "Very tidy",
+     "answer": "Thank you."
+    },
+    {
+     "label": "Why twice?",
+     "answer": "Standards, Ranger."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_esme_0",
+   "speaker": "esme",
+   "text": "The willow's restless tonight.",
+   "replies": [
+    {
+     "label": "Is that bad?",
+     "answer": "Not bad. Just restless."
+    },
+    {
+     "label": "Me too",
+     "answer": "Yes. I thought so."
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_pip_0",
+   "speaker": "pip",
+   "text": "Grandma says bigfoots aren't real. But she would say that.",
+   "replies": [
+    {
+     "label": "Why?",
+     "answer": "Because she's never SEEN one. Obviously."
+    },
+    {
+     "label": "Fair point",
+     "answer": "I know, right?"
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_chat_dot_0",
+   "speaker": "dot",
+   "text": "Busy day. Bev's posted eleven postcards. To herself.",
+   "replies": [
+    {
+     "label": "Why?",
+     "answer": "I never ask. I deliver."
+    },
+    {
+     "label": "Of course",
+     "answer": "Mm-hm."
+    }
+   ],
+   "_tf": "0.10.11"
   }
  ]
 }
