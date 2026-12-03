@@ -1,25 +1,37 @@
 class_name Favors
 extends RefCounted
-## Where Townsfolk Favors come from (Phase 4, 4a step 7). The jobs system
-## holds the favors themselves; this keeps the three ways they reach the
-## ranger:
-##   the town notice board: notes pinned up, read to take them all;
-##   asked in person: when talked to, someone asks, and "not now" leaves
+## Where Townsfolk Favors come from (Phase 4, reworked by the Talking and
+## Favors spec, stage 1). The jobs system holds the favors themselves; this
+## keeps the three ways they reach the ranger, and every one is a choice:
+##   the town notice board: notes read one at a time, each Take it or
+##     Leave it. A note left stays up about a week, then its writer takes
+##     it down and is kind about it;
+##   asked in person: "I'll see what I can do" takes it, "Not now" leaves
 ##     it on offer for a week;
-##   the station's mailbox: a letter from someone in town.
-## The board is kept stocked with template favors each morning, up to its
-## target. A favor that wants something found has it put out on the trail
-## as it is taken on.
+##   the station's mailbox: a letter, Take it or Leave it.
+## One favor per person: while someone waits on one favor, none of their
+## other notes go up and they don't ask for another.
+## A favor's lost thing is put out in the park as its note goes up, so it
+## can be found before the favor is taken ("Someone's keys"). It glints when
+## the ranger is near and is picked up like a rock. Parcels wait on Dot's
+## shelf at the post office until collected.
 
 const LOST_THINGS := ["song_notebook", "lost_mitten", "lost_keys", "lost_locket", "lost_glasses"]
+const VERSION := 2
 
 var _s: WeakRef
-var board: Array = []            # offers pinned up: {"id"} hand-written, {"tpl", "blanks"} template
+var board: Array = []            # notes pinned up: {"id"} or {"tpl", "blanks"}, with "up": the day pinned
 var declined: Dictionary = {}    # favor id -> day the ranger said "not now"
 var mailbox: Array = []          # favor ids in letters not yet read
 var mailed: Dictionary = {}      # favor id -> true: its letter has come
-var placed: Dictionary = {}      # job key -> true: its lost thing is out on the trail
+var lost: Dictionary = {}        # offer key -> {item, x, y, cx, cy, found}: a favor's lost thing
+var taken_down: Dictionary = {}  # person -> {"id", "day", "season"}: a note they took down, not yet mentioned
+var down_day: Dictionary = {}    # offer key -> day its note came down: it stays down a while
+var cubby_key: bool = false      # Dot's parcel cubby key
+var auto_take: bool = false      # tests: notes and letters are taken as they come, as before
+var repair_note: String = ""     # said once after an older save is mended
 var rng := RandomNumberGenerator.new()
+var _older: bool = false
 
 
 func _init(session: GameSession) -> void:
@@ -38,6 +50,64 @@ func _taken(id: String) -> bool:
 	return s().jobs.known.has(id) and not (s().jobs.known[id] as Dictionary).is_empty()
 
 
+# --- whose favor -----------------------------------------------------------------
+
+## The person a favor (by job key) is for: the one who asked.
+func person_of(key: String) -> String:
+	var g := s()
+	if not g.jobs.known.has(key):
+		return ""
+	var st: Dictionary = g.jobs.known[key]
+	if bool(st["tpl"]):
+		return str((st["blanks"] as Dictionary).get("person", ""))
+	if g.content.has("town_favors", key):
+		return str(g.content.row("town_favors", key)["from"])
+	return ""
+
+
+## The person a note on the board, or any offer, is from.
+func person_of_offer(o: Dictionary) -> String:
+	if o.has("id"):
+		return str(s().content.row("town_favors", str(o["id"]))["from"])
+	return str((o.get("blanks", {}) as Dictionary).get("person", ""))
+
+
+func offer_key(o: Dictionary) -> String:
+	if o.has("id"):
+		return str(o["id"])
+	return "tpl:%s:%s" % [o["tpl"], str((o["blanks"] as Dictionary).get("_at", ""))]
+
+
+## The open favor this person is waiting on, or "".
+func open_favor_of(person: String) -> String:
+	var g := s()
+	for k: String in g.jobs.order:
+		if g.jobs.is_active(k) and str(g.jobs.def(k)["type"]) == "townsfolk" and person_of(k) == person:
+			return k
+	return ""
+
+
+func _has_note_up(person: String) -> bool:
+	for o: Dictionary in board:
+		if person_of_offer(o) == person:
+			return true
+	return false
+
+
+## Whether this person may ask the ranger something new now: one favor per
+## person (tuned), and nothing of theirs already on the board.
+func _free(person: String, ignore_board: bool = false) -> bool:
+	var g := s()
+	var most := g.tuning.integer("favors.open_per_person")
+	var n := 0
+	for k: String in g.jobs.order:
+		if g.jobs.is_active(k) and str(g.jobs.def(k)["type"]) == "townsfolk" and person_of(k) == person:
+			n += 1
+	if n >= most:
+		return false
+	return ignore_board or not _has_note_up(person)
+
+
 # --- each morning ----------------------------------------------------------------
 
 func morning() -> void:
@@ -45,12 +115,41 @@ func morning() -> void:
 	if not g.town_open:
 		return
 	rng.seed = hash([g.seed_value, g.clock.absolute_day(), "favors"])
-	_stock_board()
+	_take_down_old()
+	_stock_board(g.tuning.integer("favors.notes_per_day") + (g.tuning.integer("favors.rain_extra_notes") if g.current_weather() in ["rain", "storm"] else 0))
 	for r: Dictionary in _rows("mail"):
 		var id := str(r["id"])
-		if not mailed.has(id) and not _taken(id) and g.jobs.cond(str(r["appears"])):
-			mailed[id] = true
-			mailbox.append(id)
+		if mailed.has(id) or _taken(id) or not g.jobs.cond(str(r["appears"])) or not _free(str(r["from"])):
+			continue
+		mailed[id] = true
+		mailbox.append(id)
+		_put_out_for({"id": id})
+	# Things lost for favors someone will ask in person are out already, so
+	# they can be found first.
+	for r: Dictionary in _rows("ask"):
+		var id := str(r["id"])
+		if not _taken(id) and g.jobs.cond(str(r["appears"])):
+			_put_out_for({"id": id})
+	if auto_take:
+		read_board()
+
+
+## Notes left up too long come down; their writers are kind about it.
+## A note whose lost thing is still out stays up until it's found.
+func _take_down_old() -> void:
+	var g := s()
+	var days := g.tuning.integer("favors.note_days")
+	for o: Dictionary in board.duplicate():
+		var age := g.clock.absolute_day() - int(o.get("up", g.clock.absolute_day()))
+		var gone_season := o.has("season") and str(o["season"]) != g.clock.season_name()
+		var key := offer_key(o)
+		if lost.has(key) and not gone_season:
+			continue
+		if age >= days or gone_season:
+			board.erase(o)
+			down_day[key] = g.clock.absolute_day()
+			taken_down[person_of_offer(o)] = {"key": key, "day": g.clock.absolute_day(), "season": str(o.get("season", ""))}
+			_take_back_lost(key)
 
 
 func _on_board(id: String) -> bool:
@@ -60,63 +159,171 @@ func _on_board(id: String) -> bool:
 	return false
 
 
-func _stock_board() -> void:
+## Pins up to n new notes, never past the board's limit, never two from one
+## person, and never from someone already waiting on a favor.
+func _stock_board(n: int) -> void:
 	var g := s()
+	var most := g.tuning.integer("favors.board_max")
+	var added := 0
+	var cands := []
 	for r: Dictionary in _rows("board"):
 		var id := str(r["id"])
-		if not _taken(id) and not _on_board(id) and g.jobs.cond(str(r["appears"])):
-			board.append({"id": id})
-	# Template favors, up to the board's target, counting those taken on.
-	var target := g.tuning.integer("jobs.template_target_townsfolk")
-	var have := 0
-	for k: String in g.jobs.order:
-		if g.jobs.is_active(k) and bool(g.jobs.known[k]["tpl"]) and str(g.jobs.def(k)["type"]) == "townsfolk":
-			have += 1
+		if not _taken(id) and not _on_board(id) and not _resting(id) and g.jobs.cond(str(r["appears"])) and _free(str(r["from"])):
+			cands.append({"id": id})
 	var keys := {}
 	for o: Dictionary in board:
-		if o.has("tpl"):
-			have += 1
-			keys[_tpl_key(o)] = true
-	while have < target:
-		var cands := []
-		for t: Dictionary in g.content.rows("job_templates"):
-			if str(t["type"]) != "townsfolk":
-				continue
-			for b: Dictionary in g.jobs.candidates(str(t["id"])):
-				var o := {"tpl": str(t["id"]), "blanks": b}
-				var key := _tpl_key(o)
-				if not g.jobs.is_active(key) and not keys.has(key):
-					cands.append(o)
-		if cands.is_empty():
-			break
-		var pick: Dictionary = cands[rng.randi() % cands.size()]
+		keys[offer_key(o)] = true
+	for t: Dictionary in g.content.rows("job_templates"):
+		if str(t["type"]) != "townsfolk":
+			continue
+		for b: Dictionary in g.jobs.candidates(str(t["id"])):
+			var o := {"tpl": str(t["id"]), "blanks": b}
+			var key := offer_key(o)
+			if not g.jobs.is_active(key) and not keys.has(key) and not _resting(key) and _free(str(b.get("person", ""))):
+				cands.append(o)
+	# Hand-written notes first, in a steady order; templates shuffled.
+	while added < n and board.size() < most and not cands.is_empty():
+		var hand := cands.filter(func(o: Dictionary) -> bool: return o.has("id"))
+		var pick: Dictionary = hand[0] if not hand.is_empty() else cands[rng.randi() % cands.size()]
+		cands.erase(pick)
+		var who := person_of_offer(pick)
+		if not _free(who):
+			continue
+		pick["up"] = g.clock.absolute_day()
+		if pick.has("id"):
+			var season := _season_of(str(g.content.row("town_favors", str(pick["id"]))["appears"]))
+			if season != "":
+				pick["season"] = season
 		board.append(pick)
-		keys[_tpl_key(pick)] = true
-		have += 1
+		_put_out_for(pick)
+		added += 1
 
 
-func _tpl_key(o: Dictionary) -> String:
-	return "tpl:%s:%s" % [o["tpl"], str((o["blanks"] as Dictionary).get("_at", ""))]
+## A note taken down stays down for a while before it can go up again.
+func _resting(key: String) -> bool:
+	return down_day.has(key) and s().clock.absolute_day() - int(down_day[key]) < s().tuning.integer("favors.down_days")
+
+
+## "season:spring" in a favor's condition: the note goes when spring does.
+func _season_of(cond: String) -> String:
+	var i := cond.find("season:")
+	if i < 0:
+		return ""
+	return cond.substr(i + 7).get_slice(" ", 0)
 
 
 # --- the board -------------------------------------------------------------------
 
-## Reads the board: every note on it becomes a favor on the clipboard.
+## The notes on the board, for its list: [{id, label}], last "Back".
+func board_options() -> Array:
+	var g := s()
+	var out := []
+	for i in board.size():
+		var o: Dictionary = board[i]
+		out.append({"id": str(i), "label": g.content.text("fv_note_line", {"name": _offer_name(o), "who": g.shops.first_name(person_of_offer(o))})})
+	out.append({"id": "", "label": g.content.text("ui_leave_it")})
+	return out
+
+
+func _offer_def(o: Dictionary) -> Dictionary:
+	var g := s()
+	if o.has("id"):
+		return g.content.row("town_favors", str(o["id"]))
+	return g.jobs._fill_template(g.content.row("job_templates", str(o["tpl"])), o["blanks"])
+
+
+func _offer_name(o: Dictionary) -> String:
+	return s().content.text(str(_offer_def(o)["name"]))
+
+
+## A note read close: who it's from, what it asks, its rewards, when it
+## goes; then Take it or Leave it.
+func note_text(o: Dictionary) -> String:
+	var g := s()
+	var d := _offer_def(o)
+	var parts := PackedStringArray()
+	parts.append(g.content.text("fv_note_head", {"name": _offer_name(o), "who": g.shops.first_name(person_of_offer(o))}))
+	var note := ""
+	if o.has("id"):
+		note = g.content.text(str(d["note"]))
+	else:
+		var notes: Array = d.get("notes", [])
+		if not notes.is_empty():
+			note = g.content.text(str(notes[int((o["blanks"] as Dictionary).get("_note", 0)) % notes.size()]), o["blanks"])
+	if note != "":
+		parts.append(note)
+	var rw := reward_words(d.get("rewards", []), person_of_offer(o))
+	if rw != "":
+		parts.append(g.content.text("fv_note_rewards", {"rewards": rw}))
+	if o.has("season"):
+		parts.append(g.content.text("fv_note_until", {"season": g.content.text("season_" + str(o["season"]))}))
+	parts.append(g.content.text("fv_take_or_leave"))
+	return "\n\n".join(parts)
+
+
+## A favor's rewards in plain words: friendship as hearts, never numbers.
+func reward_words(rewards: Array, person: String) -> String:
+	var g := s()
+	var out := PackedStringArray()
+	for r: Dictionary in rewards:
+		match str(r.get("kind", "")):
+			"friendship":
+				var who := str(r.get("person", person)).replace("{person}", person)
+				out.append(Hearts.gain_words(g, int(r.get("n", 0)), who))
+			"money":
+				out.append(g.content.text("fv_rw_money", {"n": int(r.get("n", 0))}))
+			"recipe":
+				out.append(g.content.text("fv_rw_recipe"))
+			"rumor":
+				out.append(g.content.text("fv_rw_rumor"))
+			"thing", "item":
+				out.append(g.content.text("fv_rw_thing"))
+	return ", ".join(out)
+
+
+## Takes the note at index i: it comes off the board onto the clipboard.
+func take_note(i: int) -> String:
+	var g := s()
+	if i < 0 or i >= board.size():
+		return ""
+	var o: Dictionary = board[i]
+	var key := _take_offer(o, "board")
+	board.remove_at(i)
+	if key == "":
+		return ""
+	return g.content.text("fv_taken_on", {"name": str(g.jobs.def(key)["name"])})
+
+
+## Leaves the note at index i where it is: it stays up a while.
+func leave_note(i: int) -> String:
+	var g := s()
+	if i < 0 or i >= board.size():
+		return ""
+	return g.content.text("fv_note_left")
+
+
+func _take_offer(o: Dictionary, source: String) -> String:
+	var g := s()
+	var key := ""
+	if o.has("id"):
+		if g.jobs.add(str(o["id"]), source):
+			key = str(o["id"])
+	else:
+		key = g.jobs.draw(str(o["tpl"]), o["blanks"])
+	if key != "":
+		_join_lost(key)
+		_on_taken(key)
+	return key
+
+
+## Old behaviour, kept for tests: every note on the board taken at once.
 func read_board() -> String:
 	var g := s()
-	if board.is_empty():
-		_stock_board()
 	var names: PackedStringArray = []
 	for o: Dictionary in board:
-		var key := ""
-		if o.has("id"):
-			if g.jobs.add(str(o["id"]), "board"):
-				key = str(o["id"])
-		else:
-			key = g.jobs.draw(str(o["tpl"]), o["blanks"])
+		var key := _take_offer(o, "board")
 		if key != "":
 			names.append(str(g.jobs.def(key)["name"]))
-			put_out_lost(key)
 	board.clear()
 	if names.is_empty():
 		return g.content.text("fv_board_none")
@@ -128,37 +335,34 @@ func notes_up() -> int:
 	return board.size()
 
 
-## A favor on the board that wants this item from this person: takes it on
-## (as reading the board would) and returns its key, or "".
+## A note on the board that wants this item from this person: takes it on
+## (as choosing it would) and returns its key, or "".
 func take_for(person: String, item: String) -> String:
 	var g := s()
 	for o: Dictionary in board.duplicate():
-		var steps: Array = []
-		var blanks: Dictionary = {}
-		if o.has("id"):
-			steps = g.content.row("town_favors", str(o["id"]))["steps"]
-		else:
-			steps = g.content.row("job_templates", str(o["tpl"]))["steps"]
-			blanks = o["blanks"]
-		for stp: Dictionary in steps:
-			if str(stp["kind"]) != "give_to":
+		for stp: Dictionary in _offer_def(o)["steps"]:
+			if str(stp["kind"]) != "give_to" or str(stp["person"]) != person or str(stp["item"]) != item:
 				continue
-			var who := str(stp["person"]).replace("{person}", str(blanks.get("person", "")))
-			var what := str(stp["item"]).replace("{item}", str(blanks.get("item", "")))
-			if who != person or what != item:
-				continue
-			var key := ""
-			if o.has("id"):
-				if g.jobs.add(str(o["id"]), "board"):
-					key = str(o["id"])
-			else:
-				key = g.jobs.draw(str(o["tpl"]), blanks)
+			var key := _take_offer(o, "board")
 			board.erase(o)
 			if key != "":
-				put_out_lost(key)
 				g.message.emit(g.content.text("fv_taken_on", {"name": str(g.jobs.def(key)["name"])}))
 			return key
 	return ""
+
+
+## What someone says, once, about a note of theirs that came down.
+func note_down_line(person: String) -> String:
+	if not taken_down.has(person):
+		return ""
+	var g := s()
+	var e: Dictionary = taken_down[person]
+	taken_down.erase(person)
+	var key := "fv_down_" + person
+	var line := g.content.text(key) if g.content.has("text", key) else g.content.text("fv_down_any")
+	if str(e.get("season", "")) != "":
+		line += " " + g.content.text("fv_down_next", {"season": g.content.text("season_" + str(e["season"]))})
+	return line
 
 
 # --- asked in person -------------------------------------------------------------
@@ -166,14 +370,28 @@ func take_for(person: String, item: String) -> String:
 ## A favor this person would ask for now, or "".
 func ask_offer(person: String) -> String:
 	var g := s()
+	if not _free(person, true):
+		return ""
 	for r: Dictionary in _rows("ask"):
 		var id := str(r["id"])
 		if str(r["from"]) != person or _taken(id):
 			continue
-		if declined.has(id) and g.clock.absolute_day() < int(declined[id]) + 7:
+		if declined.has(id) and g.clock.absolute_day() < int(declined[id]) + g.tuning.integer("favors.not_now_days"):
 			continue
 		if g.jobs.cond(str(r["appears"])):
 			return id
+	return ""
+
+
+## Someone waiting on a favor, who'd ask another once it's done: says so.
+func another_waiting(person: String) -> String:
+	var g := s()
+	var open := open_favor_of(person)
+	if open == "":
+		return ""
+	for r: Dictionary in _rows("ask"):
+		if str(r["from"]) == person and not _taken(str(r["id"])) and g.jobs.cond(str(r["appears"])):
+			return g.content.text("fv_another_later", {"thing": str(g.jobs.def(open)["name"])})
 	return ""
 
 
@@ -181,8 +399,7 @@ func answer(id: String, yes: bool) -> String:
 	var g := s()
 	var who := g.shops.first_name(str(g.content.row("town_favors", id)["from"]))
 	if yes:
-		g.jobs.add(id, "asked")
-		put_out_lost(id)
+		_take_offer({"id": id}, "asked")
 		return g.content.text("fv_ask_yes", {"name": who})
 	declined[id] = g.clock.absolute_day()
 	return g.content.text("fv_ask_no", {"name": who})
@@ -190,6 +407,30 @@ func answer(id: String, yes: bool) -> String:
 
 # --- the mailbox -----------------------------------------------------------------
 
+## The next letter, as its note with Take it or Leave it; "" when none.
+func next_letter() -> String:
+	if mailbox.is_empty():
+		return ""
+	return str(mailbox[0])
+
+
+func letter_text(id: String) -> String:
+	var g := s()
+	var r := g.content.row("town_favors", id)
+	return g.content.text("fv_letter_head", {"who": g.shops.first_name(str(r["from"])), "name": g.content.text(str(r["name"]))}) + "\n\n" + g.content.text(str(r["note"])) \
+		+ "\n\n" + g.content.text("fv_note_rewards", {"rewards": reward_words(r.get("rewards", []), str(r["from"]))}) + "\n\n" + g.content.text("fv_take_or_leave")
+
+
+func answer_letter(id: String, yes: bool) -> String:
+	var g := s()
+	mailbox.erase(id)
+	if not yes:
+		return g.content.text("fv_letter_left")
+	var key := _take_offer({"id": id}, "mail")
+	return g.content.text("fv_taken_on", {"name": str(g.jobs.def(key)["name"])}) if key != "" else ""
+
+
+## Old behaviour, kept for tests: every letter taken at once.
 func read_mail() -> String:
 	var g := s()
 	if mailbox.is_empty():
@@ -197,44 +438,178 @@ func read_mail() -> String:
 	var parts: PackedStringArray = []
 	var names: PackedStringArray = []
 	for id: String in mailbox:
-		if g.jobs.add(id, "mail"):
+		if _take_offer({"id": id}, "mail") != "":
 			names.append(str(g.jobs.def(id)["name"]))
 			parts.append(str(g.jobs.def(id)["note"]))
-			put_out_lost(id)
 	mailbox.clear()
 	parts.append(g.content.text("fv_mail_new", {"n": names.size(), "names": ", ".join(names)}))
 	return "\n\n".join(parts)
 
 
+# --- taking a favor on -----------------------------------------------------------
+
+func _on_taken(key: String) -> void:
+	var g := s()
+	for stp: Dictionary in g.jobs.def(key)["steps"]:
+		if str(stp["kind"]) == "collect" and not cubby_key:
+			cubby_key = true
+			g.message.emit(g.content.text("fv_cubby_key_sent"))
+
+
 # --- lost things -----------------------------------------------------------------
 
-## Puts a favor's lost thing out on a trail tile, as a little pile to pick
-## up, and marks a spot near it on the map (not on it: the ranger looks).
-func put_out_lost(key: String) -> void:
+## Puts an offer's lost thing out on a trail tile, glinting, if it has one.
+func _put_out_for(o: Dictionary) -> void:
 	var g := s()
-	if placed.has(key) or not g.jobs.known.has(key):
+	var key := offer_key(o)
+	if lost.has(key):
 		return
-	var d := g.jobs.def(key)
-	for stp: Dictionary in d["steps"]:
+	for stp: Dictionary in _offer_def(o)["steps"]:
 		if str(stp["kind"]) != "find_thing":
 			continue
 		var t := _lost_tile(key)
 		if t.x < 0:
 			return
-		var item := str(stp["item"])
-		if not g.piles.has(t):
-			g.piles[t] = Inventory.new(g.content, g.tuning.integer("storage.pile_slots"))
-		(g.piles[t] as Inventory).add(item, 1)
-		g.piles_changed.emit()
-		var b: Dictionary = g.jobs.known[key]["blanks"]
+		rng.seed = hash([g.seed_value, key, "off"])
 		var off := Vector2(rng.randf_range(-4.0, 4.0), rng.randf_range(-4.0, 4.0))
-		b["lost_x"] = t.x
-		b["lost_y"] = t.y
-		b["lost_cx"] = float(t.x) + 0.5 + off.x
-		b["lost_cy"] = float(t.y) + 0.5 + off.y
-		g.jobs._defs.erase(key)
-		placed[key] = true
+		lost[key] = {"item": str(stp["item"]), "x": t.x, "y": t.y, "cx": float(t.x) + 0.5 + off.x, "cy": float(t.y) + 0.5 + off.y, "found": false}
+		g.piles_changed.emit()
 		return
+
+
+## Kept for older callers: a taken favor's lost thing is out.
+func put_out_lost(key: String) -> void:
+	if s().jobs.known.has(key):
+		_join_lost(key)
+
+
+## A taken favor learns where its lost thing is (for the map's rough
+## circle), and a thing already found counts as found.
+func _join_lost(key: String) -> void:
+	var g := s()
+	if not lost.has(key):
+		var st: Dictionary = g.jobs.known[key]
+		var o := {"id": key} if not bool(st["tpl"]) else {"tpl": str(st["id"]), "blanks": st["blanks"]}
+		_put_out_for(o)
+	if not lost.has(key):
+		return
+	var e: Dictionary = lost[key]
+	var b: Dictionary = g.jobs.known[key]["blanks"]
+	b["lost_x"] = int(e["x"])
+	b["lost_y"] = int(e["y"])
+	b["lost_cx"] = float(e["cx"])
+	b["lost_cy"] = float(e["cy"])
+	g.jobs._defs.erase(key)
+	if bool(e["found"]):
+		g.jobs.event("pick", {"item": str(e["item"])})
+
+
+func _take_back_lost(key: String) -> void:
+	if lost.has(key) and not bool(lost[key]["found"]):
+		lost.erase(key)
+		s().piles_changed.emit()
+
+
+## The lost thing lying on this tile, by its offer key, or "".
+func lost_at(t: Vector2i) -> String:
+	for key: String in lost:
+		var e: Dictionary = lost[key]
+		if not bool(e["found"]) and int(e["x"]) == t.x and int(e["y"]) == t.y:
+			return key
+	return ""
+
+
+## Lost things still lying out: [{tile, item}].
+func lying() -> Array:
+	var out := []
+	for key: String in lost:
+		var e: Dictionary = lost[key]
+		if not bool(e["found"]):
+			out.append({"tile": Vector2i(int(e["x"]), int(e["y"])), "item": str(e["item"])})
+	return out
+
+
+## Picks the lost thing up: into the pack, or it stays (glinting) if full.
+func pick_lost(key: String) -> bool:
+	var g := s()
+	var e: Dictionary = lost[key]
+	if g.backpack.add(str(e["item"]), 1) > 0:
+		g.message.emit(g.content.text("msg_no_room"))
+		return false
+	e["found"] = true
+	g.piles_changed.emit()
+	g.jobs.event("pick", {"item": str(e["item"])})
+	return true
+
+
+## Whose favor item this is: {person, key, taken}. person is "" when the
+## owner isn't known yet ("Someone's keys").
+func owner_of(item: String) -> Dictionary:
+	var g := s()
+	if str(g.content.row("items", item).get("kind", "")) != "favor":
+		return {}
+	for k: String in g.jobs.order:
+		if not g.jobs.is_active(k) or str(g.jobs.def(k)["type"]) != "townsfolk":
+			continue
+		for stp: Dictionary in g.jobs.def(k)["steps"]:
+			if str(stp["kind"]) == "give_to" and str(stp["item"]) == item:
+				return {"person": str(stp["person"]), "key": k, "taken": true}
+	for key: String in lost:
+		var e: Dictionary = lost[key]
+		if str(e["item"]) == item and bool(e["found"]):
+			return {"person": "", "key": key, "taken": false, "owner": _offer_person_by_key(key)}
+	return {"person": "", "key": "", "taken": false}
+
+
+func _offer_person_by_key(key: String) -> String:
+	var g := s()
+	if key.begins_with("tpl:"):
+		return key.get_slice(":", 2)
+	if g.content.has("town_favors", key):
+		return str(g.content.row("town_favors", key)["from"])
+	return ""
+
+
+## A found thing given back to its owner before the favor was taken: the
+## favor joins part-done. Returns the job key, or "".
+func claim(person: String, item: String) -> String:
+	var o := owner_of(item)
+	if o.is_empty() or bool(o.get("taken", false)) or str(o.get("owner", "")) != person:
+		return ""
+	var key := str(o["key"])
+	var offer := {"id": key}
+	if key.begins_with("tpl:"):
+		offer = {}
+		for b: Dictionary in board:
+			if offer_key(b) == key:
+				offer = b
+		if offer.is_empty():
+			var tid := key.get_slice(":", 1)
+			for b: Dictionary in s().jobs.candidates(tid):
+				if str(b.get("_at", "")) == person:
+					offer = {"tpl": tid, "blanks": b}
+		if offer.is_empty():
+			return ""
+	board.erase(offer)
+	mailbox.erase(key)
+	return _take_offer(offer, "asked")
+
+
+## How a favor item is named in the pack: "Teo's keys, for Teo", or
+## "Someone's keys" before the owner is known.
+func item_label(item: String) -> String:
+	var g := s()
+	var o := owner_of(item)
+	if o.is_empty():
+		return ""
+	var thing := g.content.text("fv_thing_" + item) if g.content.has("text", "fv_thing_" + item) else g.content.item_name(item).to_lower()
+	if str(o["person"]) == "":
+		return g.content.text("fv_label_someone", {"thing": thing})
+	var to := g.shops.first_name(str(o["person"]))
+	var from := g.shops.first_name(person_of(str(o["key"])))
+	if item == "parcel" or from != to:
+		return g.content.text("fv_label_for", {"thing": g.content.item_name(item), "name": to})
+	return g.content.text("fv_label_own", {"thing": thing, "name": to})
 
 
 ## A trail tile on the park road or a trail to an open site.
@@ -246,6 +621,9 @@ func _lost_tile(key: String) -> Vector2i:
 	for id: String in g.sites_open:
 		if by_site.has(id):
 			routes.append(by_site[id])
+	var used := {}
+	for k: String in lost:
+		used[Vector2i(int(lost[k]["x"]), int(lost[k]["y"]))] = true
 	for attempt in 30:
 		var pts := g.world.route(routes[rng.randi() % routes.size()])
 		if pts.size() < 2:
@@ -255,15 +633,80 @@ func _lost_tile(key: String) -> Vector2i:
 			for dy in range(-r, r + 1):
 				for dx in range(-r, r + 1):
 					var t := Vector2i(floori(p.x), floori(p.y)) + Vector2i(dx, dy)
-					if g.world.ground_at(t) == "trail" and not g.world.is_solid(t) and not g.piles.has(t):
+					if g.world.ground_at(t) == "trail" and not g.world.is_solid(t) and not g.piles.has(t) and not used.has(t):
 						return t
 	return Vector2i(-1, -1)
+
+
+# --- mending older saves ---------------------------------------------------------
+
+## A save from before 0.10.11: favor things taken on a day off without the
+## favor moving go back in the station chest, lost things left in piles
+## glint instead, and every stuck favor can be finished again.
+func repair() -> void:
+	if not _older:
+		return
+	_older = false
+	var g := s()
+	var chest: Inventory = g.structures.chests["ranger_station"]
+	var mended := false
+	# Lost things put out in piles the old way.
+	for t: Vector2i in g.piles.keys():
+		var inv: Inventory = g.piles[t]
+		for item: String in LOST_THINGS:
+			if inv.count(item) <= 0:
+				continue
+			for k: String in g.jobs.order:
+				if g.jobs.is_active(k) and not lost.has(k) and _wants_found(k, item):
+					inv.remove(item, 1)
+					lost[k] = {"item": item, "x": t.x, "y": t.y, "cx": float(t.x) + 0.5, "cy": float(t.y) + 0.5, "found": false}
+	g.tidy_piles()
+	for k: String in g.jobs.order:
+		if not g.jobs.is_active(k) or str(g.jobs.def(k)["type"]) != "townsfolk":
+			continue
+		var steps: Array = g.jobs.def(k)["steps"]
+		for i in steps.size():
+			var stp: Dictionary = steps[i]
+			if bool(g.jobs.check(k, i)["done"]):
+				continue
+			if str(stp["kind"]) == "find_thing":
+				var item := str(stp["item"])
+				var out := lost.has(k) and not bool(lost[k]["found"])
+				if not out and not _held_anywhere(item):
+					chest.add(item, 1)
+					mended = true
+				if not out:
+					(g.jobs.known[k]["counts"] as Dictionary)[str(i)] = 1
+			break
+	if mended:
+		repair_note = g.content.text("fv_repaired")
+
+
+func _wants_found(k: String, item: String) -> bool:
+	for stp: Dictionary in s().jobs.def(k)["steps"]:
+		if str(stp["kind"]) == "find_thing" and str(stp["item"]) == item:
+			return true
+	return false
+
+
+func _held_anywhere(item: String) -> bool:
+	var g := s()
+	if g.backpack.has(item):
+		return true
+	for id: String in g.structures.chests:
+		if (g.structures.chests[id] as Inventory).has(item):
+			return true
+	return false
 
 
 # --- saving ----------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"board": board.duplicate(true), "declined": declined.duplicate(), "mailbox": mailbox.duplicate(), "mailed": mailed.keys(), "placed": placed.keys()}
+	var l := {}
+	for k: String in lost:
+		l[k] = (lost[k] as Dictionary).duplicate()
+	return {"v": VERSION, "board": board.duplicate(true), "declined": declined.duplicate(), "mailbox": mailbox.duplicate(), "mailed": mailed.keys(),
+		"lost": l, "taken_down": taken_down.duplicate(true), "cubby_key": cubby_key, "down_day": down_day.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -277,9 +720,20 @@ func from_dict(d: Dictionary) -> void:
 	mailed = {}
 	for id: Variant in d.get("mailed", []):
 		mailed[str(id)] = true
-	placed = {}
-	for id: Variant in d.get("placed", []):
-		placed[str(id)] = true
+	lost = {}
+	for k: String in d.get("lost", {}):
+		var e: Dictionary = d["lost"][k]
+		lost[k] = {"item": str(e["item"]), "x": int(e["x"]), "y": int(e["y"]), "cx": float(e["cx"]), "cy": float(e["cy"]), "found": bool(e["found"])}
+	taken_down = (d.get("taken_down", {}) as Dictionary).duplicate(true)
+	cubby_key = bool(d.get("cubby_key", false))
+	down_day = {}
+	for k: String in d.get("down_day", {}):
+		down_day[k] = int(d["down_day"][k])
+	_older = not d.is_empty() and int(d.get("v", 1)) < VERSION
+	# An older save's board had no days: its notes count from today.
+	for o: Dictionary in board:
+		if not o.has("up") and s() != null and s().clock != null:
+			o["up"] = s().clock.absolute_day()
 
 
 func new_game() -> void:

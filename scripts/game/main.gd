@@ -27,6 +27,9 @@ var report_box: ReportBox            # F9 in debug builds: a report onto the tra
 var dialog: Panel
 var dialog_label: Label
 var dialog_face: TextureRect   # the speaker's portrait in the talk box (Phase 4)
+var dialog_hearts: Control     # the speaker's row of hearts, top right (Talking and Favors)
+var _talk_person: String = ""  # whose hearts the talk box shows
+var _talk_before: int = 0      # their hearts before this talk: a heart filling is told as it closes
 var title_screen: TitleScreen
 var sign_in: SignInSheet                 # 0.9.4: the ranger signs in after New Game
 var area_banner: Control                 # 0.9.4: the named area walked into
@@ -117,23 +120,30 @@ func _ready() -> void:
 	session.clothes_changed.connect(_dress_ranger)
 	_dress_ranger()
 	session.townsperson_spoke.connect(func(talk: Dictionary) -> void:
-		var h := int(talk["hearts"])
-		var hearts := session.content.text("town_heart_1") if h == 1 else session.content.text("town_hearts", {"n": h})
-		if bool(talk.get("paw", false)):
-			hearts = session.content.text("town_paw_hearts", {"n": h})
-		# 0.10.7 (tracker #86): how near the next heart is, in words.
 		var person := str(talk.get("person", ""))
-		if not bool(talk.get("paw", false)) and session.content.has("townsfolk", person):
-			var near := session.town.heart_progress_text(person)
-			if near != "":
-				hearts += "  ·  " + near
-		_face(str(talk.get("person", "")), str(talk.get("mood", "neutral")))
-		# Phase 6c: Ottoline, the newcomer, has no hearts in year one.
-		if bool(talk.get("no_hearts", false)):
-			_show_dialog("talk", "%s\n\n%s" % [talk["name"], talk["text"]])
-			return
-		_show_dialog("talk", "%s  ·  %s\n\n%s" % [talk["name"], hearts, talk["text"]]))
+		_face(person, str(talk.get("mood", "neutral")))
+		# Talking and Favors spec: the talk box shows the name and the same
+		# row of drawn hearts as the People page, never words or numbers.
+		_talk_person = ""
+		for c in dialog_hearts.get_children():
+			c.queue_free()
+		var with_hearts := true
+		if bool(talk.get("paw", false)):
+			_talk_hearts_row(Hearts.row_of(int(talk["hearts"]), 0, 10, 6))
+		elif session.content.has("townsfolk", person) and not bool(talk.get("no_hearts", false)):
+			_talk_hearts_row(Hearts.row(session, person, 6))
+			_talk_person = person
+			_talk_before = int(talk.get("hearts_before", session.town.hearts(person)))
+		else:
+			with_hearts = false
+		_show_dialog("talk", "%s
+
+%s" % [talk["name"], talk["text"]])
+		dialog_hearts.visible = with_hearts)
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
+	session.pickup_toast.connect(func(item: String, n: int) -> void:
+		var label := session.item_label(item)
+		hud.show_toast(str(session.content.row("items", item)["icon"]), "+%d  %s" % [n, label if label != "" else session.content.item_name(item)]))
 	session.radio_heard.connect(func(lines: PackedStringArray) -> void: _show_dialog("radio", "\n".join(lines)))
 	session.confirm_requested.connect(func(kind: String, text: String) -> void: _show_dialog(kind, text))
 	session.structures.changed.connect(func(id: String) -> void:
@@ -355,6 +365,10 @@ func _build_menus() -> void:
 	dialog_face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	dialog_face.visible = false
 	dialog.add_child(dialog_face)
+	dialog_hearts = Control.new()
+	dialog_hearts.visible = false
+	dialog_hearts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dialog.add_child(dialog_hearts)
 	debug_panel = DebugPanel.new()
 	root.add_child(debug_panel)
 	debug_panel.setup(session)
@@ -860,7 +874,18 @@ func _face(person: String, mood: String) -> void:
 		dialog_face.texture = head
 
 
+## The talk box's row of hearts, in its top right corner.
+func _talk_hearts_row(row: Control) -> void:
+	dialog_hearts.add_child(row)
+	row.position = Vector2(0, 0)
+	dialog_hearts.position = Vector2(dialog.size.x - 6 - 10 * 7, 6)
+
+
 func _show_dialog(kind: String, text: String) -> void:
+	if kind != "talk":
+		dialog_hearts.visible = false
+		for c in dialog_hearts.get_children():
+			c.queue_free()
 	_dialog_kind = kind
 	# A favor asked: the asker's face, pleased to ask.
 	if kind.begins_with("favor:"):
@@ -932,8 +957,13 @@ func _close_dialog(yes: bool) -> void:
 		_show_dialog_page()
 		return
 	dialog.visible = false
+	dialog_hearts.visible = false
 	var kind := _dialog_kind
 	_dialog_kind = ""
+	# A heart that filled while talking fills now, as the talk closes.
+	if kind == "talk" and _talk_person != "" and session.town.hearts(_talk_person) > _talk_before:
+		session.message.emit(session.content.text("hr_filled", {"name": session.shops.first_name(_talk_person)}))
+		_talk_person = ""
 	# Any question the session is waiting on gets its answer (0.9.17: the
 	# festival's "leave the square?" from 0.9.15 never did, and X stuck).
 	if kind in ["sleep", "camp_sleep", "open_site", "rent_sign", "fortune"] or kind.begins_with("take_down:") or kind.begins_with("favor:") or kind.begins_with("friends:") or (kind != "" and kind == session.pending_confirm):

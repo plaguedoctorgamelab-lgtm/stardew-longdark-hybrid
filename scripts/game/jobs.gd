@@ -42,6 +42,13 @@ var _since: float = 0.0
 var _away: Array = []               # jobs finished while converting an older save
 var _quiet: bool = false
 var rng := RandomNumberGenerator.new()
+# Talking and Favors spec: what the Chief asks is a choice. His upkeep and
+# trail jobs, and the template ones, are pinned on the station note board,
+# Take it or Leave it; a note left stays up until the season turns. The
+# radio's lost party is Take it or Leave it too.
+var offers: Array = []              # {"id"} or {"tpl", "blanks"}, with "day"
+var lost_offer: int = -1            # the lost party offered on the radio, or -1
+var auto_take: bool = false         # tests: offers are taken as they come, as before
 
 
 func _init(session: GameSession) -> void:
@@ -92,7 +99,7 @@ func to_dict() -> Dictionary:
 		jobs.append(known[k])
 	return {"jobs": jobs, "spots": spots_done.keys(), "unlocks": unlocks.keys(), "travel": travel_open.keys(),
 		"seen": seen_landmarks.keys(), "noticed": noticed_seen.keys(), "more": more_given.keys(), "flags": flags.duplicate(true),
-		"pinned": pinned, "working": working, "draws": draws_today.duplicate()}
+		"pinned": pinned, "working": working, "draws": draws_today.duplicate(), "offers": offers.duplicate(true), "lost_offer": lost_offer}
 
 
 ## Loads the jobs; an older save has none, and is converted: every job is
@@ -130,6 +137,8 @@ func from_dict(d: Dictionary, older: bool) -> void:
 	pinned = str(d.get("pinned", ""))
 	working = str(d.get("working", ""))
 	draws_today = (d.get("draws", {}) as Dictionary).duplicate()
+	offers = (d.get("offers", []) as Array).duplicate(true)
+	lost_offer = int(d.get("lost_offer", -1))
 	for kk: Variant in flags.keys():
 		if flags[kk] is float:
 			flags[kk] = int(flags[kk])
@@ -629,13 +638,13 @@ func work_spot(id: String) -> String:
 	# missing (tracker #69: the sawmill took its things without a word).
 	var short := {}
 	for it: String in needs:
-		if g.backpack.count(it) < int(needs[it]):
-			short[it] = int(needs[it]) - g.backpack.count(it)
+		if g.have(it) < int(needs[it]):
+			short[it] = int(needs[it]) - g.have(it)
 	if not short.is_empty():
 		g.message.emit(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
 		return ""
 	for it: String in needs:
-		g.backpack.remove(it, int(needs[it]))
+		g._take(it, int(needs[it]))
 	spots_done[id] = true
 	var gives: Dictionary = r.get("gives", {})
 	for it: String in gives:
@@ -677,13 +686,16 @@ func spot_blocks_dig(t: Vector2i) -> bool:
 ## cleaned, a badger shooed, a survey done, a stove lit, a party talked to,
 ## a can emptied. data: {pos, pad, place, structure, party}.
 func event(kind: String, data: Dictionary) -> void:
-	# Phase 7: on a day off no job is given, finished or rewarded.
-	if s() != null and s().wellbeing != null and s().wellbeing.is_rest_day():
-		return
+	# Phase 7: on a day off no park job is given, finished or rewarded.
+	# Townsfolk Favors aren't park jobs: they work fully on a day off
+	# (Talking and Favors spec, tracker #102 and #103).
+	var rest := s() != null and s().wellbeing != null and s().wellbeing.is_rest_day()
 	for k: String in order:
 		if not is_active(k):
 			continue
 		var d := def(k)
+		if rest and str(d["type"]) != "townsfolk":
+			continue
 		for i in (d["steps"] as Array).size():
 			var stp: Dictionary = d["steps"][i]
 			if not _event_matches(k, stp, kind, data):
@@ -773,7 +785,7 @@ func check(key: String, i: int) -> Dictionary:
 		"pack":
 			var need := needs(key)
 			for it: String in need:
-				if g.backpack.count(it) < int(need[it]):
+				if g.have(it) < int(need[it]):
 					return {"done": _others_done(key, i), "n": 0, "total": 0}
 			return {"done": true, "n": 0, "total": 0}
 		"go_to":
@@ -1190,6 +1202,10 @@ func update(_force: bool = false) -> void:
 		return
 	_watch_landmarks()
 	if g.wellbeing != null and g.wellbeing.is_rest_day():
+		# Favors still finish and pay on a day off; park jobs wait.
+		for k: String in order.duplicate():
+			if is_active(k) and str(def(k)["type"]) == "townsfolk":
+				_update_job(k)
 		return
 	_appear()
 	_notice()
@@ -1221,7 +1237,103 @@ func _appear(season_turn: bool = false) -> void:
 			if not season_turn or flags.has("retired:%s:%d" % [id, s().clock.year]):
 				continue
 		if cond(str(r["appears"])):
-			add(id, "given")
+			if _goes_on_board(id):
+				_offer({"id": id})
+			else:
+				add(id, "given")
+
+
+## The Chief's upkeep and trail jobs go on the station note board; the
+## first job, and the story's exploring jobs, join at once.
+func _goes_on_board(id: String) -> bool:
+	if auto_take or id == "station_shipshape":
+		return false
+	var r: Dictionary = _rows[id]
+	return str(r.get("giver", "")) == "chief" and str(r["type"]) in ["upkeep", "trail"]
+
+
+func _offer(o: Dictionary) -> void:
+	var k := _offer_key(o)
+	for e: Dictionary in offers:
+		if _offer_key(e) == k:
+			return
+	o["day"] = s().clock.absolute_day()
+	offers.append(o)
+	if not _quiet:
+		toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _t(str(_offer_def(o)["name"]))}), "paper")
+
+
+func _offer_key(o: Dictionary) -> String:
+	return str(o["id"]) if o.has("id") else "tpl:%s:%s" % [o["tpl"], str((o["blanks"] as Dictionary).get("_at", ""))]
+
+
+func _offer_def(o: Dictionary) -> Dictionary:
+	if o.has("id"):
+		return _rows[str(o["id"])]
+	return _fill_template(_tpl[str(o["tpl"])], o["blanks"])
+
+
+## The station board's notes, for its list.
+func offer_options() -> Array:
+	var out := []
+	for i in offers.size():
+		out.append({"id": str(i), "label": _t("jt_offer_line", {"name": _t(str(_offer_def(offers[i])["name"]))})})
+	if lost_offer >= 0 and not s().park.lost.is_empty():
+		out.append({"id": "lost", "label": _t("jt_offer_lost", {"party": s().park.party_name(s().park.lost_party())})})
+	out.append({"id": "", "label": _t("ui_leave_it")})
+	return out
+
+
+## A note read close: what it asks, its rewards, Take it or Leave it.
+func offer_text(i: int) -> String:
+	var o: Dictionary = offers[i]
+	var d := _offer_def(o)
+	var parts := PackedStringArray([_t("jt_offer_head", {"name": _t(str(d["name"])), "who": giver_name_of(d)})])
+	var note := ""
+	if o.has("id"):
+		note = _t(str(d.get("note", "")))
+	else:
+		var notes: Array = d.get("notes", [])
+		if not notes.is_empty():
+			note = _t(str(notes[int((o["blanks"] as Dictionary).get("_note", 0)) % notes.size()]), o["blanks"])
+	if note != "":
+		parts.append(note)
+	parts.append(_t("fv_take_or_leave"))
+	return "\n\n".join(parts)
+
+
+func giver_name_of(d: Dictionary) -> String:
+	var gid := str(d.get("giver", "chief"))
+	var c := s().content
+	return _t(str(c.row("givers", gid)["name"])) if c.has("givers", gid) else _t("jt_giver_chief_short")
+
+
+func answer_offer(i: int, yes: bool) -> String:
+	if i < 0 or i >= offers.size():
+		return ""
+	if not yes:
+		return _t("fv_note_left")
+	var o: Dictionary = offers[i]
+	offers.remove_at(i)
+	if o.has("id"):
+		add(str(o["id"]), "given")
+	else:
+		draw(str(o["tpl"]), o["blanks"])
+	return ""
+
+
+## The lost party on the radio: Take it adds the search.
+func answer_lost_offer(yes: bool) -> String:
+	if not yes or s().park.lost.is_empty():
+		return _t("jt_lost_left") if not yes else ""
+	var p := s().park.lost_party()
+	var key := "tpl:find_lost:%d" % int(s().park.lost["party"])
+	if known.has(key):
+		return ""
+	var st := _new_state("find_lost", true, {"party": s().park.party_name(p), "place": s().park.lost_place_name(), "_note": 0}, "given")
+	st["key"] = key
+	_put(st)
+	return ""
 
 
 func _notice() -> void:
@@ -1260,7 +1372,11 @@ func _lost_party() -> void:
 	for k: String in order:
 		if is_active(k) and bool(known[k]["tpl"]) and str(known[k]["id"]) == "find_lost":
 			active = k
-	if not lost.is_empty() and active == "":
+	if lost.is_empty():
+		lost_offer = -1
+	if not lost.is_empty() and active == "" and not auto_take:
+		lost_offer = int(lost["party"])
+	elif not lost.is_empty() and active == "":
 		var p := g.park.lost_party()
 		var key := "tpl:find_lost:%d" % int(lost["party"])
 		if known.has(key):
@@ -1397,7 +1513,10 @@ func _finish(k: String) -> void:
 		for r: Dictionary in d.get("rewards", []):
 			var line := _give(k, r, card)
 			if line != "":
-				card["lines"].append({"icon": _reward_icon(str(r["kind"])), "text": line})
+				var ic := _reward_icon(str(r["kind"]))
+				if str(r["kind"]) == "friendship":
+					ic = "heart:%d" % Hearts.gain_quarters(g, int(r["n"]))
+				card["lines"].append({"icon": ic, "text": line})
 		# Jobs that wait on this one appear now, so the card can list them.
 		_appear()
 		var more_id := str(d.get("more", ""))
@@ -1516,7 +1635,7 @@ func _give(k: String, r: Dictionary, card: Dictionary) -> String:
 			var who := str(r["person"])
 			g.town.met[who] = true
 			g.town.add_points(who, int(r["n"]))
-			return _t("jt_r_friendship", {"n": int(r["n"]), "name": g.shops.first_name(who)})
+			return Hearts.gain_words(g, int(r["n"]), who)
 		"recipe":
 			var rid := str(r["recipe"])
 			g.learn_recipe(rid)
@@ -1618,6 +1737,8 @@ func _season_turn() -> void:
 		elif season not in ["until_done", "template"] and season != g.clock.season_name():
 			retire(k)
 			retired += 1
+	# Notes left on the station board go when the season turns.
+	offers.clear()
 	var before := order.size()
 	_appear(true)
 	cards.append({"kind": "season", "season": g.clock.season_name(), "retired": retired, "new": maxi(0, order.size() - before)})
@@ -1634,6 +1755,12 @@ func _draw_templates() -> void:
 		for k: String in order:
 			if is_active(k) and bool(known[k]["tpl"]) and def(k)["type"] == typ:
 				have += 1
+		var on_board := {}
+		for o: Dictionary in offers:
+			if o.has("tpl"):
+				on_board[_offer_key(o)] = true
+				if str(_tpl[str(o["tpl"])]["type"]) == typ:
+					have += 1
 		var per_morning := g.tuning.integer("jobs.templates_per_morning")
 		var drawn := 0
 		while have < target and drawn < per_morning:
@@ -1644,12 +1771,15 @@ func _draw_templates() -> void:
 					continue
 				for b: Dictionary in candidates(tid):
 					var key := "tpl:%s:%s" % [tid, str(b.get("_at", ""))]
-					if not is_active(key):
+					if not is_active(key) and not on_board.has(key):
 						cands.append([tid, b, key])
 			if cands.is_empty():
 				break
 			var pick: Array = cands[rng.randi() % cands.size()]
-			draw(pick[0], pick[1])
+			if auto_take:
+				draw(pick[0], pick[1])
+			else:
+				_offer({"tpl": pick[0], "blanks": pick[1]})
 			have += 1
 			drawn += 1
 

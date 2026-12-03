@@ -293,7 +293,8 @@ func show_item(item: String, count: int = 1, heading: String = "") -> void:
 	var c := session.content
 	var row := c.row("items", item)
 	_strip_pic.texture = Art.texture(str(row["icon"])) if Art.has_picture(str(row["icon"])) else null
-	_strip_name.text = c.item_name(item) + ("  ×%d" % count if count > 1 else "")
+	var label := session.item_label(item)
+	_strip_name.text = (label if label != "" else c.item_name(item)) + ("  ×%d" % count if count > 1 else "")
 	_strip_kind.text = (heading if heading != "" else ItemTip.kind_text(session, item)).to_upper()
 	_clear_chips()
 	for ch in item_chips(session, item):

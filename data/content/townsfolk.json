@@ -439,9 +439,9 @@
   },
   {
    "id": "dot",
-   "name": "Dot Ferreira",
-   "age": "50s",
-   "role": "Runs the grocery",
+   "name": "Dot Fairweather",
+   "age": "60s",
+   "role": "Postmistress, and keeps the corner grocery",
    "home": "grocery",
    "romance": false,
    "birthday": {
@@ -449,7 +449,8 @@
     "day": 3
    },
    "sprite": "npc_dot",
-   "look": {}
+   "look": {},
+   "_tf": "0.10.11"
   }
  ]
 }

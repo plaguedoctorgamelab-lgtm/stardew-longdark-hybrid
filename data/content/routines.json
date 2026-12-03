@@ -627,19 +627,23 @@
      "grocery"
     ],
     [
-     1080,
+     510,
+     "town_hall"
+    ],
+    [
+     960,
      "main_street"
     ],
     [
-     1140,
+     1020,
      "square_bench"
     ],
     [
-     1230,
+     1140,
      "grocery"
     ]
    ],
-   "mon": [
+   "sat": [
     [
      0,
      "grocery"
@@ -661,12 +665,21 @@
      "grocery"
     ]
    ],
-   "rain": [
+   "sun": [
     [
      0,
      "grocery"
+    ],
+    [
+     660,
+     "creek_path"
+    ],
+    [
+     780,
+     "grocery"
     ]
-   ]
+   ],
+   "_tf": "0.10.11"
   }
  ]
 }

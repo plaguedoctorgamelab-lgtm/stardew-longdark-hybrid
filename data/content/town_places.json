@@ -72,14 +72,15 @@
   {
    "id": "town_hall",
    "name": "Town Hall and post office",
-   "keeper": "lyle",
+   "keeper": "dot",
    "open": 540,
    "close": 960,
    "closed": [
     "sat",
     "sun"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_tf": "0.10.11"
   },
   {
    "id": "caravan",
@@ -137,14 +138,15 @@
   },
   {
    "id": "grocery",
-   "name": "Ferreira's Grocery",
+   "name": "The Corner Grocery",
    "keeper": "dot",
    "open": 480,
    "close": 1080,
    "closed": [
     "mon"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_tf": "0.10.11"
   },
   {
    "id": "house_fairweather",

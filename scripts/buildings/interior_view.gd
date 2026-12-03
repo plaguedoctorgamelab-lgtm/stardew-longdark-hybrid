@@ -17,6 +17,7 @@ var _window_cache: Dictionary = {}   # "picture:sky" -> the window with that wea
 var _people: Dictionary = {}   # townsperson id -> Node2D, in a town shop's room
 var _anim_t: float = 0.0       # Phase 7d: furniture with frames (the rotisserie) turns
 var _anim_k: int = 0
+var _parcels: int = 0          # parcels drawn on the post office counter
 # Phase 7d: where the gifts stand on the collector's shelf (its four
 # boards, top to bottom: spring, summer, autumn, winter), in the picture.
 const SHELF_BOARDS := [28, 38, 48, 57]
@@ -36,6 +37,8 @@ func _process(delta: float) -> void:
 	if _anim_t >= 0.5:
 		_anim_t = 0.0
 		_anim_k += 1
+		if current == GameSession.POST_OFFICE and session.parcels_waiting().size() != _parcels:
+			refresh()
 		for id: String in _furniture_sprites:
 			if (_furniture_sprites[id]["row"] as Dictionary).has("frames"):
 				refresh()
@@ -170,6 +173,25 @@ func refresh() -> void:
 		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
 		if art_name == "furniture_gift_shelf":
 			_fill_shelf(spr)
+		if art_name == "int_post_counter":
+			_fill_parcels(spr)
+
+
+## Parcels waiting for the ranger, as boxes on the post office counter,
+## seen from the door (Talking and Favors spec).
+func _fill_parcels(spr: Sprite2D) -> void:
+	for c: Node in spr.get_children():
+		if c.name.begins_with("parcel"):
+			c.queue_free()
+	_parcels = session.parcels_waiting().size()
+	for k in mini(_parcels, 3):
+		var g := Sprite2D.new()
+		g.name = "parcel_%d" % k
+		g.centered = false
+		g.texture = Art.texture("item_parcel")
+		g.scale = Vector2(0.75, 0.75)
+		g.position = spr.offset + Vector2(4 + k * 11, -6 - (k % 2) * 3)
+		spr.add_child(g)
 
 
 ## Moose & Beaver's gifts on the collector's shelf, at half size, each

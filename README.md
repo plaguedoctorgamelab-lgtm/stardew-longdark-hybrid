@@ -133,6 +133,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.11 (3 December 2026): Talking and Favors, stage 1: make it work
+
+Mark's Talking and Favors spec (`docs/Talking and Favors Spec.md`, with `docs/Townsfolk Voice Sheets.md`) replaces the lab's draft. This is its first stage, which fixes everything broken with favors (tracker #102 to #106) before anything new is added:
+- **Favors work fully on a day off**, rewards and all. Only park jobs wait.
+- **Nothing is taken for nothing.** A thing leaves the pack only if a favor's step really counts for it; otherwise the person says why and the ranger keeps it. A favor thing (a parcel, someone's keys) can't be sold, given as an ordinary gift, or dropped outdoors.
+- **One way to talk.** The shop counter's Talk stamp goes the same way as talking anywhere else, so favor steps, first names and journal moments all count there. With a favor thing in the pack, talking opens with it: "Teo, I found your keys!"
+- **Dot Fairweather, postmistress.** Humdrum's Dot moves from the grocery to the post office, behind its counter on weekdays 9 to 4, and keeps the corner grocery downstairs on an honour jar. Parcels wait as boxes on her counter, picked up with X, and a full pack says so. Outside hours they wait in a parcel cubby by the door; Dot gives its key when you first meet her.
+- **Lost things glint** when you're near and are picked up like rocks, with a "+1". A lost thing is out in the park as soon as its note goes up, so it can be found first ("Someone's keys"); give it back and the favor joins already part-done. In the pack, favor things say whose they are: "Teo's keys, for Teo".
+- **Take it or Leave it.** The town board's notes are read one at a time. A note left stays up about a week; then its writer takes it down and is kind about it. The mailbox's favor letters, the Chief's upkeep and trail jobs on the station note board (left, they stay until the season turns), and the lost party on the radio are all Take it or Leave it too. In person, "Not now" still leaves an ask open for a week.
+- **One favor per person.** While someone waits on one favor, none of their other notes go up and they don't ask for another ("Once you're done with that, I've got another thing"). The board gets about a note a day (two on a rainy one), up to four.
+- **Everything at the station is in reach.** Inside the station, or any cabin or tower, every chest, the workbench's box and the supply shelf count for cooking, making, a spot's needs and a job's "You'll need", without moving anything. A book on the shelf is read where it sits.
+- **Hearts drawn the same everywhere,** never as numbers: ten slots (a romance candidate's 9 and 10 locked until dating), the next one filled by quarters, the same row in the talk box and on the People page. Rewards say what they're worth in words ("about half a heart with Teo") beside a heart filled to match. A heart that fills while talking fills as the talk closes.
+- **Mark's games are mended on load.** Favor things taken without the favor moving go back in the station chest, with a note, and lost things left in piles the old way glint instead. Mark's four saves from #102 to #105 are now test files, and every stuck favor in them can be finished.
+
+Tests: `tests/test_talking_s1.gd` (12 tests). The older tests keep jobs and favors joining as they come.
+
 ### 0.10.10 (3 December 2026): a draft spec for talking and favors
 
 From Mark's 0.10.9 tracker items (#102 to #106), about townsfolk favors, talking and hearts. The lab loaded Mark's saved games and found the causes:

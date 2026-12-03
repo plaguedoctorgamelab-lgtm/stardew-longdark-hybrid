@@ -123,7 +123,7 @@ func _hearts(n: int, cap: int, px: float) -> HBoxContainer:
 func _fill_list() -> void:
 	for r: Dictionary in _rows:
 		var id := str(r["id"])
-		var foot := _hearts(int(r["hearts"]), int(r["cap"]), 5)
+		var foot := Hearts.row(session, id, 5)
 		var cd := card("", str(r["name"]).get_slice(" ", 0), foot, id == selected, func() -> void: _choose(id))
 		var f := TextureRect.new()
 		f.texture = face(str(r["sprite"]))
@@ -170,7 +170,7 @@ func _fill_detail() -> void:
 	v.add_child(text(str(r["name"]), 10, KitStyle.TEXT_DARK, DETAIL_W - 60))
 	var hr := HBoxContainer.new()
 	hr.add_theme_constant_override("separation", 3)
-	hr.add_child(_hearts(int(r["hearts"]), int(r["cap"]), 8))
+	hr.add_child(Hearts.row(session, id, 8))
 	if session.life.dating.has(id):
 		hr.add_child(chip(pick(["ui_heart_sweet"]), c.text("social_dating"), "good"))
 	v.add_child(hr)
@@ -187,10 +187,8 @@ func _fill_detail() -> void:
 	var per := session.tuning.integer("friendship.gifts_per_week")
 	chips.add_child(chip(pick(["verb_give", "ui_gift_tick"]), c.text("town_gifts", {"n": int(r["gifts"]), "of": per})))
 	chips.add_child(chip(pick(["icon_where", "icon_marks_map"]), t.where_now(id)))
-	# How far to the next heart (tracker #63: favors' points didn't show).
-	var pph := session.tuning.integer("friendship.points_per_heart")
-	if int(r["hearts"]) < int(r["cap"]):
-		chips.add_child(chip(pick(["ui_heart_empty"]), c.text("town_next_heart", {"n": t.points(id) % pph, "of": pph})))
+	# How far to the next heart shows in the row itself, a quarter at a time
+	# (Talking and Favors spec: hearts drawn the same everywhere, no numbers).
 	detail.add_child(chips)
 	# Loves and likes: what giving has taught the ranger, "?" for the rest.
 	var known: Dictionary = t.gifts_known.get(id, {})

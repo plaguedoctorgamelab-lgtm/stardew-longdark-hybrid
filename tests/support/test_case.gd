@@ -40,4 +40,8 @@ static func new_session(seed_value: int = 12345) -> GameSession:
 	var s := GameSession.new()
 	s.save_path = "user://test_saves/slot_test.json"
 	s.new_game(seed_value)
+	# Older tests expect jobs and favors to join as they come; the Talking
+	# and Favors tests turn this off to test Take it or Leave it.
+	s.favors.auto_take = true
+	s.jobs.auto_take = true
 	return s

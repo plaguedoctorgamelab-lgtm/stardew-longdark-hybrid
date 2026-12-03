@@ -222,12 +222,15 @@ func _process(delta: float) -> void:
 func _line(icon: String, text: String) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 4)
-	var ic := TextureRect.new()
-	ic.texture = Art.texture(icon)
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(10, 10)
-	h.add_child(ic)
+	if icon.begins_with("heart:"):
+		h.add_child(Hearts.piece(mini(4, int(icon.substr(6))), 10))
+	else:
+		var ic := TextureRect.new()
+		ic.texture = Art.texture(icon)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.custom_minimum_size = Vector2(10, 10)
+		h.add_child(ic)
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -455,7 +455,10 @@ func _fill_detail() -> void:
 	_detail.add_child(_heading(c.text("jt_rewards")))
 	var lines := []
 	for r: Dictionary in d.get("rewards", []):
-		lines.append({"icon": _reward_icon(r), "text": _reward_label(r)})
+		var icon := _reward_icon(r)
+		if str(r["kind"]) == "friendship":
+			icon = "heart:%d" % Hearts.gain_quarters(session, int(r["n"]))
+		lines.append({"icon": icon, "text": _reward_label(r)})
 	_detail.add_child(_reward_tiles(lines, "?" if str(d.get("more", "")) != "" else ""))
 
 
@@ -489,7 +492,7 @@ func _text(t: String, sz: int, col: Color, w: float) -> Label:
 
 func _item_tile(k: String, item: String, n: int, handy: bool) -> Control:
 	var jb := session.jobs
-	var have := session.backpack.count(item)
+	var have := session.have(item)
 	var p := Panel.new()
 	p.custom_minimum_size = Vector2(80, 26)
 	var art := "ui_tile_grey" if handy else "ui_tile"
@@ -593,6 +596,8 @@ func _reward_label(r: Dictionary) -> String:
 			return c.text("jt_r_xp", {"n": int(r["n"]), "skill": session._skill_name(str(r["skill"]))})
 		"rumor":
 			return c.text("jt_r_rumor")
+		"friendship":
+			return Hearts.gain_words(session, int(r["n"]), str(r["person"]))
 		"travel":
 			if r.has("label"):
 				return c.text(r["label"])
@@ -627,13 +632,19 @@ func _reward_tile(icon_name: String, text: String) -> Control:
 	var p := Panel.new()
 	p.custom_minimum_size = Vector2(80, 22)
 	p.add_theme_stylebox_override("panel", _sb("ui_tile_gold", 5, 1) if Art.has_picture("ui_tile_gold") else KitStyle._box(KitStyle.PAPER, KitStyle.GOLD, 1, 2))
-	var icon := TextureRect.new()
-	icon.texture = Art.texture(icon_name)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.size = Vector2(14, 14)
-	icon.position = Vector2(2, 4)
-	p.add_child(icon)
+	# A friendship reward: a heart filled to the size of the gain.
+	if icon_name.begins_with("heart:"):
+		var hp := Hearts.piece(mini(4, int(icon_name.substr(6))), 12)
+		hp.position = Vector2(3, 5)
+		p.add_child(hp)
+	else:
+		var icon := TextureRect.new()
+		icon.texture = Art.texture(icon_name)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.size = Vector2(14, 14)
+		icon.position = Vector2(2, 4)
+		p.add_child(icon)
 	var l := Label.new()
 	l.text = text
 	l.position = Vector2(17, 1)

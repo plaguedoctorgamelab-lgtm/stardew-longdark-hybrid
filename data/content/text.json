@@ -7360,7 +7360,8 @@
   },
   {
    "id": "fv_board_title",
-   "text": "The Humdrum notice board"
+   "text": "The Humdrum notice board",
+   "_tf": "0.10.11"
   },
   {
    "id": "fv_board_new",
@@ -9533,7 +9534,8 @@
   },
   {
    "id": "fv_taken_on",
-   "text": "You take on \"{name}\" from the board."
+   "text": "On your clipboard: {name}",
+   "_tf": "0.10.11"
   },
   {
    "id": "town_next_heart",
@@ -16277,6 +16279,381 @@
    "id": "shop_stamp_tip",
    "text": "Tip {price}g",
    "_7d": "0.10.9"
+  },
+  {
+   "id": "fv_board_empty",
+   "text": "Nothing new pinned up today. A thumbtack holds a corner of somebody's old lost-cat poster.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_note_line",
+   "text": "{name}  ·  from {who}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_note_head",
+   "text": "{name}\nfrom {who}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_note_rewards",
+   "text": "For your trouble: {rewards}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_note_until",
+   "text": "Pinned up until the end of {season}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_take_or_leave",
+   "text": "Y: Take it      N: Leave it",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_note_left",
+   "text": "You leave the note where it is. It'll stay up a while.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_letter_head",
+   "text": "A letter from {who}: {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_letter_left",
+   "text": "You fold the letter away. No harm in leaving it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_another_later",
+   "text": "\"Once you're done with {thing}, I've got another thing. No rush.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_cubby_key_sent",
+   "text": "Dot sends a cubby key with it, so the parcel can be collected at any hour.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_rw_money",
+   "text": "{n}g",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_rw_recipe",
+   "text": "a recipe",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_rw_rumor",
+   "text": "a rumor for the map",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_rw_thing",
+   "text": "something to keep",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_any",
+   "text": "\"My note? Oh, don't you worry. It sorted itself out.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_next",
+   "text": "\"Next {season}!\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_wren",
+   "text": "\"That old note? I took it down, love. Someone's cousin sorted it. No harm done.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_rosa",
+   "text": "\"My note? I found the onions myself, mija. Sit, you look hungry.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_teo",
+   "text": "\"Oh, the note. I, um. It's fine. It sort of fixed itself. Mostly.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_marge",
+   "text": "\"Took the note down. Sorted. Don't fuss.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_nell",
+   "text": "\"I took my note down. Turns out I didn't need it. Turns out I don't need a lot of things.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_agnes",
+   "text": "\"The note is retired, filed under 'resolved'. No harm done.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_bev",
+   "text": "\"Oh, my note! Don't you worry. A man from the city sorted it. Well, a man. Well, I sorted it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_gus",
+   "text": "\"... Note's down. Fine.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_sol",
+   "text": "\"I took the note down. The light changed, and so did what I wanted.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_lyle",
+   "text": "\"The note has been withdrawn, Ranger. Matter closed. Perfectly ordinary.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_esme",
+   "text": "\"I took it down. You knew you weren't going to, and that was right.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_pip",
+   "text": "\"I took my note down! It's okay! Grandma helped instead!\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_down_dot",
+   "text": "\"Note's been returned to sender. That's me. No harm done.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_thing_lost_keys",
+   "text": "keys",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_thing_song_notebook",
+   "text": "notebook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_thing_lost_mitten",
+   "text": "mitten",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_thing_lost_locket",
+   "text": "locket",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_thing_lost_glasses",
+   "text": "glasses",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_label_someone",
+   "text": "Someone's {thing}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_label_own",
+   "text": "{name}'s {thing}, for {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_label_for",
+   "text": "{thing}, for {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_not_mine",
+   "text": "\"That's {owner}'s, not mine.\" {name} hands it back.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_not_yet",
+   "text": "{name} smiles. \"Not just yet. Hang on to it for me.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_not_mine_someone",
+   "text": "\"Not mine, I'm afraid. Ask around?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_repaired",
+   "text": "Some things you meant to hand over turned up in the chest.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "msg_no_room",
+   "text": "No room in your pack.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "msg_found_thing",
+   "text": "Found: {thing}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "msg_favor_no_drop",
+   "text": "Better hang on to that. It belongs to someone.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_title",
+   "text": "{name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_chat",
+   "text": "Chat",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_found_yours",
+   "text": "\"{name}, I found your {thing}!\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_yours",
+   "text": "\"{name}, are these yours?\" (Someone's {thing})",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_give_parcel",
+   "text": "\"{name}, a parcel for you.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_give",
+   "text": "\"{name}, I brought the {item}.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "po_one_for_you",
+   "text": "\"One for you, Ranger!\" Dot hums, and nods at the boxes on the counter.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "po_cubby_locked",
+   "text": "A parcel waits in the locked cubby by the door. Dot has a key for you, next time you see her.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "po_from_cubby",
+   "text": "You unlock the parcel cubby and take the parcel out.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "po_from_shelf",
+   "text": "Dot slides the parcel across the counter. \"Signed, sealed, and so forth.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "po_cubby_key",
+   "text": "Dot presses a small brass key into your hand. \"Your cubby key. Outside hours, your parcels wait in there. Don't lose it, I've only the one spare.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_station_board",
+   "text": "The station note board",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_offer_pinned",
+   "text": "On the station board: {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_offer_line",
+   "text": "{name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_offer_head",
+   "text": "{name}\nfrom {who}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_giver_chief_short",
+   "text": "the Chief",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_offer_lost",
+   "text": "Lost: {party}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_lost_offer",
+   "text": "{party} haven't come back from {place}. Go and look for them?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_lost_left",
+   "text": "You leave it. They'll find their own way to the gate by morning.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_1",
+   "text": "a little friendship with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_2",
+   "text": "about half a heart with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_3",
+   "text": "about three quarters of a heart with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_4",
+   "text": "a heart with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_5",
+   "text": "a heart and a bit with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_6",
+   "text": "a heart and a half with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_7",
+   "text": "nearly two hearts with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_8",
+   "text": "two hearts with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_9",
+   "text": "two hearts and more with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_gain_many",
+   "text": "a great deal of friendship with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hr_filled",
+   "text": "A heart fills with {name}.",
+   "_tf": "0.10.11"
   }
  ]
 }

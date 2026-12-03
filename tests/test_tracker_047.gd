@@ -84,7 +84,11 @@ func test_workbench_box_takes_what_the_backpack_cannot(t: TestCase) -> void:
 	t.equal(box.size(), s.tuning.integer("storage.bench_slots"), "the box has the tuned slots")
 	box.add("planks", 4)
 	box.add("nails", 8)
-	t.equal(s.have("planks"), 4, "what is in the box counts for making")
+	var others := 0
+	for inv: Inventory in s.stores_in_reach():
+		if inv != box:
+			others += inv.count("planks")
+	t.equal(s.have("planks"), 4 + others, "what is in the box counts for making")
 	# Fill the backpack so a bench can't fit.
 	while s.backpack.room_for("stones") > 0:
 		s.backpack.add("stones", s.backpack.room_for("stones"))

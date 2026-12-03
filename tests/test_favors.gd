@@ -31,7 +31,10 @@ func test_each_favor_is_well_made(t: TestCase) -> void:
 func test_the_board_hands_out_its_notes(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	s.favors.morning()
+	# Talking and Favors: the board fills a note or so a day, to four.
+	s.favors.auto_take = false
+	for i in 6:
+		s.favors.morning()
 	t.check(s.favors.notes_up() >= 3, "notes are pinned up: %d" % s.favors.notes_up())
 	var text := s.favors.read_board()
 	t.check(text.length() > 0, "reading the board: %s" % text)
@@ -44,8 +47,8 @@ func test_the_board_hands_out_its_notes(t: TestCase) -> void:
 				tpl += 1
 			else:
 				hand += 1
-	t.check(tpl >= 3, "the board keeps at least three template favors: %d" % tpl)
-	t.check(hand >= 1, "and hand-written ones")
+	t.check(tpl + hand >= 3, "the notes become favors: %d" % (tpl + hand))
+	t.check(hand >= 1, "hand-written ones first")
 
 
 func test_handing_over_finishes_a_favor_and_gives_friendship(t: TestCase) -> void:
@@ -90,10 +93,9 @@ func test_asking_and_not_now(t: TestCase) -> void:
 	var b: Dictionary = s.jobs.known["teo_notebook"]["blanks"]
 	t.check(b.has("lost_x"), "the notebook is out on the trail")
 	var tile := Vector2i(int(b["lost_x"]), int(b["lost_y"]))
-	t.check(s.piles.has(tile) and (s.piles[tile] as Inventory).count("song_notebook") == 1, "lying where it fell")
+	t.equal(s.favors.lost_at(tile), "teo_notebook", "lying where it fell, glinting (Talking and Favors)")
 	t.check(s.jobs.step_pos("teo_notebook", 0) != Vector2.INF, "with a mark near it on the map")
-	(s.piles[tile] as Inventory).remove("song_notebook", 1)
-	s.backpack.add("song_notebook", 1)
+	t.check(s.favors.pick_lost("teo_notebook"), "picked up like a rock")
 	s.jobs.update(true)
 	t.check(bool(s.jobs.check("teo_notebook", 0)["done"]), "found")
 	_hand(s, "teo", "song_notebook")
@@ -110,6 +112,8 @@ func test_the_parcel_and_the_mailbox(t: TestCase) -> void:
 	t.check(s.jobs.is_active("lyle_parcel") and text.contains(s.content.text("fv_lyle_parcel")), "reading it takes the favor on")
 	s.enter_town()
 	s.enter_town_room("town_hall")
+	t.equal(s.parcels_waiting().size(), 1, "the parcel waits on Dot's counter")
+	t.check(s.collect_parcel(false), "and is picked up there")
 	t.equal(s.backpack.count("parcel"), 1, "the post office hands over the parcel")
 	s.leave_town_room()
 	_hand(s, "agnes", "parcel")

@@ -148,12 +148,12 @@ func row(id: String) -> Dictionary:
 ## The book the ranger would read now: one already started first.
 func book_to_read() -> String:
 	var g := s()
-	if prefer_book != "" and not finished_books.has(prefer_book) and g.backpack.has(str(book_row(prefer_book)["item"])):
+	if prefer_book != "" and not finished_books.has(prefer_book) and g.have(str(book_row(prefer_book)["item"])) > 0:
 		return prefer_book
 	var best := ""
 	for r: Dictionary in content.rows("ranger_books"):
 		var id := str(r["id"])
-		if finished_books.has(id) or not g.backpack.has(str(r["item"])):
+		if finished_books.has(id) or g.have(str(r["item"])) <= 0:
 			continue
 		if chapters.has(id):
 			return id

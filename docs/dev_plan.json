@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "3 December 2026",
- "now": "All of Phase 7 is out for play testing. Mark's tracker items on favors and talking (#102-#106) are written up as a draft spec (0.10.10) for Mark to rework.",
- "next": "Mark's version of the Talking and Favors spec, then build it; then Phase 8, Year one polish.",
+ "now": "Mark's Talking and Favors spec: stage 1, make it work, is built (0.10.11). Stages 2 (meeting people) and 3 (talking) are being built next.",
+ "next": "Talking and Favors stages 2 and 3, then Mark's play test; stages 4 (slow time) and 5 (the weird) after.",
  "phases": [
   {
    "n": "1",
@@ -87,6 +87,26 @@
      "name": "7d: Moose & Beaver (24-hour restaurant, cheap meals, the night cook, seasonal gifts)",
      "status": "testing",
      "version": "0.10.9"
+    },
+    {
+     "name": "Talking and Favors 1: make it work (favors on the day off, one way to talk, Dot's post office, Take it or Leave it, one favor per person, hearts drawn the same)",
+     "status": "testing"
+    },
+    {
+     "name": "Talking and Favors 2: meeting people (the wave, people coming to you, the welcome, introductions, weather moods)",
+     "status": "building"
+    },
+    {
+     "name": "Talking and Favors 3: talking (chat, topics, Ask about and Tell about, the grapevine, rumors that narrow, the Gazette, park visitors)",
+     "status": "building"
+    },
+    {
+     "name": "Talking and Favors 4: slow time (Spend time with, invitations, park trips, postcards, the Humdrum Hour, the 26 favors reworked)",
+     "status": "planned"
+    },
+    {
+     "name": "Talking and Favors 5: the weird (oddities, strange sides, town mysteries)",
+     "status": "planned"
     }
    ]
   },

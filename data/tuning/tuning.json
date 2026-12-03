@@ -1604,5 +1604,16 @@
       "storm",
       "blizzard"
     ]
+  },
+  "favors": {
+    "_note": "Talking and Favors spec, stage 1 (scripts/town/favors.gd). open_per_person: favors a person may have open at once. notes_per_day: new town-board notes each morning, rain_extra_notes more on a rainy one, never past board_max. note_days: a note left stays up this long. not_now_days: an in-person ask left with 'Not now' is not asked again for this long. down_days: a note taken down stays down this long. glint_tiles: how near a lost thing glints.",
+    "open_per_person": 1,
+    "notes_per_day": 1,
+    "rain_extra_notes": 1,
+    "board_max": 4,
+    "note_days": 7,
+    "not_now_days": 7,
+    "down_days": 14,
+    "glint_tiles": 3.0
   }
 }

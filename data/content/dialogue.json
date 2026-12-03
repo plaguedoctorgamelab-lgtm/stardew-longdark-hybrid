@@ -1543,161 +1543,197 @@
   {
    "id": "dot_01",
    "speaker": "dot",
-   "text": "You're the new ranger! I'm Dot. Ferreira's Grocery, flour to fiddleheads. Well, not fiddleheads. You pick those.",
-   "_095": "Dot, the grocer",
-   "intro": true
+   "text": "You'll be the new ranger. Dot Fairweather, postmistress. Letters, parcels, stamps for every occasion. I keep the grocery downstairs too, on an honour jar.",
+   "_095": "Dot, the postmistress",
+   "intro": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_02",
    "speaker": "dot",
-   "text": "Morning! Eggs came in fresh. Gus bought six. Gus never buys six. Something's going on with Gus.",
-   "_095": "Dot, the grocer",
-   "time": "morning"
+   "text": "Morning! (Humming.) The first post's sorted. Lovely and tidy. I could weep.",
+   "_095": "Dot, the postmistress",
+   "time": "morning",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_03",
    "speaker": "dot",
-   "text": "I know everyone's shopping list in this town. Not on purpose. People just say them out loud.",
-   "_095": "Dot, the grocer"
+   "text": "I know everyone's business from the envelopes alone, and I never tell a soul. That's the job, Ranger.",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_04",
    "speaker": "dot",
-   "text": "Seeds are in! Radishes if you're impatient, rhubarb if you're a saint.",
-   "_095": "Dot, the grocer",
-   "season": "spring"
+   "text": "Seed catalogs, spring's first post. Half the town orders radishes. Every year. Bless them.",
+   "_095": "Dot, the postmistress",
+   "season": "spring",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_05",
    "speaker": "dot",
-   "text": "Summer means tomatoes. Summer also means Lyle asking if the tomatoes are local. They're local, Lyle.",
-   "_095": "Dot, the grocer",
-   "season": "summer"
+   "text": "Summer post is all postcards. Wish you were here. Well, they are here. They post them to each other.",
+   "_095": "Dot, the postmistress",
+   "season": "summer",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_06",
    "speaker": "dot",
-   "text": "Pumpkin season. I sell the seeds and then I buy the pumpkins back. It's a beautiful little circle.",
-   "_095": "Dot, the grocer",
-   "season": "autumn"
+   "text": "Autumn's when the parcels get heavy. Jam, mostly. You can tell jam by the clink.",
+   "_095": "Dot, the postmistress",
+   "season": "autumn",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_07",
    "speaker": "dot",
-   "text": "Winter's for oatmeal. Honey on top. Don't let anyone tell you otherwise.",
-   "_095": "Dot, the grocer",
-   "season": "winter"
+   "text": "Winter post comes late and leaves early. Like the light. I've a stamp for it somewhere.",
+   "_095": "Dot, the postmistress",
+   "season": "winter",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_08",
    "speaker": "dot",
-   "text": "Rain's good for business. Everyone suddenly remembers they're out of milk.",
-   "_095": "Dot, the grocer",
-   "weather": "rain"
+   "text": "Rain's no trouble for the post. That's what the second envelope's for.",
+   "_095": "Dot, the postmistress",
+   "weather": "rain",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_09",
    "speaker": "dot",
-   "text": "Pancakes for supper. Nobody can stop you. You're a grown ranger.",
-   "_095": "Dot, the grocer",
-   "time": "evening"
+   "text": "Evening. The grocery's honour jar balanced to the penny again. This town, Ranger. This town.",
+   "_095": "Dot, the postmistress",
+   "time": "evening",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_10",
    "speaker": "dot",
-   "text": "I put a bit of extra honey by for you. Don't tell Wren, she'll want it for her tea.",
-   "_095": "Dot, the grocer",
-   "min_hearts": 3
+   "text": "I've set aside the nicest stamps for your letters. The ones with the loons. Don't tell Bev.",
+   "_095": "Dot, the postmistress",
+   "min_hearts": 3,
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_11",
    "speaker": "dot",
-   "text": "My mother ran this shop, and her mother before. I'm the first one who likes the customers.",
-   "_095": "Dot, the grocer",
-   "min_hearts": 5
+   "text": "My mother ran the grocery and her mother before her. I took the post office as well. I like a thing that goes somewhere.",
+   "_095": "Dot, the postmistress",
+   "min_hearts": 5,
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_12",
    "speaker": "dot",
-   "text": "Bannock! Flour, butter, a hot pan. My grandad lived on it in the woods for a whole summer. Or so he said.",
-   "_095": "Dot, the grocer"
+   "text": "First class, second class, and the Chief's class. His letters arrive exactly when they mean to.",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_13",
    "speaker": "dot",
-   "text": "The milk truck's late again. I could set my watch by it if my watch were also late.",
-   "_096": "Dot, the grocer"
+   "text": "The mail truck's late again. I could set my watch by it if my watch were also late.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_14",
    "speaker": "dot",
-   "text": "If you see Lyle, tell him the cheese is local. He'll ask. He always asks.",
-   "_096": "Dot, the grocer"
+   "text": "Lovely hand, the Chief. Old-fashioned. Never smudges. I've opinions about his ink, but they're mine.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_15",
    "speaker": "dot",
-   "text": "Oats are the most honest food. They don't pretend to be anything. Respect the oat.",
-   "_096": "Dot, the grocer"
+   "text": "A stamp is a small promise. This will get there. I like small promises. They add up.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_16",
    "speaker": "dot",
-   "text": "Esme came in for eggs and told me I'd meet a tall stranger. Then Gus walked in. So.",
-   "_096": "Dot, the grocer"
+   "text": "Esme posted a letter to herself and told me not to read the date. I never read the date. Signed for.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_17",
    "speaker": "dot",
-   "text": "Pip asked me if carrots can see in the dark. I said ask a carrot.",
-   "_096": "Dot, the grocer"
+   "text": "Pip posted a drawing to a bigfoot. No address. I've filed it under 'pending'.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_18",
    "speaker": "dot",
-   "text": "Shelves are full, till's balanced, floor's swept. Now I'm bored. Tell me something.",
+   "text": "Counter's dusted, stamps are squared, the scales are true. (Humming.) Now then. What can I do you for?",
    "_096": "Dot, the grocer",
-   "at_work": true
+   "at_work": true,
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_19",
    "speaker": "dot",
-   "text": "Sugar's on special. Not because I'm generous. Because the sack's split.",
-   "_096": "Dot, the grocer"
+   "text": "Return to sender. Not you, Ranger. I'm practising my voice for it.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_20",
    "speaker": "dot",
-   "text": "Marge buys one lemon every Friday. Just one. Fifteen years. I've never asked.",
-   "_096": "Dot, the grocer"
+   "text": "Marge sends one postcard a year, every spring. Always to the same address. I've never once looked. I could tell you the postmark, but I won't.",
+   "_096": "Dot, the grocer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_fest_lantern",
    "speaker": "dot",
-   "text": "I brought candles for everyone and forgot matches. Sell me a match, ranger.",
+   "text": "I brought candles for everyone and forgot the matches. Signed, sealed, and unlit.",
    "_096": "Dot, the grocer",
-   "festival": "lantern_night"
+   "festival": "lantern_night",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_fest_midsummer",
    "speaker": "dot",
-   "text": "Midsummer! I made forty pies. I'll be eating thirty of them.",
+   "text": "Midsummer! The post office closes early and I don't mind a bit. (Humming.)",
    "_096": "Dot, the grocer",
-   "festival": "midsummer"
+   "festival": "midsummer",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_fest_samhain",
    "speaker": "dot",
-   "text": "I'm a pumpkin. Well, I'm wearing orange. It's close enough, it's Samhain.",
+   "text": "I'm a letter. Well, I'm wearing an envelope. Return to sender if found.",
    "_096": "Dot, the grocer",
-   "festival": "samhain"
+   "festival": "samhain",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_fest_bigfoot",
    "speaker": "dot",
-   "text": "Big Foot Supper's the best night of the year for the grocery. Everyone's out of potatoes.",
+   "text": "Big Foot Supper's the busiest night for postcards. Everyone wants to tell somebody they were there.",
    "_096": "Dot, the grocer",
-   "festival": "big_foot_supper"
+   "festival": "big_foot_supper",
+   "_095": "Dot, the postmistress",
+   "_tf": "0.10.11"
   }
  ]
 }

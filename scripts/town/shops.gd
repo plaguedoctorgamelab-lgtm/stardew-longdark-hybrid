@@ -220,6 +220,9 @@ func sell_options(place: String) -> Array:
 		if item == "" or seen.has(item):
 			continue
 		seen[item] = true
+		# A favor thing is never sold.
+		if str(content.row("items", item).get("kind", "")) == "favor":
+			continue
 		var p := sell_price(place, item)
 		if p > 0:
 			out.append({"id": "sell:" + item, "label": content.text("shop_sell_line", {"name": content.item_name(item), "n": bp.count(item), "price": p})})

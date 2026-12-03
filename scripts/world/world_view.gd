@@ -200,6 +200,9 @@ func refresh_job_spots() -> void:
 
 
 ## Things the ranger dropped: the first item's picture, small, on the ground.
+var _glints: Array = []   # [sprite, centre] of each lost thing's glint
+
+
 func refresh_piles() -> void:
 	for spr in _pile_sprites:
 		spr.queue_free()
@@ -219,6 +222,24 @@ func refresh_piles() -> void:
 		spr.position = (Vector2(t) + Vector2(0.5, 0.6)) * TILE
 		sort_root.add_child(spr)
 		_pile_sprites.append(spr)
+	# A favor's lost thing lying in the park (Talking and Favors spec): small
+	# on the trail, with a soft glint once the ranger is near.
+	_glints.clear()
+	for e: Dictionary in session.favors.lying():
+		var t: Vector2i = e["tile"]
+		var spr := Sprite2D.new()
+		spr.texture = Art.texture(session.content.row("items", str(e["item"]))["icon"])
+		spr.scale = Vector2(0.5, 0.5)
+		spr.position = (Vector2(t) + Vector2(0.5, 0.6)) * TILE
+		sort_root.add_child(spr)
+		_pile_sprites.append(spr)
+		if Art.has_picture("fx_sparkle"):
+			var g := Sprite2D.new()
+			g.texture = Art.texture("fx_sparkle")
+			g.position = Vector2(4, -10) / 0.5
+			g.visible = false
+			spr.add_child(g)
+			_glints.append([g, Vector2(t) + Vector2(0.5, 0.5)])
 
 
 func refresh_buildings() -> void:
@@ -730,6 +751,12 @@ func _draw_garden_mark() -> void:
 
 
 func _process(delta: float) -> void:
+	# Lost things glint when the ranger is within a few tiles.
+	var near := session.tuning.num("favors.glint_tiles")
+	for e: Array in _glints:
+		var g: Sprite2D = e[0]
+		if is_instance_valid(g):
+			g.visible = session.outdoor_pos.distance_to(e[1]) <= near and fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
 	if _closed_sign != null:
 		_closed_sign.visible = session.wellbeing.park_closed()
 	# Phase 7c: something left on the porch, by the station's door.

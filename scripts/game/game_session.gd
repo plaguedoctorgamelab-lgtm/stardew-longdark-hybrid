@@ -7,6 +7,7 @@ extends RefCounted
 ## only shows it. Every debug action is a method here.
 
 signal message(text: String)
+signal pickup_toast(item: String, n: int)   # the small "+1" over a thing picked up
 signal storage_opened(title: String, inventory: Inventory)
 signal radio_heard(lines: PackedStringArray)
 signal confirm_requested(kind: String, text: String)
@@ -635,6 +636,8 @@ func from_dict(d: Dictionary) -> void:
 		interior_pos = clear_spot(interiors[location], (interiors[location] as InteriorLayout).entry)
 	if home.rearranged:
 		message.emit.call_deferred(content.text("home_rearranged"))
+	# Talking and Favors, stage 1: an older save's stuck favors are mended.
+	favors.repair()
 
 
 func save_game() -> bool:
@@ -809,6 +812,9 @@ func speed_tiles_per_second() -> float:
 # --- each frame ---------------------------------------------------------------
 
 func process(real_delta: float) -> void:
+	if favors.repair_note != "":
+		message.emit(favors.repair_note)
+		favors.repair_note = ""
 	# At a festival time stands still (Phase 4 Spec, Festivals).
 	if festivals.active == "":
 		clock.process(real_delta)
@@ -1263,6 +1269,28 @@ func answer_confirm(yes: bool) -> void:
 	if kind.begins_with("favor:"):
 		message.emit(favors.answer(kind.substr(6), yes))
 		return
+	if kind.begins_with("fvnote:"):
+		var i := int(kind.substr(7))
+		var said := favors.take_note(i) if yes else favors.leave_note(i)
+		if said != "":
+			message.emit(said)
+		return
+	if kind.begins_with("fvletter:"):
+		var said := favors.answer_letter(kind.substr(9), yes)
+		if said != "":
+			message.emit(said)
+		# The next letter, if there is one.
+		if favors.next_letter() != "":
+			offer_letter()
+		return
+	if kind.begins_with("joboffer:"):
+		var said := jobs.answer_offer(int(kind.substr(9)), yes)
+		if said != "":
+			message.emit(said)
+		return
+	if kind == "lost_radio":
+		message.emit(jobs.answer_lost_offer(yes))
+		return
 	if kind == "yr_answer":
 		year.answer_light(yes)
 		return
@@ -1548,9 +1576,13 @@ func _interact_town() -> void:
 		offer_reading()
 		return
 	if town.notice_board_near(town_pos, tuning.num("town.door_reach_tiles")):
-		note_read.emit(content.text("fv_board_title") + "\n\n" + favors.read_board())
+		open_town_board()
 		return
 	var door := town.door_at(town_pos, tuning.num("town.door_reach_tiles"))
+	# The post office's parcel cubby, by its door, outside hours.
+	if door == POST_OFFICE and not town.is_open(door) and not parcels_waiting().is_empty():
+		collect_parcel(true)
+		return
 	if door != "" and content.has("town_places", door):
 		if shops.has_room(door) and town.is_open(door):
 			enter_town_room(door)
@@ -1574,11 +1606,9 @@ func enter_town_room(place: String) -> void:
 	if place == MooseBeaver.PLACE:
 		mb.on_enter()
 	creatures.on_enter_room(place)
-	# A favor's parcel waiting here is handed over.
-	for item: String in jobs.collect_here(place):
-		backpack.add(item, 1)
-		jobs.event("collect", {"place": place})
-		message.emit(content.text("fv_collected"))
+	# A parcel waiting on Dot's shelf: she calls out.
+	if place == POST_OFFICE and not parcels_waiting().is_empty() and shops.people_in(place).has("dot"):
+		message.emit(content.text("po_one_for_you"))
 
 
 ## Out of a shop onto the street, in front of its door.
@@ -1599,6 +1629,9 @@ func _interact_town_room() -> void:
 	var room: InteriorLayout = shops.rooms[town_inside]
 	var f := room.furniture_near(interior_pos, tuning.num("shops.counter_reach_tiles"))
 	var kind := str(f.get("kind", ""))
+	if kind == "counter" and town_inside == POST_OFFICE and not parcels_waiting().is_empty():
+		collect_parcel(false)
+		return
 	if kind == "counter":
 		var k := shops.keeper(town_inside)
 		if k != "" and not shops.people_in(town_inside).has(k):
@@ -1624,9 +1657,76 @@ func mailbox_pos() -> Vector2:
 	return Vector2(float(p["pos"][0]) + float(p["size"][0]) + extra + 1.5, float(p["pos"][1]) + float(p["size"][1]) - 0.5)
 
 
-## Talks to someone in town. A favor step that wanted a word counts, and
-## if they have a favor to ask, it waits until their line is read.
+## Talks to someone in town, wherever they are: street, shop, counter or
+## doorway all come here (Talking and Favors spec: one way to talk). With a
+## favor item in the pack for them, the talk opens with a small choice:
+## "Teo, I found your keys!" or a chat.
 func _talk_to(person: String) -> void:
+	var opts := talk_options(person)
+	if opts.size() > 1:
+		choice_requested.emit("talk:" + person, content.text("talk_title", {"name": shops.first_name(person)}), opts)
+		return
+	_chat(person)
+
+
+## What can be said to someone now: favor things to hand over, and a chat.
+func talk_options(person: String) -> Array:
+	var out := []
+	if not content.has("townsfolk", person):
+		return [{"id": "chat"}]
+	var seen := {}
+	for i in backpack.size():
+		var item := backpack.item_at(i)
+		if item == "" or seen.has(item):
+			continue
+		seen[item] = true
+		var want := jobs.wants(person, item)
+		if not want.is_empty() and str(content.row("items", item).get("kind", "")) == "favor":
+			out.append({"id": "give:" + item, "label": _favor_give_line(person, item)})
+			continue
+		var o := favors.owner_of(item)
+		if not o.is_empty() and not bool(o.get("taken", true)) and str(o.get("owner", "")) == person:
+			out.append({"id": "claim:" + item, "label": content.text("talk_yours", {"name": shops.first_name(person), "thing": _thing(item)})})
+	out.append({"id": "chat", "label": content.text("talk_chat")})
+	return out
+
+
+func _thing(item: String) -> String:
+	return content.text("fv_thing_" + item) if content.has("text", "fv_thing_" + item) else content.item_name(item).to_lower()
+
+
+func _favor_give_line(person: String, item: String) -> String:
+	var who := shops.first_name(person)
+	if item == "parcel":
+		return content.text("talk_give_parcel", {"name": who})
+	if item in Favors.LOST_THINGS:
+		return content.text("talk_found_yours", {"name": who, "thing": _thing(item)})
+	return content.text("talk_give", {"name": who, "item": content.item_name(item).to_lower()})
+
+
+## A choice made in the talk's small menu.
+func answer_talk(person: String, option_id: String) -> void:
+	if option_id == "" :
+		return
+	if option_id == "chat":
+		_chat(person)
+		return
+	if option_id.begins_with("give:"):
+		var item := option_id.substr(5)
+		var want := jobs.wants(person, item)
+		if not want.is_empty():
+			_hand_over(person, item, want)
+		return
+	if option_id.begins_with("claim:"):
+		var item := option_id.substr(6)
+		if favors.claim(person, item) != "":
+			var want := jobs.wants(person, item)
+			if not want.is_empty():
+				_hand_over(person, item, want)
+
+
+## A chat: their line, and everything talking counts for.
+func _chat(person: String) -> void:
 	# Moose & Beaver's counter people (Phase 7d).
 	if MooseBeaver.is_staff(person):
 		mb.talk(person)
@@ -1644,7 +1744,9 @@ func _talk_to(person: String) -> void:
 	if ranger_name != "" and not people.uses_first_name(person):
 		content.globals["ranger"] = "Ranger"
 	var greet := people.greeting(person)
+	var before := town.hearts(person) if content.has("townsfolk", person) else 0
 	var talk := town.talk(person)
+	talk["hearts_before"] = before
 	content.globals["ranger"] = was_name
 	if greet != "":
 		talk["text"] = greet + "\n\n" + str(talk.get("text", ""))
@@ -1665,6 +1767,11 @@ func _talk_to(person: String) -> void:
 
 " + tip
 	jobs.event("talk", {"person": person})
+	# A note of theirs that came down, mentioned kindly; another favor they'd
+	# ask once the open one's done; Dot's cubby key at the first meeting.
+	for extra: String in [favors.note_down_line(person), favors.another_waiting(person), _cubby_key_from(person)]:
+		if extra != "":
+			talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
 	favor_offer = favors.ask_offer(person)
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
@@ -1694,6 +1801,133 @@ func offer_favor() -> void:
 	var r := content.row("town_favors", id)
 	pending_confirm = "favor:" + id
 	confirm_requested.emit(pending_confirm, content.text("fv_ask", {"name": shops.first_name(str(r["from"])), "name_job": content.text(str(r["name"])), "note": content.text(str(r["note"]))}))
+
+
+# --- the boards, the post office and favor things (Talking and Favors, stage 1) ---
+
+const POST_OFFICE := "town_hall"
+
+
+## The town board: its notes, read one at a time.
+func open_town_board() -> void:
+	if favors.auto_take:
+		note_read.emit(content.text("fv_board_title") + "
+
+" + favors.read_board())
+		return
+	if favors.board.is_empty():
+		note_read.emit(content.text("fv_board_title") + "
+
+" + content.text("fv_board_empty"))
+		return
+	choice_requested.emit("town_board", content.text("fv_board_title"), favors.board_options())
+
+
+## Whether the search for the lost party is on the clipboard.
+func _searching_lost() -> bool:
+	for k: String in jobs.order:
+		if jobs.is_active(k) and str(jobs.known[k]["id"]) == "find_lost":
+			return true
+	return false
+
+
+## The lost party, offered: Take it or Leave it.
+func offer_lost_party(before: String) -> void:
+	var lp := park.lost_party()
+	if lp.is_empty():
+		return
+	var t := content.text("jt_lost_offer", {"party": park.party_name(lp), "place": park.lost_place_name()}) + "\n\n" + content.text("fv_take_or_leave")
+	pending_confirm = "lost_radio"
+	confirm_requested.emit(pending_confirm, (before + "\n\n" if before != "" else "") + t)
+
+
+## A note on the station board, read close: Take it or Leave it.
+func read_job_offer(i: int) -> void:
+	pending_confirm = "joboffer:%d" % i
+	confirm_requested.emit(pending_confirm, jobs.offer_text(i))
+
+
+## One note, read close: Take it or Leave it.
+func read_town_note(i: int) -> void:
+	if i < 0 or i >= favors.board.size():
+		return
+	pending_confirm = "fvnote:%d" % i
+	confirm_requested.emit(pending_confirm, favors.note_text(favors.board[i]))
+
+
+## The mailbox's next favor letter: Take it or Leave it.
+func offer_letter() -> void:
+	var id := favors.next_letter()
+	if id == "":
+		return
+	pending_confirm = "fvletter:" + id
+	confirm_requested.emit(pending_confirm, content.text("fv_mailbox") + "
+
+" + favors.letter_text(id))
+
+
+## Parcels waiting at the post office for the ranger now.
+func parcels_waiting() -> Array[String]:
+	return jobs.collect_here(POST_OFFICE)
+
+
+## Picks up the next waiting parcel: from Dot's shelf, or the cubby outside
+## hours. A full pack says so and the parcel waits.
+func collect_parcel(cubby: bool) -> bool:
+	var waiting := parcels_waiting()
+	if waiting.is_empty():
+		return false
+	if cubby and not favors.cubby_key:
+		message.emit(content.text("po_cubby_locked"))
+		return false
+	var item: String = waiting[0]
+	if backpack.add(item, 1) > 0:
+		message.emit(content.text("msg_no_room"))
+		return false
+	jobs.event("collect", {"place": POST_OFFICE})
+	pickup_toast.emit(item, 1)
+	message.emit(content.text("po_from_cubby" if cubby else "po_from_shelf"))
+	return true
+
+
+## Dot's cubby key, given at the first meeting.
+func _cubby_key_from(person: String) -> String:
+	if person != "dot" or favors.cubby_key:
+		return ""
+	favors.cubby_key = true
+	return content.text("po_cubby_key")
+
+
+## Why someone won't take a favor thing that isn't for them.
+func _not_for_you(person: String, item: String) -> String:
+	var o := favors.owner_of(item)
+	var whose := str(o.get("person", ""))
+	if whose != "" and whose != person:
+		return content.text("fv_not_mine", {"name": shops.first_name(person), "owner": shops.first_name(whose)})
+	if whose == person:
+		return content.text("fv_not_yet", {"name": shops.first_name(person)})
+	return content.text("fv_not_mine_someone", {"name": shops.first_name(person)})
+
+
+## How a favor item is named in the pack ("Teo's keys, for Teo"), or "".
+func item_label(item: String) -> String:
+	return favors.item_label(item) if favors != null else ""
+
+
+## X near a lost thing lying in the park: picked up like a rock.
+func pick_lost_near() -> bool:
+	var reach := tuning.num("world.interact_reach_tiles") + 0.5
+	for e: Dictionary in favors.lying():
+		var t: Vector2i = e["tile"]
+		if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
+			var key := favors.lost_at(t)
+			if favors.pick_lost(key):
+				pickup_toast.emit(str(e["item"]), 1)
+				var label := item_label(str(e["item"]))
+				message.emit(content.text("msg_found_thing", {"thing": label if label != "" else content.item_name(str(e["item"]))}))
+				skills.act("pick")
+			return true
+	return false
 
 
 ## A building's door: its name, and whether it is open.
@@ -1741,6 +1975,10 @@ func _hand_over(person: String, item: String, want: Dictionary) -> void:
 	if n <= 0:
 		return
 	var keep := bool(want["keep"])
+	# Only what the step really counts for leaves the pack: the count is
+	# checked first, and if it doesn't move the things come back.
+	var key := str(want["key"])
+	var was := int((jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0))
 	if not keep:
 		backpack.remove(item, n)
 	town.met[person] = true
@@ -1750,6 +1988,11 @@ func _hand_over(person: String, item: String, want: Dictionary) -> void:
 		town.talked_day[person] = clock.absolute_day()
 		town.add_points(person, tuning.integer("friendship.talk_points"))
 	jobs.event("give_to", {"person": person, "item": item, "n": n})
+	if jobs.known.has(key) and int((jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0)) == was and not jobs.is_done(key):
+		if not keep:
+			backpack.add(item, n)
+		message.emit(_not_for_you(person, item))
+		return
 	var who := shops.first_name(person)
 	var name := content.item_name(item).to_lower()
 	if keep:
@@ -1798,8 +2041,15 @@ func _use_in_town() -> void:
 	# favor on and hand it over, rather than it going as a gift (tracker #60).
 	if want.is_empty() and favors.take_for(person, item) != "":
 		want = jobs.wants(person, item)
+	if want.is_empty() and favors.claim(person, item) != "":
+		want = jobs.wants(person, item)
 	if not want.is_empty():
 		_hand_over(person, item, want)
+		return
+	# A favor item is never an ordinary gift: it's kept, and they say why
+	# (Talking and Favors spec: nothing is taken for nothing).
+	if str(content.row("items", item).get("kind", "")) == "favor":
+		message.emit(_not_for_you(person, item))
 		return
 	var res := town.give(person, item)
 	if bool(res.get("ok", false)):
@@ -1847,6 +2097,12 @@ func interact() -> void:
 	# The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
 	if town_open and outdoor_pos.distance_to(mailbox_pos()) <= 1.5:
 		var gifts := life.take_mail_gifts()
+		# Talking and Favors spec: a favor's letter is Take it or Leave it.
+		if favors.next_letter() != "" and not favors.auto_take:
+			if not gifts.is_empty():
+				note_read.emit("\n\n".join(PackedStringArray([content.text("fv_mailbox")]) + PackedStringArray(gifts)))
+			offer_letter()
+			return
 		var had_mail := not favors.mailbox.is_empty()
 		var mail := favors.read_mail()
 		var parts := PackedStringArray([content.text("fv_mailbox")])
@@ -1955,6 +2211,8 @@ func interact() -> void:
 				message.emit(content.text("msg_spot_needs_tool", {"tool": content.item_name(tool).to_lower()}))
 			return
 	if _park_interact():
+		return
+	if pick_lost_near():
 		return
 	var pile := pile_in_reach()
 	if pile.x >= 0:
@@ -2142,6 +2400,11 @@ func use_radio() -> PackedStringArray:
 	var lp := park.lost_party()
 	if not lp.is_empty():
 		lines.append(content.text("msg_lost_radio", {"party": park.party_name(lp), "place": park.lost_place_name()}))
+	# A lost party not yet searched for: Take it or Leave it (left, they
+	# still turn up at the gate by morning).
+	if not lp.is_empty() and jobs.lost_offer >= 0 and not _searching_lost():
+		offer_lost_party("\n".join(lines))
+		return lines
 	radio_heard.emit(lines)
 	return lines
 
@@ -2994,6 +3257,10 @@ func drop_slot(inv: Inventory, i: int) -> bool:
 	var s := inv.slot(i)
 	if s.is_empty():
 		return false
+	# A favor thing is never dropped by accident outdoors.
+	if not is_indoors() and str(content.row("items", str(s["item"])).get("kind", "")) == "favor":
+		message.emit(content.text("msg_favor_no_drop"))
+		return false
 	var into: Inventory = null
 	if is_indoors():
 		into = structures.chests.get(location, null)
@@ -3095,34 +3362,52 @@ func bench_box() -> Inventory:
 	return bench_boxes[location]
 
 
-## How many of an item are at hand for making: the backpack, the chest when
-## it counts, and the workbench's box.
+## Every container in reach while inside a building (Talking and Favors
+## spec): its chests, the workbench's box and the supply shelf, wherever
+## the ranger stands in the room. Outdoors, none.
+func stores_in_reach() -> Array[Inventory]:
+	var out: Array[Inventory] = []
+	if not is_indoors() or in_town:
+		return out
+	if structures.chests.has(location):
+		out.append(structures.chests[location])
+	var layout: InteriorLayout = interiors.get(location, null)
+	if layout != null:
+		for f: Dictionary in layout.furniture:
+			if f.has("store") and structures.chests.has(str(f["store"])) and not out.has(structures.chests[str(f["store"])]):
+				out.append(structures.chests[str(f["store"])])
+	if bench_boxes.has(location):
+		out.append(bench_boxes[location])
+	if structures.shelves.has(location):
+		out.append(structures.shelves[location])
+	return out
+
+
+## How many of an item are at hand: the backpack, and inside a building
+## every container there, without moving anything.
 func have(item: String) -> int:
 	var n := backpack.count(item)
-	var chest := craft_chest()
-	if chest != null:
-		n += chest.count(item)
-	var box := bench_box()
-	if box != null:
-		n += box.count(item)
+	for inv: Inventory in stores_in_reach():
+		n += inv.count(item)
 	return n
 
 
 func has_tool(family: String) -> bool:
 	if backpack.find_family(family) >= 0:
 		return true
-	var chest := craft_chest()
-	if chest != null and chest.find_family(family) >= 0:
-		return true
-	var box := bench_box()
-	return box != null and box.find_family(family) >= 0
+	for inv: Inventory in stores_in_reach():
+		if inv.find_family(family) >= 0:
+			return true
+	return false
 
 
 ## Takes n of an item: from the backpack first, then the workbench's box,
-## then the chest.
+## then the room's other containers.
 func _take(item: String, n: int) -> void:
 	var left := n
-	for inv: Inventory in [backpack, bench_box(), craft_chest()]:
+	var from: Array = [backpack, bench_box()]
+	from.append_array(stores_in_reach())
+	for inv: Inventory in from:
 		if inv == null or left <= 0:
 			continue
 		var k := mini(left, inv.count(item))
@@ -3223,7 +3508,7 @@ func craft(recipe_id: String) -> bool:
 		_take(v["ingredient"], 1)
 		var inv := backpack
 		var i := backpack.find_family(family)
-		for other: Inventory in [bench_box(), craft_chest()]:
+		for other: Inventory in stores_in_reach():
 			if i < 0 and other != null:
 				inv = other
 				i = inv.find_family(family)
@@ -3559,6 +3844,19 @@ func begin_place() -> bool:
 func answer_choice(kind: String, option_id: String) -> void:
 	if pending_confirm == kind:
 		pending_confirm = ""
+	if kind == "town_board":
+		if option_id != "":
+			read_town_note(int(option_id))
+		return
+	if kind == "station_board":
+		if option_id == "lost":
+			offer_lost_party("")
+		elif option_id != "":
+			read_job_offer(int(option_id))
+		return
+	if kind.begins_with("talk:"):
+		answer_talk(kind.substr(5), option_id)
+		return
 	if kind == "mb_usual":
 		mb.answer_usual(option_id)
 		return
@@ -4130,6 +4428,10 @@ func read_note_board() -> String:
 		texts.append(content.text("msg_note_board_empty"))
 	var text := "\n\n".join(texts)
 	note_read.emit(text)
+	# Talking and Favors spec: the Chief's jobs pinned here, Take it or Leave it.
+	if here == "ranger_station" and (not jobs.offers.is_empty() or jobs.lost_offer >= 0):
+		choice_requested.emit("station_board", content.text("jt_station_board"), jobs.offer_options())
+		return text
 	# Settled creatures: what visitors hear can change, a step a season.
 	if here == "ranger_station" and not creatures.change_options().is_empty():
 		var opts := creatures.change_options()
@@ -5413,9 +5715,7 @@ func answer_list(kind: String, option_id: String) -> String:
 				if MooseBeaver.is_staff(who):
 					mb.talk(who)
 					return "close"
-				var talk := town.talk(who)
-				talk["person"] = who
-				townsperson_spoke.emit(talk)
+				_talk_to(who)
 				return "close"
 			"buy":
 				return "buy:" + place

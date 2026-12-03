@@ -469,7 +469,10 @@ func test_chest_items_count_only_in_that_building(t: TestCase) -> void:
 	t.equal(s.have("planks"), 0, "outdoors the station chest does not count")
 	t.check(not s.craft("trail_sign"), "so no sign outdoors")
 	_at_workbench(s)
-	t.equal(s.have("planks"), 2, "at the station workbench its chest counts")
+	# Talking and Favors: every container in the station counts, the supply
+	# shelf included.
+	var shelf: int = (s.structures.shelves["ranger_station"] as Inventory).count("planks") if s.structures.shelves.has("ranger_station") else 0
+	t.equal(s.have("planks"), 2 + shelf, "at the station workbench its chest counts")
 	t.check(s.craft("trail_sign"), "a sign from the chest's planks")
 	t.equal(chest.count("planks"), 0, "the planks came out of the chest")
 	s.debug_repair_all("test_cabin", true)
