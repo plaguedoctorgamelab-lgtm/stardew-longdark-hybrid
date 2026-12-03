@@ -1,0 +1,469 @@
+{
+ "note": "Talking and Favors spec, stage 4: each person's Spend time. place/after/before: their best setting ('walking': anywhere outdoors); likes: the responses they warm to; openers and endings by depth (1 to 4); reacts by response; later: when busy; missed: a missed plan; card: a postcard pinned up; trips: park sites they'd walk to ('forest_edge' for Pip); busy_days: days they can't.",
+ "rows": [
+  {
+   "id": "wren",
+   "place": "percolator",
+   "after": 1080,
+   "likes": [
+    "lighten",
+    "listen"
+   ],
+   "trips": [
+    "outlook",
+    "kettle_pond"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Sit, love. Five minutes. I've been on my feet since five.\"",
+    "\"You know what nobody ever asks me? How I am. Go on. Ask.\"",
+    "Wren sits on the back step and lets out a long breath. \"I love this place. I just never get to sit in it.\"",
+    "Wren is quiet a while, which is rare. \"Can I tell you something I've never told anyone?\""
+   ],
+   "reacts": {
+    "listen": "Wren talks, and talks, and laughs at herself. \"Sorry. You let me.\"",
+    "ask": "\"Me? Oh, I'm fine. Fine-ish. Mostly fine.\" She smiles. \"Thanks for asking twice.\"",
+    "share": "\"Really? Out there? Tell me more, I'll trade you a gossip for it.\"",
+    "lighten": "You make a terrible coffee pun. Wren laughs so hard she has to put her cup down."
+   },
+   "endings": [
+    "\"Right. Back to it. Come by again, I mean it.\" She tells you which pastry's best tomorrow.",
+    "\"Nobody's asked me that in years. Here. On the house. Don't argue.\"",
+    "\"The last ranger used to sit right there. Black coffee, never sugar, always a story.\" She smiles at the step.",
+    "\"I'm glad you're here, love. That's all. Off you go.\""
+   ],
+   "later": "\"Rushed off my feet, love. Come by after close, I'll put the kettle on.\"",
+   "missed": "\"Figured the forest got you. Next time. Kettle's always on.\"",
+   "card": "\"Your {card}'s on the counter. Customers keep asking where it is. I tell them: go and see.\"",
+   "topic": "percolator",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rosa",
+   "place": "casa_luna",
+   "after": 1260,
+   "likes": [
+    "ask"
+   ],
+   "trips": [
+    "forest_edge"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Sit. No, sit. I'll bring you something.\"",
+    "Rosa sits down for the first time all day. \"Ay, my feet. Ask me something that isn't about food.\"",
+    "\"You want to know a secret? I hate tamales. Making them, I mean. Eating them, never.\"",
+    "Rosa wipes the table that's already clean. \"I never tell anyone this. You'll ask anyway.\""
+   ],
+   "reacts": {
+    "listen": "Rosa talks about the rush, the onions and Teo, and refills your plate without asking.",
+    "ask": "\"You want to know? Really?\" She sits back. For once she isn't moving. \"Okay. I'll tell you.\"",
+    "share": "\"You're not eating enough out there. I can tell. Keep talking, eat that.\"",
+    "lighten": "\"Ha! Funny. Eat.\" She's smiling into the dishcloth."
+   },
+   "endings": [
+    "\"Tomorrow, the pozole. Come early, it goes.\" She wraps you a churro for the road.",
+    "\"Teo's father used to sit where you're sitting. Same face when the food was good.\"",
+    "\"The last ranger ate here every Thursday. Every Thursday. I still make extra on Thursdays.\"",
+    "\"I'm tired, mija. I never say it. There. I said it. Now go home and sleep.\""
+   ],
+   "later": "\"Can't stop, plate up! Come after the dinner rush, I'll sit with you.\"",
+   "missed": "\"Figured the forest kept you. I saved you a plate. It's in the fridge with your name on.\"",
+   "card": "\"Your {card}? It's by the till. Customers ask. I say, my ranger.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "teo",
+   "place": "creek_bridge",
+   "after": 1200,
+   "likes": [
+    "share"
+   ],
+   "trips": [
+    "kettle_pond",
+    "outlook"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Oh. Hey. I was just, um. Watching the creek. Do you want to watch the creek?\"",
+    "\"Can I ask you something? Out there, when it's quiet. Does it feel lonely, or the good kind?\"",
+    "Teo hums without noticing, then stops. \"Sorry. I do that.\"",
+    "\"I wrote something. I've never played it for anyone. I don't know why I'm telling you.\""
+   ],
+   "reacts": {
+    "listen": "Teo talks in pieces and starts sentences again, and gets there in the end.",
+    "ask": "\"Oh. Um.\" He looks at the water a long time. \"Okay. Yeah.\"",
+    "share": "\"You too? Huh.\" He laughs, softly. \"I thought it was just me.\"",
+    "lighten": "Teo snorts. \"That's terrible.\" He hums a bit of it anyway."
+   },
+   "endings": [
+    "\"Thanks. For, you know. Sitting.\" He tells you which bit of the creek is loudest at night.",
+    "\"Mom thinks I'll run the kitchen forever. Maybe I will. Maybe I'll also do this.\"",
+    "\"The last ranger whistled. All the time. Badly. I learned the tune.\"",
+    "\"I'm going to play it for someone, one day. Maybe you. Not yet.\""
+   ],
+   "later": "\"I'm, um, working. But later, the footbridge? It's nice late.\"",
+   "missed": "\"That's okay. The creek was there. It's always there.\"",
+   "card": "\"I look at your {card} when the kitchen's loud. It helps.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "marge",
+   "place": "walking",
+   "after": 0,
+   "likes": [
+    "listen"
+   ],
+   "trips": [
+    "outlook",
+    "static_tower"
+   ],
+   "busy_days": [
+    "sun"
+   ],
+   "openers": [
+    "\"Walk with me.\"",
+    "Marge walks. You walk. For a long while nobody says anything, and it's fine.",
+    "\"Nell's going to leave. Don't tell her I know.\"",
+    "Marge stops on the path. \"There's something I don't tell people. You don't talk much. Good.\""
+   ],
+   "reacts": {
+    "listen": "You listen. Marge says more than she means to, and doesn't seem to mind.",
+    "ask": "\"Hm.\" She thinks about it for a whole bend of the path. Then she answers.",
+    "share": "\"Hm. Good.\" She nods at your story like it's a decent knot.",
+    "lighten": "Marge almost smiles. It's quite a sight."
+   },
+   "endings": [
+    "\"Good walk.\" She hands you a better pair of socks.",
+    "\"Nell's father climbed. That's where she gets it. Not from me. Well. Some from me.\"",
+    "\"The last ranger came back late once, in a storm. Soaked. Grinning. I never told them off. Should have.\"",
+    "\"Real mountains are the ones you can't find twice. Remember that.\""
+   ],
+   "later": "\"Shop's open. Walk at close. Six.\"",
+   "missed": "\"Didn't come. Weather, probably. Fine.\"",
+   "card": "\"Your {card}'s on my mirror. Good spot. Good card.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "nell",
+   "place": "outfitters",
+   "after": 1080,
+   "likes": [
+    "ask",
+    "share"
+   ],
+   "trips": [
+    "outlook",
+    "static_tower",
+    "kettle_pond"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Roof? Don't tell Mom. Come on.\"",
+    "\"Everyone asks when I'm leaving. Nobody asks where.\"",
+    "Nell sits on the roof with her knees up. \"You can see the whole valley from here. Almost.\"",
+    "\"I'll tell you something weird about me, if you promise not to make it a thing.\""
+   ],
+   "reacts": {
+    "listen": "Nell talks about everywhere else, and somehow ends up talking about here.",
+    "ask": "\"Where? Everywhere. Somewhere with rock and nobody I know.\" She grins. \"For a bit.\"",
+    "share": "\"See, that's the thing. You went. You actually went.\"",
+    "lighten": "Nell throws a pebble at you. Affectionately."
+   },
+   "endings": [
+    "\"Thanks. I'm still leaving. Probably. Eventually.\" She points out the best climbing line on the outlook.",
+    "\"Mom does this thing where she buys me socks instead of saying stuff. I've got forty pairs.\"",
+    "\"The last ranger let me climb the tower once. I was eight. Mom still doesn't know.\"",
+    "\"I don't think I'm leaving. Don't tell anyone. I don't want to be the girl who stayed.\""
+   ],
+   "later": "\"I'm on the till. Roof at dusk, though?\"",
+   "missed": "\"You didn't show. That's okay. I was going to bail too.\"",
+   "card": "\"Your {card}'s on my wall. Next to all the places I'm going.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "agnes",
+   "place": "library",
+   "after": 0,
+   "likes": [
+    "ask"
+   ],
+   "trips": [
+    "static_tower",
+    "old_cabin"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Ah. Come in, mind the step. Ask me something worth looking up.\"",
+    "\"The archive has a gap. Folder 22 skips a decade. I'd like to know why.\"",
+    "Agnes takes off her glasses and polishes them. \"A good question is the best gift there is.\"",
+    "\"There's a folder I never open. Would you like to hear why?\""
+   ],
+   "reacts": {
+    "listen": "Agnes explains, in order, with references. You find you don't mind at all.",
+    "ask": "\"Now that is a good question.\" She looks genuinely delighted. \"Folder 9. No. Folder 11.\"",
+    "share": "\"Hm. Write that down. Exactly as it happened.\"",
+    "lighten": "Agnes considers the joke as if cataloguing it. \"Filed under 'acceptable'.\""
+   },
+   "endings": [
+    "\"Come back with a better question.\" She lends you a folder number to look up.",
+    "\"My mother kept the archive before me. She was never wrong. It was exhausting.\"",
+    "\"The last ranger brought me a fern once, pressed, with a note: 'For the archive. Wrong genus.' They were right.\"",
+    "\"I'm glad you came, Ranger. The archive has been waiting for a good reader.\""
+   ],
+   "later": "\"I'm cataloguing. After closing, among the archive boxes.\"",
+   "missed": "\"You didn't come. The archive will keep. It always does.\"",
+   "card": "\"Your {card} is filed. Well. Pinned. Folder 'Ranger, correspondence'.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bev",
+   "place": "gifts",
+   "after": 0,
+   "likes": [
+    "listen",
+    "lighten"
+   ],
+   "trips": [
+    "outlook",
+    "kettle_pond"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Tea? Back room. Sit, sit, I've news.\"",
+    "\"Now, nobody ever lets me finish a story. Will you?\"",
+    "Bev pours tea and, for once, says nothing for a whole minute.",
+    "\"Don't tell anyone. No, really, don't. I mean it this time.\""
+   ],
+   "reacts": {
+    "listen": "You let Bev finish. All of it. She looks astonished, then delighted.",
+    "ask": "\"Well, I'll tell you. Well. I think I'll tell you.\"",
+    "share": "\"No! Really? Can I tell people? I'm going to tell people.\"",
+    "lighten": "Bev shrieks with laughter and spills her tea. \"Oh, you're wicked.\""
+   },
+   "endings": [
+    "\"Lovely. Come again. I'll have more news. I always have more news.\"",
+    "\"People think I'm a gossip. I am. But I'm a kind one. I never pass on anything that hurts.\"",
+    "\"The last ranger bought a snow globe from me every winter. Every single one. I never asked why.\"",
+    "\"I just like being included, love. That's all it ever is.\""
+   ],
+   "later": "\"Busy, busy! Tea in the back room later? Bring news.\"",
+   "missed": "\"You missed tea! I ate both biscuits. No harm done.\"",
+   "card": "\"Your {card} is in the window. Well, it was in the window. Now it's on my mirror. People asked too much.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gus",
+   "place": "carpentry",
+   "after": 0,
+   "likes": [
+    "listen"
+   ],
+   "trips": [
+    "old_cabin"
+   ],
+   "busy_days": [
+    "sun"
+   ],
+   "openers": [
+    "\"...\" Gus nods at a stool, and goes on sanding.",
+    "Gus works. The shavings curl. After a while he says, \"Hm.\"",
+    "\"... This one's for you. Not finished.\"",
+    "Gus puts the plane down. \"... Listen.\""
+   ],
+   "reacts": {
+    "listen": "You listen to the plane on the wood. Gus seems to appreciate that more than talk.",
+    "ask": "\"...\" A long pause. \"... Yes.\" Later, he says more.",
+    "share": "\"... Hm. Good.\"",
+    "lighten": "Gus doesn't laugh, but the plane stops for a moment."
+   },
+   "endings": [
+    "\"... Come back.\"",
+    "\"... My father's bench. That one. Still true.\"",
+    "\"... The last ranger. Brought me a bad chair to mend. Mended it. They never came back for it. Still got it.\"",
+    "\"... Made you a shelf. It's nothing. Took a week.\""
+   ],
+   "later": "\"... Working. After.\"",
+   "missed": "\"... Fine.\"",
+   "card": "\"... Your {card}. On the wall. Straight.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "sol",
+   "place": "creek_path",
+   "after": 0,
+   "likes": [
+    "share"
+   ],
+   "trips": [
+    "forest_edge",
+    "kettle_pond"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Oh, it's you. Stand there a moment? The light's doing something on your hat.\"",
+    "\"Tell me about the park. Not what's there. What it looks like.\"",
+    "Sol paints without looking at the canvas. \"I've never been in. Did you know that?\"",
+    "\"There's something about my paintings I don't understand.\""
+   ],
+   "reacts": {
+    "listen": "Sol talks about color like other people talk about weather.",
+    "ask": "\"Why haven't I gone in?\" A long pause. \"I'll tell you. Not today.\"",
+    "share": "\"Say it again. The color. Slowly.\" They mix as you talk.",
+    "lighten": "Sol laughs and gets a dab of green on their nose."
+   },
+   "endings": [
+    "\"Come back when the light's different.\" They tell you the best hour for the creek.",
+    "\"I used to want to paint faces. Then I wanted to paint the park. Now I just want to see it.\"",
+    "\"The last ranger stood exactly where you're standing once, and told me the pond wasn't grey.\"",
+    "\"I'd like to go in. One day. With you.\""
+   ],
+   "later": "\"I'm in the middle of the light. Later, by the creek?\"",
+   "missed": "\"The light was lovely anyway. I painted you in, a little.\"",
+   "card": "\"I've been painting from your {card}. It's better than the photographs. It has you in it, sort of.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "lyle",
+   "place": "bandstand_front",
+   "after": 0,
+   "likes": [
+    "lighten"
+   ],
+   "trips": [
+    "forest_edge",
+    "old_cabin"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Ranger! Sit with me. Survey the square. Isn't it ordinary?\"",
+    "\"People think being mayor of nowhere is easy. It is. Wonderfully easy.\"",
+    "The mayor looks out over the square for a long moment, hat in his hands.",
+    "\"I'll tell you something, Ranger. Strictly off the record. The Gazette mustn't know.\""
+   ],
+   "reacts": {
+    "listen": "The mayor speechifies, then trails off, then speechifies a little more quietly.",
+    "ask": "\"An excellent question. A civic question.\" He thinks. \"Let me answer as a person.\"",
+    "share": "\"Splendid! Front page. Well. Page one.\"",
+    "lighten": "Nobody jokes with the mayor. He laughs until he has to hold his hat on."
+   },
+   "endings": [
+    "\"Most restful. Come again.\" He tells you which bench is the warmest.",
+    "\"I chose Humdrum, you know. On purpose. People never believe that.\"",
+    "\"The last ranger once asked me to declare a holiday for fog. I very nearly did.\"",
+    "\"Thank you, Ranger. For letting me be ordinary at you. It's restful.\""
+   ],
+   "later": "\"Council business! After four, on the bandstand steps?\"",
+   "missed": "\"No matter, Ranger! The square was just as ordinary without you. Almost.\"",
+   "card": "\"Your {card} is framed in the town hall. A civic treasure. Well, a postcard.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "esme",
+   "place": "caravan",
+   "after": 1080,
+   "likes": [
+    "listen"
+   ],
+   "trips": [
+    "kettle_pond",
+    "outlook"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"Good evening. Sit, if you like. You were going to.\"",
+    "Esme pours two cups before you've said yes.",
+    "\"The willow's leaning your way. It's polite.\"",
+    "Esme looks at you a long time, half-smiling. \"You want to ask me something. Ask the other thing.\""
+   ],
+   "reacts": {
+    "listen": "You say nothing. Esme says nothing. It's the best conversation you've had all week.",
+    "ask": "\"That's not the question. But I'll answer it.\"",
+    "share": "\"I know. But tell me anyway. I like how you tell it.\"",
+    "lighten": "Esme laughs, delighted. \"Oh, I didn't see that one coming. How lovely.\""
+   },
+   "endings": [
+    "\"Go home the long way.\" She doesn't say why.",
+    "\"I've been in Humdrum longer than anyone thinks. Shorter than I remember.\"",
+    "\"The last ranger sat on these steps too. I told them what I'll tell you. Not yet.\"",
+    "\"You'll be all right, you know. More than all right.\""
+   ],
+   "later": "\"Come at dusk. You will anyway.\"",
+   "missed": "\"You didn't come. I knew you wouldn't. That's all right.\"",
+   "card": "\"Your {card} is on my wall. I knew which one you'd send.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pip",
+   "place": "square_bench",
+   "after": 0,
+   "likes": [
+    "share"
+   ],
+   "trips": [
+    "forest_edge"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"RANGER! Sit! I've got a new theory!\"",
+    "\"Can I ask you ranger questions? Real ones? Like for my training?\"",
+    "Pip swings their legs on the bench. \"Grandma says I can be a ranger when I'm big. How big?\"",
+    "\"Can I show you my cryptid log? The WHOLE thing? Grandma helped with the binding.\""
+   ],
+   "reacts": {
+    "listen": "Pip explains three theories at once, and each one has a diagram.",
+    "ask": "\"You want to know? REALLY?\" Pip glows.",
+    "share": "\"Wait wait wait. Say it again, slower. I'm writing it down.\"",
+    "lighten": "Pip laughs so hard they fall off the bench, then climbs back on, still laughing."
+   },
+   "endings": [
+    "\"Same time tomorrow? I'll have a new theory.\" Pip tells you where the creek monster lives.",
+    "\"Grandma says you're a good ranger. I said I know. I said I'm going to be a better one. No offense.\"",
+    "\"A ranger showed me a footprint once, when I was five. They said, don't tell anyone, they're shy. I didn't. Until now.\"",
+    "\"You're my favourite ranger. Don't tell the other rangers.\""
+   ],
+   "later": "\"I'm at school! After, on the bench?\"",
+   "missed": "\"Grandma said you were busy rangering. That's okay! That's the job!\"",
+   "card": "\"Your {card} is on the fridge! Grandma put it next to my drawings!\"",
+   "before": 1080,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "dot",
+   "place": "town_hall",
+   "after": 960,
+   "likes": [
+    "ask"
+   ],
+   "trips": [
+    "static_tower"
+   ],
+   "busy_days": [
+    "sat",
+    "sun"
+   ],
+   "openers": [
+    "\"Sorting room's quiet now. (Humming.) Sit on the mail sack, it's clean.\"",
+    "\"Ask me about stamps. Nobody ever asks me about stamps.\"",
+    "Dot squares a stack of envelopes that's already square. \"I'm good at this, you know.\"",
+    "\"There's a drawer here I've never told anyone about. Would you like to see it?\""
+   ],
+   "reacts": {
+    "listen": "Dot hums between sentences and tells you about first class, second class and the Chief's class.",
+    "ask": "\"Oh, a question! Signed for.\" She's delighted.",
+    "share": "\"You should write that down and post it to someone. I'll find you a stamp.\"",
+    "lighten": "Dot laughs and stamps 'APPROVED' on the back of your hand."
+   },
+   "endings": [
+    "\"Back to it. First post's at nine.\" She gives you a spare stamp with a loon on it.",
+    "\"I've never once read anyone's post. Not even the Chief's envelopes. Well. I've looked at the handwriting.\"",
+    "\"The last ranger wrote a lot of letters. Never posted most of them. Left them on my counter to look at.\"",
+    "\"Thank you for sitting with me. Nobody sits in the sorting room. It's lovely in here.\""
+   ],
+   "later": "\"Counter's busy! After closing, the sorting room?\"",
+   "missed": "\"Returned to sender, that plan. No harm done.\"",
+   "card": "\"Your {card} came through my own hands. I gave it the nicest frank.\"",
+   "_tf": "0.10.11"
+  }
+ ]
+}

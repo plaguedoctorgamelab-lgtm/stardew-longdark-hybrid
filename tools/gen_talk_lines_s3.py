@@ -259,6 +259,7 @@ GRAPEVINE = {
         "marge": "\"{site}. Heard. Good.\"",
         "pip": "\"You opened {site}! Did you see anything? ANYTHING?\"",
         "gus": "\"... Heard about {site}. Hm.\"",
+        "hour": "{site} is open to the public, thanks to our ranger.",
     },
     "lost_found": {
         "any": "\"Heard you found that lost party. Good on you.\"",
@@ -266,6 +267,16 @@ GRAPEVINE = {
         "bev": "\"I heard you rescued twelve hikers from a cliff.\"",
         "marge": "\"Brought them back. Good.\"",
         "rosa": "\"Out in the dark, finding people. You need feeding.\"",
+        "hour": "a lost party is safe home, thanks to our ranger.",
+    },
+    "postcard": {
+        "any": "\"{who}'s had your postcard up all week. Shows it to everyone.\"",
+        "bev": "\"{who} got a postcard from you! I've never had a postcard from you. Not that I'm counting.\"",
+    },
+    "callin": {
+        "any": "\"Heard you on the Hour! Everyone did.\"",
+        "wren": "\"Best call-in we've had in years. I'm putting it on the board.\"",
+        "bev": "\"You were on the radio! I told everyone. They'd heard. I told them again.\"",
     },
     "favor_done": {
         "any": "\"Heard you've been helping {who}. That's nice of you.\"",

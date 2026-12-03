@@ -2430,6 +2430,142 @@
    "stack": 1,
    "icon": "furniture_gift_shelf",
    "_7d": "0.10.9"
+  },
+  {
+   "id": "pc_kettle_pond",
+   "name": "item_pc_kettle_pond",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_outlook",
+   "name": "item_pc_outlook",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_old_cabin",
+   "name": "item_pc_old_cabin",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_static_tower",
+   "name": "item_pc_static_tower",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_river_landing",
+   "name": "item_pc_river_landing",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_logging_camp",
+   "name": "item_pc_logging_camp",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_beaver_ponds",
+   "name": "item_pc_beaver_ponds",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_lantern_night",
+   "name": "item_pc_lantern_night",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_midsummer",
+   "name": "item_pc_midsummer",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_samhain",
+   "name": "item_pc_samhain",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_big_foot_supper",
+   "name": "item_pc_big_foot_supper",
+   "kind": "postcard",
+   "stack": 5,
+   "icon": "decor_postcard_sites",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wild_mint",
+   "name": "item_wild_mint",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "item_wild_onion",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "cedar_bough",
+   "name": "item_cedar_bough",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "item_planks",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bunting",
+   "name": "item_bunting",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "item_parcel",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "camp_radio",
+   "name": "item_camp_radio",
+   "kind": "tool",
+   "stack": 1,
+   "icon": "deco_radio",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "weathervane",
+   "name": "item_weathervane",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "item_parcel",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "copper_fox",
+   "name": "item_copper_fox",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "item_parcel",
+   "_tf": "0.10.11"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

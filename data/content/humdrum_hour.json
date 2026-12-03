@@ -1,0 +1,53 @@
+{
+ "note": "Talking and Favors spec, stage 4: the Humdrum Hour's ordinary call-ins. (Odd calls are spoiler rows.)",
+ "rows": [
+  {
+   "id": "hh_call_0",
+   "kind": "call",
+   "text": "A call from Rosa: \"Pozole on Monday. Tell everyone. Tell them twice.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_1",
+   "kind": "call",
+   "text": "A call from Bev: \"New snow globes in! Don't tell anyone. Tell everyone.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_2",
+   "kind": "call",
+   "text": "A call from Mayor Pruitt: \"Nothing to report. Splendid. Back to you, Wren.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_3",
+   "kind": "call",
+   "text": "A call from Pip: \"This is Pip with the cryptid report. No sightings. Which is SUSPICIOUS.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_4",
+   "kind": "call",
+   "text": "A call from Gus: \"... Got planks.\" He hangs up.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_5",
+   "kind": "call",
+   "text": "A call from Agnes: \"A correction to last week. It was 1931, not 1932. Thank you.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_6",
+   "kind": "call",
+   "text": "A call from Dot: \"Last post Friday is at four. Signed, sealed, and so forth.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_call_7",
+   "kind": "call",
+   "text": "A call from Nell: \"Climbing club. Members: me. Join, or don't. Nell out.\"",
+   "_tf": "0.10.11"
+  }
+ ]
+}

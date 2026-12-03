@@ -31,7 +31,9 @@
      "kind": "money",
      "n": 30
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "wren_rumor_run",
@@ -44,22 +46,29 @@
    "note": "fvnote_wren_rumor_run",
    "size": "small",
    "season": "until_done",
+   "kind": "asking",
    "steps": [
     {
      "kind": "talk_to",
-     "label": "fvs_ask_bev",
+     "label": "fvs_wren_rumor_run_0",
      "person": "bev",
      "topic": "old_bridge"
     },
     {
      "kind": "talk_to",
-     "label": "fvs_ask_agnes",
+     "label": "fvs_wren_rumor_run_1",
      "person": "agnes",
      "topic": "old_bridge"
     },
     {
      "kind": "talk_to",
-     "label": "fvs_tell_wren",
+     "label": "fvs_wren_rumor_run_2",
+     "person": "marge",
+     "topic": "old_bridge"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_wren_rumor_run_3",
      "person": "wren",
      "topic": "old_bridge"
     }
@@ -76,7 +85,8 @@
      "job": "find_bridge"
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "any_order": true
   },
   {
    "id": "rosa_wild_onions",
@@ -89,10 +99,11 @@
    "note": "fvnote_rosa_wild_onions",
    "size": "small",
    "season": "until_done",
+   "kind": "errand",
    "steps": [
     {
      "kind": "give_to",
-     "label": "fvs_rosa_onions",
+     "label": "fvs_rosa_wild_onions_0",
      "person": "rosa",
      "item": "wild_onion",
      "n": 6
@@ -102,19 +113,14 @@
     {
      "kind": "friendship",
      "person": "rosa",
-     "n": 150
+     "n": 120
     },
     {
      "kind": "money",
-     "n": 20
-    },
-    {
-     "kind": "things",
-     "items": {
-      "tamales": 2
-     }
+     "n": 40
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "rosa_soup_for_marge",
@@ -154,7 +160,8 @@
      "n": 50
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "retired": true
   },
   {
    "id": "teo_notebook",
@@ -167,16 +174,17 @@
    "note": "fvnote_teo_notebook",
    "size": "small",
    "season": "until_done",
+   "kind": "errand",
    "steps": [
     {
      "kind": "find_thing",
-     "label": "fvs_find_notebook",
+     "label": "fvs_teo_notebook_0",
      "item": "song_notebook",
-     "at": "road"
+     "at": "{at}"
     },
     {
      "kind": "give_to",
-     "label": "fvs_give_notebook",
+     "label": "fvs_teo_notebook_1",
      "person": "teo",
      "item": "song_notebook",
      "n": 1
@@ -186,13 +194,10 @@
     {
      "kind": "friendship",
      "person": "teo",
-     "n": 200
-    },
-    {
-     "kind": "recipe",
-     "recipe": "fiddlehead_fry"
+     "n": 150
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "teo_reeds",
@@ -224,7 +229,9 @@
      "kind": "money",
      "n": 20
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "marge_window_rope",
@@ -256,7 +263,9 @@
      "kind": "money",
      "n": 40
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "marge_old_route",
@@ -264,23 +273,17 @@
    "giver": "townsfolk",
    "from": "marge",
    "offer": "ask",
-   "appears": "hearts:marge:2 and site_open:static_tower",
+   "appears": "hearts:marge:6 and site_open:static_tower",
    "name": "fv_marge_old_route",
    "note": "fvnote_marge_old_route",
-   "size": "medium",
+   "size": "small",
    "season": "until_done",
+   "kind": "company",
    "steps": [
     {
-     "kind": "survey",
-     "label": "fvs_survey_tower",
-     "at": "spawn:tower",
-     "r": 10
-    },
-    {
-     "kind": "talk_to",
-     "label": "fvs_tell_marge",
-     "person": "marge",
-     "topic": "marge_route"
+     "kind": "trip",
+     "label": "fvs_marge_old_route_0",
+     "person": "marge"
     }
    ],
    "rewards": [
@@ -288,11 +291,6 @@
      "kind": "friendship",
      "person": "marge",
      "n": 200
-    },
-    {
-     "kind": "xp",
-     "skill": "surveying",
-     "n": 80
     }
    ],
    "_tf": "0.10.11"
@@ -327,7 +325,9 @@
      "kind": "money",
      "n": 25
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "nell_outlook",
@@ -365,7 +365,8 @@
      "n": 30
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "retired": true
   },
   {
    "id": "agnes_archive",
@@ -376,12 +377,13 @@
    "appears": "met:agnes and hearts:agnes:2",
    "name": "fv_agnes_archive",
    "note": "fvnote_agnes_archive",
-   "size": "medium",
+   "size": "small",
    "season": "until_done",
+   "kind": "errand",
    "steps": [
     {
      "kind": "give_to",
-     "label": "fvs_show_page",
+     "label": "fvs_agnes_archive_0",
      "person": "agnes",
      "item": "journal_page_one",
      "n": 1
@@ -391,14 +393,10 @@
     {
      "kind": "friendship",
      "person": "agnes",
-     "n": 250
-    },
-    {
-     "kind": "rumor",
-     "landmark": "broken_bridge",
-     "job": "find_bridge"
+     "n": 150
     }
    ],
+   "_tf": "0.10.11",
    "keep_items": true
   },
   {
@@ -431,7 +429,9 @@
      "kind": "money",
      "n": 30
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "bev_candles",
@@ -463,7 +463,9 @@
      "kind": "money",
      "n": 45
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "bev_painted_stones",
@@ -495,7 +497,9 @@
      "kind": "money",
      "n": 40
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "gus_planks",
@@ -532,7 +536,9 @@
      "skill": "woodcraft",
      "n": 50
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "gus_hand",
@@ -565,7 +571,9 @@
       "nails": 10
      }
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "sol_pond_sketch",
@@ -576,19 +584,20 @@
    "appears": "met:sol and site_open:kettle_pond",
    "name": "fv_sol_pond_sketch",
    "note": "fvnote_sol_pond_sketch",
-   "size": "medium",
+   "size": "small",
    "season": "until_done",
+   "kind": "errand",
    "steps": [
     {
      "kind": "survey",
-     "label": "fvs_survey_pond",
+     "label": "fvs_sol_pond_sketch_0",
      "at": "spawn:pond",
      "r": 10,
      "weather": "clear"
     },
     {
      "kind": "talk_to",
-     "label": "fvs_tell_sol",
+     "label": "fvs_sol_pond_sketch_1",
      "person": "sol",
      "topic": "pond_sketch"
     }
@@ -597,13 +606,7 @@
     {
      "kind": "friendship",
      "person": "sol",
-     "n": 200
-    },
-    {
-     "kind": "things",
-     "items": {
-      "pond_painting": 1
-     }
+     "n": 150
     }
    ],
    "_tf": "0.10.11"
@@ -638,7 +641,9 @@
      "kind": "money",
      "n": 30
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "lyle_lunch",
@@ -670,7 +675,9 @@
      "kind": "money",
      "n": 50
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "lyle_parcel",
@@ -713,7 +720,9 @@
      "kind": "money",
      "n": 30
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "esme_rose_hips",
@@ -745,7 +754,9 @@
      "kind": "money",
      "n": 20
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "esme_candle",
@@ -773,7 +784,9 @@
      "person": "esme",
      "n": 150
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "pip_ranger_test",
@@ -781,28 +794,21 @@
    "giver": "townsfolk",
    "from": "pip",
    "offer": "ask",
-   "appears": "met:pip and hearts:pip:1",
+   "appears": "hearts:pip:6",
    "name": "fv_pip_ranger_test",
    "note": "fvnote_pip_ranger_test",
-   "size": "medium",
+   "size": "small",
    "season": "until_done",
+   "kind": "company",
    "steps": [
     {
-     "kind": "talk_to",
-     "label": "fvs_pip_start",
-     "person": "pip",
-     "topic": "ranger_test"
-    },
-    {
-     "kind": "survey",
-     "label": "fvs_pip_survey",
-     "at": "spawn:fork",
-     "r": 10,
-     "before": 1080
+     "kind": "trip",
+     "label": "fvs_pip_ranger_test_0",
+     "person": "pip"
     },
     {
      "kind": "talk_to",
-     "label": "fvs_pip_done",
+     "label": "fvs_pip_ranger_test_1",
      "person": "pip",
      "topic": "ranger_test"
     }
@@ -811,13 +817,7 @@
     {
      "kind": "friendship",
      "person": "pip",
-     "n": 150
-    },
-    {
-     "kind": "things",
-     "items": {
-      "pip_drawing": 1
-     }
+     "n": 200
     }
    ],
    "_tf": "0.10.11"
@@ -854,7 +854,9 @@
       "stones": 1
      }
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_berries",
@@ -893,7 +895,9 @@
       "butter": 2
      }
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
   },
   {
    "id": "dot_shelves",
@@ -927,7 +931,751 @@
       "eggs": 6
      }
     }
-   ]
+   ],
+   "retired": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wren_mint",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "wren",
+   "offer": "board",
+   "appears": "met:wren and season:summer",
+   "name": "fv_wren_mint",
+   "note": "fvnote_wren_mint",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "find_thing",
+     "label": "fvs_wren_mint_0",
+     "item": "wild_mint",
+     "at": "{at}"
+    },
+    {
+     "kind": "give_to",
+     "label": "fvs_wren_mint_1",
+     "person": "wren",
+     "item": "wild_mint",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "wren",
+     "n": 100
+    },
+    {
+     "kind": "money",
+     "n": 25
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "rosa_sunday_supper",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "rosa",
+   "offer": "ask",
+   "appears": "met:rosa and hearts:rosa:2",
+   "name": "fv_rosa_sunday_supper",
+   "note": "fvnote_rosa_sunday_supper",
+   "size": "small",
+   "season": "until_done",
+   "kind": "company",
+   "steps": [
+    {
+     "kind": "spend",
+     "label": "fvs_rosa_sunday_supper_0",
+     "person": "rosa"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "rosa",
+     "n": 150
+    },
+    {
+     "kind": "friendship",
+     "person": "teo",
+     "n": 80
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "teo_first_listener",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "teo",
+   "offer": "ask",
+   "appears": "hearts:teo:3",
+   "name": "fv_teo_first_listener",
+   "note": "fvnote_teo_first_listener",
+   "size": "small",
+   "season": "until_done",
+   "kind": "company",
+   "steps": [
+    {
+     "kind": "spend",
+     "label": "fvs_teo_first_listener_0",
+     "person": "teo"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "teo",
+     "n": 200
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "marge_soup",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "marge",
+   "offer": "board",
+   "appears": "met:marge and season:autumn",
+   "name": "fv_marge_soup",
+   "note": "fvnote_marge_soup",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_marge_soup_0",
+     "person": "marge",
+     "item": "hot_soup",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "marge",
+     "n": 120
+    },
+    {
+     "kind": "friendship",
+     "person": "nell",
+     "n": 60
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "nell_pitch",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "nell",
+   "offer": "board",
+   "appears": "met:nell",
+   "name": "fv_nell_pitch",
+   "note": "fvnote_nell_pitch",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_nell_pitch_0",
+     "person": "nell",
+     "item": "pine_resin",
+     "n": 3
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "nell",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 30
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "nell_somewhere_else",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "nell",
+   "offer": "ask",
+   "appears": "hearts:nell:3",
+   "name": "fv_nell_somewhere_else",
+   "note": "fvnote_nell_somewhere_else",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_nell_somewhere_else_0",
+     "person": "marge",
+     "topic": "nell_leaving"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_nell_somewhere_else_1",
+     "person": "wren",
+     "topic": "nell_leaving"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_nell_somewhere_else_2",
+     "person": "rosa",
+     "topic": "nell_leaving"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_nell_somewhere_else_3",
+     "person": "nell",
+     "topic": "nell_leaving"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "nell",
+     "n": 180
+    }
+   ],
+   "_tf": "0.10.11",
+   "any_order": true
+  },
+  {
+   "id": "agnes_tower_keeper",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "agnes",
+   "offer": "board",
+   "appears": "met:agnes and site_open:static_tower",
+   "name": "fv_agnes_tower_keeper",
+   "note": "fvnote_agnes_tower_keeper",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_agnes_tower_keeper_0",
+     "person": "gus",
+     "topic": "tower_keeper"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_agnes_tower_keeper_1",
+     "person": "marge",
+     "topic": "tower_keeper"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_agnes_tower_keeper_2",
+     "person": "agnes",
+     "topic": "tower_keeper"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "agnes",
+     "n": 150
+    },
+    {
+     "kind": "money",
+     "n": 30
+    }
+   ],
+   "_tf": "0.10.11",
+   "any_order": true
+  },
+  {
+   "id": "bev_window",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "bev",
+   "offer": "board",
+   "appears": "met:bev",
+   "name": "fv_bev_window",
+   "note": "fvnote_bev_window",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_bev_window_0",
+     "person": "bev",
+     "item": "stones",
+     "n": 3
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "bev",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 25
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bev_settle_it",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "bev",
+   "offer": "ask",
+   "appears": "hearts:bev:2",
+   "name": "fv_bev_settle_it",
+   "note": "fvnote_bev_settle_it",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_bev_settle_it_0",
+     "person": "marge",
+     "topic": "flood_72"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_bev_settle_it_1",
+     "person": "lyle",
+     "topic": "flood_72"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_bev_settle_it_2",
+     "person": "bev",
+     "topic": "flood_72"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_bev_settle_it_3",
+     "person": "agnes",
+     "topic": "flood_72"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "bev",
+     "n": 120
+    },
+    {
+     "kind": "friendship",
+     "person": "agnes",
+     "n": 80
+    }
+   ],
+   "_tf": "0.10.11",
+   "any_order": true
+  },
+  {
+   "id": "gus_cedar",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "gus",
+   "offer": "board",
+   "appears": "met:gus",
+   "name": "fv_gus_cedar",
+   "note": "fvnote_gus_cedar",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "find_thing",
+     "label": "fvs_gus_cedar_0",
+     "item": "cedar_bough",
+     "at": "{at}"
+    },
+    {
+     "kind": "give_to",
+     "label": "fvs_gus_cedar_1",
+     "person": "gus",
+     "item": "cedar_bough",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "gus",
+     "n": 150
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gus_chair",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "gus",
+   "offer": "ask",
+   "appears": "hearts:gus:2",
+   "name": "fv_gus_chair",
+   "note": "fvnote_gus_chair",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_gus_chair_0",
+     "person": "bev",
+     "topic": "the_chair"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_gus_chair_1",
+     "person": "wren",
+     "topic": "the_chair"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_gus_chair_2",
+     "person": "gus",
+     "topic": "the_chair"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "gus",
+     "n": 150
+    },
+    {
+     "kind": "things",
+     "items": {
+      "deco_rocking_chair": 1
+     },
+     "label": "fvr_porch_chair"
+    }
+   ],
+   "_tf": "0.10.11",
+   "any_order": true
+  },
+  {
+   "id": "sol_edge",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "sol",
+   "offer": "ask",
+   "appears": "hearts:sol:6",
+   "name": "fv_sol_edge",
+   "note": "fvnote_sol_edge",
+   "size": "small",
+   "season": "until_done",
+   "kind": "company",
+   "steps": [
+    {
+     "kind": "trip",
+     "label": "fvs_sol_edge_0",
+     "person": "sol"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "sol",
+     "n": 250
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "lyle_bunting",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "lyle",
+   "offer": "board",
+   "appears": "met:lyle",
+   "name": "fv_lyle_bunting",
+   "note": "fvnote_lyle_bunting",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "collect",
+     "label": "fvs_lyle_bunting_0",
+     "item": "bunting",
+     "place": "town_hall"
+    },
+    {
+     "kind": "give_to",
+     "label": "fvs_lyle_bunting_1",
+     "person": "lyle",
+     "item": "bunting",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "lyle",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 30
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "lyle_weathervane",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "lyle",
+   "offer": "board",
+   "appears": "met:lyle",
+   "name": "fv_lyle_weathervane",
+   "note": "fvnote_lyle_weathervane",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_lyle_weathervane_0",
+     "person": "bev",
+     "topic": "weathervane"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_lyle_weathervane_1",
+     "person": "pip",
+     "topic": "weathervane"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_lyle_weathervane_2",
+     "person": "gus",
+     "topic": "weathervane"
+    },
+    {
+     "kind": "find_thing",
+     "label": "fvs_lyle_weathervane_3",
+     "item": "weathervane",
+     "at": "static_tower"
+    },
+    {
+     "kind": "give_to",
+     "label": "fvs_lyle_weathervane_4",
+     "person": "lyle",
+     "item": "weathervane",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "lyle",
+     "n": 180
+    },
+    {
+     "kind": "money",
+     "n": 40
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "esme_willow_water",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "esme",
+   "offer": "board",
+   "appears": "met:esme and site_open:kettle_pond",
+   "name": "fv_esme_willow_water",
+   "note": "fvnote_esme_willow_water",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "survey",
+     "label": "fvs_esme_willow_water_0",
+     "at": "spawn:pond",
+     "r": 10,
+     "before": 420
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_esme_willow_water_1",
+     "person": "esme",
+     "topic": "willow_water"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "esme",
+     "n": 120
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "esme_cards",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "esme",
+   "offer": "ask",
+   "appears": "hearts:esme:2",
+   "name": "fv_esme_cards",
+   "note": "fvnote_esme_cards",
+   "size": "small",
+   "season": "until_done",
+   "kind": "company",
+   "steps": [
+    {
+     "kind": "spend",
+     "label": "fvs_esme_cards_0",
+     "person": "esme"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "esme",
+     "n": 180
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pip_proof",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "pip",
+   "offer": "board",
+   "appears": "met:pip",
+   "name": "fv_pip_proof",
+   "note": "fvnote_pip_proof",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_pip_proof_0",
+     "person": "pip",
+     "item": "feather_crow",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "pip",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 15
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "dot_pressed",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "dot",
+   "offer": "board",
+   "appears": "met:dot and season:summer",
+   "name": "fv_dot_pressed",
+   "note": "fvnote_dot_pressed",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_dot_pressed_0",
+     "person": "dot",
+     "item": "wildflower_bunch",
+     "n": 3
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "dot",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 25
+    }
+   ],
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "dot_return_to_sender",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "dot",
+   "offer": "ask",
+   "appears": "hearts:dot:2",
+   "name": "fv_dot_return_to_sender",
+   "note": "fvnote_dot_return_to_sender",
+   "size": "small",
+   "season": "until_done",
+   "kind": "asking",
+   "steps": [
+    {
+     "kind": "talk_to",
+     "label": "fvs_dot_return_to_sender_0",
+     "person": "agnes",
+     "topic": "the_letter"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_dot_return_to_sender_1",
+     "person": "bev",
+     "topic": "the_letter"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_dot_return_to_sender_2",
+     "person": "sol",
+     "topic": "the_letter"
+    },
+    {
+     "kind": "talk_to",
+     "label": "fvs_dot_return_to_sender_3",
+     "person": "dot",
+     "topic": "the_letter"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "dot",
+     "n": 150
+    }
+   ],
+   "_tf": "0.10.11",
+   "any_order": true
   }
  ]
 }

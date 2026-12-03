@@ -133,9 +133,28 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.13 (3 December 2026): Talking and Favors, stages 4 and 5: slow time and the weird
+
+The last two stages of Mark's Talking and Favors spec. Full notes in `docs/status/talking_stages_1_5_status.md`.
+
+**Slow time** (`scripts/town/slow_time.gd`):
+- **Spend time with…** Someone free says yes; someone working names a time and place.
+  - The talk comes in beats: listen, ask more, share, or lighten it up. Each person warms to some more than others.
+  - It goes deeper with hearts, at their best setting, on a day off and on the first snow.
+  - Once per person a day.
+- **Invitations** from 2 hearts: supper, coffee, a creek walk, fishing or the square's bench. There's a reminder that morning; a missed plan is met kindly.
+- **Park trips** from 6 hearts: a friend walks behind you on the trail to a site. Pip goes only to the forest edge and is home before dusk.
+- **Postcards** from every site and festival, sent through Dot and pinned up in their rooms. Up to eight; the oldest goes in a drawer.
+- **The Humdrum Hour:** Fridays 7 to 8 pm on any radio, a new 80g camp radio included. Call in from the tower and the whole town hears at once.
+- **The 26 favors reworked:** 13 errands, 7 asking around and 6 company, two per person. The old ones are kept only so favors under way can finish.
+
+**The weird** (`scripts/town/weird.gd`): small oddities that become topics, a strange side for each townsperson, three town mysteries built from pieces, and odd Gazette items and Hour calls. All are spoiler rows (`data/content/spoiler_talk.json`), from the local spoiler file; none appear in status notes or sample lines.
+
+Tests: `tests/test_talking_s45.gd` (12 tests, one plays all 26 favors to the end on a working day and a day off), plus a secrecy test.
+
 ### 0.10.12 (3 December 2026): Talking and Favors, stages 2 and 3: meeting people and talking
 
-The second and third stages of Mark's Talking and Favors spec. Full notes in `docs/status/talking_stages_1_3_status.md`.
+The second and third stages of Mark's Talking and Favors spec. Full notes in `docs/status/talking_stages_1_5_status.md`.
 
 **Meeting people** (`scripts/town/meeting.gd`):
 - **F waves.** Whoever you face, up to about half a screen away, answers in character and waits about 20 minutes. Visitors in the park wave back.

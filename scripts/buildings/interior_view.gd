@@ -18,6 +18,7 @@ var _people: Dictionary = {}   # townsperson id -> Node2D, in a town shop's room
 var _anim_t: float = 0.0       # Phase 7d: furniture with frames (the rotisserie) turns
 var _anim_k: int = 0
 var _parcels: int = 0          # parcels drawn on the post office counter
+var _cards_node: Node2D        # postcards pinned up in a townsperson's room
 # Phase 7d: where the gifts stand on the collector's shelf (its four
 # boards, top to bottom: spring, summer, autumn, winter), in the picture.
 const SHELF_BOARDS := [28, 38, 48, 57]
@@ -175,6 +176,26 @@ func refresh() -> void:
 			_fill_shelf(spr)
 		if art_name == "int_post_counter":
 			_fill_parcels(spr)
+	_pin_cards()
+
+
+## Postcards the ranger sent, pinned up where their person lives or works.
+func _pin_cards() -> void:
+	if _cards_node == null:
+		_cards_node = Node2D.new()
+		_cards_node.z_index = 1
+		add_child(_cards_node)
+	for c: Node in _cards_node.get_children():
+		c.queue_free()
+	if session.slow == null or not session.in_town_room():
+		return
+	var cards: Array = session.slow.cards_in(current)
+	for k in cards.size():
+		var g := Sprite2D.new()
+		g.texture = Art.texture(str(session.content.row("items", str(cards[k]))["icon"]))
+		g.scale = Vector2(0.5, 0.5)
+		g.position = Vector2(24 + k * 10, 26 + (k % 2) * 4)
+		_cards_node.add_child(g)
 
 
 ## Parcels waiting for the ranger, as boxes on the post office counter,

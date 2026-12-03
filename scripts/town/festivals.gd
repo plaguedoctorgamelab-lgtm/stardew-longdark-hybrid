@@ -141,6 +141,7 @@ func end() -> void:
 	var id := active
 	active = ""
 	attended[_key(id)] = true
+	g.slow.give_card(id)
 	g.clothes_changed.emit()
 	var to := int(row(id)["end"])
 	if g.clock.minute < to:

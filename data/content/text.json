@@ -6924,11 +6924,13 @@
   },
   {
    "id": "fv_wren_rumor_run",
-   "text": "Wren's Rumor Run"
+   "text": "Wren's Rumor Run",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_wren_rumor_run",
-   "text": "\"Bev says she heard something about the old bridge, and Agnes says Bev has it backwards. Would you ask them both? Then come tell me. For science.\" (pinned by Wren)"
+   "text": "\"Bev says the old bridge went in a storm, Agnes says a flood, and Marge won't say. Would you ask all three? Then come tell me. For science.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_rosa_onions",
@@ -6936,11 +6938,13 @@
   },
   {
    "id": "fv_rosa_wild_onions",
-   "text": "Rosa's Spring Onions"
+   "text": "Wild Onions for Rosa",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_rosa_wild_onions",
-   "text": "WANTED: wild onions, six, for the first green salsa of the year. Casa Luna pays in tamales. - R. Mendoza"
+   "text": "\"Wild onions, mijo. They grow in the grass in spring. Six. Not five. Six.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_soup_marge",
@@ -6968,11 +6972,13 @@
   },
   {
    "id": "fv_teo_notebook",
-   "text": "Teo's Missing Notebook"
+   "text": "Teo's Missing Notebook",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_teo_notebook",
-   "text": "\"I had a notebook. Songs, mostly. Not good ones. I think it fell out of my bag on the park road. Don't read it. Please.\""
+   "text": "\"I lost my notebook. Songs. Along the park road, I think. Could you, um. If you see it.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_teo_reeds",
@@ -7008,11 +7014,13 @@
   },
   {
    "id": "fv_marge_old_route",
-   "text": "Marge's Old Route"
+   "text": "Marge's Old Route",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_marge_old_route",
-   "text": "\"I used to climb up past that tower. Forty years ago. Go and look from there for me, would you? Take a survey. Tell me if it's how I remember.\""
+   "text": "\"I used to guide a route past the tower. Haven't walked it in years. Walk it with me.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_nell_fiddleheads",
@@ -7048,11 +7056,13 @@
   },
   {
    "id": "fv_agnes_archive",
-   "text": "What the Archive Doesn't Say"
+   "text": "What the Archive Doesn't Say",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_agnes_archive",
-   "text": "\"The archive has nothing from the last ranger's first year. Nothing. If you ever find a page of their journal, bring it to me. I'll copy it and give it straight back.\""
+   "text": "\"The last ranger's first journal page. If you find it, may I copy it? For the archive. I'll give it back.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_agnes_cards",
@@ -7124,11 +7134,13 @@
   },
   {
    "id": "fv_sol_pond_sketch",
-   "text": "A Sketch of the Pond"
+   "text": "A Sketch of the Pond",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_sol_pond_sketch",
-   "text": "\"I paint the park from photographs. I've never quite dared to go in. Would you survey the pond for me, on a clear day? I want the light right.\""
+   "text": "\"Would you sketch Kettle Pond for me, on a clear day? Just the shape of it. And the color. Mostly the color.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_sol_flowers",
@@ -7208,11 +7220,13 @@
   },
   {
    "id": "fv_pip_ranger_test",
-   "text": "Pip's Ranger Test"
+   "text": "Pip's Ranger Test",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvnote_pip_ranger_test",
-   "text": "\"Can I come to the forest edge with you? Just to the edge! And you show me a survey, and that's my ranger test. Before dark. Gran says before dark.\""
+   "text": "\"I made you a ranger test. It's outside. Walk me to the forest edge and back before dusk, and I'll ask you the questions on the way.\"",
+   "_tf": "0.10.11"
   },
   {
    "id": "fvs_pip_berries",
@@ -18113,6 +18127,1191 @@
   {
    "id": "talk_bye",
    "text": "Never mind",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_spend",
+   "text": "Spend time with…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_invite",
+   "text": "Invite…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_already",
+   "text": "\"We had our talk today, I think. Tomorrow?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_later_any",
+   "text": "\"Not now, I'm in the middle of things. Later?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_scene_head",
+   "text": "Time with {name}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_resp_listen",
+   "text": "Listen",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_resp_ask",
+   "text": "Ask more",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_resp_share",
+   "text": "Share something of your own",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_resp_lighten",
+   "text": "Lighten it up",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_react_any",
+   "text": "They smile.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_trip_home",
+   "text": "You walk home together along the trail, talking about nothing much.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "st_got_minute",
+   "text": "\"Got a minute?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_title",
+   "text": "Invite {name} to…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_day_title",
+   "text": "When?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_today",
+   "text": "Today",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_tomorrow",
+   "text": "Tomorrow",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_day_after",
+   "text": "The day after",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_yes",
+   "text": "\"{what}? Lovely. {day}, {time}. I'll be there.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_suggest",
+   "text": "\"{day}? I'm working that day otherwise. {day} suits.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_already",
+   "text": "\"We've already got plans that day.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_reminder",
+   "text": "Today: {what} with {name}, at {time}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_missed_any",
+   "text": "\"Figured the forest got you. Next time.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_trip_to",
+   "text": "A park trip to {site}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_forest_edge",
+   "text": "the forest edge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "trip_start",
+   "text": "{name} falls in beside you. \"{site}, then. Lead on.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "trip_weather",
+   "text": "{name} looks at the sky. \"Weather's turning. Let's head back. No harm done.\" You walk home together.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "trip_pip_home",
+   "text": "\"Grandma says home before dusk!\" You walk Pip back to the gate, right on time.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_got",
+   "text": "A postcard for your collection: {card}.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_posted",
+   "text": "Dot franks it with a flourish. \"First class. {name} will have it by breakfast.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_send",
+   "text": "Send a postcard",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_choose",
+   "text": "Which postcard?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_to",
+   "text": "To whom?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_none",
+   "text": "You've no postcards to send. Each site you open gives one.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "pc_thanks_any",
+   "text": "\"Your {card}'s pinned up. I look at it every day.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_title",
+   "text": "The Humdrum Hour",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_open",
+   "text": "\"Good evening, Humdrum. This is Wren, and this is the Hour.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_no_news",
+   "text": "\"A quiet week. Which in Humdrum is the news.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_weather",
+   "text": "\"And now the weather, as Marge sees it.\" {line}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_any",
+   "text": "Marge: \"Fine till it isn't. Take a layer.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_rain",
+   "text": "Marge: \"Rain. Wet. Boots.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_storm",
+   "text": "Marge: \"Storm. Stay in. I mean it.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_snow",
+   "text": "Marge: \"Snow. Layers. Not cotton.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_fog",
+   "text": "Marge: \"Fog. Stay on trail.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_marge_clear",
+   "text": "Marge: \"Clear. Go somewhere.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_song",
+   "text": "(A song plays. Wren hums along, off the beat.)",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_signoff",
+   "text": "\"That's the Hour. Lock up, look up, and go easy. Night, Humdrum.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_news",
+   "text": "\"News from the week: {line}\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_called_in",
+   "text": "You tell the whole town about {story}. Wren says, \"Well! You heard it here first, Humdrum.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_callin_title",
+   "text": "Call in to the Hour: tell about…",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_wren_missed",
+   "text": "\"You missed the Hour! Best bit was Gus calling in. Two words. Iconic.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hh_not_on",
+   "text": "Static, and a weather report. The Humdrum Hour is on Fridays, 7 pm to 8 pm.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_kind_spend",
+   "text": "Spend time",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "jt_kind_trip",
+   "text": "A park trip",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvr_porch_chair",
+   "text": "A porch chair for the station",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_supper",
+   "text": "Supper at Casa Luna",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_coffee",
+   "text": "Coffee at the Percolator",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_creek_walk",
+   "text": "A walk by Dusk Creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_fishing",
+   "text": "Fishing off the footbridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_bench",
+   "text": "The square's bench at dusk",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "inv_park_trip",
+   "text": "A park trip",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_kettle_pond",
+   "text": "Postcard: Kettle Pond",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_kettle_pond",
+   "text": "A postcard of Kettle Pond. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_outlook",
+   "text": "Postcard: Outlook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_outlook",
+   "text": "A postcard of Outlook. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_old_cabin",
+   "text": "Postcard: Old Cabin",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_old_cabin",
+   "text": "A postcard of Old Cabin. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_static_tower",
+   "text": "Postcard: Static Tower",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_static_tower",
+   "text": "A postcard of Static Tower. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_river_landing",
+   "text": "Postcard: River Landing",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_river_landing",
+   "text": "A postcard of River Landing. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_logging_camp",
+   "text": "Postcard: Logging Camp",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_logging_camp",
+   "text": "A postcard of Logging Camp. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_beaver_ponds",
+   "text": "Postcard: Beaver Ponds",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_beaver_ponds",
+   "text": "A postcard of Beaver Ponds. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_lantern_night",
+   "text": "Postcard: Lantern Night",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_lantern_night",
+   "text": "A postcard of Lantern Night. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_midsummer",
+   "text": "Postcard: Midsummer",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_midsummer",
+   "text": "A postcard of Midsummer. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_samhain",
+   "text": "Postcard: Samhain",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_samhain",
+   "text": "A postcard of Samhain. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_pc_big_foot_supper",
+   "text": "Postcard: Big Foot Supper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_pc_big_foot_supper",
+   "text": "A postcard of Big Foot Supper. Send it through Dot to someone in town.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_wild_mint",
+   "text": "Wild mint",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_wild_mint",
+   "text": "A handful of wild mint from beside the trail. For Wren.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_cedar_bough",
+   "text": "Cedar bough",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_cedar_bough",
+   "text": "A fallen cedar bough, fragrant. For Gus.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_bunting",
+   "text": "Bunting",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_bunting",
+   "text": "A parcel of festival bunting for the square. Pink. Salmon, the mayor says.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_camp_radio",
+   "text": "Camp radio",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_camp_radio",
+   "text": "A small radio for nights out: the forecast, and the Humdrum Hour on Fridays.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_rumor_run_0",
+   "text": "Ask Bev about the old bridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_rumor_run_1",
+   "text": "Ask Agnes about the old bridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_rumor_run_2",
+   "text": "Ask Marge about the old bridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_rumor_run_3",
+   "text": "Tell Wren what you found",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_mint_0",
+   "text": "Find the wild mint by the trail",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_wren_mint_1",
+   "text": "Bring Wren the mint",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_wren_mint",
+   "text": "Mint for the Menu",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_wren_mint",
+   "text": "\"I want to do a summer drink with wild mint. There's a patch by the trail somewhere. Bring me a handful? I'll name it after you.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_rosa_wild_onions_0",
+   "text": "Bring Rosa six wild onions",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_rosa_sunday_supper_0",
+   "text": "Sit down to supper with Rosa and Teo, after the rush",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_rosa_sunday_supper",
+   "text": "Sunday Supper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_rosa_sunday_supper",
+   "text": "\"Sunday, after the rush. Supper at the kitchen table, you, me and Teo. No arguing.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_teo_notebook_0",
+   "text": "Find Teo's notebook on the trail",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_teo_notebook_1",
+   "text": "Give Teo his notebook",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_teo_first_listener_0",
+   "text": "Sit with Teo on the footbridge, late",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_teo_first_listener",
+   "text": "First Listener",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_teo_first_listener",
+   "text": "\"Would you, um. Sit with me on the footbridge, late? I want to play something for someone. For the first time.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_marge_soup_0",
+   "text": "Bring Marge something hot",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_marge_soup",
+   "text": "Soup for Marge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_marge_soup",
+   "text": "\"Marge is laid up with a cold and says she isn't. Take her something hot? Don't tell her it was my idea.\" (Pinned by Nell.)",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_marge_old_route_0",
+   "text": "Walk part of Marge's old route with her",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_nell_pitch_0",
+   "text": "Bring Nell three lumps of pine pitch",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_nell_pitch",
+   "text": "Pitch for the Ropes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_nell_pitch",
+   "text": "\"Pine pitch, for my ropes. Three lumps. Don't tell Mom what it's for.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_nell_somewhere_else_0",
+   "text": "Ask Marge about Nell leaving",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_nell_somewhere_else_1",
+   "text": "Ask Wren about Nell leaving",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_nell_somewhere_else_2",
+   "text": "Ask Rosa about Nell leaving",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_nell_somewhere_else_3",
+   "text": "Tell Nell what they said",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_nell_somewhere_else",
+   "text": "Somewhere Else",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_nell_somewhere_else",
+   "text": "\"Ask around what people would say if I left. Then tell me honestly. Honestly.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_agnes_archive_0",
+   "text": "Lend Agnes the first journal page",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_agnes_tower_keeper_0",
+   "text": "Ask Gus about the tower's keeper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_agnes_tower_keeper_1",
+   "text": "Ask Marge about the tower's keeper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_agnes_tower_keeper_2",
+   "text": "Tell Agnes what you found",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_agnes_tower_keeper",
+   "text": "The Tower Keeper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_agnes_tower_keeper",
+   "text": "\"Someone kept the Static Tower, long ago. The archive has a gap. Find out who remembers the keeper.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_bev_window_0",
+   "text": "Bring Bev three handsome stones",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_bev_window",
+   "text": "Something for the Window",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_bev_window",
+   "text": "\"Three handsome stones for my window display. Handsome. Not just any stones. Well, any stones.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_bev_settle_it_0",
+   "text": "Ask Marge about the flood",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_bev_settle_it_1",
+   "text": "Ask the mayor about the flood",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_bev_settle_it_2",
+   "text": "Tell Bev the whole story",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_bev_settle_it_3",
+   "text": "Tell Agnes the whole story",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_bev_settle_it",
+   "text": "Settle It",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_bev_settle_it",
+   "text": "\"Agnes says the flood was '71. It was '72. Find out who's right. It's me.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_gus_cedar_0",
+   "text": "Find a fallen cedar bough by the trail",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_gus_cedar_1",
+   "text": "Bring Gus the cedar",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_gus_cedar",
+   "text": "Good Cedar",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_gus_cedar",
+   "text": "\"... Cedar. A fallen bough, by the trail. For a special piece.\" (In Gus's square capitals.)",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_gus_chair_0",
+   "text": "Ask Bev about the chair",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_gus_chair_1",
+   "text": "Ask Wren about the chair",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_gus_chair_2",
+   "text": "Tell Gus who it's for",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_gus_chair",
+   "text": "Who Ordered the Chair?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_gus_chair",
+   "text": "\"... Chair order. No name. Find out who it's for.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_sol_pond_sketch_0",
+   "text": "Survey Kettle Pond on a clear day",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_sol_pond_sketch_1",
+   "text": "Bring Sol the sketch",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_sol_edge_0",
+   "text": "Take Sol into the park for the first time",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_sol_edge",
+   "text": "The Edge of It",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_sol_edge",
+   "text": "\"Would you take me to the edge of the park? Just the edge. I've never quite dared.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_bunting_0",
+   "text": "Collect the bunting from Dot",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_bunting_1",
+   "text": "Bring the mayor the bunting",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_lyle_bunting",
+   "text": "Bunting for the Square",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_lyle_bunting",
+   "text": "\"The bunting has come! Well, it's at the post office. Collect it from Dot and bring it to me, and we'll hang it before the festival.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_weathervane_0",
+   "text": "Ask Bev about the weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_weathervane_1",
+   "text": "Ask Pip about the weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_weathervane_2",
+   "text": "Ask Gus about the weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_weathervane_3",
+   "text": "Find the weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_lyle_weathervane_4",
+   "text": "Bring the weathervane to the mayor",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_lyle_weathervane",
+   "text": "Who Took the Weathervane?",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_lyle_weathervane",
+   "text": "\"Ranger, the bandstand's weathervane is gone. A perfectly ordinary disappearance, I'm sure. Would you ask around?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_esme_willow_water_0",
+   "text": "Visit Kettle Pond before 7 am",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_esme_willow_water_1",
+   "text": "Tell Esme how the pond was",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_esme_willow_water",
+   "text": "Willow Water",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_esme_willow_water",
+   "text": "\"Water from Kettle Pond, collected at dawn. For the willow. It likes to know how the pond is.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_esme_cards_0",
+   "text": "Sit with Esme on the caravan steps at dusk",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_esme_cards",
+   "text": "Cards at Dusk",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_esme_cards",
+   "text": "\"Sit with me on the steps at dusk. I'll read the cards for you. Free. Just this once.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_pip_proof_0",
+   "text": "Bring Pip a feather from the park",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_pip_proof",
+   "text": "Proof!",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_pip_proof",
+   "text": "\"I need PROOF for the cryptid log. A feather. From the park. Any feather. A big one if you can.\" (In crayon.)",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_pip_ranger_test_0",
+   "text": "Walk Pip to the forest edge and back, before dusk",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_pip_ranger_test_1",
+   "text": "Hear Pip's verdict",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_dot_pressed_0",
+   "text": "Bring Dot three bunches of wildflowers",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_dot_pressed",
+   "text": "Pressed and Posted",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_dot_pressed",
+   "text": "\"Pressed flowers, Ranger, from the park, three bunches. I make cards of them for the counter.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_dot_return_to_sender_0",
+   "text": "Ask Agnes about the letter",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_dot_return_to_sender_1",
+   "text": "Ask Bev about the letter",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_dot_return_to_sender_2",
+   "text": "Ask Sol about the letter",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvs_dot_return_to_sender_3",
+   "text": "Tell Dot what you found",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_dot_return_to_sender",
+   "text": "Return to Sender",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fvnote_dot_return_to_sender",
+   "text": "\"A letter with a smudged name. I can't deliver it and I can't return it. Would you ask around whose it is?\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_nell_leaving",
+   "text": "Nell leaving",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_nell_leaving",
+   "text": "Nell wants to know what the town would say if she left.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_tower_keeper",
+   "text": "the tower's old keeper",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_tower_keeper",
+   "text": "Someone kept the Static Tower, long ago.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_the_chair",
+   "text": "the chair with no name",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_the_chair",
+   "text": "Gus has a chair order with no name on it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_weathervane",
+   "text": "the missing weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_weathervane",
+   "text": "The copper fox is gone from the bandstand.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_willow_water",
+   "text": "willow water",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_willow_water",
+   "text": "Esme's willow likes to know how the pond is.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_the_letter",
+   "text": "the smudged letter",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_note_the_letter",
+   "text": "A letter Dot can neither deliver nor return.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wd_piece",
+   "text": "In your notebook: {line}",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wd_clicked",
+   "text": "The pieces of {name} line up in your notebook. Something is ready to happen.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wd_vane",
+   "text": "On the bandstand, the copper fox has turned to point toward {toward}. Nobody remarks on it.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_clock",
+   "text": "the four-minute clock",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_hat",
+   "text": "the mayor's hat",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_private_rain",
+   "text": "the rain on Sol's house",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_backward_creek",
+   "text": "the backward creek",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_bandstand_note",
+   "text": "the bandstand's note",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_town_cat",
+   "text": "the town cat",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_wandering_book",
+   "text": "the wandering book",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_extra_plank",
+   "text": "the footbridge's planks",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_first_lamp",
+   "text": "the first lamp",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_early_cups",
+   "text": "Wren's early cups",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_snow_upward",
+   "text": "the snow going up",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_snow_globe",
+   "text": "Bev's snow globe",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_leaning_willow",
+   "text": "the leaning willow",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_warm_bench",
+   "text": "the warm bench",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_vane_rooftop",
+   "text": "the weathervane on the rooftops",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_thank_you",
+   "text": "the thank-you notes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_fog_walkers",
+   "text": "the fog walkers",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_mailbox_leaf",
+   "text": "the pressed leaf",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_postcard_swap",
+   "text": "the changed postcard",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_name_trick",
+   "text": "how Esme knew your name",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_wren",
+   "text": "Wren's knowing",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_rosa",
+   "text": "Rosa's spice jars",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_teo",
+   "text": "the creek that listens",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_marge",
+   "text": "Marge's cold stone",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_nell",
+   "text": "Nell's sleep-climbing",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_agnes",
+   "text": "folder 0",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_bev",
+   "text": "Bev being early",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_gus",
+   "text": "wood that answers",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_sol",
+   "text": "Sol's paintings",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_lyle",
+   "text": "where the mayor came from",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_esme",
+   "text": "the empty space in the photo",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_pip",
+   "text": "Pip's cryptid log",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_side_dot",
+   "text": "the Early drawer",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_mystery_a",
+   "text": "the weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_mystery_b",
+   "text": "the four minutes",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "topic_odd_mystery_c",
+   "text": "the letter nobody sent",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_weathervane",
+   "text": "Copper weathervane",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_weathervane",
+   "text": "The bandstand's copper fox. For the mayor.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_copper_fox",
+   "text": "Small copper fox",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "item_desc_copper_fox",
+   "text": "A small copper fox for the station mantel. It always seems to be facing somewhere interesting.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "kind_postcard",
+   "text": "Postcard",
    "_tf": "0.10.11"
   }
  ]

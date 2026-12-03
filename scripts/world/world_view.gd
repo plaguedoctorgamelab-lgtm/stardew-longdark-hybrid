@@ -750,7 +750,26 @@ func _draw_garden_mark() -> void:
 	_garden_mark.draw_rect(r, Color(1.0, 0.97, 0.85, a), false, 1.0)
 
 
+var _friend: Node2D
+var _friend_id: String = ""
+
+
 func _process(delta: float) -> void:
+	# Talking and Favors: a friend on a park trip walks a few steps behind.
+	var fp: Vector2 = session.slow.friend_pos() if session.slow != null else Vector2.INF
+	var fid := str(session.slow.trip.get("person", "")) if session.slow != null else ""
+	if fid != _friend_id:
+		if _friend != null:
+			_friend.queue_free()
+			_friend = null
+		_friend_id = fid
+		if fid != "" and session.content.has("townsfolk", fid):
+			_friend = TownView.person_node(session, session.content.row("townsfolk", fid))
+			sort_root.add_child(_friend)
+	if _friend != null:
+		_friend.visible = fp != Vector2.INF and not session.is_indoors()
+		if fp != Vector2.INF:
+			_friend.position = (fp * TILE).round()
 	# Lost things glint when the ranger is within a few tiles.
 	var near := session.tuning.num("favors.glint_tiles")
 	for e: Array in _glints:

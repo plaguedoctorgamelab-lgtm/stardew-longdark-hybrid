@@ -1662,5 +1662,45 @@
     "visitor_question_chance": 0.25,
     "visitor_ask_tiles": 4.0,
     "chief_notice": 6
+  },
+  "slow": {
+    "_note": "Talking and Favors spec, stage 4 (scripts/town/slow_time.gd). beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; invite_hearts: invitations from; plan_early, plan_late: minutes either side of a plan's time it can be kept; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
+    "beats": 2,
+    "spend_points": 40,
+    "trip_points": 60,
+    "minutes_spend": 45,
+    "minutes_trip": 60,
+    "setting_reach_tiles": 5.0,
+    "invite_hearts": 2,
+    "plan_early": 30,
+    "plan_late": 90,
+    "trip_arrive_tiles": 6.0,
+    "pip_home_by": 1080,
+    "cards_pinned": 8,
+    "card_liked": 45,
+    "card_loved": 80,
+    "hour_weekday": 4,
+    "hour_from": 1140,
+    "hour_to": 1200
+  },
+  "weird": {
+    "_note": "Talking and Favors spec, stage 5 (scripts/town/weird.gd). Spoiler tuning; see docs/spoilers. near_tiles: how near an oddity is seen; cat_shops: where the town cat is each day, Monday first; gus_days: Gus answers this many days later; long_night_day, long_night_from: winter's day and minute; long_night_mystery, vane_mystery: their mysteries; gazette_chance, call_chance: odd items.",
+    "near_tiles": 6.0,
+    "cat_shops": [
+      "carpentry",
+      "casa_luna",
+      "library",
+      "gifts",
+      "outfitters",
+      "percolator",
+      "town_hall"
+    ],
+    "gus_days": 3,
+    "long_night_day": 25,
+    "long_night_from": 1436,
+    "long_night_mystery": "b",
+    "vane_mystery": "a",
+    "gazette_chance": 0.5,
+    "call_chance": 0.34
   }
 }

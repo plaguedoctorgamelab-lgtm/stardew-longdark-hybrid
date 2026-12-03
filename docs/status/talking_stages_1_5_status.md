@@ -1,6 +1,6 @@
-# Talking and Favors status: stages 1 to 3
+# Talking and Favors status: stages 1 to 5
 
-Versions 0.10.11 and 0.10.12, 3 December 2026. Built from Mark's `docs/Talking and Favors Spec.md` and `docs/Townsfolk Voice Sheets.md`. These are the spec's first three stages: make it work, meeting people, and talking. Stages 4 (slow time) and 5 (the weird) come later.
+Versions 0.10.11 to 0.10.13, 3 December 2026. Built from Mark's `docs/Talking and Favors Spec.md` and `docs/Townsfolk Voice Sheets.md`. All five stages: make it work, meeting people, talking, slow time (with the 26 favors reworked), and the weird.
 
 ## Stage 1: make it work (0.10.11)
 
@@ -76,6 +76,48 @@ Versions 0.10.11 and 0.10.12, 3 December 2026. Built from Mark's `docs/Talking a
   - About one party in four has a ranger question ("Which way to…?", "Is it safe to swim?"). You answer from what you know, or honestly say you're still learning.
   - A good week of waves and answers earns a line in the Chief's Sunday report.
 
+## Stage 4: slow time (0.10.13)
+
+- **Spend time with…** is in every talk menu.
+  - Ask "Got a minute?". Someone free says yes; someone working names a time and place ("Come by after close").
+  - The talk comes in beats: they say something, and you listen, ask more, share something of your own, or lighten it up. No choice is wrong, but each person warms to some more than others, and a good talk goes a step deeper.
+  - It starts deeper with more hearts, at the person's best setting (Wren's back step after close, Teo on the footbridge late, Agnes among the archive boxes…), on a day off and on the first snow.
+  - Deeper talks end with something more personal: a memory of the last ranger, or more.
+  - Worth about two chats' friendship and a journal moment. Once per person a day.
+- **Invitations** (from 2 hearts):
+  - supper at Casa Luna (a shared proper meal), coffee at the Percolator, a walk by Dusk Creek, fishing off the footbridge, or the square's bench at dusk;
+  - pick today, tomorrow or the day after; someone busy that day suggests another;
+  - there's a reminder that morning, and the plan plays as Spend time there, a step deeper;
+  - missed, they understand, and no friendship is lost.
+- **Park trips** (from 6 hearts):
+  - the friend joins you at the gate and walks behind you on the trail to a site they'd like to see, where the talk goes a step deeper;
+  - bad weather ends it cheerfully;
+  - Pip goes no further than the forest edge and is home before dusk.
+- **Postcards.**
+  - Each site and festival gives one. Send it through Dot (the post office counter's new stamp).
+  - It arrives next morning and is pinned up where they live or work. You can see the cards in their rooms.
+  - A card counts as a liked gift, or a loved one if it's a place they long for.
+  - Up to eight are pinned; the oldest goes in a drawer.
+- **The Humdrum Hour.**
+  - Wren's show is on Fridays, 7 to 8 pm, on any radio, including a new camp radio from the outfitters (80g) for nights out.
+  - It has news, your deeds, the weather as Marge sees it, a call-in, a song (silent for now), and the sign-off.
+  - Call in from the tower radio and the whole town hears your story at once.
+  - Miss it, and Wren tells you the best bit on Saturday.
+- **The 26 favors reworked:** two per person, 13 errands, 7 asking around and 6 company.
+  - Asking-around favors can be asked in any order, with the telling last; people's stories disagree.
+  - Company favors finish with a Spend time, an invitation or a park trip.
+  - The old favors stay in the game only so favors already under way can finish.
+
+## Stage 5: the weird (0.10.13)
+
+Built from the spoiler file. Mark sees only what the spec shows:
+- about 20 small oddities to witness in town, at their own times and weathers, each becoming a topic;
+- one strange side per townsperson, hinted at in a deeper Spend time and shown at the deepest;
+- three slow-burn town mysteries, built from pieces gathered by asking, telling, the Gazette, the Hour, favors and the park, each ending in a final moment;
+- odd items in the Gazette and odd calls on the Hour.
+
+Nothing is frightening, nothing is fully explained, and nothing is missable for good. None of it is named in these notes or the sample lines.
+
 ## Answers the lab chose
 
 1. **Dot.** Humdrum already had a Dot (the grocer, since 0.9.5), so the spec's Dot Fairweather is her. She moves to the post office and keeps the grocery downstairs on an honour jar. The grocery is now "The Corner Grocery".
@@ -84,9 +126,14 @@ Versions 0.10.11 and 0.10.12, 3 December 2026. Built from Mark's `docs/Talking a
    - The Chief's upkeep and trail jobs (from the second on), and the template ones, go on the station note board.
    - His story jobs (exploring) join at once, as discovered jobs do.
 4. **Signs.** Placeholder pictures until Mark's art: the existing emotes, and the gift basket for a favor.
-5. **Postcards and sending letters** come with stage 4. The post box is not yet in.
+5. **Postcards** are sent at the post office counter; the post box outside isn't in yet.
+6. **Pip's best setting** is the square's bench before dusk, not the station porch, since Pip only comes into the park on a trip.
+7. **Wild mint and Gus's cedar** are found by the trail, like lost things, so the park's forage stays as baked.
+8. **Pictures** for Spend time, postcards, the Hour and the oddities are placeholders until there's art.
 
 ## What to test
+
+(Stages 1 to 3, then 4 and 5 below.)
 
 1. Walk into Humdrum in a new game. Is the mayor waiting? Read the Who's Who on the People screen (O).
 2. Meet three people. Does each ask your name and a question? Do they remember your answer later?
@@ -98,3 +145,10 @@ Versions 0.10.11 and 0.10.12, 3 December 2026. Built from Mark's `docs/Talking a
 8. Look at someone's hearts in the talk box and on the People page. Do they match?
 9. On Sunday, read the Gazette in the mailbox. Are you in it?
 10. Stand near visitors in the park. Do any come with a question?
+11. Spend time with three people: once in a busy shop, once at their best setting. Do they open up more at their best setting?
+12. Invite someone to supper, then keep it. Invite someone else and miss it. Is the miss handled kindly?
+13. At 6 hearts, take a friend on a park trip. Do they walk with you, and does the talk at the site feel special?
+14. Open a site and send its postcard through Dot. Next day, is it pinned up in their room?
+15. On Friday at 7 pm, listen to the Humdrum Hour on a radio. Did it feel like company?
+16. Notice anything odd in town? Ask someone about it.
+

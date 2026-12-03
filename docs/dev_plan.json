@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "3 December 2026",
- "now": "Talking and Favors stages 1 to 3 are built (0.10.11 and 0.10.12) and out for Mark's play test.",
- "next": "Mark's play test of stages 1 to 3; then stages 4 (slow time) and 5 (the weird); then Phase 8, Year one polish.",
+ "now": "All five stages of the Talking and Favors spec are built (0.10.11 to 0.10.13) and out for Mark's play test.",
+ "next": "Mark's play test of Talking and Favors; an art request for its pictures (Dot, the post office, signs, Spend time vignettes, postcards); then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -102,11 +102,11 @@
     },
     {
      "name": "Talking and Favors 4: slow time (Spend time with, invitations, park trips, postcards, the Humdrum Hour, the 26 favors reworked)",
-     "status": "planned"
+     "status": "testing"
     },
     {
      "name": "Talking and Favors 5: the weird (oddities, strange sides, town mysteries)",
-     "status": "planned"
+     "status": "testing"
     }
    ]
   },

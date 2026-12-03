@@ -168,7 +168,7 @@ func _favor_asks(person: String) -> Array:
 			var stp: Dictionary = steps[i]
 			if str(stp["kind"]) != "talk_to" or str(stp.get("person", "")) != person or not stp.has("topic"):
 				continue
-			if bool(g.jobs.check(k, i)["done"]) or not g.jobs._earlier_done(k, i):
+			if bool(g.jobs.check(k, i)["done"]) or (not g.jobs._earlier_done(k, i) and not g.jobs._any_order_ok(g.jobs.def(k), i)):
 				continue
 			out.append({"key": k, "i": i, "topic": str(stp["topic"])})
 	return out
@@ -180,6 +180,7 @@ func ask(person: String, topic: String) -> String:
 	var g := s()
 	var key := person + ":" + topic
 	# A favor's exchange first.
+	g.weird.on_ask(person, topic)
 	for e: Dictionary in _favor_asks(person):
 		if str(e["topic"]) != topic:
 			continue
@@ -402,20 +403,31 @@ func tell(person: String, story: String) -> String:
 # --- the grapevine and memory --------------------------------------------------------------
 
 ## Something happened in public: it spreads over a day or two.
-func on_event(event: String, args: Dictionary = {}) -> void:
+func on_event(event: String, args: Dictionary = {}, instant: bool = false) -> void:
 	var g := s()
 	var id := "%s:%d:%d" % [event, _day(), news.size()]
-	news.append({"id": id, "event": event, "day": _day(), "args": args})
+	news.append({"id": id, "event": event, "day": _day(), "args": args, "instant": instant})
 	if event.begins_with("site_open") or event == "lost_found" or event.begins_with("favor_done"):
 		week_deeds.append({"event": event, "args": args})
 	while news.size() > g.tuning.integer("talk.news_kept"):
 		news.pop_front()
 
 
+## A piece of news as the Hour tells it, or "".
+func hour_news(n: Dictionary) -> String:
+	var r := _grape_row(str(n["event"]))
+	var lines: Dictionary = r.get("lines", {})
+	if not lines.has("hour"):
+		return ""
+	return _t("hh_news", {"line": _fill(str(lines["hour"]).format(_args(n)))})
+
+
 ## Whether someone knows a piece of news yet: Wren and Bev first, then the
 ## rest over a day or two. Nothing from Spend time ever spreads.
 func knows(person: String, n: Dictionary) -> bool:
 	var g := s()
+	if bool(n.get("instant", false)):
+		return true
 	var delay := int((g.tuning.value("talk.spread_days") as Dictionary).get(person, 1))
 	return _day() - int(n["day"]) >= delay
 
@@ -499,6 +511,8 @@ func memory_line(person: String) -> String:
 ## Fog brings the odd things out: someone with something strange to say.
 func has_odd(person: String) -> bool:
 	var g := s()
+	if g.weird != null and g.weird.has_odd(person):
+		return true
 	return g.current_weather() == "fog" and int(asked.get(person + ":q_odd", -1)) != _day() and g.content.has("dialogue", "tf_fog_" + person)
 
 
@@ -547,6 +561,9 @@ func morning() -> void:
 	var classified := g.content.rows("gazette").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "classified")
 	if not classified.is_empty():
 		items.append(str(classified[rng.randi() % classified.size()]["text"]))
+	var odd := g.weird.odd_gazette(week) if g.weird != null else ""
+	if odd != "":
+		items.append(odd)
 	gazettes.append({"week": week, "head": head, "items": Array(items)})
 	gazette_unread = true
 	week_deeds.clear()

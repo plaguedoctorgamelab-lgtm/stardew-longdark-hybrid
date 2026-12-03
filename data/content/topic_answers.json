@@ -784,11 +784,11 @@
   },
   {
    "id": "tf_wren_rumor_run_2",
-   "person": "wren",
+   "person": "marge",
    "topic": "old_bridge",
    "favor": "wren_rumor_run",
    "step": 2,
-   "text": "Wren listens to both versions with her chin in her hand, then laughs. \"A storm and a flood, a year apart? So everyone's right. Worst outcome.\" She draws the bridge on your map with a coffee stirrer.",
+   "text": "\"The river took it because it wanted to.\" Marge doesn't elaborate.",
    "next": "",
    "rumor": true,
    "_tf": "0.10.11"
@@ -857,6 +857,700 @@
    "text": "Pip checks your survey against a list only Pip can see. \"You PASSED. With distinction. I made a certificate. The distinction is the glitter.\"",
    "next": "",
    "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_wren_rumor_run_3",
+   "person": "wren",
+   "topic": "old_bridge",
+   "favor": "wren_rumor_run",
+   "step": 3,
+   "text": "Wren listens to all three versions with her chin in her hand, then laughs. \"A storm in '71 swelled the river, and the spring flood in '72 took the bridge? So everyone's right. Worst outcome.\" She draws the bridge on your map with a coffee stirrer.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_nell_somewhere_else_0",
+   "person": "marge",
+   "topic": "nell_leaving",
+   "favor": "nell_somewhere_else",
+   "step": 0,
+   "text": "\"She should go. She'll come back.\" Marge looks at the hills. \"They do.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_nell_somewhere_else_1",
+   "person": "wren",
+   "topic": "nell_leaving",
+   "favor": "nell_somewhere_else",
+   "step": 1,
+   "text": "\"She'd be missed. That's not a reason to stay.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_nell_somewhere_else_2",
+   "person": "rosa",
+   "topic": "nell_leaving",
+   "favor": "nell_somewhere_else",
+   "step": 2,
+   "text": "\"Go, come back for supper. That's what I'd tell her. That's what I tell Teo.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_nell_somewhere_else_3",
+   "person": "nell",
+   "topic": "nell_leaving",
+   "favor": "nell_somewhere_else",
+   "step": 3,
+   "text": "You tell her: nobody wants her to stay for them. Nell is quiet a long while. \"Huh.\" She doesn't decide. But she looks lighter.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_bev_settle_it_0",
+   "person": "marge",
+   "topic": "flood_72",
+   "favor": "bev_settle_it",
+   "step": 0,
+   "text": "\"Storm in '71. Flood in '72. Both. Stop asking.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_bev_settle_it_1",
+   "person": "lyle",
+   "topic": "flood_72",
+   "favor": "bev_settle_it",
+   "step": 1,
+   "text": "\"Ah, the great flood debate! The minutes say both, Ranger. The council never commits.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_bev_settle_it_2",
+   "person": "bev",
+   "topic": "flood_72",
+   "favor": "bev_settle_it",
+   "step": 2,
+   "text": "You tell Bev the whole story. \"So I was right!\" She claims victory, beaming.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_bev_settle_it_3",
+   "person": "agnes",
+   "topic": "flood_72",
+   "favor": "bev_settle_it",
+   "step": 3,
+   "text": "You tell Agnes the whole story. \"Folder 14 stands vindicated.\" She claims victory, quietly.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_gus_chair_0",
+   "person": "bev",
+   "topic": "the_chair",
+   "favor": "gus_chair",
+   "step": 0,
+   "text": "\"It's for the mayor! No. For me! No. Oh, I don't know, love, and it's killing me.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_gus_chair_1",
+   "person": "wren",
+   "topic": "the_chair",
+   "favor": "gus_chair",
+   "step": 1,
+   "text": "Wren is suspiciously busy with the milk jug. \"A chair? Never heard of it. Why? No reason.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_gus_chair_2",
+   "person": "gus",
+   "topic": "the_chair",
+   "favor": "gus_chair",
+   "step": 2,
+   "text": "You tell Gus what you think: the whole town chipped in, and Wren organized it. Gus nods slowly. \"... For you. Welcome. Late. Wouldn't rush it.\" He'll bring it to the station.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_esme_willow_water_1",
+   "person": "esme",
+   "topic": "willow_water",
+   "favor": "esme_willow_water",
+   "step": 1,
+   "text": "\"Still and cold? Good. The willow will be pleased.\" The willow, you'd swear, leans a fraction closer.",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_pip_ranger_test_1",
+   "person": "pip",
+   "topic": "ranger_test",
+   "favor": "pip_ranger_test",
+   "step": 1,
+   "text": "Pip checks your answers against a list only Pip can see. \"You PASSED. With distinction. I made a certificate. The distinction is the glitter.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_agnes_tower_keeper_0",
+   "person": "gus",
+   "topic": "tower_keeper",
+   "favor": "agnes_tower_keeper",
+   "step": 0,
+   "text": "\"... Pegged stairs. Somebody cared. A woman. Kept logs.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_agnes_tower_keeper_1",
+   "person": "marge",
+   "topic": "tower_keeper",
+   "favor": "agnes_tower_keeper",
+   "step": 1,
+   "text": "\"Grandmother talked about 'the lamp lady'. Up the tower, every night, for years. Weather logs. Beautiful hand.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_agnes_tower_keeper_2",
+   "person": "agnes",
+   "topic": "tower_keeper",
+   "favor": "agnes_tower_keeper",
+   "step": 2,
+   "text": "Agnes finds it in a box marked 'Miscellaneous, 1946'. \"Ida Brask. Kept the tower from 1931 to 1946. Look at these weather logs. Look at this hand.\" She's almost tearful. \"Folder 22 is complete.\"",
+   "next": "",
+   "rumor": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_clock_lyle",
+   "person": "lyle",
+   "topic": "odd_clock",
+   "text": "Humdrum time, Ranger. Perfectly standard.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_clock_gus",
+   "person": "gus",
+   "topic": "odd_clock",
+   "text": "... Mechanism's perfect.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_clock_dot",
+   "person": "dot",
+   "topic": "odd_clock",
+   "text": "Post goes by the town clock. Always has.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_hat_lyle",
+   "person": "lyle",
+   "topic": "odd_hat",
+   "text": "It likes an early start.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_hat_bev",
+   "person": "bev",
+   "topic": "odd_hat",
+   "text": "He leaves it there to keep his seat. Obviously.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_hat_wren",
+   "person": "wren",
+   "topic": "odd_hat",
+   "text": "The hat's an early riser. The mayor isn't.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_private_rain_sol",
+   "person": "sol",
+   "topic": "odd_private_rain",
+   "text": "It's good for the roses. I don't have roses.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_private_rain_marge",
+   "person": "marge",
+   "topic": "odd_private_rain",
+   "text": "Microclimate.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_private_rain_esme",
+   "person": "esme",
+   "topic": "odd_private_rain",
+   "text": "It's fond of Sol. Who isn't?",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_backward_creek_teo",
+   "person": "teo",
+   "topic": "odd_backward_creek",
+   "text": "Sunday. It goes back to check on something.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_backward_creek_agnes",
+   "person": "agnes",
+   "topic": "odd_backward_creek",
+   "text": "Every Sunday at dawn since records began. Folder 3.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_backward_creek_pip",
+   "person": "pip",
+   "topic": "odd_backward_creek",
+   "text": "It FORGOT something!",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_bandstand_note_agnes",
+   "person": "agnes",
+   "topic": "odd_bandstand_note",
+   "text": "B flat. It always has been.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_bandstand_note_lyle",
+   "person": "lyle",
+   "topic": "odd_bandstand_note",
+   "text": "A fine local custom.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_bandstand_note_teo",
+   "person": "teo",
+   "topic": "odd_bandstand_note",
+   "text": "B flat. I tune to it.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_town_cat_rosa",
+   "person": "rosa",
+   "topic": "odd_town_cat",
+   "text": "Mondays she's with Gus. She knows we're closed.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_town_cat_gus",
+   "person": "gus",
+   "topic": "odd_town_cat",
+   "text": "... Mondays.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_town_cat_bev",
+   "person": "bev",
+   "topic": "odd_town_cat",
+   "text": "She's mine on Thursdays. Don't tell her that.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_wandering_book_agnes",
+   "person": "agnes",
+   "topic": "odd_wandering_book",
+   "text": "It's browsing.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_wandering_book_pip",
+   "person": "pip",
+   "topic": "odd_wandering_book",
+   "text": "It's looking for a good reader. Probably me.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_extra_plank_gus",
+   "person": "gus",
+   "topic": "odd_extra_plank",
+   "text": "... Counted it myself. Both times right.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_extra_plank_teo",
+   "person": "teo",
+   "topic": "odd_extra_plank",
+   "text": "I count them when I can't sleep. It's comforting. Mostly.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_first_lamp_dot",
+   "person": "dot",
+   "topic": "odd_first_lamp",
+   "text": "It waits up for the late post.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_first_lamp_lyle",
+   "person": "lyle",
+   "topic": "odd_first_lamp",
+   "text": "Civic punctuality, Ranger.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_early_cups_wren",
+   "person": "wren",
+   "topic": "odd_early_cups",
+   "text": "You were coming. Weren't you?",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_early_cups_bev",
+   "person": "bev",
+   "topic": "odd_early_cups",
+   "text": "She's never wrong. It's unnerving. I love it.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_snow_upward_lyle",
+   "person": "lyle",
+   "topic": "odd_snow_upward",
+   "text": "Settling in. It does that.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_snow_upward_esme",
+   "person": "esme",
+   "topic": "odd_snow_upward",
+   "text": "It forgot which way for a moment. Haven't we all.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_snow_globe_bev",
+   "person": "bev",
+   "topic": "odd_snow_globe",
+   "text": "Isn't it gorgeous? I bought it from a man who said it was nothing special.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_snow_globe_agnes",
+   "person": "agnes",
+   "topic": "odd_snow_globe",
+   "text": "Bev's snow globe. I've stopped asking.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_leaning_willow_esme",
+   "person": "esme",
+   "topic": "odd_leaning_willow",
+   "text": "It's polite.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_leaning_willow_sol",
+   "person": "sol",
+   "topic": "odd_leaning_willow",
+   "text": "It leans toward whoever's about to visit. I've painted it both ways.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_warm_bench_marge",
+   "person": "marge",
+   "topic": "odd_warm_bench",
+   "text": "Good bench.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_warm_bench_lyle",
+   "person": "lyle",
+   "topic": "odd_warm_bench",
+   "text": "The finest bench in the county.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_warm_bench_pip",
+   "person": "pip",
+   "topic": "odd_warm_bench",
+   "text": "It's a SUN BENCH.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_vane_rooftop_pip",
+   "person": "pip",
+   "topic": "odd_vane_rooftop",
+   "text": "It's MIGRATING.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_vane_rooftop_bev",
+   "person": "bev",
+   "topic": "odd_vane_rooftop",
+   "text": "That's the collector's car, love. Parked on the roof. Obviously.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_thank_you_dot",
+   "person": "dot",
+   "topic": "odd_thank_you",
+   "text": "Not one of mine. Lovely hand, though.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_thank_you_wren",
+   "person": "wren",
+   "topic": "odd_thank_you",
+   "text": "Somebody's noticed you. Somebody always does, here.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_fog_walkers_lyle",
+   "person": "lyle",
+   "topic": "odd_fog_walkers",
+   "text": "The evening constitutional. Very healthy.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_fog_walkers_agnes",
+   "person": "agnes",
+   "topic": "odd_fog_walkers",
+   "text": "Folder 7. 'Visitors, foggy evenings.' Nobody is ever named.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_mailbox_leaf_dot",
+   "person": "dot",
+   "topic": "odd_mailbox_leaf",
+   "text": "Nothing came through me.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_mailbox_leaf_esme",
+   "person": "esme",
+   "topic": "odd_mailbox_leaf",
+   "text": "Somebody's saying hello. The park has manners.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_postcard_swap_sol",
+   "person": "sol",
+   "topic": "odd_postcard_swap",
+   "text": "That's how it really looks, isn't it? I knew it.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_name_trick_wren",
+   "person": "wren",
+   "topic": "odd_name_trick",
+   "text": "Well, she would.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_name_trick_bev",
+   "person": "bev",
+   "topic": "odd_name_trick",
+   "text": "Well, she would, love.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "ta_odd_name_trick_esme",
+   "person": "esme",
+   "topic": "odd_name_trick",
+   "text": "You told me. You just hadn't yet.",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_lyle_weathervane_0",
+   "person": "bev",
+   "topic": "weathervane",
+   "favor": "lyle_weathervane",
+   "step": 0,
+   "text": "\"Stolen, love. A collector from the city. I saw his car. Well, I saw a car.\"",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_lyle_weathervane_1",
+   "person": "pip",
+   "topic": "weathervane",
+   "favor": "lyle_weathervane",
+   "step": 1,
+   "text": "\"It's MIGRATING. Like birds. But copper.\" Pip draws a very confident circle on your map.",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_lyle_weathervane_2",
+   "person": "gus",
+   "topic": "weathervane",
+   "favor": "lyle_weathervane",
+   "step": 2,
+   "text": "\"... Hm.\" Gus goes back to sanding. He'll say more, in a few days.",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_dot_return_to_sender_0",
+   "person": "agnes",
+   "topic": "the_letter",
+   "favor": "dot_return_to_sender",
+   "step": 0,
+   "text": "\"Old library stock. We ran out in 1958.\" She hands it back carefully. \"Not whose. Just when.\"",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_dot_return_to_sender_1",
+   "person": "bev",
+   "topic": "the_letter",
+   "favor": "dot_return_to_sender",
+   "step": 1,
+   "text": "\"A love letter, obviously. To me, probably.\"",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_dot_return_to_sender_2",
+   "person": "sol",
+   "topic": "the_letter",
+   "favor": "dot_return_to_sender",
+   "step": 2,
+   "text": "Sol turns the envelope over and goes very quiet. \"It smells like pine. I'd like to know what pine smells like out there.\"",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tf_dot_return_to_sender_3",
+   "person": "dot",
+   "topic": "the_letter",
+   "favor": "dot_return_to_sender",
+   "step": 3,
+   "text": "\"Sol, then.\" Dot smiles. \"Well. Deliver it yourself, Ranger. It's yours to take.\" She hands you the letter.",
+   "next": "",
+   "rumor": false,
+   "spoiler": true,
    "_tf": "0.10.11"
   }
  ]

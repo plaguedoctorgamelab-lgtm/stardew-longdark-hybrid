@@ -148,8 +148,13 @@
     {
      "item": "star_chart",
      "price": 12
+    },
+    {
+     "item": "camp_radio",
+     "price": 80
     }
-   ]
+   ],
+   "_tf": "0.10.11"
   },
   {
    "id": "gifts",

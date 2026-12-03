@@ -191,6 +191,18 @@
    "stays_done": true,
    "label": "jt_kind_settle",
    "_6b": "0.9.10"
+  },
+  {
+   "id": "spend",
+   "stays_done": true,
+   "label": "jt_kind_spend",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "trip",
+   "stays_done": true,
+   "label": "jt_kind_trip",
+   "_tf": "0.10.11"
   }
  ]
 }

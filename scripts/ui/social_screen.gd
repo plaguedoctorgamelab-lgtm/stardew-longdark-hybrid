@@ -139,6 +139,9 @@ func _fill_topics() -> void:
 			var r := c.row("topics", id)
 			var note := c.text(str(r["note"])) if r.has("note") else ""
 			detail.add_child(text("· " + tk.topic_name(id) + ("  " + note if note != "" else ""), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
+			if r.has("mystery"):
+				for line: String in session.weird.notes_for(str(r["mystery"])):
+					detail.add_child(text("    – " + line, 6, KitStyle.TEXT_DARK, DETAIL_W - 20))
 	var st := []
 	for r: Dictionary in c.rows("stories"):
 		if tk.stories.has(str(r["id"])):

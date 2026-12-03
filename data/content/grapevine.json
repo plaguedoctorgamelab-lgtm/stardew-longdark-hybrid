@@ -10,7 +10,8 @@
     "lyle": "\"{site}, open! A triumph, Ranger. A perfectly ordinary triumph.\"",
     "marge": "\"{site}. Heard. Good.\"",
     "pip": "\"You opened {site}! Did you see anything? ANYTHING?\"",
-    "gus": "\"... Heard about {site}. Hm.\""
+    "gus": "\"... Heard about {site}. Hm.\"",
+    "hour": "{site} is open to the public, thanks to our ranger."
    },
    "_tf": "0.10.11"
   },
@@ -21,7 +22,8 @@
     "wren": "\"Half the town knows you found that lost family. The other half's here by lunch.\"",
     "bev": "\"I heard you rescued twelve hikers from a cliff.\"",
     "marge": "\"Brought them back. Good.\"",
-    "rosa": "\"Out in the dark, finding people. You need feeding.\""
+    "rosa": "\"Out in the dark, finding people. You need feeding.\"",
+    "hour": "a lost party is safe home, thanks to our ranger."
    },
    "_tf": "0.10.11"
   },
@@ -36,6 +38,23 @@
     "close_nell": "\"You helped Mom? She won't say so, so I will. Thanks.\"",
     "close_esme": "\"You helped Pip. Pip told me, then told me again, louder.\"",
     "close_pip": "\"You helped Esme! Esme knew you would. Esme knows EVERYTHING.\""
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "postcard",
+   "lines": {
+    "any": "\"{who}'s had your postcard up all week. Shows it to everyone.\"",
+    "bev": "\"{who} got a postcard from you! I've never had a postcard from you. Not that I'm counting.\""
+   },
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "callin",
+   "lines": {
+    "any": "\"Heard you on the Hour! Everyone did.\"",
+    "wren": "\"Best call-in we've had in years. I'm putting it on the board.\"",
+    "bev": "\"You were on the radio! I told everyone. They'd heard. I told them again.\""
    },
    "_tf": "0.10.11"
   }

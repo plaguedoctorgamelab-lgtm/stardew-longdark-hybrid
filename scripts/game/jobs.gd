@@ -702,7 +702,7 @@ func event(kind: String, data: Dictionary) -> void:
 				continue
 			# A favor's steps are done one after another: telling Wren
 			# what Bev said only counts once Bev has said it.
-			if str(d["type"]) == "townsfolk" and not _earlier_done(k, i):
+			if str(d["type"]) == "townsfolk" and not _earlier_done(k, i) and not _any_order_ok(d, i):
 				continue
 			if str(d["type"]) == "townsfolk" and bool(check(k, i)["done"]):
 				continue
@@ -755,9 +755,20 @@ func _event_matches(key: String, stp: Dictionary, kind: String, data: Dictionary
 			return kind == "give_to" and str(stp["person"]) == str(data.get("person", "")) and str(stp["item"]) == str(data.get("item", ""))
 		"collect", "help":
 			return kind == str(stp["kind"]) and str(stp["place"]) == str(data.get("place", ""))
+		# Talking and Favors: company favors finish with Spend time, an
+		# invitation, or a park trip.
+		"spend":
+			return kind == "spend" and str(stp["person"]) == str(data.get("person", ""))
+		"trip":
+			return kind == "spend" and str(data.get("kind", "")) == "trip" and str(stp["person"]) == str(data.get("person", ""))
 		"find_thing":
 			return kind == "pick" and str(stp["item"]) == str(data.get("item", ""))
 	return false
+
+
+## An asking-around favor: its asks in any order, the telling last.
+func _any_order_ok(d: Dictionary, i: int) -> bool:
+	return bool(d.get("any_order", false)) and i < (d["steps"] as Array).size() - 1
 
 
 func _earlier_done(key: String, i: int) -> bool:
@@ -874,6 +885,8 @@ func check(key: String, i: int) -> Dictionary:
 			return {"done": m >= want, "n": mini(m, want), "total": want}
 		"find_thing":
 			return {"done": int(st["counts"].get(str(i), 0)) > 0 or g.backpack.count(str(stp["item"])) > 0, "n": 0, "total": 0}
+		"spend", "trip":
+			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
 	return {"done": false, "n": 0, "total": 0}
 
 

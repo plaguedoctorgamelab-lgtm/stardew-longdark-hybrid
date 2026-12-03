@@ -223,8 +223,8 @@ func _extras() -> void:
 		var id := str(o["id"])
 		if id in ["buy", "sell"]:
 			continue
-		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench", "tip": "icon_coin"}.get(id, "")
-		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home", "tip": "shop_stamp_tip"}.get(id, "shop_back"),
+		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench", "tip": "icon_coin", "postcard": "decor_postcard_sites"}.get(id, "")
+		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home", "tip": "shop_stamp_tip", "postcard": "pc_send"}.get(id, "shop_back"),
 			{"price": session.tuning.integer("moose_beaver.tip")})
 		add_stamp(pick([icon]), label, "", bool(o.get("enabled", true)), func() -> void: _hand_on(id))
 

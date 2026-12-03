@@ -20,10 +20,11 @@ func _hand(s: GameSession, person: String, item: String) -> void:
 func test_each_favor_is_well_made(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var per := {}
-	for r: Dictionary in s.content.rows("town_favors"):
+	var live := s.content.rows("town_favors").filter(func(r: Dictionary) -> bool: return not bool(r.get("retired", false)))
+	for r: Dictionary in live:
 		per[str(r["from"])] = int(per.get(str(r["from"]), 0)) + 1
 		t.check(str(r["offer"]) in ["board", "ask", "mail"], "%s comes by board, asking or mail" % r["id"])
-	t.equal(s.content.rows("town_favors").size(), 26, "26 hand-written favors (Dot's two since 0.9.6)")
+	t.equal(live.size(), 26, "26 hand-written favors (reworked in Talking and Favors stage 4)")
 	for r: Dictionary in s.content.rows("townsfolk"):
 		t.equal(int(per.get(str(r["id"]), 0)), 2, "two from %s" % r["id"])
 
@@ -74,9 +75,10 @@ func test_steps_count_in_order(t: TestCase) -> void:
 	t.check(not bool(s.jobs.check("wren_rumor_run", 2)["done"]), "telling Wren before asking Bev counts for nothing")
 	s.jobs.event("talk", {"person": "bev", "topic": "old_bridge"})
 	s.jobs.event("talk", {"person": "agnes", "topic": "old_bridge"})
+	s.jobs.event("talk", {"person": "marge", "topic": "old_bridge"})
 	s.jobs.event("talk", {"person": "wren", "topic": "old_bridge"})
 	s.jobs.update(true)
-	t.check(s.jobs.is_done("wren_rumor_run"), "Bev, then Agnes, then Wren: done")
+	t.check(s.jobs.is_done("wren_rumor_run"), "Bev, Agnes and Marge, then Wren: done")
 
 
 func test_asking_and_not_now(t: TestCase) -> void:
@@ -85,6 +87,8 @@ func test_asking_and_not_now(t: TestCase) -> void:
 	t.equal(s.favors.ask_offer("teo"), "teo_notebook", "Teo asks about his notebook")
 	s.favors.answer("teo_notebook", false)
 	t.equal(s.favors.ask_offer("teo"), "", "not now: he doesn't ask again this week")
+	# Nothing from the board is taken meanwhile (one favor per person).
+	s.favors.auto_take = false
 	for i in 7:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	t.equal(s.favors.ask_offer("teo"), "teo_notebook", "a week on he asks again")
@@ -106,19 +110,16 @@ func test_asking_and_not_now(t: TestCase) -> void:
 func test_the_parcel_and_the_mailbox(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	s.favors.morning()
-	t.check(s.favors.mailbox.has("lyle_parcel"), "the mayor's letter comes to the mailbox")
-	var text := s.favors.read_mail()
-	t.check(s.jobs.is_active("lyle_parcel") and text.contains(s.content.text("fv_lyle_parcel")), "reading it takes the favor on")
+	s.jobs.add("lyle_bunting", "board")
 	s.enter_town()
 	s.enter_town_room("town_hall")
-	t.equal(s.parcels_waiting().size(), 1, "the parcel waits on Dot's counter")
+	t.equal(s.parcels_waiting().size(), 1, "the bunting waits on Dot's counter")
 	t.check(s.collect_parcel(false), "and is picked up there")
-	t.equal(s.backpack.count("parcel"), 1, "the post office hands over the parcel")
+	t.equal(s.backpack.count("bunting"), 1, "the post office hands it over")
 	s.leave_town_room()
-	_hand(s, "agnes", "parcel")
+	_hand(s, "lyle", "bunting")
 	s.jobs.update(true)
-	t.check(s.jobs.is_done("lyle_parcel"), "delivered to Agnes: done")
+	t.check(s.jobs.is_done("lyle_bunting"), "brought to the mayor: done")
 
 
 func test_helping_at_a_shop(t: TestCase) -> void:

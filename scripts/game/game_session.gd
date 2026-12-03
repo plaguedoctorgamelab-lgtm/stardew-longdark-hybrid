@@ -138,6 +138,8 @@ var favors: Favors                   # where Townsfolk Favors come from: the boa
 var favor_offer: String = ""         # a favor the person just talked to would ask for
 var meet: Meeting                    # Talking and Favors, stage 2: waves, signs, the welcome, introductions
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
+var slow: SlowTime                   # Talking and Favors, stage 4: Spend time, invitations, park trips, postcards, the Hour
+var weird: Weird                     # Talking and Favors, stage 5: oddities, strange sides, mysteries (spoilers)
 var radio_day: int = -1              # the day the ranger last heard the forecast
 var _pending_reply: Dictionary = {}  # a chat line's quick reply, offered once it's read
 var visits: Dictionary = {}          # travel place id -> times the ranger has arrived there
@@ -259,6 +261,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	favors = Favors.new(self)
 	meet = Meeting.new(self)
 	talking = Talking.new(self)
+	slow = SlowTime.new(self)
+	weird = Weird.new(self)
 	land_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
 	tree_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
 	backpack.changed.connect(func() -> void: jobs.mark_dirty())
@@ -382,6 +386,8 @@ func new_game(new_seed: int = -1) -> void:
 	favors.new_game()
 	meet.new_game()
 	talking.new_game()
+	slow.new_game()
+	weird.new_game()
 	town.new_game()
 	shops.new_game()
 	mb.new_game()
@@ -470,6 +476,8 @@ func to_dict() -> Dictionary:
 		"favors": favors.to_dict(),
 		"meet": meet.to_dict(),
 		"talking": talking.to_dict(),
+		"slow": slow.to_dict(),
+		"weird": weird.to_dict(),
 		"life": life.to_dict(),
 		"fortune": fortune.to_dict(),
 		"festivals": festivals.to_dict(),
@@ -619,6 +627,8 @@ func from_dict(d: Dictionary) -> void:
 	favors.from_dict(d.get("favors", {}))
 	meet.from_dict(d.get("meet", {}))
 	talking.from_dict(d.get("talking", {}))
+	slow.from_dict(d.get("slow", {}))
+	weird.from_dict(d.get("weird", {}))
 	# Phase 4b: a save from before has none of it.
 	life.from_dict(d.get("life", {}))
 	fortune.from_dict(d.get("fortune", {}))
@@ -830,8 +840,14 @@ func process(real_delta: float) -> void:
 		favors.repair_note = ""
 	if in_town:
 		meet.update(real_delta)
+		weird.update(real_delta)
 	else:
 		talking.update(real_delta)
+		var tr := slow.update_trip()
+		if tr == "TRIP_SCENE":
+			_spend_beat(str(slow.scene["person"]))
+		elif tr != "":
+			message.emit(tr)
 	# At a festival time stands still (Phase 4 Spec, Festivals).
 	if festivals.active == "":
 		clock.process(real_delta)
@@ -1146,6 +1162,8 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	jobs.morning(clock.day == 1)
 	favors.morning()
 	talking.morning()
+	for l: String in slow.morning():
+		message.emit(l)
 	_check_town_opens()
 	festivals.active = ""
 	life.morning()
@@ -1562,6 +1580,9 @@ func leave_town() -> void:
 	in_town = false
 	town_inside = ""
 	outdoor_pos = gate_front()
+	var trip_line := slow.on_enter_park()
+	if trip_line != "":
+		message.emit.call_deferred(trip_line)
 	facing = FACING_RIGHT
 	_last_tile = Vector2i(-9999, -9999)
 	town_changed.emit(false)
@@ -1627,6 +1648,7 @@ func enter_town_room(place: String) -> void:
 	message.emit(place_line(place))
 	if place == MooseBeaver.PLACE:
 		mb.on_enter()
+	weird.on_enter_room(place)
 	creatures.on_enter_room(place)
 	# A parcel waiting on Dot's shelf: she calls out.
 	if place == POST_OFFICE and not parcels_waiting().is_empty() and shops.people_in(place).has("dot"):
@@ -1688,7 +1710,16 @@ func _talk_to(person: String) -> void:
 	if not content.has("townsfolk", person) or not town.met.has(person):
 		_chat(person)
 		return
+	# A plan for here and now: it begins.
+	var pl := slow.plan_here(person)
+	if not pl.is_empty():
+		slow.keep(pl)
+		_spend_beat(person)
+		return
 	var opts := talking.menu(person)
+	opts.append({"id": "spend", "label": content.text("talk_spend")})
+	if town.hearts(person) >= tuning.integer("slow.invite_hearts") and not slow.invite_options(person).is_empty():
+		opts.append({"id": "invite", "label": content.text("talk_invite")})
 	opts.append({"id": "", "label": content.text("talk_bye")})
 	choice_requested.emit("talk:" + person, content.text("talk_title", {"name": shops.first_name(person)}), opts)
 
@@ -1762,6 +1793,18 @@ func answer_talk(person: String, option_id: String) -> void:
 	if option_id == "chat":
 		_chat(person)
 		return
+	if option_id == "spend":
+		var said := slow.ask_time(person)
+		if said != "":
+			_say(person, said)
+		else:
+			_spend_beat(person)
+		return
+	if option_id == "invite":
+		var opts := slow.invite_options(person)
+		opts.append({"id": "", "label": content.text("talk_bye")})
+		choice_requested.emit("invite:" + person, content.text("inv_title", {"name": shops.first_name(person)}), opts)
+		return
 	if option_id == "ask":
 		talking.update_topics()
 		choice_requested.emit("ask:" + person, content.text("ask_title", {"name": shops.first_name(person)}), talking.ask_options(person))
@@ -1818,6 +1861,7 @@ func _chat(person: String) -> void:
 		talk["text"] = welcome
 	if first:
 		meet.start_intro(person)
+		weird.on_intro(person)
 	meet.on_talk(person)
 	# A chat line with a quick reply: offered once the line is read.
 	var line_row := town.line_row(person)
@@ -1842,7 +1886,8 @@ func _chat(person: String) -> void:
 	jobs.event("talk", {"person": person})
 	# A note of theirs that came down, mentioned kindly; another favor they'd
 	# ask once the open one's done; Dot's cubby key at the first meeting.
-	for extra: String in [favors.note_down_line(person), favors.another_waiting(person), _cubby_key_from(person) if first else "", talking.news_line(person) if not first else "", talking.memory_line(person) if not first else ""]:
+	for extra: String in [favors.note_down_line(person), favors.another_waiting(person), _cubby_key_from(person) if first else "", talking.news_line(person) if not first else "", talking.memory_line(person) if not first else "",
+			slow.missed_line(person), slow.card_line(person), slow.missed_hour_line(person), weird.gus_line() if person == "gus" else ""]:
 		if extra != "":
 			talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
 	favor_offer = favors.ask_offer(person)
@@ -1868,6 +1913,11 @@ func _gift_tip(person: String) -> String:
 ## After someone's line is read: the next step of an introduction, a
 ## chat's quick reply, then a favor they'd ask, then Esme's reading.
 func after_talk() -> void:
+	if not _spend_choice.is_empty():
+		var c := _spend_choice
+		_spend_choice = {}
+		choice_requested.emit("spend:" + _spend_person, str(c["title"]), c["options"])
+		return
 	var step := meet.next_intro()
 	if not step.is_empty():
 		choice_requested.emit(str(step["kind"]), str(step["title"]), step["options"])
@@ -1916,9 +1966,36 @@ func _on_favor_done(key: String) -> void:
 	if p == "":
 		return
 	talking.on_event("favor_done:" + p)
+	weird.on_favor_done(str(jobs.known[key]["id"]))
 	var steps: Array = jobs.def(key)["steps"]
 	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to"]:
 		meet.on_favor_done(p)
+
+
+## The next beat of a Spend time, as a small choice.
+func _spend_beat(person: String) -> void:
+	var b := slow.beat()
+	if b.is_empty():
+		return
+	# What they say shows in the talk box; the four ways to answer follow
+	# once it's read.
+	_spend_choice = b
+	_spend_person = person
+	_say(person, str(b["line"]), "happy")
+
+
+var _spend_choice: Dictionary = {}   # a Spend time's beat, its choice shown once the line is read
+var _spend_person: String = ""
+
+
+## The post office counter: send a postcard.
+func send_postcard() -> void:
+	var cards := slow.cards_held()
+	if cards.is_empty():
+		message.emit(content.text("pc_none"))
+		return
+	cards.append({"id": "", "label": content.text("talk_bye")})
+	choice_requested.emit("pc_card", content.text("pc_choose"), cards)
 
 
 ## Whether the ranger heard today's forecast.
@@ -1944,6 +2021,7 @@ const POST_OFFICE := "town_hall"
 
 ## The town board: its notes, read one at a time.
 func open_town_board() -> void:
+	weird.on_board()
 	if favors.auto_take:
 		note_read.emit(content.text("fv_board_title") + "\n\n" + favors.read_board())
 		return
@@ -2227,6 +2305,7 @@ func interact() -> void:
 		return
 	# The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
 	if town_open and outdoor_pos.distance_to(mailbox_pos()) <= 1.5:
+		weird.on_mailbox()
 		var gifts := life.take_mail_gifts()
 		if talking.gazette_unread:
 			talking.gazette_unread = false
@@ -2521,6 +2600,19 @@ func _interact_inside() -> void:
 
 func use_radio() -> PackedStringArray:
 	radio_day = clock.absolute_day()
+	# Fridays at seven: the Humdrum Hour.
+	if slow.hour_on():
+		var hl := slow.hour_lines()
+		radio_heard.emit(hl)
+		if location == "static_tower" and slow.hour_called != slow.week():
+			var opts := []
+			for r: Dictionary in content.rows("stories"):
+				if talking.stories.has(str(r["id"])):
+					opts.append({"id": str(r["id"]), "label": content.text(str(r["name"]))})
+			if not opts.is_empty():
+				opts.append({"id": "", "label": content.text("talk_bye")})
+				choice_requested.emit("callin", content.text("hh_callin_title"), opts)
+		return hl
 	var fc := weather.forecast(clock.absolute_day())
 	var names := []
 	for w: String in fc["blocks"]:
@@ -2617,6 +2709,10 @@ func use_item() -> void:
 		_use_in_town()
 		return
 	var item := selected_item()
+	# The camp radio: the forecast, and the Hour on Fridays, anywhere.
+	if item == "camp_radio":
+		use_radio()
+		return
 	# A book in hand: read it, choosing how long (tracker #82, #90, #91).
 	if item != "" and str(content.row("items", item).get("kind", "")) == "book":
 		read_book_item(item)
@@ -3994,6 +4090,42 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("talk:"):
 		answer_talk(kind.substr(5), option_id)
 		return
+	if kind.begins_with("spend:"):
+		var p := kind.substr(6)
+		var end := slow.respond(option_id) if option_id != "" else slow.skip()
+		if end == "":
+			_spend_beat(p)
+		else:
+			_say(p, end, "happy")
+		return
+	if kind.begins_with("invite:"):
+		if option_id != "":
+			var p := kind.substr(7)
+			choice_requested.emit("invday:%s:%s" % [p, option_id], content.text("inv_day_title"), [
+				{"id": "0", "label": content.text("inv_today")}, {"id": "1", "label": content.text("inv_tomorrow")}, {"id": "2", "label": content.text("inv_day_after")}])
+		return
+	if kind.begins_with("invday:"):
+		if option_id != "":
+			var p := kind.get_slice(":", 1)
+			_say(p, slow.invite(p, kind.substr(8 + p.length()), int(option_id)), "happy")
+		return
+	if kind == "pc_card":
+		if option_id != "":
+			var opts := []
+			for id: String in town.met:
+				if content.has("townsfolk", id):
+					opts.append({"id": id, "label": shops.first_name(id)})
+			opts.append({"id": "", "label": content.text("talk_bye")})
+			choice_requested.emit("pc_to:" + option_id, content.text("pc_to"), opts)
+		return
+	if kind.begins_with("pc_to:"):
+		if option_id != "":
+			message.emit(slow.post(kind.substr(6), option_id))
+		return
+	if kind == "callin":
+		if option_id != "":
+			message.emit(slow.call_in(option_id))
+		return
 	if kind.begins_with("ask:"):
 		if option_id != "":
 			var p := kind.substr(4)
@@ -4525,6 +4657,7 @@ func open_site(site_id: String) -> bool:
 		return false
 	sites_open[site_id] = true
 	talking.on_event("site_open:" + site_id, {"site": site_id})
+	slow.give_card(site_id)
 	pastimes.moment("site_opened", {"place": content.text(str(content.row("sites", site_id)["name"]))})
 	map.mark_landmark(content.row("sites", site_id)["landmark"])
 	jobs.update()
@@ -5902,6 +6035,9 @@ func answer_list(kind: String, option_id: String) -> String:
 			"tip":
 				mb.tip()
 				return ""
+			"postcard":
+				send_postcard()
+				return "close"
 		return ""
 	if kind == "fstall":
 		if option_id == "back":
@@ -6138,6 +6274,7 @@ func offer_reading() -> bool:
 
 
 func read_fortune() -> void:
+	weird.on_reading()
 	var r := fortune.reading()
 	if r.is_empty():
 		message.emit(fortune.line("already" if fortune.read_today() else "shut"))

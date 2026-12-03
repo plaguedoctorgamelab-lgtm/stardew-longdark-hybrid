@@ -167,13 +167,14 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	t.check(asks.size() > 0 and asks[0] == "old_bridge", "the favor's question comes first")
 	var said := s.talking.ask("bev", "old_bridge")
 	t.check(said.contains("'72"), "Bev's own exchange: %s" % said)
-	t.check(said.contains("1 of 3"), "the step ticks on screen")
+	t.check(said.contains("1 of 4"), "the step ticks on screen")
 	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "and counts")
 	t.check(s.talking.circles.has("old_bridge"), "Bev's account goes on the map as a rumor circle")
+	s.talking.ask("marge", "old_bridge")
 	s.talking.ask("agnes", "old_bridge")
 	s.talking.ask("wren", "old_bridge")
 	s.jobs.update(true)
-	t.check(s.jobs.is_done("wren_rumor_run"), "Bev, Agnes, then Wren: done")
+	t.check(s.jobs.is_done("wren_rumor_run"), "Bev, Marge and Agnes in any order, then Wren: done")
 
 
 func test_every_answer_loads(t: TestCase) -> void:

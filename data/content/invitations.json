@@ -1,0 +1,55 @@
+{
+ "note": "Talking and Favors spec, stage 4: what the ranger can invite someone to. at: the minute it starts; meal: a shared meal counts as a proper meal; hearts: from how many hearts.",
+ "rows": [
+  {
+   "id": "supper",
+   "name": "inv_supper",
+   "place": "casa_luna",
+   "at": 1110,
+   "hearts": 2,
+   "meal": true,
+   "food": "pozole",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "coffee",
+   "name": "inv_coffee",
+   "place": "percolator",
+   "at": 540,
+   "hearts": 2,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "creek_walk",
+   "name": "inv_creek_walk",
+   "place": "creek_path",
+   "at": 1020,
+   "hearts": 2,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fishing",
+   "name": "inv_fishing",
+   "place": "creek_bridge",
+   "at": 420,
+   "hearts": 2,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bench",
+   "name": "inv_bench",
+   "place": "square_bench",
+   "at": 1140,
+   "hearts": 2,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "park_trip",
+   "name": "inv_park_trip",
+   "place": "",
+   "at": 540,
+   "hearts": 6,
+   "_tf": "0.10.11"
+  }
+ ]
+}

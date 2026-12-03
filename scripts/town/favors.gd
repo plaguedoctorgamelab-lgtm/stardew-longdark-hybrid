@@ -16,7 +16,7 @@ extends RefCounted
 ## the ranger is near and is picked up like a rock. Parcels wait on Dot's
 ## shelf at the post office until collected.
 
-const LOST_THINGS := ["song_notebook", "lost_mitten", "lost_keys", "lost_locket", "lost_glasses"]
+const LOST_THINGS := ["song_notebook", "lost_mitten", "lost_keys", "lost_locket", "lost_glasses", "wild_mint", "cedar_bough", "weathervane"]
 const VERSION := 2
 
 var _s: WeakRef
@@ -42,8 +42,10 @@ func s() -> GameSession:
 	return _s.get_ref() as GameSession
 
 
+## The favors offered this way, the retired ones left out (they stay only so
+## games under way can finish them).
 func _rows(offer: String) -> Array:
-	return s().content.rows("town_favors").filter(func(r: Dictionary) -> bool: return str(r["offer"]) == offer)
+	return s().content.rows("town_favors").filter(func(r: Dictionary) -> bool: return str(r["offer"]) == offer and not bool(r.get("retired", false)))
 
 
 func _taken(id: String) -> bool:
@@ -314,6 +316,7 @@ func _take_offer(o: Dictionary, source: String) -> String:
 	if key != "":
 		_join_lost(key)
 		_on_taken(key)
+		g.weird.on_favor(str(g.jobs.known[key]["id"]))
 	return key
 
 
@@ -469,6 +472,10 @@ func _put_out_for(o: Dictionary) -> void:
 		if str(stp["kind"]) != "find_thing":
 			continue
 		var t := _lost_tile(key)
+		# A thing lost at a place (the weathervane on the tower): beside it.
+		var at := str(stp.get("at", ""))
+		if g.content.has("landmarks", at):
+			t = _tile_near(g.world.landmark_pos(at))
 		if t.x < 0:
 			return
 		rng.seed = hash([g.seed_value, key, "off"])
@@ -540,6 +547,7 @@ func pick_lost(key: String) -> bool:
 	e["found"] = true
 	g.piles_changed.emit()
 	g.jobs.event("pick", {"item": str(e["item"])})
+	g.weird.on_found(str(e["item"]))
 	return true
 
 
@@ -611,6 +619,18 @@ func item_label(item: String) -> String:
 	if item == "parcel" or from != to:
 		return g.content.text("fv_label_for", {"thing": g.content.item_name(item), "name": to})
 	return g.content.text("fv_label_own", {"thing": thing, "name": to})
+
+
+## The nearest open tile to a point.
+func _tile_near(p: Vector2) -> Vector2i:
+	var g := s()
+	for r in range(1, 6):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var t := Vector2i(floori(p.x), floori(p.y)) + Vector2i(dx, dy)
+				if g.world.in_bounds(t) and not g.world.is_solid(t) and not g.piles.has(t):
+					return t
+	return Vector2i(-1, -1)
 
 
 ## A trail tile on the park road or a trail to an open site.

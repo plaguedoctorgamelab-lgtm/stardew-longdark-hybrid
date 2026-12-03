@@ -137,6 +137,9 @@ func menu_options(place: String) -> Array:
 		out.append({"id": "sell", "label": content.text("shop_sell"), "enabled": here})
 	if bool(r.get("catalog", false)):
 		out.append({"id": "catalog", "label": content.text("shop_catalog"), "enabled": here})
+	# Talking and Favors: postcards are posted through Dot.
+	if place == GameSession.POST_OFFICE and here:
+		out.append({"id": "postcard", "label": content.text("pc_send")})
 	# Gus takes orders for the station's upgrades (Phase 4b).
 	if bool(r.get("upgrades", false)):
 		out.append({"id": "home", "label": content.text("home_menu"), "enabled": here})

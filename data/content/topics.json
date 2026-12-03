@@ -313,6 +313,351 @@
    "cond": "met:dot",
    "rkind": "town",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "nell_leaving",
+   "kind": "mentioned",
+   "name": "topic_nell_leaving",
+   "cond": "favor:nell_somewhere_else",
+   "note": "topic_note_nell_leaving",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "tower_keeper",
+   "kind": "mentioned",
+   "name": "topic_tower_keeper",
+   "cond": "favor:agnes_tower_keeper",
+   "note": "topic_note_tower_keeper",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "the_chair",
+   "kind": "mentioned",
+   "name": "topic_the_chair",
+   "cond": "favor:gus_chair",
+   "note": "topic_note_the_chair",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "weathervane",
+   "kind": "mentioned",
+   "name": "topic_weathervane",
+   "cond": "favor:lyle_weathervane",
+   "note": "topic_note_weathervane",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "willow_water",
+   "kind": "mentioned",
+   "name": "topic_willow_water",
+   "cond": "favor:esme_willow_water",
+   "note": "topic_note_willow_water",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "the_letter",
+   "kind": "mentioned",
+   "name": "topic_the_letter",
+   "cond": "favor:dot_return_to_sender",
+   "note": "topic_note_the_letter",
+   "rkind": "town",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_clock",
+   "kind": "odd",
+   "name": "topic_odd_clock",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_hat",
+   "kind": "odd",
+   "name": "topic_odd_hat",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_private_rain",
+   "kind": "odd",
+   "name": "topic_odd_private_rain",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_backward_creek",
+   "kind": "odd",
+   "name": "topic_odd_backward_creek",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_bandstand_note",
+   "kind": "odd",
+   "name": "topic_odd_bandstand_note",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_town_cat",
+   "kind": "odd",
+   "name": "topic_odd_town_cat",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_wandering_book",
+   "kind": "odd",
+   "name": "topic_odd_wandering_book",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_extra_plank",
+   "kind": "odd",
+   "name": "topic_odd_extra_plank",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_first_lamp",
+   "kind": "odd",
+   "name": "topic_odd_first_lamp",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_early_cups",
+   "kind": "odd",
+   "name": "topic_odd_early_cups",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_snow_upward",
+   "kind": "odd",
+   "name": "topic_odd_snow_upward",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_snow_globe",
+   "kind": "odd",
+   "name": "topic_odd_snow_globe",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_leaning_willow",
+   "kind": "odd",
+   "name": "topic_odd_leaning_willow",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_warm_bench",
+   "kind": "odd",
+   "name": "topic_odd_warm_bench",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_vane_rooftop",
+   "kind": "odd",
+   "name": "topic_odd_vane_rooftop",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_thank_you",
+   "kind": "odd",
+   "name": "topic_odd_thank_you",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_fog_walkers",
+   "kind": "odd",
+   "name": "topic_odd_fog_walkers",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_mailbox_leaf",
+   "kind": "odd",
+   "name": "topic_odd_mailbox_leaf",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_postcard_swap",
+   "kind": "odd",
+   "name": "topic_odd_postcard_swap",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_name_trick",
+   "kind": "odd",
+   "name": "topic_odd_name_trick",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_wren",
+   "kind": "odd",
+   "name": "topic_odd_side_wren",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_rosa",
+   "kind": "odd",
+   "name": "topic_odd_side_rosa",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_teo",
+   "kind": "odd",
+   "name": "topic_odd_side_teo",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_marge",
+   "kind": "odd",
+   "name": "topic_odd_side_marge",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_nell",
+   "kind": "odd",
+   "name": "topic_odd_side_nell",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_agnes",
+   "kind": "odd",
+   "name": "topic_odd_side_agnes",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_bev",
+   "kind": "odd",
+   "name": "topic_odd_side_bev",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_gus",
+   "kind": "odd",
+   "name": "topic_odd_side_gus",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_sol",
+   "kind": "odd",
+   "name": "topic_odd_side_sol",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_lyle",
+   "kind": "odd",
+   "name": "topic_odd_side_lyle",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_esme",
+   "kind": "odd",
+   "name": "topic_odd_side_esme",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_pip",
+   "kind": "odd",
+   "name": "topic_odd_side_pip",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_side_dot",
+   "kind": "odd",
+   "name": "topic_odd_side_dot",
+   "cond": "given",
+   "spoiler": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_mystery_a",
+   "kind": "odd",
+   "name": "topic_odd_mystery_a",
+   "cond": "given",
+   "spoiler": true,
+   "mystery": "a",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_mystery_b",
+   "kind": "odd",
+   "name": "topic_odd_mystery_b",
+   "cond": "given",
+   "spoiler": true,
+   "mystery": "b",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "odd_mystery_c",
+   "kind": "odd",
+   "name": "topic_odd_mystery_c",
+   "cond": "given",
+   "spoiler": true,
+   "mystery": "c",
+   "_tf": "0.10.11"
   }
  ]
 }

@@ -1,0 +1,691 @@
+{
+ "note": "SPOILERS. Talking and Favors spec, stage 5 (scripts/town/weird.gd), from docs/spoilers/talking_SPOILERS_addendum.md: oddities, strange sides, mystery pieces, finals, odd Gazette items and odd Hour calls. Never shown in status emails, sample sheets or debug screens.",
+ "rows": [
+  {
+   "id": "clock",
+   "kind": "oddity",
+   "text": "The town clock on Town Hall says four minutes past. Your watch says it's on the hour. Everyone on Main Street is setting their watches by the clock.",
+   "where": "near:town_hall",
+   "topic": "odd_clock",
+   "hint": "the town clock",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hat",
+   "kind": "oddity",
+   "text": "The mayor's hat sits on the square's bench, all by itself. No mayor anywhere.",
+   "where": "near:square_bench",
+   "topic": "odd_hat",
+   "from": 360,
+   "to": 480,
+   "chance": 0.25,
+   "hint": "the square's bench",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "private_rain",
+   "kind": "oddity",
+   "text": "A light rain is falling on Sol's house. Only on Sol's house. The rest of the lane is dry.",
+   "where": "near:house_arden",
+   "topic": "odd_private_rain",
+   "chance": 0.2,
+   "dry": true,
+   "hint": "Sol's house",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "backward_creek",
+   "kind": "oddity",
+   "text": "Dusk Creek is flowing the other way. Quite calmly, as if it does this all the time.",
+   "where": "near:creek_bridge",
+   "topic": "odd_backward_creek",
+   "from": 360,
+   "to": 420,
+   "weekday": 6,
+   "hint": "the creek at dawn",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bandstand_note",
+   "kind": "oddity",
+   "text": "The empty bandstand plays one low note, and the square goes still for a moment.",
+   "where": "near:bandstand_front",
+   "topic": "odd_bandstand_note",
+   "from": 1140,
+   "to": 1200,
+   "hint": "the bandstand at dusk",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "town_cat",
+   "kind": "oddity",
+   "text": "A grey cat nobody owns is curled on a chair here, as if she pays rent. There's a saucer out for her.",
+   "where": "cat",
+   "topic": "odd_town_cat",
+   "hint": "whichever shop the cat's in",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "wandering_book",
+   "kind": "oddity",
+   "text": "A library book, A Short History of Nothing in Particular, is on a shelf where it wasn't yesterday.",
+   "where": "room:library",
+   "topic": "odd_wandering_book",
+   "hint": "the library",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "extra_plank",
+   "kind": "oddity",
+   "text": "You count the footbridge's planks: 23 from the town side. Crossing back, you count 24.",
+   "where": "near:creek_bridge",
+   "topic": "odd_extra_plank",
+   "hint": "the footbridge",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "first_lamp",
+   "kind": "oddity",
+   "text": "The streetlamp outside the post office lights first, a good minute before the others.",
+   "where": "near:town_hall",
+   "topic": "odd_first_lamp",
+   "from": 1080,
+   "to": 1140,
+   "hint": "the post office's lamp",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "early_cups",
+   "kind": "oddity",
+   "text": "A row of cups is already set on the Percolator's counter, one for each regular. One has your name on it.",
+   "where": "room:percolator",
+   "topic": "odd_early_cups",
+   "from": 300,
+   "to": 660,
+   "hint": "the Percolator in the morning",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "snow_upward",
+   "kind": "oddity",
+   "text": "For a moment, the snowflakes past the square's lamps drift up instead of down. Then they fall as usual.",
+   "where": "near:square_green",
+   "topic": "odd_snow_upward",
+   "from": 1080,
+   "to": 1200,
+   "first_snow": true,
+   "hint": "the square on the first snow",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "snow_globe",
+   "kind": "oddity",
+   "text": "Back in town you hear that the snow globe in the gift shop window snowed all by itself during the storm.",
+   "where": "room:gifts",
+   "topic": "odd_snow_globe",
+   "weather": [
+    "storm",
+    "blizzard"
+   ],
+   "hint": "the gift shop's window",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "leaning_willow",
+   "kind": "oddity",
+   "text": "The willow by Esme's caravan is leaning, ever so slightly, toward you.",
+   "where": "near:caravan",
+   "topic": "odd_leaning_willow",
+   "from": 1020,
+   "to": 1320,
+   "hint": "the willow by the caravan",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "warm_bench",
+   "kind": "oddity",
+   "text": "You sit on the square's bench. It's warm, though there's been no sun on it.",
+   "where": "near:square_bench",
+   "topic": "odd_warm_bench",
+   "hint": "the square's bench",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vane_rooftop",
+   "kind": "oddity",
+   "text": "In the fog, you'd swear the bandstand's missing weathervane is sitting on a rooftop, pointing toward the park gate.",
+   "where": "town",
+   "topic": "odd_vane_rooftop",
+   "from": 300,
+   "to": 720,
+   "weather": [
+    "fog"
+   ],
+   "needs": "mystery:a",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "thank_you",
+   "kind": "oddity",
+   "text": "Pinned among the notes is one in nobody's handwriting: \"Thank you, Ranger.\"",
+   "where": "board",
+   "topic": "odd_thank_you",
+   "chance": 0.2,
+   "needs": "kindness",
+   "hint": "the town board",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "fog_walkers",
+   "kind": "oddity",
+   "text": "Faint footprints appear in the dew along Main Street, at an easy walking pace, then fade. There's nobody there. It feels rather companionable.",
+   "where": "near:main_street",
+   "topic": "odd_fog_walkers",
+   "from": 1020,
+   "to": 1080,
+   "weather": [
+    "fog"
+   ],
+   "hint": "Main Street in the fog",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "mailbox_leaf",
+   "kind": "oddity",
+   "text": "The mailbox flag is up. Inside: one pressed leaf from the park. No note.",
+   "where": "mailbox",
+   "topic": "odd_mailbox_leaf",
+   "chance": 0.1,
+   "hint": "your mailbox",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "postcard_swap",
+   "kind": "oddity",
+   "text": "Your postcard on the wall looks a little different from how you remember it. There's a figure on the path that wasn't there. Nobody else notices.",
+   "where": "home_cards",
+   "topic": "odd_postcard_swap",
+   "needs": "cards:10",
+   "once": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "name_trick",
+   "kind": "oddity",
+   "text": "Esme said your name before you told her. Nobody seems to find that strange.",
+   "where": "intro",
+   "topic": "odd_name_trick",
+   "once": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_wren",
+   "kind": "side",
+   "person": "wren",
+   "hint": "Wren sets down a cup in front of the empty stool just before the door opens and Gus walks in. She doesn't look up.",
+   "reveal": "\"I knew you'd sit there. I always know who's coming in, and what they'll want. Never been wrong. It's handy for stock.\" She shrugs. \"I don't mind. It's nice, knowing.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_rosa",
+   "kind": "side",
+   "person": "rosa",
+   "hint": "Rosa glances at the spice shelf before she says what's on tomorrow, as if checking.",
+   "reveal": "\"Watch the jars.\" While you talk, the spice jars shuffle, very slightly, into a new order. \"They tell me tomorrow's specials. I just cook what they say. When the cinnamon's in front, it's churros.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_teo",
+   "kind": "side",
+   "person": "teo",
+   "hint": "The night Teo hums on the footbridge, the creek goes silent under him.",
+   "reveal": "Teo plays. The creek goes quiet and listens; in the moonlight, the fish line up below the bridge. \"It always does that. It means they're bad, right? The songs?\" You can tell him the opposite.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_marge",
+   "kind": "side",
+   "person": "marge",
+   "hint": "\"Real mountains are the ones you can't find twice,\" Marge says, and won't explain.",
+   "reveal": "Marge stops and hands you a small stone from her pocket. It's cold, colder than the day. \"From the top of a mountain that isn't on any map. Climbed it once. Couldn't find it again.\" She takes it back.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_nell",
+   "kind": "side",
+   "person": "nell",
+   "hint": "Nell has chalk on her hands first thing in the morning, before the shop's even open.",
+   "reveal": "\"I climb in my sleep. Some mornings I wake up up here, on the roof. Best sleep I ever get.\" She laughs. \"That's why it's my place.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_agnes",
+   "kind": "side",
+   "person": "agnes",
+   "hint": "\"The archive is silent on that, for now,\" Agnes says, and her eyes go, just once, to a folder marked 0.",
+   "reveal": "Agnes shows you folder 0, closed. \"It's always one entry ahead. A single card, in my hand, about something you haven't done yet. I've never read it, on principle. I file it each morning.\" If you ask to see it, she says no, kindly.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_bev",
+   "kind": "side",
+   "person": "bev",
+   "hint": "Bev's wrong versions of the news keep almost happening, a week later, somewhere nearby.",
+   "reveal": "\"I'm not wrong, love. I'm early.\" She pours more tea. \"Twelve hikers on a cliff, I said. Twelve ducklings on a ledge by the pond, a week on. You'll see.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_gus",
+   "kind": "side",
+   "person": "gus",
+   "hint": "In the workshop, Gus holds a plank to his ear before he cuts it.",
+   "reveal": "Gus hands you a plank. \"... Listen.\" You hold it to your ear. A soft creak, like an answer. \"... That one wants to be a chair. That one doesn't.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_sol",
+   "kind": "side",
+   "person": "sol",
+   "hint": "There's a painting of the pond in Sol's stack with a glow in it, though Sol's never been.",
+   "reveal": "Sol shows you their park paintings, made from photographs. A light at the pond. A figure at the outlook. You've seen both, really there. \"That's really there,\" you say, and Sol goes quiet and happy.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_lyle",
+   "kind": "side",
+   "person": "lyle",
+   "hint": "\"You should have seen where I came from,\" the mayor says. \"No. You shouldn't.\"",
+   "reveal": "\"I was mayor of somewhere else once, briefly. Somewhere much stranger. I came here because it's restful.\" He never names it. He seems relieved to have told someone.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_esme",
+   "kind": "side",
+   "person": "esme",
+   "hint": "If you ask Agnes about Esme, she mentions a festival photo from 1951 with a gap in it.",
+   "reveal": "\"I was there. Look, there's my lantern.\" In the old photo, the lantern hangs in the air at hand height, beside an empty space. Esme finds it very funny.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_pip",
+   "kind": "side",
+   "person": "pip",
+   "hint": "One drawing in Pip's cryptid log is oddly specific: long ears, antlers, and a smug expression.",
+   "reveal": "Pip shows you the whole log, Grandma's binding and all. Every drawing is a creature nobody's found. One of them, with long ears and little antlers, looks exactly like something you're going to meet. Pip just draws. Grandma pins the best ones on the fridge.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "side_dot",
+   "kind": "side",
+   "person": "dot",
+   "hint": "In the sorting room there's a drawer marked \"Early\".",
+   "reveal": "Dot opens the drawer marked \"Early\". \"Some letters arrive before they're written. I keep them here and deliver each on its day. Never once peeked.\" One envelope is addressed to you, dated next spring. \"I'll deliver it then.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a1",
+   "kind": "piece",
+   "mystery": "a",
+   "key": true,
+   "source": {
+    "kind": "favor",
+    "favor": "lyle_weathervane"
+   },
+   "note": "The weathervane was on the bandstand Friday night and gone Saturday. No sign of a ladder.",
+   "starts": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a2",
+   "kind": "piece",
+   "mystery": "a",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "bev",
+    "topic": "weathervane"
+   },
+   "note": "Bev saw a collector's car from the city. (Bev also saw a man fly, once.)",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a3",
+   "kind": "piece",
+   "mystery": "a",
+   "key": true,
+   "source": {
+    "kind": "odd",
+    "odd": "vane_rooftop"
+   },
+   "note": "In the fog I saw it on a rooftop, pointing toward the park gate.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a4",
+   "kind": "piece",
+   "mystery": "a",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "pip",
+    "topic": "weathervane"
+   },
+   "note": "Pip says it's migrating. Pip drew a circle on my map. Probably wrong. Possibly not.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a5",
+   "kind": "piece",
+   "mystery": "a",
+   "key": true,
+   "source": {
+    "kind": "gazette",
+    "item": "gz_fox"
+   },
+   "note": "The Gazette: \"FOUND: one copper fox, on the Percolator roof. LOST again by noon.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a6",
+   "kind": "piece",
+   "mystery": "a",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "gus",
+    "topic": "weathervane"
+   },
+   "note": "Gus: the pegs were pulled out. From the inside.",
+   "said": "\"... Weathervane. Pegs pulled out. From the inside.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a7",
+   "kind": "piece",
+   "mystery": "a",
+   "key": true,
+   "source": {
+    "kind": "find",
+    "item": "weathervane"
+   },
+   "note": "It was on the Static Tower's roof, pointing at the station.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b1",
+   "kind": "piece",
+   "mystery": "b",
+   "key": true,
+   "source": {
+    "kind": "ask",
+    "person": "agnes",
+    "topic": "odd_clock"
+   },
+   "note": "Agnes: the clock has been four minutes ahead since the winter of 1931, the night of the first Long Night bonfire.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b2",
+   "kind": "piece",
+   "mystery": "b",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "gus",
+    "topic": "odd_clock"
+   },
+   "note": "Gus: the mechanism's perfect. The clock's right. The town's wrong.",
+   "said": "\"... Clock. Mechanism's perfect. Clock's right. Town's wrong.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b3",
+   "kind": "piece",
+   "mystery": "b",
+   "key": true,
+   "source": {
+    "kind": "spend",
+    "person": "dot",
+    "depth": 2
+   },
+   "note": "Dot: letters posted on the Long Night are always postmarked four minutes before they were posted.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b4",
+   "kind": "piece",
+   "mystery": "b",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "esme",
+    "topic": "odd_clock"
+   },
+   "note": "Esme: it isn't fast. Everything else is slow.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b5",
+   "kind": "piece",
+   "mystery": "b",
+   "key": false,
+   "source": {
+    "kind": "hour",
+    "call": "call_time"
+   },
+   "note": "On the Hour, a caller asked what time it is in Humdrum, properly. Wren said four minutes to.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_b6",
+   "kind": "piece",
+   "mystery": "b",
+   "key": true,
+   "source": {
+    "kind": "spend",
+    "person": "lyle",
+    "depth": 3
+   },
+   "note": "The mayor's grandmother called the Long Night \"when the town catches up with itself\".",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c1",
+   "kind": "piece",
+   "mystery": "c",
+   "key": true,
+   "source": {
+    "kind": "favor",
+    "favor": "dot_return_to_sender"
+   },
+   "note": "The smudged letter is on paper the library stopped stocking long ago, and its postmark is next month.",
+   "starts": true,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c2",
+   "kind": "piece",
+   "mystery": "c",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "agnes",
+    "topic": "the_letter"
+   },
+   "note": "Agnes knows the paper: old library stock, gone since 1958. Not whose it is.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c3",
+   "kind": "piece",
+   "mystery": "c",
+   "key": true,
+   "source": {
+    "kind": "ask",
+    "person": "sol",
+    "topic": "the_letter"
+   },
+   "note": "Sol went quiet over the letter. \"It smells like pine. I'd like to know what pine smells like out there.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c4",
+   "kind": "piece",
+   "mystery": "c",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "bev",
+    "topic": "the_letter"
+   },
+   "note": "Bev says it's a love letter, to her, probably.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c5",
+   "kind": "piece",
+   "mystery": "c",
+   "key": false,
+   "source": {
+    "kind": "ask",
+    "person": "pip",
+    "topic": "the_letter"
+   },
+   "note": "Pip says a cryptid wrote it. Cryptids have excellent handwriting.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_c6",
+   "kind": "piece",
+   "mystery": "c",
+   "key": true,
+   "source": {
+    "kind": "reading"
+   },
+   "note": "Esme's Heart card: \"Someone by the creek is waiting to be asked twice.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "start_odd_clock",
+   "kind": "start",
+   "mystery": "b",
+   "times": 2,
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "final_lyle_weathervane",
+   "kind": "final",
+   "mystery": "a",
+   "person": "lyle",
+   "gives": "copper_fox",
+   "text": "The mayor reinstalls the copper fox on the bandstand himself, on a ladder he insists is perfectly safe. \"Back where it belongs. Perfectly ordinary.\" The fox turns, just slightly, toward the park.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "final_dot_return_to_sender",
+   "kind": "final",
+   "mystery": "c",
+   "person": "sol",
+   "opens": "sol_edge",
+   "text": "You give Sol the letter. They read it alone, by the creek, for a long time. Then they fold it into their coat. \"Will you take me to the edge of the park? I think I'd like to go.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "final_long_night",
+   "kind": "final",
+   "mystery": "b",
+   "person": "agnes",
+   "text": "The town clock strikes midnight four minutes early. For four minutes the square is lit by older lanterns, the shopfronts wear older names, and round an old bonfire stand people who look very like the townsfolk's grandparents, laughing. It's warm, and friendly. Then midnight strikes properly, and it's just the square, and someone says it was a lovely four minutes.",
+   "solved": "The four minutes make sense now, in your notebook, in your own words. Agnes will want your account for folder 9.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_fox",
+   "kind": "gazette",
+   "text": "FOUND: one copper fox, on the Percolator roof. LOST again by noon.",
+   "needs": "mystery:a",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_shadow",
+   "kind": "gazette",
+   "text": "LOST: one shadow, medium, answers to nothing. Last seen near the footbridge at noon.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_clock",
+   "kind": "gazette",
+   "text": "FOR SALE: a clock that is exactly right. No reasonable offer refused.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_bflat",
+   "kind": "gazette",
+   "text": "LETTERS: \"Sir, I write again to complain that the bandstand's B flat is a semitone sharp on Tuesdays.\" Yours, A. Thistlewood",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_creek",
+   "kind": "gazette",
+   "text": "NOTICE: the creek will run as usual this Sunday, except at dawn.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_bench",
+   "kind": "gazette",
+   "text": "WANTED: someone to sit on the warm bench and report back. No experience needed.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_leaf",
+   "kind": "gazette",
+   "text": "LOST AND FOUND: one pressed leaf, from the park, left in a station mailbox. Owner may collect from wherever they left it.",
+   "after": "mailbox_leaf",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_cat",
+   "kind": "gazette",
+   "text": "COUNCIL NEWS: the town cat's schedule is unchanged. Gus's Mondays remain Gus's.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_thanks",
+   "kind": "gazette",
+   "text": "PERSONAL: \"To whoever keeps leaving thank-you notes on the board: you're welcome.\" The Ranger?",
+   "after": "thank_you",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "call_time",
+   "kind": "call",
+   "text": "A caller asks Wren what time it is in Humdrum, properly. \"Four minutes to,\" Wren says. The line goes quiet.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "call_creek",
+   "kind": "call",
+   "text": "A caller with a very small voice requests a song for the creek. \"Sweet,\" says Wren. \"That one's for the creek.\"",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "call_weather",
+   "kind": "call",
+   "text": "A caller gives tomorrow's weather, exactly, and hangs up before Marge can.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "call_tower",
+   "kind": "call",
+   "text": "\"Lovely to hear from the tower again,\" Wren says to a caller who doesn't give a name.",
+   "at_tower": "The tower radio goes silent for a moment. Then, through the speaker, a voice you almost know says, \"Goodnight, Ranger.\" Warm. Unhurried. Gone.",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "call_eating",
+   "kind": "call",
+   "text": "A caller asks after the new ranger. \"Are they eating?\" Wren: \"Rosa says yes.\" Nobody says who called.",
+   "_tf": "0.10.11"
+  }
+ ]
+}

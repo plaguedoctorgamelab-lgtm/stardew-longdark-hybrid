@@ -26,6 +26,8 @@ TAG = "0.10.11"
 sys.path.insert(0, HERE)
 import gen_talk_lines as L  # noqa: E402
 import gen_talk_lines_s3 as L3  # noqa: E402
+import gen_talk_lines_s4 as L4  # noqa: E402
+import gen_talk_lines_s5 as L5  # noqa: E402
 
 
 def load(name):
@@ -156,6 +158,21 @@ TUNING_FAVORS = {
     "down_days": 14,
     "glint_tiles": 3.0,
 }
+
+TUNING_SLOW = {
+    "_note": "Talking and Favors spec, stage 4 (scripts/town/slow_time.gd). beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; invite_hearts: invitations from; plan_early, plan_late: minutes either side of a plan's time it can be kept; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
+    "beats": 2, "spend_points": 40, "trip_points": 60, "minutes_spend": 45, "minutes_trip": 60, "setting_reach_tiles": 5.0,
+    "invite_hearts": 2, "plan_early": 30, "plan_late": 90, "trip_arrive_tiles": 6.0, "pip_home_by": 1080,
+    "cards_pinned": 8, "card_liked": 45, "card_loved": 80, "hour_weekday": 4, "hour_from": 1140, "hour_to": 1200,
+}
+
+TUNING_WEIRD = {
+    "_note": "Talking and Favors spec, stage 5 (scripts/town/weird.gd). Spoiler tuning; see docs/spoilers. near_tiles: how near an oddity is seen; cat_shops: where the town cat is each day, Monday first; gus_days: Gus answers this many days later; long_night_day, long_night_from: winter's day and minute; long_night_mystery, vane_mystery: their mysteries; gazette_chance, call_chance: odd items.",
+    "near_tiles": 6.0, "cat_shops": ["carpentry", "casa_luna", "library", "gifts", "outfitters", "percolator", "town_hall"],
+    "gus_days": 3, "long_night_day": 25, "long_night_from": 1436, "long_night_mystery": "b", "vane_mystery": "a",
+    "gazette_chance": 0.5, "call_chance": 0.34,
+}
+
 
 # Dot Fairweather, the postmistress. She keeps the corner grocery below her
 # flat too, on an honour jar while the post office is open.
@@ -311,16 +328,175 @@ def stage_3():
     save("town_favors", d)
 
 
+# --- stage 4: slow time, and the 26 favors reworked ----------------------------------------
+
+ITEMS_S4 = {
+    "wild_mint": ("Wild mint", "A handful of wild mint from beside the trail. For Wren.", "favor", "item_wild_onion"),
+    "cedar_bough": ("Cedar bough", "A fallen cedar bough, fragrant. For Gus.", "favor", "item_planks"),
+    "bunting": ("Bunting", "A parcel of festival bunting for the square. Pink. Salmon, the mayor says.", "favor", "item_parcel"),
+    "weathervane": ("Copper weathervane", "The bandstand's copper fox. For the mayor.", "favor", "item_parcel"),
+    "copper_fox": ("Small copper fox", "A small copper fox for the station mantel. It always seems to be facing somewhere interesting.", "keepsake", "item_parcel"),
+    "camp_radio": ("Camp radio", "A small radio for nights out: the forecast, and the Humdrum Hour on Fridays.", "tool", "deco_radio"),
+}
+FIXED_TEXT = {"jt_kind_spend": "Spend time", "jt_kind_trip": "A park trip", "fvr_porch_chair": "A porch chair for the station"}
+
+
+def stage_4():
+    text = dict(L4.TEXT_S4)
+    text.update(FIXED_TEXT)
+    rows = []
+    for pid, d in L4.SPEND.items():
+        r = {"id": pid, "place": d["place"], "after": d["after"], "likes": d["likes"], "trips": d["trips"], "busy_days": d["busy"],
+             "openers": d["openers"], "reacts": d["reacts"], "endings": d["endings"], "later": d["later"], "missed": d["missed"], "card": d["card"]}
+        if "before" in d:
+            r["before"] = d["before"]
+        if "topic" in d:
+            r["topic"] = d["topic"]
+        rows.append(r)
+    upsert("spend_time", rows, "Talking and Favors spec, stage 4: each person's Spend time. place/after/before: their best setting ('walking': anywhere outdoors); likes: the responses they warm to; openers and endings by depth (1 to 4); reacts by response; later: when busy; missed: a missed plan; card: a postcard pinned up; trips: park sites they'd walk to ('forest_edge' for Pip); busy_days: days they can't.")
+    inv = []
+    for iid, (name, place, at, food, hearts) in L4.INVITATIONS.items():
+        r = {"id": iid, "name": "inv_" + iid, "place": place, "at": at, "hearts": hearts}
+        text["inv_" + iid] = name
+        if food:
+            r["meal"] = True
+            r["food"] = food
+        inv.append(r)
+    upsert("invitations", inv, "Talking and Favors spec, stage 4: what the ranger can invite someone to. at: the minute it starts; meal: a shared meal counts as a proper meal; hearts: from how many hearts.")
+    upsert("humdrum_hour", [{"id": "hh_call_%d" % k, "kind": "call", "text": t} for k, t in enumerate(L4.HOUR_CALLS)],
+           "Talking and Favors spec, stage 4: the Humdrum Hour's ordinary call-ins. (Odd calls are spoiler rows.)")
+    # Items: postcards, favor finds, the camp radio.
+    items, sites = [], {}
+    for r in load("sites")["rows"]:
+        sites[r["id"]] = r
+    for k in L4.POSTCARDS:
+        nm = k.replace("_", " ").title()
+        items.append({"id": "pc_" + k, "name": "item_pc_" + k, "kind": "postcard", "stack": 5, "icon": "decor_postcard_sites"})
+        text["item_pc_" + k] = "Postcard: " + nm
+        text["item_desc_pc_" + k] = "A postcard of %s. Send it through Dot to someone in town." % nm
+    for iid, (name, desc, kind, icon) in ITEMS_S4.items():
+        items.append({"id": iid, "name": "item_" + iid, "kind": kind, "stack": 1, "icon": icon})
+        text["item_" + iid] = name
+        text["item_desc_" + iid] = desc
+    upsert("items", items)
+    d = load("shops")
+    for r in d["rows"]:
+        if r["id"] == "outfitters" and not any(e["item"] == "camp_radio" for e in r["sells"]):
+            r["sells"].append({"item": "camp_radio", "price": 80})
+            r["_tf"] = TAG
+    save("shops", d)
+    upsert("job_steps", [{"id": "spend", "stays_done": True, "label": "jt_kind_spend"}, {"id": "trip", "stays_done": True, "label": "jt_kind_trip"}])
+    # The 26 favors reworked. The old ones stay, retired, so games under way
+    # can still finish them; they're never offered again.
+    d = load("town_favors")
+    by = {r["id"]: r for r in d["rows"]}
+    for r in d["rows"]:
+        if r["id"] not in L4.FAVORS:
+            r["retired"] = True
+            r["_tf"] = TAG
+    for fid, (who, name, offer, appears, kind, note, steps, rewards, any_order) in L4.FAVORS.items():
+        out_steps = []
+        for i, st in enumerate(steps):
+            st = dict(st)
+            lid = "fvs_%s_%d" % (fid, i)
+            text[lid] = st["label"]
+            st["label"] = lid
+            out_steps.append(st)
+        row = {"id": fid, "type": "townsfolk", "giver": "townsfolk", "from": who, "offer": offer, "appears": appears,
+               "name": "fv_" + fid, "note": "fvnote_" + fid, "size": "small", "season": "until_done", "kind": kind,
+               "steps": out_steps, "rewards": rewards, "_tf": TAG}
+        if any_order:
+            row["any_order"] = True
+        # Agnes copies the page and gives it back.
+        if fid == "agnes_archive":
+            row["keep_items"] = True
+        text["fv_" + fid] = name
+        text["fvnote_" + fid] = note
+        if fid in by:
+            by[fid].clear()
+            by[fid].update(row)
+        else:
+            d["rows"].append(row)
+    save("town_favors", d)
+    topics = []
+    for tid, (kind, name, cond, note) in L4.FAVOR_TOPICS.items():
+        topics.append({"id": tid, "kind": kind, "name": "topic_" + tid, "cond": cond, "note": "topic_note_" + tid, "rkind": "town"})
+        text["topic_" + tid] = name
+        text["topic_note_" + tid] = note
+    upsert("topics", topics)
+    answers = []
+    for fid, step, pid, topic, line, nxt in L4.FAVOR_TALK + L4.KEEPER_TALK:
+        answers.append({"id": "tf_%s_%d" % (fid, step), "person": pid, "topic": topic, "favor": fid, "step": step, "text": line, "next": nxt, "rumor": True})
+    upsert("topic_answers", answers)
+    upsert("text", text_rows(text))
+
+
+# --- stage 5: the weird (SPOILERS: rows go to spoiler_talk) -----------------------------------
+
+def stage_5():
+    rows, text, topics, answers = [], dict(L5.TEXT_S5), [], []
+    for oid, o in L5.ODDITIES.items():
+        r = {"id": oid, "kind": "oddity", "text": o["text"], "where": o["where"], "topic": "odd_" + oid}
+        for k in ("from", "to", "weather", "weekday", "chance", "dry", "first_snow", "needs", "once", "hint"):
+            if k in o and o[k] != "":
+                r[k] = o[k]
+        rows.append(r)
+        topics.append({"id": "odd_" + oid, "kind": "odd", "name": "topic_odd_" + oid, "cond": "given", "spoiler": True})
+        text["topic_odd_" + oid] = o["topic"]
+        for pid, line in o["answers"].items():
+            answers.append({"id": "ta_odd_%s_%s" % (oid, pid), "person": pid, "topic": "odd_" + oid, "text": line, "rumor": False, "spoiler": True})
+    for pid, (hint, reveal, topic) in L5.SIDES.items():
+        rows.append({"id": "side_" + pid, "kind": "side", "person": pid, "hint": hint, "reveal": reveal})
+        topics.append({"id": "odd_side_" + pid, "kind": "odd", "name": "topic_odd_side_" + pid, "cond": "given", "spoiler": True})
+        text["topic_odd_side_" + pid] = topic
+    for mid, name in L5.MYSTERIES.items():
+        topics.append({"id": "odd_mystery_" + mid, "kind": "odd", "name": "topic_odd_mystery_" + mid, "cond": "given", "spoiler": True, "mystery": mid})
+        text["topic_odd_mystery_" + mid] = name
+    for pid, mys, key, src, note, said, starts in L5.PIECES:
+        r = {"id": "piece_" + pid, "kind": "piece", "mystery": mys, "key": key, "source": src, "note": note}
+        if said:
+            r["said"] = said
+        if starts:
+            r["starts"] = True
+        rows.append(r)
+    for topic, (mys, times) in L5.STARTS.items():
+        rows.append({"id": "start_" + topic, "kind": "start", "mystery": mys, "times": times})
+    for fid, f in L5.FINALS.items():
+        rows.append(dict({"id": fid, "kind": "final"}, **f))
+    for gid, t, needs, after in L5.GAZETTE_ODD:
+        r = {"id": gid, "kind": "gazette", "text": t}
+        if needs:
+            r["needs"] = needs
+        if after:
+            r["after"] = after
+        rows.append(r)
+    for cid, t, tower in L5.CALLS:
+        r = {"id": cid, "kind": "call", "text": t}
+        if tower:
+            r["at_tower"] = tower
+        rows.append(r)
+    upsert("spoiler_talk", rows, "SPOILERS. Talking and Favors spec, stage 5 (scripts/town/weird.gd), from docs/spoilers/talking_SPOILERS_addendum.md: oddities, strange sides, mystery pieces, finals, odd Gazette items and odd Hour calls. Never shown in status emails, sample sheets or debug screens.")
+    for fid, step, pid, topic, line, nxt in L5.MYSTERY_TALK:
+        answers.append({"id": "tf_%s_%d" % (fid, step), "person": pid, "topic": topic, "favor": fid, "step": step, "text": line, "next": nxt, "rumor": False, "spoiler": True})
+    upsert("topics", topics)
+    upsert("topic_answers", answers)
+    upsert("text", text_rows(text))
+
+
 def main():
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "gen_7d.py")], check=True)
     stage_1()
     stage_2()
     stage_3()
+    stage_4()
+    stage_5()
     p = os.path.join(ROOT, "data", "tuning", "tuning.json")
     t = json.load(open(p, encoding="utf-8"))
     t["favors"] = TUNING_FAVORS
     t["meet"] = L.TUNING_MEET
     t["talk"] = L3.TUNING_TALK
+    t["slow"] = TUNING_SLOW
+    t["weird"] = TUNING_WEIRD
     for k, v in L.TUNING.items():
         t[k] = v
     with open(p, "w", encoding="utf-8", newline="\n") as f:
