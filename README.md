@@ -133,6 +133,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.14 (3 December 2026): Art Request 37 for Talking and Favors
+
+`docs/art/art_request_37_talking_favors.md` asks for the pictures the Talking and Favors spec needs, in eight sheets:
+- Dot Fairweather and the post office;
+- waving and the four head signs;
+- the Who's Who and the welcome tokens;
+- the cork boards, the Topics page and the Gazette;
+- hearts filled by quarters;
+- fourteen Spend time pictures;
+- postcards, the Humdrum Hour and the new items;
+- a sheet of ordinary town details.
+
+Everything is already in the game with placeholders, so each piece goes in as it comes back. Five questions with suggested answers. No game changes in this version.
+
 ### 0.10.13 (3 December 2026): Talking and Favors, stages 4 and 5: slow time and the weird
 
 The last two stages of Mark's Talking and Favors spec. Full notes in `docs/status/talking_stages_1_5_status.md`.
