@@ -28,6 +28,7 @@ var welcomed: bool = false         # the mayor's welcome has happened
 var whos_who: bool = false         # the Who's Who is in the notebook
 var intro: Dictionary = {}         # an introduction under way: {person, step}
 var ui_busy: bool = false          # set by the game each frame: a menu, talk or card is open
+var waved_back: Dictionary = {}    # person -> the moment (ms) they waved back, for the picture
 var _since_arrival: float = 0.0    # seconds since walking into town
 var _busy_for: float = 0.0         # seconds the ranger has looked busy (hurrying, laden)
 
@@ -71,6 +72,7 @@ func wave() -> String:
 		if p == "":
 			return _t("meet_wave_nobody")
 		waits[p] = now() + g.tuning.integer("meet.wave_wait_minutes")
+		waved_back[p] = Time.get_ticks_msec()
 		# Pip sprints over.
 		if p == "pip":
 			coming[p] = true
@@ -331,10 +333,12 @@ func whos_who_rows() -> Array:
 		var id := str(r["id"])
 		var met := g.town.met.has(id)
 		var tok := ""
+		var icon := ""
 		if tokens.has(id) and g.content.has("introductions", id) and g.content.row("introductions", id).has("token"):
 			tok = _t(str(g.content.row("introductions", id)["token"]["name"]))
+			icon = str(g.content.row("introductions", id)["token"].get("icon", ""))
 		out.append({"id": id, "name": str(r["name"]) if met else "", "met": met, "sprite": str(r.get("sprite", "")),
-			"where": g.town.where_until(id) if met else "", "token": tok})
+			"where": g.town.where_until(id) if met else "", "token": tok, "token_icon": icon})
 	return out
 
 

@@ -220,6 +220,58 @@ def stage_1():
 
 # --- stage 2: meeting people --------------------------------------------------------------
 
+TOKEN_ICONS = {"wren": "token_coffee_voucher", "rosa": "token_plate", "agnes": "token_library_card", "pip": "token_sighting_form", "dot": "token_cubby_key"}
+
+# Art Request 37: the post office's new furniture, and town details placed
+# about town (place, offset in tiles, when they show).
+POST_FURNITURE = [
+    {"id": "sorting_desk", "kind": "decor", "pos": [2, 7], "size": [3, 1], "sprite": "int_post_sorting_desk"},
+    {"id": "mail_sacks", "kind": "decor", "pos": [10, 8], "size": [2, 1], "sprite": "int_post_mail_sacks"},
+    {"id": "parcel_shelf", "kind": "decor", "pos": [7, 3], "size": [3, 1], "sprite": "int_post_parcel_shelf"},
+    {"id": "scales", "kind": "decor", "pos": [5, 7], "size": [1, 1], "sprite": "int_post_scales"},
+]
+POST_DECOR = []
+TOWN_DETAILS = [
+    ("post_box", "obj_post_box", "town_hall", [-1.5, 0.2], "always"),
+    ("parcel_cubby", "obj_parcel_cubby", "town_hall", [-3.1, -0.2], "always"),
+    ("bicycle", "det_bicycle", "grocery", [1.8, 0.4], "dry"),
+    ("flower_box", "det_flower_box", "percolator", [-1.6, -0.2], "season:spring summer"),
+    ("hopscotch", "det_hopscotch", "square_green", [-3.0, 2.0], "dry"),
+    ("newspapers", "det_newspaper_bundle", "town_hall", [0.6, 0.6], "morning"),
+    ("glove", "det_glove_on_fence", "lane_east", [0.5, 0.5], "season:winter"),
+    ("puddle", "det_puddle", "main_street", [2.0, 1.0], "weather:rain storm"),
+    ("leaves", "det_leaves_pile", "square_green", [3.0, 2.0], "season:autumn"),
+    ("hat", "det_hat_on_bench", "square_bench", [0.0, 0.0], "odd:hat"),
+    ("footprints", "det_footprints", "main_street", [-2.0, 0.5], "odd:fog_walkers"),
+    ("raincloud", "det_small_raincloud", "house_arden", [0.0, -3.5], "odd:private_rain"),
+    ("vane_roof", "det_weathervane_roof", "outfitters", [0.0, -5.0], "odd:vane_rooftop"),
+]
+ROOM_DETAILS = [
+    ("snow_globe", "det_snow_globe", "gifts", [3, 3], "always"),
+    ("book", "det_book_on_shelf", "library", [4, 3], "always"),
+    ("cups", "det_cups_in_a_row", "percolator", [4, 4], "odd:early_cups"),
+    ("cat", "det_grey_cat", "cat", [2, 6], "odd:town_cat"),
+]
+
+
+def stage_ar37():
+    upsert("town_details", [{"id": i, "sprite": sp, "place": pl, "offset": off, "when": w} for i, sp, pl, off, w in TOWN_DETAILS]
+           + [{"id": "room_" + i, "sprite": sp, "room": pl, "pos": pos, "when": w} for i, sp, pl, pos, w in ROOM_DETAILS],
+           "Art Request 37: small details about town and in rooms. place and offset (tiles) or room and pos; when: always, dry, morning, season:<names>, weather:<ids>, or odd:<oddity> (only while that oddity is showing).")
+    d = load("town_interiors")
+    for r in d["rows"]:
+        if r["id"] == "town_hall":
+            inner = r["interior"]
+            inner["furniture"] = [f for f in inner["furniture"] if f["id"] not in {p["id"] for p in POST_FURNITURE}] + [dict(f) for f in POST_FURNITURE]
+            inner["decor"] = [x for x in inner.get("decor", []) if x["sprite"] != "int_post_parcel_shelf"]
+            decor = inner["decor"]
+            for dd in POST_DECOR:
+                if not any(x["sprite"] == dd["sprite"] for x in decor):
+                    decor.append(dict(dd))
+            r["_tf"] = TAG
+    save("town_interiors", d)
+
+
 def stage_2():
     rows = []
     for pid, (question, answers, token) in L.INTRODUCTIONS.items():
@@ -229,7 +281,7 @@ def stage_2():
         for aid, label, reply in answers:
             r["answers"].append({"id": aid, "label": "intro_a_%s_%s" % (pid, aid), "reply": "intro_r_%s_%s" % (pid, aid)})
         if token:
-            tk = {"name": "intro_tk_" + pid, "text": "intro_tkt_" + pid}
+            tk = {"name": "intro_tk_" + pid, "text": "intro_tkt_" + pid, "icon": TOKEN_ICONS.get(pid, "token_spare")}
             for k in ("item", "flag"):
                 if k in token:
                     tk[k] = token[k]
@@ -331,12 +383,12 @@ def stage_3():
 # --- stage 4: slow time, and the 26 favors reworked ----------------------------------------
 
 ITEMS_S4 = {
-    "wild_mint": ("Wild mint", "A handful of wild mint from beside the trail. For Wren.", "favor", "item_wild_onion"),
-    "cedar_bough": ("Cedar bough", "A fallen cedar bough, fragrant. For Gus.", "favor", "item_planks"),
-    "bunting": ("Bunting", "A parcel of festival bunting for the square. Pink. Salmon, the mayor says.", "favor", "item_parcel"),
-    "weathervane": ("Copper weathervane", "The bandstand's copper fox. For the mayor.", "favor", "item_parcel"),
-    "copper_fox": ("Small copper fox", "A small copper fox for the station mantel. It always seems to be facing somewhere interesting.", "keepsake", "item_parcel"),
-    "camp_radio": ("Camp radio", "A small radio for nights out: the forecast, and the Humdrum Hour on Fridays.", "tool", "deco_radio"),
+    "wild_mint": ("Wild mint", "A handful of wild mint from beside the trail. For Wren.", "favor", "item_wild_mint"),
+    "cedar_bough": ("Cedar bough", "A fallen cedar bough, fragrant. For Gus.", "favor", "item_cedar_bough"),
+    "bunting": ("Bunting", "A parcel of festival bunting for the square. Pink. Salmon, the mayor says.", "favor", "item_bunting"),
+    "weathervane": ("Copper weathervane", "The bandstand's copper fox. For the mayor.", "favor", "item_weathervane"),
+    "copper_fox": ("Small copper fox", "A small copper fox for the station mantel. It always seems to be facing somewhere interesting.", "keepsake", "item_copper_fox"),
+    "camp_radio": ("Camp radio", "A small radio for nights out: the forecast, and the Humdrum Hour on Fridays.", "tool", "item_camp_radio"),
 }
 FIXED_TEXT = {"jt_kind_spend": "Spend time", "jt_kind_trip": "A park trip", "fvr_porch_chair": "A porch chair for the station"}
 
@@ -371,7 +423,7 @@ def stage_4():
         sites[r["id"]] = r
     for k in L4.POSTCARDS:
         nm = k.replace("_", " ").title()
-        items.append({"id": "pc_" + k, "name": "item_pc_" + k, "kind": "postcard", "stack": 5, "icon": "decor_postcard_sites"})
+        items.append({"id": "pc_" + k, "name": "item_pc_" + k, "kind": "postcard", "stack": 5, "icon": "pc_" + k})
         text["item_pc_" + k] = "Postcard: " + nm
         text["item_desc_pc_" + k] = "A postcard of %s. Send it through Dot to someone in town." % nm
     for iid, (name, desc, kind, icon) in ITEMS_S4.items():
@@ -490,6 +542,7 @@ def main():
     stage_3()
     stage_4()
     stage_5()
+    stage_ar37()
     p = os.path.join(ROOT, "data", "tuning", "tuning.json")
     t = json.load(open(p, encoding="utf-8"))
     t["favors"] = TUNING_FAVORS

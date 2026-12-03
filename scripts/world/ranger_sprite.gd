@@ -20,6 +20,13 @@ var _overlays: Array[Sprite2D] = []   # clothes drawn over the ranger (Phase 4)
 ## sheet (4 rows: down, right, up, left; 32 x 32 frames).
 var vehicle: String = ""
 var _base_texture: Texture2D
+var _wave: float = 0.0       # seconds left of a wave (Art Request 37)
+
+
+## Raises a hand for a moment: the ranger's wave.
+func wave(seconds: float = 1.2) -> void:
+	if vehicle == "" and Art.has_picture("ranger_wave"):
+		_wave = seconds
 const VEHICLE_SHEETS := {"canoe": ["ranger_canoe", 2], "cart": ["vehicle_cart", 1]}
 
 
@@ -92,6 +99,19 @@ func show_state(pixel_pos: Vector2, facing: int, walking: bool, delta: float) ->
 		sprite.region_rect = Rect2((int(_anim) % cols) * 32, facing * 32, 32, 32)
 		sprite.position.y = 0.0
 		return
+	if _wave > 0.0 and not walking:
+		_wave -= delta
+		sprite.texture = Art.texture("ranger_wave")
+		sprite.region_rect = Rect2((int(_wave * 5.0) % 2) * FRAME.x, facing * FRAME.y, FRAME.x, FRAME.y)
+		for o in _overlays:
+			o.visible = false
+		sprite.position.y = 0.0
+		return
+	if _wave > 0.0 or sprite.texture == Art.texture("ranger_wave"):
+		_wave = 0.0
+		sprite.texture = _base_texture if _base_texture != null else Art.texture("ranger")
+		for o in _overlays:
+			o.visible = true
 	if walking:
 		_anim += delta * FRAMES_PER_SECOND
 		_still = 0.0

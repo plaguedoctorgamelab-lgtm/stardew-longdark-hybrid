@@ -8,6 +8,7 @@ extends RefCounted
 
 signal message(text: String)
 signal pickup_toast(item: String, n: int)   # the small "+1" over a thing picked up
+signal waved                                # the ranger raised a hand
 signal storage_opened(title: String, inventory: Inventory)
 signal radio_heard(lines: PackedStringArray)
 signal confirm_requested(kind: String, text: String)
@@ -1936,6 +1937,7 @@ func after_talk() -> void:
 
 ## F: wave. Townsfolk stop and wait; park visitors wave back.
 func wave() -> void:
+	waved.emit()
 	var said := meet.wave()
 	if said != "":
 		message.emit(said)

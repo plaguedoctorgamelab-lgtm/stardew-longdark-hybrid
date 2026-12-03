@@ -141,6 +141,7 @@ func _ready() -> void:
 %s" % [talk["name"], talk["text"]])
 		dialog_hearts.visible = with_hearts)
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
+	session.waved.connect(func() -> void: ranger.wave())
 	session.pickup_toast.connect(func(item: String, n: int) -> void:
 		var label := session.item_label(item)
 		hud.show_toast(str(session.content.row("items", item)["icon"]), "+%d  %s" % [n, label if label != "" else session.content.item_name(item)]))
@@ -874,6 +875,47 @@ func _face(person: String, mood: String) -> void:
 		dialog_face.texture = head
 
 
+var _backdrop: Control
+var _backdrop_pic: TextureRect
+var _backdrop_name: String = ""
+
+
+## Art Request 37: a still picture behind the talk during a Spend time (the
+## two of them at that person's spot) and while the Humdrum Hour plays.
+func _update_backdrop() -> void:
+	var want := ""
+	if session.slow != null and not session.slow.scene.is_empty():
+		var p := str(session.slow.scene["person"])
+		want = "vig_st_trip" if str(session.slow.scene["kind"]) == "trip" else "vig_st_" + p
+	elif _dialog_kind == "radio" and session.slow != null and session.slow.hour_on():
+		want = "vig_humdrum_hour"
+	if want != "" and (not Art.has_picture(want) or not (dialog.visible or choice_screen.visible)):
+		want = ""
+	if want == _backdrop_name:
+		return
+	_backdrop_name = want
+	if _backdrop == null:
+		_backdrop = ColorRect.new()
+		(_backdrop as ColorRect).color = Color8(46, 36, 30)
+		_backdrop.size = VIEW
+		_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_backdrop_pic = TextureRect.new()
+		_backdrop_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_backdrop_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_backdrop_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_backdrop_pic.size = VIEW
+		_backdrop.add_child(_backdrop_pic)
+		dialog.get_parent().add_child(_backdrop)
+		# Under the talk box and the choice screen, whichever comes first.
+		var at := dialog.get_index()
+		if choice_screen.get_parent() == dialog.get_parent():
+			at = mini(at, choice_screen.get_index())
+		dialog.get_parent().move_child(_backdrop, at)
+	_backdrop.visible = want != ""
+	if want != "":
+		_backdrop_pic.texture = Art.texture(want)
+
+
 ## The talk box's row of hearts, in its top right corner.
 func _talk_hearts_row(row: Control) -> void:
 	dialog_hearts.add_child(row)
@@ -1245,6 +1287,7 @@ func _process(delta: float) -> void:
 	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.is_indoors() and session.pet.offer_due():
 		session.pet.offered = true
 		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
+	_update_backdrop()
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
 	session.meet.ui_busy = menu_open() or job_card.visible or session.pending_confirm != ""
 	if not menu_open():

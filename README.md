@@ -133,6 +133,23 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.15 (3 December 2026): Art Request 37 in: Talking and Favors' pictures
+
+Mark's nine AR37 sheets, cut by `tools/cut_ar37.py` into 108 pictures, all in the game, with all five suggested answers taken:
+- **Dot Fairweather** has her own walk sheet and portraits (a navy cardigan, half-moon glasses, a pencil in her bun).
+- **The post office** has a sorting desk, mail sacks, a parcel shelf and scales. Waiting parcels sit on the counter in three sizes. Outside stand a red post box and the parcel cubby.
+- **The ranger waves** (F) with Mark's two-frame wave, and townsfolk wave back with the wave emote.
+- **The four head signs:** news, a favor, a thank-you, something odd.
+- **The town board** is the cork board on posts, with the notes pinned up in each writer's pin colour.
+- **The Who's Who map and welcome tokens** are on the People screen, and the Gazette's page heads its tab.
+- **Mark's quarter, half and three-quarter hearts**, and a new locked heart.
+- **Fourteen Spend time pictures** stand behind the talk while you spend time with someone. The Humdrum Hour has its picture by the radio.
+- **Postcards** for every site and festival, pinned up in townsfolk's rooms. New icons for the camp radio, wild mint, cedar, bunting, the weathervane and the copper fox.
+- **A pencil label** under each rumor's name on the map. The rumor circles from stage 3 are now drawn on the map too; before this they were never shown.
+- **Small town details** come and go with the day, the weather and the season (a bicycle, a puddle after rain, raked leaves in autumn), and a few in the shops.
+
+Tests: `tests/test_art_ar37.gd` (3 tests).
+
 ### 0.10.14 (3 December 2026): Art Request 37 for Talking and Favors
 
 `docs/art/art_request_37_talking_favors.md` asks for the pictures the Talking and Favors spec needs, in eight sheets:

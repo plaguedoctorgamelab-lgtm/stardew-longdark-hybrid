@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "3 December 2026",
- "now": "All five stages of the Talking and Favors spec are built (0.10.11 to 0.10.13) and out for Mark's play test. Art Request 37 asks for their pictures (0.10.14).",
- "next": "Mark's play test of Talking and Favors, and the AR37 sheets as they come; then Phase 8, Year one polish.",
+ "now": "All five stages of the Talking and Favors spec are built, with Mark's AR37 pictures in (0.10.15), and out for Mark's play test.",
+ "next": "Mark's play test of Talking and Favors; then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",

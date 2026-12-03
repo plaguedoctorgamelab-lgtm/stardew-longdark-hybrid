@@ -1186,6 +1186,58 @@
        1
       ],
       "sprite": "furniture_door"
+     },
+     {
+      "id": "sorting_desk",
+      "kind": "decor",
+      "pos": [
+       2,
+       7
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_post_sorting_desk"
+     },
+     {
+      "id": "mail_sacks",
+      "kind": "decor",
+      "pos": [
+       10,
+       8
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_post_mail_sacks"
+     },
+     {
+      "id": "parcel_shelf",
+      "kind": "decor",
+      "pos": [
+       7,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_post_parcel_shelf"
+     },
+     {
+      "id": "scales",
+      "kind": "decor",
+      "pos": [
+       5,
+       7
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_post_scales"
      }
     ],
     "keeper_at": [
@@ -1203,7 +1255,8 @@
      "interior_boards_warm_alt_1",
      "interior_boards_warm_alt_2"
     ]
-   }
+   },
+   "_tf": "0.10.11"
   },
   {
    "id": "house_pelletier",

@@ -49,6 +49,12 @@ static func _pic(name: String, px: float) -> TextureRect:
 ## A heart filled q quarters (0 to 4) from the left: an empty heart with
 ## the full one over it, cut to width.
 static func piece(q: int, px: float) -> Control:
+	# Art Request 37: Mark's quarter, half and three-quarter hearts.
+	var drawn := {1: "ui_heart_quarter", 2: "ui_heart_half", 3: "ui_heart_three"}
+	if drawn.has(q) and Art.has_picture(str(drawn[q])):
+		return _pic(str(drawn[q]), px)
+	if q >= 4:
+		return _pic("ui_heart_full", px)
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(px, px)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE

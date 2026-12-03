@@ -193,9 +193,15 @@ func _pin_cards() -> void:
 	for k in cards.size():
 		var g := Sprite2D.new()
 		g.texture = Art.texture(str(session.content.row("items", str(cards[k]))["icon"]))
-		g.scale = Vector2(0.5, 0.5)
-		g.position = Vector2(24 + k * 10, 26 + (k % 2) * 4)
+		g.position = Vector2(24 + k * 14, 24 + (k % 2) * 5)
 		_cards_node.add_child(g)
+	# Art Request 37: small details in the room (a snow globe in the gift
+	# shop's window, a book on a library shelf).
+	for d: Dictionary in session.weird.room_details(current):
+		var spr := Sprite2D.new()
+		spr.texture = Art.texture(str(d["sprite"]))
+		spr.position = ((d["pos"] as Vector2) + Vector2(0.5, 0.5)) * TILE
+		_cards_node.add_child(spr)
 
 
 ## Parcels waiting for the ranger, as boxes on the post office counter,
@@ -209,8 +215,9 @@ func _fill_parcels(spr: Sprite2D) -> void:
 		var g := Sprite2D.new()
 		g.name = "parcel_%d" % k
 		g.centered = false
-		g.texture = Art.texture("item_parcel")
-		g.scale = Vector2(0.75, 0.75)
+		var sizes := ["item_parcel_large", "item_parcel_medium", "item_parcel_small"]
+		g.texture = Art.texture(sizes[k] if Art.has_picture(sizes[k]) else "item_parcel")
+		g.scale = Vector2(1, 1) if Art.has_picture(sizes[k]) else Vector2(0.75, 0.75)
 		g.position = spr.offset + Vector2(4 + k * 11, -6 - (k % 2) * 3)
 		spr.add_child(g)
 

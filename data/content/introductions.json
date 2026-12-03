@@ -25,6 +25,7 @@
    "token": {
     "name": "intro_tk_wren",
     "text": "intro_tkt_wren",
+    "icon": "token_coffee_voucher",
     "item": "coffee"
    },
    "_tf": "0.10.11"
@@ -53,6 +54,7 @@
    "token": {
     "name": "intro_tk_rosa",
     "text": "intro_tkt_rosa",
+    "icon": "token_plate",
     "item": "tamales"
    },
    "_tf": "0.10.11"
@@ -150,6 +152,7 @@
    "token": {
     "name": "intro_tk_agnes",
     "text": "intro_tkt_agnes",
+    "icon": "token_library_card",
     "flag": "library_card"
    },
    "_tf": "0.10.11"
@@ -287,6 +290,7 @@
    "token": {
     "name": "intro_tk_pip",
     "text": "intro_tkt_pip",
+    "icon": "token_sighting_form",
     "flag": "sighting_form"
    },
    "_tf": "0.10.11"
@@ -315,6 +319,7 @@
    "token": {
     "name": "intro_tk_dot",
     "text": "intro_tkt_dot",
+    "icon": "token_cubby_key",
     "flag": "cubby_key"
    },
    "_tf": "0.10.11"

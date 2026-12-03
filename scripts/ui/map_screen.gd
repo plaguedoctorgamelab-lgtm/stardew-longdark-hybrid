@@ -317,6 +317,9 @@ static func hints(s: GameSession) -> Array:
 		var hint: Dictionary = r["hint"]
 		var off := Vector2(float(hint["offset"][0]), float(hint["offset"][1]))
 		out.append({"id": str(r["id"]), "center": s.world.landmark_pos(r["id"]) + off, "radius": float(hint["radius"]), "text": s.content.text(hint["text"])})
+	# Talking and Favors: what people told the ranger about places.
+	if s.talking != null:
+		out.append_array(s.talking.map_circles())
 	# A lost party: a rough circle around where they were last seen.
 	var lost := s.lost_hint()
 	if not lost.is_empty():
@@ -468,6 +471,12 @@ func _layout() -> void:
 			var bp := map_rect.position + (Vector2(bd["tile"]) + Vector2(0.5, 0.5)) * z
 			overlay.draw_rect(Rect2(bp - Vector2(1.5, 1.5), Vector2(3, 3)), Color(0.2, 0.2, 0.2))
 	for h: Dictionary in hints(session):
+		# Art Request 37: a rumor someone told sits on a pencil label.
+		if str(h["id"]).begins_with("talk:") and Art.has_picture("map_rumor_label"):
+			var tag := TextureRect.new()
+			tag.texture = Art.texture("map_rumor_label")
+			tag.position = map_rect.position + ((h["center"] as Vector2) + Vector2(0, float(h["radius"]))) * zoom() + Vector2(-22, 0)
+			landmark_labels.add_child(tag)
 		_add_label(h["text"], (h["center"] as Vector2) + Vector2(0, float(h["radius"])), Vector2(-18, 1), HINT, true)
 	var shown := session.marker_visible()
 	marker.visible = shown

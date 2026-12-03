@@ -2436,7 +2436,7 @@
    "name": "item_pc_kettle_pond",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_kettle_pond",
    "_tf": "0.10.11"
   },
   {
@@ -2444,7 +2444,7 @@
    "name": "item_pc_outlook",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_outlook",
    "_tf": "0.10.11"
   },
   {
@@ -2452,7 +2452,7 @@
    "name": "item_pc_old_cabin",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_old_cabin",
    "_tf": "0.10.11"
   },
   {
@@ -2460,7 +2460,7 @@
    "name": "item_pc_static_tower",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_static_tower",
    "_tf": "0.10.11"
   },
   {
@@ -2468,7 +2468,7 @@
    "name": "item_pc_river_landing",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_river_landing",
    "_tf": "0.10.11"
   },
   {
@@ -2476,7 +2476,7 @@
    "name": "item_pc_logging_camp",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_logging_camp",
    "_tf": "0.10.11"
   },
   {
@@ -2484,7 +2484,7 @@
    "name": "item_pc_beaver_ponds",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_beaver_ponds",
    "_tf": "0.10.11"
   },
   {
@@ -2492,7 +2492,7 @@
    "name": "item_pc_lantern_night",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_lantern_night",
    "_tf": "0.10.11"
   },
   {
@@ -2500,7 +2500,7 @@
    "name": "item_pc_midsummer",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_midsummer",
    "_tf": "0.10.11"
   },
   {
@@ -2508,7 +2508,7 @@
    "name": "item_pc_samhain",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_samhain",
    "_tf": "0.10.11"
   },
   {
@@ -2516,7 +2516,7 @@
    "name": "item_pc_big_foot_supper",
    "kind": "postcard",
    "stack": 5,
-   "icon": "decor_postcard_sites",
+   "icon": "pc_big_foot_supper",
    "_tf": "0.10.11"
   },
   {
@@ -2524,7 +2524,7 @@
    "name": "item_wild_mint",
    "kind": "favor",
    "stack": 1,
-   "icon": "item_wild_onion",
+   "icon": "item_wild_mint",
    "_tf": "0.10.11"
   },
   {
@@ -2532,7 +2532,7 @@
    "name": "item_cedar_bough",
    "kind": "favor",
    "stack": 1,
-   "icon": "item_planks",
+   "icon": "item_cedar_bough",
    "_tf": "0.10.11"
   },
   {
@@ -2540,7 +2540,7 @@
    "name": "item_bunting",
    "kind": "favor",
    "stack": 1,
-   "icon": "item_parcel",
+   "icon": "item_bunting",
    "_tf": "0.10.11"
   },
   {
@@ -2548,7 +2548,7 @@
    "name": "item_camp_radio",
    "kind": "tool",
    "stack": 1,
-   "icon": "deco_radio",
+   "icon": "item_camp_radio",
    "_tf": "0.10.11"
   },
   {
@@ -2556,7 +2556,7 @@
    "name": "item_weathervane",
    "kind": "favor",
    "stack": 1,
-   "icon": "item_parcel",
+   "icon": "item_weathervane",
    "_tf": "0.10.11"
   },
   {
@@ -2564,7 +2564,7 @@
    "name": "item_copper_fox",
    "kind": "keepsake",
    "stack": 1,
-   "icon": "item_parcel",
+   "icon": "item_copper_fox",
    "_tf": "0.10.11"
   }
  ],

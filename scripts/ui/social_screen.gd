@@ -108,6 +108,14 @@ func _fill_whos_who() -> void:
 		detail.add_child(text(c.text("meet_whos_who_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return
 	detail.add_child(text(c.text("meet_whos_who_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	if Art.has_picture("page_whos_who"):
+		var map := TextureRect.new()
+		map.texture = Art.texture("page_whos_who")
+		map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		map.custom_minimum_size = Vector2(DETAIL_W - 10, (DETAIL_W - 10) * 155.0 / 240.0)
+		detail.add_child(map)
 	for r: Dictionary in session.meet.whos_who_rows():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
@@ -119,7 +127,14 @@ func _fill_whos_who() -> void:
 		var line := str(r["where"]) if bool(r["met"]) else c.text("meet_whos_who_blank")
 		if str(r["token"]) != "":
 			line += "\n" + c.text("meet_token", {"token": r["token"]})
-		row.add_child(text(line, 6, KitStyle.TEXT_DARK, DETAIL_W - 30))
+		row.add_child(text(line, 6, KitStyle.TEXT_DARK, DETAIL_W - 50))
+		var ic := str(r.get("token_icon", ""))
+		if ic != "" and Art.has_picture(ic):
+			var t := TextureRect.new()
+			t.texture = Art.texture(ic)
+			t.custom_minimum_size = Vector2(16, 16)
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			row.add_child(t)
 		detail.add_child(row)
 
 
@@ -156,6 +171,14 @@ func _fill_topics() -> void:
 func _fill_gazette() -> void:
 	var c := session.content
 	var tk: Talking = session.talking
+	if Art.has_picture("page_gazette"):
+		var gp := TextureRect.new()
+		gp.texture = Art.texture("page_gazette")
+		gp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		gp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		gp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		gp.custom_minimum_size = Vector2(DETAIL_W - 10, 60)
+		detail.add_child(gp)
 	if tk.gazettes.is_empty():
 		detail.add_child(text(c.text("gz_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return

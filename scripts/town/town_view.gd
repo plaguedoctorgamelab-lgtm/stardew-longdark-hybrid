@@ -261,6 +261,55 @@ var _year_nodes: Array[Sprite2D] = []
 var _year_key: String = ""
 
 
+var _detail_key: String = ""
+var _detail_nodes: Array = []
+
+
+## Art Request 37: small details about town (the post box, a bicycle, a
+## puddle after rain) and the notes pinned on the town board.
+func _update_details() -> void:
+	var props: Array = session.weird.town_details() if session.weird != null else []
+	var notes := session.favors.board.size() if session.favors != null else 0
+	var key := str(notes) + ":"
+	for p: Dictionary in props:
+		key += str(p["id"]) + ";"
+	if key == _detail_key:
+		return
+	_detail_key = key
+	for n in _detail_nodes:
+		n.queue_free()
+	_detail_nodes.clear()
+	for p: Dictionary in props:
+		var spr := Sprite2D.new()
+		spr.centered = false
+		spr.texture = Art.texture(str(p["sprite"]))
+		spr.position = (Vector2(p["foot"]) * TILE).round()
+		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
+		sort_root.add_child(spr)
+		_detail_nodes.append(spr)
+	var foot := Vector2.INF
+	for ob: Dictionary in town.objects:
+		if str(ob.get("id", "")) == "notice_board":
+			foot = (Vector2(float(ob["pos"][0]) + 0.5, float(ob["pos"][1]) + 1.0) * TILE).round()
+	if foot == Vector2.INF or not Art.has_picture("board_note"):
+		return
+	for i in mini(notes, 4):
+		var o: Dictionary = session.favors.board[i]
+		var n := Sprite2D.new()
+		n.texture = Art.texture("board_note")
+		n.scale = Vector2(0.4, 0.4)
+		n.position = foot + Vector2(-4 + (i % 2) * 8, -21 + (i / 2) * 7)
+		n.z_index = 2
+		var pin := "board_pin_" + session.favors.person_of_offer(o)
+		if Art.has_picture(pin):
+			var ps := Sprite2D.new()
+			ps.texture = Art.texture(pin)
+			ps.position = Vector2(0, -10)
+			n.add_child(ps)
+		add_child(n)
+		_detail_nodes.append(n)
+
+
 func _update_year() -> void:
 	var props: Array = session.year.town_props()
 	var key := ""
@@ -300,6 +349,7 @@ func _process(delta: float) -> void:
 		update_glows()
 	_update_festival()
 	_update_year()
+	_update_details()
 	for id: String in _people:
 		var node: Node2D = _people[id]
 		# Someone in a heart event is drawn by the scene instead.
@@ -321,12 +371,15 @@ func _process(delta: float) -> void:
 
 
 ## Talking and Favors: the small sign over someone with something to say.
-const SIGNS := {"bubble": "emote_dots", "basket": "int_gift_basket", "heart": "emote_heart", "question": "emote_question"}
+const SIGNS := {"bubble": "sign_news", "basket": "sign_favor", "heart": "sign_thanks", "question": "sign_odd", "wave": "emote_wave"}
 
 
 func _update_sign(id: String, node: Node2D) -> void:
 	var spr := node.get_node_or_null("Sign") as Sprite2D
 	var kind := session.meet.sign_of(id) if session.meet != null else ""
+	# Just waved to: a wave back for a moment (Art Request 37).
+	if session.meet != null and Time.get_ticks_msec() - int(session.meet.waved_back.get(id, -99999)) < 1800:
+		kind = "wave"
 	if kind == "" or not Art.has_picture(str(SIGNS.get(kind, ""))):
 		if spr != null:
 			spr.visible = false

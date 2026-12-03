@@ -1,0 +1,192 @@
+{
+ "note": "Art Request 37: small details about town and in rooms. place and offset (tiles) or room and pos; when: always, dry, morning, season:<names>, weather:<ids>, or odd:<oddity> (only while that oddity is showing).",
+ "rows": [
+  {
+   "id": "post_box",
+   "sprite": "obj_post_box",
+   "place": "town_hall",
+   "offset": [
+    -1.5,
+    0.2
+   ],
+   "when": "always",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "parcel_cubby",
+   "sprite": "obj_parcel_cubby",
+   "place": "town_hall",
+   "offset": [
+    -3.1,
+    -0.2
+   ],
+   "when": "always",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "bicycle",
+   "sprite": "det_bicycle",
+   "place": "grocery",
+   "offset": [
+    1.8,
+    0.4
+   ],
+   "when": "dry",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "flower_box",
+   "sprite": "det_flower_box",
+   "place": "percolator",
+   "offset": [
+    -1.6,
+    -0.2
+   ],
+   "when": "season:spring summer",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hopscotch",
+   "sprite": "det_hopscotch",
+   "place": "square_green",
+   "offset": [
+    -3.0,
+    2.0
+   ],
+   "when": "dry",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "newspapers",
+   "sprite": "det_newspaper_bundle",
+   "place": "town_hall",
+   "offset": [
+    0.6,
+    0.6
+   ],
+   "when": "morning",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "glove",
+   "sprite": "det_glove_on_fence",
+   "place": "lane_east",
+   "offset": [
+    0.5,
+    0.5
+   ],
+   "when": "season:winter",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "puddle",
+   "sprite": "det_puddle",
+   "place": "main_street",
+   "offset": [
+    2.0,
+    1.0
+   ],
+   "when": "weather:rain storm",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "leaves",
+   "sprite": "det_leaves_pile",
+   "place": "square_green",
+   "offset": [
+    3.0,
+    2.0
+   ],
+   "when": "season:autumn",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "hat",
+   "sprite": "det_hat_on_bench",
+   "place": "square_bench",
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "when": "odd:hat",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "footprints",
+   "sprite": "det_footprints",
+   "place": "main_street",
+   "offset": [
+    -2.0,
+    0.5
+   ],
+   "when": "odd:fog_walkers",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "raincloud",
+   "sprite": "det_small_raincloud",
+   "place": "house_arden",
+   "offset": [
+    0.0,
+    -3.5
+   ],
+   "when": "odd:private_rain",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "vane_roof",
+   "sprite": "det_weathervane_roof",
+   "place": "outfitters",
+   "offset": [
+    0.0,
+    -5.0
+   ],
+   "when": "odd:vane_rooftop",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "room_snow_globe",
+   "sprite": "det_snow_globe",
+   "room": "gifts",
+   "pos": [
+    3,
+    3
+   ],
+   "when": "always",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "room_book",
+   "sprite": "det_book_on_shelf",
+   "room": "library",
+   "pos": [
+    4,
+    3
+   ],
+   "when": "always",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "room_cups",
+   "sprite": "det_cups_in_a_row",
+   "room": "percolator",
+   "pos": [
+    4,
+    4
+   ],
+   "when": "odd:early_cups",
+   "_tf": "0.10.11"
+  },
+  {
+   "id": "room_cat",
+   "sprite": "det_grey_cat",
+   "room": "cat",
+   "pos": [
+    2,
+    6
+   ],
+   "when": "odd:town_cat",
+   "_tf": "0.10.11"
+  }
+ ]
+}
