@@ -133,6 +133,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.16 (4 December 2026): the ranger bake-off
+
+Three versions of the ranger's walk sheet, side by side, with nothing in play changed. The results, scores and pictures are in `art/bakeoff/ranger/README.md`.
+- **A** is today's ranger, unchanged.
+- **B** is the original ChatGPT sheet cleaned by a new grid-finding mode of the cleanup tool (`--mode grid`; the old mode stays the default). It finds ChatGPT's own big pixels, takes one colour from the middle of each, then closes outline gaps and removes stray pixels.
+- **C** is drawn by Claude pixel by pixel at 16 by 32, from text grids kept for hand edits.
+- **Debug switch:** F1 panel, "Ranger art: A / B / C". It starts on A and is removed once a winner is picked.
+- 5 new tests (size, palette, feet, the switch); `art/raw/` and `art/final/` unchanged.
+
 ### 0.10.15 (3 December 2026): Art Request 37 in: Talking and Favors' pictures
 
 Mark's nine AR37 sheets, cut by `tools/cut_ar37.py` into 108 pictures, all in the game, with all five suggested answers taken:

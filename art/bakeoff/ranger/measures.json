@@ -1,0 +1,118 @@
+{
+ "A": {
+  "size_ok": true,
+  "colours": 15,
+  "off_palette": 0,
+  "strays": 30,
+  "feet_rows": [
+   29
+  ],
+  "widest": 14,
+  "hard_alpha": true,
+  "wobble": {
+   "down": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "right": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.5
+   },
+   "up": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "left": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   }
+  }
+ },
+ "B": {
+  "size_ok": true,
+  "colours": 10,
+  "off_palette": 0,
+  "strays": 0,
+  "feet_rows": [
+   31
+  ],
+  "widest": 16,
+  "hard_alpha": true,
+  "wobble": {
+   "down": {
+    "hat_top_moves": 1,
+    "hat_middle_moves": 0.5
+   },
+   "right": {
+    "hat_top_moves": 3,
+    "hat_middle_moves": 0.5
+   },
+   "up": {
+    "hat_top_moves": 1,
+    "hat_middle_moves": 0.5
+   },
+   "left": {
+    "hat_top_moves": 2,
+    "hat_middle_moves": 0.5
+   }
+  }
+ },
+ "C": {
+  "size_ok": true,
+  "colours": 12,
+  "off_palette": 0,
+  "strays": 8,
+  "feet_rows": [
+   31
+  ],
+  "widest": 14,
+  "hard_alpha": true,
+  "wobble": {
+   "down": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "right": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "up": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "left": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   }
+  }
+ },
+ "today_cleanup_of_B_source": {
+  "size_ok": true,
+  "colours": 8,
+  "off_palette": 0,
+  "strays": 8,
+  "feet_rows": [
+   31
+  ],
+  "widest": 16,
+  "hard_alpha": true,
+  "wobble": {
+   "down": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.5
+   },
+   "right": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.0
+   },
+   "up": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.5
+   },
+   "left": {
+    "hat_top_moves": 0,
+    "hat_middle_moves": 0.5
+   }
+  }
+ }
+}

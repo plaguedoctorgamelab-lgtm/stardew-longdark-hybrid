@@ -12,6 +12,11 @@ tools/art_manifest.json:
   6. write a short report of each image, whether it passed, and why not.
 
 Run: python tools/art_cleanup.py [--only NAME]
+
+--mode grid (not the default) cleans drawn-large "pixel art" by finding its
+own big pixels instead of shrinking by blocks; --out DIR writes the
+pictures and report to DIR instead of art/final/ (the ranger bake-off uses
+both, so the game's art is not touched).
 """
 import argparse
 import json
@@ -234,6 +239,222 @@ def shrink(img, box, tw, th, stretch, full, anchor="bottom", scale=0.0):
     return out
 
 
+# ---- Grid mode (--mode grid): find the picture's own big pixels ----------
+# ChatGPT draws "pixel art" with big pixels of about 10-14 real pixels each,
+# not quite even. Shrinking by blocks cuts across them and blends
+# neighbours; grid mode finds where its pixels are and takes one colour from
+# the middle of each.
+
+def edge_profile(img, x0, y0, x1, y1, axis):
+    """For each position along the axis ("x" or "y"), how many pixel pairs
+    across the line just before it change colour sharply."""
+    def key(p):
+        return None if p[3] < ALPHA_CUT else p[:3]
+    prof = []
+    if axis == "x":
+        for x in range(x0, x1):
+            n = 0
+            for y in range(y0, y1, 2):
+                a, b = key(img.get(x - 1, y)) if x > 0 else None, key(img.get(x, y))
+                if (a is None) != (b is None) or (a and b and abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2]) > 60):
+                    n += 1
+            prof.append(n)
+    else:
+        for y in range(y0, y1):
+            n = 0
+            for x in range(x0, x1, 2):
+                a, b = key(img.get(x, y - 1)) if y > 0 else None, key(img.get(x, y))
+                if (a is None) != (b is None) or (a and b and abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2]) > 60):
+                    n += 1
+            prof.append(n)
+    return prof
+
+
+def fit_grid(prof, pmin=6.0, pmax=24.0):
+    """Finds the pixel grid along one axis from its edge profile.
+
+    Size: the spacing whose comb of lines catches the most colour-change
+    mass minus what its half-way points catch, so a grid of every other
+    pixel (its half-way points are real lines) scores near nothing; of
+    near-equal sizes the larger wins, so half pixels are not chosen.
+    Lines: then placed one by one on the strongest changes, each gap kept
+    within 15% of that size, so the grid may stretch a little across the
+    picture. Returns (size, None, lines)."""
+    n = len(prof)
+    if not any(prof):
+        return None
+    # Edges in a smoothed picture are 1-2 pixels wide: count both.
+    sm = [prof[i] + max(prof[i - 1] if i else 0, prof[i + 1] if i + 1 < n else 0) for i in range(n)]
+    res = []
+    p = pmin
+    while p <= pmax:
+        top = -1e9
+        o = 0.0
+        while o < p:
+            on = off = 0
+            k = o
+            while k < n:
+                on += sm[min(n - 1, int(k + 0.5))]
+                off += sm[min(n - 1, int(k + p / 2 + 0.5))]
+                k += p
+            top = max(top, on - off)
+            o += 0.25
+        res.append((p, top))
+        p += 0.05
+    best = max(sc for _, sc in res)
+    size = max(q for q, sc in res if sc >= 0.95 * best)
+    lo, hi = max(1, int(size * 0.85)), max(2, int(size * 1.15 + 0.999))
+    # Best chain of lines: score[i] = edge mass at i + best earlier line
+    # lo..hi before it (or a first line within one size of the start).
+    score = [None] * n
+    back = [-1] * n
+    for i in range(n):
+        if i < hi:
+            score[i], back[i] = sm[i], -1
+        for j in range(max(0, i - hi), i - lo + 1):
+            if score[j] is not None and score[j] + sm[i] > (score[i] if score[i] is not None else -1):
+                score[i], back[i] = score[j] + sm[i], j
+    end = max(range(max(0, n - hi), n), key=lambda i: score[i] if score[i] is not None else -1)
+    lines = []
+    i = end
+    while i >= 0:
+        lines.append(i)
+        i = back[i]
+    lines.reverse()
+    # Close the grid at both ends of the range.
+    while lines[0] - size >= 0:
+        lines.insert(0, int(lines[0] - size + 0.5))
+    if lines[0] > 0:
+        lines.insert(0, 0)
+    while lines[-1] + size <= n:
+        lines.append(int(lines[-1] + size + 0.5))
+    if lines[-1] < n:
+        lines.append(n)
+    return size, None, lines
+
+
+def grid_sample(img, x0, y0, xs, ys):
+    """One colour per grid cell: the most common colour in the middle half
+    of the cell (never an average). Returns (w, h, pixels)."""
+    out = []
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            ax, bx, ay, by = xs[i], xs[i + 1], ys[j], ys[j + 1]
+            mx0, mx1 = ax + (bx - ax) // 4, bx - (bx - ax) // 4
+            my0, my1 = ay + (by - ay) // 4, by - (by - ay) // 4
+            votes = Counter()
+            solid = total = 0
+            for y in range(my0, max(my0 + 1, my1)):
+                for x in range(mx0, max(mx0 + 1, mx1)):
+                    r, g, b, a = img.get(x0 + x, y0 + y)
+                    total += 1
+                    if a >= ALPHA_CUT:
+                        solid += 1
+                        votes[(r >> 3, g >> 3, b >> 3)] += 1
+            if solid * 2 > total and votes:
+                (qr, qg, qb), _ = votes.most_common(1)[0]
+                out.append((qr * 8 + 4, qg * 8 + 4, qb * 8 + 4, 255))
+            else:
+                out.append((0, 0, 0, 0))
+    return len(xs) - 1, len(ys) - 1, out
+
+
+def find_strays(w, h, pix):
+    """Stray pixels: solid specks of 1-3 pixels apart from the figure, and
+    whiskers (a solid pixel touching at most one solid pixel side-on)."""
+    solid = [p[3] > 0 for p in pix]
+    seen = [False] * (w * h)
+    strays = set()
+    for s in range(w * h):
+        if not solid[s] or seen[s]:
+            continue
+        comp, stack = [], [s]
+        seen[s] = True
+        while stack:
+            i = stack.pop()
+            comp.append(i)
+            x, y = i % w, i // w
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and solid[ny * w + nx] and not seen[ny * w + nx]:
+                        seen[ny * w + nx] = True
+                        stack.append(ny * w + nx)
+        if len(comp) <= 3:
+            strays.update(comp)
+    for i in range(w * h):
+        if solid[i] and i not in strays:
+            x, y = i % w, i // w
+            nb = sum(1 for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                     if 0 <= nx < w and 0 <= ny < h and solid[ny * w + nx])
+            if nb <= 1:
+                strays.add(i)
+    return strays
+
+
+def fix_outline(w, h, pix):
+    """Closes one-pixel gaps in the figure's edge: a see-through pixel with
+    solid pixels on both sides (left and right, or above and below) takes
+    the darker of them. Returns the number of gaps closed."""
+    out = list(pix)
+    n = 0
+    for y in range(h):
+        for x in range(w):
+            if pix[y * w + x][3]:
+                continue
+            for (ax, ay), (bx, by) in (((x - 1, y), (x + 1, y)), ((x, y - 1), (x, y + 1))):
+                if 0 <= ax < w and 0 <= bx < w and 0 <= ay < h and 0 <= by < h:
+                    a, b = pix[ay * w + ax], pix[by * w + bx]
+                    if a[3] and b[3]:
+                        out[y * w + x] = min(a, b, key=lambda c: sum(c[:3]))
+                        n += 1
+                        break
+    return out, n
+
+
+def grid_cell(img, box, tw, th, palette, hint=None):
+    """Grid mode for one cell: find the grid, take a colour per grid cell,
+    snap to the palette, close outline gaps, remove strays, and stand the
+    figure on the bottom middle of a tw x th picture. Returns
+    (pixels, info) where info holds the grid found and the counts."""
+    x0, y0, x1, y1 = box
+    # hint: the sheet's own pixel size; each frame may differ by 10%.
+    lo, hi = (hint * 0.9, hint * 1.1) if hint else (6.0, 24.0)
+    gx = fit_grid(edge_profile(img, x0, y0, x1, y1, "x"), lo, hi)
+    gy = fit_grid(edge_profile(img, x0, y0, x1, y1, "y"), lo, hi)
+    if not gx or not gy:
+        return None, {"error": "no grid found"}
+    xs, ys = gx[2], gy[2]
+    gw, gh, pix = grid_sample(img, x0, y0, xs, ys)
+    pix = snap(pix, palette)
+    pix, gaps = fix_outline(gw, gh, pix)
+    strays = find_strays(gw, gh, pix)
+    pix = [(0, 0, 0, 0) if i in strays else p for i, p in enumerate(pix)]
+    cols = [x for x in range(gw) if any(pix[y * gw + x][3] for y in range(gh))]
+    rows = [y for y in range(gh) if any(pix[y * gw + x][3] for x in range(gw))]
+    info = {"grid": (round(gx[0], 2), round(gy[0], 2)), "strays": len(strays), "gaps": gaps}
+    out = [(0, 0, 0, 0)] * (tw * th)
+    if not cols:
+        info["error"] = "no figure found"
+        return out, info
+    fx0, fx1, fy0, fy1 = cols[0], cols[-1] + 1, rows[0], rows[-1] + 1
+    fw, fh = fx1 - fx0, fy1 - fy0
+    info["figure"] = (fw, fh)
+    trim = max(0, fw - tw)
+    if trim:   # wider than the frame: drop the outermost columns, evenly
+        fx0 += trim // 2
+        fx1 -= trim - trim // 2
+        fw = tw
+        info["trimmed"] = trim
+    fy0 = max(fy0, fy1 - th)
+    fh = fy1 - fy0
+    ox, oy = (tw - fw) // 2, th - fh
+    for y in range(fh):
+        for x in range(fw):
+            out[(oy + y) * tw + ox + x] = pix[(fy0 + y) * gw + fx0 + x]
+    return out, info
+
+
 def bleeds(img, x0, y0, x1, y1):
     """True if a solid pixel on the box edge has a solid neighbour just
     outside it: the item runs on into the next cell."""
@@ -375,6 +596,7 @@ def calm(w, h, pixels, keep):
 
 
 CUT = set()   # pictures cut in this run: only these are recoloured
+GRID_INFO = {}   # grid mode: what was found for each picture
 
 
 def save(name, w, h, pixels):
@@ -388,7 +610,17 @@ def save(name, w, h, pixels):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
+    ap.add_argument("--mode", choices=["shrink", "grid"], default="shrink")
+    ap.add_argument("--out", default="")
     args = ap.parse_args()
+    global FINAL, REPORT
+    if args.out:
+        FINAL = os.path.abspath(args.out)
+        REPORT = os.path.join(FINAL, "cleanup_report.md")
+    grid_palette = None
+    if args.mode == "grid":
+        with open(PALETTE, encoding="utf-8") as f:
+            grid_palette = [tuple(c) for c in json.load(f)["colors"]]
     with open(MANIFEST, encoding="utf-8") as f:
         manifest = json.load(f)
     os.makedirs(FINAL, exist_ok=True)
@@ -479,6 +711,7 @@ def main():
             notes.append("background removed cell by cell inside the grid lines")
         results = []
         sheet_cells = []
+        hint = None
         for idx, cell in enumerate(entry["cells"]):
             if cell is None:
                 continue
@@ -521,7 +754,23 @@ def main():
             expected = cell.get("parts", 1)
             if parts > expected:
                 problems.append("%d separate pieces, expected %d" % (parts, expected))
-            pix = shrink(img, box, tw, th, cell.get("stretch", False), full, cell.get("anchor", "bottom"), float(cell.get("scale", entry.get("scale", 0.0))))
+            if grid_palette:
+                if hint is None:
+                    sx = fit_grid(edge_profile(img, 0, 0, w, h, "x"))
+                    sy = fit_grid(edge_profile(img, 0, 0, w, h, "y"))
+                    hint = (sx[0] + sy[0]) / 2
+                    notes.append("grid mode: the sheet's pixels are %.2f x %.2f real pixels" % (sx[0], sy[0]))
+                pix, info = grid_cell(img, (x0, y0, x1, y1), tw, th, grid_palette, hint)
+                if pix is None:
+                    results.append((cell["name"], "FAIL", info["error"]))
+                    continue
+                notes_cell = "grid %sx%s real pixels per game pixel, figure %s, %d strays removed, %d outline gaps closed%s" % (
+                    info["grid"][0], info["grid"][1], "x".join(map(str, info.get("figure", ("?", "?")))),
+                    info["strays"], info["gaps"], ", %d columns trimmed" % info["trimmed"] if info.get("trimmed") else "")
+                GRID_INFO[cell["name"]] = info
+            else:
+                notes_cell = ""
+                pix = shrink(img, box, tw, th, cell.get("stretch", False), full, cell.get("anchor", "bottom"), float(cell.get("scale", entry.get("scale", 0.0))))
             sheet_cells.append((cell["name"], tw, th))
             # A failed image is reported, not used: the stand-in stays in play.
             if not problems or entry.get("sheet"):
@@ -531,7 +780,7 @@ def main():
                 # redrew Art Request 09's pieces).
                 if entry.get("final_say"):
                     late.append((cell["name"], tw, th, pix))
-            results.append((cell["name"], "FAIL" if problems else "pass", "; ".join(problems) or "%dx%d" % (tw, th)))
+            results.append((cell["name"], "FAIL" if problems else "pass", "; ".join(problems + ([notes_cell] if notes_cell else [])) or "%dx%d" % (tw, th)))
         if entry.get("sheet"):
             sheets.append((entry["sheet"], sheet_cells))
         report.append(("%s (%s)%s" % (entry["file"], entry["label"], ": " + "; ".join(notes) if notes else ""), results))
