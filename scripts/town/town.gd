@@ -259,6 +259,9 @@ func residents(place: String) -> Array[String]:
 func lit(place: String) -> bool:
 	if not content.has("town_places", place):
 		return true
+	# Hester and Books: Quill & Cobweb's window stays lit until midnight.
+	if place == Bookshop.PLACE:
+		return session().clock.minute < 1440
 	match str(content.row("town_places", place).get("kind", "")):
 		"shop", "caravan":
 			return is_open(place)
@@ -488,6 +491,8 @@ func talk(person: String) -> Dictionary:
 ## the ranger and in their friendship lines, surprised at news from the
 ## park, otherwise as they are.
 static func mood_of(line: Dictionary, first: bool) -> String:
+	if line.has("mood"):
+		return str(line["mood"])
 	if first or int(line.get("min_hearts", 0)) >= 2:
 		return "happy"
 	if line.has("event"):
@@ -554,6 +559,9 @@ func choose_line(person: String, first: bool) -> Dictionary:
 			score = 4
 		elif r.has("event"):
 			score = 3
+		elif r.has("max_hearts") or r.has("romancing"):
+			# Hester and Books: a stage of her romance comes first.
+			score = 3
 		elif r.has("dating"):
 			score = 2
 		elif r.has("min_hearts"):
@@ -583,6 +591,18 @@ func _line_by_id(id: String) -> Dictionary:
 func line_fits(person: String, r: Dictionary) -> bool:
 	var s := session()
 	if r.has("min_hearts") and hearts(person) < int(r["min_hearts"]):
+		return false
+	# Hester and Books: lines for a stage of hearts, for romancing or not,
+	# and her "darling" lines set aside once the patter has slipped.
+	if r.has("max_hearts") and hearts(person) > int(r["max_hearts"]):
+		return false
+	if r.has("romancing") and bool(r["romancing"]) != s.quill.is_romancing():
+		return false
+	if bool(r.get("not_dating", false)) and s.life.dating.has(person):
+		return false
+	if bool(r.get("patter", false)) and person == "hester" and s.quill.patter_off():
+		return false
+	if r.has("partner") and not s.life.dating.has(str(r["partner"])):
 		return false
 	# 0.10.7 (tracker #95): a line about the shop is only said in it.
 	if bool(r.get("at_work", false)) and not s.in_town_room():
@@ -645,6 +665,12 @@ func park_event(key: String) -> bool:
 ## "hate", or "no" for things that can't be given (tools, kits, pages).
 func taste(person: String, item: String) -> String:
 	var kind := str(content.row("items", item)["kind"])
+	# Hester and Books: Hester takes books as gifts (ghost stories she loves).
+	if kind == "book" and content.has("gift_tastes", person) and content.row("gift_tastes", person).has("books"):
+		var bt: Dictionary = content.row("gift_tastes", person)["books"]
+		var book := session().pastimes.book_of_item(item)
+		var genre := str(content.row("ranger_books", book).get("genre", "")) if book != "" else ""
+		return str(bt.get(genre, bt.get("any", "neutral")))
 	if not kind in (tuning.value("town.giftable_kinds") as Array):
 		return "no"
 	for level in ["hate", "dislike", "love", "like"]:

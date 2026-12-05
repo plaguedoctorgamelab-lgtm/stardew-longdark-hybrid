@@ -222,10 +222,10 @@
    ]
   },
   {
-   "id": "percolator",
-   "sprite": "town_percolator",
+   "id": "quill_cobweb",
+   "sprite": "town_quill_cobweb",
    "pos": [
-    48,
+    45,
     22
    ],
    "size": [
@@ -233,11 +233,32 @@
     6
    ],
    "door": [
-    50,
+    47,
     27
    ],
    "front": [
-    50,
+    47,
+    28
+   ],
+   "night": "town_quill_cobweb_night"
+  },
+  {
+   "id": "percolator",
+   "sprite": "town_percolator",
+   "pos": [
+    51,
+    22
+   ],
+   "size": [
+    5,
+    6
+   ],
+   "door": [
+    53,
+    27
+   ],
+   "front": [
+    53,
     28
    ]
   },
@@ -245,7 +266,7 @@
    "id": "casa_luna",
    "sprite": "town_casa_luna",
    "pos": [
-    55,
+    57,
     23
    ],
    "size": [
@@ -253,11 +274,11 @@
     5
    ],
    "door": [
-    58,
+    60,
     27
    ],
    "front": [
-    58,
+    60,
     28
    ]
   },
@@ -265,7 +286,7 @@
    "id": "outfitters",
    "sprite": "town_outfitters",
    "pos": [
-    63,
+    64,
     22
    ],
    "size": [
@@ -273,11 +294,11 @@
     6
    ],
    "door": [
-    66,
+    67,
     27
    ],
    "front": [
-    66,
+    67,
     28
    ]
   },
@@ -383,14 +404,14 @@
   },
   {
    "id": "library",
-   "sprite": "town_library",
+   "sprite": "town_historical_society",
    "pos": [
-    46,
-    39
+    45,
+    41
    ],
    "size": [
-    7,
-    7
+    8,
+    5
    ],
    "door": [
     49,
@@ -3344,14 +3365,14 @@
    "sprite": "town_signpost",
    "pos": [
     45,
-    27
+    33
    ],
    "solid": true
   },
   {
    "sprite": "town_sandwich_board",
    "pos": [
-    47,
+    50,
     28
    ],
    "solid": true
@@ -3367,7 +3388,7 @@
   {
    "sprite": "town_planter",
    "pos": [
-    61,
+    63,
     27
    ],
    "solid": false
@@ -3387,14 +3408,6 @@
     27
    ],
    "solid": true
-  },
-  {
-   "sprite": "town_planter",
-   "pos": [
-    45,
-    44
-   ],
-   "solid": false
   },
   {
    "sprite": "town_planter",
@@ -3573,7 +3586,7 @@
   {
    "sprite": "town_bunting",
    "pos": [
-    54,
+    50,
     29
    ],
    "solid": false,
@@ -3586,7 +3599,7 @@
   {
    "sprite": "town_string_lights",
    "pos": [
-    54,
+    50,
     29
    ],
    "solid": false,
@@ -3599,7 +3612,7 @@
   {
    "sprite": "town_bunting",
    "pos": [
-    62,
+    56,
     29
    ],
    "solid": false,
@@ -3612,7 +3625,33 @@
   {
    "sprite": "town_string_lights",
    "pos": [
-    62,
+    56,
+    29
+   ],
+   "solid": false,
+   "lift": 40,
+   "no_shadow": true,
+   "seasons": [
+    "winter"
+   ]
+  },
+  {
+   "sprite": "town_bunting",
+   "pos": [
+    63,
+    29
+   ],
+   "solid": false,
+   "lift": 40,
+   "no_shadow": true,
+   "seasons": [
+    "summer"
+   ]
+  },
+  {
+   "sprite": "town_string_lights",
+   "pos": [
+    63,
     29
    ],
    "solid": false,
@@ -4604,10 +4643,10 @@
    "flat": true
   },
   {
-   "sprite": "town_flowers_blue",
+   "sprite": "town_tuft_3",
    "pos": [
-    45,
-    45.25
+    85,
+    19
    ],
    "solid": false,
    "flat": true
@@ -4615,8 +4654,8 @@
   {
    "sprite": "town_tuft_2",
    "pos": [
-    47,
-    4.5
+    13.5,
+    37.25
    ],
    "solid": false,
    "flat": true
@@ -5162,10 +5201,10 @@
    "flat": true
   },
   {
-   "sprite": "town_tuft_2",
+   "sprite": "town_flowers_blue",
    "pos": [
-    54,
-    22.25
+    26.25,
+    16
    ],
    "solid": false,
    "flat": true
@@ -5342,19 +5381,10 @@
    "flat": true
   },
   {
-   "sprite": "town_flowers_pink",
+   "sprite": "town_flowers_yellow",
    "pos": [
-    46,
-    23
-   ],
-   "solid": false,
-   "flat": true
-  },
-  {
-   "sprite": "town_flowers_pink",
-   "pos": [
-    52.25,
-    10
+    51.25,
+    56
    ],
    "solid": false,
    "flat": true
@@ -5389,8 +5419,17 @@
   {
    "sprite": "town_flowers_white",
    "pos": [
-    55.25,
-    22.25
+    50.5,
+    25
+   ],
+   "solid": false,
+   "flat": true
+  },
+  {
+   "sprite": "town_tuft_4",
+   "pos": [
+    3,
+    39
    ],
    "solid": false,
    "flat": true
@@ -5398,8 +5437,8 @@
   {
    "sprite": "town_tuft_1",
    "pos": [
-    81.5,
-    3.25
+    71,
+    5.25
    ],
    "solid": false,
    "flat": true
@@ -5407,35 +5446,17 @@
   {
    "sprite": "town_tuft_1",
    "pos": [
-    52,
-    6
+    32.25,
+    21
    ],
    "solid": false,
    "flat": true
   },
   {
-   "sprite": "town_flowers_blue",
+   "sprite": "town_tuft_4",
    "pos": [
-    13,
-    12.25
-   ],
-   "solid": false,
-   "flat": true
-  },
-  {
-   "sprite": "town_flowers_pink",
-   "pos": [
-    68,
-    4.25
-   ],
-   "solid": false,
-   "flat": true
-  },
-  {
-   "sprite": "town_tuft_1",
-   "pos": [
-    41,
-    21.5
+    83,
+    10.5
    ],
    "solid": false,
    "flat": true
@@ -5443,8 +5464,8 @@
   {
    "sprite": "town_tuft_3",
    "pos": [
-    56.5,
-    4.5
+    37.5,
+    43.25
    ],
    "solid": false,
    "flat": true
@@ -5731,16 +5752,20 @@
    70,
    13
   ],
+  "quill_cobweb": [
+   47,
+   28
+  ],
   "percolator": [
-   50,
+   53,
    28
   ],
   "casa_luna": [
-   58,
+   60,
    28
   ],
   "outfitters": [
-   66,
+   67,
    28
   ],
   "gifts": [
@@ -5822,6 +5847,10 @@
   "garden_pip": [
    56,
    15
+  ],
+  "hester_flat": [
+   47,
+   28
   ]
  },
  "entry": [

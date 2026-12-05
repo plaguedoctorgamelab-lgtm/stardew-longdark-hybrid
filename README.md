@@ -133,6 +133,30 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.19 (5 December 2026): Hester and Books, all four stages
+
+Mark's Hester and Books spec (`docs/Hester and Books Spec.md`), built with his Art Request 38 sheets (`tools/cut_ar38.py` cuts 79 pictures). Content comes from `tools/gen_hester.py`, which now tops the content chain (it runs `gen_talk.py` first). Code is in `scripts/town/bookshop.gd` (`session.quill`) and `scripts/town/archive.gd` (`session.archive`).
+
+- **The move:**
+  - Quill & Cobweb is on Main Street by the square. The Percolator, Casa Luna and the outfitters moved a little east to make room.
+  - Hester Quill is the fourteenth townsperson, with a flat up the creaky stair. She's open 10:00 to 19:00 and closed Sundays, and her window stays lit till midnight.
+  - The library is now the Humdrum Historical Society: archive shelves, map drawers, framed maps and a Gazette item. The grocery no longer sells books.
+- **Who else read it:**
+  - Forty books at Hester's, eight on the shelves each week, changing on Mondays.
+  - Hester's Pick follows the ranger's taste and costs 25% more. A Miss Pennywhistle volume is held for the ranger each season. Finished books sell back at a quarter of their price.
+  - Skill books are never sold: Hester says who has one, and they give it.
+  - Every book has 2 or 3 readers (Pip only children's books). Hester names them. Telling a reader about the book gives 30 friendship once, with a back-and-forth if they hated it or argue, and sometimes a loan. Three book chats bring the book club nudge.
+- **Research:**
+  - Agnes's Research… takes one question at a time, and the folder is ready the next morning.
+  - 29 folders with old photographs go on a new Research page in the Log. Some add pieces to the town's mysteries, and some point to unfound sites in words only.
+  - Six old maps add old names to the ranger's map, only on ground already walked.
+  - Reading in the reading room rests a little.
+- **Hester's heart:**
+  - Romance stages: her patter slips at 4 hearts and goes quiet once dating.
+  - Her oddities, mischief, hints that come true, her strange side and five story beats, including the shop's key. These are in the spoiler tables only.
+
+Tests: `tests/test_hester_books.gd` covers the spec's 20 tests and more. Old saves load with Hester at 0 hearts and no research.
+
 ### 0.10.18 (5 December 2026): Art Request 38 for Hester and Books
 
 Mark's Hester and Books spec is in `docs/Hester and Books Spec.md`. Hester Quill opens Quill & Cobweb, a bookshop on Main Street, and becomes the fourteenth townsperson. The library becomes the Humdrum Historical Society, where Agnes researches things for the ranger.

@@ -124,6 +124,8 @@ func _cond(c: String) -> bool:
 		return g.jobs.known.has(c.substr(6))
 	if c.begins_with("talk:"):
 		return flags.has(c.substr(5))
+	if c.begins_with("book_done:"):
+		return g.pastimes.finished_books.has(c.substr(10))
 	return g.jobs.cond(c)
 
 
@@ -178,7 +180,7 @@ func ask_options(person: String, kind: String = "") -> Array:
 
 
 ## The kinds of topic that wait behind their own row in the Ask list.
-const ASK_GROUPS := ["place", "person", "odd"]
+const ASK_GROUPS := ["place", "person", "odd", "book"]
 
 
 ## A favor's questions for this person, for the talk menu itself:
@@ -229,6 +231,10 @@ func ask(person: String, topic: String) -> String:
 		var step_note := _t("ask_step_ticked", {"favor": str(g.jobs.def(str(e["key"]))["name"]), "n": g.jobs.steps_done_count(str(e["key"])), "of": (g.jobs.def(str(e["key"]))["steps"] as Array).size()})
 		_gives(person, topic, ex)
 		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "") + "\n\n" + step_note
+	# Hester and Books: a finished book.
+	if topic.begins_with("bk_"):
+		asked[key] = _day()
+		return g.quill.ask_book(person, topic.substr(3))
 	if int(asked.get(key, -1)) == _day():
 		return _again_line(person)
 	asked[key] = _day()
@@ -481,6 +487,9 @@ func _news_for(person: String) -> Dictionary:
 			continue
 		if _grape_row(str(n["event"])).is_empty():
 			continue
+		# Hester and Books: nobody gossips to someone about their own book chat.
+		if str(n["event"]).begins_with("book_chat:") and str(n["event"]).get_slice(":", 1) == person:
+			continue
 		return n
 	return {}
 
@@ -587,6 +596,13 @@ func morning() -> void:
 				head = line
 			else:
 				items.append(line)
+	# Hester and Books: a special item the week it comes (the library renamed).
+	for r: Dictionary in g.content.rows("gazette"):
+		if str(r["kind"]) == "special" and not flags.has("gz:" + str(r["id"])):
+			flags["gz:" + str(r["id"])] = true
+			if head != "":
+				items.insert(0, head)
+			head = str(r["text"])
 	var plain := g.content.rows("gazette").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "ordinary")
 	for i in g.tuning.integer("talk.gazette_ordinary"):
 		if plain.is_empty():

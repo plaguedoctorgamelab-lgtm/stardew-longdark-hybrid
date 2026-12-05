@@ -46,7 +46,7 @@ func _put(s: GameSession, where: String) -> void:
 func test_every_event_is_well_made(t: TestCase) -> void:
 	var s := _session()
 	var rows := s.content.rows("spoiler_heart_events")
-	t.equal(rows.size(), 56, "56 heart events: 4 romances of 5, 9 friends of 4 (Dot since 0.9.6)")
+	t.equal(rows.size(), 63, "63 heart events: 4 romances of 5, 9 friends of 4 (Dot since 0.9.6), Hester's 7 (0.10.19)")
 	var per := {}
 	for r: Dictionary in rows:
 		var who := str(r["person"])
@@ -78,12 +78,15 @@ func test_every_event_is_well_made(t: TestCase) -> void:
 					t.check(s.content.has("items", str(st[1])), "%s gives a real thing" % r["id"])
 				"say", "do", "pause", "walk", "face", "pts", "note", "flag":
 					pass
-		if bool(s.content.row("townsfolk", who).get("romance", false)):
+		if who == "hester":
+			# Hester and Books: her five beats at 2, 4, 6, 7 and 8 hearts.
+			t.check(int(r["hearts"]) in [2, 4, 6, 7, 8], "%s: Hester's hearts" % r["id"])
+		elif bool(s.content.row("townsfolk", who).get("romance", false)):
 			t.check(int(r["hearts"]) in [2, 4, 6, 8, 10], "%s: romance hearts" % r["id"])
 		else:
 			t.check(int(r["hearts"]) in [2, 4, 6, 8], "%s: friend hearts" % r["id"])
 	for r: Dictionary in s.content.rows("townsfolk"):
-		t.equal(int(per.get(str(r["id"]), 0)), 5 if bool(r.get("romance", false)) else 4, "%s's events" % r["id"])
+		t.equal(int(per.get(str(r["id"]), 0)), 7 if str(r["id"]) == "hester" else (5 if bool(r.get("romance", false)) else 4), "%s's events" % r["id"])
 
 
 func test_an_event_plays_once_in_its_place_and_hours(t: TestCase) -> void:
@@ -123,7 +126,8 @@ func test_no_event_can_be_missed_for_good(t: TestCase) -> void:
 	var bad := 0
 	for r: Dictionary in s.content.rows("spoiler_heart_events"):
 		var where := str(r["where"])
-		if not where.begins_with("room:"):
+		# Hester's evenings after closing let the ranger in themselves.
+		if not where.begins_with("room:") or bool(r.get("after_hours", false)):
 			continue
 		var place := where.get_slice(":", 1)
 		var ok := false

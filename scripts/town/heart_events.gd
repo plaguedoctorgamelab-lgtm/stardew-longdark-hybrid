@@ -107,6 +107,18 @@ func conditions_ok(r: Dictionary) -> bool:
 		return false
 	if bool(r.get("dating", false)) and not dating.has(str(r["person"])):
 		return false
+	# Hester and Books: a season (missed, it waits for next year), part of a
+	# season, an ending for romancing or not, a flag first.
+	if r.has("season") and g.clock.season_name() != str(r["season"]):
+		return false
+	if r.has("day_from") and g.clock.day < int(r["day_from"]):
+		return false
+	if r.has("day_to") and g.clock.day > int(r["day_to"]):
+		return false
+	if r.has("romancing") and bool(r["romancing"]) != (g.quill.is_romancing() or dating.has(str(r["person"]))):
+		return false
+	if r.has("needs_flag") and not flags.has(str(r["needs_flag"])):
+		return false
 	return true
 
 
@@ -120,8 +132,12 @@ func ready(id: String) -> bool:
 	if s().town.hearts(who) < int(r["hearts"]):
 		return false
 	for e: Dictionary in events_for(who):
-		if int(e["hearts"]) < int(r["hearts"]) and not seen.has(str(e["id"])):
+		if int(e["hearts"]) < int(r["hearts"]) and not seen.has(str(e["id"])) and not seen.has(str(e.get("alt", "~"))) and not _alt_seen(str(e["id"])):
 			return false
+	if r.has("alt") and seen.has(str(r["alt"])):
+		return false
+	if _alt_seen(id):
+		return false
 	return conditions_ok(r)
 
 
@@ -196,10 +212,20 @@ func give_keepsake(item: String) -> void:
 	g.message.emit(content.text("fest_prize", {"item": name}))
 
 
+## Whether another ending of the same beat has played (its "alt" is this).
+func _alt_seen(id: String) -> bool:
+	for r: Dictionary in content.rows("spoiler_heart_events"):
+		if str(r.get("alt", "")) == id and seen.has(str(r["id"])):
+			return true
+	return false
+
+
 func finish(id: String) -> void:
 	if id == "":
 		return
 	seen[id] = s().clock.absolute_day()
+	if str(row(id).get("person", "")) == "hester":
+		s().quill.on_beat(id)
 	s().town.met[str(row(id)["person"])] = true
 	if playing == id:
 		playing = ""

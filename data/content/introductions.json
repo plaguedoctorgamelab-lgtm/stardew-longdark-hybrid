@@ -323,6 +323,34 @@
     "flag": "cubby_key"
    },
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hester",
+   "question": "intro_q_hester",
+   "answers": [
+    {
+     "id": "mysteries",
+     "label": "intro_a_hester_mysteries",
+     "reply": "intro_r_hester_mysteries"
+    },
+    {
+     "id": "spooky",
+     "label": "intro_a_hester_spooky",
+     "reply": "intro_r_hester_spooky"
+    },
+    {
+     "id": "lie_there",
+     "label": "intro_a_hester_lie_there",
+     "reply": "intro_r_hester_lie_there"
+    }
+   ],
+   "ask_name": "intro_name_hester",
+   "token": {
+    "name": "intro_tk_hester",
+    "text": "intro_tkt_hester",
+    "icon": "token_spare"
+   },
+   "_hb": "0.10.19"
   }
  ]
 }

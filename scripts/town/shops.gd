@@ -52,6 +52,9 @@ func inside_row(place: String) -> Dictionary:
 
 
 func shop(place: String) -> Dictionary:
+	# Hester and Books: Quill & Cobweb's shelves change each week.
+	if place == Bookshop.PLACE and session().quill != null:
+		return session().quill.shop_row()
 	return content.row("shops", place) if content.has("shops", place) else {}
 
 
@@ -143,6 +146,8 @@ func menu_options(place: String) -> Array:
 	# Gus takes orders for the station's upgrades (Phase 4b).
 	if bool(r.get("upgrades", false)):
 		out.append({"id": "home", "label": content.text("home_menu"), "enabled": here})
+	if place == Bookshop.PLACE and here and session().quill.skill_pointer_ready():
+		out.append({"id": "skillbooks", "label": content.text("hb_menu_skill")})
 	if place == MooseBeaver.PLACE:
 		out.append({"id": "tip", "label": content.text("shop_tip", {"price": tuning.integer("moose_beaver.tip")})})
 	return out
@@ -193,6 +198,10 @@ func buy_options(place: String) -> Array:
 			out.append({"id": "here:" + item, "label": content.text("shop_buy_here", {"name": name, "what": what, "price": price}), "enabled": price <= wallet and not late})
 			var away := price + int(r.get("takeaway_extra", 0))
 			out.append({"id": "away:" + item, "label": content.text("shop_buy_away", {"name": name, "price": away}), "enabled": away <= wallet and not late})
+		elif bool(it.get("pick", false)) or bool(it.get("held", false)):
+			# Hester's Pick, and a Pennywhistle held for the ranger.
+			var pre := content.text("shop_hester_pick" if bool(it.get("pick", false)) else "shop_hester_penny", {"name": name})
+			out.append({"id": "buy:" + item, "label": content.text("shop_buy_line", {"name": pre, "what": "", "price": price}).replace("  ·    ·  ", "  ·  "), "enabled": price <= wallet})
 		else:
 			out.append({"id": "buy:" + item, "label": content.text("shop_buy_line", {"name": name, "what": content.text("item_use_" + item) if content.has("text", "item_use_" + item) else "", "price": price}).replace("  ·    ·  ", "  ·  "), "enabled": price <= wallet})
 	out.append({"id": "back", "label": content.text("shop_back")})
@@ -204,6 +213,8 @@ func sell_price(place: String, item: String) -> int:
 	var r := shop(place)
 	if not r.has("buys"):
 		return 0
+	if place == Bookshop.PLACE:
+		return session().quill.buy_back_price(item)
 	var share := tuning.num("shops.buy_share")
 	var prices: Dictionary = r["buys"].get("prices", {})
 	if prices.has(item):
@@ -320,6 +331,10 @@ func buy(place: String, kind: String, item: String) -> String:
 	else:
 		s.backpack.add(item, count)
 		s.message.emit(content.text("shop_bought", {"item": content.item_name(item).to_lower(), "price": price}))
+		if place == Bookshop.PLACE:
+			var said := s.quill.on_bought(item)
+			if said != "":
+				s.message.emit(said)
 		if place == MooseBeaver.PLACE and kind == "away":
 			for l: String in s.mb.on_meal(item, kind):
 				s.message.emit(l)
@@ -335,6 +350,10 @@ func sell(place: String, item: String) -> String:
 	if p <= 0 or not s.backpack.remove(item, 1):
 		return "shop_sell_none"
 	s.park.money.earn(s.clock.absolute_day(), "shop_sales", p)
+	if place == Bookshop.PLACE:
+		s.quill.on_sold_back(item)
+		s.message.emit(content.text("shop_hester_back", {"item": content.item_name(item), "price": p}))
+		return ""
 	s.message.emit(content.text("shop_sold", {"item": content.item_name(item).to_lower(), "price": p}))
 	return ""
 

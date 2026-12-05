@@ -173,7 +173,7 @@
    "id": "agnes",
    "name": "Agnes Thistlewood",
    "age": "70s",
-   "role": "Librarian",
+   "role": "Keeps the Historical Society",
    "home": "house_thistlewood",
    "romance": false,
    "birthday": {
@@ -203,7 +203,8 @@
      96
     ],
     "hat": ""
-   }
+   },
+   "_hb": "0.10.19"
   },
   {
    "id": "bev",
@@ -451,6 +452,43 @@
    "sprite": "npc_dot",
    "look": {},
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hester",
+   "name": "Hester Quill",
+   "age": "40s",
+   "role": "Runs Quill & Cobweb, the bookshop",
+   "home": "hester_flat",
+   "romance": true,
+   "birthday": {
+    "season": 2,
+    "day": 21
+   },
+   "sprite": "npc_hester",
+   "look": {
+    "skin": [
+     236,
+     196,
+     164
+    ],
+    "hair": [
+     70,
+     44,
+     36
+    ],
+    "shirt": [
+     40,
+     30,
+     36
+    ],
+    "pants": [
+     40,
+     30,
+     36
+    ],
+    "hat": ""
+   },
+   "_hb": "0.10.19"
   }
  ]
 }

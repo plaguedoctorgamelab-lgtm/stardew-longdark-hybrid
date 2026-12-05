@@ -61,7 +61,7 @@ func setup(s: GameSession) -> void:
 		# the windows gold), so no glow is worked out for it.
 		if b.has("night"):
 			var night_tex := Art.texture(str(b["night"]))
-			_litable.append([spr, spr.texture, night_tex])
+			_litable.append([spr, spr.texture, night_tex, str(b["id"])])
 			# Its neon and gold windows shine above the night's tint, so it's
 			# the brightest light on the edge of town.
 			var neon := night_glow(night_tex.get_image())
@@ -676,7 +676,9 @@ func _update_lights(force: bool) -> void:
 	_night = n
 	_season = se
 	for l: Array in _litable:
-		(l[0] as Sprite2D).texture = l[2] if n else l[1]
+		# Hester and Books: Quill & Cobweb's window is lit until midnight.
+		var on := n and (l.size() < 4 or town.lit(str(l[3])))
+		(l[0] as Sprite2D).texture = l[2] if on else l[1]
 	for e: Array in _seasonal:
 		(e[0] as Sprite2D).visible = (e[1] as Array).has(se)
 	glow_layer.visible = visible and n
@@ -687,6 +689,9 @@ func _update_lights(force: bool) -> void:
 func update_glows() -> void:
 	for id: String in _glows:
 		(_glows[id] as Sprite2D).visible = town.lit(id)
+	for l: Array in _litable:
+		if l.size() >= 4:
+			(l[0] as Sprite2D).texture = l[2] if _night and town.lit(str(l[3])) else l[1]
 
 
 ## A building's lit windows: its window glass (pale, bluer than red, as Art

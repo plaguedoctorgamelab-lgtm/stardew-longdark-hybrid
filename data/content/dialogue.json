@@ -2284,6 +2284,515 @@
     }
    ],
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hester_intro",
+   "intro": true,
+   "at_work": true,
+   "text": "A customer! An actual one, with boots. I'm Hester. Quill & Cobweb, books for every hour you can't sleep. That's Margin on the till. She bites accountants.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_intro_out",
+   "intro": true,
+   "text": "You're the new ranger. Everyone's said so, twice. Hester Quill, the bookshop, two doors down from the square. Come in when it's raining. Books are better in the rain.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_01",
+   "patter": true,
+   "text": "{ranger}. You came back. I knew you would; the bell told me.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_02",
+   "patter": true,
+   "at_work": true,
+   "text": "Lean in, darling. Closer. No, that's too close, Margin's watching. Bev's been at the shortbread again.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_03",
+   "patter": true,
+   "text": "You've the look of someone who reads in the bath. Don't answer that. I'll imagine it.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_04",
+   "at_work": true,
+   "text": "Every book on that shelf has been read at least once by someone who cried. The trick is not to ask which.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_05",
+   "patter": true,
+   "text": "I set your book aside. It waited. Books are very patient. I'm less so.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_06",
+   "at_work": true,
+   "text": "Candles? A few. Twenty. Thirty. One stops counting. It's a bookshop, darling, not an accountant's.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_07",
+   "text": "I heard you camped out in that storm. Bev says you wrestled the wind. I said you'd have won.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_08",
+   "text": "Lyle came in asking for 'something ordinary'. I gave him a ghost story. He'll be up all night. Good for him.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_09",
+   "text": "Aggie and I have been friends for longer than either of us admits. She disapproves of me magnificently. It's the nicest thing anyone does.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_10",
+   "time": "morning",
+   "patter": true,
+   "text": "Morning, darling. Margin's sulking. Someone bought her favorite book.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_11",
+   "time": "evening",
+   "text": "The window's lit till midnight whether I'm in or not. People like to know a bookshop's awake.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_12",
+   "time": "afternoon",
+   "at_work": true,
+   "text": "Afternoons are for browsing. Mornings are for buying. Evenings are for regretting what you didn't buy. Here, take a morning.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_13",
+   "season": "spring",
+   "text": "Spring. Everyone wants romance novels and seed catalogues. Sometimes in that order.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_14",
+   "season": "summer",
+   "text": "Summer's terrible for ghost stories. Too much light. I sell them anyway. People like a shiver in a heatwave.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_15",
+   "season": "autumn",
+   "text": "Autumn. Books are restless in autumn. Everyone knows that. Mine shuffle about on the shelves something awful.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_16",
+   "season": "winter",
+   "text": "Winter's my season, darling. Long nights, short days, and nobody leaves a bookshop in a snowstorm.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_17",
+   "weather": "rain",
+   "patter": true,
+   "text": "Rain! Come in, come in, drip on the mat, not the poetry. The poetry's delicate.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_18",
+   "weather": "fog",
+   "text": "Fog. Lovely. The whole town goes soft at the edges. Good for business, and for atmosphere. Mostly atmosphere.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_19",
+   "text": "Gossip is just history that hasn't been filed yet. Don't tell Agnes I said that. Do tell her. She'll go pink.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_20",
+   "text": "Gus reads the end of a book first to see if the furniture survives. I respect that.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_21",
+   "min_hearts": 2,
+   "patter": true,
+   "text": "I keep a chair by the stove for regulars. It's yours now. Margin's furious.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_22",
+   "min_hearts": 3,
+   "patter": true,
+   "text": "Tell me something about the park nobody else knows. I'll put it in a book one day and pretend I made it up.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r4_1",
+   "min_hearts": 4,
+   "max_hearts": 5,
+   "mood": "flustered",
+   "text": "You know, you're the only one who ever... Margin. Margin, get off the ledger. Sorry. What was I saying? Nothing.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r4_2",
+   "min_hearts": 4,
+   "max_hearts": 5,
+   "mood": "flustered",
+   "text": "I was thinking last night about how you... well. Never mind. Margin says I think too much. Margin's right, for a cat.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r4_3",
+   "min_hearts": 4,
+   "max_hearts": 5,
+   "text": "If you ever wanted to come by after closing, I'd... the kettle's always... Margin likes company. That's all.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r6_1",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": true,
+   "mood": "flustered",
+   "text": "{ranger}. Hello. I put a book aside for you. You didn't ask. I did it anyway. It's on the counter, it's... it's a good one.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r6_2",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": true,
+   "mood": "flustered",
+   "text": "I had a very clever thing to say when you came in. It's gone. You've a way of doing that. Making things go.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_r6_3",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": true,
+   "mood": "flustered",
+   "text": "{ranger}, sit. Please. No, not that chair. That one. That's the good one. I saved it.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_f6_1",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": false,
+   "text": "There's my favorite customer. Don't tell Lyle. He thinks it's him. I let him think it.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_f6_2",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": false,
+   "text": "Darling, you look like a week in the woods. I mean that as the highest possible compliment. Sit. Tea.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_f6_3",
+   "min_hearts": 6,
+   "max_hearts": 7,
+   "romancing": false,
+   "text": "I told Bev we're having a scandalous affair. She's told everyone. Nobody believes her. It's perfect.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_d_1",
+   "dating": true,
+   "text": "Hello, you. No speeches. I just like it when you come in.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_d_2",
+   "dating": true,
+   "text": "I read the first chapter of something new last night and thought, they'll like this. And then I didn't sell it to anyone. It's yours.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_d_3",
+   "dating": true,
+   "text": "Lyle says I've gone quiet. I haven't gone quiet. I've just stopped performing for one person. It's restful.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_d_4",
+   "dating": true,
+   "mood": "happy",
+   "text": "Margin's started sleeping on your side of the counter. She's decided about you. So have I.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_fest_lantern",
+   "festival": "lantern_night",
+   "text": "A lantern for every book I didn't sell this year. That's a lot of lanterns, darling. Help me carry.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_fest_midsummer",
+   "festival": "midsummer",
+   "text": "Midsummer. The one night I don't light a candle. The sun does it for me.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_fest_samhain",
+   "festival": "samhain",
+   "text": "I'm dressed as a witch. What do you mean, 'what's different'? The hat, darling. The hat is different.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_fest_bigfoot",
+   "festival": "big_foot_supper",
+   "text": "I judged the Bigfoot contest once. I gave it to Gus. He wasn't entered. He was just standing there.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_lyle_1",
+   "text": "Lyle, you handsome thing. Is that a new hat? It's taller. Suspiciously taller. (The mayor clears his throat and goes pink.)",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_agnes_1",
+   "text": "Aggie, darling, you've gone pink. (Agnes, from across the square: \"I have done no such thing.\")",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_agnes_2",
+   "text": "Agnes will know who built that. Ask her. She'll have a folder and a look on her face.",
+   "speaker": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "agnes_hs_1",
+   "at_work": true,
+   "text": "The Humdrum Historical Society. It has a ring to it. No overdue books. No overdue anything. Only the past, which is never late.",
+   "speaker": "agnes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "agnes_hs_2",
+   "at_work": true,
+   "text": "Ask me to look into something. The archive likes a question. It's been waiting decades for a decent one.",
+   "speaker": "agnes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "agnes_hs_3",
+   "at_work": true,
+   "text": "Nothing leaves the building. It lives here. You may visit it. That is the arrangement.",
+   "speaker": "agnes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "agnes_hs_4",
+   "text": "If you must read novels, she has them. Two doors down from the square. Mind the cat.",
+   "speaker": "agnes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "agnes_hs_5",
+   "text": "Hester sent you? Of course she did. She thinks history is gossip that got lucky. She's not entirely wrong.",
+   "speaker": "agnes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "lyle_hester_1",
+   "text": "Miss Quill paid me a compliment on Tuesday. About the hat. I've been wearing it more. For civic reasons.",
+   "speaker": "lyle",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_chat_hester_0",
+   "speaker": "hester",
+   "text": "Margin's sulking. Someone bought her favorite book.",
+   "patter": true,
+   "replies": [
+    {
+     "label": "Which one?",
+     "answer": "The one with the drowned bishop. She has taste."
+    },
+    {
+     "label": "Poor Margin",
+     "answer": "Don't pity her. She'll take advantage."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_chat_hester_1",
+   "speaker": "hester",
+   "text": "Do you believe in ghosts, darling?",
+   "patter": true,
+   "replies": [
+    {
+     "label": "Yes",
+     "answer": "Good. They believe in you."
+    },
+    {
+     "label": "No",
+     "answer": "That's all right. They're very forgiving."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_chat_hester_2",
+   "speaker": "hester",
+   "text": "Lyle's hat is taller this week. Isn't it? Tell me it is.",
+   "patter": true,
+   "replies": [
+    {
+     "label": "It is",
+     "answer": "I knew it. Nobody believes me."
+    },
+    {
+     "label": "It isn't",
+     "answer": "Then I'm going mad, which would explain a great deal."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_chat_hester_r0",
+   "speaker": "hester",
+   "text": "If someone handsome brought me a candle, darling, I'd simply faint. Hypothetically.",
+   "min_hearts": 4,
+   "max_hearts": 7,
+   "not_dating": true,
+   "replies": [
+    {
+     "label": "Flirt back",
+     "answer": "Oh. Well. Hypothetically, I'd... Margin, stop looking at me.",
+     "sets": "romancing"
+    },
+    {
+     "label": "Laugh it off",
+     "answer": "Good. Laugh. That's what I'm here for.",
+     "sets": "friends"
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_chat_hester_r1",
+   "speaker": "hester",
+   "text": "Do you ever read the last page first? I do. With people, I mean. I like to know how they end.",
+   "min_hearts": 4,
+   "max_hearts": 7,
+   "not_dating": true,
+   "replies": [
+    {
+     "label": "How do I end?",
+     "answer": "Here, I hope. Somewhere near here.",
+     "sets": "romancing"
+    },
+    {
+     "label": "That's cheating",
+     "answer": "It's efficient, darling. Efficient.",
+     "sets": "friends"
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_notice_wren",
+   "speaker": "wren",
+   "text": "You and Hester! Oh, love, I'm thrilled. I knew. I always know. Coffee's on me for a week.",
+   "partner": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_notice_agnes",
+   "speaker": "agnes",
+   "text": "Well. I suppose someone had to. (She looks pleased.)",
+   "partner": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_notice_bev",
+   "speaker": "bev",
+   "text": "Don't tell anyone, but I predicted this. I predict everything.",
+   "partner": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_glad_hester_0",
+   "speaker": "hester",
+   "event": "site:kettle_pond",
+   "text": "Kettle Pond! Somebody came in asking for a book about ponds. I didn't have one. I've ordered six.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_fog_hester",
+   "speaker": "hester",
+   "weather": "fog",
+   "text": "Fog. The window shows the shop back to itself. Lovely. Come and look.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_snow_hester",
+   "speaker": "hester",
+   "weather": "first_snow",
+   "text": "First snow. I'll light the window candles early. Someone always needs to see a lit window on the first snow.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tf_summer_eve_hester",
+   "speaker": "hester",
+   "weather": "summer_evening",
+   "text": "Summer evenings are too light for reading. I sit on the step and watch Main Street instead. It's a better book.",
+   "_hb": "0.10.19"
   }
  ]
 }

@@ -146,6 +146,608 @@
    "gives": {},
    "topic": "",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "st_bk_the_lighthouse_ledger",
+   "name": "story_bk_the_lighthouse_ledger",
+   "cond": "book_done:the_lighthouse_ledger",
+   "cares": [
+    "wren",
+    "lyle"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_lighthouse_ledger",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_murder_at_moose_lodge",
+   "name": "story_bk_murder_at_moose_lodge",
+   "cond": "book_done:murder_at_moose_lodge",
+   "cares": [
+    "bev",
+    "dot"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "murder_at_moose_lodge",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_letters_to_a_lighthouse",
+   "name": "story_bk_letters_to_a_lighthouse",
+   "cond": "book_done:letters_to_a_lighthouse",
+   "cares": [
+    "rosa",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "letters_to_a_lighthouse",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_ferryman_s_daughter",
+   "name": "story_bk_the_ferryman_s_daughter",
+   "cond": "book_done:the_ferryman_s_daughter",
+   "cares": [
+    "esme",
+    "teo"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_ferryman_s_daughter",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_north_by_canoe",
+   "name": "story_bk_north_by_canoe",
+   "cond": "book_done:north_by_canoe",
+   "cares": [
+    "marge",
+    "teo"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "north_by_canoe",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_last_fire_tower",
+   "name": "story_bk_the_last_fire_tower",
+   "cond": "book_done:the_last_fire_tower",
+   "cares": [
+    "nell",
+    "gus"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_last_fire_tower",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_small_hours",
+   "name": "story_bk_small_hours",
+   "cond": "book_done:small_hours",
+   "cares": [
+    "sol",
+    "wren"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "small_hours",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_rain_on_tin",
+   "name": "story_bk_rain_on_tin",
+   "cond": "book_done:rain_on_tin",
+   "cares": [
+    "agnes",
+    "gus"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "rain_on_tin",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_fox_who_kept_time",
+   "name": "story_bk_the_fox_who_kept_time",
+   "cond": "book_done:the_fox_who_kept_time",
+   "cares": [
+    "esme",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_fox_who_kept_time",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_tales_from_the_dusk_river",
+   "name": "story_bk_tales_from_the_dusk_river",
+   "cond": "book_done:tales_from_the_dusk_river",
+   "cares": [
+    "agnes",
+    "teo"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "tales_from_the_dusk_river",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_one_pot_suppers",
+   "name": "story_bk_one_pot_suppers",
+   "cond": "book_done:one_pot_suppers",
+   "cares": [
+    "rosa",
+    "marge"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "one_pot_suppers",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_orchard_kitchen",
+   "name": "story_bk_the_orchard_kitchen",
+   "cond": "book_done:the_orchard_kitchen",
+   "cares": [
+    "dot",
+    "bev"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_orchard_kitchen",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_pennywhistle_1",
+   "name": "story_bk_pennywhistle_1",
+   "cond": "book_done:pennywhistle_1",
+   "cares": [
+    "dot",
+    "bev"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "pennywhistle_1",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_pennywhistle_2",
+   "name": "story_bk_pennywhistle_2",
+   "cond": "book_done:pennywhistle_2",
+   "cares": [
+    "lyle",
+    "marge"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "pennywhistle_2",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_pennywhistle_3",
+   "name": "story_bk_pennywhistle_3",
+   "cond": "book_done:pennywhistle_3",
+   "cares": [
+    "wren",
+    "agnes"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "pennywhistle_3",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_pennywhistle_4",
+   "name": "story_bk_pennywhistle_4",
+   "cond": "book_done:pennywhistle_4",
+   "cares": [
+    "rosa",
+    "dot"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "pennywhistle_4",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_ninth_guest",
+   "name": "story_bk_the_ninth_guest",
+   "cond": "book_done:the_ninth_guest",
+   "cares": [
+    "lyle",
+    "wren"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_ninth_guest",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_death_at_the_bake_sale",
+   "name": "story_bk_death_at_the_bake_sale",
+   "cond": "book_done:death_at_the_bake_sale",
+   "cares": [
+    "rosa",
+    "bev"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "death_at_the_bake_sale",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_tide_clock",
+   "name": "story_bk_the_tide_clock",
+   "cond": "book_done:the_tide_clock",
+   "cares": [
+    "gus",
+    "esme"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_tide_clock",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_lantern_house",
+   "name": "story_bk_the_lantern_house",
+   "cond": "book_done:the_lantern_house",
+   "cares": [
+    "gus",
+    "agnes",
+    "bev"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_lantern_house",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_a_candle_for_mrs_hollis",
+   "name": "story_bk_a_candle_for_mrs_hollis",
+   "cond": "book_done:a_candle_for_mrs_hollis",
+   "cares": [
+    "rosa",
+    "esme"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "a_candle_for_mrs_hollis",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_night_ferry",
+   "name": "story_bk_the_night_ferry",
+   "cond": "book_done:the_night_ferry",
+   "cares": [
+    "teo",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_night_ferry",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_quiet_room_at_ashby",
+   "name": "story_bk_the_quiet_room_at_ashby",
+   "cond": "book_done:the_quiet_room_at_ashby",
+   "cares": [
+    "agnes",
+    "sol"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_quiet_room_at_ashby",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_twelve_ghosts_of_little_wending",
+   "name": "story_bk_twelve_ghosts_of_little_wending",
+   "cond": "book_done:twelve_ghosts_of_little_wending",
+   "cares": [
+    "lyle",
+    "dot",
+    "wren"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "twelve_ghosts_of_little_wending",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_lighthouse_keepers_wife",
+   "name": "story_bk_the_lighthouse_keepers_wife",
+   "cond": "book_done:the_lighthouse_keepers_wife",
+   "cares": [
+    "marge",
+    "esme"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_lighthouse_keepers_wife",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_summer_at_willow_bend",
+   "name": "story_bk_summer_at_willow_bend",
+   "cond": "book_done:summer_at_willow_bend",
+   "cares": [
+    "bev",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "summer_at_willow_bend",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_bakers_dozen",
+   "name": "story_bk_the_bakers_dozen",
+   "cond": "book_done:the_bakers_dozen",
+   "cares": [
+    "rosa",
+    "wren"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_bakers_dozen",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_over_the_ice_ridge",
+   "name": "story_bk_over_the_ice_ridge",
+   "cond": "book_done:over_the_ice_ridge",
+   "cares": [
+    "marge",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "over_the_ice_ridge",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_map_thief",
+   "name": "story_bk_the_map_thief",
+   "cond": "book_done:the_map_thief",
+   "cares": [
+    "teo",
+    "agnes"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_map_thief",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_lamplight_and_other_poems",
+   "name": "story_bk_lamplight_and_other_poems",
+   "cond": "book_done:lamplight_and_other_poems",
+   "cares": [
+    "sol",
+    "teo"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "lamplight_and_other_poems",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_small_birds",
+   "name": "story_bk_small_birds",
+   "cond": "book_done:small_birds",
+   "cares": [
+    "sol",
+    "lyle"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "small_birds",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_bear_who_borrowed_winter",
+   "name": "story_bk_the_bear_who_borrowed_winter",
+   "cond": "book_done:the_bear_who_borrowed_winter",
+   "cares": [
+    "esme",
+    "gus"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_bear_who_borrowed_winter",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_stories_told_on_the_porch",
+   "name": "story_bk_stories_told_on_the_porch",
+   "cond": "book_done:stories_told_on_the_porch",
+   "cares": [
+    "agnes",
+    "rosa"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "stories_told_on_the_porch",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_year_of_the_heron",
+   "name": "story_bk_the_year_of_the_heron",
+   "cond": "book_done:the_year_of_the_heron",
+   "cares": [
+    "sol",
+    "nell"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_year_of_the_heron",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_main_street_remembered",
+   "name": "story_bk_main_street_remembered",
+   "cond": "book_done:main_street_remembered",
+   "cares": [
+    "lyle",
+    "agnes"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "main_street_remembered",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_bigfoot_goes_to_school",
+   "name": "story_bk_bigfoot_goes_to_school",
+   "cond": "book_done:bigfoot_goes_to_school",
+   "cares": [
+    "pip",
+    "rosa"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "bigfoot_goes_to_school",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_the_brave_little_canoe",
+   "name": "story_bk_the_brave_little_canoe",
+   "cond": "book_done:the_brave_little_canoe",
+   "cares": [
+    "pip",
+    "marge"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "the_brave_little_canoe",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_moth_and_the_moon",
+   "name": "story_bk_moth_and_the_moon",
+   "cond": "book_done:moth_and_the_moon",
+   "cares": [
+    "pip",
+    "dot"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "moth_and_the_moon",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_knitting_for_the_hopeless",
+   "name": "story_bk_knitting_for_the_hopeless",
+   "cond": "book_done:knitting_for_the_hopeless",
+   "cares": [
+    "bev",
+    "gus"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "knitting_for_the_hopeless",
+   "public": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "st_bk_suppers_for_one",
+   "name": "story_bk_suppers_for_one",
+   "cond": "book_done:suppers_for_one",
+   "cares": [
+    "agnes",
+    "rosa"
+   ],
+   "reacts": {},
+   "gives": {},
+   "topic": "",
+   "book": "suppers_for_one",
+   "public": false,
+   "_hb": "0.10.19"
   }
  ]
 }

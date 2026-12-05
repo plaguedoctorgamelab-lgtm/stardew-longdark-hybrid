@@ -10,7 +10,7 @@ extends Sheet
 
 signal handed_on(kind: String)   # "close" or a list kind (catalog, home) to show instead
 
-const CLIPS := {"moose_beaver": "item_mb_bag", "percolator": "clip_percolator", "casa_luna": "clip_casa_luna", "outfitters": "clip_outfitters", "gifts": "clip_gifts", "carpentry": "clip_carpentry", "library": "clip_library"}
+const CLIPS := {"moose_beaver": "item_mb_bag", "percolator": "clip_percolator", "casa_luna": "clip_casa_luna", "outfitters": "clip_outfitters", "gifts": "clip_gifts", "carpentry": "clip_carpentry", "library": "clip_historical", "quill_cobweb": "clip_quill_cobweb"}
 
 var place: String = ""
 var tab: String = "buy"
@@ -63,7 +63,7 @@ func goods() -> Array:
 		if it.has("from") and minute < int(it["from"]):
 			late = true
 			when = session.content.text("shop_served_from", {"time": GameClock.time_of(int(it["from"]))})
-		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0))})
+		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0)), "pick": bool(it.get("pick", false)), "held": bool(it.get("held", false))})
 	return out
 
 
@@ -145,6 +145,9 @@ func _buy() -> void:
 	for g: Dictionary in gs:
 		var item := str(g["item"])
 		var name := c.item_name(item) + (" ×%d" % int(g["count"]) if int(g["count"]) > 1 else "")
+		# Hester and Books: her Pick, and a Pennywhistle held for the ranger.
+		if bool(g.get("pick", false)) or bool(g.get("held", false)):
+			name = c.text("shop_hester_pick" if bool(g.get("pick", false)) else "shop_hester_penny", {"name": name})
 		var ok := int(g["price"]) <= wallet and not bool(g["late"])
 		var cd := card(_icon(item), name, _price_chip(int(g["price"]), int(g["price"]) <= wallet), item == selected, func() -> void: _choose(item), not ok)
 		if bool(g["late"]) and str(g["when"]) == "" and Art.has_picture("shop_sold_out"):
@@ -223,8 +226,8 @@ func _extras() -> void:
 		var id := str(o["id"])
 		if id in ["buy", "sell"]:
 			continue
-		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench", "tip": "icon_coin", "postcard": "decor_postcard_sites"}.get(id, "")
-		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home", "tip": "shop_stamp_tip", "postcard": "pc_send"}.get(id, "shop_back"),
+		var icon: String = {"talk": "verb_talk", "catalog": "verb_read", "home": "station_workbench", "tip": "icon_coin", "postcard": "decor_postcard_sites", "skillbooks": "item_book_how_to"}.get(id, "")
+		var label := c.text({"talk": "shop_stamp_talk", "catalog": "shop_stamp_catalog", "home": "shop_stamp_home", "tip": "shop_stamp_tip", "postcard": "pc_send", "skillbooks": "hb_menu_skill"}.get(id, "shop_back"),
 			{"price": session.tuning.integer("moose_beaver.tip")})
 		add_stamp(pick([icon]), label, "", bool(o.get("enabled", true)), func() -> void: _hand_on(id))
 

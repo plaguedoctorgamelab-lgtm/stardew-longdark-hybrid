@@ -1,0 +1,953 @@
+{
+ "note": "Hester and Books spec: who in town has read each book, how they felt (loved, hated, cried, argues, twice, unfinished), Hester's gossip naming them, their reply when told about it, and a two-reply exchange for those who hated it or argue. Pip reads only children's books. Drafts by the lab (tools/gen_hester_books.py).",
+ "rows": [
+  {
+   "id": "br_the_lighthouse_ledger_wren",
+   "book": "the_lighthouse_ledger",
+   "person": "wren",
+   "feeling": "loved",
+   "gossip": "Wren read The Lighthouse Ledger standing up behind the counter, darling. Three days. Never sat down once.",
+   "reply": "The keeper! I knew it was the keeper. I didn't know I knew until chapter four, but I knew.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lighthouse_ledger_lyle",
+   "book": "the_lighthouse_ledger",
+   "person": "lyle",
+   "feeling": "argues",
+   "gossip": "Lyle has a theory about The Lighthouse Ledger. He has a theory about everything. Ask him. Bring a chair.",
+   "reply": "A fine book. A fine book with a flawed ending. The keeper could not have reached the lamp in time. I have measured stairs.",
+   "exchange": [
+    {
+     "label": "Maybe he ran",
+     "answer": "Ran! Up a lighthouse! In a cardigan? No. No, I won't have it."
+    },
+    {
+     "label": "You measured stairs?",
+     "answer": "Our own Town Hall's. For comparison. Eleven seconds, and I am a brisk man."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_murder_at_moose_lodge_bev",
+   "book": "murder_at_moose_lodge",
+   "person": "bev",
+   "feeling": "loved",
+   "gossip": "Bev adored Murder at Moose Lodge. She told me the ending. It wasn't the ending. Hers was better.",
+   "reply": "The butler! It was the butler, wasn't it. No? Well, it should have been. I'd have made it the butler.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_murder_at_moose_lodge_dot",
+   "book": "murder_at_moose_lodge",
+   "person": "dot",
+   "feeling": "twice",
+   "gossip": "Dot's read Murder at Moose Lodge twice. The second time for the postmarks, she says. There are postmarks.",
+   "reply": "The clue's in the postmark on page sixty. I spotted it the second time round. (Humming.) Very satisfying.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_letters_to_a_lighthouse_rosa",
+   "book": "letters_to_a_lighthouse",
+   "person": "rosa",
+   "feeling": "cried",
+   "gossip": "Rosa read Letters to a Lighthouse in one night. Don't let her tell you otherwise. She went through a whole box of tissues.",
+   "reply": "Ay, that book. The last letter. No, I am fine, mija. It is the onions. I am always cutting onions.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_letters_to_a_lighthouse_nell",
+   "book": "letters_to_a_lighthouse",
+   "person": "nell",
+   "feeling": "hated",
+   "gossip": "Nell threw Letters to a Lighthouse across the outfitters. Marge caught it. Ask her why. Ask Nell, I mean. Marge won't say anything.",
+   "reply": "He stays. The whole book, he stays by the lighthouse. Waiting. Who does that? Just go.",
+   "exchange": [
+    {
+     "label": "He was waiting for someone",
+     "answer": "Then he should've gone and found them. That's what legs are for."
+    },
+    {
+     "label": "Fair enough",
+     "answer": "Thank you. Finally. Somebody."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_ferryman_s_daughter_esme",
+   "book": "the_ferryman_s_daughter",
+   "person": "esme",
+   "feeling": "loved",
+   "gossip": "Esme says The Ferryman's Daughter is 'the right book at the wrong time'. She says that about all the good ones.",
+   "reply": "The river keeps what it's given. The daughter knew that. Most people only learn it later.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_ferryman_s_daughter_teo",
+   "book": "the_ferryman_s_daughter",
+   "person": "teo",
+   "feeling": "unfinished",
+   "gossip": "Teo started The Ferryman's Daughter and stopped at the bridge scene. Says he's saving it. For what, I ask you.",
+   "reply": "I stopped at the bridge. I didn't want... I wanted them to still be on the bridge. Does that make sense? It doesn't.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_north_by_canoe_marge",
+   "book": "north_by_canoe",
+   "person": "marge",
+   "feeling": "twice",
+   "gossip": "Marge reads North by Canoe every spring, darling. Like a ritual. She grunts at the portages.",
+   "reply": "Good book. Gets the portages right. Most don't. Most writers have never carried a canoe.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_north_by_canoe_teo",
+   "book": "north_by_canoe",
+   "person": "teo",
+   "feeling": "loved",
+   "gossip": "Teo's mapped every river in North by Canoe. On napkins. Rosa found them.",
+   "reply": "There's a lake in chapter six with no name. I like to think I'll find it one day. Probably not. But.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_last_fire_tower_nell",
+   "book": "the_last_fire_tower",
+   "person": "nell",
+   "feeling": "loved",
+   "gossip": "Nell loved The Last Fire Tower. She read the climbing bits out loud to the shop. Twice.",
+   "reply": "Did you get to the bit where she climbs it in the storm? I'd do that. I'd absolutely do that.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_last_fire_tower_gus",
+   "book": "the_last_fire_tower",
+   "person": "gus",
+   "feeling": "argues",
+   "gossip": "Gus has opinions on the stairs in The Last Fire Tower. Gus has opinions on all stairs.",
+   "reply": "... Tower in that book. Stringers too thin. Would've swayed.",
+   "exchange": [
+    {
+     "label": "It's only a story",
+     "answer": "... Stories should have good stringers."
+    },
+    {
+     "label": "You'd have built it better",
+     "answer": "... Hm. Yes."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_small_hours_sol",
+   "book": "small_hours",
+   "person": "sol",
+   "feeling": "loved",
+   "gossip": "Sol keeps Small Hours by the easel. Reads one poem, paints one tree. They say it's a method.",
+   "reply": "The poem about the blue before dawn. I've been trying to paint that blue for a year. It's in the book. It's not in my paints.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_small_hours_wren",
+   "book": "small_hours",
+   "person": "wren",
+   "feeling": "cried",
+   "gossip": "Wren cried at Small Hours. The one about the empty café. Of course it was the café one.",
+   "reply": "The café poem. Four in the morning, chairs still up. That's my whole life, love. Someone wrote my whole life down.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_rain_on_tin_agnes",
+   "book": "rain_on_tin",
+   "person": "agnes",
+   "feeling": "loved",
+   "gossip": "Agnes says Rain on Tin is 'acceptable'. From Agnes, darling, that's a standing ovation.",
+   "reply": "Acceptable. The third poem is better than acceptable. I won't say more. Folder 12 has the poet's school report.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_rain_on_tin_gus",
+   "book": "rain_on_tin",
+   "person": "gus",
+   "feeling": "unfinished",
+   "gossip": "Gus is reading Rain on Tin very slowly. One poem a year. He's on poem four.",
+   "reply": "... Poem four. Roof poem. Good roof.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_fox_who_kept_time_esme",
+   "book": "the_fox_who_kept_time",
+   "person": "esme",
+   "feeling": "twice",
+   "gossip": "Esme says she's read The Fox Who Kept Time before. Before it was written, I think she means. She smiled when she said it.",
+   "reply": "The fox never hurried. Everything came to the fox in the end. There's a lesson there, if you'd like one.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_fox_who_kept_time_nell",
+   "book": "the_fox_who_kept_time",
+   "person": "nell",
+   "feeling": "hated",
+   "gossip": "Nell says The Fox Who Kept Time is 'a fox doing nothing for a hundred pages'.",
+   "reply": "Nothing happens! The fox sits. The fox waits. The fox is very patient. I'm not.",
+   "exchange": [
+    {
+     "label": "That's the point",
+     "answer": "I know that's the point. I still hate the point."
+    },
+    {
+     "label": "You'd have moved",
+     "answer": "In chapter one. With a backpack."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_tales_from_the_dusk_river_agnes",
+   "book": "tales_from_the_dusk_river",
+   "person": "agnes",
+   "feeling": "argues",
+   "gossip": "Agnes says half of Tales from the Dusk River is wrong and the other half is 'embellished'. She's marked it up in pencil. My copy.",
+   "reply": "The heron story is from a 1911 diary. The author changed the ending. The original is better and more alarming.",
+   "exchange": [
+    {
+     "label": "What was the original?",
+     "answer": "Folder 22. You may read it in the reading room. You may not take it home."
+    },
+    {
+     "label": "I liked this ending",
+     "answer": "Hm. You would. Everyone does. That's the trouble."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_tales_from_the_dusk_river_teo",
+   "book": "tales_from_the_dusk_river",
+   "person": "teo",
+   "feeling": "loved",
+   "gossip": "Teo hums the river songs from Tales from the Dusk River. He thinks nobody notices.",
+   "reply": "There's a song in it. Just the words. I gave it a tune. It's not... it's only a tune.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_one_pot_suppers_rosa",
+   "book": "one_pot_suppers",
+   "person": "rosa",
+   "feeling": "hated",
+   "gossip": "Rosa says One Pot Suppers is 'a crime against beans'. She's read it three times to be sure.",
+   "reply": "One pot! Who cooks in one pot? Beans need their own pot. Onions need their own pot. Respect, mijo.",
+   "exchange": [
+    {
+     "label": "It's for camping",
+     "answer": "Then camp near a restaurant."
+    },
+    {
+     "label": "I liked the stew",
+     "answer": "You liked it because you were hungry. Come, I'll show you a stew."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_one_pot_suppers_marge",
+   "book": "one_pot_suppers",
+   "person": "marge",
+   "feeling": "loved",
+   "gossip": "Marge cooks from One Pot Suppers on the trail. Every page has a thumbprint.",
+   "reply": "Good book. Carries well. Page forty, the lentils. Feeds two on one stove.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_orchard_kitchen_dot",
+   "book": "the_orchard_kitchen",
+   "person": "dot",
+   "feeling": "loved",
+   "gossip": "Dot read The Orchard Kitchen like a novel. Cover to cover, humming. She says the crumble has a twist.",
+   "reply": "The apple crisp chapter. Lovely. I read it on my lunch and wanted a second lunch.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_orchard_kitchen_bev",
+   "book": "the_orchard_kitchen",
+   "person": "bev",
+   "feeling": "unfinished",
+   "gossip": "Bev bought The Orchard Kitchen for the pictures. She says the recipes are 'more of a suggestion'.",
+   "reply": "I made the tart! Well, I made a tart. It was near the tart in the book. Close enough to count.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_1_dot",
+   "book": "pennywhistle_1",
+   "person": "dot",
+   "feeling": "loved",
+   "gossip": "Dot's already finished the new Pennywhistle. She says the spoons are a red herring. She says it while humming.",
+   "reply": "Signed, sealed, solved. I had the curate by page ninety. Lovely little book.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_1_bev",
+   "book": "pennywhistle_1",
+   "person": "bev",
+   "feeling": "loved",
+   "gossip": "Bev reads every Pennywhistle the day it comes in. She thinks she is Miss Pennywhistle.",
+   "reply": "I'm just like her, you know. Nosy. In a useful way. I'd have solved the spoons by teatime.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_2_lyle",
+   "book": "pennywhistle_2",
+   "person": "lyle",
+   "feeling": "loved",
+   "gossip": "Lyle loved Pennywhistle at the Regatta. He wants a regatta. On the creek. I said the creek's eleven inches deep.",
+   "reply": "An ordinary regatta in an ordinary town. Until the oar. Wonderful. Very nearly a model for Humdrum.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_2_marge",
+   "book": "pennywhistle_2",
+   "person": "marge",
+   "feeling": "hated",
+   "gossip": "Marge says the rowing in Pennywhistle at the Regatta is 'all wrong'. She hasn't said anything about the murder.",
+   "reply": "Nobody feathers like that. You'd be in the water by the second stroke.",
+   "exchange": [
+    {
+     "label": "And the murder?",
+     "answer": "Fine. The murder was fine. The rowing was criminal."
+    },
+    {
+     "label": "You row?",
+     "answer": "Did. Long time ago. Still know a bad stroke."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_3_wren",
+   "book": "pennywhistle_3",
+   "person": "wren",
+   "feeling": "twice",
+   "gossip": "Wren read The Drowned Bishop twice, back to back. The second time to see how she was fooled.",
+   "reply": "The hat, love. The hat was dry. I read the whole thing again just to watch her notice the hat.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_3_agnes",
+   "book": "pennywhistle_3",
+   "person": "agnes",
+   "feeling": "argues",
+   "gossip": "Agnes says The Drowned Bishop gets canon law wrong. She's written to the publisher. In 1980 they'd have listened.",
+   "reply": "A bishop could not have held two parishes in that diocese. I enjoyed it otherwise.",
+   "exchange": [
+    {
+     "label": "Does it matter?",
+     "answer": "Everything matters, slightly."
+    },
+    {
+     "label": "You enjoyed it?",
+     "answer": "I said so. I don't say so often."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_4_rosa",
+   "book": "pennywhistle_4",
+   "person": "rosa",
+   "feeling": "loved",
+   "gossip": "Rosa loved Pennywhistle's Christmas Pudding. She's been making the pudding. Not the murder. The pudding.",
+   "reply": "The pudding in that book! I tried it. Too much brandy. I tried it again. Perfect. Then I solved the case.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_pennywhistle_4_dot",
+   "book": "pennywhistle_4",
+   "person": "dot",
+   "feeling": "cried",
+   "gossip": "Dot cried at the end of the Christmas Pennywhistle. The postman bit. Of course it was the postman bit.",
+   "reply": "The postman walking the last letter through the snow. (She isn't humming.) Well. It got me.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_ninth_guest_lyle",
+   "book": "the_ninth_guest",
+   "person": "lyle",
+   "feeling": "argues",
+   "gossip": "Lyle says The Ninth Guest has 'a seating problem'. He's drawn the dining room. On Town Hall paper.",
+   "reply": "Eight chairs. Nine guests. The author never explains where the ninth one sat. I find it unsettling and also unprofessional.",
+   "exchange": [
+    {
+     "label": "They stood",
+     "answer": "At dinner? Nobody stands at dinner. This is civilization."
+    },
+    {
+     "label": "That's the mystery",
+     "answer": "Hm. Well. I suppose it is. I still don't care for it."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_ninth_guest_wren",
+   "book": "the_ninth_guest",
+   "person": "wren",
+   "feeling": "loved",
+   "gossip": "Wren loved The Ninth Guest. She keeps counting chairs at the Percolator now.",
+   "reply": "I counted my chairs after. Twelve. Good. Always twelve.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_death_at_the_bake_sale_rosa",
+   "book": "death_at_the_bake_sale",
+   "person": "rosa",
+   "feeling": "argues",
+   "gossip": "Rosa says Death at the Bake Sale is 'unrealistic'. Not the murder. The lemon bars.",
+   "reply": "Nobody would win a bake sale with lemon bars like that. The meringue would weep. A cook knows.",
+   "exchange": [
+    {
+     "label": "It's about the murder",
+     "answer": "The murder was fine. The meringue was a disgrace."
+    },
+    {
+     "label": "Could you do better?",
+     "answer": "Better? I would have won. And nobody would have died."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_death_at_the_bake_sale_bev",
+   "book": "death_at_the_bake_sale",
+   "person": "bev",
+   "feeling": "loved",
+   "gossip": "Bev says Death at the Bake Sale is based on a real bake sale. It isn't. She was there, she says.",
+   "reply": "Based on a true story! Probably. There was a bake sale. There was definitely a lemon bar.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_tide_clock_gus",
+   "book": "the_tide_clock",
+   "person": "gus",
+   "feeling": "loved",
+   "gossip": "Gus read The Tide Clock for the clock. He's been sketching the clock. He doesn't know I know.",
+   "reply": "... Good clock. Could build that. Wouldn't. But could.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_tide_clock_esme",
+   "book": "the_tide_clock",
+   "person": "esme",
+   "feeling": "twice",
+   "gossip": "Esme read The Tide Clock twice, and said the second time the clock was 'kinder'. I didn't ask.",
+   "reply": "Time is kinder the second time through. It usually is.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lantern_house_gus",
+   "book": "the_lantern_house",
+   "person": "gus",
+   "feeling": "cried",
+   "gossip": "You finished The Lantern House? Then you simply must go and find Gus. He cried at chapter nine. He'll deny it. Ask him anyway.",
+   "reply": "... Chapter nine. Hm. Yes.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lantern_house_agnes",
+   "book": "the_lantern_house",
+   "person": "agnes",
+   "feeling": "loved",
+   "gossip": "Aggie liked The Lantern House. She'll say the house is 'architecturally implausible'. She liked it.",
+   "reply": "The house is architecturally implausible. The ending is not. That's rare.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lantern_house_bev",
+   "book": "the_lantern_house",
+   "person": "bev",
+   "feeling": "unfinished",
+   "gossip": "Bev stopped The Lantern House at the cellar. She says she'll finish it in summer, with the lights on.",
+   "reply": "I got to the cellar and put it in the freezer. That's what you do with frightening books. Everybody knows that.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_a_candle_for_mrs_hollis_rosa",
+   "book": "a_candle_for_mrs_hollis",
+   "person": "rosa",
+   "feeling": "cried",
+   "gossip": "Rosa read A Candle for Mrs. Hollis and lit a candle in Casa Luna's window that night. Ask her who for.",
+   "reply": "She just wanted someone to remember. That's all anyone wants, mijo. A candle in the window.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_a_candle_for_mrs_hollis_esme",
+   "book": "a_candle_for_mrs_hollis",
+   "person": "esme",
+   "feeling": "loved",
+   "gossip": "Esme says Mrs. Hollis 'got what she was owed'. She said it kindly.",
+   "reply": "Everyone is owed a candle. Most people get one, eventually.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_night_ferry_teo",
+   "book": "the_night_ferry",
+   "person": "teo",
+   "feeling": "loved",
+   "gossip": "Teo read The Night Ferry on the footbridge, at night. On purpose. That boy.",
+   "reply": "I read the last chapter on the footbridge. The creek was very loud. It was... it was a lot.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_night_ferry_nell",
+   "book": "the_night_ferry",
+   "person": "nell",
+   "feeling": "argues",
+   "gossip": "Nell says the people in The Night Ferry should've just swum. Nell says that about most ghost stories.",
+   "reply": "Ghost ferry, fine. But they could see the far bank. Swim. It's not complicated.",
+   "exchange": [
+    {
+     "label": "It was a ghost river",
+     "answer": "Then swim faster."
+    },
+    {
+     "label": "Would you?",
+     "answer": "Obviously. Mom would make me take a rope."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_quiet_room_at_ashby_agnes",
+   "book": "the_quiet_room_at_ashby",
+   "person": "agnes",
+   "feeling": "argues",
+   "gossip": "Agnes says The Quiet Room at Ashby is 'very nearly a true story'. Then she won't say which part.",
+   "reply": "Ashby was a real house. The quiet room was a real room. The author took liberties with the ghost.",
+   "exchange": [
+    {
+     "label": "Was there a ghost?",
+     "answer": "The archive is silent on that, for now."
+    },
+    {
+     "label": "Which liberties?",
+     "answer": "He gave it a name. It never gave one."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_quiet_room_at_ashby_sol",
+   "book": "the_quiet_room_at_ashby",
+   "person": "sol",
+   "feeling": "loved",
+   "gossip": "Sol loved The Quiet Room at Ashby. They painted the quiet room. It's just a grey square. It's very good.",
+   "reply": "The quiet room is the color of a held breath. I tried to paint it. I think I got close.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_twelve_ghosts_of_little_wending_lyle",
+   "book": "twelve_ghosts_of_little_wending",
+   "person": "lyle",
+   "feeling": "hated",
+   "gossip": "Lyle hated Twelve Ghosts of Little Wending. He says a village 'should not have that many ghosts'. As a matter of civic standards.",
+   "reply": "Twelve! In one village! Ghosts are hardly ordinary. One, perhaps, for character. Twelve is showing off.",
+   "exchange": [
+    {
+     "label": "Humdrum has none?",
+     "answer": "None whatsoever. Not one. Lovely and ordinary."
+    },
+    {
+     "label": "They were polite ghosts",
+     "answer": "Politeness is no excuse for overcrowding."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_twelve_ghosts_of_little_wending_dot",
+   "book": "twelve_ghosts_of_little_wending",
+   "person": "dot",
+   "feeling": "loved",
+   "gossip": "Dot loved Twelve Ghosts. The ghost that delivers the post is her favorite, naturally.",
+   "reply": "The postman ghost! Still doing his round. I'd do the same. (Humming.) Somebody has to.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_twelve_ghosts_of_little_wending_wren",
+   "book": "twelve_ghosts_of_little_wending",
+   "person": "wren",
+   "feeling": "twice",
+   "gossip": "Wren reads Twelve Ghosts every October, one ghost a night. She says it's how you're meant to.",
+   "reply": "One a night for twelve nights. With a hot chocolate. That's the rule, love.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lighthouse_keepers_wife_marge",
+   "book": "the_lighthouse_keepers_wife",
+   "person": "marge",
+   "feeling": "cried",
+   "gossip": "Marge cried at The Lighthouse Keeper's Wife. Don't you dare tell her I told you.",
+   "reply": "... It's a good book. The lamp. Keeping the lamp lit. Yes. Good book.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_lighthouse_keepers_wife_esme",
+   "book": "the_lighthouse_keepers_wife",
+   "person": "esme",
+   "feeling": "argues",
+   "gossip": "Esme says The Lighthouse Keeper's Wife has the wrong ghost. She says it as if she knows the right one.",
+   "reply": "The book thinks she's the ghost. She isn't. Read it again with that in mind.",
+   "exchange": [
+    {
+     "label": "Then who is?",
+     "answer": "Read it again."
+    },
+    {
+     "label": "I liked it as it was",
+     "answer": "Good. Both are true."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_summer_at_willow_bend_bev",
+   "book": "summer_at_willow_bend",
+   "person": "bev",
+   "feeling": "twice",
+   "gossip": "Bev's read Summer at Willow Bend twice and told everyone she's in it. She isn't in it.",
+   "reply": "The shop in that book? That's my shop. Practically. The bunting, the tea. The romance. Well.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_summer_at_willow_bend_nell",
+   "book": "summer_at_willow_bend",
+   "person": "nell",
+   "feeling": "unfinished",
+   "gossip": "Nell stopped Summer at Willow Bend halfway. She says she 'got the idea'.",
+   "reply": "They're going to kiss. I know they're going to kiss. I didn't need four more chapters of not kissing.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_bakers_dozen_rosa",
+   "book": "the_bakers_dozen",
+   "person": "rosa",
+   "feeling": "loved",
+   "gossip": "Rosa loved The Baker's Dozen. She says the baker is 'a good man who uses too much yeast'.",
+   "reply": "A good love story and good bread. He uses too much yeast. But his heart, mija. His heart is right.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_bakers_dozen_wren",
+   "book": "the_bakers_dozen",
+   "person": "wren",
+   "feeling": "argues",
+   "gossip": "Wren thinks The Baker's Dozen should've ended with the coffee shop owner. She would.",
+   "reply": "She picked the baker! The baker! The coffee shop owner was right there the whole time, love. Making her coffee.",
+   "exchange": [
+    {
+     "label": "The baker was lovely",
+     "answer": "Lovely. Fine. Coffee's lovelier."
+    },
+    {
+     "label": "You're biased",
+     "answer": "Completely. And right."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_over_the_ice_ridge_marge",
+   "book": "over_the_ice_ridge",
+   "person": "marge",
+   "feeling": "argues",
+   "gossip": "Marge says the knots in Over the Ice Ridge would 'kill everyone by chapter three'.",
+   "reply": "Bowline on a bight, chapter two. Wrong. They'd be off the ridge. Rest of it's fine.",
+   "exchange": [
+    {
+     "label": "They survived though",
+     "answer": "Author's luck. Not knots."
+    },
+    {
+     "label": "Show me the right knot",
+     "answer": "... Fine. Come by the shop. Bring rope."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_over_the_ice_ridge_nell",
+   "book": "over_the_ice_ridge",
+   "person": "nell",
+   "feeling": "loved",
+   "gossip": "Nell loved Over the Ice Ridge. She says she's going to cross a ridge just like it. She won't say when.",
+   "reply": "Did you get to the crevasse? I'd do that. One day. Somewhere with a ridge.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_map_thief_teo",
+   "book": "the_map_thief",
+   "person": "teo",
+   "feeling": "loved",
+   "gossip": "Teo loved The Map Thief. He's started drawing maps of places he's never been. Very romantic, really.",
+   "reply": "There's a map in the back. Of a place that isn't on any map. I've been... I've been looking at it a lot.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_map_thief_agnes",
+   "book": "the_map_thief",
+   "person": "agnes",
+   "feeling": "hated",
+   "gossip": "Agnes hated The Map Thief. Stealing maps, darling. You can imagine.",
+   "reply": "A man steals eleven maps from a public collection and is the hero. I could not finish chapter two in good conscience. I finished it in bad conscience.",
+   "exchange": [
+    {
+     "label": "He gave them back",
+     "answer": "In chapter nine. Folded."
+    },
+    {
+     "label": "It's only a story",
+     "answer": "So is history, until someone files it."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_lamplight_and_other_poems_sol",
+   "book": "lamplight_and_other_poems",
+   "person": "sol",
+   "feeling": "loved",
+   "gossip": "Sol says Lamplight is 'all yellow'. They mean it as the highest praise.",
+   "reply": "Every poem in it is yellow. Lamp yellow. I can see them. Isn't that strange?",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_lamplight_and_other_poems_teo",
+   "book": "lamplight_and_other_poems",
+   "person": "teo",
+   "feeling": "twice",
+   "gossip": "Teo's read Lamplight twice and won't say which poem is his favorite. It's the one about the kitchen.",
+   "reply": "There's one about a kitchen light. At the end of the night. I... yes. That one.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_small_birds_sol",
+   "book": "small_birds",
+   "person": "sol",
+   "feeling": "twice",
+   "gossip": "Sol read Small Birds twice, then went out and found every bird in it. All but one.",
+   "reply": "All but the last one. The grey one with no name. I keep looking.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_small_birds_lyle",
+   "book": "small_birds",
+   "person": "lyle",
+   "feeling": "loved",
+   "gossip": "Lyle loved Small Birds. He recites the chickadee one at council. Council has asked him to stop.",
+   "reply": "The chickadee poem! A small, ordinary, excellent bird. Like Humdrum.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_bear_who_borrowed_winter_esme",
+   "book": "the_bear_who_borrowed_winter",
+   "person": "esme",
+   "feeling": "loved",
+   "gossip": "Esme loves The Bear Who Borrowed Winter. She says her grandmother told it 'differently, and better'.",
+   "reply": "In the old telling the bear gives winter back folded. Neatly. Bears are tidy when they're grateful.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_bear_who_borrowed_winter_gus",
+   "book": "the_bear_who_borrowed_winter",
+   "person": "gus",
+   "feeling": "loved",
+   "gossip": "Gus loved The Bear Who Borrowed Winter. He carved a bear. Very small. It's on his windowsill.",
+   "reply": "... Good bear. Gave it back.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_stories_told_on_the_porch_agnes",
+   "book": "stories_told_on_the_porch",
+   "person": "agnes",
+   "feeling": "twice",
+   "gossip": "Aggie's read Stories Told on the Porch twice. Two of the tellers are in her archive.",
+   "reply": "Two of those tellers are in folder 40. The book left out their best stories. I don't blame it.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_stories_told_on_the_porch_rosa",
+   "book": "stories_told_on_the_porch",
+   "person": "rosa",
+   "feeling": "loved",
+   "gossip": "Rosa loved Stories Told on the Porch. She says her abuela told the river one 'louder'.",
+   "reply": "My abuela told the river one. Louder. With her hands. You could hear the water.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_year_of_the_heron_sol",
+   "book": "the_year_of_the_heron",
+   "person": "sol",
+   "feeling": "loved",
+   "gossip": "Sol says The Year of the Heron is 'the most beautiful slow thing'. They read it standing still.",
+   "reply": "A whole year of one heron. I'd like to paint something for a whole year. Maybe I will.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_year_of_the_heron_nell",
+   "book": "the_year_of_the_heron",
+   "person": "nell",
+   "feeling": "hated",
+   "gossip": "Nell says The Year of the Heron is a year she'll never get back.",
+   "reply": "A heron. Standing. For a year. I'd have climbed something.",
+   "exchange": [
+    {
+     "label": "Patience is good",
+     "answer": "Patience is for herons."
+    },
+    {
+     "label": "I liked it",
+     "answer": "You would. You're a ranger. You like standing still in the woods."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_main_street_remembered_lyle",
+   "book": "main_street_remembered",
+   "person": "lyle",
+   "feeling": "twice",
+   "gossip": "Lyle's read Main Street Remembered twice. He's in the last chapter, as a boy. He mentions it.",
+   "reply": "Page two hundred and four. A boy with a balloon outside the hardware store. That boy is me. Ordinary even then.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_main_street_remembered_agnes",
+   "book": "main_street_remembered",
+   "person": "agnes",
+   "feeling": "argues",
+   "gossip": "Agnes says Main Street Remembered misremembers three shops. She has a list.",
+   "reply": "The tobacconist was never a tobacconist. It was a milliner's that sold pipes on Thursdays. These things matter.",
+   "exchange": [
+    {
+     "label": "Why only Thursdays?",
+     "answer": "The archive is silent on that, for now. It infuriates me."
+    },
+    {
+     "label": "Does it matter?",
+     "answer": "To the milliner it did."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_bigfoot_goes_to_school_pip",
+   "book": "bigfoot_goes_to_school",
+   "person": "pip",
+   "feeling": "loved",
+   "gossip": "Pip's read Bigfoot Goes to School eleven times. Pip says it's 'mostly accurate'.",
+   "reply": "It's MOSTLY accurate!! Bigfoots don't eat crayons though. That's a myth. They eat berries and sometimes crayons.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_bigfoot_goes_to_school_rosa",
+   "book": "bigfoot_goes_to_school",
+   "person": "rosa",
+   "feeling": "loved",
+   "gossip": "Rosa read Bigfoot Goes to School to Teo when he was small. She does the voices. Ask her to do the voices.",
+   "reply": "I read it to Teo every night for a year. 'Bigfoot does not fit in the little chair!' He still knows it by heart. He'll deny it.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_brave_little_canoe_pip",
+   "book": "the_brave_little_canoe",
+   "person": "pip",
+   "feeling": "twice",
+   "gossip": "Pip read The Brave Little Canoe twice and wants to be a canoe now. As well as a ranger.",
+   "reply": "The canoe went ALL the way to the big lake!! By itself!! I'm going to do that. With a grown-up. Before dusk.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_the_brave_little_canoe_marge",
+   "book": "the_brave_little_canoe",
+   "person": "marge",
+   "feeling": "loved",
+   "gossip": "Marge read The Brave Little Canoe to Nell, years ago. Nell doesn't know Marge kept the copy.",
+   "reply": "Read it to Nell. Every night. She'd shout the paddling bits. ... Good book.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_moth_and_the_moon_pip",
+   "book": "moth_and_the_moon",
+   "person": "pip",
+   "feeling": "cried",
+   "gossip": "Pip cried at Moth and the Moon. Pip says it was 'allergies'. In winter.",
+   "reply": "I wasn't crying!! Moth just tried SO hard. That's all. It was allergies.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_moth_and_the_moon_dot",
+   "book": "moth_and_the_moon",
+   "person": "dot",
+   "feeling": "loved",
+   "gossip": "Dot keeps a copy of Moth and the Moon behind the post office counter, for children waiting in line.",
+   "reply": "For the little ones in the queue. Moth flies, the line moves, everyone's happy. (Humming.)",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_knitting_for_the_hopeless_bev",
+   "book": "knitting_for_the_hopeless",
+   "person": "bev",
+   "feeling": "loved",
+   "gossip": "Bev learned to knit from Knitting for the Hopeless. She's made forty tea cosies. She sells them. Twelve dollars.",
+   "reply": "Forty tea cosies! Hopeless? Me? Never. I'm on chapter two forever, but never hopeless.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_knitting_for_the_hopeless_gus",
+   "book": "knitting_for_the_hopeless",
+   "person": "gus",
+   "feeling": "hated",
+   "gossip": "Gus tried Knitting for the Hopeless. He says it's 'not wood'. That's the whole review.",
+   "reply": "... Not wood.",
+   "exchange": [
+    {
+     "label": "It's yarn",
+     "answer": "... Yes. Not wood."
+    },
+    {
+     "label": "You'd be good at it",
+     "answer": "... Hm. Maybe. Not wood though."
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_suppers_for_one_agnes",
+   "book": "suppers_for_one",
+   "person": "agnes",
+   "feeling": "loved",
+   "gossip": "Agnes cooks from Suppers for One every Tuesday. Page twelve. She's never told anyone that.",
+   "reply": "Page twelve. The soup. I've made it every Tuesday since 1987. There's no need to mention it to anyone.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "br_suppers_for_one_rosa",
+   "book": "suppers_for_one",
+   "person": "rosa",
+   "feeling": "hated",
+   "gossip": "Rosa says Suppers for One shouldn't exist. Nobody should eat alone, she says. Then she sent Agnes a tamale.",
+   "reply": "For one! Nobody should cook for one. Come to Casa Luna. There's always a chair.",
+   "exchange": [
+    {
+     "label": "Some people like quiet",
+     "answer": "Then they can eat quietly at my table."
+    },
+    {
+     "label": "That's kind",
+     "answer": "It's not kind. It's food."
+    }
+   ],
+   "_hb": "0.10.19"
+  }
+ ]
+}

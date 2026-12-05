@@ -1552,6 +1552,430 @@
    "rumor": false,
    "spoiler": true,
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hb_ta_hester_q_how_0",
+   "person": "hester",
+   "topic": "q_how",
+   "text": "\"Thriving, darling. Margin's thriving. The candles are thriving. I'm merely fabulous.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_q_how_1",
+   "person": "hester",
+   "topic": "q_how",
+   "text": "\"Tired, if I'm honest. I read until three. The book won. They always win.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_q_good_0",
+   "person": "hester",
+   "topic": "q_good",
+   "text": "\"My shop, obviously. Then the Percolator, then the creek at dusk. In that order. Write it down.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_q_good_1",
+   "person": "hester",
+   "topic": "q_good",
+   "text": "\"The bench by the creek on a foggy evening. Bring a ghost story. Bring me.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_q_odd_0",
+   "person": "hester",
+   "topic": "q_odd",
+   "text": "\"Odd? In Humdrum? Never. Everything here is perfectly ordinary, Lyle says so, and Lyle's hat is never wrong.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_q_odd_1",
+   "person": "hester",
+   "topic": "q_odd",
+   "text": "\"My shelves rearrange themselves now and then. Books are restless. Everyone knows that.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_park_0",
+   "person": "hester",
+   "topic": "t_park",
+   "text": "\"New customers who've been somewhere. Nothing sells a ghost story like a long walk home in the dark.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_park_1",
+   "person": "hester",
+   "topic": "t_park",
+   "text": "\"I've never been past the gate. I like it as a rumor. You'll tell me what's out there, won't you?\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_town_0",
+   "person": "hester",
+   "topic": "t_town",
+   "text": "\"Humdrum's the most gossipy town on earth that insists nothing ever happens. I adore it.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_town_1",
+   "person": "hester",
+   "topic": "t_town",
+   "text": "\"Everyone here has a secret, darling. Mine's that I don't have one. Nobody believes me.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_last_ranger_0",
+   "person": "hester",
+   "topic": "t_last_ranger",
+   "text": "\"The last ranger? Bought one book a year. Always the same one. I'll not say which. Some things a bookseller keeps.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_last_ranger_1",
+   "person": "hester",
+   "topic": "t_last_ranger",
+   "text": "\"Mm. Ask Agnes. She'll have a folder. Ask Esme, she'll have a look. Ask me, I'll have a cup of tea and say nothing.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_t_chief_0",
+   "person": "hester",
+   "topic": "t_chief",
+   "text": "\"The Chief's never set foot in my shop. I have a book set aside for him anyway. One day.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_creek_0",
+   "person": "hester",
+   "topic": "creek",
+   "text": "\"The creek at dusk is the best reading light in town. The pages go gold, then grey, then you have to guess the ending.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_percolator_0",
+   "person": "hester",
+   "topic": "percolator",
+   "text": "\"Wren's coffee is the only thing keeping this town upright. I've told her so. She knows.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_wren_0",
+   "person": "hester",
+   "topic": "p_wren",
+   "text": "\"Wren knows everyone's order and everyone's troubles. She finishes my sentences. Usually better than I would.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_rosa_0",
+   "person": "hester",
+   "topic": "p_rosa",
+   "text": "\"Rosa fed me for a month when I first came. Wouldn't take a penny. I gave her every cookbook I own. She hated all of them.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_teo_0",
+   "person": "hester",
+   "topic": "p_teo",
+   "text": "\"Teo buys poetry and hides it in cookbooks so Rosa won't see. Rosa sees. Rosa buys him more poetry.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_marge_0",
+   "person": "hester",
+   "topic": "p_marge",
+   "text": "\"Marge reads one book a year and has opinions about it for the other eleven months. I respect the dedication.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_nell_0",
+   "person": "hester",
+   "topic": "p_nell",
+   "text": "\"Nell buys maps of places she says she's going. Every month a new place. She's still here, bless her.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_agnes_0",
+   "person": "hester",
+   "topic": "p_agnes",
+   "text": "\"Aggie, darling. My oldest friend and sternest critic. She thinks I'm a bad influence. I'm a wonderful influence.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_bev_0",
+   "person": "hester",
+   "topic": "p_bev",
+   "text": "\"Bev's the second-best gossip in town. She gets it wrong, but with such conviction.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_gus_0",
+   "person": "hester",
+   "topic": "p_gus",
+   "text": "\"Gus reads the end first to see if the furniture survives. Says nothing. Buys another. A perfect customer.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_sol_0",
+   "person": "hester",
+   "topic": "p_sol",
+   "text": "\"Sol buys books for the covers and reads them for the colors. They're always right about the colors.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_lyle_0",
+   "person": "hester",
+   "topic": "p_lyle",
+   "text": "\"Lyle, darling. Handsome, upright, utterly ordinary. I've been flirting with him for years. He hasn't noticed. I adore him.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_esme_0",
+   "person": "hester",
+   "topic": "p_esme",
+   "text": "\"Esme and I have an understanding. I don't read her fortune and she doesn't read my books. It works beautifully.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_pip_0",
+   "person": "hester",
+   "topic": "p_pip",
+   "text": "\"Pip's my best customer under four foot. Bigfoot books, cryptid books, anything with a map. Pays in pennies. Proudly.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_p_dot_0",
+   "person": "hester",
+   "topic": "p_dot",
+   "text": "\"Dot delivers my books and never once reads the titles through the paper. That's integrity. I'd peek.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_wren_p_hester",
+   "person": "wren",
+   "topic": "p_hester",
+   "text": "\"Hester? Love her. She sends half her customers here for coffee and the other half here for gossip.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_rosa_p_hester",
+   "person": "rosa",
+   "topic": "p_hester",
+   "text": "\"Hester eats like a bird and talks like a parrot. I feed her anyway. Somebody has to.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_teo_p_hester",
+   "person": "teo",
+   "topic": "p_hester",
+   "text": "\"Hester gave me a book of poems once. Didn't say anything. Just left it on the counter with my name on it. She... she just knows.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_marge_p_hester",
+   "person": "marge",
+   "topic": "p_hester",
+   "text": "\"Bookshop woman. Candles everywhere. Fire hazard. Good books though.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_nell_p_hester",
+   "person": "nell",
+   "topic": "p_hester",
+   "text": "\"Hester's great. She's the only one who doesn't ask when I'm leaving. She asks where.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_agnes_p_hester",
+   "person": "agnes",
+   "topic": "p_hester",
+   "text": "\"Hester Quill is an excellent bookseller, a dreadful influence and my oldest friend. Don't tell her the last part.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_bev_p_hester",
+   "person": "bev",
+   "topic": "p_hester",
+   "text": "\"Don't tell anyone, but Hester's a witch. Probably. Or a duchess. One of those.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_gus_p_hester",
+   "person": "gus",
+   "topic": "p_hester",
+   "text": "\"... Hester. Good shelves. Hm. Wobbly stair.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_sol_p_hester",
+   "person": "sol",
+   "topic": "p_hester",
+   "text": "\"Hester's shop is all ambers and violets. I could paint it a hundred times. I've tried twice.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_lyle_p_hester",
+   "person": "lyle",
+   "topic": "p_hester",
+   "text": "\"Miss Quill is a credit to Main Street. A thoroughly ordinary bookseller. Thoroughly. Why do you ask? Has she said something?\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_esme_p_hester",
+   "person": "esme",
+   "topic": "p_hester",
+   "text": "\"Hester knows which book a person needs. I know which road. We don't compare notes. It would spoil it.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_pip_p_hester",
+   "person": "pip",
+   "topic": "p_hester",
+   "text": "\"Hester's shop has a CAT and the cat is BLACK and it sits on books and Hester says the cat can read!! Is that true?? I think it's true.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_dot_p_hester",
+   "person": "dot",
+   "topic": "p_hester",
+   "text": "\"Hester's parcels always come wrapped in brown paper with black string. (Humming.) Very tidy. I approve.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_shelves",
+   "person": "hester",
+   "topic": "odd_hq_shelves",
+   "text": "\"Did they? Books are restless in {season}. Everyone knows that.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_bell",
+   "person": "hester",
+   "topic": "odd_hq_bell",
+   "text": "\"Draught.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_margin",
+   "person": "hester",
+   "topic": "odd_hq_margin",
+   "text": "\"She's very well read.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_window",
+   "person": "hester",
+   "topic": "odd_hq_window",
+   "text": "\"Old glass. It's wavy.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_candles",
+   "person": "hester",
+   "topic": "odd_hq_candles",
+   "text": "\"Good candles. I've a supplier.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_leaf",
+   "person": "hester",
+   "topic": "odd_hq_leaf",
+   "text": "\"Someone must have enjoyed it.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_lyle_hq_hat",
+   "person": "lyle",
+   "topic": "odd_hat",
+   "text": "\"A fine local custom. Hats rise in the autumn. Or they don't. Either way, entirely ordinary.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_shavings",
+   "person": "hester",
+   "topic": "odd_hq_shavings",
+   "text": "\"Shavings do curl, darling. Wood's very expressive.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_postcard",
+   "person": "hester",
+   "topic": "odd_hq_postcard",
+   "text": "\"Bev writes a great many postcards. One loses track.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_clock",
+   "person": "hester",
+   "topic": "odd_hq_clock",
+   "text": "\"Clocks, darling. Everyone's always blaming the clocks.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_chalk",
+   "person": "hester",
+   "topic": "odd_hq_chalk",
+   "text": "\"Wren's very good at guessing. I merely write it down first.\"",
+   "rumor": false,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ta_hester_odd_hq_crow",
+   "person": "hester",
+   "topic": "odd_hq_crow",
+   "text": "\"Paper crows? In this weather?\"",
+   "rumor": false,
+   "_hb": "0.10.19"
   }
  ]
 }

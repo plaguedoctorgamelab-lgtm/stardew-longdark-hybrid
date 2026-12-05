@@ -1,5 +1,5 @@
 {
- "note": "Phase 7b: the ranger's own books, all invented. Read a chapter an hour; finishing gives the reflection. skill: helps that skill once; teaches: a recipe. Written by tools/gen_7b.py.",
+ "note": "Phase 7b: the ranger's own books, all invented. Read a chapter an hour; finishing gives the reflection. skill: helps that skill once; teaches: a recipe. Written by tools/gen_7b.py. Hester and Books spec (0.10.19): price, sold_at_hester (skill books never are: keeper gives them), for_children (Pip reads only these), series/volume/season (Pennywhistle). Written by tools/gen_7b.py and tools/gen_hester.py.",
  "rows": [
   {
    "id": "the_lighthouse_ledger",
@@ -7,7 +7,10 @@
    "genre": "mystery",
    "chapters": 5,
    "reflection": "The keeper did it. I should have known from chapter two.",
-   "item": "book_the_lighthouse_ledger"
+   "item": "book_the_lighthouse_ledger",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "murder_at_moose_lodge",
@@ -15,7 +18,10 @@
    "genre": "mystery",
    "chapters": 4,
    "reflection": "Nobody at Moose Lodge was who they said. Least of all the moose.",
-   "item": "book_murder_at_moose_lodge"
+   "item": "book_murder_at_moose_lodge",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "letters_to_a_lighthouse",
@@ -23,7 +29,10 @@
    "genre": "romance",
    "chapters": 4,
    "reflection": "They found each other in the end. I may have cheered.",
-   "item": "book_letters_to_a_lighthouse"
+   "item": "book_letters_to_a_lighthouse",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "the_ferryman_s_daughter",
@@ -31,7 +40,10 @@
    "genre": "romance",
    "chapters": 5,
    "reflection": "A slow, sweet book. I'll think about the last page for a while.",
-   "item": "book_the_ferryman_s_daughter"
+   "item": "book_the_ferryman_s_daughter",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "north_by_canoe",
@@ -39,7 +51,10 @@
    "genre": "adventure",
    "chapters": 5,
    "reflection": "Three hundred miles of river and one very stubborn cook.",
-   "item": "book_north_by_canoe"
+   "item": "book_north_by_canoe",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "the_last_fire_tower",
@@ -47,7 +62,10 @@
    "genre": "adventure",
    "chapters": 4,
    "reflection": "A storm, a tower and a radio that wouldn't quit. Good stuff.",
-   "item": "book_the_last_fire_tower"
+   "item": "book_the_last_fire_tower",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "small_hours",
@@ -55,7 +73,10 @@
    "genre": "poetry",
    "chapters": 3,
    "reflection": "Short poems about mornings. A few of them stuck.",
-   "item": "book_small_hours"
+   "item": "book_small_hours",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "rain_on_tin",
@@ -63,7 +84,10 @@
    "genre": "poetry",
    "chapters": 3,
    "reflection": "I read the one about the kettle twice.",
-   "item": "book_rain_on_tin"
+   "item": "book_rain_on_tin",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "the_fox_who_kept_time",
@@ -71,7 +95,10 @@
    "genre": "folk_tales",
    "chapters": 4,
    "reflection": "Old stories, and the fox always wins. Fair enough.",
-   "item": "book_the_fox_who_kept_time"
+   "item": "book_the_fox_who_kept_time",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "tales_from_the_dusk_river",
@@ -79,7 +106,10 @@
    "genre": "folk_tales",
    "chapters": 4,
    "reflection": "Half of these I'd swear happened here.",
-   "item": "book_tales_from_the_dusk_river"
+   "item": "book_tales_from_the_dusk_river",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "a_field_guide_to_small_things",
@@ -88,7 +118,10 @@
    "chapters": 4,
    "reflection": "I'll never look at moss the same way.",
    "item": "book_a_field_guide_to_small_things",
-   "skill": "foraging"
+   "skill": "foraging",
+   "sold_at_hester": false,
+   "keeper": "sol",
+   "_hb": "0.10.19"
   },
   {
    "id": "trees_of_the_north_woods",
@@ -97,7 +130,10 @@
    "chapters": 5,
    "reflection": "Turns out I'd been calling half the trees by the wrong name.",
    "item": "book_trees_of_the_north_woods",
-   "skill": "lore"
+   "skill": "lore",
+   "sold_at_hester": false,
+   "keeper": "esme",
+   "_hb": "0.10.19"
   },
   {
    "id": "humdrum_before_the_railway",
@@ -106,7 +142,10 @@
    "chapters": 4,
    "reflection": "Humdrum was very nearly called Grumble. I'm glad it isn't.",
    "item": "book_humdrum_before_the_railway",
-   "skill": "surveying"
+   "skill": "surveying",
+   "sold_at_hester": false,
+   "keeper": "agnes",
+   "_hb": "0.10.19"
   },
   {
    "id": "the_old_park_service",
@@ -115,7 +154,10 @@
    "chapters": 4,
    "reflection": "Rangers have been doing this a long time. Nice to know.",
    "item": "book_the_old_park_service",
-   "skill": "trailcraft"
+   "skill": "trailcraft",
+   "sold_at_hester": false,
+   "keeper": "lyle",
+   "_hb": "0.10.19"
   },
   {
    "id": "one_pot_suppers",
@@ -124,7 +166,10 @@
    "chapters": 3,
    "reflection": "Everything in one pot, and the pot does the work.",
    "item": "book_one_pot_suppers",
-   "teaches": "hearty_stew"
+   "teaches": "hearty_stew",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "the_orchard_kitchen",
@@ -133,7 +178,10 @@
    "chapters": 3,
    "reflection": "Apples, it turns out, go with everything.",
    "item": "book_the_orchard_kitchen",
-   "teaches": "apple_crisp"
+   "teaches": "apple_crisp",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   },
   {
    "id": "trail_building_by_hand",
@@ -142,7 +190,10 @@
    "chapters": 4,
    "reflection": "A dozen tricks for laying trail I wish I'd known last spring.",
    "item": "book_trail_building_by_hand",
-   "skill": "trailcraft"
+   "skill": "trailcraft",
+   "sold_at_hester": false,
+   "keeper": "marge",
+   "_hb": "0.10.19"
   },
   {
    "id": "the_handy_woodworker",
@@ -151,7 +202,333 @@
    "chapters": 4,
    "reflection": "Measure twice, cut once. Now I know why.",
    "item": "book_the_handy_woodworker",
-   "skill": "woodcraft"
+   "skill": "woodcraft",
+   "sold_at_hester": false,
+   "keeper": "gus",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "pennywhistle_1",
+   "title": "Miss Pennywhistle and the Vicarage Spoons",
+   "genre": "mystery",
+   "chapters": 4,
+   "reflection": "Miss Pennywhistle solved it over a second pot of tea. The spoons were never the point.",
+   "item": "book_pennywhistle_1",
+   "price": 25,
+   "sold_at_hester": true,
+   "series": "pennywhistle",
+   "volume": 1,
+   "season": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "pennywhistle_2",
+   "title": "Miss Pennywhistle at the Regatta",
+   "genre": "mystery",
+   "chapters": 4,
+   "reflection": "A murder at a regatta and nobody thought to check the oars. Miss Pennywhistle did.",
+   "item": "book_pennywhistle_2",
+   "price": 25,
+   "sold_at_hester": true,
+   "series": "pennywhistle",
+   "volume": 2,
+   "season": 1,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "pennywhistle_3",
+   "title": "Miss Pennywhistle and the Drowned Bishop",
+   "genre": "mystery",
+   "chapters": 5,
+   "reflection": "The bishop was never drowned at all. Miss Pennywhistle knew from the hat.",
+   "item": "book_pennywhistle_3",
+   "price": 25,
+   "sold_at_hester": true,
+   "series": "pennywhistle",
+   "volume": 3,
+   "season": 2,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "pennywhistle_4",
+   "title": "Miss Pennywhistle's Christmas Pudding",
+   "genre": "mystery",
+   "chapters": 4,
+   "reflection": "The sixpence in the pudding was the whole case. I'll never eat a pudding the same way.",
+   "item": "book_pennywhistle_4",
+   "price": 25,
+   "sold_at_hester": true,
+   "series": "pennywhistle",
+   "volume": 4,
+   "season": 3,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_ninth_guest",
+   "title": "The Ninth Guest",
+   "genre": "mystery",
+   "chapters": 5,
+   "reflection": "Nine guests, eight chairs. I counted the chairs for three chapters before I saw it.",
+   "item": "book_the_ninth_guest",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "death_at_the_bake_sale",
+   "title": "Death at the Bake Sale",
+   "genre": "mystery",
+   "chapters": 4,
+   "reflection": "Poisoned lemon bars. I'll be suspicious of lemon bars for a while.",
+   "item": "book_death_at_the_bake_sale",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_tide_clock",
+   "title": "The Tide Clock",
+   "genre": "mystery",
+   "chapters": 5,
+   "reflection": "The clock ran on the tide, and so did the alibi. Clever.",
+   "item": "book_the_tide_clock",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_lantern_house",
+   "title": "The Lantern House",
+   "genre": "ghost_story",
+   "chapters": 12,
+   "reflection": "Chapter nine. The lamp going out in the empty room. I'll think about that one for a while.",
+   "item": "book_the_lantern_house",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "a_candle_for_mrs_hollis",
+   "title": "A Candle for Mrs. Hollis",
+   "genre": "ghost_story",
+   "chapters": 4,
+   "reflection": "She only wanted someone to light the candle. Not frightening at all, in the end. Just sad and then not.",
+   "item": "book_a_candle_for_mrs_hollis",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_night_ferry",
+   "title": "The Night Ferry",
+   "genre": "ghost_story",
+   "chapters": 5,
+   "reflection": "The ferry that only crosses one way. I won't take a night ferry anywhere for a while.",
+   "item": "book_the_night_ferry",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_quiet_room_at_ashby",
+   "title": "The Quiet Room at Ashby",
+   "genre": "ghost_story",
+   "chapters": 5,
+   "reflection": "Nothing in the quiet room ever happened. That was what made it so frightening.",
+   "item": "book_the_quiet_room_at_ashby",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "twelve_ghosts_of_little_wending",
+   "title": "Twelve Ghosts of Little Wending",
+   "genre": "ghost_story",
+   "chapters": 6,
+   "reflection": "Twelve small ghosts in a village like ours, and every one of them polite.",
+   "item": "book_twelve_ghosts_of_little_wending",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_lighthouse_keepers_wife",
+   "title": "The Lighthouse Keeper's Wife",
+   "genre": "ghost_story",
+   "chapters": 5,
+   "reflection": "She kept the lamp lit long after he'd gone. Or he kept it lit for her. I can't decide.",
+   "item": "book_the_lighthouse_keepers_wife",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "summer_at_willow_bend",
+   "title": "Summer at Willow Bend",
+   "genre": "romance",
+   "chapters": 5,
+   "reflection": "Two people too stubborn to say it, one long summer. They said it in the end.",
+   "item": "book_summer_at_willow_bend",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_bakers_dozen",
+   "title": "The Baker's Dozen",
+   "genre": "romance",
+   "chapters": 5,
+   "reflection": "Thirteen loaves, one confession. The bread descriptions made me hungry the whole time.",
+   "item": "book_the_bakers_dozen",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "over_the_ice_ridge",
+   "title": "Over the Ice Ridge",
+   "genre": "adventure",
+   "chapters": 5,
+   "reflection": "They crossed the ridge in a whiteout, roped together. I could feel the cold.",
+   "item": "book_over_the_ice_ridge",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_map_thief",
+   "title": "The Map Thief",
+   "genre": "adventure",
+   "chapters": 5,
+   "reflection": "Stealing maps to find the place the maps were hiding. I liked the thief.",
+   "item": "book_the_map_thief",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "lamplight_and_other_poems",
+   "title": "Lamplight and Other Poems",
+   "genre": "poetry",
+   "chapters": 3,
+   "reflection": "Short poems about lamps left on for people. I read them by lamplight, which felt right.",
+   "item": "book_lamplight_and_other_poems",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "small_birds",
+   "title": "Small Birds",
+   "genre": "poetry",
+   "chapters": 3,
+   "reflection": "A poem for every small bird in the north woods. I'll look at chickadees differently now.",
+   "item": "book_small_birds",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_bear_who_borrowed_winter",
+   "title": "The Bear Who Borrowed Winter",
+   "genre": "folk_tales",
+   "chapters": 3,
+   "reflection": "The bear borrowed winter and gave it back a little warmer. A good bear.",
+   "item": "book_the_bear_who_borrowed_winter",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "stories_told_on_the_porch",
+   "title": "Stories Told on the Porch",
+   "genre": "folk_tales",
+   "chapters": 4,
+   "reflection": "Old stories in the voices of the people who told them on porches. I could hear the rocking chairs.",
+   "item": "book_stories_told_on_the_porch",
+   "price": 12,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_year_of_the_heron",
+   "title": "The Year of the Heron",
+   "genre": "nature",
+   "chapters": 4,
+   "reflection": "A whole year of watching one heron. Patient, slow and somehow exciting.",
+   "item": "book_the_year_of_the_heron",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "main_street_remembered",
+   "title": "Main Street Remembered",
+   "genre": "local_history",
+   "chapters": 4,
+   "reflection": "Humdrum's Main Street, shop by shop, a hundred years back. Everything's been a bakery once.",
+   "item": "book_main_street_remembered",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bigfoot_goes_to_school",
+   "title": "Bigfoot Goes to School",
+   "genre": "childrens",
+   "chapters": 2,
+   "reflection": "Bigfoot was very good at recess. Pip will have opinions.",
+   "item": "book_bigfoot_goes_to_school",
+   "price": 12,
+   "sold_at_hester": true,
+   "for_children": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_brave_little_canoe",
+   "title": "The Brave Little Canoe",
+   "genre": "childrens",
+   "chapters": 2,
+   "reflection": "The little canoe went all the way to the big lake and came home again. The best kind of brave.",
+   "item": "book_the_brave_little_canoe",
+   "price": 12,
+   "sold_at_hester": true,
+   "for_children": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "moth_and_the_moon",
+   "title": "Moth and the Moon",
+   "genre": "childrens",
+   "chapters": 2,
+   "reflection": "Moth flew all night to tell the moon goodnight. I didn't expect a children's book to get me.",
+   "item": "book_moth_and_the_moon",
+   "price": 12,
+   "sold_at_hester": true,
+   "for_children": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "knitting_for_the_hopeless",
+   "title": "Knitting for the Hopeless",
+   "genre": "how_to",
+   "chapters": 4,
+   "reflection": "I now know how to knit a scarf. I don't know how to stop knitting the scarf.",
+   "item": "book_knitting_for_the_hopeless",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "suppers_for_one",
+   "title": "Suppers for One",
+   "genre": "cookbook",
+   "chapters": 3,
+   "reflection": "Small suppers for nights alone. Comforting, and somehow not lonely at all.",
+   "item": "book_suppers_for_one",
+   "price": 20,
+   "sold_at_hester": true,
+   "_hb": "0.10.19"
   }
  ]
 }

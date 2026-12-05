@@ -88,9 +88,13 @@ def main():
         ("house_abernathy", "town_house_yellow", (54, 8), (5, 5)),
         ("house_mendoza", "town_house_terracotta", (61, 8), (5, 5)),
         ("house_lindqvist", "town_house_log", (68, 8), (5, 5)),
-        ("percolator", "town_percolator", (48, 22), (5, 6)),
-        ("casa_luna", "town_casa_luna", (55, 23), (6, 5)),
-        ("outfitters", "town_outfitters", (63, 22), (6, 6)),
+        # 0.10.19 (Hester and Books): Quill & Cobweb squeezed in by the
+        # square; the Percolator, Casa Luna and the outfitters moved east to
+        # make room.
+        ("quill_cobweb", "town_quill_cobweb", (45, 22), (5, 6)),
+        ("percolator", "town_percolator", (51, 22), (5, 6)),
+        ("casa_luna", "town_casa_luna", (57, 23), (6, 5)),
+        ("outfitters", "town_outfitters", (64, 22), (6, 6)),
         ("gifts", "town_gifts", (71, 23), (5, 5)),
         # 0.9.5: Dot's grocery in the wood shop's old spot; the wood shop
         # moved down to the town hall's street.
@@ -100,7 +104,9 @@ def main():
         # 0.9.21 (Phase 6c): the house that becomes the Fairweather B&B when
         # the park is a regional gem; empty and shut until then.
         ("house_fairweather", "town_house_blue", (16, 41), (5, 5)),
-        ("library", "town_library", (46, 39), (7, 7)),
+        # 0.10.19: the library is the Historical Society, Mark's new picture
+        # a little wider and lower; the door is where it was.
+        ("library", "town_historical_society", (45, 41), (8, 5)),
         ("town_hall", "town_hall", (55, 40), (7, 6)),
         ("caravan", "town_caravan", (24, 53), (4, 3)),
         ("bandstand", "town_bandstand", (32, 25), (6, 5)),
@@ -113,8 +119,8 @@ def main():
         door = [px + sw // 2, py + sh - 1]
         out_buildings.append({"id": bid, "sprite": sprite, "pos": [px, py], "size": [sw, sh], "door": door,
                               "front": [door[0], door[1] + 1]})
-        if bid == "moose_beaver":
-            out_buildings[-1]["night"] = "town_moose_beaver_night"
+        if bid in ("moose_beaver", "quill_cobweb"):
+            out_buildings[-1]["night"] = sprite + "_night"
 
     objects = []
 
@@ -165,14 +171,13 @@ def main():
     put("town_bench", 39, 38)
     put("town_bench", 40, 48)
     put("town_notice_board", 43, 34, True, id="notice_board")
-    put("town_signpost", 45, 27, True)
+    put("town_signpost", 45, 33, True)
     # Main Street's things.
-    put("town_sandwich_board", 47, 28, True)
+    put("town_sandwich_board", 50, 28, True)
     put("town_bin", 57, 33, True)
-    put("town_planter", 61, 27)
+    put("town_planter", 63, 27)
     put("town_crates", 85, 27, True)
     put("town_barrel", 77, 27, True)
-    put("town_planter", 45, 44)
     for x0, y0 in SQUARE_CORNERS:
         put("town_planter", x0 + 1, y0 + 1, True)
     put("town_planter", 53, 44)
@@ -182,7 +187,7 @@ def main():
         put("town_streetlamp", p[0], p[1], True, lamp=True)
     # The seasons on Main Street: bunting in summer, lights in winter, hung
     # between the shops; pumpkins on doorsteps in autumn.
-    for x in (54, 62, 70, 77):
+    for x in (50, 56, 63, 70, 77):
         put("town_bunting", x, 29, lift=40, no_shadow=True, seasons=["summer"])
         put("town_string_lights", x, 29, lift=40, no_shadow=True, seasons=["winter"])
     for b in out_buildings:
@@ -251,6 +256,8 @@ def main():
         "lane_east": [76, 14],
         "garden_pip": [56, 15],
     })
+    # Hester lives over her shop: home is through the same door.
+    places["hester_flat"] = places["quill_cobweb"]
     solid = set()
     for b in out_buildings:
         for y in range(b["pos"][1], b["pos"][1] + b["size"][1]):

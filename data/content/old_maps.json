@@ -1,0 +1,161 @@
+{
+ "note": "Hester and Books spec: the framed maps at the Historical Society, studied once at the map drawers. Each label is an old name drawn near a landmark (+ offset in tiles), shown only where the ranger's map is already revealed.",
+ "rows": [
+  {
+   "id": "survey_1902",
+   "title": "A survey of Humdrum, 1902",
+   "desc": "Ruled lines and a compass rose. Someone has pencilled 'gate road' along the edge.",
+   "sprite": "int_map_survey_1902",
+   "big": "map_big_survey_1902",
+   "labels": [
+    {
+     "text": "Old Gate Road",
+     "at": "scenic_outlook",
+     "offset": [
+      30,
+      20
+     ]
+    },
+    {
+     "text": "Pruitt's Meadow",
+     "at": "kettle_pond",
+     "offset": [
+      0,
+      28
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hiking_club",
+   "title": "The hiking club's map",
+   "desc": "Dotted trails and little trees, and the club badge in the corner.",
+   "sprite": "int_map_hiking_club",
+   "big": "map_big_hiking_club",
+   "labels": [
+    {
+     "text": "Club Rock",
+     "at": "scenic_outlook",
+     "offset": [
+      -10,
+      -14
+     ]
+    },
+    {
+     "text": "First Camp",
+     "at": "test_cabin",
+     "offset": [
+      12,
+      -10
+     ]
+    },
+    {
+     "text": "Fox Corner",
+     "at": "kettle_pond",
+     "offset": [
+      -20,
+      -16
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fire",
+   "title": "A fire map of the dark forest",
+   "desc": "Red hatching and a lookout tower. A date in the corner: 1931.",
+   "sprite": "int_map_fire",
+   "big": "map_big_fire",
+   "labels": [
+    {
+     "text": "Burn of '31",
+     "at": "static_tower",
+     "offset": [
+      -18,
+      16
+     ]
+    },
+    {
+     "text": "Fire Line",
+     "at": "logging_camp",
+     "offset": [
+      10,
+      -14
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fishing",
+   "title": "A fishing map of Skull Lake",
+   "desc": "Depth rings and a little drawn fish. One ring is marked 'deep. very.'",
+   "sprite": "int_map_fishing",
+   "big": "map_big_fishing",
+   "labels": [
+    {
+     "text": "Deep Hole",
+     "at": "skull_lake",
+     "offset": [
+      0,
+      -6
+     ]
+    },
+    {
+     "text": "Pike Shallows",
+     "at": "left_eye_island",
+     "offset": [
+      -10,
+      8
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "creek",
+   "title": "The creek before the footbridge",
+   "desc": "Stepping stones, numbered. Eleven, then a twelfth in another hand.",
+   "sprite": "int_map_creek",
+   "big": "map_big_creek",
+   "labels": [
+    {
+     "text": "Stepping Stones",
+     "at": "broken_bridge",
+     "offset": [
+      -6,
+      6
+     ]
+    },
+    {
+     "text": "Ferry Steps",
+     "at": "dusk_river_landing",
+     "offset": [
+      4,
+      8
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "badgers",
+   "title": "A mostly blank map",
+   "desc": "One wavy line, and big curly writing across the middle: 'here be badgers'.",
+   "sprite": "int_map_badgers",
+   "big": "map_big_badgers",
+   "labels": [
+    {
+     "text": "here be badgers",
+     "at": "wisp_fen",
+     "offset": [
+      10,
+      30
+     ]
+    }
+   ],
+   "_hb": "0.10.19"
+  }
+ ]
+}

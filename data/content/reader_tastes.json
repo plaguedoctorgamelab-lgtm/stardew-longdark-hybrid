@@ -104,6 +104,15 @@
     "mystery"
    ],
    "line": "Cookbooks. I read them like novels."
+  },
+  {
+   "id": "hester",
+   "loves": [
+    "ghost_story",
+    "mystery"
+   ],
+   "line": "Ghost stories, darling. And anything with a corpse in the library. Professional interest.",
+   "_hb": "0.10.19"
   }
  ]
 }

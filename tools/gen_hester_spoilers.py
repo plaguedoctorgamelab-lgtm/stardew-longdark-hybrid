@@ -1,0 +1,165 @@
+"""SPOILERS. Hester's weird and her story (Hester and Books spec, stage 4),
+from docs/spoilers/hester_SPOILERS_addendum.md. Never shown in status
+emails, sample sheets or debug screens; Mark does not read this. Read by
+tools/gen_hester.py, which writes it into the spoiler tables.
+"""
+
+# Oddities, as the stage-5 weird runs them (scripts/town/weird.gd): text when
+# seen, where, when, the topic it becomes, and Hester's answer when asked.
+# where: room:<place>, near:<place>, porch (the station's), or town.
+ODDITIES = [
+    # Shop oddities.
+    dict(id="hq_shelves", where="room:quill_cobweb", topic="odd_hq_shelves", needs="hester:visited", hint="Quill & Cobweb's shelves",
+         text="The shelves are in a different order from yesterday. The book you looked at last time is at eye level, waiting.",
+         answer="Did they? Books are restless in {season}. Everyone knows that.", name="the shelves that move"),
+    dict(id="hq_bell", where="room:quill_cobweb", topic="odd_hq_bell", chance=0.25, hint="the crow bell",
+         text="The brass crow over the door clacks. Nobody comes in. Hester looks up and says \"Hello\" to the empty doorway.",
+         answer="Draught.", name="the bell that rings for nobody"),
+    dict(id="hq_margin", where="room:quill_cobweb", topic="odd_hq_margin", needs="hester:pick", hint="Margin",
+         text="Margin is asleep on a book on the counter. It's the one Hester set aside for you. You never said which you'd come for.",
+         answer="She's very well read.", name="Margin's choice of pillow"),
+    dict(id="hq_window", where="near:quill_cobweb", topic="odd_hq_window", weather=["fog"], **{"from": 1080, "to": 1380}, hint="the shop window in fog",
+         text="Through the fogged window you see Hester at the counter. A moment later she walks in from the back, and takes her place at the counter exactly as you saw her.",
+         answer="Old glass. It's wavy.", name="the window in fog"),
+    dict(id="hq_candles", where="room:quill_cobweb", topic="odd_hq_candles", needs="hester:weeks:3", once=True, hint="the candles",
+         text="You've been coming in for weeks. It occurs to you that the candles on the counter are exactly the height they were the first day.",
+         answer="Good candles. I've a supplier.", name="the candles that never burn down"),
+    dict(id="hq_leaf", where="room:quill_cobweb", topic="odd_hq_leaf", needs="hester:buyback", chance=0.2, hint="the shelf by the stairs",
+         text="On the shelf by the stairs is a book you sold back. There's a pressed leaf in it now, at the page where you stopped liking it most.",
+         answer="Someone must have enjoyed it.", name="the book with the pressed leaf"),
+    # Mischief around town: about once a week, in passing.
+    dict(id="hq_hat", where="near:town_hall", topic="odd_hat", chance=0.12, hint="the mayor's hat",
+         text="Mayor Pruitt's hat is taller than it was yesterday. Not much. Enough. He tips it to you with great dignity.",
+         answer=None, lyle="A fine local custom. Hats rise in the autumn. Or they don't. Either way, entirely ordinary."),
+    dict(id="hq_shavings", where="room:carpentry", topic="odd_hq_shavings", chance=0.12, hint="Gus's shavings",
+         text="The cedar shavings on Gus's floor have curled into little spirals that look, very nearly, like letters. Half a word. Gus sweeps them up. \"... Hm.\"",
+         answer="Shavings do curl, darling. Wood's very expressive.", name="the shavings that spell"),
+    dict(id="hq_postcard", where="room:town_hall", topic="odd_hq_postcard", chance=0.12, hint="Bev's postcards",
+         text="Dot holds up one of Bev's postcards to herself. Tucked inside is a smaller one, in Bev's own handwriting. \"I never ask. I deliver.\" Bev is thrilled. She doesn't remember writing it.",
+         answer="Bev writes a great many postcards. One loses track.", name="the postcard inside the postcard"),
+    dict(id="hq_clock", where="room:library", topic="odd_hq_clock", chance=0.15, hint="the reading-room clock",
+         text="The reading-room clock is a minute slow. Agnes frowns at it. \"Folder 31 says that clock has always been temperamental.\" Hester waves through the window.",
+         answer="Clocks, darling. Everyone's always blaming the clocks.", name="the slow reading-room clock"),
+    dict(id="hq_chalk", where="near:percolator", topic="odd_hq_chalk", weekday=4, hint="the Percolator's board on Fridays",
+         text="At the bottom of the Percolator's chalkboard, in purple: \"Hester's special: whatever you were going to order.\" Wren makes it anyway. It's always right.",
+         answer="Wren's very good at guessing. I merely write it down first.", name="Hester's special"),
+    dict(id="hq_crow", where="porch", topic="odd_hq_crow", chance=0.14, needs="hester:reading", hint="the station porch",
+         text="A paper crow sits on the station porch, folded from a printed page. It's the page you're up to in your book.",
+         answer="Paper crows? In this weather?", name="the paper crow"),
+]
+
+# Hints that come true (at most one a week). Each: id, Hester's line (from a
+# Pick or her gossip), how it's given ("pick:<genre>" or "pick:<book>" or
+# "gossip"), and what happens, 2 to 7 days later (scripts/town/bookshop.gd).
+HINTS = [
+    ("h1", "Take a lantern this week. Even in daylight.", "pick:lighthouse", "fog"),
+    ("h2", "Rosa's going to ask you for something, and you'll say yes before she finishes.", "gossip", "rosa_favor"),
+    ("h3", "Someone's lost something small near water. Look down.", "gossip", "found_near_water"),
+    ("h4", "Teo's going to sing where someone can hear. Don't make a fuss when he does.", "gossip", "teo_sings"),
+    ("h5", "Skull Lake will be very still on Thursday. Go and look at it.", "gossip", "still_lake"),
+    ("h6", "You'll get a letter you didn't expect. Read it twice.", "gossip", "letter"),
+    ("h7", "The mayor's going to make a speech. Stand at the back.", "gossip", "speech"),
+    ("h8", "Something will follow you home. Let it.", "pick:childrens", "visitor"),
+]
+HINT_TEXT = {
+    "h3_found": "Something glints at the creek's edge: a small painted stone, the kind someone keeps in a pocket. You pick it up.",
+    "h4_sings": "From somewhere along the creek path, someone is singing. Quietly, a little off-key, then not. It's Teo. He stops when he sees you, and then, after a moment, doesn't.",
+    "h5_still": "Skull Lake is perfectly still. Not a ripple. For a moment the reflection of the far shore shows a little boat with two people in it. There's no boat on the lake.",
+    "h6_letter": "Dear Ranger, You won't remember me. You pointed me to the outlook on a grey day and I sat there an hour. I went home and changed my life. Only a little. Enough. Thank you. A visitor",
+    "h7_speech": "Mayor Pruitt climbs the bandstand steps unannounced and makes a short speech in praise of the town's benches. A small crowd gathers. Everyone claps at the end, warmly.",
+    "h7_back": "Hester appears at your elbow at the back of the crowd. \"Six minutes. He's improving. Last year it was nine and included a poem.\"",
+    "h8_visitor": "A fox sits on the porch at dusk, watching the door, as if it had followed you up the trail. It stays a while, then trots off into the trees.",
+    "told": "Did it? How lucky.",
+}
+
+SIDE = {"hint": "Behind the counter is one book that's never for sale. No title on its spine. Hester dusts it every evening, very gently.",
+        "reveal": "Hester takes down the book with no title. It's full of handwritten notes in many hands, going back a long way: each one a reader recommending a book to the next. The newest page has a note in your own handwriting, recommending a book you haven't read yet. Hester closes it gently. \"It does that. Don't worry about it. You'll like the book.\""}
+
+# The five story beats, as heart events (scripts/town/heart_events.gd).
+# season: the season it waits for; alt: the other ending of the same beat.
+BEATS = [
+    dict(id="he_hester_2", hearts=2, season="spring", where="town:quill_cobweb", **{"from": 1150, "to": 1380},
+         cast=[["hester", 0, -1]],
+         steps=[["do", "You pass Quill & Cobweb after closing. The window is lit. Inside, Hester is reading aloud to the empty shop, and every candle leans a little toward her voice."],
+                ["do", "She sees you through the glass. She isn't embarrassed. She opens the door."],
+                ["say", "hester", "They like a story at night. Come in, you're letting the cold in.", "happy"],
+                ["do", "You sit on the stair while she finishes the chapter. When she closes the book, the candles straighten up. Nothing is explained."],
+                ["pts", 20]]),
+    dict(id="he_hester_4", hearts=4, season="summer", where="room:quill_cobweb", **{"from": 600, "to": 1140},
+         cast=[["hester", 0, -1]],
+         steps=[["do", "A parcel has come for the shop. Inside is an old book, much read, bought here decades ago by someone who left Humdrum."],
+                ["do", "Inside the cover is a note: \"Hester, it was the right one. Thank you.\""],
+                ["say", "hester", "...", "neutral"],
+                ["pause", 1.0],
+                ["say", "hester", "Would you take it to Agnes, darling? She should file the note. Some things ought to be kept properly.", "neutral"],
+                ["give", "returned_book"],
+                ["pts", 20]]),
+    dict(id="he_hester_6", hearts=6, season="autumn", where="room:quill_cobweb", **{"from": 1140, "to": 1440}, after_hours=True, romancing=False,
+         needs_flag="hester_invited", cast=[["hester", 0, -1]],
+         steps=[["do", "The shop is lit only by candles. Hester is waiting by the counter, without her rings."],
+                ["say", "hester", "Once a year the books nobody's read yet get a little restless. I sit up with them. Tonight you're sitting up with me.", "neutral"],
+                ["do", "Through the evening the books on the shelves rustle softly, one by one, as if turning in their sleep. Margin walks the shelves and sits beside the ones that are about to be read."],
+                ["say", "hester", "Take one off the shelf. Don't look.", "sly"],
+                ["do", "You take one down. It's the book your closest friend in town has always meant to read."],
+                ["say", "hester", "Give it to them. Don't say it was me.", "happy"],
+                ["give", "unread_book"],
+                ["do", "At midnight every candle goes out at once."],
+                ["say", "hester", "Thank you for staying. Nobody stays.", "neutral"],
+                ["do", "Then the candles come back."],
+                ["pts", 30]]),
+    dict(id="he_hester_6r", hearts=6, season="autumn", where="room:quill_cobweb", **{"from": 1140, "to": 1440}, after_hours=True, romancing=True, alt="he_hester_6",
+         needs_flag="hester_invited", cast=[["hester", 0, -1]],
+         steps=[["do", "The shop is lit only by candles. Hester is waiting by the counter, without her rings."],
+                ["say", "hester", "Once a year the books nobody's read yet get a little restless. I sit up with them. Tonight you're sitting up with me.", "neutral"],
+                ["do", "Through the evening the books on the shelves rustle softly, one by one, as if turning in their sleep. Margin walks the shelves and sits beside the ones that are about to be read."],
+                ["say", "hester", "Take one off the shelf. Don't look.", "sly"],
+                ["do", "You take one down. It's the book your closest friend in town has always meant to read."],
+                ["say", "hester", "Give it to them. Don't say it was me.", "happy"],
+                ["give", "unread_book"],
+                ["do", "At midnight every candle goes out at once. In the dark, Hester's hand finds yours."],
+                ["say", "hester", "Thank you for staying. Nobody stays.", "flustered"],
+                ["do", "Then the candles come back, and she doesn't let go straight away."],
+                ["pts", 30]]),
+    dict(id="he_hester_7", hearts=7, season="winter", where="park:porch", **{"from": 480, "to": 900}, day_to=14,
+         cast=[["margin", 1, 0], ["hester", 2, -1]],
+         steps=[["do", "Margin is sitting on the station porch in the snow, miles from town, as if she'd been invited."],
+                ["do", "She looks at you, then at the trail, then at you. You follow her."],
+                ["do", "She leads you the long way: past a friend's house, past a place you opened in the park, past the bench where you first met someone. At Quill & Cobweb, Hester is waiting with tea."],
+                ["say", "hester", "She does that with people she's decided about.", "happy"],
+                ["say", "hester", "How did she get all the way out there? Cats walk, darling.", "sly"],
+                ["pts", 30]]),
+    dict(id="he_hester_8", hearts=8, season="winter", where="room:quill_cobweb", **{"from": 1080, "to": 1440}, after_hours=True, day_from=14, romancing=False,
+         cast=[["hester", 0, -1]],
+         steps=[["do", "The longest night. Hester has one candle lit, and a key on a plum ribbon on the counter."],
+                ["say", "hester", "For when it's late and you want a book and I'm asleep. Leave the money on the counter, or don't.", "neutral"],
+                ["give", "hester_key"],
+                ["flag", "hester_key"],
+                ["say", "hester", "You're my dearest friend. There. I said it without a single 'darling'. Don't get used to it.", "happy"],
+                ["do", "As you leave, every candle in the window lights at once."],
+                ["pts", 40]]),
+    dict(id="he_hester_8r", hearts=8, season="winter", where="room:quill_cobweb", **{"from": 1080, "to": 1440}, after_hours=True, day_from=14, romancing=True, alt="he_hester_8",
+         cast=[["hester", 0, -1]],
+         steps=[["do", "The longest night. Hester has one candle lit, and a key on a plum ribbon on the counter."],
+                ["say", "hester", "For when it's late and you want... and I'm... no. Start again.", "flustered"],
+                ["say", "hester", "I had a whole speech. It was very good. I've forgotten all of it.", "flustered"],
+                ["give", "hester_key"],
+                ["flag", "hester_key"],
+                ["flag", "hester_ready"],
+                ["do", "As you leave, every candle in the window lights at once. You look back, and catch her smiling at them, as if she knew they would."],
+                ["pts", 40]]),
+]
+
+TEXT = {
+    "hq_beat3_invite": "A paper crow is waiting on the station porch, folded from a page of an old book. Unfolded, it says: \"Quill & Cobweb, after closing. Come alone. Bring nothing.\"",
+    "hq_returned_agnes": "Agnes reads the note inside the cover. \"Hm. Folder 9.\" She files it without comment. On your way out you glance at the date on the note. It's from long before Hester could have been born.",
+    "hq_returned_ask": "\"Family business,\" Hester says, and changes the subject to Margin.",
+    "hq_unread_given": "{name} turns the book over in their hands. \"I've been meaning to read this for years. Years! How did you know?\"",
+    "hq_key_late": "You let yourself in with Hester's key. The shop is dark but for the window candles. Leave the money on the counter, or don't.",
+    "hq_bouquet_ready": "Hester takes the flowers before you've held them out. No joke, no deflection. \"Yes,\" she says. \"Obviously yes.\"",
+    "hq_book_right": "It was exactly the right book.",
+}
+ITEMS = {
+    "returned_book": ("A returned book", "An old book come home to Quill & Cobweb, with a note in the cover. For Agnes to file.", "favor", "det_returned_book"),
+    "unread_book": ("A book for a friend", "A book your closest friend in town has always meant to read. Don't say it was Hester.", "favor", "det_pressed_leaf_book"),
+    "hester_key": ("Hester's shop key", "An old iron key on a plum ribbon. Quill & Cobweb, any hour.", "keepsake", "det_shop_key"),
+}

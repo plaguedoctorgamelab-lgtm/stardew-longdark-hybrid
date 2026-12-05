@@ -1,0 +1,353 @@
+{
+ "note": "Hester and Books spec: Agnes's folders. adds: history, piece:<mystery piece> or pointer:<landmark> (words only, never a map marker). Drafts by the lab (tools/gen_hester_research.py).",
+ "rows": [
+  {
+   "id": "f_founding",
+   "title": "Folder 3: The year the railway didn't come",
+   "photo": "photo_founding",
+   "text": [
+    "Humdrum was laid out in 1889 by surveyors who had been promised a railway. The railway sent a letter instead, regretting.",
+    "The settlers stayed anyway. They built Main Street facing where the station would have been, which is why every shop on it looks slightly expectant."
+   ],
+   "note": "The letter is in folder 3a. It is very polite. I have never forgiven it.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_bandstand",
+   "title": "Folder 8: The bandstand",
+   "photo": "photo_bandstand",
+   "text": [
+    "The bandstand was built in 1897 on the spot where the station platform was to go. The bunting arrived before the roof.",
+    "The copper fox weathervane was added in 1902, a gift from a family who asked that their name not be recorded. It wasn't."
+   ],
+   "note": "An anonymous gift is a gift with a mystery attached. I approve of both.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_main_street",
+   "title": "Folder 14: Main Street, shop by shop",
+   "photo": "photo_main_street",
+   "text": [
+    "Every building on Main Street has been a bakery at least once, except the narrow one by the square, which has always sold books.",
+    "Its proprietors' names are recorded in the rates book. There are several. The handwriting is remarkably similar."
+   ],
+   "note": "Penmanship ran in families, in those days. I'm told.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_fair",
+   "title": "Folder 19: The spring fair",
+   "photo": "photo_fair",
+   "text": [
+    "The spring fair has been held on the square every year since 1898, except 1931, when it was held twice.",
+    "The cake stall has been run by a Mendoza since 1948. The judges have been bribed with cake since 1949."
+   ],
+   "note": "1931 is folder 31. Everything odd in this town seems to be folder 31.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_first_rangers",
+   "title": "Folder 27: The first rangers",
+   "photo": "photo_first_rangers",
+   "text": [
+    "The park's first two rangers came in 1921 with two horses and a tent. They built the station the next summer, mostly correctly.",
+    "Their logbooks are kept here, in a box marked 'station'. The logbooks for several years are missing."
+   ],
+   "note": "The archive is silent on the missing years, for now. I don't care for silences. I keep them anyway.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_creek_before",
+   "title": "Folder 11: Dusk Creek before the footbridge",
+   "photo": "photo_lake_boat",
+   "text": [
+    "Before the footbridge, Dusk Creek was crossed on stepping stones, eleven of them, which the town counted every spring.",
+    "Some springs there were twelve. The minutes do not say why. They say: 'Stones counted. Twelve. Moved to next business.'"
+   ],
+   "note": "The town council has always been admirably uncurious. I am not the town council.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_old_bridge",
+   "title": "Folder 9: The old bridge",
+   "photo": "photo_old_bridge",
+   "text": [
+    "The old timber bridge over the river was built in 1904 and washed out in 1972. Bev says 1968. Wren says it was never really a bridge.",
+    "The council minutes say 1972, and record the cost of a new one, which was never built."
+   ],
+   "note": "Bev is wrong. Wren is wrong too, but in a way I find I can't entirely dismiss.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_kettle_pond",
+   "title": "Folder 16: Kettle Pond",
+   "photo": "photo_lake_boat",
+   "text": [
+    "Kettle Pond was named by a surveyor who thought it looked like a kettle. From above, it does. From the shore, it looks like a pond.",
+    "In 1930 the hiking club held a swim there every midsummer. They reported the water 'warmer than expected, every time'."
+   ],
+   "note": "Every time. Every year. I find that sentence very interesting.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_hiking_club",
+   "title": "Folder 24: The Humdrum Hiking Club",
+   "photo": "photo_hiking_club",
+   "text": [
+    "The Humdrum Hiking Club walked every trail in the park between 1928 and 1939, in hats. Their favorite was the climb to the outlook.",
+    "Their newsletter reports picnics, blisters and one 'small disagreement about a fox'. It does not say what the disagreement was."
+   ],
+   "note": "The club disbanded in 1939 over the fox. I have the minutes. The fox won.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_homestead",
+   "title": "Folder 21: The cabin in the woods",
+   "photo": "photo_homestead",
+   "text": [
+    "The old cabin was built by a homesteading family in 1911, before the park was a park. They grew potatoes and stubbornness.",
+    "When the park came, they stayed on as its first caretakers, unpaid, until the rangers arrived with horses and a salary."
+   ],
+   "note": "Unpaid caretakers. A long tradition in this valley, I'm afraid.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_fire_tower",
+   "title": "Folder 33: The Static Tower",
+   "photo": "photo_fire_tower",
+   "text": [
+    "The fire lookout was built in 1934. Its first keeper reported 'a hum on the radio at dusk, most days, not unpleasant'.",
+    "The hum was investigated in 1935, 1951 and 1977. All three reports say 'no fault found'."
+   ],
+   "note": "Three reports, one conclusion. That is either very thorough or very frightened.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_logging",
+   "title": "Folder 36: The logging camp",
+   "photo": "photo_logging",
+   "text": [
+    "The logging camp ran from 1908 to 1931, when the company left suddenly, the same winter the town clock first ran fast.",
+    "They left their tools, a cookstove and a ledger with the last page torn out."
+   ],
+   "note": "Folder 31 again. I did warn you.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_survey_1911",
+   "title": "Folder 17: The 1911 survey",
+   "photo": "photo_survey_party",
+   "text": [
+    "A survey party walked the river in 1911 and mapped what they found, mostly mosquitoes.",
+    "Their notes mention 'beaver meadows, a short walk north and east of the river landing, the dams very fine'."
+   ],
+   "note": "If you go, take a pencil. Surveyors always want the record kept up.",
+   "adds": "pointer:beaver_ponds",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_club_newsletter",
+   "title": "Folder 25: The hiking club newsletter, 1934",
+   "photo": "photo_hiking_club",
+   "text": [
+    "The newsletter for June 1934 describes a walk 'north from the old bridge, up the stream, to the falls that run the wrong way'.",
+    "The writer adds that 'Mr. Pruitt declined to look at them directly, on principle'."
+   ],
+   "note": "A Pruitt declining to look at something unusual. Some things never change.",
+   "adds": "pointer:upfalls",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_flood",
+   "title": "Folder 30: The flood",
+   "photo": "photo_main_street",
+   "text": [
+    "The great flood of 1972 put Main Street under two feet of water. The Percolator served coffee from a rowing boat.",
+    "Nobody was hurt. The minutes record the loss of 'one bridge, many hats, the bakery's pride'."
+   ],
+   "note": "The bakery's pride was a wedding cake. It floated to the square intact. They held the wedding there.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_tower_keeper",
+   "title": "Folder 34: The tower's keepers",
+   "photo": "photo_fire_tower",
+   "text": [
+    "The Static Tower had five keepers between 1934 and 1980. Each stayed exactly six years.",
+    "The last left a note in the logbook: 'Hum is fine. Tell the next one to say good evening to it.'"
+   ],
+   "note": "I have said good evening to it. Purely for the record.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_pruitts",
+   "title": "Folder 2: The Pruitts",
+   "photo": "photo_main_street",
+   "text": [
+    "There has been a Pruitt on the town council since 1890. Each has worn a hat of a similar height.",
+    "The council minutes describe each of them, in turn, as 'thoroughly ordinary', which each of them took as the highest praise."
+   ],
+   "note": "Lyle has read this folder four times. He asked for a copy. I said it lives here. He visits it.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_quill",
+   "title": "Folder 14b: The narrow shop by the square",
+   "photo": "photo_main_street",
+   "text": [
+    "The bookshop by the square has had a Quill behind its counter for as long as the rates book goes back.",
+    "The photographs are all of the window. Nobody seems to have photographed the people inside."
+   ],
+   "note": "Hester says it's 'a family business'. I have filed that under 'family business'.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_ferry",
+   "title": "Folder 18: The river ferry",
+   "photo": "photo_lake_boat",
+   "text": [
+    "Before the bridge, a ferry crossed the river at the landing, run by a family who 'never charged the same twice'.",
+    "The ferry stopped in 1904. The ferryman's daughter is said to have kept the rope."
+   ],
+   "note": "Said to have. Hester sells a novel about her. It is much less accurate and much more popular.",
+   "adds": "history",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_homesteader_diary",
+   "title": "Folder 22: A homesteader's diary",
+   "photo": "photo_homestead",
+   "text": [
+    "A homesteader's diary from 1912 describes 'a cedar big enough to stable a horse in', north of the beaver meadows, past the logging road.",
+    "She writes that she sat inside it in a storm and 'came out dry and in a better temper'."
+   ],
+   "note": "A woman after my own heart. The tree, I'm told, is still there. I have not been. I am seventy-four.",
+   "adds": "pointer:hollow_giant",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_fishing_notes",
+   "title": "Folder 23: Fishing notes",
+   "photo": "photo_lake_boat",
+   "text": [
+    "A fishing guide's notebook, 1926, recommends 'a point of white birches, south and east of the landing, on the water, best at dawn'.",
+    "He adds that the pike there 'are polite but firm'."
+   ],
+   "note": "I have never fished. I gather it is mostly waiting. I am very good at waiting.",
+   "adds": "pointer:birch_point",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_fire_letter",
+   "title": "Folder 35: A letter from the fire service",
+   "photo": "photo_fire_tower",
+   "text": [
+    "A 1936 letter from the fire service asks after 'the second lookout, among the hemlocks, far to the north-east, past the big cedar'.",
+    "There is no reply on file."
+   ],
+   "note": "The archive is silent on the reply, for now. The question is still a good one.",
+   "adds": "pointer:hemlock_tower",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_club_camp",
+   "title": "Folder 26: The club's camp",
+   "photo": "photo_hiking_club",
+   "text": [
+    "The hiking club kept a camp in the far east of the park, by the shore, south and east of the big lake.",
+    "They called it after a bone they found there. The newsletter does not say what animal. It says 'large'."
+   ],
+   "note": "'Large.' Thank you, 1937. Very helpful.",
+   "adds": "pointer:jawbone_campground",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_vane_photo",
+   "title": "Folder 8a: The bandstand, 1903",
+   "photo": "photo_bandstand",
+   "text": [
+    "A photograph of the bandstand in 1903 shows the copper fox on its roof, pointing not with the wind but at the park gate.",
+    "The note on the back says: 'Wind from the west. Fox from the east. As usual.'"
+   ],
+   "note": "As usual. Somebody in 1903 had a sense of humor or a great deal of patience.",
+   "adds": "piece:piece_a_hs1",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_vane_order",
+   "title": "Folder 8b: An order for a weathervane",
+   "photo": "photo_bandstand",
+   "text": [
+    "A receipt from 1902 for 'one copper fox, on arrow, pegged from within, so it may not be lifted from without'.",
+    "The maker's name has been cut out with scissors."
+   ],
+   "note": "Pegged from within. Make of that what you will. I have made several things of it.",
+   "adds": "piece:piece_a_hs2",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_long_night",
+   "title": "Folder 31: The Long Night, 1931",
+   "photo": "photo_fair",
+   "text": [
+    "The Gazette for midwinter 1931 reports the first Long Night bonfire, which 'began four minutes late, as is traditional'.",
+    "It was the first one. There was no tradition yet."
+   ],
+   "note": "Folder 31. Of course it is folder 31.",
+   "adds": "piece:piece_b_hs1",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_clock_ledger",
+   "title": "Folder 31a: The clockmaker's ledger",
+   "photo": "photo_main_street",
+   "text": [
+    "The town clock was serviced in January 1932. The clockmaker's ledger reads: 'Running four minutes ahead. Corrected. Corrected again. Left as found.'",
+    "He did not charge the town."
+   ],
+   "note": "A clockmaker who doesn't charge has seen something. I'd like to have met him.",
+   "adds": "piece:piece_b_hs2",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_paper_ledger",
+   "title": "Folder 40: The library's stationery ledger",
+   "photo": "photo_main_street",
+   "text": [
+    "The library ordered its cream laid paper, with the faint pine watermark, from 1931 until 1958.",
+    "The last box is signed for in the ledger. The address it went to has been left blank."
+   ],
+   "note": "Left blank, not erased. Somebody meant to fill it in later. Later is a long time in an archive.",
+   "adds": "piece:piece_c_hs1",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "f_post_book",
+   "title": "Folder 41: The post office's late book",
+   "photo": "photo_main_street",
+   "text": [
+    "The post office kept a 'late book' for letters that arrived before they were posted. It has one entry, in 1958.",
+    "The entry reads: 'One letter. Smells of pine. Not yet.'"
+   ],
+   "note": "Dot says she's never seen it. Dot has excellent manners.",
+   "adds": "piece:piece_c_hs2",
+   "_hb": "0.10.19"
+  }
+ ]
+}

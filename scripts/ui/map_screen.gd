@@ -459,6 +459,10 @@ func _layout() -> void:
 			if session.sites_open.has(r["id"]):
 				label = session.content.text("map_site_open", {"name": label})
 			_add_label(label, session.world.landmark_pos(r["id"]), Vector2(3, -6), Color.WHITE, false)
+	# Hester and Books: old names from the Historical Society's maps, on
+	# ground already walked.
+	for l: Dictionary in session.archive.map_labels():
+		_add_label(str(l["text"]), l["pos"], Vector2(-12, -4), HINT, true)
 	# The three named areas (0.9.4): their names under their emblems.
 	for a: String in Areas.NAMES:
 		var nm := session.areas.name_of(a)

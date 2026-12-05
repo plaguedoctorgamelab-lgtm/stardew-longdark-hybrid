@@ -106,6 +106,8 @@ func _needs(n: String) -> bool:
 		return started.has(n.substr(8)) and not solved.has(n.substr(8))
 	if n.begins_with("cards:"):
 		return g.slow.cards_sent >= int(n.substr(6))
+	if n.begins_with("hester:"):
+		return g.quill.needs(n.substr(7))
 	if n == "kindness":
 		return g.meet.thanks.size() > 0 or g.talking.week_deeds.size() > 0
 	return true
@@ -115,6 +117,9 @@ func _needs(n: String) -> bool:
 func _here(where: String) -> bool:
 	var g := s()
 	if not g.in_town:
+		# Hester and Books: the station porch.
+		if where == "porch":
+			return g.location == "" and g.outdoor_pos.distance_to(g.door_front("ranger_station")) <= 3.0
 		return where == "park_storm" and g.current_weather() == "storm"
 	if where.begins_with("room:"):
 		return g.town_inside == where.substr(5)

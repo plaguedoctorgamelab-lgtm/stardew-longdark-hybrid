@@ -187,6 +187,50 @@
    ],
    "when": "odd:town_cat",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "room_hb_margin_window",
+   "sprite": "margin_sit",
+   "room": "quill_cobweb",
+   "pos": [
+    1.5,
+    6.2
+   ],
+   "when": "dry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "room_hb_margin_chair",
+   "sprite": "margin_sleep",
+   "room": "quill_cobweb",
+   "pos": [
+    10.6,
+    6.3
+   ],
+   "when": "weather:rain storm snow fog",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "room_hb_flat_candle",
+   "sprite": "det_candle_in_window",
+   "room": "hester_flat",
+   "pos": [
+    3.0,
+    3.0
+   ],
+   "when": "always",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_chalk",
+   "sprite": "det_chalkboard_purple",
+   "place": "percolator",
+   "offset": [
+    1.6,
+    0.3
+   ],
+   "when": "odd:hq_chalk",
+   "_hb": "0.10.19"
   }
  ]
 }

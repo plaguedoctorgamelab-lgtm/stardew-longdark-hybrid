@@ -851,17 +851,45 @@
       ]
      },
      {
-      "sprite": "interior_picture_pine",
-      "pos": [
-       7,
-       1
-      ]
-     },
-     {
       "sprite": "interior_window_shop",
       "pos": [
        8,
        0
+      ]
+     },
+     {
+      "sprite": "int_hs_photos_wall",
+      "pos": [
+       6.5,
+       0.9
+      ]
+     },
+     {
+      "sprite": "int_map_survey_1902",
+      "pos": [
+       0.8,
+       0.9
+      ]
+     },
+     {
+      "sprite": "int_map_hiking_club",
+      "pos": [
+       2.6,
+       0.9
+      ]
+     },
+     {
+      "sprite": "int_map_fire",
+      "pos": [
+       10.6,
+       0.9
+      ]
+     },
+     {
+      "sprite": "int_map_fishing",
+      "pos": [
+       12.4,
+       0.9
       ]
      }
     ],
@@ -893,7 +921,7 @@
        2,
        1
       ],
-      "sprite": "int_bookcase"
+      "sprite": "int_hs_archive_shelf"
      },
      {
       "id": "shelves_2",
@@ -906,7 +934,7 @@
        2,
        1
       ],
-      "sprite": "int_bookcase"
+      "sprite": "int_hs_archive_shelf"
      },
      {
       "id": "shelves_3",
@@ -919,7 +947,7 @@
        2,
        1
       ],
-      "sprite": "int_bookcase"
+      "sprite": "int_hs_archive_shelf"
      },
      {
       "id": "shelves_4",
@@ -932,7 +960,7 @@
        2,
        1
       ],
-      "sprite": "int_bookcase"
+      "sprite": "int_hs_archive_shelf"
      },
      {
       "id": "counter",
@@ -945,7 +973,7 @@
        3,
        1
       ],
-      "sprite": "int_front_desk"
+      "sprite": "int_hs_desk"
      },
      {
       "id": "table_1",
@@ -1024,6 +1052,32 @@
        1
       ],
       "sprite": "furniture_door"
+     },
+     {
+      "id": "drawers",
+      "kind": "map_drawers",
+      "pos": [
+       8,
+       7
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_hs_map_drawers"
+     },
+     {
+      "id": "case",
+      "kind": "decor",
+      "pos": [
+       5,
+       8
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_hs_display_case"
      }
     ],
     "keeper_at": [
@@ -1040,12 +1094,13 @@
       8
      ]
     ],
-    "note": "The reading room is the two tables. Books are on the shelves either side.",
+    "note": "Hester and Books spec: the Humdrum Historical Society. The old shelves hold archive boxes; map drawers, framed maps and photographs, Agnes's desk, the reading room's two tables.",
     "floor_alts": [
      "interior_boards_warm_alt_1",
      "interior_boards_warm_alt_2"
     ]
-   }
+   },
+   "_hb": "0.10.19"
   },
   {
    "id": "town_hall",
@@ -2833,6 +2888,353 @@
     ]
    },
    "_7d": "0.10.9"
+  },
+  {
+   "id": "quill_cobweb",
+   "interior": {
+    "size": [
+     13,
+     10
+    ],
+    "floor": "interior_boards_warm",
+    "wall": "interior_wall_paper",
+    "trim": "interior_trim",
+    "wall_height": 3,
+    "entry": [
+     6,
+     8
+    ],
+    "floor_alts": [
+     "interior_boards_warm_alt_1",
+     "interior_boards_warm_alt_2"
+    ],
+    "decor": [
+     {
+      "sprite": "int_qc_cobweb_corner",
+      "pos": [
+       0.1,
+       0.4
+      ]
+     },
+     {
+      "sprite": "interior_picture_pine",
+      "pos": [
+       6.5,
+       1
+      ]
+     },
+     {
+      "sprite": "int_qc_cobweb_corner",
+      "pos": [
+       11.9,
+       0.4
+      ]
+     }
+    ],
+    "rugs": [
+     {
+      "sprite": "interior_rug_large",
+      "pos": [
+       5,
+       6
+      ]
+     },
+     {
+      "sprite": "interior_doormat",
+      "pos": [
+       6,
+       8
+      ]
+     }
+    ],
+    "furniture": [
+     {
+      "id": "shelf_1",
+      "kind": "decor",
+      "pos": [
+       0,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_qc_tall_shelf"
+     },
+     {
+      "id": "ladder",
+      "kind": "decor",
+      "pos": [
+       3,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_qc_ladder"
+     },
+     {
+      "id": "shelf_2",
+      "kind": "decor",
+      "pos": [
+       4,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_qc_tall_shelf_b"
+     },
+     {
+      "id": "shelf_3",
+      "kind": "decor",
+      "pos": [
+       7,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_qc_tall_shelf"
+     },
+     {
+      "id": "stair",
+      "kind": "stair",
+      "pos": [
+       10,
+       3
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_qc_stair"
+     },
+     {
+      "id": "counter",
+      "kind": "counter",
+      "pos": [
+       5,
+       5
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_qc_counter"
+     },
+     {
+      "id": "bay",
+      "kind": "decor",
+      "pos": [
+       0,
+       6
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_qc_bay_window",
+      "fog_sprite": "int_qc_bay_window_fog"
+     },
+     {
+      "id": "chair",
+      "kind": "decor",
+      "pos": [
+       10,
+       6
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_qc_reading_chair"
+     },
+     {
+      "id": "display",
+      "kind": "decor",
+      "pos": [
+       8,
+       7
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_qc_display_table"
+     },
+     {
+      "id": "candles",
+      "kind": "decor",
+      "pos": [
+       12,
+       8
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_qc_candles"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       6,
+       9
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
+     }
+    ],
+    "keeper_at": [
+     6,
+     4
+    ],
+    "guest_spots": [
+     [
+      3,
+      7
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "note": "Hester and Books spec: Quill & Cobweb. Shelves to the ceiling with the rolling ladder, the counter with the ledger and candles, the bay window seat, the reading chair, the creaky stair up to Hester's flat."
+   },
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_flat",
+   "interior": {
+    "size": [
+     9,
+     8
+    ],
+    "floor": "interior_boards_warm",
+    "wall": "interior_wall_planks",
+    "trim": "interior_trim",
+    "wall_height": 3,
+    "entry": [
+     4,
+     6
+    ],
+    "floor_alts": [
+     "interior_boards_warm_alt_1",
+     "interior_boards_warm_alt_2"
+    ],
+    "decor": [
+     {
+      "sprite": "int_hf_window",
+      "pos": [
+       3.5,
+       0.4
+      ]
+     },
+     {
+      "sprite": "int_qc_cobweb_corner",
+      "pos": [
+       7.9,
+       0.4
+      ]
+     }
+    ],
+    "rugs": [
+     {
+      "sprite": "interior_doormat",
+      "pos": [
+       4,
+       6
+      ]
+     }
+    ],
+    "furniture": [
+     {
+      "id": "bed",
+      "kind": "decor",
+      "pos": [
+       0,
+       3
+      ],
+      "size": [
+       3,
+       2
+      ],
+      "sprite": "int_hf_bed"
+     },
+     {
+      "id": "stove",
+      "kind": "decor",
+      "pos": [
+       7,
+       3
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_hf_stove"
+     },
+     {
+      "id": "books",
+      "kind": "decor",
+      "pos": [
+       5,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_hf_book_stacks"
+     },
+     {
+      "id": "armchair",
+      "kind": "decor",
+      "pos": [
+       6,
+       5
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_hf_armchair"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       4,
+       7
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
+     }
+    ],
+    "guest_spots": [
+     [
+      5,
+      6
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "note": "Hester and Books spec: Hester's flat over the shop. Small and cluttered: the brass bed, books for tables, the window over Main Street, the stove and kettle."
+   },
+   "_hb": "0.10.19"
   }
  ]
 }

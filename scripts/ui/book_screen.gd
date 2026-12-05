@@ -14,8 +14,8 @@ extends Sheet
 ##   each is about (strange ones on purple paper); the chosen one large.
 ## - Badges: the patches earned.
 
-const PAGES: Array[String] = ["park", "ledger", "cards", "letters", "notes", "creatures", "mysteries", "badges"]
-const TAB_PICTURES := {"park": ["log_site", "ui_tab_book"], "ledger": ["icon_coin", "ui_tab_ledger"], "cards": ["log_card"], "letters": ["log_envelope"], "notes": ["log_note_yellow"], "creatures": ["job_type_creature", "guide_tab_strange"], "mysteries": ["log_mystery_ranger", "item_journal_page"], "badges": ["badge_locked"]}
+const PAGES: Array[String] = ["park", "ledger", "cards", "letters", "notes", "creatures", "mysteries", "research", "badges"]
+const TAB_PICTURES := {"park": ["log_site", "ui_tab_book"], "ledger": ["icon_coin", "ui_tab_ledger"], "cards": ["log_card"], "letters": ["log_envelope"], "notes": ["log_note_yellow"], "creatures": ["job_type_creature", "guide_tab_strange"], "mysteries": ["log_mystery_ranger", "item_journal_page"], "research": ["icon_research_folder", "log_note_yellow"], "badges": ["badge_locked"]}
 const NOTE_PAPER := {"strange": "log_note_purple", "badger": "log_note_green", "story": "log_note_blue", "heart": "log_note_yellow", "found": "log_note_yellow", "": "log_note_yellow"}
 const NOTE_INK := {"strange": Color8(47, 38, 80), "badger": Color8(30, 70, 30), "story": Color8(30, 50, 90), "": Color8(70, 52, 20)}
 
@@ -98,7 +98,7 @@ func refresh() -> void:
 	if _badges.get_parent() != null:
 		_badges.get_parent().remove_child(_badges)
 	clear(_full_box)
-	var listed := page in ["cards", "letters", "notes", "creatures", "mysteries"]
+	var listed := page in ["cards", "letters", "notes", "creatures", "mysteries", "research"]
 	list_scroll.visible = listed
 	detail_scroll.visible = listed
 	_full.visible = not listed
@@ -118,6 +118,8 @@ func refresh() -> void:
 			_creatures()
 		"mysteries":
 			_mysteries()
+		"research":
+			_research()
 		"badges":
 			_full_box.add_child(_badges)
 			_badges.refresh()
@@ -558,6 +560,34 @@ func _mysteries() -> void:
 				detail.add_child(voice(c.text("log_signs_badgers")))
 	if y.done.has(m):
 		detail.add_child(voice(c.text("yr_done_note_" + m)))
+
+
+## Hester and Books: Agnes's folders, each with its old photograph, the
+## history and her note at the end.
+func _research() -> void:
+	var c := session.content
+	var ids: Array = session.archive.folder_list()
+	if ids.is_empty():
+		empty_label.visible = true
+		empty_label.text = c.text("log_research_none")
+		return
+	selected = clampi(selected, 0, ids.size() - 1)
+	for i in ids.size():
+		var r := c.row("research_folders", str(ids[i]))
+		list.add_child(_small(pick(["icon_research_folder", "log_note_yellow"]), str(r["title"]).get_slice(":", 0), str(r["title"]).get_slice(": ", 1), i))
+	var f := c.row("research_folders", str(ids[selected]))
+	detail.add_child(text(str(f["title"]), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	if Art.has_picture(str(f.get("photo", ""))):
+		var ph := TextureRect.new()
+		ph.texture = Art.texture(str(f["photo"]))
+		ph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ph.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ph.custom_minimum_size = Vector2(DETAIL_W - 10, 40)
+		detail.add_child(ph)
+	for para: String in f["text"]:
+		detail.add_child(text(para, 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	detail.add_child(voice(c.text("log_research_note", {"note": str(f["note"])})))
 
 
 ## Keys while the Log is open. True when the key was used.

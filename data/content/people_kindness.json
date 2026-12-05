@@ -375,6 +375,32 @@
    "kind": "invite",
    "invite": "supper",
    "spoiler": true
+  },
+  {
+   "id": "hester_1",
+   "person": "hester",
+   "kind": "porch",
+   "note": "For reading by. Not one candle. Several. H.",
+   "spoiler": true,
+   "item": "pine_resin_candle",
+   "count": 2,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_2",
+   "person": "hester",
+   "kind": "passing",
+   "note": "Hester has set a book aside for you behind the counter, wrapped in brown paper and black string.",
+   "spoiler": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_invite",
+   "person": "hester",
+   "kind": "invite",
+   "invite": "stars",
+   "spoiler": true,
+   "_hb": "0.10.19"
   }
  ]
 }

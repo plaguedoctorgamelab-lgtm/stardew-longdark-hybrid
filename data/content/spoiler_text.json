@@ -860,6 +860,81 @@
    "id": "yr_gord_moose",
    "text": "\"That was a very large man made of sticks,\" says Gord. He holds his coffee in both hands. \"I am fine. Is it every year?\"",
    "_6c": "0.9.17"
+  },
+  {
+   "id": "hq_hint_h3_found",
+   "text": "Something glints at the creek's edge: a small painted stone, the kind someone keeps in a pocket. You pick it up.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h4_sings",
+   "text": "From somewhere along the creek path, someone is singing. Quietly, a little off-key, then not. It's Teo. He stops when he sees you, and then, after a moment, doesn't.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h5_still",
+   "text": "Skull Lake is perfectly still. Not a ripple. For a moment the reflection of the far shore shows a little boat with two people in it. There's no boat on the lake.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h6_letter",
+   "text": "Dear Ranger, You won't remember me. You pointed me to the outlook on a grey day and I sat there an hour. I went home and changed my life. Only a little. Enough. Thank you. A visitor",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h7_speech",
+   "text": "Mayor Pruitt climbs the bandstand steps unannounced and makes a short speech in praise of the town's benches. A small crowd gathers. Everyone claps at the end, warmly.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h7_back",
+   "text": "Hester appears at your elbow at the back of the crowd. \"Six minutes. He's improving. Last year it was nine and included a poem.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_h8_visitor",
+   "text": "A fox sits on the porch at dusk, watching the door, as if it had followed you up the trail. It stays a while, then trots off into the trees.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hint_told",
+   "text": "Did it? How lucky.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_beat3_invite",
+   "text": "A paper crow is waiting on the station porch, folded from a page of an old book. Unfolded, it says: \"Quill & Cobweb, after closing. Come alone. Bring nothing.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_returned_agnes",
+   "text": "Agnes reads the note inside the cover. \"Hm. Folder 9.\" She files it without comment. On your way out you glance at the date on the note. It's from long before Hester could have been born.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_returned_ask",
+   "text": "\"Family business,\" Hester says, and changes the subject to Margin.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_unread_given",
+   "text": "{name} turns the book over in their hands. \"I've been meaning to read this for years. Years! How did you know?\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_key_late",
+   "text": "You let yourself in with Hester's key. The shop is dark but for the window candles. Leave the money on the counter, or don't.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_bouquet_ready",
+   "text": "Hester takes the flowers before you've held them out. No joke, no deflection. \"Yes,\" she says. \"Obviously yes.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_book_right",
+   "text": "It was exactly the right book.",
+   "_hb": "0.10.19"
   }
  ]
 }

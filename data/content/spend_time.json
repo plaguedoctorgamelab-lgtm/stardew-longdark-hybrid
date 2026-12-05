@@ -464,6 +464,41 @@
    "missed": "\"Returned to sender, that plan. No harm done.\"",
    "card": "\"Your {card} came through my own hands. I gave it the nicest frank.\"",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hester",
+   "place": "hester_flat",
+   "after": 1150,
+   "likes": [
+    "lighten",
+    "listen"
+   ],
+   "trips": [
+    "kettle_pond"
+   ],
+   "busy_days": [],
+   "openers": [
+    "\"After hours. My favorite hours. Sit. Margin, move.\"",
+    "Hester lights one candle on the counter and blows out the rest. \"There. Now it's a conversation.\"",
+    "\"Ask me something nobody asks. I dare you.\"",
+    "Hester is quiet a long time, which isn't like her. \"Can I tell you something without the patter?\""
+   ],
+   "reacts": {
+    "listen": "Hester talks, then stops, surprised you're still listening. \"Nobody lets me finish. You let me finish.\"",
+    "ask": "\"A question! About me? Oh, I'll answer anything. Within reason. Within my reason.\"",
+    "share": "\"Tell me more. No, more. I collect stories. Yours are better than most of my stock.\"",
+    "lighten": "Hester laughs, properly, head back, and Margin leaves in protest."
+   },
+   "endings": [
+    "\"Off you go. Mind the step, it creaks. It's meant to.\" She hands you a bookmark.",
+    "\"That was nice. Don't tell Bev. She'll think we're having an affair. Let her think it.\"",
+    "\"You're a good listener. It's rarer than first editions.\"",
+    "\"Thank you for staying. Nobody stays.\" She doesn't say it as a joke."
+   ],
+   "later": "\"I'm on the till, darling! After closing, come up. The stair creaks; that's how I'll know.\"",
+   "missed": "\"Never mind. I read three chapters instead. Not one of them was as good as you'd have been.\"",
+   "card": "\"Your {card} is on the shelf by the stairs. Customers keep trying to buy it.\"",
+   "_hb": "0.10.19"
   }
  ]
 }

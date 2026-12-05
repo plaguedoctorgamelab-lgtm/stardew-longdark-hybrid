@@ -156,6 +156,12 @@
    "kind": "classified",
    "text": "FOR SWAP: Bev's eleventh postcard of the pond, for anyone's first.",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "gz_hb_rename",
+   "kind": "special",
+   "text": "LIBRARY RENAMED. Books Move Two Doors Down. Agnes Satisfied. The Humdrum Public Library is now the Humdrum Historical Society: archive, old maps and the reading room, no books to take home. Novels are to be had at Quill & Cobweb on Main Street, Miss H. Quill proprietor, open from this week.",
+   "_hb": "0.10.19"
   }
  ]
 }

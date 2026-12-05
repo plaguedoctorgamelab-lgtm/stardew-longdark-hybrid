@@ -6215,8 +6215,8 @@
   },
   {
    "id": "books_title",
-   "text": "The library's shelves",
-   "placeholder": true
+   "text": "The archive's shelves",
+   "_hb": "0.10.19"
   },
   {
    "id": "book_line",
@@ -19451,6 +19451,1306 @@
    "id": "garden_get_can",
    "text": "You'll need a watering can: Humdrum Outfitters sells one. Rain waters them too.",
    "_tf": "0.10.17"
+  },
+  {
+   "id": "intro_q_hester",
+   "text": "Now. What do you read when you can't sleep, darling?",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_name_hester",
+   "text": "And what shall I call you? Your name, darling, or 'Ranger', like a uniform?",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_tk_hester",
+   "text": "A crow bookmark",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_tkt_hester",
+   "text": "A black ribbon bookmark with a little brass crow on the end. \"For whatever you're reading. It'll keep your place. It's very loyal.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "meet_wave_hester",
+   "text": "Hester waggles her fingers at you, rings flashing.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "ta_none_hester",
+   "text": "Ask me something I can gossip about, darling. That's my whole skill.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "ta_again_hester",
+   "text": "You asked me that today already. I'll tell you again tomorrow, embroidered.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tell_react_hester",
+   "text": "Oh, tell it slowly, darling. I want every word. I'll steal three of them.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_a_hester_mysteries",
+   "text": "Mysteries",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_r_hester_mysteries",
+   "text": "\"A whodunit. Of course. You've the look of someone who reads the last page first. Don't deny it.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_a_hester_spooky",
+   "text": "Something spooky",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_r_hester_spooky",
+   "text": "\"Oh, a kindred spirit. I'll find you something that creaks.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_a_hester_lie_there",
+   "text": "I just lie there",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_r_hester_lie_there",
+   "text": "\"Then you need poems. Short ones. You'll be asleep by the fourth. That's a compliment to the poems.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_p_hester",
+   "text": "Hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "town_hester_up",
+   "text": "Hester comes down the creaky stair and lets you in. \"Come up, darling. Mind the fourth step. It has opinions.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "town_stair_up",
+   "text": "The stair goes up to Hester's flat. It creaks just looking at it.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "town_stair_shut",
+   "text": "The stair goes up to Hester's flat. Not now: she's in the shop, or out.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_hester_pick",
+   "text": "Hester's Pick: {name}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_hester_penny",
+   "text": "Held for you: {name}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_hester_back",
+   "text": "\"For the shelf by the stairs.\" Hester takes {item} back for {price}g.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_hester_pick_line",
+   "text": "Hester wraps it in brown paper and black string. \"{line}\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_hester_new",
+   "text": "\"A delivery came,\" Hester says. You didn't see a delivery. Nobody ever does.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "shop_no_skill",
+   "text": "\"No skill books here, darling. Those are found and given. {pointer}\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_buy_title",
+   "text": "Quill & Cobweb's shelves",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_skill_given",
+   "text": "{name} gives you {book}. \"{line}\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_ask_skill",
+   "text": "Ask about {book}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "msg_borrowed_back",
+   "text": "You give {book} back to {name}. \"{line}\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_borrow_back_line",
+   "text": "Keep it as long as you need. No, that's long enough. Thank you.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_lent_you",
+   "text": "\"Here, take this. You'll like it.\" {name} lends you {book}.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_club_nudge",
+   "text": "\"You've talked books with three people now. The book club meets on the green on rest days, darling. Bring opinions.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_borrowed",
+   "text": "Borrowed from {name}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_tell_book",
+   "text": "{book}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_no_reader",
+   "text": "\"{book}? Haven't read it. Is it good?\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_hester_names_rest",
+   "text": "Hester leans on the counter. \"{book}? Who else read it? Darling, where do I start.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_readers_note",
+   "text": "Read by: {names}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_reader_unknown",
+   "text": "someone Hester hasn't named",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_kind_book",
+   "text": "Books",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_book",
+   "text": "{book}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fx_book",
+   "text": "a {genre}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_owned",
+   "text": "on your shelf",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_dating_notice",
+   "text": "",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_pennywhistle_1",
+   "text": "Miss Pennywhistle and the Vicarage Spoons",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_pennywhistle_1",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_pennywhistle_2",
+   "text": "Miss Pennywhistle at the Regatta",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_pennywhistle_2",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_pennywhistle_3",
+   "text": "Miss Pennywhistle and the Drowned Bishop",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_pennywhistle_3",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_pennywhistle_4",
+   "text": "Miss Pennywhistle's Christmas Pudding",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_pennywhistle_4",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_ninth_guest",
+   "text": "The Ninth Guest",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_ninth_guest",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_death_at_the_bake_sale",
+   "text": "Death at the Bake Sale",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_death_at_the_bake_sale",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_tide_clock",
+   "text": "The Tide Clock",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_tide_clock",
+   "text": "A mystery from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_lantern_house",
+   "text": "The Lantern House",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_lantern_house",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_a_candle_for_mrs_hollis",
+   "text": "A Candle for Mrs. Hollis",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_a_candle_for_mrs_hollis",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_night_ferry",
+   "text": "The Night Ferry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_night_ferry",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_quiet_room_at_ashby",
+   "text": "The Quiet Room at Ashby",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_quiet_room_at_ashby",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_twelve_ghosts_of_little_wending",
+   "text": "Twelve Ghosts of Little Wending",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_twelve_ghosts_of_little_wending",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_lighthouse_keepers_wife",
+   "text": "The Lighthouse Keeper's Wife",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_lighthouse_keepers_wife",
+   "text": "A ghost story from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_summer_at_willow_bend",
+   "text": "Summer at Willow Bend",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_summer_at_willow_bend",
+   "text": "A romance from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_bakers_dozen",
+   "text": "The Baker's Dozen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_bakers_dozen",
+   "text": "A romance from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_over_the_ice_ridge",
+   "text": "Over the Ice Ridge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_over_the_ice_ridge",
+   "text": "A adventure from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_map_thief",
+   "text": "The Map Thief",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_map_thief",
+   "text": "A adventure from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_lamplight_and_other_poems",
+   "text": "Lamplight and Other Poems",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_lamplight_and_other_poems",
+   "text": "A poems from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_small_birds",
+   "text": "Small Birds",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_small_birds",
+   "text": "A poems from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_bear_who_borrowed_winter",
+   "text": "The Bear Who Borrowed Winter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_bear_who_borrowed_winter",
+   "text": "A folk tales from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_stories_told_on_the_porch",
+   "text": "Stories Told on the Porch",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_stories_told_on_the_porch",
+   "text": "A folk tales from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_year_of_the_heron",
+   "text": "The Year of the Heron",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_year_of_the_heron",
+   "text": "A nature book from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_main_street_remembered",
+   "text": "Main Street Remembered",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_main_street_remembered",
+   "text": "A local history from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_bigfoot_goes_to_school",
+   "text": "Bigfoot Goes to School",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_bigfoot_goes_to_school",
+   "text": "A children's book from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_the_brave_little_canoe",
+   "text": "The Brave Little Canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_the_brave_little_canoe",
+   "text": "A children's book from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_moth_and_the_moon",
+   "text": "Moth and the Moon",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_moth_and_the_moon",
+   "text": "A children's book from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_knitting_for_the_hopeless",
+   "text": "Knitting for the Hopeless",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_knitting_for_the_hopeless",
+   "text": "A how-to book from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_book_suppers_for_one",
+   "text": "Suppers for One",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_book_suppers_for_one",
+   "text": "A cookbook from Quill & Cobweb, read a chapter at a sitting (T). Someone in town has read it too.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_returned_book",
+   "text": "A returned book",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_returned_book",
+   "text": "An old book come home to Quill & Cobweb, with a note in the cover. For Agnes to file.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_unread_book",
+   "text": "A book for a friend",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_unread_book",
+   "text": "A book your closest friend in town has always meant to read. Don't say it was Hester.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_hester_key",
+   "text": "Hester's shop key",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "item_desc_hester_key",
+   "text": "An old iron key on a plum ribbon. Quill & Cobweb, any hour.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_lighthouse_ledger",
+   "text": "the book The Lighthouse Ledger",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_lighthouse_ledger",
+   "text": "finishing The Lighthouse Ledger",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_murder_at_moose_lodge",
+   "text": "the book Murder at Moose Lodge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_murder_at_moose_lodge",
+   "text": "finishing Murder at Moose Lodge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_letters_to_a_lighthouse",
+   "text": "the book Letters to a Lighthouse",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_letters_to_a_lighthouse",
+   "text": "finishing Letters to a Lighthouse",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_ferryman_s_daughter",
+   "text": "the book The Ferryman's Daughter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_ferryman_s_daughter",
+   "text": "finishing The Ferryman's Daughter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_north_by_canoe",
+   "text": "the book North by Canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_north_by_canoe",
+   "text": "finishing North by Canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_last_fire_tower",
+   "text": "the book The Last Fire Tower",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_last_fire_tower",
+   "text": "finishing The Last Fire Tower",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_small_hours",
+   "text": "the book Small Hours",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_small_hours",
+   "text": "finishing Small Hours",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_rain_on_tin",
+   "text": "the book Rain on Tin",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_rain_on_tin",
+   "text": "finishing Rain on Tin",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_fox_who_kept_time",
+   "text": "the book The Fox Who Kept Time",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_fox_who_kept_time",
+   "text": "finishing The Fox Who Kept Time",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_tales_from_the_dusk_river",
+   "text": "the book Tales from the Dusk River",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_tales_from_the_dusk_river",
+   "text": "finishing Tales from the Dusk River",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_one_pot_suppers",
+   "text": "the book One-Pot Suppers",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_one_pot_suppers",
+   "text": "finishing One-Pot Suppers",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_orchard_kitchen",
+   "text": "the book The Orchard Kitchen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_orchard_kitchen",
+   "text": "finishing The Orchard Kitchen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_pennywhistle_1",
+   "text": "the book Miss Pennywhistle and the Vicarage Spoons",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_pennywhistle_1",
+   "text": "finishing Miss Pennywhistle and the Vicarage Spoons",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_pennywhistle_2",
+   "text": "the book Miss Pennywhistle at the Regatta",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_pennywhistle_2",
+   "text": "finishing Miss Pennywhistle at the Regatta",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_pennywhistle_3",
+   "text": "the book Miss Pennywhistle and the Drowned Bishop",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_pennywhistle_3",
+   "text": "finishing Miss Pennywhistle and the Drowned Bishop",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_pennywhistle_4",
+   "text": "the book Miss Pennywhistle's Christmas Pudding",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_pennywhistle_4",
+   "text": "finishing Miss Pennywhistle's Christmas Pudding",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_ninth_guest",
+   "text": "the book The Ninth Guest",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_ninth_guest",
+   "text": "finishing The Ninth Guest",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_death_at_the_bake_sale",
+   "text": "the book Death at the Bake Sale",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_death_at_the_bake_sale",
+   "text": "finishing Death at the Bake Sale",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_tide_clock",
+   "text": "the book The Tide Clock",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_tide_clock",
+   "text": "finishing The Tide Clock",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_lantern_house",
+   "text": "the book The Lantern House",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_lantern_house",
+   "text": "finishing The Lantern House",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_a_candle_for_mrs_hollis",
+   "text": "the book A Candle for Mrs. Hollis",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_a_candle_for_mrs_hollis",
+   "text": "finishing A Candle for Mrs. Hollis",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_night_ferry",
+   "text": "the book The Night Ferry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_night_ferry",
+   "text": "finishing The Night Ferry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_quiet_room_at_ashby",
+   "text": "the book The Quiet Room at Ashby",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_quiet_room_at_ashby",
+   "text": "finishing The Quiet Room at Ashby",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_twelve_ghosts_of_little_wending",
+   "text": "the book Twelve Ghosts of Little Wending",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_twelve_ghosts_of_little_wending",
+   "text": "finishing Twelve Ghosts of Little Wending",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_lighthouse_keepers_wife",
+   "text": "the book The Lighthouse Keeper's Wife",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_lighthouse_keepers_wife",
+   "text": "finishing The Lighthouse Keeper's Wife",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_summer_at_willow_bend",
+   "text": "the book Summer at Willow Bend",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_summer_at_willow_bend",
+   "text": "finishing Summer at Willow Bend",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_bakers_dozen",
+   "text": "the book The Baker's Dozen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_bakers_dozen",
+   "text": "finishing The Baker's Dozen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_over_the_ice_ridge",
+   "text": "the book Over the Ice Ridge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_over_the_ice_ridge",
+   "text": "finishing Over the Ice Ridge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_map_thief",
+   "text": "the book The Map Thief",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_map_thief",
+   "text": "finishing The Map Thief",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_lamplight_and_other_poems",
+   "text": "the book Lamplight and Other Poems",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_lamplight_and_other_poems",
+   "text": "finishing Lamplight and Other Poems",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_small_birds",
+   "text": "the book Small Birds",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_small_birds",
+   "text": "finishing Small Birds",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_bear_who_borrowed_winter",
+   "text": "the book The Bear Who Borrowed Winter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_bear_who_borrowed_winter",
+   "text": "finishing The Bear Who Borrowed Winter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_stories_told_on_the_porch",
+   "text": "the book Stories Told on the Porch",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_stories_told_on_the_porch",
+   "text": "finishing Stories Told on the Porch",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_year_of_the_heron",
+   "text": "the book The Year of the Heron",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_year_of_the_heron",
+   "text": "finishing The Year of the Heron",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_main_street_remembered",
+   "text": "the book Main Street Remembered",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_main_street_remembered",
+   "text": "finishing Main Street Remembered",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_bigfoot_goes_to_school",
+   "text": "the book Bigfoot Goes to School",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_bigfoot_goes_to_school",
+   "text": "finishing Bigfoot Goes to School",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_the_brave_little_canoe",
+   "text": "the book The Brave Little Canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_the_brave_little_canoe",
+   "text": "finishing The Brave Little Canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_moth_and_the_moon",
+   "text": "the book Moth and the Moon",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_moth_and_the_moon",
+   "text": "finishing Moth and the Moon",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_knitting_for_the_hopeless",
+   "text": "the book Knitting for the Hopeless",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_knitting_for_the_hopeless",
+   "text": "finishing Knitting for the Hopeless",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bk_suppers_for_one",
+   "text": "the book Suppers for One",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "story_bk_suppers_for_one",
+   "text": "finishing Suppers for One",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_mystery",
+   "text": "This one has a twist I didn't see coming. And I always see them coming.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_ghost_story",
+   "text": "Read it by candlelight. Not one candle. Several. Trust me.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_romance",
+   "text": "Two fools who should have spoken sooner. Familiar, darling? No? Well.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_adventure",
+   "text": "For when you're tired of your own adventures. Someone else's, for a change.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_poetry",
+   "text": "Short. Read one at bedtime. Not two. Two's greedy.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_folk_tales",
+   "text": "Old stories. Older than they look. The fox one is true, I'm almost sure.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_nature",
+   "text": "Very slow, very lovely. Like you, darling, when you've been in the woods.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_local_history",
+   "text": "Aggie hated it, which means it's good.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_cookbook",
+   "text": "Rosa will disapprove. Make the soup anyway.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_how_to",
+   "text": "Useful. I'm told. I've never been useful in my life.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pick_childrens",
+   "text": "Don't laugh. It's the best book on the shelf.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_loved",
+   "text": "\"{name} loved it? Of course they did. I picked it for them in my head the day it came in.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_hated",
+   "text": "\"{name} hated it? Oh, wonderful. A good hate is worth ten polite likes. Tell me everything.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_cried",
+   "text": "\"{name} cried? I knew it. Don't tell them I knew it. Do tell them. No, don't.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_argues",
+   "text": "\"{name} argued with you? About the ending? Darling, that's the best review a book can get.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_twice",
+   "text": "\"{name} read it twice? Then I'll order three more. Twice is a sign.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_after_unfinished",
+   "text": "\"{name} never finished it? Some books wait. They're patient. I'll leave it on the shelf by the stairs.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_a_field_guide_to_small_things",
+   "text": "Small things? Sol has the field guide, darling. Ask them. Bring them something blue.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_a_field_guide_to_small_things",
+   "text": "This one. I've drawn in the margins. Don't mind the beetles. They're the best part.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_trees_of_the_north_woods",
+   "text": "Trees? Esme has a book on trees. She won't say how long she's had it.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_trees_of_the_north_woods",
+   "text": "Take it. The trees in it have been waiting to be met.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_humdrum_before_the_railway",
+   "text": "Before the railway? Aggie has her own copy. Not the archive's. Her own. Ask nicely.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_humdrum_before_the_railway",
+   "text": "My own copy, not the archive's. You may keep it. Read the footnotes. The footnotes are where the truth is.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_the_old_park_service",
+   "text": "The old park service? Lyle has it on his desk, under a paperweight shaped like himself.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_the_old_park_service",
+   "text": "Take it, take it. A ranger should know the service's proud and ordinary history.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_trail_building_by_hand",
+   "text": "Trail building? Marge. She'll pretend she doesn't have it. She has two.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_trail_building_by_hand",
+   "text": "Here. Spare copy. Mind chapter three. Drainage. Everybody skips drainage.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_pointer_the_handy_woodworker",
+   "text": "Woodwork? Gus, obviously. Sol has a whole shelf on knots, but Gus is the one with the woodwork book.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_give_the_handy_woodworker",
+   "text": "... Here. Good book. Read the joints chapter twice.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research",
+   "text": "Research…",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_title",
+   "text": "What should Agnes look into?",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_busy",
+   "text": "\"One question at a time. The archive is old; it doesn't hurry. Your folder on {topic} will be ready tomorrow morning.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_take",
+   "text": "\"Very well. {topic}. Give me a day.\" Agnes writes it in the request book in small, exact letters.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_silent",
+   "text": "\"The archive is silent on that, for now.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_none",
+   "text": "\"Bring me a question. Something you've seen, or heard, or wondered. The archive answers questions. It doesn't invent them.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_ready",
+   "text": "\"Your folder.\" Agnes slides it across the desk. \"{title}. Read it here or take the copy. The copy, not the folder. The folder lives here.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_research_waiting",
+   "text": "\"Not yet. Tomorrow morning. Folders don't hurry and neither do I.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_folder_morning",
+   "text": "Agnes's folder on {topic} will be ready at the Historical Society.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_pointer_note",
+   "text": "From the archive: {title}. {line}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_map_study",
+   "text": "Study {title}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_map_studied",
+   "text": "You study {title}. {desc} You copy the old names onto your map, where you've already been.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_map_again",
+   "text": "You've already copied what you can from {title}.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_map_none_yet",
+   "text": "You study {title}. None of it is ground you've walked yet. It'll be here.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_borrow_no",
+   "text": "\"It lives here. You may visit it.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_novel_no",
+   "text": "\"If you must read novels, she has them.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hs_reading_rest",
+   "text": "You read in the reading room a while. It's restful.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_research",
+   "text": "Research",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "log_research_none",
+   "text": "No folders yet. Ask Agnes at the Historical Society to look into something.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "log_research_note",
+   "text": "Agnes's note: {note}",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "books_title_hs",
+   "text": "The archive",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_bandstand",
+   "text": "the bandstand",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_main_street_h",
+   "text": "Main Street's old shops",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_the_fair",
+   "text": "the spring fair",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_river_landing",
+   "text": "the river landing",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_hollow_giant_h",
+   "text": "the big cedar in the old stories",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_birch_point_h",
+   "text": "the old fishing spots",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_hemlock_h",
+   "text": "the old fire lookouts",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_jawbone_h",
+   "text": "the old hiking club's campground",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_shelves",
+   "text": "the shelves that move",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_bell",
+   "text": "the bell that rings for nobody",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_margin",
+   "text": "Margin's choice of pillow",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_window",
+   "text": "the window in fog",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_candles",
+   "text": "the candles that never burn down",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_leaf",
+   "text": "the book with the pressed leaf",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_shavings",
+   "text": "the shavings that spell",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_postcard",
+   "text": "the postcard inside the postcard",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_clock",
+   "text": "the slow reading-room clock",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_chalk",
+   "text": "Hester's special",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "topic_odd_hq_crow",
+   "text": "the paper crow",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hb_menu_skill",
+   "text": "Ask about skill books",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fv_hester_candles",
+   "text": "Candles for the shop",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fvnote_hester_candles",
+   "text": "WANTED: candles. Any. Several. The shop has gone through its stock again, darling. Don't ask how. Bring three to the counter. H. Quill",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fvs_hester_candles_0",
+   "text": "Bring Hester 3 pine resin candles",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fv_hester_delivery",
+   "text": "Help with the delivery",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fvnote_hester_delivery",
+   "text": "Hester would love company shelving the week's delivery after closing. Mostly company. Some shelving.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "fvs_help_hester",
+   "text": "Spend time with Hester after closing",
+   "_hb": "0.10.19"
   }
  ]
 }

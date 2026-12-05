@@ -1,0 +1,57 @@
+{
+ "note": "Hester and Books spec: the weekly eight (genre weights, the spooky genres, about three a week), when each Pennywhistle volume arrives (its season, year one; held for the ranger), and the genre her introduction answer seeds.",
+ "rows": [
+  {
+   "id": "weights",
+   "genres": {
+    "mystery": 1.0,
+    "ghost_story": 1.0,
+    "romance": 1.0,
+    "adventure": 1.0,
+    "poetry": 1.0,
+    "folk_tales": 1.0,
+    "nature": 1.0,
+    "local_history": 1.0,
+    "cookbook": 1.0,
+    "how_to": 1.0,
+    "childrens": 1.0
+   },
+   "spooky": [
+    "mystery",
+    "ghost_story"
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "pennywhistle",
+   "volumes": {
+    "1": {
+     "book": "pennywhistle_1",
+     "season": 0
+    },
+    "2": {
+     "book": "pennywhistle_2",
+     "season": 1
+    },
+    "3": {
+     "book": "pennywhistle_3",
+     "season": 2
+    },
+    "4": {
+     "book": "pennywhistle_4",
+     "season": 3
+    }
+   },
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "intro_taste",
+   "answers": {
+    "mysteries": "mystery",
+    "spooky": "ghost_story",
+    "lie_there": "poetry"
+   },
+   "_hb": "0.10.19"
+  }
+ ]
+}

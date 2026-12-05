@@ -2566,6 +2566,282 @@
    "stack": 1,
    "icon": "item_copper_fox",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "book_pennywhistle_1",
+   "name": "item_book_pennywhistle_1",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_pennywhistle_1",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_pennywhistle_2",
+   "name": "item_book_pennywhistle_2",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_pennywhistle_2",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_pennywhistle_3",
+   "name": "item_book_pennywhistle_3",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_pennywhistle_3",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_pennywhistle_4",
+   "name": "item_book_pennywhistle_4",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_pennywhistle_4",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_ninth_guest",
+   "name": "item_book_the_ninth_guest",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_mystery",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_death_at_the_bake_sale",
+   "name": "item_book_death_at_the_bake_sale",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_mystery",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_tide_clock",
+   "name": "item_book_the_tide_clock",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_mystery",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_lantern_house",
+   "name": "item_book_the_lantern_house",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_a_candle_for_mrs_hollis",
+   "name": "item_book_a_candle_for_mrs_hollis",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_night_ferry",
+   "name": "item_book_the_night_ferry",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_quiet_room_at_ashby",
+   "name": "item_book_the_quiet_room_at_ashby",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_twelve_ghosts_of_little_wending",
+   "name": "item_book_twelve_ghosts_of_little_wending",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_lighthouse_keepers_wife",
+   "name": "item_book_the_lighthouse_keepers_wife",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_ghost_story",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_summer_at_willow_bend",
+   "name": "item_book_summer_at_willow_bend",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_romance",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_bakers_dozen",
+   "name": "item_book_the_bakers_dozen",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_romance",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_over_the_ice_ridge",
+   "name": "item_book_over_the_ice_ridge",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_adventure",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_map_thief",
+   "name": "item_book_the_map_thief",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_adventure",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_lamplight_and_other_poems",
+   "name": "item_book_lamplight_and_other_poems",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_poetry",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_small_birds",
+   "name": "item_book_small_birds",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_poetry",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_bear_who_borrowed_winter",
+   "name": "item_book_the_bear_who_borrowed_winter",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_folk_tales",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_stories_told_on_the_porch",
+   "name": "item_book_stories_told_on_the_porch",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_folk_tales",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_year_of_the_heron",
+   "name": "item_book_the_year_of_the_heron",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_nature",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_main_street_remembered",
+   "name": "item_book_main_street_remembered",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_local_history",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_bigfoot_goes_to_school",
+   "name": "item_book_bigfoot_goes_to_school",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_childrens",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_the_brave_little_canoe",
+   "name": "item_book_the_brave_little_canoe",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_childrens",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_moth_and_the_moon",
+   "name": "item_book_moth_and_the_moon",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_childrens",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_knitting_for_the_hopeless",
+   "name": "item_book_knitting_for_the_hopeless",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_how_to",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "book_suppers_for_one",
+   "name": "item_book_suppers_for_one",
+   "kind": "book",
+   "stack": 1,
+   "icon": "item_book_cookbook",
+   "sell": 0,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "returned_book",
+   "name": "item_returned_book",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "det_returned_book",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "unread_book",
+   "name": "item_unread_book",
+   "kind": "favor",
+   "stack": 1,
+   "icon": "det_pressed_leaf_book",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_key",
+   "name": "item_hester_key",
+   "kind": "keepsake",
+   "stack": 1,
+   "icon": "det_shop_key",
+   "_hb": "0.10.19"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

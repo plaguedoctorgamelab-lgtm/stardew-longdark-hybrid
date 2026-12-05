@@ -60,14 +60,15 @@
   },
   {
    "id": "library",
-   "name": "Humdrum Public Library",
+   "name": "Humdrum Historical Society",
    "keeper": "agnes",
    "open": 540,
    "close": 1140,
    "closed": [
     "thu"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_hb": "0.10.19"
   },
   {
    "id": "town_hall",
@@ -163,6 +164,24 @@
    "kind": "shop",
    "staff": true,
    "_7d": "0.10.9"
+  },
+  {
+   "id": "quill_cobweb",
+   "name": "Quill & Cobweb",
+   "keeper": "hester",
+   "open": 600,
+   "close": 1140,
+   "closed": [
+    "sun"
+   ],
+   "kind": "shop",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_flat",
+   "name": "Hester's flat, over the shop",
+   "kind": "home",
+   "_hb": "0.10.19"
   }
  ]
 }

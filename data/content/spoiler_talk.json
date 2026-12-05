@@ -686,6 +686,277 @@
    "kind": "call",
    "text": "A caller asks after the new ranger. \"Are they eating?\" Wren: \"Rosa says yes.\" Nobody says who called.",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "piece_a_hs1",
+   "kind": "piece",
+   "mystery": "a",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_vane_photo"
+   },
+   "note": "An old photograph: the copper fox on the bandstand in 1903, pointing at the park gate against the wind.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "piece_a_hs2",
+   "kind": "piece",
+   "mystery": "a",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_vane_order"
+   },
+   "note": "The weathervane was 'pegged from within, so it may not be lifted from without'. The maker's name is cut out.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "piece_b_hs1",
+   "kind": "piece",
+   "mystery": "b",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_long_night"
+   },
+   "note": "The first Long Night bonfire, 1931, 'began four minutes late, as is traditional'. It was the first one.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "piece_b_hs2",
+   "kind": "piece",
+   "mystery": "b",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_clock_ledger"
+   },
+   "note": "A clockmaker set the town clock right twice in 1932, then 'left as found', and didn't charge.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "piece_c_hs1",
+   "kind": "piece",
+   "mystery": "c",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_paper_ledger"
+   },
+   "note": "The last box of the library's pine-watermark paper went out in 1958, to an address left blank.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "piece_c_hs2",
+   "kind": "piece",
+   "mystery": "c",
+   "key": false,
+   "source": {
+    "kind": "research",
+    "folder": "f_post_book"
+   },
+   "note": "The post office's 'late book' has one entry, 1958: 'One letter. Smells of pine. Not yet.'",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_shelves",
+   "kind": "oddity",
+   "text": "The shelves are in a different order from yesterday. The book you looked at last time is at eye level, waiting.",
+   "where": "room:quill_cobweb",
+   "topic": "odd_hq_shelves",
+   "hint": "Quill & Cobweb's shelves",
+   "needs": "hester:visited",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_bell",
+   "kind": "oddity",
+   "text": "The brass crow over the door clacks. Nobody comes in. Hester looks up and says \"Hello\" to the empty doorway.",
+   "where": "room:quill_cobweb",
+   "topic": "odd_hq_bell",
+   "hint": "the crow bell",
+   "chance": 0.25,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_margin",
+   "kind": "oddity",
+   "text": "Margin is asleep on a book on the counter. It's the one Hester set aside for you. You never said which you'd come for.",
+   "where": "room:quill_cobweb",
+   "topic": "odd_hq_margin",
+   "hint": "Margin",
+   "needs": "hester:pick",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_window",
+   "kind": "oddity",
+   "text": "Through the fogged window you see Hester at the counter. A moment later she walks in from the back, and takes her place at the counter exactly as you saw her.",
+   "where": "near:quill_cobweb",
+   "topic": "odd_hq_window",
+   "hint": "the shop window in fog",
+   "weather": [
+    "fog"
+   ],
+   "from": 1080,
+   "to": 1380,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_candles",
+   "kind": "oddity",
+   "text": "You've been coming in for weeks. It occurs to you that the candles on the counter are exactly the height they were the first day.",
+   "where": "room:quill_cobweb",
+   "topic": "odd_hq_candles",
+   "hint": "the candles",
+   "needs": "hester:weeks:3",
+   "once": true,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_leaf",
+   "kind": "oddity",
+   "text": "On the shelf by the stairs is a book you sold back. There's a pressed leaf in it now, at the page where you stopped liking it most.",
+   "where": "room:quill_cobweb",
+   "topic": "odd_hq_leaf",
+   "hint": "the shelf by the stairs",
+   "chance": 0.2,
+   "needs": "hester:buyback",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_hat",
+   "kind": "oddity",
+   "text": "Mayor Pruitt's hat is taller than it was yesterday. Not much. Enough. He tips it to you with great dignity.",
+   "where": "near:town_hall",
+   "topic": "odd_hat",
+   "hint": "the mayor's hat",
+   "chance": 0.12,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_shavings",
+   "kind": "oddity",
+   "text": "The cedar shavings on Gus's floor have curled into little spirals that look, very nearly, like letters. Half a word. Gus sweeps them up. \"... Hm.\"",
+   "where": "room:carpentry",
+   "topic": "odd_hq_shavings",
+   "hint": "Gus's shavings",
+   "chance": 0.12,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_postcard",
+   "kind": "oddity",
+   "text": "Dot holds up one of Bev's postcards to herself. Tucked inside is a smaller one, in Bev's own handwriting. \"I never ask. I deliver.\" Bev is thrilled. She doesn't remember writing it.",
+   "where": "room:town_hall",
+   "topic": "odd_hq_postcard",
+   "hint": "Bev's postcards",
+   "chance": 0.12,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_clock",
+   "kind": "oddity",
+   "text": "The reading-room clock is a minute slow. Agnes frowns at it. \"Folder 31 says that clock has always been temperamental.\" Hester waves through the window.",
+   "where": "room:library",
+   "topic": "odd_hq_clock",
+   "hint": "the reading-room clock",
+   "chance": 0.15,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_chalk",
+   "kind": "oddity",
+   "text": "At the bottom of the Percolator's chalkboard, in purple: \"Hester's special: whatever you were going to order.\" Wren makes it anyway. It's always right.",
+   "where": "near:percolator",
+   "topic": "odd_hq_chalk",
+   "hint": "the Percolator's board on Fridays",
+   "weekday": 4,
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hq_crow",
+   "kind": "oddity",
+   "text": "A paper crow sits on the station porch, folded from a printed page. It's the page you're up to in your book.",
+   "where": "porch",
+   "topic": "odd_hq_crow",
+   "hint": "the station porch",
+   "chance": 0.14,
+   "needs": "hester:reading",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "side_hester",
+   "kind": "side",
+   "person": "hester",
+   "hint": "Behind the counter is one book that's never for sale. No title on its spine. Hester dusts it every evening, very gently.",
+   "reveal": "Hester takes down the book with no title. It's full of handwritten notes in many hands, going back a long way: each one a reader recommending a book to the next. The newest page has a note in your own handwriting, recommending a book you haven't read yet. Hester closes it gently. \"It does that. Don't worry about it. You'll like the book.\"",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h1",
+   "kind": "hester_hint",
+   "line": "Take a lantern this week. Even in daylight.",
+   "how": "pick:lighthouse",
+   "effect": "fog",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h2",
+   "kind": "hester_hint",
+   "line": "Rosa's going to ask you for something, and you'll say yes before she finishes.",
+   "how": "gossip",
+   "effect": "rosa_favor",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h3",
+   "kind": "hester_hint",
+   "line": "Someone's lost something small near water. Look down.",
+   "how": "gossip",
+   "effect": "found_near_water",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h4",
+   "kind": "hester_hint",
+   "line": "Teo's going to sing where someone can hear. Don't make a fuss when he does.",
+   "how": "gossip",
+   "effect": "teo_sings",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h5",
+   "kind": "hester_hint",
+   "line": "Skull Lake will be very still on Thursday. Go and look at it.",
+   "how": "gossip",
+   "effect": "still_lake",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h6",
+   "kind": "hester_hint",
+   "line": "You'll get a letter you didn't expect. Read it twice.",
+   "how": "gossip",
+   "effect": "letter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h7",
+   "kind": "hester_hint",
+   "line": "The mayor's going to make a speech. Stand at the back.",
+   "how": "gossip",
+   "effect": "speech",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_h8",
+   "kind": "hester_hint",
+   "line": "Something will follow you home. Let it.",
+   "how": "pick:childrens",
+   "effect": "visitor",
+   "_hb": "0.10.19"
   }
  ]
 }

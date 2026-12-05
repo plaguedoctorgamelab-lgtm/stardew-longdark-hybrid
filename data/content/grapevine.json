@@ -57,6 +57,16 @@
     "bev": "\"You were on the radio! I told everyone. They'd heard. I told them again.\""
    },
    "_tf": "0.10.11"
+  },
+  {
+   "id": "book_chat",
+   "lines": {
+    "any": "\"I hear you and {who} have been talking books. {book}, was it? I'll have to read it.\"",
+    "bev": "\"Don't tell anyone, but I heard you told {who} the ending of {book}. It was the butler. It's always the butler.\"",
+    "hester": "\"{who} tells me you two had a proper talk about {book}. I'm thrilled. I'm jealous. Mostly thrilled.\"",
+    "wren": "\"You and {who}, talking {book} on Main Street. I saw. I see everything from that window, love.\""
+   },
+   "_hb": "0.10.19"
   }
  ]
 }

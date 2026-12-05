@@ -84,6 +84,27 @@
    "needs": "told:st_cabin",
    "text": "\"... Saw the cabin door. Good hinges.\"",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hm_mysteries",
+   "person": "hester",
+   "needs": "answer:mysteries",
+   "text": "You read mysteries to fall asleep. I still think that's backwards. I've set one aside for you anyway.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hm_spooky",
+   "person": "hester",
+   "needs": "answer:spooky",
+   "text": "My fellow spooky reader. I've a new one that creaks. You'll love it.",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hm_lie_there",
+   "person": "hester",
+   "needs": "answer:lie_there",
+   "text": "Did the poems help? You don't have to answer. You look rested. Mostly.",
+   "_hb": "0.10.19"
   }
  ]
 }

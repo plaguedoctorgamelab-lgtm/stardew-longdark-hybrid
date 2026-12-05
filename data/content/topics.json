@@ -658,6 +658,466 @@
    "spoiler": true,
    "mystery": "c",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "p_hester",
+   "kind": "person",
+   "name": "topic_p_hester",
+   "cond": "met:hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_lighthouse_ledger",
+   "kind": "book",
+   "name": "topic_bk_the_lighthouse_ledger",
+   "cond": "book_done:the_lighthouse_ledger",
+   "book": "the_lighthouse_ledger",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_murder_at_moose_lodge",
+   "kind": "book",
+   "name": "topic_bk_murder_at_moose_lodge",
+   "cond": "book_done:murder_at_moose_lodge",
+   "book": "murder_at_moose_lodge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_letters_to_a_lighthouse",
+   "kind": "book",
+   "name": "topic_bk_letters_to_a_lighthouse",
+   "cond": "book_done:letters_to_a_lighthouse",
+   "book": "letters_to_a_lighthouse",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_ferryman_s_daughter",
+   "kind": "book",
+   "name": "topic_bk_the_ferryman_s_daughter",
+   "cond": "book_done:the_ferryman_s_daughter",
+   "book": "the_ferryman_s_daughter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_north_by_canoe",
+   "kind": "book",
+   "name": "topic_bk_north_by_canoe",
+   "cond": "book_done:north_by_canoe",
+   "book": "north_by_canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_last_fire_tower",
+   "kind": "book",
+   "name": "topic_bk_the_last_fire_tower",
+   "cond": "book_done:the_last_fire_tower",
+   "book": "the_last_fire_tower",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_small_hours",
+   "kind": "book",
+   "name": "topic_bk_small_hours",
+   "cond": "book_done:small_hours",
+   "book": "small_hours",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_rain_on_tin",
+   "kind": "book",
+   "name": "topic_bk_rain_on_tin",
+   "cond": "book_done:rain_on_tin",
+   "book": "rain_on_tin",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_fox_who_kept_time",
+   "kind": "book",
+   "name": "topic_bk_the_fox_who_kept_time",
+   "cond": "book_done:the_fox_who_kept_time",
+   "book": "the_fox_who_kept_time",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_tales_from_the_dusk_river",
+   "kind": "book",
+   "name": "topic_bk_tales_from_the_dusk_river",
+   "cond": "book_done:tales_from_the_dusk_river",
+   "book": "tales_from_the_dusk_river",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_one_pot_suppers",
+   "kind": "book",
+   "name": "topic_bk_one_pot_suppers",
+   "cond": "book_done:one_pot_suppers",
+   "book": "one_pot_suppers",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_orchard_kitchen",
+   "kind": "book",
+   "name": "topic_bk_the_orchard_kitchen",
+   "cond": "book_done:the_orchard_kitchen",
+   "book": "the_orchard_kitchen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_pennywhistle_1",
+   "kind": "book",
+   "name": "topic_bk_pennywhistle_1",
+   "cond": "book_done:pennywhistle_1",
+   "book": "pennywhistle_1",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_pennywhistle_2",
+   "kind": "book",
+   "name": "topic_bk_pennywhistle_2",
+   "cond": "book_done:pennywhistle_2",
+   "book": "pennywhistle_2",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_pennywhistle_3",
+   "kind": "book",
+   "name": "topic_bk_pennywhistle_3",
+   "cond": "book_done:pennywhistle_3",
+   "book": "pennywhistle_3",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_pennywhistle_4",
+   "kind": "book",
+   "name": "topic_bk_pennywhistle_4",
+   "cond": "book_done:pennywhistle_4",
+   "book": "pennywhistle_4",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_ninth_guest",
+   "kind": "book",
+   "name": "topic_bk_the_ninth_guest",
+   "cond": "book_done:the_ninth_guest",
+   "book": "the_ninth_guest",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_death_at_the_bake_sale",
+   "kind": "book",
+   "name": "topic_bk_death_at_the_bake_sale",
+   "cond": "book_done:death_at_the_bake_sale",
+   "book": "death_at_the_bake_sale",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_tide_clock",
+   "kind": "book",
+   "name": "topic_bk_the_tide_clock",
+   "cond": "book_done:the_tide_clock",
+   "book": "the_tide_clock",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_lantern_house",
+   "kind": "book",
+   "name": "topic_bk_the_lantern_house",
+   "cond": "book_done:the_lantern_house",
+   "book": "the_lantern_house",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_a_candle_for_mrs_hollis",
+   "kind": "book",
+   "name": "topic_bk_a_candle_for_mrs_hollis",
+   "cond": "book_done:a_candle_for_mrs_hollis",
+   "book": "a_candle_for_mrs_hollis",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_night_ferry",
+   "kind": "book",
+   "name": "topic_bk_the_night_ferry",
+   "cond": "book_done:the_night_ferry",
+   "book": "the_night_ferry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_quiet_room_at_ashby",
+   "kind": "book",
+   "name": "topic_bk_the_quiet_room_at_ashby",
+   "cond": "book_done:the_quiet_room_at_ashby",
+   "book": "the_quiet_room_at_ashby",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_twelve_ghosts_of_little_wending",
+   "kind": "book",
+   "name": "topic_bk_twelve_ghosts_of_little_wending",
+   "cond": "book_done:twelve_ghosts_of_little_wending",
+   "book": "twelve_ghosts_of_little_wending",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_lighthouse_keepers_wife",
+   "kind": "book",
+   "name": "topic_bk_the_lighthouse_keepers_wife",
+   "cond": "book_done:the_lighthouse_keepers_wife",
+   "book": "the_lighthouse_keepers_wife",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_summer_at_willow_bend",
+   "kind": "book",
+   "name": "topic_bk_summer_at_willow_bend",
+   "cond": "book_done:summer_at_willow_bend",
+   "book": "summer_at_willow_bend",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_bakers_dozen",
+   "kind": "book",
+   "name": "topic_bk_the_bakers_dozen",
+   "cond": "book_done:the_bakers_dozen",
+   "book": "the_bakers_dozen",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_over_the_ice_ridge",
+   "kind": "book",
+   "name": "topic_bk_over_the_ice_ridge",
+   "cond": "book_done:over_the_ice_ridge",
+   "book": "over_the_ice_ridge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_map_thief",
+   "kind": "book",
+   "name": "topic_bk_the_map_thief",
+   "cond": "book_done:the_map_thief",
+   "book": "the_map_thief",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_lamplight_and_other_poems",
+   "kind": "book",
+   "name": "topic_bk_lamplight_and_other_poems",
+   "cond": "book_done:lamplight_and_other_poems",
+   "book": "lamplight_and_other_poems",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_small_birds",
+   "kind": "book",
+   "name": "topic_bk_small_birds",
+   "cond": "book_done:small_birds",
+   "book": "small_birds",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_bear_who_borrowed_winter",
+   "kind": "book",
+   "name": "topic_bk_the_bear_who_borrowed_winter",
+   "cond": "book_done:the_bear_who_borrowed_winter",
+   "book": "the_bear_who_borrowed_winter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_stories_told_on_the_porch",
+   "kind": "book",
+   "name": "topic_bk_stories_told_on_the_porch",
+   "cond": "book_done:stories_told_on_the_porch",
+   "book": "stories_told_on_the_porch",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_year_of_the_heron",
+   "kind": "book",
+   "name": "topic_bk_the_year_of_the_heron",
+   "cond": "book_done:the_year_of_the_heron",
+   "book": "the_year_of_the_heron",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_main_street_remembered",
+   "kind": "book",
+   "name": "topic_bk_main_street_remembered",
+   "cond": "book_done:main_street_remembered",
+   "book": "main_street_remembered",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_bigfoot_goes_to_school",
+   "kind": "book",
+   "name": "topic_bk_bigfoot_goes_to_school",
+   "cond": "book_done:bigfoot_goes_to_school",
+   "book": "bigfoot_goes_to_school",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_the_brave_little_canoe",
+   "kind": "book",
+   "name": "topic_bk_the_brave_little_canoe",
+   "cond": "book_done:the_brave_little_canoe",
+   "book": "the_brave_little_canoe",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_moth_and_the_moon",
+   "kind": "book",
+   "name": "topic_bk_moth_and_the_moon",
+   "cond": "book_done:moth_and_the_moon",
+   "book": "moth_and_the_moon",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_knitting_for_the_hopeless",
+   "kind": "book",
+   "name": "topic_bk_knitting_for_the_hopeless",
+   "cond": "book_done:knitting_for_the_hopeless",
+   "book": "knitting_for_the_hopeless",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bk_suppers_for_one",
+   "kind": "book",
+   "name": "topic_bk_suppers_for_one",
+   "cond": "book_done:suppers_for_one",
+   "book": "suppers_for_one",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bandstand",
+   "kind": "research",
+   "name": "topic_bandstand",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "main_street_h",
+   "kind": "research",
+   "name": "topic_main_street_h",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_fair",
+   "kind": "research",
+   "name": "topic_the_fair",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "river_landing",
+   "kind": "research",
+   "name": "topic_river_landing",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hollow_giant_h",
+   "kind": "research",
+   "name": "topic_hollow_giant_h",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "birch_point_h",
+   "kind": "research",
+   "name": "topic_birch_point_h",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hemlock_h",
+   "kind": "research",
+   "name": "topic_hemlock_h",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "jawbone_h",
+   "kind": "research",
+   "name": "topic_jawbone_h",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_shelves",
+   "kind": "odd",
+   "name": "topic_odd_hq_shelves",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_bell",
+   "kind": "odd",
+   "name": "topic_odd_hq_bell",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_margin",
+   "kind": "odd",
+   "name": "topic_odd_hq_margin",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_window",
+   "kind": "odd",
+   "name": "topic_odd_hq_window",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_candles",
+   "kind": "odd",
+   "name": "topic_odd_hq_candles",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_leaf",
+   "kind": "odd",
+   "name": "topic_odd_hq_leaf",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_shavings",
+   "kind": "odd",
+   "name": "topic_odd_hq_shavings",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_postcard",
+   "kind": "odd",
+   "name": "topic_odd_hq_postcard",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_clock",
+   "kind": "odd",
+   "name": "topic_odd_hq_clock",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_chalk",
+   "kind": "odd",
+   "name": "topic_odd_hq_chalk",
+   "cond": "given",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_hq_crow",
+   "kind": "odd",
+   "name": "topic_odd_hq_crow",
+   "cond": "given",
+   "_hb": "0.10.19"
   }
  ]
 }

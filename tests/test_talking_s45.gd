@@ -197,7 +197,7 @@ func test_every_favor_can_be_finished(t: TestCase) -> void:
 			t.check(s.jobs.is_done(id), "%s finishes%s" % [id, " on a day off" if day_off else ""])
 			t.check(bool(s.jobs.known[id]["paid"]), "%s pays" % id)
 			n += 1
-		t.equal(n, 26, "all 26 favors played")
+		t.equal(n, 28, "all 28 favors played (Hester's two since 0.10.19)")
 
 
 func test_favor_kinds_and_pip(t: TestCase) -> void:
@@ -206,7 +206,7 @@ func test_favor_kinds_and_pip(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("town_favors"):
 		if not bool(r.get("retired", false)):
 			kinds[str(r["kind"])] = int(kinds.get(str(r["kind"]), 0)) + 1
-	t.equal(kinds, {"errand": 13, "asking": 7, "company": 6}, "13 errands, 7 asking around, 6 company")
+	t.equal(kinds, {"errand": 14, "asking": 7, "company": 7}, "14 errands, 7 asking around, 7 company (Hester's two since 0.10.19)")
 	for r: Dictionary in s.content.rows("spend_time"):
 		if str(r["id"]) == "pip":
 			t.equal(r["trips"], ["forest_edge"], "Pip's park trips stop at the forest edge")
@@ -217,8 +217,8 @@ func test_favor_kinds_and_pip(t: TestCase) -> void:
 func test_oddities_become_topics(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	var odd := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "oddity")
-	t.equal(odd.size(), 20, "twenty small oddities")
+	var odd := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "oddity" and not str(r["id"]).begins_with("hq_"))
+	t.equal(odd.size(), 20, "twenty small oddities (Hester's twelve since 0.10.19 are her own)")
 	var first: Dictionary = odd[0]
 	s.weird.witness(str(first["id"]))
 	t.check(s.talking.topics.has(str(first["topic"])), "seeing one adds it as a topic")
@@ -234,7 +234,7 @@ func test_strange_sides_at_the_deepest_talks(t: TestCase) -> void:
 	t.check(s.weird.strange_side("gus", 4) != "", "shown at depth 4")
 	t.check(s.talking.topics.has("odd_side_gus"), "and it becomes a topic")
 	var sides := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "side")
-	t.equal(sides.size(), 13, "one strange side each")
+	t.equal(sides.size(), 14, "one strange side each (Hester's the fourteenth)")
 
 
 func test_the_three_mysteries(t: TestCase) -> void:
@@ -242,7 +242,7 @@ func test_the_three_mysteries(t: TestCase) -> void:
 	s.debug_sites_open_start(7272)
 	_town(s)
 	for m: String in ["a", "b", "c"]:
-		var ps := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "piece" and str(r["mystery"]) == m)
+		var ps := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "piece" and str(r["mystery"]) == m and str(r["source"]["kind"]) != "research")
 		t.check(ps.size() >= 5 and ps.size() <= 8, "mystery %s has five to eight pieces" % m)
 		var by := {}
 		for p: Dictionary in ps:

@@ -1,0 +1,203 @@
+{
+ "note": "Hester and Books spec: what Agnes can look into. unlock: always, topic:<notebook topic>, site:<site open>, mapped:<landmark mapped>; folder: the folder it gives, or \"\" (\"The archive is silent on that, for now\").",
+ "rows": [
+  {
+   "id": "t_town",
+   "unlock": "always",
+   "folder": "f_founding",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "bandstand",
+   "unlock": "always",
+   "folder": "f_bandstand",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "main_street_h",
+   "unlock": "always",
+   "folder": "f_main_street",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_fair",
+   "unlock": "always",
+   "folder": "f_fair",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "t_park",
+   "unlock": "always",
+   "folder": "f_first_rangers",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "creek",
+   "unlock": "always",
+   "folder": "f_creek_before",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "t_last_ranger",
+   "unlock": "always",
+   "folder": "",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "t_chief",
+   "unlock": "always",
+   "folder": "",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "old_bridge",
+   "unlock": "topic:old_bridge",
+   "folder": "f_old_bridge",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "kettle_pond",
+   "unlock": "topic:kettle_pond",
+   "folder": "f_kettle_pond",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "outlook",
+   "unlock": "topic:outlook",
+   "folder": "f_hiking_club",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "old_cabin",
+   "unlock": "topic:old_cabin",
+   "folder": "f_homestead",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "static_tower",
+   "unlock": "topic:static_tower",
+   "folder": "f_fire_tower",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "logging_camp",
+   "unlock": "topic:logging_camp",
+   "folder": "f_logging",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "beaver_ponds",
+   "unlock": "topic:beaver_ponds",
+   "folder": "f_survey_1911",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "upfalls",
+   "unlock": "topic:upfalls",
+   "folder": "f_club_newsletter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "flood_72",
+   "unlock": "topic:flood_72",
+   "folder": "f_flood",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "tower_keeper",
+   "unlock": "topic:tower_keeper",
+   "folder": "f_tower_keeper",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "p_lyle",
+   "unlock": "topic:p_lyle",
+   "folder": "f_pruitts",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "p_hester",
+   "unlock": "topic:p_hester",
+   "folder": "f_quill",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "p_esme",
+   "unlock": "topic:p_esme",
+   "folder": "",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "river_landing",
+   "unlock": "site:river_landing",
+   "folder": "f_ferry",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hollow_giant_h",
+   "unlock": "site:logging_camp",
+   "folder": "f_homesteader_diary",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "birch_point_h",
+   "unlock": "site:river_landing",
+   "folder": "f_fishing_notes",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hemlock_h",
+   "unlock": "site:static_tower",
+   "folder": "f_fire_letter",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "jawbone_h",
+   "unlock": "mapped:skull_lake",
+   "folder": "f_club_camp",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_mystery_a",
+   "unlock": "topic:odd_mystery_a",
+   "folder": "f_vane_photo",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "weathervane",
+   "unlock": "topic:weathervane",
+   "folder": "f_vane_order",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_mystery_b",
+   "unlock": "topic:odd_mystery_b",
+   "folder": "f_long_night",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_clock",
+   "unlock": "topic:odd_clock",
+   "folder": "f_clock_ledger",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_mystery_c",
+   "unlock": "topic:odd_mystery_c",
+   "folder": "f_paper_ledger",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "the_letter",
+   "unlock": "topic:the_letter",
+   "folder": "f_post_book",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "odd_town_cat",
+   "unlock": "topic:odd_town_cat",
+   "folder": "",
+   "_hb": "0.10.19"
+  }
+ ]
+}

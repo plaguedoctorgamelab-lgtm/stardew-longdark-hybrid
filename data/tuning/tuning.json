@@ -801,6 +801,11 @@
         "pressed_flower_card",
         "painted_stone",
         "pine_resin_candle"
+      ],
+      "hester": [
+        "pine_resin_candle",
+        "pressed_flower_card",
+        "rose_hip_tea"
       ]
     }
   },
@@ -1654,7 +1659,8 @@
     "close_pairs": [
       "rosa:teo",
       "marge:nell",
-      "esme:pip"
+      "esme:pip",
+      "agnes:hester"
     ],
     "gazette_weekday": 6,
     "gazette_ordinary": 3,
@@ -1703,5 +1709,35 @@
     "vane_mystery": "a",
     "gazette_chance": 0.5,
     "call_chance": 0.34
+  },
+  "hester": {
+    "note": "Hester and Books spec, Data and tuning (scripts/town/bookshop.gd and archive.gd).",
+    "shelf_books": 8,
+    "stock_day": "mon",
+    "spooky_per_week": 3,
+    "prices": {
+      "novel": 20,
+      "short": 12,
+      "pennywhistle": 25
+    },
+    "pick_markup": 0.25,
+    "buy_back_share": 0.25,
+    "book_chat_points": 30,
+    "loan_chance": 0.25,
+    "chats_before_club": 3,
+    "research_at_once": 1,
+    "research_ready_minute": 360,
+    "reading_room_energy": 3,
+    "reading_room_minutes": 10,
+    "hint_days": [
+      2,
+      7
+    ],
+    "hints_per_week": 1,
+    "mischief_chance": 0.12,
+    "taste_finished_weight": 1.0,
+    "taste_intro_weight": 2.0,
+    "returned_points": 10,
+    "unread_points": 30
   }
 }

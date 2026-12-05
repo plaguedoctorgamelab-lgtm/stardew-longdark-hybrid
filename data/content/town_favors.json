@@ -1676,6 +1676,72 @@
    ],
    "_tf": "0.10.11",
    "any_order": true
+  },
+  {
+   "id": "hester_candles",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "hester",
+   "offer": "board",
+   "appears": "met:hester",
+   "name": "fv_hester_candles",
+   "note": "fvnote_hester_candles",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_hester_candles_0",
+     "person": "hester",
+     "item": "pine_resin_candle",
+     "n": 3
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "hester",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 30
+    }
+   ],
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "hester_delivery",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "hester",
+   "offer": "ask",
+   "appears": "met:hester and hearts:hester:1",
+   "name": "fv_hester_delivery",
+   "note": "fvnote_hester_delivery",
+   "size": "small",
+   "season": "until_done",
+   "kind": "company",
+   "steps": [
+    {
+     "kind": "spend",
+     "label": "fvs_help_hester",
+     "person": "hester"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "hester",
+     "n": 200
+    },
+    {
+     "kind": "money",
+     "n": 20
+    }
+   ],
+   "_hb": "0.10.19"
   }
  ]
 }

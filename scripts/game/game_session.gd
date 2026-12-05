@@ -141,6 +141,8 @@ var meet: Meeting                    # Talking and Favors, stage 2: waves, signs
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
 var slow: SlowTime                   # Talking and Favors, stage 4: Spend time, invitations, park trips, postcards, the Hour
 var weird: Weird                     # Talking and Favors, stage 5: oddities, strange sides, mysteries (spoilers)
+var quill: Bookshop                  # Hester and Books: Quill & Cobweb, readers and book chats, Hester's romance and hints
+var archive: Archive                 # Hester and Books: the Historical Society's research, folders and old maps
 var radio_day: int = -1              # the day the ranger last heard the forecast
 var _pending_reply: Dictionary = {}  # a chat line's quick reply, offered once it's read
 var visits: Dictionary = {}          # travel place id -> times the ranger has arrived there
@@ -264,6 +266,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	talking = Talking.new(self)
 	slow = SlowTime.new(self)
 	weird = Weird.new(self)
+	quill = Bookshop.new(self)
+	archive = Archive.new(self)
 	land_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
 	tree_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
 	backpack.changed.connect(func() -> void: jobs.mark_dirty())
@@ -389,6 +393,8 @@ func new_game(new_seed: int = -1) -> void:
 	talking.new_game()
 	slow.new_game()
 	weird.new_game()
+	quill.new_game()
+	archive.new_game()
 	town.new_game()
 	shops.new_game()
 	mb.new_game()
@@ -479,6 +485,8 @@ func to_dict() -> Dictionary:
 		"talking": talking.to_dict(),
 		"slow": slow.to_dict(),
 		"weird": weird.to_dict(),
+		"quill": quill.to_dict(),
+		"archive": archive.to_dict(),
 		"life": life.to_dict(),
 		"fortune": fortune.to_dict(),
 		"festivals": festivals.to_dict(),
@@ -630,6 +638,9 @@ func from_dict(d: Dictionary) -> void:
 	talking.from_dict(d.get("talking", {}))
 	slow.from_dict(d.get("slow", {}))
 	weird.from_dict(d.get("weird", {}))
+	# Hester and Books: a save from before has her at 0 hearts and no research.
+	quill.from_dict(d.get("quill", {}))
+	archive.from_dict(d.get("archive", {}))
 	# Phase 4b: a save from before has none of it.
 	life.from_dict(d.get("life", {}))
 	fortune.from_dict(d.get("fortune", {}))
@@ -839,6 +850,7 @@ func process(real_delta: float) -> void:
 	if favors.repair_note != "":
 		message.emit(favors.repair_note)
 		favors.repair_note = ""
+	quill.update(real_delta)
 	if in_town:
 		meet.update(real_delta)
 		weird.update(real_delta)
@@ -858,7 +870,7 @@ func process(real_delta: float) -> void:
 		town.update(real_delta)
 		# Closing time: the keeper sees the ranger out. In a house, when it
 		# gets late or nobody is home any more.
-		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside):
+		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside) and not (town_inside == Bookshop.PLACE and quill.after_hours_ok()):
 			var home := str(content.row("town_places", town_inside)["kind"]) == "home"
 			var k := town.residents(town_inside)[0] if home else shops.keeper(town_inside)
 			leave_town_room()
@@ -1169,6 +1181,10 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	talking.morning()
 	for l: String in slow.morning():
 		message.emit(l)
+	for l: String in quill.morning():
+		wellbeing.morning_lines.append(l)
+	for l: String in archive.morning():
+		wellbeing.morning_lines.append(l)
 	_check_town_opens()
 	festivals.active = ""
 	life.morning()
@@ -1639,6 +1655,16 @@ func _interact_town() -> void:
 	if door == POST_OFFICE and not town.is_open(door) and not parcels_waiting().is_empty():
 		collect_parcel(true)
 		return
+	if door == Bookshop.PLACE and not town.is_open(door):
+		if quill.after_hours_ok():
+			enter_town_room(door)
+			if life.flags.has("hester_key"):
+				message.emit(content.text("hq_key_late"))
+			return
+		if town.can_visit(Bookshop.FLAT):
+			enter_town_room(Bookshop.FLAT)
+			message.emit(content.text("town_hester_up"))
+			return
 	if door != "" and content.has("town_places", door):
 		if shops.has_room(door) and town.is_open(door):
 			enter_town_room(door)
@@ -1663,6 +1689,8 @@ func enter_town_room(place: String) -> void:
 		mb.on_enter()
 	weird.on_enter_room(place)
 	creatures.on_enter_room(place)
+	if place == Bookshop.PLACE:
+		quill.on_enter_shop()
 	# A parcel waiting on Dot's shelf: she calls out.
 	if place == POST_OFFICE and not parcels_waiting().is_empty() and shops.people_in(place).has("dot"):
 		message.emit(content.text("po_one_for_you"))
@@ -1672,7 +1700,8 @@ func enter_town_room(place: String) -> void:
 func leave_town_room() -> void:
 	if town_inside == "":
 		return
-	var b := town.building(town_inside)
+	# Hester's flat is up the shop's stair: out through the shop's door.
+	var b := town.building(Bookshop.PLACE if town_inside == Bookshop.FLAT else town_inside)
 	town_inside = ""
 	if not b.is_empty():
 		var f: Array = b.get("front", [b["door"][0], int(b["door"][1]) + 1])
@@ -1700,6 +1729,19 @@ func _interact_town_room() -> void:
 		return
 	if kind == "bookshelf":
 		list_requested.emit("books", content.text("books_title"), shops.book_options())
+		return
+	# Hester and Books: the creaky stair up to the flat; the map drawers.
+	if kind == "stair":
+		if town.can_visit(Bookshop.FLAT):
+			enter_town_room(Bookshop.FLAT)
+			message.emit(content.text("town_stair_up"))
+		else:
+			message.emit(content.text("town_stair_shut"))
+		return
+	if kind == "map_drawers":
+		var mo := archive.map_options()
+		mo.append({"id": "", "label": content.text("talk_bye")})
+		choice_requested.emit("oldmaps", content.text("books_title_hs"), mo)
 		return
 	var person := shops.person_near(town_inside, interior_pos, tuning.num("town.room_talk_reach_tiles"))
 	if person != "":
@@ -1730,6 +1772,9 @@ func _talk_to(person: String) -> void:
 		_spend_beat(person)
 		return
 	var opts := talking.menu(person)
+	opts.append_array(quill.skill_menu_lines(person))
+	if person == "agnes":
+		opts.append({"id": "research", "label": content.text("hs_research")})
 	opts.append({"id": "spend", "label": content.text("talk_spend")})
 	if town.hearts(person) >= tuning.integer("slow.invite_hearts") and not slow.invite_options(person).is_empty():
 		opts.append({"id": "invite", "label": content.text("talk_invite")})
@@ -1826,6 +1871,20 @@ func answer_talk(person: String, option_id: String) -> void:
 	if option_id.begins_with("fask:"):
 		_say(person, talking.ask(person, option_id.substr(5)))
 		return
+	if option_id == "research":
+		var ro := archive.options()
+		if not archive.request.is_empty():
+			_say(person, archive.collect() if archive.ready() else content.text("hs_research_waiting"))
+			return
+		if ro.is_empty():
+			_say(person, content.text("hs_research_none"))
+			return
+		ro.append({"id": "", "label": content.text("talk_bye")})
+		choice_requested.emit("research", content.text("hs_research_title"), ro)
+		return
+	if option_id.begins_with("skillbook:"):
+		_say(person, quill.give_skill_book(person, option_id.substr(10)), "happy")
+		return
 	if option_id == "tell":
 		var opts := talking.tell_options(person)
 		opts.append({"id": "", "label": content.text("talk_bye")})
@@ -1907,7 +1966,22 @@ func _chat(person: String) -> void:
 			slow.missed_line(person), slow.card_line(person), slow.missed_hour_line(person), weird.gus_line() if person == "gus" else ""]:
 		if extra != "":
 			talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
+	# Hester and Books: Hester's gossip, Agnes's folder, Hester's errands,
+	# a borrowed book going back.
+	if not first:
+		var hb: Array[String] = []
+		if person == "hester":
+			hb.append_array(quill.hester_extras())
+		if person == "agnes":
+			hb.append(archive.collect())
+		hb.append(quill.errand_line(person))
+		hb.append(quill.return_borrowed(person))
+		for extra: String in hb:
+			if extra != "":
+				talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
 	favor_offer = favors.ask_offer(person)
+	if favor_offer != "":
+		quill.on_favor_offered(person)
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
 	townsperson_spoke.emit(talk)
@@ -2258,6 +2332,9 @@ func _use_in_town() -> void:
 	# The bouquet (Phase 4b, romance).
 	if item == "bouquet":
 		var key := life.give_bouquet(person)
+		# Hester and Books: after the longest night, Hester doesn't deflect.
+		if key == "romance_accept" and person == "hester" and life.flags.has("hester_ready"):
+			key = "hq_bouquet_ready"
 		if key != "":
 			message.emit(content.text(key, {"name": shops.first_name(person)}))
 		return
@@ -4209,7 +4286,23 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("tell:"):
 		if option_id != "":
 			var p := kind.substr(5)
+			# Hester and Books: a book chat, maybe with a back-and-forth.
+			if option_id.begins_with("st_bk_"):
+				talking.told[option_id + ":" + p] = clock.absolute_day()
+				var res := quill.tell_book(p, option_id.substr(6))
+				if res.has("replies"):
+					_pending_reply = {"speaker": p, "replies": res["replies"]}
+				_say(p, str(res["text"]), "happy")
+				return
 			_say(p, talking.tell(p, option_id), "happy")
+		return
+	if kind == "research":
+		if option_id != "":
+			_say("agnes", archive.ask(option_id))
+		return
+	if kind == "oldmaps":
+		if option_id.begins_with("oldmap:"):
+			message.emit(archive.study(option_id.substr(7)))
 		return
 	if kind.begins_with("gift:"):
 		if option_id != "":
@@ -4230,6 +4323,8 @@ func answer_choice(kind: String, option_id: String) -> void:
 		if option_id != "" and not r.is_empty():
 			for a: Dictionary in r.get("replies", []):
 				if str(a["label"]) == option_id:
+					if a.has("sets"):
+						quill.on_reply_set(p, str(a["sets"]))
 					_say(p, "\"" + str(a["answer"]) + "\"")
 		return
 	if kind == "mb_usual":
@@ -6113,6 +6208,9 @@ func answer_list(kind: String, option_id: String) -> String:
 			"postcard":
 				send_postcard()
 				return "close"
+			"skillbooks":
+				_say("hester", quill.skill_pointer())
+				return "close"
 		return ""
 	if kind == "fstall":
 		if option_id == "back":
@@ -6152,6 +6250,9 @@ func answer_list(kind: String, option_id: String) -> String:
 		var text := shops.read_book(option_id)
 		if text != "":
 			note_read.emit(text)
+			# Hester and Books: the reading room rests a little.
+			if town_inside == Archive.PLACE:
+				archive.on_read()
 		return "close"
 	if kind == "catalog":
 		var why := park.order(option_id)

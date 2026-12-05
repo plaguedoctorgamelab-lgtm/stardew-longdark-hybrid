@@ -3036,6 +3036,413 @@
      0
     ]
    ]
+  },
+  {
+   "id": "he_hester_2",
+   "hearts": 2,
+   "season": "spring",
+   "where": "town:quill_cobweb",
+   "from": 1150,
+   "to": 1380,
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "You pass Quill & Cobweb after closing. The window is lit. Inside, Hester is reading aloud to the empty shop, and every candle leans a little toward her voice."
+    ],
+    [
+     "do",
+     "She sees you through the glass. She isn't embarrassed. She opens the door."
+    ],
+    [
+     "say",
+     "hester",
+     "They like a story at night. Come in, you're letting the cold in.",
+     "happy"
+    ],
+    [
+     "do",
+     "You sit on the stair while she finishes the chapter. When she closes the book, the candles straighten up. Nothing is explained."
+    ],
+    [
+     "pts",
+     20
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_4",
+   "hearts": 4,
+   "season": "summer",
+   "where": "room:quill_cobweb",
+   "from": 600,
+   "to": 1140,
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "A parcel has come for the shop. Inside is an old book, much read, bought here decades ago by someone who left Humdrum."
+    ],
+    [
+     "do",
+     "Inside the cover is a note: \"Hester, it was the right one. Thank you.\""
+    ],
+    [
+     "say",
+     "hester",
+     "...",
+     "neutral"
+    ],
+    [
+     "pause",
+     1.0
+    ],
+    [
+     "say",
+     "hester",
+     "Would you take it to Agnes, darling? She should file the note. Some things ought to be kept properly.",
+     "neutral"
+    ],
+    [
+     "give",
+     "returned_book"
+    ],
+    [
+     "pts",
+     20
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_6",
+   "hearts": 6,
+   "season": "autumn",
+   "where": "room:quill_cobweb",
+   "from": 1140,
+   "to": 1440,
+   "after_hours": true,
+   "romancing": false,
+   "needs_flag": "hester_invited",
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "The shop is lit only by candles. Hester is waiting by the counter, without her rings."
+    ],
+    [
+     "say",
+     "hester",
+     "Once a year the books nobody's read yet get a little restless. I sit up with them. Tonight you're sitting up with me.",
+     "neutral"
+    ],
+    [
+     "do",
+     "Through the evening the books on the shelves rustle softly, one by one, as if turning in their sleep. Margin walks the shelves and sits beside the ones that are about to be read."
+    ],
+    [
+     "say",
+     "hester",
+     "Take one off the shelf. Don't look.",
+     "sly"
+    ],
+    [
+     "do",
+     "You take one down. It's the book your closest friend in town has always meant to read."
+    ],
+    [
+     "say",
+     "hester",
+     "Give it to them. Don't say it was me.",
+     "happy"
+    ],
+    [
+     "give",
+     "unread_book"
+    ],
+    [
+     "do",
+     "At midnight every candle goes out at once."
+    ],
+    [
+     "say",
+     "hester",
+     "Thank you for staying. Nobody stays.",
+     "neutral"
+    ],
+    [
+     "do",
+     "Then the candles come back."
+    ],
+    [
+     "pts",
+     30
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_6r",
+   "hearts": 6,
+   "season": "autumn",
+   "where": "room:quill_cobweb",
+   "from": 1140,
+   "to": 1440,
+   "after_hours": true,
+   "romancing": true,
+   "alt": "he_hester_6",
+   "needs_flag": "hester_invited",
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "The shop is lit only by candles. Hester is waiting by the counter, without her rings."
+    ],
+    [
+     "say",
+     "hester",
+     "Once a year the books nobody's read yet get a little restless. I sit up with them. Tonight you're sitting up with me.",
+     "neutral"
+    ],
+    [
+     "do",
+     "Through the evening the books on the shelves rustle softly, one by one, as if turning in their sleep. Margin walks the shelves and sits beside the ones that are about to be read."
+    ],
+    [
+     "say",
+     "hester",
+     "Take one off the shelf. Don't look.",
+     "sly"
+    ],
+    [
+     "do",
+     "You take one down. It's the book your closest friend in town has always meant to read."
+    ],
+    [
+     "say",
+     "hester",
+     "Give it to them. Don't say it was me.",
+     "happy"
+    ],
+    [
+     "give",
+     "unread_book"
+    ],
+    [
+     "do",
+     "At midnight every candle goes out at once. In the dark, Hester's hand finds yours."
+    ],
+    [
+     "say",
+     "hester",
+     "Thank you for staying. Nobody stays.",
+     "flustered"
+    ],
+    [
+     "do",
+     "Then the candles come back, and she doesn't let go straight away."
+    ],
+    [
+     "pts",
+     30
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_7",
+   "hearts": 7,
+   "season": "winter",
+   "where": "park:porch",
+   "from": 480,
+   "to": 900,
+   "day_to": 14,
+   "cast": [
+    [
+     "margin",
+     1,
+     0
+    ],
+    [
+     "hester",
+     2,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "Margin is sitting on the station porch in the snow, miles from town, as if she'd been invited."
+    ],
+    [
+     "do",
+     "She looks at you, then at the trail, then at you. You follow her."
+    ],
+    [
+     "do",
+     "She leads you the long way: past a friend's house, past a place you opened in the park, past the bench where you first met someone. At Quill & Cobweb, Hester is waiting with tea."
+    ],
+    [
+     "say",
+     "hester",
+     "She does that with people she's decided about.",
+     "happy"
+    ],
+    [
+     "say",
+     "hester",
+     "How did she get all the way out there? Cats walk, darling.",
+     "sly"
+    ],
+    [
+     "pts",
+     30
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_8",
+   "hearts": 8,
+   "season": "winter",
+   "where": "room:quill_cobweb",
+   "from": 1080,
+   "to": 1440,
+   "after_hours": true,
+   "day_from": 14,
+   "romancing": false,
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "The longest night. Hester has one candle lit, and a key on a plum ribbon on the counter."
+    ],
+    [
+     "say",
+     "hester",
+     "For when it's late and you want a book and I'm asleep. Leave the money on the counter, or don't.",
+     "neutral"
+    ],
+    [
+     "give",
+     "hester_key"
+    ],
+    [
+     "flag",
+     "hester_key"
+    ],
+    [
+     "say",
+     "hester",
+     "You're my dearest friend. There. I said it without a single 'darling'. Don't get used to it.",
+     "happy"
+    ],
+    [
+     "do",
+     "As you leave, every candle in the window lights at once."
+    ],
+    [
+     "pts",
+     40
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
+  },
+  {
+   "id": "he_hester_8r",
+   "hearts": 8,
+   "season": "winter",
+   "where": "room:quill_cobweb",
+   "from": 1080,
+   "to": 1440,
+   "after_hours": true,
+   "day_from": 14,
+   "romancing": true,
+   "alt": "he_hester_8",
+   "cast": [
+    [
+     "hester",
+     0,
+     -1
+    ]
+   ],
+   "steps": [
+    [
+     "do",
+     "The longest night. Hester has one candle lit, and a key on a plum ribbon on the counter."
+    ],
+    [
+     "say",
+     "hester",
+     "For when it's late and you want... and I'm... no. Start again.",
+     "flustered"
+    ],
+    [
+     "say",
+     "hester",
+     "I had a whole speech. It was very good. I've forgotten all of it.",
+     "flustered"
+    ],
+    [
+     "give",
+     "hester_key"
+    ],
+    [
+     "flag",
+     "hester_key"
+    ],
+    [
+     "flag",
+     "hester_ready"
+    ],
+    [
+     "do",
+     "As you leave, every candle in the window lights at once. You look back, and catch her smiling at them, as if she knew they would."
+    ],
+    [
+     "pts",
+     40
+    ]
+   ],
+   "person": "hester",
+   "_hb": "0.10.19"
   }
  ]
 }

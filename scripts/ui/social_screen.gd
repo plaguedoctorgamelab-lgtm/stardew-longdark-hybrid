@@ -108,9 +108,11 @@ func _fill_whos_who() -> void:
 		detail.add_child(text(c.text("meet_whos_who_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return
 	detail.add_child(text(c.text("meet_whos_who_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
-	if Art.has_picture("page_whos_who"):
+	# Hester and Books: Mark's map of Humdrum, with Quill & Cobweb on it.
+	var page := "page_town_map" if Art.has_picture("page_town_map") else "page_whos_who"
+	if Art.has_picture(page):
 		var map := TextureRect.new()
-		map.texture = Art.texture("page_whos_who")
+		map.texture = Art.texture(page)
 		map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -145,7 +147,7 @@ func _fill_topics() -> void:
 	tk.update_topics()
 	if tk.topics.is_empty() and tk.stories.is_empty():
 		detail.add_child(text(c.text("topics_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
-	for kind: String in ["place", "person", "mentioned", "odd"]:
+	for kind: String in ["place", "person", "mentioned", "odd", "book"]:
 		var ids := tk.known_topics(kind)
 		if ids.is_empty():
 			continue
@@ -153,6 +155,9 @@ func _fill_topics() -> void:
 		for id: String in ids:
 			var r := c.row("topics", id)
 			var note := c.text(str(r["note"])) if r.has("note") else ""
+			# Hester and Books: who's read it, as far as Hester has said.
+			if r.has("book"):
+				note = session.quill.readers_line(str(r["book"]))
 			detail.add_child(text("· " + tk.topic_name(id) + ("  " + note if note != "" else ""), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
 			if r.has("mystery"):
 				for line: String in session.weird.notes_for(str(r["mystery"])):

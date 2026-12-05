@@ -680,6 +680,46 @@
     ]
    ],
    "_tf": "0.10.11"
+  },
+  {
+   "id": "hester",
+   "default": [
+    [
+     0,
+     "hester_flat"
+    ],
+    [
+     585,
+     "quill_cobweb"
+    ],
+    [
+     1150,
+     "hester_flat"
+    ]
+   ],
+   "sun": [
+    [
+     0,
+     "hester_flat"
+    ],
+    [
+     660,
+     "square_bench"
+    ],
+    [
+     780,
+     "percolator"
+    ],
+    [
+     870,
+     "creek_path"
+    ],
+    [
+     990,
+     "hester_flat"
+    ]
+   ],
+   "_hb": "0.10.19"
   }
  ]
 }

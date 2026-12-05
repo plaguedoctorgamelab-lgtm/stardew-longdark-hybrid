@@ -153,6 +153,9 @@ func refresh() -> void:
 		# frames that take turns (the rotisserie).
 		if f.has("winter") and session.clock.season_name() == "winter":
 			art_name = str(f["winter"])
+		# Hester and Books: the bay window fogged on a foggy day.
+		if f.has("fog_sprite") and session.current_weather() == "fog":
+			art_name = str(f["fog_sprite"])
 		if f.has("frames"):
 			var fr: Array = f["frames"]
 			art_name = str(fr[_anim_k % fr.size()])

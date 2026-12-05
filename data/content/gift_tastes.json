@@ -278,6 +278,41 @@
    "hate": [
     "nails"
    ]
+  },
+  {
+   "id": "hester",
+   "love": [
+    "book_the_lantern_house",
+    "book_a_candle_for_mrs_hollis",
+    "book_the_night_ferry",
+    "book_the_quiet_room_at_ashby",
+    "book_twelve_ghosts_of_little_wending",
+    "book_the_lighthouse_keepers_wife",
+    "pine_resin_candle",
+    "deco_candles",
+    "pressed_flower_card",
+    "wildflowers"
+   ],
+   "like": [
+    "coffee",
+    "rose_hip_tea",
+    "hot_chocolate",
+    "mushrooms",
+    "berries"
+   ],
+   "dislike": [
+    "firewood",
+    "planks",
+    "rope"
+   ],
+   "hate": [
+    "nails"
+   ],
+   "books": {
+    "ghost_story": "love",
+    "any": "like"
+   },
+   "_hb": "0.10.19"
   }
  ]
 }

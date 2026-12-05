@@ -365,7 +365,8 @@ func invite_label(inv: Dictionary) -> String:
 ## readers' tastes.
 func book_club_on() -> bool:
 	var g := s()
-	return g.wellbeing.is_day_off() and g.pastimes.tastes_known.size() >= tuning.integer("people.book_club_readers")
+	# Hester and Books: three book chats bring Hester's nudge.
+	return g.wellbeing.is_day_off() and (g.pastimes.tastes_known.size() >= tuning.integer("people.book_club_readers") or g.quill.club_nudged)
 
 
 ## The friend to have over: the closest not seen today.
