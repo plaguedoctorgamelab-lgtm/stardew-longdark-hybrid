@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
- "updated": "4 December 2026",
- "now": "Fixes from Mark's Talking and Favors play test (0.10.17): favor questions in the talk menu, a small talk box, readable messages, festivals where time runs on. The ranger bake-off is settled: the original ranger stays.",
- "next": "Mark's play test of 0.10.17; specs for more food and a bookstore (#116) and a campground (#126); then Phase 8, Year one polish.",
+ "updated": "5 December 2026",
+ "now": "Mark's Hester and Books spec is in. Art Request 38 (0.10.18) asks for Hester, Margin, Quill & Cobweb, the Historical Society, research pages and old photographs; the build starts when the sheets come back.",
+ "next": "Build Hester and Books, all four stages (the move, who else read it, research, Hester's heart), once AR38's art is in; then the campground (#126) spec and Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -107,6 +107,22 @@
     {
      "name": "Talking and Favors 5: the weird (oddities, strange sides, town mysteries)",
      "status": "testing"
+    },
+    {
+     "name": "Hester and Books 1: the move (Historical Society, Quill & Cobweb, Hester's shop)",
+     "status": "art"
+    },
+    {
+     "name": "Hester and Books 2: who else read it (book readers, book chats, Hester's Pick, Pennywhistle)",
+     "status": "art"
+    },
+    {
+     "name": "Hester and Books 3: research (folders, old maps, the reading room)",
+     "status": "art"
+    },
+    {
+     "name": "Hester and Books 4: Hester's heart (romance, her oddities and story)",
+     "status": "art"
     }
    ]
   },

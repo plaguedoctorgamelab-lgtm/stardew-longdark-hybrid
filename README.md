@@ -133,6 +133,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.18 (5 December 2026): Art Request 38 for Hester and Books
+
+Mark's Hester and Books spec is in `docs/Hester and Books Spec.md`. Hester Quill opens Quill & Cobweb, a bookshop on Main Street, and becomes the fourteenth townsperson. The library becomes the Humdrum Historical Society, where Agnes researches things for the ranger.
+
+`docs/art/art_request_38_hester_and_books.md` asks for its pictures in six sheets:
+- Hester and Margin the cat;
+- Quill & Cobweb outside;
+- the shop inside, and Hester's flat;
+- the Historical Society and six old maps;
+- the Research page and twelve old photographs;
+- new book covers, two pictures and town details.
+
+There are six questions with suggested answers. The build starts when the sheets come back. No game changes in this version.
+
 ### 0.10.17 (4 December 2026): fixes from the Talking and Favors play test
 
 Mark's tracker items #107 to #128 (and #102 to #106, fixed in 0.10.11, now marked). The lab replayed Mark's saves to find each cause; `tests/test_tracker_0117.gd` checks them.
