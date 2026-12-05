@@ -73,6 +73,9 @@ func test_hot_soup_warms(t: TestCase) -> void:
 func test_foods_restore_their_amounts(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for f: Dictionary in s.content.rows("foods"):
+		# More Food: heat-up meals and cup noodles want a stove or hot water (tests/test_more_food.gd).
+		if bool(f.get("heat", false)) or bool(f.get("hot_water", false)):
+			continue
 		s.debug_set_needs(50, 50)
 		s.debug_add_item(f["item"])
 		t.check(s.eat(f["item"]), "ate %s" % f["item"])

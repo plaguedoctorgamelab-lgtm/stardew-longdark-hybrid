@@ -483,6 +483,585 @@
    "warmth": 30,
    "meal": true,
    "_7d": "0.10.9"
+  },
+  {
+   "id": "ham_cheese_sandwich",
+   "item": "ham_cheese_sandwich",
+   "energy": 80,
+   "warmth": 0,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "egg_salad_sandwich",
+   "item": "egg_salad_sandwich",
+   "energy": 80,
+   "warmth": 0,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "turkey_club",
+   "item": "turkey_club",
+   "energy": 90,
+   "warmth": 0,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "grilled_cheese",
+   "item": "grilled_cheese",
+   "energy": 80,
+   "warmth": 0,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "veggie_wrap",
+   "item": "veggie_wrap",
+   "energy": 80,
+   "warmth": 0,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mac_cheese",
+   "item": "mac_cheese",
+   "energy": 90,
+   "warmth": 10,
+   "meal": true,
+   "pack": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_tomato",
+   "item": "soup_tomato",
+   "energy": 60,
+   "warmth": 30,
+   "meal": true,
+   "daily": "soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_chicken_noodle",
+   "item": "soup_chicken_noodle",
+   "energy": 60,
+   "warmth": 30,
+   "meal": true,
+   "daily": "soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_split_pea",
+   "item": "soup_split_pea",
+   "energy": 60,
+   "warmth": 30,
+   "meal": true,
+   "daily": "soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_chili",
+   "item": "soup_chili",
+   "energy": 60,
+   "warmth": 30,
+   "meal": true,
+   "daily": "soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_shepherds_pie",
+   "item": "prep_shepherds_pie",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_lasagna",
+   "item": "prep_lasagna",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_beef_stew",
+   "item": "prep_beef_stew",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_roast_chicken",
+   "item": "prep_roast_chicken",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pot_pie",
+   "item": "prep_pot_pie",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pea_risotto",
+   "item": "prep_pea_risotto",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_corn_chowder",
+   "item": "prep_corn_chowder",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pumpkin_soup",
+   "item": "prep_pumpkin_soup",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_winter_chili",
+   "item": "prep_winter_chili",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "heat": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "carrot",
+   "item": "carrot",
+   "energy": 10,
+   "warmth": 0,
+   "raw": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cup_noodles",
+   "item": "cup_noodles",
+   "energy": 50,
+   "warmth": 20,
+   "meal": true,
+   "hot_water": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "granola_bar",
+   "item": "granola_bar",
+   "energy": 25,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jerky",
+   "item": "jerky",
+   "energy": 25,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "dried_fruit",
+   "item": "dried_fruit",
+   "energy": 25,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "croissant",
+   "item": "croissant",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "scone",
+   "item": "scone",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cookie",
+   "item": "cookie",
+   "energy": 25,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "brownie",
+   "item": "brownie",
+   "energy": 25,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pie_slice",
+   "item": "pie_slice",
+   "energy": 45,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "bread_bowl_soup",
+   "item": "bread_bowl_soup",
+   "energy": 100,
+   "warmth": 40,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hot_cross_buns",
+   "item": "hot_cross_buns",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "berry_tart",
+   "item": "berry_tart",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pumpkin_bread",
+   "item": "pumpkin_bread",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gingerbread",
+   "item": "gingerbread",
+   "energy": 40,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "huevos_rancheros",
+   "item": "huevos_rancheros",
+   "energy": 110,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "breakfast_burrito",
+   "item": "breakfast_burrito",
+   "energy": 110,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chilaquiles",
+   "item": "chilaquiles",
+   "energy": 110,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "carnitas_tacos",
+   "item": "carnitas_tacos",
+   "energy": 130,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken_mole",
+   "item": "chicken_mole",
+   "energy": 130,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chiles_rellenos",
+   "item": "chiles_rellenos",
+   "energy": 130,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "bean_burrito",
+   "item": "bean_burrito",
+   "energy": 130,
+   "warmth": 10,
+   "meal": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chips_salsa",
+   "item": "chips_salsa",
+   "energy": 30,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "elote",
+   "item": "elote",
+   "energy": 30,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "flan",
+   "item": "flan",
+   "energy": 30,
+   "warmth": 0,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mexican_hot_chocolate",
+   "item": "mexican_hot_chocolate",
+   "energy": 15,
+   "warmth": 25,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_birria",
+   "item": "rosa_special_birria",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_sopes",
+   "item": "rosa_special_sopes",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_chicken_tinga",
+   "item": "rosa_special_chicken_tinga",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_carne_asada",
+   "item": "rosa_special_carne_asada",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_cochinita_pibil",
+   "item": "rosa_special_cochinita_pibil",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_tostadas",
+   "item": "rosa_special_tostadas",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_pambazo",
+   "item": "rosa_special_pambazo",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_enmoladas",
+   "item": "rosa_special_enmoladas",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_tlayuda",
+   "item": "rosa_special_tlayuda",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_caldo_de_res",
+   "item": "rosa_special_caldo_de_res",
+   "energy": 140,
+   "warmth": 20,
+   "meal": true,
+   "daily": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "ramen_bowl",
+   "item": "ramen_bowl",
+   "energy": 60,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beans_on_toast",
+   "item": "beans_on_toast",
+   "energy": 95,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "foil_potatoes",
+   "item": "foil_potatoes",
+   "energy": 100,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "eggs_bacon",
+   "item": "eggs_bacon",
+   "energy": 100,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "toasted_sandwich",
+   "item": "toasted_sandwich",
+   "energy": 90,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "smores",
+   "item": "smores",
+   "energy": 30,
+   "warmth": 10,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "vegetable_soup",
+   "item": "vegetable_soup",
+   "energy": 100,
+   "warmth": 35,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken_noodle_soup",
+   "item": "chicken_noodle_soup",
+   "energy": 110,
+   "warmth": 35,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "grilled_cheese_tomato",
+   "item": "grilled_cheese_tomato",
+   "energy": 110,
+   "warmth": 25,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "potato_hash",
+   "item": "potato_hash",
+   "energy": 110,
+   "warmth": 15,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beef_stew",
+   "item": "beef_stew",
+   "energy": 120,
+   "warmth": 40,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rice_beans",
+   "item": "rice_beans",
+   "energy": 110,
+   "warmth": 20,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "baked_apples",
+   "item": "baked_apples",
+   "energy": 60,
+   "warmth": 15,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mac_cheese_home",
+   "item": "mac_cheese_home",
+   "energy": 100,
+   "warmth": 15,
+   "meal": true,
+   "cooked": true,
+   "_gf": "0.10.21"
   }
  ]
 }

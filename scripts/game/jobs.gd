@@ -763,6 +763,8 @@ func _event_matches(key: String, stp: Dictionary, kind: String, data: Dictionary
 			return kind == "spend" and str(data.get("kind", "")) == "trip" and str(stp["person"]) == str(data.get("person", ""))
 		"find_thing":
 			return kind == "pick" and str(stp["item"]) == str(data.get("item", ""))
+		"stock_woodpile", "clear_ash":
+			return kind == str(stp["kind"])
 	return false
 
 
@@ -854,6 +856,12 @@ func check(key: String, i: int) -> Dictionary:
 			return _check_clean(key, i, stp)
 		"empty":
 			return {"done": int(st["counts"].get(str(i), 0)) > 0 and not g.park.cans_need_emptying(str(stp["place"])), "n": 0, "total": 0}
+		# Gate Campground: the woodpile filled, the ash cleared.
+		"stock_woodpile":
+			var most := g.tuning.integer("gate_camp.wood_most")
+			return {"done": g.gate_camp.wood >= most, "n": g.gate_camp.wood, "total": most}
+		"clear_ash":
+			return {"done": not g.gate_camp.ash, "n": 0, "total": 0}
 		"pick_up":
 			var n := int(st["counts"].get(str(i), 0))
 			var want := int(stp["n"])
@@ -1866,6 +1874,12 @@ func candidates(tid: String) -> Array:
 						has = true
 				if not has:
 					out.append(_blanks(pl, {}))
+		"gate_wood_low":
+			if g.gate_camp.built() and g.gate_camp.wood <= g.tuning.integer("gate_camp.wood_low"):
+				out.append(_blanks("gate", {}))
+		"gate_ash":
+			if g.gate_camp.built() and g.gate_camp.ash:
+				out.append(_blanks("gate", {}))
 		"low_firewood":
 			for b in _open_buildings():
 				if g.structures.chests.has(b) and (g.structures.chests[b] as Inventory).count("firewood") < g.tuning.integer("jobs.restock_below"):
@@ -2221,6 +2235,10 @@ func step_pos(k: String, i: int) -> Vector2:
 				return g.door_front(str(stp["chest"]))
 		"empty", "shoo":
 			return g.park.place_spot(str(stp["place"]))
+		"stock_woodpile":
+			return g.gate_camp.piece_pos("woodpile")
+		"clear_ash":
+			return g.gate_camp.fire_pos()
 		"talk_to":
 			if stp.has("person"):
 				return Vector2.INF

@@ -27,6 +27,7 @@ const SLOT := 22
 const GAP := 2
 const COLS := 10  # the first row is the item bar: the hip belt
 const OTHER_COLS := 5
+const OTHER_BOTTOM := 238.0  # the lowest a store's slots reach on the wall
 const PACK_X := 48.0
 const PACK_W := 16.0 + COLS * SLOT + (COLS - 1) * GAP
 const WALL_X := PACK_X + PACK_W + 10.0
@@ -214,8 +215,14 @@ func _make_pack_slots() -> Array[Button]:
 
 func _make_other_slots() -> Array[Button]:
 	var out: Array[Button] = []
+	# More Food: the 40-slot pantry has more rows than the wall holds; big
+	# stores draw their slots a little smaller so every row fits.
+	var rows := ceili(float(other.size()) / OTHER_COLS)
+	var f := minf(1.0, (OTHER_BOTTOM - _other_top) / (rows * (SLOT + GAP)))
+	var step := (SLOT + GAP) * f
 	for i in other.size():
-		var b := _slot_button(Vector2(WALL_X + 4 + (i % OTHER_COLS) * (SLOT + GAP), _other_top + (i / OTHER_COLS) * (SLOT + GAP)))
+		var b := _slot_button(Vector2(WALL_X + 4 + (i % OTHER_COLS) * step, _other_top + (i / OTHER_COLS) * step))
+		b.scale = Vector2(f, f)
 		_wire(b, i, false)
 		out.append(b)
 	return out
@@ -329,7 +336,7 @@ func _place_strip() -> void:
 	_strip_chips.position = Vector2(x, 6)
 	var cw := _strip_chips.get_combined_minimum_size().x
 	_strip_line.position = Vector2(x + cw + 8, 1)
-	_strip_line.size = Vector2(maxf(60.0, STRIP.size.x - x - cw - 30), 24)
+	_strip_line.size = Vector2(maxf(60.0, _strip.size.x - x - cw - 30), 24)
 
 
 # --- the pack's bottom bar --------------------------------------------------------------
@@ -524,6 +531,11 @@ func _layout() -> void:
 	if _store_icon != null:
 		_store_icon.visible = not gear
 	_other_top = PAPER_TOP + 16
+	# A store tall enough to reach the strip (the pantry): the strip stops
+	# short of the wall.
+	var tall := other != null and _other_top + ceili(float(other.size()) / OTHER_COLS) * (SLOT + GAP) > STRIP.position.y
+	_strip.size.x = WALL_X - 8.0 - STRIP.position.x if tall else STRIP.size.x
+	_strip.clip_contents = tall
 	size = Vector2(480, 270)
 	position = Vector2.ZERO
 	queue_redraw()

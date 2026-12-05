@@ -1,0 +1,197 @@
+{
+ "note": "Gate Campground spec: what the campers say and play at the gate campground's fire, while the ranger sits there. kind story (about 1 evening in 3), tune, chat, sing (the weekly summer sing-along).",
+ "rows": [
+  {
+   "id": "cf_story_01",
+   "kind": "story",
+   "text": "A camper tells of the summer her uncle hung the food bag so high in a tree that nobody, bear or person, ever got it down. \"It's still up there, they say. Full of marshmallows.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_02",
+   "kind": "story",
+   "text": "A camper swears the loon on the lake laughed at him for missing the same fish three times. \"Not a call. A laugh. I know the difference.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_03",
+   "kind": "story",
+   "text": "One of them tells of a tent pitched in the dark on a slope. \"We woke up four feet from where we went to sleep. Still in the tent. Still zipped.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_04",
+   "kind": "story",
+   "text": "A camper tells the old one about the hiker who followed a cairn all afternoon, then found out it was three kids stacking rocks ahead of him. Everyone has heard it. Everyone laughs anyway.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_05",
+   "kind": "story",
+   "text": "A camper tells of the night the raccoons opened a cooler with a latch, took exactly one hot dog each, and closed it again. \"Polite. That's what got me.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_06",
+   "kind": "story",
+   "text": "A camper's grandad, she says, could tell the weather by his knee. \"Wrong once in forty years, and he blamed the knee.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_07",
+   "kind": "story",
+   "text": "One of them tells of the canoe trip where the map blew into the lake on the first morning. \"Best trip we ever had. We just went where the water went.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_08",
+   "kind": "story",
+   "text": "A camper tells, very slowly, about a sound outside the tent that went on for an hour. It turns out to have been his own sleeping bag zip in the wind. He still won't say it wasn't scary.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_09",
+   "kind": "story",
+   "text": "A camper tells of a moose that stood in the middle of the road for twenty minutes. \"We waited. It waited. Then it left like it had somewhere to be.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_10",
+   "kind": "story",
+   "text": "One of them tells of burning the pancakes so badly on a camp stove that the smoke brought a ranger. \"A different ranger. Not you. Probably.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_11",
+   "kind": "story",
+   "text": "A camper tells of the first time she saw the stars away from town, and had to sit down because there were too many of them.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_story_12",
+   "kind": "story",
+   "text": "A camper tells of the trail sign that said two miles for three hours straight. \"Every sign. Two miles. I think about it still.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_01",
+   "kind": "tune",
+   "text": "Someone strums a slow tune on a guitar, the kind everybody half knows. Nobody sings, and that's fine.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_02",
+   "kind": "tune",
+   "text": "A camper plays a jig on a tin whistle, too fast, and then again slower when nobody can clap along.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_03",
+   "kind": "tune",
+   "text": "A soft guitar tune drifts round the fire. The camper keeps losing the last chord and going back for it.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_04",
+   "kind": "tune",
+   "text": "Somebody hums an old lullaby, and one by one the others hum it too.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_05",
+   "kind": "tune",
+   "text": "A camper plays a harmonica, badly and happily. A dog somewhere joins in.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_tune_06",
+   "kind": "tune",
+   "text": "Someone picks out a song about a river on the guitar. The fire pops in the quiet bits, as if it knows the song.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_01",
+   "kind": "chat",
+   "text": "The campers argue, kindly, about the right way to toast a marshmallow. Golden, says one. On fire, says another.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_02",
+   "kind": "chat",
+   "text": "A camper asks how long you've been the ranger out here. They nod at the answer like it means something.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_03",
+   "kind": "chat",
+   "text": "Someone passes round a bag of trail mix with all the chocolate already picked out.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_04",
+   "kind": "chat",
+   "text": "The campers trade the best thing they saw today. One says a heron. One says the outlook. One says lunch.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_05",
+   "kind": "chat",
+   "text": "A camper asks what the weather will do tomorrow. You give your best guess, and they trust it more than you do.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_06",
+   "kind": "chat",
+   "text": "The fire settles with a sigh, and for a while nobody says anything at all.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_07",
+   "kind": "chat",
+   "text": "A camper says they came for one night and are already planning next summer.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_08",
+   "kind": "chat",
+   "text": "Somebody's kid asks if rangers sleep. The parents shush them. You say: sometimes.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_09",
+   "kind": "chat",
+   "text": "The campers compare blisters, proudly.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_chat_10",
+   "kind": "chat",
+   "text": "A camper points out a satellite crossing the sky, and everyone watches it until it's gone.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_sing_01",
+   "kind": "sing",
+   "text": "Tonight is the sing-along. Every camper at the gate is round the fire, singing loud and not quite together.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_sing_02",
+   "kind": "sing",
+   "text": "The sing-along goes round the fire: one song each, and nobody is allowed to say they can't sing.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_sing_03",
+   "kind": "sing",
+   "text": "A camper starts a round, and it falls apart on the third go, and everyone laughs and starts again.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cf_sing_04",
+   "kind": "sing",
+   "text": "The sing-along winds down to one guitar and a few tired voices, and then just the fire.",
+   "_gf": "0.10.21"
+  }
+ ]
+}

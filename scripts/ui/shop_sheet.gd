@@ -56,6 +56,9 @@ func goods() -> Array:
 	for it: Dictionary in r.get("sells", []):
 		if it.has("season") and str(it["season"]) != session.clock.season_name():
 			continue
+		# More Food: the soup of the day, Rosa's special, the morning bakes.
+		if not session.food.on_sale(place, it):
+			continue
 		var late := it.has("before") and minute >= int(it["before"])
 		var when := ""
 		if hours and late:
@@ -63,7 +66,8 @@ func goods() -> Array:
 		if it.has("from") and minute < int(it["from"]):
 			late = true
 			when = session.content.text("shop_served_from", {"time": GameClock.time_of(int(it["from"]))})
-		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0)), "pick": bool(it.get("pick", false)), "held": bool(it.get("held", false))})
+		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0)), "pick": bool(it.get("pick", false)), "held": bool(it.get("held", false)),
+			"label": session.food.label(place, it, session.content.item_name(str(it["item"])))})
 	return out
 
 
@@ -144,7 +148,7 @@ func _buy() -> void:
 	var chosen := {}
 	for g: Dictionary in gs:
 		var item := str(g["item"])
-		var name := c.item_name(item) + (" ×%d" % int(g["count"]) if int(g["count"]) > 1 else "")
+		var name := str(g.get("label", c.item_name(item))) + (" ×%d" % int(g["count"]) if int(g["count"]) > 1 else "")
 		# Hester and Books: her Pick, and a Pennywhistle held for the ranger.
 		if bool(g.get("pick", false)) or bool(g.get("held", false)):
 			name = c.text("shop_hester_pick" if bool(g.get("pick", false)) else "shop_hester_penny", {"name": name})
@@ -170,7 +174,11 @@ func _buy() -> void:
 	detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
 	# 0.10.7 (tracker #85): say so here when the backpack can't take it.
 	var room := session.wardrobe.is_clothing(item) or session.backpack.room_for(item) >= int(chosen["count"])
-	if not room:
+	# More Food: food with a full pack goes up to the station's pantry.
+	if not room and session.food.can_send(item):
+		room = true
+		detail.add_child(Sheet.chip(pick(["icon_backpack", "item_backpack"]), c.text("shop_send_pantry")))
+	elif not room:
 		detail.add_child(Sheet.chip(pick(["icon_backpack", "item_backpack"]), c.text("shop_no_room"), "bad"))
 	var late := bool(chosen["late"])
 	if bool(chosen["here"]):

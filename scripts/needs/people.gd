@@ -542,7 +542,11 @@ func _family_parcel() -> String:
 	for it: String in r["items"]:
 		(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
 		if it == "recipe_card_family":
-			g.learn_recipe("pancakes")
+			# More Food: the family's recipes come one letter at a time.
+			for rid: String in ["pancakes", "chicken_noodle_soup", "potato_hash"]:
+				if not g.recipes_known.has(rid) and g.content.has("recipes", rid):
+					g.learn_recipe(rid)
+					break
 	return content.fill(str(r["text"]))
 
 

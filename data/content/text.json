@@ -8583,7 +8583,7 @@
   {
    "id": "ui_pantry",
    "text": "Pantry",
-   "_4b": "4b"
+   "_gf": "0.10.21"
   },
   {
    "id": "home_read_chair",
@@ -20751,6 +20751,1026 @@
    "id": "fvs_help_hester",
    "text": "Spend time with Hester after closing",
    "_hb": "0.10.19"
+  },
+  {
+   "id": "hint_x_gate_fire",
+   "text": "X: the camp fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hint_x_gate_woodpile",
+   "text": "X: the woodpile",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hint_x_gate_board",
+   "text": "X: read the campground board",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hint_x_gate_pump",
+   "text": "X: the water pump",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hint_x_gate_before",
+   "text": "X: an old fire ring",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_before",
+   "text": "Mown grass and the stones of an old fire ring, half sunk in the turf. People camped here once. A campground kit would fit nicely.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_fire_title",
+   "text": "The camp fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_sit",
+   "text": "Sit at the fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_cook",
+   "text": "Cook something",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_light",
+   "text": "Light the fire (1 firewood from the pile)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_ash",
+   "text": "Clear the ash",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_leave",
+   "text": "Leave it",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_lit",
+   "text": "You light the fire. The campers' faces turn towards it.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_lit_alone",
+   "text": "You light the fire. It crackles away in the empty camp.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_quiet",
+   "text": "Quiet hours. The fire stays out until morning.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_no_wood",
+   "text": "The woodpile is empty. Bring firewood.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_ash_first",
+   "text": "The fire ring is choked with ash. Clear it first.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_ash_cleared",
+   "text": "You shovel out the ash and lay the stones straight. Ready for tonight.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_stocked",
+   "text": "You stack {n} firewood on the pile. It holds {have} of {most} now.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_pile_full",
+   "text": "The woodpile is full.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_need_firewood",
+   "text": "The woodpile has {have} of {most}. Bring firewood to stack it.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_pump",
+   "text": "You work the pump handle. Cold, clean water gushes out. The campers fill their pots here.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_sit_none",
+   "text": "Nobody's at the fire tonight.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_gc_sing_tonight",
+   "text": "The campers at the gate are planning a sing-along tonight.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_board",
+   "text": "GATE CAMPGROUND\n\nQuiet hours: 22:00 to 07:00. Fires out, lanterns low.\nTomorrow: {forecast}\nWoodpile: {wood}\nTents up tonight: {tents} of 6\n\nPark news: {news}",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_wood_full",
+   "text": "full",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_wood_some",
+   "text": "about half",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_wood_low",
+   "text": "low",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_wood_empty",
+   "text": "empty",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_news_none",
+   "text": "a quiet week",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_news_visitors",
+   "text": "{n} visitors this week so far",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_report_first",
+   "text": "Campers at the gate, at last. The Chief",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pt_sit_gate_fire",
+   "text": "Sit at the camp fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtn_gate_woodpile",
+   "text": "Stock the Gate Woodpile",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtnote_gate_woodpile_0",
+   "text": "The woodpile at the gate campground is getting low. Campers like a fire. The Chief",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtnote_gate_woodpile_1",
+   "text": "Firewood for the gate campground, please. They burned through it last night.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtnote_gate_woodpile_2",
+   "text": "The gate campers asked about wood for tonight's fire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "js_t_gate_woodpile",
+   "text": "Fill the woodpile at the gate campground",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jt_kind_stock_woodpile",
+   "text": "Stock the woodpile",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtn_gate_ash",
+   "text": "Clear the Gate Fire Ring",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtnote_gate_ash_0",
+   "text": "A busy weekend at the gate campground. The fire ring needs the ash cleared. The Chief",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jtnote_gate_ash_1",
+   "text": "The gate fire ring is full of ash after the weekend.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "js_t_gate_ash",
+   "text": "Clear the ash from the gate fire ring",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jt_kind_clear_ash",
+   "text": "Clear the ash",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_ham_cheese_sandwich",
+   "text": "Ham and cheese sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_egg_salad_sandwich",
+   "text": "Egg salad sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_turkey_club",
+   "text": "Turkey club",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_grilled_cheese",
+   "text": "Grilled cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_veggie_wrap",
+   "text": "Veggie wrap",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_mac_cheese",
+   "text": "Mac and cheese pot",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_deli_sandwich",
+   "text": "Any deli sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_soup_tomato",
+   "text": "Tomato soup (cup)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_soup_chicken_noodle",
+   "text": "Chicken noodle soup (cup)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_soup_split_pea",
+   "text": "Split pea soup (cup)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_soup_chili",
+   "text": "Chili (cup)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_shepherds_pie",
+   "text": "Shepherd's pie (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_lasagna",
+   "text": "Lasagna (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_beef_stew",
+   "text": "Beef stew (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_roast_chicken",
+   "text": "Roast chicken dinner (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_pot_pie",
+   "text": "Chicken pot pie (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_pea_risotto",
+   "text": "Spring pea risotto (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_corn_chowder",
+   "text": "Corn chowder (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_pumpkin_soup",
+   "text": "Pumpkin soup (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_prep_winter_chili",
+   "text": "Winter chili (to heat)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rice",
+   "text": "Rice",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_pasta",
+   "text": "Pasta",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_onion",
+   "text": "Onion",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_potato",
+   "text": "Potato",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_carrot",
+   "text": "Carrot",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_tinned_tomatoes",
+   "text": "Tinned tomatoes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_bacon",
+   "text": "Bacon",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chicken",
+   "text": "Chicken",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_ramen_packet",
+   "text": "Instant ramen packet",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_cup_noodles",
+   "text": "Cup noodles",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_granola_bar",
+   "text": "Granola bar",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_jerky",
+   "text": "Beef jerky",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_dried_fruit",
+   "text": "Dried fruit",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_smores_kit",
+   "text": "S'mores kit",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_croissant",
+   "text": "Croissant",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_scone",
+   "text": "Scone",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_cookie",
+   "text": "Cookie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_brownie",
+   "text": "Brownie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_pie_slice",
+   "text": "Slice of pie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_bread_bowl_soup",
+   "text": "Soup in a bread bowl",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_cookie_box",
+   "text": "Dozen cookies",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_whole_pie",
+   "text": "Whole pie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_hot_cross_buns",
+   "text": "Hot cross buns",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_berry_tart",
+   "text": "Berry tart",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_pumpkin_bread",
+   "text": "Pumpkin bread",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_gingerbread",
+   "text": "Gingerbread",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_huevos_rancheros",
+   "text": "Huevos rancheros",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_breakfast_burrito",
+   "text": "Breakfast burrito",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chilaquiles",
+   "text": "Chilaquiles",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_carnitas_tacos",
+   "text": "Carnitas tacos",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chicken_mole",
+   "text": "Chicken mole",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chiles_rellenos",
+   "text": "Chiles rellenos",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_bean_burrito",
+   "text": "Bean and rice burrito",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chips_salsa",
+   "text": "Chips and salsa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_elote",
+   "text": "Elote",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_flan",
+   "text": "Flan",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_mexican_hot_chocolate",
+   "text": "Mexican hot chocolate",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_birria",
+   "text": "Rosa's special: birria",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_sopes",
+   "text": "Rosa's special: sopes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_chicken_tinga",
+   "text": "Rosa's special: chicken tinga",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_carne_asada",
+   "text": "Rosa's special: carne asada",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_cochinita_pibil",
+   "text": "Rosa's special: cochinita pibil",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_tostadas",
+   "text": "Rosa's special: tostadas",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_pambazo",
+   "text": "Rosa's special: pambazo",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_enmoladas",
+   "text": "Rosa's special: enmoladas",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_tlayuda",
+   "text": "Rosa's special: tlayuda",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rosa_special_caldo_de_res",
+   "text": "Rosa's special: caldo de res",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_ramen_bowl",
+   "text": "Bowl of ramen",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_beans_on_toast",
+   "text": "Beans on toast",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_foil_potatoes",
+   "text": "Foil-packet potatoes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_eggs_bacon",
+   "text": "Campfire eggs and bacon",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_toasted_sandwich",
+   "text": "Toasted sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_smores",
+   "text": "S'mores",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_vegetable_soup",
+   "text": "Vegetable soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_chicken_noodle_soup",
+   "text": "Chicken noodle soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_grilled_cheese_tomato",
+   "text": "Grilled cheese and tomato soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_potato_hash",
+   "text": "Potato hash",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_beef_stew",
+   "text": "Beef stew",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_rice_beans",
+   "text": "Rice and beans",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_baked_apples",
+   "text": "Baked apples",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_mac_cheese_home",
+   "text": "Mac and cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pantry_title",
+   "text": "The pantry",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pantry_open",
+   "text": "Open the pantry",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pantry_pack",
+   "text": "Pack a lunch: {item}",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pantry_ready",
+   "text": "{n} ready meals",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_pantry_packed",
+   "text": "You pack the {item} for later.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_pantry_only_food",
+   "text": "Only food and cooking things go in the pantry.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_pantry_full",
+   "text": "The pantry's full. Some of it will have to wait in your pack.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_leftover",
+   "text": "There's enough for two. The second {item} goes in the pantry.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_sent_to_pantry",
+   "text": "No room in your pack: {name} will send the {item} up to the station pantry by 18:00.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_pantry_delivered",
+   "text": "A delivery came to the station: {items} in the pantry.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_needs_heat",
+   "text": "That needs heating first, at a stove or a fire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_heated",
+   "text": "You heat the {item} through.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_needs_hot_water",
+   "text": "Cup noodles need hot water: a stove, a fire or a thermos.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_for_cooking",
+   "text": "That's for cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_opened",
+   "text": "You open the {box}: {n} {item}.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "msg_cook_need_stove",
+   "text": "That one wants a proper stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_bake_left",
+   "text": "{n} left",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_bake_saved",
+   "text": "saved for you",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_sold_out",
+   "text": "{item}: sold out today. Back tomorrow morning.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_wren_saved",
+   "text": "\"Saved you one, love. Don't tell the mayor.\"",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_rosa_bigger",
+   "text": "Rosa gives you the bigger plate.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_soup_of_day",
+   "text": "Soup of the day",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "fx_cold_days",
+   "text": "cold days",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "fx_heat_at_home",
+   "text": "heat at home",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gc_share_plate",
+   "text": "A camper hands you a plate of {item}. \"Go on, we made too much.\" You eat with them by the fire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_use_cookie_box",
+   "text": "twelve cookies",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_use_whole_pie",
+   "text": "eight slices",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_use_ramen_packet",
+   "text": "cook at a stove or fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_use_smores_kit",
+   "text": "toast at a fire",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_vegetable_soup",
+   "text": "Vegetable soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_card_vegetable_soup",
+   "text": "Recipe card: vegetable soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_chicken_noodle_soup",
+   "text": "Chicken noodle soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_grilled_cheese_tomato",
+   "text": "Grilled cheese and tomato soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_card_grilled_cheese_tomato",
+   "text": "Recipe card: grilled cheese and tomato soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_potato_hash",
+   "text": "Potato hash",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_beef_stew",
+   "text": "Beef stew",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_card_beef_stew",
+   "text": "Recipe card: beef stew",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_rice_beans",
+   "text": "Rice and beans",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_baked_apples",
+   "text": "Baked apples",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_mac_cheese_home",
+   "text": "Mac and cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_card_mac_cheese_home",
+   "text": "Recipe card: mac and cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_ramen",
+   "text": "Ramen",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_beans_on_toast",
+   "text": "Beans on toast",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_foil_potatoes",
+   "text": "Foil-packet potatoes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_eggs_bacon",
+   "text": "Campfire eggs and bacon",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_toasted_sandwich",
+   "text": "Toasted sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_smores",
+   "text": "S'mores",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hint_x_pantry",
+   "text": "X: the pantry ({n} ready meals)",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wb_teach_rice_beans",
+   "text": "Rosa slides a card across the counter. \"Rice and beans. My mother's way. Don't change anything.\" You know how to make rice and beans now.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wb_teach_baked_apples",
+   "text": "Wren writes on a napkin. \"Baked apples. Oats, sugar, a hot oven, and patience.\" You know how to make baked apples now.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wb_teach_rosa",
+   "text": "Rosa teaches you one of hers.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "shop_send_pantry",
+   "text": "Pack full: it goes to the pantry",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_ramen",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_beans_on_toast",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_foil_potatoes",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_eggs_bacon",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_toasted_sandwich",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_smores",
+   "text": "A hot bite by any campfire.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_vegetable_soup",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_card_vegetable_soup",
+   "text": "Read it to learn the recipe for the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_chicken_noodle_soup",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_grilled_cheese_tomato",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_card_grilled_cheese_tomato",
+   "text": "Read it to learn the recipe for the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_potato_hash",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_beef_stew",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_card_beef_stew",
+   "text": "Read it to learn the recipe for the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_rice_beans",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_baked_apples",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "recipe_use_mac_cheese_home",
+   "text": "A proper meal from the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_card_mac_cheese_home",
+   "text": "Read it to learn the recipe for the station stove.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_rice",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_pasta",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_onion",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_potato",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_tinned_tomatoes",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_bacon",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_chicken",
+   "text": "For cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "item_desc_deli_sandwich",
+   "text": "Any sandwich from the deli counter.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "kind_group",
+   "text": "Any of a kind",
+   "_gf": "0.10.21"
   }
  ]
 }

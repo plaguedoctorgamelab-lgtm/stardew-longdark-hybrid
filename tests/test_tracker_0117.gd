@@ -138,7 +138,7 @@ func test_first_lines_fit_where_they_are(t: TestCase) -> void:
 	t.equal(str(s.town.choose_line("rosa", true)["id"]), "rosa_intro_out", "Rosa in the street asks you round")
 	t.equal(str(s.town.choose_line("wren", true)["id"]), "wren_intro_out", "Wren too")
 	var r := s.content.row("routines", "rosa")
-	t.check((r["default"] as Array).any(func(e: Array) -> bool: return str(e[1]) == "grocery"), "Rosa's morning is at the grocery")
+	t.check((r["default"] as Array).any(func(e: Array) -> bool: return str(e[1]) == "casa_luna"), "Rosa's morning is at Casa Luna (More Food: breakfast from 8)")
 	t.check(not (r["default"] as Array).any(func(e: Array) -> bool: return str(e[1]) == "main_street"), "not standing on Main Street")
 
 

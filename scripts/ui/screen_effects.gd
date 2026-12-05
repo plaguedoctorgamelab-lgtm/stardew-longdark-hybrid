@@ -17,7 +17,7 @@ uniform float radius = 0.0;
 uniform vec2 center2 = vec2(240.0, 135.0);
 uniform float radius2 = 0.0;
 uniform vec2 size = vec2(480.0, 270.0);
-uniform vec4 glows[8];
+uniform vec4 glows[16];
 uniform int glow_count = 0;
 void fragment() {
 	vec2 p = UV * size;
@@ -26,7 +26,7 @@ void fragment() {
 	float d2 = distance(p, center2);
 	float lit2 = radius2 > 0.0 ? 1.0 - smoothstep(radius2 * 0.4, radius2, d2) : 0.0;
 	lit = max(lit, lit2);
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < 16; i++) {
 		if (i >= glow_count) { break; }
 		float dg = distance(p, glows[i].xy);
 		lit = max(lit, glows[i].w * (1.0 - smoothstep(glows[i].z * 0.3, glows[i].z, dg)));
@@ -154,12 +154,12 @@ func _process(delta: float) -> void:
 	tm.set_shader_parameter("center2", fire_screen)
 	tm.set_shader_parameter("radius2", t.num("camp.fire_light_tiles") * 16.0 * (0.95 + 0.05 * sin(Time.get_ticks_msec() / 90.0)) if fire_on else 0.0)
 	var gl: Array[Vector4] = []
-	for g in glows.slice(0, 8):
+	for g in glows.slice(0, 16):
 		gl.append(g)
-	while gl.size() < 8:
+	while gl.size() < 16:
 		gl.append(Vector4.ZERO)
 	tm.set_shader_parameter("glows", gl)
-	tm.set_shader_parameter("glow_count", mini(glows.size(), 8))
+	tm.set_shader_parameter("glow_count", mini(glows.size(), 16))
 	var fm: ShaderMaterial = fog_rect.material
 	var vis := visibility_tiles()
 	last_visibility_px = vis * 16.0

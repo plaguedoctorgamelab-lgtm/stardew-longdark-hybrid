@@ -682,6 +682,55 @@
      "n": 30
     }
    ]
+  },
+  {
+   "id": "gate_woodpile",
+   "type": "upkeep",
+   "check": "gate_wood_low",
+   "name": "jtn_gate_woodpile",
+   "notes": [
+    "jtnote_gate_woodpile_0",
+    "jtnote_gate_woodpile_1",
+    "jtnote_gate_woodpile_2"
+   ],
+   "size": "small",
+   "steps": [
+    {
+     "kind": "stock_woodpile",
+     "label": "js_t_gate_woodpile"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 15
+    }
+   ],
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gate_ash",
+   "type": "upkeep",
+   "check": "gate_ash",
+   "name": "jtn_gate_ash",
+   "notes": [
+    "jtnote_gate_ash_0",
+    "jtnote_gate_ash_1"
+   ],
+   "size": "small",
+   "steps": [
+    {
+     "kind": "clear_ash",
+     "label": "js_t_gate_ash"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 10
+    }
+   ],
+   "_gf": "0.10.21"
   }
  ]
 }

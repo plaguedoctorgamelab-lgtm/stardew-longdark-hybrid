@@ -565,6 +565,12 @@ func _night_glows() -> Array[Vector4]:
 		if at.x < -80 or at.y < -80 or at.x > VIEW.x + 80 or at.y > VIEW.y + 80:
 			continue
 		out.append(Vector4(at.x, at.y, t.num("light.building_glow_tiles") * TILE, t.num("light.building_glow_strength")))
+	# Gate Campground: the fire, the tents lit from inside, the lanterns.
+	for gl: Array in session.gate_camp.glows():
+		var at := xf * ((gl[0] as Vector2) * TILE)
+		if at.x < -80 or at.y < -80 or at.x > VIEW.x + 80 or at.y > VIEW.y + 80:
+			continue
+		out.append(Vector4(at.x, at.y, float(gl[1]) * TILE, float(gl[2])))
 	return out
 
 

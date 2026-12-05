@@ -54,6 +54,9 @@ func recipes() -> Array[String]:
 				continue
 			if tab != "all" and str(r["station"]) != tab:
 				continue
+			# More Food: the stove's own recipes aren't for a campfire.
+			if tab == "fire" and session.food.hidden_here(r):
+				continue
 			out.append(id)
 	return out
 

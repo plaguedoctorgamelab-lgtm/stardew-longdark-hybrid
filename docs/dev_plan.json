@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "5 December 2026",
- "now": "Mark's Gate Campground and More Food specs are in. Art Request 39 (0.10.20) asks for the gate campground, the pantry, the grocery deli, the bakery case, about 75 food icons and campfire cooking; the build starts when the sheets come back.",
- "next": "Build the Gate Campground (3 stages), then More Food (4 stages), once AR39's art is in; Mark's play test of 0.10.19 meanwhile; then Phase 8, Year one polish.",
+ "now": "0.10.21: the Gate Campground (all 3 stages) and More Food (all 4 stages) are built with Mark's AR39 art, ready for Mark's play test.",
+ "next": "Mark's play test of 0.10.21 (and 0.10.19's Hester and Books); fixes from the tracker; then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -126,31 +126,31 @@
     },
     {
      "name": "Gate Campground 1: the pad and the kit (corner, spur trail, campers)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "Gate Campground 2: evenings (sitting at the fire, stories, tunes, sing-along)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "Gate Campground 3: upkeep and polish (woodpile, ash, litter, notice board)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "More Food 1: the station pantry (40 slots, leftovers, pack a lunch)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "More Food 2: the grocery (deli, prepared meals, staples, ramen, snacks)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "More Food 3: the Percolator Café & Bakery and Casa Luna menus",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "More Food 4: food in the park (campfire cooking, new recipes, campers share)",
-     "status": "art"
+     "status": "testing"
     }
    ]
   },

@@ -95,6 +95,133 @@
     6
    ],
    "_why": "0.9.6: the open meadow at the north of the gate area, by the trail north"
+  },
+  {
+   "id": "gate_campground",
+   "site": "gate",
+   "facility": "campground",
+   "pos": [
+    7,
+    1418
+   ],
+   "size": [
+    10,
+    6
+   ],
+   "gate_camp": true,
+   "tents": 6,
+   "parties": 2,
+   "spur": [
+    [
+     10,
+     1424
+    ],
+    [
+     10,
+     1440
+    ]
+   ],
+   "camp": {
+    "tents": [
+     [
+      1.2,
+      1.9
+     ],
+     [
+      3.4,
+      1.4
+     ],
+     [
+      6.4,
+      1.4
+     ],
+     [
+      8.7,
+      1.9
+     ],
+     [
+      1.1,
+      4.3
+     ],
+     [
+      9.0,
+      4.4
+     ]
+    ],
+    "tent_art": [
+     "obj_tent_a",
+     "obj_tent_b",
+     "obj_tent_c",
+     "obj_tent_a",
+     "obj_tent_c",
+     "obj_tent_b"
+    ],
+    "fire": [
+     5.0,
+     3.6
+    ],
+    "benches": [
+     [
+      3.4,
+      3.5
+     ],
+     [
+      6.6,
+      3.5
+     ],
+     [
+      5.0,
+      4.8
+     ]
+    ],
+    "pump": [
+     8.5,
+     5.8
+    ],
+    "woodpile": [
+     1.4,
+     5.9
+    ],
+    "board": [
+     6.6,
+     5.9
+    ],
+    "lanterns": [
+     [
+      2.5,
+      5.5
+     ],
+     [
+      7.7,
+      2.6
+     ]
+    ],
+    "library": [
+     4.9,
+     5.9
+    ],
+    "before": [
+     5.0,
+     3.6
+    ]
+   },
+   "_why": "0.10.21: Gate Campground spec, in the clearing's north-west corner; a spur of trail down to the station trail",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gate_camp_bathroom",
+   "site": "gate",
+   "facility": "bathroom",
+   "pos": [
+    17,
+    1419
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "_why": "0.10.21: Gate Campground spec, the bathroom pad beside it",
+   "_gf": "0.10.21"
   }
  ]
 }

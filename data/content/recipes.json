@@ -669,6 +669,240 @@
    },
    "learned": "start",
    "_7b": "0.10.3"
+  },
+  {
+   "id": "ramen",
+   "name": "recipe_ramen",
+   "station": "fire",
+   "inputs": {
+    "ramen_packet": 1
+   },
+   "result": {
+    "item": "ramen_bowl",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beans_on_toast",
+   "name": "recipe_beans_on_toast",
+   "station": "fire",
+   "inputs": {
+    "tin_of_beans": 1,
+    "loaf": 1
+   },
+   "result": {
+    "item": "beans_on_toast",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "foil_potatoes",
+   "name": "recipe_foil_potatoes",
+   "station": "fire",
+   "inputs": {
+    "potato": 2,
+    "onion": 1,
+    "butter": 1
+   },
+   "result": {
+    "item": "foil_potatoes",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "eggs_bacon",
+   "name": "recipe_eggs_bacon",
+   "station": "fire",
+   "inputs": {
+    "eggs": 1,
+    "bacon": 1
+   },
+   "result": {
+    "item": "eggs_bacon",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "toasted_sandwich",
+   "name": "recipe_toasted_sandwich",
+   "station": "fire",
+   "inputs": {
+    "deli_sandwich": 1
+   },
+   "result": {
+    "item": "toasted_sandwich",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "smores",
+   "name": "recipe_smores",
+   "station": "fire",
+   "inputs": {
+    "smores_kit": 1
+   },
+   "result": {
+    "item": "smores",
+    "count": 1
+   },
+   "learned": "start",
+   "campfire": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "vegetable_soup",
+   "name": "recipe_vegetable_soup",
+   "station": "fire",
+   "inputs": {
+    "carrot": 1,
+    "potato": 1,
+    "onion": 1
+   },
+   "result": {
+    "item": "vegetable_soup",
+    "count": 1
+   },
+   "learned": "card",
+   "stove_only": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken_noodle_soup",
+   "name": "recipe_chicken_noodle_soup",
+   "station": "fire",
+   "inputs": {
+    "chicken": 1,
+    "pasta": 1,
+    "carrot": 1
+   },
+   "result": {
+    "item": "chicken_noodle_soup",
+    "count": 1
+   },
+   "learned": "letter",
+   "stove_only": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "grilled_cheese_tomato",
+   "name": "recipe_grilled_cheese_tomato",
+   "station": "fire",
+   "inputs": {
+    "loaf": 1,
+    "cheese": 1,
+    "tinned_tomatoes": 1
+   },
+   "result": {
+    "item": "grilled_cheese_tomato",
+    "count": 1
+   },
+   "learned": "card",
+   "stove_only": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "potato_hash",
+   "name": "recipe_potato_hash",
+   "station": "fire",
+   "inputs": {
+    "potato": 2,
+    "onion": 1,
+    "eggs": 1
+   },
+   "result": {
+    "item": "potato_hash",
+    "count": 1
+   },
+   "learned": "letter",
+   "stove_only": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beef_stew",
+   "name": "recipe_beef_stew",
+   "station": "fire",
+   "inputs": {
+    "potato": 1,
+    "carrot": 1,
+    "onion": 1,
+    "tinned_tomatoes": 1
+   },
+   "result": {
+    "item": "beef_stew",
+    "count": 1
+   },
+   "learned": "card",
+   "stove_only": true,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rice_beans",
+   "name": "recipe_rice_beans",
+   "station": "fire",
+   "inputs": {
+    "rice": 1,
+    "tin_of_beans": 1,
+    "onion": 1
+   },
+   "result": {
+    "item": "rice_beans",
+    "count": 1
+   },
+   "learned": "person",
+   "stove_only": true,
+   "teacher": "rosa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "baked_apples",
+   "name": "recipe_baked_apples",
+   "station": "fire",
+   "inputs": {
+    "apple": 2,
+    "oats": 1,
+    "sugar": 1
+   },
+   "result": {
+    "item": "baked_apples",
+    "count": 1
+   },
+   "learned": "person",
+   "stove_only": true,
+   "teacher": "wren",
+   "hearts": 6,
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mac_cheese_home",
+   "name": "recipe_mac_cheese_home",
+   "station": "fire",
+   "inputs": {
+    "pasta": 1,
+    "cheese": 1,
+    "milk": 1
+   },
+   "result": {
+    "item": "mac_cheese_home",
+    "count": 1
+   },
+   "learned": "card",
+   "stove_only": true,
+   "_gf": "0.10.21"
   }
  ]
 }

@@ -141,6 +141,8 @@ var meet: Meeting                    # Talking and Favors, stage 2: waves, signs
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
 var slow: SlowTime                   # Talking and Favors, stage 4: Spend time, invitations, park trips, postcards, the Hour
 var weird: Weird                     # Talking and Favors, stage 5: oddities, strange sides, mysteries (spoilers)
+var food: Food                       # More Food spec: the pantry, deliveries, the shops' daily food, campfire and stove recipes
+var gate_camp: GateCamp              # Gate Campground spec: the campground in the clearing's north-west corner
 var quill: Bookshop                  # Hester and Books: Quill & Cobweb, readers and book chats, Hester's romance and hints
 var archive: Archive                 # Hester and Books: the Historical Society's research, folders and old maps
 var radio_day: int = -1              # the day the ranger last heard the forecast
@@ -254,6 +256,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	clock.day_end_reached.connect(_on_day_end)
 	needs.ran_out.connect(_on_ran_out)
 	park = Park.new(self)
+	gate_camp = GateCamp.new(self)
+	food = Food.new(self)
 	land_changed.connect(func(_t: Vector2i) -> void:
 		park.net.mark_dirty()
 		_reach_cache.clear())
@@ -380,6 +384,8 @@ func new_game(new_seed: int = -1) -> void:
 	_reach_cache.clear()
 	bench_boxes = {}
 	recipes_new.clear()
+	gate_camp.new_game()
+	food.new_game()
 	park.new_game()
 	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
 	_near_place = ""
@@ -486,6 +492,8 @@ func to_dict() -> Dictionary:
 		"slow": slow.to_dict(),
 		"weird": weird.to_dict(),
 		"quill": quill.to_dict(),
+		"gate_camp": gate_camp.to_dict(),
+		"food": food.to_dict(),
 		"archive": archive.to_dict(),
 		"life": life.to_dict(),
 		"fortune": fortune.to_dict(),
@@ -607,6 +615,10 @@ func from_dict(d: Dictionary) -> void:
 	_trembling = false
 	_sensing = false
 	_apply_seasons()
+	# Gate Campground: a save from before has a full woodpile and the pad ready to build.
+	gate_camp.from_dict(d.get("gate_camp", {}))
+	# More Food: a save from before has nothing on its way.
+	food.from_dict(d.get("food", {}))
 	park.from_dict(d.get("park", {}))
 	_reach_cache.clear()
 	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
@@ -851,6 +863,7 @@ func process(real_delta: float) -> void:
 		message.emit(favors.repair_note)
 		favors.repair_note = ""
 	quill.update(real_delta)
+	food.update()
 	if in_town:
 		meet.update(real_delta)
 		weird.update(real_delta)
@@ -995,6 +1008,18 @@ func read_book_item(item: String) -> void:
 		return
 	_pastime_pick = "read"
 	choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_read_book", {"book": content.row("ranger_books", id)["title"]})}), pastimes.length_options())
+
+
+## Asks how long for one pastime (the gate campground's fire).
+func request_pastime_id(id: String) -> void:
+	if pastimes.is_active():
+		return
+	var why := pastimes.problem(id)
+	if why != "":
+		message.emit(content.text("msg_gc_sit_none") if id == "sit_gate_fire" else content.text("pt_cant_now"))
+		return
+	_pastime_pick = id
+	choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + id)}), pastimes.length_options())
 
 
 ## Phase 7b: T, pass some time quietly: what can be done here and now.
@@ -1683,6 +1708,7 @@ func enter_town_room(place: String) -> void:
 	town_inside = place
 	interior_pos = (shops.rooms[place] as InteriorLayout).entry
 	facing = FACING_UP
+	food.on_enter_room(place)
 	town_changed.emit(true)
 	message.emit(place_line(place))
 	if place == MooseBeaver.PLACE:
@@ -2689,7 +2715,7 @@ func _interact_inside() -> void:
 		"range":
 			cooking_opened.emit()
 		"pantry":
-			storage_opened.emit(content.text("ui_pantry"), home.pantry)
+			food.pantry_x()
 		"reading_chair":
 			needs.add_energy(tuning.num("home.reading_chair_energy"))
 			pass_minutes(tuning.integer("home.reading_chair_minutes"))
@@ -2896,6 +2922,9 @@ func _landed(tool: String, res: Dictionary) -> void:
 
 func eat(item: String, from: Inventory = null) -> bool:
 	var inv := from if from != null else backpack
+	# More Food: a box opens, a staple is for cooking, a meal to heat.
+	if from == null and inv.has(item) and food.before_eat(item):
+		return false
 	if not content.has("foods", item) or not inv.remove(item, 1):
 		return false
 	var food := content.row("foods", item).duplicate()
@@ -3080,6 +3109,8 @@ func near_lit_fire() -> bool:
 	if is_indoors():
 		return false
 	if park.fire_ring_lit_near(outdoor_pos, tuning.num("camp.fire_radius_tiles")):
+		return true
+	if gate_camp.near_lit_fire(outdoor_pos, tuning.num("camp.fire_radius_tiles")):
 		return true
 	if not campfire_lit():
 		return false
@@ -3686,6 +3717,9 @@ func recipes_at(station: String) -> Array:
 	return content.rows("recipes").filter(func(r: Dictionary) -> bool:
 		if station == "workbench":
 			return r["station"] == "workbench" or r["station"] == "anywhere"
+		# More Food: the stove's own recipes aren't for a campfire.
+		if station == "fire" and food.hidden_here(r):
+			return false
 		return r["station"] == station)
 
 
@@ -3733,12 +3767,22 @@ func stores_in_reach() -> Array[Inventory]:
 		out.append(bench_boxes[location])
 	if structures.shelves.has(location):
 		out.append(structures.shelves[location])
+	# More Food: the station's pantry, wherever the ranger stands inside.
+	if location == Home.STATION:
+		out.append(home.pantry)
 	return out
 
 
 ## How many of an item are at hand: the backpack, and inside a building
 ## every container there, without moving anything.
 func have(item: String) -> int:
+	# More Food: "any deli sandwich" counts each kind.
+	var group := food.members(item)
+	if not group.is_empty():
+		var g := 0
+		for m: String in group:
+			g += have(m)
+		return g
 	var n := backpack.count(item)
 	for inv: Inventory in stores_in_reach():
 		n += inv.count(item)
@@ -3757,8 +3801,20 @@ func has_tool(family: String) -> bool:
 ## Takes n of an item: from the backpack first, then the workbench's box,
 ## then the room's other containers.
 func _take(item: String, n: int) -> void:
+	var group := food.members(item)
+	if not group.is_empty():
+		var want := n
+		for m: String in group:
+			var k := mini(want, have(m))
+			if k > 0:
+				_take(m, k)
+				want -= k
+		return
 	var left := n
 	var from: Array = [backpack, bench_box()]
+	# More Food: cooking in the station uses the pantry first.
+	if location == Home.STATION:
+		from.push_front(home.pantry)
 	from.append_array(stores_in_reach())
 	for inv: Inventory in from:
 		if inv == null or left <= 0:
@@ -3799,6 +3855,8 @@ func craft_problem(recipe_id: String) -> String:
 		return "msg_craft_missing"
 	if not station_ok(r["station"]):
 		return "msg_cook_need_fire" if r["station"] == "fire" else "msg_craft_need_workbench"
+	if food.hidden_here(r):
+		return "msg_cook_need_stove"
 	if r.has("tool") and not has_tool(str(r["tool"])):
 		return "msg_craft_need_tool"
 	if r.has("refit"):
@@ -3895,6 +3953,7 @@ func craft(recipe_id: String) -> bool:
 	if r["station"] == "fire":
 		skills.act("cook")
 		_cooked_7b(r)
+		food.on_cooked(r)
 	elif r["station"] == "workbench":
 		skills.act("workbench")
 	_check_ideas()
@@ -4352,6 +4411,14 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind == "yr_wisp":
 		if option_id != "":
 			year.travel(option_id)
+		return
+	if kind == "gate_fire":
+		if option_id != "":
+			gate_camp.answer(option_id)
+		return
+	if kind == "pantry":
+		if option_id != "":
+			food.answer(option_id)
 		return
 	if kind == "pastime":
 		_pastime_pick = option_id
@@ -5860,6 +5927,9 @@ func _park_interact() -> bool:
 	var lt := litter_in_reach()
 	if lt.x >= 0:
 		pick_litter(lt)
+		return true
+	# Gate Campground: its fire, woodpile, board and pump.
+	if gate_camp.interact():
 		return true
 	var th := thing_in_reach()
 	if th.x >= 0:

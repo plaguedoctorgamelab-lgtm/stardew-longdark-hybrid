@@ -137,6 +137,7 @@ func new_game() -> void:
 	raid_today = {}
 	gift_shelf.clear()
 	_apply_footprints()
+	_gate_ground()
 	net.mark_dirty()
 	sim_day = today()
 	sim_minute = float(clock.minute)
@@ -145,6 +146,16 @@ func new_game() -> void:
 	_plan_arrivals()
 	morning_lines = []
 	changed.emit()
+
+
+## Gate Campground spec: the corner's spur of trail, in new games and old saves.
+func _gate_ground() -> void:
+	if s().gate_camp != null:
+		s().gate_camp.apply_ground()
+
+
+func _gate(home: String) -> bool:
+	return home == GateCamp.PAD
 
 
 func _reset_week() -> void:
@@ -360,6 +371,7 @@ func from_dict(d: Dictionary) -> void:
 	gift_shelf.from_array(d.get("gift_shelf", []))
 	morning_lines = []
 	_apply_footprints()
+	_gate_ground()
 	net.mark_dirty()
 	_seed_rng()
 	for p: Dictionary in parties:
@@ -861,6 +873,8 @@ func camp_homes() -> Dictionary:
 	for pad: String in built_pads("campground") + built_pads("campground_big"):
 		if fac_closed(pad):
 			continue
+		if _gate(pad) and not s().gate_camp.has_room():
+			continue
 		var n := pad_node(pad)
 		if n.x >= 0 and travel(g, n) != INF:
 			out[pad] = n
@@ -1023,6 +1037,8 @@ func _plan_arrivals() -> void:
 	var latest := latest_day_start()
 	for a: Dictionary in carry:
 		a["minute"] = rng.randi_range(tuning.integer("visitors.arrive_from"), latest)
+		if _gate(str(a.get("home", ""))):
+			a["minute"] = rng.randi_range(tuning.integer("gate_camp.arrive_from"), tuning.integer("gate_camp.arrive_until"))
 		schedule.append(a)
 	carry = []
 	var e := expected_visitors()
@@ -1070,15 +1086,27 @@ func _plan_arrivals() -> void:
 			# The big campground has room for three parties: three times the chance.
 			var homes_w := []
 			for hk: String in homes:
-				for i in int(fac_row(hk).get("parties", 1)):
+				if _gate(hk) and not s().gate_camp.has_room():
+					continue
+				for i in int(pad_row(hk).get("parties", fac_row(hk).get("parties", 1))):
 					homes_w.append(hk)
 			if str(r.get("needs", "")) == "campground_big":
 				homes_w = homes_w.filter(func(k: String) -> bool: return str(pad_row(k)["facility"]) == "campground_big")
+			if homes_w.is_empty():
+				n += size
+				kinds.erase(kind)
+				continue
 			home = homes_w[rng.randi() % homes_w.size()]
 			var fn: Array = fac_row(home).get("nights", [])
 			if fn.size() == 2 and str(r.get("needs", "")) != "campground_big":
 				nights = rng.randi_range(int(fn[0]), int(fn[1]))
-		schedule.append({"minute": rng.randi_range(tuning.integer("visitors.arrive_from"), latest), "kind": kind, "size": size, "home": home, "nights": nights})
+		var at_min := rng.randi_range(tuning.integer("visitors.arrive_from"), latest)
+		# Gate Campground spec: campers here come in the afternoon, stay a
+		# night, and one party in four a second.
+		if _gate(home):
+			at_min = rng.randi_range(tuning.integer("gate_camp.arrive_from"), tuning.integer("gate_camp.arrive_until"))
+			nights = 2 if rng.randf() < tuning.num("gate_camp.second_night_chance") else 1
+		schedule.append({"minute": at_min, "kind": kind, "size": size, "home": home, "nights": nights})
 	schedule.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minute"]) < int(b["minute"]))
 
 
@@ -1229,7 +1257,7 @@ func _plan_first_day(p: Dictionary) -> void:
 			var home := _home_node(p)
 			legs.append(_leg(home, "pitch", str(p["home"])))
 			var arrive := now + travel(g, home) + dwell("pitch")
-			var site := _choose(sites_in_reach(home, arrive))
+			var site := "" if _gate(str(p["home"])) else _choose(sites_in_reach(home, arrive))
 			if site != "":
 				legs.append(_leg(place_node(site), "visit", site))
 				p["dest"] = site
@@ -1248,8 +1276,12 @@ func _plan_first_day(p: Dictionary) -> void:
 func _plan_camp_day(p: Dictionary) -> void:
 	var home := _home_node(p)
 	var start := tuning.num("visitors.cabin_day_start" if p["home"] == "cabin" else "visitors.camp_day_start")
+	var gate := _gate(str(p["home"]))
+	if gate:
+		# Up and away between 7:00 and 10:00; a second night's party has a day out first.
+		start = float(rng.randi_range(tuning.integer("gate_camp.wake_from"), tuning.integer("gate_camp.wake_until")))
 	var legs := [_leg(home, "wake")]
-	var site := _choose(sites_in_reach(home, start))
+	var site := "" if gate and int(p["nights"]) <= 0 else _choose(sites_in_reach(home, start))
 	if site != "":
 		legs.append(_leg(place_node(site), "visit", site))
 		p["dest"] = site
@@ -1357,6 +1389,8 @@ var _net_seen: int = -1
 
 
 func _ten_minutes() -> void:
+	if s().gate_camp != null and sim_day == today():
+		s().gate_camp.ten_minutes(int(sim_minute))
 	for t: Vector2i in things_with("fire"):
 		if int(things[t]["lit"]) > 0:
 			things[t]["lit"] = maxi(0, int(things[t]["lit"]) - 10)
@@ -1633,6 +1667,8 @@ func _arrive(p: Dictionary) -> void:
 			_drop_trash(p, site)
 			wait = dwell("fish")
 		"pitch":
+			if _gate(str(p["home"])):
+				s().gate_camp.pitch(p)
 			events.append({"type": "camped", "place": _home_place(p)})
 			_use_bathrooms(p, _home_place(p))
 			wait = dwell("pitch")
@@ -1869,6 +1905,8 @@ func _finish_day(day: int) -> void:
 
 func _night(day: int) -> void:
 	var price_camp := _price("camping")
+	if s().gate_camp != null:
+		s().gate_camp.night(day, parties.filter(func(q: Dictionary) -> bool: return _gate(str(q["home"])) and q["state"] != "lost" and q["state"] != "done"))
 	for p: Dictionary in parties:
 		if p["state"] == "lost":
 			continue
@@ -2491,6 +2529,11 @@ func _weekly_report() -> void:
 		m = float(week["mood_sum"]) / int(week["mood_n"])
 	var lines_ids := content.rows("chief_letters").filter(func(r: Dictionary) -> bool: return r["kind"] == ("report_line" if int(week["visitors"]) > 0 else "report_line_quiet"))
 	var line := content.text(lines_ids[rng.randi() % lines_ids.size()]["text"])
+	var gate_line: String = s().gate_camp.report_line() if s().gate_camp != null else ""
+	if gate_line != "":
+		line = gate_line + "
+
+" + line
 	var card := str(week.get("best_card", ""))
 	var text := content.text("chief_report", {"visitors": int(week["visitors"]), "income": inc, "spending": out, "lines": "\n".join(lines), "mood": mood_word(m), "card": card if card != "" else content.text("card_none"), "line": line})
 	if int(week["bath_days"]) >= tuning.integer("money.week_days") and int(week["dirty_days"]) == 0:

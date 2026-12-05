@@ -3,25 +3,27 @@
  "rows": [
   {
    "id": "percolator",
-   "name": "The Percolator",
+   "name": "The Percolator Café & Bakery",
    "keeper": "wren",
    "open": 300,
    "close": 1080,
    "closed": [
     "wed"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_gf": "0.10.21"
   },
   {
    "id": "casa_luna",
    "name": "Casa Luna",
    "keeper": "rosa",
-   "open": 660,
+   "open": 480,
    "close": 1320,
    "closed": [
     "mon"
    ],
-   "kind": "shop"
+   "kind": "shop",
+   "_gf": "0.10.21"
   },
   {
    "id": "outfitters",

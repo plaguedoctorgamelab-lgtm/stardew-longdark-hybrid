@@ -1137,7 +1137,7 @@
   "home": {
     "note": "Phase 4 Spec, Station upgrades and Decorating.",
     "build_days": 3,
-    "pantry_slots": 24,
+    "pantry_slots": 40,
     "reading_chair_energy": 40,
     "reading_chair_minutes": 30
   },
@@ -1739,5 +1739,59 @@
     "taste_intro_weight": 2.0,
     "returned_points": 10,
     "unread_points": 30
+  },
+  "gate_camp": {
+    "note": "Gate Campground spec: arrivals 15:00-18:00 and leaving 07:00-10:00 (minutes), 1 in 4 stay a second night, quiet hours 22:00-07:00; the woodpile holds 20, a busy night burns 4 (1 a party); an empty pile costs a camper's mood 1, never below content; the sing-along about weekly in summer; a story about 1 evening in 3; lights go out one by one every lights_out_step minutes after 22:00.",
+    "arrive_from": 900,
+    "arrive_until": 1080,
+    "wake_from": 420,
+    "wake_until": 600,
+    "second_night_chance": 0.25,
+    "quiet_from": 1320,
+    "quiet_until": 420,
+    "evening_from": 1080,
+    "wood_most": 20,
+    "wood_start": 20,
+    "wood_per_party": 1,
+    "wood_busy_night": 4,
+    "wood_low": 6,
+    "empty_mood": -1,
+    "sing_mood": 1,
+    "sing_chance": 0.25,
+    "story_share": 0.34,
+    "tune_share": 0.25,
+    "ash_weekend_parties": 4,
+    "sit_reach_tiles": 2.6,
+    "piece_reach_tiles": 1.4,
+    "fire_light_minutes": 120,
+    "glow_fire_tiles": 4.5,
+    "glow_tent_tiles": 1.8,
+    "glow_lantern_tiles": 2.2,
+    "lights_out_step": 12
+  },
+  "food": {
+    "note": "More Food spec: two portions from a station supper (one to the pantry), deliveries by 18:00, prepared meals heat in 5 minutes, 4 of each morning bake until noon (the town buys them up from 7:30), Wren saves one from 4 hearts, Rosa's bigger plate (+25%) from 4 hearts, a camper shares a plate 1 evening in 4, lunch is packed before 11:00; cold days for the bread bowl.",
+    "leftover_portions": 2,
+    "send_by": 1080,
+    "heat_minutes": 5,
+    "bakes_per_day": 4,
+    "bake_sellout_from": 450,
+    "bake_until": 720,
+    "saved_hearts": 4,
+    "rosa_hearts": 4,
+    "rosa_bigger": 0.25,
+    "share_chance": 0.25,
+    "pack_before": 660,
+    "cold_seasons": [
+      "autumn",
+      "winter"
+    ],
+    "cold_weathers": [
+      "rain",
+      "storm",
+      "snow",
+      "blizzard",
+      "fog"
+    ]
   }
 }

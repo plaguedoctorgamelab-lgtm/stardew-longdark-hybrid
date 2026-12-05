@@ -2842,6 +2842,699 @@
    "stack": 1,
    "icon": "det_shop_key",
    "_hb": "0.10.19"
+  },
+  {
+   "id": "ham_cheese_sandwich",
+   "name": "item_ham_cheese_sandwich",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_ham_cheese_sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "egg_salad_sandwich",
+   "name": "item_egg_salad_sandwich",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_egg_salad_sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "turkey_club",
+   "name": "item_turkey_club",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_turkey_club",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "grilled_cheese",
+   "name": "item_grilled_cheese",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_grilled_cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "veggie_wrap",
+   "name": "item_veggie_wrap",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_veggie_wrap",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mac_cheese",
+   "name": "item_mac_cheese",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_mac_cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "deli_sandwich",
+   "name": "item_deli_sandwich",
+   "kind": "group",
+   "stack": 1,
+   "icon": "item_ham_cheese_sandwich",
+   "members": [
+    "ham_cheese_sandwich",
+    "egg_salad_sandwich",
+    "turkey_club",
+    "grilled_cheese",
+    "veggie_wrap"
+   ],
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_tomato",
+   "name": "item_soup_tomato",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_soup_cup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_chicken_noodle",
+   "name": "item_soup_chicken_noodle",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_soup_cup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_split_pea",
+   "name": "item_soup_split_pea",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_soup_cup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "soup_chili",
+   "name": "item_soup_chili",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_soup_cup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_shepherds_pie",
+   "name": "item_prep_shepherds_pie",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_shepherds_pie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_lasagna",
+   "name": "item_prep_lasagna",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_lasagna",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_beef_stew",
+   "name": "item_prep_beef_stew",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_beef_stew",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_roast_chicken",
+   "name": "item_prep_roast_chicken",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_roast_chicken",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pot_pie",
+   "name": "item_prep_pot_pie",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_pot_pie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pea_risotto",
+   "name": "item_prep_pea_risotto",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_pea_risotto",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_corn_chowder",
+   "name": "item_prep_corn_chowder",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_corn_chowder",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_pumpkin_soup",
+   "name": "item_prep_pumpkin_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_pumpkin_soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "prep_winter_chili",
+   "name": "item_prep_winter_chili",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_winter_chili",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rice",
+   "name": "item_rice",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_rice",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pasta",
+   "name": "item_pasta",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_pasta",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "onion",
+   "name": "item_onion",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_onion",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "potato",
+   "name": "item_potato",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_potato",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "carrot",
+   "name": "item_carrot",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_carrot",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "tinned_tomatoes",
+   "name": "item_tinned_tomatoes",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_tinned_tomatoes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "bacon",
+   "name": "item_bacon",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_bacon",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken",
+   "name": "item_chicken",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_chicken",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "ramen_packet",
+   "name": "item_ramen_packet",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_ramen_packet",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cup_noodles",
+   "name": "item_cup_noodles",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_cup_noodles",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "granola_bar",
+   "name": "item_granola_bar",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_granola_bar",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "jerky",
+   "name": "item_jerky",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_jerky",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "dried_fruit",
+   "name": "item_dried_fruit",
+   "kind": "food",
+   "stack": 20,
+   "icon": "item_dried_fruit",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "smores_kit",
+   "name": "item_smores_kit",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_smores_kit",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "croissant",
+   "name": "item_croissant",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_croissant",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "scone",
+   "name": "item_scone",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_scone",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cookie",
+   "name": "item_cookie",
+   "kind": "food",
+   "stack": 12,
+   "icon": "item_cookie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "brownie",
+   "name": "item_brownie",
+   "kind": "food",
+   "stack": 8,
+   "icon": "item_brownie",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pie_slice",
+   "name": "item_pie_slice",
+   "kind": "food",
+   "stack": 8,
+   "icon": "item_pie_slice",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "bread_bowl_soup",
+   "name": "item_bread_bowl_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_bread_bowl_soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "cookie_box",
+   "name": "item_cookie_box",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_cookie_box",
+   "opens": {
+    "cookie": 12
+   },
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "whole_pie",
+   "name": "item_whole_pie",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_berry_pie",
+   "opens": {
+    "pie_slice": 8
+   },
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "hot_cross_buns",
+   "name": "item_hot_cross_buns",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_hot_cross_buns",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "berry_tart",
+   "name": "item_berry_tart",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_berry_tart",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "pumpkin_bread",
+   "name": "item_pumpkin_bread",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_pumpkin_bread",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "gingerbread",
+   "name": "item_gingerbread",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_gingerbread",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "huevos_rancheros",
+   "name": "item_huevos_rancheros",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_huevos_rancheros",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "breakfast_burrito",
+   "name": "item_breakfast_burrito",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_breakfast_burrito",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chilaquiles",
+   "name": "item_chilaquiles",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chilaquiles",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "carnitas_tacos",
+   "name": "item_carnitas_tacos",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_carnitas_tacos",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken_mole",
+   "name": "item_chicken_mole",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chicken_mole",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chiles_rellenos",
+   "name": "item_chiles_rellenos",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chiles_rellenos",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "bean_burrito",
+   "name": "item_bean_burrito",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_bean_burrito",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chips_salsa",
+   "name": "item_chips_salsa",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chips_salsa",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "elote",
+   "name": "item_elote",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_elote",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "flan",
+   "name": "item_flan",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_flan",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mexican_hot_chocolate",
+   "name": "item_mexican_hot_chocolate",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_mexican_hot_chocolate",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_birria",
+   "name": "item_rosa_special_birria",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_sopes",
+   "name": "item_rosa_special_sopes",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_chicken_tinga",
+   "name": "item_rosa_special_chicken_tinga",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_carne_asada",
+   "name": "item_rosa_special_carne_asada",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_cochinita_pibil",
+   "name": "item_rosa_special_cochinita_pibil",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_tostadas",
+   "name": "item_rosa_special_tostadas",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_pambazo",
+   "name": "item_rosa_special_pambazo",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_enmoladas",
+   "name": "item_rosa_special_enmoladas",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_tlayuda",
+   "name": "item_rosa_special_tlayuda",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_special_caldo_de_res",
+   "name": "item_rosa_special_caldo_de_res",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rosa_special",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "ramen_bowl",
+   "name": "item_ramen_bowl",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_ramen_bowl",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beans_on_toast",
+   "name": "item_beans_on_toast",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_beans_on_toast",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "foil_potatoes",
+   "name": "item_foil_potatoes",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_foil_potatoes",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "eggs_bacon",
+   "name": "item_eggs_bacon",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_eggs_bacon",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "toasted_sandwich",
+   "name": "item_toasted_sandwich",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_toasted_sandwich",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "smores",
+   "name": "item_smores",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_smores",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "vegetable_soup",
+   "name": "item_vegetable_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_vegetable_soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "chicken_noodle_soup",
+   "name": "item_chicken_noodle_soup",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_chicken_noodle_soup",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "grilled_cheese_tomato",
+   "name": "item_grilled_cheese_tomato",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_grilled_cheese_tomato",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "potato_hash",
+   "name": "item_potato_hash",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_potato_hash",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "beef_stew",
+   "name": "item_beef_stew",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_prep_beef_stew",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rice_beans",
+   "name": "item_rice_beans",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_rice_beans",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "baked_apples",
+   "name": "item_baked_apples",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_baked_apples",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "mac_cheese_home",
+   "name": "item_mac_cheese_home",
+   "kind": "food",
+   "stack": 5,
+   "icon": "item_mac_cheese",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "card_vegetable_soup",
+   "name": "item_card_vegetable_soup",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "card_grilled_cheese_tomato",
+   "name": "item_card_grilled_cheese_tomato",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "card_beef_stew",
+   "name": "item_card_beef_stew",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "card_mac_cheese_home",
+   "name": "item_card_mac_cheese_home",
+   "kind": "page",
+   "stack": 1,
+   "icon": "item_recipe_card",
+   "_gf": "0.10.21"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

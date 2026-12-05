@@ -133,6 +133,26 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.21 (5 December 2026): the Gate Campground and More Food
+
+Built from Mark's two specs with his Art Request 39 sheets. AR39's suggested answers were used.
+
+**Gate Campground** (`scripts/park/gate_camp.gd`, content from `tools/gen_gate_food.py`):
+- a six-tent campground in the entrance clearing's north-west corner, with a spur trail and its own bathroom; built from the site kit like other pads;
+- campers come in the afternoon, stay one or two nights, stand by their tents by day, sit round the fire in the evening and go into their tents in quiet hours;
+- the fire is lit on evenings when campers are in; the ranger can sit with them for stories, tunes or chat, and in summer there's a sing-along about once a week;
+- upkeep: a woodpile to keep stocked and ash to clear after busy weekends, both as clipboard jobs, plus a notice board with the camp's news;
+- lit tents and lanterns glow at night (the night-glow limit went from 8 to 16).
+
+**More Food** (`scripts/game/food.gd`, content from `tools/gen_food.py`):
+- a 40-slot pantry cupboard in the station from day one; cooking in the station uses it first, leftovers go in it and you can pack a lunch from it; groceries can be sent up to it when your pack is full (they arrive by 18:00);
+- the Corner Grocery adds a deli (sandwiches and a soup of the day), heat-up meals, staples for cooking, ramen and cup noodles, snacks and s'mores kits; staple prices came down;
+- the Percolator is now the Percolator Café & Bakery: morning bakes that sell out, all-day treats, seasonal bakes, whole pies and cookie boxes;
+- Casa Luna opens at 8 with breakfast, has a bigger menu and Rosa's daily special;
+- six campfire recipes from the start, and eight stove recipes learned from cards, letters, Rosa and Wren; campers share a plate at the gate fire.
+
+Fixes found while building: the station pantry sits clear of the table, a store with more slots than the wall holds draws them smaller, and the ID strip stops short of a tall store. Tests: `tests/test_gate_campground.gd` (16) and `tests/test_more_food.gd` (22); older tests updated where the specs changed things on purpose (Rosa's morning, pantry size, heat-up meals). Screenshots in `docs/status/01021_shots/`.
+
 ### 0.10.20 (5 December 2026): Art Request 39 for the Gate Campground and More Food
 
 Mark sent two specs: `docs/Gate Campground Spec.md`, a campground in the north-west corner of the entrance clearing with campers, a fire to sit at and a woodpile to keep stocked, and `docs/More Food Spec.md`, which adds a station pantry, a grocery deli, a bakery at the Percolator, a bigger Casa Luna menu and campfire cooking.

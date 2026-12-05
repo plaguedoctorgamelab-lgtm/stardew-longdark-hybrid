@@ -139,6 +139,8 @@ func _x_inside(s: GameSession) -> String:
 		return _t(str(s.jobs.spot_row(str(f["id"]))["verb"]))
 	if kind == "stove":
 		return _t("hint_x_cook") if s.structures.stove_lit(s.location) else _t("hint_x_light_stove")
+	if kind == "pantry":
+		return s.content.text("hint_x_pantry", {"n": s.food.ready_meals()})
 	return _t("hint_x_" + kind) if s.content.has("text", "hint_x_" + kind) else ""
 
 
@@ -150,6 +152,9 @@ func _x_park(s: GameSession, reach: float) -> String:
 		return _t("hint_x_badger")
 	if s.litter_in_reach().x >= 0:
 		return _t("hint_x_litter")
+	var gc := s.gate_camp.hint(s.outdoor_pos)
+	if gc != "":
+		return gc
 	var th := s.thing_in_reach()
 	if th.x >= 0:
 		match str(s.park.things[th]["id"]):

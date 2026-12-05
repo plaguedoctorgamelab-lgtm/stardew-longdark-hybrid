@@ -47,7 +47,8 @@ func test_cheaper_than_the_percolator_and_casa_luna(t: TestCase) -> void:
 	var meal_elsewhere := 999
 	for place: String in ["casa_luna"]:
 		for it: Dictionary in s.shops.shop(place)["sells"]:
-			if bool(s.content.row("foods", str(it["item"])).get("meal", false)):
+			# More Food: Rosa's breakfasts (before 11) aren't the dinners it undercuts.
+			if bool(s.content.row("foods", str(it["item"])).get("meal", false)) and not it.has("before"):
 				meal_elsewhere = mini(meal_elsewhere, int(it["price"]))
 	for it: Dictionary in s.shops.shop(P)["sells"]:
 		var item := str(it["item"])

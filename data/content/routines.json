@@ -58,11 +58,7 @@
      "house_mendoza"
     ],
     [
-     480,
-     "grocery"
-    ],
-    [
-     600,
+     450,
      "casa_luna"
     ],
     [
@@ -91,7 +87,8 @@
      1020,
      "house_mendoza"
     ]
-   ]
+   ],
+   "_gf": "0.10.21"
   },
   {
    "id": "teo",

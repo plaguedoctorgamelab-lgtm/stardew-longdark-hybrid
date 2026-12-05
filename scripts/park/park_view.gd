@@ -25,6 +25,8 @@ var _badgers: Array = []       # Sprite2D
 var _people: Dictionary = {}   # "party:member" -> Node2D
 var _rent: Sprite2D
 var _mailbox: Sprite2D
+var _gate: Dictionary = {}     # Gate Campground: piece name -> Sprite2D (tents, benches, pump, woodpile...)
+var _gate_key: String = ""     # what was last drawn there, to redraw only on a change
 var _time: float = 0.0
 var _wait: float = 0.0
 var show_all: bool = false     # debug: visitors are drawn wherever they are loaded
@@ -117,6 +119,8 @@ func refresh() -> void:
 		var f := park.fac_row(id)
 		if st == "kit" or st == "building":
 			art = "obj_kit_crates"
+		elif st == "built" and r.has("camp"):
+			art = "obj_fire_ring_lit" if session.gate_camp.fire_lit() else "obj_fire_ring"
 		elif st == "built":
 			art = f["sprite"]
 			if f.has("sprite_badger") and park._badger_napping(id):
@@ -137,6 +141,8 @@ func refresh() -> void:
 		var at := Vector2(rc.position.x + rc.size.x / 2.0, rc.end.y)
 		if park.pad_row(id)["facility"] == "tower_lookout":
 			at = session.door_front("static_tower") + Vector2(1.5, -0.4)
+		elif park.pad_row(id).has("camp") and park.pad_state(id) == "built":
+			at = session.gate_camp.fire_pos()
 		elif want[id] == "obj_pad_stakes" or want[id] == "obj_kit_crates":
 			at = Vector2(rc.position.x + rc.size.x / 2.0, rc.position.y + rc.size.y / 2.0 + 0.5)
 		elif park.pad_row(id)["facility"] == "dock":
@@ -154,6 +160,8 @@ func refresh() -> void:
 	for id: String in _rope.keys():
 		if not want.has(id):
 			_free_rope(id)
+	_gate_key = ""
+	_draw_gate()
 	# Small things.
 	for t: Vector2i in _things.keys():
 		if not park.things.has(t):
@@ -217,7 +225,77 @@ func _process(delta: float) -> void:
 				shown += 1
 		if shown != _fac.size():
 			refresh()
+		_draw_gate()
 	_draw_people()
+	_bob_notes()
+
+
+## Gate Campground spec: the camp's own pieces. Before the kit, the old fire
+## ring in the mown corner; built, the tents of the parties camped there (lit
+## in the evening, out one by one in quiet hours), the log benches, pump,
+## woodpile (four fill levels), notice board and lanterns. The fire ring
+## itself is the pad's sprite. Redrawn when anything in it changes.
+func _draw_gate() -> void:
+	var gc := session.gate_camp
+	if gc == null or not gc.has_pad():
+		return
+	var st := session.park.pad_state(GateCamp.PAD)
+	var key := st
+	if st == "built":
+		key += "|%s|%s" % [gc.woodpile_art(), str(gc.fire_lit())]
+		for p: Dictionary in gc.tents_up():
+			key += "|%d:%s" % [int(p["tent"]), str(gc.tent_lit(p))]
+		for i in (gc.layout("lanterns") as Array).size():
+			key += "|L" + str(gc.lantern_lit(i))
+		key += "|" + str(gc.evening_kind() in ["sing", "tune"] and gc.fire_lit() and gc.evening() and not gc.at_camp().is_empty())
+	if key == _gate_key:
+		return
+	_gate_key = key
+	var want := {}
+	if st != "built":
+		if st == "" or st == "ordered":
+			want["old"] = ["obj_fire_ring", gc.at(gc.layout("before"))]
+	else:
+		var benches: Array = gc.layout("benches")
+		for i in benches.size():
+			want["bench%d" % i] = ["fest_log_bench", gc.at(benches[i])]
+		want["pump"] = ["obj_water_pump", gc.at(gc.layout("pump"))]
+		want["woodpile"] = [gc.woodpile_art(), gc.at(gc.layout("woodpile"))]
+		want["board"] = ["obj_camp_notice_board", gc.at(gc.layout("board"))]
+		var ls: Array = gc.layout("lanterns")
+		for i in ls.size():
+			want["lantern%d" % i] = ["obj_camp_lantern_lit" if gc.lantern_lit(i) else "obj_camp_lantern", gc.at(ls[i])]
+		var arts: Array = gc.layout("tent_art")
+		for p: Dictionary in gc.tents_up():
+			var ti := int(p["tent"])
+			want["tent%d" % ti] = [str(arts[ti % arts.size()]) + ("_lit" if gc.tent_lit(p) else ""), gc.tent_pos(ti)]
+		if gc.evening_kind() in ["sing", "tune"] and gc.fire_lit() and gc.evening() and not gc.at_camp().is_empty():
+			want["notes"] = ["emote_music", gc.fire_pos() + Vector2(0.3, -1.6)]
+	for k: String in _gate.keys():
+		if not want.has(k):
+			(_gate[k] as Node).queue_free()
+			_gate.erase(k)
+	for k: String in want:
+		if not _gate.has(k):
+			_gate[k] = _sprite(want[k][0])
+		_set_art(_gate[k], want[k][0])
+		_place(_gate[k], want[k][1])
+		if k == "notes":
+			(_gate[k] as Sprite2D).z_index = 5
+			(_gate[k] as Sprite2D).set_meta("base", (_gate[k] as Sprite2D).position)
+	if st == "built" and _fac.has(GateCamp.PAD):
+		_set_art(_fac[GateCamp.PAD], "obj_fire_ring_lit" if gc.fire_lit() else "obj_fire_ring")
+
+
+## The tune's notes float up over the gate fire.
+func _bob_notes() -> void:
+	var n: Sprite2D = _gate.get("notes")
+	if n == null or not n.has_meta("base"):
+		return
+	var base: Vector2 = n.get_meta("base")
+	var f := fmod(_time * 0.5, 1.0)
+	n.position = base + Vector2(sin(_time * 2.0) * 3.0, -f * 10.0).round()
+	n.modulate.a = 1.0 - f * 0.8
 
 
 ## Draws the visitors near the ranger, one figure per person.
@@ -379,6 +457,20 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 	if walking:
 		# A loose line behind the leader.
 		at = pos - dir * (0.75 * i) + Vector2(-dir.y, dir.x) * jit.x
+	elif state == "camp" and str(p["home"]) == GateCamp.PAD:
+		# Gate Campground: by their tent in the afternoon, round the fire in
+		# the evening, in their tent in quiet hours.
+		var gc := session.gate_camp
+		if gc.quiet():
+			node.visible = false
+			return
+		if gc.evening() and gc.fire_lit():
+			var n := maxi(1, gc.at_camp().size())
+			var k := gc.at_camp().find(p)
+			var a := TAU * (float(maxi(k, 0)) + float(i) / maxf(1.0, float(p["size"])) * 0.6) / float(n) + 0.4
+			at = gc.fire_pos() + Vector2(cos(a) * 1.5, sin(a) * 0.9 + 0.1)
+		else:
+			at = gc.tent_pos(int(p.get("tent", 0))) + Vector2(-0.6 + 0.55 * float(i), 0.5)
 	elif state == "camp" and str(p["home"]) != "" and str(p["home"]) != "cabin":
 		var c := session.park.pad_center(str(p["home"]))
 		var a := TAU * float(i) / maxf(1.0, float(p["size"]))
@@ -386,6 +478,7 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 	else:
 		var a := TAU * float(i) / maxf(1.0, float(p["size"]) + float(p["guide"]))
 		at = pos + Vector2(cos(a), sin(a) * 0.6) * (0.4 + 0.25 * float(i % 3)) + jit
+	node.visible = true
 	_place(node, at + Vector2(0.0, 0.5))
 	var row := 0
 	if absf(dir.x) > absf(dir.y):

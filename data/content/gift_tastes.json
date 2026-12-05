@@ -7,10 +7,12 @@
    "love": [],
    "like": [
     "group:gift",
-    "group:crop"
+    "group:crop",
+    "whole_pie"
    ],
    "dislike": [],
-   "hate": []
+   "hate": [],
+   "_gf": "0.10.21"
   },
   {
    "id": "wren",
@@ -18,7 +20,8 @@
     "roast_hazelnuts",
     "berry_preserve",
     "rose_hip_tea",
-    "pumpkin_pie"
+    "pumpkin_pie",
+    "whole_pie"
    ],
    "like": [
     "berries",
@@ -33,7 +36,8 @@
    ],
    "hate": [
     "nails"
-   ]
+   ],
+   "_gf": "0.10.21"
   },
   {
    "id": "rosa",
@@ -164,7 +168,8 @@
    "love": [
     "planks",
     "roast_hazelnuts",
-    "pumpkin_pie"
+    "pumpkin_pie",
+    "whole_pie"
    ],
    "like": [
     "pine_resin",
@@ -177,7 +182,8 @@
    ],
    "hate": [
     "berry_preserve"
-   ]
+   ],
+   "_gf": "0.10.21"
   },
   {
    "id": "sol",
@@ -262,7 +268,8 @@
     "berry_pie",
     "pancakes",
     "honey",
-    "pumpkin_pie"
+    "pumpkin_pie",
+    "whole_pie"
    ],
    "like": [
     "apple",
@@ -277,7 +284,8 @@
    ],
    "hate": [
     "nails"
-   ]
+   ],
+   "_gf": "0.10.21"
   },
   {
    "id": "hester",

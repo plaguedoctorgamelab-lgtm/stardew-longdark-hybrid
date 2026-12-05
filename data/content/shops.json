@@ -26,8 +26,95 @@
      "price": 12,
      "here": true,
      "before": 600
+    },
+    {
+     "item": "cinnamon_rolls",
+     "price": 4,
+     "here": true,
+     "before": 720,
+     "bake": true
+    },
+    {
+     "item": "croissant",
+     "price": 4,
+     "here": true,
+     "before": 720,
+     "bake": true
+    },
+    {
+     "item": "scone",
+     "price": 4,
+     "here": true,
+     "before": 720,
+     "bake": true
+    },
+    {
+     "item": "breakfast_sandwich",
+     "price": 8,
+     "here": true,
+     "before": 720,
+     "bake": true
+    },
+    {
+     "item": "cookie",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "brownie",
+     "price": 3,
+     "here": true
+    },
+    {
+     "item": "pie_slice",
+     "price": 5,
+     "here": true
+    },
+    {
+     "item": "bread_bowl_soup",
+     "price": 9,
+     "here": true,
+     "cold": true
+    },
+    {
+     "item": "hot_cross_buns",
+     "price": 5,
+     "here": true,
+     "season": "spring"
+    },
+    {
+     "item": "berry_tart",
+     "price": 5,
+     "here": true,
+     "season": "summer"
+    },
+    {
+     "item": "pumpkin_bread",
+     "price": 5,
+     "here": true,
+     "season": "autumn"
+    },
+    {
+     "item": "gingerbread",
+     "price": 5,
+     "here": true,
+     "season": "winter"
+    },
+    {
+     "item": "loaf",
+     "price": 5
+    },
+    {
+     "item": "cookie_box",
+     "price": 18
+    },
+    {
+     "item": "whole_pie",
+     "price": 18
     }
-   ]
+   ],
+   "note": "More Food spec: the Percolator Cafe & Bakery. Morning bakes (bake) sell 4 a day each until noon; cold: on cold days only.",
+   "_gf": "0.10.21"
   },
   {
    "id": "casa_luna",
@@ -57,8 +144,139 @@
      "item": "churros",
      "price": 8,
      "here": true
+    },
+    {
+     "item": "huevos_rancheros",
+     "price": 12,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "breakfast_burrito",
+     "price": 12,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "chilaquiles",
+     "price": 12,
+     "here": true,
+     "before": 660
+    },
+    {
+     "item": "carnitas_tacos",
+     "price": 17,
+     "here": true
+    },
+    {
+     "item": "chicken_mole",
+     "price": 17,
+     "here": true
+    },
+    {
+     "item": "chiles_rellenos",
+     "price": 17,
+     "here": true
+    },
+    {
+     "item": "bean_burrito",
+     "price": 17,
+     "here": true
+    },
+    {
+     "item": "chips_salsa",
+     "price": 5,
+     "here": true
+    },
+    {
+     "item": "elote",
+     "price": 5,
+     "here": true,
+     "season": "summer"
+    },
+    {
+     "item": "flan",
+     "price": 5,
+     "here": true
+    },
+    {
+     "item": "mexican_hot_chocolate",
+     "price": 5,
+     "here": true
+    },
+    {
+     "item": "rosa_special_birria",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_sopes",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_chicken_tinga",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_carne_asada",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_cochinita_pibil",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_tostadas",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_pambazo",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_enmoladas",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_tlayuda",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
+    },
+    {
+     "item": "rosa_special_caldo_de_res",
+     "price": 16,
+     "here": true,
+     "from": 600,
+     "daily": "rosa"
     }
-   ]
+   ],
+   "note": "More Food spec: breakfast 8:00-11:00, the mains, sides and sweets, and Rosa's special from 10:00 (one a day, daily: rosa).",
+   "_gf": "0.10.21"
   },
   {
    "id": "outfitters",
@@ -446,35 +664,191 @@
   },
   {
    "id": "grocery",
-   "note": "0.9.5: Dot's grocery. Ingredients all year, the seeds in their seasons, and recipe cards (bought, a card is learned).",
+   "note": "More Food spec: Dot's grocery, Humdrum's everyday food shop: the deli (the soup of the day changes daily), prepared meals to heat at home, staples at $1-4, ramen, the snack rack; seeds in their seasons; recipe cards.",
    "sells": [
     {
-     "item": "flour",
-     "price": 6
-    },
-    {
-     "item": "eggs",
-     "price": 8
-    },
-    {
-     "item": "milk",
-     "price": 5
-    },
-    {
-     "item": "butter",
+     "item": "ham_cheese_sandwich",
      "price": 7
     },
     {
+     "item": "egg_salad_sandwich",
+     "price": 7
+    },
+    {
+     "item": "turkey_club",
+     "price": 9
+    },
+    {
+     "item": "grilled_cheese",
+     "price": 7
+    },
+    {
+     "item": "veggie_wrap",
+     "price": 7
+    },
+    {
+     "item": "mac_cheese",
+     "price": 8
+    },
+    {
+     "item": "soup_tomato",
+     "price": 6,
+     "daily": "soup"
+    },
+    {
+     "item": "soup_chicken_noodle",
+     "price": 6,
+     "daily": "soup"
+    },
+    {
+     "item": "soup_split_pea",
+     "price": 6,
+     "daily": "soup"
+    },
+    {
+     "item": "soup_chili",
+     "price": 6,
+     "daily": "soup"
+    },
+    {
+     "item": "prep_shepherds_pie",
+     "price": 13
+    },
+    {
+     "item": "prep_lasagna",
+     "price": 13
+    },
+    {
+     "item": "prep_beef_stew",
+     "price": 13
+    },
+    {
+     "item": "prep_roast_chicken",
+     "price": 13
+    },
+    {
+     "item": "prep_pot_pie",
+     "price": 13
+    },
+    {
+     "item": "prep_pea_risotto",
+     "price": 13,
+     "season": "spring"
+    },
+    {
+     "item": "prep_corn_chowder",
+     "price": 13,
+     "season": "summer"
+    },
+    {
+     "item": "prep_pumpkin_soup",
+     "price": 13,
+     "season": "autumn"
+    },
+    {
+     "item": "prep_winter_chili",
+     "price": 13,
+     "season": "winter"
+    },
+    {
+     "item": "flour",
+     "price": 3
+    },
+    {
+     "item": "eggs",
+     "price": 4
+    },
+    {
+     "item": "milk",
+     "price": 2
+    },
+    {
+     "item": "butter",
+     "price": 3
+    },
+    {
      "item": "sugar",
-     "price": 5
+     "price": 2
     },
     {
      "item": "oats",
-     "price": 5
+     "price": 2
     },
     {
      "item": "cheese",
-     "price": 9
+     "price": 4
+    },
+    {
+     "item": "loaf",
+     "price": 3
+    },
+    {
+     "item": "apple",
+     "price": 1
+    },
+    {
+     "item": "tin_of_beans",
+     "price": 2
+    },
+    {
+     "item": "rice",
+     "price": 2
+    },
+    {
+     "item": "pasta",
+     "price": 2
+    },
+    {
+     "item": "onion",
+     "price": 1
+    },
+    {
+     "item": "potato",
+     "price": 1
+    },
+    {
+     "item": "carrot",
+     "price": 1
+    },
+    {
+     "item": "tinned_tomatoes",
+     "price": 2
+    },
+    {
+     "item": "bacon",
+     "price": 4
+    },
+    {
+     "item": "chicken",
+     "price": 4
+    },
+    {
+     "item": "ramen_packet",
+     "price": 2
+    },
+    {
+     "item": "cup_noodles",
+     "price": 3
+    },
+    {
+     "item": "granola_bar",
+     "price": 2
+    },
+    {
+     "item": "jerky",
+     "price": 2
+    },
+    {
+     "item": "dried_fruit",
+     "price": 2
+    },
+    {
+     "item": "trail_mix",
+     "price": 2
+    },
+    {
+     "item": "smores_kit",
+     "price": 4
     },
     {
      "item": "honey",
@@ -554,6 +928,26 @@
      "item": "card_mushroom_toast",
      "price": 25,
      "learn": "mushroom_toast"
+    },
+    {
+     "item": "card_vegetable_soup",
+     "price": 25,
+     "learn": "vegetable_soup"
+    },
+    {
+     "item": "card_grilled_cheese_tomato",
+     "price": 25,
+     "learn": "grilled_cheese_tomato"
+    },
+    {
+     "item": "card_beef_stew",
+     "price": 25,
+     "learn": "beef_stew"
+    },
+    {
+     "item": "card_mac_cheese_home",
+     "price": 25,
+     "learn": "mac_cheese_home"
     }
    ],
    "buys": {
@@ -573,7 +967,8 @@
      "rhubarb": 6
     }
    },
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "_gf": "0.10.21"
   },
   {
    "id": "moose_beaver",

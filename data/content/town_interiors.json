@@ -152,6 +152,45 @@
        1
       ],
       "sprite": "furniture_door"
+     },
+     {
+      "id": "bakery_case",
+      "kind": "decor",
+      "pos": [
+       5,
+       3
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_bakery_case"
+     },
+     {
+      "id": "bread_basket",
+      "kind": "decor",
+      "pos": [
+       1,
+       5
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_bread_basket"
+     },
+     {
+      "id": "pie_stand",
+      "kind": "decor",
+      "pos": [
+       7,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_pie_stand"
      }
     ],
     "keeper_at": [
@@ -177,7 +216,8 @@
      "interior_boards_warm_alt_1",
      "interior_boards_warm_alt_2"
     ]
-   }
+   },
+   "_gf": "0.10.21"
   },
   {
    "id": "casa_luna",
@@ -214,6 +254,13 @@
       "pos": [
        8,
        0
+      ]
+     },
+     {
+      "sprite": "int_rosa_special_board",
+      "pos": [
+       12,
+       1
       ]
      }
     ],
@@ -344,7 +391,8 @@
       8
      ]
     ]
-   }
+   },
+   "_gf": "0.10.21"
   },
   {
    "id": "outfitters",
@@ -2574,19 +2622,6 @@
       "sprite": "int_grocery_fridge"
      },
      {
-      "id": "fridge_2",
-      "kind": "decor",
-      "pos": [
-       3,
-       3
-      ],
-      "size": [
-       2,
-       1
-      ],
-      "sprite": "int_grocery_fridge"
-     },
-     {
       "id": "produce_1",
       "kind": "decor",
       "pos": [
@@ -2637,6 +2672,71 @@
        1
       ],
       "sprite": "furniture_door"
+     },
+     {
+      "id": "deli",
+      "kind": "decor",
+      "pos": [
+       3,
+       3
+      ],
+      "size": [
+       3,
+       1
+      ],
+      "sprite": "int_deli_counter"
+     },
+     {
+      "id": "tins",
+      "kind": "decor",
+      "pos": [
+       4,
+       6
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_grocery_shelf_tins"
+     },
+     {
+      "id": "ramen",
+      "kind": "decor",
+      "pos": [
+       9,
+       8
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_grocery_shelf_ramen"
+     },
+     {
+      "id": "freezer",
+      "kind": "decor",
+      "pos": [
+       1,
+       8
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "int_grocery_freezer"
+     },
+     {
+      "id": "snacks",
+      "kind": "decor",
+      "pos": [
+       11,
+       5
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_snack_rack"
      }
     ],
     "keeper_at": [
@@ -2649,7 +2749,8 @@
       8
      ]
     ]
-   }
+   },
+   "_gf": "0.10.21"
   },
   {
    "id": "moose_beaver",

@@ -182,7 +182,10 @@ func buy_options(place: String) -> Array:
 			continue
 		if not _stocked(it):
 			continue
-		var name := content.item_name(item)
+		# More Food: the soup of the day, Rosa's special, the morning bakes.
+		if not session().food.on_sale(place, it):
+			continue
+		var name := session().food.label(place, it, content.item_name(item))
 		var count := int(it.get("count", 1))
 		if count > 1:
 			name = "%s ×%d" % [name, count]
@@ -272,6 +275,9 @@ func buy(place: String, kind: String, item: String) -> String:
 			it = x
 	if it.is_empty() or not _stocked(it):
 		return "shop_away"
+	if not s.food.on_sale(place, it):
+		s.message.emit(content.text("shop_sold_out", {"item": content.item_name(item)}))
+		return "shop_sold_out"
 	if it.has("from") and posmod(s.clock.minute, 1440) < int(it["from"]):
 		s.message.emit(content.text("shop_too_early", {"item": content.item_name(item), "time": GameClock.time_of(int(it["from"]))}))
 		return "shop_too_early"
@@ -300,11 +306,19 @@ func buy(place: String, kind: String, item: String) -> String:
 	var count := int(it.get("count", 1))
 	var clothes := s.wardrobe.is_clothing(item)
 	if kind != "here" and not clothes and s.backpack.room_for(item) < count:
-		s.message.emit(content.text("shop_no_room"))
-		return "shop_no_room"
+		# More Food: food with a full pack goes up to the station's pantry.
+		if not s.food.can_send(item):
+			s.message.emit(content.text("shop_no_room"))
+			return "shop_no_room"
+		s.park.money.spend(s.clock.absolute_day(), "shops", price)
+		s.food.send(item, count)
+		s.food.on_bought(place, it)
+		s.message.emit(content.text("msg_sent_to_pantry", {"name": first_name(keeper(place)), "item": content.item_name(item).to_lower()}))
+		return ""
 	s.park.money.spend(s.clock.absolute_day(), "shops", price)
+	s.food.on_bought(place, it)
 	if kind == "here":
-		var food := content.row("foods", item)
+		var food := s.food.plate(place, item, content.row("foods", item))
 		s.needs.eat(food)
 		if str(food.get("boost", "")) == "coffee":
 			start_boost()

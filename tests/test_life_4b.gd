@@ -278,7 +278,7 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	s.debug_finish_upgrade()
 	t.check(not s.home.layout().find("range").is_empty(), "a cooking range")
 	t.check(not s.home.layout().find("pantry").is_empty(), "a pantry")
-	t.equal(s.home.pantry.size(), 24, "of 24 slots")
+	t.equal(s.home.pantry.size(), s.tuning.integer("home.pantry_slots"), "of its slots (40 since More Food)")
 	t.check(s.home.pantry.accepts("tomato") and not s.home.pantry.accepts("planks"), "that keeps food")
 	t.check(s.home.way_ok(), "the kitchen blocks nothing")
 	s.debug_finish_upgrade()
@@ -386,12 +386,21 @@ func test_the_bed_moves_but_stays(t: TestCase) -> void:
 	s.home.use_empty_hand()
 	# Somewhere free (the station's stove, tracker #64, took the old spot).
 	var down := "x"
-	for at: Array in [[Vector2(6.5, 5.5), GameSession.FACING_RIGHT], [Vector2(3.5, 4.5), GameSession.FACING_RIGHT], [Vector2(9.5, 7.5), GameSession.FACING_RIGHT], [Vector2(6.5, 6.5), GameSession.FACING_LEFT], [Vector2(7.5, 7.5), GameSession.FACING_UP]]:
+	# (More Food's pantry took another; look for any free spot off the old column.)
+	var spots: Array = [[Vector2(6.5, 5.5), GameSession.FACING_RIGHT], [Vector2(3.5, 4.5), GameSession.FACING_RIGHT], [Vector2(9.5, 7.5), GameSession.FACING_RIGHT], [Vector2(6.5, 6.5), GameSession.FACING_LEFT], [Vector2(7.5, 7.5), GameSession.FACING_UP]]
+	for y in range(2, 10):
+		for x in range(1, 13):
+			for f: int in [GameSession.FACING_RIGHT, GameSession.FACING_LEFT, GameSession.FACING_UP, GameSession.FACING_DOWN]:
+				spots.append([Vector2(x + 0.5, y + 0.5), f])
+	for at: Array in spots:
 		s.interior_pos = at[0]
 		s.facing = at[1]
 		down = s.home.use_empty_hand()
-		if down == "":
+		if down == "" and int(s.home.layout().find("bed")["pos"][0]) != int(bed["pos"][0]):
 			break
+		if down == "":
+			s.home.use_empty_hand()
+			down = "x"
 	t.equal(down, "", "set down somewhere else")
 	var moved := s.home.layout().find("bed")
 	t.check(int(moved["pos"][0]) != int(bed["pos"][0]), "the bed has moved")

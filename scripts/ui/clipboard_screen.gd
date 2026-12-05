@@ -369,7 +369,8 @@ func kind_icon(k: String) -> String:
 		"clean_up": "job_kind_bathroom", "empty_bins": "job_kind_trash_can", "litter_trail": "job_kind_trash_can", "more_cans": "job_kind_trash_can",
 		"a_seat": "job_kind_bench", "restock": "job_kind_crates", "badger_at": "job_kind_badger", "tree_down": "job_kind_branch",
 		"diggings": "job_kind_shovel", "point_junction": "job_kind_sign", "name_site": "job_kind_sign", "v_bench": "job_kind_bench",
-		"v_picnic": "job_kind_bench", "v_sign": "job_kind_sign", "v_bathroom": "job_kind_bathroom", "v_cans": "job_kind_trash_can", "find_lost": "job_kind_lost"}
+		"v_picnic": "job_kind_bench", "v_sign": "job_kind_sign", "v_bathroom": "job_kind_bathroom", "v_cans": "job_kind_trash_can", "find_lost": "job_kind_lost",
+		"gate_woodpile": "job_kind_crates", "gate_ash": "job_kind_broom"}
 	if by_id.has(id):
 		return by_id[id]
 	return "job_kind_look" if bool(jb.known[k]["noticed"]) else "job_kind_note"

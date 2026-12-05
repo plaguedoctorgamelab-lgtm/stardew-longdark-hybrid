@@ -476,6 +476,29 @@
    "touch": {
     "letters": "lamp"
    }
+  },
+  {
+   "id": "sit_gate_fire",
+   "threads": {
+    "heart": 0.25,
+    "mind": 0.1
+   },
+   "full": 60,
+   "places": [
+    "gate_fire"
+   ],
+   "social": true,
+   "nature": true,
+   "from": 1020,
+   "to": 1320,
+   "vignettes": {
+    "any": "gate_campfire"
+   },
+   "touch": {
+    "gate_campfire": "fire"
+   },
+   "drift": "gate_fire",
+   "_gf": "0.10.21"
   }
  ]
 }

@@ -212,7 +212,10 @@ func apply() -> void:
 		furn.append(f.duplicate(true))
 	if has("kitchen"):
 		furn.append({"id": "range", "kind": "range", "pos": k.get("range", [1, 8]), "size": [2, 1], "sprite": "furniture_cooking_range"})
-		furn.append({"id": "pantry", "kind": "pantry", "pos": k.get("pantry", [5, 6]), "size": [2, 1], "sprite": "furniture_pantry"})
+	# More Food: the pantry cupboard is there from the start.
+	if room_id == STATION:
+		# Tall: stood clear of the table, between the bed corner and the rug.
+		furn.append({"id": "pantry", "kind": "pantry", "pos": [3, 6], "size": [2, 1], "sprite": "int_pantry_cupboard"})
 	if has("second_room"):
 		var o: Dictionary = _base.get("office", {})
 		furn.append({"id": "reading_chair", "kind": "reading_chair", "pos": o.get("reading_chair", [23, 5]), "size": [2, 1], "sprite": "furniture_reading_chair"})

@@ -2793,6 +2793,66 @@
    "weather": "summer_evening",
    "text": "Summer evenings are too light for reading. I sit on the step and watch Main Street instead. It's a better book.",
    "_hb": "0.10.19"
+  },
+  {
+   "id": "wren_bake_01",
+   "speaker": "wren",
+   "text": "Up at four, rolls out at five. By noon they're gone. That's the whole business plan.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wren_bake_02",
+   "speaker": "wren",
+   "text": "Croissants are mostly butter and patience. I have a lot of butter.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wren_bake_03",
+   "speaker": "wren",
+   "text": "The bakery case is the best thing that ever happened to this counter. Don't tell the espresso machine.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "wren_bake_04",
+   "speaker": "wren",
+   "text": "Whole pies to take home. Bring one to someone. It works on everybody, I've tested it.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "dot_deli_01",
+   "speaker": "dot",
+   "text": "Soup of the day's on the board. I write it in chalk so I can change my mind.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "dot_deli_02",
+   "speaker": "dot",
+   "text": "Ramen's two dollars. Don't let anyone tell you that's not dinner.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "dot_deli_03",
+   "speaker": "dot",
+   "text": "Full pack? I'll send it up to the station with the post van. It's there by supper.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_food_01",
+   "speaker": "rosa",
+   "text": "Breakfast from eight now. Huevos rancheros. You'll thank me by ten.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_food_02",
+   "speaker": "rosa",
+   "text": "The special is whatever I felt like cooking. Today I felt like cooking.",
+   "_gf": "0.10.21"
+  },
+  {
+   "id": "rosa_food_03",
+   "speaker": "rosa",
+   "text": "Sit. Eat. Nobody leaves Casa Luna hungry. It's the only rule.",
+   "_gf": "0.10.21"
   }
  ]
 }

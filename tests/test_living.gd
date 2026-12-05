@@ -417,10 +417,19 @@ func test_each_recipe_uses_and_gives_what_its_row_says(t: TestCase) -> void:
 		s.debug_unlock_recipes()
 		if r["station"] == "workbench":
 			_at_workbench(s)
+		elif r["station"] == "fire" and bool(r.get("stove_only", false)):
+			# More Food: the stove's own recipes, at the station's woodstove.
+			s.enter_building("ranger_station")
+			s.structures.stove_minutes["ranger_station"] = 600
 		elif r["station"] == "fire":
 			t.check(_at_fire(s), "%s: a camp fire is lit" % r["id"])
+		# A group input ("any deli sandwich") is given as one of its kinds.
+		var ins := {}
 		for k: String in r["inputs"]:
-			s.backpack.add(k, int(r["inputs"][k]) + 1)
+			var mem: Array = s.content.row("items", k).get("members", [])
+			ins[str(mem[0]) if not mem.is_empty() else k] = int(r["inputs"][k])
+		for k: String in ins:
+			s.backpack.add(k, ins[k] + 1)
 		if r.has("tool"):
 			s.backpack.add(r["tool"], 1)
 		var res: Dictionary = r["result"]
@@ -428,8 +437,8 @@ func test_each_recipe_uses_and_gives_what_its_row_says(t: TestCase) -> void:
 		var m0 := s.clock.minute
 		var e0 := s.needs.energy
 		t.check(s.craft(r["id"]), "%s is made" % r["id"])
-		for k: String in r["inputs"]:
-			t.equal(s.backpack.count(k), 1, "%s uses %d %s" % [r["id"], int(r["inputs"][k]), k])
+		for k: String in ins:
+			t.equal(s.backpack.count(k), 1, "%s uses %d %s" % [r["id"], int(ins[k]), k])
 		t.equal(s.backpack.count(res["item"]) - before, int(res["count"]), "%s gives %d %s" % [r["id"], int(res["count"]), res["item"]])
 		if r.has("tool"):
 			t.equal(s.backpack.count(r["tool"]), 1, "%s keeps the %s" % [r["id"], r["tool"]])

@@ -5,7 +5,7 @@
    "id": "wren",
    "name": "Wren Okafor",
    "age": "30s",
-   "role": "Runs The Percolator",
+   "role": "Runs The Percolator Café & Bakery",
    "home": "percolator",
    "romance": true,
    "birthday": {
@@ -13,7 +13,8 @@
     "day": 9
    },
    "sprite": "npc_wren",
-   "look": {}
+   "look": {},
+   "_gf": "0.10.21"
   },
   {
    "id": "rosa",

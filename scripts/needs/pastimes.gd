@@ -16,7 +16,7 @@ extends RefCounted
 signal started
 signal finished(line: String)
 
-const PLACES: Array[String] = ["home", "shelter", "porch", "water", "view", "meadow", "outdoors", "town", "garden", "camp", "ice", "bath"]
+const PLACES: Array[String] = ["home", "shelter", "porch", "water", "view", "meadow", "outdoors", "town", "garden", "camp", "ice", "bath", "gate_fire"]
 const WATER: Array[String] = ["lake", "shallows", "deep_water", "ice"]
 const JOURNAL_GROUPS := {
 	"nature": ["water", "view", "meadow", "birds", "stars", "rain", "snow", "swim", "skate", "garden"],
@@ -127,6 +127,8 @@ func places_here() -> Array[String]:
 		out.append("meadow")
 	if g.near_warm_camp() or g.near_lit_fire():
 		out.append("camp")
+	if g.gate_camp != null and g.gate_camp.can_sit(p):
+		out.append("gate_fire")
 	for pad: String in g.park.built_pads("bathroom"):
 		if p.distance_to(g.park.pad_center(pad)) <= w("bath_tiles"):
 			out.append("bath")
@@ -324,10 +326,18 @@ func tick() -> String:
 		active["since"] = 0
 		if str(active["id"]) == "sit_while":
 			line = g.people.rare_drift(str(active["place"]))
+		elif str(active["id"]) == "sit_gate_fire":
+			# Gate Campground: the campers' stories, tunes and chat; and
+			# (More Food) one evening in four, a plate.
+			line = g.food.camper_plate()
+			if line == "":
+				line = g.gate_camp.fire_line()
 		if line == "" and _rng.randf() < w("drift_chance"):
 			line = g.wellbeing.pick("drift", str(active["drift"]), {"pet": g.people.pet_name()})
 	# Time's up, the day is over, or the ranger collapsed into tomorrow.
-	if int(active["left"]) <= 0 or g.clock.is_day_over() or g.clock.absolute_day() != int(active["day"]):
+	# At the gate's fire, quiet hours end the evening.
+	var gate_done: bool = str(active["id"]) == "sit_gate_fire" and g.gate_camp.quiet()
+	if int(active["left"]) <= 0 or g.clock.is_day_over() or g.clock.absolute_day() != int(active["day"]) or gate_done:
 		end(false)
 	return line
 
@@ -364,6 +374,8 @@ func _credit(a: Dictionary) -> String:
 		return ""
 	var r := row(id)
 	g.people.on_pastime(id, mins)
+	if id == "sit_gate_fire":
+		g.wellbeing.on_contact("gate_campers")
 	if id == "sit_while" and str(a["place"]) == "water":
 		tries["sat_water"] = int(tries.get("sat_water", 0)) + 1
 	g.wellbeing.on_pastime(id, mins, bool(r.get("nature", false)) or str(a["place"]) in ["water", "view", "meadow", "outdoors", "camp", "ice", "porch"], bool(r.get("exercise", false)))
@@ -511,13 +523,18 @@ func on_talk(person: String) -> Array[String]:
 		for gnr: String in tr["loves"]:
 			words.append(content.text("wb_genre_" + gnr))
 		g.park.add_note(content.text("pt_taste_note", {"name": g.shops.first_name(person), "kinds": " and ".join(words)}), "heart")
-	if not taught.has(person) and g.town.hearts(person) >= tuning.integer("pastimes.teach_hearts"):
-		for r: Dictionary in content.rows("recipes"):
-			if str(r.get("teacher", "")) == person and str(r["learned"]) == "person":
-				taught[person] = true
-				if g.learn_recipe(str(r["id"])):
-					out.append(content.text("wb_teach_" + person))
-				break
+	# One recipe a talk, each at its own hearts (More Food: Wren's baked
+	# apples come later than her cinnamon rolls).
+	for r: Dictionary in content.rows("recipes"):
+		if str(r.get("teacher", "")) != person or str(r["learned"]) != "person" or g.recipes_known.has(str(r["id"])):
+			continue
+		if g.town.hearts(person) < int(r.get("hearts", tuning.integer("pastimes.teach_hearts"))):
+			continue
+		taught[person] = true
+		if g.learn_recipe(str(r["id"])):
+			var key := "wb_teach_" + str(r["id"])
+			out.append(content.text(key if content.has("text", key) else "wb_teach_" + person))
+		break
 	return out
 
 
