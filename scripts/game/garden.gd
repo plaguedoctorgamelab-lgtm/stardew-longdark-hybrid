@@ -239,7 +239,7 @@ func status_text(t: Vector2i) -> String:
 	var nm := content.item_name(str(crop(str(d["crop"]))["item"])).to_lower()
 	var left := int(d["ripe_at"]) - int(d["grown"])
 	if not watered_today(t):
-		return content.text("garden_not_ready", {"item": nm, "n": left}) + " " + content.text("garden_dry")
+		return content.text("garden_not_ready", {"item": nm, "n": left}) + " " + content.text("garden_dry") + " " + content.text("garden_how_water" if s().owns_item("watering_can") else "garden_get_can")
 	return content.text("garden_not_ready", {"item": nm, "n": left})
 
 

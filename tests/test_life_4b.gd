@@ -87,23 +87,31 @@ func test_the_heart_card_tells_the_truth(t: TestCase) -> void:
 
 # --- festivals --------------------------------------------------------------------
 
-func test_a_festival_starts_stops_time_and_ends(t: TestCase) -> void:
+func test_a_festival_starts_runs_and_ends(t: TestCase) -> void:
 	var s := _session()
 	s.debug_start_festival("samhain")
 	t.equal(s.festivals.active, "samhain", "walking into the square starts it")
 	var m := s.clock.minute
 	for i in 50:
 		s.process(1.0)
-	t.equal(s.clock.minute, m, "time stands still at the festival")
+	t.check(s.clock.minute > m, "time runs on at the festival (0.10.17, tracker #113)")
 	for id: String in s.content.ids("townsfolk"):
 		t.check(s.town.shown(id), "%s is there" % id)
 	s.town_pos = Vector2(80.5, 30.5)
 	s.process(0.1)
 	t.equal(s.pending_confirm, "fest_leave", "walking out asks first (tracker #79)")
+	var before := s.clock.minute
 	s.answer_confirm(true)
-	t.equal(s.festivals.active, "", "and leaving ends it")
-	t.equal(s.clock.minute, int(s.festivals.row("samhain")["end"]), "the clock jumps to its end")
+	t.equal(s.festivals.active, "", "and leaving leaves it")
+	t.check(s.clock.minute - before <= 1, "the clock doesn't jump")
+	t.check(not s.festivals.been_this_year("samhain"), "it isn't over")
 	s.town_pos = Vector2(35.5, 35.5)
+	s.process(0.1)
+	t.equal(s.festivals.active, "samhain", "walking back in joins it again")
+	s.clock.set_minute(int(s.festivals.row("samhain")["end"]))
+	s.process(0.1)
+	t.equal(s.festivals.active, "", "it ends at its hour")
+	t.check(s.festivals.been_this_year("samhain"), "and is over for the year")
 	s.process(0.1)
 	t.equal(s.festivals.active, "", "it doesn't start again")
 

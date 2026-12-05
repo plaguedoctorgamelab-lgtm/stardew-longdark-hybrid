@@ -3900,8 +3900,8 @@
   },
   {
    "id": "msg_crafted_to_box",
-   "text": "You make a {item}. Your backpack is full, so it's in the workbench box.",
-   "placeholder": true
+   "text": "Your backpack is full, so the {item} went in the workbench box.",
+   "_tf": "0.10.17"
   },
   {
    "id": "msg_recipes_new_title",
@@ -8652,13 +8652,15 @@
   },
   {
    "id": "fest_start",
-   "text": "{name}! The whole town is here. Time stands still while you stay.",
-   "_4b": "4b"
+   "text": "{name}! The whole town is here, till {time}.",
+   "_4b": "4b",
+   "_tf": "0.10.17"
   },
   {
    "id": "fest_end",
-   "text": "You leave {name}. It's {time}.",
-   "_4b": "4b"
+   "text": "{name} is over for the year. It's {time}.",
+   "_4b": "4b",
+   "_tf": "0.10.17"
   },
   {
    "id": "msg_full_to_ground",
@@ -8682,8 +8684,9 @@
   },
   {
    "id": "fest_leave_confirm",
-   "text": "Leave {name}? It goes on without you, and the evening runs on to {time}.",
-   "_0915": "0.9.15"
+   "text": "Leave {name} for now? It goes on till {time}, and you can come back.",
+   "_0915": "0.9.15",
+   "_tf": "0.10.17"
   },
   {
    "id": "fest_stall_title",
@@ -19313,6 +19316,141 @@
    "id": "kind_postcard",
    "text": "Postcard",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "talk_favor_ask",
+   "text": "Ask about {name}",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_more_place",
+   "text": "Places…  ({n})",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_more_person",
+   "text": "People…  ({n})",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_more_odd",
+   "text": "Odd things…  ({n})",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_title_place",
+   "text": "Ask {name} about a place",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_title_person",
+   "text": "Ask {name} about someone",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "ask_title_odd",
+   "text": "Ask {name} about something odd",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "sign_means_basket",
+   "text": "has a favor to ask",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "sign_means_bubble",
+   "text": "has news",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "sign_means_heart",
+   "text": "wants to thank you",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "sign_means_question",
+   "text": "has seen something odd",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_start_again",
+   "text": "Back at {name}. It runs till {time}.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_left",
+   "text": "You step away from {name}. It goes on till {time}: walk back into the square to join in again.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_whats_next",
+   "text": "That's your part done. Stay as long as you like: talk to anyone here, or try the stall. {name} runs till {time}; walk out of the square when you're ready.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_how_lantern_night",
+   "text": "Press X at the lantern post in the middle of the square to light a lantern and make a wish. Talk to anyone, or try the stall.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_how_midsummer",
+   "text": "Press X at the wicker moose to tuck something in for luck. Talk to anyone, or try the stall.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_how_samhain",
+   "text": "Press X at the carving table to carve a pumpkin, at the apple tub to bob for apples, and at the bowls for sweets.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "fest_how_big_foot_supper",
+   "text": "Press X at the bench in front of the Bigfoots to judge the look-alike contest, and at the supper table to eat.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "cook_full_title",
+   "text": "Your backpack is full. The {item}?",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "cook_full_eat",
+   "text": "Eat the {item} now",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "cook_full_drink",
+   "text": "Drink the {item} now",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "cook_full_leave",
+   "text": "Leave it in the workbench box",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "hint_c_drink",
+   "text": "C: drink",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "msg_drank",
+   "text": "You drink the {item}.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "vis_has_question",
+   "text": "{party} have a question for you. Press X near them.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "garden_how_water",
+   "text": "Hold the watering can and press C facing each crop. Rain waters them too.",
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "garden_get_can",
+   "text": "You'll need a watering can: Humdrum Outfitters sells one. Rain waters them too.",
+   "_tf": "0.10.17"
   }
  ]
 }

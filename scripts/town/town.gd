@@ -531,8 +531,10 @@ func choose_line(person: String, first: bool) -> Dictionary:
 			if str(r["speaker"]) == person:
 				all.append(r)
 	if first:
+		# A first line about their shop ("Sit, sit") only in it; out in the
+		# street, the one that asks the ranger round (tracker #107, #108).
 		for r: Dictionary in all:
-			if bool(r.get("intro", false)):
+			if bool(r.get("intro", false)) and not (bool(r.get("at_work", false)) and not s.in_town_room()):
 				return r
 	var fit: Array = []
 	for r: Dictionary in all:

@@ -79,17 +79,6 @@ func setup(s: GameSession) -> void:
 	_btn(r, "Slow day now", func() -> void: session.wellbeing.debug_slow_day())
 	_btn(r, "Pass time (T)", func() -> void: session.request_pastime())
 
-	# Ranger bake-off (4 Dec 2026): walk around as each version of the
-	# ranger's walk sheet. Starts on A, the game's own; removed once a winner
-	# is picked. Only the plain walk sheet changes (not the hatless one, the
-	# wave or the clothes laid over it).
-	r = _row()
-	var art_label := Label.new()
-	art_label.text = "Ranger art:"
-	r.add_child(art_label)
-	var art_pick := _pick(r, ["A", "B", "C"])
-	art_pick.item_selected.connect(func(i: int) -> void: debug_ranger_art(session, ["A", "B", "C"][i]))
-
 	r = _row()
 	_hour = _spin(r, 6, 26, 6)
 	_btn(r, "Set hour", func() -> void: session.debug_set_time(int(_hour.value) * 60))
@@ -425,16 +414,6 @@ func _picked_job() -> String:
 	if _job_pick.item_count == 0:
 		_fill_job_pick()
 	return _job_pick.get_item_text(_job_pick.selected) if _job_pick.item_count > 0 else ""
-
-
-## Ranger bake-off: "A" (the game's own), "B" or "C" from art/bakeoff/ranger/.
-static func debug_ranger_art(s: GameSession, version: String) -> void:
-	Art.overrides.erase("ranger")
-	if version == "B" or version == "C":
-		# The bake-off frames stand on the last row; today's stand 2 higher.
-		Art.overrides["ranger"] = ["res://art/bakeoff/ranger/%s/ranger.png" % version, 2]
-	Art._cache.erase("ranger")
-	s.clothes_changed.emit()
 
 
 func _row() -> HBoxContainer:

@@ -189,7 +189,7 @@ func use_hint(item: String = "") -> String:
 	var kind := str(row["kind"])
 	var front := s.ranger_tile() + s.facing_vector()
 	if kind == "food":
-		return _t("hint_c_eat")
+		return _t("hint_c_drink" if GameSession.is_drink(item) else "hint_c_eat")
 	if kind == "park_thing":
 		if s.is_indoors():
 			return _t("hint_c_outdoors")

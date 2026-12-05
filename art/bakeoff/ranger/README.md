@@ -1,5 +1,7 @@
 # Ranger bake-off: results (4 Dec 2026, build 0.10.16)
 
+**Decided 4 Dec 2026: the original (A) stays.** The F1 switch was removed in 0.10.17; these files are kept for reference.
+
 Three versions of the ranger's walk sheet, side by side. Nothing in the game
 changes: the ranger stays version A unless the F1 panel's **Ranger art**
 switch picks B or C.

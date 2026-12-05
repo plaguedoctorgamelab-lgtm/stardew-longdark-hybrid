@@ -748,6 +748,7 @@
       "placeable"
     ],
     "talk_reach_tiles": 1.6,
+    "room_talk_reach_tiles": 2.3,
     "door_reach_tiles": 1.4,
     "gate_offset": [
       3.5,

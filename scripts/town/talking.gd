@@ -33,6 +33,7 @@ var gazette_unread: bool = false
 var week_deeds: Array = []         # this week's park deeds, for the Gazette
 var visitors_week: Dictionary = {"waves": 0, "good": 0}
 var party_q: Dictionary = {}       # party id -> question id, or "" once asked
+var _q_told: Dictionary = {}       # party id -> true once they've said they have a question
 var _q_wait: float = 0.0
 var flags: Dictionary = {}         # what the ranger has done that makes a story: lost_found, friend, book
 var first_snow: Dictionary = {}    # year -> the day of that winter's first snow
@@ -73,6 +74,7 @@ func menu(person: String) -> Array:
 	if not g.content.has("townsfolk", person):
 		return [{"id": "chat"}]
 	out.append_array(g.favor_lines(person))
+	out.append_array(favor_menu_lines(person))
 	out.append({"id": "chat", "label": _t("talk_chat")})
 	out.append({"id": "ask", "label": _t("talk_ask")})
 	if not tell_options(person).is_empty():
@@ -139,20 +141,57 @@ func known_topics(kind: String = "") -> Array[String]:
 
 ## The things this person can be asked about: a favor's question first
 ## (marked), the three that are always there, then every topic held.
-func ask_options(person: String) -> Array:
+##
+## 0.10.17 (tracker #117): the list was every topic at once, forty and more,
+## and a favor's question was easy to miss among look-alikes (tracker #112).
+## Now: the favor's questions, the three always there, things someone has
+## mentioned, then a row each for places, people and odd things, which open
+## their own short lists (kind given).
+func ask_options(person: String, kind: String = "") -> Array:
 	var g := s()
 	var out := []
 	var seen := {}
-	for e: Dictionary in _favor_asks(person):
-		out.append({"id": str(e["topic"]), "label": _t("ask_favor_line", {"name": topic_name(str(e["topic"])), "favor": str(g.jobs.def(str(e["key"]))["name"])})})
-		seen[str(e["topic"])] = true
-	for q: String in ["q_how", "q_good", "q_odd"]:
-		out.append({"id": q, "label": topic_name(q)})
+	if kind == "":
+		for e: Dictionary in _favor_asks(person):
+			out.append({"id": str(e["topic"]), "label": _t("ask_favor_line", {"name": topic_name(str(e["topic"])), "favor": str(g.jobs.def(str(e["key"]))["name"])}), "favor": true})
+			seen[str(e["topic"])] = true
+		for q: String in ["q_how", "q_good", "q_odd"]:
+			out.append({"id": q, "label": topic_name(q)})
+	var counts := {}
 	for id: String in known_topics():
 		if seen.has(id) or id in ["q_how", "q_good", "q_odd"] or id == "p_" + person:
 			continue
+		var k := str(g.content.row("topics", id).get("kind", "mentioned"))
+		if k == "always":
+			k = "mentioned"
+		if kind == "" and k in ASK_GROUPS:
+			counts[k] = int(counts.get(k, 0)) + 1
+			continue
+		if kind != "" and k != kind:
+			continue
 		out.append({"id": id, "label": topic_name(id)})
+	for k: String in ASK_GROUPS:
+		if counts.has(k):
+			out.append({"id": "more:" + k, "label": _t("ask_more_" + k, {"n": counts[k]})})
 	out.append({"id": "", "label": _t("talk_bye")})
+	return out
+
+
+## The kinds of topic that wait behind their own row in the Ask list.
+const ASK_GROUPS := ["place", "person", "odd"]
+
+
+## A favor's questions for this person, for the talk menu itself:
+## "Ask about the missing weathervane".
+func favor_menu_lines(person: String) -> Array:
+	var out := []
+	var seen := {}
+	for e: Dictionary in _favor_asks(person):
+		var tp := str(e["topic"])
+		if seen.has(tp):
+			continue
+		seen[tp] = true
+		out.append({"id": "fask:" + tp, "label": _t("talk_favor_ask", {"name": topic_name(tp)}), "favor": true})
 	return out
 
 
@@ -622,11 +661,30 @@ func update(delta: float) -> void:
 			party_q[pid] = _pick_question() if rng.randf() < g.tuning.num("talk.visitor_question_chance") else ""
 		if str(party_q[pid]) == "":
 			continue
-		if (p["pos"] as Vector2).distance_to(g.outdoor_pos) <= g.tuning.num("talk.visitor_ask_tiles"):
-			var q := str(party_q[pid])
-			party_q[pid] = ""
-			g.message.emit(answer_visitor(p, q))
+		# 0.10.17 (tracker #124): they come over and say they have a
+		# question; X near them hears it, in the talk box, not a passing line.
+		if not _q_told.has(pid) and (p["pos"] as Vector2).distance_to(g.outdoor_pos) <= g.tuning.num("talk.visitor_ask_tiles"):
+			_q_told[pid] = true
+			g.message.emit(_t("vis_has_question", {"party": g.park.party_name(p)}))
 			return
+
+
+## A party with a question within reach of the ranger, or {}.
+func party_asking_near(pos: Vector2, reach: float) -> Dictionary:
+	for p: Dictionary in s().park.parties:
+		if asking(str(p["id"])) and (p["pos"] as Vector2).distance_to(pos) <= reach:
+			return p
+	return {}
+
+
+## X near a party with a question: their question and the ranger's answer.
+func hear_question(p: Dictionary) -> String:
+	var pid := str(p["id"])
+	var q := str(party_q.get(pid, ""))
+	if q == "":
+		return ""
+	party_q[pid] = ""
+	return answer_visitor(p, q)
 
 
 func _pick_question() -> String:

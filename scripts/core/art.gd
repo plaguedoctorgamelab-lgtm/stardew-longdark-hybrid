@@ -8,10 +8,6 @@ const FINAL_DIR := "res://art/final/"
 const PLACEHOLDER_DIR := "res://art/placeholder/"
 
 static var _cache: Dictionary = {}
-## Ranger bake-off (4 Dec 2026), debug only: picture name -> [file, rows to
-## lift]. Empty unless the F1 panel's "Ranger art" switch picks B or C.
-## Remove with the switch once a winner is picked.
-static var overrides: Dictionary = {}
 
 
 static func path_for(art_name: String) -> String:
@@ -29,20 +25,6 @@ static func has_picture(art_name: String) -> bool:
 static func texture(art_name: String) -> Texture2D:
 	if _cache.has(art_name):
 		return _cache[art_name]
-	if overrides.has(art_name):
-		var o: Array = overrides[art_name]
-		var src: Texture2D = load(str(o[0]))
-		if src != null:
-			# Lifted so the feet stand where today's ranger's do.
-			var im := src.get_image()
-			im.convert(Image.FORMAT_RGBA8)
-			var lifted := Image.create(im.get_width(), im.get_height(), false, Image.FORMAT_RGBA8)
-			var lift := int(o[1])
-			for row in range(4):
-				lifted.blit_rect(im, Rect2i(0, row * 32 + lift, im.get_width(), 32 - lift), Vector2i(0, row * 32))
-			var t := ImageTexture.create_from_image(lifted)
-			_cache[art_name] = t
-			return t
 	var p := path_for(art_name)
 	var tex: Texture2D = null
 	if ResourceLoader.exists(p):

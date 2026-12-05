@@ -404,6 +404,34 @@ func _build_menus() -> void:
 	_build_pause_menu(root)
 
 
+var _fade: ColorRect
+var _fade_tween: Tween
+
+
+## Through a door (in or out of a building, into town and back): a moment
+## of black, then the new place fades up (tracker #118).
+func _fade_up() -> void:
+	if _fade == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 4   # under the HUD (5), over the world
+		add_child(layer)
+		_fade = ColorRect.new()
+		_fade.color = Color.BLACK
+		_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_fade.size = Vector2(480, 270)
+		layer.add_child(_fade)
+	if _fade_tween != null:
+		_fade_tween.kill()
+	_fade.modulate.a = 1.0
+	_fade_tween = create_tween()
+	_fade_tween.tween_interval(FADE_HOLD)
+	_fade_tween.tween_property(_fade, "modulate:a", 0.0, FADE_SECONDS)
+
+
+const FADE_HOLD := 0.08
+const FADE_SECONDS := 0.35
+
+
 ## The build's version, kept in project.godot (application/config/version).
 static func version() -> String:
 	return str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
@@ -726,6 +754,7 @@ func _begin() -> void:
 
 
 func _on_location_changed(loc: String) -> void:
+	_fade_up()
 	inventory_screen.close()
 	town_view.visible = false
 	if session.in_town_room():
@@ -777,6 +806,10 @@ func _update_look() -> void:
 		var who := session.town_person_in_reach()
 		if who != "":
 			hud.look_text = str(session.content.row("townsfolk", who)["name"]) if session.content.has("townsfolk", who) else session.content.text("cr_name_gord_man")
+			# What the balloon over them means (tracker #128).
+			var sign := session.meet.sign_of(who) if session.content.has("townsfolk", who) else ""
+			if sign != "":
+				hud.look_text += "  ·  " + session.content.text("sign_means_" + sign)
 			var head := interior_view.head_of(who) if session.in_town_room() else town_view.head_of(who)
 			hud.look_at = world_view.get_canvas_transform() * head
 			return

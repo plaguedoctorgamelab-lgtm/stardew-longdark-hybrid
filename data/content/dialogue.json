@@ -5,7 +5,16 @@
    "id": "wren_01",
    "speaker": "wren",
    "text": "You're the new ranger! Sit, sit. First cup's on the house. Every cup's sort of on the house if you look sad enough.",
-   "intro": true
+   "intro": true,
+   "at_work": true,
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "wren_intro_out",
+   "speaker": "wren",
+   "text": "You're the new ranger! Come by the Percolator. First cup's on the house. Every cup's sort of on the house if you look sad enough.",
+   "intro": true,
+   "_tf": "0.10.17"
   },
   {
    "id": "wren_02",
@@ -87,7 +96,16 @@
    "id": "rosa_01",
    "speaker": "rosa",
    "text": "You're the ranger. Too thin. Sit down, I'm bringing you something. No, you don't get a choice.",
-   "intro": true
+   "intro": true,
+   "at_work": true,
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "rosa_intro_out",
+   "speaker": "rosa",
+   "text": "You're the ranger. Too thin. Come to Casa Luna, I'll feed you. No, you don't get a choice.",
+   "intro": true,
+   "_tf": "0.10.17"
   },
   {
    "id": "rosa_02",
@@ -220,7 +238,16 @@
    "id": "marge_01",
    "speaker": "marge",
    "text": "{ranger_title}. Good. About time the park had one. Boots off the mat, please, I just swept.",
-   "intro": true
+   "intro": true,
+   "at_work": true,
+   "_tf": "0.10.17"
+  },
+  {
+   "id": "marge_intro_out",
+   "speaker": "marge",
+   "text": "{ranger_title}. Good. About time the park had one. Come by the Outfitters when your boots give out. They will.",
+   "intro": true,
+   "_tf": "0.10.17"
   },
   {
    "id": "marge_02",

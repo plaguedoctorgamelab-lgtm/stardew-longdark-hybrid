@@ -849,9 +849,8 @@ func process(real_delta: float) -> void:
 			_spend_beat(str(slow.scene["person"]))
 		elif tr != "":
 			message.emit(tr)
-	# At a festival time stands still (Phase 4 Spec, Festivals).
-	if festivals.active == "":
-		clock.process(real_delta)
+	# 0.10.17 (tracker #113): time runs on at a festival too.
+	clock.process(real_delta)
 	park.advance_to(park_minute())
 	jobs.process(real_delta)
 	shops.process()
@@ -947,6 +946,11 @@ func move(direction: Vector2, real_delta: float) -> void:
 		return
 	var moved := before.distance_to(outdoor_pos)
 	_walked_this_step += moved
+	# 0.10.17 (tracker #119): once the ranger has been to town, walking
+	# into the park gate goes through it; no X needed.
+	if dir.x < -0.5 and town_open and meet.welcomed and _at_gate():
+		enter_town()
+		return
 	var tuned_rough: Array = tuning.value("energy.rough_grounds")
 	if moved > 0.0 and tuned_rough.has(ground_here()):
 		_rough_this_step = true
@@ -1172,7 +1176,8 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	_after_home()
 	garden.morning(int(jobs.flags.get("rain_day", -9)) == clock.absolute_day() - 1)
 	if garden.thirsty:
-		wellbeing.morning_lines.append(content.text("garden_thirsty"))
+		# How to water, and where to get a can if there's none (tracker #125).
+		wellbeing.morning_lines.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if owns_item("watering_can") else "garden_get_can"))
 	wildlife.morning()
 	pet.morning()
 	far.morning()
@@ -1333,7 +1338,7 @@ func answer_confirm(yes: bool) -> void:
 		return
 	if kind == "fest_leave":
 		if yes:
-			festivals.end()
+			festivals.leave()
 		else:
 			festivals.stay()
 		return
@@ -1589,6 +1594,13 @@ func leave_town() -> void:
 	town_changed.emit(false)
 
 
+## Whether the ranger is up against the park gate, walking into it.
+func _at_gate() -> bool:
+	var g: Array = world.meta.get("gate", [2, 1442])
+	var front := gate_front()
+	return outdoor_pos.x < front.x - 0.4 and absf(outdoor_pos.y - front.y) <= 1.2 and outdoor_pos.distance_to(Vector2(float(g[0]) + 0.5, float(g[1]) + 0.5)) <= 3.5
+
+
 ## The park side of the gate, where the ranger comes back from town.
 func gate_front() -> Vector2:
 	var g: Array = world.meta.get("gate", [2, 1442])
@@ -1689,7 +1701,7 @@ func _interact_town_room() -> void:
 	if kind == "bookshelf":
 		list_requested.emit("books", content.text("books_title"), shops.book_options())
 		return
-	var person := shops.person_near(town_inside, interior_pos, tuning.num("town.talk_reach_tiles"))
+	var person := shops.person_near(town_inside, interior_pos, tuning.num("town.room_talk_reach_tiles"))
 	if person != "":
 		_talk_to(person)
 
@@ -1809,6 +1821,10 @@ func answer_talk(person: String, option_id: String) -> void:
 	if option_id == "ask":
 		talking.update_topics()
 		choice_requested.emit("ask:" + person, content.text("ask_title", {"name": shops.first_name(person)}), talking.ask_options(person))
+		return
+	# A favor's question straight from the talk menu (tracker #112).
+	if option_id.begins_with("fask:"):
+		_say(person, talking.ask(person, option_id.substr(5)))
 		return
 	if option_id == "tell":
 		var opts := talking.tell_options(person)
@@ -2173,7 +2189,7 @@ func place_line(place: String) -> String:
 ## The name over the person X would talk to in town, or "".
 func town_person_in_reach() -> String:
 	if in_town_room():
-		return shops.person_near(town_inside, interior_pos, tuning.num("town.talk_reach_tiles"))
+		return shops.person_near(town_inside, interior_pos, tuning.num("town.room_talk_reach_tiles"))
 	if not in_town:
 		return ""
 	return town.person_near(town_pos, tuning.num("town.talk_reach_tiles"))
@@ -2220,6 +2236,10 @@ func _use_in_town() -> void:
 	var item := selected_item()
 	if item != "" and person == "" and wardrobe.is_clothing(item):
 		put_on(item)
+		return
+	# 0.10.17 (tracker #114): eat or drink in town too, with nobody to give it to.
+	if item != "" and person == "" and str(content.row("items", item).get("kind", "")) == "food":
+		eat(item)
 		return
 	# Phase 7c: something left on a friend's step.
 	if item != "" and person == "" and not in_town_room():
@@ -2425,6 +2445,11 @@ func interact() -> void:
 			else:
 				message.emit(content.text("msg_spot_needs_tool", {"tool": content.item_name(tool).to_lower()}))
 			return
+	# A visitor with a question (the "?" over them): X hears it (tracker #124).
+	var asker := talking.party_asking_near(outdoor_pos, tuning.num("talk.visitor_ask_tiles"))
+	if not asker.is_empty():
+		note_read.emit(talking.hear_question(asker))
+		return
 	if _park_interact():
 		return
 	if pick_lost_near():
@@ -2792,8 +2817,9 @@ func _landed(tool: String, res: Dictionary) -> void:
 	tool_landed.emit(tool, res["origin"], "trunk" if id == "fallen_trunk" else ("stone" if id.contains("rock") or id.contains("boulder") else "brush"))
 
 
-func eat(item: String) -> bool:
-	if not content.has("foods", item) or not backpack.remove(item, 1):
+func eat(item: String, from: Inventory = null) -> bool:
+	var inv := from if from != null else backpack
+	if not content.has("foods", item) or not inv.remove(item, 1):
 		return false
 	var food := content.row("foods", item).duplicate()
 	if bool(food.get("cooked", false)):
@@ -2809,7 +2835,7 @@ func eat(item: String) -> bool:
 		gains.append(content.text("msg_ate_warmth", {"n": roundi(needs.warmth - w0)}))
 	if needs.energy > e0 + 0.5:
 		gains.append(content.text("msg_ate_energy", {"n": roundi(needs.energy - e0)}))
-	var line := content.text("msg_ate", {"item": content.item_name(item).to_lower()})
+	var line := content.text("msg_drank" if is_drink(item) else "msg_ate", {"item": content.item_name(item).to_lower()})
 	if not gains.is_empty():
 		line += " " + content.text("msg_ate_gains", {"gains": ", ".join(gains)})
 	var said := meal_eaten(item, food)
@@ -2817,6 +2843,23 @@ func eat(item: String) -> bool:
 		line += " " + said
 	message.emit(line)
 	return true
+
+
+## Whether the ranger has one of these anywhere: the pack or the station's
+## chest.
+func owns_item(item: String) -> bool:
+	if backpack.has(item):
+		return true
+	var c: Variant = structures.chests.get("ranger_station")
+	return c != null and (c as Inventory).count(item) > 0
+
+
+## Drinks are drunk, not eaten (tracker #114).
+const DRINKS := ["coffee", "hot_chocolate", "tea", "rose_hip_tea", "milk"]
+
+
+static func is_drink(item: String) -> bool:
+	return item in DRINKS
 
 
 ## Phase 7: a proper meal, as Body and Heart notice it (A full life), or
@@ -3760,7 +3803,15 @@ func craft(recipe_id: String) -> bool:
 			if left > 0 and bench_box() != null:
 				# The backpack is full: what is left goes in the bench's box.
 				bench_box().add(res["item"], left)
-				message.emit(content.text("msg_crafted_to_box", {"item": name}))
+				# A meal made with a full pack: eat it now, or leave it in
+				# the box (tracker #109: the pancakes seemed to vanish).
+				if content.has("foods", str(res["item"])):
+					_cooked_full = str(res["item"])
+				else:
+					message.emit(content.text("msg_crafted_to_box", {"item": name}))
+			elif left > 0:
+				# Nowhere else: on the ground, never lost.
+				to_ground(str(res["item"]), left)
 			else:
 				message.emit(content.text("msg_cooked" if r["station"] == "fire" else "msg_crafted", {"item": name}))
 	_hold_ideas = false
@@ -3772,7 +3823,17 @@ func craft(recipe_id: String) -> bool:
 	_check_ideas()
 	work_minutes(tuning.integer("crafting.minutes"))
 	_check_collapse()
+	if _cooked_full != "":
+		var item := _cooked_full
+		_cooked_full = ""
+		var nm := content.item_name(item).to_lower()
+		choice_requested.emit("cooked_full:" + item, content.text("cook_full_title", {"item": nm}), [
+			{"id": "eat", "label": content.text("cook_full_drink" if is_drink(item) else "cook_full_eat", {"item": nm})},
+			{"id": "", "label": content.text("cook_full_leave")}])
 	return true
+
+
+var _cooked_full: String = ""   # a meal that went in the workbench box, to offer eating
 
 
 ## The pack frame: the backpack grows to its tuned size, keeping every item.
@@ -4128,9 +4189,21 @@ func answer_choice(kind: String, option_id: String) -> void:
 		if option_id != "":
 			message.emit(slow.call_in(option_id))
 		return
+	if kind.begins_with("cooked_full:"):
+		var item := kind.substr(12)
+		if option_id == "eat" and bench_box() != null:
+			eat(item, bench_box())
+		elif bench_box() != null:
+			message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
+		return
 	if kind.begins_with("ask:"):
 		if option_id != "":
 			var p := kind.substr(4)
+			# Places, people or odd things: their own short list.
+			if option_id.begins_with("more:"):
+				var opts := talking.ask_options(p, option_id.substr(5))
+				choice_requested.emit("ask:" + p, content.text("ask_title_" + option_id.substr(5), {"name": shops.first_name(p)}), opts)
+				return
 			_say(p, talking.ask(p, option_id))
 		return
 	if kind.begins_with("tell:"):
@@ -6302,7 +6375,9 @@ func _interact_festival() -> bool:
 		"activity":
 			var a := festivals.activity()
 			if a.has("text"):
-				note_read.emit(str(a["text"]))
+				note_read.emit(str(a["text"]) + "
+
+" + festivals.whats_next())
 			elif not a.is_empty():
 				choice_requested.emit(str(a["kind"]), str(a["title"]), a["options"])
 			return true
@@ -6329,6 +6404,9 @@ func _interact_festival() -> bool:
 ## fire. A lantern's colour asks for the wish next.
 func answer_festival(kind: String, option: String) -> void:
 	var text := festivals.choose(kind, option)
+	# Once the activity's done, say what's left to do (tracker #113).
+	if text != "" and kind != "fest:colour" and kind != "fest:apples":
+		text += "\n\n" + festivals.whats_next()
 	if text != "":
 		note_read.emit(text)
 	if kind == "fest:colour":
@@ -6497,6 +6575,7 @@ func debug_start_festival(id: String) -> void:
 	if town_inside != "":
 		leave_town_room()
 	festivals.attended.erase("%s:%d" % [id, clock.year])
+	festivals.joined.erase("%s:%d" % [id, clock.year])
 	var c: Array = r["center"]
 	town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5)
 	festivals.update()

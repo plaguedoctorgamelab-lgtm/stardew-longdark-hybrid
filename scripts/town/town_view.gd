@@ -392,9 +392,11 @@ func _update_sign(id: String, node: Node2D) -> void:
 		node.add_child(spr)
 	var pic := str(SIGNS[kind])
 	spr.texture = Art.texture(pic)
+	# 0.10.17 (tracker #123, #128): drawn at their full 16 pixels (they were
+	# shrunk to 10, and the four kinds looked alike), a little higher.
 	var w := float(spr.texture.get_width())
-	spr.scale = Vector2.ONE * (10.0 / w if w > 12.0 else 1.0)
-	spr.position.y = -36 + sin(_time * 3.0) * 1.0
+	spr.scale = Vector2.ONE * (16.0 / w if w > 16.0 else 1.0)
+	spr.position.y = -40 + sin(_time * 3.0) * 1.0
 	spr.visible = true
 
 

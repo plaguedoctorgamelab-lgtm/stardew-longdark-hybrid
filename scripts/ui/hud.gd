@@ -55,6 +55,9 @@ var _toasts: Array = []          # [picture, name] waiting
 var _toast_time: float = 0.0
 const CHIP_Y := 224.0
 const TOAST_SECONDS := 4.0
+const MSG_WIDTH := 300.0         # messages wrap at this width
+const MSG_BOTTOM := 248.0        # just above the item bar
+const MSG_MIN_SECONDS := 4.0     # a message is up at least this long before the next
 var _bar_hover: int = -1        # the item-bar slot under the mouse, or -1
 var _message_time: float = 0.0
 
@@ -146,10 +149,11 @@ func setup(s: GameSession, theme: Theme) -> void:
 	root.add_child(weather_icon)
 	# Phase 7: the face, left of the clock's sign. A click opens the journal.
 	face = TextureButton.new()
-	face.position = Vector2(364, 4)
-	face.size = Vector2(32, 32)
+	# 0.10.17 (tracker #120): half as big again, so the mood reads.
+	face.position = Vector2(348, 2)
+	face.size = Vector2(48, 48)
 	face.ignore_texture_size = true
-	face.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
+	face.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	face.focus_mode = Control.FOCUS_NONE
 	face.tooltip_text = s.content.text("wb_face_tip")
@@ -171,15 +175,19 @@ func setup(s: GameSession, theme: Theme) -> void:
 	# 0.10.7 (tracker #92): messages sit on a small wooden plate, stay up
 	# longer for longer lines, and wait their turn instead of replacing
 	# each other.
+	# 0.10.17 (tracker #115, #121, #124): on cream paper with dark words,
+	# wrapped onto more lines rather than spilling past the plate, and up
+	# long enough to read.
 	_msg_plate = Panel.new()
-	_msg_plate.add_theme_stylebox_override("panel", KitStyle.wood_sign())
+	_msg_plate.add_theme_stylebox_override("panel", KitStyle.paper())
 	_msg_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_msg_plate.visible = false
 	root.add_child(_msg_plate)
 	message_label = _label(Vector2(0, 236))
-	message_label.size = Vector2(480, 10)
+	message_label.size = Vector2(MSG_WIDTH, 10)
 	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	message_label.add_theme_color_override("font_color", KitStyle.CREAM)
+	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message_label.add_theme_color_override("font_color", KitStyle.TEXT_DARK)
 	# The hover hint: what X does at the thing under the mouse, or what C does
 	# with the item-bar slot under it.
 	tip = Panel.new()
@@ -352,7 +360,7 @@ func show_message(text: String) -> void:
 		_message_time = maxf(_message_time, _msg_length(text))
 		return
 	# Something already up for less than a moment waits for it (a few at most).
-	if _message_time > 0.0 and _msg_shown < 2.0 and _msg_queue.size() < 3:
+	if _message_time > 0.0 and _msg_shown < MSG_MIN_SECONDS and _msg_queue.size() < 4:
 		if not _msg_queue.has(text):
 			_msg_queue.append(text)
 		return
@@ -360,7 +368,7 @@ func show_message(text: String) -> void:
 
 
 func _msg_length(text: String) -> float:
-	return clampf(3.0 + text.length() / 16.0, 3.5, 9.0)
+	return clampf(4.0 + text.length() / 10.0, 5.0, 14.0)
 
 
 func _put_message(text: String) -> void:
@@ -368,10 +376,18 @@ func _put_message(text: String) -> void:
 	_message_time = _msg_length(text)
 	_msg_shown = 0.0
 	var f := message_label.get_theme_font("font")
-	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, message_label.get_theme_font_size("font_size")).x if f != null else 200.0
-	w = minf(w + 16.0, 470.0)
-	_msg_plate.size = Vector2(w, 14)
-	_msg_plate.position = Vector2(roundf((480.0 - w) / 2.0), 234)
+	var fs := message_label.get_theme_font_size("font_size")
+	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if f != null else 200.0
+	w = minf(ceilf(w) + 2.0, MSG_WIDTH)
+	var lines := 1
+	if f != null:
+		lines = maxi(1, roundi(f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y / f.get_height(fs)))
+	var lh := f.get_height(fs) if f != null else 10.0
+	var h := ceilf(lh * lines)
+	message_label.size = Vector2(w, h)
+	message_label.position = Vector2(roundf((480.0 - w) / 2.0), MSG_BOTTOM - 4.0 - h)
+	_msg_plate.size = Vector2(w + 14.0, h + 8.0)
+	_msg_plate.position = message_label.position - Vector2(7, 4)
 	_msg_plate.visible = true
 
 
@@ -434,7 +450,7 @@ func _process(delta: float) -> void:
 		if _message_time <= 0.0:
 			_msg_plate.visible = false
 			message_label.text = ""
-	if not _msg_queue.is_empty() and (_message_time <= 0.0 or _msg_shown >= 2.0):
+	if not _msg_queue.is_empty() and (_message_time <= 0.0 or _msg_shown >= MSG_MIN_SECONDS):
 		_put_message(_msg_queue.pop_front())
 	debug_label.visible = session.debug_overlay
 	if session.debug_overlay:
@@ -474,7 +490,11 @@ func _update_tip() -> void:
 		(_chip_key as Label).text = key
 	_chip_label.text = text.replace("\n", "  ·  ")
 	action_chip.reset_size()
-	action_chip.position = Vector2(round((480.0 - action_chip.size.x) / 2.0), CHIP_Y)
+	# Above the message when one is up, so neither covers the other.
+	var y := CHIP_Y
+	if _msg_plate.visible:
+		y = minf(CHIP_Y, _msg_plate.position.y - action_chip.size.y - 1.0)
+	action_chip.position = Vector2(round((480.0 - action_chip.size.x) / 2.0), y)
 
 
 ## Icons are drawn at 32 x 32 and shown in a 16-unit slot; the screen is

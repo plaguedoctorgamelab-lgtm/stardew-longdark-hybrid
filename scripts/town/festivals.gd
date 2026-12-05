@@ -4,10 +4,12 @@ extends RefCounted
 ## (Phase 4 Spec, Festivals).
 ##
 ## On festival day the square is dressed all day. During the festival's hours,
-## walking into the square starts it: everyone is there, at their spots, and
-## time stands still until the ranger walks out again, when the clock jumps
-## to the festival's end. Skipping one costs nothing; it comes round next
-## year, with its stall's stock a little different.
+## walking into the square starts it: everyone is there, at their spots.
+## 0.10.17 (tracker #113): time runs on as usual (it used to stand still),
+## and the festival ends at its hour. Stepping out of the square leaves it
+## for now; walking back in, still in its hours, joins it again. Skipping one
+## costs nothing; it comes round next year, with its stall's stock a little
+## different.
 ##
 ## Each festival has a gentle activity, chosen at its spot with X (the
 ## festival year was reworked in 0.8.6):
@@ -27,6 +29,7 @@ var tuning: Tuning
 var active: String = ""          # the festival the ranger is at now
 var attended: Dictionary = {}    # "id:year" -> true
 var done: Dictionary = {}        # "id:year:what" -> value (entry, colour, wish, winner, gave, supper)
+var joined: Dictionary = {}      # "id:year" -> true once the ranger has walked in (0.10.17)
 
 
 func _init(session: GameSession) -> void:
@@ -97,12 +100,12 @@ func in_area(id: String, pos: Vector2) -> bool:
 func update() -> void:
 	var g := s()
 	if active != "":
-		if not g.in_town or g.in_town_room():
+		if not on_now():
 			end()
+		elif not g.in_town or g.in_town_room():
+			leave()
 		elif not in_area(active, g.town_pos) and g.pending_confirm == "":
-			# A step out of the square asks first: ending at once jumped the
-			# clock to the festival's end, and read as a festival that never
-			# started (tracker #79).
+			# A step out of the square asks first (tracker #79).
 			g.pending_confirm = "fest_leave"
 			g.confirm_requested.emit("fest_leave", content.text("fest_leave_confirm", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))}))
 		return
@@ -116,12 +119,42 @@ func update() -> void:
 
 func start(id: String) -> void:
 	var g := s()
+	var again := joined.has(_key(id))
 	active = id
-	g.wellbeing.on_festival(id)
-	g.pastimes.moment("festival", {"festival": name_of(id)})
+	if not again:
+		joined[_key(id)] = true
+		g.wellbeing.on_festival(id)
+		g.pastimes.moment("festival", {"festival": name_of(id)})
 	g.town.place_everyone()
-	g.message.emit(content.text("fest_start", {"name": name_of(id)}))
+	g.message.emit(content.text("fest_start_again" if again else "fest_start", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
+	if not again:
+		g.message.emit(how_to(id))
 	g.clothes_changed.emit()   # the judge's sash, at the Big Foot Supper
+
+
+## What there is to do at a festival, said on arriving (tracker #113).
+func how_to(id: String) -> String:
+	return content.text("fest_how_" + id) if content.has("text", "fest_how_" + id) else ""
+
+
+## After the festival's own activity is done: what's left to do.
+func whats_next() -> String:
+	if active == "":
+		return ""
+	return content.text("fest_whats_next", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))})
+
+
+## Out of the square while it's still on: the festival goes on without the
+## ranger, and walking back in joins it again.
+func leave() -> void:
+	if active == "":
+		return
+	var g := s()
+	var id := active
+	active = ""
+	g.clothes_changed.emit()
+	g.town.people = {}
+	g.message.emit(content.text("fest_left", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
 
 
 ## Stay after all: back a step into the square.
@@ -133,7 +166,7 @@ func stay() -> void:
 	g.town_pos = g.town_pos.move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5)
 
 
-## Out of the square: the clock jumps to the festival's end.
+## The festival's hour has come: it's over for the year.
 func end() -> void:
 	if active == "":
 		return
@@ -143,11 +176,6 @@ func end() -> void:
 	attended[_key(id)] = true
 	g.slow.give_card(id)
 	g.clothes_changed.emit()
-	var to := int(row(id)["end"])
-	if g.clock.minute < to:
-		g.clock.set_minute(to)
-		g.park.advance_to(float(g.clock.minute))
-		g.weather.check_change(g.clock.minute)
 	g.town.people = {}
 	g.message.emit(content.text("fest_end", {"name": name_of(id), "time": g.clock.time_text()}))
 
@@ -449,13 +477,16 @@ func supper() -> String:
 # --- saving -------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"active": active, "attended": attended.keys(), "done": done.duplicate()}
+	return {"active": active, "attended": attended.keys(), "done": done.duplicate(), "joined": joined.keys()}
 
 
 func from_dict(d: Dictionary) -> void:
 	attended = {}
 	for k: Variant in d.get("attended", []):
 		attended[str(k)] = true
+	joined = {}
+	for k: Variant in d.get("joined", []):
+		joined[str(k)] = true
 	done = {}
 	for k: String in d.get("done", {}):
 		done[k] = d["done"][k]

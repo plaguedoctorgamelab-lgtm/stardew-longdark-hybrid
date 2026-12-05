@@ -133,6 +133,26 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.17 (4 December 2026): fixes from the Talking and Favors play test
+
+Mark's tracker items #107 to #128 (and #102 to #106, fixed in 0.10.11, now marked). The lab replayed Mark's saves to find each cause; `tests/test_tracker_0117.gd` checks them.
+- **Favor questions are in the talk menu (#106, #112, #127).** The steps worked, but Bev's Ask list had 40 rows and a look-alike topic. "Ask about the missing weathervane" now sits at the top of the person's talk menu, in green.
+- **A short Ask list (#117):** favor questions, the three usual questions and things mentioned, then a row each for places, people and odd things.
+- **A small talk box (#122):** along the bottom, a third the size, their picture on the left and the choices in two columns on the right.
+- **Messages (#115, #121, #124)** sit on cream paper, wrap onto two lines and stay up longer.
+- **Festivals (#113):** time runs on; arriving says what to do, and the activity ends with what's left. Stepping out and back in rejoins it.
+- **In the right place (#107, #108, #110):** Rosa's and Wren's "sit down" first lines are only said in their shops; Rosa spends her mornings at the grocery, not on Main Street.
+- **The mayor (#111)** can be talked to across his desk: indoors, talking reaches across a desk or counter.
+- **Full pack (#109):** a meal made with a full pack asks whether to eat it now; it waits in the workbench box otherwise. Nothing made is lost: with no box, it goes on the ground.
+- **Drinks (#114):** food and drink can be had in town with C; drinks say "C: drink".
+- **The gate (#119):** after the first visit, walking into it goes to town.
+- **The face by the clock (#120)** is half as big again; **balloons (#123, #128)** are drawn full size, and the name tag says what one means.
+- **Visitors' questions (#124):** they say they have one; X by them hears it.
+- **Watering (#125):** the thirsty note says how, and where to buy a can.
+- **Doors (#118)** fade from black.
+- **The ranger bake-off is settled:** the game's own ranger (A) stays. The F1 switch is removed; the bake-off's files stay in `art/bakeoff/ranger/` for reference.
+- Not built yet: #116 (more food, a bookstore) and #126 (a campground) are new features and need a short spec.
+
 ### 0.10.16 (4 December 2026): the ranger bake-off
 
 Three versions of the ranger's walk sheet, side by side, with nothing in play changed. The results, scores and pictures are in `art/bakeoff/ranger/README.md`.
