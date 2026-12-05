@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "5 December 2026",
- "now": "Hester and Books, all four stages, built as 0.10.19 with Mark's Art Request 38: Quill & Cobweb and Hester Quill, forty books and who else read them, research at the Historical Society, Hester's heart.",
- "next": "Mark's play test of 0.10.19; specs for more food (#116) and the campground (#126); then Phase 8, Year one polish.",
+ "now": "Mark's Gate Campground and More Food specs are in. Art Request 39 (0.10.20) asks for the gate campground, the pantry, the grocery deli, the bakery case, about 75 food icons and campfire cooking; the build starts when the sheets come back.",
+ "next": "Build the Gate Campground (3 stages), then More Food (4 stages), once AR39's art is in; Mark's play test of 0.10.19 meanwhile; then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -123,6 +123,34 @@
     {
      "name": "Hester and Books 4: Hester's heart (romance, her oddities and story)",
      "status": "testing"
+    },
+    {
+     "name": "Gate Campground 1: the pad and the kit (corner, spur trail, campers)",
+     "status": "art"
+    },
+    {
+     "name": "Gate Campground 2: evenings (sitting at the fire, stories, tunes, sing-along)",
+     "status": "art"
+    },
+    {
+     "name": "Gate Campground 3: upkeep and polish (woodpile, ash, litter, notice board)",
+     "status": "art"
+    },
+    {
+     "name": "More Food 1: the station pantry (40 slots, leftovers, pack a lunch)",
+     "status": "art"
+    },
+    {
+     "name": "More Food 2: the grocery (deli, prepared meals, staples, ramen, snacks)",
+     "status": "art"
+    },
+    {
+     "name": "More Food 3: the Percolator Café & Bakery and Casa Luna menus",
+     "status": "art"
+    },
+    {
+     "name": "More Food 4: food in the park (campfire cooking, new recipes, campers share)",
+     "status": "art"
     }
    ]
   },

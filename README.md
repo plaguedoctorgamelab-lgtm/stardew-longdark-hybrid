@@ -133,6 +133,19 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.20 (5 December 2026): Art Request 39 for the Gate Campground and More Food
+
+Mark sent two specs: `docs/Gate Campground Spec.md`, a campground in the north-west corner of the entrance clearing with campers, a fire to sit at and a woodpile to keep stocked, and `docs/More Food Spec.md`, which adds a station pantry, a grocery deli, a bakery at the Percolator, a bigger Casa Luna menu and campfire cooking.
+
+`docs/art/art_request_39_gate_campground_more_food.md` asks for their pictures in five sheets:
+- the gate campground: the corner, tents, pump, woodpile, notice board, lantern and a fireside picture;
+- the pantry cupboard, the grocery deli and shelves, and the Percolator's bakery case;
+- food icons for the grocery;
+- food icons for the Percolator and Casa Luna, including the eight on today's menus that have no icon yet;
+- campfire cooking, campfire meals and the new stove recipes.
+
+There are seven questions with suggested answers. The build starts when the sheets come back. No game changes in this version.
+
 ### 0.10.19 (5 December 2026): Hester and Books, all four stages
 
 Mark's Hester and Books spec (`docs/Hester and Books Spec.md`), built with his Art Request 38 sheets (`tools/cut_ar38.py` cuts 79 pictures). Content comes from `tools/gen_hester.py`, which now tops the content chain (it runs `gen_talk.py` first). Code is in `scripts/town/bookshop.gd` (`session.quill`) and `scripts/town/archive.gd` (`session.archive`).
