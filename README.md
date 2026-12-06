@@ -133,6 +133,19 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.24 (6 December 2026): the First Days spec and Art Request 40
+
+Mark's `docs/First Days Spec.md`, worked out from the simulated cozy-player reviews of 0.10.23 (`docs/reviews/`): outside first, strange soon, stop anytime. It rebuilds the first two days (a guided day-1 chain of firewood, the park sign and the storm mess; meeting the mayor; a night-one vignette; surveying the gate area on day 2), caps the clipboard at four jobs in the first week, lets the player name the park, and adds save on quit with no rollback on collapse.
+
+`docs/art/art_request_40_first_days.md` asks for its pictures in five sheets:
+- the downed tree, its cut stages, the root plate and a faint path;
+- the station wood box at four fill levels, kindling, and the good board;
+- the park sign with a plain band for the name, and the carving card;
+- the storm branches and leaves;
+- one sealed sheet for night one, which the lab suggests drawing itself so it stays a surprise.
+
+There are seven questions with suggested answers. The build starts when the sheets come back. No game changes in this version.
+
 ### 0.10.23 (6 December 2026): tracker fixes #129, #131 and #134
 
 - **#129, messages spilling past their paper:** the message plate's height came from a guess at the line count, and the label could wrap one more line than the guess, so a last word sat below the paper. The plate is now as tall as the lines the label really wraps into (`scripts/ui/hud.gd`). A test runs every message line through it.

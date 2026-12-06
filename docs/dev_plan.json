@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "6 December 2026",
- "now": "0.10.23: tracker fixes #129, #131 and #134: messages always fit their paper, new pieces (a dock, a woodshed) only show once a job asks and X asks before building, and visitors stand apart instead of in a pile. Ready for Mark's play test with 0.10.22's Town Engine.",
- "next": "Mark's play test of 0.10.22 and 0.10.23; fixes from the tracker; then Phase 8, Year one polish.",
+ "now": "0.10.24: Mark's First Days spec (from the simulated reviews) and Art Request 40. The build starts when the art comes back.",
+ "next": "First Days, in order: save on quit, the day-1 chain and naming the park, the afternoon and the first-week cap, night one, day 2. Then Mark's play test, then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -65,7 +65,7 @@
   {
    "n": "7",
    "name": "A full life",
-   "status": "testing",
+   "status": "building",
    "summary": "Body, Mind and Heart, the day off and the week, quiet pleasures, kindness both ways. Optional: Just the job keeps today's game. Moose & Beaver, a 24-hour roadside restaurant, joins as 7d.",
    "stages": [
     {
@@ -171,6 +171,26 @@
     {
      "name": "Tracker fixes 0.10.23: message plates fit (#129), new pieces wait for their job and ask first (#131), visitors stand apart (#134)",
      "status": "testing"
+    },
+    {
+     "name": "First Days 1: save on quit, the resume card, collapse without rollback",
+     "status": "art"
+    },
+    {
+     "name": "First Days 2: the day-1 chain (firewood, the park sign and its name, the storm mess)",
+     "status": "art"
+    },
+    {
+     "name": "First Days 3: the afternoon (Meet the Mayor) and the first-week clipboard cap",
+     "status": "art"
+    },
+    {
+     "name": "First Days 4: night one",
+     "status": "art"
+    },
+    {
+     "name": "First Days 5: day 2, Survey the Gate Area and the first choice",
+     "status": "art"
     }
    ]
   },
