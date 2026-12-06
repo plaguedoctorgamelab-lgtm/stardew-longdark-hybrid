@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
- "updated": "5 December 2026",
- "now": "0.10.22: the Town Engine (all 4 stages): one answer for where everyone is, shops open from their keepers, plans that hold and move, one thing per conversation, and the town checks. Ready for Mark's play test.",
- "next": "Mark's play test of 0.10.22 (with 0.10.21's campground and food); fixes from the tracker; then Phase 8, Year one polish.",
+ "updated": "6 December 2026",
+ "now": "0.10.23: tracker fixes #129, #131 and #134: messages always fit their paper, new pieces (a dock, a woodshed) only show once a job asks and X asks before building, and visitors stand apart instead of in a pile. Ready for Mark's play test with 0.10.22's Town Engine.",
+ "next": "Mark's play test of 0.10.22 and 0.10.23; fixes from the tracker; then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -166,6 +166,10 @@
     },
     {
      "name": "Town Engine 4: save repair (old plans, knowledge rebuilt, everyone re-placed)",
+     "status": "testing"
+    },
+    {
+     "name": "Tracker fixes 0.10.23: message plates fit (#129), new pieces wait for their job and ask first (#131), visitors stand apart (#134)",
      "status": "testing"
     }
    ]

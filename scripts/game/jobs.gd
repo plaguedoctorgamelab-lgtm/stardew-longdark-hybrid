@@ -36,6 +36,7 @@ var draws_today: Dictionary = {}    # type -> day last drawn
 var _rows: Dictionary = {}          # hand-written job id -> row
 var _tpl: Dictionary = {}           # template id -> row
 var _spots: Dictionary = {}         # spot id -> row
+var _piece_jobs: Dictionary = {}    # new piece's spot id -> [job ids that build it]
 var _defs: Dictionary = {}          # key -> filled definition, cached
 var _dirty: bool = true
 var _since: float = 0.0
@@ -60,6 +61,56 @@ func _init(session: GameSession) -> void:
 		_tpl[r["id"]] = r
 	for r: Dictionary in c.rows("job_spots") + c.rows("spoiler_job_spots"):
 		_spots[r["id"]] = r
+	# A new piece (nothing there until it's built, and it takes things) only
+	# shows once a job asks for it (tracker #131: a dock went up at the pond
+	# while the ranger was picking up litter, before any job wanted one).
+	for k: String in _rows:
+		for stp: Dictionary in _rows[k].get("steps", []):
+			var sp := str(stp.get("spot", ""))
+			if sp == "" or not _spots.has(sp) or not is_new_piece(sp):
+				continue
+			if not _piece_jobs.has(sp):
+				_piece_jobs[sp] = []
+			(_piece_jobs[sp] as Array).append(k)
+
+
+## A spot that is nothing until built and takes things to build.
+func is_new_piece(id: String) -> bool:
+	var r: Dictionary = _spots.get(id, {})
+	return not r.is_empty() and str(r.get("sprite", "")) == "" and str(r.get("sprite_done", "")) != "" \
+			and not (r.get("needs", {}) as Dictionary).is_empty()
+
+
+## Whether a new piece has been asked for: a job that builds it is under
+## way or done. Spots that aren't new pieces are always asked for.
+func piece_asked(id: String) -> bool:
+	if not _piece_jobs.has(id):
+		return true
+	for k: String in _piece_jobs[id]:
+		if known.has(k):
+			return true
+	return false
+
+
+## A new piece's name, from the job that builds it ("A dock for Kettle Pond").
+func piece_name(id: String) -> String:
+	if not _piece_jobs.has(id):
+		return id
+	return _t(str(_rows[str(_piece_jobs[id][0])]["name"]))
+
+
+## Takes down new pieces that went up before any job asked for them (old
+## saves, tracker #131). Returns {spot id: its needs} for what came down.
+func take_down_unasked() -> Dictionary:
+	var out := {}
+	for id: String in spots_done.keys():
+		if _piece_jobs.has(id) and not piece_asked(id):
+			spots_done.erase(id)
+			out[id] = (_spots[id].get("needs", {}) as Dictionary).duplicate()
+	if not out.is_empty():
+		_dirty = true
+		spots_changed.emit()
+	return out
 
 
 func s() -> GameSession:
@@ -593,6 +644,8 @@ func spot_shown(id: String) -> bool:
 	if r.is_empty():
 		return false
 	if spots_done.has(id) and str(r.get("sprite_done", "")) == "":
+		return false
+	if not spots_done.has(id) and not piece_asked(id):
 		return false
 	return cond(str(r.get("shows", "")))
 

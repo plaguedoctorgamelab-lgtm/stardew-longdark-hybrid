@@ -651,6 +651,7 @@ func from_dict(d: Dictionary) -> void:
 	# Saves from before the jobs rebuild have no jobs: they are worked out
 	# from the world, and those already done are finished and paid.
 	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
+	_hand_back_unasked()
 	favors.from_dict(d.get("favors", {}))
 	meet.from_dict(d.get("meet", {}))
 	talking.from_dict(d.get("talking", {}))
@@ -1404,6 +1405,10 @@ func answer_confirm(yes: bool) -> void:
 	if kind.begins_with("take_down:"):
 		if yes:
 			_take_down_facility(kind.substr(10))
+		return
+	if kind.begins_with("build_spot:"):
+		if yes:
+			work_job_spot(kind.substr(11), true)
 		return
 	if kind == "rent_sign":
 		if yes:
@@ -2641,7 +2646,7 @@ func interact() -> void:
 	# (tracker #48: the outlook's bench had an arrow but X did nothing).
 	for tool: String in ["hammer", "axe"]:
 		var ts := jobs.spot_in_reach(tool, outdoor_pos, reach)
-		if ts != "":
+		if ts != "" and litter_in_reach().x < 0:
 			if backpack.has(tool):
 				work_job_spot(ts)
 			else:
@@ -2881,7 +2886,7 @@ func feed_stove() -> bool:
 
 
 ## Works a small thing a job asks about: tidies it, chops it, opens it.
-func work_job_spot(id: String) -> void:
+func work_job_spot(id: String, sure: bool = false) -> void:
 	if wellbeing.is_day_off():
 		message.emit(wellbeing.refusal_line())
 		return
@@ -2889,6 +2894,13 @@ func work_job_spot(id: String) -> void:
 	var tool := str(r.get("action", ""))
 	if tool in ["axe", "hammer"] and not backpack.has(tool):
 		message.emit(content.text("jt_spot_need", {"what": content.item_name(tool).to_lower()}))
+		return
+	# Building a new piece uses things up, so it asks first (tracker #131).
+	# Short of something, work_spot says what's missing instead.
+	var needs: Dictionary = r.get("needs", {})
+	if not sure and jobs.is_new_piece(id) and needs.keys().all(func(it: String) -> bool: return have(it) >= int(needs[it])):
+		pending_confirm = "build_spot:" + id
+		confirm_requested.emit(pending_confirm, content.text("fx_build_confirm", {"verb": content.text(str(r.get("verb", "fb_verb_repair"))), "what": _lower_first(jobs.piece_name(id)), "needs": jobs.needs_text(needs)}))
 		return
 	var text := jobs.work_spot(id)
 	if text != "":
@@ -6259,6 +6271,27 @@ func hammer_pad(pad: String) -> Dictionary:
 	work_minutes(tuning.integer("facilities.minutes_per_action"))
 	_check_collapse()
 	return res
+
+
+func _lower_first(t: String) -> String:
+	return t.left(1).to_lower() + t.substr(1)
+
+
+## Old saves: a new piece built before any job asked for it comes down,
+## and what it took goes back in the pack (tracker #131).
+func _hand_back_unasked() -> void:
+	var down := jobs.take_down_unasked()
+	for id: String in down:
+		var needs: Dictionary = down[id]
+		for it: String in needs:
+			var left := backpack.add(it, int(needs[it]))
+			if left > 0:
+				var pile := Vector2i(floori(outdoor_pos.x), floori(outdoor_pos.y))
+				if not piles.has(pile):
+					piles[pile] = Inventory.new(content, tuning.integer("storage.pile_slots"))
+				piles[pile].add(it, left)
+		var said := content.text("fx_piece_returned", {"what": jobs.piece_name(id), "needs": jobs.needs_text(needs)})
+		message.emit(said.left(1).to_upper() + said.substr(1))
 
 
 func _take_down_facility(pad: String) -> void:

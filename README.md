@@ -133,6 +133,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.23 (6 December 2026): tracker fixes #129, #131 and #134
+
+- **#129, messages spilling past their paper:** the message plate's height came from a guess at the line count, and the label could wrap one more line than the guess, so a last word sat below the paper. The plate is now as tall as the lines the label really wraps into (`scripts/ui/hud.gd`). A test runs every message line through it.
+- **#131, a dock built by mistake:** a new piece's marker (a dock, a woodshed, the boardwalk, the telescope, the loop trail, the far bathroom) showed from day one, so X near the pond built the dock before any job wanted it. Now a new piece only shows once its job is given; X asks "Build ... here? It takes ..." before using anything; litter in reach is picked up first. In old saves, a piece built before its job is taken down and its things go back in the pack (`scripts/game/jobs.gd`, `game_session.gd`).
+- **#134, visitors piled at the entrance:** parties stopping at the same place, or setting off together, were drawn on one spot. Each stopped party now gets its own patch of open ground, its members stand in a wider ring, and parties walking together walk one behind the other (`scripts/park/park_view.gd`). Drawing only: where visitors go is unchanged.
+- **Found while fixing:** the five new-piece jobs had no reward line (the card showed a code word); the job arrows over brush could log a drawing error every frame far out on the map.
+
+Content from `tools/gen_fixes_01023.py` (now top of the content chain, rows tagged `_fx23`). Tests: `tests/test_fixes_01023.gd` (7); Mark's saves #131 and #134 added to `tests/fixtures`.
+
 ### 0.10.22 (5 December 2026): the Town Engine
 
 Built from Mark's `docs/Town Engine Spec.md`, all four stages. No new art. Content from `tools/gen_town_engine.py` (now top of the content chain, rows tagged `_te`).

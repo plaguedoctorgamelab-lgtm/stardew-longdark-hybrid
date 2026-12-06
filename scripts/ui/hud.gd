@@ -378,12 +378,13 @@ func _put_message(text: String) -> void:
 	var f := message_label.get_theme_font("font")
 	var fs := message_label.get_theme_font_size("font_size")
 	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if f != null else 200.0
-	w = minf(ceilf(w) + 2.0, MSG_WIDTH)
-	var lines := 1
-	if f != null:
-		lines = maxi(1, roundi(f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y / f.get_height(fs)))
-	var lh := f.get_height(fs) if f != null else 10.0
-	var h := ceilf(lh * lines)
+	w = minf(ceilf(w) + 6.0, MSG_WIDTH)
+	# The plate is as tall as the lines the label really wraps into, not a
+	# guess from the font (tracker #129: a last word could spill below it).
+	message_label.size = Vector2(w, 0)
+	var lh := f.get_height(fs) + message_label.get_theme_constant("line_spacing") if f != null else 10.0
+	var lines := maxi(1, message_label.get_line_count())
+	var h := ceilf(maxf(lh * lines, message_label.get_minimum_size().y))
 	message_label.size = Vector2(w, h)
 	message_label.position = Vector2(roundf((480.0 - w) / 2.0), MSG_BOTTOM - 4.0 - h)
 	_msg_plate.size = Vector2(w + 14.0, h + 8.0)

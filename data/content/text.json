@@ -21906,6 +21906,41 @@
    "id": "te_see_you",
    "text": "See you later",
    "_te": "0.10.22"
+  },
+  {
+   "id": "fx_build_confirm",
+   "text": "{verb} {what} here? It takes {needs}.",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "jt_r_unlock_pond_dock",
+   "text": "The dock at Kettle Pond: anglers pay to fish from it",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "jt_r_unlock_telescope",
+   "text": "The outlook's coin telescope",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "jt_r_unlock_cabin_pads",
+   "text": "Tent pads at the Old Cabin",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "jt_r_unlock_radio_dial",
+   "text": "The radio dial at Static Tower",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "jt_r_unlock_gord_loop",
+   "text": "The loop trail at Gord's Meadow",
+   "_fx23": "0.10.23"
+  },
+  {
+   "id": "fx_piece_returned",
+   "text": "{what} went up before any job asked for it, so it's been taken down. Your {needs} are back in your pack.",
+   "_fx23": "0.10.23"
   }
  ]
 }

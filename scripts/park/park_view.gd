@@ -301,6 +301,7 @@ func _bob_notes() -> void:
 ## Draws the visitors near the ranger, one figure per person.
 func _draw_people() -> void:
 	var used := {}
+	_spread_parties()
 	if not session.is_indoors():
 		var near := session.tuning.num("visitors.near_tiles")
 		var r := session.outdoor_pos
@@ -440,6 +441,54 @@ func _make_person(p: Dictionary, i: int) -> Node2D:
 	return node
 
 
+var _party_shift: Dictionary = {}   # party id -> where its group stands, from its own spot
+var _party_lag: Dictionary = {}     # party id -> how far behind a party ahead on the trail it walks
+
+
+## Parties standing or walking on the same spot are drawn a little apart,
+## each group on its own patch of open ground, so they never stack into one
+## pile (tracker #134: families waiting at the gate, two parties that set
+## off together walking as one heap).
+const GROUP_SLOTS := [Vector2(0, 0), Vector2(2.6, 0.3), Vector2(-2.6, 0.3), Vector2(0, 2.0), Vector2(2.6, 2.3), Vector2(-2.6, 2.3), Vector2(0, -2.0), Vector2(5.2, 0.6)]
+
+
+func _spread_parties() -> void:
+	_party_shift.clear()
+	_party_lag.clear()
+	var placed: Array = []   # [center, walking]
+	var ps: Array = session.park.parties.duplicate()
+	ps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["id"]) < int(b["id"]))
+	for p: Dictionary in ps:
+		var st := str(p["state"])
+		if st == "camp" or st == "done" or st == "lost":
+			continue
+		var pos: Vector2 = p["pos"]
+		var walking := st == "walk"
+		var shift := Vector2.ZERO
+		if walking:
+			# Behind any party already on this bit of trail.
+			var ahead := placed.filter(func(e: Array) -> bool: return bool(e[1]) and (e[0] as Vector2).distance_to(pos) < 1.2).size()
+			_party_lag[int(p["id"])] = 1.6 * float(ahead)
+		else:
+			for slot: Vector2 in GROUP_SLOTS:
+				var c := pos + slot
+				if _solid_near(c):
+					continue
+				if placed.any(func(e: Array) -> bool: return not bool(e[1]) and (e[0] as Vector2).distance_to(c) < 2.2):
+					continue
+				shift = slot
+				break
+		placed.append([pos + shift, walking])
+		_party_shift[int(p["id"])] = shift
+
+
+func _solid_near(c: Vector2) -> bool:
+	var w := session.world
+	if w == null:
+		return false
+	return w.is_solid(Vector2i(floori(c.x), floori(c.y))) or w.is_solid(Vector2i(floori(c.x - 1.0), floori(c.y))) or w.is_solid(Vector2i(floori(c.x + 1.0), floori(c.y)))
+
+
 ## Where one person of a party stands, and which way they face.
 func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 	var pos: Vector2 = p["pos"]
@@ -456,7 +505,7 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 	var walking := state == "walk"
 	if walking:
 		# A loose line behind the leader.
-		at = pos - dir * (0.75 * i) + Vector2(-dir.y, dir.x) * jit.x
+		at = pos - dir * (0.75 * i + float(_party_lag.get(int(p["id"]), 0.0))) + Vector2(-dir.y, dir.x) * jit.x
 	elif state == "camp" and str(p["home"]) == GateCamp.PAD:
 		# Gate Campground: by their tent in the afternoon, round the fire in
 		# the evening, in their tent in quiet hours.
@@ -476,8 +525,14 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 		var a := TAU * float(i) / maxf(1.0, float(p["size"]))
 		at = c + Vector2(cos(a), sin(a) * 0.6) * 1.6
 	else:
-		var a := TAU * float(i) / maxf(1.0, float(p["size"]) + float(p["guide"]))
-		at = pos + Vector2(cos(a), sin(a) * 0.6) * (0.4 + 0.25 * float(i % 3)) + jit
+		# A loose ring, wide enough that nobody stands on anybody (tracker #134).
+		var n := maxf(1.0, float(p["size"]) + float(p["guide"]))
+		var a := TAU * float(i) / n + 0.5
+		var c: Vector2 = pos + (_party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
+		var ring := 0.0 if n <= 1.0 else 0.45 + 0.2 * n
+		at = c + Vector2(cos(a) * ring, sin(a) * ring * 0.6) + jit * 0.5
+		if _solid_near(at) and not _solid_near(c + Vector2(-cos(a) * ring, sin(a) * ring * 0.6)):
+			at = c + Vector2(-cos(a) * ring, sin(a) * ring * 0.6)
 	node.visible = true
 	_place(node, at + Vector2(0.0, 0.5))
 	var row := 0

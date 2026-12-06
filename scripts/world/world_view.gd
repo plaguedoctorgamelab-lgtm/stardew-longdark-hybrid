@@ -840,9 +840,11 @@ func _draw_job_marks() -> void:
 		if not p.is_finite() or absf(p.x) > 1e6 or absf(p.y) > 1e6:
 			continue
 		var pts := PackedVector2Array([p + Vector2(-sz, -sz), p + Vector2(sz, -sz), p])
-		_job_marks.draw_colored_polygon(pts, ink)
+		# Plain triangles: draw_colored_polygon's triangulation could fail
+		# far out on the map and log an error every frame.
+		_job_marks.draw_primitive(pts, PackedColorArray([ink, ink, ink]), PackedVector2Array())
 		var inner := PackedVector2Array([p + Vector2(-sz + 2.0, -sz + 1.25), p + Vector2(sz - 2.0, -sz + 1.25), p + Vector2(0, -2.5)])
-		_job_marks.draw_colored_polygon(inner, fill)
+		_job_marks.draw_primitive(inner, PackedColorArray([fill, fill, fill]), PackedVector2Array())
 
 
 var _overlay_cache: Dictionary = {}   # chunk -> tiles of objects that show fruit (bushes)
