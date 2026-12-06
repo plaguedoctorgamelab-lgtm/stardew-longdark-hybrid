@@ -133,6 +133,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.26 (6 December 2026): tracker fixes #135, #136 and #137
+
+- **#135:** the station's messy desk, dusty shelf and heap of boots are gone (they were the old opening's dusting), and so is the "Desk's a mess" job. That frees up room in the station.
+- **#136:** the trash bucket in the station is gone. The first trash can for the storm-mess job now waits in the supply closet.
+- **#137:** Survey the Gate Area flags all three spots, on the ground and on the map, each with a circle showing how close is close enough. Each flag comes down once its spot is surveyed.
+- Fixed in the 0.10.25 notes: the park sign is carved from the Make sheet (K), anywhere, not only at the workbench.
+- An older save still on Get the Station Shipshape keeps its pieces.
+
 ### 0.10.25 (6 December 2026): First Days
 
 All five stages of Mark's `docs/First Days Spec.md`, with his Art Request 40 pictures. AR40 came back with no answers, so the lab's suggested answers stand. Mark drew the sealed sheet himself.
@@ -140,7 +148,7 @@ All five stages of Mark's `docs/First Days Spec.md`, with his Art Request 40 pic
 - **Saving.** The game saves when you quit to the title, quit the game or close the window. Continue picks the most recent save and shows a quiet resume card: the park's name, the day, and the job you were on. A collapse still costs the evening and the rescue fee, but everything done that day stays done, and the game saves on waking.
 - **Day 1.** One job at a time, pinned, with a light helping hand:
   - Firewood: follow a faint path out east to a downed pine, cut it in four (sawdust, then the root plate), and stack twelve in the station's wood box. The box fills in four pictures, and the kindling basket fills too.
-  - The park sign: carve the good board at the workbench. A carving card asks for the park's name, starting from "Dusk River", and the sign goes up by the station path. The name is used everywhere the game said "Dusk River Park", and each park now has its own save file.
+  - The park sign: carve the good board from the Make sheet (K). A carving card asks for the park's name, starting from "Dusk River", and the sign goes up by the station path. The name is used everywhere the game said "Dusk River Park", and each park now has its own save file.
   - The storm mess: branches and leaves round the yard. Clearing them opens the town.
 - **The afternoon.** Meet the Mayor at the gate. For the first week the clipboard holds at most four jobs; more wait their turn, and the clipboard says they can wait.
 - **Night one.** The first sleep plays a short scene once. A collapse on night one moves it to the next sleep. (What it shows is kept for players to find.)

@@ -2492,8 +2492,7 @@
      "thing": "trash_can",
      "n": 1,
      "at": "spot:gate_marker",
-     "r": 2,
-     "from_spot": "station_can"
+     "r": 2
     }
    ],
    "rewards": [
@@ -2533,40 +2532,6 @@
     {
      "kind": "xp",
      "skill": "trailcraft",
-     "n": 10
-    }
-   ],
-   "season": "until_done",
-   "_fd": "0.10.25"
-  },
-  {
-   "id": "fd_desk",
-   "type": "upkeep",
-   "giver": "ranger",
-   "name": "jn_fd_desk",
-   "note": "jnote_fd_desk",
-   "size": "small",
-   "appears": "never",
-   "noticed": true,
-   "steps": [
-    {
-     "kind": "clean",
-     "label": "js_tidy_station",
-     "spots": [
-      "station_papers",
-      "station_shelf",
-      "station_boots"
-     ]
-    }
-   ],
-   "rewards": [
-    {
-     "kind": "money",
-     "n": 10
-    },
-    {
-     "kind": "xp",
-     "skill": "lore",
      "n": 10
     }
    ],

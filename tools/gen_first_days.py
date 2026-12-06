@@ -68,7 +68,7 @@ TEXT = {
     "js_fd_carve": "Carve the park's name into the board",
     "js_fd_put_up": "Put the sign up beside the station path",
     "jn_fd_storm": "Clear the Storm Mess",
-    "jnote_fd_storm": "The storm left the clearing a mess. Pick up the branches (they make good kindling for the wood box), clear the leaves, chop the big branch on the trail and set the trash can out by the gate. The Chief",
+    "jnote_fd_storm": "The storm left the clearing a mess. Pick up the branches (they make good kindling for the wood box), clear the leaves, chop the big branch on the trail, and set the trash can from the supply closet out by the gate. The Chief",
     "js_fd_branches": "Pick up the storm branches",
     "js_fd_leaves": "Clear the wet leaves",
     "jn_fd_mayor": "Meet the Mayor",
@@ -196,11 +196,21 @@ def main():
         spots.append({"id": "fd_leaves_%d" % (k + 1), "where": "outdoor", "pos": pos, "size": [2, 1], "sprite": "obj_storm_leaves", "sprite_done": "",
                       "action": "x", "verb": "fd_verb_leaves", "done_text": "fd_leaves_done", "minutes": 10, "fx": "fx_leaf_scatter",
                       "flat": True, "shows": "first_days"})
+    # Tracker #137 (0.10.26): each survey spot has a flag, on the ground and
+    # on the map, until it is surveyed.
+    for k, p in enumerate(tn["survey_at"]):
+        spots.append({"id": "fd_survey_%d" % (k + 1), "where": "outdoor", "pos": p, "size": [1, 1], "sprite": "obj_job_flag",
+                      "sprite_done": "", "action": "", "marker": True, "shows": "step_open:fd_survey,%d" % k})
     put_rows("job_spots", spots)
     js = load("job_spots")
     for r in js["rows"]:
         if r["id"] == "gate_marker":
             r["shows"] = "job_active:station_shipshape or job_active:fd_storm"
+        # Tracker #135 and #136 (0.10.26): the station's dusty and messy
+        # pieces and the trash bucket are gone, so it has room again. They
+        # stay only for an older save still on Get the Station Shipshape.
+        if r["id"] in ("station_papers", "station_shelf", "station_boots", "station_can"):
+            r["shows"] = "job_active:station_shipshape"
     save("job_spots", js)
 
     # The station's wood box (by the stove) and its kindling basket: station
@@ -215,6 +225,8 @@ def main():
             furn.append({"id": "kindling_basket", "kind": "chest", "store": "ranger_station_wood", "pos": [4, 8], "size": [1, 1],
                          "sprite": "furniture_kindling_basket", "fill": "kindling", "_fd": TAG})
             r["interior"]["furniture"] = furn
+            stock = [e for e in r["shelf_stock"] if e["item"] != "trash_can"]
+            r["shelf_stock"] = stock + [{"item": "trash_can", "count": 1}]
     save("structures", sd)
 
     # The jobs.
@@ -237,16 +249,12 @@ def main():
              {"kind": "clean", "label": "js_fd_branches", "spots": ["fd_branch_1", "fd_branch_2", "fd_branch_3"]},
              {"kind": "clean", "label": "js_fd_leaves", "spots": ["fd_leaves_1", "fd_leaves_2"]},
              {"kind": "clear", "label": "js_clear_branch", "spots": ["station_branch"], "tool": "axe"},
-             {"kind": "place", "label": "js_set_out_can", "thing": "trash_can", "n": 1, "at": "spot:gate_marker", "r": 2, "from_spot": "station_can"}],
+             {"kind": "place", "label": "js_set_out_can", "thing": "trash_can", "n": 1, "at": "spot:gate_marker", "r": 2}],
          "rewards": [{"kind": "unlock", "what": "catalog"}, {"kind": "money", "n": 50}, {"kind": "xp", "skill": "woodcraft", "n": 40}],
          "season": "until_done"},
         {"id": "fd_mayor", "type": "exploring", "giver": "chief", "name": "jn_fd_mayor", "note": "jnote_fd_mayor", "size": "small",
          "appears": "job_done:fd_storm", "steps": [{"kind": "meet", "label": "js_fd_meet_mayor", "person": "lyle"}],
          "rewards": [{"kind": "xp", "skill": "trailcraft", "n": 10}], "season": "until_done"},
-        {"id": "fd_desk", "type": "upkeep", "giver": "ranger", "name": "jn_fd_desk", "note": "jnote_fd_desk", "size": "small",
-         "appears": "never", "noticed": True, "steps": [
-             {"kind": "clean", "label": "js_tidy_station", "spots": ["station_papers", "station_shelf", "station_boots"]}],
-         "rewards": [{"kind": "money", "n": 10}, {"kind": "xp", "skill": "lore", "n": 10}], "season": "until_done"},
         {"id": "fd_survey", "type": "exploring", "giver": "chief", "name": "jn_fd_survey", "note": "jnote_fd_survey", "size": "medium",
          "appears": "first_days and job_done:fd_storm and day_at_least:2", "steps": [
              {"kind": "survey", "label": "js_fd_survey_%d" % (k + 1), "at": "point_xy:%d,%d" % (p[0], p[1]), "r": tn["survey_reach"]}

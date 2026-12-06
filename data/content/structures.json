@@ -372,6 +372,10 @@
     {
      "item": "window_glass",
      "count": 2
+    },
+    {
+     "item": "trash_can",
+     "count": 1
     }
    ],
    "found_supplies": [],

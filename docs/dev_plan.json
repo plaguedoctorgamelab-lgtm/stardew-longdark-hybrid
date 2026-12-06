@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "6 December 2026",
- "now": "0.10.25: First Days, all five stages, with Mark's Art Request 40 pictures: save on quit and the resume card, the day-1 chain and naming the park, Meet the Mayor and the first-week cap, night one, and day 2's survey.",
+ "now": "0.10.26: tracker fixes for First Days: a tidier station with room again (#135), the first trash can in the supply closet (#136), and the gate survey's spots flagged on the ground and the map (#137).",
  "next": "Mark's First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {

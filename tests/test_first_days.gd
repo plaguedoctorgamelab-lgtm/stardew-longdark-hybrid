@@ -45,8 +45,13 @@ func _sign(s: GameSession, name: String = "Pine Hollow") -> void:
 
 
 func _storm(s: GameSession) -> void:
-	for id in ["fd_branch_1", "fd_branch_2", "fd_branch_3", "fd_leaves_1", "fd_leaves_2", "station_branch", "station_can"]:
+	for id in ["fd_branch_1", "fd_branch_2", "fd_branch_3", "fd_leaves_1", "fd_leaves_2", "station_branch"]:
 		s.jobs.work_spot(id)
+	# The first trash can is in the supply closet (tracker #136).
+	var shelf: Inventory = s.structures.shelves["ranger_station"]
+	if shelf.count("trash_can") > 0:
+		shelf.remove("trash_can", 1)
+		s.backpack.add("trash_can")
 	var m := Vector2i(s.jobs.spot_pos("gate_marker"))
 	for t: Vector2i in [m, m + Vector2i(1, 0), m + Vector2i(-1, 0), m + Vector2i(0, -1), m + Vector2i(0, 1)]:
 		if s.park.place_problem(t) == "" and s.park.put_thing(t, "trash_can"):
@@ -195,7 +200,23 @@ func test_storm_mess_kindling_then_mayor(t: TestCase) -> void:
 	t.check(s.jobs.is_done("fd_mayor"), "meeting the mayor finishes it")
 	t.equal(_active(s).size(), 0, "then the clipboard is empty")
 	s.location_changed.emit(Home.STATION)
-	t.check(s.jobs.is_active("fd_desk") and bool(s.jobs.known["fd_desk"]["noticed"]), "Desk's a mess is jotted down in the station")
+	t.check(not s.jobs.known.has("fd_desk"), "no Desk's a mess (tracker #135)")
+
+
+## Tracker #135 and #136 (0.10.26): the station has no dusty or messy pieces
+## and no trash bucket; the first trash can waits in the supply closet.
+func test_the_station_is_tidy_and_the_can_is_in_the_closet(t: TestCase) -> void:
+	var s := _fd()
+	for id in ["station_papers", "station_shelf", "station_boots", "station_can"]:
+		t.check(not s.jobs.spot_shown(id), "%s is gone" % id)
+	t.equal((s.structures.shelves["ranger_station"] as Inventory).count("trash_can"), 1, "a trash can in the supply closet")
+	_firewood(s)
+	_sign(s)
+	_storm(s)
+	t.check(s.jobs.is_done("fd_storm"), "the storm mess is done with the closet's can")
+	# An older save still on Get the Station Shipshape keeps its pieces.
+	var old := TestCase.new_session()
+	t.check(old.jobs.spot_shown("station_papers") and old.jobs.spot_shown("station_can"), "the old opening keeps them")
 
 
 func test_the_first_night_plays_once_and_waits_for_a_sleep(t: TestCase) -> void:
@@ -245,11 +266,20 @@ func test_survey_the_gate_area(t: TestCase) -> void:
 	t.check(s.jobs.is_active("fd_survey") and s.jobs.pinned == "fd_survey", "day 2 gives Survey the Gate Area, pinned")
 	var pts: Array = s.tuning.value("first_days.survey_at")
 	t.equal(pts.size(), 3, "three spots")
+	# Tracker #137: each spot is flagged on the ground and the map until surveyed.
+	var marks := s.jobs.map_marks().filter(func(m: Dictionary) -> bool: return str(m["key"]) == "fd_survey")
+	t.equal(marks.size(), 3, "all three on the map")
+	t.check(float(marks[0]["r"]) > 0.0, "with how near is near enough")
+	for k in 3:
+		t.check(s.jobs.spot_shown("fd_survey_%d" % (k + 1)), "spot %d is flagged" % k)
+		t.check(s.jobs.spot_pos("fd_survey_%d" % (k + 1)).distance_to(Vector2(float(pts[k][0]) + 0.5, float(pts[k][1]) + 0.5)) < 1.0, "the flag is on the spot")
 	# In any order, each counted once.
 	for idx in [2, 0, 2, 1]:
 		var p: Array = pts[idx]
 		_survey_at(s, Vector2(float(p[0]) + 0.5, float(p[1]) + 0.5))
 		t.equal(int(s.jobs.known["fd_survey"]["counts"].get(str(idx), 0)) >= 1, true, "spot %d counted" % idx)
+		s.jobs.update(true)
+		t.check(not s.jobs.spot_shown("fd_survey_%d" % (idx + 1)) or s.jobs.is_done("fd_survey"), "its flag comes down")
 	t.check(s.jobs.is_done("fd_survey"), "all three: done")
 	var card := s.jobs.take_card_to_show()
 	while not card.is_empty() and str(card.get("key", "")) != "fd_survey":

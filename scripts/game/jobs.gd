@@ -486,6 +486,10 @@ func _atom(a: String) -> bool:
 			return not _atom(arg)
 		"spot_done":
 			return spots_done.has(arg)
+		# "step_open:job,i": the job is on the clipboard and step i isn't done.
+		"step_open":
+			var parts := arg.split(",")
+			return parts.size() == 2 and is_active(parts[0]) and not bool(check(parts[0], int(parts[1]))["done"])
 		# First Days: this save plays the new opening; the opening is over
 		# (Get the Station Shipshape in an older save, the gate survey now).
 		"first_days":
@@ -2466,6 +2470,18 @@ func map_marks() -> Array:
 		# (tracker #55: which marker? the map didn't say).
 		var stp: Dictionary = def(k)["steps"][i]
 		var r := float(stp.get("r", 0)) if str(stp["kind"]) in ["sign", "place"] and not stp.has("site") else 0.0
+		# Survey spots can be done in any order: each one not yet surveyed is
+		# flagged, with how near is near enough (tracker #137).
+		if str(stp["kind"]) == "survey":
+			var steps: Array = def(k)["steps"]
+			for j in steps.size():
+				var sj: Dictionary = steps[j]
+				if str(sj["kind"]) != "survey" or bool(check(k, j)["done"]):
+					continue
+				var pj := step_pos(k, j)
+				if pj != Vector2.INF:
+					out.append({"pos": pj, "color": type_color(def(k)["type"]), "pinned": k == shown, "name": def(k)["name"], "step": step_label(k, j), "key": k, "r": float(sj.get("r", 0))})
+			continue
 		out.append({"pos": p, "color": type_color(def(k)["type"]), "pinned": k == shown, "name": def(k)["name"], "step": step_label(k, i), "key": k, "r": r})
 	return out
 

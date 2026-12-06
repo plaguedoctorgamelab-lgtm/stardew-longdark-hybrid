@@ -19,7 +19,8 @@
    "done_text": "jt_spot_papers_done",
    "minutes": 10,
    "solid": true,
-   "_093": "moved for the split station"
+   "_093": "moved for the split station",
+   "shows": "job_active:station_shipshape"
   },
   {
    "id": "station_shelf",
@@ -39,7 +40,8 @@
    "done_text": "jt_spot_shelf_done",
    "minutes": 10,
    "solid": true,
-   "_093": "moved for the split station"
+   "_093": "moved for the split station",
+   "shows": "job_active:station_shipshape"
   },
   {
    "id": "station_boots",
@@ -59,7 +61,8 @@
    "done_text": "jt_spot_boots_done",
    "minutes": 10,
    "solid": true,
-   "_093": "moved for the split station"
+   "_093": "moved for the split station",
+   "shows": "job_active:station_shipshape"
   },
   {
    "id": "station_can",
@@ -82,7 +85,8 @@
    "done_text": "jt_spot_can_done",
    "minutes": 0,
    "solid": true,
-   "_093": "moved for the split station"
+   "_093": "moved for the split station",
+   "shows": "job_active:station_shipshape"
   },
   {
    "id": "station_branch",
@@ -711,6 +715,60 @@
    "fx": "fx_leaf_scatter",
    "flat": true,
    "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_survey_1",
+   "where": "outdoor",
+   "pos": [
+    7,
+    1430
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_job_flag",
+   "sprite_done": "",
+   "action": "",
+   "marker": true,
+   "shows": "step_open:fd_survey,0",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_survey_2",
+   "where": "outdoor",
+   "pos": [
+    9,
+    1450
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_job_flag",
+   "sprite_done": "",
+   "action": "",
+   "marker": true,
+   "shows": "step_open:fd_survey,1",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_survey_3",
+   "where": "outdoor",
+   "pos": [
+    22,
+    1456
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_job_flag",
+   "sprite_done": "",
+   "action": "",
+   "marker": true,
+   "shows": "step_open:fd_survey,2",
    "_fd": "0.10.25"
   }
  ]

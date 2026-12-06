@@ -230,11 +230,10 @@ func on_job_done(key: String) -> void:
 	release()
 
 
-## Into the station after the chain: the desk gets noticed.
-func on_location(loc: String) -> void:
-	var g := s()
-	if on and loc == Home.STATION and g.jobs.is_done("fd_storm"):
-		g.jobs.note_down("fd_desk")
+## Into the station after the chain. (Desk's a mess went with the station's
+## mess in 0.10.26, tracker #135.)
+func on_location(_loc: String) -> void:
+	pass
 
 
 ## Called as the jobs update: prompts that wait on something in the pack.
