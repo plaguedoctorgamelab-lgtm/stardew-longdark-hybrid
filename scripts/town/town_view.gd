@@ -370,6 +370,53 @@ func _process(delta: float) -> void:
 				(c as Sprite2D).frame = int(p["facing"]) * 4 + frame
 
 
+## Where someone's head is on screen (Dialog Rework: their balloon), or
+## Vector2.INF when they aren't shown.
+func head_on_screen(id: String) -> Vector2:
+	if not visible or not _people.has(id):
+		return Vector2.INF
+	var node: Node2D = _people[id]
+	if not node.visible:
+		return Vector2.INF
+	return node.get_global_transform_with_canvas().origin + Vector2(0, -34)
+
+
+static var _gift_tex: Texture2D
+
+
+## Dialog Rework: the gift icon, a tiny wrapped parcel, 8 by 8, drawn here in
+## the warm accents (no art request).
+static func gift_icon() -> Texture2D:
+	if _gift_tex != null:
+		return _gift_tex
+	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	var ink := KitStyle.INK
+	var paper := KitStyle.CORAL
+	var ribbon := KitStyle.GOLD
+	var rows := [
+		"..r..r..",
+		"...rr...",
+		"kkkkkkkk",
+		"kpprrppk",
+		"kpprrppk",
+		"krrrrrrk",
+		"kpprrppk",
+		"kkkkkkkk"]
+	for y in 8:
+		for x in 8:
+			var ch: String = rows[y][x]
+			var col := Color(0, 0, 0, 0)
+			if ch == "k":
+				col = ink
+			elif ch == "p":
+				col = paper
+			elif ch == "r":
+				col = ribbon
+			img.set_pixel(x, y, col)
+	_gift_tex = ImageTexture.create_from_image(img)
+	return _gift_tex
+
+
 ## Talking and Favors: the small sign over someone with something to say.
 const SIGNS := {"bubble": "sign_news", "basket": "sign_favor", "heart": "sign_thanks", "question": "sign_odd", "wave": "emote_wave"}
 
@@ -377,10 +424,14 @@ const SIGNS := {"bubble": "sign_news", "basket": "sign_favor", "heart": "sign_th
 func _update_sign(id: String, node: Node2D) -> void:
 	var spr := node.get_node_or_null("Sign") as Sprite2D
 	var kind := session.meet.sign_of(id) if session.meet != null else ""
+	# Dialog Rework: holding a gift near someone, a small parcel over them.
+	var gift := session.convo != null and session.convo.giftable(id, session.selected_item()) 		and (session.town.people[id]["pos"] as Vector2).distance_to(session.town_pos) <= session.tuning.num("dialog.gift_reach_tiles")
+	if gift:
+		kind = "gift"
 	# Just waved to: a wave back for a moment (Art Request 37).
 	if session.meet != null and Time.get_ticks_msec() - int(session.meet.waved_back.get(id, -99999)) < 1800:
 		kind = "wave"
-	if kind == "" or not Art.has_picture(str(SIGNS.get(kind, ""))):
+	if kind != "gift" and (kind == "" or not Art.has_picture(str(SIGNS.get(kind, "")))):
 		if spr != null:
 			spr.visible = false
 		return
@@ -390,8 +441,7 @@ func _update_sign(id: String, node: Node2D) -> void:
 		spr.position = Vector2(0, -36)
 		spr.z_index = 5
 		node.add_child(spr)
-	var pic := str(SIGNS[kind])
-	spr.texture = Art.texture(pic)
+	spr.texture = gift_icon() if kind == "gift" else Art.texture(str(SIGNS[kind]))
 	# 0.10.17 (tracker #123, #128): drawn at their full 16 pixels (they were
 	# shrunk to 10, and the four kinds looked alike), a little higher.
 	var w := float(spr.texture.get_width())

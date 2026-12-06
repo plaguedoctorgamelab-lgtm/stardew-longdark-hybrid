@@ -31,6 +31,8 @@ var ui_busy: bool = false          # set by the game each frame: a menu, talk or
 var waved_back: Dictionary = {}    # person -> the moment (ms) they waved back, for the picture
 var _since_arrival: float = 0.0    # seconds since walking into town
 var _busy_for: float = 0.0         # seconds the ranger has looked busy (hurrying, laden)
+var last_waver: String = ""        # who answered the last wave (Dialog Rework: in a balloon)
+var arrived: Dictionary = {}       # person -> true: came over and is waiting for the ranger
 
 
 func _init(session: GameSession) -> void:
@@ -77,7 +79,8 @@ func wave() -> String:
 		if p == "pip":
 			coming[p] = true
 		_face_ranger(p)
-		return _wave_line(p)
+		last_waver = p
+		return g.convo.balloon_line(p, "wave") if g.convo.balloon_line(p, "wave") != "" else _wave_line(p)
 	if not g.is_indoors():
 		return g.talking.wave_visitors() if g.talking != null else _t("meet_wave_nobody")
 	return ""
@@ -184,7 +187,21 @@ func update(delta: float) -> void:
 			coming.erase(p)
 			waits[p] = now() + g.tuning.integer("meet.wave_wait_minutes")
 			_face_ranger(p)
-			g.message.emit(_t("meet_came_over", {"name": _first(p), "ranger": _call(p)}))
+			# Dialog Rework: they call in a balloon and wait. The box opens
+			# only on the ranger's right-click.
+			arrived[p] = true
+			g.convo.balloon(p, _call(p) + "!", true)
+	# Walked off from someone who came over: "Later, then", and the sign
+	# stays up the rest of the day.
+	for p: String in arrived.keys():
+		if g.convo.person == p:
+			arrived.erase(p)
+			continue
+		if not _near(p, g.tuning.num("dialog.walk_off_tiles")):
+			arrived.erase(p)
+			waits.erase(p)
+			later[p] = g.clock.absolute_day()
+			g.convo.balloon(p, g.convo.balloon_line(p, "later"))
 	if ui_busy or _since_arrival < g.tuning.num("meet.arrival_quiet_seconds"):
 		return
 	var day := g.clock.absolute_day()
@@ -203,11 +220,11 @@ func update(delta: float) -> void:
 			# Friends wave first as the ranger passes.
 			if friend and int(waved_first.get(p, -1)) != day:
 				waved_first[p] = day
-				g.message.emit(_t("meet_friend_waves", {"name": _first(p)}))
+				g.convo.balloon(p, g.convo.balloon_line(p, "hello"))
 			continue
 		came[p] = day
 		if _busy_for > g.tuning.num("meet.busy_seconds"):
-			g.message.emit(_t("meet_busy_wave", {"name": _first(p)}))
+			g.convo.balloon(p, g.convo.balloon_line(p, "busy"))
 			continue
 		coming[p] = true
 		return
@@ -241,6 +258,7 @@ func goal_tile(p: String) -> Vector2i:
 func on_enter_town() -> void:
 	_since_arrival = 0.0
 	coming.clear()
+	arrived.clear()
 
 
 # --- the welcome and introductions ---------------------------------------------------
@@ -376,6 +394,7 @@ func from_dict(d: Dictionary) -> void:
 	whos_who = bool(d.get("whos_who", not d.is_empty()))
 	waits = {}
 	coming = {}
+	arrived = {}
 	intro = {}
 
 

@@ -17,9 +17,16 @@ var scroll: ScrollContainer
 var face: TextureRect
 var grid: GridContainer
 var person: String = ""          # who the choice is about, when it's talk
+var said_label: Label            # Dialog Rework: their last line, over the row
+var hearts_box: Control          # their hearts, in the corner
+var marker: Control              # the small marker on the highlighted choice
+var highlight: int = 0           # the highlighted choice (talk only)
+var _buttons: Array[Button] = []
+var _ids: Array[String] = []
 
 const BIG := Rect2(60, 20, 360, 230)
 const TALK := Rect2(34, 150, 412, 92)
+const ROW := Rect2(34, 164, 412, 100)   # Dialog Rework: the talk box with the row under it
 
 
 func setup(s: GameSession) -> void:
@@ -61,6 +68,21 @@ func setup(s: GameSession) -> void:
 	grid.add_theme_constant_override("v_separation", 2)
 	grid.visible = false
 	scroll.add_child(grid)
+	said_label = Label.new()
+	said_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	said_label.visible = false
+	add_child(said_label)
+	hearts_box = Control.new()
+	hearts_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hearts_box)
+	marker = Control.new()
+	marker.size = Vector2(4, 7)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marker.z_index = 2
+	marker.draw.connect(func() -> void:
+		marker.draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(4, 3.5), Vector2(0, 7)]), KitStyle.TEXT_DARK))
+	marker.visible = false
+	add_child(marker)
 	visible = false
 
 
@@ -86,22 +108,43 @@ func person_of(choice_kind: String) -> String:
 	return p if session.content.has("townsfolk", p) else ""
 
 
-const TALK_KINDS := ["talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend"]
+const TALK_KINDS := ["talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend",
+	"row", "askl", "favask", "spendlater", "invl", "invok", "move"]
 
 
 func _layout(talk: bool) -> void:
-	var r := TALK if talk else BIG
+	var r := ROW if talk else BIG
 	position = r.position
 	size = r.size
 	face.visible = talk
-	list.visible = not talk
-	grid.visible = talk
+	# Dialog Rework: one column of at most three, under their last line.
+	list.visible = true
+	grid.visible = false
+	said_label.visible = false
+	marker.visible = false
+	for c in hearts_box.get_children():
+		c.queue_free()
 	if talk:
 		face.texture = portrait(person)
-		title_label.position = Vector2(76, 3)
-		scroll.position = Vector2(76, 15)
-		scroll.size = Vector2(size.x - 82, size.y - 19)
+		title_label.position = Vector2(76, 4)
+		var said := session.convo.last_line if session.convo != null else ""
+		said_label.text = said
+		said_label.visible = said != ""
+		said_label.position = Vector2(76, 16)
+		said_label.size = Vector2(size.x - 84, 0)
+		var top := 16.0 + (said_label.get_line_count() * (said_label.get_line_height() + 1) + 4.0 if said != "" else 0.0)
+		# Grows upward to fit their line and the row: never a scrollbar.
+		var need := top + 3.0 * 17.0 + 6.0
+		if need > size.y:
+			size.y = need
+			position.y = ROW.end.y - need
+		scroll.position = Vector2(76, top)
+		scroll.size = Vector2(size.x - 82, size.y - top - 4)
 		hint_label.visible = false
+		if session.content.has("townsfolk", person):
+			var row := Hearts.row(session, person, 6)
+			hearts_box.add_child(row)
+			hearts_box.position = Vector2(size.x - 6 - 10 * 7, 5)
 	else:
 		title_label.position = Vector2(8, 4)
 		scroll.position = Vector2(8, 18)
@@ -132,21 +175,83 @@ func _fill(options: Array) -> void:
 			box.remove_child(c)
 			c.queue_free()
 	var talk := person != ""
-	var col_w := floorf((scroll.size.x - 10.0) / 2.0)
+	_buttons.clear()
+	_ids.clear()
+	highlight = 0
 	for o: Dictionary in options:
 		var b := Button.new()
 		b.text = str(o["label"])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		# Long lines (the staff board) wrap inside the list.
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(col_w if talk else size.x - 28, 0)
+		b.custom_minimum_size = Vector2(scroll.size.x - 12 if talk else size.x - 28, 0)
 		b.disabled = not bool(o.get("enabled", true))
 		# A favor's own line stands out (tracker #112).
 		if bool(o.get("favor", false)):
 			b.add_theme_color_override("font_color", KitStyle.PINE)
 		var id: String = o["id"]
 		b.pressed.connect(func() -> void: _pick(id))
-		(grid if talk else list).add_child(b)
+		if talk:
+			# Keys pick the highlighted one; the buttons never take focus.
+			b.focus_mode = Control.FOCUS_NONE
+			var i := _buttons.size()
+			b.mouse_entered.connect(func() -> void: set_highlight(i))
+			if bool(o.get("default", false)):
+				highlight = i
+		_buttons.append(b)
+		_ids.append(id)
+		list.add_child(b)
+	if talk:
+		set_highlight.call_deferred(highlight)
+
+
+## Dialog Rework: the highlighted choice, marked; pressing on picks it.
+func set_highlight(i: int) -> void:
+	if _buttons.is_empty() or person == "":
+		return
+	highlight = clampi(i, 0, _buttons.size() - 1)
+	for j in _buttons.size():
+		var b := _buttons[j]
+		if not is_instance_valid(b):
+			return
+		if j == highlight:
+			b.add_theme_stylebox_override("normal", b.get_theme_stylebox("hover"))
+		else:
+			b.remove_theme_stylebox_override("normal")
+	var hb := _buttons[highlight]
+	marker.position = scroll.position + hb.position + Vector2(-6, hb.size.y / 2.0 - 3.5)
+	marker.visible = true
+	marker.queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	# The marker follows its button once the list has laid itself out.
+	if visible and marker.visible and highlight < _buttons.size() and is_instance_valid(_buttons[highlight]):
+		var hb := _buttons[highlight]
+		marker.position = scroll.position + hb.position + Vector2(-6, hb.size.y / 2.0 - 3.5)
+
+
+## The highlighted choice's id ("" with none).
+func highlighted_id() -> String:
+	return _ids[highlight] if highlight < _ids.size() else ""
+
+
+## Keys in a talk list: move the highlight; X or Enter picks it. Returns
+## true when the key was used.
+func handle_talk_key(event: InputEvent) -> bool:
+	if person == "" or _buttons.is_empty():
+		return false
+	if event.is_action_pressed("move_up") or event.is_action_pressed("move_left"):
+		set_highlight(highlight - 1)
+		return true
+	if event.is_action_pressed("move_down") or event.is_action_pressed("move_right"):
+		set_highlight(highlight + 1)
+		return true
+	if event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
+		if not _buttons[highlight].disabled:
+			_pick(_ids[highlight])
+		return true
+	return false
 
 
 func _pick(option_id: String) -> void:

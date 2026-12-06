@@ -36,7 +36,17 @@
    "missed": "\"Figured the forest got you. Next time. Kettle's always on.\"",
    "card": "\"Your {card}'s on the counter. Customers keep asking where it is. I tell them: go and see.\"",
    "topic": "percolator",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "lighten",
+     "ask"
+    ],
+    [
+     "listen",
+     "share"
+    ]
+   ]
   },
   {
    "id": "rosa",
@@ -70,7 +80,17 @@
    "later": "\"Can't stop, plate up! Come after the dinner rush, I'll sit with you.\"",
    "missed": "\"Figured the forest kept you. I saved you a plate. It's in the fridge with your name on.\"",
    "card": "\"Your {card}? It's by the till. Customers ask. I say, my ranger.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "ask",
+     "listen"
+    ],
+    [
+     "ask",
+     "share"
+    ]
+   ]
   },
   {
    "id": "teo",
@@ -105,7 +125,17 @@
    "later": "\"I'm, um, working. But later, the footbridge? It's nice late.\"",
    "missed": "\"That's okay. The creek was there. It's always there.\"",
    "card": "\"I look at your {card} when the kitchen's loud. It helps.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "share",
+     "listen"
+    ],
+    [
+     "share",
+     "ask"
+    ]
+   ]
   },
   {
    "id": "marge",
@@ -142,7 +172,17 @@
    "later": "\"Shop's open. Walk at close. Six.\"",
    "missed": "\"Didn't come. Weather, probably. Fine.\"",
    "card": "\"Your {card}'s on my mirror. Good spot. Good card.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "listen",
+     "ask"
+    ],
+    [
+     "listen",
+     "share"
+    ]
+   ]
   },
   {
    "id": "nell",
@@ -179,7 +219,17 @@
    "later": "\"I'm on the till. Roof at dusk, though?\"",
    "missed": "\"You didn't show. That's okay. I was going to bail too.\"",
    "card": "\"Your {card}'s on my wall. Next to all the places I'm going.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "ask",
+     "listen"
+    ],
+    [
+     "share",
+     "lighten"
+    ]
+   ]
   },
   {
    "id": "agnes",
@@ -214,7 +264,17 @@
    "later": "\"I'm cataloguing. After closing, among the archive boxes.\"",
    "missed": "\"You didn't come. The archive will keep. It always does.\"",
    "card": "\"Your {card} is filed. Well. Pinned. Folder 'Ranger, correspondence'.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "ask",
+     "listen"
+    ],
+    [
+     "ask",
+     "share"
+    ]
+   ]
   },
   {
    "id": "bev",
@@ -250,7 +310,17 @@
    "later": "\"Busy, busy! Tea in the back room later? Bring news.\"",
    "missed": "\"You missed tea! I ate both biscuits. No harm done.\"",
    "card": "\"Your {card} is in the window. Well, it was in the window. Now it's on my mirror. People asked too much.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "listen",
+     "ask"
+    ],
+    [
+     "lighten",
+     "share"
+    ]
+   ]
   },
   {
    "id": "gus",
@@ -286,7 +356,17 @@
    "later": "\"... Working. After.\"",
    "missed": "\"... Fine.\"",
    "card": "\"... Your {card}. On the wall. Straight.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "listen",
+     "ask"
+    ],
+    [
+     "listen",
+     "share"
+    ]
+   ]
   },
   {
    "id": "sol",
@@ -321,7 +401,17 @@
    "later": "\"I'm in the middle of the light. Later, by the creek?\"",
    "missed": "\"The light was lovely anyway. I painted you in, a little.\"",
    "card": "\"I've been painting from your {card}. It's better than the photographs. It has you in it, sort of.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "share",
+     "listen"
+    ],
+    [
+     "share",
+     "ask"
+    ]
+   ]
   },
   {
    "id": "lyle",
@@ -356,7 +446,17 @@
    "later": "\"Council business! After four, on the bandstand steps?\"",
    "missed": "\"No matter, Ranger! The square was just as ordinary without you. Almost.\"",
    "card": "\"Your {card} is framed in the town hall. A civic treasure. Well, a postcard.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "lighten",
+     "listen"
+    ],
+    [
+     "lighten",
+     "ask"
+    ]
+   ]
   },
   {
    "id": "esme",
@@ -391,7 +491,17 @@
    "later": "\"Come at dusk. You will anyway.\"",
    "missed": "\"You didn't come. I knew you wouldn't. That's all right.\"",
    "card": "\"Your {card} is on my wall. I knew which one you'd send.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "listen",
+     "ask"
+    ],
+    [
+     "listen",
+     "share"
+    ]
+   ]
   },
   {
    "id": "pip",
@@ -426,7 +536,17 @@
    "missed": "\"Grandma said you were busy rangering. That's okay! That's the job!\"",
    "card": "\"Your {card} is on the fridge! Grandma put it next to my drawings!\"",
    "before": 1080,
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "share",
+     "listen"
+    ],
+    [
+     "share",
+     "ask"
+    ]
+   ]
   },
   {
    "id": "dot",
@@ -463,7 +583,17 @@
    "later": "\"Counter's busy! After closing, the sorting room?\"",
    "missed": "\"Returned to sender, that plan. No harm done.\"",
    "card": "\"Your {card} came through my own hands. I gave it the nicest frank.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "beats": [
+    [
+     "ask",
+     "listen"
+    ],
+    [
+     "ask",
+     "share"
+    ]
+   ]
   },
   {
    "id": "hester",
@@ -498,7 +628,17 @@
    "later": "\"I'm on the till, darling! After closing, come up. The stair creaks; that's how I'll know.\"",
    "missed": "\"Never mind. I read three chapters instead. Not one of them was as good as you'd have been.\"",
    "card": "\"Your {card} is on the shelf by the stairs. Customers keep trying to buy it.\"",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "beats": [
+    [
+     "lighten",
+     "ask"
+    ],
+    [
+     "listen",
+     "share"
+    ]
+   ]
   }
  ]
 }

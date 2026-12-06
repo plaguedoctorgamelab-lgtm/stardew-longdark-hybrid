@@ -1858,5 +1858,33 @@
     ],
     "night_glows": 7,
     "night_seconds": 9.0
+  },
+  "dialog": {
+    "_note": "Dialog Rework (scripts/town/convo.gd, 0.10.27). The row, Ask about, replies, Spend time beats and Invite never show more than 3 (fixed in code). text_cps: how fast a talk line types out; line_chars: the longest line in the box (longer text splits); fade_seconds: the Spend time scene fading in. balloon_chars, balloon_seconds, balloon_per_word: a balloon's length and time on screen. chatter_reach_tiles: how near the ranger hears a group; chatter_group_tiles: how close together they stand; chatter_repeat_minutes: once per group per game hour; chatter_gap_seconds: between its lines. walk_off_tiles: walking this far from someone who came over gets \"Later, then\". gift_reach_tiles: the gift icon shows within this (talk reach). invite_soon_minutes: \"nearly\" off work. never_gift: item kinds a right-click never gives.",
+    "text_cps": 60.0,
+    "line_chars": 90,
+    "fade_seconds": 0.6,
+    "balloon_chars": 30,
+    "balloon_seconds": 3.0,
+    "balloon_per_word": 0.2,
+    "chatter_reach_tiles": 6.0,
+    "chatter_group_tiles": 3.0,
+    "chatter_repeat_minutes": 60,
+    "chatter_gap_seconds": 2.2,
+    "walk_off_tiles": 4.0,
+    "gift_reach_tiles": 1.5,
+    "invite_soon_minutes": 60,
+    "never_gift": [
+      "tool",
+      "favor",
+      "job",
+      "kit",
+      "group",
+      "page",
+      "placeable",
+      "park_thing",
+      "magic",
+      "postcard"
+    ]
   }
 }

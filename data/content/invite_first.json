@@ -1,0 +1,131 @@
+{
+ "note": "Dialog Rework: the activities each person suggests first when invited (at most three are offered).",
+ "rows": [
+  {
+   "id": "wren",
+   "order": [
+    "coffee",
+    "creek_walk",
+    "bench"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "rosa",
+   "order": [
+    "supper",
+    "bench",
+    "coffee"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "teo",
+   "order": [
+    "fishing",
+    "creek_walk",
+    "supper"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "marge",
+   "order": [
+    "creek_walk",
+    "park_trip",
+    "fishing"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "nell",
+   "order": [
+    "park_trip",
+    "creek_walk",
+    "coffee"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "agnes",
+   "order": [
+    "coffee",
+    "bench",
+    "creek_walk"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bev",
+   "order": [
+    "coffee",
+    "bench",
+    "supper"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "gus",
+   "order": [
+    "fishing",
+    "bench",
+    "coffee"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "sol",
+   "order": [
+    "creek_walk",
+    "bench",
+    "park_trip"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "lyle",
+   "order": [
+    "bench",
+    "supper",
+    "coffee"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "esme",
+   "order": [
+    "creek_walk",
+    "bench",
+    "coffee"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "pip",
+   "order": [
+    "fishing",
+    "park_trip",
+    "creek_walk"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dot",
+   "order": [
+    "coffee",
+    "bench",
+    "supper"
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "hester",
+   "order": [
+    "supper",
+    "coffee",
+    "bench"
+   ],
+   "_dr": "0.10.27"
+  }
+ ]
+}

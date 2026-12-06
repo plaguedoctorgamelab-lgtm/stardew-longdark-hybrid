@@ -165,9 +165,12 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	t.check(not bool(s.jobs.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
 	var asks := s.talking.ask_options("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(asks.size() > 0 and asks[0] == "old_bridge", "the favor's question comes first")
+	var notes: Array[String] = []
+	s.message.connect(func(m: String) -> void: notes.append(m))
 	var said := s.talking.ask("bev", "old_bridge")
 	t.check(said.contains("'72"), "Bev's own exchange: %s" % said)
-	t.check(said.contains("1 of 4"), "the step ticks on screen")
+	# Dialog Rework: no counts in the talk box; the step ticks as a note.
+	t.check(notes.any(func(m: String) -> bool: return m.contains("1 of 4")), "the step ticks on screen")
 	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "and counts")
 	t.check(s.talking.circles.has("old_bridge"), "Bev's account goes on the map as a rumor circle")
 	s.talking.ask("marge", "old_bridge")

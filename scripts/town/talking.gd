@@ -230,7 +230,9 @@ func ask(person: String, topic: String) -> String:
 		asked[key] = _day()
 		var step_note := _t("ask_step_ticked", {"favor": str(g.jobs.def(str(e["key"]))["name"]), "n": g.jobs.steps_done_count(str(e["key"])), "of": (g.jobs.def(str(e["key"]))["steps"] as Array).size()})
 		_gives(person, topic, ex)
-		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "") + "\n\n" + step_note
+		# Dialog Rework: no counts in the talk box; the step ticks as a note.
+		g.message.emit(step_note)
+		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "")
 	# Hester and Books: a finished book.
 	if topic.begins_with("bk_"):
 		asked[key] = _day()

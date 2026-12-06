@@ -1,0 +1,35 @@
+{
+ "note": "Dialog Rework: the situational choice in a conversation's row, lowest priority first; only the first that applies shows.",
+ "rows": [
+  {
+   "id": "research_ready",
+   "priority": 0,
+   "note": "Agnes: a research folder is ready to collect",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "tell",
+   "priority": 1,
+   "note": "The freshest story this person cares about, not yet told them",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "research",
+   "priority": 2,
+   "note": "Agnes: ask for a research folder (her work comes before a chat; once one's asked for, Got a minute? shows)",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "spend",
+   "priority": 3,
+   "note": "Got a minute? (no Spend time with them today)",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "invite",
+   "priority": 4,
+   "note": "Invite…: 2 hearts or more, and they're off work or nearly",
+   "_dr": "0.10.27"
+  }
+ ]
+}

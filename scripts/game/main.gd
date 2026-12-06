@@ -65,6 +65,9 @@ var options_panel: Panel
 var tips_button: Button
 var _dialog_kind: String = ""
 var _dialog_pages: Array[String] = []   # what a long note still has to show
+var dialog_name: Label          # Dialog Rework: the speaker's name, over their line
+var _typing: float = -1.0       # characters shown so far while a talk line types out (-1: done)
+var balloons: BalloonLayer      # Dialog Rework: quick lines over heads, out in the world
 var _hover_wait: float = 0.0
 var _hover_forage: Vector2i = Vector2i(-1, -1)   # forage under the mouse, in reach (tracker #8)
 var _cursor: String = ""
@@ -139,10 +142,14 @@ func _ready() -> void:
 			_talk_before = int(talk.get("hearts_before", session.town.hearts(person)))
 		else:
 			with_hearts = false
-		_show_dialog("talk", "%s
-
-%s" % [talk["name"], talk["text"]])
+		dialog_name.text = str(talk["name"])
+		_show_dialog("talk", str(talk["text"]))
 		dialog_hearts.visible = with_hearts)
+	session.topics_for_asking.connect(func(person: String) -> void:
+		social_screen.open_asking(person))
+	social_screen.topic_picked.connect(func(person: String, topic: String) -> void:
+		social_screen.close()
+		session.ask_from_notebook(person, topic))
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.waved.connect(func() -> void: ranger.wave())
 	session.pickup_toast.connect(func(item: String, n: int) -> void:
@@ -370,6 +377,8 @@ func _build_menus() -> void:
 	social_screen.friends_asked.connect(func(person: String) -> void:
 		social_screen.close()
 		session.ask_just_friends(person))
+	balloons = BalloonLayer.new()
+	root.add_child(balloons)
 	dialog = Panel.new()
 	dialog.size = Vector2(320, 70)
 	dialog.position = Vector2(80, 90)
@@ -389,6 +398,9 @@ func _build_menus() -> void:
 	dialog_face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	dialog_face.visible = false
 	dialog.add_child(dialog_face)
+	dialog_name = Label.new()
+	dialog_name.visible = false
+	dialog.add_child(dialog_name)
 	dialog_hearts = Control.new()
 	dialog_hearts.visible = false
 	dialog_hearts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1010,9 +1022,14 @@ func _update_backdrop() -> void:
 		if choice_screen.get_parent() == dialog.get_parent():
 			at = mini(at, choice_screen.get_index())
 		dialog.get_parent().move_child(_backdrop, at)
+	var was := _backdrop.visible
 	_backdrop.visible = want != ""
 	if want != "":
 		_backdrop_pic.texture = Art.texture(want)
+		# Dialog Rework: the scene fades in; no menu between.
+		if not was:
+			_backdrop.modulate.a = 0.0
+			create_tween().tween_property(_backdrop, "modulate:a", 1.0, session.tuning.num("dialog.fade_seconds"))
 
 
 ## The talk box's row of hearts, in its top right corner.
@@ -1037,13 +1054,83 @@ func _show_dialog(kind: String, text: String) -> void:
 	elif kind != "talk" and kind != "scene":
 		dialog_face.texture = null
 	dialog_face.visible = dialog_face.texture != null
+	# Dialog Rework: a conversation's box sits low, where its row will be;
+	# one short line at a time, typing out, the speaker's name over it.
+	var talk := kind == "talk"
+	dialog_name.visible = talk
+	if talk:
+		dialog.position = ChoiceScreen.ROW.position
+		dialog.size = ChoiceScreen.ROW.size
+		dialog_name.position = Vector2(76, 4)
+	else:
+		dialog.size = Vector2(320, 70)
+		dialog.position.x = 80
 	var inset := 76.0 if dialog_face.visible else 8.0
 	dialog_label.position.x = inset
+	dialog_label.position.y = 16.0 if talk else 6.0
 	dialog_label.size.x = dialog.size.x - inset - 8.0
+	if talk:
+		dialog_hearts.position = Vector2(dialog.size.x - 6 - 10 * 7, 5)
 	# Too long for the screen: shown a page at a time, X turning on
 	# (tracker #50: the note after the cabin opened ran off the bottom).
-	_dialog_pages = dialog_pages(text)
+	_dialog_pages = talk_lines(text) if talk else dialog_pages(text)
 	_show_dialog_page()
+
+
+## Dialog Rework: a conversation's text as lines for the box, each at most
+## about two short sentences (tuning dialog.line_chars), split at sentence
+## ends where it can, else between words.
+func talk_lines(text: String) -> Array[String]:
+	var most := session.tuning.integer("dialog.line_chars")
+	var out: Array[String] = []
+	for para in text.split("\n\n", false):
+		para = para.strip_edges().replace("\n", " ")
+		var sentences := _sentences(para)
+		var line := ""
+		for sen: String in sentences:
+			var joined := sen if line == "" else line + " " + sen
+			if joined.length() <= most:
+				line = joined
+				continue
+			if line != "":
+				out.append(line)
+				line = ""
+			if sen.length() <= most:
+				line = sen
+				continue
+			for word in sen.split(" "):
+				var w2 := word if line == "" else line + " " + word
+				if w2.length() <= most:
+					line = w2
+				else:
+					out.append(line)
+					line = word
+		if line != "":
+			out.append(line)
+	if out.is_empty():
+		out.append("")
+	return out
+
+
+## Sentences, keeping a closing quote with its sentence.
+static func _sentences(para: String) -> Array[String]:
+	var out: Array[String] = []
+	var cur := ""
+	var i := 0
+	while i < para.length():
+		var ch := para[i]
+		cur += ch
+		if ch in [".", "!", "?", "…"]:
+			while i + 1 < para.length() and para[i + 1] in [".", "!", "?", "\"", "'", "”", "’", ")"]:
+				i += 1
+				cur += para[i]
+			if i + 1 >= para.length() or para[i + 1] == " ":
+				out.append(cur.strip_edges())
+				cur = ""
+		i += 1
+	if cur.strip_edges() != "":
+		out.append(cur.strip_edges())
+	return out
 
 
 ## The text cut into pages that fit the screen, at paragraphs where it
@@ -1081,6 +1168,16 @@ func dialog_pages(text: String) -> Array[String]:
 
 func _show_dialog_page() -> void:
 	var text: String = _dialog_pages.pop_front()
+	if _dialog_kind == "talk":
+		# No labels, no counts, no hints: the line types out.
+		dialog_label.text = text
+		session.convo.last_line = text
+		dialog_label.visible_characters = 0
+		_typing = 0.0
+		dialog.visible = true
+		return
+	dialog_label.visible_characters = -1
+	_typing = -1.0
 	if not _dialog_pages.is_empty():
 		text += "\n" + session.content.text("dialog_more")
 	dialog_label.text = text
@@ -1094,6 +1191,15 @@ func _show_dialog_page() -> void:
 
 
 func _close_dialog(yes: bool) -> void:
+	# A talk line still typing: the press finishes it at once.
+	if yes and _dialog_kind == "talk" and _typing >= 0.0:
+		_typing = -1.0
+		dialog_label.visible_characters = -1
+		return
+	# The cancel key ends a conversation at any point.
+	if not yes and _dialog_kind == "talk":
+		_dialog_pages.clear()
+		_typing = -1.0
 	if not _dialog_pages.is_empty():
 		_show_dialog_page()
 		return
@@ -1116,7 +1222,10 @@ func _close_dialog(yes: bool) -> void:
 	# After someone's line: the next step of an introduction, a quick reply,
 	# a favor they'd like to ask, Esme's reading.
 	if kind == "talk" and not dialog.visible:
-		session.after_talk()
+		if yes:
+			session.after_talk()
+		else:
+			session.cancel_talk()
 	# After reading the suggestion box: pin a card that asks for something.
 	if not dialog.visible and session.box_offer:
 		session.offer_pins()
@@ -1240,6 +1349,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if choice_screen.visible:
 		if event.is_action_pressed("backpack") or event.is_action_pressed("cancel") or (event.is_action_pressed("craft") and choice_screen.kind == "anywhere"):
 			choice_screen.close()
+		elif choice_screen.handle_talk_key(event):
+			get_viewport().set_input_as_handled()
 		return
 	if guide_screen.visible:
 		if guide_screen.handle(event):
@@ -1397,6 +1508,16 @@ func _process(delta: float) -> void:
 		session.pet.offered = true
 		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
 	_update_backdrop()
+	# Dialog Rework: a talk line types out; balloons follow their speakers.
+	if _typing >= 0.0 and dialog.visible:
+		_typing += delta * session.tuning.num("dialog.text_cps")
+		if _typing >= float(dialog_label.text.length()):
+			_typing = -1.0
+			dialog_label.visible_characters = -1
+		else:
+			dialog_label.visible_characters = int(_typing)
+	var sheet_up := menu_open() and not dialog.visible and not choice_screen.visible
+	balloons.show_for(session, town_view if session.in_town and not session.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
 	session.meet.ui_busy = menu_open() or job_card.visible or session.pending_confirm != ""
 	if not menu_open():

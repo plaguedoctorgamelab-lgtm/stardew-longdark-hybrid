@@ -2084,12 +2084,13 @@
    "text": "Big day out there?",
    "replies": [
     {
-     "label": "Huge",
-     "answer": "Huge! I'll want details."
+     "label": "Just a stroll",
+     "answer": "Best kind of day.",
+     "default": true
     },
     {
-     "label": "Just a stroll",
-     "answer": "Best kind of day."
+     "label": "Huge",
+     "answer": "Huge! I'll want details."
     }
    ],
    "_tf": "0.10.11"
@@ -2100,12 +2101,13 @@
    "text": "You look thin. Are you eating out there?",
    "replies": [
     {
-     "label": "Mostly",
-     "answer": "Mostly is not eating. Sit."
+     "label": "Like a king",
+     "answer": "Kings eat here. Sit anyway.",
+     "default": true
     },
     {
-     "label": "Like a king",
-     "answer": "Kings eat here. Sit anyway."
+     "label": "Mostly",
+     "answer": "Mostly is not eating. Sit."
     }
    ],
    "_tf": "0.10.11"
@@ -2116,12 +2118,13 @@
    "text": "Mom's on the warpath about onions again.",
    "replies": [
     {
-     "label": "Want help?",
-     "answer": "You're brave. Or new."
+     "label": "Good luck",
+     "answer": "Thanks. I'll need it.",
+     "default": true
     },
     {
-     "label": "Good luck",
-     "answer": "Thanks. I'll need it."
+     "label": "Want help?",
+     "answer": "You're brave. Or new."
     }
    ],
    "_tf": "0.10.11"
@@ -2133,7 +2136,8 @@
    "replies": [
     {
      "label": "Thanks",
-     "answer": "Mm."
+     "answer": "Mm.",
+     "default": true
     },
     {
      "label": "You sure?",
@@ -2148,12 +2152,13 @@
    "text": "Mom thinks I'm going to leave town.",
    "replies": [
     {
-     "label": "Are you?",
-     "answer": "I don't know. Maybe."
+     "label": "She'd miss you",
+     "answer": "Yeah. That's the problem.",
+     "default": true
     },
     {
-     "label": "She'd miss you",
-     "answer": "Yeah. That's the problem."
+     "label": "Are you?",
+     "answer": "I don't know. Maybe."
     }
    ],
    "_tf": "0.10.11"
@@ -2165,7 +2170,8 @@
    "replies": [
     {
      "label": "Really?",
-     "answer": "Not remotely. But someone must."
+     "answer": "Not remotely. But someone must.",
+     "default": true
     },
     {
      "label": "Want a hand?",
@@ -2180,12 +2186,13 @@
    "text": "Don't tell anyone, but the mayor's ordered new bunting. Pink.",
    "replies": [
     {
-     "label": "Pink?",
-     "answer": "Salmon, he says. It's pink."
+     "label": "Scandalous",
+     "answer": "I know!",
+     "default": true
     },
     {
-     "label": "Scandalous",
-     "answer": "I know!"
+     "label": "Pink?",
+     "answer": "Salmon, he says. It's pink."
     }
    ],
    "_tf": "0.10.11"
@@ -2197,7 +2204,8 @@
    "replies": [
     {
      "label": "Smells good",
-     "answer": "Mm. Does."
+     "answer": "Mm. Does.",
+     "default": true
     },
     {
      "label": "For what?",
@@ -2213,7 +2221,8 @@
    "replies": [
     {
      "label": "Lovely",
-     "answer": "Yes. Both."
+     "answer": "Yes. Both.",
+     "default": true
     },
     {
      "label": "Eerie",
@@ -2231,7 +2240,8 @@
    "replies": [
     {
      "label": "Very tidy",
-     "answer": "Thank you."
+     "answer": "Thank you.",
+     "default": true
     },
     {
      "label": "Why twice?",
@@ -2246,12 +2256,13 @@
    "text": "The willow's restless tonight.",
    "replies": [
     {
-     "label": "Is that bad?",
-     "answer": "Not bad. Just restless."
+     "label": "Me too",
+     "answer": "Yes. I thought so.",
+     "default": true
     },
     {
-     "label": "Me too",
-     "answer": "Yes. I thought so."
+     "label": "Is that bad?",
+     "answer": "Not bad. Just restless."
     }
    ],
    "_tf": "0.10.11",
@@ -2263,12 +2274,13 @@
    "text": "Grandma says bigfoots aren't real. But she would say that.",
    "replies": [
     {
-     "label": "Why?",
-     "answer": "Because she's never SEEN one. Obviously."
+     "label": "Fair point",
+     "answer": "I know, right?",
+     "default": true
     },
     {
-     "label": "Fair point",
-     "answer": "I know, right?"
+     "label": "Why?",
+     "answer": "Because she's never SEEN one. Obviously."
     }
    ],
    "_tf": "0.10.11"
@@ -2279,12 +2291,13 @@
    "text": "Busy day. Bev's posted eleven postcards. To herself.",
    "replies": [
     {
-     "label": "Why?",
-     "answer": "I never ask. I deliver."
+     "label": "Of course",
+     "answer": "Mm-hm.",
+     "default": true
     },
     {
-     "label": "Of course",
-     "answer": "Mm-hm."
+     "label": "Why?",
+     "answer": "I never ask. I deliver."
     }
    ],
    "_tf": "0.10.11"
@@ -2663,12 +2676,13 @@
    "patter": true,
    "replies": [
     {
-     "label": "Which one?",
-     "answer": "The one with the drowned bishop. She has taste."
+     "label": "Poor Margin",
+     "answer": "Don't pity her. She'll take advantage.",
+     "default": true
     },
     {
-     "label": "Poor Margin",
-     "answer": "Don't pity her. She'll take advantage."
+     "label": "Which one?",
+     "answer": "The one with the drowned bishop. She has taste."
     }
    ],
    "_hb": "0.10.19"
@@ -2681,7 +2695,8 @@
    "replies": [
     {
      "label": "Yes",
-     "answer": "Good. They believe in you."
+     "answer": "Good. They believe in you.",
+     "default": true
     },
     {
      "label": "No",
@@ -2698,7 +2713,8 @@
    "replies": [
     {
      "label": "It is",
-     "answer": "I knew it. Nobody believes me."
+     "answer": "I knew it. Nobody believes me.",
+     "default": true
     },
     {
      "label": "It isn't",
@@ -2716,14 +2732,15 @@
    "not_dating": true,
    "replies": [
     {
+     "label": "Laugh it off",
+     "answer": "Good. Laugh. That's what I'm here for.",
+     "sets": "friends",
+     "default": true
+    },
+    {
      "label": "Flirt back",
      "answer": "Oh. Well. Hypothetically, I'd... Margin, stop looking at me.",
      "sets": "romancing"
-    },
-    {
-     "label": "Laugh it off",
-     "answer": "Good. Laugh. That's what I'm here for.",
-     "sets": "friends"
     }
    ],
    "_hb": "0.10.19"
@@ -2737,14 +2754,15 @@
    "not_dating": true,
    "replies": [
     {
+     "label": "That's cheating",
+     "answer": "It's efficient, darling. Efficient.",
+     "sets": "friends",
+     "default": true
+    },
+    {
      "label": "How do I end?",
      "answer": "Here, I hope. Somewhere near here.",
      "sets": "romancing"
-    },
-    {
-     "label": "That's cheating",
-     "answer": "It's efficient, darling. Efficient.",
-     "sets": "friends"
     }
    ],
    "_hb": "0.10.19"
@@ -2864,6 +2882,186 @@
    "text": "{park}! It has a ring to it. I've told the printer, and the brochures will say it by summer.",
    "park_named": true,
    "_fd": "0.10.25"
+  },
+  {
+   "id": "dr_ta_wren_q_how_0",
+   "speaker": "wren",
+   "text": "Run off my feet, love, and wouldn't have it any other way. You've eaten?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_wren_q_good_1",
+   "speaker": "wren",
+   "text": "The cinnamon twists on a Thursday. And the window seat when it rains. Don't tell anyone, they'll want it.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_rosa_q_how_3",
+   "speaker": "rosa",
+   "text": "Busy, mija. Busy is good. Busy means people are eating.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_rosa_q_good_4",
+   "speaker": "rosa",
+   "text": "My pozole. Next question.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_teo_q_how_6",
+   "speaker": "teo",
+   "text": "Oh. Fine. Good. I think. Mostly. How are you? Sorry, you asked first.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_teo_q_good_7",
+   "speaker": "teo",
+   "text": "The creek, late. It's quiet. Well, it's not quiet. It's the good kind of not quiet.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_marge_q_how_9",
+   "speaker": "marge",
+   "text": "Fine.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_marge_q_good_10",
+   "speaker": "marge",
+   "text": "Boots that fit. Socks that dry. The outlook at six in the morning.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_nell_q_how_12",
+   "speaker": "nell",
+   "text": "Restless. Same as always. You?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_nell_q_good_13",
+   "speaker": "nell",
+   "text": "Leaving. Kidding. Mostly. The roof at dusk. Don't tell Mom I go up there.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_agnes_q_how_15",
+   "speaker": "agnes",
+   "text": "Well, thank you. The rainfall records balance. It's been a good week.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_agnes_q_good_16",
+   "speaker": "agnes",
+   "text": "The archive. I am aware of my bias.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_bev_q_how_18",
+   "speaker": "bev",
+   "text": "Oh, I'm wonderful, love, wonderful. Now, have you heard about the mayor's bunting?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_bev_q_good_19",
+   "speaker": "bev",
+   "text": "My window display. I change it every Tuesday. People come from miles. Well, from Main Street.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_gus_q_how_21",
+   "speaker": "gus",
+   "text": "... Hm. Good.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_gus_q_good_22",
+   "speaker": "gus",
+   "text": "... The cedars. Out past the cabin. Good wood.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_sol_q_how_24",
+   "speaker": "sol",
+   "text": "Mixing greens. There are always more greens than you think.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_sol_q_good_25",
+   "speaker": "sol",
+   "text": "The light at four, in autumn. It goes the color of honey and stays a while.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_lyle_q_how_27",
+   "speaker": "lyle",
+   "text": "Splendid, Ranger, splendid. Nothing whatever has happened today. Perfect.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_lyle_q_good_28",
+   "speaker": "lyle",
+   "text": "The bandstand. Freshly painted. A perfectly ordinary shade of green.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_esme_q_how_30",
+   "speaker": "esme",
+   "text": "I'm as I was going to be. Thank you for asking. You were going to.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_esme_q_good_31",
+   "speaker": "esme",
+   "text": "The willow, at dusk. And whatever you were about to suggest.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_pip_q_how_33",
+   "speaker": "pip",
+   "text": "GREAT. I've got a new theory. Do you want to hear it? You do. Later.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_pip_q_good_34",
+   "speaker": "pip",
+   "text": "The creek. There's a creek monster. Small one. About the size of a cat. A wet cat.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_dot_q_how_36",
+   "speaker": "dot",
+   "text": "Tidy, Ranger. (Humming.) Everything's where it should be, which is the best feeling there is.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ta_dot_q_good_37",
+   "speaker": "dot",
+   "text": "A letter with a proper stamp on it. And the grocery's honour jar, which has never once been short.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_hb_ta_hester_q_how_0",
+   "speaker": "hester",
+   "text": "\"Thriving, darling. Margin's thriving. The candles are thriving. I'm merely fabulous.\"",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_hb_ta_hester_q_how_1",
+   "speaker": "hester",
+   "text": "\"Tired, if I'm honest. I read until three. The book won. They always win.\"",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_hb_ta_hester_q_good_0",
+   "speaker": "hester",
+   "text": "\"My shop, obviously. Then the Percolator, then the creek at dusk. In that order. Write it down.\"",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_hb_ta_hester_q_good_1",
+   "speaker": "hester",
+   "text": "\"The bench by the creek on a foggy evening. Bring a ghost story. Bring me.\"",
+   "_dr": "0.10.27"
   }
  ]
 }

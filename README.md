@@ -133,6 +133,21 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.27 (6 December 2026): the Dialog Rework
+
+All four stages of Mark's `docs/Dialog Rework Spec.md`. No new art.
+
+- **The box and the row.** Right-click someone and they speak first: one line types into a box with their portrait, name and hearts. Under it, a row of at most three choices: the favor or job action first, then **Ask about…**, then one situational choice (Tell, Got a minute?, Invite…, Research) or **Bye**. Exactly one choice is always highlighted; the move keys move it, and a press picks it. Answers come back to the row; only Bye, a gift, a finished Got a minute?, an invitation made, cancel or walking off ends a talk.
+- **Ask about…** has three lines: the best topic, "Seen anything odd lately?" and "Something else…", which opens the notebook's Topics page to pick from.
+- **Replies** have two answers, the light one first and highlighted (never the romantic one). Introductions keep two answers each.
+- **One real chat a day.** Later talks the same day get a short "again" line and give nothing.
+- **Gifts by holding.** Hold something giftable near someone and a little parcel shows over their head; right-click gives it, and they answer in the box. Tools and things a job or favor needs never count. A gift doesn't use up the day's chat.
+- **Got a minute?** Free: they say yes and the box fades into the scene, with two responses per beat. Busy: they name a time, with "See you then" or "Another time".
+- **Invite…** offers up to three activities; they suggest the time, with "Sounds good" or "Another day".
+- **Balloons.** Wave answers, passing hellos, "Ranger!" calls and "Later, then" (when you walk off from someone who came over) float in speech balloons over heads. The box never opens by itself.
+- **Overheard chatter.** Pairs and groups standing together outdoors trade 2–4 balloon lines when you're within about 6 tiles, once per group per game hour.
+- New tables: `row_choices`, `again_lines`, `balloon_lines`, `overheard_chatter`, `invite_first`, and a `dialog` section in tuning. `tools/gen_dialog.py` now tops the content chain.
+
 ### 0.10.26 (6 December 2026): tracker fixes #135, #136 and #137
 
 - **#135:** the station's messy desk, dusty shelf and heap of boots are gone (they were the old opening's dusting), and so is the "Desk's a mess" job. That frees up room in the station.

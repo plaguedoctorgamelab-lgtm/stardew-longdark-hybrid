@@ -1,0 +1,320 @@
+{
+ "note": "Dialog Rework: a person's short line for every talk after the day's real chat. Conditions: time (morning, afternoon, evening), weather, season, where (indoors, outdoors).",
+ "rows": [
+  {
+   "id": "again_wren_0",
+   "person": "wren",
+   "text": "Back already, love?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_wren_1",
+   "person": "wren",
+   "text": "Still here? I'll put you to work.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_wren_2",
+   "person": "wren",
+   "text": "Forget something? Happens to me hourly.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_wren_3",
+   "person": "wren",
+   "text": "Twice in one morning. I'm honoured.",
+   "time": "morning",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_wren_4",
+   "person": "wren",
+   "text": "Dry off before you drip on my floor.",
+   "weather": "rain",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_rosa_0",
+   "person": "rosa",
+   "text": "You again? Good. Sit.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_rosa_1",
+   "person": "rosa",
+   "text": "Did you eat yet? Don't lie.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_rosa_2",
+   "person": "rosa",
+   "text": "Mijo, I'm busy, but I'm listening.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_rosa_3",
+   "person": "rosa",
+   "text": "In this rain? Come in, come in.",
+   "weather": "rain",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_teo_0",
+   "person": "teo",
+   "text": "Oh. Hey again.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_teo_1",
+   "person": "teo",
+   "text": "Hi. Still, um. Still here.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_teo_2",
+   "person": "teo",
+   "text": "Back so soon? That's nice, actually.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_teo_3",
+   "person": "teo",
+   "text": "Long day, huh.",
+   "time": "evening",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_marge_0",
+   "person": "marge",
+   "text": "Ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_marge_1",
+   "person": "marge",
+   "text": "Again.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_marge_2",
+   "person": "marge",
+   "text": "Forget something?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_marge_3",
+   "person": "marge",
+   "text": "Still wet? Get a better jacket.",
+   "weather": "rain",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_nell_0",
+   "person": "nell",
+   "text": "You again. Not complaining.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_nell_1",
+   "person": "nell",
+   "text": "Back for more? Bold.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_nell_2",
+   "person": "nell",
+   "text": "Still bored here too, huh?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_nell_3",
+   "person": "nell",
+   "text": "Fog's making everyone weird today.",
+   "weather": "fog",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_agnes_0",
+   "person": "agnes",
+   "text": "Back again. Curious.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_agnes_1",
+   "person": "agnes",
+   "text": "A second visit. I'll make a note.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_agnes_2",
+   "person": "agnes",
+   "text": "Yes? I'm listening, mostly.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_bev_0",
+   "person": "bev",
+   "text": "Back already? I knew you'd miss me.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_bev_1",
+   "person": "bev",
+   "text": "Oh, hello again! Anything new?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_bev_2",
+   "person": "bev",
+   "text": "Twice in a day! People will talk.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_bev_3",
+   "person": "bev",
+   "text": "My bones still ache in this fog.",
+   "weather": "fog",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_gus_0",
+   "person": "gus",
+   "text": "...",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_gus_1",
+   "person": "gus",
+   "text": "Hm. Again.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_gus_2",
+   "person": "gus",
+   "text": "... Yeah?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_sol_0",
+   "person": "sol",
+   "text": "Hello again. The light's moved.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_sol_1",
+   "person": "sol",
+   "text": "You're back. Good.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_sol_2",
+   "person": "sol",
+   "text": "Still here? Me too.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_sol_3",
+   "person": "sol",
+   "text": "Evening already. Where'd it go?",
+   "time": "evening",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_lyle_0",
+   "person": "lyle",
+   "text": "Ranger! Again! Splendid.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_lyle_1",
+   "person": "lyle",
+   "text": "Back so soon? Civic duty calls, I see.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_lyle_2",
+   "person": "lyle",
+   "text": "The mayor is always available. Briefly.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_esme_0",
+   "person": "esme",
+   "text": "I knew you'd come back.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_esme_1",
+   "person": "esme",
+   "text": "Again. Yes.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_esme_2",
+   "person": "esme",
+   "text": "You forgot nothing. Ask anyway.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_pip_0",
+   "person": "pip",
+   "text": "You're BACK!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_pip_1",
+   "person": "pip",
+   "text": "Hi again! Did you see anything yet?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_pip_2",
+   "person": "pip",
+   "text": "Again! This is the best day.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_dot_0",
+   "person": "dot",
+   "text": "Back again? No new mail yet.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_dot_1",
+   "person": "dot",
+   "text": "Still here, Ranger?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_dot_2",
+   "person": "dot",
+   "text": "Hello again. Mind the scales.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_hester_0",
+   "person": "hester",
+   "text": "Back so soon, darling? Flattering.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_hester_1",
+   "person": "hester",
+   "text": "Again? Margin will get jealous.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_hester_2",
+   "person": "hester",
+   "text": "Couldn't stay away. They never can.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "again_hester_3",
+   "person": "hester",
+   "text": "Rain's good for reading. Sit.",
+   "weather": "rain",
+   "_dr": "0.10.27"
+  }
+ ]
+}

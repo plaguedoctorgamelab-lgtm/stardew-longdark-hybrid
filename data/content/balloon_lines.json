@@ -1,0 +1,607 @@
+{
+ "note": "Dialog Rework: quick lines in floating balloons. kind: wave (answering a wave), hello (a friend passing), busy (the ranger looks busy), later (the ranger walked off), call (coming over; else their name for the ranger).",
+ "rows": [
+  {
+   "id": "bl_wren_wave_0",
+   "person": "wren",
+   "kind": "wave",
+   "text": "Be right with you!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_wren_wave_1",
+   "person": "wren",
+   "kind": "wave",
+   "text": "Morning, love!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_wren_hello_0",
+   "person": "wren",
+   "kind": "hello",
+   "text": "Morning, {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_wren_hello_1",
+   "person": "wren",
+   "kind": "hello",
+   "text": "Usual's on, love!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_wren_busy_0",
+   "person": "wren",
+   "kind": "busy",
+   "text": "Later, love!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_wren_later_0",
+   "person": "wren",
+   "kind": "later",
+   "text": "Later, then, love.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_wave_0",
+   "person": "rosa",
+   "kind": "wave",
+   "text": "Hola, {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_wave_1",
+   "person": "rosa",
+   "kind": "wave",
+   "text": "Come eat later!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_hello_0",
+   "person": "rosa",
+   "kind": "hello",
+   "text": "Mijo! You're thin!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_hello_1",
+   "person": "rosa",
+   "kind": "hello",
+   "text": "Hola, {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_busy_0",
+   "person": "rosa",
+   "kind": "busy",
+   "text": "Go, go! Later!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_rosa_later_0",
+   "person": "rosa",
+   "kind": "later",
+   "text": "Later, then. Eat!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_wave_0",
+   "person": "teo",
+   "kind": "wave",
+   "text": "Oh. Hey.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_wave_1",
+   "person": "teo",
+   "kind": "wave",
+   "text": "Hi. Um, hi!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_hello_0",
+   "person": "teo",
+   "kind": "hello",
+   "text": "Oh, hey {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_hello_1",
+   "person": "teo",
+   "kind": "hello",
+   "text": "Hi.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_busy_0",
+   "person": "teo",
+   "kind": "busy",
+   "text": "Oh. Later, maybe.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_teo_later_0",
+   "person": "teo",
+   "kind": "later",
+   "text": "Oh. Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_wave_0",
+   "person": "marge",
+   "kind": "wave",
+   "text": "Ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_wave_1",
+   "person": "marge",
+   "kind": "wave",
+   "text": "Mm.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_hello_0",
+   "person": "marge",
+   "kind": "hello",
+   "text": "Ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_hello_1",
+   "person": "marge",
+   "kind": "hello",
+   "text": "Dry boots?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_busy_0",
+   "person": "marge",
+   "kind": "busy",
+   "text": "Later.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_marge_later_0",
+   "person": "marge",
+   "kind": "later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_wave_0",
+   "person": "nell",
+   "kind": "wave",
+   "text": "Hey, you!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_wave_1",
+   "person": "nell",
+   "kind": "wave",
+   "text": "Look who it is.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_hello_0",
+   "person": "nell",
+   "kind": "hello",
+   "text": "Hey, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_hello_1",
+   "person": "nell",
+   "kind": "hello",
+   "text": "Been anywhere good?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_busy_0",
+   "person": "nell",
+   "kind": "busy",
+   "text": "Go on, busy bee.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_nell_later_0",
+   "person": "nell",
+   "kind": "later",
+   "text": "Fine. Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_wave_0",
+   "person": "agnes",
+   "kind": "wave",
+   "text": "Good day.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_wave_1",
+   "person": "agnes",
+   "kind": "wave",
+   "text": "Ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_hello_0",
+   "person": "agnes",
+   "kind": "hello",
+   "text": "Good day, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_hello_1",
+   "person": "agnes",
+   "kind": "hello",
+   "text": "Ah. The ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_busy_0",
+   "person": "agnes",
+   "kind": "busy",
+   "text": "Another time.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_agnes_later_0",
+   "person": "agnes",
+   "kind": "later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_wave_0",
+   "person": "bev",
+   "kind": "wave",
+   "text": "Yoo-hoo!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_wave_1",
+   "person": "bev",
+   "kind": "wave",
+   "text": "Over here, dear!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_hello_0",
+   "person": "bev",
+   "kind": "hello",
+   "text": "Morning, {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_hello_1",
+   "person": "bev",
+   "kind": "hello",
+   "text": "Have you heard?!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_busy_0",
+   "person": "bev",
+   "kind": "busy",
+   "text": "Later, dear!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_bev_later_0",
+   "person": "bev",
+   "kind": "later",
+   "text": "Well! Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_wave_0",
+   "person": "gus",
+   "kind": "wave",
+   "text": "...",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_wave_1",
+   "person": "gus",
+   "kind": "wave",
+   "text": "Hm.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_hello_0",
+   "person": "gus",
+   "kind": "hello",
+   "text": "Ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_hello_1",
+   "person": "gus",
+   "kind": "hello",
+   "text": "...",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_busy_0",
+   "person": "gus",
+   "kind": "busy",
+   "text": "...",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_gus_later_0",
+   "person": "gus",
+   "kind": "later",
+   "text": "Later.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_wave_0",
+   "person": "sol",
+   "kind": "wave",
+   "text": "Hello, hello.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_wave_1",
+   "person": "sol",
+   "kind": "wave",
+   "text": "What a light today.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_hello_0",
+   "person": "sol",
+   "kind": "hello",
+   "text": "Hello, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_hello_1",
+   "person": "sol",
+   "kind": "hello",
+   "text": "Lovely morning.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_busy_0",
+   "person": "sol",
+   "kind": "busy",
+   "text": "Another time.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_sol_later_0",
+   "person": "sol",
+   "kind": "later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_wave_0",
+   "person": "lyle",
+   "kind": "wave",
+   "text": "Ranger! Splendid!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_wave_1",
+   "person": "lyle",
+   "kind": "wave",
+   "text": "Good day to you!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_hello_0",
+   "person": "lyle",
+   "kind": "hello",
+   "text": "Good day, {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_hello_1",
+   "person": "lyle",
+   "kind": "hello",
+   "text": "Fine morning!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_busy_0",
+   "person": "lyle",
+   "kind": "busy",
+   "text": "Carry on, Ranger!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_lyle_later_0",
+   "person": "lyle",
+   "kind": "later",
+   "text": "Later, then!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_wave_0",
+   "person": "esme",
+   "kind": "wave",
+   "text": "I know, I know.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_wave_1",
+   "person": "esme",
+   "kind": "wave",
+   "text": "There you are.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_hello_0",
+   "person": "esme",
+   "kind": "hello",
+   "text": "Hello, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_hello_1",
+   "person": "esme",
+   "kind": "hello",
+   "text": "I was expecting you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_busy_0",
+   "person": "esme",
+   "kind": "busy",
+   "text": "Go. I'll wait.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_esme_later_0",
+   "person": "esme",
+   "kind": "later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_wave_0",
+   "person": "pip",
+   "kind": "wave",
+   "text": "HI RANGER!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_wave_1",
+   "person": "pip",
+   "kind": "wave",
+   "text": "Ranger! Ranger!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_hello_0",
+   "person": "pip",
+   "kind": "hello",
+   "text": "HI {ranger}!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_hello_1",
+   "person": "pip",
+   "kind": "hello",
+   "text": "Seen any bigfoots?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_busy_0",
+   "person": "pip",
+   "kind": "busy",
+   "text": "Bye! BYE!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_later_0",
+   "person": "pip",
+   "kind": "later",
+   "text": "Aw. Later, then!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_call_0",
+   "person": "pip",
+   "kind": "call",
+   "text": "RANGER!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_pip_call_1",
+   "person": "pip",
+   "kind": "call",
+   "text": "{ranger}! Over here!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_wave_0",
+   "person": "dot",
+   "kind": "wave",
+   "text": "Morning!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_wave_1",
+   "person": "dot",
+   "kind": "wave",
+   "text": "Nothing for you yet!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_hello_0",
+   "person": "dot",
+   "kind": "hello",
+   "text": "Morning, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_hello_1",
+   "person": "dot",
+   "kind": "hello",
+   "text": "Post's late again.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_busy_0",
+   "person": "dot",
+   "kind": "busy",
+   "text": "Later!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_dot_later_0",
+   "person": "dot",
+   "kind": "later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_wave_0",
+   "person": "hester",
+   "kind": "wave",
+   "text": "Darling!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_wave_1",
+   "person": "hester",
+   "kind": "wave",
+   "text": "Yoo-hoo, darling!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_hello_0",
+   "person": "hester",
+   "kind": "hello",
+   "text": "Darling, hello.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_hello_1",
+   "person": "hester",
+   "kind": "hello",
+   "text": "There's my ranger.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_busy_0",
+   "person": "hester",
+   "kind": "busy",
+   "text": "Later, darling!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "bl_hester_later_0",
+   "person": "hester",
+   "kind": "later",
+   "text": "Later, then, darling.",
+   "_dr": "0.10.27"
+  }
+ ]
+}

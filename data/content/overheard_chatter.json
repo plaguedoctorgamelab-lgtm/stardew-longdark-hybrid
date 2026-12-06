@@ -1,0 +1,636 @@
+{
+ "note": "Dialog Rework: people standing together talk among themselves in balloons when the ranger is near, once per group per game hour. people: the group (all must be out, standing close). Conditions as again_lines. spoiler: rows touching a mystery (none yet).",
+ "rows": [
+  {
+   "id": "oc_sol_lyle_0",
+   "group": "sol_lyle",
+   "people": [
+    "sol",
+    "lyle"
+   ],
+   "lines": [
+    [
+     "lyle",
+     "The green looks well, Sol."
+    ],
+    [
+     "sol",
+     "It's the light, Lyle."
+    ],
+    [
+     "lyle",
+     "The light is civic too."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_sol_lyle_1",
+   "group": "sol_lyle",
+   "people": [
+    "sol",
+    "lyle"
+   ],
+   "lines": [
+    [
+     "sol",
+     "Everything's grey today."
+    ],
+    [
+     "lyle",
+     "Distinguished grey."
+    ],
+    [
+     "sol",
+     "Ha. Yes, all right."
+    ]
+   ],
+   "weather": "fog",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_sol_lyle_2",
+   "group": "sol_lyle",
+   "people": [
+    "sol",
+    "lyle"
+   ],
+   "lines": [
+    [
+     "lyle",
+     "Rain on the square again."
+    ],
+    [
+     "sol",
+     "It washes the colours."
+    ],
+    [
+     "lyle",
+     "It washes my hat."
+    ]
+   ],
+   "weather": "rain",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_marge_dot_0",
+   "group": "marge_dot",
+   "people": [
+    "marge",
+    "dot"
+   ],
+   "lines": [
+    [
+     "dot",
+     "Parcel for you, Marge."
+    ],
+    [
+     "marge",
+     "Boots?"
+    ],
+    [
+     "dot",
+     "Smells like boots."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_marge_dot_1",
+   "group": "marge_dot",
+   "people": [
+    "marge",
+    "dot"
+   ],
+   "lines": [
+    [
+     "marge",
+     "Snow by Friday."
+    ],
+    [
+     "dot",
+     "The post won't like that."
+    ],
+    [
+     "marge",
+     "Post's soft."
+    ]
+   ],
+   "season": "winter",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_marge_dot_2",
+   "group": "marge_dot",
+   "people": [
+    "marge",
+    "dot"
+   ],
+   "lines": [
+    [
+     "dot",
+     "Busy at the park lately."
+    ],
+    [
+     "marge",
+     "Good. Paths need feet."
+    ],
+    [
+     "dot",
+     "And postcards."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_marge_gus_0",
+   "group": "marge_gus",
+   "people": [
+    "marge",
+    "gus"
+   ],
+   "lines": [
+    [
+     "marge",
+     "Gus."
+    ],
+    [
+     "gus",
+     "Marge."
+    ],
+    [
+     "marge",
+     "Bridge rail's loose."
+    ],
+    [
+     "gus",
+     "... I know."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_marge_gus_1",
+   "group": "marge_gus",
+   "people": [
+    "marge",
+    "gus"
+   ],
+   "lines": [
+    [
+     "gus",
+     "Cedar's dry."
+    ],
+    [
+     "marge",
+     "Good wood?"
+    ],
+    [
+     "gus",
+     "... Yeah."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_green_three_0",
+   "group": "green_three",
+   "people": [
+    "sol",
+    "lyle",
+    "pip"
+   ],
+   "lines": [
+    [
+     "pip",
+     "Mayor! Is bigfoot civic?"
+    ],
+    [
+     "lyle",
+     "Er. Ask the ranger."
+    ],
+    [
+     "sol",
+     "Ha!"
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_green_three_1",
+   "group": "green_three",
+   "people": [
+    "sol",
+    "lyle",
+    "pip"
+   ],
+   "lines": [
+    [
+     "pip",
+     "Sol, paint me a bear!"
+    ],
+    [
+     "sol",
+     "A small one?"
+    ],
+    [
+     "pip",
+     "A HUGE one!"
+    ],
+    [
+     "lyle",
+     "Not on the bench."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_rosa_esme_0",
+   "group": "rosa_esme",
+   "people": [
+    "rosa",
+    "esme"
+   ],
+   "lines": [
+    [
+     "rosa",
+     "You're not eating, Esme."
+    ],
+    [
+     "esme",
+     "I ate yesterday."
+    ],
+    [
+     "rosa",
+     "Ay. Come by tonight."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_rosa_esme_1",
+   "group": "rosa_esme",
+   "people": [
+    "rosa",
+    "esme"
+   ],
+   "lines": [
+    [
+     "esme",
+     "Your onions will sell out."
+    ],
+    [
+     "rosa",
+     "You saw that?"
+    ],
+    [
+     "esme",
+     "I smelled it."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_lyle_hester_0",
+   "group": "lyle_hester",
+   "people": [
+    "lyle",
+    "hester"
+   ],
+   "lines": [
+    [
+     "hester",
+     "New hat, Lyle?"
+    ],
+    [
+     "lyle",
+     "The same hat, Hester."
+    ],
+    [
+     "hester",
+     "Taller, though."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_lyle_hester_1",
+   "group": "lyle_hester",
+   "people": [
+    "lyle",
+    "hester"
+   ],
+   "lines": [
+    [
+     "lyle",
+     "The park's doing well."
+    ],
+    [
+     "hester",
+     "Thanks to the ranger."
+    ],
+    [
+     "lyle",
+     "And the council."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_bev_pip_0",
+   "group": "bev_pip",
+   "people": [
+    "bev",
+    "pip"
+   ],
+   "lines": [
+    [
+     "bev",
+     "Pip, did you hear?"
+    ],
+    [
+     "pip",
+     "Hear what?!"
+    ],
+    [
+     "bev",
+     "I'll tell you later."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_bev_pip_1",
+   "group": "bev_pip",
+   "people": [
+    "bev",
+    "pip"
+   ],
+   "lines": [
+    [
+     "pip",
+     "Bev, is the ranger famous?"
+    ],
+    [
+     "bev",
+     "Oh, very."
+    ],
+    [
+     "pip",
+     "I KNEW it!"
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_bev_sol_0",
+   "group": "bev_sol",
+   "people": [
+    "bev",
+    "sol"
+   ],
+   "lines": [
+    [
+     "bev",
+     "Sol, the fog's in my bones."
+    ],
+    [
+     "sol",
+     "It's in my paint."
+    ],
+    [
+     "bev",
+     "Well, there you are."
+    ]
+   ],
+   "weather": "fog",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_bev_sol_1",
+   "group": "bev_sol",
+   "people": [
+    "bev",
+    "sol"
+   ],
+   "lines": [
+    [
+     "bev",
+     "Painting anyone I know?"
+    ],
+    [
+     "sol",
+     "Only the trees."
+    ],
+    [
+     "bev",
+     "Pity."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_bev_lyle_0",
+   "group": "bev_lyle",
+   "people": [
+    "bev",
+    "lyle"
+   ],
+   "lines": [
+    [
+     "bev",
+     "Is the bunting pink, Lyle?"
+    ],
+    [
+     "lyle",
+     "Salmon."
+    ],
+    [
+     "bev",
+     "It's pink."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_esme_hester_0",
+   "group": "esme_hester",
+   "people": [
+    "esme",
+    "hester"
+   ],
+   "lines": [
+    [
+     "hester",
+     "Read anything good, Esme?"
+    ],
+    [
+     "esme",
+     "Your face."
+    ],
+    [
+     "hester",
+     "Darling, rude."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_esme_hester_1",
+   "group": "esme_hester",
+   "people": [
+    "esme",
+    "hester"
+   ],
+   "lines": [
+    [
+     "esme",
+     "The willow says hello."
+    ],
+    [
+     "hester",
+     "Tell it I'm busy."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_teo_nell_0",
+   "group": "teo_nell",
+   "people": [
+    "teo",
+    "nell"
+   ],
+   "lines": [
+    [
+     "nell",
+     "Play me something, Teo."
+    ],
+    [
+     "teo",
+     "Here? Um. No."
+    ],
+    [
+     "nell",
+     "Coward."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_teo_nell_1",
+   "group": "teo_nell",
+   "people": [
+    "teo",
+    "nell"
+   ],
+   "lines": [
+    [
+     "teo",
+     "Still leaving town?"
+    ],
+    [
+     "nell",
+     "Someday."
+    ],
+    [
+     "teo",
+     "Take me with you."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_wren_esme_0",
+   "group": "wren_esme",
+   "people": [
+    "wren",
+    "esme"
+   ],
+   "lines": [
+    [
+     "wren",
+     "Usual, Esme?"
+    ],
+    [
+     "esme",
+     "You know it is."
+    ],
+    [
+     "wren",
+     "I do, love."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_wren_gus_0",
+   "group": "wren_gus",
+   "people": [
+    "wren",
+    "gus"
+   ],
+   "lines": [
+    [
+     "wren",
+     "Black, two sugars?"
+    ],
+    [
+     "gus",
+     "..."
+    ],
+    [
+     "wren",
+     "Three. Got it."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_teo_pip_0",
+   "group": "teo_pip",
+   "people": [
+    "teo",
+    "pip"
+   ],
+   "lines": [
+    [
+     "pip",
+     "Teo! Is the creek haunted?"
+    ],
+    [
+     "teo",
+     "It's just low notes."
+    ],
+    [
+     "pip",
+     "HAUNTED notes."
+    ]
+   ],
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "oc_nell_pip_0",
+   "group": "nell_pip",
+   "people": [
+    "nell",
+    "pip"
+   ],
+   "lines": [
+    [
+     "pip",
+     "Nell, can you climb that?"
+    ],
+    [
+     "nell",
+     "Obviously."
+    ],
+    [
+     "pip",
+     "Do it NOW!"
+    ]
+   ],
+   "_dr": "0.10.27"
+  }
+ ]
+}

@@ -15,6 +15,9 @@ extends Sheet
 ## birthday (a face and a cake) and the festival.
 
 signal friends_asked(person: String)
+signal topic_picked(person: String, topic: String)   # Dialog Rework: asking from the Topics page
+
+var asking: String = ""   # who the ranger is asking ("Something else…"), or ""
 
 const PER_PAGE := 6   # kept for older callers
 const CAL_COLS := 7
@@ -51,6 +54,21 @@ func open(pg: String = "people") -> void:
 		selected = str(_rows[0]["id"]) if not _rows.is_empty() else ""
 	visible = true
 	refresh()
+
+
+## Dialog Rework: "Something else…" opens the Topics page to ask from. Each
+## topic is a line to press; closing goes back to the row.
+func open_asking(person: String) -> void:
+	asking = person
+	open("topics")
+
+
+func close() -> void:
+	var p := asking
+	asking = ""
+	super.close()
+	if p != "":
+		topic_picked.emit(p, "")
 
 
 func turn() -> void:
@@ -145,6 +163,8 @@ func _fill_topics() -> void:
 	var c := session.content
 	var tk: Talking = session.talking
 	tk.update_topics()
+	if asking != "":
+		detail.add_child(text(c.text("dr_ask_which", {"name": session.shops.first_name(asking)}), 8, KitStyle.TEXT_DARK, DETAIL_W - 10))
 	if tk.topics.is_empty() and tk.stories.is_empty():
 		detail.add_child(text(c.text("topics_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 	for kind: String in ["place", "person", "mentioned", "odd", "book"]:
@@ -158,6 +178,19 @@ func _fill_topics() -> void:
 			# Hester and Books: who's read it, as far as Hester has said.
 			if r.has("book"):
 				note = session.quill.readers_line(str(r["book"]))
+			if asking != "":
+				var b := Button.new()
+				b.text = tk.topic_name(id)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.add_theme_font_size_override("font_size", 7)
+				b.focus_mode = Control.FOCUS_NONE
+				b.custom_minimum_size = Vector2(DETAIL_W - 14, 0)
+				var who := asking
+				b.pressed.connect(func() -> void:
+					asking = ""
+					topic_picked.emit(who, id))
+				detail.add_child(b)
+				continue
 			detail.add_child(text("· " + tk.topic_name(id) + ("  " + note if note != "" else ""), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
 			if r.has("mystery"):
 				for line: String in session.weird.notes_for(str(r["mystery"])):

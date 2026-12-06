@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "6 December 2026",
- "now": "0.10.26: tracker fixes for First Days: a tidier station with room again (#135), the first trash can in the supply closet (#136), and the gate survey's spots flagged on the ground and the map (#137).",
- "next": "Mark's First Days play test, then Phase 8, Year one polish.",
+ "now": "0.10.27: the Dialog Rework (they speak first, the three-choice row, gifts by holding, balloons and overheard chatter).",
+ "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -190,6 +190,22 @@
     },
     {
      "name": "First Days 5: day 2, Survey the Gate Area and the first choice",
+     "status": "testing"
+    },
+    {
+     "name": "Dialog Rework 1: the box and the row (they speak first, three choices, one highlighted, never start over)",
+     "status": "testing"
+    },
+    {
+     "name": "Dialog Rework 2: Ask about, two-answer replies, one real chat a day, Got a minute? and Invite",
+     "status": "testing"
+    },
+    {
+     "name": "Dialog Rework 3: gifts by holding, balloons for waves, hellos, calls and walking off",
+     "status": "testing"
+    },
+    {
+     "name": "Dialog Rework 4: overheard chatter",
      "status": "testing"
     }
    ]

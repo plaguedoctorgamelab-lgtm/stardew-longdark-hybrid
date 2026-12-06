@@ -22302,6 +22302,476 @@
    "id": "fd_lyle_named",
    "text": "{park}! It has a ring to it. I've told the printer, and the brochures will say it by summer.",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "dr_ask",
+   "text": "Ask about…",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend",
+   "text": "Got a minute?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_invite",
+   "text": "Invite…",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_bye",
+   "text": "Bye",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_tell",
+   "text": "Tell {name} about {story}",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_report",
+   "text": "Here's what I found out",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_report_any",
+   "text": "That's just what I needed to know. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_favor_yes",
+   "text": "I'll see what I can do",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_favor_no",
+   "text": "Not now",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_favor_taken",
+   "text": "It's on your clipboard.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ask_topic",
+   "text": "Ask about {topic}",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ask_odd",
+   "text": "Seen anything odd lately?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ask_else",
+   "text": "Something else…",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_ask_which",
+   "text": "Ask {name} about…",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_any",
+   "text": "Sure. Walk with me.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_see_you_then",
+   "text": "See you then",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_another_time",
+   "text": "Another time",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_see_you",
+   "text": "Good. I'll look out for you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_left",
+   "text": "You and {name} leave it there for today.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_sounds_good",
+   "text": "Sounds good",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_another_day",
+   "text": "Another day",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_today",
+   "text": "Today",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_tomorrow",
+   "text": "Tomorrow",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_any",
+   "text": "{day}? I'm free from {time}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_again_any",
+   "text": "Back again? Good.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_balloon_wave",
+   "text": "Hello!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_balloon_hello",
+   "text": "Morning, {ranger}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_balloon_busy",
+   "text": "Another time!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_balloon_later",
+   "text": "Later, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_any",
+   "text": "Oh, {ranger}. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love",
+   "text": "Oh! The {item}? I love it. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_like",
+   "text": "The {item}. That's kind of you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_neutral",
+   "text": "For me? Well. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_dislike",
+   "text": "Oh. The {item}. That's... thoughtful.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_hate",
+   "text": "I'll find a place for it. Somewhere.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_birthday",
+   "text": "On my birthday? Oh, you. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_limit",
+   "text": "You're spoiling me. Keep it for next week.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_no",
+   "text": "Oh, I couldn't take that.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_wren",
+   "text": "Go on then. Back step, five minutes.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_rosa",
+   "text": "Sit. I'll bring something.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_teo",
+   "text": "Oh. Yeah. Okay. Walk with me?",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_marge",
+   "text": "Walk, then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_nell",
+   "text": "Finally, someone interesting. Come on.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_agnes",
+   "text": "I can spare a minute. Possibly two.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_bev",
+   "text": "Oh, have I got time for you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_gus",
+   "text": "... Sure.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_sol",
+   "text": "Yes. Come and see the light.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_lyle",
+   "text": "The mayor always has a minute. Come.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_esme",
+   "text": "I thought you might ask. Come.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_pip",
+   "text": "YES. Come on, come on!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_dot",
+   "text": "Mail can wait. It usually does.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_spend_yes_hester",
+   "text": "For you, darling, an hour. Sit.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_wren",
+   "text": "{day}? After close, about {time}. I'll save the window.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_rosa",
+   "text": "{day}. {time}. Come hungry.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_teo",
+   "text": "Um. {day}? Around {time}? If that's, yeah.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_marge",
+   "text": "{day}. {time}. Don't be late.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_nell",
+   "text": "{day}, {time}. Unless I've left town. Kidding.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_agnes",
+   "text": "{day} at {time}. I'll write it down.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_bev",
+   "text": "Ooh. {day}? {time}? I'll tell nobody.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_gus",
+   "text": "{day}. {time}.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_sol",
+   "text": "{day}, about {time}. The light's good then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_lyle",
+   "text": "{day} at {time}. I'll clear my diary.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_esme",
+   "text": "{day}. {time}. I already knew you'd ask.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_pip",
+   "text": "{day}?! {time}! Don't forget!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_dot",
+   "text": "{day}, {time}. I close early then.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_inv_suggest_hester",
+   "text": "{day} at {time}, darling. Wear something.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_teo",
+   "text": "You found them? I'd lose my head if it wasn't, well. Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_rosa",
+   "text": "Ay, {ranger}. You're an angel. Sit, eat something.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_wren",
+   "text": "You star. That's going on the board.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_marge",
+   "text": "Good. Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_nell",
+   "text": "No way. Thank you. Seriously.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_agnes",
+   "text": "Excellent. The record thanks you. So do I.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_bev",
+   "text": "Oh, you didn't! Wait till I tell everyone.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_gus",
+   "text": "... Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_sol",
+   "text": "Oh, lovely. Thank you, truly.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_lyle",
+   "text": "Splendid work, {ranger}. Splendid.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_esme",
+   "text": "Ah. Right on time.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_pip",
+   "text": "YOU FOUND IT! You're the BEST ranger!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_dot",
+   "text": "Signed, sealed, delivered. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_handed_hester",
+   "text": "Darling, you're a marvel. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_wren",
+   "text": "For me? Oh, love. You've made my week.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_rosa",
+   "text": "Ay, cariño! This is perfect. Perfect!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_teo",
+   "text": "Is this... for me? Wow. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_marge",
+   "text": "Hm. Good one. Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_nell",
+   "text": "Shut up. You actually listened. Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_agnes",
+   "text": "Now this is a gift worth filing. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_bev",
+   "text": "Oh! Wait till I show everyone!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_gus",
+   "text": "... Oh. That's good. Thanks.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_sol",
+   "text": "Oh, the colour of it. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_lyle",
+   "text": "Magnificent! Truly magnificent.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_esme",
+   "text": "Ah. You knew. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_pip",
+   "text": "NO WAY. Is it mine? It's MINE!",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_dot",
+   "text": "Well. That's going on the counter. Thank you.",
+   "_dr": "0.10.27"
+  },
+  {
+   "id": "dr_gift_love_hester",
+   "text": "Darling. You shouldn't have. You absolutely should.",
+   "_dr": "0.10.27"
   }
  ]
 }

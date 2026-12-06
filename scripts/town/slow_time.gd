@@ -82,11 +82,26 @@ func ask_time(person: String) -> String:
 	if int(spent.get(person, -1)) == _day():
 		return _t("st_already", {"name": _first(person)})
 	if busy(person) and not g.wellbeing.is_day_off():
-		var r := _row(person)
-		g.ledger.book(person, "later", _day(), str(r.get("place", "")), g.clock.minute)
-		return _fill(str(r.get("later", _t("st_later_any"))))
+		book_later(person)
+		return later_line(person)
 	start(person, "spend")
 	return ""
+
+
+## Busy: they name a time and place, in their own voice (Dialog Rework:
+## the ranger says "See you then" before it goes on the calendar).
+func later_line(person: String) -> String:
+	return _fill_for(person, str(_row(person).get("later", _t("st_later_any"))))
+
+
+## "See you then": the later talk goes on the calendar.
+func book_later(person: String) -> void:
+	var g := s()
+	g.ledger.book(person, "later", _day(), str(_row(person).get("place", "")), g.clock.minute)
+
+
+func _fill_for(person: String, text: String) -> String:
+	return s().content.fill(text.replace("{ranger}", s().meet._call(person)))
 
 
 ## Whether someone is working and can't stop: behind their own counter.
