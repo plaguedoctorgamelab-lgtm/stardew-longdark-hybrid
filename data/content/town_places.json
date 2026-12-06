@@ -1,15 +1,10 @@
 {
- "note": "Phase 4: Humdrum's buildings: names, keepers and hours (minutes since midnight), from the Phase 4 Spec. Positions are in data/world/town.json. Insides come in the next pass; for now the keeper stands at the door during hours.",
+ "note": "Phase 4: Humdrum's buildings: names, kinds and keepers. Town Engine Spec: no opening hours here; a shop is open when its keeper's day puts them at work in it (see routines and places).",
  "rows": [
   {
    "id": "percolator",
    "name": "The Percolator Café & Bakery",
    "keeper": "wren",
-   "open": 300,
-   "close": 1080,
-   "closed": [
-    "wed"
-   ],
    "kind": "shop",
    "_gf": "0.10.21"
   },
@@ -17,11 +12,6 @@
    "id": "casa_luna",
    "name": "Casa Luna",
    "keeper": "rosa",
-   "open": 480,
-   "close": 1320,
-   "closed": [
-    "mon"
-   ],
    "kind": "shop",
    "_gf": "0.10.21"
   },
@@ -29,34 +19,18 @@
    "id": "outfitters",
    "name": "Humdrum Outfitters",
    "keeper": "marge",
-   "open": 540,
-   "close": 1020,
-   "closed": [
-    "sun"
-   ],
    "kind": "shop"
   },
   {
    "id": "gifts",
    "name": "Gifts & Notions",
    "keeper": "bev",
-   "open": 600,
-   "close": 1080,
-   "closed": [
-    "tue"
-   ],
    "kind": "shop"
   },
   {
    "id": "carpentry",
    "name": "Lindqvist Carpentry",
    "keeper": "gus",
-   "open": 540,
-   "close": 1020,
-   "closed": [
-    "sat",
-    "sun"
-   ],
    "kind": "shop",
    "_why": "0.9.5: moved down to the town hall's street"
   },
@@ -64,24 +38,13 @@
    "id": "library",
    "name": "Humdrum Historical Society",
    "keeper": "agnes",
-   "open": 540,
-   "close": 1140,
-   "closed": [
-    "thu"
-   ],
    "kind": "shop",
    "_hb": "0.10.19"
   },
   {
    "id": "town_hall",
    "name": "Town Hall and post office",
-   "keeper": "dot",
-   "open": 540,
-   "close": 960,
-   "closed": [
-    "sat",
-    "sun"
-   ],
+   "keeper": "lyle",
    "kind": "shop",
    "_tf": "0.10.11"
   },
@@ -89,9 +52,6 @@
    "id": "caravan",
    "name": "The fortune teller's caravan",
    "keeper": "esme",
-   "open": 1080,
-   "close": 1380,
-   "closed": [],
    "kind": "caravan"
   },
   {
@@ -143,11 +103,6 @@
    "id": "grocery",
    "name": "The Corner Grocery",
    "keeper": "dot",
-   "open": 480,
-   "close": 1080,
-   "closed": [
-    "mon"
-   ],
    "kind": "shop",
    "_tf": "0.10.11"
   },
@@ -161,8 +116,6 @@
    "id": "moose_beaver",
    "name": "Moose & Beaver",
    "always": true,
-   "open": 0,
-   "close": 1440,
    "kind": "shop",
    "staff": true,
    "_7d": "0.10.9"
@@ -171,11 +124,6 @@
    "id": "quill_cobweb",
    "name": "Quill & Cobweb",
    "keeper": "hester",
-   "open": 600,
-   "close": 1140,
-   "closed": [
-    "sun"
-   ],
    "kind": "shop",
    "_hb": "0.10.19"
   },

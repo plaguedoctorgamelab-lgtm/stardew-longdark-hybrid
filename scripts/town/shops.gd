@@ -95,10 +95,16 @@ func people_in(place: String) -> Dictionary:
 		var p: Dictionary = town.people[id]
 		if str(p["goal"]) != place or not (p["path"] as Array).is_empty():
 			continue
-		if id == k:
-			if town.is_open(place):
-				var ka: Array = inside["keeper_at"]
-				out[id] = Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
+		# Town Engine: someone with a spot of their own here stands at it (the
+		# mayor at his desk); the keeper, or staff at work, behind the counter.
+		var own: Dictionary = inside.get("spots", {})
+		var at_counter := id == k or str(town.answer(id)["activity"]) == "work"
+		if own.has(id):
+			out[id] = Vector2(float(own[id][0]) + 0.5, float(own[id][1]) + 0.5)
+		elif at_counter and town.is_open(place) and not out.values().has(_counter(inside)):
+			out[id] = _counter(inside)
+		elif id == k:
+			pass
 		elif gi < guests.size():
 			out[id] = Vector2(float(guests[gi][0]) + 0.5, float(guests[gi][1]) + 0.5)
 			gi += 1
@@ -107,6 +113,11 @@ func people_in(place: String) -> Dictionary:
 		var ka: Array = inside["keeper_at"]
 		out[k] = Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
 	return out
+
+
+func _counter(inside: Dictionary) -> Vector2:
+	var ka: Array = inside["keeper_at"]
+	return Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
 
 
 ## The person within reach in the room, or "".

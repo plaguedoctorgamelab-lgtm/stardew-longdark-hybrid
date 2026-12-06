@@ -139,6 +139,7 @@ var favors: Favors                   # where Townsfolk Favors come from: the boa
 var favor_offer: String = ""         # a favor the person just talked to would ask for
 var meet: Meeting                    # Talking and Favors, stage 2: waves, signs, the welcome, introductions
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
+var ledger: TownLedger               # Town Engine Spec: plans, what people know, the guard report
 var slow: SlowTime                   # Talking and Favors, stage 4: Spend time, invitations, park trips, postcards, the Hour
 var weird: Weird                     # Talking and Favors, stage 5: oddities, strange sides, mysteries (spoilers)
 var food: Food                       # More Food spec: the pantry, deliveries, the shops' daily food, campfire and stove recipes
@@ -195,6 +196,8 @@ var _sleep_after_journal: String = ""
 var _pastime_pick: String = ""
 var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
+var _move_choice: String = ""         # Town Engine: a moved plan's choice, offered once its line is read
+var _more_person: String = ""         # Town Engine: whose queue "Anything else?" offers next
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
 
@@ -268,6 +271,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	favors = Favors.new(self)
 	meet = Meeting.new(self)
 	talking = Talking.new(self)
+	ledger = TownLedger.new(self)
 	slow = SlowTime.new(self)
 	weird = Weird.new(self)
 	quill = Bookshop.new(self)
@@ -397,6 +401,7 @@ func new_game(new_seed: int = -1) -> void:
 	favors.new_game()
 	meet.new_game()
 	talking.new_game()
+	ledger.new_game()
 	slow.new_game()
 	weird.new_game()
 	quill.new_game()
@@ -490,6 +495,7 @@ func to_dict() -> Dictionary:
 		"meet": meet.to_dict(),
 		"talking": talking.to_dict(),
 		"slow": slow.to_dict(),
+		"ledger": ledger.to_dict(),
 		"weird": weird.to_dict(),
 		"quill": quill.to_dict(),
 		"gate_camp": gate_camp.to_dict(),
@@ -648,6 +654,7 @@ func from_dict(d: Dictionary) -> void:
 	favors.from_dict(d.get("favors", {}))
 	meet.from_dict(d.get("meet", {}))
 	talking.from_dict(d.get("talking", {}))
+	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []))
 	slow.from_dict(d.get("slow", {}))
 	weird.from_dict(d.get("weird", {}))
 	# Hester and Books: a save from before has her at 0 hearts and no research.
@@ -1351,6 +1358,8 @@ func answer_confirm(yes: bool) -> void:
 	pending_confirm = ""
 	if kind.begins_with("favor:"):
 		message.emit(favors.answer(kind.substr(6), yes))
+		# Town Engine: then "Anything else?", if they have more to tell.
+		_offer_more()
 		return
 	if kind.begins_with("fvnote:"):
 		var i := int(kind.substr(7))
@@ -1791,6 +1800,13 @@ func _talk_to(person: String) -> void:
 	if not content.has("townsfolk", person) or not town.met.has(person):
 		_chat(person)
 		return
+	# Town Engine: a plan that has to move is brought up first.
+	var mv := ledger.moving(person)
+	if not mv.is_empty():
+		# Said in their own voice first; the choice follows (after_talk).
+		_move_choice = person
+		_say(person, ledger.move_line(mv))
+		return
 	# A plan for here and now: it begins.
 	var pl := slow.plan_here(person)
 	if not pl.is_empty():
@@ -1806,6 +1822,24 @@ func _talk_to(person: String) -> void:
 		opts.append({"id": "invite", "label": content.text("talk_invite")})
 	opts.append({"id": "", "label": content.text("talk_bye")})
 	choice_requested.emit("talk:" + person, content.text("talk_title", {"name": shops.first_name(person)}), opts)
+
+
+## Town Engine: the invite's day menu offers only days the plan can happen
+## (the place open, the person free, no festival); if none of the next
+## three work, the first day that does.
+func invite_days(person: String, activity: String) -> Array:
+	var act := activity.get_slice(":", 0) if activity.begins_with("park_trip:") else activity
+	var ids := ["inv_today", "inv_tomorrow", "inv_day_after"]
+	var out := []
+	for i in 3:
+		if ledger.why_not(person, act, clock.absolute_day() + i) == "":
+			out.append({"id": str(i), "label": content.text(ids[i])})
+	if out.is_empty():
+		var nd := ledger.next_good_day(person, act, clock.absolute_day() + 3)
+		if nd >= 0:
+			out.append({"id": str(nd - clock.absolute_day()), "label": content.text("day_" + Town.DAYS[posmod(nd, 7)])})
+	out.append({"id": "", "label": content.text("talk_bye")})
+	return out
 
 
 ## The talk menu's own lines for favor things in the pack (stage 1).
@@ -1954,6 +1988,8 @@ func _chat(person: String) -> void:
 	if ranger_name != "" and not meet.uses_first_name(person):
 		content.globals["ranger"] = "Ranger"
 	var greet := people.greeting(person)
+	# Town Engine: the sign over their head promises what comes first.
+	var sign := meet.sign_of(person) if content.has("townsfolk", person) else ""
 	var before := town.hearts(person) if content.has("townsfolk", person) else 0
 	var first := content.has("townsfolk", person) and not town.met.has(person)
 	var welcome := meet.intro_line(person)
@@ -1971,27 +2007,34 @@ func _chat(person: String) -> void:
 	content.globals["ranger"] = was_name
 	if greet != "":
 		talk["text"] = greet + "\n\n" + str(talk.get("text", ""))
+	var items: Array = []
 	for extra: String in people.on_talk(person):
-		talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
+		items.append({"kind": "thanks", "text": extra})
 	talk["person"] = person
 	wellbeing.on_talk(person)
 	if content.has("townsfolk", person) and town.hearts(person) >= 1:
 		pastimes.moment("talk", {"friend": shops.first_name(person)})
 	for extra: String in pastimes.on_talk(person):
-		talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
+		items.append({"kind": "small", "text": extra})
 	# Phase 7: Heart bright, folk are more forthcoming: a tip about a gift
 	# they'd love, now and then.
 	if wellbeing.heart_tip():
 		var tip := _gift_tip(person)
 		if tip != "":
-			talk["text"] = str(talk.get("text", "")) + "\n\n" + tip
+			items.append({"kind": "small", "text": tip})
 	jobs.event("talk", {"person": person})
 	# A note of theirs that came down, mentioned kindly; another favor they'd
 	# ask once the open one's done; Dot's cubby key at the first meeting.
-	for extra: String in [favors.note_down_line(person), favors.another_waiting(person), _cubby_key_from(person) if first else "", talking.news_line(person) if not first else "", talking.memory_line(person) if not first else "",
-			slow.missed_line(person), slow.card_line(person), slow.missed_hour_line(person), weird.gus_line() if person == "gus" else ""]:
-		if extra != "":
-			talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
+	var cubby := _cubby_key_from(person) if first else ""
+	if cubby != "":
+		talk["text"] = str(talk.get("text", "")) + "\n\n" + cubby
+	if sign == "heart" and not first:
+		items.append({"kind": "thanks", "text": content.text("te_thanks", {"name": shops.first_name(person)})})
+	for e: Array in [["favor", favors.note_down_line(person)], ["favor", favors.another_waiting(person)], ["news", talking.news_line(person) if not first else ""],
+			["thanks", talking.memory_line(person) if not first else ""], ["plan", slow.missed_line(person)], ["thanks", slow.card_line(person)],
+			["plan", slow.missed_hour_line(person)], ["odd", weird.gus_line() if person == "gus" else ""], ["odd", talking.odd_line(person) if sign == "question" else ""]]:
+		if str(e[1]) != "":
+			items.append({"kind": e[0], "text": e[1]})
 	# Hester and Books: Hester's gossip, Agnes's folder, Hester's errands,
 	# a borrowed book going back.
 	if not first:
@@ -2004,13 +2047,48 @@ func _chat(person: String) -> void:
 		hb.append(quill.return_borrowed(person))
 		for extra: String in hb:
 			if extra != "":
-				talk["text"] = str(talk.get("text", "")) + "\n\n" + extra
+				items.append({"kind": "news", "text": extra})
 	favor_offer = favors.ask_offer(person)
 	if favor_offer != "":
 		quill.on_favor_offered(person)
+	# Town Engine: one thing per conversation. What they'd tell the ranger
+	# waits in their queue; the sign's item comes first, before small talk.
+	if content.has("townsfolk", person) and not first:
+		ledger.enqueue(person, items)
+		if sign == "basket" and favor_offer != "":
+			talk["text"] = (greet + "\n\n" if greet != "" else "") + content.text("te_favor_lead")
+			_pending_reply = {}
+		else:
+			var top := ledger.take(person, _sign_kind(sign))
+			if not top.is_empty():
+				if sign != "":
+					talk["text"] = (greet + "\n\n" if greet != "" else "") + str(top["text"])
+					_pending_reply = {}
+				else:
+					talk["text"] = str(talk.get("text", "")) + "\n\n" + str(top["text"])
+		_more_person = person
+	else:
+		for it: Dictionary in items:
+			talk["text"] = str(talk.get("text", "")) + "\n\n" + str(it["text"])
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
 	townsperson_spoke.emit(talk)
+
+
+## The queue kind a sign promises.
+static func _sign_kind(sign: String) -> String:
+	return str({"heart": "thanks", "basket": "favor", "bubble": "news", "question": "odd"}.get(sign, ""))
+
+
+## Town Engine: "Anything else?" for the next thing in their queue.
+func _offer_more() -> bool:
+	var p := _more_person
+	_more_person = ""
+	if p == "" or not ledger.has_queue(p):
+		return false
+	choice_requested.emit("more:" + p, str(content.row("townsfolk", p)["name"]), [
+		{"id": "more", "label": content.text("te_anything_else")}, {"id": "", "label": content.text("te_see_you")}])
+	return true
 
 
 ## A thing someone would love that the ranger doesn't know yet, said as a
@@ -2030,6 +2108,16 @@ func _gift_tip(person: String) -> String:
 ## After someone's line is read: the next step of an introduction, a
 ## chat's quick reply, then a favor they'd ask, then Esme's reading.
 func after_talk() -> void:
+	if _move_choice != "":
+		var p := _move_choice
+		_move_choice = ""
+		var mv := ledger.moving(p)
+		if not mv.is_empty():
+			var opts_m := [{"id": "no", "label": content.text("te_move_let_go")}]
+			if int(mv.get("offer_day", -1)) >= 0:
+				opts_m.push_front({"id": "yes", "label": content.text("te_move_take", {"day": ledger.day_name(int(mv["offer_day"])).capitalize()})})
+			choice_requested.emit("move:" + p, shops.first_name(p), opts_m)
+			return
 	if not _spend_choice.is_empty():
 		var c := _spend_choice
 		_spend_choice = {}
@@ -2047,8 +2135,12 @@ func after_talk() -> void:
 			opts.append({"id": str(a["label"]), "label": "\"" + str(a["label"]) + "\""})
 		choice_requested.emit("reply:" + p, str(content.row("townsfolk", p)["name"]), opts)
 		return
-	offer_favor()
-	offer_reading()
+	if favor_offer != "":
+		offer_favor()
+		return
+	if offer_reading():
+		return
+	_offer_more()
 
 
 ## F: wave. Townsfolk stop and wait; park visitors wave back.
@@ -2262,18 +2354,25 @@ func place_line(place: String) -> String:
 	if place == "house_fairweather":
 		return content.text("town_bnb_sign" if year.has_addition("bnb") else "town_empty_house")
 	var r := content.row("town_places", place)
-	if not r.has("open"):
+	# Town Engine: hours come from the keeper's days.
+	var keeps: Array = content.row("places", place).get("keepers", []) if content.has("places", place) else []
+	if keeps.is_empty() and not bool(r.get("always", false)):
 		if str(r["kind"]) == "home" and shops.has_room(place):
 			if town.someone_home(place) == "":
 				return content.text("town_home_nobody", {"name": r["name"]})
 			return content.text("town_home_too_late", {"name": r["name"]})
 		return content.text("town_door_home", {"name": r["name"]})
-	var hours := content.text("town_hours", {"open": GameClock.time_of(int(r["open"])), "close": GameClock.time_of(int(r["close"]))})
-	if bool(r.get("always", false)):
-		hours = content.text("town_hours_always")
+	var usual: Array = []
+	for d: String in Town.DAYS:
+		if usual.is_empty():
+			usual = town.hours(place, d)
+	var today := town.hours(place, town.weekday())
+	if not today.is_empty():
+		usual = today
+	var hours := content.text("town_hours_always") if bool(r.get("always", false)) or usual.is_empty() 		else content.text("town_hours", {"open": GameClock.time_of(int(usual[0])), "close": GameClock.time_of(int(usual[1]))})
 	# The days it shuts are part of its hours (tracker #30: the Percolator
 	# was shut on a Wednesday while its door said "open 5 am to 6 pm").
-	var shut: Array = r.get("closed", [])
+	var shut: Array = [] if bool(r.get("always", false)) else town.closed_days(place)
 	if not shut.is_empty():
 		var names: Array[String] = []
 		for d: String in shut:
@@ -4300,8 +4399,19 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("invite:"):
 		if option_id != "":
 			var p := kind.substr(7)
-			choice_requested.emit("invday:%s:%s" % [p, option_id], content.text("inv_day_title"), [
-				{"id": "0", "label": content.text("inv_today")}, {"id": "1", "label": content.text("inv_tomorrow")}, {"id": "2", "label": content.text("inv_day_after")}])
+			choice_requested.emit("invday:%s:%s" % [p, option_id], content.text("inv_day_title"), invite_days(p, option_id))
+		return
+	if kind.begins_with("more:"):
+		var p := kind.substr(5)
+		if option_id == "more":
+			var it := ledger.take(p, "")
+			if not it.is_empty():
+				_more_person = p
+				_say(p, str(it["text"]))
+		return
+	if kind.begins_with("move:"):
+		var p := kind.substr(5)
+		_say(p, ledger.answer_move(p, option_id == "yes"), "happy")
 		return
 	if kind.begins_with("invday:"):
 		if option_id != "":

@@ -80,7 +80,7 @@ func test_the_kitchen_and_the_office(t: TestCase) -> void:
 	var rng := lay.find("range")
 	t.equal(Vector2i(int(rng["pos"][0]), int(rng["pos"][1])), Vector2i(1, 8), "for the range, in its corner")
 	var pantry := lay.find("pantry")
-	t.equal(Vector2i(int(pantry["pos"][0]), int(pantry["pos"][1])), Vector2i(5, 6), "the pantry by the inside wall")
+	t.equal(Vector2i(int(pantry["pos"][0]), int(pantry["pos"][1])), Vector2i(3, 6), "the pantry by the inside wall (moved in 0.10.21)")
 	t.check(s.home.way_ok(), "nothing blocked")
 	s.home.order("second_room")
 	s.debug_finish_upgrade()

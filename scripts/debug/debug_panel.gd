@@ -178,6 +178,7 @@ func setup(s: GameSession) -> void:
 	_spoilers.focus_mode = Control.FOCUS_NONE
 	r.add_child(_spoilers)
 	_btn(r, "Magic info", func() -> void: session.note_read.emit(session.debug_magic_text(_spoilers.button_pressed)))
+	_btn(r, "Why?", func() -> void: session.note_read.emit(session.town.why_text(_spoilers.button_pressed)))
 	# Jobs (jobs spec "Debug tools"). Noticed jobs and something-mores stay
 	# hidden unless spoilers are ticked.
 	var jr := _row()

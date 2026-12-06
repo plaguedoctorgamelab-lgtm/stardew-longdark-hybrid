@@ -86,7 +86,9 @@ func test_parcels_wait_on_dots_counter(t: TestCase) -> void:
 	s.town.place_everyone()
 	s.enter_town_room("town_hall")
 	t.equal(s.parcels_waiting().size(), 1, "a parcel waits")
-	t.check(s.shops.people_in("town_hall").has("dot"), "Dot is behind the post office counter")
+	# Town Engine (0.10.22): Dot keeps the grocery; Town Hall is the mayor's,
+	# and Dot works its post counter on Mondays, when the grocery is shut.
+	t.check(s.shops.people_in("town_hall").has("lyle"), "the mayor is in to hand it over")
 	while s.backpack.room_for("planks") > 0:
 		s.backpack.add("planks", 99)
 	t.check(not s.collect_parcel(false), "with a full pack it isn't taken")

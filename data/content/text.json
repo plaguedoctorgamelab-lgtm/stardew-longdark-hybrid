@@ -21771,6 +21771,141 @@
    "id": "kind_group",
    "text": "Any of a kind",
    "_gf": "0.10.21"
+  },
+  {
+   "id": "te_today",
+   "text": "today",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_tomorrow",
+   "text": "tomorrow",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_closed",
+   "text": "\"About {what}: {place} won't be open then, I'm afraid.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_busy",
+   "text": "\"About {what}: I've been asked to work then, I'm sorry.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_festival",
+   "text": "\"About {what}: the whole town's at the festival that day!\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_storm",
+   "text": "\"About {what}: with this storm, {place}'s shutting early.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_taken",
+   "text": "\"About {what}: I've gone and double-booked myself.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_offer",
+   "text": "\"Could we do {day} instead?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_no_day",
+   "text": "\"Let's find another time soon.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_take",
+   "text": "{day} works",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_take_any",
+   "text": "That works",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_let_go",
+   "text": "Let's leave it for now",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_yes",
+   "text": "\"Wonderful. {day} it is, then.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_move_no",
+   "text": "\"Another time, then. No harm done.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_plan_note",
+   "text": "A note from {name}:\n\n{line}\n\nCome and find me in town to say which.",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_note_sign",
+   "text": "(Tucked into the station door.)",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_no_day",
+   "text": "\"I'd love to, but I can't see a day that works this week. Ask me again soon?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_closed",
+   "text": "\"It's shut that day, so how about {day}?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_busy",
+   "text": "\"I'm working then. {day} suits better.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_festival",
+   "text": "\"That's festival day! {day}, maybe?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_storm",
+   "text": "\"Not in this weather. {day}?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_past",
+   "text": "\"Bit late for that today. {day}?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_suggest_taken",
+   "text": "\"I've already got plans then. {day}?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_anything_else",
+   "text": "Anything else?",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_thanks",
+   "text": "\"I heard what you did. Thank you, truly.\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_favor_lead",
+   "text": "\"Ranger! Just who I hoped to see. Could I ask you something?\"",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "te_see_you",
+   "text": "See you later",
+   "_te": "0.10.22"
   }
  ]
 }

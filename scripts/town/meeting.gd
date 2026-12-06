@@ -134,14 +134,22 @@ func sign_of(p: String) -> String:
 	var g := s()
 	if not g.town.met.has(p):
 		return ""
-	if g.favors.ask_offer(p) != "":
-		return "basket"
+	# Town Engine: the sign is the top of their queue, in its order: a plan
+	# to move or a thank-you, a favor to ask, news, something odd.
+	if g.ledger != null and not g.ledger.moving(p).is_empty():
+		return "heart"
 	if thanks.has(p) and int(thanks[p]) > int(last_talk.get(p, -1)):
 		return "heart"
+	if g.favors.ask_offer(p) != "":
+		return "basket"
 	if g.talking != null and g.talking.has_news(p):
 		return "bubble"
 	if g.talking != null and g.talking.has_odd(p):
 		return "question"
+	# Something still waiting in their queue from last time.
+	if g.ledger != null and g.ledger.has_queue(p):
+		var kind := str((g.ledger.queue[p] as Array)[0]["kind"])
+		return str({"plan": "heart", "thanks": "heart", "favor": "basket", "news": "bubble", "odd": "question"}.get(kind, ""))
 	return ""
 
 

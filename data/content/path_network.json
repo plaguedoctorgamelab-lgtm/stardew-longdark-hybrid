@@ -1,0 +1,29 @@
+{
+ "note": "Town Engine Spec: how townsfolk walk. The town's network is its walks: ground_cost by ground letter (see data/world/town.json ground_art), wall_cost added beside anything solid. Lab call: worked out from the baked ground, not hand-placed points, so it never drifts from the map.",
+ "rows": [
+  {
+   "id": "town",
+   "map": "town",
+   "ground_cost": {
+    "c": 1.0,
+    "p": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "l": 2.5,
+    "f": 6.0,
+    "d": 3.0,
+    "s": 8.0
+   },
+   "wall_cost": 3.0,
+   "note_row": "Walks (cobbles, paving, gravel, boards) are the network; grass is crossed only when it saves a long way round; a tile next to a wall or object costs more, so nobody hugs walls. Each place's tile is its door or standing spot.",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "interiors",
+   "map": "interior",
+   "door_to_spot": true,
+   "note_row": "In a room: from the door, along the floor, to the person's spot (shops.people_in places them).",
+   "_te": "0.10.22"
+  }
+ ]
+}

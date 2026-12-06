@@ -80,7 +80,8 @@ func test_invitations_kept_and_missed(t: TestCase) -> void:
 	while not s.slow.scene.is_empty():
 		s.slow.respond("lighten")
 	t.check(s.town.points("wren") > pts, "kept: it plays as Spend time")
-	s.slow.invite("wren", "creek_walk", 0)
+	# (A creek walk at 17:00 would be moved: Wren works till 18:00. The bench works.)
+	s.slow.invite("wren", "bench", 0)
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	var p2 := s.town.points("wren")
 	s.slow.morning()

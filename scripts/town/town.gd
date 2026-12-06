@@ -38,6 +38,10 @@ var birthday_gift_year: Dictionary = {}   # id -> year a birthday gift was last 
 var gifts_known: Dictionary = {}    # id -> {item: taste}: what the ranger has learned by giving
 var heard: Dictionary = {}          # line id -> absolute day last said
 var today_line: Dictionary = {}     # id -> [absolute day, line id]: a person keeps one line a day
+var _answers: Dictionary = {}       # Town Engine: answers worked out this minute (a cache, never saved)
+var _asking: Dictionary = {}        # people whose answer is being worked out (loop guard)
+var _version: int = 0
+var last_why: Dictionary = {}      # Town Engine: the last line said and why it won (the flag key, the Why? view)
 
 
 func _init(session: GameSession, path: String = "res://data/world/town.json") -> void:
@@ -131,77 +135,202 @@ func _rainy() -> bool:
 	return session().current_weather() in (tuning.value("town.rain_weathers") as Array)
 
 
-## Whether a shop or the caravan is open at a minute of today.
+## Whether a shop or the caravan is open at a minute of today. Town Engine
+## Spec: open exactly when one of its keepers is at work in it (their one
+## answer says so); Moose & Beaver, which has no keeper, never closes.
 func is_open(place: String, minute: int = -1) -> bool:
-	if not content.has("town_places", place):
+	if not content.has("places", place):
 		return false
-	var r := content.row("town_places", place)
-	if not r.has("open"):
-		return false
-	# Phase 7d: Moose & Beaver never closes.
+	var r := content.row("places", place)
 	if bool(r.get("always", false)):
 		return true
-	if minute < 0:
-		minute = session().clock.minute
-	# Phase 5b: Wren keeps the Percolator open late on full moons.
-	if place == "percolator" and session().creatures.percolator_late(minute):
-		return true
-	if (r.get("closed", []) as Array).has(weekday()):
-		return false
-	# Talking and Favors: in a storm the shops close early.
-	if str(r.get("kind", "")) == "shop" and minute == session().clock.minute:
-		for m: Dictionary in weather_moods():
-			if m.has("shops_close") and minute >= int(m["shops_close"]):
-				return false
-	return minute >= int(r["open"]) and minute < int(r["close"])
+	for k: String in r.get("keepers", []):
+		var a := answer(k, minute)
+		if str(a["place"]) == place and str(a["activity"]) == "work":
+			return true
+	return false
 
 
-# --- routines -----------------------------------------------------------------
+## A shop's usual hours on a weekday, read from its keepers' days (there
+## is no hours table): [open, close], or [] on a day it doesn't open.
+func hours(place: String, day: String) -> Array:
+	var first := -1
+	var last := -1
+	for m in range(0, 1440, 10):
+		if TownCheck.open_at(content, place, day, m, false):
+			if first < 0:
+				first = m
+			last = m + 10
+	return [] if first < 0 else [first, last]
 
-## Where a person should be at a minute of today: the place held from the
-## last routine entry at or before it.
-func routine_place(person: String, minute: int = -1, day: String = "", rainy: Variant = null) -> String:
+
+## The weekdays a shop doesn't open at all.
+func closed_days(place: String) -> Array[String]:
+	var out: Array[String] = []
+	for d in DAYS:
+		if hours(place, d).is_empty():
+			out.append(d)
+	return out
+
+
+# --- the one answer: where someone is ---------------------------------------------
+
+## Today's weekday key, or the weekday of an absolute day.
+func _day_key(day: int = -1) -> String:
+	return weekday() if day < 0 else DAYS[posmod(day, 7)]
+
+
+## The stop a person's day has them at: [minute, place, activity], for a
+## weekday ("" today) and weather (null: today's).
+func routine_stop(person: String, minute: int = -1, day: String = "", rainy: Variant = null) -> Array:
 	if minute < 0:
 		minute = session().clock.minute
 	if day == "":
 		day = weekday()
 	var wet: bool = _rainy() if rainy == null else bool(rainy)
 	var r := content.row("routines", person)
-	var plan: Array = r["default"]
+	var stops: Array = r["days"][day]
 	if wet and r.has("rain"):
-		plan = r["rain"]
-	elif r.has(day):
-		plan = r[day]
-	# Talking and Favors: the weather's mood moves people (rain crowds the
-	# Percolator, a storm shelters everyone together, a clear summer evening
-	# keeps them out on the square).
-	var mood := mood_place(person, minute)
-	if mood != "":
-		return mood
-	# After midnight (the day runs past 24:00) the day's last place holds.
-	var at := str(plan[0][1])
-	for e: Array in plan:
+		stops = r["rain"][day]
+	# After midnight (the day runs past 24:00) the day's last stop holds.
+	var at: Array = stops[0]
+	for e: Array in stops:
 		if int(e[0]) <= minute:
-			at = str(e[1])
+			at = e
 	return at
 
 
-## Where today's weather mood puts someone at a minute, or "".
-func mood_place(person: String, minute: int) -> String:
+## Where a person is: the first rule that applies wins (Town Engine Spec):
+## 1 a plan (a festival, an invitation, Spend time, a park trip, a plan
+## that holds a keeper at work); 2 a wait; 3 the weather; 4 their day;
+## 5 the fallback, home, if the rule gave a place they can't be.
+## {place, activity, rule}. minute -1: now. Only for today.
+func answer(person: String, minute: int = -1) -> Dictionary:
 	var s := session()
-	if s == null or s.festivals == null or s.festivals.active != "":
-		return ""
+	if minute < 0:
+		minute = s.clock.minute
+	var key := "%s|%d|%d|%s|%d" % [person, s.clock.absolute_day(), minute, s.current_weather(), _version]
+	if _answers.has(key):
+		return _answers[key]
+	if _asking.has(person):
+		# A loop (a keeper asking about a shop that asks about the keeper):
+		# their day decides.
+		var st := routine_stop(person, minute)
+		return {"place": str(st[1]), "activity": str(st[2]), "rule": "day"}
+	_asking[person] = true
+	var out := _answer(person, minute)
+	_asking.erase(person)
+	if _answers.size() > 4000:
+		_answers.clear()
+	_answers[key] = out
+	return out
+
+
+func _answer(person: String, minute: int) -> Dictionary:
+	var s := session()
+	var st := routine_stop(person, minute)
+	# 1. Plans: the festival, a booked plan, Spend time, a park trip.
+	if s.festivals != null and s.festivals.on_now(minute) and content.has("townsfolk", person):
+		return {"place": "festival", "activity": "festival", "rule": "plan"}
+	if s.ledger != null:
+		var pl := s.ledger.plan_holding(person, minute)
+		if not pl.is_empty():
+			var held := str(pl["place"])
+			var keeps: Array = content.row("places", held).get("keepers", []) if content.has("places", held) else []
+			return {"place": held, "activity": "work" if keeps.has(person) else "plan", "rule": "plan", "plan": str(pl["id"])}
+	if s.slow != null and not s.slow.trip.is_empty() and str(s.slow.trip.get("person", "")) == person:
+		return {"place": "park", "activity": "trip", "rule": "plan"}
+	# Phase 5b: Wren keeps the Percolator open late on full moons.
+	if person == "wren" and s.creatures != null and s.creatures.percolator_late(minute):
+		return {"place": "percolator", "activity": "work", "rule": "plan"}
+	# 2. A wait: waved to, or come over; they stay where they stand.
+	if s.meet != null and minute == s.clock.minute and (s.meet.holding(person) or s.meet.coming.has(person)):
+		var here := str(people[person]["goal"]) if people.has(person) else str(st[1])
+		return {"place": here, "activity": "wait", "rule": "wait"}
+	# 3. The weather's mood; never pulls a keeper off work, never into a shut
+	# building. A storm sends keepers home from their shops (or to shelter).
+	var mood := _mood_answer(person, minute, st)
+	if not mood.is_empty():
+		return mood
+	# 4. Their day.
+	var out := {"place": str(st[1]), "activity": str(st[2]), "rule": "day"}
+	# 5. The fallback: somewhere they can't be.
+	if not may_be(person, str(out["place"]), minute, str(out["activity"])):
+		report("forbidden", person, "%s at %s (%s)" % [person, out["place"], GameClock.time_of(minute)])
+		return {"place": home_of(person), "activity": "home", "rule": "fallback"}
+	return out
+
+
+func _mood_answer(person: String, minute: int, st: Array) -> Dictionary:
+	var s := session()
 	for m: Dictionary in weather_moods():
+		if minute < int(m.get("from", 0)) or minute >= int(m.get("to", 1440)):
+			continue
+		var closing := m.has("shops_close") and minute >= int(m["shops_close"])
 		var places: Dictionary = m.get("places", {})
-		if not places.has(person) or minute < int(m.get("from", 0)) or minute >= int(m.get("to", 1440)):
+		if str(st[2]) == "work" and not closing:
+			return {}
+		# A storm shutting the shops sends home anyone it shuts out.
+		if closing and not places.has(person) and not may_be(person, str(st[1]), minute, str(st[2])):
+			return {"place": home_of(person), "activity": "home", "rule": "weather"}
+		if not places.has(person):
+			if closing and str(st[2]) == "work":
+				return {"place": home_of(person), "activity": "home", "rule": "weather"}
 			continue
 		var at := str(places[person])
-		# A keeper stays in their own open shop.
-		for r: Dictionary in content.rows("town_places"):
-			if str(r.get("keeper", "")) == person and is_open(str(r["id"]), minute) and str(r["id"]) != at:
-				return ""
-		return at
-	return ""
+		# The shelter's keeper keeps it open.
+		var keeps: Array = content.row("places", at).get("keepers", []) if content.has("places", at) else []
+		if keeps.has(person):
+			return {"place": at, "activity": "work", "rule": "weather"}
+		if not may_be(person, at, minute, "out"):
+			if closing and str(st[2]) == "work":
+				return {"place": home_of(person), "activity": "home", "rule": "weather"}
+			continue
+		return {"place": at, "activity": "out", "rule": "weather"}
+	return {}
+
+
+## Whether a person may be at a place at a minute: never inside a shut
+## building they don't live or work in; Pip never out after dusk.
+func may_be(person: String, place: String, minute: int, activity: String = "") -> bool:
+	if place == "festival" or place == "park":
+		return person != "pip" or place != "park"
+	if not content.has("places", place):
+		return false
+	var r := content.row("places", place)
+	var kind := str(r.get("kind", "outdoor"))
+	if person == "pip" and kind != "home" and minute >= 720 and Daylight.is_night(tuning, session().clock.season_name(), minute):
+		return false
+	if kind == "outdoor" or kind == "sight":
+		return true
+	if (r.get("residents", []) as Array).has(person) or (r.get("keepers", []) as Array).has(person) or (r.get("staff", []) as Array).has(person):
+		return true
+	return is_open(place, minute)
+
+
+func home_of(person: String) -> String:
+	return str(content.row("townsfolk", person)["home"]) if content.has("townsfolk", person) else "square_green"
+
+
+## Where a person should be at a minute of today: the one answer's place.
+## A weekday or weather other than today's reads their day alone.
+func routine_place(person: String, minute: int = -1, day: String = "", rainy: Variant = null) -> String:
+	if day != "" or rainy != null:
+		return str(routine_stop(person, minute, day, rainy)[1])
+	return str(answer(person, minute)["place"])
+
+
+## Anything that changes the answer (a plan booked, a wait) calls this.
+func changed() -> void:
+	_version += 1
+	_answers.clear()
+
+
+## Something that shouldn't happen, noted for the lab (the guard report).
+func report(kind: String, person: String, detail: String) -> void:
+	var s := session()
+	if s != null and s.ledger != null:
+		s.ledger.guard(kind, person, detail)
 
 
 ## The weather moods holding now (rain, storm, a clear summer evening, fog,
@@ -342,8 +471,9 @@ func update(delta: float) -> void:
 			var want := routine_place(id)
 			if want != str(p["goal"]):
 				p["goal"] = want
-				p["path"] = path_between(Vector2i(p["pos"]), places.get(want, places["square_green"]))
+				_send(id, p, want)
 		var path: Array = p["path"]
+		var was: Vector2 = p["pos"]
 		var left := speed
 		while left > 0.0 and not path.is_empty():
 			var target := Vector2(path[0]) + Vector2(0.5, 0.5)
@@ -357,6 +487,57 @@ func update(delta: float) -> void:
 				left = 0.0
 			if d.length() > 0.001:
 				p["facing"] = _facing_of(d)
+		_watch_stuck(id, p, was, delta)
+
+
+## Town Engine: sends someone on their way to a place. Off-screen people
+## (both ends out of the ranger's view) are simply there; on-screen people
+## walk the paths. No way there: they're placed there, and it's reported.
+func _send(id: String, p: Dictionary, want: String) -> void:
+	var to: Vector2i = places.get(want, places["square_green"])
+	var dest := Vector2(to) + Vector2(0.5, 0.5)
+	p["stuck"] = 0.0
+	p["retried"] = false
+	if not _in_view(p["pos"]) and not _in_view(dest):
+		p["pos"] = dest
+		p["path"] = []
+		return
+	p["path"] = path_between(Vector2i(p["pos"]), to)
+	if (p["path"] as Array).is_empty() and (p["pos"] as Vector2).distance_to(dest) > tuning.num("town_engine.arrive_tiles"):
+		report("no_path", id, "to %s" % want)
+		p["pos"] = dest
+
+
+## Whether a spot is in the ranger's view: out in town and within the tuned
+## distance. In a room, nobody outdoors is seen.
+func _in_view(pos: Vector2) -> bool:
+	var s := session()
+	if not s.in_town or s.town_inside != "":
+		return false
+	return pos.distance_to(s.town_pos) <= tuning.num("town_engine.view_tiles")
+
+
+## A walker making no progress for a few seconds tries once more, then is
+## moved quietly out of view to where they were going (and it's reported).
+func _watch_stuck(id: String, p: Dictionary, was: Vector2, delta: float) -> void:
+	var path: Array = p["path"]
+	if path.is_empty() or (p["pos"] as Vector2).distance_to(was) > 0.0001:
+		p["stuck"] = 0.0
+		return
+	p["stuck"] = float(p.get("stuck", 0.0)) + delta
+	if float(p["stuck"]) < tuning.num("town_engine.stuck_seconds"):
+		return
+	var want := str(p["goal"])
+	var to: Vector2i = places.get(want, places["square_green"])
+	if not bool(p.get("retried", false)):
+		p["retried"] = true
+		p["stuck"] = 0.0
+		p["path"] = path_between(Vector2i(p["pos"]), to)
+		return
+	report("stuck", id, "walking to %s" % want)
+	p["pos"] = Vector2(to) + Vector2(0.5, 0.5)
+	p["path"] = []
+	p["stuck"] = 0.0
 
 
 static func _facing_of(d: Vector2) -> int:
@@ -370,28 +551,94 @@ func path_between(a: Vector2i, b: Vector2i) -> Array:
 	var key := "%d,%d|%d,%d" % [a.x, a.y, b.x, b.y]
 	if _paths.has(key):
 		return (_paths[key] as Array).duplicate()
-	var prev := {a: a}
-	var q: Array[Vector2i] = [a]
-	var h := 0
-	while h < q.size() and not prev.has(b):
-		var c := q[h]
-		h += 1
-		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-			var n := c + d
-			if prev.has(n) or not in_bounds(n) or (_solid.has(n) and n != b):
-				continue
-			prev[n] = c
-			q.append(n)
-	var out: Array = []
-	if not prev.has(b):
-		out = [b]
-	else:
-		var c := b
-		while c != a:
-			out.push_front(c)
-			c = prev[c]
+	var out := _network_path(a, b)
 	_paths[key] = out.duplicate()
 	return out
+
+
+## Town Engine: the path network. The walks (cobbles, paving, gravel,
+## boards) cost least, grass more, and a tile beside anything solid more
+## again, so people keep to the walks and clear of walls (path_network).
+## Unreachable: [] (the caller places them and reports it).
+func _network_path(a: Vector2i, b: Vector2i) -> Array:
+	if a == b:
+		return []
+	var net: Dictionary = content.row("path_network", "town") if content.has("path_network", "town") else {}
+	var costs: Dictionary = net.get("ground_cost", {})
+	var wall := float(net.get("wall_cost", 0.0))
+	var dist := {a: 0.0}
+	var prev := {}
+	var heap: Array = [[0.0, a]]
+	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+	while not heap.is_empty():
+		var top: Array = _heap_pop(heap)
+		var c: Vector2i = top[1]
+		if float(top[0]) > float(dist[c]):
+			continue
+		if c == b:
+			break
+		for d in dirs:
+			var n := c + d
+			if not in_bounds(n) or (_solid.has(n) and n != b):
+				continue
+			var step := float(costs.get(ground_at(n), 1.0)) + (wall if _near_solid(n) and n != b else 0.0)
+			var nd := float(dist[c]) + step
+			if not dist.has(n) or nd < float(dist[n]):
+				dist[n] = nd
+				prev[n] = c
+				_heap_push(heap, [nd, n])
+	if not prev.has(b):
+		return []
+	var out: Array = []
+	var t := b
+	while t != a:
+		out.push_front(t)
+		t = prev[t]
+	return out
+
+
+func _near_solid(t: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if (dx != 0 or dy != 0) and _solid.has(t + Vector2i(dx, dy)):
+				return true
+	return false
+
+
+static func _heap_push(h: Array, e: Array) -> void:
+	h.append(e)
+	var i := h.size() - 1
+	while i > 0:
+		var up := (i - 1) >> 1
+		if float(h[up][0]) <= float(h[i][0]):
+			break
+		var tmp: Array = h[up]
+		h[up] = h[i]
+		h[i] = tmp
+		i = up
+
+
+static func _heap_pop(h: Array) -> Array:
+	var top: Array = h[0]
+	var last: Array = h.pop_back()
+	if not h.is_empty():
+		h[0] = last
+		var i := 0
+		while true:
+			var l := i * 2 + 1
+			var r := l + 1
+			var m := i
+			if l < h.size() and float(h[l][0]) < float(h[m][0]):
+				m = l
+			if r < h.size() and float(h[r][0]) < float(h[m][0]):
+				m = r
+			if m == i:
+				break
+			var tmp: Array = h[m]
+			h[m] = h[i]
+			h[i] = tmp
+			i = m
+	return top
 
 
 # --- friendship ---------------------------------------------------------------
@@ -484,6 +731,12 @@ func talk(person: String) -> Dictionary:
 	if not line.is_empty():
 		heard[str(line["id"])] = day
 		today_line[person] = [day, str(line["id"])]
+	var ans := answer(person) if content.has("routines", person) else {}
+	last_why = {"line": str(line.get("id", "")), "person": person, "day": day, "time": GameClock.time_of(s.clock.minute), "weather": s.current_weather(),
+		"season": s.clock.season_name(), "at": str(ans.get("place", "")), "doing": str(ans.get("activity", "")), "rule": str(ans.get("rule", "")),
+		"conditions": line.keys().filter(func(k: String) -> bool: return k in ["time", "weather", "season", "event", "festival", "min_hearts", "max_hearts", "dating", "at_work"]),
+		"fallback": content.has("fallback_lines", person) and (content.row("fallback_lines", person)["lines"] as Array).has(str(line.get("id", ""))),
+		"kept": int(kept[0]) == day, "spoiler": content.has("spoiler_dialogue", str(line.get("id", "")))}
 	return {"name": str(content.row("townsfolk", person)["name"]), "text": content.fill(str(line.get("text", ""))), "hearts": hearts(person), "mood": mood_of(line, first)}
 
 
@@ -548,7 +801,7 @@ func choose_line(person: String, first: bool) -> Dictionary:
 	var fresh := fit.filter(func(r: Dictionary) -> bool: return day - int(heard.get(str(r["id"]), -9999)) >= 7)
 	var pool := fresh if not fresh.is_empty() else fit
 	if pool.is_empty():
-		return {}
+		return _fallback_line(person)
 	var best := -1
 	var top: Array = []
 	for r: Dictionary in pool:
@@ -578,7 +831,35 @@ func choose_line(person: String, first: bool) -> Dictionary:
 		var ha := int(heard.get(str(a["id"]), -9999))
 		var hb := int(heard.get(str(b["id"]), -9999))
 		return ha < hb if ha != hb else str(a["id"]) < str(b["id"]))
-	return top[0]
+	# The live guard: a line naming a moment it doesn't check never plays.
+	var pick: Dictionary = top[0]
+	var bad := TownCheck.moment_errors(pick, _moods())
+	if not bad.is_empty():
+		report("line", person, bad[0])
+		return _fallback_line(person)
+	return pick
+
+
+## Safe small talk (fallback_lines): fits any weather, season and hour.
+func _fallback_line(person: String) -> Dictionary:
+	if not content.has("fallback_lines", person):
+		return {}
+	var ids: Array = content.row("fallback_lines", person)["lines"]
+	if ids.is_empty():
+		return {}
+	var sorted := ids.duplicate()
+	sorted.sort_custom(func(a: String, b: String) -> bool:
+		var ha := int(heard.get(a, -9999))
+		var hb := int(heard.get(b, -9999))
+		return ha < hb if ha != hb else a < b)
+	return _line_by_id(str(sorted[0]))
+
+
+func _moods() -> Dictionary:
+	var out := {}
+	for m: Dictionary in content.rows("weather_moods"):
+		out[str(m["id"])] = m
+	return out
 
 
 func _line_by_id(id: String) -> Dictionary:
@@ -628,7 +909,8 @@ func line_fits(person: String, r: Dictionary) -> bool:
 		var part := "morning" if h < 12 else ("afternoon" if h < 18 else "evening")
 		if part != str(r["time"]):
 			return false
-	if r.has("event") and not park_event(str(r["event"])):
+	# Town Engine: a line about a happening needs its speaker to know of it.
+	if r.has("event") and not (s.ledger.knows(person, "event:" + str(r["event"])) if s.ledger != null else park_event(str(r["event"]))):
 		return false
 	# Phase 4b: lines for a festival, for a sweetheart, and about having more
 	# than one.
@@ -759,6 +1041,33 @@ func taste_list(person: String, level: String) -> Array[String]:
 func where_now(person: String) -> String:
 	var place := routine_place(person)
 	return str(content.row("town_places", place)["name"]) if content.has("town_places", place) else place.replace("_", " ")
+
+
+## The Why? view (debug panel): the last line and why it won, and where
+## everyone is by which rule. Spoiler lines show only with spoilers ticked.
+func why_text(spoilers: bool) -> String:
+	var s := session()
+	var out: Array[String] = []
+	var w := last_why
+	if w.is_empty():
+		out.append("No line said yet.")
+	elif bool(w.get("spoiler", false)) and not spoilers:
+		out.append("Last line: (a spoiler line; tick Show spoilers)")
+	else:
+		out.append("Last line: %s by %s at %s, %s, %s" % [w["line"], w["person"], w["time"], w["weather"], w["season"]])
+		out.append("  they were at %s (%s, by rule: %s)" % [w["at"], w["doing"], w["rule"]])
+		out.append("  its conditions: %s%s%s" % [", ".join(w["conditions"]) if not (w["conditions"] as Array).is_empty() else "none",
+			"; a safe fallback" if bool(w["fallback"]) else "", "; today's line kept" if bool(w["kept"]) else ""])
+	out.append("")
+	out.append("Where everyone is now:")
+	for r: Dictionary in content.rows("townsfolk"):
+		var a := answer(str(r["id"]))
+		out.append("  %s: %s (%s, %s)" % [r["id"], a["place"], a["activity"], a["rule"]])
+	out.append("")
+	out.append("Guard report: %d this save" % s.ledger.guard_log.size())
+	for e: Dictionary in s.ledger.guard_log.slice(-8):
+		out.append("  day %d %s: %s %s %s" % [int(e["day"]), GameClock.time_of(int(e["minute"])), e["kind"], e["person"], e["detail"]])
+	return "\n".join(out)
 
 
 ## A season's days for the calendar: [{day, birthdays: [ids], festival}].

@@ -196,16 +196,14 @@ func test_selling_at_gifts_and_notions(t: TestCase) -> void:
 
 
 func test_honour_jar_while_the_keeper_is_out(t: TestCase) -> void:
+	# Town Engine Spec (0.10.22): a shop is open exactly when its keeper is
+	# at work in it, so the Percolator is never open with Wren away.
 	var s := _session()
 	_into(s, "percolator", 16 * 60)
 	t.equal(s.town_inside, "percolator", "open at 16:00")
 	s.town.place_everyone()
-	t.check(not s.shops.people_in("percolator").has("wren"), "Wren is at the creek")
-	t.check(not s.shops.menu_options("percolator").any(func(o: Dictionary) -> bool: return o["id"] == "talk"), "nobody to talk to")
-	var w := s.park.money.wallet
-	s.answer_list("buy:percolator", "away:muffin")
-	t.equal(s.park.money.wallet, w - 6, "the honour jar takes the money")
-	t.equal(s.backpack.count("muffin"), 1, "for a muffin")
+	t.check(s.shops.people_in("percolator").has("wren"), "because Wren is behind the counter")
+	t.check(s.shops.menu_options("percolator").any(func(o: Dictionary) -> bool: return o["id"] == "talk"), "to talk to")
 
 
 func test_library_books(t: TestCase) -> void:

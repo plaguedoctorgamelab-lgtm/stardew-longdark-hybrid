@@ -1793,5 +1793,21 @@
       "blizzard",
       "fog"
     ]
+  },
+  "town_engine": {
+    "note": "Town Engine Spec. news_fresh_days: fresh news is brought up unprompted; big_fresh_days: a big moment stays fresh about a season; recheck_before: a plan is checked again this many minutes before it starts (and each morning); stuck_seconds: no progress this long and a walker retries once, then is moved out of view; arrive_tiles: arriving counts this close; sim_days: the town simulation's days per season and weather; sim_step: minutes between its checks; plan_early, plan_late: a plan holds its person this long either side of its time; plan_minutes: how long a plan lasts; reschedule_days: how far ahead a moved plan looks.",
+    "news_fresh_days": 7,
+    "big_fresh_days": 28,
+    "recheck_before": 60,
+    "stuck_seconds": 3.0,
+    "arrive_tiles": 0.5,
+    "sim_days": 14,
+    "sim_step": 10,
+    "plan_early": 30,
+    "plan_late": 30,
+    "plan_minutes": 90,
+    "reschedule_days": 7,
+    "view_tiles": 15.0,
+    "beats_per_item": 3
   }
 }

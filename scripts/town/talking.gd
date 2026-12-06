@@ -483,7 +483,7 @@ func _news_for(person: String) -> Dictionary:
 	for n: Dictionary in news:
 		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
 			continue
-		if _day() - int(n["day"]) > g.tuning.integer("talk.news_fresh_days"):
+		if _day() - int(n["day"]) > g.ledger.fresh_days(str(n["event"]).get_slice(":", 0)):
 			continue
 		if _grape_row(str(n["event"])).is_empty():
 			continue
@@ -557,6 +557,23 @@ func memory_line(person: String) -> String:
 
 
 ## Fog brings the odd things out: someone with something strange to say.
+## The odd thing a question-mark sign promises, told as if asked about
+## (Town Engine: the sign's first line). "" when none.
+func odd_line(person: String) -> String:
+	var g := s()
+	if g.weird != null:
+		for id: String in g.weird.seen:
+			var topic := str(g.weird._row(id).get("topic", ""))
+			if topic == "" or int(asked.get(person + ":" + topic, -1)) >= 0:
+				continue
+			for a: Dictionary in g.content.rows("topic_answers"):
+				if str(a["person"]) == person and str(a["topic"]) == topic:
+					return ask(person, topic)
+	if g.current_weather() == "fog" and int(asked.get(person + ":q_odd", -1)) != _day() and g.content.has("dialogue", "tf_fog_" + person):
+		return ask(person, "q_odd")
+	return ""
+
+
 func has_odd(person: String) -> bool:
 	var g := s()
 	if g.weird != null and g.weird.has_odd(person):

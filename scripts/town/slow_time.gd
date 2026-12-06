@@ -23,7 +23,10 @@ const RESPONSES := ["listen", "ask", "share", "lighten"]
 var _s: WeakRef
 var spent: Dictionary = {}        # person -> day of their last Spend time
 var scene: Dictionary = {}        # a talk under way: {person, kind, beat, depth, good, place, extra}
-var plans: Array = []             # [{person, activity, day, site}]
+## Plans live in the town ledger now (Town Engine Spec); this reads them.
+var plans: Array:
+	get:
+		return s().ledger.plans
 var missed: Dictionary = {}       # person -> true: a plan they'll mention kindly
 var trip: Dictionary = {}         # a park trip under way: {person, site, crumbs, day}
 var outgoing: Array = []          # postcards posted, arriving tomorrow: [{person, card, day}]
@@ -80,7 +83,7 @@ func ask_time(person: String) -> String:
 		return _t("st_already", {"name": _first(person)})
 	if busy(person) and not g.wellbeing.is_day_off():
 		var r := _row(person)
-		plans.append({"person": person, "activity": "later", "day": _day(), "place": str(r.get("place", ""))})
+		g.ledger.book(person, "later", _day(), str(r.get("place", "")), g.clock.minute)
 		return _fill(str(r.get("later", _t("st_later_any"))))
 	start(person, "spend")
 	return ""
@@ -88,11 +91,7 @@ func ask_time(person: String) -> String:
 
 ## Whether someone is working and can't stop: behind their own counter.
 func busy(person: String) -> bool:
-	var g := s()
-	for r: Dictionary in g.content.rows("town_places"):
-		if str(r.get("keeper", "")) == person and g.town.is_open(str(r["id"])) and g.town.routine_place(person) == str(r["id"]):
-			return true
-	return false
+	return str(s().town.answer(person)["activity"]) == "work"
 
 
 ## Whether the ranger and this person are at their best setting now.
@@ -262,20 +261,24 @@ func invite(person: String, activity: String, day_offset: int) -> String:
 		activity = "park_trip"
 	var a := g.content.row("invitations", activity)
 	var day := _day() + day_offset
-	var wd := posmod(day, 7)
 	var suggested := false
-	# Someone keeping a shop that day suggests the day after.
-	var closed: Array = _row(person).get("busy_days", [])
-	if closed.has(Town.DAYS[wd]):
-		day += 1
+	# Town Engine: only a day the plan can happen; otherwise they suggest
+	# the next one that works, in their own voice.
+	var why := g.ledger.why_not(person, activity, day)
+	if why == "taken":
+		return _t("inv_already", {"name": _first(person)})
+	var why_key := ""
+	if why != "":
+		var nd := g.ledger.next_good_day(person, activity, day + 1)
+		if nd < 0:
+			return _fill(_t("te_no_day", {"name": _first(person)}))
+		day = nd
 		suggested = true
-	for pl: Dictionary in plans:
-		if str(pl["person"]) == person and int(pl["day"]) == day:
-			return _t("inv_already", {"name": _first(person)})
-	plans.append({"person": person, "activity": activity, "day": day, "site": site, "place": str(a.get("place", ""))})
+		why_key = "te_suggest_" + why
+	g.ledger.book(person, activity, day, str(a.get("place", "")), int(a.get("at", 1080)), site)
 	var when := g.content.text("day_" + Town.DAYS[posmod(day, 7)])
 	if suggested:
-		return _fill(_t("inv_suggest", {"name": _first(person), "day": when}))
+		return _fill(_t(why_key if g.content.has("text", why_key) else "inv_suggest", {"name": _first(person), "day": when}))
 	return _fill(_t("inv_yes", {"name": _first(person), "what": _t(str(a["name"])).to_lower(), "day": when, "time": GameClock.time_of(int(a.get("at", 1080)))}))
 
 
@@ -286,11 +289,13 @@ func morning() -> Array[String]:
 	var out: Array[String] = []
 	for pl: Dictionary in plans.duplicate():
 		if int(pl["day"]) < _day():
-			plans.erase(pl)
-			if str(pl["activity"]) != "later":
+			g.ledger.drop(pl)
+			if str(pl["activity"]) != "later" and str(pl["state"]) == "booked":
 				missed[str(pl["person"])] = true
+	g.ledger.learn_events()
+	g.ledger.recheck(true)
 	for pl: Dictionary in plans:
-		if int(pl["day"]) == _day() and str(pl["activity"]) != "later":
+		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and str(pl["state"]) == "booked":
 			var a := g.content.row("invitations", str(pl["activity"]))
 			out.append(_t("inv_reminder", {"name": _first(str(pl["person"])), "what": _t(str(a["name"])).to_lower(), "time": GameClock.time_of(int(a.get("at", 1080)))}))
 	# Postcards posted yesterday arrive.
@@ -315,7 +320,7 @@ func missed_line(person: String) -> String:
 func plan_here(person: String) -> Dictionary:
 	var g := s()
 	for pl: Dictionary in plans:
-		if str(pl["person"]) != person or int(pl["day"]) != _day():
+		if str(pl["person"]) != person or int(pl["day"]) != _day() or str(pl["state"]) != "booked":
 			continue
 		if str(pl["activity"]) == "later":
 			if at_best(person) or not busy(person):
@@ -333,7 +338,7 @@ func plan_here(person: String) -> Dictionary:
 ## Keeps a plan: plays it as Spend time there, with its extra.
 func keep(pl: Dictionary) -> void:
 	var g := s()
-	plans.erase(pl)
+	g.ledger.drop(pl)
 	var a := g.content.row("invitations", str(pl["activity"])) if str(pl["activity"]) != "later" else {}
 	var extra := {"place": str(pl.get("place", "")), "meal": bool(a.get("meal", false)), "food": str(a.get("food", ""))}
 	start(str(pl["person"]), "invite" if not a.is_empty() else "spend", extra)
@@ -349,11 +354,11 @@ func on_enter_park() -> String:
 	if not trip.is_empty():
 		return ""
 	for pl: Dictionary in plans:
-		if str(pl["activity"]) == "park_trip" and int(pl["day"]) == _day():
+		if str(pl["activity"]) == "park_trip" and int(pl["day"]) == _day() and str(pl["state"]) == "booked":
 			var p := str(pl["person"])
 			if p == "pip" and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - 60:
 				continue
-			plans.erase(pl)
+			g.ledger.drop(pl)
 			trip = {"person": p, "site": str(pl["site"]), "crumbs": [], "day": _day()}
 			return _t("trip_start", {"name": _first(p), "site": _site_name(str(pl["site"]))})
 	return ""
@@ -554,7 +559,7 @@ func to_dict() -> Dictionary:
 	var t := trip.duplicate(true)
 	if t.has("crumbs"):
 		t["crumbs"] = []
-	return {"spent": spent.duplicate(), "plans": plans.duplicate(true), "missed": missed.keys(), "trip": t, "outgoing": outgoing.duplicate(true),
+	return {"spent": spent.duplicate(), "missed": missed.keys(), "trip": t, "outgoing": outgoing.duplicate(true),
 		"pinned": pinned.duplicate(true), "in_drawer": in_drawer.duplicate(), "cards_sent": cards_sent, "hour_heard": hour_heard,
 		"hour_called": hour_called, "said_missed_hour": said_missed_hour, "thanked": thanked.keys()}
 
@@ -563,9 +568,6 @@ func from_dict(d: Dictionary) -> void:
 	spent = {}
 	for k: String in d.get("spent", {}):
 		spent[k] = int(d["spent"][k])
-	plans = (d.get("plans", []) as Array).duplicate(true)
-	for pl: Dictionary in plans:
-		pl["day"] = int(pl["day"])
 	missed = {}
 	for k: Variant in d.get("missed", []):
 		missed[str(k)] = true

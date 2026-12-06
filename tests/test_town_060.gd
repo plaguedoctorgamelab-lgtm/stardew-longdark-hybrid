@@ -54,18 +54,24 @@ func test_everyone_is_somewhere_valid_all_year(t: TestCase) -> void:
 
 
 func test_people_walk_their_routines_along_paths(t: TestCase) -> void:
+	# Town Engine (0.10.22): Wren is behind her counter till 18:00 now, so
+	# this walks Pip home from the green at 16:30, with the ranger watching
+	# (off screen, people are simply where they should be).
 	var s := _session()
 	s.enter_town()
-	s.debug_set_time(14 * 60 + 50)
+	s.debug_set_time(16 * 60 + 20)
 	s.town.place_everyone()
-	var start: Vector2 = s.town.people["wren"]["pos"]
-	s.debug_set_time(15 * 60)
-	for i in 200:
+	var start: Vector2 = s.town.people["pip"]["pos"]
+	s.town_pos = start
+	s.debug_set_time(16 * 60 + 30)
+	var home: Vector2i = s.town.places["house_abernathy"]
+	for i in 600:
 		s.town.update(0.1)
-		var p: Vector2 = s.town.people["wren"]["pos"]
-		t.check(not s.town.is_solid(Vector2i(p)) or Vector2i(p) == s.town.places[s.town.people["wren"]["goal"]], "never through a wall")
-	t.check((s.town.people["wren"]["pos"] as Vector2).distance_to(Vector2(s.town.places["creek_path"]) + Vector2(0.5, 0.5)) < 0.1, "Wren walked from the shop to the creek path at 15:00")
-	t.check(start != s.town.people["wren"]["pos"], "she moved")
+		var p: Vector2 = s.town.people["pip"]["pos"]
+		t.check(not s.town.is_solid(Vector2i(p)) or Vector2i(p) == home, "never through a wall")
+		s.town_pos = p
+	t.check((s.town.people["pip"]["pos"] as Vector2).distance_to(Vector2(home) + Vector2(0.5, 0.5)) < 0.1, "Pip walked home from the green at 16:30")
+	t.check(start != s.town.people["pip"]["pos"], "she moved")
 
 
 func test_keepers_stand_at_their_open_shops(t: TestCase) -> void:
@@ -170,8 +176,12 @@ func test_park_event_lines_wait_for_their_events(t: TestCase) -> void:
 		if r.has("event"):
 			t.check(not s.town.line_fits(str(r["speaker"]), r), "%s waits for %s" % [r["id"], r["event"]])
 	s.sites_open["old_cabin"] = true
+	# Town Engine (0.10.22): word reaches town over a day or two.
+	t.check(str(s.town.choose_line("gus", false).get("event", "")) != "site:old_cabin", "Gus hasn't heard the same day")
+	for i in 3:
+		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	var line := s.town.choose_line("gus", false)
-	t.equal(str(line.get("event", "")), "site:old_cabin", "once the cabin is open, Gus mentions it first")
+	t.equal(str(line.get("event", "")), "site:old_cabin", "once he's heard the cabin is open, Gus mentions it first")
 
 
 func test_town_saves_and_loads(t: TestCase) -> void:

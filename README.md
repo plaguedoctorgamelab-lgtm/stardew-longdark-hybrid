@@ -133,6 +133,31 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.22 (5 December 2026): the Town Engine
+
+Built from Mark's `docs/Town Engine Spec.md`, all four stages. No new art. Content from `tools/gen_town_engine.py` (now top of the content chain, rows tagged `_te`).
+
+**Checks first** (`scripts/town/town_check.gd`):
+- a content checker run by the tests before every build: places, people and facts exist; every routine stop is somewhere that person may be at that hour; every shop has a keeper who opens it; lines that name a time, weather or season carry the check; every person has safe fallback lines;
+- a town simulation: days in every season and weather, every 10 minutes, every person: body, map and "where" lines agree, shops are open exactly when a keeper is in them, nobody is anywhere forbidden; every invitation for every person happens or is moved;
+- a guard report (`user://guard_report.json`) of anything the live guard caught, and the F9 report now carries the last line and why it won; F1 has a "Why?" view.
+
+**Where people are** (`scripts/town/town.gd`, `scripts/town/ledger.gd`):
+- one answer for where anyone is, in a fixed order: plan, wait, weather, their day, fallback; the map, Who's Who, "where" lines, bodies and shop doors all read it;
+- shops have no hours table: a shop is open when its keeper is at work in it (`places`, reworked `routines` by weekday); door signs read the hours from the keeper's days;
+- nobody is placed inside a shut building they don't belong to; Pip is home by 16:30 and never in the park; a storm that shuts the shops sends people home;
+- people walk a path network that keeps to the walks and off walls (`path_network`); off screen they are simply where they should be; a stuck walker retries once, then is moved out of view and reported;
+- plans live in the town ledger: the invite menu offers only days that work, a booked plan holds its person and keeps its place open, and plans are checked each morning and an hour before; one that can't happen is brought to you (a heart sign, or a note at the station) with a new day to take or let go.
+
+**What people say**:
+- people know only what they saw, heard on the grapevine (over a day or two) or were told; private things never spread; big moments stay fresh a season;
+- lines whose moment doesn't fit never play (the live guard swaps in safe small talk);
+- one thing per conversation: what someone has to tell you waits in a short queue; the sign over their head is its top item and comes first; then "Anything else?" or "See you later"; nothing is told twice, and small news that waits past its week leaves quietly.
+
+**Save repair**: old saves' plans move into the ledger and are re-checked, everything that already happened counts as heard, and everyone is placed at their answer.
+
+Lab calls: Town Hall is the mayor's (Dot keeps the grocery, and works the post counter on Mondays when the grocery is shut); shops shut for festivals; the path network is worked out from the town's walks rather than hand-placed; the F9 report box is the flag key.
+
 ### 0.10.21 (5 December 2026): the Gate Campground and More Food
 
 Built from Mark's two specs with his Art Request 39 sheets. AR39's suggested answers were used.

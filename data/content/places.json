@@ -1,0 +1,425 @@
+{
+ "note": "Town Engine Spec: every place and spot townsfolk can stand. kind: home, shop, caravan, bnb, sight or outdoor. keepers open a shop by being at work in it; staff and residents may be inside when it's shut. always: open with nobody in it (Moose & Beaver). Written by tools/gen_town_engine.py.",
+ "rows": [
+  {
+   "id": "house_pelletier",
+   "map": "town",
+   "tile": [
+    10,
+    13
+   ],
+   "kind": "home",
+   "name": "The Pelletiers' house",
+   "residents": [
+    "marge",
+    "nell"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_kowalski",
+   "map": "town",
+   "tile": [
+    17,
+    13
+   ],
+   "kind": "home",
+   "name": "Bev's house",
+   "residents": [
+    "bev"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_thistlewood",
+   "map": "town",
+   "tile": [
+    24,
+    13
+   ],
+   "kind": "home",
+   "name": "Agnes's house",
+   "residents": [
+    "agnes"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_pruitt",
+   "map": "town",
+   "tile": [
+    49,
+    13
+   ],
+   "kind": "home",
+   "name": "The mayor's house",
+   "residents": [
+    "lyle"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_abernathy",
+   "map": "town",
+   "tile": [
+    56,
+    13
+   ],
+   "kind": "home",
+   "name": "The Abernathys' house",
+   "residents": [
+    "pip"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_mendoza",
+   "map": "town",
+   "tile": [
+    63,
+    13
+   ],
+   "kind": "home",
+   "name": "The Mendozas' house",
+   "residents": [
+    "rosa",
+    "teo"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_lindqvist",
+   "map": "town",
+   "tile": [
+    70,
+    13
+   ],
+   "kind": "home",
+   "name": "Gus's house",
+   "residents": [
+    "gus"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "quill_cobweb",
+   "map": "town",
+   "tile": [
+    47,
+    28
+   ],
+   "kind": "shop",
+   "name": "Quill & Cobweb",
+   "keepers": [
+    "hester"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "percolator",
+   "map": "town",
+   "tile": [
+    53,
+    28
+   ],
+   "kind": "shop",
+   "name": "The Percolator Café & Bakery",
+   "keepers": [
+    "wren"
+   ],
+   "residents": [
+    "wren"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "casa_luna",
+   "map": "town",
+   "tile": [
+    60,
+    28
+   ],
+   "kind": "shop",
+   "name": "Casa Luna",
+   "keepers": [
+    "rosa"
+   ],
+   "staff": [
+    "teo"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "outfitters",
+   "map": "town",
+   "tile": [
+    67,
+    28
+   ],
+   "kind": "shop",
+   "name": "Humdrum Outfitters",
+   "keepers": [
+    "marge"
+   ],
+   "staff": [
+    "nell"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "gifts",
+   "map": "town",
+   "tile": [
+    73,
+    28
+   ],
+   "kind": "shop",
+   "name": "Gifts & Notions",
+   "keepers": [
+    "bev"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "grocery",
+   "map": "town",
+   "tile": [
+    81,
+    28
+   ],
+   "kind": "shop",
+   "name": "The Corner Grocery",
+   "keepers": [
+    "dot"
+   ],
+   "residents": [
+    "dot"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "carpentry",
+   "map": "town",
+   "tile": [
+    68,
+    46
+   ],
+   "kind": "shop",
+   "name": "Lindqvist Carpentry",
+   "keepers": [
+    "gus"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_arden",
+   "map": "town",
+   "tile": [
+    10,
+    46
+   ],
+   "kind": "home",
+   "name": "Sol's house and studio",
+   "residents": [
+    "sol"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "house_fairweather",
+   "map": "town",
+   "tile": [
+    18,
+    46
+   ],
+   "kind": "bnb",
+   "name": "The empty blue house",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "library",
+   "map": "town",
+   "tile": [
+    49,
+    46
+   ],
+   "kind": "shop",
+   "name": "Humdrum Historical Society",
+   "keepers": [
+    "agnes"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "town_hall",
+   "map": "town",
+   "tile": [
+    58,
+    46
+   ],
+   "kind": "shop",
+   "name": "Town Hall and post office",
+   "keepers": [
+    "lyle"
+   ],
+   "staff": [
+    "dot"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "caravan",
+   "map": "town",
+   "tile": [
+    26,
+    56
+   ],
+   "kind": "caravan",
+   "name": "The fortune teller's caravan",
+   "keepers": [
+    "esme"
+   ],
+   "residents": [
+    "esme"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "bandstand",
+   "map": "town",
+   "tile": [
+    35,
+    30
+   ],
+   "kind": "sight",
+   "name": "The bandstand",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "moose_beaver",
+   "map": "town",
+   "tile": [
+    80,
+    44
+   ],
+   "kind": "shop",
+   "name": "Moose & Beaver",
+   "always": true,
+   "_te": "0.10.22"
+  },
+  {
+   "id": "square_bench",
+   "map": "town",
+   "tile": [
+    36,
+    37
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "square_green",
+   "map": "town",
+   "tile": [
+    35,
+    22
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "bandstand_front",
+   "map": "town",
+   "tile": [
+    35,
+    32
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "notice_board",
+   "map": "town",
+   "tile": [
+    43,
+    35
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "creek_path",
+   "map": "town",
+   "tile": [
+    41,
+    48
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "creek_bridge",
+   "map": "town",
+   "tile": [
+    22,
+    48
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "main_street",
+   "map": "town",
+   "tile": [
+    70,
+    31
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "park_road",
+   "map": "town",
+   "tile": [
+    85,
+    30
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "lane_east",
+   "map": "town",
+   "tile": [
+    76,
+    14
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "garden_pip",
+   "map": "town",
+   "tile": [
+    56,
+    15
+   ],
+   "kind": "outdoor",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "hester_flat",
+   "map": "town",
+   "tile": [
+    47,
+    28
+   ],
+   "kind": "home",
+   "name": "Hester's flat, over the shop",
+   "residents": [
+    "hester"
+   ],
+   "_te": "0.10.22"
+  }
+ ]
+}

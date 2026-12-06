@@ -1,0 +1,95 @@
+{
+ "note": "Town Engine Spec: every fact a line or favor can test. scope: public (spreads by the grapevine), big (stays fresh a season), private.",
+ "rows": [
+  {
+   "id": "event:badger",
+   "kind": "park",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:jobs:3",
+   "kind": "park",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:jobs:5",
+   "kind": "park",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:milestone:first_found",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:milestone:first_visitors",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:site:kettle_pond",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:site:old_cabin",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:site:outlook",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "event:site:static_tower",
+   "kind": "park",
+   "scope": "big",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:book_chat",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:callin",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:favor_done",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:lost_found",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:postcard",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  },
+  {
+   "id": "news:site_open",
+   "kind": "news",
+   "scope": "public",
+   "_te": "0.10.22"
+  }
+ ]
+}

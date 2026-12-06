@@ -138,10 +138,10 @@ func test_no_event_can_be_missed_for_good(t: TestCase) -> void:
 				if r.has("weather") and (str(r["weather"]) == "rain") != wet:
 					continue
 				for m in range(int(r["from"]), int(r["to"]), 10):
-					var open := s.content.has("town_places", place) and s.content.row("town_places", place).has("open")
-					if open:
-						var tp := s.content.row("town_places", place)
-						if not (tp.get("closed", []) as Array).has(day) and m >= int(tp["open"]) and m < int(tp["close"]):
+					# Town Engine: a shop is open when its keeper's day has them at work in it.
+					var shop := s.content.has("places", place) and not (s.content.row("places", place).get("keepers", []) as Array).is_empty()
+					if shop:
+						if TownCheck.open_at(s.content, place, day, m, wet):
 							ok = true
 					else:
 						for who in s.town.residents(place):

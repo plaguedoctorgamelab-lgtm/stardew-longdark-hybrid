@@ -206,7 +206,7 @@ func test_wren_saves_one(t: TestCase) -> void:
 func test_casa_breakfast(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_money(s)
-	t.equal(int(s.content.row("town_places", "casa_luna")["open"]), 480, "open from 8:00")
+	t.equal(int(s.town.hours("casa_luna", "tue")[0]), 480, "open from 8:00 (Rosa's day, 0.10.22)")
 	s.clock.set_minute(500)
 	t.equal(s.shops.buy("casa_luna", "away", "huevos_rancheros"), "", "breakfast at 8:20")
 	s.clock.set_minute(661)

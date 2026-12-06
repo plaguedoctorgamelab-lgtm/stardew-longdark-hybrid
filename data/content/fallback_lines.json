@@ -1,0 +1,209 @@
+{
+ "note": "Town Engine Spec: safe small talk per person: lines that fit any weather, season and time of day.",
+ "rows": [
+  {
+   "id": "wren",
+   "lines": [
+    "wren_04",
+    "wren_05",
+    "wren_06",
+    "wren_15",
+    "wren_16",
+    "wren_17",
+    "wren_18",
+    "wren_19",
+    "tf_chat_wren_0",
+    "wren_bake_02",
+    "wren_bake_03",
+    "wren_bake_04"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "rosa",
+   "lines": [
+    "rosa_03",
+    "rosa_05",
+    "rosa_06",
+    "rosa_14",
+    "rosa_15",
+    "tf_chat_rosa_0",
+    "rosa_food_01",
+    "rosa_food_02",
+    "rosa_food_03"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "teo",
+   "lines": [
+    "teo_02",
+    "teo_03",
+    "teo_04",
+    "teo_12",
+    "teo_13",
+    "teo_15",
+    "tf_chat_teo_0"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "marge",
+   "lines": [
+    "marge_02",
+    "marge_03",
+    "marge_04",
+    "marge_12",
+    "marge_14",
+    "marge_15",
+    "marge_16"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "nell",
+   "lines": [
+    "nell_02",
+    "nell_04",
+    "nell_07",
+    "nell_12",
+    "nell_13",
+    "nell_14",
+    "nell_15",
+    "nell_16",
+    "tf_chat_nell_0"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "agnes",
+   "lines": [
+    "agnes_02",
+    "agnes_03",
+    "agnes_06",
+    "agnes_12",
+    "agnes_13",
+    "agnes_14",
+    "agnes_16",
+    "tf_chat_agnes_0",
+    "agnes_hs_4",
+    "agnes_hs_5"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "bev",
+   "lines": [
+    "bev_02",
+    "bev_03",
+    "bev_04",
+    "bev_12",
+    "bev_13",
+    "bev_14",
+    "bev_16",
+    "tf_chat_bev_0"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "gus",
+   "lines": [
+    "gus_02",
+    "gus_03",
+    "gus_06",
+    "gus_12",
+    "gus_13",
+    "gus_14",
+    "gus_15",
+    "gus_16",
+    "tf_chat_gus_0"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "sol",
+   "lines": [
+    "sol_03",
+    "sol_11",
+    "sol_12",
+    "sol_13",
+    "sol_14",
+    "sol_16"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "lyle",
+   "lines": [
+    "lyle_02",
+    "lyle_03",
+    "lyle_04",
+    "lyle_06",
+    "lyle_13",
+    "lyle_14",
+    "lyle_15",
+    "tf_chat_lyle_0",
+    "lyle_hester_1"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "esme",
+   "lines": [
+    "esme_02",
+    "esme_07",
+    "esme_12",
+    "esme_13",
+    "esme_14",
+    "esme_15",
+    "esme_16"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "pip",
+   "lines": [
+    "pip_03",
+    "pip_04",
+    "pip_07",
+    "pip_12",
+    "pip_13",
+    "pip_14",
+    "pip_15",
+    "tf_chat_pip_0"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "dot",
+   "lines": [
+    "dot_03",
+    "dot_12",
+    "dot_13",
+    "dot_14",
+    "dot_15",
+    "dot_16",
+    "dot_17",
+    "dot_19",
+    "tf_chat_dot_0",
+    "dot_deli_01",
+    "dot_deli_02",
+    "dot_deli_03"
+   ],
+   "_te": "0.10.22"
+  },
+  {
+   "id": "hester",
+   "lines": [
+    "hester_08",
+    "hester_09",
+    "hester_19",
+    "hester_20",
+    "hester_lyle_1",
+    "hester_agnes_1",
+    "hester_agnes_2"
+   ],
+   "_te": "0.10.22"
+  }
+ ]
+}

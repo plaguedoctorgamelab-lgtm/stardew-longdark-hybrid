@@ -160,6 +160,10 @@ static func state_of(g: GameSession, version: String) -> Dictionary:
 		"facing": g.facing,
 		"jobs": jobs,
 		"fps": Engine.get_frames_per_second(),
+		# Town Engine, the flag key: the last line and why it won, and the
+		# guard report, for the lab to replay.
+		"why": g.town.last_why if g.town != null else {},
+		"guard": g.ledger.guard_log.slice(-20) if g.ledger != null else [],
 		"save": g.to_dict(),
 	}
 

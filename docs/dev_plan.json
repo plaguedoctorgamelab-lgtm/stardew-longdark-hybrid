@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "5 December 2026",
- "now": "0.10.21: the Gate Campground (all 3 stages) and More Food (all 4 stages) are built with Mark's AR39 art, ready for Mark's play test.",
- "next": "Mark's play test of 0.10.21 (and 0.10.19's Hester and Books); fixes from the tracker; then Phase 8, Year one polish.",
+ "now": "0.10.22: the Town Engine (all 4 stages): one answer for where everyone is, shops open from their keepers, plans that hold and move, one thing per conversation, and the town checks. Ready for Mark's play test.",
+ "next": "Mark's play test of 0.10.22 (with 0.10.21's campground and food); fixes from the tracker; then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -150,6 +150,22 @@
     },
     {
      "name": "More Food 4: food in the park (campfire cooking, new recipes, campers share)",
+     "status": "testing"
+    },
+    {
+     "name": "Town Engine 1: checks first (content checker, town simulation, guard report, flag details on F9, Why? view)",
+     "status": "testing"
+    },
+    {
+     "name": "Town Engine 2: where people are (one answer, shops from keepers, forbidden places, path network, plans that hold and move)",
+     "status": "testing"
+    },
+    {
+     "name": "Town Engine 3: what people say (knowledge and ageing, lines by rules, fallbacks, the sign promise, one thing per conversation)",
+     "status": "testing"
+    },
+    {
+     "name": "Town Engine 4: save repair (old plans, knowledge rebuilt, everyone re-placed)",
      "status": "testing"
     }
    ]

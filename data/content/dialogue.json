@@ -1914,7 +1914,8 @@
    "speaker": "sol",
    "weather": "fog",
    "text": "Fog this morning. Everything went the color of milk.",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "time": "morning"
   },
   {
    "id": "tf_fog_lyle",
@@ -2219,7 +2220,9 @@
      "answer": "Mm. Good eerie, though."
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "weather": "fog",
+   "time": "morning"
   },
   {
    "id": "tf_chat_lyle_0",
@@ -2251,7 +2254,8 @@
      "answer": "Yes. I thought so."
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "time": "evening"
   },
   {
    "id": "tf_chat_pip_0",

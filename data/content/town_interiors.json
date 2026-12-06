@@ -1357,7 +1357,13 @@
     "floor_alts": [
      "interior_boards_warm_alt_1",
      "interior_boards_warm_alt_2"
-    ]
+    ],
+    "spots": {
+     "lyle": [
+      10,
+      3
+     ]
+    }
    },
    "_tf": "0.10.11"
   },
