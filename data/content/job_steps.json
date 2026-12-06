@@ -215,6 +215,18 @@
    "stays_done": true,
    "label": "jt_kind_clear_ash",
    "_gf": "0.10.21"
+  },
+  {
+   "id": "named",
+   "stays_done": true,
+   "label": "jt_kind_named",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "meet",
+   "stays_done": true,
+   "label": "jt_kind_meet",
+   "_fd": "0.10.25"
   }
  ]
 }

@@ -87,6 +87,8 @@ func picture_of(id: String) -> String:
 		var res := str(v.get("result", r["refit"]))
 		return _item_icon(res) if _item_icon(res) != "" else _item_icon(str(r["refit"]))
 	var item := str((r["result"] as Dictionary).get("item", ""))
+	if str((r["result"] as Dictionary).get("effect", "")) == "carve_sign":
+		return _item_icon("park_sign")
 	if item == "":
 		return pick(["item_pack_frame", "item_backpack"])
 	return _item_icon(item)

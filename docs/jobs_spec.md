@@ -272,6 +272,8 @@ The first hours teach how jobs work, then hand the player a real choice of where
 
 ### The first job
 
+> **Replaced by the First Days Spec (6 December 2026, built as 0.10.25).** New games open with the day-1 chain instead: Firewood for the Station, Put Up a Sign, Clear the Storm Mess, then Meet the Mayor, and on day 2 Survey the Gate Area, whose finishing card brings the first choice below. The indoor tidying is one noticed job, "Desk's a mess". Get the Station Shipshape is kept only for saves from before.
+
 On the first morning, the station note board holds one letter from the Chief, which gives the job **Get the Station Shipshape**. It has three parts, done in any order, all within a few minutes' walk of the bed:
 
 1. **Tidy the station.** Three untidy spots inside, each tidied by interacting: a heap of old papers on the desk, a dusty shelf, a pile of boots by the door. Tidying the papers turns up the last ranger's notes.

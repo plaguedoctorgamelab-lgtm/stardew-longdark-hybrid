@@ -72,6 +72,13 @@
    "speaker": "pip",
    "text": "I met the last ranger when I was five! They showed me a footprint and said, don't tell anyone, they're shy. So I didn't. Except now. And you're a ranger, so it's allowed.",
    "min_hearts": 3
+  },
+  {
+   "id": "agnes_fd_moss",
+   "speaker": "agnes",
+   "text": "Moss likes a name it can hold on to.",
+   "after_first_night": true,
+   "_fd": "0.10.25"
   }
  ]
 }

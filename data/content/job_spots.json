@@ -121,7 +121,7 @@
    "sprite_done": "",
    "action": "",
    "marker": true,
-   "shows": "job_active:station_shipshape"
+   "shows": "job_active:station_shipshape or job_active:fd_storm"
   },
   {
    "id": "spring_branch_1",
@@ -541,6 +541,177 @@
     939
    ],
    "_6b": "0.9.10"
+  },
+  {
+   "id": "fd_pine",
+   "where": "outdoor",
+   "pos": [
+    62,
+    1438
+   ],
+   "size": [
+    5,
+    1
+   ],
+   "sprite": "obj_downed_pine_0",
+   "stages": [
+    "obj_downed_pine_0",
+    "obj_downed_pine_1",
+    "obj_downed_pine_2",
+    "obj_downed_pine_3"
+   ],
+   "sprite_done": "obj_root_plate",
+   "action": "axe",
+   "verb": "jt_verb_chop",
+   "hits": 4,
+   "energy": 4,
+   "minutes": 15,
+   "gives": {
+    "firewood": 12,
+    "good_board": 1
+   },
+   "done_text": "fd_pine_done",
+   "hit_text": "fd_cut",
+   "fx": "fx_sawdust",
+   "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_sign_spot",
+   "where": "outdoor",
+   "pos": [
+    22,
+    1442
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_job_flag",
+   "sprite_done": "",
+   "action": "",
+   "marker": true,
+   "shows": "job_active:fd_sign",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_branch_1",
+   "where": "outdoor",
+   "pos": [
+    21,
+    1438
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_branch_a",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "fd_verb_pick",
+   "gives": {
+    "kindling": 1
+   },
+   "gives_to": "ranger_station_wood",
+   "done_text": "fd_branch_done",
+   "minutes": 5,
+   "fx": "fx_leaf_scatter",
+   "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_branch_2",
+   "where": "outdoor",
+   "pos": [
+    12,
+    1444
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_branch_b",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "fd_verb_pick",
+   "gives": {
+    "kindling": 1
+   },
+   "gives_to": "ranger_station_wood",
+   "done_text": "fd_branch_done",
+   "minutes": 5,
+   "fx": "fx_leaf_scatter",
+   "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_branch_3",
+   "where": "outdoor",
+   "pos": [
+    30,
+    1438
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_storm_branch_c",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "fd_verb_pick",
+   "gives": {
+    "kindling": 1
+   },
+   "gives_to": "ranger_station_wood",
+   "done_text": "fd_branch_done",
+   "minutes": 5,
+   "fx": "fx_leaf_scatter",
+   "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_leaves_1",
+   "where": "outdoor",
+   "pos": [
+    18,
+    1442
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_leaves",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "fd_verb_leaves",
+   "done_text": "fd_leaves_done",
+   "minutes": 10,
+   "fx": "fx_leaf_scatter",
+   "flat": true,
+   "shows": "first_days",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_leaves_2",
+   "where": "outdoor",
+   "pos": [
+    26,
+    1444
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_leaves",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "fd_verb_leaves",
+   "done_text": "fd_leaves_done",
+   "minutes": 10,
+   "fx": "fx_leaf_scatter",
+   "flat": true,
+   "shows": "first_days",
+   "_fd": "0.10.25"
   }
  ]
 }

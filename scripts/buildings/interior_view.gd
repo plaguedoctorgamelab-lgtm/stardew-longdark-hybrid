@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 		if current == GameSession.POST_OFFICE and session.parcels_waiting().size() != _parcels:
 			refresh()
 		for id: String in _furniture_sprites:
-			if (_furniture_sprites[id]["row"] as Dictionary).has("frames"):
+			if (_furniture_sprites[id]["row"] as Dictionary).has("frames") or (_furniture_sprites[id]["row"] as Dictionary).has("fill"):
 				refresh()
 				break
 	_ghost.queue_redraw()
@@ -163,6 +163,11 @@ func refresh() -> void:
 			art_name = art_name + "_lit" if Art.has_picture(art_name + "_lit") else "furniture_stove_lit"
 		elif _night and f["kind"] == "decor" and Art.has_picture(art_name + "_lit"):
 			art_name += "_lit"
+		# First Days: the station's wood box and kindling basket fill up.
+		if str(f.get("fill", "")) == "wood":
+			art_name = "furniture_wood_box_%d" % session.first.wood_level()
+		elif str(f.get("fill", "")) == "kindling":
+			art_name = "furniture_kindling_basket_full" if session.first.kindling_full() else "furniture_kindling_basket"
 		if f["kind"] == "job_spot":
 			art_name = session.jobs.spot_sprite(id)
 			spr.visible = art_name != "" and not session.room_layout(current).hidden.has(id)

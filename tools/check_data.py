@@ -185,8 +185,8 @@ def main():
             ref("items", m, "recipes/%s inputs" % r["id"])
         if r["station"] not in ("anywhere", "workbench", "fire"):
             problems.append("recipes/%s: station must be anywhere, workbench or fire" % r["id"])
-        if r.get("learned") not in ("start", "skill", "idea", "garden", "card", "book", "person"):
-            problems.append("recipes/%s: learned must be start, skill, idea, garden, card, book or person" % r["id"])
+        if r.get("learned") not in ("start", "skill", "idea", "garden", "card", "book", "person", "job"):
+            problems.append("recipes/%s: learned must be start, skill, idea, garden, card, book, person or job" % r["id"])
         if "tool" in r:
             ref("items", r["tool"], "recipes/%s tool" % r["id"])
         if "refit" in r:
@@ -196,8 +196,8 @@ def main():
                 problems.append("recipes/%s: a refit needs a magic_variants row" % r["id"])
         elif "item" in r["result"]:
             ref("items", r["result"]["item"], "recipes/%s result" % r["id"])
-        elif r["result"].get("effect") != "pack_frame":
-            problems.append("recipes/%s: result needs an item or the pack_frame effect" % r["id"])
+        elif r["result"].get("effect") not in ("pack_frame", "carve_sign"):
+            problems.append("recipes/%s: result needs an item, the pack_frame effect or carve_sign" % r["id"])
     for r in data.get("magic_variants", {}).values():
         ref("recipes", r["recipe"], "magic_variants/%s recipe" % r["id"])
         ref("items", r["ingredient"], "magic_variants/%s ingredient" % r["id"])
@@ -264,6 +264,12 @@ def main():
         for row in shop.get("sells", []):
             if "learn" in row:
                 taught.add(row["learn"])
+    # First Days: a job's reward teaches a recipe (the park sign).
+    with open(os.path.join(CONTENT, "jobs.json"), encoding="utf-8") as f:
+        for j in json.load(f)["rows"]:
+            for rw in j.get("rewards", []):
+                if rw.get("kind") == "recipe":
+                    taught.add(rw["recipe"])
     crops = {c.get("item", c["id"]) for c in data["crops"].values()}
     for r in data.get("recipes", {}).values():
         if r["learned"] == "garden" and any(m in crops for m in r["inputs"]):

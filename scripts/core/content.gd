@@ -70,8 +70,9 @@ func ids(table: String) -> Array[String]:
 ## Player-facing text, with {name} fields filled from args.
 ## Words any text can use, set by the game (0.9.4): {ranger}, the ranger's
 ## name ("Ranger" before one is signed), and {ranger_title}, "Ranger" and the
-## name ("Ranger Robin").
-var globals: Dictionary = {"ranger": "Ranger", "ranger_title": "Ranger"}
+## name ("Ranger Robin"). First Days (0.10.25): {park}, the park's name as
+## carved on its sign ("Dusk River Park" until then).
+var globals: Dictionary = {"ranger": "Ranger", "ranger_title": "Ranger", "park": "Dusk River Park"}
 
 
 func text(id: String, args: Dictionary = {}) -> String:
@@ -80,14 +81,14 @@ func text(id: String, args: Dictionary = {}) -> String:
 		push_error("Content: no text '%s'" % id)
 		return id
 	var s: String = d[id]["text"]
-	if s.contains("{ranger"):
+	if s.contains("{ranger") or s.contains("{park"):
 		return s.format(globals.merged(args))
 	return s.format(args)
 
 
 ## Raw words from a table (a townsperson's line) with the game's names put in.
 func fill(s: String) -> String:
-	return s.format(globals) if s.contains("{ranger") else s
+	return s.format(globals) if s.contains("{ranger") or s.contains("{park") else s
 
 
 func item_name(item_id: String) -> String:

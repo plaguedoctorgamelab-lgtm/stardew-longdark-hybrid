@@ -144,6 +144,8 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	refresh_piles()
 	session.jobs.spots_changed.connect(refresh_job_spots)
 	session.day_began.connect(refresh_job_spots)
+	session.day_began.connect(refresh_park_sign)
+	session.jobs.spot_worked.connect(_spot_fx)
 	refresh_job_spots()
 	_job_marks = Node2D.new()
 	_job_marks.z_index = 45
@@ -194,9 +196,54 @@ func refresh_job_spots() -> void:
 		var p := jb.spot_pos(id)
 		spr.position = Vector2(p.x, floorf(p.y) + 1.0) * TILE
 		spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
-		sort_root.add_child(spr)
-		Shadow.attach(spr, float(r["size"][0]) * TILE, session.tuning)
+		# First Days: leaves lie flat on the ground, under everything.
+		if bool(r.get("flat", false)):
+			spr.z_index = -17
+			add_child(spr)
+		else:
+			sort_root.add_child(spr)
+			Shadow.attach(spr, float(r["size"][0]) * TILE, session.tuning)
 		_spot_sprites.append(spr)
+	# First Days: the faint path out to the downed pine.
+	for e: Array in session.first.path_tiles():
+		var t: Vector2i = e[0]
+		var pic := "ground_faint_path_%d" % int(e[1])
+		if not Art.has_picture(pic):
+			continue
+		var ps := Sprite2D.new()
+		ps.texture = Art.texture(pic)
+		ps.centered = false
+		ps.position = Vector2(t) * TILE
+		ps.z_index = -17
+		add_child(ps)
+		_spot_sprites.append(ps)
+
+
+## A spot worked: its little effect (sawdust, leaves) plays once over it.
+func _spot_fx(id: String) -> void:
+	var r := session.jobs.spot_row(id)
+	var fx := str(r.get("fx", ""))
+	if fx == "" or not Art.has_picture(fx) or str(r.get("where", "")) != "outdoor":
+		return
+	var spr := Sprite2D.new()
+	spr.texture = Art.texture(fx)
+	spr.hframes = maxi(1, spr.texture.get_width() / spr.texture.get_height())
+	var p := session.jobs.spot_pos(id)
+	spr.position = Vector2(p.x, floorf(p.y) + 0.4) * TILE
+	spr.z_index = 30
+	add_child(spr)
+	var tw := create_tween()
+	for k in spr.hframes:
+		tw.tween_callback(func() -> void: spr.frame = k)
+		tw.tween_interval(0.14)
+	tw.tween_callback(spr.queue_free)
+
+
+## First Days: the park sign's picture follows the first night and the snow.
+func refresh_park_sign() -> void:
+	for t: Vector2i in session.placed:
+		if str(session.placed[t]["item"]) == "park_sign":
+			_draw_placed(t)
 
 
 ## Things the ranger dropped: the first item's picture, small, on the ground.
@@ -444,7 +491,7 @@ func _draw_placed(t: Vector2i) -> void:
 	var item: String = session.placed[t]["item"]
 	var spr := Sprite2D.new()
 	spr.centered = false
-	spr.texture = Art.texture(session.content.row("items", item)["sprite"])
+	spr.texture = Art.texture(session.first.sign_sprite() if item == "park_sign" else str(session.content.row("items", item)["sprite"]))
 	spr.position = Vector2(t.x * TILE + TILE / 2.0, (t.y + 1) * TILE)
 	spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
 	# The arrow is drawn pointing east; a sign to a place in the west turns

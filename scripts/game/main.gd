@@ -43,6 +43,9 @@ var social_screen: SocialScreen
 var guide_screen: GuideScreen   # the field guide (Phase 5a), on G
 var journal: JournalScreen      # Phase 7: the check-in page (H) and the weekly page
 var vignette: VignetteScreen    # Phase 7b: passing time (T), a still picture while the clock runs
+var naming_card: NamingCard     # First Days: carving the park's name
+var night_screen: FirstNightScreen   # First Days: the first night's picture (sealed)
+var quiet_card: QuietCard       # First Days: the resume card, and a thing's close-up
 var lens: LensView              # binoculars and camera over the screen (Phase 5a)
 var menu_tabs: MenuTabs   # the game menu's picture tabs over the open page (0.7.9)
 var scene_player: ScenePlayer     # heart events (Phase 4b)
@@ -328,6 +331,26 @@ func _build_menus() -> void:
 		if line != "":
 			session.message.emit(line))
 	session.evening_journal.connect(func() -> void: journal.open_evening())
+	# First Days (0.10.25): the carving card, the first night, the quiet card.
+	naming_card = NamingCard.new()
+	root.add_child(naming_card)
+	naming_card.setup(session)
+	session.first.naming_requested.connect(func() -> void:
+		if make_sheet.visible:
+			make_sheet.close()
+		naming_card.open())
+	naming_card.finished.connect(func(_carved: bool) -> void: world_view.refresh_park_sign())
+	night_screen = FirstNightScreen.new()
+	root.add_child(night_screen)
+	night_screen.setup(session)
+	session.first.night_due.connect(func() -> void: night_screen.open())
+	night_screen.closed.connect(func() -> void:
+		world_view.refresh_park_sign()
+		session.first.after_night())
+	quiet_card = QuietCard.new()
+	root.add_child(quiet_card)
+	quiet_card.setup()
+	session.first.picture_shown.connect(func(pic: String, text: String) -> void: quiet_card.open("", PackedStringArray([text]), pic, ""))
 	clipboard = ClipboardScreen.new()
 	root.add_child(clipboard)
 	clipboard.setup(session)
@@ -382,6 +405,10 @@ func _build_menus() -> void:
 	report_box.finished.connect(func(t: String) -> void:
 		if t != "":
 			session.message.emit(t))
+	# The title sign names the park played last (First Days).
+	var last := SaveSystem.latest()
+	if last != "":
+		session.content.globals["park"] = SaveSystem.peek_park(last, FirstDays.DEFAULT_PARK)
 	title_screen = TitleScreen.new()
 	root.add_child(title_screen)
 	var title_actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
@@ -453,7 +480,9 @@ func _build_pause_menu(root: Control) -> void:
 	var t := Label.new()
 	t.text = session.content.text("ui_paused")
 	box.add_child(t)
-	box.add_child(_button_column([["ui_resume", close_pause], ["ui_options", open_options], ["ui_quit_title", _quit_to_title], ["ui_quit_game", func() -> void: get_tree().quit()]]))
+	box.add_child(_button_column([["ui_resume", close_pause], ["ui_options", open_options], ["ui_quit_title", _quit_to_title], ["ui_quit_game", func() -> void:
+		_save_on_quit()
+		get_tree().quit()]]))
 	var note := Label.new()
 	note.text = session.content.text("ui_pause_note")
 	note.custom_minimum_size = Vector2(144, 0)
@@ -650,7 +679,20 @@ func close_pause() -> void:
 	pause_menu.visible = false
 
 
+## First Days: quitting saves the game exactly as it stands, from the
+## pause menu or by closing the window. Sleep still saves too.
+func _save_on_quit() -> void:
+	if started and title_screen != null and not title_screen.visible:
+		session.save_game()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and session != null:
+		_save_on_quit()
+
+
 func _quit_to_title() -> void:
+	_save_on_quit()
 	close_pause()
 	started = false
 	title_note.text = ""
@@ -672,6 +714,8 @@ func _dress_ranger() -> void:
 
 func _start_new() -> void:
 	session.new_game()
+	# Unnamed until the sign is carved; then the file takes the park's name.
+	session.save_path = SaveSystem.DEFAULT_DIR + "park_unnamed_%d.json" % session.seed_value
 	_sign_in_then(_begin)
 
 
@@ -737,6 +781,7 @@ func _show_area_banner(area: String) -> void:
 ## outlook, pond and tower open (GameSession.debug_sites_open_start).
 func _start_playtest() -> void:
 	session.debug_sites_open_start()
+	session.save_path = SaveSystem.DEFAULT_DIR + "park_playtest.json"
 	# Nothing from the work done for the player waits to pop up.
 	job_note._waiting.clear()
 	_map_changes = []
@@ -745,11 +790,26 @@ func _start_playtest() -> void:
 
 
 func _continue() -> void:
+	# The park played last (one save per park; an older slot_1 too).
+	var last := SaveSystem.latest()
+	session.save_path = last if last != "" else SaveSystem.slot_path(1)
 	var err := session.load_game()
 	if err != "":
 		title_note.text = session.content.text(err)
 		return
 	_begin()
+	_show_resume_card()
+
+
+## First Days: a resumed game waits on a short card (the park, the day and
+## time, the pinned job) until any key.
+func _show_resume_card() -> void:
+	var c := session.content
+	var lines := PackedStringArray()
+	lines.append(c.text("fd_resume_day", {"season": session.clock.season_name().capitalize(), "day": session.clock.day, "time": session.clock.time_text()}))
+	var k := session.jobs.shown_job()
+	lines.append(c.text("fd_resume_job", {"job": session.jobs.def(k)["name"]}) if k != "" else c.text("fd_resume_none"))
+	quiet_card.open(session.first.shown_name(), lines, "", c.text("fd_resume_go"))
 
 
 func _begin() -> void:
@@ -890,7 +950,7 @@ func menu_open() -> bool:
 		return true
 	if fortune_screen != null and fortune_screen.visible:
 		return true
-	return title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
+	return naming_card.visible or night_screen.visible or quiet_card.visible or title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
 
 
 ## The speaker's portrait for the talk box: Mark's portrait in the mood
@@ -1088,6 +1148,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		report_box.open(get_viewport())
 		return
 	if report_box.visible:
+		return
+	# First Days: the first night, the quiet card, the carving card.
+	if night_screen.visible:
+		night_screen.handle(event)
+		return
+	if quiet_card.visible:
+		quiet_card.handle(event)
+		return
+	if naming_card.visible:
+		naming_card.handle(event)
 		return
 	if event.is_action_pressed("show_version"):
 		session.message.emit(version_text())

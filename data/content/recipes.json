@@ -903,6 +903,19 @@
    "learned": "card",
    "stove_only": true,
    "_gf": "0.10.21"
+  },
+  {
+   "id": "carve_park_sign",
+   "name": "recipe_carve_park_sign",
+   "station": "anywhere",
+   "inputs": {
+    "good_board": 1
+   },
+   "result": {
+    "effect": "carve_sign"
+   },
+   "learned": "job",
+   "_fd": "0.10.25"
   }
  ]
 }

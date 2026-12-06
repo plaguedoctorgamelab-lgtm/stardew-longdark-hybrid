@@ -754,7 +754,7 @@
       3.5,
       0.5
     ],
-    "opens_when": "job_done:station_shipshape or day_at_least:4",
+    "opens_when": "start_done or job_done:fd_storm or day_at_least:4",
     "visit_from": 480,
     "visit_until": 1260
   },
@@ -1809,5 +1809,54 @@
     "reschedule_days": 7,
     "view_tiles": 15.0,
     "beats_per_item": 3
+  },
+  "first_days": {
+    "note": "First Days (docs/First Days Spec.md, 0.10.25). The day-1 chain, the park's name, the first week's cap. tools/gen_first_days.py writes the pine, sign and survey rows from these. The spec asks for a 2 to 3 minute walk to the pine 'just past the mapped home area'; the home area's edge is under 15 seconds from the door, so the pine sits just past it and walk_most_seconds is the test's ceiling.",
+    "pine_at": [
+      62,
+      1438
+    ],
+    "sign_at": [
+      22,
+      1442
+    ],
+    "path_from": [
+      36,
+      1440
+    ],
+    "walk_most_seconds": 180,
+    "cuts": 4,
+    "cut_energy": 4,
+    "cut_minutes": 15,
+    "firewood": 12,
+    "boards": 1,
+    "storm_pieces": 6,
+    "survey_at": [
+      [
+        7,
+        1430
+      ],
+      [
+        9,
+        1450
+      ],
+      [
+        22,
+        1456
+      ]
+    ],
+    "survey_reach": 4,
+    "cap": 4,
+    "cap_days": 7,
+    "spring_upkeep_day": 3,
+    "name_min": 3,
+    "name_max": 24,
+    "wood_box_levels": [
+      1,
+      5,
+      10
+    ],
+    "night_glows": 7,
+    "night_seconds": 9.0
   }
 }

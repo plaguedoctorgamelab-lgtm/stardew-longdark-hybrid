@@ -13,6 +13,30 @@ static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
 	return dir + "slot_%d.json" % slot
 
 
+## The save written most recently in the folder (one file per park since
+## First Days, and an older slot_1), or "" if there are none.
+static func latest(dir: String = DEFAULT_DIR) -> String:
+	var best := ""
+	var best_t := -1
+	for f in DirAccess.get_files_at(dir):
+		if not f.ends_with(".json"):
+			continue
+		var t := FileAccess.get_modified_time(dir + f)
+		if t > best_t:
+			best_t = t
+			best = dir + f
+	return best
+
+
+## A save's park name, without loading it (the title sign).
+static func peek_park(path: String, fallback: String) -> String:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return fallback
+	var n := str(((parsed as Dictionary).get("first_days", {}) as Dictionary).get("park_name", ""))
+	return n if n != "" else fallback
+
+
 static func exists(path: String) -> bool:
 	return FileAccess.file_exists(path)
 

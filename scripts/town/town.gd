@@ -810,7 +810,7 @@ func choose_line(person: String, first: bool) -> Dictionary:
 			score = 5
 		elif r.has("notice_many"):
 			score = 4
-		elif r.has("event"):
+		elif r.has("event") or r.has("park_named") or r.has("after_first_night"):
 			score = 3
 		elif r.has("max_hearts") or r.has("romancing"):
 			# Hester and Books: a stage of her romance comes first.
@@ -909,6 +909,11 @@ func line_fits(person: String, r: Dictionary) -> bool:
 		var part := "morning" if h < 12 else ("afternoon" if h < 18 else "evening")
 		if part != str(r["time"]):
 			return false
+	# First Days: a line about the park's carved name, or its sign's moss.
+	if bool(r.get("park_named", false)) and s.first.park_name == "":
+		return false
+	if bool(r.get("after_first_night", false)) and not (s.first.night_seen and s.first.park_name != ""):
+		return false
 	# Town Engine: a line about a happening needs its speaker to know of it.
 	if r.has("event") and not (s.ledger.knows(person, "event:" + str(r["event"])) if s.ledger != null else park_event(str(r["event"]))):
 		return false

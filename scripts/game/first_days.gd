@@ -1,0 +1,371 @@
+class_name FirstDays
+extends RefCounted
+## The First Days spec (docs/First Days Spec.md, built as 0.10.25): the
+## guided day-1 chain (firewood, the park sign, the storm mess), naming the
+## park (which names the save file), the first-week clipboard cap with jobs
+## held back, the first night's picture, and day 2's gate survey.
+##
+## A save from before this has none of it ("on" is false) and plays as it
+## always did, with Get the Station Shipshape.
+
+signal night_due           # the first night's picture is to be shown; the game calls after_night()
+signal naming_requested    # the carving card is to be opened
+signal picture_shown(pic: String, text: String)   # a close-up with a line under it
+
+const CHAIN: Array[String] = ["fd_firewood", "fd_sign", "fd_storm", "fd_mayor", "fd_survey"]
+const DEFAULT_PARK := "Dusk River Park"
+const WOOD_STORE := "ranger_station_wood"
+const PINE := "fd_pine"
+const SIGN_SPOT := "fd_sign_spot"
+
+var _s: WeakRef
+var on: bool = false               # this save plays the First Days opening
+var park_name: String = ""         # "" until the sign is carved
+var night_seen: bool = false       # the first night's picture has played
+var held: Array = []               # job ids the first-week cap held back, oldest first
+var hints: Dictionary = {}         # hint id -> true: each one-line key prompt once
+var _woke := PackedStringArray()   # the morning's lines, told after the picture
+
+
+func _init(session: GameSession) -> void:
+	_s = weakref(session)
+
+
+func s() -> GameSession:
+	return _s.get_ref() as GameSession
+
+
+func _t(id: String, args: Dictionary = {}) -> String:
+	return s().content.text(id, args)
+
+
+func new_game() -> void:
+	on = true
+	park_name = ""
+	night_seen = false
+	held = []
+	hints = {}
+	_woke = PackedStringArray()
+	apply_name()
+
+
+func to_dict() -> Dictionary:
+	return {"on": on, "park_name": park_name, "night_seen": night_seen, "held": held.duplicate(), "hints": hints.keys()}
+
+
+func from_dict(d: Dictionary) -> void:
+	on = bool(d.get("on", false))
+	park_name = str(d.get("park_name", ""))
+	night_seen = bool(d.get("night_seen", false))
+	held = (d.get("held", []) as Array).duplicate()
+	hints = {}
+	for h: Variant in d.get("hints", []):
+		hints[str(h)] = true
+	apply_name()
+
+
+## Plays the old opening (Get the Station Shipshape) instead: the playtest
+## start, and the older tests.
+func legacy_start() -> void:
+	var g := s()
+	on = false
+	for k: String in CHAIN:
+		if g.jobs.known.has(k):
+			g.jobs.known.erase(k)
+			g.jobs.order.erase(k)
+	if g.jobs.pinned in CHAIN:
+		g.jobs.pinned = ""
+	g.jobs.add("station_shipshape", "given")
+	g.jobs.mark_dirty()
+
+
+# --- the park's name -----------------------------------------------------------------
+
+## The name the game uses: the one carved, or Dusk River Park before.
+func shown_name() -> String:
+	return park_name if park_name != "" else DEFAULT_PARK
+
+
+func apply_name() -> void:
+	var g := s()
+	if g != null:
+		g.content.globals["park"] = shown_name()
+
+
+## Why a name won't do (a text id), or "" if it will. `taken_path` is a
+## save file another park already has.
+func name_problem(n: String) -> String:
+	var g := s()
+	var name := n.strip_edges()
+	if name.length() < g.tuning.integer("first_days.name_min"):
+		return "fd_name_short"
+	if name.length() > g.tuning.integer("first_days.name_max"):
+		return "fd_name_long"
+	var re := RegEx.create_from_string("^[A-Za-z0-9 '\\-]+$")
+	if re.search(name) == null or RegEx.create_from_string("[A-Za-z0-9]").search(name) == null:
+		return "fd_name_chars"
+	var path := path_for(name, g.save_path.get_base_dir() + "/")
+	if FileAccess.file_exists(path) and path != g.save_path:
+		return "fd_name_taken"
+	return ""
+
+
+## The save file's name for a park: safe on any computer.
+static func file_stem(name: String) -> String:
+	var out := ""
+	for ch in name.strip_edges().to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			out += ch
+		elif ch == " " or ch == "-":
+			if not out.ends_with("_"):
+				out += "_"
+	out = out.strip_edges().trim_suffix("_").trim_prefix("_")
+	return "park_" + (out if out != "" else "unnamed")
+
+
+static func path_for(name: String, dir: String = SaveSystem.DEFAULT_DIR) -> String:
+	return dir + file_stem(name) + ".json"
+
+
+## Carves the name: the board becomes the sign, the park takes the name,
+## and the save file takes it too. Returns "" or the problem's text id.
+func carve(n: String) -> String:
+	var g := s()
+	var why := name_problem(n)
+	if why != "":
+		return why
+	if park_name != "":
+		return "fd_name_set"
+	if not g.backpack.remove("good_board", 1):
+		var taken := false
+		for inv: Inventory in g.stores_in_reach():
+			if inv.remove("good_board", 1):
+				taken = true
+				break
+		if not taken:
+			return "fd_need_board"
+	park_name = n.strip_edges()
+	apply_name()
+	if g.backpack.add("park_sign", 1) > 0:
+		g.to_ground("park_sign", 1)
+	var old := g.save_path
+	g.save_path = path_for(park_name, old.get_base_dir() + "/")
+	g.message.emit(_t("fd_carved", {"park": park_name}))
+	g.jobs.mark_dirty()
+	g.jobs.update(true)
+	g.save_game()
+	if old != g.save_path and FileAccess.file_exists(old) and old.get_file().begins_with("park_unnamed"):
+		DirAccess.remove_absolute(old)
+	return ""
+
+
+# --- the first-week cap ----------------------------------------------------------------
+
+func cap_on() -> bool:
+	var g := s()
+	return on and g.clock.absolute_day() + 1 <= g.tuning.integer("first_days.cap_days")
+
+
+## Open jobs on the clipboard, not counting those the ranger jotted down.
+func open_count() -> int:
+	var jb := s().jobs
+	var n := 0
+	for k: String in jb.order:
+		if jb.is_active(k) and not bool(jb.known[k].get("noticed", false)):
+			n += 1
+	return n
+
+
+func has_room() -> bool:
+	return not cap_on() or open_count() < s().tuning.integer("first_days.cap")
+
+
+## Whether a job given now waits instead (and keeps its place in the queue).
+func hold_back(id: String) -> bool:
+	if has_room() or id in CHAIN:
+		return false
+	if not held.has(id):
+		held.append(id)
+	return true
+
+
+## Held jobs join, oldest first, while there is room (or once the cap lifts).
+func release() -> void:
+	var jb := s().jobs
+	while not held.is_empty() and has_room():
+		var id := str(held.pop_front())
+		if not jb.known.has(id):
+			jb.add(id, "given")
+
+
+# --- the chain's helping hand ----------------------------------------------------------
+
+## One line about a key, the first time it's needed.
+func hint(id: String) -> void:
+	if hints.has(id) or not on:
+		return
+	hints[id] = true
+	s().message.emit(_t("fd_hint_" + id))
+
+
+func on_job_added(key: String) -> void:
+	if not on or key not in CHAIN:
+		return
+	var jb := s().jobs
+	jb.pinned = key
+	hint(key)
+
+
+func on_job_done(key: String) -> void:
+	var g := s()
+	if not on:
+		return
+	match key:
+		"fd_storm":
+			# The Chief on the station radio: walk down and meet the mayor.
+			g.open_town()
+			g.note_read.emit(_t("fd_chief_radio"))
+		"fd_mayor":
+			hint("evening")
+	release()
+
+
+## Into the station after the chain: the desk gets noticed.
+func on_location(loc: String) -> void:
+	var g := s()
+	if on and loc == Home.STATION and g.jobs.is_done("fd_storm"):
+		g.jobs.note_down("fd_desk")
+
+
+## Called as the jobs update: prompts that wait on something in the pack.
+func watch() -> void:
+	var g := s()
+	if not on:
+		return
+	var jb := g.jobs
+	if jb.is_active("fd_firewood") and g.backpack.has("axe"):
+		hint("axe")
+	if jb.is_active("fd_firewood") and g.backpack.count("firewood") >= g.tuning.integer("first_days.firewood"):
+		hint("carry")
+	if jb.is_active("fd_sign") and g.backpack.has("park_sign"):
+		hint("place")
+
+
+# --- the downed pine, the wood box and the sign ----------------------------------------
+
+## How full the station's wood box looks: 0 (a few chips) to 3 (heaped).
+func wood_level() -> int:
+	var g := s()
+	if not g.structures.chests.has(WOOD_STORE):
+		return 0
+	var n := (g.structures.chests[WOOD_STORE] as Inventory).count("firewood")
+	var steps: Array = g.tuning.value("first_days.wood_box_levels")
+	var lvl := 0
+	for i in steps.size():
+		if n >= int(steps[i]):
+			lvl = i + 1
+	return mini(lvl, 3)
+
+
+func kindling_full() -> bool:
+	var g := s()
+	return g.structures.chests.has(WOOD_STORE) and (g.structures.chests[WOOD_STORE] as Inventory).count("kindling") > 0
+
+
+## The carved sign's picture: snowy in winter, mossy after the first night.
+func sign_sprite() -> String:
+	var g := s()
+	if park_name == "":
+		return "obj_park_sign_blank"
+	var n := "obj_park_sign"
+	if g.clock.season_name() == "winter":
+		n += "_snow"
+	if night_seen:
+		n += "_moss"
+	return n
+
+
+## The park sign in reach, or (-1, -1).
+func sign_in_reach() -> Vector2i:
+	var g := s()
+	if g.is_indoors():
+		return Vector2i(-1, -1)
+	var reach := g.tuning.num("world.interact_reach_tiles") + 0.6
+	for t: Vector2i in g.placed:
+		if str(g.placed[t]["item"]) == "park_sign" and g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
+			return t
+	return Vector2i(-1, -1)
+
+
+## X on the sign: its name, and after the first night the close-up.
+func read_sign() -> void:
+	var g := s()
+	if night_seen:
+		picture_shown.emit("lens_park_sign_moss", _t("fd_sign_moss"))
+	else:
+		g.message.emit(_t("fd_sign_read", {"park": shown_name()}))
+
+
+## The faint path from the station's trail to the downed pine: tiles and
+## the picture each uses (0 to 3), so it winds.
+func path_tiles() -> Array:
+	var g := s()
+	if g == null or not on:
+		return []
+	var a: Array = g.tuning.value("first_days.path_from")
+	var b := g.jobs.spot_pos(PINE)
+	if b == Vector2.INF:
+		return []
+	var from := Vector2(float(a[0]), float(a[1]))
+	var to := Vector2(b.x - 3.0, b.y)
+	var out := []
+	var seen := {}
+	var n := int(ceil(from.distance_to(to)))
+	for i in n + 1:
+		var f := float(i) / float(maxi(1, n))
+		var p := from.lerp(to, f)
+		p.y += sin(f * PI * 2.0) * 1.2
+		var t := Vector2i(floori(p.x), floori(p.y))
+		if seen.has(t) or g.world.is_solid(t) or not g.world.in_bounds(t):
+			continue
+		seen[t] = true
+		out.append([t, (t.x * 7 + t.y * 3) % 4])
+	return out
+
+
+## How long the walk from the station door to the pine takes, in real
+## seconds, along the path at the ground's pace.
+func walk_seconds() -> float:
+	var g := s()
+	var door := g.door_front("ranger_station")
+	var pine := g.jobs.spot_pos(PINE)
+	var speed := g.tuning.num("movement.trail_speed_tiles") * float((g.tuning.value("movement.ground_speed") as Dictionary).get("grass", 0.9))
+	return door.distance_to(pine) * 1.1 / speed
+
+
+# --- the first night -----------------------------------------------------------------
+
+## Asleep: the first time (not a collapse), the picture plays before the
+## morning's note. Returns true if it will.
+func on_sleep(woke: PackedStringArray) -> bool:
+	if night_seen or not on:
+		return false
+	night_seen = true
+	_woke = woke
+	night_due.emit()
+	return true
+
+
+## The picture is over: the morning goes on as usual.
+func after_night() -> void:
+	var w := _woke
+	_woke = PackedStringArray()
+	s()._tell_morning(w)
+
+
+# --- old saves and debugging -----------------------------------------------------------
+
+func debug_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	out.append("first days: on %s, park '%s', night %s, cap %s (%d open), held %s" % [on, park_name, night_seen, cap_on(), open_count(), held])
+	return out

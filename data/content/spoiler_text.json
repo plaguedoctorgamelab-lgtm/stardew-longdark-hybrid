@@ -935,6 +935,11 @@
    "id": "hq_book_right",
    "text": "It was exactly the right book.",
    "_hb": "0.10.19"
+  },
+  {
+   "id": "fd_sign_moss",
+   "text": "You carved this yesterday. The moss in the letters is older than the station.",
+   "_fd": "0.10.25"
   }
  ]
 }

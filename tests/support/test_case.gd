@@ -44,4 +44,14 @@ static func new_session(seed_value: int = 12345) -> GameSession:
 	# and Favors tests turn this off to test Take it or Leave it.
 	s.favors.auto_take = true
 	s.jobs.auto_take = true
+	# Older tests start with Get the Station Shipshape, as before First Days.
+	s.first.legacy_start()
+	return s
+
+
+## A new game with the First Days opening (0.10.25): the day-1 chain.
+static func new_first_days_session(seed_value: int = 12345) -> GameSession:
+	var s := GameSession.new()
+	s.save_path = "user://test_saves/slot_test.json"
+	s.new_game(seed_value)
 	return s

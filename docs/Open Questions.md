@@ -8,12 +8,12 @@ Nothing here blocks phase one. Everything else is recorded so it is decided on p
 | --- | --- |
 | Is a content database of plain text tables acceptable, in place of SQLite? | Yes, confirmed by the designer on 14 November 2026. It behaves as a database, shows changes clearly in git and needs no add-on. It can move to SQLite later behind the same module. |
 | Where does the ranger wake after staying up too late in the backcountry? | The nearest repaired shelter: station, cabin or fire tower, never a camp. Decided 15 November 2026. |
+| What is the park called? | The player names it, by carving the park sign on day 1. The name is on the signs, the radio and the townsfolk's lines, and it names the save file. It can't be changed later. Decided in the First Days Spec, 6 December 2026. |
 
 ## Open design questions
 
 | Question | Needed by | Notes |
 | --- | --- | --- |
-| What is the park called? | Phase 3 | Appears on signs, brochures and the gift shop map |
 | Is Humdrum the town's final name? | Phase 4 | Provisional. Others floated: Dusk Hollow, Nearly, Lantern Gap, Odd Fork |
 | How big is a region in tiles? | Phase 6 | The largest unknown. "A day to cross" at phase one's walking speed is a very large map. Phase one's play test should settle walking speed first; region size follows from it. |
 | In what order do the swamp, plains, foothills and mountains open? | Phase 7 | Mountains last seems natural |

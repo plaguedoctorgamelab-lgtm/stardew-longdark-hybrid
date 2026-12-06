@@ -8,7 +8,7 @@
    "name": "jn_open_cabin",
    "note": "jnote_open_cabin",
    "size": "large",
-   "appears": "job_done:station_shipshape or site_found:old_cabin",
+   "appears": "start_done or site_found:old_cabin",
    "steps": [
     {
      "kind": "pack",
@@ -86,7 +86,7 @@
    "name": "jn_open_outlook",
    "note": "jnote_open_outlook",
    "size": "medium",
-   "appears": "job_done:station_shipshape or site_found:outlook",
+   "appears": "start_done or site_found:outlook",
    "steps": [
     {
      "kind": "find",
@@ -151,7 +151,7 @@
    "name": "jn_open_pond",
    "note": "jnote_open_pond",
    "size": "medium",
-   "appears": "job_done:station_shipshape or site_found:kettle_pond",
+   "appears": "start_done or site_found:kettle_pond",
    "steps": [
     {
      "kind": "find",
@@ -373,7 +373,7 @@
    "name": "jn_station_shipshape",
    "note": "jnote_station_shipshape",
    "size": "medium",
-   "appears": "new_game",
+   "appears": "never",
    "steps": [
     {
      "kind": "clean",
@@ -441,7 +441,7 @@
    "name": "jn_spruce_gate",
    "note": "jnote_spruce_gate",
    "size": "medium",
-   "appears": "job_done:station_shipshape",
+   "appears": "start_done",
    "steps": [
     {
      "kind": "pick_up",
@@ -555,7 +555,7 @@
    "name": "jn_winter_mess",
    "note": "jnote_winter_mess",
    "size": "medium",
-   "appears": "season:spring and job_done:station_shipshape",
+   "appears": "season:spring and start_done and day_at_least:3",
    "steps": [
     {
      "kind": "pick_up",
@@ -603,7 +603,7 @@
    "name": "jn_ready_crowds",
    "note": "jnote_ready_crowds",
    "size": "medium",
-   "appears": "season:summer and job_done:station_shipshape",
+   "appears": "season:summer and start_done",
    "steps": [
     {
      "kind": "place",
@@ -642,7 +642,7 @@
    "name": "jn_stock_winter",
    "note": "jnote_stock_winter",
    "size": "medium",
-   "appears": "season:autumn and job_done:station_shipshape and site_open_any_building",
+   "appears": "season:autumn and start_done and site_open_any_building",
    "steps": [
     {
      "kind": "deliver",
@@ -673,7 +673,7 @@
    "name": "jn_check_cabins",
    "note": "jnote_check_cabins",
    "size": "medium",
-   "appears": "season:winter and job_done:station_shipshape and site_open_any_building",
+   "appears": "season:winter and start_done and site_open_any_building",
    "steps": [
     {
      "kind": "go_to",
@@ -703,7 +703,7 @@
    "name": "jn_point_fork",
    "note": "jnote_point_fork",
    "size": "small",
-   "appears": "job_done:station_shipshape",
+   "appears": "start_done",
    "steps": [
     {
      "kind": "sign",
@@ -2369,6 +2369,262 @@
    ],
    "season": "until_done",
    "_6b": "0.9.10"
+  },
+  {
+   "id": "fd_firewood",
+   "type": "upkeep",
+   "giver": "chief",
+   "name": "jn_fd_firewood",
+   "note": "jnote_fd_firewood",
+   "size": "small",
+   "appears": "first_days",
+   "steps": [
+    {
+     "kind": "find_thing",
+     "label": "js_fd_axe",
+     "item": "axe",
+     "at": "spawn:station"
+    },
+    {
+     "kind": "clear",
+     "label": "js_fd_cut",
+     "spots": [
+      "fd_pine"
+     ],
+     "tool": "axe"
+    },
+    {
+     "kind": "deliver",
+     "label": "js_fd_stack",
+     "chest": "ranger_station_wood",
+     "items": {
+      "firewood": 12
+     },
+     "keep": true
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "recipe",
+     "recipe": "carve_park_sign"
+    },
+    {
+     "kind": "xp",
+     "skill": "woodcraft",
+     "n": 30
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "axe"
+   ],
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_sign",
+   "type": "upkeep",
+   "giver": "chief",
+   "name": "jn_fd_sign",
+   "note": "jnote_fd_sign",
+   "size": "small",
+   "appears": "job_done:fd_firewood",
+   "steps": [
+    {
+     "kind": "named",
+     "label": "js_fd_carve"
+    },
+    {
+     "kind": "place",
+     "label": "js_fd_put_up",
+     "thing": "park_sign",
+     "n": 1,
+     "at": "spot:fd_sign_spot",
+     "r": 3
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 20
+    }
+   ],
+   "season": "until_done",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_storm",
+   "type": "upkeep",
+   "giver": "chief",
+   "name": "jn_fd_storm",
+   "note": "jnote_fd_storm",
+   "size": "small",
+   "appears": "job_done:fd_sign",
+   "steps": [
+    {
+     "kind": "clean",
+     "label": "js_fd_branches",
+     "spots": [
+      "fd_branch_1",
+      "fd_branch_2",
+      "fd_branch_3"
+     ]
+    },
+    {
+     "kind": "clean",
+     "label": "js_fd_leaves",
+     "spots": [
+      "fd_leaves_1",
+      "fd_leaves_2"
+     ]
+    },
+    {
+     "kind": "clear",
+     "label": "js_clear_branch",
+     "spots": [
+      "station_branch"
+     ],
+     "tool": "axe"
+    },
+    {
+     "kind": "place",
+     "label": "js_set_out_can",
+     "thing": "trash_can",
+     "n": 1,
+     "at": "spot:gate_marker",
+     "r": 2,
+     "from_spot": "station_can"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "catalog"
+    },
+    {
+     "kind": "money",
+     "n": 50
+    },
+    {
+     "kind": "xp",
+     "skill": "woodcraft",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_mayor",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_fd_mayor",
+   "note": "jnote_fd_mayor",
+   "size": "small",
+   "appears": "job_done:fd_storm",
+   "steps": [
+    {
+     "kind": "meet",
+     "label": "js_fd_meet_mayor",
+     "person": "lyle"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 10
+    }
+   ],
+   "season": "until_done",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_desk",
+   "type": "upkeep",
+   "giver": "ranger",
+   "name": "jn_fd_desk",
+   "note": "jnote_fd_desk",
+   "size": "small",
+   "appears": "never",
+   "noticed": true,
+   "steps": [
+    {
+     "kind": "clean",
+     "label": "js_tidy_station",
+     "spots": [
+      "station_papers",
+      "station_shelf",
+      "station_boots"
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 10
+    },
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 10
+    }
+   ],
+   "season": "until_done",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_survey",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_fd_survey",
+   "note": "jnote_fd_survey",
+   "size": "medium",
+   "appears": "first_days and job_done:fd_storm and day_at_least:2",
+   "steps": [
+    {
+     "kind": "survey",
+     "label": "js_fd_survey_1",
+     "at": "point_xy:7,1430",
+     "r": 4
+    },
+    {
+     "kind": "survey",
+     "label": "js_fd_survey_2",
+     "at": "point_xy:9,1450",
+     "r": 4
+    },
+    {
+     "kind": "survey",
+     "label": "js_fd_survey_3",
+     "at": "point_xy:22,1456",
+     "r": 4
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "test_cabin",
+     "job": "open_cabin"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "scenic_outlook",
+     "job": "open_outlook"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "kettle_pond",
+     "job": "open_pond"
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 60
+    }
+   ],
+   "season": "until_done",
+   "_fd": "0.10.25"
   }
  ]
 }

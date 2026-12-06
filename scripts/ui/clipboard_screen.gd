@@ -362,7 +362,7 @@ func kind_icon(k: String) -> String:
 	var d := jb.def(k)
 	var id := str(d["id"])
 	var by_id := {"open_cabin": "job_kind_cabin", "open_tower": "job_kind_tower", "open_pond": "job_kind_pond", "open_outlook": "job_kind_map",
-		"find_bridge": "job_kind_map", "tower_radio": "job_kind_tower", "station_shipshape": "job_kind_broom", "spruce_gate": "job_kind_trash_can",
+		"find_bridge": "job_kind_map", "tower_radio": "job_kind_tower", "station_shipshape": "job_kind_broom", "fd_storm": "job_kind_broom", "fd_desk": "job_kind_broom", "fd_survey": "job_kind_map", "spruce_gate": "job_kind_trash_can",
 		"stock_cabin": "job_kind_crates", "stock_tower": "job_kind_crates", "stock_winter": "job_kind_crates", "check_cabins": "job_kind_cabin",
 		"winter_mess": "job_kind_broom", "ready_crowds": "job_kind_trash_can", "point_fork": "job_kind_sign", "reopen_pond_trail": "job_kind_branch",
 		"stake_west": "job_kind_shovel", "stake_east": "job_kind_shovel", "clear_old_road": "job_kind_branch", "scouts_badge": "job_kind_trash_can",
@@ -419,6 +419,9 @@ func _fill_detail() -> void:
 	# The note, in the giver's voice.
 	var note := _text(d["note"], 7, Color8(52, 60, 110), w)
 	_detail.add_child(note)
+	# First Days: in the first week every job says plainly that it can wait.
+	if tab != "done" and session.first.cap_on():
+		_detail.add_child(_text(c.text("fd_can_wait"), 7, Color(KitStyle.PINE, 0.95), w))
 	if tab == "done":
 		_detail.add_child(_heading(c.text("jt_gave")))
 		_detail.add_child(_text(c.text("jt_finished_on", {"day": session.clock.day_of(int(st["fin_day"])), "season": c.text("season_" + session.clock.season_name_of(int(st["fin_season"])))}), 7, KitStyle.TEXT_DARK, w))

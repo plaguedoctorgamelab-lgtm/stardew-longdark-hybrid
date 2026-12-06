@@ -75,7 +75,7 @@ The park has five large regions, each about one in-game day's walk across, so th
 
 ## Days, seasons, weather and night
 
-Time runs at Stardew's pace: a day lasts about 14 real minutes, and the player sleeps to end it and save.
+Time runs at Stardew's pace: a day lasts about 14 real minutes, and the player sleeps to end it; the game saves on sleep and on quit.
 
 **The day.** There is never enough day for everything, by design. Staying out late for the night's magic means a slow morning after. Staying up far too late ends in a collapse and a rescue.
 

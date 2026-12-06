@@ -21,7 +21,7 @@
    "id": "notice_tiny_doormat",
    "job": "tiny_doormat",
    "radius": 4,
-   "condition": "job_done:station_shipshape",
+   "condition": "start_done",
    "jot": "jnote_tiny_doormat",
    "pos": [
     243,

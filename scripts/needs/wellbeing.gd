@@ -802,6 +802,10 @@ func _turn_week(d: int) -> void:
 
 
 func is_day_off_on(d: int) -> bool:
+	# First Days: the first two days are always working days (the chain,
+	# the mayor, the gate survey), whatever day off was chosen.
+	if s().first != null and s().first.on and d <= 1:
+		return false
 	return is_full() and (d == off_day or d == extra_off)
 
 

@@ -135,6 +135,7 @@ var _pending_pad: String = ""
 var piles: Dictionary = {}           # tile -> Inventory: things the ranger dropped on the ground
 var guide: Guide                     # what X and C do here, the "?" marks
 var jobs: Jobs                       # the jobs module: every job, its steps and rewards
+var first: FirstDays                 # the First Days opening: the day-1 chain, the park's name, the first week
 var favors: Favors                   # where Townsfolk Favors come from: the board, asking, the mailbox
 var favor_offer: String = ""         # a favor the person just talked to would ask for
 var meet: Meeting                    # Talking and Favors, stage 2: waves, signs, the welcome, introductions
@@ -267,6 +268,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	tree_changed.connect(func(_t: Vector2i) -> void: _reach_cache.clear())
 	park.note.connect(func(text: String) -> void: message.emit(text))
 	guide = Guide.new(self)
+	first = FirstDays.new(self)
 	jobs = Jobs.new(self)
 	favors = Favors.new(self)
 	meet = Meeting.new(self)
@@ -315,6 +317,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	wellbeing = Wellbeing.new(self)
 	pastimes = Pastimes.new(self)
 	people = People.new(self)
+	location_changed.connect(func(loc: String) -> void: first.on_location(loc))
 	location_changed.connect(func(loc: String) -> void:
 		var l := people.on_location(loc)
 		if l != "":
@@ -324,6 +327,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
 	jobs.job_done.connect(_on_job_done_7b)
 	jobs.job_done.connect(_on_favor_done)
+	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 
 
 # --- starting and loading ---------------------------------------------------
@@ -397,6 +401,7 @@ func new_game(new_seed: int = -1) -> void:
 	piles_changed.emit()
 	camp_changed.emit()
 	weather.check_change(clock.minute)
+	first.new_game()
 	jobs.new_game()
 	favors.new_game()
 	meet.new_game()
@@ -491,6 +496,7 @@ func to_dict() -> Dictionary:
 		"park": park.to_dict(),
 		"visits": visits.duplicate(),
 		"jobs2": jobs.to_dict(),
+		"first_days": first.to_dict(),
 		"favors": favors.to_dict(),
 		"meet": meet.to_dict(),
 		"talking": talking.to_dict(),
@@ -650,6 +656,7 @@ func from_dict(d: Dictionary) -> void:
 	weather.check_change(clock.minute)
 	# Saves from before the jobs rebuild have no jobs: they are worked out
 	# from the world, and those already done are finished and paid.
+	first.from_dict(d.get("first_days", {}))
 	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
 	_hand_back_unasked()
 	favors.from_dict(d.get("favors", {}))
@@ -1440,7 +1447,8 @@ func sleep() -> void:
 	var woke := wake_lines()
 	save_game()
 	message.emit(content.text("msg_saved"))
-	_tell_morning(woke)
+	if not first.on_sleep(woke):
+		_tell_morning(woke)
 
 
 ## The wake-up note. Phase 7's morning line alone goes over the item bar,
@@ -1629,9 +1637,17 @@ func use_gate() -> void:
 func _check_town_opens() -> void:
 	if town_open or not jobs.cond(str(tuning.value("town.opens_when"))):
 		return
+	open_town()
+	park.morning_lines.append(content.text("msg_town_opens"))
+
+
+## The gate to town opens: in a morning (_check_town_opens), or on day 1
+## once the storm mess is cleared (First Days).
+func open_town() -> void:
+	if town_open:
+		return
 	town_open = true
 	park.letters.append({"day": park.today(), "text": content.text("letter_town_opens"), "read": false})
-	park.morning_lines.append(content.text("msg_town_opens"))
 
 
 ## Back out of town to the park side of the gate.
@@ -2642,6 +2658,10 @@ func interact() -> void:
 	if js != "":
 		work_job_spot(js)
 		return
+	# First Days: the park's own sign says its name.
+	if first.sign_in_reach().x >= 0:
+		first.read_sign()
+		return
 	# A spot that wants a tool: X uses it from the pack, or says which tool
 	# (tracker #48: the outlook's bench had an arrow but X did nothing).
 	for tool: String in ["hammer", "axe"]:
@@ -3263,7 +3283,8 @@ func camp_sleep() -> void:
 	var woke := wake_lines()
 	save_game()
 	message.emit(content.text("msg_camp_woke"))
-	_tell_morning(woke)
+	if not first.on_sleep(woke):
+		_tell_morning(woke)
 
 
 # --- chopping trees -------------------------------------------------------------
@@ -3756,6 +3777,10 @@ func drop_slot(inv: Inventory, i: int) -> bool:
 	if not is_indoors() and str(content.row("items", str(s["item"])).get("kind", "")) == "favor":
 		message.emit(content.text("msg_favor_no_drop"))
 		return false
+	# A job's own thing (the good board) stays with the ranger.
+	if str(content.row("items", str(s["item"])).get("kind", "")) == "job":
+		message.emit(content.text("fd_job_item_keep"))
+		return false
 	var into: Inventory = null
 	if is_indoors():
 		into = structures.chests.get(location, null)
@@ -3792,6 +3817,9 @@ func trash_slot(inv: Inventory, i: int) -> bool:
 		return false
 	if str(content.row("items", s["item"]).get("kind", "")) in ["tool", "page"]:
 		message.emit(content.text("msg_trash_tool"))
+		return false
+	if str(content.row("items", s["item"]).get("kind", "")) == "job":
+		message.emit(content.text("fd_job_item_keep"))
 		return false
 	inv.take_slot(i)
 	message.emit(content.text("msg_trashed", {"n": int(s["count"]), "item": content.item_name(s["item"]).to_lower()}))
@@ -4023,6 +4051,12 @@ func craft(recipe_id: String) -> bool:
 	if why != "":
 		message.emit(content.text(why, {"tool": content.item_name(str(r.get("tool", "saw"))).to_lower()}))
 		return false
+	# First Days: carving the sign opens the naming card; the board is used
+	# once a name is carved (FirstDays.carve).
+	if str((r["result"] as Dictionary).get("effect", "")) == "carve_sign":
+		first.hint("carve")
+		first.naming_requested.emit()
+		return true
 	_hold_ideas = true
 	if r.has("refit"):
 		var v := slot_variant(recipe_id)
@@ -4583,6 +4617,8 @@ func put_up(t: Vector2i, item: String, place_id: String) -> bool:
 				message.emit(content.text("msg_sign_counts" if ok else "msg_sign_too_far", {"name": content.text(r["name"]), "n": tuning.integer("sites.sign_distance_tiles")}))
 	elif item == "cairn":
 		message.emit(content.text("msg_cairn_up"))
+	elif item == "park_sign":
+		message.emit(content.text("fd_sign_up"))
 	else:
 		message.emit(content.text("msg_marker_up"))
 	for line in said:
@@ -5856,6 +5892,9 @@ const PLAYTEST_SEEN := 10.0   # tiles of map seen either side of each trail walk
 ## open. Offered on the title screen of playtest (debug) builds.
 func debug_sites_open_start(new_seed: int = -1) -> void:
 	new_game(new_seed)
+	# The playtest start skips the First Days opening: the old first job,
+	# done, and the sites open.
+	first.legacy_start()
 	# Get the Station Shipshape.
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		jobs.work_spot(id)

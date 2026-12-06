@@ -2857,6 +2857,13 @@
    "speaker": "rosa",
    "text": "Sit. Eat. Nobody leaves Casa Luna hungry. It's the only rule.",
    "_gf": "0.10.21"
+  },
+  {
+   "id": "lyle_fd_named",
+   "speaker": "lyle",
+   "text": "{park}! It has a ring to it. I've told the printer, and the brochures will say it by summer.",
+   "park_named": true,
+   "_fd": "0.10.25"
   }
  ]
 }

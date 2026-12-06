@@ -16,6 +16,7 @@ signal job_retired(key: String)
 signal toast(icon: String, color: Color, text: String, sound: String)
 signal noticed_now(key: String)
 signal spots_changed
+signal spot_worked(id: String)   # a spot worked (each cut of the pine too): its little effect plays
 
 const TYPE_ORDER: Array[String] = ["exploring", "upkeep", "trail", "visitor", "townsfolk", "creature"]
 
@@ -223,6 +224,9 @@ func _convert_older() -> void:
 			if g.map.is_landmark_mapped(lm):
 				seen_landmarks[lm] = true
 	_quiet = true
+	# A save from before First Days keeps the old opening job.
+	if not g.first.on and not known.has("station_shipshape"):
+		add("station_shipshape", "given")
 	update(true)
 	_quiet = false
 	# A site opened and joined in the older save gets its trail travel.
@@ -372,6 +376,7 @@ func _put(st: Dictionary) -> void:
 		else:
 			toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_new_job", {"name": d["name"]}), "paper")
 	job_added.emit(k, str(st["source"]))
+	s().first.on_job_added(k)
 	spots_changed.emit()
 
 
@@ -481,6 +486,12 @@ func _atom(a: String) -> bool:
 			return not _atom(arg)
 		"spot_done":
 			return spots_done.has(arg)
+		# First Days: this save plays the new opening; the opening is over
+		# (Get the Station Shipshape in an older save, the gate survey now).
+		"first_days":
+			return g.first.on
+		"start_done":
+			return is_done("station_shipshape") or is_done("fd_survey")
 	push_error("Jobs: unknown condition %s" % a)
 	return false
 
@@ -490,7 +501,7 @@ func _atom(a: String) -> bool:
 func _use_up_stock(d: Dictionary) -> void:
 	var g := s()
 	for stp: Dictionary in d.get("steps", []):
-		if str(stp["kind"]) != "deliver" or stp.has("spot") or not stp.has("chest"):
+		if str(stp["kind"]) != "deliver" or stp.has("spot") or not stp.has("chest") or bool(stp.get("keep", false)):
 			continue
 		var chests: Array[String] = []
 		if str(stp["chest"]) == "open_buildings":
@@ -659,6 +670,10 @@ func spot_sprite(id: String) -> String:
 	var r := spot_row(id)
 	if spots_done.has(id):
 		return str(r.get("sprite_done", ""))
+	# A spot worked in several goes (the downed pine): a picture for each.
+	if r.has("stages"):
+		var st: Array = r["stages"]
+		return str(st[clampi(hits_on(id), 0, st.size() - 1)])
 	if r.has("sprite_winter") and s().clock.season_name() == "winter":
 		return str(r["sprite_winter"])
 	return str(r.get("sprite", ""))
@@ -696,13 +711,34 @@ func work_spot(id: String) -> String:
 	if not short.is_empty():
 		g.message.emit(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
 		return ""
+	# First Days: some spots take several goes (the pine's four cuts),
+	# each with its own effort and time.
+	if r.has("energy"):
+		g.needs.spend(float(r["energy"]))
+	spot_worked.emit(id)
+	if int(r.get("hits", 1)) > 1 and hits_on(id) + 1 < int(r["hits"]):
+		flags["hits:" + id] = hits_on(id) + 1
+		_dirty = true
+		spots_changed.emit()
+		if int(r.get("minutes", 0)) > 0:
+			g.pass_minutes(int(r["minutes"]))
+		return _t(str(r.get("hit_text", "fd_cut")), {"n": hits_on(id), "total": int(r["hits"])})
 	for it: String in needs:
 		g._take(it, int(needs[it]))
 	spots_done[id] = true
+	if r.has("hits"):
+		flags["hits:" + id] = int(r["hits"])
 	var gives: Dictionary = r.get("gives", {})
+	var into: Inventory = g.structures.chests.get(str(r.get("gives_to", "")), null)
 	for it: String in gives:
-		if g.backpack.add(it, int(gives[it])) > 0:
-			g.message.emit(_t("msg_backpack_full"))
+		if into != null:
+			into.add(it, int(gives[it]))
+			g.pickup_toast.emit(it, int(gives[it]))
+		else:
+			# What won't fit lands where the ranger stands, never lost.
+			var left := g.backpack.add(it, int(gives[it]))
+			if left > 0:
+				g.to_ground(it, left)
 	var text := _t(str(r["done_text"])) if str(r.get("done_text", "")) != "" else ""
 	if not needs.is_empty():
 		text = (text + " " if text != "" else "") + _t("jt_spot_used", {"needs": needs_text(needs)})
@@ -712,6 +748,16 @@ func work_spot(id: String) -> String:
 		g.pass_minutes(int(r["minutes"]))
 	update()
 	return text
+
+
+## How many goes a spot has had (the pine's cuts so far).
+func hits_on(id: String) -> int:
+	return int(flags.get("hits:" + id, 0))
+
+
+## A job row's name, before the job is known.
+func _name_of_row(id: String) -> String:
+	return _t(str(_rows[id]["name"])) if _rows.has(id) else id
 
 
 ## "6 nails and 3 roofing" for a {item: n} list.
@@ -948,6 +994,11 @@ func check(key: String, i: int) -> Dictionary:
 			return {"done": int(st["counts"].get(str(i), 0)) > 0 or g.backpack.count(str(stp["item"])) > 0, "n": 0, "total": 0}
 		"spend", "trip":
 			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
+		# First Days: the park named; a person met.
+		"named":
+			return {"done": g.first.park_name != "", "n": 0, "total": 0}
+		"meet":
+			return {"done": g.town.met.has(str(stp["person"])), "n": 0, "total": 0}
 	return {"done": false, "n": 0, "total": 0}
 
 
@@ -1284,9 +1335,11 @@ func update(_force: bool = false) -> void:
 			if is_active(k) and str(def(k)["type"]) == "townsfolk":
 				_update_job(k)
 		return
+	g.first.release()
 	_appear()
 	_notice()
 	_lost_party()
+	g.first.watch()
 	for k: String in order.duplicate():
 		if is_active(k):
 			_update_job(k)
@@ -1316,14 +1369,14 @@ func _appear(season_turn: bool = false) -> void:
 		if cond(str(r["appears"])):
 			if _goes_on_board(id):
 				_offer({"id": id})
-			else:
+			elif not s().first.hold_back(id):
 				add(id, "given")
 
 
 ## The Chief's upkeep and trail jobs go on the station note board; the
 ## first job, and the story's exploring jobs, join at once.
 func _goes_on_board(id: String) -> bool:
-	if auto_take or id == "station_shipshape":
+	if auto_take or id == "station_shipshape" or id in FirstDays.CHAIN:
 		return false
 	var r: Dictionary = _rows[id]
 	return str(r.get("giver", "")) == "chief" and str(r["type"]) in ["upkeep", "trail"]
@@ -1417,6 +1470,17 @@ func answer_lost_offer(yes: bool) -> String:
 	st["key"] = key
 	_put(st)
 	return ""
+
+
+## The ranger jots a job down for themselves (First Days: "Desk's a mess",
+## on first coming into the station after the day-1 chain).
+func note_down(id: String) -> bool:
+	if known.has(id) or not _rows.has(id):
+		return false
+	var st := _new_state(id, false, {}, "noticed")
+	st["key"] = id
+	_put(st)
+	return true
 
 
 func _notice() -> void:
@@ -1649,12 +1713,12 @@ func _give(k: String, r: Dictionary, card: Dictionary) -> String:
 			var lm := str(r["landmark"])
 			var job := str(r.get("job", ""))
 			if g.rumors.has(lm) or g.map.is_landmark_mapped(lm) or (job != "" and known.has(job)):
-				if job != "" and not known.has(job):
+				if job != "" and not known.has(job) and not g.first.hold_back(job):
 					add(job, "unlocked")
 				return ""
 			g.rumors[lm] = true
 			(card["map"] as Array).append({"kind": "rumor", "landmark": lm})
-			if job != "":
+			if job != "" and not g.first.hold_back(job):
 				add(job, "unlocked")
 			return _t("jt_r_rumor_got", {"name": _t(g.content.row("landmarks", lm)["name"])})
 		"travel":
@@ -1686,6 +1750,9 @@ func _give(k: String, r: Dictionary, card: Dictionary) -> String:
 		"job":
 			var id := str(r["job"])
 			if not known.has(id):
+				# The first week's cap: it joins later, and the card says so.
+				if g.first.hold_back(id):
+					return _t("fd_r_job_later", {"name": _name_of_row(id)})
 				add(id, "unlocked")
 			return _t("jt_r_job", {"name": def(id)["name"]}) if known.has(id) else ""
 		"story":
@@ -1791,6 +1858,9 @@ func morning(first_of_season: bool) -> void:
 	flags.erase("held_morning")
 	if first_of_season and g.clock.absolute_day() > 1:
 		_season_turn()
+	# First Days: the spring upkeep job waits for day 3 of the first spring.
+	elif g.first.on and g.clock.year == 1 and g.clock.absolute_day() + 1 == g.tuning.integer("first_days.spring_upkeep_day"):
+		_appear(true)
 	_draw_templates()
 	update(true)
 
@@ -1829,7 +1899,9 @@ func _season_turn() -> void:
 
 func _draw_templates() -> void:
 	var g := s()
-	if not is_done("station_shipshape"):
+	# First Days: none until the opening is over, and none in the first
+	# week (its jobs come from going out, not the morning's letter).
+	if not cond("start_done") or g.first.cap_on():
 		return
 	rng.seed = hash([g.seed_value, g.clock.absolute_day()])
 	for typ: String in ["upkeep", "trail"]:
@@ -2284,6 +2356,8 @@ func step_pos(k: String, i: int) -> Vector2:
 		"deliver":
 			if stp.has("spot"):
 				return spot_pos(str(stp["spot"]))
+			if str(stp["chest"]).begins_with("ranger_station"):
+				return g.door_front("ranger_station")
 			if str(stp["chest"]) != "open_buildings":
 				return g.door_front(str(stp["chest"]))
 		"empty", "shoo":
@@ -2302,9 +2376,13 @@ func step_pos(k: String, i: int) -> Vector2:
 			var b: Dictionary = known[k].get("blanks", {}) if known.has(k) else {}
 			if b.has("lost_cx"):
 				return Vector2(float(b["lost_cx"]), float(b["lost_cy"]))
+			if stp.has("at") and not str(stp["at"]).contains("{"):
+				return _where(k, str(stp["at"]))
 			return Vector2.INF
 		"light":
 			return Vector2.INF
+		"meet":
+			return g.park.place_spot("gate")
 	return Vector2.INF
 
 

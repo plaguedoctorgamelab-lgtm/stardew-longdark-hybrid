@@ -3535,6 +3535,33 @@
    "stack": 1,
    "icon": "item_recipe_card",
    "_gf": "0.10.21"
+  },
+  {
+   "id": "good_board",
+   "name": "item_good_board",
+   "kind": "job",
+   "stack": 1,
+   "icon": "item_good_board",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "kindling",
+   "name": "item_kindling",
+   "kind": "material",
+   "stack": 30,
+   "icon": "item_kindling",
+   "sell": 1,
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "park_sign",
+   "name": "item_park_sign",
+   "kind": "placeable",
+   "stack": 1,
+   "icon": "item_park_sign",
+   "sprite": "obj_park_sign",
+   "needs_tool": "hammer",
+   "_fd": "0.10.25"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

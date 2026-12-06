@@ -5,7 +5,7 @@
    "id": "chief_welcome_1",
    "from": "chief",
    "kind": "welcome",
-   "text": "Welcome to Dusk River, Ranger {ranger}.\n\nThe station's yours. The radio works when it feels like it, the stove is good, and the roof only leaks over the boots. The park needs a great deal doing; you'll find the clipboard by the door.\n\nLook after yourself out there. The last ranger forgot to, sometimes.\n\nThere's a handbook in your journal. Read it or don't. I wrote half of it.",
+   "text": "Welcome to the park, Ranger {ranger}.\n\nThe station's yours. The radio works when it feels like it, the stove is good, and the roof only leaks over the boots. The old park sign blew down years ago and nobody ever agreed on a name, so that's your call. The clipboard's by the door.\n\nLook after yourself out there. The last ranger forgot to, sometimes.\n\nThere's a handbook in your journal. Read it or don't. I wrote half of it.",
    "spoiler": true
   },
   {

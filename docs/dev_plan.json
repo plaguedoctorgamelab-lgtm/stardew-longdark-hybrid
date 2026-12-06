@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "6 December 2026",
- "now": "0.10.24: Mark's First Days spec (from the simulated reviews) and Art Request 40. The build starts when the art comes back.",
- "next": "First Days, in order: save on quit, the day-1 chain and naming the park, the afternoon and the first-week cap, night one, day 2. Then Mark's play test, then Phase 8, Year one polish.",
+ "now": "0.10.25: First Days, all five stages, with Mark's Art Request 40 pictures: save on quit and the resume card, the day-1 chain and naming the park, Meet the Mayor and the first-week cap, night one, and day 2's survey.",
+ "next": "Mark's First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
    "n": "1",
@@ -174,23 +174,23 @@
     },
     {
      "name": "First Days 1: save on quit, the resume card, collapse without rollback",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "First Days 2: the day-1 chain (firewood, the park sign and its name, the storm mess)",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "First Days 3: the afternoon (Meet the Mayor) and the first-week clipboard cap",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "First Days 4: night one",
-     "status": "art"
+     "status": "testing"
     },
     {
      "name": "First Days 5: day 2, Survey the Gate Area and the first choice",
-     "status": "art"
+     "status": "testing"
     }
    ]
   },

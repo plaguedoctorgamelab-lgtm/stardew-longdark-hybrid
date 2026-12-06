@@ -193,8 +193,7 @@
   },
   {
    "id": "radio_header",
-   "text": "Ranger radio, morning forecast:",
-   "placeholder": true
+   "text": "{park} radio, morning forecast:"
   },
   {
    "id": "radio_block_morning",
@@ -1835,8 +1834,7 @@
   },
   {
    "id": "src_park_map",
-   "text": "Park maps",
-   "placeholder": true
+   "text": "Maps of {park}"
   },
   {
    "id": "src_gift_shelf",
@@ -2910,8 +2908,7 @@
   },
   {
    "id": "park_title",
-   "text": "The park today",
-   "placeholder": true
+   "text": "{park} today"
   },
   {
    "id": "park_visitors",
@@ -3610,8 +3607,7 @@
   },
   {
    "id": "title_park",
-   "text": "Dusk River Park",
-   "placeholder": true
+   "text": "{park}"
   },
   {
    "id": "title_tagline",
@@ -6676,7 +6672,7 @@
   },
   {
    "id": "ui_pack_park",
-   "text": "{ranger_title}, Dusk River Park"
+   "text": "{ranger_title}, {park}"
   },
   {
    "id": "ui_pack_wallet",
@@ -11532,15 +11528,15 @@
   },
   {
    "id": "area_sub_lantern_meadows",
-   "text": "Dusk River Park, the entrance"
+   "text": "{park}, the entrance"
   },
   {
    "id": "area_sub_hollowpine_woods",
-   "text": "Dusk River Park, the first forest"
+   "text": "{park}, the first forest"
   },
   {
    "id": "area_sub_skull_lake_country",
-   "text": "Dusk River Park, the far bank"
+   "text": "{park}, the far bank"
   },
   {
    "id": "item_flour",
@@ -16719,7 +16715,7 @@
   },
   {
    "id": "meet_welcome_lyle",
-   "text": "A round man in a good hat hurries over, a little out of breath. He's been watching for you.\n\n\"Ranger! Lyle Pruitt, mayor. Welcome to Humdrum, the most ordinary town you'll ever have the pleasure of. And the park open again! Visitors! Customers! The first thing to happen here in years.\"",
+   "text": "A round man in a good hat hurries over, a little out of breath. He's been watching for you.\n\n\"Ranger! Lyle Pruitt, mayor. Welcome to Humdrum, the most ordinary town you'll ever have the pleasure of. And {park} open again! Visitors! Customers! The first thing to happen here in years.\"",
    "_tf": "0.10.11"
   },
   {
@@ -21941,6 +21937,371 @@
    "id": "fx_piece_returned",
    "text": "{what} went up before any job asked for it, so it's been taken down. Your {needs} are back in your pack.",
    "_fx23": "0.10.23"
+  },
+  {
+   "id": "jn_fd_firewood",
+   "text": "Firewood for the Station",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_firewood",
+   "text": "Last night's storm brought a big pine down just past the home clearing. The station's wood box is empty, so that's handy. Take the axe from the station chest, follow the faint path east to the tree, cut it up and stack the wood at home. Set the one good board aside; you'll want it. The Chief",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_axe",
+   "text": "Take the axe from the station chest",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_cut",
+   "text": "Cut up the downed pine",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_stack",
+   "text": "Stack 12 firewood in the station's wood box",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jn_fd_sign",
+   "text": "Put Up a Sign",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_sign",
+   "text": "The old park sign blew down years ago and nobody ever agreed on a name. Carve one into the good board and put it up beside the station path. Whatever you carve, that's what the place is called. The Chief",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_carve",
+   "text": "Carve the park's name into the board",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_put_up",
+   "text": "Put the sign up beside the station path",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jn_fd_storm",
+   "text": "Clear the Storm Mess",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_storm",
+   "text": "The storm left the clearing a mess. Pick up the branches (they make good kindling for the wood box), clear the leaves, chop the big branch on the trail and set the trash can out by the gate. The Chief",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_branches",
+   "text": "Pick up the storm branches",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_leaves",
+   "text": "Clear the wet leaves",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jn_fd_mayor",
+   "text": "Meet the Mayor",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_mayor",
+   "text": "The Chief, on the radio: walk down to the gate and through to town before supper. Mayor Pruitt is waiting to meet you.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_meet_mayor",
+   "text": "Meet Mayor Pruitt in town",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jn_fd_desk",
+   "text": "Desk's a mess",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_desk",
+   "text": "The desk, the shelf and the boots by the door could all do with a tidy. No hurry.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jn_fd_survey",
+   "text": "Survey the Gate Area",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jnote_fd_survey",
+   "text": "Good morning, Ranger. Before anyone comes through the gate, we should know what's round it. Three spots near the gate are flagged on your map: hold the map and press C at each one to survey it. The Chief",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_survey_1",
+   "text": "Survey north of the gate",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_survey_2",
+   "text": "Survey south of the gate",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "js_fd_survey_3",
+   "text": "Survey the meadow past the gate",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jt_kind_named",
+   "text": "Name",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "jt_kind_meet",
+   "text": "Meet",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_fd_firewood",
+   "text": "Your pinned job is at the top right (J opens the clipboard). The axe is in the station chest: X opens it.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_axe",
+   "text": "Choose the axe on the item bar and press C, or press X at the tree. Follow the flag on the map (M) east.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_carry",
+   "text": "That's all the firewood. Carry it home and put it in the wood box by the stove (X opens it).",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_fd_sign",
+   "text": "K opens the Make sheet: carve the sign from the good board.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_carve",
+   "text": "Type the park's name and press Enter. Choose well: it can't be changed later.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_place",
+   "text": "Hold the sign on the item bar and press C beside the flag on the station path.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_fd_storm",
+   "text": "X picks up a branch or clears the leaves.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_fd_mayor",
+   "text": "The gate is west along the trail. Walk through it into town.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_evening",
+   "text": "The rest of the day is yours. Sleep in the station bed when you're ready; the game saves when you sleep and when you quit.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_fd_survey",
+   "text": "Hold the map and press C on a flagged spot to survey it.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_cut",
+   "text": "Cut {n} of {total}.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_pine_done",
+   "text": "The last cut. Twelve good splits and one long, clean board, straight as a ruler. You set the board aside.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_branch_done",
+   "text": "Kindling, into the wood box's basket.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_leaves_done",
+   "text": "The leaves are raked into the brush.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_verb_pick",
+   "text": "Pick it up",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_verb_leaves",
+   "text": "Clear the leaves",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_job_item_keep",
+   "text": "That's the good board for the park sign. It stays with you until the sign is carved.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_card_title",
+   "text": "Carve the park's name",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_card_note",
+   "text": "3 to 24 letters. It goes on the sign and the save, and it can't be changed later.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_card_carve",
+   "text": "Carve it",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_card_cancel",
+   "text": "Not yet",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_name_short",
+   "text": "A name needs at least 3 letters.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_name_long",
+   "text": "That won't fit on the board: 24 letters at most.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_name_chars",
+   "text": "Letters, numbers, spaces, apostrophes and hyphens only.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_name_taken",
+   "text": "You already have a park by that name.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_name_set",
+   "text": "The park already has its name.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_need_board",
+   "text": "You need the good board to carve the sign.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_carved",
+   "text": "{park}. You blow the dust out of the letters. It looks like it's always been called that.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_sign_read",
+   "text": "{park}. Carved by hand, by you.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_sign_up",
+   "text": "{park}, on its posts by the path. It looks like it's always stood there.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_r_job_later",
+   "text": "{name} (it joins your clipboard when there's room)",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_can_wait",
+   "text": "No rush: this can wait.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_chief_radio",
+   "text": "The station radio crackles.\n\n\"Ranger? Chief here. I hear the clearing's tidy and there's a sign up. Nice work. Walk down to the gate and through to Humdrum before supper, would you? Mayor Pruitt's been asking after you all week. Take the evening for yourself after.\"",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_resume_day",
+   "text": "{season}, day {day}, {time}",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_resume_job",
+   "text": "Pinned: {job}",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_resume_none",
+   "text": "Nothing pinned.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_resume_go",
+   "text": "Press any key to carry on",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_night_go",
+   "text": "Press any key",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "recipe_carve_park_sign",
+   "text": "The park sign",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "recipe_use_carve_park_sign",
+   "text": "Carve the park's name into the good board",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_good_board",
+   "text": "Good board",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_desc_good_board",
+   "text": "One clean pine board from the downed tree. It's for the park sign, so it can't be sold, dropped or given away.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_kindling",
+   "text": "Kindling",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_desc_kindling",
+   "text": "Dry twigs and small branches, tied up. Good for starting fires.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_park_sign",
+   "text": "Park sign",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "item_desc_park_sign",
+   "text": "The park's name, carved by hand. Put it up beside the station path.",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "kind_job",
+   "text": "For a job",
+   "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_lyle_named",
+   "text": "{park}! It has a ring to it. I've told the printer, and the brochures will say it by summer.",
+   "_fd": "0.10.25"
   }
  ]
 }
