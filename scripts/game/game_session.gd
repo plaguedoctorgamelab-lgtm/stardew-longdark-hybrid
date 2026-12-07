@@ -88,6 +88,9 @@ var pending_confirm: String = ""
 var collapse_count: int = 0
 var save_count: int = 0
 var debug_overlay: bool = false
+## 0.10.28 (tracker #138, #142): the last lines said on screen and what
+## became of each (shown, or let go as too late); the F9 report carries it.
+var message_log: Array = []
 var debug_show_visitors: bool = false
 var _collapsing: bool = false
 
@@ -321,6 +324,10 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	pastimes = Pastimes.new(self)
 	people = People.new(self)
 	location_changed.connect(func(loc: String) -> void: first.on_location(loc))
+	# 0.10.28 (tracker #138, #142): a new place is checked against the jobs
+	# at once, so "you're here" comes before anyone starts talking.
+	location_changed.connect(func(_l: String) -> void: jobs.mark_dirty())
+	town_changed.connect(func(_b: bool) -> void: jobs.mark_dirty())
 	location_changed.connect(func(loc: String) -> void:
 		var l := people.on_location(loc)
 		if l != "":
@@ -730,6 +737,20 @@ func load_game() -> String:
 
 func is_indoors() -> bool:
 	return location != ""
+
+
+## Where a line on screen belongs (0.10.28): a waiting line is let go once
+## the ranger is somewhere else. The town's street, a town room, a park
+## room, or the park outdoors.
+func message_place() -> String:
+	if in_town:
+		return "town:" + (town_inside if town_inside != "" else "street")
+	return location if location != "" else "park"
+
+
+## The game's minute counted from the first day, for how long a line waited.
+func message_minute() -> int:
+	return clock.absolute_day() * 1440 + clock.minute
 
 
 ## Inside one of Humdrum's shops (Phase 4, step 5).
@@ -2190,6 +2211,9 @@ func answer_talk(person: String, option_id: String) -> void:
 
 ## A chat: their line, and everything talking counts for.
 func _chat(person: String) -> void:
+	# 0.10.28: the jobs catch up before the talk holds the world still, so
+	# an arrival or a step done shows first, not after the talk.
+	jobs.update()
 	# Moose & Beaver's counter people (Phase 7d).
 	if MooseBeaver.is_staff(person):
 		mb.talk(person)

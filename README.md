@@ -133,6 +133,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.28 (7 December 2026): messages on time (tracker #138, #142)
+
+Lab probe `tests/support/probe_msg_timing.gd` plays a day in the real game frame by frame and logs when each line was said and when it showed. Seven lines at once used to show the last one first, lose two, and bring one up 16 s late; job news landed after the ranger had walked out.
+
+- **One feed for the message plate and the job toasts.** Lines show in the order they were said; a new one never cuts in.
+- **Up to three lines at once** on the plate (and three toasts). When more wait, a line that has been up 2.5 s makes room. Seven at once now all show within 6 s, in order.
+- **Nothing shown late somewhere else.** A line still waiting when you leave the room, shop or town is let go, and so is one waiting more than 20 game minutes (job toasts: 30, and they still show after you step out).
+- **Held under a talk.** While someone is talking, the plate steps aside and the toasts stop counting down; lines said during the talk show the moment it ends. A line you'd already read before the talk doesn't come back.
+- **Jobs catch up before a talk.** Entering or leaving a building, a shop or town checks the jobs at once, and so does starting a talk, so "step done" comes before anyone speaks.
+- F9 reports now carry the last 30 lines and what became of each (shown, or let go and why). New `messages` section in tuning.
+
 ### 0.10.27 (6 December 2026): the Dialog Rework
 
 All four stages of Mark's `docs/Dialog Rework Spec.md`. No new art.

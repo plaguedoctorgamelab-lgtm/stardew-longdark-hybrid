@@ -57,7 +57,6 @@ const CHIP_Y := 224.0
 const TOAST_SECONDS := 4.0
 const MSG_WIDTH := 300.0         # messages wrap at this width
 const MSG_BOTTOM := 248.0        # just above the item bar
-const MSG_MIN_SECONDS := 4.0     # a message is up at least this long before the next
 var _bar_hover: int = -1        # the item-bar slot under the mouse, or -1
 var _message_time: float = 0.0
 
@@ -226,6 +225,13 @@ func setup(s: GameSession, theme: Theme) -> void:
 	KitStyle.over_world(debug_label)
 	debug_label.visible = false
 
+	feed.name = "msg"
+	feed.min_seconds = session.tuning.num("messages.min_seconds")
+	feed.most_shown = session.tuning.integer("messages.most_shown")
+	feed.most_waiting = session.tuning.integer("messages.most_waiting")
+	feed.read_seconds = 1.0
+	feed.stale_minutes = session.tuning.integer("messages.stale_minutes")
+	feed.history = session.message_log
 	session.message.connect(show_message)
 	session.survey_changed.connect(func(active: bool, progress: float) -> void:
 		survey_bar.visible = active
@@ -349,32 +355,50 @@ func _bar(pos: Vector2, color: Color) -> ProgressBar:
 
 
 var _msg_plate: Panel
-var _msg_queue: Array[String] = []
-var _msg_shown: float = 0.0     # how long the current message has been up
+## 0.10.28 (tracker #138, #142): lines come through one feed: in order, up
+## to three at once on the plate, prompt, held while a talk is up, and let
+## go rather than shown late somewhere else.
+var feed := MessageFeed.new()
+var talk_up := false            # a talk or its reply row is up (main sets it)
 
 
 func show_message(text: String) -> void:
-	if text.is_empty():
+	if text.is_empty() or session == null:
 		return
-	if text == message_label.text and _message_time > 0.0:
-		_message_time = maxf(_message_time, _msg_length(text))
-		return
-	# Something already up for less than a moment waits for it (a few at most).
-	if _message_time > 0.0 and _msg_shown < MSG_MIN_SECONDS and _msg_queue.size() < 4:
-		if not _msg_queue.has(text):
-			_msg_queue.append(text)
-		return
-	_put_message(text)
+	feed.history = session.message_log
+	feed.push(text, session.message_place(), session.message_minute(), _msg_length(text))
+	_update_messages(0.0)
 
 
 func _msg_length(text: String) -> float:
 	return clampf(4.0 + text.length() / 10.0, 5.0, 14.0)
 
 
+func _update_messages(delta: float) -> void:
+	if feed.update(delta, talk_up, session.message_place(), session.message_minute()):
+		var lines: PackedStringArray = []
+		for e: Dictionary in feed.shown:
+			lines.append(str(e["text"]))
+		if lines.is_empty():
+			_msg_plate.visible = false
+			message_label.text = ""
+		else:
+			_put_message("\n".join(lines))
+	var most := 0.0
+	for e: Dictionary in feed.shown:
+		most = maxf(most, float(e["left"]))
+	_message_time = most
+	# Under a talk the plate steps aside; its lines wait for the talk to end.
+	var up := not feed.shown.is_empty() and not talk_up
+	_msg_plate.visible = up
+	message_label.visible = up
+	var a := clampf(most, 0.0, 1.0)
+	message_label.modulate.a = a
+	_msg_plate.modulate.a = a
+
+
 func _put_message(text: String) -> void:
 	message_label.text = text
-	_message_time = _msg_length(text)
-	_msg_shown = 0.0
 	var f := message_label.get_theme_font("font")
 	var fs := message_label.get_theme_font_size("font_size")
 	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if f != null else 200.0
@@ -442,17 +466,7 @@ func _process(delta: float) -> void:
 			slot_panels[i].add_theme_stylebox_override("panel", KitStyle.peg(held))
 	_update_tip()
 	_update_toast(delta)
-	if _message_time > 0.0:
-		_message_time -= delta
-		_msg_shown += delta
-		var a := clampf(_message_time, 0.0, 1.0)
-		message_label.modulate.a = a
-		_msg_plate.modulate.a = a
-		if _message_time <= 0.0:
-			_msg_plate.visible = false
-			message_label.text = ""
-	if not _msg_queue.is_empty() and (_message_time <= 0.0 or _msg_shown >= MSG_MIN_SECONDS):
-		_put_message(_msg_queue.pop_front())
+	_update_messages(delta)
 	debug_label.visible = session.debug_overlay
 	if session.debug_overlay:
 		var t := session.ranger_tile()

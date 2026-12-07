@@ -18,8 +18,11 @@ var _note: Panel
 var _icon: TextureRect
 var _name: Label
 var _step: Label
-var _toasts: Array = []        # [{panel, time}]
-var _waiting: Array = []       # toasts not yet shown: [icon, color, text]
+## 0.10.28 (tracker #138, #142): toasts come through a MessageFeed: in
+## order, quick to make room when more wait, held while a talk is up.
+var feed := MessageFeed.new()
+var talk_up := false           # a talk or its reply row is up (main sets it)
+var _panels: Dictionary = {}   # feed line id -> its Panel
 var _key: String = ""
 var _last_step: String = ""
 var _done_time: float = 0.0
@@ -70,6 +73,14 @@ func setup(s: GameSession) -> void:
 	_bubble.visible = false
 	_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bubble)
+	feed.name = "toast"
+	feed.most_shown = s.tuning.integer("jobs.toasts_most")
+	feed.min_seconds = s.tuning.num("messages.toast_min_seconds")
+	feed.stale_minutes = s.tuning.integer("messages.toast_stale_minutes")
+	feed.most_waiting = s.tuning.integer("messages.most_waiting")
+	# A job's news still counts once the ranger steps out of the room.
+	feed.drop_on_move = false
+	feed.history = s.message_log
 	s.jobs.toast.connect(_on_toast)
 	s.jobs.noticed_now.connect(func(_k: String) -> void: bubble_time = 1.6)
 	s.day_began.connect(func() -> void: _morning_time = 4.0)
@@ -89,29 +100,33 @@ func _label(pos: Vector2, sz: int, col: Color) -> Label:
 
 
 func _on_toast(icon: String, color: Color, text: String, _sound: String) -> void:
-	_waiting.append([icon, color, text])
+	feed.history = session.message_log
+	feed.push(text, session.message_place(), session.message_minute(), session.tuning.num("jobs.toast_seconds"), {"icon": icon, "color": color})
 
 
 func _process(delta: float) -> void:
 	if session == null:
 		return
 	_update_note(delta)
-	var most := session.tuning.integer("jobs.toasts_most")
-	while not _waiting.is_empty() and _toasts.size() < most:
-		var w: Array = _waiting.pop_front()
-		_toasts.append({"panel": _make_toast(w[0], w[1], w[2]), "time": session.tuning.num("jobs.toast_seconds")})
+	if feed.update(delta, talk_up, session.message_place(), session.message_minute()):
+		var live := {}
+		for e: Dictionary in feed.shown:
+			live[int(e["id"])] = true
+			if not _panels.has(int(e["id"])):
+				var d: Dictionary = e["data"]
+				_panels[int(e["id"])] = _make_toast(str(d.get("icon", "")), d.get("color", Color.WHITE), str(e["text"]))
+		for id: int in _panels.keys():
+			if not live.has(id):
+				(_panels[id] as Panel).queue_free()
+				_panels.erase(id)
 	var y := (_note.position.y + NOTE_SIZE.y + 3) if _note.visible else 3.0
-	for t: Dictionary in _toasts.duplicate():
-		t["time"] = float(t["time"]) - delta
-		var p: Panel = t["panel"]
-		if float(t["time"]) <= 0.0:
-			p.queue_free()
-			_toasts.erase(t)
+	for e: Dictionary in feed.shown:
+		var p: Panel = _panels.get(int(e["id"]))
+		if p == null:
 			continue
-		var age := session.tuning.num("jobs.toast_seconds") - float(t["time"])
 		# Slides in from the left edge, fades at the end.
-		p.position = Vector2(lerpf(-p.size.x, 3.0, clampf(age * 4.0, 0.0, 1.0)), y)
-		p.modulate.a = clampf(float(t["time"]), 0.0, 1.0)
+		p.position = Vector2(lerpf(-p.size.x, 3.0, clampf(float(e["up"]) * 4.0, 0.0, 1.0)), y)
+		p.modulate.a = clampf(float(e["left"]) / (feed.leave_seconds if bool(e.get("leaving", false)) else 1.0), 0.0, 1.0)
 		y += p.size.y + 2
 	if bubble_time > 0.0:
 		bubble_time -= delta

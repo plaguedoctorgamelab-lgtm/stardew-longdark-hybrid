@@ -957,6 +957,16 @@ func _tab_page() -> Array:
 	return []
 
 
+## A conversation is on screen: a talk line, its reply row, a heart event,
+## a favor asked, Esme's reading (0.10.28).
+func talk_up() -> bool:
+	if scene_player != null and scene_player.active():
+		return true
+	if dialog.visible and (_dialog_kind in ["talk", "scene", "fortune"] or _dialog_kind.begins_with("favor:") or _dialog_kind.begins_with("friends:")):
+		return true
+	return choice_screen.visible and choice_screen.person != ""
+
+
 func menu_open() -> bool:
 	if scene_player != null and scene_player.active():
 		return true
@@ -1520,6 +1530,11 @@ func _process(delta: float) -> void:
 	balloons.show_for(session, town_view if session.in_town and not session.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
 	session.meet.ui_busy = menu_open() or job_card.visible or session.pending_confirm != ""
+	# 0.10.28 (tracker #138, #142): while someone is talking, the message
+	# plate and the job toasts hold their lines for after.
+	var talking := talk_up()
+	hud.talk_up = talking
+	job_note.talk_up = talking
 	if not menu_open():
 		session.walking_slow = Input.is_action_pressed("walk_slow")
 		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")

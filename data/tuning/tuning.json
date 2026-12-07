@@ -1,4 +1,13 @@
 {
+  "messages": {
+    "_note": "0.10.28 (tracker #138, #142): the message plate and the job toasts. Up to most_shown at once; a line up min_seconds makes room for one waiting; a waiting line is let go once the ranger has moved on or after stale_minutes of game time.",
+    "most_shown": 3,
+    "min_seconds": 2.5,
+    "most_waiting": 6,
+    "stale_minutes": 20,
+    "toast_min_seconds": 1.5,
+    "toast_stale_minutes": 30
+  },
   "time": {
     "real_seconds_per_step": 7.0,
     "minutes_per_step": 10,
