@@ -221,7 +221,10 @@
     2
    ],
    "_why": "0.10.21: Gate Campground spec, the bathroom pad beside it",
-   "_gf": "0.10.21"
+   "_gf": "0.10.21",
+   "after": "gate_campground",
+   "place_text": "place_gate_camp",
+   "_fx29": "0.10.29"
   }
  ]
 }

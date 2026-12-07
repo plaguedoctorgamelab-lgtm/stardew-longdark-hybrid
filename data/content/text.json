@@ -22772,6 +22772,21 @@
    "id": "dr_gift_love_hester",
    "text": "Darling. You shouldn't have. You absolutely should.",
    "_dr": "0.10.27"
+  },
+  {
+   "id": "wb_genre_ghost_story",
+   "text": "ghost story",
+   "_fx29": "0.10.29"
+  },
+  {
+   "id": "wb_genre_childrens",
+   "text": "children's book",
+   "_fx29": "0.10.29"
+  },
+  {
+   "id": "place_gate_camp",
+   "text": "the gate campground",
+   "_fx29": "0.10.29"
   }
  ]
 }

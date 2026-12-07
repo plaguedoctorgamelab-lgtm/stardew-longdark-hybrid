@@ -133,6 +133,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.29 (7 December 2026): favors, passing out in town, and more (tracker #141-#145)
+
+Lab probes `tests/support/probe_favor_talk.gd`, `probe_room_people.gd` and `probe_town_collapse.gd` replay the reports' saves.
+
+- **A favor is asked before a gift is given (#141, #143).** Holding something giftable, a click on someone gave it at once, so a waiting favor (the basket) or anything else over their head never came up. Now someone with a sign up is talked to first, with either button, once a day; after that a click gives the gift. "Talk" from a shop counter's menu always talks.
+- **No one else's "Anything else?" (#144).** One left over from an earlier talk (Bev) came up after Spend time with Hester. It now goes when a talk starts or ends.
+- **Passing out in town (#142).** The ranger was put in the station bed but left "in town", and the screen errored every frame. Now they're carried home through the gate; a save stuck that way loads in the bed.
+- **The campground's bathroom (#145).** The second bathroom kit at the gate is the Gate Campground's own: it's offered once the campground is ordered, and named "for the gate campground".
+- Ghost stories and children's books had no name in the notebook ("wb_genre_ghost_story"); book titles keep their capitals in "Bought ...".
+
 ### 0.10.28 (7 December 2026): messages on time (tracker #138, #142)
 
 Lab probe `tests/support/probe_msg_timing.gd` plays a day in the real game frame by frame and logs when each line was said and when it showed. Seven lines at once used to show the last one first, lose two, and bring one up 16 s late; job news landed after the ranger had walked out.

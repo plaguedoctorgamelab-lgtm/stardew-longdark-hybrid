@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "7 December 2026",
- "now": "0.10.28: messages on time (tracker #138, #142): one feed for the plate and job toasts, in order, up to three at once, held under talks.",
+ "now": "0.10.29: tracker #141-#145: favors asked before gifts, no leftover \"Anything else?\", passing out in town, the campground bathroom.",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
@@ -214,7 +214,13 @@
    "n": "8",
    "name": "Year one polish",
    "status": "planned",
-   "summary": "Balance, final art, sound and music, the opening minutes, play test fixes."
+   "summary": "Balance, final art, sound and music, the opening minutes, play test fixes.",
+   "stages": [
+    {
+     "name": "Recent-events log for bug reports: the last ~200 moments (places, talks, menus, job steps, sleep, passing out, saves, errors) with game and real time, carried by F9 and saved every ~30 s so a crash's lead-up reaches the next report",
+     "status": "planned"
+    }
+   ]
   },
   {
    "n": "9-12",

@@ -405,6 +405,14 @@ func place_ids() -> Array:
 	return out
 
 
+## Where a pad is, in words: its own place ("the gate campground") or its site's.
+func pad_place(pad_id: String) -> String:
+	var r := pad_row(pad_id)
+	if str(r.get("place_text", "")) != "":
+		return content.text(str(r["place_text"]))
+	return place_name(str(r.get("site", "")))
+
+
 func place_name(place: String) -> String:
 	if place == "gate":
 		return content.text("place_gate")
@@ -460,6 +468,11 @@ func fac_row(pad_id: String) -> Dictionary:
 func pad_shown(pad_id: String) -> bool:
 	var r := pad_row(pad_id)
 	if not site_ready(r["site"]):
+		return false
+	# 0.10.29 (tracker #145): a pad that belongs to another (the campground's
+	# own bathroom) is offered once that one is ordered.
+	var after := str(r.get("after", ""))
+	if after != "" and pad_state(after) == "" and pad_state(pad_id) == "":
 		return false
 	if not pad_offered(pad_id):
 		return false
@@ -616,7 +629,7 @@ func catalog_options() -> Array:
 				if pr["facility"] != r["facility"] or not pad_shown(pr["id"]) or pad_state(pr["id"]) != "":
 					continue
 				out.append({"id": r["id"] + "@" + str(pr["id"]), "cat": r["id"], "pad": pr["id"], "price": price,
-					"label": content.text("ui_catalog_kit_line", {"name": content.text(r["name"]), "place": place_name(pr["site"]), "price": price}),
+					"label": content.text("ui_catalog_kit_line", {"name": content.text(r["name"]), "place": pad_place(str(pr["id"])), "price": price}),
 					"enabled": money.can_afford(price)})
 		else:
 			out.append({"id": r["id"], "cat": r["id"], "pad": "", "price": price,
@@ -634,7 +647,7 @@ func ordered_lines() -> Array:
 		var r := content.row("catalog", o["cat"])
 		var name := content.text(r["name"])
 		if str(o.get("pad", "")) != "":
-			name = content.text("ui_catalog_kit_for", {"name": name, "place": place_name(str(pad_row(o["pad"]).get("site", "")))})
+			name = content.text("ui_catalog_kit_for", {"name": name, "place": pad_place(str(o["pad"]))})
 		out.append({"id": "ordered:%d" % n, "label": content.text("ui_catalog_ordered", {"name": name}), "enabled": false})
 		n += 1
 	for w: Array in shelf_waiting:
@@ -2385,7 +2398,7 @@ func let_go(person: String) -> String:
 func jobs_for_custodian() -> Array:
 	var out := []
 	for pad: String in built_pads("bathroom"):
-		out.append({"key": pad, "label": content.text("fac_at", {"name": content.text("facility_bathroom"), "place": place_name(pad_row(pad)["site"])})})
+		out.append({"key": pad, "label": content.text("fac_at", {"name": content.text("facility_bathroom"), "place": pad_place(pad)})})
 	for t: Vector2i in things_with("trash"):
 		var pl := place_of(Vector2(t))
 		out.append({"key": "can:" + _tkey(t), "label": content.text("thing_at", {"name": content.text("item_trash_can"), "place": place_name(pl if pl != "" else _nearest_place_name(Vector2(t)))})})
@@ -2489,7 +2502,7 @@ func _check_grumbles() -> void:
 	for pad: String in week["filthy"]:
 		if int(week["filthy"][pad]) >= tuning.integer("chief.filthy_days") and built(pad):
 			week["grumbled"] = true
-			_send_letter(content.text("chief_grumble_bathroom", {"site": place_name(pad_row(pad)["site"])}))
+			_send_letter(content.text("chief_grumble_bathroom", {"site": pad_place(pad)}))
 			return
 	if int(week["badger_nights"]) >= tuning.integer("chief.badger_nights"):
 		week["grumbled"] = true

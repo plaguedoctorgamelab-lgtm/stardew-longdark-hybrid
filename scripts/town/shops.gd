@@ -355,7 +355,7 @@ func buy(place: String, kind: String, item: String) -> String:
 		s.message.emit(content.text("shop_bought_clothes", {"item": content.item_name(item).to_lower(), "price": price}))
 	else:
 		s.backpack.add(item, count)
-		s.message.emit(content.text("shop_bought", {"item": content.item_name(item).to_lower(), "price": price}))
+		s.message.emit(content.text("shop_bought", {"item": content.item_word(item), "price": price}))
 		if place == Bookshop.PLACE:
 			var said := s.quill.on_bought(item)
 			if said != "":

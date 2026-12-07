@@ -1,0 +1,51 @@
+extends SceneTree
+## Lab probe for tracker #142 (passed out in town, then the game crashed):
+## stands on Main Street (or in a town room) past the end of the day, lets
+## the ranger collapse the usual way, then plays on a few seconds, printing
+## the state. Not part of the automated tests.
+## Run: godot --headless --path . -s tests/support/probe_town_collapse.gd -- [room]
+
+var main: Node
+
+
+func _initialize() -> void:
+	create_timer(120.0).timeout.connect(func() -> void: quit(2))
+	main = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	_run()
+
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	var room := args[0] if args.size() > 0 else ""
+	for i in 5:
+		await process_frame
+	var s: GameSession = main.session
+	s.save_path = "user://probe_collapse.json"
+	s.set_ranger_name("Robin")
+	main._begin()
+	main.dialog.visible = false
+	if not s.town_open:
+		s.open_town()
+	s.enter_town()
+	if room != "":
+		s.enter_town_room(room)
+	s.debug_set_time(s.tuning.integer("time.day_end_minute") - 2)
+	print("before: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "'")
+	s.collapsed.connect(func(_t: String) -> void: print("COLLAPSED"))
+	if main.choice_screen.visible:
+		main.choice_screen.close()
+	main.dialog.visible = false
+	s.collapse()
+	for i in 600:
+		await process_frame
+		if main.dialog.visible:
+			main._close_dialog(true)
+		if s.location != "" and i % 60 == 0:
+			print("after: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "' clock ", s.clock.time_text())
+	# Walk about: out of the station.
+	s.leave_building()
+	for i in 120:
+		await process_frame
+	print("walked out: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "' outdoor ", s.outdoor_pos, " town_pos ", s.town_pos)
+	quit(0)

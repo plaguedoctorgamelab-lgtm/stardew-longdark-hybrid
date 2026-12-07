@@ -93,3 +93,10 @@ func fill(s: String) -> String:
 
 func item_name(item_id: String) -> String:
 	return text(row("items", item_id).get("name", item_id))
+
+
+## An item's name inside a sentence: lower case, but a book keeps its title's
+## capitals (0.10.29: "Bought miss pennywhistle...").
+func item_word(item_id: String) -> String:
+	var n := item_name(item_id)
+	return n if str(row("items", item_id).get("kind", "")) == "book" else n.to_lower()

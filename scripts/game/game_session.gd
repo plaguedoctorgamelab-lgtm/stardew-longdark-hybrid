@@ -203,6 +203,9 @@ var _pastime_pick: String = ""
 var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
 var _move_choice: String = ""         # Town Engine: a moved plan's choice, offered once its line is read
+## 0.10.29 (tracker #141, #143): a sign over someone's head is heard before a
+## gift is given: person -> the day a sign was talked through first.
+var _sign_heard: Dictionary = {}
 var _more_person: String = ""         # Town Engine: whose queue "Anything else?" offers next
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
@@ -560,6 +563,11 @@ func from_dict(d: Dictionary) -> void:
 	# Phase 4: a save from before the town has none of it.
 	town.from_dict(d.get("town", {}))
 	in_town = bool(r.get("in_town", false))
+	# 0.10.29 (tracker #142): a save from passing out in town had the ranger
+	# both in town and in a park bed; the bed wins.
+	if in_town and location != "":
+		in_town = false
+		town_inside = ""
 	# A save from before 0.6.7 found the road already open.
 	town_open = bool(r.get("town_open", true)) or in_town
 	var tp: Array = r.get("town_pos", [town.entry.x, town.entry.y])
@@ -1324,6 +1332,16 @@ func collapse() -> void:
 	collapse_count += 1
 	survey_steps_left = 0
 	pending_confirm = ""
+	# 0.10.29 (tracker #142): passing out in town, the ranger is carried home
+	# through the gate: out of town first, so the bed is the park's nearest
+	# and the screen isn't left drawing a town room around a park bed.
+	if in_town:
+		cancel_talk()
+		in_town = false
+		town_inside = ""
+		outdoor_pos = gate_front()
+		_last_tile = Vector2i(-9999, -9999)
+		town_changed.emit(false)
 	var bed := nearest_bed()
 	wellbeing.on_sleep(wellbeing.place_of_bed(bed), true)
 	clock.start_next_day(tuning.integer("collapse.wake_minute"))
@@ -1844,11 +1862,16 @@ func mailbox_pos() -> Vector2:
 ## doorway all come here (Talking and Favors spec: one way to talk).
 ## Dialog Rework (0.10.27): they speak first, then the row. Holding
 ## something giftable, a right-click gives it instead.
-func _talk_to(person: String) -> void:
+func _talk_to(person: String, talk_only: bool = false) -> void:
 	var held := selected_item()
-	if convo.giftable(person, held):
+	if not talk_only and convo.giftable(person, held) and not sign_first(person):
 		gift_held(person, held)
 		return
+	# 0.10.29 (tracker #144): an "Anything else?" left over from an earlier
+	# talk belongs to that talk; it never follows someone else's.
+	_more_person = ""
+	# A talk hears out any sign they have up today (sign_first).
+	_sign_heard[person] = clock.absolute_day()
 	if content.has("townsfolk", person):
 		convo.begin(person)
 	else:
@@ -1916,6 +1939,7 @@ func show_row() -> void:
 func cancel_talk() -> void:
 	convo.end()
 	_pending_reply = {}
+	_more_person = ""
 	_move_choice = ""
 	favor_offer = ""
 	_reading_offer = false
@@ -2726,7 +2750,24 @@ func _use_in_town() -> void:
 				return
 	if person == "" or item == "":
 		return
+	# 0.10.29: a sign up over their head is talked through before a gift.
+	if convo.giftable(person, item) and sign_first(person):
+		_talk_to(person, true)
+		return
 	_give_to(person, item)
+
+
+## 0.10.29 (tracker #141, #143): someone with a sign up (a favor to ask, a
+## thank-you, news, something odd) is talked to first, whatever the ranger
+## is holding; once a day each. After that, a click gives the gift.
+## Holding a gift used to give it at once, and the favor was never asked.
+func sign_first(person: String) -> bool:
+	if not content.has("townsfolk", person):
+		return false
+	if meet.sign_of(person) == "" or int(_sign_heard.get(person, -1)) == clock.absolute_day():
+		return false
+	_sign_heard[person] = clock.absolute_day()
+	return true
 
 
 ## Dialog Rework: holding something giftable, a right-click gives it. Their
@@ -2734,6 +2775,7 @@ func _use_in_town() -> void:
 ## use up the day's chat.
 func gift_held(person: String, item: String) -> void:
 	convo.end()
+	_more_person = ""
 	_gift_in_box = true
 	_give_to(person, item)
 	_gift_in_box = false
@@ -6738,7 +6780,9 @@ func answer_list(kind: String, option_id: String) -> String:
 				if MooseBeaver.is_staff(who):
 					mb.talk(who)
 					return "close"
-				_talk_to(who)
+				# 0.10.29: "Talk" picked from the counter's menu talks; it
+				# never gives what's in hand.
+				_talk_to(who, true)
 				return "close"
 			"buy":
 				return "buy:" + place
