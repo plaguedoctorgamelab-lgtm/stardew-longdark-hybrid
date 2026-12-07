@@ -499,6 +499,23 @@
    },
    "drift": "gate_fire",
    "_gf": "0.10.21"
+  },
+  {
+   "id": "eat_out",
+   "threads": {
+    "heart": 0.15,
+    "body": 0.05
+   },
+   "full": 60,
+   "places": [
+    "eatery"
+   ],
+   "social": true,
+   "vignettes": {
+    "any": "eat_percolator_morning"
+   },
+   "drift": "eat_percolator",
+   "_eo": "0.10.31"
   }
  ]
 }

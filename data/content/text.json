@@ -22787,6 +22787,11 @@
    "id": "place_gate_camp",
    "text": "the gate campground",
    "_fx29": "0.10.29"
+  },
+  {
+   "id": "pt_eat_out",
+   "text": "Eat out",
+   "_eo": "0.10.31"
   }
  ]
 }

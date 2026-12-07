@@ -6833,6 +6833,9 @@ func answer_list(kind: String, option_id: String) -> String:
 			shops.sell(place, item)
 		else:
 			shops.buy(place, how, item)
+			# 0.10.31: a meal taken in plays as a vignette; the list closes.
+			if how == "here" and pastimes.is_active():
+				return "close"
 		return ""
 	if kind == "yr_stall":
 		if option_id == "back":

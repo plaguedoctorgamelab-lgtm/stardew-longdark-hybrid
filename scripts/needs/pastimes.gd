@@ -305,6 +305,48 @@ func begin(id: String, minutes: int) -> bool:
 	return true
 
 
+## 0.10.31 (tracker #140, Art Request 41): a meal or a drink taken in at
+## the Percolator, Casa Luna or Moose & Beaver plays as a vignette for as long
+## as an hour's shower ("eat_out", minutes from tuning). Which picture: by
+## the place, the hour and the weather.
+func begin_meal(place: String) -> bool:
+	var g := s()
+	if not active.is_empty() or not EAT_OUT.has(place):
+		return false
+	var vig := meal_picture(place)
+	var drift := "eat_" + place
+	active = {"id": "eat_out", "place": "town", "left": maxi(10, int(w("eat_out_minutes"))), "done": 0, "vignette": "vig_" + vig,
+		"touch": str(EAT_TOUCH.get(vig, "steam")), "drift": drift, "since": 0, "book": "", "day": g.clock.absolute_day(), "eatery": place}
+	started.emit()
+	return true
+
+
+const EAT_OUT := ["percolator", "casa_luna", "moose_beaver"]
+const EAT_TOUCH := {"eat_percolator_morning": "steam", "eat_percolator_cold": "window_snow", "eat_takeaway_bench": "leaves",
+	"eat_casa_luna_lunch": "steam", "eat_casa_luna_supper": "lamp", "eat_mb_lunch": "steam", "mb_booth_night": "window_snow"}
+
+
+## The picture for a meal taken in here now.
+func meal_picture(place: String) -> String:
+	var g := s()
+	var m := g.clock.minute
+	var night := Daylight.is_night(tuning, g.clock.season_name(), m)
+	match place:
+		"percolator":
+			var cold := g.clock.season_name() == "winter" or g.current_weather() in ["rain", "storm", "snow", "blizzard", "sleet"]
+			if cold:
+				return "eat_percolator_cold"
+			# A fine afternoon: out on the bench with it, across from the green.
+			if m >= 12 * 60 and not night:
+				return "eat_takeaway_bench"
+			return "eat_percolator_morning"
+		"casa_luna":
+			return "eat_casa_luna_lunch" if m < 16 * 60 else "eat_casa_luna_supper"
+		"moose_beaver":
+			return "mb_booth_night" if night else "eat_mb_lunch"
+	return "eat_percolator_morning"
+
+
 func is_active() -> bool:
 	return not active.is_empty()
 

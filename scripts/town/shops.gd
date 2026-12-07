@@ -341,13 +341,19 @@ func buy(place: String, kind: String, item: String) -> String:
 		if str(fp.get("item", "")) == item and rng.randf() < float(fp["chance"]):
 			s.needs.eat(food)
 			s.message.emit(content.text("shop_free_plate"))
-		s.pass_minutes(int(r.get("here_minutes", 0)))
+		# 0.10.31 (tracker #140): at the three eateries the meal plays as a
+		# vignette, an hour like a shower; elsewhere the old few minutes.
+		var vignette := s.pastimes.active.is_empty() and Pastimes.EAT_OUT.has(place)
+		if not vignette:
+			s.pass_minutes(int(r.get("here_minutes", 0)))
 		var said := s.meal_eaten(item, food)
 		if said != "":
 			s.message.emit(said)
 		if place == MooseBeaver.PLACE:
 			for l: String in s.mb.on_meal(item, kind):
 				s.message.emit(l)
+		if vignette:
+			s.pastimes.begin_meal(place)
 	elif clothes:
 		# Clothes go with the spare clothes, not the backpack: R to put them on.
 		for i in count:

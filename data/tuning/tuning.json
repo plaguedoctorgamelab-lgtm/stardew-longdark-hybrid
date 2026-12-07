@@ -1554,6 +1554,7 @@
     "water_tiles": 2,
     "bath_tiles": 4,
     "drift_every": 30,
+    "eat_out_minutes": 60,
     "drift_chance": 0.8,
     "after_chance": 0.6,
     "nap_energy": 40,

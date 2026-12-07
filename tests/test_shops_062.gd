@@ -159,7 +159,10 @@ func test_eating_here_and_taking_away(t: TestCase) -> void:
 	s.answer_list("buy:casa_luna", "here:pozole")
 	t.equal(s.park.money.wallet, w - 20, "pozole is 20g")
 	t.check(s.needs.energy > 100 and s.needs.warmth >= 40, "+100 energy, +40 warmth, eaten at a table")
-	t.check(s.clock.minute >= m + 30, "a meal takes half an hour")
+	# 0.10.31 (tracker #140): eaten in, it plays as a vignette for an hour.
+	t.check(s.pastimes.is_active(), "the meal plays as a vignette")
+	s.pastimes.end(true)
+	t.check(s.clock.minute >= m + 60, "a meal eaten in takes an hour")
 	s.answer_list("buy:casa_luna", "away:tamales")
 	t.equal(s.park.money.wallet, w - 20 - 20, "to take away costs 2g more")
 	t.equal(s.backpack.count("tamales"), 1, "wrapped in the backpack")

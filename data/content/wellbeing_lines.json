@@ -4566,6 +4566,174 @@
    "slot": "diner",
    "text": "Steam from the mug fogs the glass a little.",
    "_7d": "0.10.9"
+  },
+  {
+   "id": "drift.eat_percolator.1",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "Wren tops up your mug without asking.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_percolator.2",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "The bell over the door rings, and someone stamps their boots on the mat.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_percolator.3",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "The espresso machine hisses like it has opinions.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_percolator.4",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "Somebody at the next table is doing the crossword in pen.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_percolator.5",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "A tray of something fresh comes out of the back, and the whole room looks up.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_percolator.6",
+   "kind": "drift",
+   "slot": "eat_percolator",
+   "text": "Outside, the street goes about its morning without you, for once.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.1",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "Rosa sets down a little dish you didn't order. \"For the road,\" she says. You aren't on the road.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.2",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "Something sizzles in the kitchen, and the smell gets there before the sound.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.3",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "Teo sweeps past with a tray held very carefully.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.4",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "The papel picado stirs when the door opens.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.5",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "The radio in the kitchen plays a song Rosa sings along to, half a beat ahead.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_casa_luna.6",
+   "kind": "drift",
+   "slot": "eat_casa_luna",
+   "text": "You find you've slowed down. Nobody here eats in a hurry.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.1",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "The jukebox changes its mind and plays something else.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.2",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "The moose over the counter watches your fries with interest.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.3",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "Somebody at the counter tells the same fishing story for the third time.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.4",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "The float fizzes quietly to itself.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.5",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "The booth's vinyl squeaks every time you lean back. It's sort of nice.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "drift.eat_moose_beaver.6",
+   "kind": "drift",
+   "slot": "eat_moose_beaver",
+   "text": "Late on, the room gets quiet in the way only diners do.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "after.eat_out.1",
+   "kind": "after",
+   "slot": "eat_out",
+   "text": "You leave a little more on the table than you meant to.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "after.eat_out.2",
+   "kind": "after",
+   "slot": "eat_out",
+   "text": "You head back out, warm all the way through.",
+   "draft": true,
+   "_eo": "0.10.31"
+  },
+  {
+   "id": "after.eat_out.3",
+   "kind": "after",
+   "slot": "eat_out",
+   "text": "Full, and in no hurry at all.",
+   "draft": true,
+   "_eo": "0.10.31"
   }
  ]
 }

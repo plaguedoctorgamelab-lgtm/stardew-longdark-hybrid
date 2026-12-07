@@ -16,6 +16,9 @@ const SPOTS := {
 	"vig_read_stove": Vector2(0.72, 0.64), "vig_nap": Vector2(0.79, 0.66), "vig_campfire": Vector2(0.86, 0.83),
 	"vig_cooking": Vector2(0.40, 0.30), "vig_shower": Vector2(0.80, 0.40), "vig_slow_morning": Vector2(0.56, 0.58),
 	"vig_sit_quietly": Vector2(0.36, 0.40), "vig_letters": Vector2(0.83, 0.48),
+	# Art Request 41: over the mug, the bowl, the fries; Casa Luna's lamp.
+	"vig_eat_percolator_morning": Vector2(0.54, 0.64), "vig_eat_casa_luna_lunch": Vector2(0.44, 0.68),
+	"vig_eat_mb_lunch": Vector2(0.63, 0.76), "vig_eat_casa_luna_supper": Vector2(0.585, 0.29),
 }
 
 var session: GameSession

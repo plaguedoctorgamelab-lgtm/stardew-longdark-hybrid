@@ -133,6 +133,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.31 (7 December 2026): eating out (tracker #140, Art Request 41)
+
+Mark's six pictures are in (`tools/cut_ar41.py`). A meal or a drink bought to eat here at the Percolator, Casa Luna or Moose & Beaver now plays as a vignette, for an hour, the same as an hour's shower (`pastimes.eat_out_minutes`), with a small lift to Heart and lines that drift up while you eat. Takeaways play nothing.
+
+- The Percolator: coffee and a cinnamon roll in the window in the morning; out on the bench across from the green on a fine afternoon; cocoa by the snowy window in winter or bad weather.
+- Casa Luna: soup at lunch, supper under the papel picado from 4 pm.
+- Moose & Beaver: a burger in the booth by day, the booth at night after dark.
+
 ### 0.10.30 (7 December 2026): Art Request 41, eating out (tracker #140)
 
 `docs/art/art_request_41_eating_out.md`: six vignettes for a meal or drink taken inside the Percolator, Casa Luna or Moose & Beaver (and one for the bench outside), with four questions and the lab's suggested answers. Tracker #139 closed: fixed by the Dialog Rework in 0.10.27.
