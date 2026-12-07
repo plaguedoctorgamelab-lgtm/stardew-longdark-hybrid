@@ -133,6 +133,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.30 (7 December 2026): Art Request 41, eating out (tracker #140)
+
+`docs/art/art_request_41_eating_out.md`: six vignettes for a meal or drink taken inside the Percolator, Casa Luna or Moose & Beaver (and one for the bench outside), with four questions and the lab's suggested answers. Tracker #139 closed: fixed by the Dialog Rework in 0.10.27.
+
 ### 0.10.29 (7 December 2026): favors, passing out in town, and more (tracker #141-#145)
 
 Lab probes `tests/support/probe_favor_talk.gd`, `probe_room_people.gd` and `probe_town_collapse.gd` replay the reports' saves.

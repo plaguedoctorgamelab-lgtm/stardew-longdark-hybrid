@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "7 December 2026",
- "now": "0.10.29: tracker #141-#145: favors asked before gifts, no leftover \"Anything else?\", passing out in town, the campground bathroom.",
+ "now": "0.10.30: Art Request 41, eating out (tracker #140): six restaurant vignettes; built when the sheet comes back.",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
