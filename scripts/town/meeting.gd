@@ -145,13 +145,17 @@ func sign_of(p: String) -> String:
 		return "heart"
 	if g.favors.ask_offer(p) != "":
 		return "basket"
-	if g.talking != null and g.talking.has_news(p):
+	# 0.10.33 (#147): one piece of news a day; then the "..." comes down.
+	var told := g.talking != null and g.talking.told_news_today(p)
+	if g.talking != null and g.talking.has_news(p) and not told:
 		return "bubble"
 	if g.talking != null and g.talking.has_odd(p):
 		return "question"
 	# Something still waiting in their queue from last time.
 	if g.ledger != null and g.ledger.has_queue(p):
 		var kind := str((g.ledger.queue[p] as Array)[0]["kind"])
+		if kind == "news" and told:
+			return ""
 		return str({"plan": "heart", "thanks": "heart", "favor": "basket", "news": "bubble", "odd": "question"}.get(kind, ""))
 	return ""
 

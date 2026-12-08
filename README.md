@@ -133,6 +133,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.33 (8 December 2026): the "..." comes down (tracker #147)
+
+The "..." (news) sign never came down: every time you talked, there was one more piece of news, so it looked as if nothing happened. Now someone tells you one piece of news a day, and then the sign comes down (or changes to whatever else they have, such as a "?") until tomorrow. This carries over a save.
+
 ### 0.10.32 (8 December 2026): favor reminders (tracker #146)
 
 Bev's "..." sign was news, not a favor: her favor, Settle It, was already on the clipboard, and people ask one at a time. Two fixes came out of it:

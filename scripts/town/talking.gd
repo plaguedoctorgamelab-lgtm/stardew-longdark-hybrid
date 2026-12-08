@@ -25,6 +25,7 @@ var stories: Dictionary = {}       # story id -> day earned
 var told: Dictionary = {}          # "story:person" -> day told
 var news: Array = []               # [{id, event, day, args}]: public happenings spreading
 var heard: Dictionary = {}         # "news id:person" -> true: they've brought it up
+var news_day: Dictionary = {}      # 0.10.33 (#147): person -> the day they last told you news; the "..." comes down till tomorrow
 var memory_said: Dictionary = {}   # memory line id -> true
 var circles: Dictionary = {}       # topic -> [{who, x, y, r}]: rumor circles on the map
 var narrowed: Dictionary = {}      # topic -> {x, y, r}: the overlap of its circles
@@ -501,6 +502,11 @@ func has_news(person: String) -> bool:
 	return not _news_for(person).is_empty()
 
 
+## 0.10.33 (#147): told you a piece of news today already.
+func told_news_today(person: String) -> bool:
+	return int(news_day.get(person, -1)) == _day()
+
+
 func _grape_row(event: String) -> Dictionary:
 	var g := s()
 	var kind := event.get_slice(":", 0)
@@ -514,6 +520,7 @@ func news_line(person: String) -> String:
 	if n.is_empty():
 		return ""
 	heard[str(n["id"]) + ":" + person] = true
+	news_day[person] = _day()
 	var r := _grape_row(str(n["event"]))
 	var lines: Dictionary = r.get("lines", {})
 	var subject := str(n["event"]).get_slice(":", 1)
@@ -790,7 +797,7 @@ func to_dict() -> Dictionary:
 	return {"topics": topics.duplicate(), "asked": asked.duplicate(), "said": said.duplicate(), "stories": stories.duplicate(), "told": told.duplicate(),
 		"news": news.duplicate(true), "heard": heard.keys(), "memory_said": memory_said.keys(), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
-		"flags": flags.keys(), "first_snow": first_snow.duplicate()}
+		"flags": flags.keys(), "first_snow": first_snow.duplicate(), "news_day": news_day.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -822,6 +829,9 @@ func from_dict(d: Dictionary) -> void:
 	first_snow = {}
 	for k: String in d.get("first_snow", {}):
 		first_snow[k] = int(d["first_snow"][k])
+	news_day = {}
+	for k: String in d.get("news_day", {}):
+		news_day[k] = int(d["news_day"][k])
 
 
 func new_game() -> void:
