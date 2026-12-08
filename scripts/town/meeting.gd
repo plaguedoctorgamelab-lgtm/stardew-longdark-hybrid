@@ -145,12 +145,13 @@ func sign_of(p: String) -> String:
 		return "heart"
 	if g.favors.ask_offer(p) != "":
 		return "basket"
-	# 0.10.33 (#147): one piece of news a day; then the "..." comes down.
+	# 0.10.35 (#147): the sign shows the most important thing they have,
+	# something odd before news; one piece of news a day (0.10.33).
 	var told := g.talking != null and g.talking.told_news_today(p)
-	if g.talking != null and g.talking.has_news(p) and not told:
-		return "bubble"
 	if g.talking != null and g.talking.has_odd(p):
 		return "question"
+	if g.talking != null and g.talking.has_news(p) and not told:
+		return "bubble"
 	# Something still waiting in their queue from last time.
 	if g.ledger != null and g.ledger.has_queue(p):
 		var kind := str((g.ledger.queue[p] as Array)[0]["kind"])

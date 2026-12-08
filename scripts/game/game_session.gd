@@ -1907,27 +1907,30 @@ func _talk_to(person: String, talk_only: bool = false) -> void:
 func _again(person: String) -> void:
 	var sign := meet.sign_of(person)
 	meet.on_talk(person)
-	var text := ""
-	var fo := favors.ask_offer(person) if sign == "basket" else ""
+	# 0.10.35 (#147): a sign up, everything they have comes out at once,
+	# most important first, and the sign comes down.
+	var said: Array[String] = []
+	var fo := favors.ask_offer(person) if sign != "" else ""
 	if fo != "":
 		favor_offer = fo
 		quill.on_favor_offered(person)
-		text = content.text("te_favor_lead")
-	elif sign == "bubble":
-		text = talking.news_line(person)
-	elif sign == "question":
-		text = talking.odd_line(person)
-	elif sign == "heart" and ledger.moving(person).is_empty() and not ledger.has_queue(person):
-		text = content.text("te_thanks", {"name": shops.first_name(person)})
-	if text == "" and ledger.has_queue(person):
-		text = str(ledger.take(person, _sign_kind(sign)).get("text", ""))
+		said.append(content.text("te_favor_lead"))
+	if sign == "heart" and ledger.moving(person).is_empty() and not ledger.has_queue(person):
+		said.append(content.text("te_thanks", {"name": shops.first_name(person)}))
+	if sign != "":
+		var items: Array = []
+		for line: String in talking.odd_lines(person):
+			items.append({"kind": "odd", "text": line})
+		if talking.has_news(person) and not talking.told_news_today(person):
+			items.append({"kind": "news", "text": talking.news_line(person)})
+		ledger.enqueue(person, items.filter(func(it: Dictionary) -> bool: return str(it["text"]) != ""))
+		said.append_array(_drain(person))
+	var text := PARA.join(said)
 	if text == "":
 		text = convo.again_line(person)
 	var remind := _favor_reminder(person) if fo == "" else ""
 	if remind != "":
-		text += "
-
-" + remind
+		text += PARA + remind
 	_say(person, text)
 
 
@@ -2305,11 +2308,15 @@ func _chat(person: String) -> void:
 		talk["text"] = str(talk.get("text", "")) + "\n\n" + cubby
 	if sign == "heart" and not first:
 		items.append({"kind": "thanks", "text": content.text("te_thanks", {"name": shops.first_name(person)})})
-	for e: Array in [["favor", favors.note_down_line(person)], ["favor", favors.another_waiting(person)], ["news", talking.news_line(person) if not first else ""],
+	for e: Array in [["favor", favors.note_down_line(person)], ["favor", favors.another_waiting(person)], ["news", talking.news_line(person) if not first and not talking.told_news_today(person) else ""],
 			["thanks", talking.memory_line(person) if not first else ""], ["plan", slow.missed_line(person)], ["thanks", slow.card_line(person)],
-			["plan", slow.missed_hour_line(person)], ["odd", weird.gus_line() if person == "gus" else ""], ["odd", talking.odd_line(person) if sign == "question" else ""]]:
+			["plan", slow.missed_hour_line(person)], ["odd", weird.gus_line() if person == "gus" else ""]]:
 		if str(e[1]) != "":
 			items.append({"kind": e[0], "text": e[1]})
+	# 0.10.35 (#147): every odd thing they saw, in the same talk.
+	if not first:
+		for line: String in talking.odd_lines(person):
+			items.append({"kind": "odd", "text": line})
 	# Hester and Books: Hester's gossip, Agnes's folder, Hester's errands,
 	# a borrowed book going back.
 	if not first:
@@ -2326,21 +2333,21 @@ func _chat(person: String) -> void:
 	favor_offer = favors.ask_offer(person)
 	if favor_offer != "":
 		quill.on_favor_offered(person)
-	# Town Engine: one thing per conversation. What they'd tell the ranger
-	# waits in their queue; the sign's item comes first, before small talk.
+	# 0.10.35 (#147): everything they have to say comes first, all in one
+	# talk, most important first (a favor, thanks, something odd, news), and
+	# then their sign comes down. (It was one thing per conversation, which
+	# turned "..." into "?" into "..." and hid the favor behind gossip.)
 	if content.has("townsfolk", person) and not first:
 		ledger.enqueue(person, items)
-		if sign == "basket" and favor_offer != "":
-			talk["text"] = (greet + "\n\n" if greet != "" else "") + content.text("te_favor_lead")
-			_pending_reply = {}
-		else:
-			var top := ledger.take(person, _sign_kind(sign))
-			if not top.is_empty():
-				if sign != "":
-					talk["text"] = (greet + "\n\n" if greet != "" else "") + str(top["text"])
-					_pending_reply = {}
-				else:
-					talk["text"] = str(talk.get("text", "")) + "\n\n" + str(top["text"])
+		var said := _drain(person)
+		if favor_offer != "":
+			said.push_front(content.text("te_favor_lead"))
+		if not said.is_empty():
+			if sign != "" or favor_offer != "":
+				talk["text"] = (greet + PARA if greet != "" else "") + PARA.join(said)
+				_pending_reply = {}
+			else:
+				talk["text"] = str(talk.get("text", "")) + PARA + PARA.join(said)
 		_more_person = person
 	else:
 		for it: Dictionary in items:
@@ -2349,9 +2356,7 @@ func _chat(person: String) -> void:
 	# once a day, so the clipboard isn't the only place it lives.
 	var remind := _favor_reminder(person) if not first and favor_offer == "" else ""
 	if remind != "":
-		talk["text"] = str(talk.get("text", "")) + "
-
-" + remind
+		talk["text"] = str(talk.get("text", "")) + PARA + remind
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
 	townsperson_spoke.emit(talk)
@@ -2368,6 +2373,21 @@ func _favor_reminder(person: String) -> String:
 	_favor_reminded[person] = clock.absolute_day()
 	var note := content.text("fvnote_" + fav) if content.has("text", "fvnote_" + fav) else ""
 	return content.text("fv_remind", {"name": shops.first_name(person), "favor": str(jobs.def(fav)["name"]), "note": note}).strip_edges()
+
+
+## 0.10.35 (#147): everything in their queue, most important first; told,
+## so their sign comes down.
+func _drain(person: String) -> Array[String]:
+	var out: Array[String] = []
+	while ledger.has_queue(person):
+		var it := ledger.take(person, "")
+		if it.is_empty():
+			break
+		out.append(str(it["text"]))
+	return out
+
+
+const PARA := "\n\n"
 
 
 ## The queue kind a sign promises.

@@ -9,7 +9,7 @@ func test_news_bubble_comes_down(t: TestCase) -> void:
 	s.from_dict(rep["save"])
 	s.debug_set_time(16 * 60 + 40)
 	s.enter_town()
-	t.equal(s.meet.sign_of("pip"), "bubble", "Pip has news")
+	t.check(s.talking.has_news("pip"), "Pip has news")
 	s._talk_to("pip")
 	s.cancel_talk()
 	t.check(s.meet.sign_of("pip") != "bubble", "heard her news: the ... comes down")

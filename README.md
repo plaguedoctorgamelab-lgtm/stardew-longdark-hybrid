@@ -133,6 +133,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.35 (8 December 2026): signs first, all at once (tracker #147)
+
+A sign over someone's head now means "I have something to tell you", and it comes first. Press X and they say everything they have in one go, most important first: a favor to ask, thanks, anything odd they've seen, then news. Then the sign comes down. Before, it was one thing per conversation (Town Engine), so a "..." turned into a "?" and back again and the favor waited behind the gossip.
+
+- The sign shows the most important thing they have: a "?" (something odd) comes before "..." (news).
+- Hester's "Books are restless in {season}" now says the season.
+- `tests/support/probe_signs_once.gd` replays a report's save and talks to everyone with a sign.
+
 ### 0.10.34 (8 December 2026): what the signs mean (tracker #147)
 
 The first time you walk up to someone with a sign over their head, a tip says what each sign means and to press X: a basket for a favor, "..." for news, a heart for a thank-you, "?" for something odd. The words under their name are a little clearer ("has news for you"). `tools/gen_fixes_01033.py` now tops the content chain.

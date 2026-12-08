@@ -62,6 +62,9 @@ func _day() -> int:
 
 
 func _fill(text: String) -> String:
+	# 0.10.35: "Books are restless in {season}" came out raw.
+	if text.contains("{season}"):
+		text = text.replace("{season}", s().clock.season_name())
 	return s().content.fill(text)
 
 
@@ -582,6 +585,18 @@ func odd_line(person: String) -> String:
 	if g.current_weather() == "fog" and int(asked.get(person + ":q_odd", -1)) != _day() and g.content.has("dialogue", "tf_fog_" + person):
 		return ask(person, "q_odd")
 	return ""
+
+
+## 0.10.35 (#147): every odd thing they have to say, so one talk hears them
+## all and the "?" comes down.
+func odd_lines(person: String) -> Array[String]:
+	var out: Array[String] = []
+	while has_odd(person) and out.size() < 4:
+		var line := odd_line(person)
+		if line == "":
+			break
+		out.append(line)
+	return out
 
 
 func has_odd(person: String) -> bool:

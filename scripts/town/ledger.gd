@@ -353,7 +353,7 @@ func fresh_days(event_kind: String) -> int:
 
 # --- what they want to tell the ranger: one thing per conversation ------------------------
 
-const QUEUE_ORDER := ["plan", "thanks", "favor", "news", "odd", "small"]
+const QUEUE_ORDER := ["plan", "thanks", "favor", "odd", "news", "small"]  # 0.10.35 (#147): something odd before gossip
 var queue: Dictionary = {}   # person -> [{kind, text, day}]
 
 

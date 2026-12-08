@@ -217,20 +217,18 @@ func test_old_saves_have_heard_everything_that_happened(t: TestCase) -> void:
 	t.check(s2.ledger.knows("gus", "event:badger"), "an old save: everyone has heard what already happened")
 
 
-func test_one_thing_per_conversation(t: TestCase) -> void:
+## 0.10.35 (tracker #147): was "one thing per conversation"; now everything
+## they have comes out in one talk, most important first, and is told once.
+func test_everything_in_one_talk(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var spoke := _talker(s)
 	s.clock.minute = 600
 	s.ledger.enqueue("gus", [{"kind": "news", "text": "News one."}, {"kind": "odd", "text": "Odd two."}])
 	s._chat("gus")
 	var first := str(spoke[-1]["text"])
-	t.check(first.contains("News one.") and not first.contains("Odd two."), "the top item only: %s" % first)
-	var asked: Array = []
-	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: asked.append([k, o]))
-	s.after_talk()
-	t.check(asked.any(func(a: Array) -> bool: return str(a[0]) == "more:gus"), "then Anything else? or See you later")
-	s.answer_choice("more:gus", "more")
-	t.check(str(spoke[-1]["text"]).contains("Odd two."), "Anything else? brings the next")
+	t.check(first.contains("News one.") and first.contains("Odd two."), "both at once: %s" % first)
+	t.check(first.find("Odd two.") < first.find("News one."), "the odd thing first")
+	t.check(not s.ledger.has_queue("gus"), "nothing left waiting")
 	s._chat("gus")
 	t.check(not str(spoke[-1]["text"]).contains("News one.") and not str(spoke[-1]["text"]).contains("Odd two."), "nothing told twice")
 
