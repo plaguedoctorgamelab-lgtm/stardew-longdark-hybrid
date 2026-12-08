@@ -489,8 +489,9 @@ func _news_for(person: String) -> Dictionary:
 			continue
 		if _grape_row(str(n["event"])).is_empty():
 			continue
-		# Hester and Books: nobody gossips to someone about their own book chat.
-		if str(n["event"]).begins_with("book_chat:") and str(n["event"]).get_slice(":", 1) == person:
+		# Nobody gossips to someone about themselves: their own book chat, the
+		# favor you did them (0.10.32, #146: "I heard you did Bev a favor").
+		if str(n["event"]).get_slice(":", 1) == person:
 			continue
 		return n
 	return {}

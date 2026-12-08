@@ -206,6 +206,7 @@ var _move_choice: String = ""         # Town Engine: a moved plan's choice, offe
 ## 0.10.29 (tracker #141, #143): a sign over someone's head is heard before a
 ## gift is given: person -> the day a sign was talked through first.
 var _sign_heard: Dictionary = {}
+var _favor_reminded: Dictionary = {}  # 0.10.32 (#146): person -> day they last reminded you of their open favor
 var _more_person: String = ""         # Town Engine: whose queue "Anything else?" offers next
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
@@ -1922,6 +1923,11 @@ func _again(person: String) -> void:
 		text = str(ledger.take(person, _sign_kind(sign)).get("text", ""))
 	if text == "":
 		text = convo.again_line(person)
+	var remind := _favor_reminder(person) if fo == "" else ""
+	if remind != "":
+		text += "
+
+" + remind
 	_say(person, text)
 
 
@@ -2339,9 +2345,29 @@ func _chat(person: String) -> void:
 	else:
 		for it: Dictionary in items:
 			talk["text"] = str(talk.get("text", "")) + "\n\n" + str(it["text"])
+	# 0.10.32 (#146): doing a favor of theirs, they remind you what it was,
+	# once a day, so the clipboard isn't the only place it lives.
+	var remind := _favor_reminder(person) if not first and favor_offer == "" else ""
+	if remind != "":
+		talk["text"] = str(talk.get("text", "")) + "
+
+" + remind
 	# Esme at her open caravan offers a reading once her line is read.
 	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
 	townsperson_spoke.emit(talk)
+
+
+## 0.10.32 (#146): "Any luck with that favor?" and the favor in their words,
+## for someone whose favor is open; once a day each. "" otherwise.
+func _favor_reminder(person: String) -> String:
+	if not content.has("townsfolk", person):
+		return ""
+	var fav := favors.open_favor_of(person)
+	if fav == "" or int(_favor_reminded.get(person, -1)) == clock.absolute_day():
+		return ""
+	_favor_reminded[person] = clock.absolute_day()
+	var note := content.text("fvnote_" + fav) if content.has("text", "fvnote_" + fav) else ""
+	return content.text("fv_remind", {"name": shops.first_name(person), "favor": str(jobs.def(fav)["name"]), "note": note}).strip_edges()
 
 
 ## The queue kind a sign promises.

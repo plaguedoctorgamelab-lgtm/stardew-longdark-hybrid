@@ -22792,6 +22792,11 @@
    "id": "pt_eat_out",
    "text": "Eat out",
    "_eo": "0.10.31"
+  },
+  {
+   "id": "fv_remind",
+   "text": "{name} leans in. \"Any luck with that favor? {favor}.\" {note}",
+   "_fx32": "0.10.32"
   }
  ]
 }

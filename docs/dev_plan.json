@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "7 December 2026",
- "now": "0.10.31: eating out (tracker #140): Mark's six Art Request 41 vignettes play for an hour when you eat in at the Percolator, Casa Luna or Moose & Beaver.",
+ "now": "0.10.32: favor reminders (tracker #146): someone whose favor you're doing reminds you what it was, and nobody gossips to people about themselves.",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {

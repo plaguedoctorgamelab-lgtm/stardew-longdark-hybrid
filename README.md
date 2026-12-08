@@ -133,6 +133,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.32 (8 December 2026): favor reminders (tracker #146)
+
+Bev's "..." sign was news, not a favor: her favor, Settle It, was already on the clipboard, and people ask one at a time. Two fixes came out of it:
+
+- Nobody gossips to someone about themselves any more. Bev had been telling you she heard you did *Bev* a favor.
+- Talk to someone whose favor you're doing, and once a day they remind you what it was, in their own words ("Any luck with that favor? Settle It.").
+
 ### 0.10.31 (7 December 2026): eating out (tracker #140, Art Request 41)
 
 Mark's six pictures are in (`tools/cut_ar41.py`). A meal or a drink bought to eat here at the Percolator, Casa Luna or Moose & Beaver now plays as a vignette, for an hour, the same as an hour's shower (`pastimes.eat_out_minutes`), with a small lift to Heart and lines that drift up while you eat. Takeaways play nothing.
