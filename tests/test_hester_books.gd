@@ -426,10 +426,11 @@ func test_agnes_research_in_the_talk_menu(t: TestCase) -> void:
 	var got := []
 	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: got.append([k, o]))
 	s._talk_to("agnes")
-	# Dialog Rework: she speaks first; Research… is in the row once her line is read.
+	# Townsfolk Talk Spec (0.10.36): Research something lives in Ask….
 	s.after_talk()
-	t.check((got[-1][1] as Array).any(func(o: Dictionary) -> bool: return str(o["id"]) == "research"), "Research…")
-	s.answer_talk("agnes", "research")
+	s.answer_row("agnes", "ask")
+	t.check((got[-1][1] as Array).any(func(o: Dictionary) -> bool: return str(o["id"]) == "research"), "Research something, in Ask…")
+	s.answer_choice("askl:agnes", "research")
 	t.equal(str(got[-1][0]), "research", "a list of things to look into")
 
 

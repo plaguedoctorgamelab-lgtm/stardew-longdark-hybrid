@@ -91,6 +91,7 @@ func open(choice_kind: String, title: String, options: Array, stay_open: bool = 
 	kind = choice_kind
 	_stay_open = stay_open
 	person = person_of(choice_kind)
+	_rows_wanted = maxi(3, options.size()) if choice_kind.begins_with("row:") or choice_kind.begins_with("spendm:") or choice_kind.begins_with("askl:") else 3
 	_layout(person != "")
 	title_label.text = title
 	hint_label.text = session.content.text("ui_craft_hint" if stay_open else "ui_close_hint")
@@ -109,7 +110,10 @@ func person_of(choice_kind: String) -> String:
 
 
 const TALK_KINDS := ["talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend",
-	"row", "askl", "favask", "spendlater", "invl", "invok", "move"]
+	"row", "askl", "favask", "spendlater", "invl", "invok", "move", "spendm"]
+
+
+var _rows_wanted: int = 3   # 0.10.36: the talk row can hold up to five
 
 
 func _layout(talk: bool) -> void:
@@ -132,9 +136,9 @@ func _layout(talk: bool) -> void:
 		said_label.visible = said != ""
 		said_label.position = Vector2(76, 16)
 		said_label.size = Vector2(size.x - 84, 0)
-		var top := 16.0 + (said_label.get_line_count() * (said_label.get_line_height() + 1) + 4.0 if said != "" else 0.0)
+		var top := 16.0 + (said_label.get_line_count() * (said_label.get_line_height() + maxi(1, said_label.get_theme_constant("line_spacing"))) + 6.0 if said != "" else 0.0)
 		# Grows upward to fit their line and the row: never a scrollbar.
-		var need := top + 3.0 * 17.0 + 6.0
+		var need := top + float(_rows_wanted) * 18.0 + 8.0
 		if need > size.y:
 			size.y = need
 			position.y = ROW.end.y - need

@@ -30,7 +30,7 @@ func test_one_talk_says_it_all(t: TestCase) -> void:
 ## Odd before news, in the sign and in the talk.
 func test_odd_comes_before_news(t: TestCase) -> void:
 	var s := _session()
-	t.equal(s.meet.sign_of("pip"), "question", "Pip's sign: the odd thing, not the news")
+	t.equal(s.meet.sign_reason("pip"), "odd", "Pip's sign is for the odd thing, not the news")
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
 	s._talk_to("pip")
@@ -44,7 +44,7 @@ func test_favor_first(t: TestCase) -> void:
 	var s := _session()
 	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
 	t.check(s.favors.ask_offer("gus") != "", "Gus has a favor to ask at 2 hearts")
-	t.equal(s.meet.sign_of("gus"), "basket", "the basket shows")
+	t.equal(s.meet.sign_of("gus"), "need", "the \"!\" shows")
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
 	s._talk_to("gus")

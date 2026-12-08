@@ -417,21 +417,25 @@ static func gift_icon() -> Texture2D:
 	return _gift_tex
 
 
-## Talking and Favors: the small sign over someone with something to say.
-const SIGNS := {"bubble": "sign_news", "basket": "sign_favor", "heart": "sign_thanks", "question": "sign_odd", "wave": "emote_wave"}
+## Townsfolk Talk Spec (0.10.36): two signs over heads, "!" (they need you)
+## and "..." (they have something to tell you); a wave for a moment. Mark's
+## "!" is sign_need; until it comes, the "!" emote stands in.
+const SIGNS := {"news": "sign_news", "need": "sign_need", "wave": "emote_wave"}
+
+
+static func sign_picture(kind: String) -> String:
+	if kind == "need" and not Art.has_picture("sign_need"):
+		return "emote_alarm"
+	return str(SIGNS.get(kind, ""))
 
 
 func _update_sign(id: String, node: Node2D) -> void:
 	var spr := node.get_node_or_null("Sign") as Sprite2D
 	var kind := session.meet.sign_of(id) if session.meet != null else ""
-	# Dialog Rework: holding a gift near someone, a small parcel over them.
-	var gift := session.convo != null and session.convo.giftable(id, session.selected_item()) 		and (session.town.people[id]["pos"] as Vector2).distance_to(session.town_pos) <= session.tuning.num("dialog.gift_reach_tiles")
-	if gift:
-		kind = "gift"
 	# Just waved to: a wave back for a moment (Art Request 37).
 	if session.meet != null and Time.get_ticks_msec() - int(session.meet.waved_back.get(id, -99999)) < 1800:
 		kind = "wave"
-	if kind != "gift" and (kind == "" or not Art.has_picture(str(SIGNS.get(kind, "")))):
+	if kind == "" or not Art.has_picture(sign_picture(kind)):
 		if spr != null:
 			spr.visible = false
 		return
@@ -441,7 +445,7 @@ func _update_sign(id: String, node: Node2D) -> void:
 		spr.position = Vector2(0, -36)
 		spr.z_index = 5
 		node.add_child(spr)
-	spr.texture = gift_icon() if kind == "gift" else Art.texture(str(SIGNS[kind]))
+	spr.texture = Art.texture(sign_picture(kind))
 	# 0.10.17 (tracker #123, #128): drawn at their full 16 pixels (they were
 	# shrunk to 10, and the four kinds looked alike), a little higher.
 	var w := float(spr.texture.get_width())

@@ -20,4 +20,4 @@ func test_news_bubble_comes_down(t: TestCase) -> void:
 
 ## The first sign you walk up to, a tip says what they all mean; once.
 func test_sign_tip_once(t: TestCase) -> void:
-	t.check(TestCase.new_session().content.text("tip_signs").contains("basket"), "the tip names the signs")
+	t.check(TestCase.new_session().content.text("tip_signs").contains("!") and TestCase.new_session().content.text("tip_signs").contains("..."), "the tip names the signs")

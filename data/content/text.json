@@ -16320,8 +16320,9 @@
   },
   {
    "id": "fv_take_or_leave",
-   "text": "Y: Take it      N: Leave it",
-   "_tf": "0.10.11"
+   "text": "Y: I'll do it      N: Not now",
+   "_tf": "0.10.11",
+   "_ts": "0.10.36"
   },
   {
    "id": "fv_note_left",
@@ -21769,6 +21770,146 @@
    "_gf": "0.10.21"
   },
   {
+   "id": "sign_means_favor_ask",
+   "text": "has a favor to ask",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "sign_means_favor_step",
+   "text": "about your favor",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "sign_means_thanks",
+   "text": "wants to thank you",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "sign_means_plan",
+   "text": "needs to change your plans",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "sign_means_odd",
+   "text": "has seen something odd",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "sign_means_news",
+   "text": "has news for you",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_shop",
+   "text": "Shop",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_ask",
+   "text": "Ask…",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_give",
+   "text": "Give…",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_spend",
+   "text": "Spend time",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_walk",
+   "text": "Walk together",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_plan",
+   "text": "Make a plan",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_back",
+   "text": "Back",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_research",
+   "text": "Research something",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_give_how",
+   "text": "To give {name} something, talk to them (X) and choose Give….",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_card_head",
+   "text": "{name}  ·  for {who}",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_new_favor",
+   "text": "New favor: {favor}. First: {step}.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_new_favor_plain",
+   "text": "New favor: {favor}. It's on your clipboard.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_find_me",
+   "text": "You'll usually find {name} at {place}.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "town_tab_howto",
+   "text": "How to talk",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_title",
+   "text": "Talking to townsfolk",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_need",
+   "text": "\"!\" They need you: a favor to ask, a favor you can finish with them now, or a thank-you.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_news",
+   "text": "\"...\" They have something to tell you: news, something odd, or a change of plans. Once a day.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_1",
+   "text": "1. X talks to anyone, always. Whatever their sign promised comes first.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_2",
+   "text": "2. Then the row: the favor step (named as on your clipboard), Shop at their counter, Ask…, Give…, Spend time, Bye.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_3",
+   "text": "3. Gifts go through Give… in a talk. Nothing is ever given by accident.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_4",
+   "text": "4. Every favor shows as a card: what, for whom, the steps and the reward. I'll do it, or Not now.",
+   "_ts": "0.10.36"
+  },
+  {
+   "id": "ts_howto_5",
+   "text": "5. Your clipboard says what you owe whom, and they'll remind you when you talk.",
+   "_ts": "0.10.36"
+  },
+  {
    "id": "te_today",
    "text": "today",
    "_te": "0.10.22"
@@ -22340,8 +22481,9 @@
   },
   {
    "id": "dr_favor_yes",
-   "text": "I'll see what I can do",
-   "_dr": "0.10.27"
+   "text": "I'll do it",
+   "_dr": "0.10.27",
+   "_ts": "0.10.36"
   },
   {
    "id": "dr_favor_no",
@@ -22800,8 +22942,9 @@
   },
   {
    "id": "tip_signs",
-   "text": "A sign over someone's head means they want a word. Press X to hear it. A basket: a favor to ask. \"...\": news to tell you. A heart: a thank-you. \"?\": something odd they've seen.",
-   "_fx33": "0.10.33"
+   "text": "Talk to anyone with X. A \"!\" over someone's head means they need you: a favor, or a thank-you. A \"...\" means they have news.",
+   "_fx33": "0.10.33",
+   "_ts": "0.10.36"
   }
  ]
 }

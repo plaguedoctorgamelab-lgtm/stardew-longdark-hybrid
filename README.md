@@ -133,6 +133,23 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.36 (8 December 2026): the Townsfolk Talk Spec
+
+`docs/Townsfolk Talk Spec.md`, approved with all its suggested answers, built in one go. Talking to the people of Humdrum now comes down to five rules (the Town screen has them on a new **How to talk** page):
+
+1. **X talks to anyone, always.** It never gives what's in hand. C on a person gives nothing either; it says to use Give….
+2. **A "!" means they need you:** a favor to ask, a favor step you can finish with them now, or a thank-you. Only a "!" walks over to you.
+3. **A "..." means they have something to tell you:** big news (a site opened, a lost party found), something odd, or a plan that has to move. Small gossip comes out in an ordinary chat and raises no sign. Whatever the sign promised comes first, all at once; then it comes down.
+4. **The row is the same every time:** the favor step (highlighted), Shop at their counter, Ask…, Give…, Spend time (with Walk together, Make a plan and Tell them about… inside), Bye. X at a shop counter talks to the keeper; Shop opens the counter's list. Agnes's research is in Ask….
+5. **Every favor is a card** (its name and whose it is, their note, the steps, the rewards), the same in person, on the town board and in a letter, with "I'll do it" or "Not now". Taking one says "New favor: Settle It. First: Ask Marge about the flood." The first favor each person asks comes at 1 heart.
+
+Also:
+
+- **Signs:** the basket, heart, purple "?" and gift parcel are gone. "!" stands in with the "!" emote until Mark's `sign_need` comes. The words under a name say why ("has a favor to ask", "about your favor", "has news for you").
+- **First meeting:** who they are and where to find them ("You'll usually find Bev at Gifts & Notions."), one choice (what they call you), their welcome. Their personal question waits for a later talk. The first meeting ever shows the tip about the signs.
+- **Waves (F)** earn a little friendship once a day; nobody stops and waits after one (Pip still sprints over).
+- `tools/gen_talk_spec.py` tops the content chain. `tests/support/screenshots_talk_spec.gd` shows the signs, the card, the row and the How to talk page.
+
 ### 0.10.35 (8 December 2026): signs first, all at once (tracker #147)
 
 A sign over someone's head now means "I have something to tell you", and it comes first. Press X and they say everything they have in one go, most important first: a favor to ask, thanks, anything odd they've seen, then news. Then the sign comes down. Before, it was one thing per conversation (Town Engine), so a "..." turned into a "?" and back again and the favor waited behind the gossip.

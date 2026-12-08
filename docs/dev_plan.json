@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "7 December 2026",
- "now": "0.10.35: signs first, all at once (tracker #147): press X on someone with a sign and they say everything they have, most important first; then the sign comes down.",
+ "now": "0.10.36: the Townsfolk Talk Spec: two signs (! and ...), X only talks, a fixed row, one favor card, a short first meeting and a How to talk page. Next: Mark's \"!\" sign and his play test.",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {

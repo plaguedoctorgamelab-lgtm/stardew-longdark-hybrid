@@ -885,7 +885,7 @@ func _update_look() -> void:
 		if who != "":
 			hud.look_text = str(session.content.row("townsfolk", who)["name"]) if session.content.has("townsfolk", who) else session.content.text("cr_name_gord_man")
 			# What the balloon over them means (tracker #128).
-			var sign := session.meet.sign_of(who) if session.content.has("townsfolk", who) else ""
+			var sign := session.meet.sign_reason(who) if session.content.has("townsfolk", who) else ""
 			if sign != "":
 				hud.look_text += "  ·  " + session.content.text("sign_means_" + sign)
 				# 0.10.33 (#147): the first sign you walk up to, what they all mean.

@@ -486,7 +486,10 @@ func knows(person: String, n: Dictionary) -> bool:
 ## A piece of news this person would bring up now, or {}.
 func _news_for(person: String) -> Dictionary:
 	var g := s()
-	for n: Dictionary in news:
+	# Big news first (0.10.36), then gossip.
+	var order := news.filter(func(n: Dictionary) -> bool: return BIG_NEWS.has(str(n["event"]).get_slice(":", 0)))
+	order.append_array(news.filter(func(n: Dictionary) -> bool: return not BIG_NEWS.has(str(n["event"]).get_slice(":", 0))))
+	for n: Dictionary in order:
 		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
 			continue
 		if _day() - int(n["day"]) > g.ledger.fresh_days(str(n["event"]).get_slice(":", 0)):
@@ -501,8 +504,26 @@ func _news_for(person: String) -> Dictionary:
 	return {}
 
 
-func has_news(person: String) -> bool:
-	return not _news_for(person).is_empty()
+## Townsfolk Talk Spec (0.10.36): only big news raises a "..." sign: a site
+## opened, a lost party found. Small gossip waits for an ordinary chat.
+const BIG_NEWS := ["site_open", "lost_found"]
+
+
+func has_news(person: String, big_only: bool = false) -> bool:
+	if not big_only:
+		return not _news_for(person).is_empty()
+	var g := s()
+	for n: Dictionary in news:
+		if not BIG_NEWS.has(str(n["event"]).get_slice(":", 0)):
+			continue
+		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
+			continue
+		if _day() - int(n["day"]) > g.ledger.fresh_days(str(n["event"]).get_slice(":", 0)):
+			continue
+		if str(n["event"]).get_slice(":", 1) == person:
+			continue
+		return true
+	return false
 
 
 ## 0.10.33 (#147): told you a piece of news today already.

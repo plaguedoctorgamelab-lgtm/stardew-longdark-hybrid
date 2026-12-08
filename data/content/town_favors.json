@@ -128,7 +128,7 @@
    "giver": "townsfolk",
    "from": "rosa",
    "offer": "ask",
-   "appears": "met:rosa and met:marge and hearts:rosa:2",
+   "appears": "met:rosa and met:marge and hearts:rosa:1",
    "name": "fv_rosa_soup_for_marge",
    "note": "fvnote_rosa_soup_for_marge",
    "size": "small",
@@ -161,7 +161,8 @@
     }
    ],
    "_tf": "0.10.11",
-   "retired": true
+   "retired": true,
+   "_ts": "0.10.36"
   },
   {
    "id": "teo_notebook",
@@ -335,7 +336,7 @@
    "giver": "townsfolk",
    "from": "nell",
    "offer": "ask",
-   "appears": "hearts:nell:2 and site_open:outlook",
+   "appears": "hearts:nell:1 and site_open:outlook",
    "name": "fv_nell_outlook",
    "note": "fvnote_nell_outlook",
    "size": "medium",
@@ -366,7 +367,8 @@
     }
    ],
    "_tf": "0.10.11",
-   "retired": true
+   "retired": true,
+   "_ts": "0.10.36"
   },
   {
    "id": "agnes_archive",
@@ -374,7 +376,7 @@
    "giver": "townsfolk",
    "from": "agnes",
    "offer": "ask",
-   "appears": "met:agnes and hearts:agnes:2",
+   "appears": "met:agnes and hearts:agnes:1",
    "name": "fv_agnes_archive",
    "note": "fvnote_agnes_archive",
    "size": "small",
@@ -397,7 +399,8 @@
     }
    ],
    "_tf": "0.10.11",
-   "keep_items": true
+   "keep_items": true,
+   "_ts": "0.10.36"
   },
   {
    "id": "agnes_pressed_flowers",

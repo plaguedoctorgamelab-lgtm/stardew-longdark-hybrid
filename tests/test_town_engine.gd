@@ -238,7 +238,11 @@ func test_the_sign_says_what_comes_first(t: TestCase) -> void:
 	var spoke := _talker(s)
 	s.clock.minute = 600
 	s.ledger.enqueue("bev", [{"kind": "small", "text": "A small thing."}, {"kind": "news", "text": "Big news, Ranger!"}])
-	t.equal(s.meet.sign_of("bev"), "bubble", "a speech bubble for her news")
+	# Townsfolk Talk Spec (0.10.36): only big news raises the "..." sign.
+	t.equal(s.meet.sign_of("bev"), "", "small news raises no sign")
+	s.town.met["bev"] = true
+	s.talking.on_event("site_open:outlook", {"site": "outlook"}, true)
+	t.equal(s.meet.sign_of("bev"), "news", "a site opened: \"...\" for her news")
 	s._chat("bev")
 	var said := str(spoke[-1]["text"])
 	t.check(said.contains("Big news, Ranger!"), "her first words are the news: %s" % said)

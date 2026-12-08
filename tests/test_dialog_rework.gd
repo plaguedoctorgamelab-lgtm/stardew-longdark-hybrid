@@ -107,14 +107,24 @@ func test_a_first_meeting_is_a_few_presses_and_ends_at_the_row(t: TestCase) -> v
 	var row := _to_row(s, log)
 	t.check(not row.is_empty(), "the introduction ends at the row, like every chat")
 	var asks := log.choices().filter(func(e: Array) -> bool: return str(e[1]).begins_with("intro_"))
-	t.equal(asks.size(), 2, "the name, then their one small question")
+	# Townsfolk Talk Spec (0.10.36): one choice, the name; their question
+	# waits for a later talk.
+	t.equal(asks.size(), 1, "the name only")
 	for e: Array in asks:
 		t.equal((e[2] as Array).size(), 2, "%s: two choices" % e[1])
 		t.equal(_defaults(e[2]), 1, "%s: one highlighted" % e[1])
 	t.equal(str(s.meet.call_name.get("wren", "")), "first", "pressing on picks the first name")
 	t.check(s.meet.tokens.has("wren"), "and the welcome token is given")
 	var presses := log.events.filter(func(e: Array) -> bool: return e[0] == "read").size() + asks.size()
-	t.check(presses <= 6, "a whole introduction in a handful of presses (%d)" % presses)
+	t.check(presses <= 5, "a whole introduction in a handful of presses (%d)" % presses)
+	s.cancel_talk()
+	t.check(s.meet.ask_later.has("wren"), "her question waits")
+	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
+	s.clock.minute = 600
+	log.events.clear()
+	s._talk_to("wren")
+	_to_row(s, log)
+	t.check(log.choices().any(func(e: Array) -> bool: return str(e[1]) == "intro_q:wren"), "the next day: her one small question")
 
 
 func test_three_at_most_and_always_one_highlighted(t: TestCase) -> void:
@@ -124,9 +134,11 @@ func test_three_at_most_and_always_one_highlighted(t: TestCase) -> void:
 	for p in _people(s):
 		s.town.add_points(p, 1000)
 		s.convo.begin(p)
-		for pair: Array in [["row", s.convo.row(p)], ["ask", s.convo.ask_list(p)], ["spend 0", s.convo.spend_options(p, 0)], ["spend 1", s.convo.spend_options(p, 1)]]:
+		# Townsfolk Talk Spec (0.10.36): the row has up to six fixed slots,
+		# Ask… four lines (Agnes's research); the rest three.
+		for pair: Array in [["row", s.convo.row(p), 6], ["ask", s.convo.ask_list(p), 4], ["spend 0", s.convo.spend_options(p, 0), 3], ["spend 1", s.convo.spend_options(p, 1), 3]]:
 			var opts: Array = pair[1]
-			t.check(opts.size() <= 3, "%s %s: %d choices" % [p, pair[0], opts.size()])
+			t.check(opts.size() <= int(pair[2]), "%s %s: %d choices" % [p, pair[0], opts.size()])
 			t.equal(_defaults(opts), 1, "%s %s: exactly one highlighted" % [p, pair[0]])
 		var inv := s.convo.invite_list(p)
 		t.check(inv.size() <= 3, "%s invite: %d" % [p, inv.size()])
@@ -262,16 +274,15 @@ func test_gifts_by_holding(t: TestCase) -> void:
 	log.watch(s)
 	var n := s.backpack.count(item)
 	var pts := s.town.points("rosa")
+	# Townsfolk Talk Spec (0.10.36): X talks, always; Give… gives.
 	s._talk_to("rosa")
-	t.equal(s.backpack.count(item), n - 1, "a right-click gives it")
+	t.equal(s.backpack.count(item), n, "X never gives")
+	t.check(s.convo.chatted_today("rosa"), "it's today's real chat")
+	t.check(s.convo.row("rosa").any(func(o: Dictionary) -> bool: return str(o["id"]) == "give"), "Give… is in the row")
+	s.answer_row("rosa", "give")
+	s.answer_choice("gift:rosa", item)
+	t.equal(s.backpack.count(item), n - 1, "Give… gives it")
 	t.check(s.town.points("rosa") > pts, "she's pleased")
-	t.equal(str(log.events[0][0]), "say", "her reaction plays in the box")
-	t.equal(s.convo.person, "", "and the conversation ends there")
-	t.check(not s.convo.chatted_today("rosa"), "a gift doesn't use up the day's chat")
-	_empty_hand(s)
-	log.events.clear()
-	s._talk_to("rosa")
-	t.check(s.convo.chatted_today("rosa"), "with nothing in hand: today's real chat")
 	s.cancel_talk()
 	# Tools and favor items never count.
 	_hold(s, "axe")
@@ -316,9 +327,11 @@ func test_got_a_minute_slides_into_the_scene(t: TestCase) -> void:
 	log.watch(s)
 	s._talk_to("sol")
 	var row := _to_row(s, log)
-	t.check(row.any(func(o: Dictionary) -> bool: return str(o["id"]) == "spend"), "Got a minute? is in the row")
+	t.check(row.any(func(o: Dictionary) -> bool: return str(o["id"]) == "spendmenu"), "Spend time is in the row")
+	s.answer_choice("row:sol", "spendmenu")
+	t.check(log.choices().any(func(e: Array) -> bool: return str(e[1]) == "spendm:sol"), "its own short list")
 	log.events.clear()
-	s.answer_choice("row:sol", "spend")
+	s.answer_choice("spendm:sol", "spend")
 	t.equal(str(log.events[0][0]), "say", "Sol says yes in the box")
 	t.check(not s.slow.scene.is_empty(), "and the scene has begun")
 	s.after_talk()
@@ -474,7 +487,7 @@ func test_one_way_to_talk(t: TestCase) -> void:
 	t.equal(s.convo.person, "bev", "the counter's Talk stamp starts the same conversation")
 	t.equal(str(log.events[0][0]), "say", "Bev speaks first there too")
 	var row := _to_row(s, log)
-	t.check(not row.is_empty() and row.size() <= 3, "and the same row")
+	t.check(not row.is_empty() and row.size() <= 6, "and the same row")
 
 
 func test_ask_about_is_three_lines(t: TestCase) -> void:

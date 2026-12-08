@@ -239,13 +239,21 @@ func _offer_name(o: Dictionary) -> String:
 	return s().content.text(n) if s().content.has("text", n) else n
 
 
-## A note read close: who it's from, what it asks, its rewards, when it
-## goes; then Take it or Leave it.
+## A note read close: the favor card, then Take it or Leave it.
 func note_text(o: Dictionary) -> String:
+	return card_text(o) + "\n\n" + s().content.text("fv_take_or_leave")
+
+
+## Townsfolk Talk Spec (0.10.36): the favor card, the same however a favor
+## comes (asked in person, the town board, a letter): its name and whose it
+## is, their note, the steps, the rewards, how long a note stays up.
+func card_text(o: Dictionary) -> String:
 	var g := s()
 	var d := _offer_def(o)
 	var parts := PackedStringArray()
-	parts.append(g.content.text("fv_note_head", {"name": _offer_name(o), "who": g.shops.first_name(person_of_offer(o))}))
+	var who := person_of_offer(o)
+	var full := str(g.content.row("townsfolk", who)["name"]) if g.content.has("townsfolk", who) else g.shops.first_name(who)
+	parts.append(g.content.text("ts_card_head", {"name": _offer_name(o), "who": full}))
 	var note := ""
 	if o.has("id"):
 		note = g.content.text(str(d["note"]))
@@ -255,13 +263,30 @@ func note_text(o: Dictionary) -> String:
 			note = g.content.text(str(notes[int((o["blanks"] as Dictionary).get("_note", 0)) % notes.size()]), o["blanks"])
 	if note != "":
 		parts.append(note)
-	var rw := reward_words(d.get("rewards", []), person_of_offer(o))
+	var steps := PackedStringArray()
+	if o.has("id"):
+		for i in (d.get("steps", []) as Array).size():
+			var k := "fvs_%s_%d" % [str(o["id"]), i]
+			if g.content.has("text", k):
+				steps.append("%d. %s" % [i + 1, g.content.text(k)])
+	if not steps.is_empty():
+		parts.append("\n".join(steps))
+	var rw := reward_words(d.get("rewards", []), who)
 	if rw != "":
 		parts.append(g.content.text("fv_note_rewards", {"rewards": rw}))
 	if o.has("season"):
 		parts.append(g.content.text("fv_note_until", {"season": g.content.text("season_" + str(o["season"]))}))
-	parts.append(g.content.text("fv_take_or_leave"))
-	return "\n\n".join(parts)
+	# One page in the talk box (a blank line there turns the page).
+	return "\n".join(parts)
+
+
+## What's said when a favor is taken: "New favor: Settle It. First: Ask
+## Marge about the flood."
+func taken_words(id: String) -> String:
+	var g := s()
+	var k := "fvs_%s_0" % id
+	var first := g.content.text(k) if g.content.has("text", k) else ""
+	return g.content.text("ts_new_favor" if first != "" else "ts_new_favor_plain", {"favor": _offer_name({"id": id}), "step": first})
 
 
 ## A favor's rewards in plain words: friendship as hearts, never numbers.
@@ -404,7 +429,7 @@ func answer(id: String, yes: bool) -> String:
 	var who := g.shops.first_name(str(g.content.row("town_favors", id)["from"]))
 	if yes:
 		_take_offer({"id": id}, "asked")
-		return g.content.text("fv_ask_yes", {"name": who})
+		return taken_words(id)
 	declined[id] = g.clock.absolute_day()
 	return g.content.text("fv_ask_no", {"name": who})
 
@@ -421,8 +446,8 @@ func next_letter() -> String:
 func letter_text(id: String) -> String:
 	var g := s()
 	var r := g.content.row("town_favors", id)
-	return g.content.text("fv_letter_head", {"who": g.shops.first_name(str(r["from"])), "name": g.content.text(str(r["name"]))}) + "\n\n" + g.content.text(str(r["note"])) \
-		+ "\n\n" + g.content.text("fv_note_rewards", {"rewards": reward_words(r.get("rewards", []), str(r["from"]))}) + "\n\n" + g.content.text("fv_take_or_leave")
+	# Townsfolk Talk Spec (0.10.36): a letter is the favor card too.
+	return g.content.text("fv_letter_head", {"who": g.shops.first_name(str(r["from"])), "name": g.content.text(str(r["name"]))}) + "\n\n" + card_text({"id": id}) + "\n\n" + g.content.text("fv_take_or_leave")
 
 
 func answer_letter(id: String, yes: bool) -> String:

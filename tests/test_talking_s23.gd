@@ -20,6 +20,8 @@ func _weekday(s: GameSession, minute: int) -> void:
 
 # --- stage 2: meeting people --------------------------------------------------------
 
+## Townsfolk Talk Spec (0.10.36): a wave is a friendly gesture: a little
+## friendship once a day, and nobody stops and waits (Pip sprints over).
 func test_a_wave_stops_someone_and_they_wait(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
@@ -35,15 +37,13 @@ func test_a_wave_stops_someone_and_they_wait(t: TestCase) -> void:
 	var at: Vector2 = s.town.people[p]["pos"]
 	s.town_pos = at + Vector2(0, 4)
 	s.facing = GameSession.FACING_UP
+	var pts := s.town.points(p)
 	var said := s.meet.wave()
 	t.check(said != s.content.text("meet_wave_nobody"), "%s answers the wave: %s" % [p, said])
-	t.check(s.meet.holding(p), "and waits")
-	var before: Vector2 = s.town.people[p]["pos"]
-	s.clock.minute += 10
-	s.town.update(1.0)
-	t.equal(s.town.people[p]["pos"], before, "still waiting ten minutes on (nobody walks away mid-wait)")
-	s.clock.minute += s.tuning.integer("meet.wave_wait_minutes")
-	t.check(not s.meet.holding(p), "after the tuned wait they carry on")
+	t.check(not s.meet.holding(p), "and carries on: nobody waits")
+	t.equal(s.town.points(p), pts + s.tuning.integer("meet.wave_points"), "a little friendship")
+	s.meet.wave()
+	t.equal(s.town.points(p), pts + s.tuning.integer("meet.wave_points"), "once a day")
 	t.equal(s.town.talked_day.get(p, -1), -1, "a wave is a passing hello, not a chat")
 
 
@@ -61,8 +61,13 @@ func test_the_mayors_welcome_and_the_whos_who(t: TestCase) -> void:
 		t.check(str(step["kind"]).begins_with("intro_name:"), "he asks the ranger's name")
 		s.meet.answer_name("lyle", "ranger")
 		step = s.meet.next_intro()
-	t.check(str(step.get("kind", "")).begins_with("intro_q:"), "then his one small question")
-	var reply := s.meet.answer_question("lyle", "very")
+	# Townsfolk Talk Spec (0.10.36): the meeting ends at the name, with the
+	# welcome; his small question waits for a later talk.
+	t.check(step.is_empty(), "the meeting ends at the name")
+	var reply := s.meet.finish_meeting("lyle")
+	t.check(s.meet.ask_later.has("lyle"), "his one small question waits")
+	t.check(str(s.meet.question_step("lyle").get("kind", "")).begins_with("intro_q:"), "and comes at a later talk")
+	s.meet.answer_question("lyle", "very")
 	t.check(s.meet.whos_who, "and the Who's Who joins the notebook")
 	t.check(reply.contains("Who's Who"), "said so: %s" % reply)
 	t.equal(str(s.meet.answers["lyle"]), "very", "he remembers the answer")

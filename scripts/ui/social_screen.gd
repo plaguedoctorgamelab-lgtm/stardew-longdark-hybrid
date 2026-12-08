@@ -90,11 +90,12 @@ func refresh() -> void:
 		{"id": "whos_who", "label": c.text("town_tab_whos_who"), "icon": pick(["map_town_icon", "icon_where", "icon_marks_map"])},
 		{"id": "topics", "label": c.text("town_tab_topics"), "icon": pick(["log_note_yellow", "verb_talk"])},
 		{"id": "gazette", "label": c.text("town_tab_gazette"), "icon": pick(["log_envelope", "log_card"])},
+		{"id": "howto", "label": c.text("town_tab_howto"), "icon": pick([TownView.sign_picture("need"), "sign_news"])},
 	], page, func(t: String) -> void:
 		page = t
 		refresh())
 	var people := page == "people"
-	var pages := page in ["whos_who", "topics", "gazette"]
+	var pages := page in ["whos_who", "topics", "gazette", "howto"]
 	list_scroll.visible = people
 	detail_scroll.visible = people or pages
 	stamps.visible = people
@@ -113,6 +114,8 @@ func refresh() -> void:
 		_fill_topics()
 	elif page == "gazette":
 		_fill_gazette()
+	elif page == "howto":
+		_fill_howto()
 	else:
 		_cal.queue_redraw()
 	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("town_key_turn")], [["W", "S"], c.text("key_list")], [["O", "Esc"], c.text("key_close")]])
@@ -156,6 +159,26 @@ func _fill_whos_who() -> void:
 			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			row.add_child(t)
 		detail.add_child(row)
+
+
+## Townsfolk Talk Spec (0.10.36): how talking works, with the two signs
+## drawn, for looking up later.
+func _fill_howto() -> void:
+	var c := session.content
+	detail.add_child(text(c.text("ts_howto_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	for e: Array in [[TownView.sign_picture("need"), "ts_howto_need"], ["sign_news", "ts_howto_news"]]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		var t := TextureRect.new()
+		t.custom_minimum_size = Vector2(16, 16)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		t.texture = Art.texture(str(e[0])) if Art.has_picture(str(e[0])) else null
+		row.add_child(t)
+		row.add_child(text(c.text(str(e[1])), 7, KitStyle.TEXT_DARK, DETAIL_W - 30))
+		detail.add_child(row)
+	for k: String in ["ts_howto_1", "ts_howto_2", "ts_howto_3", "ts_howto_4", "ts_howto_5"]:
+		detail.add_child(text(c.text(k), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 
 
 ## Topics: what the ranger has heard of, by kind, with what's been said.

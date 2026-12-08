@@ -26,53 +26,60 @@ func _at_hester(t: TestCase) -> GameSession:
 		if s.backpack.item_at(i) == "moonflower":
 			s.selected_slot = i
 	t.equal(s.selected_item(), "moonflower", "holding the moonflower")
-	t.equal(s.meet.sign_of("hester"), "basket", "her favor sign is up")
+	t.equal(s.meet.sign_of("hester"), "need", "her \"!\" is up")
 	return s
 
 
-## #143: at her counter, X and "Talk" with a gift in hand: the favor is
-## asked first; the gift waits.
+## #143, as the Townsfolk Talk Spec has it (0.10.36): X at her counter
+## talks to her; her favor comes first, as a card; the gift in hand waits.
 func test_favor_before_gift_x(t: TestCase) -> void:
 	var s := _at_hester(t)
 	var rows: Array[String] = []
 	var lists: Array[String] = []
+	var said := [""]
 	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: rows.append(k))
 	s.list_requested.connect(func(k: String, _ti: String, _o: Array) -> void: lists.append(k))
+	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
 	s.interact()
-	t.check(lists.has("shop:" + Bookshop.PLACE), "X at the counter: her shop's menu")
-	s.answer_list("shop:" + Bookshop.PLACE, "talk")
+	t.check(not lists.has("shop:" + Bookshop.PLACE), "X at the counter talks; no shop list first")
 	t.equal(s.have("moonflower"), 1, "the moonflower isn't given")
 	t.equal(s.favor_offer, "hester_delivery", "she has her favor ready to ask")
+	t.check(said[0].begins_with(s.content.text("te_favor_lead")), "her favor first: " + said[0])
 	s.after_talk()
+	t.check(s.convo.last_line.contains("for Hester"), "the favor card shows over I'll do it / Not now: " + s.convo.last_line)
+	if s.content.has("text", "fvs_hester_delivery_0"):
+		t.check(s.convo.last_line.contains(s.content.text("fvs_hester_delivery_0")), "with its steps")
 	t.check(rows.has("favask:hester:hester_delivery"), "and asks it once her line is read (%s)" % [rows])
 	s.answer_choice("favask:hester:hester_delivery", "yes")
 	t.check(s.jobs.is_active("hester_delivery"), "yes: on the clipboard")
-	s.cancel_talk()
-	# "Talk" from the menu always talks.
-	s.answer_list("shop:" + Bookshop.PLACE, "talk")
-	t.equal(s.have("moonflower"), 1, "Talk again: still not given")
-	s.cancel_talk()
-	# Her sign has had its talk today: now a click gives the gift.
-	s.use_item()
-	t.equal(s.have("moonflower"), 0, "the next click gives the gift")
+	var row_ids: Array = s.convo.row("hester").map(func(o: Dictionary) -> String: return str(o["id"]))
+	t.check(row_ids.has("shop") and row_ids.has("give"), "the row has Shop and Give… (%s)" % [row_ids])
+	s.answer_row("hester", "shop")
+	t.check(lists.has("shop:" + Bookshop.PLACE), "Shop opens her counter's list")
 
 
-## #143: C (left-click) with a gift in hand does the same.
+## C (left-click) on someone never gives: it says how.
 func test_favor_before_gift_c(t: TestCase) -> void:
 	var s := _at_hester(t)
+	var msgs: Array[String] = []
+	s.message.connect(func(m: String) -> void: msgs.append(m))
 	s.use_item()
 	t.equal(s.have("moonflower"), 1, "the moonflower isn't given")
-	t.equal(s.favor_offer, "hester_delivery", "the talk began, with her favor")
-	s.cancel_talk()
-	s.use_item()
-	t.equal(s.have("moonflower"), 0, "then C gives it")
+	t.check(msgs.any(func(m: String) -> bool: return m.contains("Give")), "it says to use Give… (%s)" % [msgs])
 
 
-## No sign up: a gift in hand is given at once, as before.
+## Give… in the row gives the gift.
 func test_no_sign_gift_at_once(t: TestCase) -> void:
 	var s := _at_hester(t)
-	t.check(s.sign_first("hester"), "the sign's talk is used up")
-	s.use_item()
+	var rows: Array = []
+	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: rows.append([k, o]))
+	s._talk_to("hester")
+	s.cancel_talk()
+	s._talk_to("hester")
+	s.answer_row("hester", "give")
+	var gift: Array = rows.filter(func(r: Array) -> bool: return str(r[0]).begins_with("gift:"))
+	t.check(not gift.is_empty(), "Give… opens the pack")
+	s.answer_choice("gift:hester", "moonflower")
 	t.equal(s.have("moonflower"), 0, "given")
 
 
@@ -84,9 +91,8 @@ func test_no_leftover_anything_else(t: TestCase) -> void:
 	s._more_person = "bev"
 	var rows: Array[String] = []
 	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: rows.append(k))
-	s.sign_first("hester")
 	s.backpack.remove("moonflower", 1)
-	s.answer_list("shop:" + Bookshop.PLACE, "talk")
+	s._talk_to("hester")
 	t.check(s._more_person != "bev", "talking to Hester lets Bev's go")
 	s.cancel_talk()
 	s.after_talk()

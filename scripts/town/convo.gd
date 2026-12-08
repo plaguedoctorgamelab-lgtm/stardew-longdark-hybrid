@@ -14,13 +14,15 @@ extends RefCounted
 ##   Balloons: wave answers, passing hellos, calls and overheard chatter
 ##     float over heads, out in the world, and never need a press.
 
-const MAX_CHOICES := 3
+const MAX_CHOICES := 3   # a list in the talk box: three at most
+const ROW_SLOTS := 6     # 0.10.36: the row's slots (Townsfolk Talk Spec)
 
 var _s: WeakRef
 var person: String = ""            # who the ranger is talking to, or ""
 var chatted: Dictionary = {}       # person -> the day of their real chat
 var used: Dictionary = {}          # this conversation's used-up choices: "spend", "tell"
 var last_line: String = ""         # what they last said, shown over the row
+var counter: String = ""           # 0.10.36: the shop whose counter this talk is at, or ""
 var balloons: Array = []           # [{who, text, born, life, call}] (born: seconds of play)
 var overheard: Dictionary = {}     # group id -> absolute minute it last played
 var _chatter: Array = []           # lines still to float: [{who, text, at}]
@@ -74,6 +76,7 @@ func begin(p: String) -> void:
 
 func end() -> void:
 	person = ""
+	counter = ""
 	used = {}
 	_invite = {}
 
@@ -93,27 +96,48 @@ func mark_chatted(p: String) -> void:
 
 # --- the row -----------------------------------------------------------------------------
 
-## The row under the box: at most three choices, exactly one highlighted.
-## A favor action first (highlighted); Ask about…; one situational choice,
-## or Bye. With both a favor action and a situational choice, Bye isn't in
-## the row: the cancel key still ends it.
+## Townsfolk Talk Spec (0.10.36): the row under the box, the same slots in
+## the same order every time; an empty slot doesn't show:
+##   the favor step (highlighted), named as on the clipboard; Shop, at their
+##   counter; Ask…; Give… (carrying something they'd take); Spend time
+##   (once a day; Invite and Tell are inside it); Bye.
 func row(p: String) -> Array:
+	var g := s()
 	var out := []
 	var fav := favor_action(p)
 	if not fav.is_empty():
 		fav["default"] = true
 		out.append(fav)
-	out.append({"id": "ask", "label": _t("dr_ask")})
-	var sit := situational(p)
-	if not sit.is_empty():
-		out.append(sit)
-	if out.size() < MAX_CHOICES:
-		out.append({"id": "bye", "label": _t("dr_bye"), "default": fav.is_empty()})
-	return _one_default(out)
+	if counter != "" and g.shops.keeper(counter) == p:
+		out.append({"id": "shop", "label": _t("ts_shop"), "default": fav.is_empty()})
+	out.append({"id": "ask", "label": _t("ts_ask")})
+	if not g.gift_options(p).is_empty():
+		out.append({"id": "give", "label": _t("ts_give")})
+	if not spend_menu(p).is_empty():
+		out.append({"id": "spendmenu", "label": _t("ts_spend")})
+	out.append({"id": "bye", "label": _t("dr_bye")})
+	return _one_default(out, ROW_SLOTS)
+
+
+## What Spend time offers: walk together, make a plan, tell them about
+## something, Agnes's research. [] when nothing.
+func spend_menu(p: String) -> Array:
+	var g := s()
+	var out := []
+	if not used.has("spend") and int(g.slow.spent.get(p, -1)) != _day():
+		out.append({"id": "spend", "label": _t("ts_walk")})
+	if g.town.hearts(p) >= g.tuning.integer("slow.invite_hearts") and off_work_soon(p) and not invite_list(p).is_empty():
+		out.append({"id": "invite", "label": _t("ts_plan")})
+	var st := fresh_story(p) if not used.has("tell") else ""
+	if st != "":
+		out.append({"id": "tell:" + st, "label": _t("dr_tell", {"name": _first(p), "story": _story_name(st)})})
+	if not out.is_empty():
+		out.append({"id": "", "label": _t("ts_back")})
+	return _one_default(out, ROW_SLOTS)
 
 
 ## Exactly one highlighted: the one marked, else the first.
-static func _one_default(opts: Array) -> Array:
+static func _one_default(opts: Array, cap: int = MAX_CHOICES) -> Array:
 	var found := false
 	for o: Dictionary in opts:
 		if bool(o.get("default", false)) and not found:
@@ -122,7 +146,7 @@ static func _one_default(opts: Array) -> Array:
 			o.erase("default")
 	if not found and not opts.is_empty():
 		(opts[0] as Dictionary)["default"] = true
-	return opts.slice(0, MAX_CHOICES)
+	return opts.slice(0, cap)
 
 
 ## The one thing that moves a favor or job on with this person, or {}.
@@ -239,8 +263,11 @@ func ask_list(p: String) -> Array:
 		var favor := _is_favor_topic(p, best)
 		out.append({"id": best, "label": _t("dr_ask_topic", {"topic": g.talking.topic_name(best)}), "favor": favor, "default": true})
 	out.append({"id": "q_odd", "label": _t("dr_ask_odd")})
+	# 0.10.36: Agnes's research lives in Ask….
+	if p == "agnes" and ((not g.archive.request.is_empty() and g.archive.ready()) or (g.archive.request.is_empty() and not g.archive.options().is_empty())):
+		out.append({"id": "research", "label": _t("ts_research")})
 	out.append({"id": "else", "label": _t("dr_ask_else")})
-	return _one_default(out)
+	return _one_default(out, 4)
 
 
 func _is_favor_topic(p: String, topic: String) -> bool:
