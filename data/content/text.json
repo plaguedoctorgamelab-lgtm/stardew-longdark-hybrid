@@ -19355,7 +19355,7 @@
   },
   {
    "id": "sign_means_bubble",
-   "text": "has news",
+   "text": "has news for you",
    "_tf": "0.10.17"
   },
   {
@@ -22797,6 +22797,11 @@
    "id": "fv_remind",
    "text": "{name} leans in. \"Any luck with that favor? {favor}.\" {note}",
    "_fx32": "0.10.32"
+  },
+  {
+   "id": "tip_signs",
+   "text": "A sign over someone's head means they want a word. Press X to hear it. A basket: a favor to ask. \"...\": news to tell you. A heart: a thank-you. \"?\": something odd they've seen.",
+   "_fx33": "0.10.33"
   }
  ]
 }

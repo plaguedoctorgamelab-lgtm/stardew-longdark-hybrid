@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "7 December 2026",
- "now": "0.10.33: the \"...\" comes down (tracker #147): one piece of news a day, then the sign comes down.",
+ "now": "0.10.34: what the signs mean (tracker #147): a one-time tip explains the signs over people's heads; the news sign comes down after one piece a day (0.10.33).",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
