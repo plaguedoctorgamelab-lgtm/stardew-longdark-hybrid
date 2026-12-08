@@ -133,6 +133,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.37 (8 December 2026): the "!" sign
+
+Mark's `sign_need` is in: a gold "!" on the same white balloon as the "..." news sign, so the two signs match. It replaces the stand-in "!" emote over heads and on the How to talk page. His drawing is kept as `art/raw/raw_sign_need.png`; `tools/cut_sign_need.py` draws the "!" onto the news balloon in his gold (his big grid was too uneven to shrink cleanly).
+
 ### 0.10.36 (8 December 2026): the Townsfolk Talk Spec
 
 `docs/Townsfolk Talk Spec.md`, approved with all its suggested answers, built in one go. Talking to the people of Humdrum now comes down to five rules (the Town screen has them on a new **How to talk** page):
