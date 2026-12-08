@@ -124,7 +124,8 @@ func test_a_first_meeting_is_a_few_presses_and_ends_at_the_row(t: TestCase) -> v
 	log.events.clear()
 	s._talk_to("wren")
 	_to_row(s, log)
-	t.check(log.choices().any(func(e: Array) -> bool: return str(e[1]) == "intro_q:wren"), "the next day: her one small question")
+	# Simple Talk (0.10.38): the later question is switched off.
+	t.check(not log.choices().any(func(e: Array) -> bool: return str(e[1]) == "intro_q:wren"), "no question the next day under Simple Talk")
 
 
 func test_three_at_most_and_always_one_highlighted(t: TestCase) -> void:
@@ -319,6 +320,7 @@ func test_nothing_pops_up(t: TestCase) -> void:
 
 func test_got_a_minute_slides_into_the_scene(t: TestCase) -> void:
 	var s := TestCase.new_session()
+	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
 	_town(s)
 	_empty_hand(s)
 	s.wellbeing.mode = "full"
@@ -412,6 +414,7 @@ func test_balloons_fit_and_never_need_a_press(t: TestCase) -> void:
 
 func test_overheard_chatter_once_an_hour(t: TestCase) -> void:
 	var s := TestCase.new_session()
+	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
 	_town(s)
 	var r: Dictionary = s.content.rows("overheard_chatter").filter(func(x: Dictionary) -> bool: return not x.has("weather") and not x.has("season"))[0]
 	var who: Array = r["people"]

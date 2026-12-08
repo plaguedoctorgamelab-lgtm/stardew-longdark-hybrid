@@ -110,6 +110,15 @@ func row(p: String) -> Array:
 		out.append(fav)
 	if counter != "" and g.shops.keeper(counter) == p:
 		out.append({"id": "shop", "label": _t("ts_shop"), "default": fav.is_empty()})
+	# Simple Talk (0.10.38): favor step, Shop, Give…, Bye (Agnes keeps her
+	# research).
+	if g.simple_talk():
+		if p == "agnes":
+			out.append({"id": "research", "label": _t("ts_research")})
+		if not g.gift_options(p).is_empty():
+			out.append({"id": "give", "label": _t("ts_give")})
+		out.append({"id": "bye", "label": _t("dr_bye")})
+		return _one_default(out, ROW_SLOTS)
 	out.append({"id": "ask", "label": _t("ts_ask")})
 	if not g.gift_options(p).is_empty():
 		out.append({"id": "give", "label": _t("ts_give")})
@@ -534,7 +543,7 @@ func update(delta: float) -> void:
 ## to four balloon lines, once per group per game hour.
 func _maybe_chatter() -> void:
 	var g := s()
-	if g.festivals.active != "" or active():
+	if g.festivals.active != "" or active() or g.simple_talk():
 		return
 	var reach := float(tune("chatter_reach_tiles"))
 	for r: Dictionary in g.content.rows("overheard_chatter"):

@@ -891,7 +891,7 @@ func _update_look() -> void:
 				# 0.10.33 (#147): the first sign you walk up to, what they all mean.
 				if not session.talking.flags.has("tip_signs"):
 					session.talking.flags["tip_signs"] = true
-					session.message.emit(session.content.text("tip_signs"))
+					session.message.emit(session.content.text("sts_tip" if session.simple_talk() else "tip_signs"))
 			var head := interior_view.head_of(who) if session.in_town_room() else town_view.head_of(who)
 			hud.look_at = world_view.get_canvas_transform() * head
 			return

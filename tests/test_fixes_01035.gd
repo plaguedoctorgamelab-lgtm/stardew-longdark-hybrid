@@ -15,6 +15,7 @@ func _session() -> GameSession:
 ## One talk hears it all: the sign is down afterwards, odd before news.
 func test_one_talk_says_it_all(t: TestCase) -> void:
 	var s := _session()
+	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
 	for p: String in ["pip", "wren", "hester", "dot", "gus"]:
@@ -30,6 +31,7 @@ func test_one_talk_says_it_all(t: TestCase) -> void:
 ## Odd before news, in the sign and in the talk.
 func test_odd_comes_before_news(t: TestCase) -> void:
 	var s := _session()
+	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
 	t.equal(s.meet.sign_reason("pip"), "odd", "Pip's sign is for the odd thing, not the news")
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))

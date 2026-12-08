@@ -22945,6 +22945,36 @@
    "text": "Talk to anyone with X. A \"!\" over someone's head means they need you: a favor, or a thank-you. A \"...\" means they have news.",
    "_fx33": "0.10.33",
    "_ts": "0.10.36"
+  },
+  {
+   "id": "sts_tip",
+   "text": "Talk to anyone with X, once a day, to be friends. A \"!\" over someone's head means they have a favor for you.",
+   "_st": "0.10.38"
+  },
+  {
+   "id": "sts_howto_need",
+   "text": "\"!\" They have a favor for you, or you can finish one with them now.",
+   "_st": "0.10.38"
+  },
+  {
+   "id": "sts_howto_1",
+   "text": "1. X talks to anyone. Talking once a day makes you friends.",
+   "_st": "0.10.38"
+  },
+  {
+   "id": "sts_howto_2",
+   "text": "2. Each day they have one thing to say: a favor, a thank-you, a reminder, news, or just a chat.",
+   "_st": "0.10.38"
+  },
+  {
+   "id": "sts_howto_3",
+   "text": "3. Then: the favor step, Shop at their counter, Give…, or Bye.",
+   "_st": "0.10.38"
+  },
+  {
+   "id": "sts_howto_4",
+   "text": "4. A favor shows as a card: what, for whom, the steps and the reward. I'll do it, or Not now. Your clipboard keeps the list.",
+   "_st": "0.10.38"
   }
  ]
 }

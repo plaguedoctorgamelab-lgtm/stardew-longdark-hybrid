@@ -166,7 +166,12 @@ func _fill_whos_who() -> void:
 func _fill_howto() -> void:
 	var c := session.content
 	detail.add_child(text(c.text("ts_howto_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
-	for e: Array in [[TownView.sign_picture("need"), "ts_howto_need"], ["sign_news", "ts_howto_news"]]:
+	# Simple Talk (0.10.38): one sign, four rules.
+	var simple := session.simple_talk()
+	var signs: Array = [[TownView.sign_picture("need"), "sts_howto_need" if simple else "ts_howto_need"]]
+	if not simple:
+		signs.append(["sign_news", "ts_howto_news"])
+	for e: Array in signs:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
 		var t := TextureRect.new()
@@ -177,7 +182,8 @@ func _fill_howto() -> void:
 		row.add_child(t)
 		row.add_child(text(c.text(str(e[1])), 7, KitStyle.TEXT_DARK, DETAIL_W - 30))
 		detail.add_child(row)
-	for k: String in ["ts_howto_1", "ts_howto_2", "ts_howto_3", "ts_howto_4", "ts_howto_5"]:
+	var rules: Array = ["sts_howto_1", "sts_howto_2", "sts_howto_3", "sts_howto_4"] if simple else ["ts_howto_1", "ts_howto_2", "ts_howto_3", "ts_howto_4", "ts_howto_5"]
+	for k: String in rules:
 		detail.add_child(text(c.text(k), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 
 

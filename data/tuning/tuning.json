@@ -1645,7 +1645,7 @@
     "wave_points": 2
   },
   "talk": {
-    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). no_repeat_days: an answer isn't repeated within this many days (a season). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. story_points: friendship for telling the right person a story, once per story. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line.",
+    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). no_repeat_days: an answer isn't repeated within this many days (a season). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. story_points: friendship for telling the right person a story, once per story. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. simple: Simple Talk (0.10.38): one \"!\" sign for favors, one line a day, a short row; false brings back the rest.",
     "no_repeat_days": 28,
     "rumor_radius": {
       "small": 8.0,
@@ -1679,7 +1679,8 @@
     "answer_mood": 2,
     "visitor_question_chance": 0.25,
     "visitor_ask_tiles": 4.0,
-    "chief_notice": 6
+    "chief_notice": 6,
+    "simple": true
   },
   "slow": {
     "_note": "Talking and Favors spec, stage 4 (scripts/town/slow_time.gd). beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; invite_hearts: invitations from; plan_early, plan_late: minutes either side of a plan's time it can be kept; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",

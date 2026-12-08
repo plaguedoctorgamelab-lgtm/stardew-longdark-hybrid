@@ -160,6 +160,9 @@ func sign_reason(p: String) -> String:
 		return "favor_ask"
 	if g.convo != null and not g.convo.favor_action(p).is_empty():
 		return "favor_step"
+	# Simple Talk (0.10.38): the "!" is for favors only; nothing else signs.
+	if g.simple_talk():
+		return ""
 	if thanks.has(p) and int(thanks[p]) > int(last_talk.get(p, -1)):
 		return "thanks"
 	if g.ledger != null and not g.ledger.moving(p).is_empty():
@@ -220,6 +223,9 @@ func update(delta: float) -> void:
 			later[p] = g.clock.absolute_day()
 			g.convo.balloon(p, g.convo.balloon_line(p, "later"))
 	if ui_busy or _since_arrival < g.tuning.num("meet.arrival_quiet_seconds"):
+		return
+	# Simple Talk (0.10.38): nobody walks over or waves first.
+	if g.simple_talk():
 		return
 	var day := g.clock.absolute_day()
 	var reach := g.tuning.num("meet.come_reach_tiles")

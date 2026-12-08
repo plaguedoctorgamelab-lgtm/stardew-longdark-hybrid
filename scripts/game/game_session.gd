@@ -1885,6 +1885,9 @@ func _talk_to(person: String, _talk_only: bool = false) -> void:
 	if not content.has("townsfolk", person) or not town.met.has(person):
 		_chat(person)
 		return
+	if simple_talk() and not MooseBeaver.is_staff(person) and person != "gord":
+		_simple_chat(person, convo.chatted_today(person))
+		return
 	# Town Engine: a plan that has to move is brought up first.
 	var mv := ledger.moving(person)
 	if not mv.is_empty():
@@ -2430,6 +2433,79 @@ func _drain(person: String) -> Array[String]:
 const PARA := "\n\n"
 
 
+## Simple Talk (0.10.38): one sign ("!": a favor), one line a day, a short
+## row (favor step, Shop, Give…, Bye). The rest (odd things, news queues,
+## Ask…, Spend time, plans, waves, people walking over, chatter, the later
+## question) is switched off, not deleted: tuning talk.simple = false brings
+## it all back.
+func simple_talk() -> bool:
+	var t: Variant = tuning.data.get("talk", {})
+	return t is Dictionary and bool((t as Dictionary).get("simple", false))
+
+
+## Simple Talk: the one thing they say today, most important first: thanks
+## for a favor done, a reminder of the favor you're doing for them, a piece
+## of big news; "" for their ordinary line.
+func _simple_extra(person: String) -> String:
+	if meet.thanks.has(person) and int(meet.thanks[person]) > int(meet.last_talk.get(person, -1)):
+		return content.text("te_thanks", {"name": shops.first_name(person)})
+	var remind := _favor_reminder(person)
+	if remind != "":
+		return remind
+	if talking.has_news(person, true) and not talking.told_news_today(person):
+		return talking.news_line(person)
+	return ""
+
+
+## Simple Talk: X on a townsperson they've met.
+func _simple_chat(person: String, again: bool) -> void:
+	jobs.update()
+	favor_offer = favors.ask_offer(person)
+	var text := ""
+	if favor_offer != "":
+		quill.on_favor_offered(person)
+		text = favor_card_lead(favor_offer)
+	else:
+		text = _simple_extra(person)
+	if again:
+		meet.on_talk(person)
+		_say(person, text if text != "" else convo.again_line(person))
+		return
+	# The day's chat: their ordinary line (it counts for friendship), or the
+	# one thing they have to say in its place.
+	creatures.on_talk(person)
+	year.on_talk(person)
+	creatures.on_chat(person)
+	var was_name: String = content.globals["ranger"]
+	if ranger_name != "" and not meet.uses_first_name(person):
+		content.globals["ranger"] = "Ranger"
+	var before := town.hearts(person)
+	convo.mark_chatted(person)
+	var talk := town.talk(person)
+	talk["hearts_before"] = before
+	content.globals["ranger"] = was_name
+	meet.on_talk(person)
+	people.on_talk(person)
+	wellbeing.on_talk(person)
+	jobs.event("talk", {"person": person})
+	if text != "":
+		talk["text"] = text
+	# Hester and Books: things that change hands (Agnes's folder, a book
+	# going back, Hester's errand) still come up.
+	var hb: Array[String] = []
+	if person == "agnes":
+		hb.append(archive.collect())
+	hb.append(quill.errand_line(person))
+	hb.append(quill.return_borrowed(person))
+	for extra: String in hb:
+		if extra != "":
+			talk["text"] = str(talk.get("text", "")) + PARA + extra
+	_pending_reply = {}
+	talk["person"] = person
+	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
+	townsperson_spoke.emit(talk)
+
+
 var _met_day: Dictionary = {}   # 0.10.36: person -> the day of the first meeting (their question waits past it)
 
 
@@ -2523,12 +2599,12 @@ func after_talk() -> void:
 		var w := meet.finish_meeting(wp)
 		if not talking.flags.has("tip_signs"):
 			talking.flags["tip_signs"] = true
-			message.emit(content.text("tip_signs"))
+			message.emit(content.text("sts_tip" if simple_talk() else "tip_signs"))
 		if w != "":
 			_say(wp, w, "happy")
 			return
 	# Their first-meeting question, at a later talk.
-	if step.is_empty() and convo.active() and town.met.has(convo.person) and int(_met_day.get(convo.person, -1)) != clock.absolute_day():
+	if step.is_empty() and not simple_talk() and convo.active() and town.met.has(convo.person) and int(_met_day.get(convo.person, -1)) != clock.absolute_day():
 		step = meet.question_step(convo.person)
 	if not step.is_empty():
 		var so: Array = step["options"]
@@ -2556,6 +2632,9 @@ func after_talk() -> void:
 ## F: wave. Townsfolk stop and wait; park visitors wave back.
 func wave() -> void:
 	waved.emit()
+	# Simple Talk: a wave is just a wave.
+	if simple_talk():
+		return
 	var said := meet.wave()
 	# Dialog Rework: a townsperson's answer floats over their head.
 	if meet.last_waver != "":

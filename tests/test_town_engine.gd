@@ -235,6 +235,7 @@ func test_everything_in_one_talk(t: TestCase) -> void:
 
 func test_the_sign_says_what_comes_first(t: TestCase) -> void:
 	var s := TestCase.new_session()
+	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
 	var spoke := _talker(s)
 	s.clock.minute = 600
 	s.ledger.enqueue("bev", [{"kind": "small", "text": "A small thing."}, {"kind": "news", "text": "Big news, Ranger!"}])

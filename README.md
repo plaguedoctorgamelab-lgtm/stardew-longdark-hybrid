@@ -133,6 +133,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.38 (8 December 2026): Simple Talk
+
+Talking to townsfolk was still too much: Bev had a "..." and talked about a cat nobody had mentioned (one of the "something odd" lines, written for inside a shop). So it is pared right back, like a cozy farm game:
+
+- **One sign, "!"**: they have a favor for you, or you can finish a favor step with them now. No "...", no other signs.
+- **X: one thing a day.** A favor to ask (then its card), else a thank-you, else a reminder of the favor you're doing for them, else big news, else their ordinary chat. Talking once a day is what makes friends; a second talk is a short line.
+- **The row:** the favor step, Shop (at their counter), Give…, Bye. Agnes keeps "Research something".
+- **Switched off, not deleted:** odd things, the news queue, Ask…, Spend time (walks, plans, stories), waves doing anything, people walking over, overheard chatter, the personal question after a first meeting. Tuning `talk.simple = false` brings it all back, so pieces can return one at a time.
+- The first meeting, favors, gifts, shops, heart events and festivals are unchanged. The sign tip and the How to talk page say the new rules.
+- `tools/gen_simple_talk.py` tops the content chain. `tests/test_simple_talk.gd` replays the #147 save.
+
 ### 0.10.37 (8 December 2026): the "!" sign
 
 Mark's `sign_need` is in: a gold "!" on the same white balloon as the "..." news sign, so the two signs match. It replaces the stand-in "!" emote over heads and on the How to talk page. His drawing is kept as `art/raw/raw_sign_need.png`; `tools/cut_sign_need.py` draws the "!" onto the news balloon in his gold (his big grid was too uneven to shrink cleanly).
