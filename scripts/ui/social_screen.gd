@@ -90,7 +90,7 @@ func refresh() -> void:
 		{"id": "whos_who", "label": c.text("town_tab_whos_who"), "icon": pick(["map_town_icon", "icon_where", "icon_marks_map"])},
 		{"id": "topics", "label": c.text("town_tab_topics"), "icon": pick(["log_note_yellow", "verb_talk"])},
 		{"id": "gazette", "label": c.text("town_tab_gazette"), "icon": pick(["log_envelope", "log_card"])},
-		{"id": "howto", "label": c.text("town_tab_howto"), "icon": pick([TownView.sign_picture("need"), "sign_news"])},
+		{"id": "howto", "label": c.text("town_tab_howto"), "icon": pick([TownView.sign_picture("need")])},
 	], page, func(t: String) -> void:
 		page = t
 		refresh())
@@ -166,25 +166,19 @@ func _fill_whos_who() -> void:
 func _fill_howto() -> void:
 	var c := session.content
 	detail.add_child(text(c.text("ts_howto_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
-	# Simple Talk (0.10.38): one sign, four rules.
-	var simple := session.simple_talk()
-	var signs: Array = [[TownView.sign_picture("need"), "sts_howto_need" if simple else "ts_howto_need"]]
-	if not simple:
-		signs.append(["sign_news", "ts_howto_news"])
-	for e: Array in signs:
+	# Town Talk Spec: the page reads exactly as the spec words it.
+	for k: String in ["tt_howto_1", "tt_howto_2", "tt_howto_3", "tt_howto_4", "tt_howto_5", "tt_howto_6"]:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
-		var t := TextureRect.new()
-		t.custom_minimum_size = Vector2(16, 16)
-		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		t.texture = Art.texture(str(e[0])) if Art.has_picture(str(e[0])) else null
-		row.add_child(t)
-		row.add_child(text(c.text(str(e[1])), 7, KitStyle.TEXT_DARK, DETAIL_W - 30))
+		if k == "tt_howto_2":
+			var t := TextureRect.new()
+			t.custom_minimum_size = Vector2(16, 16)
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			t.texture = Art.texture(TownView.sign_picture("need")) if Art.has_picture(TownView.sign_picture("need")) else null
+			row.add_child(t)
+		row.add_child(text(c.text(k), 7, KitStyle.TEXT_DARK, DETAIL_W - (30 if k == "tt_howto_2" else 10)))
 		detail.add_child(row)
-	var rules: Array = ["sts_howto_1", "sts_howto_2", "sts_howto_3", "sts_howto_4"] if simple else ["ts_howto_1", "ts_howto_2", "ts_howto_3", "ts_howto_4", "ts_howto_5"]
-	for k: String in rules:
-		detail.add_child(text(c.text(k), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 
 
 ## Topics: what the ranger has heard of, by kind, with what's been said.

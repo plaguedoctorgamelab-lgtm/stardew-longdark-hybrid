@@ -65,9 +65,22 @@ func keeper(place: String) -> String:
 	return str(content.row("town_places", place).get("keeper", ""))
 
 
+## Town Talk Spec, stage 3: the grocery's own clerk. Not a townsperson (no
+## hearts, no favors, no talk row); her day opens the grocery.
+const GROCER := "grocer"
+
+
+## Someone behind a counter who isn't a townsperson: Moose & Beaver's
+## staff, or the grocery's clerk.
+static func is_clerk(person: String) -> bool:
+	return person == GROCER or MooseBeaver.is_staff(person)
+
+
 func first_name(person: String) -> String:
 	if MooseBeaver.is_staff(person):
 		return session().mb.staff_name(person)
+	if person == GROCER:
+		return content.text("grocer_name")
 	return str(content.row("townsfolk", person)["name"]).get_slice(" ", 0) if person != "lyle" else str(content.row("townsfolk", person)["name"])
 
 
@@ -112,6 +125,9 @@ func people_in(place: String) -> Dictionary:
 	if MooseBeaver.is_staff(k):
 		var ka: Array = inside["keeper_at"]
 		out[k] = Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
+	# The grocery's clerk, behind her counter while it's open.
+	if k == GROCER and town.is_open(place):
+		out[k] = _counter(inside)
 	return out
 
 

@@ -381,46 +381,12 @@ func head_on_screen(id: String) -> Vector2:
 	return node.get_global_transform_with_canvas().origin + Vector2(0, -34)
 
 
-static var _gift_tex: Texture2D
-
-
-## Dialog Rework: the gift icon, a tiny wrapped parcel, 8 by 8, drawn here in
-## the warm accents (no art request).
-static func gift_icon() -> Texture2D:
-	if _gift_tex != null:
-		return _gift_tex
-	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-	var ink := KitStyle.INK
-	var paper := KitStyle.CORAL
-	var ribbon := KitStyle.GOLD
-	var rows := [
-		"..r..r..",
-		"...rr...",
-		"kkkkkkkk",
-		"kpprrppk",
-		"kpprrppk",
-		"krrrrrrk",
-		"kpprrppk",
-		"kkkkkkkk"]
-	for y in 8:
-		for x in 8:
-			var ch: String = rows[y][x]
-			var col := Color(0, 0, 0, 0)
-			if ch == "k":
-				col = ink
-			elif ch == "p":
-				col = paper
-			elif ch == "r":
-				col = ribbon
-			img.set_pixel(x, y, col)
-	_gift_tex = ImageTexture.create_from_image(img)
-	return _gift_tex
 
 
 ## Townsfolk Talk Spec (0.10.36): two signs over heads, "!" (they need you)
 ## and "..." (they have something to tell you); a wave for a moment. Mark's
 ## "!" is sign_need; until it comes, the "!" emote stands in.
-const SIGNS := {"news": "sign_news", "need": "sign_need", "wave": "emote_wave"}
+const SIGNS := {"need": "sign_need", "wave": "emote_wave"}
 
 
 static func sign_picture(kind: String) -> String:
@@ -435,6 +401,12 @@ func _update_sign(id: String, node: Node2D) -> void:
 	# Just waved to: a wave back for a moment (Art Request 37).
 	if session.meet != null and Time.get_ticks_msec() - int(session.meet.waved_back.get(id, -99999)) < 1800:
 		kind = "wave"
+	# Town Talk Spec: one thing over a head at a time; a balloon hides the
+	# sign until it fades.
+	if kind == "need" and session.convo != null and session.convo.balloons.any(func(b: Dictionary) -> bool: return str(b["who"]) == id):
+		kind = ""
+	if kind == "need":
+		session.sign_seen()
 	if kind == "" or not Art.has_picture(sign_picture(kind)):
 		if spr != null:
 			spr.visible = false

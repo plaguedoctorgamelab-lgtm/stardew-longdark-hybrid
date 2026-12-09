@@ -102,9 +102,10 @@
   {
    "id": "grocery",
    "name": "The Corner Grocery",
-   "keeper": "dot",
+   "keeper": "grocer",
    "kind": "shop",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "_tt": "0.10.39"
   },
   {
    "id": "house_fairweather",

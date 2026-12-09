@@ -318,6 +318,11 @@ func step_label(key: String, i: int) -> String:
 		args = (known[key].get("blanks", {}) as Dictionary).duplicate()
 	if str(stp.get("at", "")) == "busiest":
 		args["place"] = s().park.place_name(busiest_for(key))
+	# Town Talk Spec: a company favor's step says when and where.
+	if str(stp["kind"]) in ["spend", "trip"] and s().ledger.is_company(key):
+		var pl := s().ledger.appointment(key)
+		if not pl.is_empty():
+			return _t(stp["label"], args) + " (" + s().ledger.meet_words(key, pl) + ")"
 	return _t(stp["label"], args)
 
 

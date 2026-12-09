@@ -1,41 +1,25 @@
 class_name Meeting
 extends RefCounted
-## Talking and Favors spec, stage 2: meeting people. Nobody is ever chased.
-##   The wave (F): whoever the ranger faces, up to about half a screen
-##     away, stops, turns, answers in character and waits a while.
-##   People come to you: someone with something to say shows a sign over
-##     their head (news, a favor to ask, a thank-you, something odd) and,
-##     if the ranger is near and not busy, walks over and says their name.
-##     They never interrupt a menu, a talk, a card or an arrival.
-##   Friends wave first; close friends call the ranger's name and come over.
+## Meeting people (Town Talk Spec).
+##   The wave (F): whoever the ranger faces, up to about half a screen away,
+##     answers in a balloon and waits where they are (the wait is the
+##     ledger's). Someone due at work waves back and keeps walking.
+##   The one sign, "!": read from their list in the ledger, never stored.
 ##   The welcome: Mayor Pruitt waits by the town sign the first time, and
 ##     gives the ranger the Who's Who.
-##   Introductions: every first meeting asks the ranger's name, one small
-##     question in character, and most people give a welcome token.
+##   First meetings: who they are, their name for the ranger, their token.
 
 var _s: WeakRef
-var waits: Dictionary = {}         # person -> absolute minute they wait until
-var coming: Dictionary = {}        # person -> true: walking over to the ranger
-var came: Dictionary = {}          # person -> day they last came over (or waved, if the ranger was busy)
-var later: Dictionary = {}         # person -> day the ranger said "Later!"
-var waved_first: Dictionary = {}   # person -> day a friend waved first
 var call_name: Dictionary = {}     # person -> "first" or "ranger", chosen at the introduction
-var answers: Dictionary = {}       # person -> the introduction answer, remembered
+var answers: Dictionary = {}       # person -> an introduction answer from an older save, remembered
 var tokens: Dictionary = {}        # person -> true: their welcome token was given
-var thanks: Dictionary = {}        # person -> day a favor of theirs finished: a thank-you
-var last_talk: Dictionary = {}     # person -> absolute minute last talked to
 var welcomed: bool = false         # the mayor's welcome has happened
 var whos_who: bool = false         # the Who's Who is in the notebook
-var intro: Dictionary = {}         # an introduction under way: {person, step}
-var welcome_due: String = ""       # 0.10.36: a first meeting just ended at the name: their welcome is said next
-var ask_later: Dictionary = {}     # 0.10.36: person -> true: their first-meeting question waits for a later talk
+var intro: Dictionary = {}         # a first meeting under way: {person, step} (not saved)
+var welcome_due: String = ""       # a first meeting just ended at the name: their welcome is said next (not saved)
 var ui_busy: bool = false          # set by the game each frame: a menu, talk or card is open
 var waved_back: Dictionary = {}    # person -> the moment (ms) they waved back, for the picture
-var waved_day: Dictionary = {}     # 0.10.36: person -> day a wave last earned friendship
-var _since_arrival: float = 0.0    # seconds since walking into town
-var _busy_for: float = 0.0         # seconds the ranger has looked busy (hurrying, laden)
-var last_waver: String = ""        # who answered the last wave (Dialog Rework: in a balloon)
-var arrived: Dictionary = {}       # person -> true: came over and is waiting for the ranger
+var last_waver: String = ""        # who answered the last wave, in a balloon
 
 
 func _init(session: GameSession) -> void:
@@ -60,37 +44,40 @@ func _first(person: String) -> String:
 
 # --- the wave ----------------------------------------------------------------------
 
-## F: wave. Returns what happened, said as a message ("" for nothing).
+## F: wave. Returns what they say back, in a balloon over their head
+## ("" for nothing). A wave is a hello, not a talk: no friendship, and the
+## day's chat is still to come.
 func wave() -> String:
 	var g := s()
 	if g.in_town_room():
 		return _t("meet_wave_nobody")
 	if g.in_town:
-		# Someone who came over and is waiting: "Later!"
-		for p: String in waits:
-			if _near(p, 2.0) and int(waits[p]) > now():
-				waits.erase(p)
-				coming.erase(p)
-				later[p] = g.clock.absolute_day()
-				return _t("meet_later", {"name": _first(p)})
 		var p := facing_person(g.tuning.num("meet.wave_reach_tiles"))
 		if p == "":
 			return _t("meet_wave_nobody")
-		# Townsfolk Talk Spec (0.10.36): a wave is a friendly gesture. Nobody
-		# stops and waits after it; a little friendship, once a day. Pip
-		# still sprints over.
 		waved_back[p] = Time.get_ticks_msec()
-		if int(waved_day.get(p, -1)) != g.clock.absolute_day():
-			waved_day[p] = g.clock.absolute_day()
-			g.town.add_points(p, g.tuning.integer("meet.wave_points"))
-		if p == "pip":
-			waits[p] = now() + g.tuning.integer("meet.wave_wait_minutes")
-			coming[p] = true
-		_face_ranger(p)
 		last_waver = p
+		var wait := g.tuning.integer("meet.wave_wait_minutes")
+		var work := _due_at_work(p, wait)
+		if work != "":
+			# A shop never opens late because of a wave.
+			return _t("tt_on_my_way", {"place": work})
+		g.ledger.waits[p] = now() + wait
+		_face_ranger(p)
 		return g.convo.balloon_line(p, "wave") if g.convo.balloon_line(p, "wave") != "" else _wave_line(p)
 	if not g.is_indoors():
 		return g.talking.wave_visitors() if g.talking != null else _t("meet_wave_nobody")
+	return ""
+
+
+## The place they keep, if they're due to open it within `minutes`; "".
+func _due_at_work(p: String, minutes: int) -> String:
+	var g := s()
+	var here := g.town.routine_place(p)
+	for m in range(g.clock.minute + 10, mini(g.clock.minute + minutes + 1, 1440), 10):
+		var at := g.town.routine_place(p, m)
+		if at != here and g.content.has("town_places", at) and str(g.content.row("town_places", at).get("keeper", "")) == p:
+			return str(g.content.row("town_places", at).get("name", at))
 	return ""
 
 
@@ -132,125 +119,20 @@ func _near(p: String, tiles: float) -> bool:
 	return g.town.people.has(p) and (g.town.people[p]["pos"] as Vector2).distance_to(g.town_pos) <= tiles
 
 
-## Whether someone is standing still for the ranger now.
-func holding(p: String) -> bool:
-	return int(waits.get(p, -1)) > now() and not coming.has(p)
-
-
 # --- signs, and people coming to you -----------------------------------------------
 
-## Townsfolk Talk Spec (0.10.36): two signs. "need" ("!": they need you) or
-## "news" ("...": they have something to tell you), or "".
+## The one sign (Town Talk Spec): "need" ("!") when a favor ask is at the
+## top of their list, else "". Worked out from the list every time.
 func sign_of(p: String) -> String:
-	var why := sign_reason(p)
-	if why in ["favor_ask", "favor_step", "thanks"]:
-		return "need"
-	if why in ["plan", "odd", "news"]:
-		return "news"
-	return ""
+	var g := s()
+	if g.ledger == null or not g.town.met.has(p):
+		return ""
+	return "need" if g.ledger.has_ask(p) else ""
 
 
-## Why the sign is up, for its words under their name: favor_ask, favor_step,
-## thanks ("!"), or plan, odd, news ("..."), or "". "!" beats "...".
+## Why the sign is up: "favor_ask", or "".
 func sign_reason(p: String) -> String:
-	var g := s()
-	if not g.town.met.has(p) or not g.content.has("townsfolk", p):
-		return ""
-	if g.favors.ask_offer(p) != "":
-		return "favor_ask"
-	if g.convo != null and not g.convo.favor_action(p).is_empty():
-		return "favor_step"
-	# Simple Talk (0.10.38): the "!" is for favors only; nothing else signs.
-	if g.simple_talk():
-		return ""
-	if thanks.has(p) and int(thanks[p]) > int(last_talk.get(p, -1)):
-		return "thanks"
-	if g.ledger != null and not g.ledger.moving(p).is_empty():
-		return "plan"
-	# Something odd they saw; big news, once a day (small gossip comes out in
-	# an ordinary chat and raises no sign).
-	if g.talking != null and g.talking.has_odd(p):
-		return "odd"
-	if g.talking != null and g.talking.has_news(p, true) and not g.talking.told_news_today(p):
-		return "news"
-	return ""
-
-
-## A favor of theirs finished away from them: they'll want to say thank you.
-func on_favor_done(p: String) -> void:
-	thanks[p] = now()
-
-
-## Talked to: signs for news and thanks come down.
-func on_talk(p: String) -> void:
-	last_talk[p] = now()
-
-
-## Each frame in town: people come over, friends wave first, waits end.
-func update(delta: float) -> void:
-	var g := s()
-	if not g.in_town or g.in_town_room() or g.festivals.active != "":
-		return
-	_since_arrival += delta
-	var free := 0
-	for i in g.backpack.size():
-		if g.backpack.item_at(i) == "":
-			free += 1
-	var laden := free <= g.tuning.integer("meet.busy_free_slots")
-	if g.moving and not g.walking_slow and laden:
-		_busy_for += delta
-	elif not g.moving or g.walking_slow:
-		_busy_for = 0.0
-	# Arrivals: someone walking over reaches the ranger and says their name.
-	for p: String in coming.keys():
-		if _near(p, 1.6):
-			coming.erase(p)
-			waits[p] = now() + g.tuning.integer("meet.wave_wait_minutes")
-			_face_ranger(p)
-			# Dialog Rework: they call in a balloon and wait. The box opens
-			# only on the ranger's right-click.
-			arrived[p] = true
-			g.convo.balloon(p, _call(p) + "!", true)
-	# Walked off from someone who came over: "Later, then", and the sign
-	# stays up the rest of the day.
-	for p: String in arrived.keys():
-		if g.convo.person == p:
-			arrived.erase(p)
-			continue
-		if not _near(p, g.tuning.num("dialog.walk_off_tiles")):
-			arrived.erase(p)
-			waits.erase(p)
-			later[p] = g.clock.absolute_day()
-			g.convo.balloon(p, g.convo.balloon_line(p, "later"))
-	if ui_busy or _since_arrival < g.tuning.num("meet.arrival_quiet_seconds"):
-		return
-	# Simple Talk (0.10.38): nobody walks over or waves first.
-	if g.simple_talk():
-		return
-	var day := g.clock.absolute_day()
-	var reach := g.tuning.num("meet.come_reach_tiles")
-	for p: String in g.town.people:
-		if not g.town.shown(p) or coming.has(p) or holding(p) or g.life.cast.has(p):
-			continue
-		if not _near(p, reach):
-			continue
-		var friend := g.town.hearts(p) >= g.tuning.integer("people.friend_hearts")
-		var sign := sign_of(p)
-		if int(came.get(p, -1)) == day or int(later.get(p, -1)) == day:
-			continue
-		# Townsfolk Talk Spec (0.10.36): only someone with a "!" comes over.
-		if sign != "need":
-			# Friends wave first as the ranger passes.
-			if friend and int(waved_first.get(p, -1)) != day:
-				waved_first[p] = day
-				g.convo.balloon(p, g.convo.balloon_line(p, "hello"))
-			continue
-		came[p] = day
-		if _busy_for > g.tuning.num("meet.busy_seconds"):
-			g.convo.balloon(p, g.convo.balloon_line(p, "busy"))
-			continue
-		coming[p] = true
-		return
+	return "favor_ask" if sign_of(p) == "need" else ""
 
 
 ## What this person calls the ranger now.
@@ -270,18 +152,8 @@ func uses_first_name(p: String) -> bool:
 	return g.people.uses_first_name(p)
 
 
-## Where someone is walking to: the ranger, while they're coming over.
-func goal_tile(p: String) -> Vector2i:
-	var g := s()
-	if coming.has(p):
-		return Vector2i(floori(g.town_pos.x), floori(g.town_pos.y))
-	return Vector2i(-1, -1)
-
-
 func on_enter_town() -> void:
-	_since_arrival = 0.0
-	coming.clear()
-	arrived.clear()
+	pass
 
 
 # --- the welcome and introductions ---------------------------------------------------
@@ -297,7 +169,7 @@ func maybe_welcome() -> bool:
 		g.town.place_everyone()
 	g.town.people["lyle"]["pos"] = g.town_pos + Vector2(1.2, -0.4)
 	g.town.people["lyle"]["path"] = []
-	waits["lyle"] = now() + g.tuning.integer("meet.wave_wait_minutes")
+	g.ledger.waits["lyle"] = now() + g.tuning.integer("meet.wave_wait_minutes")
 	_face_ranger("lyle")
 	return true
 
@@ -317,8 +189,9 @@ func start_intro(p: String) -> void:
 	intro = {"person": p, "step": "name"}
 
 
-## The next step of an introduction under way, as a choice for the game
-## to show; {} when it's over.
+## After a first meeting's line: its next beat, as a choice for the game to
+## show ({} when it's over). Beat 2 is the ranger's name (Esme already knows
+## it); then their welcome token.
 func next_intro() -> Dictionary:
 	var g := s()
 	if intro.is_empty():
@@ -326,57 +199,18 @@ func next_intro() -> Dictionary:
 	var p := str(intro["person"])
 	var r := g.content.row("introductions", p)
 	if str(intro["step"]) == "name":
-		intro["step"] = "question"
+		intro["step"] = "token"
 		if g.ranger_name != "" and p != "esme":
 			return {"kind": "intro_name:" + p, "title": _t(str(r.get("ask_name", "meet_ask_name")), {"name": _first(p)}),
 				"options": [{"id": "first", "label": _t("meet_name_first", {"first": g.ranger_name})}, {"id": "ranger", "label": _t("meet_name_ranger")}]}
-		if p == "esme" and g.ranger_name != "":
-			call_name[p] = "first"
-	# Townsfolk Talk Spec (0.10.36): the first meeting ends at the name; their
-	# personal question waits for a later talk (question_step).
-	if str(intro["step"]) == "question":
-		intro = {}
-		welcome_due = p
-		ask_later[p] = true
+		call_name[p] = "first" if p == "esme" and g.ranger_name != "" else "ranger"
+	intro = {}
+	welcome_due = p
 	return {}
-
-
-## A later talk with someone whose question is still to come: it, as a
-## choice for the game to show; {} when none.
-func question_step(p: String) -> Dictionary:
-	var g := s()
-	if not ask_later.has(p) or not g.content.has("introductions", p):
-		return {}
-	ask_later.erase(p)
-	var r := g.content.row("introductions", p)
-	var opts := []
-	for a: Dictionary in r["answers"]:
-		opts.append({"id": str(a["id"]), "label": _t(str(a["label"]))})
-	return {"kind": "intro_q:" + p, "title": _t(str(r["question"])), "options": opts}
 
 
 func answer_name(p: String, choice: String) -> void:
 	call_name[p] = choice
-
-
-## Their question answered (a later talk now): they remember it and say
-## something back. Returns what they say.
-func answer_question(p: String, answer: String) -> String:
-	var g := s()
-	intro = {}
-	ask_later.erase(p)
-	answers[p] = answer
-	var r := g.content.row("introductions", p)
-	var parts := PackedStringArray()
-	for a: Dictionary in r["answers"]:
-		if str(a["id"]) == answer:
-			parts.append(_t(str(a["reply"]), {"ranger": _call(p)}))
-	# A save from before 0.10.36, in the middle of an introduction.
-	if not tokens.has(p):
-		var w := finish_meeting(p)
-		if w != "":
-			parts.append(w)
-	return "\n\n".join(parts)
 
 
 ## The end of a first meeting: their welcome token, friendship, the Who's
@@ -426,9 +260,12 @@ func whos_who_rows() -> Array:
 # --- saving -------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"call_name": call_name.duplicate(), "answers": answers.duplicate(), "tokens": tokens.keys(), "thanks": thanks.duplicate(), "last_talk": last_talk.duplicate(),
-		"welcomed": welcomed, "whos_who": whos_who, "came": came.duplicate(), "later": later.duplicate(), "waved_first": waved_first.duplicate(),
-		"ask_later": ask_later.keys()}
+	return {"call_name": call_name.duplicate(), "answers": answers.duplicate(), "tokens": tokens.keys(), "welcomed": welcomed, "whos_who": whos_who}
+
+
+## Loads. Older saves' coming-over, wave and question state is dropped; a
+## thank-you still due moves to the ledger's list (legacy_thanks).
+var legacy_thanks: Array = []
 
 
 func from_dict(d: Dictionary) -> void:
@@ -437,24 +274,16 @@ func from_dict(d: Dictionary) -> void:
 	tokens = {}
 	for k: Variant in d.get("tokens", []):
 		tokens[str(k)] = true
-	ask_later = {}
-	for k: Variant in d.get("ask_later", []):
-		ask_later[str(k)] = true
-	thanks = {}
+	legacy_thanks = []
+	var last: Dictionary = d.get("last_talk", {})
 	for k: String in d.get("thanks", {}):
-		thanks[k] = int(d["thanks"][k])
-	for f in ["came", "later", "waved_first", "last_talk"]:
-		var m := {}
-		for k: String in d.get(f, {}):
-			m[k] = int(d[f][k])
-		set(f, m)
+		if int(d["thanks"][k]) > int(last.get(k, -1)):
+			legacy_thanks.append(k)
 	# A save from before the welcome: the ranger has been to town already.
 	welcomed = bool(d.get("welcomed", not d.is_empty()))
 	whos_who = bool(d.get("whos_who", not d.is_empty()))
-	waits = {}
-	coming = {}
-	arrived = {}
 	intro = {}
+	welcome_due = ""
 
 
 func new_game() -> void:

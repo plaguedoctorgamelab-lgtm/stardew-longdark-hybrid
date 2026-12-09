@@ -377,6 +377,9 @@ func friend_to_host() -> String:
 	for p: String in friends():
 		if (g.wellbeing.today["contacts"] as Dictionary).has(p):
 			continue
+		# Town Talk Spec: Pip visits only before dusk.
+		if p == "pip" and Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute):
+			continue
 		if g.town.hearts(p) > hi:
 			hi = g.town.hearts(p)
 			best = p

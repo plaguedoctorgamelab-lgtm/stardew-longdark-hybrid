@@ -361,7 +361,7 @@ func _place_people() -> void:
 	for id: String in here:
 		if not _people.has(id):
 			var r := session.content.row("townsfolk", id) if session.content.has("townsfolk", id) else {"id": id, "sprite": "npc_gord_dressed", "look": {}}
-			if MooseBeaver.is_staff(id):
+			if Shops.is_clerk(id):
 				r = {"id": id, "sprite": "npc_" + id, "look": {}}
 			var node := TownView.person_node(session, r)
 			sort_root.add_child(node)

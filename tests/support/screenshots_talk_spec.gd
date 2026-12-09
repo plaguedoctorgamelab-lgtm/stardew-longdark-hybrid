@@ -1,6 +1,7 @@
 extends SceneTree
-## 0.10.36: the Townsfolk Talk Spec, as it looks: the two signs, a favor
-## card, the row, the How to talk page. Saved to user://screenshots/s_ts_*.
+## The Town Talk Spec, as it looks: the "!" sign, a favor card, the row,
+## Give…, the grocery's clerk, a company favor's card, the How to talk
+## page. Saved to user://screenshots/s_ts_*.
 ## Not part of the automated tests.
 ## Run: godot --path . -s tests/support/screenshots_talk_spec.gd
 
@@ -50,19 +51,21 @@ func _run() -> void:
 	else:
 		s.enter_town()
 	s.town.place_everyone()
-	# Stand by Marge, who has a "!" for Settle It.
-	s.town_pos = (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)
+	# Gus at 2 hearts has a favor to ask: his "!" on the street.
+	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
+	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(2, 1.2)
 	for i in 30:
 		await process_frame
 	await _shot("street")
+	# Marge, doing her favor (Settle It): its step tops the row.
+	s.town_pos = (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s._talk_to("marge")
 	await _shot("marge_says")
 	await _read_all()
 	await _shot("marge_row")
 	s.cancel_talk()
 	main.choice_screen.visible = false
-	# Gus at 2 hearts: a favor card.
-	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
+	# Gus: the favor card.
 	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s._talk_to("gus")
 	await _shot("gus_card")
@@ -71,6 +74,34 @@ func _run() -> void:
 	s.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
+	# Give…: "Never mind" first and highlighted.
+	s.backpack.add("berries", 2)
+	s.town_pos = (s.town.people["rosa"]["pos"] as Vector2) + Vector2(0, 1.2)
+	s.convo.begin("rosa")
+	s.answer_row("rosa", "give")
+	await _shot("give")
+	s.cancel_talk()
+	main.choice_screen.visible = false
+	main.dialog.visible = false
+	# A company favor's card names its time and place.
+	s.town.friendship["teo"] = s.tuning.integer("friendship.points_per_heart") * 4
+	s.town_pos = (s.town.people["teo"]["pos"] as Vector2) + Vector2(0, 1.2)
+	s.convo.begin("teo")
+	s.favor_offer = "teo_first_listener"
+	s.offer_favor()
+	await _shot("teo_card")
+	s.cancel_talk()
+	main.choice_screen.visible = false
+	main.dialog.visible = false
+	# The grocery's own clerk, back behind her counter.
+	s.debug_set_time(10 * 60)
+	s.enter_town_room("grocery")
+	for i in 30:
+		await process_frame
+	s._talk_to(Shops.GROCER)
+	await _shot("grocer")
+	main.choice_screen.visible = false
+	s.leave_town_room()
 	main.social_screen.page = "howto"
 	main.social_screen.visible = true
 	main.social_screen.refresh()

@@ -109,7 +109,7 @@ func _needs(n: String) -> bool:
 	if n.begins_with("hester:"):
 		return g.quill.needs(n.substr(7))
 	if n == "kindness":
-		return g.meet.thanks.size() > 0 or g.talking.week_deeds.size() > 0
+		return g.ledger.thanks_due.size() > 0 or g.talking.week_deeds.size() > 0
 	return true
 
 

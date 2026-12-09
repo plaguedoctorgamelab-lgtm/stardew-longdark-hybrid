@@ -271,6 +271,9 @@ func card_text(o: Dictionary) -> String:
 				steps.append("%d. %s" % [i + 1, g.content.text(k)])
 	if not steps.is_empty():
 		parts.append("\n".join(steps))
+	# A company favor names its time and place.
+	if o.has("id") and g.ledger.is_company(str(o["id"])):
+		parts.append(g.content.text("tt_meet_card", {"when": g.ledger.meet_words(str(o["id"]))}))
 	var rw := reward_words(d.get("rewards", []), who)
 	if rw != "":
 		parts.append(g.content.text("fv_note_rewards", {"rewards": rw}))
@@ -479,6 +482,9 @@ func read_mail() -> String:
 
 func _on_taken(key: String) -> void:
 	var g := s()
+	# Town Talk Spec: a company favor books its appointment when taken.
+	if g.ledger.is_company(key):
+		g.ledger.book_meet(key)
 	for stp: Dictionary in g.jobs.def(key)["steps"]:
 		if str(stp["kind"]) == "collect" and not cubby_key:
 			cubby_key = true

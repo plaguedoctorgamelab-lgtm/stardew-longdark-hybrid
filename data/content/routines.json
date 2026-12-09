@@ -3113,12 +3113,22 @@
       "home"
      ],
      [
-      480,
-      "grocery",
+      510,
+      "town_hall",
+      "prep"
+     ],
+     [
+      540,
+      "town_hall",
       "work"
      ],
      [
-      1080,
+      960,
+      "main_street",
+      "out"
+     ],
+     [
+      1020,
       "square_bench",
       "out"
      ],
@@ -3135,12 +3145,22 @@
       "home"
      ],
      [
-      480,
-      "grocery",
+      510,
+      "town_hall",
+      "prep"
+     ],
+     [
+      540,
+      "town_hall",
       "work"
      ],
      [
-      1080,
+      960,
+      "main_street",
+      "out"
+     ],
+     [
+      1020,
       "square_bench",
       "out"
      ],
@@ -3157,12 +3177,22 @@
       "home"
      ],
      [
-      480,
-      "grocery",
+      510,
+      "town_hall",
+      "prep"
+     ],
+     [
+      540,
+      "town_hall",
       "work"
      ],
      [
-      1080,
+      960,
+      "main_street",
+      "out"
+     ],
+     [
+      1020,
       "square_bench",
       "out"
      ],
@@ -3179,12 +3209,22 @@
       "home"
      ],
      [
-      480,
-      "grocery",
+      510,
+      "town_hall",
+      "prep"
+     ],
+     [
+      540,
+      "town_hall",
       "work"
      ],
      [
-      1080,
+      960,
+      "main_street",
+      "out"
+     ],
+     [
+      1020,
       "square_bench",
       "out"
      ],
@@ -3201,12 +3241,27 @@
       "home"
      ],
      [
-      480,
-      "grocery",
+      510,
+      "town_hall",
+      "prep"
+     ],
+     [
+      540,
+      "town_hall",
       "work"
      ],
      [
-      1080,
+      960,
+      "main_street",
+      "out"
+     ],
+     [
+      1020,
+      "square_bench",
+      "out"
+     ],
+     [
+      1140,
       "grocery",
       "home"
      ]
@@ -3218,9 +3273,19 @@
       "home"
      ],
      [
-      480,
-      "grocery",
-      "work"
+      600,
+      "square_green",
+      "out"
+     ],
+     [
+      780,
+      "casa_luna",
+      "out"
+     ],
+     [
+      900,
+      "creek_path",
+      "out"
      ],
      [
       1080,
@@ -3230,7 +3295,8 @@
     ]
    },
    "home": "grocery",
-   "_te": "0.10.22"
+   "_te": "0.10.22",
+   "_tt": "0.10.39"
   },
   {
    "id": "hester",
@@ -3428,6 +3494,151 @@
    },
    "home": "hester_flat",
    "_te": "0.10.22"
+  },
+  {
+   "id": "grocer",
+   "_tt": "0.10.39",
+   "days": {
+    "mon": [
+     [
+      0,
+      "grocery",
+      "home"
+     ]
+    ],
+    "tue": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ],
+    "wed": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "grocery",
+      "home"
+     ],
+     [
+      450,
+      "grocery",
+      "prep"
+     ],
+     [
+      480,
+      "grocery",
+      "work"
+     ],
+     [
+      1080,
+      "grocery",
+      "home"
+     ]
+    ]
+   }
   }
  ]
 }

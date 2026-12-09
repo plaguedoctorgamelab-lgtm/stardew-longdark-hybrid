@@ -202,7 +202,7 @@ func recheck(force: bool = false) -> void:
 	var g := s()
 	var before := g.tuning.integer("town_engine.recheck_before")
 	for pl: Dictionary in plans:
-		if str(pl["state"]) != "booked" or int(pl["day"]) != _day() or str(pl["activity"]) in ["later", "park_trip"]:
+		if str(pl["state"]) != "booked" or int(pl["day"]) != _day() or str(pl["activity"]) in ["later", "park_trip"] or str(pl["activity"]).begins_with("favor:"):
 			continue
 		if not force and g.clock.minute < int(pl["at"]) - before - 10 and _last_check == _day():
 			continue
@@ -351,53 +351,245 @@ func fresh_days(event_kind: String) -> int:
 	return g.tuning.integer("town_engine.big_fresh_days" if big else "town_engine.news_fresh_days")
 
 
-# --- what they want to tell the ranger: one thing per conversation ------------------------
+# --- each person's list (Town Talk Spec) ---------------------------------------------------
 
-const QUEUE_ORDER := ["plan", "thanks", "favor", "odd", "news", "small"]  # 0.10.35 (#147): something odd before gossip
-var queue: Dictionary = {}   # person -> [{kind, text, day}]
-
-
-## Adds what someone has to tell; nothing twice.
-func enqueue(person: String, items: Array) -> void:
-	var q: Array = queue.get(person, [])
-	for it: Dictionary in items:
-		if q.any(func(o: Dictionary) -> bool: return str(o["text"]) == str(it["text"])):
-			continue
-		q.append({"kind": str(it["kind"]), "text": str(it["text"]), "day": _day()})
-	_tidy(q)
-	queue[person] = q
+## What someone has to tell the ranger, worked out fresh whenever asked, in
+## the spec's fixed order: a favor ask, thanks, a favor reminder, big news,
+## ordinary chat. Only the top item is ever delivered, one a day. The "!"
+## sign is read from this list too, so the sign and the first line can never
+## disagree.
+const LIST_ORDER := ["favor_ask", "thanks", "reminder", "news", "chat"]
+var thanks_due: Dictionary = {}   # person -> true: a favor of theirs finished away from them
 
 
-## Takes the top item: the one the sign promised, else the first in order.
-## Once taken it is marked told, never told again.
-func take(person: String, kind: String) -> Dictionary:
-	var q: Array = queue.get(person, [])
-	_tidy(q)
-	if q.is_empty():
-		return {}
-	var pick: Dictionary = q[0]
-	for it: Dictionary in q:
-		if str(it["kind"]) == kind:
-			pick = it
+var waits: Dictionary = {}        # person -> absolute minute a wave holds them until
+
+
+## Whether someone waved to is standing still for the ranger now. A plan
+## beats a wait (Town.answer asks plans first).
+func holding(person: String) -> bool:
+	var g := s()
+	return int(waits.get(person, -1)) > _day() * 1440 + g.clock.minute
+
+
+## Their list, top first: [{kind, key, id?, text?}]. "chat" is always last.
+func talk_list(person: String) -> Array:
+	var g := s()
+	var out: Array = []
+	if not g.content.has("townsfolk", person) or not g.town.met.has(person):
+		return out
+	var fid := ask_id(person)
+	if fid != "":
+		out.append({"kind": "favor_ask", "key": "ask:" + fid, "id": fid})
+	if thanks_due.has(person):
+		out.append({"kind": "thanks", "key": "thanks:%d" % _day(), "text": _t("te_thanks", {"name": _first(person)})})
+	for r: Dictionary in _reminders(person):
+		if not told(person, str(r["key"])):
+			out.append(r)
 			break
-	q.erase(pick)
-	told_items["%s:%s" % [person, str(pick["text"]).md5_text()]] = _day()
-	return pick
+	if g.talking.has_news(person, true):
+		var line := g.talking.news_line(person, true, false)
+		if line != "":
+			out.append({"kind": "news", "key": "", "text": line})
+	out.append({"kind": "chat", "key": ""})
+	return out
 
 
-func has_queue(person: String) -> bool:
-	var q: Array = queue.get(person, [])
-	_tidy(q)
-	return not q.is_empty()
+## The top item, or {} for someone not met.
+func top_item(person: String) -> Dictionary:
+	var l := talk_list(person)
+	return l[0] if not l.is_empty() else {}
 
 
-## In order; things that waited past their fresh week leave quietly.
-func _tidy(q: Array) -> void:
-	var fresh := s().tuning.integer("town_engine.news_fresh_days")
-	for it: Dictionary in q.duplicate():
-		if _day() - int(it["day"]) > fresh:
-			q.erase(it)
-	q.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return QUEUE_ORDER.find(str(x["kind"])) < QUEUE_ORDER.find(str(y["kind"])))
+## The favor they'd ask now (first on their list whenever there is one), or
+## "". No asks before the tuned hearts; "Not now" keeps one off for a week
+## (Favors.ask_offer).
+func ask_id(person: String) -> String:
+	var g := s()
+	if not g.town.met.has(person) or g.town.hearts(person) < g.tuning.integer("talk.favor_hearts"):
+		return ""
+	return g.favors.ask_offer(person)
+
+
+## Whether their "!" is up: a favor ask is at the top of their list (it is
+## first in the order, so whenever there is one).
+func has_ask(person: String) -> bool:
+	return ask_id(person) != ""
+
+
+## Favor reminders: the note came down, another favor waiting, and the open
+## favor itself (once for each step reached).
+func _reminders(person: String) -> Array:
+	var g := s()
+	var out: Array = []
+	var down := g.favors.note_down_line(person)
+	if down != "":
+		out.append({"kind": "reminder", "key": "down:" + down.md5_text(), "text": down})
+	var again := _meet_reminder(person)
+	if not again.is_empty():
+		out.append(again)
+	var fav := g.favors.open_favor_of(person)
+	if fav != "" and again.is_empty():
+		var done := 0
+		for k: String in g.jobs.order:
+			if str(g.jobs.known[k]["id"]) == fav:
+				done = (g.jobs.known[k].get("steps_done", {}) as Dictionary).size()
+		var note := _t("fvnote_" + fav) if g.content.has("text", "fvnote_" + fav) else ""
+		out.append({"kind": "reminder", "key": "remind:%s:%d" % [fav, done],
+			"text": _t("fv_remind", {"name": _first(person), "favor": str(g.jobs.def(fav)["name"]), "note": note}).strip_edges()})
+	var more := g.favors.another_waiting(person)
+	if more != "":
+		out.append({"kind": "reminder", "key": "more:" + more.md5_text(), "text": more})
+	return out
+
+
+## Whether an item was already told to this person (nothing is told twice).
+func told(person: String, key: String) -> bool:
+	return key != "" and told_items.has(person + ":" + key)
+
+
+## The item has been delivered: marked in the talk history.
+func mark_told(person: String, item: Dictionary) -> void:
+	var key := str(item.get("key", ""))
+	if key != "":
+		told_items[person + ":" + key] = _day()
+	if item.has("book"):
+		book_meet(str(item["book"]))
+	match str(item.get("kind", "")):
+		"thanks":
+			thanks_due.erase(person)
+		"news":
+			s().talking.news_line(person, true)   # heard now, never told twice
+
+
+# --- company favors (Town Talk Spec, stage 4) -----------------------------------------------
+# Seven favors need the ranger's company. Their row in town_favors carries
+# "meet": {place, at, day (a weekday, optional), site (park trips)}. Taking
+# the favor books an appointment, a plan "favor:<id>"; at that time and
+# place the favor step in the row starts the scene. A storm moves it with a
+# note; a missed one is offered again as the favor reminder.
+
+## The meeting a company favor sets, or {}.
+func meet_of(fav: String) -> Dictionary:
+	var c := s().content
+	return (c.row("town_favors", fav).get("meet", {}) as Dictionary) if c.has("town_favors", fav) else {}
+
+
+func is_company(fav: String) -> bool:
+	return not meet_of(fav).is_empty()
+
+
+## The booked appointment for a company favor, or {}.
+func appointment(fav: String) -> Dictionary:
+	for pl: Dictionary in plans:
+		if str(pl["activity"]) == "favor:" + fav and str(pl["state"]) == "booked":
+			return pl
+	return {}
+
+
+## The next day (from today, or from `from`) a company favor can meet: the
+## right weekday, no festival, not already past today's time.
+func next_meet_day(fav: String, from: int = -1) -> int:
+	var g := s()
+	var m := meet_of(fav)
+	var d0 := _day() if from < 0 else from
+	for d in range(d0, d0 + 15):
+		if d == _day() and g.clock.minute >= int(m.get("at", 0)) - g.tuning.integer("town_engine.plan_early"):
+			continue
+		if m.has("day") and Town.DAYS[posmod(d, 7)] != str(m["day"]):
+			continue
+		if _festival_on(d):
+			continue
+		return d
+	return d0 + 1
+
+
+## Books (or rebooks) a company favor's appointment. Returns the plan.
+func book_meet(fav: String, from: int = -1) -> Dictionary:
+	var old := appointment(fav)
+	if not old.is_empty():
+		drop(old)
+	var m := meet_of(fav)
+	var who := str(s().content.row("town_favors", fav)["from"])
+	var pl := book(who, "favor:" + fav, next_meet_day(fav, from), str(m.get("place", "")), int(m.get("at", 600)), str(m.get("site", "")))
+	pl["favor"] = fav
+	return pl
+
+
+## "Casa Luna, Sunday at 9:00 pm": where and when, for the card and the
+## clipboard.
+func meet_words(fav: String, pl: Dictionary = {}) -> String:
+	var m := meet_of(fav)
+	if m.is_empty():
+		return ""
+	var day := int(pl.get("day", next_meet_day(fav)))
+	var place := _t("tt_meet_gate") if m.has("site") else (_t(str(m["where"])) if m.has("where") else _place_name(str(m["place"])))
+	return _t("tt_meet_when", {"place": place, "day": day_name(day), "time": GameClock.time_of(int(m.get("at", 600)))})
+
+
+## Whether the ranger is at a company favor's appointment now: its day,
+## within its window, and (in town) at its place.
+func meet_now(fav: String) -> bool:
+	var g := s()
+	var pl := appointment(fav)
+	if pl.is_empty() or int(pl["day"]) != _day():
+		return false
+	var m := g.clock.minute
+	if m < int(pl["at"]) - g.tuning.integer("town_engine.plan_early") or m >= int(pl["end"]):
+		return false
+	var place := str(pl["place"])
+	if g.in_town_room():
+		return g.town_inside == place
+	if g.in_town and g.town.places.has(place):
+		return g.town_pos.distance_to(Vector2(g.town.places[place]) + Vector2(0.5, 0.5)) <= g.tuning.num("slow.setting_reach_tiles") + 2.0
+	return false
+
+
+## Each check: an appointment the storm shuts is moved to the next good day,
+## with a note and a short pop-up line in their voice (no sign). One whose
+## time has gone by is let go: the favor reminder offers a new time.
+func check_meets() -> void:
+	var g := s()
+	for pl: Dictionary in plans.duplicate():
+		if not str(pl["activity"]).begins_with("favor:") or str(pl["state"]) != "booked":
+			continue
+		var fav := str(pl["activity"]).substr(6)
+		var trip := str(pl.get("site", "")) != ""
+		if int(pl["day"]) < _day() or (not trip and int(pl["day"]) == _day() and g.clock.minute >= int(pl["end"])):
+			drop(pl)
+			continue
+		if int(pl["day"]) == _day() and g.current_weather() in ["storm", "blizzard"]:
+			var p := str(pl["person"])
+			var nd := next_meet_day(fav, _day() + 1)
+			pl["day"] = nd
+			g.town.changed()
+			var line := _t("tt_meet_moved", {"name": _first(p), "day": day_name(nd)})
+			g.message.emit(line)
+			g.people._post(line, "te_note_sign")
+
+
+## A company favor of theirs with no booked time: the reminder that offers
+## one (booked when it's told).
+func _meet_reminder(person: String) -> Dictionary:
+	var g := s()
+	var fav := g.favors.open_favor_of(person)
+	if fav == "" or not is_company(fav) or not appointment(fav).is_empty() or not _meet_step_open(fav):
+		return {}
+	var day := next_meet_day(fav)
+	return {"kind": "reminder", "key": "meet:%s:%d" % [fav, day], "book": fav,
+		"text": _t("tt_meet_again", {"name": _first(person), "when": meet_words(fav, {"day": day})})}
+
+
+## Whether the company favor's spend or trip step is the one still to do.
+func _meet_step_open(fav: String) -> bool:
+	var g := s()
+	if not g.jobs.known.has(fav):
+		return false
+	var steps: Array = g.jobs.def(fav)["steps"]
+	for i in steps.size():
+		if str(steps[i]["kind"]) in ["spend", "trip"]:
+			return not bool(g.jobs.check(fav, i)["done"])
+	return false
 
 
 # --- saving --------------------------------------------------------------------------------
@@ -407,7 +599,7 @@ func to_dict() -> Dictionary:
 	for p: String in knowledge:
 		k[p] = (knowledge[p] as Dictionary).duplicate(true)
 	return {"plans": plans.duplicate(true), "next_plan": next_plan, "knowledge": k, "events": events.duplicate(true),
-		"told_items": told_items.duplicate(), "guard": guard_log.duplicate(true), "queue": queue.duplicate(true)}
+		"told_items": told_items.duplicate(), "guard": guard_log.duplicate(true), "thanks_due": thanks_due.keys()}
 
 
 ## Loads; `legacy_plans` are Slow Time's plans from a save made before the
@@ -437,10 +629,9 @@ func from_dict(d: Dictionary, legacy_plans: Array = []) -> void:
 	for k: String in d.get("told_items", {}):
 		told_items[k] = int(d["told_items"][k])
 	guard_log = (d.get("guard", []) as Array).duplicate(true)
-	queue = (d.get("queue", {}) as Dictionary).duplicate(true)
-	for p: String in queue:
-		for it: Dictionary in queue[p]:
-			it["day"] = int(it["day"])
+	thanks_due = {}
+	for p: Variant in d.get("thanks_due", []):
+		thanks_due[str(p)] = true
 	_last_check = -1
 	_repair_pending = not d.has("events")
 

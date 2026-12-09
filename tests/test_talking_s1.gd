@@ -70,10 +70,11 @@ func test_one_way_to_talk_counts_at_the_counter(t: TestCase) -> void:
 	s.jobs.add("wren_rumor_run", "board")
 	t.equal(s.shops.keeper("gifts"), "bev", "Bev keeps the gift shop")
 	s.answer_list("shop:gifts", "talk")
-	# Stage 3: the counter opens the same talk menu as anywhere; the favor's
-	# step is asked about.
-	s.answer_choice("talk:bev", "ask")
-	s.answer_choice("ask:bev", "old_bridge")
+	# Town Talk Spec: the favor's step is the first choice in her row.
+	s.convo.begin("bev")
+	var step := s.convo.favor_action("bev")
+	t.check(str(step.get("id", "")).begins_with("fask:"), "the step tops Bev's row: " + str(step.get("id", "")))
+	s.answer_row("bev", str(step.get("id", "")))
 	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "talking to Bev through the counter's Talk stamp ticks the step (tracker #104)")
 
 

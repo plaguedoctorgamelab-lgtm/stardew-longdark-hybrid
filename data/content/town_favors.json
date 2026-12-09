@@ -294,7 +294,12 @@
      "n": 200
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "",
+    "at": 540,
+    "site": "forest_edge"
+   }
   },
   {
    "id": "nell_fiddleheads",
@@ -823,7 +828,12 @@
      "n": 200
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "",
+    "at": 540,
+    "site": "forest_edge"
+   }
   },
   {
    "id": "pip_berries",
@@ -1009,7 +1019,13 @@
      "n": 80
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "casa_luna",
+    "at": 1260,
+    "day": "sun",
+    "where": "tt_where_casa_luna"
+   }
   },
   {
    "id": "teo_first_listener",
@@ -1037,7 +1053,12 @@
      "n": 200
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "creek_bridge",
+    "at": 1260,
+    "where": "tt_where_footbridge"
+   }
   },
   {
    "id": "marge_soup",
@@ -1400,7 +1421,12 @@
      "n": 250
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "",
+    "at": 540,
+    "site": "forest_edge"
+   }
   },
   {
    "id": "lyle_bunting",
@@ -1562,7 +1588,12 @@
      "n": 180
     }
    ],
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "meet": {
+    "place": "caravan",
+    "at": 1140,
+    "where": "tt_where_caravan"
+   }
   },
   {
    "id": "pip_proof",
@@ -1744,7 +1775,12 @@
      "n": 20
     }
    ],
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "meet": {
+    "place": "quill_cobweb",
+    "at": 1140,
+    "where": "tt_where_quill"
+   }
   }
  ]
 }

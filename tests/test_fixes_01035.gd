@@ -12,35 +12,6 @@ func _session() -> GameSession:
 	return s
 
 
-## One talk hears it all: the sign is down afterwards, odd before news.
-func test_one_talk_says_it_all(t: TestCase) -> void:
-	var s := _session()
-	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
-	var said := [""]
-	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
-	for p: String in ["pip", "wren", "hester", "dot", "gus"]:
-		t.check(s.meet.sign_of(p) != "", p + " has a sign")
-		s._talk_to(p)
-		s.cancel_talk()
-		t.equal(s.meet.sign_of(p), "", p + "'s sign is down after one talk")
-	t.check(not said[0].contains("{"), "no raw placeholders")
-	s._talk_to("pip")
-	s.cancel_talk()
-
-
-## Odd before news, in the sign and in the talk.
-func test_odd_comes_before_news(t: TestCase) -> void:
-	var s := _session()
-	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
-	t.equal(s.meet.sign_reason("pip"), "odd", "Pip's sign is for the odd thing, not the news")
-	var said := [""]
-	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
-	s._talk_to("pip")
-	var odd_at: int = said[0].find("SUN BENCH")
-	var news_at: int = said[0].find("You opened")
-	t.check(odd_at >= 0 and news_at > odd_at, "the bench first, then the news: " + said[0])
-
-
 ## A favor to ask comes first of all.
 func test_favor_first(t: TestCase) -> void:
 	var s := _session()

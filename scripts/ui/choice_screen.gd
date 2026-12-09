@@ -106,10 +106,10 @@ func person_of(choice_kind: String) -> String:
 	if parts.size() < 2 or not parts[0] in TALK_KINDS:
 		return ""
 	var p := parts[1]
-	return p if session.content.has("townsfolk", p) else ""
+	return p if session.content.has("townsfolk", p) or p == Shops.GROCER else ""
 
 
-const TALK_KINDS := ["talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend",
+const TALK_KINDS := ["grocer", "talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend",
 	"row", "askl", "favask", "spendlater", "invl", "invok", "move", "spendm"]
 
 

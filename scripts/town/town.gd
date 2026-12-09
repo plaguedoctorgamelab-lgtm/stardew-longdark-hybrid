@@ -243,8 +243,8 @@ func _answer(person: String, minute: int) -> Dictionary:
 	# Phase 5b: Wren keeps the Percolator open late on full moons.
 	if person == "wren" and s.creatures != null and s.creatures.percolator_late(minute):
 		return {"place": "percolator", "activity": "work", "rule": "plan"}
-	# 2. A wait: waved to, or come over; they stay where they stand.
-	if s.meet != null and minute == s.clock.minute and (s.meet.holding(person) or s.meet.coming.has(person)):
+	# 2. A wait: waved to (Town Talk Spec); they stay where they stand.
+	if s.ledger != null and minute == s.clock.minute and s.ledger.holding(person):
 		var here := str(people[person]["goal"]) if people.has(person) else str(st[1])
 		return {"place": here, "activity": "wait", "rule": "wait"}
 	# 3. The weather's mood; never pulls a keeper off work, never into a shut
@@ -308,7 +308,22 @@ func may_be(person: String, place: String, minute: int, activity: String = "") -
 	return is_open(place, minute)
 
 
+## Town Talk Spec, closing time: when and where someone next works, looking
+## up to a week ahead. {place, days (0 today), minute}, or {}.
+func next_work(person: String) -> Dictionary:
+	var now := session().clock.minute
+	var today := session().clock.absolute_day()
+	for off in 8:
+		var stops: Array = content.row("routines", person)["days"][_day_key(today + off)] if content.has("routines", person) else []
+		for e: Array in stops:
+			if str(e[2]) == "work" and (off > 0 or int(e[0]) > now):
+				return {"place": str(e[1]), "days": off, "minute": int(e[0])}
+	return {}
+
+
 func home_of(person: String) -> String:
+	if person == Shops.GROCER:
+		return "grocery"
 	return str(content.row("townsfolk", person)["home"]) if content.has("townsfolk", person) else "square_green"
 
 
@@ -451,27 +466,18 @@ func update(delta: float) -> void:
 	if session().festivals.active != "":
 		return
 	var speed := tuning.num("town.walk_tiles_per_second") * delta
-	var meet: Meeting = session().meet
+	var ledger: TownLedger = session().ledger
 	for id: String in people:
 		var p: Dictionary = people[id]
-		# Talking and Favors: someone waved to waits where they are; someone
-		# with something to say walks over to the ranger.
-		if meet != null and meet.holding(id):
+		# Town Talk Spec: someone waved to waits where they are. Nobody walks
+		# over to the ranger.
+		if ledger != null and ledger.holding(id):
 			p["path"] = []
 			continue
-		var to := meet.goal_tile(id) if meet != null else Vector2i(-1, -1)
-		if to.x >= 0:
-			var last: Array = p["path"]
-			if last.is_empty() or Vector2i(last[-1]) != to:
-				p["path"] = path_between(Vector2i(p["pos"]), to)
-				if not (p["path"] as Array).is_empty():
-					(p["path"] as Array).pop_back()
-			p["goal"] = "ranger"
-		else:
-			var want := routine_place(id)
-			if want != str(p["goal"]):
-				p["goal"] = want
-				_send(id, p, want)
+		var want := routine_place(id)
+		if want != str(p["goal"]):
+			p["goal"] = want
+			_send(id, p, want)
 		var path: Array = p["path"]
 		var was: Vector2 = p["pos"]
 		var left := speed

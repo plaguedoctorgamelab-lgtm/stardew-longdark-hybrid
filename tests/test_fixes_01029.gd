@@ -58,16 +58,6 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	t.check(lists.has("shop:" + Bookshop.PLACE), "Shop opens her counter's list")
 
 
-## C (left-click) on someone never gives: it says how.
-func test_favor_before_gift_c(t: TestCase) -> void:
-	var s := _at_hester(t)
-	var msgs: Array[String] = []
-	s.message.connect(func(m: String) -> void: msgs.append(m))
-	s.use_item()
-	t.equal(s.have("moonflower"), 1, "the moonflower isn't given")
-	t.check(msgs.any(func(m: String) -> bool: return m.contains("Give")), "it says to use Give… (%s)" % [msgs])
-
-
 ## Give… in the row gives the gift.
 func test_no_sign_gift_at_once(t: TestCase) -> void:
 	var s := _at_hester(t)
@@ -81,25 +71,6 @@ func test_no_sign_gift_at_once(t: TestCase) -> void:
 	t.check(not gift.is_empty(), "Give… opens the pack")
 	s.answer_choice("gift:hester", "moonflower")
 	t.equal(s.have("moonflower"), 0, "given")
-
-
-## #144: an "Anything else?" left from a talk with Bev never follows a
-## talk with someone else.
-func test_no_leftover_anything_else(t: TestCase) -> void:
-	var s := _at_hester(t)
-	s.ledger.queue["bev"] = [{"day": s.clock.absolute_day(), "kind": "news", "text": "\"Bev's news.\""}]
-	s._more_person = "bev"
-	var rows: Array[String] = []
-	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: rows.append(k))
-	s.backpack.remove("moonflower", 1)
-	s._talk_to("hester")
-	t.check(s._more_person != "bev", "talking to Hester lets Bev's go")
-	s.cancel_talk()
-	s.after_talk()
-	t.check(not rows.has("more:bev"), "no Bev row after Hester's talk (%s)" % [rows])
-	s._more_person = "bev"
-	s.cancel_talk()
-	t.check(not s._offer_more(), "ending a talk lets it go too")
 
 
 ## #142: passing out in town carries the ranger home through the gate.

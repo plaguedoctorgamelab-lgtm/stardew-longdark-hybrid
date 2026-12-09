@@ -133,6 +133,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.39 (8 December 2026): the Town Talk Spec
+
+Mark's Town Talk Spec (`docs/Town Talk Spec.md`), all five stages. Talk is one path again, with no switches:
+
+- **One list per person** drives both the sign and the first thing they say: a favor to ask, thanks, a favor reminder, big news, then their chat. One thing a day; nothing told twice. The only sign is "!", and only for a favor to ask. X and C on a person do the same thing.
+- **The row, four at most:** the favor step (highlighted), one place choice (Shop at their counter, Research with Agnes, Esme's reading), Give… (never highlighted), Bye (highlighted when there's no favor step). Hester's errands are her favor step.
+- **Give…** reads "Give Rosa…", with "Never mind" first and highlighted; no favor, tool or job items, and it leaves the row at the week's limit.
+- **The wave:** they wait 20 minutes where they stand; someone due at work waves and keeps walking ("Opening up at …, come by!"). No friendship. Nobody walks over.
+- **First meetings** cut short still count. Dot introduces herself, and gives the cubby key, only at her post office counter.
+- **The grocery's own clerk is back:** Mrs. Ferreira, with her 0.9.6 pictures and her own old lines, not a townsperson (no hearts or favors). Her day opens the grocery; talking to her gives a line, then Shop and Bye. Dot works only at the post office (she still lives over the grocery). Art Request 42 asks for Dot's new look (`docs/art/art_request_42_dot_new_look.md`).
+- **Closing time:** Shop leaves the row once the shop is shut; with no step to do there, the keeper says when and where to find them.
+- **Company favors** (Rosa, Teo, Esme, Hester, Marge, Pip, Sol) book their own appointment when taken. The card and the clipboard name the time and place. There, the favor step plays the scene; park trips meet at the gate and walk to the forest edge (Pip in the morning). A storm moves it with a note and a short line, and no sign. A missed one is offered again at the next talk. The scene adds no friendship of its own.
+- **Friendship** comes from the chat (20 once a day), gifts, favors, a station visit, and an introduction (20). Handing over a favor item and Hester's book chat no longer add any of their own.
+- **Teaching:** the "!" tip (once) and the six-line How to talk page, word for word. The words under the name are gone.
+- **Removed:** the `talk.simple` switch and the code behind it; Ask… and Tell…; Spend time and invitations from talk; overheard chatter; people walking over; the personal question; the news "..." sign; waves giving friendship. `tools/gen_town_talk.py` tops the content chain (it replaces `gen_simple_talk.py`). `tests/test_town_talk.gd` replays #146 to #150 and the seven company favors.
+
 ### 0.10.38 (8 December 2026): Simple Talk
 
 Talking to townsfolk was still too much: Bev had a "..." and talked about a cat nobody had mentioned (one of the "something odd" lines, written for inside a shop). So it is pared right back, like a cozy farm game:

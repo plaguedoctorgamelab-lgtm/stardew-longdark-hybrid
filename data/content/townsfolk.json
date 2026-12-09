@@ -443,7 +443,7 @@
    "id": "dot",
    "name": "Dot Fairweather",
    "age": "60s",
-   "role": "Postmistress, and keeps the corner grocery",
+   "role": "Postmistress",
    "home": "grocery",
    "romance": false,
    "birthday": {
@@ -452,7 +452,8 @@
    },
    "sprite": "npc_dot",
    "look": {},
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "_tt": "0.10.39"
   },
   {
    "id": "hester",

@@ -484,11 +484,13 @@ func knows(person: String, n: Dictionary) -> bool:
 
 
 ## A piece of news this person would bring up now, or {}.
-func _news_for(person: String) -> Dictionary:
+func _news_for(person: String, big_only: bool = false) -> Dictionary:
 	var g := s()
-	# Big news first (0.10.36), then gossip.
+	# Big news first (0.10.36), then gossip (Town Talk Spec: small news never
+	# comes up in talk).
 	var order := news.filter(func(n: Dictionary) -> bool: return BIG_NEWS.has(str(n["event"]).get_slice(":", 0)))
-	order.append_array(news.filter(func(n: Dictionary) -> bool: return not BIG_NEWS.has(str(n["event"]).get_slice(":", 0))))
+	if not big_only:
+		order.append_array(news.filter(func(n: Dictionary) -> bool: return not BIG_NEWS.has(str(n["event"]).get_slice(":", 0))))
 	for n: Dictionary in order:
 		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
 			continue
@@ -539,12 +541,13 @@ func _grape_row(event: String) -> Dictionary:
 
 ## The news someone brings up unprompted, in their voice; Bev's version
 ## slightly wrong. "" when none.
-func news_line(person: String) -> String:
-	var n := _news_for(person)
+func news_line(person: String, big_only: bool = false, mark: bool = true) -> String:
+	var n := _news_for(person, big_only)
 	if n.is_empty():
 		return ""
-	heard[str(n["id"]) + ":" + person] = true
-	news_day[person] = _day()
+	if mark:
+		heard[str(n["id"]) + ":" + person] = true
+		news_day[person] = _day()
 	var r := _grape_row(str(n["event"]))
 	var lines: Dictionary = r.get("lines", {})
 	var subject := str(n["event"]).get_slice(":", 1)

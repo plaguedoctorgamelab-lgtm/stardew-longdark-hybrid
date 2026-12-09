@@ -21910,6 +21910,131 @@
    "_ts": "0.10.36"
   },
   {
+   "id": "tt_tip",
+   "text": "! means someone would like to ask you a favor. Press F to wave, and they'll wait for you.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_1",
+   "text": "Press X to talk. People tell you the most important thing first.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_2",
+   "text": "A ! over someone means they'd like to ask you a favor.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_3",
+   "text": "Press F to wave from a distance. They'll stop and wait for you.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_4",
+   "text": "The highlighted choice is always safe to press.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_5",
+   "text": "To give a gift, talk to someone and choose Give…",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_howto_6",
+   "text": "Everyone has one real chat a day. Come back tomorrow for more.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_reading",
+   "text": "A reading",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_errand_agnes",
+   "text": "Here's the returned book",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_errand_friend",
+   "text": "A book for you, {name}",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_never_mind",
+   "text": "Never mind",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_give_title",
+   "text": "Give {name}…",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_on_my_way",
+   "text": "Opening up at {place}, come by!",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_name",
+   "text": "Mrs. Ferreira",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_greet",
+   "text": "Mrs. Ferreira looks up from the till. \"Flour to fiddleheads, ranger. Well, not fiddleheads.\"",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_closing_where",
+   "text": "We're closed now. Find me at {place} {when}.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_closing_open",
+   "text": "{name} has gone home. The {place} opens again {when}.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_when_today",
+   "text": "later today, from {time}",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_when_tomorrow",
+   "text": "tomorrow from {time}",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_when_day",
+   "text": "on {day} from {time}",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_meet_when",
+   "text": "{place}, {day} at {time}",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_meet_card",
+   "text": "When: {when}.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_meet_gate",
+   "text": "the park gate",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_meet_moved",
+   "text": "Note from {name}: the weather's turned. Same time {day}?",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_meet_again",
+   "text": "We missed each other! How about {when}?",
+   "_tt": "0.10.39"
+  },
+  {
    "id": "te_today",
    "text": "today",
    "_te": "0.10.22"
@@ -22947,34 +23072,156 @@
    "_ts": "0.10.36"
   },
   {
-   "id": "sts_tip",
-   "text": "Talk to anyone with X, once a day, to be friends. A \"!\" over someone's head means they have a favor for you.",
-   "_st": "0.10.38"
+   "id": "tt_dot_at_counter",
+   "text": "Oh, you're the new ranger! Come and find me at the post office counter, and I'll do this properly.",
+   "_tt": "0.10.39"
   },
   {
-   "id": "sts_howto_need",
-   "text": "\"!\" They have a favor for you, or you can finish one with them now.",
-   "_st": "0.10.38"
+   "id": "tt_where_casa_luna",
+   "text": "Casa Luna's kitchen",
+   "_tt": "0.10.39"
   },
   {
-   "id": "sts_howto_1",
-   "text": "1. X talks to anyone. Talking once a day makes you friends.",
-   "_st": "0.10.38"
+   "id": "tt_where_footbridge",
+   "text": "the creek footbridge",
+   "_tt": "0.10.39"
   },
   {
-   "id": "sts_howto_2",
-   "text": "2. Each day they have one thing to say: a favor, a thank-you, a reminder, news, or just a chat.",
-   "_st": "0.10.38"
+   "id": "tt_where_caravan",
+   "text": "Esme's caravan steps",
+   "_tt": "0.10.39"
   },
   {
-   "id": "sts_howto_3",
-   "text": "3. Then: the favor step, Shop at their counter, Give…, or Bye.",
-   "_st": "0.10.38"
+   "id": "tt_where_quill",
+   "text": "Quill & Cobweb",
+   "_tt": "0.10.39"
   },
   {
-   "id": "sts_howto_4",
-   "text": "4. A favor shows as a card: what, for whom, the steps and the reward. I'll do it, or Not now. Your clipboard keeps the list.",
-   "_st": "0.10.38"
+   "id": "grocer_line_0",
+   "text": "Morning! Eggs came in fresh. Gus bought six. Gus never buys six. Something's going on with Gus.",
+   "_tt": "0.10.39",
+   "time": "morning"
+  },
+  {
+   "id": "grocer_line_1",
+   "text": "I know everyone's shopping list in this town. Not on purpose. People just say them out loud.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_2",
+   "text": "Seeds are in! Radishes if you're impatient, rhubarb if you're a saint.",
+   "_tt": "0.10.39",
+   "season": "spring"
+  },
+  {
+   "id": "grocer_line_3",
+   "text": "Summer means tomatoes. Summer also means Lyle asking if the tomatoes are local. They're local, Lyle.",
+   "_tt": "0.10.39",
+   "season": "summer"
+  },
+  {
+   "id": "grocer_line_4",
+   "text": "Pumpkin season. I sell the seeds and then I buy the pumpkins back. It's a beautiful little circle.",
+   "_tt": "0.10.39",
+   "season": "autumn"
+  },
+  {
+   "id": "grocer_line_5",
+   "text": "Winter's for oatmeal. Honey on top. Don't let anyone tell you otherwise.",
+   "_tt": "0.10.39",
+   "season": "winter"
+  },
+  {
+   "id": "grocer_line_6",
+   "text": "Rain's good for business. Everyone suddenly remembers they're out of milk.",
+   "_tt": "0.10.39",
+   "weather": "rain"
+  },
+  {
+   "id": "grocer_line_7",
+   "text": "Pancakes for supper. Nobody can stop you. You're a grown ranger.",
+   "_tt": "0.10.39",
+   "time": "evening"
+  },
+  {
+   "id": "grocer_line_8",
+   "text": "I put a bit of extra honey by for you. Don't tell Wren, she'll want it for her tea.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_9",
+   "text": "My mother ran this shop, and her mother before. I'm the first one who likes the customers.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_10",
+   "text": "Bannock! Flour, butter, a hot pan. My grandad lived on it in the woods for a whole summer. Or so he said.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_11",
+   "text": "The milk truck's late again. I could set my watch by it if my watch were also late.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_12",
+   "text": "If you see Lyle, tell him the cheese is local. He'll ask. He always asks.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_13",
+   "text": "Oats are the most honest food. They don't pretend to be anything. Respect the oat.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_14",
+   "text": "Esme came in for eggs and told me I'd meet a tall stranger. Then Gus walked in. So.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_15",
+   "text": "Pip asked me if carrots can see in the dark. I said ask a carrot.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_16",
+   "text": "Shelves are full, till's balanced, floor's swept. Now I'm bored. Tell me something.",
+   "_tt": "0.10.39",
+   "at_work": true
+  },
+  {
+   "id": "grocer_line_17",
+   "text": "Sugar's on special. Not because I'm generous. Because the sack's split.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_18",
+   "text": "Marge buys one lemon every Friday. Just one. Fifteen years. I've never asked.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "grocer_line_19",
+   "text": "I brought candles for everyone and forgot matches. Sell me a match, ranger.",
+   "_tt": "0.10.39",
+   "festival": "lantern_night"
+  },
+  {
+   "id": "grocer_line_20",
+   "text": "Midsummer! I made forty pies. I'll be eating thirty of them.",
+   "_tt": "0.10.39",
+   "festival": "midsummer"
+  },
+  {
+   "id": "grocer_line_21",
+   "text": "I'm a pumpkin. Well, I'm wearing orange. It's close enough, it's Samhain.",
+   "_tt": "0.10.39",
+   "festival": "samhain"
+  },
+  {
+   "id": "grocer_line_22",
+   "text": "Big Foot Supper's the best night of the year for the grocery. Everyone's out of potatoes.",
+   "_tt": "0.10.39",
+   "festival": "big_foot_supper"
   }
  ]
 }

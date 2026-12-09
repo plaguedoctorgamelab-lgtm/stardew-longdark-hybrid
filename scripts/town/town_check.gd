@@ -62,7 +62,8 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 			out.append("shop: %s has no keeper" % pid)
 			continue
 		for k: String in keepers:
-			if not folk.has(k):
+			# The grocery's clerk keeps it without being a townsperson.
+			if not folk.has(k) and not (k == Shops.GROCER and c.has("routines", k)):
 				out.append("shop: %s's keeper %s isn't a person" % [pid, k])
 		var hours := 0
 		for d: String in Town.DAYS:
@@ -114,6 +115,14 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 	for r: Dictionary in c.rows("town_favors"):
 		if str(r.get("giver", "")) == "townsfolk" and not folk.has(str(r.get("from", ""))):
 			out.append("favor: %s is from %s, who isn't a person" % [r["id"], r.get("from", "")])
+		# Town Talk Spec: Pip's appointments only before dusk, and no
+		# further than the forest edge.
+		var meet: Dictionary = r.get("meet", {})
+		if str(r.get("from", "")) == "pip" and not meet.is_empty():
+			if int(meet.get("at", 0)) >= 17 * 60:
+				out.append("favor: %s meets Pip after dusk" % r["id"])
+			if meet.has("site") and str(meet["site"]) != "forest_edge":
+				out.append("favor: %s takes Pip past the forest edge" % r["id"])
 	# Fallbacks: every person has safe small talk, none of it a spoiler.
 	for id: String in folk:
 		if not c.has("fallback_lines", id):

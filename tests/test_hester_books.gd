@@ -191,22 +191,6 @@ func test_hester_names_a_reader(t: TestCase) -> void:
 	t.check(s.talking.topics.has("bk_the_lantern_house"), "the book is a topic")
 
 
-## A book chat gives 30 once per reader per book, and nothing the second time.
-func test_book_chat_friendship(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	_finish(s, "the_lantern_house")
-	var before := s.town.points("gus")
-	var res := s.quill.tell_book("gus", "the_lantern_house")
-	t.check(str(res["text"]).contains("Chapter nine"), "Gus: chapter nine")
-	t.equal(s.town.points("gus") - before, 30, "30 friendship")
-	s.quill.tell_book("gus", "the_lantern_house")
-	t.equal(s.town.points("gus") - before, 30, "nothing the second time")
-	var ex := s.quill.tell_book("lyle", "twelve_ghosts_of_little_wending")
-	t.equal((ex.get("replies", []) as Array).size(), 2, "the mayor hated one: a back-and-forth")
-	t.check(str(s.quill.tell_book("hester", "the_lantern_house")["text"]).contains("Gus"), "Hester, told after: delighted gossip")
-
-
 ## The book club nudge appears after exactly three book chats.
 func test_book_club_nudge(t: TestCase) -> void:
 	var s := TestCase.new_session()
@@ -417,21 +401,6 @@ func test_the_shop_door_and_the_flat(t: TestCase) -> void:
 	s.leave_town_room()
 	t.check(s.town_pos.distance_to(Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)) < 0.1, "out through the shop's door")
 	t.check(s.town.lit("quill_cobweb"), "the window lit till midnight")
-
-
-## Agnes's Research in her talk menu.
-func test_agnes_research_in_the_talk_menu(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	var got := []
-	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: got.append([k, o]))
-	s._talk_to("agnes")
-	# Townsfolk Talk Spec (0.10.36): Research something lives in Ask….
-	s.after_talk()
-	s.answer_row("agnes", "ask")
-	t.check((got[-1][1] as Array).any(func(o: Dictionary) -> bool: return str(o["id"]) == "research"), "Research something, in Ask…")
-	s.answer_choice("askl:agnes", "research")
-	t.equal(str(got[-1][0]), "research", "a list of things to look into")
 
 
 ## The story's beats wait for their season and hearts, and the two endings

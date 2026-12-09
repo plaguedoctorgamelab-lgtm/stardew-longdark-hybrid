@@ -24,7 +24,7 @@ func test_the_grocery_and_the_wood_shop(t: TestCase) -> void:
 	t.equal(Vector2i(int(g["pos"][0]), int(g["pos"][1])), Vector2i(78, 22), "in the wood shop's old spot on Main Street")
 	t.check(not c.is_empty(), "the wood shop is still in town")
 	t.check(int(c["pos"][1]) > 35, "down on the town hall's street")
-	t.equal(s.shops.keeper("grocery"), "dot", "Dot keeps the grocery")
+	t.equal(s.shops.keeper("grocery"), Shops.GROCER, "the grocery's own clerk keeps it (Town Talk Spec)")
 	t.check(s.content.has("townsfolk", "dot"), "and Dot lives in town")
 
 

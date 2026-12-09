@@ -24,23 +24,6 @@ func _hearts(s: GameSession, p: String, h: int) -> void:
 
 # --- Spend time with -------------------------------------------------------------------
 
-func test_spend_time_plays_in_beats(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	_weekday(s, 0, 1300)
-	var before := s.town.points("teo")
-	t.equal(s.slow.ask_time("teo"), "", "Teo is free: the talk begins")
-	var b := s.slow.beat()
-	t.equal((b["options"] as Array).size(), 4, "listen, ask more, share, or lighten it up")
-	var end := ""
-	for i in 5:
-		end = s.slow.respond("share")
-		if end != "":
-			break
-	t.check(end != "", "it ends with something: %s" % end)
-	t.equal(s.town.points("teo") - before, s.tuning.integer("slow.spend_points"), "worth about two chats")
-	t.equal(s.slow.ask_time("teo"), s.content.text("st_already", {"name": "Teo"}), "once a person a day")
-
 
 func test_deeper_at_their_best_setting_and_busy_people_name_a_time(t: TestCase) -> void:
 	var s := TestCase.new_session()
@@ -58,35 +41,6 @@ func test_deeper_at_their_best_setting_and_busy_people_name_a_time(t: TestCase) 
 
 
 # --- invitations and park trips ----------------------------------------------------------
-
-func test_invitations_kept_and_missed(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	_weekday(s, 0, 600)
-	_hearts(s, "wren", 1)
-	t.check(s.slow.invite_options("wren").is_empty(), "no invitations before 2 hearts")
-	_hearts(s, "wren", 2)
-	t.check(s.slow.invite_options("wren").any(func(o: Dictionary) -> bool: return str(o["id"]) == "coffee"), "from 2 hearts, coffee")
-	var yes := s.slow.invite("wren", "coffee", 1)
-	t.check(yes != "", "she says yes: %s" % yes)
-	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	var lines := s.slow.morning()
-	t.check(lines.size() == 1, "a reminder that morning")
-	s.clock.minute = 545
-	var pl := s.slow.plan_here("wren")
-	t.check(not pl.is_empty(), "at the time, the plan is here")
-	var pts := s.town.points("wren")
-	s.slow.keep(pl)
-	while not s.slow.scene.is_empty():
-		s.slow.respond("lighten")
-	t.check(s.town.points("wren") > pts, "kept: it plays as Spend time")
-	# (A creek walk at 17:00 would be moved: Wren works till 18:00. The bench works.)
-	s.slow.invite("wren", "bench", 0)
-	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	var p2 := s.town.points("wren")
-	s.slow.morning()
-	t.check(s.slow.missed_line("wren") != "", "missed: she understands")
-	t.equal(s.town.points("wren"), p2, "and no friendship is lost")
 
 
 func test_park_trips(t: TestCase) -> void:

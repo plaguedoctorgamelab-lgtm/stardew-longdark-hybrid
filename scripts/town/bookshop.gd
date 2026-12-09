@@ -359,7 +359,8 @@ func tell_book(person: String, book: String) -> Dictionary:
 	if not chats.has(key):
 		chats[key] = _day()
 		chat_count += 1
-		g.town.add_points(person, int(tune("book_chat_points")))
+		# Town Talk Spec: Hester's book talk is her chat; the chat's 20 is
+		# the friendship, so the book chat adds none.
 		_name(book, person)
 		g.wellbeing.on_contact(person)
 		# It spreads, as news does (Bev gets the ending wrong).
@@ -665,6 +666,13 @@ func on_favor_offered(person: String) -> void:
 
 # --- the story's errands --------------------------------------------------------------------
 
+## Whether one of Hester's errands can be handed to this person now (the
+## favor step in their row).
+func errand_due(person: String) -> bool:
+	var g := s()
+	return (person == "agnes" and g.backpack.count("returned_book") > 0) or (g.backpack.count("unread_book") > 0 and person == best_friend())
+
+
 ## Talking to someone with one of Hester's errands in the pack: the returned
 ## book for Agnes, the book for a friend. Returns the line, or "".
 func errand_line(person: String) -> String:
@@ -695,7 +703,7 @@ func best_friend() -> String:
 		if p == "hester" or not g.town.met.has(p):
 			continue
 		var h := g.town.points(p)
-		var t := int(g.meet.last_talk.get(p, -1))
+		var t := int(g.town.talked_day.get(p, -1))
 		if h > hi or (h == hi and t > last):
 			hi = h
 			last = t

@@ -20,14 +20,3 @@ func test_no_news_about_themselves(t: TestCase) -> void:
 		t.check(not line.contains("did Bev"), "Bev never hears about her own favor (%s)" % line)
 
 
-## Doing Bev's favor, she reminds you what it was, once a day.
-func test_open_favor_reminder(t: TestCase) -> void:
-	var s := _session()
-	t.equal(s.favors.open_favor_of("bev"), "bev_settle_it", "Settle It is open")
-	var said: Array[String] = []
-	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said.append(str(d.get("text", ""))))
-	s._talk_to("bev")
-	t.check(said.size() > 0 and said[-1].contains("Settle It") and said[-1].contains("flood"), "the reminder, in her words: " + (said[-1] if said.size() > 0 else ""))
-	s.cancel_talk()
-	s._talk_to("bev")
-	t.check(not said[-1].contains("Any luck"), "only once a day")

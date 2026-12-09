@@ -190,12 +190,14 @@
    "kind": "shop",
    "name": "The Corner Grocery",
    "keepers": [
-    "dot"
+    "grocer"
    ],
    "residents": [
-    "dot"
+    "dot",
+    "grocer"
    ],
-   "_te": "0.10.22"
+   "_te": "0.10.22",
+   "_tt": "0.10.39"
   },
   {
    "id": "carpentry",

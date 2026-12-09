@@ -205,15 +205,15 @@ func finish() -> String:
 	if depth == 1 and r.has("topic"):
 		g.talking.add_topic(str(r["topic"]))
 	# What it's worth.
-	var pts := g.tuning.integer("slow.trip_points") if kind == "trip" else g.tuning.integer("slow.spend_points")
-	g.town.add_points(p, pts)
+	var extra: Dictionary = scene.get("extra", {})
+	# Town Talk Spec: no friendship here. A company favor's scene gives it
+	# only through the favor's reward.
 	g.town.met[p] = true
 	g.town.talked_day[p] = _day()
 	g.wellbeing.on_contact(p)
 	g.wellbeing.on_talk(p)
 	g.pastimes.moment("talk", {"friend": _first(p)})
 	spent[p] = _day()
-	var extra: Dictionary = scene.get("extra", {})
 	# A shared meal is a proper meal.
 	if bool(extra.get("meal", false)) and g.content.has("foods", str(extra.get("food", ""))):
 		g.backpack.add(str(extra["food"]), 1)
@@ -305,12 +305,13 @@ func morning() -> Array[String]:
 	for pl: Dictionary in plans.duplicate():
 		if int(pl["day"]) < _day():
 			g.ledger.drop(pl)
-			if str(pl["activity"]) != "later" and str(pl["state"]) == "booked":
+			if str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and str(pl["state"]) == "booked":
 				missed[str(pl["person"])] = true
 	g.ledger.learn_events()
 	g.ledger.recheck(true)
+	g.ledger.check_meets()
 	for pl: Dictionary in plans:
-		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and str(pl["state"]) == "booked":
+		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and str(pl["state"]) == "booked":
 			var a := g.content.row("invitations", str(pl["activity"]))
 			out.append(_t("inv_reminder", {"name": _first(str(pl["person"])), "what": _t(str(a["name"])).to_lower(), "time": GameClock.time_of(int(a.get("at", 1080)))}))
 	# Postcards posted yesterday arrive.
@@ -369,7 +370,8 @@ func on_enter_park() -> String:
 	if not trip.is_empty():
 		return ""
 	for pl: Dictionary in plans:
-		if str(pl["activity"]) == "park_trip" and int(pl["day"]) == _day() and str(pl["state"]) == "booked":
+		var company := str(pl["activity"]).begins_with("favor:") and str(pl.get("site", "")) != ""
+		if (str(pl["activity"]) == "park_trip" or company) and int(pl["day"]) == _day() and str(pl["state"]) == "booked":
 			var p := str(pl["person"])
 			if p == "pip" and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - 60:
 				continue

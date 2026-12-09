@@ -202,13 +202,10 @@ var _sleep_after_journal: String = ""
 var _pastime_pick: String = ""
 var shelter_homes: Dictionary = {}   # Phase 6c: shelter id -> its Home, furnished like the station
 var walking_slow: bool = false       # Shift: quieter, and animals let you nearer
-var _move_choice: String = ""         # Town Engine: a moved plan's choice, offered once its line is read
 ## 0.10.29 (tracker #141, #143): a sign over someone's head is heard before a
 ## gift is given: person -> the day a sign was talked through first.
 var _sign_heard: Dictionary = {}
 var _counter_next: String = ""     # 0.10.36: the next talk is at this shop's counter (its row has Shop)
-var _favor_reminded: Dictionary = {}  # 0.10.32 (#146): person -> day they last reminded you of their open favor
-var _more_person: String = ""         # Town Engine: whose queue "Anything else?" offers next
 var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
 
@@ -686,6 +683,8 @@ func from_dict(d: Dictionary) -> void:
 	talking.from_dict(d.get("talking", {}))
 	convo.from_dict(d.get("convo", {}))
 	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []))
+	for p: String in meet.legacy_thanks:
+		ledger.thanks_due[p] = true
 	slow.from_dict(d.get("slow", {}))
 	weird.from_dict(d.get("weird", {}))
 	# Hester and Books: a save from before has her at 0 hearts and no research.
@@ -918,7 +917,6 @@ func process(real_delta: float) -> void:
 	food.update()
 	convo.update(real_delta)
 	if in_town:
-		meet.update(real_delta)
 		weird.update(real_delta)
 	else:
 		talking.update(real_delta)
@@ -1414,8 +1412,6 @@ func answer_confirm(yes: bool) -> void:
 	pending_confirm = ""
 	if kind.begins_with("favor:"):
 		message.emit(favors.answer(kind.substr(6), yes))
-		# Town Engine: then "Anything else?", if they have more to tell.
-		_offer_more()
 		return
 	if kind.begins_with("fvnote:"):
 		var i := int(kind.substr(7))
@@ -1831,7 +1827,7 @@ func _interact_town_room() -> void:
 			message.emit(content.text("shop_honour_jar", {"name": shops.first_name(k)}))
 		# Townsfolk Talk Spec (0.10.36): X at the counter talks to the keeper
 		# like anywhere else; Shop is the first button in the row.
-		elif k != "" and content.has("townsfolk", k) and not MooseBeaver.is_staff(k):
+		elif k != "" and ((content.has("townsfolk", k) and not MooseBeaver.is_staff(k)) or k == Shops.GROCER):
 			_counter_next = town_inside
 			_talk_to(k)
 			return
@@ -1866,80 +1862,111 @@ func mailbox_pos() -> Vector2:
 	return Vector2(float(p["pos"][0]) + float(p["size"][0]) + extra + 1.5, float(p["pos"][1]) + float(p["size"][1]) - 0.5)
 
 
-## Talks to someone in town, wherever they are: street, shop, counter or
-## doorway all come here (Talking and Favors spec: one way to talk).
-## Dialog Rework (0.10.27): they speak first, then the row. Holding
-## something giftable, a right-click gives it instead.
+## Town Talk Spec: every talk with a townsperson runs through this one path,
+## on the street, in a shop, at a counter or in a doorway (C does the same).
+##   1. At a shop counter, the talk is with the keeper.
+##   2. Not met yet: the first meeting.
+##   3. First talk today: the top item on their list, then the row.
+##   4. Already talked today: an "again" line, then the row (a favor ask at
+##      the top of their list is still asked: the "!" is always kept).
 func _talk_to(person: String, _talk_only: bool = false) -> void:
-	# Townsfolk Talk Spec (0.10.36): X talks. Always. It never gives what's
-	# in hand (Give… in the row does that).
-	_more_person = ""
 	var at_counter := _counter_next
 	_counter_next = ""
+	ledger.check_meets()
 	if content.has("townsfolk", person):
 		convo.begin(person)
 		convo.counter = at_counter
 	else:
 		convo.end()
-	# A first meeting is an introduction, never a menu.
-	if not content.has("townsfolk", person) or not town.met.has(person):
+	# Town Talk Spec: Dot's introduction and the cubby key happen only at
+	# her own counter; met anywhere else, she says where to find her.
+	if person == "dot" and not town.met.has(person) and town_inside != POST_OFFICE:
+		_say(person, content.text("tt_dot_at_counter"), "happy")
+		return
+	if not content.has("townsfolk", person) or not town.met.has(person) or MooseBeaver.is_staff(person) or person == "gord":
 		_chat(person)
 		return
-	if simple_talk() and not MooseBeaver.is_staff(person) and person != "gord":
-		_simple_chat(person, convo.chatted_today(person))
+	# Closing time: at a shut counter, a step that can be done now comes
+	# first; otherwise the keeper says when and where to find them.
+	if at_counter != "" and not town.is_open(at_counter) and convo.favor_action(person).is_empty() and ledger.top_item(person).get("kind", "") != "favor_ask":
+		_say(person, closing_line(person))
 		return
-	# Town Engine: a plan that has to move is brought up first.
-	var mv := ledger.moving(person)
-	if not mv.is_empty():
-		# Said in their own voice first; the choice follows (after_talk).
-		_move_choice = person
-		_say(person, ledger.move_line(mv))
-		return
-	# A plan for here and now: it begins.
-	var pl := slow.plan_here(person)
-	if not pl.is_empty():
-		slow.keep(pl)
-		_spend_beat(person)
-		return
-	# One real chat a day; later talks get a short line, or what their sign
-	# is for.
-	if convo.chatted_today(person):
-		_again(person)
-		return
-	_chat(person)
+	_talk_today(person)
 
 
-## A later talk the same day: a short "again" line in their voice, unless a
-## head sign or a favor brings its own opening line. It counts for nothing.
-func _again(person: String) -> void:
-	var sign := meet.sign_of(person)
-	var why := meet.sign_reason(person)
-	meet.on_talk(person)
-	# 0.10.35 (#147): a sign up, everything they have comes out at once,
-	# most important first, and the sign comes down.
-	var said: Array[String] = []
-	var fo := favors.ask_offer(person) if sign != "" else ""
-	if fo != "":
-		favor_offer = fo
-		quill.on_favor_offered(person)
-		said.append(favor_card_lead(fo))
-	if why == "thanks":
-		said.append(content.text("te_thanks", {"name": shops.first_name(person)}))
-	if sign != "":
-		var items: Array = []
-		for line: String in talking.odd_lines(person):
-			items.append({"kind": "odd", "text": line})
-		if talking.has_news(person) and not talking.told_news_today(person):
-			items.append({"kind": "news", "text": talking.news_line(person)})
-		ledger.enqueue(person, items.filter(func(it: Dictionary) -> bool: return str(it["text"]) != ""))
-		said.append_array(_drain(person))
-	var text := PARA.join(said)
-	if text == "":
-		text = convo.again_line(person)
-	var remind := _favor_reminder(person) if fo == "" else ""
-	if remind != "":
-		text += PARA + remind
-	_say(person, text)
+## The grocery clerk's line: one of her own that fits now, in turn.
+var _grocer_talks := 0
+func grocer_line() -> String:
+	var fits: Array[String] = []
+	for i in 40:
+		var id := "grocer_line_%d" % i
+		if not content.has("text", id):
+			break
+		var r := content.row("text", id)
+		var cond := r.duplicate()
+		cond.erase("at_work")
+		if town.line_fits(Shops.GROCER, cond):
+			fits.append(str(r["text"]))
+	_grocer_talks += 1
+	return content.text("grocer_greet") if fits.is_empty() else fits[_grocer_talks % fits.size()]
+
+
+## A keeper after hours: "We're closed now. Find me at the grocery tomorrow
+## from 8:00 am."
+func closing_line(person: String) -> String:
+	var w := town.next_work(person)
+	if w.is_empty():
+		return convo.again_line(person)
+	var at := GameClock.time_of(int(w["minute"]))
+	var when := content.text("tt_when_today", {"time": at}) if int(w["days"]) == 0 		else content.text("tt_when_tomorrow", {"time": at}) if int(w["days"]) == 1 		else content.text("tt_when_day", {"day": content.text("day_" + Town.DAYS[posmod(clock.absolute_day() + int(w["days"]), 7)]), "time": at})
+	return content.text("tt_closing_where", {"place": str(content.row("places", str(w["place"])).get("name", w["place"])), "when": when})
+
+
+## Whether the day's real talk with them has happened.
+func talked_today(person: String) -> bool:
+	return int(town.talked_day.get(person, -1)) == clock.absolute_day()
+
+
+## Town Talk Spec: the day's one thing (the top of their list), or an
+## "again" line.
+func _talk_today(person: String) -> void:
+	jobs.update()
+	var item := ledger.top_item(person)
+	var kind := str(item.get("kind", ""))
+	_pending_reply = {}
+	if talked_today(person) and kind != "favor_ask":
+		_say(person, convo.again_line(person))
+		return
+	creatures.on_talk(person)
+	year.on_talk(person)
+	creatures.on_chat(person)
+	var was_name: String = content.globals["ranger"]
+	if ranger_name != "" and not meet.uses_first_name(person):
+		content.globals["ranger"] = "Ranger"
+	var before := town.hearts(person)
+	var talk := town.talk(person)   # friendship, once a day
+	talk["hearts_before"] = before
+	content.globals["ranger"] = was_name
+	wellbeing.on_talk(person)
+	jobs.event("talk", {"person": person})
+	match kind:
+		"favor_ask":
+			favor_offer = str(item["id"])
+			quill.on_favor_offered(person)
+			talk["text"] = favor_card_lead(favor_offer)
+		"chat":
+			# Book talk is Hester's chat: who else read it, one more a day.
+			var book: Array[String] = quill.hester_extras() if person == "hester" else []
+			if not book.is_empty():
+				talk["text"] = book[0]
+			else:
+				var lr := town.line_row(person)
+				_pending_reply = lr if lr.has("replies") else {}
+		_:
+			talk["text"] = str(item.get("text", ""))
+	ledger.mark_told(person, item)
+	talk["person"] = person
+	townsperson_spoke.emit(talk)
 
 
 ## The row under the box (Dialog Rework): at most three choices.
@@ -1956,12 +1983,8 @@ func show_row() -> void:
 func cancel_talk() -> void:
 	convo.end()
 	_pending_reply = {}
-	_more_person = ""
-	_move_choice = ""
 	favor_offer = ""
 	_reading_offer = false
-	_inv_choice = ""
-	_later_choice = ""
 	if not slow.scene.is_empty():
 		_spend_choice = {}
 		slow.skip()
@@ -1975,17 +1998,16 @@ func cancel_talk() -> void:
 ## An introduction left halfway: the highlighted name stands, and the
 ## welcome token is still given (0.10.36: the question waits for later).
 func _finish_intro_quietly(p: String) -> void:
-	if not meet.intro.is_empty() and str(meet.intro.get("step", "")) == "question":
-		meet.answer_name(p, "first" if ranger_name != "" else "ranger")
+	# Town Talk Spec: cut short, the meeting still counts; the name defaults
+	# to "Ranger".
+	if not meet.call_name.has(p):
+		meet.answer_name(p, "ranger")
 	meet.intro = {}
-	meet.ask_later[p] = true
 	var said := meet.finish_meeting(p)
 	if said != "":
 		message.emit(said.get_slice("\n\n", said.get_slice_count("\n\n") - 1))
 
 
-var _inv_choice: String = ""     # an invitation they've suggested a time for: "Sounds good"
-var _later_choice: String = ""   # Got a minute? while busy: "See you then"
 var _spend_lead: String = ""     # "Sure, walk with me", before a Spend time's first line
 var _gift_in_box: bool = false   # a gift by right-click: their reaction in the box
 
@@ -1995,51 +2017,41 @@ func open_shop_list(place: String) -> void:
 	list_requested.emit("shop:" + place, list_title("shop:" + place), list_options("shop:" + place))
 
 
-## A pick in the row.
+## A pick in the row (Town Talk Spec): the favor step, a place choice
+## (Shop, Research, Esme's reading), Give… or Bye.
 func answer_row(p: String, option_id: String) -> void:
 	if option_id == "" or option_id == "bye":
 		cancel_talk()
 		return
-	var name := str(content.row("townsfolk", p)["name"])
-	# Townsfolk Talk Spec (0.10.36): Shop, Give…, and Spend time's own list.
 	if option_id == "shop":
 		var place := convo.counter
 		cancel_talk()
 		open_shop_list(place)
 		return
-	if option_id == "give":
-		answer_talk(p, "give")
+	if option_id == "reading":
+		cancel_talk()
+		_reading_offer = true
+		offer_reading()
 		return
-	if option_id == "spendmenu":
-		choice_requested.emit("spendm:" + p, name, convo.spend_menu(p))
+	if option_id == "errand":
+		_say(p, quill.errand_line(p), "happy")
 		return
-	if option_id == "ask":
-		choice_requested.emit("askl:" + p, name, convo.ask_list(p))
+	# A company favor's appointment kept: its scene, with its vignette.
+	if option_id.begins_with("meet:"):
+		var fav := option_id.substr(5)
+		var pl := ledger.appointment(fav)
+		var place := str(pl.get("place", ""))
+		if not pl.is_empty():
+			ledger.drop(pl)
+		convo.end()
+		slow.start(p, "spend", {"place": place, "favor": fav})
+		_spend_beat(p)
 		return
 	if option_id == "report":
 		var rs := convo.report_step(p)
 		jobs.event("talk", {"person": p})
 		var ex := talking._favor_exchange(str(rs.get("key", "")), int(rs.get("i", -1)), p) if not rs.is_empty() else {}
 		_say(p, talking._fill(str(ex.get("text", content.text("dr_report_any")))) if not ex.is_empty() else content.text("dr_report_any"), "happy")
-		return
-	if option_id.begins_with("tell:"):
-		convo.used["tell"] = true
-		_say(p, talking.tell(p, option_id.substr(5)), "happy")
-		return
-	if option_id == "spend":
-		convo.used["spend"] = true
-		if int(slow.spent.get(p, -1)) == clock.absolute_day():
-			_say(p, content.text("st_already", {"name": shops.first_name(p)}))
-		elif slow.busy(p) and not wellbeing.is_day_off():
-			_later_choice = p
-			_say(p, slow.later_line(p))
-		else:
-			slow.start(p, "spend")
-			_spend_lead = convo.spend_yes(p)
-			_spend_beat(p)
-		return
-	if option_id == "invite":
-		choice_requested.emit("invl:" + p, name, convo.invite_list(p))
 		return
 	if option_id.begins_with("give:") or option_id.begins_with("claim:"):
 		answer_talk(p, option_id)
@@ -2065,28 +2077,10 @@ func _handed_line(p: String) -> String:
 	return content.fill(content.text(k if content.has("text", k) else "dr_handed_any", {"name": shops.first_name(p)}).replace("{ranger}", meet._call(p)))
 
 
-## Answers to the rework's own small lists. Returns true when handled.
+## Answers to the talk's own small lists. Returns true when handled.
 func _answer_convo(kind: String, option_id: String) -> bool:
 	if kind.begins_with("row:"):
 		answer_row(kind.substr(4), option_id)
-		return true
-	if kind.begins_with("spendm:"):
-		var p := kind.substr(7)
-		if option_id == "":
-			show_row()
-		else:
-			answer_row(p, option_id)
-		return true
-	if kind.begins_with("askl:"):
-		var p := kind.substr(5)
-		if option_id == "":
-			cancel_talk()
-		elif option_id == "research":
-			answer_talk(p, "research")
-		elif option_id == "else":
-			topics_for_asking.emit(p)
-		else:
-			_say(p, talking.ask(p, option_id))
 		return true
 	if kind.begins_with("favask:"):
 		var p := kind.get_slice(":", 1)
@@ -2098,36 +2092,6 @@ func _answer_convo(kind: String, option_id: String) -> bool:
 			if option_id == "yes":
 				message.emit(content.text("dr_favor_taken"))
 			_say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if option_id == "yes" else "neutral")
-		return true
-	if kind.begins_with("spendlater:"):
-		var p := kind.substr(11)
-		if option_id == "yes":
-			slow.book_later(p)
-			convo.end()
-			_say(p, content.text("dr_see_you", {"name": shops.first_name(p)}), "happy")
-		elif option_id == "no":
-			show_row()
-		else:
-			cancel_talk()
-		return true
-	if kind.begins_with("invl:"):
-		var p := kind.substr(5)
-		if option_id == "":
-			cancel_talk()
-		else:
-			_inv_choice = p
-			_say(p, convo.suggest(p, option_id), "happy")
-		return true
-	if kind.begins_with("invok:"):
-		var p := kind.substr(6)
-		var sug := convo.suggestion()
-		if option_id == "yes" and not sug.is_empty():
-			convo.end()
-			_say(p, slow.invite(p, str(sug["activity"]), int(sug["offset"])), "happy")
-		elif option_id == "no":
-			show_row()
-		else:
-			cancel_talk()
 		return true
 	return false
 
@@ -2178,19 +2142,39 @@ func favor_lines(person: String) -> Array:
 	return out
 
 
-## Things in the pack someone could be given as a gift.
+## Things in the pack someone could be given as a gift (Town Talk Spec): no
+## tools, favor items or job items, and nothing once their gift limit is
+## reached ([] then, so Give… leaves the row).
 func gift_options(person: String) -> Array:
 	var out := []
+	if not content.has("townsfolk", person):
+		return out
+	var bday := town.is_birthday(person) and int(town.birthday_gift_year.get(person, 0)) != clock.year
+	if town.gifts_left(person) <= 0 and not bday:
+		return out
 	var seen := {}
 	for i in backpack.size():
 		var item := backpack.item_at(i)
 		if item == "" or seen.has(item):
 			continue
 		seen[item] = true
-		if str(content.row("items", item).get("kind", "")) == "favor" or town.taste(person, item) == "no":
+		if str(content.row("items", item).get("kind", "")) in ["favor", "tool", "job"] or town.taste(person, item) == "no":
+			continue
+		if _job_item(item):
 			continue
 		out.append({"id": item, "label": content.item_name(item)})
 	return out
+
+
+## Whether some open job or favor wants this item from anyone (it is handed
+## over only through the favor step in its owner's row).
+func _job_item(item: String) -> bool:
+	if not favors.owner_of(item).is_empty() or item in ["returned_book", "unread_book"]:
+		return true
+	for r: Dictionary in content.rows("townsfolk"):
+		if not jobs.wants(str(r["id"]), item).is_empty():
+			return true
+	return false
 
 
 ## Someone's answer or reaction, shown in the talk box (no friendship for
@@ -2216,25 +2200,6 @@ func _favor_give_line(person: String, item: String) -> String:
 func answer_talk(person: String, option_id: String) -> void:
 	if option_id == "" :
 		return
-	if option_id == "chat":
-		_chat(person)
-		return
-	if option_id == "spend":
-		var said := slow.ask_time(person)
-		if said != "":
-			_say(person, said)
-		else:
-			_spend_beat(person)
-		return
-	if option_id == "invite":
-		var opts := slow.invite_options(person)
-		opts.append({"id": "", "label": content.text("talk_bye")})
-		choice_requested.emit("invite:" + person, content.text("inv_title", {"name": shops.first_name(person)}), opts)
-		return
-	if option_id == "ask":
-		talking.update_topics()
-		choice_requested.emit("ask:" + person, content.text("ask_title", {"name": shops.first_name(person)}), talking.ask_options(person))
-		return
 	# A favor's question straight from the talk menu (tracker #112).
 	if option_id.begins_with("fask:"):
 		_say(person, talking.ask(person, option_id.substr(5)))
@@ -2253,15 +2218,12 @@ func answer_talk(person: String, option_id: String) -> void:
 	if option_id.begins_with("skillbook:"):
 		_say(person, quill.give_skill_book(person, option_id.substr(10)), "happy")
 		return
-	if option_id == "tell":
-		var opts := talking.tell_options(person)
-		opts.append({"id": "", "label": content.text("talk_bye")})
-		choice_requested.emit("tell:" + person, content.text("tell_title", {"name": shops.first_name(person)}), opts)
-		return
 	if option_id == "give":
+		# Town Talk Spec: "Give Rosa…", with "Never mind" highlighted, so
+		# pressing on never gives.
 		var opts := gift_options(person)
-		opts.append({"id": "", "label": content.text("talk_bye")})
-		choice_requested.emit("gift:" + person, content.text("give_title", {"name": shops.first_name(person)}), opts)
+		opts.push_front({"id": "", "label": content.text("tt_never_mind"), "default": true})
+		choice_requested.emit("gift:" + person, content.text("tt_give_title", {"name": shops.first_name(person)}), opts)
 		return
 	if option_id.begins_with("give:"):
 		var item := option_id.substr(5)
@@ -2277,243 +2239,67 @@ func answer_talk(person: String, option_id: String) -> void:
 				_hand_over(person, item, want)
 
 
-## A chat: their line, and everything talking counts for.
+## A first meeting with a townsperson, or the talk of someone who isn't one
+## (Moose & Beaver's counter people and Gord have their own).
 func _chat(person: String) -> void:
-	# 0.10.28: the jobs catch up before the talk holds the world still, so
-	# an arrival or a step done shows first, not after the talk.
+	# 0.10.28: the jobs catch up before the talk holds the world still.
 	jobs.update()
-	# Moose & Beaver's counter people (Phase 7d).
 	if MooseBeaver.is_staff(person):
 		mb.talk(person)
 		return
-	# Gord at the Percolator's window on a full moon (Phase 5b).
 	if person == "gord":
 		creatures.talk_gord()
+		return
+	# The grocery's clerk: one of her own lines, then Shop and Bye.
+	if person == Shops.GROCER:
+		var opts := []
+		if town.is_open("grocery"):
+			opts.append({"id": "shop", "label": content.text("ts_shop")})
+		opts.append({"id": "", "label": content.text("dr_bye"), "default": true})
+		convo.last_line = "\"" + grocer_line() + "\""
+		choice_requested.emit("grocer:" + person, shops.first_name(person), opts)
 		return
 	creatures.on_talk(person)
 	year.on_talk(person)
 	creatures.on_chat(person)
-	# Phase 7c: close friends, and everyone on the day off, use the ranger's
-	# first name; others say "Ranger".
 	var was_name: String = content.globals["ranger"]
 	if ranger_name != "" and not meet.uses_first_name(person):
 		content.globals["ranger"] = "Ranger"
-	var greet := people.greeting(person)
-	# Town Engine: the sign over their head promises what comes first.
-	var sign := meet.sign_of(person) if content.has("townsfolk", person) else ""
-	var why := meet.sign_reason(person) if content.has("townsfolk", person) else ""
-	var before := town.hearts(person) if content.has("townsfolk", person) else 0
-	var first := content.has("townsfolk", person) and not town.met.has(person)
-	if content.has("townsfolk", person):
-		convo.mark_chatted(person)
+	var townsfolk := content.has("townsfolk", person)
+	var first := townsfolk and not town.met.has(person)
+	var before := town.hearts(person) if townsfolk else 0
 	var welcome := meet.intro_line(person)
 	var talk := town.talk(person)
 	talk["hearts_before"] = before
 	if welcome != "":
 		talk["text"] = welcome
 	if first:
+		# Town Talk Spec: who they are, and where you'll usually find them;
+		# then their name for you and their welcome token (after_talk).
 		meet.start_intro(person)
 		weird.on_intro(person)
-		# Townsfolk Talk Spec (0.10.36): who they are and where to find them.
-		_met_day[person] = clock.absolute_day()
-		var find := _find_me(person)
-		if find != "":
-			talk["text"] = str(talk.get("text", "")) + PARA + find
-	meet.on_talk(person)
-	# A chat line with a quick reply: offered once the line is read.
-	var line_row := town.line_row(person)
-	_pending_reply = line_row if line_row.has("replies") and not first else {}
-	content.globals["ranger"] = was_name
-	if greet != "":
-		talk["text"] = greet + "\n\n" + str(talk.get("text", ""))
-	var items: Array = []
-	for extra: String in people.on_talk(person):
-		items.append({"kind": "thanks", "text": extra})
-	talk["person"] = person
-	wellbeing.on_talk(person)
-	if content.has("townsfolk", person) and town.hearts(person) >= 1:
-		pastimes.moment("talk", {"friend": shops.first_name(person)})
-	for extra: String in pastimes.on_talk(person):
-		items.append({"kind": "small", "text": extra})
-	# Phase 7: Heart bright, folk are more forthcoming: a tip about a gift
-	# they'd love, now and then.
-	if wellbeing.heart_tip():
-		var tip := _gift_tip(person)
-		if tip != "":
-			items.append({"kind": "small", "text": tip})
-	jobs.event("talk", {"person": person})
-	# A note of theirs that came down, mentioned kindly; another favor they'd
-	# ask once the open one's done; Dot's cubby key at the first meeting.
-	var cubby := _cubby_key_from(person) if first else ""
-	if cubby != "":
-		talk["text"] = str(talk.get("text", "")) + "\n\n" + cubby
-	if why == "thanks" and not first:
-		items.append({"kind": "thanks", "text": content.text("te_thanks", {"name": shops.first_name(person)})})
-	for e: Array in [["favor", favors.note_down_line(person)], ["favor", favors.another_waiting(person)], ["news", talking.news_line(person) if not first and not talking.told_news_today(person) else ""],
-			["thanks", talking.memory_line(person) if not first else ""], ["plan", slow.missed_line(person)], ["thanks", slow.card_line(person)],
-			["plan", slow.missed_hour_line(person)], ["odd", weird.gus_line() if person == "gus" else ""]]:
-		if str(e[1]) != "":
-			items.append({"kind": e[0], "text": e[1]})
-	# 0.10.35 (#147): every odd thing they saw, in the same talk.
-	if not first:
-		for line: String in talking.odd_lines(person):
-			items.append({"kind": "odd", "text": line})
-	# Hester and Books: Hester's gossip, Agnes's folder, Hester's errands,
-	# a borrowed book going back.
-	if not first:
-		var hb: Array[String] = []
-		if person == "hester":
-			hb.append_array(quill.hester_extras())
-		if person == "agnes":
-			hb.append(archive.collect())
-		hb.append(quill.errand_line(person))
-		hb.append(quill.return_borrowed(person))
-		for extra: String in hb:
+		for extra: String in [_find_me(person), _cubby_key_from(person)]:
 			if extra != "":
-				items.append({"kind": "news", "text": extra})
-	favor_offer = favors.ask_offer(person)
-	if favor_offer != "":
-		quill.on_favor_offered(person)
-	# 0.10.35 (#147): everything they have to say comes first, all in one
-	# talk, most important first (a favor, thanks, something odd, news), and
-	# then their sign comes down. (It was one thing per conversation, which
-	# turned "..." into "?" into "..." and hid the favor behind gossip.)
-	if content.has("townsfolk", person) and not first:
-		ledger.enqueue(person, items)
-		var said := _drain(person)
-		if favor_offer != "":
-			said.push_front(favor_card_lead(favor_offer))
-		if not said.is_empty():
-			# Townsfolk Talk Spec: what the sign promised comes first, with
-			# no greeting or weather in front of it.
-			if sign != "" or favor_offer != "":
-				talk["text"] = PARA.join(said)
-				_pending_reply = {}
-			else:
-				talk["text"] = str(talk.get("text", "")) + PARA + PARA.join(said)
-		_more_person = person
-	else:
-		for it: Dictionary in items:
-			talk["text"] = str(talk.get("text", "")) + "\n\n" + str(it["text"])
-	# 0.10.32 (#146): doing a favor of theirs, they remind you what it was,
-	# once a day, so the clipboard isn't the only place it lives.
-	var remind := _favor_reminder(person) if not first and favor_offer == "" else ""
-	if remind != "":
-		talk["text"] = str(talk.get("text", "")) + PARA + remind
-	# Esme at her open caravan offers a reading once her line is read.
-	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
+				talk["text"] = str(talk.get("text", "")) + PARA + extra
+	content.globals["ranger"] = was_name
+	_pending_reply = {}
+	wellbeing.on_talk(person)
+	jobs.event("talk", {"person": person})
+	talk["person"] = person
 	townsperson_spoke.emit(talk)
-
-
-## 0.10.32 (#146): "Any luck with that favor?" and the favor in their words,
-## for someone whose favor is open; once a day each. "" otherwise.
-func _favor_reminder(person: String) -> String:
-	if not content.has("townsfolk", person):
-		return ""
-	var fav := favors.open_favor_of(person)
-	if fav == "" or int(_favor_reminded.get(person, -1)) == clock.absolute_day():
-		return ""
-	_favor_reminded[person] = clock.absolute_day()
-	var note := content.text("fvnote_" + fav) if content.has("text", "fvnote_" + fav) else ""
-	return content.text("fv_remind", {"name": shops.first_name(person), "favor": str(jobs.def(fav)["name"]), "note": note}).strip_edges()
-
-
-## 0.10.35 (#147): everything in their queue, most important first; told,
-## so their sign comes down.
-func _drain(person: String) -> Array[String]:
-	var out: Array[String] = []
-	while ledger.has_queue(person):
-		var it := ledger.take(person, "")
-		if it.is_empty():
-			break
-		out.append(str(it["text"]))
-	return out
 
 
 const PARA := "\n\n"
 
 
-## Simple Talk (0.10.38): one sign ("!": a favor), one line a day, a short
-## row (favor step, Shop, Give…, Bye). The rest (odd things, news queues,
-## Ask…, Spend time, plans, waves, people walking over, chatter, the later
-## question) is switched off, not deleted: tuning talk.simple = false brings
-## it all back.
-func simple_talk() -> bool:
-	var t: Variant = tuning.data.get("talk", {})
-	return t is Dictionary and bool((t as Dictionary).get("simple", false))
-
-
-## Simple Talk: the one thing they say today, most important first: thanks
-## for a favor done, a reminder of the favor you're doing for them, a piece
-## of big news; "" for their ordinary line.
-func _simple_extra(person: String) -> String:
-	if meet.thanks.has(person) and int(meet.thanks[person]) > int(meet.last_talk.get(person, -1)):
-		return content.text("te_thanks", {"name": shops.first_name(person)})
-	var remind := _favor_reminder(person)
-	if remind != "":
-		return remind
-	if talking.has_news(person, true) and not talking.told_news_today(person):
-		return talking.news_line(person)
-	return ""
-
-
-## Simple Talk: X on a townsperson they've met.
-func _simple_chat(person: String, again: bool) -> void:
-	jobs.update()
-	favor_offer = favors.ask_offer(person)
-	var text := ""
-	if favor_offer != "":
-		quill.on_favor_offered(person)
-		text = favor_card_lead(favor_offer)
-	else:
-		text = _simple_extra(person)
-	if again:
-		meet.on_talk(person)
-		_say(person, text if text != "" else convo.again_line(person))
-		return
-	# The day's chat: their ordinary line (it counts for friendship), or the
-	# one thing they have to say in its place.
-	creatures.on_talk(person)
-	year.on_talk(person)
-	creatures.on_chat(person)
-	var was_name: String = content.globals["ranger"]
-	if ranger_name != "" and not meet.uses_first_name(person):
-		content.globals["ranger"] = "Ranger"
-	var before := town.hearts(person)
-	convo.mark_chatted(person)
-	var talk := town.talk(person)
-	talk["hearts_before"] = before
-	content.globals["ranger"] = was_name
-	meet.on_talk(person)
-	people.on_talk(person)
-	wellbeing.on_talk(person)
-	jobs.event("talk", {"person": person})
-	if text != "":
-		talk["text"] = text
-	# Hester and Books: things that change hands (Agnes's folder, a book
-	# going back, Hester's errand) still come up.
-	var hb: Array[String] = []
-	if person == "agnes":
-		hb.append(archive.collect())
-	hb.append(quill.errand_line(person))
-	hb.append(quill.return_borrowed(person))
-	for extra: String in hb:
-		if extra != "":
-			talk["text"] = str(talk.get("text", "")) + PARA + extra
-	_pending_reply = {}
-	talk["person"] = person
-	_reading_offer = person == "esme" and fortune.open_now() and not in_town_room() and not fortune.read_today()
-	townsperson_spoke.emit(talk)
-
-
-var _met_day: Dictionary = {}   # 0.10.36: person -> the day of the first meeting (their question waits past it)
 
 
 ## "You'll usually find Bev at Gifts & Notions." for someone who keeps a
 ## place in town; "" for the rest.
 func _find_me(p: String) -> String:
 	for r: Dictionary in content.rows("town_places"):
-		if str(r.get("keeper", "")) == p and r.has("name"):
+		var staff: Array = content.row("places", str(r["id"])).get("staff", []) if content.has("places", str(r["id"])) else []
+		if (str(r.get("keeper", "")) == p or staff.has(p)) and r.has("name"):
 			var n := str(r["name"])
 			n = content.text(n) if content.has("text", n) else n
 			if n.begins_with("The "):
@@ -2526,22 +2312,6 @@ func _find_me(p: String) -> String:
 ## in the box; the card shows over "I'll do it" / "Not now" (offer_favor).
 func favor_card_lead(_id: String) -> String:
 	return content.text("te_favor_lead")
-
-
-## The queue kind a sign promises.
-static func _sign_kind(sign: String) -> String:
-	return str({"heart": "thanks", "basket": "favor", "bubble": "news", "question": "odd"}.get(sign, ""))
-
-
-## Town Engine: "Anything else?" for the next thing in their queue.
-func _offer_more() -> bool:
-	var p := _more_person
-	_more_person = ""
-	if p == "" or not ledger.has_queue(p):
-		return false
-	choice_requested.emit("more:" + p, str(content.row("townsfolk", p)["name"]), [
-		{"id": "more", "label": content.text("te_anything_else")}, {"id": "", "label": content.text("te_see_you")}])
-	return true
 
 
 ## A thing someone would love that the ranger doesn't know yet, said as a
@@ -2558,54 +2328,22 @@ func _gift_tip(person: String) -> String:
 	return ""
 
 
-## After someone's line is read: the next step of an introduction, a
-## chat's quick reply, then a favor they'd ask, then Esme's reading.
+## After someone's line is read: the next beat of a first meeting, a chat's
+## two-answer reply, a favor card, or the row.
 func after_talk() -> void:
-	if _move_choice != "":
-		var p := _move_choice
-		_move_choice = ""
-		var mv := ledger.moving(p)
-		if not mv.is_empty():
-			var opts_m := [{"id": "no", "label": content.text("te_move_let_go")}]
-			if int(mv.get("offer_day", -1)) >= 0:
-				opts_m.push_front({"id": "yes", "label": content.text("te_move_take", {"day": ledger.day_name(int(mv["offer_day"])).capitalize()})})
-			choice_requested.emit("move:" + p, shops.first_name(p), opts_m)
-			return
 	if not _spend_choice.is_empty():
 		var c := _spend_choice
 		_spend_choice = {}
-		# Dialog Rework: two ways to respond, their favorite highlighted.
 		var beat := int(slow.scene.get("beat", 0)) if not slow.scene.is_empty() else 0
 		choice_requested.emit("spend:" + _spend_person, str(c["title"]), convo.spend_options(_spend_person, beat))
 		return
-	if _later_choice != "":
-		var p := _later_choice
-		_later_choice = ""
-		choice_requested.emit("spendlater:" + p, str(content.row("townsfolk", p)["name"]), [
-			{"id": "yes", "label": content.text("dr_see_you_then"), "default": true}, {"id": "no", "label": content.text("dr_another_time")}])
-		return
-	if _inv_choice != "":
-		var p := _inv_choice
-		_inv_choice = ""
-		if not convo.suggestion().is_empty():
-			choice_requested.emit("invok:" + p, str(content.row("townsfolk", p)["name"]), [
-				{"id": "yes", "label": content.text("dr_sounds_good"), "default": true}, {"id": "no", "label": content.text("dr_another_day")}])
-			return
 	var step := meet.next_intro()
-	# Townsfolk Talk Spec (0.10.36): the first meeting ends at the name, with
-	# their welcome; the tip about talking, the first time ever.
 	if step.is_empty() and meet.welcome_due != "":
 		var wp := meet.welcome_due
 		var w := meet.finish_meeting(wp)
-		if not talking.flags.has("tip_signs"):
-			talking.flags["tip_signs"] = true
-			message.emit(content.text("sts_tip" if simple_talk() else "tip_signs"))
 		if w != "":
 			_say(wp, w, "happy")
 			return
-	# Their first-meeting question, at a later talk.
-	if step.is_empty() and not simple_talk() and convo.active() and town.met.has(convo.person) and int(_met_day.get(convo.person, -1)) != clock.absolute_day():
-		step = meet.question_step(convo.person)
 	if not step.is_empty():
 		var so: Array = step["options"]
 		if not so.is_empty():
@@ -2622,19 +2360,23 @@ func after_talk() -> void:
 		return
 	if offer_reading():
 		return
-	# Dialog Rework: answers come back to the row.
 	if convo.active():
 		show_row()
+
+
+## Town Talk Spec: the first time a "!" is on screen outside a talk, the
+## tip, once per save.
+func sign_seen() -> void:
+	if talking.flags.has("tip_tt") or convo.active() or meet.ui_busy:
 		return
-	_offer_more()
+	talking.flags["tip_tt"] = true
+	message.emit(content.text("tt_tip"))
 
 
-## F: wave. Townsfolk stop and wait; park visitors wave back.
+## F: wave. A townsperson answers in a balloon and waits (or, due at work,
+## keeps walking); park visitors wave back.
 func wave() -> void:
 	waved.emit()
-	# Simple Talk: a wave is just a wave.
-	if simple_talk():
-		return
 	var said := meet.wave()
 	# Dialog Rework: a townsperson's answer floats over their head.
 	if meet.last_waver != "":
@@ -2673,7 +2415,7 @@ func _on_favor_done(key: String) -> void:
 	weird.on_favor_done(str(jobs.known[key]["id"]))
 	var steps: Array = jobs.def(key)["steps"]
 	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to"]:
-		meet.on_favor_done(p)
+		ledger.thanks_due[p] = true
 
 
 ## The next beat of a Spend time, as a small choice.
@@ -2911,11 +2653,8 @@ func _hand_over(person: String, item: String, want: Dictionary) -> void:
 	if not keep:
 		backpack.remove(item, n)
 	town.met[person] = true
-	# Bringing someone what they asked for is a visit: it counts as talking
-	# to them today, with the day's talk points (tracker #63).
-	if int(town.talked_day.get(person, -1)) != clock.absolute_day():
-		town.talked_day[person] = clock.absolute_day()
-		town.add_points(person, tuning.integer("friendship.talk_points"))
+	# Town Talk Spec: a hand-over gives friendship only through the favor's
+	# reward (no talk points here any more); the day's chat stays theirs.
 	jobs.event("give_to", {"person": person, "item": item, "n": n})
 	if jobs.known.has(key) and int((jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0)) == was and not jobs.is_done(key):
 		if not keep:
@@ -2951,25 +2690,13 @@ func _use_in_town() -> void:
 			if left != "":
 				message.emit(left)
 				return
+	# Town Talk Spec: C on a townsperson does exactly what X does.
+	if person != "" and content.has("townsfolk", person):
+		_talk_to(person)
+		return
 	if person == "" or item == "":
 		return
-	# Townsfolk Talk Spec (0.10.36): C on a townsperson gives nothing, so
-	# nothing goes by accident; Give… in the talk does it.
-	if content.has("townsfolk", person):
-		message.emit(content.text("ts_give_how", {"name": shops.first_name(person)}))
-		return
 	_give_to(person, item)
-
-
-## Dialog Rework: holding something giftable, a right-click gives it. Their
-## reaction plays in the box, and the conversation ends there. It doesn't
-## use up the day's chat.
-func gift_held(person: String, item: String) -> void:
-	convo.end()
-	_more_person = ""
-	_gift_in_box = true
-	_give_to(person, item)
-	_gift_in_box = false
 
 
 ## A gift's outcome: in the box (a right-click), else as a message.
@@ -4961,28 +4688,6 @@ func answer_choice(kind: String, option_id: String) -> void:
 			convo.end()
 			_say(p, end, "happy")
 		return
-	if kind.begins_with("invite:"):
-		if option_id != "":
-			var p := kind.substr(7)
-			choice_requested.emit("invday:%s:%s" % [p, option_id], content.text("inv_day_title"), invite_days(p, option_id))
-		return
-	if kind.begins_with("more:"):
-		var p := kind.substr(5)
-		if option_id == "more":
-			var it := ledger.take(p, "")
-			if not it.is_empty():
-				_more_person = p
-				_say(p, str(it["text"]))
-		return
-	if kind.begins_with("move:"):
-		var p := kind.substr(5)
-		_say(p, ledger.answer_move(p, option_id == "yes"), "happy")
-		return
-	if kind.begins_with("invday:"):
-		if option_id != "":
-			var p := kind.get_slice(":", 1)
-			_say(p, slow.invite(p, kind.substr(8 + p.length()), int(option_id)), "happy")
-		return
 	if kind == "pc_card":
 		if option_id != "":
 			var opts := []
@@ -5007,29 +4712,6 @@ func answer_choice(kind: String, option_id: String) -> void:
 		elif bench_box() != null:
 			message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
 		return
-	if kind.begins_with("ask:"):
-		if option_id != "":
-			var p := kind.substr(4)
-			# Places, people or odd things: their own short list.
-			if option_id.begins_with("more:"):
-				var opts := talking.ask_options(p, option_id.substr(5))
-				choice_requested.emit("ask:" + p, content.text("ask_title_" + option_id.substr(5), {"name": shops.first_name(p)}), opts)
-				return
-			_say(p, talking.ask(p, option_id))
-		return
-	if kind.begins_with("tell:"):
-		if option_id != "":
-			var p := kind.substr(5)
-			# Hester and Books: a book chat, maybe with a back-and-forth.
-			if option_id.begins_with("st_bk_"):
-				talking.told[option_id + ":" + p] = clock.absolute_day()
-				var res := quill.tell_book(p, option_id.substr(6))
-				if res.has("replies"):
-					_pending_reply = {"speaker": p, "replies": res["replies"]}
-				_say(p, str(res["text"]), "happy")
-				return
-			_say(p, talking.tell(p, option_id), "happy")
-		return
 	if kind == "research":
 		if option_id == "" and convo.active():
 			cancel_talk()
@@ -5043,6 +4725,8 @@ func answer_choice(kind: String, option_id: String) -> void:
 	if kind.begins_with("gift:"):
 		if option_id != "":
 			give_gift(kind.substr(5), option_id)
+		elif convo.active():
+			show_row()
 		return
 	if kind.begins_with("intro_name:"):
 		if option_id == "":
@@ -5050,13 +4734,6 @@ func answer_choice(kind: String, option_id: String) -> void:
 			return
 		meet.answer_name(kind.substr(11), option_id)
 		after_talk()
-		return
-	if kind.begins_with("intro_q:"):
-		var p := kind.substr(8)
-		if option_id == "":
-			cancel_talk()
-			return
-		_say(p, meet.answer_question(p, option_id), "happy")
 		return
 	if kind.begins_with("reply:"):
 		var p := kind.get_slice(":", 1)
@@ -5074,6 +4751,11 @@ func answer_choice(kind: String, option_id: String) -> void:
 		return
 	if kind == "mb_usual":
 		mb.answer_usual(option_id)
+		return
+	if kind.begins_with("grocer:"):
+		convo.last_line = ""
+		if option_id == "shop":
+			open_shop_list("grocery")
 		return
 	if kind.begins_with("specialty:") and option_id != "":
 		choose_specialty(kind.split(":")[1], option_id)
