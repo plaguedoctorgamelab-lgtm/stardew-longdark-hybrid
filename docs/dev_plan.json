@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
- "updated": "7 December 2026",
- "now": "0.10.39: Mark's Town Talk Spec, all five stages: one talk path with no switches (each person's list drives the \"!\" and the first line), a row of four, Give… with guards, the wave, the grocery's own clerk back, closing time, company favors that book their own appointments, five friendship sources, the tip and the How to talk page. Next: Mark's play test, then Art Request 42 (Dot's new look).",
+ "updated": "9 December 2026",
+ "now": "0.10.40: the Ranger Wiki Spec (docs/Ranger Wiki Spec.md): a spoiler-safe wiki of everything in the game, generated from the game data and served by the tracker at /wiki. Next: the user's OK on its five questions, then build it in three stages (0.10.41 to 0.10.43).",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
@@ -227,6 +227,26 @@
    "name": "The regions",
    "status": "planned",
    "summary": "Swamp, plains, foothills and mountains: each with its own palette, creatures, sites, mysteries and a year of things to do."
+  },
+  {
+   "n": "W",
+   "name": "Ranger Wiki",
+   "status": "planned",
+   "summary": "A wiki of everything in the game, built from the data by tools/gen_wiki.py and served at /wiki, spoilers labelled by kind and shut by default.",
+   "stages": [
+    {
+     "name": "1: the frame (script, /wiki route, items, food, recipes, crops, forage, search, spoiler bars)",
+     "status": "planned"
+    },
+    {
+     "name": "2: the world (people, shops, places, festivals, calendar)",
+     "status": "planned"
+    },
+    {
+     "name": "3: the rest (animals, jobs, books, skills, furniture, clothing, front page, tests)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }

@@ -133,6 +133,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.40 (9 December 2026): the Ranger Wiki Spec
+
+`docs/Ranger Wiki Spec.md`: a reference wiki of everything in the game, run from this machine. One script (`tools/gen_wiki.py`) builds it from the game data, and the tracker serves it at `/wiki`. It has one page per item, food, person, place, festival, job and more, with info boxes, list pages, a calendar and search. Spoilers are labelled by kind, shut by default, and checked for leaks by a test. It rebuilds in seconds as one step of every commit. Three build stages (0.10.41 to 0.10.43); five questions with suggested answers. No game changes.
+
 ### 0.10.39 (8 December 2026): the Town Talk Spec
 
 Mark's Town Talk Spec (`docs/Town Talk Spec.md`), all five stages. Talk is one path again, with no switches:
