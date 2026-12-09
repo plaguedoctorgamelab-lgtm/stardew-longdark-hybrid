@@ -1,7 +1,7 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
  "updated": "9 December 2026",
- "now": "0.10.40: the Ranger Wiki Spec (docs/Ranger Wiki Spec.md): a spoiler-safe wiki of everything in the game, generated from the game data and served by the tracker at /wiki. Next: the user's OK on its five questions, then build it in three stages (0.10.41 to 0.10.43).",
+ "now": "0.10.41: the Ranger Wiki, all three stages: 746 pages built from the game data by tools/gen_wiki.py, served by the tracker at /wiki, spoilers labelled by kind and shut by default, checked by tools/check_wiki.py. Next: Mark's play test, then Phase 8.",
  "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
  "phases": [
   {
@@ -231,20 +231,23 @@
   {
    "n": "W",
    "name": "Ranger Wiki",
-   "status": "planned",
+   "status": "done",
    "summary": "A wiki of everything in the game, built from the data by tools/gen_wiki.py and served at /wiki, spoilers labelled by kind and shut by default.",
    "stages": [
     {
      "name": "1: the frame (script, /wiki route, items, food, recipes, crops, forage, search, spoiler bars)",
-     "status": "planned"
+     "status": "done",
+     "version": "0.10.41"
     },
     {
      "name": "2: the world (people, shops, places, festivals, calendar)",
-     "status": "planned"
+     "status": "done",
+     "version": "0.10.41"
     },
     {
      "name": "3: the rest (animals, jobs, books, skills, furniture, clothing, front page, tests)",
-     "status": "planned"
+     "status": "done",
+     "version": "0.10.41"
     }
    ]
   }

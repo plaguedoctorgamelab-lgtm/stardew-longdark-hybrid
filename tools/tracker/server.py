@@ -19,6 +19,9 @@ The state goes in tracker_data/reports/<item id>.json.
 The Dev page (/dev) shows how the game is coming along: the plan in
 docs/dev_plan.json (kept up to date by the lab), every version from the
 README's version history, and the newest build's screenshots.
+
+The Ranger Wiki (/wiki) is static pages in wiki/, built by tools/gen_wiki.py
+from the game data; POST /wiki/rebuild builds it again.
 """
 
 import base64
@@ -67,6 +70,18 @@ def project_version():
 DEV_PAGE = os.path.join(os.path.dirname(__file__), "dev.html")
 DEV_PLAN = os.path.join(ROOT, "docs", "dev_plan.json")
 STATUS_DIR = os.path.join(ROOT, "docs", "status")
+WIKI_DIR = os.path.join(ROOT, "wiki")
+WIKI_GEN = os.path.join(ROOT, "tools", "gen_wiki.py")
+WIKI_TYPES = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "text/javascript; charset=utf-8",
+              "json": "application/json; charset=utf-8", "png": "image/png"}
+_wiki_lock = threading.Lock()
+
+
+def build_wiki():
+    """Runs tools/gen_wiki.py (the Ranger Wiki, see docs/Ranger Wiki Spec.md)."""
+    import subprocess
+    with _wiki_lock:
+        subprocess.run([sys.executable, WIKI_GEN], cwd=ROOT, check=False)
 
 
 def dev_history():
@@ -274,6 +289,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._file(os.path.join(STATUS_DIR, parts[0]), parts[1], IMAGE_TYPES.get(parts[1].rsplit(".", 1)[-1].lower(), "application/octet-stream"))
             else:
                 self._send(404, "Not found", "text/plain")
+        elif path == "/wiki" or path.startswith("/wiki/"):
+            self._wiki(path)
         elif path == "/api/items":
             with _lock:
                 d = load()
@@ -304,8 +321,28 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(404, "Not found", "text/plain")
 
+    def _wiki(self, path):
+        if path == "/wiki":
+            self._send(301, "", "text/plain", {"Location": "/wiki/"})
+            return
+        rel = path[len("/wiki/"):] or "index.html"
+        if rel.endswith("/"):
+            rel += "index.html"
+        if not os.path.exists(os.path.join(WIKI_DIR, "index.html")):
+            build_wiki()
+        full = os.path.normpath(os.path.join(WIKI_DIR, *rel.split("/")))
+        if not full.startswith(WIKI_DIR + os.sep) or not os.path.isfile(full):
+            self._send(404, "Not found", "text/plain")
+            return
+        with open(full, "rb") as f:
+            self._send(200, f.read(), WIKI_TYPES.get(full.rsplit(".", 1)[-1].lower(), "application/octet-stream"))
+
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == "/wiki/rebuild":
+            build_wiki()
+            self._send(303, "", "text/plain", {"Location": "/wiki/"})
+            return
         m = re.fullmatch(r"/api/items/(\d+)/shots", path)
         if m:
             self._post_shot(int(m.group(1)))

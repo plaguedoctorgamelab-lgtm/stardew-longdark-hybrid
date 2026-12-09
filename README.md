@@ -94,7 +94,9 @@ Two extra checks need a window:
 | `tools/make_placeholders.py` | Makes the stand-in pictures in `art/placeholder/` (the park's are in `tools/park_placeholders.py`). |
 | `tools/place_pads.py` | Places the facility pads on open ground near the trail, from `tools/pad_requests.json`, into `data/content/pads.json`. |
 | `tools/art_cleanup.py` | Turns `art/raw/` into `art/final/` using `tools/art_manifest.json`; writes `art/cleanup_report.md`. Never touches `art/raw/`. |
-| `tools/run_tests.py` | Runs every test. |
+| `tools/gen_wiki.py` | Builds the Ranger Wiki into `wiki/` from the game data (a few seconds). Run it after the content chain on every commit. |
+| `tools/check_wiki.py` | Checks the wiki: every content row has a page, no spoiler shows outside a spoiler block, every link works. `--build` builds it first. |
+| `tools/run_tests.py` | Runs every test (the wiki check included). |
 
 ## Layout
 
@@ -132,6 +134,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.11.x | Phase 8, Year one polish |
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
+
+### 0.10.41 (9 December 2026): the Ranger Wiki
+
+The Ranger Wiki Spec (`docs/Ranger Wiki Spec.md`), all three stages, with the five suggested answers:
+
+- **`tools/gen_wiki.py`** builds 746 static pages into `wiki/` in about three seconds, from the game's own data, text and sprites. Nothing is typed in twice.
+- **Pages:** every item (food, tools, crops and seeds, gifts, furniture, clothing, the ranger's books), recipe, animal and bird, creature, townsperson and the grocery clerk, shop and building, park site, festival, job and favor, library book and skill. Each has a wood-plate info box and sections such as where to get it, what it's used in, gift reactions, weekly schedule, shop hours and stock, steps and rewards. Forage and site pages have a map.
+- **List pages** (sortable), a four-season **calendar**, and a front page with the year in Humdrum, what's new since the last build and a **Rebuild the wiki** button.
+- **Spoilers** are labelled by kind (magic, creatures, heart events, the last ranger, hidden finds, year, talk, noticed jobs, fortunes) and shut until clicked. Spoiler pages stay out of lists and search unless **Show all spoilers** is on; a link to one from an open page sits inside its own small spoiler bar.
+- **The tracker** serves it at `/wiki`, linked from the tracker and the Dev page. Restart the tracker once to pick up the route.
+- **`tools/check_wiki.py`** (now part of `tools/run_tests.py`): every row of 37 content files has a page; no spoiler name, text or link shows outside a spoiler block; every link works; a new content file must be added to the wiki or knowingly left out. The far bank's magic sites and the sprites stay open, because the game names them openly in park jobs and item text.
+- Optional short notes go in `docs/wiki_notes.json` (none yet).
 
 ### 0.10.40 (9 December 2026): the Ranger Wiki Spec
 

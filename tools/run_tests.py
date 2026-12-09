@@ -3,7 +3,8 @@
 1. The data check (tables, ids, references).
 2. The bake check: baking twice gives identical chunks, matching the ones in
    the repository.
-3. The Godot tests, headless, with no window.
+3. The Ranger Wiki: rebuilt, then checked (tools/check_wiki.py).
+4. The Godot tests, headless, with no window.
 
 Run: python tools/run_tests.py [--godot PATH] [--mode job|full] [filter]
 --mode full starts every test's new game in A full life (Phase 7).
@@ -109,6 +110,8 @@ def main():
     print("== bake check")
     ok &= bake_check()
     ok &= ring_one_check()
+    print("== wiki check")
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_wiki.py"), "--build"]).returncode == 0
     print("== godot tests")
     subprocess.run([args.godot, "--headless", "--path", ROOT, "--import"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     cmd = [args.godot, "--headless", "--path", ROOT, "-s", "tests/run_tests.gd"]

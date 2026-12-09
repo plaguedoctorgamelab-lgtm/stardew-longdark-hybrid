@@ -17,3 +17,6 @@ __pycache__/
 
 # The tracker's list (tools/tracker), kept on this computer only
 /tracker_data/
+
+# The Ranger Wiki, built by tools/gen_wiki.py
+/wiki/
