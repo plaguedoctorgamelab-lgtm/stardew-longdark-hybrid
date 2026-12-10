@@ -135,6 +135,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.46 (10 December 2026): locations map, rivers with bends
+
+- No change in the game. The locations proposal map shows the Dusk River, the outlet creek and the Lantern Meadows stream with gentle bends (a preview for when the park map is rebuilt); the crossings sit on the new course.
+
 ### 0.10.45 (10 December 2026): locations proposal, later notes
 
 - No change in the game. `docs/Locations Proposal.md` adds: 12 indoor beds (Hemlock Siding's station house now sleeps), jobs started and handed in where you are (site signs, shelter boards, fire tower radio, supply caches), storage on the cart, canoe and handcar, more trail ideas, and the Hollow Mountain Cave entrance (51) in the north ridge for late in development. Getting back to town is left open for Mark.

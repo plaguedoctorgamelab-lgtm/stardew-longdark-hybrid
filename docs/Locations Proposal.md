@@ -21,6 +21,8 @@ Later notes (10 Dec 2026), added after the second pass:
 
 Getting back to town is still open: Mark is thinking about it.
 
+**Rivers (10 Dec 2026):** on the map, the Dusk River, the outlet creek below the Teeth and the Lantern Meadows stream now have gentle bends instead of straight runs and sharp corners. This is a preview. In the game the river would be redrawn to match when the park map is rebuilt, along with the smaller swamp. The crossings (35, 41-43, 30) sit on the new course.
+
 **Map:** [locations_proposal_map.png](locations_proposal_map.png). One pixel is one tile, and positions are tile x, y.
 - White dots are the sites now.
 - Coloured numbers are the proposals: yellow for a site, red for a fire tower, blue for a water crossing, purple for something strange, tan for the railway, and black with a purple ring for the cave entrance.
