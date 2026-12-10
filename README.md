@@ -135,6 +135,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.42 (9 December 2026): tracker fixes #151-#154, and a locations proposal
+
+- **#151:** going into a house (a knock, or Hester's stair from the closed shop) no longer also says "it's too early or too late to knock".
+- **#152:** a company favor's meeting after hours (Hester's delivery at 7 pm) no longer opens the shop. The door lets the ranger in ("You're expected"), and the sign doesn't say open. Other plans still hold their place open, as the Town Engine Spec says.
+- **#153:** a Spend-time or trip favor ends in the person's company, so no thank-you is left waiting for later. A heart scene with someone doesn't start on the evening you spent with them; it waits for another day.
+- **#154:** litter picked up on a day off still counts for its job (Spruce Up the Gate). The job finishes on the next working day, since the litter is gone either way.
+- **#155:** `docs/Locations Proposal.md` and `docs/locations_proposal_map.png` propose 30 new sites in the empty north-west, swamp, south of the Outlook and Old Cabin, and south Skull Lake Country, with new partial trails. Proposal only; nothing built.
+- `tools/gen_fixes_01042.py` adds the one new line (run with `--no-chain`; see the note in the commit).
+- `tests/test_fixes_01042.gd` replays each item from Mark's own saves.
+
 ### 0.10.41 (9 December 2026): the Ranger Wiki
 
 The Ranger Wiki Spec (`docs/Ranger Wiki Spec.md`), all three stages, with the five suggested answers:

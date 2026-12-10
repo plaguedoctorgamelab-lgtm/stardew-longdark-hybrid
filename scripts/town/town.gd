@@ -151,6 +151,20 @@ func is_open(place: String, minute: int = -1) -> bool:
 	return false
 
 
+## Whether a company favor's meeting holds someone at this place now, so
+## the ranger may come in although it's shut (tracker #152).
+func plan_here(place: String, minute: int = -1) -> bool:
+	var ledger: TownLedger = session().ledger
+	if ledger == null:
+		return false
+	if minute < 0:
+		minute = session().clock.minute
+	for pl: Dictionary in ledger.plans:
+		if pl.has("favor") and str(pl["place"]) == place and not ledger.plan_holding(str(pl["person"]), minute).is_empty() and str(ledger.plan_holding(str(pl["person"]), minute)["id"]) == str(pl["id"]):
+			return true
+	return false
+
+
 ## A shop's usual hours on a weekday, read from its keepers' days (there
 ## is no hours table): [open, close], or [] on a day it doesn't open.
 func hours(place: String, day: String) -> Array:
@@ -237,7 +251,12 @@ func _answer(person: String, minute: int) -> Dictionary:
 		if not pl.is_empty():
 			var held := str(pl["place"])
 			var keeps: Array = content.row("places", held).get("keepers", []) if content.has("places", held) else []
-			return {"place": held, "activity": "work" if keeps.has(person) else "plan", "rule": "plan", "plan": str(pl["id"])}
+			# A plan holds its place open (Town Engine Spec), but a company
+			# favor's meeting after hours doesn't open the shop to everyone
+			# (tracker #152: Hester's delivery at 7 pm); plan_here lets the
+			# ranger in.
+			var work := keeps.has(person) and not pl.has("favor")
+			return {"place": held, "activity": "work" if work else "plan", "rule": "plan", "plan": str(pl["id"])}
 	if s.slow != null and not s.slow.trip.is_empty() and str(s.slow.trip.get("person", "")) == person:
 		return {"place": "park", "activity": "trip", "rule": "plan"}
 	# Phase 5b: Wren keeps the Percolator open late on full moons.

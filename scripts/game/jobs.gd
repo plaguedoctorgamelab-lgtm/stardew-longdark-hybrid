@@ -802,7 +802,9 @@ func event(kind: String, data: Dictionary) -> void:
 		if not is_active(k):
 			continue
 		var d := def(k)
-		if rest and str(d["type"]) != "townsfolk":
+		# Tracker #154: litter picked on a day off is gone, so it still
+		# counts; the job finishes on the next working day.
+		if rest and str(d["type"]) != "townsfolk" and kind != "pick_up":
 			continue
 		for i in (d["steps"] as Array).size():
 			var stp: Dictionary = d["steps"][i]

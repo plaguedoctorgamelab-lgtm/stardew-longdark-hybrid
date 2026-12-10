@@ -23222,6 +23222,11 @@
    "text": "Big Foot Supper's the best night of the year for the grocery. Everyone's out of potatoes.",
    "_tt": "0.10.39",
    "festival": "big_foot_supper"
+  },
+  {
+   "id": "town_meet_in",
+   "text": "{name}: shut for the night, but the door's on the latch. You're expected.",
+   "_fx42": "0.10.42"
   }
  ]
 }

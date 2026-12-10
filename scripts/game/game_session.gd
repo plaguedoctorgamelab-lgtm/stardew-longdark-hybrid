@@ -934,7 +934,7 @@ func process(real_delta: float) -> void:
 		town.update(real_delta)
 		# Closing time: the keeper sees the ranger out. In a house, when it
 		# gets late or nobody is home any more.
-		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside) and not (town_inside == Bookshop.PLACE and quill.after_hours_ok()):
+		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside) and not town.plan_here(town_inside) and not (town_inside == Bookshop.PLACE and quill.after_hours_ok()):
 			var home := str(content.row("town_places", town_inside)["kind"]) == "home"
 			var k := town.residents(town_inside)[0] if home else shops.keeper(town_inside)
 			leave_town_room()
@@ -1754,6 +1754,15 @@ func _interact_town() -> void:
 	if door == POST_OFFICE and not town.is_open(door) and not parcels_waiting().is_empty():
 		collect_parcel(true)
 		return
+	# Tracker #152: shut, but someone is inside waiting for the ranger (a
+	# booked meeting): in, with a line that says so, not the hours.
+	if door != "" and shops.has_room(door) and not town.is_open(door) and town.plan_here(door):
+		town_inside = door
+		interior_pos = (shops.rooms[door] as InteriorLayout).entry
+		facing = FACING_UP
+		town_changed.emit(true)
+		message.emit(content.text("town_meet_in", {"name": content.row("town_places", door)["name"]}))
+		return
 	if door == Bookshop.PLACE and not town.is_open(door):
 		if quill.after_hours_ok():
 			enter_town_room(door)
@@ -2414,7 +2423,9 @@ func _on_favor_done(key: String) -> void:
 	talking.on_event("favor_done:" + p)
 	weird.on_favor_done(str(jobs.known[key]["id"]))
 	var steps: Array = jobs.def(key)["steps"]
-	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to"]:
+	# Tracker #153: Spend time and a trip end in their company, so no thanks
+	# left waiting for later.
+	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to", "spend", "trip"]:
 		ledger.thanks_due[p] = true
 
 
@@ -2605,6 +2616,9 @@ func place_line(place: String) -> String:
 		if str(r["kind"]) == "home" and shops.has_room(place):
 			if town.someone_home(place) == "":
 				return content.text("town_home_nobody", {"name": r["name"]})
+			# Tracker #151: going in (a knock, Hester's stair) isn't "too late".
+			if town.can_visit(place):
+				return content.text("town_door_home", {"name": r["name"]})
 			return content.text("town_home_too_late", {"name": r["name"]})
 		return content.text("town_door_home", {"name": r["name"]})
 	var usual: Array = []

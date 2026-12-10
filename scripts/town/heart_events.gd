@@ -151,6 +151,10 @@ func due() -> String:
 		# At a festival only a festival-day event breaks in.
 		if g.festivals.active != "" and not bool(r.get("festival_day", false)):
 			continue
+		# Tracker #153: not straight after an evening spent with them (a
+		# company favor); it waits for another day.
+		if g.slow != null and int(g.slow.spent.get(str(r["person"]), -1)) == g.clock.absolute_day():
+			continue
 		return id
 	return ""
 
