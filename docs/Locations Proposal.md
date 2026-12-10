@@ -1,5 +1,7 @@
 # Locations Proposal: 51 new sites (tracker #155, second pass)
 
+> **Replaced by [Region Development Spec.md](Region%20Development%20Spec.md) (10 Dec 2026):** 32 sites in six areas, chosen from this list. This page stays as the long list.
+
 Mark's first ask (#155, 9 Dec 2026): the sites bunch up round Skull Lake. Spread them out and add many partial trails. The first pass (30 sites) went to him on 9 Dec.
 
 His changes (10 Dec 2026):

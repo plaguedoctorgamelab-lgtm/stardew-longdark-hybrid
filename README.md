@@ -135,6 +135,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.47 (10 December 2026): the Region Development Spec (proposal)
+
+- No change in the game. `docs/Region Development Spec.md` and `docs/region_development_map.png`: the park in six areas (Lantern Meadows, Hollowpine Woods, the Northern Line, Skull Lake North, Skull Lake South, River and Swamp), 32 new sites with one job type each, every bed kept (12, at least one per area), each area's last job leading to the next, jobs opened and handed in where you are, a short swamp boardwalk instead of a loop, and build stages. 19 sites cut from the Locations Proposal, with reasons.
+
 ### 0.10.46 (10 December 2026): locations map, rivers with bends
 
 - No change in the game. The locations proposal map shows the Dusk River, the outlet creek and the Lantern Meadows stream with gentle bends (a preview for when the park map is rebuilt); the crossings sit on the new course.
