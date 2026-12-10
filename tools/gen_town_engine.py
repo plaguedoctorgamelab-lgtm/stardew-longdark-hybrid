@@ -184,6 +184,11 @@ DAYOFF_WORDS = r"\b(day off)\b"
 
 def safe(r):
     """A line that fits any weather, season and time of day."""
+    # Dialog Rework rows (0.10.27, "_dr") are answers to the ranger's
+    # questions, not small talk; they were never fallbacks, and leaving them
+    # out keeps a full chain run giving the same files.
+    if "_dr" in r:
+        return False
     if any(k in r for k in ("time", "weather", "season", "event", "festival", "min_hearts", "max_hearts",
                             "dating", "partner", "romancing", "not_dating", "notice_many", "intro", "at_work", "mood", "patter")):
         return False

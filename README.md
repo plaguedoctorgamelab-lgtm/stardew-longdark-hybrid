@@ -135,6 +135,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.43 (10 December 2026): the content chain runs clean again
+
+- No change in the game. Running the whole content chain (`python -I tools/gen_fixes_01042.py`) now gives the committed files again: the Town Engine step no longer counts the Dialog Rework answers as small talk, and `text.json` keeps the rows in the order the chain writes them (same rows, new order). Later generators can chain again; `--no-chain` is no longer needed.
+
 ### 0.10.42 (9 December 2026): tracker fixes #151-#154, and a locations proposal
 
 - **#151:** going into a house (a knock, or Hester's stair from the closed shop) no longer also says "it's too early or too late to knock".

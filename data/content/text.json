@@ -22035,6 +22035,31 @@
    "_tt": "0.10.39"
   },
   {
+   "id": "tt_dot_at_counter",
+   "text": "Oh, you're the new ranger! Come and find me at the post office counter, and I'll do this properly.",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_where_casa_luna",
+   "text": "Casa Luna's kitchen",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_where_footbridge",
+   "text": "the creek footbridge",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_where_caravan",
+   "text": "Esme's caravan steps",
+   "_tt": "0.10.39"
+  },
+  {
+   "id": "tt_where_quill",
+   "text": "Quill & Cobweb",
+   "_tt": "0.10.39"
+  },
+  {
    "id": "te_today",
    "text": "today",
    "_te": "0.10.22"
@@ -23070,31 +23095,6 @@
    "text": "Talk to anyone with X. A \"!\" over someone's head means they need you: a favor, or a thank-you. A \"...\" means they have news.",
    "_fx33": "0.10.33",
    "_ts": "0.10.36"
-  },
-  {
-   "id": "tt_dot_at_counter",
-   "text": "Oh, you're the new ranger! Come and find me at the post office counter, and I'll do this properly.",
-   "_tt": "0.10.39"
-  },
-  {
-   "id": "tt_where_casa_luna",
-   "text": "Casa Luna's kitchen",
-   "_tt": "0.10.39"
-  },
-  {
-   "id": "tt_where_footbridge",
-   "text": "the creek footbridge",
-   "_tt": "0.10.39"
-  },
-  {
-   "id": "tt_where_caravan",
-   "text": "Esme's caravan steps",
-   "_tt": "0.10.39"
-  },
-  {
-   "id": "tt_where_quill",
-   "text": "Quill & Cobweb",
-   "_tt": "0.10.39"
   },
   {
    "id": "grocer_line_0",
