@@ -194,6 +194,7 @@ var creatures: Creatures
 var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the land's seasons
 var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
 var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
+var regions: Regions             # Region Development Spec: the six areas and their new sites
 var wellbeing: Wellbeing         # Phase 7: A full life, Body, Mind and Heart, the week and its day off
 var pastimes: Pastimes           # Phase 7b: quiet activities, books, hobbies, the evening journal
 var people: People               # Phase 7c: kindness both ways, invitations, letters, the season and the year
@@ -315,6 +316,8 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	far = FarSites.new(self)
 	far.apply_solid()
 	year = Year.new(self)
+	regions = Regions.new(self)
+	regions.apply_solid()
 	# The journal pages' glints and the station's loose floorboard stand in
 	# their rooms like the jobs' small things.
 	for pc: Dictionary in year.room_pieces():
@@ -371,6 +374,7 @@ func new_game(new_seed: int = -1) -> void:
 	vehicles.new_game()
 	far.new_game()
 	year.new_game()
+	regions.new_game()
 	areas.from_dict({})
 	set_ranger_name("")
 	map.wipe()
@@ -533,6 +537,7 @@ func to_dict() -> Dictionary:
 		"vehicles": vehicles.to_dict(),
 		"far": far.to_dict(),
 		"year": year.to_dict(),
+		"regions": regions.to_dict(),
 		"wellbeing": wellbeing.to_dict(),
 		"pastimes": pastimes.to_dict(),
 		"people": people.to_dict(),
@@ -708,6 +713,7 @@ func from_dict(d: Dictionary) -> void:
 	far.from_dict(d.get("far", {}))
 	year.from_dict(d.get("year", {}))
 	year.catch_up()
+	regions.from_dict(d.get("regions", {}))
 	_refresh_spot_rooms()
 	areas.from_dict(d.get("areas", {}))
 	# Phase 7: a save from before has none of it, and plays Just the job.
@@ -1274,6 +1280,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	pet.morning()
 	far.morning()
 	year.morning()
+	regions.morning()
 	day_began.emit()
 
 
@@ -2796,7 +2803,8 @@ func interact() -> void:
 		return
 	var vk := vehicles.in_reach(outdoor_pos, reach)
 	if vk != "":
-		message.emit(vehicles.board(vk))
+		# Region Development Spec: a parked vehicle has storage too.
+		regions.vehicle_choice(vk)
 		return
 	if outdoor_pos.distance_to(vehicles.toll_box_pos()) <= reach + 0.5:
 		message.emit(vehicles.pay_toll())
@@ -2843,6 +2851,9 @@ func interact() -> void:
 	# the far bank's sites) is mapped and declared open at its spot or by
 	# its landmark (tracker #68, #77). It comes before the far bank's pieces,
 	# which stand on the same spots and took the press.
+	# Region Development Spec: a new site's notice post, the Hum Stones, the bird hide.
+	if not at_door and regions.interact(outdoor_pos, reach):
+		return
 	var bare := "" if at_door else bare_site_in_reach(reach)
 	if bare != "":
 		_interact_landmark(str(content.row("sites", bare)["landmark"]))
@@ -4790,6 +4801,10 @@ func answer_choice(kind: String, option_id: String) -> void:
 		if option_id != "":
 			far.on_choice(kind, option_id)
 		return
+	if kind.begins_with("rg_"):
+		if option_id != "":
+			regions.on_choice(kind, option_id)
+		return
 	if kind == "yr_wisp":
 		if option_id != "":
 			year.travel(option_id)
@@ -5091,6 +5106,10 @@ func site_step_done(site_id: String, step: String) -> bool:
 				return sites_found.has(site_id)
 			return site_reached(site_id)
 		"repair":
+			# Region Development Spec: a new site's own pieces built first.
+			for sp: Variant in (row.get("repair_spots", []) if row.has("_rg") else []):
+				if not jobs.spots_done.has(str(sp)):
+					return false
 			return str(row["structure"]) == "" or structures.is_open(row["structure"])
 		"sign":
 			return site_signed(site_id)
@@ -5352,7 +5371,8 @@ func read_note_board() -> String:
 	var text := "\n\n".join(texts)
 	note_read.emit(text)
 	# Talking and Favors spec: the Chief's jobs pinned here, Take it or Leave it.
-	if here == "ranger_station" and (not jobs.offers.is_empty() or jobs.lost_offer >= 0):
+	# Region Development Spec: every shelter's board has the station's notes too.
+	if (here == "ranger_station" or here in Year.SHELTERS) and (not jobs.offers.is_empty() or jobs.lost_offer >= 0):
 		choice_requested.emit("station_board", content.text("jt_station_board"), jobs.offer_options())
 		return text
 	# Settled creatures: what visitors hear can change, a step a season.

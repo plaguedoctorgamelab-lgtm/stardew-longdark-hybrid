@@ -183,6 +183,8 @@ func props_now() -> Array:
 	# Phase 6c: journal pages' glints, the signal lamp, door lanterns, the heron, Bigfoot.
 	if g.year != null:
 		out.append_array(g.year.props())
+	if g.regions != null:
+		out.append_array(g.regions.props())
 	return out
 
 

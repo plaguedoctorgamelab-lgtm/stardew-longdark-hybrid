@@ -1,0 +1,251 @@
+{
+ "note": "Region Development Spec: the park's six areas, in order (written by tools/gen_regions.py). shape: tile coordinates; the first shape a point falls in wins. last_job: finishing it opens the next area.",
+ "rows": [
+  {
+   "id": "lantern_meadows",
+   "order": 1,
+   "name": "area_lantern_meadows",
+   "shape": [
+    [
+     0,
+     1210
+    ],
+    [
+     300,
+     1196
+    ],
+    [
+     360,
+     1104
+    ],
+    [
+     400,
+     964
+    ],
+    [
+     540,
+     844
+    ],
+    [
+     700,
+     844
+    ],
+    [
+     700,
+     964
+    ],
+    [
+     660,
+     1104
+    ],
+    [
+     470,
+     1144
+    ],
+    [
+     385,
+     1184
+    ],
+    [
+     385,
+     1472
+    ],
+    [
+     0,
+     1472
+    ]
+   ],
+   "center": [
+    190,
+    1330
+   ],
+   "emblem": "map_area_lantern_meadows",
+   "last_job": "rg_fire_road"
+  },
+  {
+   "id": "hollowpine_woods",
+   "order": 2,
+   "name": "area_hollowpine_woods",
+   "shape": [
+    [
+     0,
+     544
+    ],
+    [
+     470,
+     544
+    ],
+    [
+     470,
+     904
+    ],
+    [
+     400,
+     964
+    ],
+    [
+     360,
+     1104
+    ],
+    [
+     300,
+     1196
+    ],
+    [
+     0,
+     1210
+    ]
+   ],
+   "center": [
+    220,
+    900
+   ],
+   "emblem": "map_area_hollowpine_woods",
+   "last_job": ""
+  },
+  {
+   "id": "northern_line",
+   "order": 3,
+   "name": "area_northern_line",
+   "shape": [
+    [
+     470,
+     544
+    ],
+    [
+     880,
+     544
+    ],
+    [
+     880,
+     844
+    ],
+    [
+     540,
+     844
+    ],
+    [
+     470,
+     904
+    ]
+   ],
+   "center": [
+    660,
+    700
+   ],
+   "emblem": "",
+   "last_job": ""
+  },
+  {
+   "id": "river_and_swamp",
+   "order": 4,
+   "name": "area_river_and_swamp",
+   "shape": [
+    [
+     700,
+     844
+    ],
+    [
+     900,
+     844
+    ],
+    [
+     900,
+     1472
+    ],
+    [
+     385,
+     1472
+    ],
+    [
+     385,
+     1184
+    ],
+    [
+     470,
+     1144
+    ],
+    [
+     660,
+     1104
+    ],
+    [
+     700,
+     964
+    ]
+   ],
+   "center": [
+    640,
+    1250
+   ],
+   "emblem": "",
+   "last_job": ""
+  },
+  {
+   "id": "skull_lake_north",
+   "order": 5,
+   "name": "area_skull_lake_north",
+   "shape": [
+    [
+     880,
+     544
+    ],
+    [
+     1472,
+     544
+    ],
+    [
+     1472,
+     1044
+    ],
+    [
+     900,
+     1044
+    ],
+    [
+     900,
+     844
+    ],
+    [
+     880,
+     844
+    ]
+   ],
+   "center": [
+    1200,
+    680
+   ],
+   "emblem": "map_area_skull_lake_country",
+   "last_job": ""
+  },
+  {
+   "id": "skull_lake_south",
+   "order": 6,
+   "name": "area_skull_lake_south",
+   "shape": [
+    [
+     900,
+     1044
+    ],
+    [
+     1472,
+     1044
+    ],
+    [
+     1472,
+     1472
+    ],
+    [
+     900,
+     1472
+    ]
+   ],
+   "center": [
+    1180,
+    1260
+   ],
+   "emblem": "",
+   "last_job": ""
+  }
+ ]
+}

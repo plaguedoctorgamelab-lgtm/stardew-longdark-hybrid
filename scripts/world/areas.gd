@@ -1,6 +1,10 @@
 class_name Areas
 extends RefCounted
-## The park's three named areas (Improvements Spec, section 1):
+## Since the Region Development Spec (0.10.48) the park has six areas, in
+## order, with their shapes in park_areas (scripts/game/regions.gd): Lantern
+## Meadows (with Kettle Pond and Static Tower), the Hollowpine Woods, the
+## Northern Line, River and Swamp, Skull Lake North and Skull Lake South.
+## Before that, three (Improvements Spec, section 1):
 ## - Lantern Meadows: ring one, the entrance, the gate and the station's
 ##   meadows out to the forest edge, the outlook and the old cabin;
 ## - the Hollowpine Woods: ring two, the huge first forest out to the Dusk
@@ -34,8 +38,19 @@ func s() -> GameSession:
 	return _s.get_ref()
 
 
+## The six areas, in order.
+func names() -> Array[String]:
+	var g := s()
+	if g != null and g.regions != null and not g.regions.area_ids().is_empty():
+		return g.regions.area_ids()
+	return NAMES
+
+
 ## The area a world position is in.
 func area_at(pos: Vector2) -> String:
+	var g := s()
+	if g != null and g.regions != null and not g.regions.area_ids().is_empty():
+		return g.regions.area_at(pos)
 	if _r1.has_point(Vector2i(floori(pos.x), floori(pos.y))):
 		return "lantern_meadows"
 	if pos.x >= _far_x:
@@ -46,6 +61,8 @@ func area_at(pos: Vector2) -> String:
 ## Where an area's emblem goes on the map: the middle of its land.
 func center(area: String) -> Vector2:
 	var g := s()
+	if g.regions != null and g.regions.area_center(area) != Vector2.INF:
+		return g.regions.area_center(area)
 	match area:
 		"lantern_meadows":
 			return Vector2(_r1.get_center())

@@ -770,6 +770,144 @@
    "marker": true,
    "shows": "step_open:fd_survey,2",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "terrace_walls",
+   "where": "outdoor",
+   "pos": [
+    284,
+    1290
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_terrace_wall",
+   "action": "hammer",
+   "needs": {
+    "stones": 8
+   },
+   "verb": "fb_verb_terrace_walls",
+   "done_text": "fb_done_terrace_walls",
+   "minutes": 90,
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "terrace_tables",
+   "where": "outdoor",
+   "pos": [
+    282,
+    1287
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_picnic_table",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 4
+   },
+   "verb": "fb_verb_terrace_tables",
+   "done_text": "fb_done_terrace_tables",
+   "minutes": 90,
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "anglers_dock",
+   "where": "outdoor",
+   "pos": [
+    232,
+    1441
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "obj_fishing_dock",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 6
+   },
+   "verb": "fb_verb_anglers_dock",
+   "done_text": "fb_done_anglers_dock",
+   "minutes": 90,
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "bird_blind_hide",
+   "where": "outdoor",
+   "pos": [
+    436,
+    990
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "obj_bird_blind",
+   "sprite_done": "obj_bird_blind_built",
+   "action": "hammer",
+   "needs": {
+    "planks": 8,
+    "nails": 6,
+    "roofing": 1
+   },
+   "verb": "fb_verb_bird_blind_hide",
+   "done_text": "fb_done_bird_blind_hide",
+   "minutes": 90,
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fire_road_key",
+   "where": "outdoor",
+   "pos": [
+    349,
+    1257
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "detail_flat_stone",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "gives": {
+    "gate_key": 1
+   },
+   "shows": "job_active:rg_fire_road",
+   "verb": "fb_verb_fire_road_key",
+   "done_text": "fb_done_fire_road_key",
+   "minutes": 5,
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fire_road_gate",
+   "where": "outdoor",
+   "pos": [
+    28,
+    1246
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "obj_fire_road_gate",
+   "sprite_done": "obj_fire_road_gate_open",
+   "action": "x",
+   "needs": {
+    "gate_key": 1
+   },
+   "verb": "fb_verb_fire_road_gate",
+   "done_text": "fb_done_fire_road_gate",
+   "minutes": 20,
+   "_rg": "0.10.48"
   }
  ]
 }

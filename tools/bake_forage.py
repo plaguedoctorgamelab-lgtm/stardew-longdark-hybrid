@@ -92,6 +92,12 @@ def bake(R, out_dir, seed, start):
         for oy in range(0, 3):
             for ox in range(-1, 2):
                 keep_clear.add((dx + ox, dy + oy))
+    # Hidden finds keep their surroundings clear too, so X beside one looks
+    # at it rather than gathering (0.10.48).
+    for p in R.extra.get("finds", {}).values():
+        for oy in range(-2, 3):
+            for ox in range(-2, 3):
+                keep_clear.add((int(p[0]) + ox, int(p[1]) + oy))
     # Tiles within NEAR_TRAIL of a trail: casual walks pass these.
     near = set()
     for y in range(R.H):

@@ -75,6 +75,9 @@ func x_hint() -> String:
 			if not nd.is_empty():
 				verb += " (" + s.jobs.needs_text(nd) + ")"
 			return _t("hint_x_spot_tool", {"verb": verb, "tool": s.content.item_name(tool).to_lower()})
+	# As X does: the post before any forage around it (0.10.48).
+	if lm_first:
+		return _t("hint_x_map") if not s.map.is_landmark_mapped(str(lm0["interact"]).substr(9)) else _t("hint_x_open_site")
 	var park := _x_park(s, reach)
 	if park != "":
 		return park

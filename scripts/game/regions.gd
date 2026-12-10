@@ -1,0 +1,431 @@
+class_name Regions
+extends RefCounted
+## Region Development Spec (10 Dec 2026), phase one.
+##
+## Stage 0, the groundwork:
+## - the six areas in order (park_areas): an area's last job opens the next.
+##   Nothing is walled off; an area's new jobs simply wait until it's reached;
+## - sites that open themselves: each new site has a notice post with its
+##   first job, which joins the clipboard when the site is found;
+## - a note board in every shelter (game_session.read_note_board);
+## - a weekly supply drop into each open shelter's chest;
+## - storage on the vehicles: a cart bed and a canoe dry bag.
+##
+## Stage 1, Lantern Meadows (region_sites): the Picnic Terraces, the Trout
+## Pool, the Meadow Bird Blind, the Hum Stones, and the Old Fire Road.
+
+signal changed
+
+const CART_SLOTS := 4
+const CANOE_SLOTS := 2
+const HIDE_DAYS := 5
+const SUPPLY: Dictionary = {"planks": 4, "nails": 6}
+const SUPPLY_CAP: Dictionary = {"planks": 8, "nails": 12}
+
+var _s: WeakRef
+var content: ContentDB
+var reached: Dictionary = {}        # area id -> the day it was reached
+var cart_bed: Inventory
+var canoe_bag: Inventory
+var supply_week: int = -1           # the last week a supply drop came
+var hide_day: int = -1              # the last day the bird log was kept
+var hum_order: Array = []           # stone index -> its pitch (0 lowest .. 4 highest)
+var hum_next: int = 0               # the pitch to strike next
+var _rows: Array = []
+var _areas: Array = []
+
+
+func _init(session: GameSession) -> void:
+	_s = weakref(session)
+	content = session.content
+	_rows = content.rows("region_sites")
+	_areas = content.rows("park_areas")
+	_areas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["order"]) < int(b["order"]))
+	cart_bed = Inventory.new(content, CART_SLOTS)
+	canoe_bag = Inventory.new(content, CANOE_SLOTS)
+	session.jobs.job_done.connect(_on_job_done)
+
+
+func s() -> GameSession:
+	return _s.get_ref()
+
+
+func _t(id: String, args: Dictionary = {}) -> String:
+	return content.text(id, args)
+
+
+func today() -> int:
+	return s().clock.absolute_day()
+
+
+func new_game() -> void:
+	from_dict({})
+
+
+# --- the areas --------------------------------------------------------------------------------
+
+func area_ids() -> Array[String]:
+	var out: Array[String] = []
+	for a: Dictionary in _areas:
+		out.append(str(a["id"]))
+	return out
+
+
+func area_row(id: String) -> Dictionary:
+	for a: Dictionary in _areas:
+		if str(a["id"]) == id:
+			return a
+	return {}
+
+
+## The area a tile position is in: the first shape that holds it.
+func area_at(pos: Vector2) -> String:
+	for a: Dictionary in _areas:
+		var poly := PackedVector2Array()
+		for p: Array in a["shape"]:
+			poly.append(Vector2(float(p[0]), float(p[1])))
+		if Geometry2D.is_point_in_polygon(pos, poly):
+			return str(a["id"])
+	return "" if _areas.is_empty() else str(_areas[0]["id"])
+
+
+func area_center(id: String) -> Vector2:
+	var a := area_row(id)
+	if a.is_empty():
+		return Vector2.INF
+	return Vector2(float(a["center"][0]), float(a["center"][1]))
+
+
+## Whether an area's new jobs are open: the first always is; each other once
+## the area before's last job is done.
+func is_reached(id: String) -> bool:
+	if reached.has(id):
+		return true
+	for i in _areas.size():
+		if str(_areas[i]["id"]) != id:
+			continue
+		if i == 0:
+			return true
+		var lj := str(_areas[i - 1].get("last_job", ""))
+		return lj != "" and s().jobs.is_done(lj)
+	return false
+
+
+func _on_job_done(key: String) -> void:
+	for i in _areas.size() - 1:
+		if str(_areas[i].get("last_job", "")) != key:
+			continue
+		var nxt := str(_areas[i + 1]["id"])
+		if not reached.has(nxt):
+			reached[nxt] = today()
+			s().message.emit(_t("rg_area_reached", {"area": _t(str(_areas[i + 1]["name"]))}))
+		if key == "rg_fire_road":
+			s().note_read.emit(_t("rg_fire_road_done"))
+		changed.emit()
+
+
+# --- the sites -------------------------------------------------------------------------------
+
+func rows() -> Array:
+	return _rows
+
+
+func row(id: String) -> Dictionary:
+	for r: Dictionary in _rows:
+		if str(r["id"]) == id:
+			return r
+	return {}
+
+
+func spot(id: String) -> Vector2:
+	var r := row(id)
+	if r.is_empty():
+		return Vector2.INF
+	var p: Array = r["spot"]
+	return Vector2(float(p[0]) + 0.5, float(p[1]) + 0.5)
+
+
+func notice_pos(id: String) -> Vector2:
+	var baked: Variant = s().world.meta.get("trail_job_points", {}).get("notice_" + id)
+	if baked is Array:
+		return Vector2(float(baked[0]) + 0.5, float(baked[1]) + 1.0)
+	var r := row(id)
+	var at: Array = r.get("notice_at", [-3, -2])
+	return spot(id) + Vector2(float(at[0]), float(at[1])) + Vector2(0.0, 0.5)
+
+
+func _hum_pos(id: String, k: int) -> Vector2:
+	for p: Dictionary in row(id).get("props", []):
+		if int(p.get("hum", -1)) == k:
+			return spot(id) + Vector2(float(p["at"][0]), float(p["at"][1])) + Vector2(0.0, 0.5)
+	return Vector2.INF
+
+
+## Whether it's raining and dark: the Hum Stones hum.
+func humming() -> bool:
+	var g := s()
+	return g.current_weather() in ["rain", "storm"] and g.wildlife.phase() in ["dusk", "night"]
+
+
+## Every picture to draw at the new sites now, in far_sites' prop format.
+func props() -> Array:
+	var g := s()
+	var out: Array = []
+	var hum := humming()
+	for r: Dictionary in _rows:
+		var c := spot(str(r["id"]))
+		out.append({"sprite": "obj_site_notice", "pos": notice_pos(str(r["id"])), "frames": 1, "fps": 1.0, "site": str(r["id"])})
+		for p: Dictionary in r.get("props", []):
+			if not g.far.shows(str(p.get("shows", ""))):
+				continue
+			var art := str(p["sprite"])
+			if p.has("hum") and hum:
+				art = "obj_hum_stone_glow_%d" % int(p["hum"])
+			out.append({"sprite": art, "pos": c + Vector2(float(p["at"][0]), float(p["at"][1])) + Vector2(0.0, 0.5),
+					"frames": int(p.get("frames", 1)), "fps": float(p.get("fps", 2.0)), "site": str(r["id"])})
+	return out
+
+
+## Tiles the stones and notice posts stand on: solid, like a bench.
+func solid_tiles() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for r: Dictionary in _rows:
+		var np := notice_pos(str(r["id"]))
+		out.append(Vector2i(floori(np.x), floori(np.y - 0.5)))
+		for p: Dictionary in r.get("props", []):
+			var sz: Array = p.get("size", [0, 0])
+			if str(p.get("shows", "")) != "" or int(sz[0]) <= 0:
+				continue
+			var pos := spot(str(r["id"])) + Vector2(float(p["at"][0]), float(p["at"][1]))
+			out.append(Vector2i(floori(pos.x), floori(pos.y)))
+	return out
+
+
+func apply_solid() -> void:
+	var g := s()
+	for t: Vector2i in solid_tiles():
+		g.world.set_blocked(t, true)
+
+
+## X outdoors: a notice post, the bird hide, a Hum Stone. True when handled.
+func interact(pos: Vector2, reach: float) -> bool:
+	var g := s()
+	for r: Dictionary in _rows:
+		var id := str(r["id"])
+		if pos.distance_to(spot(id)) > 12.0:
+			continue
+		if pos.distance_to(notice_pos(id)) <= reach + 0.5:
+			_read_notice(id)
+			return true
+		if id == "hum_stones":
+			for k in 5:
+				var hp := _hum_pos(id, k)
+				if hp != Vector2.INF and pos.distance_to(hp) <= reach + 0.4:
+					_strike(k)
+					return true
+		if id == "bird_blind" and pos.distance_to(g.jobs.spot_pos("bird_blind_hide")) <= reach + 1.2 \
+				and g.jobs.spots_done.has("bird_blind_hide") and g.bare_site_in_reach(reach) != "bird_blind":
+			_sit_in_hide()
+			return true
+	return false
+
+
+func _read_notice(id: String) -> void:
+	var g := s()
+	var r := row(id)
+	var job := str(r.get("job", ""))
+	var jr := content.row("jobs", job)
+	var parts := PackedStringArray([_t("rg_notice")])
+	if not jr.is_empty():
+		parts.append(_t(str(jr["note"])))
+	if g.sites_open.has(id):
+		parts.append(_t("rg_notice_done"))
+	elif not g.jobs.known.has(job) and not g.jobs.cond("start_done"):
+		parts.append(_t("rg_notice_later"))
+	g.note_read.emit("\n\n".join(parts))
+	g.jobs.mark_dirty()
+
+
+func _sit_in_hide() -> void:
+	var g := s()
+	var have := g.far.fact("bird_log")
+	if have >= HIDE_DAYS:
+		g.message.emit(_t("rg_hide_full"))
+		return
+	if g.wildlife.phase() == "night":
+		g.message.emit(_t("rg_hide_dark"))
+		return
+	if hide_day == today():
+		g.message.emit(_t("rg_hide_today"))
+		return
+	hide_day = today()
+	g.pass_minutes(60)
+	g.far.count("bird_log")
+	var bird := _t("rg_bird_%d" % (absi(hash("%d:%d" % [g.seed_value, today()])) % 8))
+	g.message.emit(_t("rg_hide_sit", {"bird": bird, "n": have + 1, "of": HIDE_DAYS}))
+	if have + 1 >= HIDE_DAYS:
+		g.far.count("bird_log_full")
+		g.message.emit(_t("rg_hide_full"))
+	changed.emit()
+
+
+func _strike(k: int) -> void:
+	var g := s()
+	if not humming():
+		g.message.emit(_t("rg_hum_quiet"))
+		return
+	if hum_order.size() != 5:
+		_shuffle_hum()
+	var pitch := int(hum_order[k])
+	var line := _t("rg_hum_note_%d" % pitch)
+	if g.far.fact("hum_tuned") > 0:
+		g.message.emit(line + " " + _t("rg_hum_played"))
+		return
+	if pitch != hum_next:
+		hum_next = 0
+		g.message.emit(line + " " + _t("rg_hum_wrong"))
+		return
+	hum_next += 1
+	if hum_next >= 5:
+		hum_next = 0
+		g.far.count("hum_tuned")
+		g.message.emit(line + " " + _t("rg_hum_tuned"))
+	else:
+		g.message.emit(line + " " + _t("rg_hum_right", {"n": hum_next}))
+	changed.emit()
+
+
+## Each save's stones have their own order of notes.
+func _shuffle_hum() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("hum:%d" % s().seed_value)
+	hum_order = [0, 1, 2, 3, 4]
+	for i in range(4, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp: Variant = hum_order[i]
+		hum_order[i] = hum_order[j]
+		hum_order[j] = tmp
+
+
+## The stone with a pitch (tests and the debug panel).
+func stone_with_pitch(pitch: int) -> int:
+	if hum_order.size() != 5:
+		_shuffle_hum()
+	return hum_order.find(pitch)
+
+
+# --- mornings: earnings and the supply drop ----------------------------------------------------
+
+func morning() -> void:
+	var g := s()
+	var total := 0
+	var parts: PackedStringArray = []
+	for r: Dictionary in _rows:
+		if r.get("earn") == null:
+			continue
+		var amount := earn_for(r, today() - 1)
+		if amount <= 0:
+			continue
+		total += amount
+		parts.append("%s $%d" % [_t(str(r["name"])), amount])
+		g.park.money.earn(g.park.today(), str((r["earn"] as Dictionary)["source"]), amount)
+	if total > 0:
+		g.message.emit(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
+	_supply_drop()
+
+
+func earn_for(r: Dictionary, day: int) -> int:
+	var g := s()
+	var e: Dictionary = r["earn"]
+	if str(e.get("only_days", "")) == "rain":
+		if not g.sites_open.has(str(r["id"])) or int(g.jobs.flags.get("rain_day", -99)) != day:
+			return 0
+		var n: Array = e["n"]
+		var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]), day])) % (int(n[1]) - int(n[0]) + 1)
+		return parties * int(content.row("income_sources", str(e["source"]))["price"])
+	return g.far.earn_for(r, day)
+
+
+## The shelters that get the weekly drop: every open one, and the station.
+func supply_shelters() -> Array[String]:
+	var g := s()
+	var out: Array[String] = ["ranger_station"]
+	for sh: String in Year.SHELTERS:
+		if g.structures.is_open(sh) and g.structures.chests.has(sh):
+			out.append(sh)
+	return out
+
+
+func _supply_drop() -> void:
+	var g := s()
+	var wk := today() / 7
+	if wk == supply_week or today() % 7 != 0 or today() == 0:
+		return
+	supply_week = wk
+	var lines: PackedStringArray = []
+	for sh: String in supply_shelters():
+		var inv: Inventory = g.structures.chests.get(sh, null)
+		if inv == null:
+			continue
+		var got: PackedStringArray = []
+		for it: String in SUPPLY:
+			var room := int(SUPPLY_CAP[it]) - inv.count(it)
+			var n := mini(int(SUPPLY[it]), room)
+			if n <= 0:
+				continue
+			var left := inv.add(it, n)
+			if n - left > 0:
+				got.append("%d %s" % [n - left, content.item_word(it)])
+		if not got.is_empty():
+			lines.append(_t("rg_supply_line", {"items": ", ".join(got), "place": _shelter_name(sh)}))
+	if not lines.is_empty():
+		# Three wordings in turn, so no week reads like the last.
+		var key := ["rg_supply_drop", "rg_supply_drop_1", "rg_supply_drop_2"][int(g.clock.absolute_day() / 7) % 3] as String
+		g.wellbeing.morning_lines.append(_t(key, {"list": "; ".join(lines)}))
+
+
+func _shelter_name(sh: String) -> String:
+	return s().far._shelter_name(sh)
+
+
+# --- vehicle storage ---------------------------------------------------------------------------
+
+func storage_of(kind: String) -> Inventory:
+	return cart_bed if kind == "cart" else canoe_bag
+
+
+## X at a parked cart or canoe: get in, or open its storage.
+func vehicle_choice(kind: String) -> void:
+	var g := s()
+	var nm := content.item_word(kind) if content.has("items", kind) else kind
+	g.choice_requested.emit("rg_vehicle:" + kind, _t("rg_vehicle_title", {"vehicle": nm}),
+			[{"id": "ride", "label": _t("rg_vehicle_ride")}, {"id": "store", "label": _t("rg_vehicle_store")}, {"id": "", "label": _t("ui_leave_it")}])
+
+
+func on_choice(kind: String, option: String) -> void:
+	var g := s()
+	if kind.begins_with("rg_vehicle:"):
+		var vk := kind.substr(11)
+		if option == "ride":
+			g.message.emit(g.vehicles.board(vk))
+		elif option == "store":
+			g.storage_opened.emit(_t("rg_cart_bed" if vk == "cart" else "rg_canoe_bag"), storage_of(vk))
+
+
+# --- saving ------------------------------------------------------------------------------------
+
+func to_dict() -> Dictionary:
+	return {"reached": reached.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "supply_week": supply_week,
+		"hide_day": hide_day, "hum_order": hum_order.duplicate(), "hum_next": hum_next}
+
+
+func from_dict(d: Dictionary) -> void:
+	reached = (d.get("reached", {}) as Dictionary).duplicate()
+	cart_bed.clear()
+	canoe_bag.clear()
+	cart_bed.from_array(d.get("cart", []))
+	canoe_bag.from_array(d.get("canoe", []))
+	supply_week = int(d.get("supply_week", -1))
+	hide_day = int(d.get("hide_day", -1))
+	hum_order = (d.get("hum_order", []) as Array).duplicate()
+	hum_next = int(d.get("hum_next", 0))

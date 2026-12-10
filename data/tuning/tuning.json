@@ -80,7 +80,8 @@
       "dug_earth": 0.8,
       "ice": 0.85,
       "sandbar": 0.8,
-      "fen": 0.5
+      "fen": 0.5,
+      "railbed": 0.95
     },
     "exhausted_speed": 0.6,
     "ranger_box_tiles": [

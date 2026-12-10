@@ -96,6 +96,9 @@ def bake(out_dir, quiet=False):
     if "ring_three" in G:
         import ring_three
         otypes.update(ring_three.bake(R, G, r1, ox, oy))
+    if "lines" in G:
+        import ring_lines
+        ring_lines.bake(R, G, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
     write(R, out_dir, L, otypes, ox, oy, r1)
     import bake_forage
     fo = bake_forage.bake(R, out_dir, L["seed"], R.spawns["station"])

@@ -241,7 +241,8 @@
    "item": "rose_hips",
    "source": "object",
    "objects": [
-    "bush"
+    "bush",
+    "wild_rose"
    ],
    "overlay": "obj_bush_rose_hips",
    "seasons": [

@@ -1,8 +1,8 @@
 {
  "note": "The plan shown on the tracker's Dev page (/dev). The lab updates it with every build: now, next, and each phase's and stage's status (done, testing, building, art, planned). The version history comes from README.md.",
- "updated": "9 December 2026",
- "now": "0.10.47: Region Development Spec (proposal): six areas, 32 sites, one job type each, every area has a bed; waiting for Mark. 0.10.46: locations map with gently bending rivers (preview). 0.10.45: locations proposal, later notes: beds, local jobs, vehicle storage, trail ideas, the cave entrance (late). 0.10.44: locations proposal, second pass: 50 new sites with a railway, trestle, fire towers, river crossings and a smaller swamp (#155, docs/Locations Proposal.md). 0.10.43: the content chain runs clean again. 0.10.42: tracker fixes #151-#154 (house knock line, Hester's after-hours meeting, favor thanks and heart scene timing, day-off litter) and a proposal of 30 new park sites (#155, docs/Locations Proposal.md). Next: Mark's play test and his answer on the sites.",
- "next": "Mark's Dialog Rework and First Days play test, then Phase 8, Year one polish.",
+ "updated": "10 December 2026",
+ "now": "0.10.48: Region Development, phase one: the park map rebuilt (smaller swamp, Tamarack Woods, bending river, the railbed, the Old Fire Road), six areas, site notices, shelter boards, supply drops, vehicle storage, and Lantern Meadows' new sites (Picnic Terraces, Trout Pool, Bird Blind, Hum Stones) with the Old Fire Road leading to the Hollowpine Woods. Art Request 43 in (Mark's sheet, same day). 0.10.47: Region Development Spec (proposal): six areas, 32 sites, one job type each, every area has a bed; waiting for Mark. 0.10.46: locations map with gently bending rivers (preview). 0.10.45: locations proposal, later notes: beds, local jobs, vehicle storage, trail ideas, the cave entrance (late). 0.10.44: locations proposal, second pass: 50 new sites with a railway, trestle, fire towers, river crossings and a smaller swamp (#155, docs/Locations Proposal.md). 0.10.43: the content chain runs clean again. 0.10.42: tracker fixes #151-#154 (house knock line, Hester's after-hours meeting, favor thanks and heart scene timing, day-off litter) and a proposal of 30 new park sites (#155, docs/Locations Proposal.md). Next: Mark's play test and his answer on the sites.",
+ "next": "Mark's play test of Lantern Meadows (phase one); then Stage 2, the Hollowpine Woods.",
  "phases": [
   {
    "n": "1",
@@ -225,8 +225,38 @@
   {
    "n": "9-12",
    "name": "The regions",
-   "status": "planned",
-   "summary": "Swamp, plains, foothills and mountains: each with its own palette, creatures, sites, mysteries and a year of things to do."
+   "status": "building",
+   "summary": "Region Development Spec: six areas, 31 new sites, each area's last job leading on. Swamp, plains, foothills and mountains: each with its own palette, creatures, sites, mysteries and a year of things to do.",
+   "stages": [
+    {
+     "name": "Stage 0: groundwork and the park map rebuilt",
+     "status": "testing"
+    },
+    {
+     "name": "Stage 1: Lantern Meadows (AR43 art in)",
+     "status": "testing"
+    },
+    {
+     "name": "Stage 2: Hollowpine Woods",
+     "status": "planned"
+    },
+    {
+     "name": "Stage 3: the Northern Line (railway, trestle, ghost train)",
+     "status": "planned"
+    },
+    {
+     "name": "Stage 4: Skull Lake North and South",
+     "status": "planned"
+    },
+    {
+     "name": "Stage 5: River and Swamp",
+     "status": "planned"
+    },
+    {
+     "name": "Later: the cave",
+     "status": "planned"
+    }
+   ]
   },
   {
    "n": "W",

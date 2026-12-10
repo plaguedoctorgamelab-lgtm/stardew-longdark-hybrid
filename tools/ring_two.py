@@ -22,6 +22,9 @@ OBJECT_TYPES = {
     "survey_stake": {"size": [1, 1], "sprite": "obj_survey_stake", "solid": False, "interact": "find:survey_stakes"},
     "cairn": {"size": [1, 1], "sprite": "obj_cairn", "solid": True, "interact": "landmark:kettle_pond"},
     "bridge_post": {"size": [1, 1], "sprite": "obj_bridge_post", "solid": True, "interact": "landmark:broken_bridge"},
+    "tree_tamarack": {"size": [1, 1], "sprite": "obj_tree_tamarack", "solid": True},
+    # The meadow trail's wild roses (Region Development Spec): rose hips in winter only.
+    "wild_rose": {"size": [1, 1], "sprite": "obj_bush", "solid": True},
 }
 
 SOLID_GROUNDS = {"deep_water", "rock"}
@@ -167,6 +170,12 @@ def bake(R, G, L, r1, structures, ox, oy):
         if bo["e"][0] + w < e < bo["e"][1] + w and n < bo["n"][1] + w:
             zone[(x, y)] = "bottoms"
             ground[y][x] = "grass" if gnoise.at(x, y) < bo["grass"] else "bog"
+        elif "tamarack" in C and C["tamarack"]["e"][0] + w < e < C["tamarack"]["e"][1] + w and n < C["tamarack"]["n_top"] + w:
+            # Region Development Spec: the swamp's old east part and north
+            # edge are dry Tamarack Woods now.
+            zone[(x, y)] = "tamarack"
+            if gnoise.at(x, y) < C["tamarack"]["grass"]:
+                ground[y][x] = "grass"
 
     # --- river woods ------------------------------------------------------------------
     fo = C["forest"]
@@ -429,6 +438,11 @@ def bake(R, G, L, r1, structures, ox, oy):
         if zone.get((x, y)) == "far" or (zone.get((x, y)) == "river" and ground[y][x] == "deep_water"):
             continue
         c = mi["e"] + (mnoise.at(0, y) - 0.5) * 2 * mi["wobble"]
+        if "bend" in mi:
+            # Region Development Spec: gentle bends, nothing severe.
+            # It fades out toward the river, so the bridge and the landing stay as they were.
+            fade = min(1.0, max(0.0, (mi["bend"]["fade_from"] - n) / mi["bend"]["fade_over"]))
+            c += fade * mi["bend"]["amp"] * math.sin(2 * math.pi * n / mi["bend"]["wave"] + mi["bend"]["phase"])
         if abs(e - c) <= mi["half_width"]:
             ground[y][x] = "deep_water"
             zone[(x, y)] = "mire"
@@ -469,6 +483,10 @@ def bake(R, G, L, r1, structures, ox, oy):
                 objects[(x, y)] = "thicket"
             elif r < bo["alder"]:
                 objects[(x, y)] = "tree_oak"
+        elif z == "tamarack":
+            ta = C["tamarack"]
+            if g in ("forest_floor", "grass") and r < ta["tree"]:
+                objects[(x, y)] = "tree_tamarack" if k < ta["tamarack_share"] else wood_kinds[int(k * 4)]
         elif z == "far":
             if r < fo["far_bank_tree"]:
                 objects[(x, y)] = wood_kinds[int(k * 4)]

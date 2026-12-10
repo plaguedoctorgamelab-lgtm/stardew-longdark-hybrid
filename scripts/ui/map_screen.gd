@@ -35,6 +35,7 @@ const GROUND_COLORS := {
 	"ice": Color8(196, 226, 240),
 	"sandbar": Color8(232, 214, 160),
 	"fen": Color8(160, 150, 96),
+	"railbed": Color8(120, 84, 70),
 	"trail_snowed": Color8(236, 240, 246),
 }
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0]
@@ -463,8 +464,8 @@ func _layout() -> void:
 	# ground already walked.
 	for l: Dictionary in session.archive.map_labels():
 		_add_label(str(l["text"]), l["pos"], Vector2(-12, -4), HINT, true)
-	# The three named areas (0.9.4): their names under their emblems.
-	for a: String in Areas.NAMES:
+	# The named areas (0.9.4; six since 0.10.48): their names under their emblems.
+	for a: String in session.areas.names():
 		var nm := session.areas.name_of(a)
 		_add_label(nm, session.areas.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
 	if session.debug_show_visitors:
@@ -548,8 +549,8 @@ func _draw_overlay() -> void:
 			var rr := 10.0 + 6.0 * sin(_flourish_age * 5.0)
 			overlay.draw_arc(pc, rr, 0.0, TAU * t, 32, HINT, 1.5)
 	# The park's three named areas (0.9.4): Mark's emblem for each.
-	for a: String in Areas.NAMES:
-		var pic := "map_area_" + a
+	for a: String in session.areas.names():
+		var pic := str(session.regions.area_row(a).get("emblem", "map_area_" + a))
 		if Art.has_picture(pic):
 			var tex := Art.texture(pic)
 			var at := map_rect.position + session.areas.center(a) * z - Vector2(tex.get_width(), tex.get_height()) / 2.0

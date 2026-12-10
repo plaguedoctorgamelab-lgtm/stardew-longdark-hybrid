@@ -281,7 +281,7 @@ func _walk_hour(s: GameSession, season: String, start: float = 0.0) -> int:
 					var item := ""
 					if s.forage.spots.has(tt) and s.forage.has_ground_now(tt, s.clock.absolute_day()):
 						item = s.content.row("forage", s.forage.spots[tt])["item"]
-					elif s.content.row("forage", "berries")["objects"].has(s.world.object_at(tt)):
+					elif s.content.row("forage", "berries")["objects"].has(s.world.object_at(tt)) or s.content.row("forage", "rose_hips")["objects"].has(s.world.object_at(tt)):
 						item = str(s.object_forage_ready(tt).get("item", ""))
 					if item != "":
 						seen[tt] = true

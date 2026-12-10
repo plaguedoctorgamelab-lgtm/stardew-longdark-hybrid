@@ -24,6 +24,7 @@ func setup(s: GameSession, root: Node2D) -> void:
 	session = s
 	sort_root = root
 	s.far.changed.connect(func() -> void: _dirty = true)
+	s.regions.changed.connect(func() -> void: _dirty = true)
 	s.day_began.connect(func() -> void: _dirty = true)
 	s.jobs.spots_changed.connect(func() -> void: _dirty = true)
 	s.land_season_changed.connect(func() -> void: _dirty = true)
@@ -96,7 +97,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	var outside := not session.is_indoors() and not session.in_town
 	visible = outside
-	var key := "%s:%s:%d:%d:%d" % [session.wildlife.phase(), session.clock.season_name(), session.clock.absolute_day(), 1 if session.creatures.aurora_now() else 0, session.clock.minute / 30]
+	var key := "%s:%s:%s:%d:%d:%d" % [session.current_weather(), session.wildlife.phase(), session.clock.season_name(), session.clock.absolute_day(), 1 if session.creatures.aurora_now() else 0, session.clock.minute / 30]
 	if key != _key:
 		_key = key
 		_dirty = true

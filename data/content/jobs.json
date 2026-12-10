@@ -2590,6 +2590,309 @@
    ],
    "season": "until_done",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "open_picnic_terraces",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_picnic_terraces",
+   "note": "jnote_open_picnic_terraces",
+   "size": "large",
+   "appears": "start_done and site_found:picnic_terraces",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_picnic_terraces",
+     "site": "picnic_terraces"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_picnic_terraces",
+     "site": "picnic_terraces"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_picnic_terraces_0",
+     "spot": "terrace_walls"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_picnic_terraces_1",
+     "spot": "terrace_tables"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_picnic_terraces",
+     "site": "picnic_terraces"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_picnic_terraces",
+     "site": "picnic_terraces"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_picnic_terraces",
+     "site": "picnic_terraces"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "lantern_meadows",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "open_trout_pool",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_trout_pool",
+   "note": "jnote_open_trout_pool",
+   "size": "large",
+   "appears": "start_done and site_found:trout_pool",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_trout_pool",
+     "site": "trout_pool"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_trout_pool",
+     "site": "trout_pool"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_trout_pool_0",
+     "spot": "anglers_dock"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_trout_pool",
+     "site": "trout_pool"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_trout_pool",
+     "site": "trout_pool"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_trout_pool",
+     "site": "trout_pool"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "lantern_meadows",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "open_bird_blind",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_bird_blind",
+   "note": "jnote_open_bird_blind",
+   "size": "large",
+   "appears": "start_done and site_found:bird_blind",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_bird_blind",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_bird_blind",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_bird_blind_0",
+     "spot": "bird_blind_hide"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_bird_blind",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_bird_blind",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_bird_blind",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_bird_blind",
+     "site": "bird_blind"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "lantern_meadows",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "open_hum_stones",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_hum_stones",
+   "note": "jnote_open_hum_stones",
+   "size": "large",
+   "appears": "start_done and site_found:hum_stones",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_hum_stones",
+     "site": "hum_stones"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_hum_stones",
+     "site": "hum_stones"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_hum_stones",
+     "site": "hum_stones"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_hum_stones",
+     "site": "hum_stones"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_hum_stones",
+     "site": "hum_stones"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_hum_stones",
+     "site": "hum_stones"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "lantern_meadows",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_fire_road",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_rg_fire_road",
+   "note": "jnote_rg_fire_road",
+   "size": "large",
+   "appears": "site_open:picnic_terraces and site_open:trout_pool and site_open:bird_blind and site_open:hum_stones",
+   "steps": [
+    {
+     "kind": "find_thing",
+     "label": "js_rg_fire_road_key",
+     "item": "gate_key"
+    },
+    {
+     "kind": "repair",
+     "label": "js_rg_fire_road_gate",
+     "spot": "fire_road_gate"
+    },
+    {
+     "kind": "clear",
+     "label": "js_rg_fire_road_clear",
+     "points": "fire_road_first"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "saw",
+    "axe"
+   ],
+   "area": "lantern_meadows",
+   "last_of_area": true,
+   "_rg": "0.10.48"
   }
  ]
 }

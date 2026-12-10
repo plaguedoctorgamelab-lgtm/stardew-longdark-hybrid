@@ -7,7 +7,7 @@ extends Node2D
 
 const TILE := 16
 ## Which ground spills over its neighbours: higher wins.
-const GROUND_ORDER: Array[String] = ["deep_water", "lake", "shallows", "ice", "sandbar", "boards", "trail", "cart_trail", "trail_snowed", "dug_earth", "bog", "fen", "grass", "tall_grass", "forest_floor", "rock"]
+const GROUND_ORDER: Array[String] = ["deep_water", "lake", "shallows", "ice", "sandbar", "boards", "trail", "railbed", "cart_trail", "trail_snowed", "dug_earth", "bog", "fen", "grass", "tall_grass", "forest_floor", "rock"]
 
 var session: GameSession
 var ground_layer: TileMapLayer

@@ -115,11 +115,11 @@
   "bottoms": {
    "e": [
     400,
-    850
+    660
    ],
    "n": [
     -30,
-    300
+    255
    ],
    "wobble": 34,
    "grass": 0.35,
@@ -190,7 +190,14 @@
   "mire": {
    "e": 905,
    "half_width": 7,
-   "wobble": 6
+   "wobble": 6,
+   "bend": {
+    "amp": 17,
+    "wave": 300,
+    "phase": 0.6,
+    "fade_from": 560,
+    "fade_over": 90
+   }
   },
   "bridge": {
    "id": "broken_bridge",
@@ -373,6 +380,17 @@
    "pond": 300,
    "tower": 420,
    "bridge": 540
+  },
+  "tamarack": {
+   "note": "Region Development Spec: the swamp's old east part and north edge, now dry Tamarack Woods.",
+   "e": [
+    400,
+    850
+   ],
+   "n_top": 300,
+   "grass": 0.15,
+   "tree": 0.15,
+   "tamarack_share": 0.7
   }
  },
  "ring_three": {
@@ -458,16 +476,36 @@
      424
     ],
     [
-     1210,
-     360
+     1206,
+     380
+    ],
+    [
+     1222,
+     330
+    ],
+    [
+     1236,
+     280
     ],
     [
      1240,
-     250
+     230
     ],
     [
-     1270,
+     1256,
+     180
+    ],
+    [
+     1266,
      120
+    ],
+    [
+     1278,
+     60
+    ],
+    [
+     1283,
+     10
     ],
     [
      1290,
@@ -688,6 +726,206 @@
     "island": "nose_island",
     "clear": 5
    }
+  }
+ },
+ "lines": {
+  "note": "Region Development Spec, Stage 0: lines laid over the rings after they are baked. Tile coordinates (x east, y south).",
+  "fire_road": {
+   "note": "The Old Fire Road: the station yard north along the west fence to the railway. Its first stretch (to fire_road_first_y) is L6's job.",
+   "points": [
+    [
+     31,
+     1440
+    ],
+    [
+     30,
+     1360
+    ],
+    [
+     28,
+     1300
+    ],
+    [
+     30,
+     1254
+    ],
+    [
+     27,
+     1200
+    ],
+    [
+     22,
+     1120
+    ],
+    [
+     18,
+     1040
+    ],
+    [
+     16,
+     960
+    ],
+    [
+     17,
+     880
+    ],
+    [
+     18,
+     800
+    ],
+    [
+     20,
+     746
+    ]
+   ],
+   "radius": 0.9,
+   "gate_y": 1246,
+   "first_until_y": 1150,
+   "trunks_first": [
+    0.48,
+    0.6,
+    0.7
+   ],
+   "brush_first": [
+    0.54,
+    0.66
+   ],
+   "trunks_rest": [
+    0.76,
+    0.84,
+    0.9,
+    0.96
+   ]
+  },
+  "railway": {
+   "note": "The Northern Line's railbed: west fence to the river, and on across the far bank. The trestle (N5) is Area 3.",
+   "parts": [
+    [
+     [
+      20,
+      746
+     ],
+     [
+      150,
+      746
+     ],
+     [
+      300,
+      744
+     ],
+     [
+      450,
+      740
+     ],
+     [
+      590,
+      744
+     ],
+     [
+      720,
+      744
+     ],
+     [
+      860,
+      744
+     ]
+    ],
+    [
+     [
+      882,
+      744
+     ],
+     [
+      960,
+      736
+     ],
+     [
+      1050,
+      712
+     ],
+     [
+      1090,
+      702
+     ],
+     [
+      1200,
+      694
+     ],
+     [
+      1330,
+      702
+     ],
+     [
+      1400,
+      717
+     ],
+     [
+      1446,
+      730
+     ]
+    ]
+   ],
+   "shoulder": 1.6
+  },
+  "sites": {
+   "note": "Region Development Spec: the new sites' spots (tile coordinates). clear clears trees and lays grass in a radius.",
+   "picnic_terraces": {
+    "c": [
+     285,
+     1288
+    ],
+    "clear": 7
+   },
+   "trout_pool": {
+    "c": [
+     236,
+     1440
+    ],
+    "clear": 4
+   },
+   "bird_blind": {
+    "c": [
+     437,
+     990
+    ],
+    "clear": 5
+   },
+   "hum_stones": {
+    "c": [
+     96,
+     1412
+    ],
+    "clear": 6
+   }
+  },
+  "meadow_bushes": {
+   "note": "Wild rose bushes beside the meadow trail out of the station: rose hips in winter (no berries), so the first hour's walk has something in every season.",
+   "tiles": [
+    [
+     40,
+     1446
+    ],
+    [
+     51,
+     1422
+    ],
+    [
+     55,
+     1406
+    ],
+    [
+     52,
+     1389
+    ],
+    [
+     70,
+     1378
+    ],
+    [
+     92,
+     1368
+    ]
+   ]
   }
  }
 }

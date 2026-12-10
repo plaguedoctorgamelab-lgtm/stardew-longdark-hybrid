@@ -1,8 +1,8 @@
-# Strange Ranger: Region Development Spec (proposal)
+# Strange Ranger: Region Development Spec
 
-Dec 10, 2026 · for @Mark · tracker #155
+Dec 10, 2026 · for @Mark · tracker #155 · **approved 10 Dec with Mark's changes** (see the end)
 
-This spec turns the Locations Proposal into a build plan. The proposal had 51 new sites, which was too many. This spec has **32**, about the 35 asked for. Every place to sleep is kept, and **no two sites share a job type**. The park is split into **six areas**. Each area's jobs open its own sites, and its last job leads on to the next area.
+This spec turns the Locations Proposal into a build plan. The proposal had 51 new sites, which was too many. This spec has **31** (32 before Mark cut the orchard), about the 35 asked for. Every place to sleep is kept, and **no two sites share a job type**. The park is split into **six areas**. Each area's jobs open its own sites, and its last job leads on to the next area.
 
 **Map:** [region_development_map.png](region_development_map.png). One pixel is one tile, and positions are tile x, y.
 - White dots are the sites now.
@@ -27,7 +27,7 @@ A big park that feels like a journey, not a to-do list. You work through one are
 4. **A site opens itself.** You find the site, and its first job is right there, on a sign, a register box or a note on the door. You don't fetch it from the station.
 5. **Every area has a bed** (see Beds).
 6. **Jobs are handed in where you are:** at the site, at any shelter's note board, or by radio from a fire tower (once the radio is set up at Cedar Knob, H3).
-7. **One job type per site.** No two of the 32 sites have the same kind of work. Jobs within an area point to the next site nearby, so you always know where to go next.
+7. **One job type per site.** No two of the 31 sites have the same kind of work. Jobs within an area point to the next site nearby, so you always know where to go next.
 8. **Strange only at night or with magic,** as the visual direction says.
 
 ## The areas
@@ -39,10 +39,9 @@ Now: the Ranger Station, the Old Cabin, the Scenic Outlook, **Kettle Pond and St
 | # | Site | Tile | Bed | The job |
 |---|------|------|-----|---------|
 | L1 | Outlook Picnic Terraces | 285, 1290 | | **Furnish for visitors:** build tables and bins on the flat steps below the Outlook. Visitors come and picnic, and the park earns. |
-| L2 | Homestead Orchard | 335, 1340 | | **Tend trees:** prune the old apple trees in spring, pick in autumn. |
-| L3 | Trout Pool | 232, 1445 | | **Build a dock,** then fish from it. |
+| L3 | Trout Pool | 232, 1445 | | **Build an anglers' dock** for visitors. The ranger doesn't fish here: it's the visitors' pool, and anglers come and pay. |
 | L4 | Meadow Bird Blind | 435, 990 | | **Keep a bird log:** build the hide on Gord's Meadow, then sit and log birds. |
-| L5 | Hum Stones | 120, 1390 | | **Strange, a sound puzzle:** on rainy nights the stones hum. Strike them in the right order. |
+| L5 | Hum Stones | 120, 1390 | | **Strange, a sound puzzle:** on rainy nights the stones hum, each its own note. Strike them from lowest to highest. (The Teeth on the far bank are a memory puzzle, following a glow; these are a listening one.) |
 | L6 | Old Fire Road Gate | 30, 1250 | | **Last job:** find the key, unlock the chained gate and clear the first stretch of the Old Fire Road north. That leads into Hollowpine Woods. |
 
 Beds: the Ranger Station, the Old Cabin, Static Tower.
@@ -66,7 +65,7 @@ An abandoned logging and quarry railway across the north of the park. The rails 
 | N1 | Quarry Pool | 520, 715 | | **Make it safe:** fence the quarry edge, and swimming opens. |
 | N2 | Fire Watch Rock Tower | 720, 700 | yes | **A big build:** rebuild the ruined cab from salvage, in parts over several days. |
 | N3 | Ridge Cutting | 720, 744 | | **Heavy clearing:** break up and barrow away the rockfall that blocks the railbed. |
-| N4 | Last Train Signal | 590, 744 | | **Strange, keep a lamp lit:** relight the signal lamp and keep it burning. After seven nights, a train that isn't there whistles past. |
+| N4 | Last Train Signal | 590, 744 | | **Strange, keep a lamp lit:** relight the signal lamp and keep it burning. After seven nights, a train that isn't there whistles past. **The ghost train (Mark):** if the railway is clear, on the full moon before the October festival the whole train appears at midnight (an engine, one car and a caboose), and the ghost conductor, Carl, waves from the back of the caboose. Not needed to finish the job, but it earns a badge. |
 | N5 | Rickety Trestle | 864, 744 | | **Last job:** re-deck the timber trestle over the river with new planks and a handrail. It's the north crossing into Skull Lake Country. |
 | N6 | Hollow Mountain Cave | 560, 668 | | **Late.** For now just a bricked-up door in the ridge, with an old warning sign. No job yet. |
 
@@ -149,7 +148,7 @@ That's 12 beds, at least one in every area. A shelter isn't a bed until its job 
 
 ### Partial trails (orange dashes), each opened a piece at a time
 
-- **Area 1:** Scenic Outlook, L1, L2, L3, Old Cabin; Kettle Pond, L4, Static Tower; Ranger Station, L5, L6.
+- **Area 1:** Scenic Outlook, L1, L3, Old Cabin; Kettle Pond, L4, Static Tower; Ranger Station, L5, L6.
 - **Area 2:** Old Cabin, H2, H1, H4, H5; and H3 to H4.
 - **Area 3:** H5, N1, N2, Upfalls; N1 to N4; N2 to N3.
 - **Area 4:** N5, K1, Hemlock Tower; K1, Raccoon Camp, K2.
@@ -166,7 +165,7 @@ Each is one short job: cut the deadfall, clear the brush, and put up a sign.
 4. **Lakeshore Path:** Birch Point to the Teeth.
 5. **Tower Road:** Static Tower to N2.
 6. **Kiln Track:** H3, H2, Old Cabin.
-7. **Orchard Lane:** L3, L2, Old Cabin.
+7. **Orchard Lane:** L3 to the Old Cabin (the orchard itself is cut).
 8. **The railbed:** H5 to K2, cleared a section at a time. The Ridge Cutting (N3) and the trestle (N5) are its two big jobs. Clearing it all opens the handcar ride (K2).
 
 ## Changes to the park map
@@ -180,7 +179,7 @@ This means rebuilding the park map. The landmarks, the canoe's river flow and th
 
 ## What was cut, and why
 
-19 sites from the Locations Proposal are cut. Most had the same kind of job as a site that stays.
+20 sites from the Locations Proposal are cut. Most had the same kind of job as a site that stays.
 
 | Cut | Why |
 |-----|-----|
@@ -189,6 +188,7 @@ This means rebuilding the park map. The landmarks, the canoe's river flow and th
 | Cranberry Bog | Pick berries: Blueberry Barrens does that. |
 | Lake Outlet Beach | Swimming: the Quarry Pool does that. |
 | Stream Cascade | Stepping stones: Outlet Creek Ford does that. |
+| Homestead Orchard (L2) | Cut by Mark, 10 Dec. |
 | Schoolhouse Footings | A ruin with a history sign: the Charcoal Kiln does that. |
 | Moss Grotto | A rest stop: the Picnic Terraces do that. |
 | Hermit's Root Cellar | Storage: the shelter lockers do that. |
@@ -223,3 +223,11 @@ This means rebuilding the park map. The landmarks, the canoe's river flow and th
 4. **Radio:** suggested that it's set up once at Cedar Knob (H3) and then works at every fire tower.
 5. **Park map rebuild:** suggested in Stage 0, before any new sites are built, so everything sits on the final map.
 6. **Getting back to town:** open. Mark is thinking about it.
+
+## Mark's answers (10 Dec 2026)
+
+- **Accept all suggestions** (questions 1 to 5 as suggested; 6 stays open).
+- **L2, Homestead Orchard: removed.** That leaves 31 sites.
+- **L3, Trout Pool:** no fishing for the ranger; it's open for visitors to fish.
+- **The ghost train** (N4): the full train at midnight on the full moon before the October festival, with Carl the ghost conductor waving from the caboose, and a badge for seeing it. Written into N4 above; built with Area 3.
+- **Build phase one** (Stage 0 and Stage 1), then send a report with screenshots and a map. Art: Art Request 43.

@@ -381,6 +381,28 @@
    "weights": [
     1
    ]
+  },
+  {
+   "id": "ground_railbed",
+   "pictures": [
+    "ground_railbed",
+    "ground_railbed_alt_1",
+    "ground_railbed_alt_2"
+   ],
+   "weights": [
+    10,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "obj_tree_tamarack",
+   "pictures": [
+    "obj_tree_tamarack"
+   ],
+   "weights": [
+    1
+   ]
   }
  ]
 }

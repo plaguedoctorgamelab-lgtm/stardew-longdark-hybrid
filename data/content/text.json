@@ -23227,6 +23227,541 @@
    "id": "town_meet_in",
    "text": "{name}: shut for the night, but the door's on the latch. You're expected.",
    "_fx42": "0.10.42"
+  },
+  {
+   "id": "rg_notice",
+   "text": "A notice on a post.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_notice_done",
+   "text": "The notice has a tick on it now, in your own hand.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_notice_later",
+   "text": "A notice on a post. The paper says the site's work starts once the station's own first jobs are done.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_area_reached",
+   "text": "{area} is open to you now.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_fire_road_done",
+   "text": "The Chief, on the radio: \"Road's open? Good work. Hollowpine Woods is next: the Old Fire Road runs north to it. There'll be notices out there when you're ready.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_supply_drop",
+   "text": "The weekly supply drop came: {list}.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_supply_drop_1",
+   "text": "The supply truck left this week's planks and nails: {list}.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_supply_drop_2",
+   "text": "Fresh supplies in the lockers: {list}.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_supply_line",
+   "text": "{items} at {place}",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_cart_bed",
+   "text": "The cart bed",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_canoe_bag",
+   "text": "The canoe's dry bag",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_vehicle_title",
+   "text": "The {vehicle}",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_vehicle_ride",
+   "text": "Get in",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_vehicle_store",
+   "text": "Open the storage",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hide_sit",
+   "text": "You sit in the hide with the log open. {bird} goes past the slot. You write it down. ({n} of {of} days)",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hide_today",
+   "text": "You've kept the bird log today already. Tomorrow.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hide_full",
+   "text": "The bird log is full: five days of birds. The birders will be glad of it.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hide_dark",
+   "text": "Too dark to see birds now. Come back by day.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hide_not_yet",
+   "text": "The hide needs rebuilding before you can sit in it.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_quiet",
+   "text": "An old standing stone, mossy, with one carved line. Quiet.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_note_0",
+   "text": "The stone hums under your hand: a deep, slow note you feel in your boots.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_note_1",
+   "text": "The stone hums under your hand: a low note, like a far-off horn.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_note_2",
+   "text": "The stone hums under your hand: a middle note, warm and round.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_note_3",
+   "text": "The stone hums under your hand: a high note, clear as a bell.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_note_4",
+   "text": "The stone hums under your hand: a thin high note, almost a whistle.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_right",
+   "text": "The note holds and joins the one before. ({n} of 5)",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_wrong",
+   "text": "The hum breaks off. All five stones go quiet, then begin again, one by one. Start from the lowest.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_tuned",
+   "text": "All five notes hang in the rain together, lowest to highest: a chord the woods seem to have been waiting for. Then the stones go still. It goes in the Log.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_hum_played",
+   "text": "The stones hum their chord again, lowest to highest, and the rain seems softer for it.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_key_stone",
+   "text": "A flat stone by the woodpile.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_northern_line",
+   "text": "The Northern Line",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_river_and_swamp",
+   "text": "River and Swamp",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_skull_lake_north",
+   "text": "Skull Lake North",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_skull_lake_south",
+   "text": "Skull Lake South",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "item_gate_key",
+   "text": "Fire road key",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "item_desc_gate_key",
+   "text": "A big old iron key on a ring, with a cardboard tag: \"F.R.\" It opens the Old Fire Road gate.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_picnic_terraces",
+   "text": "The Picnic Terraces",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_hint_picnic_terraces",
+   "text": "Steps?",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_find_picnic_terraces",
+   "text": "Find the Picnic Terraces",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_map_picnic_terraces",
+   "text": "Map it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_repair_picnic_terraces_0",
+   "text": "Wall up the terraces: 8 stones",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_terrace_walls",
+   "text": "Wall up the terraces",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_terrace_walls",
+   "text": "Three low stone walls hold the steps flat again.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_repair_picnic_terraces_1",
+   "text": "Set out tables and bins: 6 planks, 4 nails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_terrace_tables",
+   "text": "Set out tables and bins",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_terrace_tables",
+   "text": "Picnic tables on the terraces, and bins beside them.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_join_picnic_terraces",
+   "text": "Join it to the park's trails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_sign_picnic_terraces",
+   "text": "Put up a sign naming it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_open_picnic_terraces",
+   "text": "Declare it open",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jn_open_picnic_terraces",
+   "text": "Open the Picnic Terraces",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jnote_open_picnic_terraces",
+   "text": "A notice on a post, in the last ranger's hand: \"Flat steps below the Outlook, where the old picnic ground was. Wall them up again, put out tables and bins, and the day visitors will come and eat their sandwiches looking at the view.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_trout_pool",
+   "text": "The Trout Pool",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_hint_trout_pool",
+   "text": "Pool?",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_find_trout_pool",
+   "text": "Find the Trout Pool",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_map_trout_pool",
+   "text": "Map it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_repair_trout_pool_0",
+   "text": "Build the anglers' dock: 6 planks, 6 nails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_anglers_dock",
+   "text": "Build the anglers' dock",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_anglers_dock",
+   "text": "A dock reaches out over the pool. Anglers will pay to stand on it.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_join_trout_pool",
+   "text": "Join it to the park's trails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_sign_trout_pool",
+   "text": "Put up a sign naming it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_open_trout_pool",
+   "text": "Declare it open",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jn_open_trout_pool",
+   "text": "Open the Trout Pool",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jnote_open_trout_pool",
+   "text": "A notice on a post: \"TROUT POOL. The best fishing in the meadows, if anyone would build the anglers a dock again. Visitors only: the ranger has work to do.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_bird_blind",
+   "text": "The Meadow Bird Blind",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_hint_bird_blind",
+   "text": "Hide?",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_find_bird_blind",
+   "text": "Find the Meadow Bird Blind",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_map_bird_blind",
+   "text": "Map it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_repair_bird_blind_0",
+   "text": "Rebuild the hide: 8 planks, 6 nails, 1 roofing",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_bird_blind_hide",
+   "text": "Rebuild the hide",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_bird_blind_hide",
+   "text": "The hide stands again, with a long low slot to watch through.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_join_bird_blind",
+   "text": "Join it to the park's trails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_sign_bird_blind",
+   "text": "Put up a sign naming it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_settle_bird_blind",
+   "text": "Keep the bird log: sit in the hide on five days",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_open_bird_blind",
+   "text": "Declare it open",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jn_open_bird_blind",
+   "text": "Open the Meadow Bird Blind",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jnote_open_bird_blind",
+   "text": "A notice on a post: \"Gord's Meadow has more birds than anywhere in the park. The old hide fell in years back. Rebuild it, then sit in it and keep the bird log, so the birders know what to look for.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_hum_stones",
+   "text": "The Hum Stones",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "landmark_hint_hum_stones",
+   "text": "Stones?",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_find_hum_stones",
+   "text": "Find the Hum Stones",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_map_hum_stones",
+   "text": "Map it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_join_hum_stones",
+   "text": "Join it to the park's trails",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_sign_hum_stones",
+   "text": "Put up a sign naming it",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_settle_hum_stones",
+   "text": "On a rainy night, strike the stones from lowest to highest",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_open_hum_stones",
+   "text": "Declare it open",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jn_open_hum_stones",
+   "text": "Open the Hum Stones",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jnote_open_hum_stones",
+   "text": "A notice on a post, the paper soft with rain: \"Five old stones in the woods west of the stream. On rainy nights they hum, each its own note. I think they were a chime once, played low to high. I never got the order right.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_fire_road_key",
+   "text": "Lift the stone",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_fire_road_key",
+   "text": "Under the stone, wrapped in oilcloth: a big iron key tagged \"F.R.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_verb_fire_road_gate",
+   "text": "Unlock the gate",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "fb_done_fire_road_gate",
+   "text": "The padlock gives with a shriek of rust. The chain slides off and the gate swings open onto the old road north.",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jn_rg_fire_road",
+   "text": "The Old Fire Road",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "jnote_rg_fire_road",
+   "text": "From the Chief: \"The meadows look grand. Next: the Old Fire Road, west of the station. It runs north along the fence all the way to the old railway, and it's been chained shut since before my time. The last ranger kept the key under the flat stone by the Old Cabin's woodpile. Open the gate, clear the first stretch, and Hollowpine Woods is yours.\"",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_rg_fire_road_key",
+   "text": "Find the gate key by the Old Cabin's woodpile",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_rg_fire_road_gate",
+   "text": "Unlock the gate on the Old Fire Road",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "js_rg_fire_road_clear",
+   "text": "Clear the first stretch of the road north: saw and axe",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_0",
+   "text": "A blue jay",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_1",
+   "text": "A pair of chickadees",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_2",
+   "text": "A cardinal",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_3",
+   "text": "A crow",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_4",
+   "text": "A woodpecker",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_5",
+   "text": "A hawk, very high",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_6",
+   "text": "A robin",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "rg_bird_7",
+   "text": "Some sparrows",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_sub_northern_line",
+   "text": "{park}, the old railway",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_sub_river_and_swamp",
+   "text": "{park}, the river and the swamp",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_sub_skull_lake_north",
+   "text": "{park}, the far bank",
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "area_sub_skull_lake_south",
+   "text": "{park}, south of the lake",
+   "_rg": "0.10.48"
   }
  ]
 }

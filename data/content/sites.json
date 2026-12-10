@@ -281,6 +281,78 @@
    "wave": 4,
    "reach": "water",
    "_6b": "0.9.14"
+  },
+  {
+   "id": "picnic_terraces",
+   "name": "landmark_picnic_terraces",
+   "structure": "",
+   "landmark": "picnic_terraces",
+   "spot": [
+    285,
+    1288
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "lantern_meadows",
+   "code": "L1",
+   "repair_spots": [
+    "terrace_walls",
+    "terrace_tables"
+   ],
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "trout_pool",
+   "name": "landmark_trout_pool",
+   "structure": "",
+   "landmark": "trout_pool",
+   "spot": [
+    236,
+    1440
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "lantern_meadows",
+   "code": "L3",
+   "repair_spots": [
+    "anglers_dock"
+   ],
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "bird_blind",
+   "name": "landmark_bird_blind",
+   "structure": "",
+   "landmark": "bird_blind",
+   "spot": [
+    437,
+    990
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "lantern_meadows",
+   "code": "L4",
+   "settle": "fact:bird_log_full",
+   "repair_spots": [
+    "bird_blind_hide"
+   ],
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "hum_stones",
+   "name": "landmark_hum_stones",
+   "structure": "",
+   "landmark": "hum_stones",
+   "spot": [
+    96,
+    1412
+   ],
+   "magic": true,
+   "reach": "trail",
+   "area": "lantern_meadows",
+   "code": "L5",
+   "settle": "fact:hum_tuned",
+   "_rg": "0.10.48"
   }
  ]
 }

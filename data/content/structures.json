@@ -574,6 +574,20 @@
        1
       ],
       "sprite": "furniture_oil_lamp"
+     },
+     {
+      "id": "note_board",
+      "kind": "note_board",
+      "pos": [
+       6,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_note_board",
+      "_rg": "0.10.48"
      }
     ],
     "kit_spot": {
@@ -1078,6 +1092,20 @@
        1
       ],
       "sprite": "furniture_oil_lamp"
+     },
+     {
+      "id": "note_board",
+      "kind": "note_board",
+      "pos": [
+       6,
+       5
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_note_board",
+      "_rg": "0.10.48"
      }
     ],
     "kit_spot": {

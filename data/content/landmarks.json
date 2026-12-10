@@ -348,6 +348,70 @@
     "rumor": true
    },
    "_6b": "0.9.14"
+  },
+  {
+   "id": "picnic_terraces",
+   "name": "landmark_picnic_terraces",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_picnic_terraces",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "trout_pool",
+   "name": "landmark_trout_pool",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_trout_pool",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "bird_blind",
+   "name": "landmark_bird_blind",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_bird_blind",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_rg": "0.10.48"
+  },
+  {
+   "id": "hum_stones",
+   "name": "landmark_hum_stones",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_hum_stones",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_rg": "0.10.48"
   }
  ]
 }
