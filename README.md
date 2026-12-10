@@ -135,6 +135,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.45 (10 December 2026): locations proposal, later notes
+
+- No change in the game. `docs/Locations Proposal.md` adds: 12 indoor beds (Hemlock Siding's station house now sleeps), jobs started and handed in where you are (site signs, shelter boards, fire tower radio, supply caches), storage on the cart, canoe and handcar, more trail ideas, and the Hollow Mountain Cave entrance (51) in the north ridge for late in development. Getting back to town is left open for Mark.
+
 ### 0.10.44 (10 December 2026): locations proposal, second pass
 
 - No change in the game. `docs/Locations Proposal.md` and its map now hold 50 new sites (22 now, 72 with them), after Mark's notes on the first pass: the abandoned Northern Line railway across the north, with two stations (Hollowpine Halt, Hemlock Siding) and the Rickety Trestle over the river; three new fire towers; four more ways over deep water (two footbridges, a beaver dam, a cable ferry on Skull Lake); the swamp cut to about half, its east part becoming Tamarack Woods; four more strange places; 10 more partial trails and 8 easy-fix old trails. Proposal only; nothing built.
