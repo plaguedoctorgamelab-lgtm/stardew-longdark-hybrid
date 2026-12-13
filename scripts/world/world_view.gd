@@ -188,6 +188,10 @@ func refresh_job_spots() -> void:
 		if str(r["where"]) != "outdoor" or not jb.spot_shown(id):
 			continue
 		var art := jb.spot_sprite(id)
+		# Something to build with no picture yet (the terraces' walls, a
+		# dock): a job flag marks where it goes (tracker #158).
+		if art == "" and jb.spot_open(id):
+			art = "obj_job_flag"
 		if art == "":
 			continue
 		var spr := Sprite2D.new()

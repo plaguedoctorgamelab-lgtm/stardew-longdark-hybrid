@@ -135,6 +135,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.49 (13 December 2026): Lantern Meadows play test fixes (#156-#159)
+
+- **#156, the Hum Stones:** the hammer strikes a stone now, as X does (Mark tried the hammer and nothing happened). The stone beside the notice post was taking X as "read the notice"; the nearer of the two takes it now. A "Strike the stone" prompt by each stone, the job step says how ("press X at each stone, or strike it with the hammer"), and a quiet stone says to come back on a rainy night after dark.
+- **#158, the Picnic Terraces:** the wall and the tables had no picture until built, so there was nothing to find: anything to build with no picture yet (the terraces, the anglers' dock, the far bank's pieces) now has a job flag where it goes. The notice says the steps are a good walk south of the Outlook (Mark was at the Outlook's catalog pad), and the steps say "at the flag by the notice post" and that X builds it with the hammer in the pack.
+- **#157, Hester's after-closing favor:** a missed appointment, picked up at its own time and place, booked the next day ("We missed each other! How about tomorrow at 7:00 pm?") while you stood in the shop at 7:00 pm. It starts there and then now ("There you are, right on time.") with the Spend time choice on her row. Today still counts until half an hour after a company favor's time.
+- **#159, jobs after the bridge:** the far bank's jobs coming with the bridge are as agreed in the spec (they keep their place in the story), but nothing said so. Every park job card now says its area ("In: Skull Lake North"), and when the bridge is mended the Chief radios that the far bank's jobs hold nothing up, and that opening Lantern Meadows' four sites gets you the Old Fire Road key. With #156 and #158 fixed, that road is open again.
+- `tools/gen_fixes_01049.py` now tops the content chain (rows tagged "_fx49").
+
 ### 0.10.48 (10 December 2026): Region Development, phase one (Stage 0 and Lantern Meadows)
 
 - **Mark's answers** in `docs/Region Development Spec.md`: all suggestions accepted, the orchard (L2) cut (31 sites), the Trout Pool is the visitors' pool, the full ghost train with Carl the conductor written into N4 for Area 3. Art Request 43 (`docs/art/art_request_43_lantern_meadows.md`): Mark's sheet came the same day and is in (`tools/cut_ar43.py`, 29 pictures: notice post, supply locker and crate, railbed tiles, tamarack, terrace wall, anglers' sign, bird blind and its vignette, the Hum Stones by day and glowing, the fire road gate and key). The tamarack's gold and bare looks and the overgrown railbed are cut for later.

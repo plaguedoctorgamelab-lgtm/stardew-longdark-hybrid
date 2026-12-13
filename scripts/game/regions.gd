@@ -122,6 +122,47 @@ func _on_job_done(key: String) -> void:
 		if key == "rg_fire_road":
 			s().note_read.emit(_t("rg_fire_road_done"))
 		changed.emit()
+	# The bridge brings the far bank's jobs: say they hold nothing up, and
+	# what opens the way north (tracker #159).
+	if key == "mend_bridge" and not s().jobs.is_done("rg_fire_road"):
+		s().note_read.emit(_t("rg_bridge_far_bank"))
+
+
+## The area a tile is in, or "" outside every shape (no fallback).
+func area_strict(pos: Vector2) -> String:
+	for a: Dictionary in _areas:
+		var poly := PackedVector2Array()
+		for p: Array in a["shape"]:
+			poly.append(Vector2(float(p[0]), float(p[1])))
+		if Geometry2D.is_point_in_polygon(pos, poly):
+			return str(a["id"])
+	return ""
+
+
+## The area a park job's work is in, for its card (tracker #159): its own
+## "area", or where its first site or spot is. "" for town favors.
+func job_area(key: String) -> String:
+	var g := s()
+	var d := g.jobs.def(key)
+	if d.is_empty() and content.has("jobs", key):
+		d = content.row("jobs", key)
+	if d.is_empty() or str(d.get("type", "")) == "townsfolk":
+		return ""
+	if str(d.get("area", "")) != "":
+		return str(d["area"])
+	for stp: Dictionary in d.get("steps", []):
+		if stp.has("site") and content.has("sites", str(stp["site"])):
+			var sp: Variant = content.row("sites", str(stp["site"])).get("spot")
+			if sp is Array:
+				return area_strict(Vector2(float(sp[0]), float(sp[1])))
+		if stp.has("spot") and not g.jobs.spot_row(str(stp["spot"])).is_empty() and str(g.jobs.spot_row(str(stp["spot"]))["where"]) == "outdoor":
+			return area_strict(g.jobs.spot_pos(str(stp["spot"])))
+	return ""
+
+
+func area_name(id: String) -> String:
+	var a := area_row(id)
+	return "" if a.is_empty() else _t(str(a["name"]))
 
 
 # --- the sites -------------------------------------------------------------------------------
@@ -214,15 +255,16 @@ func interact(pos: Vector2, reach: float) -> bool:
 		var id := str(r["id"])
 		if pos.distance_to(spot(id)) > 12.0:
 			continue
-		if pos.distance_to(notice_pos(id)) <= reach + 0.5:
+		# The nearer of a stone and the notice post takes the press: stone 1
+		# stands beside the post (tracker #156).
+		var stone := hum_stone_in_reach(pos, reach) if id == "hum_stones" else -1
+		var nd := pos.distance_to(notice_pos(id))
+		if nd <= reach + 0.5 and (stone < 0 or nd < pos.distance_to(_hum_pos(id, stone))):
 			_read_notice(id)
 			return true
-		if id == "hum_stones":
-			for k in 5:
-				var hp := _hum_pos(id, k)
-				if hp != Vector2.INF and pos.distance_to(hp) <= reach + 0.4:
-					_strike(k)
-					return true
+		if stone >= 0:
+			_strike(stone)
+			return true
 		if id == "bird_blind" and pos.distance_to(g.jobs.spot_pos("bird_blind_hide")) <= reach + 1.2 \
 				and g.jobs.spots_done.has("bird_blind_hide") and g.bare_site_in_reach(reach) != "bird_blind":
 			_sit_in_hide()
@@ -267,6 +309,25 @@ func _sit_in_hide() -> void:
 		g.far.count("bird_log_full")
 		g.message.emit(_t("rg_hide_full"))
 	changed.emit()
+
+
+## The Hum Stone in reach (the nearest), or -1. X or the hammer strikes it.
+func hum_stone_in_reach(pos: Vector2, reach: float) -> int:
+	var best := -1
+	var best_d := reach + 0.4
+	for k in 5:
+		var hp := _hum_pos("hum_stones", k)
+		if hp == Vector2.INF:
+			continue
+		var d := pos.distance_to(hp)
+		if d <= best_d:
+			best_d = d
+			best = k
+	return best
+
+
+func strike(k: int) -> void:
+	_strike(k)
 
 
 func _strike(k: int) -> void:

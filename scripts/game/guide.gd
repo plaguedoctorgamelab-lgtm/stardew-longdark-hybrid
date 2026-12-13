@@ -54,6 +54,9 @@ func x_hint() -> String:
 		return _t("hint_x_" + nf.get_slice(":", 0))
 	if s.wildlife.feather_in_reach(s.outdoor_pos, reach) >= 0:
 		return _t("hint_x_feather")
+	var hk := s.regions.hum_stone_in_reach(s.outdoor_pos, reach)
+	if hk >= 0 and s.outdoor_pos.distance_to(s.regions.notice_pos("hum_stones")) >= s.outdoor_pos.distance_to(s.regions._hum_pos("hum_stones", hk)):
+		return _t("hint_x_hum_stone")
 	var bare := s.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")
@@ -218,6 +221,8 @@ func use_hint(item: String = "") -> String:
 			return _t(str(s.jobs.spot_row(js)["verb"]))
 	match item:
 		"hammer":
+			if not s.is_indoors() and s.regions.hum_stone_in_reach(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles")) >= 0:
+				return _t("hint_x_hum_stone")
 			return _hammer_hint(s, front)
 		"binoculars":
 			return "" if s.is_indoors() or s.in_town else _t("hint_c_binoculars_off" if s.wildlife.looking else "hint_c_binoculars")

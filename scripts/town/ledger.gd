@@ -494,7 +494,10 @@ func next_meet_day(fav: String, from: int = -1) -> int:
 	var m := meet_of(fav)
 	var d0 := _day() if from < 0 else from
 	for d in range(d0, d0 + 15):
-		if d == _day() and g.clock.minute >= int(m.get("at", 0)) - g.tuning.integer("town_engine.plan_early"):
+		# Today still counts until half an hour after its time: turning up
+		# at 7:00 pm for a 7:00 pm favor starts it now, not tomorrow
+		# (tracker #157).
+		if d == _day() and g.clock.minute >= int(m.get("at", 0)) + g.tuning.integer("town_engine.plan_early"):
 			continue
 		if m.has("day") and Town.DAYS[posmod(d, 7)] != str(m["day"]):
 			continue
@@ -576,8 +579,12 @@ func _meet_reminder(person: String) -> Dictionary:
 	if fav == "" or not is_company(fav) or not appointment(fav).is_empty() or not _meet_step_open(fav):
 		return {}
 	var day := next_meet_day(fav)
+	var m := meet_of(fav)
+	# Here at its time already: no "we missed each other", just begin.
+	var now := day == _day() and not m.has("site") and g.clock.minute >= int(m.get("at", 0)) - g.tuning.integer("town_engine.plan_early") \
+			and (not g.in_town_room() or g.town_inside == str(m.get("place", "")))
 	return {"kind": "reminder", "key": "meet:%s:%d" % [fav, day], "book": fav,
-		"text": _t("tt_meet_again", {"name": _first(person), "when": meet_words(fav, {"day": day})})}
+		"text": _t("tt_meet_now" if now else "tt_meet_again", {"name": _first(person), "when": meet_words(fav, {"day": day})})}
 
 
 ## Whether the company favor's spend or trip step is the one still to do.

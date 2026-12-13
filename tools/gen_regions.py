@@ -51,14 +51,14 @@ AREAS = [
 # props: pictures round the spot, as in far_sites.json. settle: a far/creature fact that settles it.
 SITES = [
     {"id": "picnic_terraces", "code": "L1", "name": "The Picnic Terraces", "hint": "Steps?",
-     "note": "A notice on a post, in the last ranger's hand: \"Flat steps below the Outlook, where the old picnic ground was. Wall them up again, put out tables and bins, and the day visitors will come and eat their sandwiches looking at the view.\"",
+     "note": "A notice on a post, in the last ranger's hand: \"These flat steps, a good walk south of the Outlook, were the old picnic ground. Wall them up again and put out tables and bins (the flags by this post mark where), and the day visitors will come and eat their sandwiches looking at the view.\"",
      "repair": [
          {"id": "terrace_walls", "needs": {"stones": 8}, "sprite": "", "sprite_done": "obj_terrace_wall", "at": [0, 2], "size": [3, 1],
           "verb": "Wall up the terraces", "done": "Three low stone walls hold the steps flat again."},
          {"id": "terrace_tables", "needs": {"planks": 6, "nails": 4}, "sprite": "", "sprite_done": "obj_picnic_table", "at": [-3, -1], "size": [1, 1],
           "verb": "Set out tables and bins", "done": "Picnic tables on the terraces, and bins beside them."}],
-     "repair_label": "Wall up the terraces: 8 stones",
-     "repair_label_2": "Set out tables and bins: 6 planks, 4 nails",
+     "repair_label": "Wall up the terraces at the flag by the notice post: 8 stones (X, hammer in your pack)",
+     "repair_label_2": "Set out tables and bins at the other flag: 6 planks, 4 nails (X)",
      "props": [
          {"sprite": "obj_terrace_wall", "at": [0, -3], "size": [0, 0], "shows": "spot_done:terrace_walls"},
          {"sprite": "obj_terrace_wall", "at": [0, 5], "size": [0, 0], "shows": "spot_done:terrace_walls"},
@@ -86,7 +86,7 @@ SITES = [
      "earn": {"source": "tour", "n": [1, 3], "seasons": ["spring", "summer", "autumn"]}, "money": 100},
     {"id": "hum_stones", "code": "L5", "name": "The Hum Stones", "hint": "Stones?", "settle": "fact:hum_tuned", "magic": True,
      "note": "A notice on a post, the paper soft with rain: \"Five old stones in the woods west of the stream. On rainy nights they hum, each its own note. I think they were a chime once, played low to high. I never got the order right.\"",
-     "settle_label": "On a rainy night, strike the stones from lowest to highest",
+     "settle_label": "On a rainy night, press X at each stone (or strike it with the hammer), lowest note to highest",
      "props": "hum",
      "earn": {"source": "tour", "n": [1, 3], "only_days": "rain"}, "money": 100},
 ]
@@ -120,7 +120,7 @@ TEXT = {
     "rg_hide_full": "The bird log is full: five days of birds. The birders will be glad of it.",
     "rg_hide_dark": "Too dark to see birds now. Come back by day.",
     "rg_hide_not_yet": "The hide needs rebuilding before you can sit in it.",
-    "rg_hum_quiet": "An old standing stone, mossy, with one carved line. Quiet.",
+    "rg_hum_quiet": "An old standing stone, mossy, with one carved line. Quiet now. The notice said they hum on rainy nights: come back after dark when it rains.",
     "rg_hum_note_0": "The stone hums under your hand: a deep, slow note you feel in your boots.",
     "rg_hum_note_1": "The stone hums under your hand: a low note, like a far-off horn.",
     "rg_hum_note_2": "The stone hums under your hand: a middle note, warm and round.",

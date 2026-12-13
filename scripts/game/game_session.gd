@@ -3275,6 +3275,9 @@ func use_item() -> void:
 		discover(str(row["find"]))
 	elif item in ["hammer", "axe"] and not is_indoors() and jobs.spot_in_reach(item, outdoor_pos, tuning.num("clearing.reach_tiles")) != "":
 		work_job_spot(jobs.spot_in_reach(item, outdoor_pos, tuning.num("clearing.reach_tiles")))
+	elif item == "hammer" and not is_indoors() and regions.hum_stone_in_reach(outdoor_pos, tuning.num("world.interact_reach_tiles")) >= 0:
+		# The Hum Stones: the hammer strikes one, as X does (tracker #156).
+		regions.strike(regions.hum_stone_in_reach(outdoor_pos, tuning.num("world.interact_reach_tiles")))
 	elif item == "hammer":
 		if bool(hammer().get("ok", false)):
 			tool_landed.emit(item, ranger_tile() + facing_vector(), "hammer")

@@ -412,7 +412,9 @@ func _fill_detail() -> void:
 	gi.custom_minimum_size = Vector2(9, 9)
 	from.add_child(gi)
 	var size_txt := c.text("jt_size_" + str(d.get("size", "small")))
-	from.add_child(_text(c.text("jt_from", {"giver": jb.giver_name(k)}) + "   " + c.text(jb.type_row(k)["name"]) + ", " + size_txt.to_lower(), 7, KitStyle.TEXT_DARK, w - 12))
+	var where := session.regions.area_name(session.regions.job_area(k))
+	from.add_child(_text(c.text("jt_from", {"giver": jb.giver_name(k)}) + "   " + c.text(jb.type_row(k)["name"]) + ", " + size_txt.to_lower()
+			+ ("" if where == "" else "   " + c.text("jt_area", {"area": where})), 7, KitStyle.TEXT_DARK, w - 12))
 	_detail.add_child(from)
 	if str(d.get("season", "")) not in ["until_done", ""]:
 		_detail.add_child(_text(c.text("jt_leaf"), 6, Color(KitStyle.PINE, 0.9), w))

@@ -23325,7 +23325,7 @@
   },
   {
    "id": "rg_hum_quiet",
-   "text": "An old standing stone, mossy, with one carved line. Quiet.",
+   "text": "An old standing stone, mossy, with one carved line. Quiet now. The notice said they hum on rainy nights: come back after dark when it rains.",
    "_rg": "0.10.48"
   },
   {
@@ -23430,7 +23430,7 @@
   },
   {
    "id": "js_repair_picnic_terraces_0",
-   "text": "Wall up the terraces: 8 stones",
+   "text": "Wall up the terraces at the flag by the notice post: 8 stones (X, hammer in your pack)",
    "_rg": "0.10.48"
   },
   {
@@ -23445,7 +23445,7 @@
   },
   {
    "id": "js_repair_picnic_terraces_1",
-   "text": "Set out tables and bins: 6 planks, 4 nails",
+   "text": "Set out tables and bins at the other flag: 6 planks, 4 nails (X)",
    "_rg": "0.10.48"
   },
   {
@@ -23480,7 +23480,7 @@
   },
   {
    "id": "jnote_open_picnic_terraces",
-   "text": "A notice on a post, in the last ranger's hand: \"Flat steps below the Outlook, where the old picnic ground was. Wall them up again, put out tables and bins, and the day visitors will come and eat their sandwiches looking at the view.\"",
+   "text": "A notice on a post, in the last ranger's hand: \"These flat steps, a good walk south of the Outlook, were the old picnic ground. Wall them up again and put out tables and bins (the flags by this post mark where), and the day visitors will come and eat their sandwiches looking at the view.\"",
    "_rg": "0.10.48"
   },
   {
@@ -23640,7 +23640,7 @@
   },
   {
    "id": "js_settle_hum_stones",
-   "text": "On a rainy night, strike the stones from lowest to highest",
+   "text": "On a rainy night, press X at each stone (or strike it with the hammer), lowest note to highest",
    "_rg": "0.10.48"
   },
   {
@@ -23762,6 +23762,26 @@
    "id": "area_sub_skull_lake_south",
    "text": "{park}, south of the lake",
    "_rg": "0.10.48"
+  },
+  {
+   "id": "tt_meet_now",
+   "text": "There you are, right on time. Come in, come in.",
+   "_fx49": "0.10.49"
+  },
+  {
+   "id": "hint_x_hum_stone",
+   "text": "Strike the stone",
+   "_fx49": "0.10.49"
+  },
+  {
+   "id": "jt_area",
+   "text": "In: {area}",
+   "_fx49": "0.10.49"
+  },
+  {
+   "id": "rg_bridge_far_bank",
+   "text": "The Chief, on the radio: \"Bridge is open? Good work. The far bank's jobs are on your clipboard now: take them as you like, they don't hold anything up. Lantern Meadows is still the main road. Open its four new sites (the Picnic Terraces, the Trout Pool, the Bird Blind and the Hum Stones) and I'll tell you where the Old Fire Road key is.\"",
+   "_fx49": "0.10.49"
   }
  ]
 }
