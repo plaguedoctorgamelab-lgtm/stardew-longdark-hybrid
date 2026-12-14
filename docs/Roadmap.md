@@ -21,13 +21,14 @@ The order of the four later regions is not yet decided. The art for each phase i
 
 ## How a phase runs
 
-Every phase follows the same six steps, and the next phase's spec is not written until the current one is signed off.
+Every phase follows the same seven steps, and the next phase's spec is not written until the current one is signed off.
 
-1. **Spec.** The designer and Claude write the phase's build spec from the bible, the open questions list and what the last phase taught.
+1. **Spec.** The designer and Claude write the phase's build spec from the bible, the open questions list and what the last phase taught. It ends with acceptance lines (WHEN / IF / MUST), each naming the test that proves it; see TESTING_PLAN.md, "Spec acceptance lines".
 2. **Art.** The art prompts for the phase are written, and the designer makes the images. The lab does not wait for them.
 3. **Build.** The lab builds to the spec with placeholder art, in small tested steps, and emails status.
-4. **Test.** The lab runs the phase's acceptance tests and reports real results.
-5. **Play.** The designer plays the build and writes down what feels wrong.
-6. **Sign off.** Tuning changes are made, lessons are added to the open questions list, any change of mind is written into the bible, and the phase is closed.
+4. **Review.** A fresh, read-only reviewer checks the build against the acceptance lines and runs the full suite. It reports, and it never edits. The lab fixes what it finds before the release commit.
+5. **Test.** The lab runs the phase's acceptance tests and reports real results.
+6. **Play.** The designer plays the build and writes down what feels wrong.
+7. **Sign off.** Tuning changes are made, lessons are added to the open questions list, any change of mind is written into the bible, and the phase is closed.
 
 A phase may be split in two if it proves too large. Nothing from a later phase is pulled forward into an earlier one.
