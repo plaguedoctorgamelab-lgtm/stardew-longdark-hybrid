@@ -237,7 +237,12 @@
      "status": "testing"
     },
     {
-     "name": "Stage 2: Hollowpine Woods",
+     "name": "Bridge gate: mending the Old Bridge waits for the Old Fire Road, and the far bank's jobs wait for the bridge (the ford, ice and canoe still cross)",
+     "status": "testing",
+     "version": "0.10.52"
+    },
+    {
+     "name": "Stage 2: Hollowpine Woods (the Charcoal Kiln gives the old bridge irons)",
      "status": "planned"
     },
     {
