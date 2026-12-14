@@ -26,7 +26,7 @@ Before proposing a new system, find its owner here and name in the spec the syst
 | Content loading | `scripts/core/content.gd` (ContentDB) | all of `data/content/*.json` |
 | World bake | `tools/bake_world.py`, `bake_region.py`, `bake_town.py` | `data/world/` |
 
-Content tables are written by a chain of `tools/gen_*.py` scripts. Each one runs the one before it, and the newest tops the chain (see memory). Add a change as a new gen script on top. Never hand-edit generated rows the chain will overwrite. O1 in ROADMAP retires the chain.
+Content tables are written by a chain of `tools/gen_*.py` scripts. Each one runs the one before it, and the newest tops the chain (see memory). Add a change as a new gen script on top: **one per area**, and tracker fixes go into that area's script, not a new one per batch. Never hand-edit generated rows the chain will overwrite. O1 in ROADMAP retires the chain.
 
 ## Commands
 
@@ -44,7 +44,7 @@ Content tables are written by a chain of `tools/gen_*.py` scripts. Each one runs
 2. **Acceptance lines.** Every spec or build plan ends with an **Acceptance** list in WHEN / IF / MUST form, and each line names the test or sweep that proves it. See TESTING_PLAN "Spec acceptance lines". Mark sees the list when he approves.
 3. **Build.** Area tests first, then content, with placeholder art if the art isn't in yet.
 4. **Review.** For a phase or area build, before the release commit, a fresh read-only review subagent (Sonnet) gets the diff and the Acceptance list. It runs the full suite (the gate tier once it exists) and reports pass or fail for each line. It never edits. Fix what it finds, then run it again. Small tracker fixes skip this step: run the related tests and take one screenshot.
-5. **Commit.** Bump `config/version` in project.godot. Only the last number moves, and it runs past 9; the middle number moves only at a phase's end. Then:
+5. **Commit.** Bump `config/version` in project.godot. The last number counts every build and runs past 9. The middle number follows ROADMAP's map: 0.11 = Areas 2–3, 0.12 = Areas 4–5, 0.13 = Area 6, 0.14 = year one and the lock, 0.15 = overhauls, 0.16 = polish (the friends' "v1"). Then:
    - add a README version-history entry
    - update `docs/dev_plan.json` (now, next, updated, stage statuses)
    - run `gen_wiki.py`

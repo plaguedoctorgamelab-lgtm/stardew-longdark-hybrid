@@ -93,7 +93,7 @@ Only the parts that pay off on every area, and that don't depend on code we'll r
    - test tiers `fast` and `gate`
 3. **T6 static soft-lock check** (Python, over the content tables): every job reachable from a new game, every needed item obtainable, every seasonal job with a window.
 4. **T2 bot and T3 job sweep:** every job, old and new, finished by a player-legal bot. This is the biggest recurring bug class, and every area adds jobs.
-5. **One gen script per area, not one per fix batch.** The content chain stays until O1, but it stops growing a link per tracker batch.
+5. **One gen script per area, not one per fix batch** (approved 14 Dec). The content chain stays until O1, but it stops growing a link per tracker batch.
 
 The rest of the net (T4 talk sweep, T5 world sweep, T7 saves, T8 year sim, T10–T12) is built in Phase 6, against the rebuilt systems. Building it now means writing it twice.
 
@@ -388,6 +388,6 @@ Planned in detail after Phase 7. Known so far:
 | 2 | Getting back to town from the far areas (Region spec Q6) | Before Area 4 | The handcar along the line, plus the cart on Station Road. No new fast travel. |
 | 3 | Balance targets (hours per area, money curve, collapse rate) | Phase 4 start | Year one is about 26 h (Bible), shared out as Area 1 ~3 h, Areas 2–6 ~3.5–4.5 h each, with the rest as town and free play |
 | 4 | The cave in v1? | End of Phase 3 | Decide after Batch B, as above |
-| 5 | Version numbers for this road | Next build | 0.11 = Areas 2–3, 0.12 = Areas 4–5, 0.13 = Area 6, 0.14 = year one and the lock, 0.15 = overhauls, 0.16 = polish; the friends' build is 0.16.x, called "v1" by name. This replaces the older map that kept 0.11–0.14 for the later regions (Phases 8–11 of docs/Roadmap.md), which now come after v1. |
+| 5 | Version numbers for this road | **Approved 14 Dec** | 0.11 = Areas 2–3, 0.12 = Areas 4–5, 0.13 = Area 6, 0.14 = year one and the lock, 0.15 = overhauls, 0.16 = polish; the friends' build is 0.16.x, called "v1" by name. This replaces the older map that kept 0.11–0.14 for the later regions (Phases 8–11 of docs/Roadmap.md), which now come after v1. |
 | 6 | Controller support in v1? | Phase 7 | No. Keyboard and mouse, as the Bible says. |
-| 7 | Do O1 (one content pipeline) early, before the areas? | Phase 1 start | No. One gen script per area is enough until the lock. Move O1 up only if the chain breaks again. |
+| 7 | Do O1 (one content pipeline) early, before the areas? | **Approved 14 Dec** | No. One gen script per area is enough until the lock. Move O1 up only if the chain breaks again. |

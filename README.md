@@ -131,9 +131,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.8.x | Phase 5, Creatures and night |
 | 0.9.x | Phase 6, The whole forest |
 | 0.10.x | Phase 7, A full life |
-| 0.11.x | Phase 8, Year one polish |
-| 0.12.x to 0.15.x | Phases 9 to 12, one region each |
-| 1.0.0 | every phase done |
+| 0.11.x | Areas 2–3: Hollowpine Woods, the Northern Line (ROADMAP.md, from 14 Dec) |
+| 0.12.x | Areas 4–5: Skull Lake North and South |
+| 0.13.x | Area 6: River and Swamp |
+| 0.14.x | Year one complete, and the design lock |
+| 0.15.x | Overhauls |
+| 0.16.x | Polish: the friends' build, called "v1" |
+| 1.0.0 | every phase done, the later regions included |
 
 ### 0.10.52 (14 December 2026): the bridge waits for the Hollowpine Woods
 
