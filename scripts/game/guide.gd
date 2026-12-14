@@ -60,6 +60,11 @@ func x_hint() -> String:
 	var bare := s.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")
+	# The badgers' stone, as X does: an idle stone gives way to litter,
+	# piles and forage (#160).
+	var cr := s.creatures.in_reach(s.outdoor_pos, reach)
+	if str(cr.get("what", "")) == "stone" and not (s.creatures._stone_idle() and s.pickup_in_reach()):
+		return _t("hint_x_badger_stone" if s.creatures._stone_idle() else "hint_x_badger_offer")
 	var js := s.jobs.spot_in_reach("x", s.outdoor_pos, reach)
 	if js != "":
 		return _t(str(s.jobs.spot_row(js)["verb"]))

@@ -2148,8 +2148,10 @@ func favor_lines(person: String) -> Array:
 		if item == "" or seen.has(item):
 			continue
 		seen[item] = true
+		# Anything an open favor asks of them, ordinary things too: Bev's
+		# three stones never showed, and Give hides job things (#161).
 		var want := jobs.wants(person, item)
-		if not want.is_empty() and str(content.row("items", item).get("kind", "")) == "favor":
+		if not want.is_empty():
 			out.append({"id": "give:" + item, "label": _favor_give_line(person, item)})
 			continue
 		var o := favors.owner_of(item)
@@ -6278,6 +6280,12 @@ func thing_in_reach() -> Vector2i:
 			best_d = d
 			best = t
 	return best
+
+
+## Something small X would pick up or open here: litter, a stone pile,
+## forage (tracker #160: these come before an idle badger stone).
+func pickup_in_reach() -> bool:
+	return litter_in_reach().x >= 0 or pile_in_reach().x >= 0 or forage_in_reach().x >= 0 or object_forage_in_reach().x >= 0
 
 
 func litter_in_reach() -> Vector2i:

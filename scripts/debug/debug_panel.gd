@@ -8,6 +8,7 @@ var _far_pick: OptionButton
 var _creature_hearts: SpinBox
 var session: GameSession
 var _vbox: VBoxContainer
+var _spins: Array[SpinBox] = []
 var _weather_pick: OptionButton
 var _next_pick: OptionButton
 var _item_pick: OptionButton
@@ -428,7 +429,11 @@ func _btn(parent: Control, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
-	b.pressed.connect(cb)
+	# The buttons never take focus, so a number typed into a box is not
+	# applied on its own (#162): apply every box first, then act.
+	b.pressed.connect(func() -> void:
+		_apply_spins()
+		cb.call())
 	parent.add_child(b)
 	return b
 
@@ -440,7 +445,15 @@ func _spin(parent: Control, lo: float, hi: float, v: float) -> SpinBox:
 	s.value = v
 	s.custom_minimum_size = Vector2(44, 0)
 	parent.add_child(s)
+	_spins.append(s)
 	return s
+
+
+## Commits whatever is typed in each number box (#162).
+func _apply_spins() -> void:
+	for s in _spins:
+		if is_instance_valid(s):
+			s.apply()
 
 
 func _pick(parent: Control, options: Array[String]) -> OptionButton:

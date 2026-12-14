@@ -23769,11 +23769,6 @@
    "_fx49": "0.10.49"
   },
   {
-   "id": "hint_x_hum_stone",
-   "text": "Strike the stone",
-   "_fx49": "0.10.49"
-  },
-  {
    "id": "jt_area",
    "text": "In: {area}",
    "_fx49": "0.10.49"
@@ -23782,6 +23777,21 @@
    "id": "rg_bridge_far_bank",
    "text": "The Chief, on the radio: \"Bridge is open? Good work. The far bank's jobs are on your clipboard now: take them as you like, they don't hold anything up. Lantern Meadows is still the main road. Open its four new sites (the Picnic Terraces, the Trout Pool, the Bird Blind and the Hum Stones) and I'll tell you where the Old Fire Road key is.\"",
    "_fx49": "0.10.49"
+  },
+  {
+   "id": "hint_x_badger_stone",
+   "text": "X: look at the badgers' stone",
+   "_fx51": "0.10.51"
+  },
+  {
+   "id": "hint_x_badger_offer",
+   "text": "X: leave the badgers their due",
+   "_fx51": "0.10.51"
+  },
+  {
+   "id": "hint_x_hum_stone",
+   "text": "X: strike the stone",
+   "_fx51": "0.10.51"
   }
  ]
 }

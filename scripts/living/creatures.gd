@@ -634,7 +634,7 @@ func in_reach(pos: Vector2, reach: float) -> Dictionary:
 	var r := reach + 0.8
 	if gord_man_out() and pos.distance_to(gord_spot()) <= r:
 		return {"creature": "gord", "what": "gord"}
-	if (job_active("troll_badgers") or settled("troll_badgers")) and stone() != Vector2.INF and pos.distance_to(stone()) <= r:
+	if (job_active("troll_badgers") or settled("troll_badgers")) and stone() != Vector2.INF and pos.distance_to(stone()) <= reach + 0.3:
 		return {"creature": "troll_badgers", "what": "stone"}
 	if job_active("jackalopes"):
 		for t: Vector2i in burrows:
@@ -678,6 +678,10 @@ func interact(pos: Vector2, reach: float) -> bool:
 			else:
 				talk_gord()
 		"stone":
+			# Tracker #160: at the gate the stone sits among litter and the
+			# stone piles. While it has nothing to ask, those come first.
+			if _stone_idle() and g.pickup_in_reach():
+				return false
 			_at_stone(item)
 		"burrow":
 			_fill(hit["tile"])
@@ -694,6 +698,11 @@ func interact(pos: Vector2, reach: float) -> bool:
 			else:
 				g.message.emit(_t("cr_look", {"name": name_of(c), "n": hearts(c)}))
 	return true
+
+
+## Whether X at the stone would only show its look line.
+func _stone_idle() -> bool:
+	return current("troll_badgers") != "badgers_terms" and terms == ""
 
 
 func _at_stone(item: String) -> void:

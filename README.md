@@ -135,6 +135,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.51 (14 December 2026): Lantern Meadows play test fixes (#160-#162)
+
+- **#161, Bev's window stones:** Bev wouldn't take the three stones. Her row only offered favor things (keys, parcels), and Give leaves out anything a job wants, so ordinary things like stones had no way in. Her row now offers "Bev, I brought the stones." Any favor that asks for an ordinary thing works the same way.
+- **#160, the badgers' stone at the gate:** the stone sits among the litter the badgers knock about, and it took X from a wide circle, so picking up litter kept showing the stone's line. While the stone has nothing to ask, litter, stone piles and forage come first. The stone takes X only close up, and it has its own prompt ("X: look at the badgers' stone").
+- **#162, Set hour (F1):** typing an hour and pressing Set hour did nothing, because the debug buttons don't take focus and the number was never applied. Every number box is applied before a debug button acts.
+- The Hum Stone prompt reads "X: strike the stone", like every other X prompt.
+
 ### 0.10.50 (13 December 2026): the data check runs clean again
 
 - No change in the game. `tools/check_data.py` had fallen behind the More Food build (0.10.21), so the full test run ended "TESTS FAILED" even with every game test passing. A food with no foods row is allowed again when the game has a use for it: a box that opens (the dozen cookies, the whole pie) or a staple for cooking that some recipe uses (rice, pasta, potatoes, ramen packets, the s'mores kit). "letter" is now a valid way to learn a recipe: the family's parcel teaches pancakes, chicken noodle soup and potato hash one letter at a time.
