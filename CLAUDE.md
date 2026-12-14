@@ -4,6 +4,8 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built in phases for Ma
 
 The plan of record is [ROADMAP.md](ROADMAP.md) (road to v1) and [TESTING_PLAN.md](TESTING_PLAN.md) (the whole-game test suites T1-T13). The design is `docs/Game Bible.md` plus Mark's specs in `docs/`.
 
+**The order (14 Dec):** finish the content and year one first, then lock the design, then overhaul the insides, and only then polish. Don't polish anything (fonts, UI frames, sound, tips, the voice pass) before ROADMAP Phase 7. If something looks like polish, it waits.
+
 ## Systems map: extend these, don't add new ones
 
 Before proposing a new system, find its owner here and name in the spec the system being extended. A new file or layer needs a reason written in the spec. The talk system was rebuilt 5 times into ~8 layers because new work didn't extend the old.

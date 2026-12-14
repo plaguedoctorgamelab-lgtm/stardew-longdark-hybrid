@@ -1,128 +1,199 @@
 # Strange Ranger: Road to v1
 
-12 Dec 2026 · planning session · written at 0.10.48 (998dc12)
+Written 12 Dec 2026 at 0.10.48. **Reordered 14 Dec 2026 at 0.10.52.** Detailed test specs are in [TESTING_PLAN.md](TESTING_PLAN.md).
 
-This roadmap takes the game from where it is now, with Lantern Meadows just built, to **v1**. v1 is a private build for Mark and a few friends, and it will never be public. The detailed test specs are in [TESTING_PLAN.md](TESTING_PLAN.md).
+This roadmap takes the game from Lantern Meadows (Area 1, built) to **v1**: a private build for Mark and a few friends, never public. It replaces the order of work in `docs/Roadmap.md`; that file's steps for running a phase still hold.
 
-It replaces the order of work in `docs/Roadmap.md` from here on. That file's six steps for running a phase still hold: spec, art, build, test, play, sign off.
+---
+
+## The rule behind the order
+
+**Nothing gets polished, or rebuilt inside, while it may still change.**
+
+The first version of this plan froze content and did the test net and the overhauls first. We weren't ready for that. The design is still moving: the bridge gate changed Mark's spec answer, and talk was redesigned five times. Overhauling a system whose design changes next month is wasted work. Polishing a screen, a line or a sound that gets cut is wasted too.
+
+So the order is:
+1. **Finish what the game is.** Build Areas 2–6 and year one, and play them, with a light test net that grows alongside.
+2. **Lock the design.** Mark signs off a list of what is settled.
+3. **Rebuild the insides** of the settled systems, under the full test net.
+4. **Only then polish** what we know is staying.
 
 ---
 
 ## Why we keep plugging holes
 
-The repo shows four causes.
+The repo shows four causes. The plan still answers all four, but some of the fixes now come after the design lock.
 
-1. **Tests are filed by release, not by system.** There are 890 tests in 93 files, but most of the files are named after a tracker batch, such as `test_fixes_01042` or `test_tracker_0915`. Each one proves a single bug is gone. None says, for example, "every job in the game can be finished." So the next job with the same flaw passes.
-2. **The same bugs keep coming back.** The tracker has 153 items.
-   - **Favors, talk and hearts:** 34 items. The talk system has been rebuilt 5 times and now sits in about 8 layers. Bug #150's notes say "this is getting worse instead of better."
-   - **Job steps that don't count or can't be finished:** 23 items. "The site can't be declared open" was fixed three separate times (#11, #68, #77).
-   - **Town hours and the clock:** 11 items.
-   - **Getting stuck, doors and location state:** 13 items, including the #142 crash.
-3. **The code that holds it all has outgrown its shape.**
-   - `game_session.gd` is 7,266 lines with 399 functions.
-   - The content is written by a chain of 19 generator scripts that follow three different overwrite rules.
-   - "Where the ranger is" is stored in five separate variables.
-   - Saves have been version 2 since phase one and are repaired by ad-hoc code on load.
-4. **Failures are silent.** A missing content row returns `{}`. `ContentDB.errors` and `TownCheck` run only inside tests. `check_data.py` checks 57 of the 112 tables. There is no error log in play.
-
-The plan follows from that. First build a safety net that tests the whole game, not single bugs. Then fix the code shapes that keep producing the bugs. Then build the remaining areas on top, each one gated by the net.
+1. **Tests are filed by release, not by system.** There are 890 tests in 93 files, most named after a tracker batch. None says "every job in the game can be finished". *Now:* acceptance lines in every spec, plus the job sweep built with Area 2.
+2. **The same bugs keep coming back.** 153 tracker items: talk, favors and hearts 34; job steps 23 (#11/#68/#77 were the same bug three times); clock and town hours 11; stuck, doors and location 13. *Now:* the light net. *After the lock:* the overhauls.
+3. **The code has outgrown its shape.** `game_session.gd` is 7,266 lines, 19 generator scripts follow three overwrite rules, the ranger's location sits in five variables, and saves are repaired on load. *After the lock:* overhauls O1–O6.
+4. **Failures are silent.** A missing content row returns `{}`, and there's no error log in play. *Now:* T1 plumbing makes them loud.
 
 ---
 
-## Decisions from this session
+## Decisions
 
 | Decision | Answer |
 |---|---|
-| v1 content | All six areas of the Region Development Spec (31 sites). **Not the cave:** it is decided after Batch B (Phase 5), from what testing shows. |
-| Saves during overhauls | Before v1, an overhaul may require a new game. Old saves and the 32 F9 fixture saves can be retired. |
-| Area sign-off | Each area is gated by the test suite, not by a play test. Mark plays in **two batches**: after Areas 2–3, and after Areas 4–6. |
-| Hosting (for later) | Builds, the update manifest and the friends' bug tracker all go on Mark's own web server, which runs Python and PHP. Not itch.io. |
-| Rollout detail | Deferred until after polish. Phase 8 below is only an outline. |
+| Freeze | **None.** Content goes on; Stage 2 (Hollowpine) is next. (14 Dec) |
+| Order | Content and year one → design lock → overhauls → polish. (14 Dec) |
+| v1 content | All six Region Development areas (31 sites). The cave is decided after play test Batch B. |
+| Saves | Before v1, an overhaul may require a new game. Old saves and the F9 fixture saves can be retired. |
+| Play tests | Mark plays in two batches: after Areas 2–3, and after Areas 4–6. He can still look at any build in between. |
+| Hosting (later) | Mark's own web server (Python + PHP), not itch.io. |
+| Rollout detail | Deferred until after polish. |
 
-Found while reading, for the record:
-- The repo has no `DECISIONS.md` and no file called a GDD. `docs/Game Bible.md` was used as the GDD.
-- The README header still says 0.9.18.
-- **The source repo on GitHub is public.** Whether to make it private is open; see Open decisions.
+For the record: the source repo on GitHub is public (open decision 1).
 
 ---
 
 ## The phases at a glance
 
-| # | Phase | Roadmap area | Size | Gate to leave it |
-|---|---|---|---|---|
-| 0 | Freeze and Area 1 play test | — | S | Mark's Area 1 notes are in the tracker |
-| 1 | The safety net | A | L | The whole-game suites run, and every failure is either fixed or logged |
-| 2 | Overhauls | C | L | Suite green on the new code, with no functions lost |
-| 3 | Areas 2–3: Hollowpine Woods, Northern Line | B | M | Area gates pass, then **play test Batch A** |
-| 4 | Areas 4–5: Skull Lake North and South | B | M | Area gates pass |
-| 5 | Area 6: River and Swamp, and the cave decision | B | M | Area gate passes, then **play test Batch B** and the cave decision |
-| 6 | Year-one completeness and balance | D | M | A bot plays first day to first review; balance within targets |
-| 7 | v1 polish | D | L | Exit list below, and Mark would hand it to a friend |
-| 8 | Rollout to friends | D | S | Outline only; planned after Phase 7 |
-
-The phases run in this order. Phase 1 can begin while Mark plays Area 1 in Phase 0, because it adds tests and changes no gameplay.
+| # | Phase | Size | Gate to leave it |
+|---|---|---|---|
+| 1 | Areas 2–3, with the light net | L | Area gates pass, then **play test Batch A** |
+| 2 | Areas 4–5 | M | Area gates pass |
+| 3 | Area 6 and the cave decision | M | Area gate passes, then **play test Batch B** and the cave decision |
+| 4 | Year one complete and balanced | M | Year one plays from first day to first review |
+| 5 | **Design lock** | S | Mark signs the lock list |
+| 6 | Overhauls and the full net | L | Suite green on the new code, with nothing lost |
+| 7 | v1 polish | L | Mark would hand it to a friend |
+| 8 | Rollout to friends | S | Outline only |
 
 ---
 
-## Phase 0: Freeze and Area 1 play test
+## What counts as polish (held until Phase 7)
 
-**Goal:** stop adding features and get a clean starting point.
+These wait because they are wasted if the thing underneath changes:
+- the pixel font, UI frames in the area-sign style, and moving layouts to Containers
+- sound and music
+- onboarding tips, the control card and reducing the keys
+- the Settings screen
+- the voice read-through of every line
+- message-feed tuning, badge progress, credits
+- the friends' report tool, release builds and the update check
 
-- No new content or features until Phase 2 ends. Only crash fixes and real blockers.
-- Mark plays 0.10.48 (Lantern Meadows). Anything found goes in the tracker as usual. Those fixes are made in Phase 1, and each one is written as a whole-game check (see TESTING_PLAN, "How a fix becomes a test").
-- Housekeeping, all safe:
-  - Correct the README's version header.
-  - Add `.gdignore` to `wiki/` and `tracker_data/`. The export filter doesn't exclude them, so the wiki pictures and players' bug screenshots are probably packed into the exe.
-  - Delete the orphan `.uid` files.
-
-**Exit:** Mark's Area 1 notes are logged, and the tracker shows nothing open that blocks work.
-
----
-
-## Phase 1: The safety net (Area A)
-
-**Goal:** tests that check the whole game, so "does every job/door/favor work?" is answered by a machine, every time.
-
-Full specs are in TESTING_PLAN.md. They are built in this order, which follows the bug history:
-
-1. **Plumbing (T1).**
-   - Test tiers: fast, gate and nightly.
-   - Error-log scanning: any `SCRIPT ERROR` or `push_error` fails the run.
-   - Fail fast on content errors, and generate the table list instead of keeping two stale copies.
-   - Boot `main.tscn` headless. Today the scene layer is never loaded by any test.
-   - A recent-events log, which also serves F9 and later crash reports. It was already planned for polish; it moves forward here because the tests need it.
-   - A failure dumps the save, the events log and the bot's path.
-2. **The bot (T2):** a player-legal bot that walks with pathfinding and uses only the player's verbs, plus a stuck detector.
-3. **Job and site sweep (T3):** every job step in the game is finishable from where a player can stand. Every site can be declared open. No template text is left unfilled.
-4. **Favor and talk sweep (T4):** every favor and heart event runs end to end, on work days and days off. Each line matches its place, no leftover conversation shows, and no raw ids show.
-5. **World sweep (T5):**
-   - every door, room, gate and bed: enter, check the spawn, move, leave, and check the location state
-   - collapse and rescue from every kind of place
-   - reachability to every site, bed and spot, in all four seasons
-   - placed objects can't trap the ranger
-6. **Static soft-lock check (T6):** a Python graph check over the content tables. Every job is reachable from a new game, every needed item can be obtained, and every seasonal job has a window each year.
-7. **Save tests (T7):** a round trip at every checkpoint, file writes including a crash mid-write, and a check that a game continues the same after a reload.
-8. **Time and town year sim (T8):** a full 112-day town simulation covering shop hours against where people are, festivals, a clock that only moves forward, and the message feed rate.
-9. **Golden path bot (T9), first version:** from a new game, through First Days, to Area 1's last job, the Old Fire Road gate. It grows with each area.
-
-Balance sims (T10), soak (T11), UI smoke (T12) and visual diffs (T13) also live in TESTING_PLAN. T10 and T11 must exist before Phase 3. T12 lands in Phase 2 with the UI screen stack. T13 is optional, for Phase 7.
-
-**Exit criteria:**
-- `python tools/run_tests.py --tier fast` runs in under 3 minutes, `--tier gate` in under 20, and `--tier nightly` in under 2 hours.
-- T1–T9 are built and run on the current game.
-- Every failure they find is either fixed or logged in the tracker as a known failure, with an id in `tests/known_failures.json`. That list is empty, or holds only items Mark has accepted.
-- A scheduled nightly run on the lab machine writes a report the tracker's Dev page can show.
-- The old per-release test files still pass. They are not deleted until Phase 2 has moved their checks into the sweeps.
+These are **not** polish and go on as now:
+- each area's art (art requests per area, as now)
+- tracker fixes, crash fixes and blockers
+- tests
 
 ---
 
-## Phase 2: Overhauls (Area C)
+## The light net (built in Phase 1, alongside Stage 2)
 
-**Goal:** fix the code shapes that keep producing bugs, while the suite guards each step. A new game is allowed after each one.
+Only the parts that pay off on every area, and that don't depend on code we'll rebuild later:
 
-They are done in this order. Each is its own build with the suite green, and each is behavior-neutral unless it says otherwise.
+1. **Acceptance lines in every spec** (TESTING_PLAN, "Spec acceptance lines"), checked by the review step before each release commit.
+2. **T1 plumbing:**
+   - error-log scan (any `SCRIPT ERROR` fails the run)
+   - fail fast on content errors
+   - boot `main.tscn` headless
+   - the recent-events log
+   - test tiers `fast` and `gate`
+3. **T6 static soft-lock check** (Python, over the content tables): every job reachable from a new game, every needed item obtainable, every seasonal job with a window.
+4. **T2 bot and T3 job sweep:** every job, old and new, finished by a player-legal bot. This is the biggest recurring bug class, and every area adds jobs.
+5. **One gen script per area, not one per fix batch.** The content chain stays until O1, but it stops growing a link per tracker batch.
 
-### O1. One content pipeline (first, because every new area adds content)
+The rest of the net (T4 talk sweep, T5 world sweep, T7 saves, T8 year sim, T10–T12) is built in Phase 6, against the rebuilt systems. Building it now means writing it twice.
+
+---
+
+## Phases 1–3: Finish the locations
+
+**Goal:** build Areas 2–6 from the approved Region Development Spec, one area at a time.
+
+### The area gate (the same for every area)
+
+1. The acceptance lines in the area's spec all pass.
+2. The T6 static check passes, with the area's jobs in the graph.
+3. The T3 job sweep: every job in the game, the new ones included, is finished by the bot.
+4. The error log is clean and the full suite is green.
+5. The review step passes (CLAUDE.md, "How a job runs").
+6. A screenshot set is made for the batch play test.
+
+Reachability in every season, the world sweep, the golden path and balance join the gate in Phase 6, when those suites exist.
+
+### How each area runs
+1. Write the spec with acceptance lines, and the art request.
+2. Build with placeholders: the area's tests first, then content.
+3. Gate.
+4. Art drops in.
+5. Gate again.
+6. Email Mark a short status.
+
+### Phase 1: Areas 2 and 3, with the light net
+- **Light net first weeks:** acceptance lines, then T1, then T6, then T2/T3, built while Stage 2 is specced and its art is drawn.
+- **Area 2, Hollowpine Woods (H1–H5):**
+  - the sap camp (a seasonal craft)
+  - the kiln, which gives the bridge irons for Mend the bridge (the bridge gate, step 2)
+  - Cedar Knob tower and its radio
+  - Star Tarn (a collection over several nights)
+  - Hollowpine Halt
+- **Area 3, the Northern Line (N1–N5, N6 as a sealed door only):**
+  - the railway and railbed clearing
+  - the Ridge Cutting, the trestle and the signal lamp
+  - **the ghost train** event, with its badge
+  - the radio working from towers
+- **Exit:** both area gates pass. Then **play test Batch A**: Mark plays Areas 1–3, and the fixes are made before Phase 2.
+
+### Phase 2: Areas 4 and 5
+- **Area 4, Skull Lake North (K1–K3):** Hemlock Siding home, the handcar (rideable once the line is clear), and the cable ferry.
+- **Area 5, Skull Lake South (S1–S6):**
+  - the Patrol Hut cache, the barrens replant and the trailhead register (overdue hikers)
+  - the ford stones, lookout duty, and the suspension bridge
+- **Decision needed before Area 4:** "Getting back to town" (open decision 2).
+- **Exit:** both area gates pass.
+
+### Phase 3: Area 6 and the cave decision
+- **Area 6, River and Swamp (R1–R6):** the moose lick, footbridge piers, the peat, the boardwalk, the stilt shack's spring-flood upkeep, and Lantern Hummock, which ends with the cave rumour.
+- **Exit:** the area gate passes, then **play test Batch B**: Mark plays Areas 4–6.
+- **Then the cave decision.** It is in v1 only if the gate and Batch B are clean and Mark wants it. Otherwise it's the first thing after v1.
+
+---
+
+## Phase 4: Year one complete and balanced
+
+**Goal:** prove the whole year works as one game, not as 31 sites. Gameplay may still change here; this is the last phase where it should.
+
+Content checks from the Game Bible's year one:
+- the three mysteries can be finished: the last ranger's pages, the lighthouse and the wandering signs
+- the yearly review fires and can be retried
+- park status rises through every band
+- badges can be earned
+- festivals run all year
+- "missed things come back" holds for every dated event
+
+The work:
+- **Golden path (T9):** a bot plays day 1 to the first yearly review, with a stall detector.
+- **Balance:** Mark signs targets in `tests/balance_targets.json` (open decision 3), and `tuning.json` is tuned to meet them.
+- **Open design questions** that touch year one get answered (`docs/Open Questions.md`): the town's name, how the last ranger's story ends, how far romance goes, whether a controller is wanted. Each gets a suggested answer for Mark.
+
+**Exit:** the year-one bot reaches the review, balance is within targets, and Open Questions has nothing marked "needed by year one".
+
+---
+
+## Phase 5: Design lock
+
+**Goal:** agree what is settled, so the overhauls and polish build on solid ground.
+
+- The lab writes a **lock list**, one line per system: jobs, talk and favors, town and shops, places and travel, saves, UI screens, economy, each area.
+- Each line says "settled" or names what is still open.
+- Mark signs it. After the lock, a design change needs a reason, a note in the lock list, and a check on what it undoes in Phases 6–7.
+
+**Exit:** the lock list is signed, and nothing on it is open.
+
+---
+
+## Phase 6: Overhauls and the full net
+
+**Goal:** rebuild the insides of the settled systems, under a whole-game test net, so v1 doesn't keep producing the same bugs. Each overhaul is behavior-neutral unless it says otherwise, and a new game is allowed after each one.
+
+**First, the rest of the net:** T4 talk sweep, T5 world sweep, T7 saves, T8 year sim, T10 balance sims and T11 soak, written against today's code so each overhaul is checked against them. T12 UI smoke comes with O6.
+
+They are done in this order.
+
+### O1. One content pipeline
 - **Problem:**
   - There is a 19-deep subprocess chain of `gen_*.py` scripts. Some strip and re-add rows, some only add missing ids, and some rewrite whole tables.
   - Each script carries its own hard-coded version tag.
@@ -139,7 +210,7 @@ They are done in this order. Each is its own build with the suite green, and eac
   - `check_data.py` covers 100% of the tables.
   - Adding a site's rows is a documented 1-file or 2-file change.
 
-### O2. One location model (before five more areas of beds and rooms)
+### O2. One location model
 - **Problem:**
   - "Where am I" is spread across `location`, `in_town`, `town_inside`, `outdoor_pos`, `interior_pos` and `town_pos`.
   - The view switch is a hand-written branch.
@@ -205,109 +276,20 @@ They are done in this order. Each is its own build with the suite green, and eac
 **Not overhauled, on purpose:**
 - the baked-world format, chunks and bake determinism, which are tested and solid
 - the `TestCase` API
-- Jobs' "typed steps in data", which the Phase 4 rework already did
+- Jobs' "typed steps in data", which the jobs rework already did (game Phase 4, Nov)
 
-**Phase 2 exit criteria:**
+**Phase 6 exit criteria:**
 - O1–O6 are done.
+- The full area gate (TESTING_PLAN, "Area gate") passes for all six areas.
 - The whole suite is green, nightly included.
 - The old per-release test files are folded into the system sweeps or deleted with a note of what replaced them.
 - Mark gets one short build of "the same game, new insides" to confirm nothing he loves changed. That is a quick look, not a full play test.
 
 ---
 
-## Phases 3–5: Finish the locations (Area B)
-
-**Goal:** build Areas 2–6 from the approved Region Development Spec, one area at a time. **Each area ships only when its gate passes.**
-
-### The area gate (the same for every area)
-
-Full details are in TESTING_PLAN, "Area gate". In short:
-1. Static soft-lock check passes, with the area's jobs in the graph.
-2. Reachability: every new site, bed, note board, locker and job spot can be reached in all four seasons, at the point in the story when it should be.
-3. Job sweep: every new job is finished by the bot, legally.
-4. World sweep: every new door, room and bed.
-5. Golden path: a bot starting a new game reaches **this area's last job** with no stalls.
-6. Save round trip at each area checkpoint.
-7. Balance: every bed-to-bed leg in the area can be walked with the standard kit in each season without collapse, and the time the area takes is within the target range.
-8. The error log is clean and the full suite is green.
-9. A screenshot set is made for the batch play test.
-
-### How each area runs
-1. Write the art request.
-2. Build with placeholders: area tests first, then content.
-3. Gate.
-4. Art drops in.
-5. Gate again.
-6. Email Mark a short status. No play test needed per area.
-
-### Phase 3: Areas 2 and 3
-- **Area 2, Hollowpine Woods (H1–H5):** the sap camp (a seasonal craft), the kiln, Cedar Knob tower and its radio, Star Tarn (a collection over several nights), and Hollowpine Halt.
-- **Area 3, the Northern Line (N1–N5, N6 as a sealed door only):**
-  - the railway and railbed clearing
-  - the Ridge Cutting, the trestle and the signal lamp
-  - **the ghost train** event, with its badge
-  - the radio working from towers
-- **New tests this phase brings:**
-  - calendar events: the full moon before the October festival
-  - a multi-night collection that survives save and reload
-  - "radio hand-in from any tower"
-- **Exit:** both area gates pass. Then **play test Batch A**: Mark plays Areas 1–3 and logs notes, and the fixes are made before Phase 4.
-
-### Phase 4: Areas 4 and 5
-- **Area 4, Skull Lake North (K1–K3):** Hemlock Siding home, the handcar (rideable once the line is clear), and the cable ferry.
-- **Area 5, Skull Lake South (S1–S6):**
-  - the Patrol Hut cache, the barrens replant and the trailhead register (overdue hikers)
-  - the ford stones, lookout duty, and the suspension bridge
-- **New tests this phase brings:**
-  - vehicles: handcar, ferry, cart and canoe storage
-  - replanting that grows across seasons
-  - overdue-hiker search that never strands the bot
-- **Decision needed before Area 4:** "Getting back to town" (Region spec question 6, still open). Suggested answer: the handcar plus the cart on Station Road, with no new fast travel. See Open decisions.
-- **Exit:** both area gates pass.
-
-### Phase 5: Area 6 and the cave decision
-- **Area 6, River and Swamp (R1–R6):** the moose lick, footbridge piers, the peat, the boardwalk, the stilt shack's spring-flood upkeep, and Lantern Hummock, which ends with the cave rumour.
-- **Exit:**
-  - The area gate passes.
-  - The golden path bot plays from a new game to **R6** without stalling.
-  - **Play test Batch B**: Mark plays Areas 4–6.
-- **Then the cave decision.** It is in v1 only if all of these hold:
-  - (a) the gate and Batch B are clean;
-  - (b) Mark wants it after playing Area 6;
-  - (c) it fits as one map in the O2 registry.
-
-  Otherwise it is the first thing after v1.
-
 ---
 
-## Phase 6: Year-one completeness and balance
-
-**Goal:** prove the whole year works as one game, not as 31 sites.
-
-Content checks from the Game Bible's year one:
-- the three mysteries can be finished: the last ranger's pages, the lighthouse and the wandering signs
-- the yearly review fires and can be retried
-- park status rises through every band
-- badges can be earned
-- festivals run all year
-- "missed things come back" holds for every dated event
-
-The work:
-- **Golden path, full:** a bot plays day 1 to the first yearly review. It records hours played and the time each area took, and checks that no day passes with nothing to do on the main chain (the stall detector).
-- **Balance pass:**
-  - Mark signs off targets in `tests/balance_targets.json`: hours per area, money curve, how often collapses happen, and how many trips need a night out.
-  - Sims (T10) tune `tuning.json` until the targets are met.
-- **The Open Questions tuning list** (`docs/Open Questions.md`, "To tune after playing phase one") gets closed, with numbers.
-
-**Exit:**
-- The full-year bot finishes on 3 seeds with no stall.
-- Every target is within its range.
-- All three mysteries and the review are reached by the bot.
-- The Bible's year-one checklist is ticked.
-
----
-
-## Phase 7: v1 polish (Area D)
+## Phase 7: v1 polish
 
 Work these in parallel streams. Each stream has its own exit criteria.
 
@@ -343,10 +325,9 @@ Work these in parallel streams. Each stream has its own exit criteria.
 ### 7.4 Story and systems polish
 - Read through every player-facing line for voice: the Phase 7 Voice Guide and the Townsfolk Voice Sheets.
 - Make the message feed calm and readable. It has been a complaint 5 times. T8 has a rate rule.
-- Economy: what money buys over the year (the Phase 6 targets).
+- Economy: what money buys over the year (the Phase 4 targets).
 - Badges: show how close you are to each.
-- Clear any remaining "Open design questions" that touch year one: the town's name, how the last ranger's story ends, how far romance goes, and whether a controller is wanted. Each gets a suggested answer for Mark.
-- **Exit:** the Open Questions file has nothing marked "needed by year one".
+- **Exit:** every line has had a voice read-through, and the feed meets T8's rate rule.
 
 ### 7.5 Robustness for players
 - Release exports are built with debug tools behind a flag. **F1 is off for friends; F9 becomes the friends' report tool (7.6).**
@@ -405,7 +386,8 @@ Planned in detail after Phase 7. Known so far:
 |---|---|---|---|
 | 1 | Make the public GitHub source repo private? | Phase 8 | Yes. It holds spoilers, raw art and design docs. |
 | 2 | Getting back to town from the far areas (Region spec Q6) | Before Area 4 | The handcar along the line, plus the cart on Station Road. No new fast travel. |
-| 3 | Balance targets (hours per area, money curve, collapse rate) | Phase 6 start | Year one is about 26 h (Bible), shared out as Area 1 ~3 h, Areas 2–6 ~3.5–4.5 h each, with the rest as town and free play |
-| 4 | The cave in v1? | End of Phase 5 | Decide after Batch B, as above |
-| 5 | Version numbers for this road | Phase 1 | 0.11 = safety net, 0.12 = overhauls, 0.13–0.15 = areas, 0.16 = year one, 0.17 = polish. Mark's "1.0 = all phases" rule stands, so the friends' build is 0.17.x and called "v1" by name only. |
+| 3 | Balance targets (hours per area, money curve, collapse rate) | Phase 4 start | Year one is about 26 h (Bible), shared out as Area 1 ~3 h, Areas 2–6 ~3.5–4.5 h each, with the rest as town and free play |
+| 4 | The cave in v1? | End of Phase 3 | Decide after Batch B, as above |
+| 5 | Version numbers for this road | Next build | 0.11 = Areas 2–3, 0.12 = Areas 4–5, 0.13 = Area 6, 0.14 = year one and the lock, 0.15 = overhauls, 0.16 = polish; the friends' build is 0.16.x, called "v1" by name. This replaces the older map that kept 0.11–0.14 for the later regions (Phases 8–11 of docs/Roadmap.md), which now come after v1. |
 | 6 | Controller support in v1? | Phase 7 | No. Keyboard and mouse, as the Bible says. |
+| 7 | Do O1 (one content pipeline) early, before the areas? | Phase 1 start | No. One gen script per area is enough until the lock. Move O1 up only if the chain breaks again. |

@@ -1,6 +1,6 @@
 # Strange Ranger: Testing Plan
 
-12 Dec 2026 · goes with [ROADMAP.md](ROADMAP.md) · written at 0.10.48
+12 Dec 2026 · goes with [ROADMAP.md](ROADMAP.md) · written at 0.10.48 · build order reordered 14 Dec 2026
 
 This plan specifies a headless suite that tests **the whole game**, not single bugs. Each part below is ready to build. Priorities come from the tracker: 153 items, read in this session.
 
@@ -23,7 +23,7 @@ This plan specifies a headless suite that tests **the whole game**, not single b
 
 - **`python tools/run_tests.py`** runs, in order: the data check, the bake check (two bakes are identical and match the repo), the ring-one check, the wiki check, the Godot import, then `tests/run_tests.gd` headless. Keep all of it.
 - **`TestCase`** gives `check`/`equal`/`near` and `new_session()`/`new_first_days_session()`. Keep it.
-- **890 tests in 93 files**, most named per release. They keep running until Phase 2 folds their checks into the system suites below.
+- **890 tests in 93 files**, most named per release. They keep running until Phase 6 (overhauls) folds their checks into the system suites below.
 - **The useful seeds:**
   - `test_playthrough.gd`: a real-move walk, a repair, a sleep and a save round trip.
   - `test_regions.gd`: a BFS reachability check for 4 sites.
@@ -284,13 +284,13 @@ The player-legal bot plays the **main chain** from a new game, through First Day
 - **Pacing record:** for each area, game days, real hours at 1× speed, collapses, nights out and money. These go to the nightly report and T10.
 - **Seeds:** 1 seed in gate, 3 seeds in nightly. The Bible's shifting forage and weather must not break the chain.
 
-**Done when:** it reaches the newest built area's last job on 3 seeds. In Phase 6, the first yearly review.
+**Done when:** it reaches the newest built area's last job on 3 seeds. In Phase 4, the first yearly review.
 
 ---
 
-## T10. Balance sims: needs, economy, pacing (before Phase 3)
+## T10. Balance sims: needs, economy, pacing (Phase 6; targets from Phase 4)
 
-The targets live in `tests/balance_targets.json`, signed off by Mark in Phase 6. Before then they are only reported, not enforced.
+The targets live in `tests/balance_targets.json`, signed off by Mark in Phase 4. Before then they are only reported, not enforced.
 
 - **Trip sim.** For every pair of neighbouring beds (and the station to each area's first bed), in each season and weather, with the **standard kit** for that point in the story:
   - predicted energy and warmth on arrival, from tuning and ground speeds
@@ -331,6 +331,8 @@ The targets live in `tests/balance_targets.json`, signed off by Mark in Phase 6.
 
 ## The area gate
 
+**Until Phase 6 a lighter gate applies** (ROADMAP, "The area gate"): the spec's acceptance lines, T6, T3, a clean error log, the full suite and the review step. The full gate below applies from Phase 6, when every area is run through it once.
+
 An area ships only when **all** of these pass in `--tier gate` plus the area's nightly run:
 
 1. **T6:** the static soft-lock check, with the area's jobs and items in the graph.
@@ -339,7 +341,7 @@ An area ships only when **all** of these pass in `--tier gate` plus the area's n
 4. **T4:** any new people, favors or invitations.
 5. **T9:** the golden path from a new game reaches this area's last job on 3 seeds with no stall.
 6. **T7:** save round trip plus continue-equals-uninterrupted at the new checkpoint.
-7. **T10:** every bed-to-bed leg in the area can be done in all seasons. Hours for the area are reported (enforced from Phase 6).
+7. **T10:** every bed-to-bed leg in the area can be done in all seasons. Hours for the area are reported (enforced once T10 exists, in Phase 6).
 8. **T1:** a clean error log over the whole run. `known_failures.json` holds nothing from this area.
 9. **T13 set, or the screenshot script:** made for the batch play test.
 
@@ -349,14 +351,14 @@ Area-specific tests are added with each area (listed in ROADMAP Phases 3–5): t
 
 ## How a fix becomes a test
 
-Today each tracker fix adds a one-off test in a file named after the release. From Phase 1 on:
+Today each tracker fix adds a one-off test in a file named after the release. From now on:
 
 1. **First ask which invariant the bug broke.** Examples: "a step's spot must be reachable", "a line's place must match", "location state must agree".
 2. **Add that invariant to the system suite** (T3–T8), so it covers every job, line or door, not just this one.
 3. **Add the bug's own case only if the invariant can't express it.** Put it in the system's file (`tests/jobs/`, `tests/talk/`, `tests/world/`, `tests/save/`, `tests/town/`), never in a release-named file.
 4. **Put the tracker id in a comment** next to the check.
 
-In Phase 2, the 93 existing files are folded into that layout. Each file deleted is listed in the commit with what replaced it.
+In Phase 6, the 93 existing files are folded into that layout. Each file deleted is listed in the commit with what replaced it.
 
 ---
 
@@ -398,9 +400,10 @@ That one line covers every site, so the bug could not have come back on the next
 
 ## Build order
 
-1. **Phase 1:** T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 → T9 (Area 1).
-2. **Before Phase 3:** T10, T11.
-3. **During Phase 2:** T12 with O6. T7's crash mid-write passes with O5.
-4. **With each area:** extend T9 and add the area's own tests.
-5. **Phase 6:** T9 runs to the yearly review, and T10 targets are enforced.
-6. **Phase 7:** T13, plus all tiers run on the release export.
+Reordered 14 Dec 2026 with ROADMAP: content first, the full net after the design lock.
+
+1. **Phase 1 (the light net, alongside Stage 2):** acceptance lines → T1 → T6 → T2 → T3.
+2. **Phases 1–3:** the area's acceptance tests, and T3 and T6 grow with each area.
+3. **Phase 4:** T9 golden path to the yearly review; T10 targets signed by Mark.
+4. **Phase 6, before the overhauls:** T4, T5, T7, T8, T10, T11, then T12 with O6. T7's crash mid-write passes with O5. Every area then goes through the full area gate once.
+5. **Phase 7:** T13, plus all tiers run on the release export.
