@@ -185,8 +185,8 @@ def main():
             ref("items", m, "recipes/%s inputs" % r["id"])
         if r["station"] not in ("anywhere", "workbench", "fire"):
             problems.append("recipes/%s: station must be anywhere, workbench or fire" % r["id"])
-        if r.get("learned") not in ("start", "skill", "idea", "garden", "card", "book", "person", "job"):
-            problems.append("recipes/%s: learned must be start, skill, idea, garden, card, book, person or job" % r["id"])
+        if r.get("learned") not in ("start", "skill", "idea", "garden", "card", "book", "person", "job", "letter"):
+            problems.append("recipes/%s: learned must be start, skill, idea, garden, card, book, person, job or letter" % r["id"])
         if "tool" in r:
             ref("items", r["tool"], "recipes/%s tool" % r["id"])
         if "refit" in r:
@@ -287,14 +287,25 @@ def main():
             taught.add(r["id"])
         if r["learned"] == "book" and r["id"] not in taught:
             problems.append("recipes/%s: learned from a book, but no book teaches it" % r["id"])
+    # More Food (0.10.21): the family's recipe card comes in a parcel, one
+    # recipe a letter (scripts/needs/people.gd, _family_parcel).
+    for rid in ("pancakes", "chicken_noodle_soup", "potato_hash"):
+        if rid in data.get("recipes", {}):
+            taught.add(rid)
+    for r in data.get("recipes", {}).values():
+        if r["learned"] == "letter" and r["id"] not in ("pancakes", "chicken_noodle_soup", "potato_hash"):
+            problems.append("recipes/%s: learned by letter, but only the family parcel teaches by letter" % r["id"])
     for r in data.get("recipes", {}).values():
         if r["learned"] != "start" and r["id"] not in taught:
             problems.append("recipes/%s: learned by %s, but nothing teaches it" % (r["id"], r["learned"]))
     for r in items.values():
         if "family" in r and r["family"] not in items:
             problems.append("items/%s: family %s is not an item" % (r["id"], r["family"]))
-        if r["kind"] == "food" and r["id"] not in data.get("foods", {}):
-            problems.append("items/%s: a food needs a foods row" % r["id"])
+        # A food with no foods row is a box that opens or a staple for
+        # cooking (scripts/game/food.gd, before_eat): it must do one of those.
+        if r["kind"] == "food" and r["id"] not in data.get("foods", {}) and "opens" not in r \
+                and not any(r["id"] in rc["inputs"] for rc in data.get("recipes", {}).values()):
+            problems.append("items/%s: a food needs a foods row, something it opens into, or a recipe that uses it" % r["id"])
         if r["kind"] == "placeable" and "sprite" in r:
             pic(r["sprite"], "items/%s" % r["id"])
         pic(r["icon"], "items/%s icon" % r["id"])

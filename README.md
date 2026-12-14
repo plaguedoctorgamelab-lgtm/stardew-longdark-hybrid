@@ -135,6 +135,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.50 (13 December 2026): the data check runs clean again
+
+- No change in the game. `tools/check_data.py` had fallen behind the More Food build (0.10.21), so the full test run ended "TESTS FAILED" even with every game test passing. A food with no foods row is allowed again when the game has a use for it: a box that opens (the dozen cookies, the whole pie) or a staple for cooking that some recipe uses (rice, pasta, potatoes, ramen packets, the s'mores kit). "letter" is now a valid way to learn a recipe: the family's parcel teaches pancakes, chicken noodle soup and potato hash one letter at a time.
+
 ### 0.10.49 (13 December 2026): Lantern Meadows play test fixes (#156-#159)
 
 - **#156, the Hum Stones:** the hammer strikes a stone now, as X does (Mark tried the hammer and nothing happened). The stone beside the notice post was taking X as "read the notice"; the nearer of the two takes it now. A "Strike the stone" prompt by each stone, the job step says how ("press X at each stone, or strike it with the hammer"), and a quiet stone says to come back on a rainy night after dark.
