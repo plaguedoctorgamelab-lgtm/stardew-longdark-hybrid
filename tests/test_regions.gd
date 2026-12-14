@@ -162,6 +162,21 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 	t.check(s.regions.is_reached("hollowpine_woods"), "and the Hollowpine Woods are reached")
 
 
+func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
+	# 0.10.52: finding the broken bridge stays a Lantern Meadows job; mending
+	# it waits until the Old Fire Road is open.
+	var s := TestCase.new_session()
+	_start_done(s)
+	s.jobs.add("find_bridge", "given")
+	s.jobs.known["find_bridge"]["finished"] = true
+	s.jobs.update(true)
+	t.check(not s.jobs.known.has("mend_bridge"), "the bridge found: no mending yet")
+	s.jobs.add("rg_fire_road", "given")
+	s.jobs.known["rg_fire_road"]["finished"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.known.has("mend_bridge"), "the fire road open: the Chief sends the bridge job")
+
+
 func test_the_weekly_supply_drop(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var inv: Inventory = s.structures.chests["ranger_station"]

@@ -120,7 +120,8 @@ func _on_job_done(key: String) -> void:
 			reached[nxt] = today()
 			s().message.emit(_t("rg_area_reached", {"area": _t(str(_areas[i + 1]["name"]))}))
 		if key == "rg_fire_road":
-			s().note_read.emit(_t("rg_fire_road_done"))
+			# Mend the bridge waits for the road (0.10.52): say it's come in.
+			s().note_read.emit(_t("rg_fire_road_done_bridge" if s().jobs.is_done("find_bridge") else "rg_fire_road_done"))
 		changed.emit()
 	# The bridge brings the far bank's jobs: say they hold nothing up, and
 	# what opens the way north (tracker #159).

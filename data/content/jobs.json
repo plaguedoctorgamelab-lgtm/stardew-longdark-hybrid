@@ -1006,7 +1006,7 @@
    "name": "jn_mend_bridge",
    "note": "jnote_mend_bridge",
    "size": "medium",
-   "appears": "job_done:find_bridge",
+   "appears": "job_done:find_bridge and job_done:rg_fire_road",
    "steps": [
     {
      "kind": "pack",
@@ -1042,7 +1042,8 @@
    "handy": [
     "hammer"
    ],
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_landing",
@@ -1051,7 +1052,7 @@
    "name": "jn_open_landing",
    "note": "jnote_open_landing",
    "size": "large",
-   "appears": "job_done:mend_bridge or site_found:river_landing",
+   "appears": "job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1110,7 +1111,8 @@
    "on_add": {
     "rumor": "dusk_river_landing"
    },
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "_bg": "0.10.52"
   },
   {
    "id": "build_canoe",
@@ -1262,7 +1264,7 @@
    "name": "jn_open_hollow_giant",
    "note": "jnote_open_hollow_giant",
    "size": "large",
-   "appears": "job_done:mend_bridge or site_found:hollow_giant",
+   "appears": "job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1317,7 +1319,8 @@
    "on_add": {
     "rumor": "hollow_giant"
    },
-   "_6b": "0.9.10"
+   "_6b": "0.9.10",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_beaver_ponds",
@@ -1326,7 +1329,7 @@
    "name": "jn_open_beaver_ponds",
    "note": "jnote_open_beaver_ponds",
    "size": "large",
-   "appears": "job_done:mend_bridge or site_found:beaver_ponds",
+   "appears": "job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1381,7 +1384,8 @@
    "on_add": {
     "rumor": "beaver_ponds"
    },
-   "_6b": "0.9.10"
+   "_6b": "0.9.10",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_birch_point",
@@ -1390,7 +1394,7 @@
    "name": "jn_open_birch_point",
    "note": "jnote_open_birch_point",
    "size": "large",
-   "appears": "far:wave:2 or site_found:birch_point",
+   "appears": "far:wave:2 or site_found:birch_point and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1445,7 +1449,8 @@
    "on_add": {
     "rumor": "birch_point"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_jawbone_campground",
@@ -1454,7 +1459,7 @@
    "name": "jn_open_jawbone_campground",
    "note": "jnote_open_jawbone_campground",
    "size": "large",
-   "appears": "far:wave:2 or site_found:jawbone_campground",
+   "appears": "far:wave:2 or site_found:jawbone_campground and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1509,7 +1514,8 @@
    "on_add": {
     "rumor": "jawbone_campground"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_hemlock_tower",
@@ -1518,7 +1524,7 @@
    "name": "jn_open_hemlock_tower",
    "note": "jnote_open_hemlock_tower",
    "size": "large",
-   "appears": "far:wave:2 or site_found:hemlock_tower",
+   "appears": "far:wave:2 or site_found:hemlock_tower and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1573,7 +1579,8 @@
    "on_add": {
     "rumor": "hemlock_tower"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_left_eye_island",
@@ -1582,7 +1589,7 @@
    "name": "jn_open_left_eye_island",
    "note": "jnote_open_left_eye_island",
    "size": "large",
-   "appears": "far:wave:2 or site_found:left_eye_island",
+   "appears": "far:wave:2 or site_found:left_eye_island and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1632,7 +1639,8 @@
    "on_add": {
     "rumor": "left_eye_island"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_upfalls",
@@ -1641,7 +1649,7 @@
    "name": "jn_open_upfalls",
    "note": "jnote_open_upfalls",
    "size": "large",
-   "appears": "far:wave:2 or site_found:upfalls",
+   "appears": "far:wave:2 or site_found:upfalls and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1696,7 +1704,8 @@
    "on_add": {
     "rumor": "upfalls"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_wisp_fen",
@@ -1705,7 +1714,7 @@
    "name": "jn_open_wisp_fen",
    "note": "jnote_open_wisp_fen",
    "size": "large",
-   "appears": "far:wave:2 or site_found:wisp_fen",
+   "appears": "far:wave:2 or site_found:wisp_fen and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1760,7 +1769,8 @@
    "on_add": {
     "rumor": "wisp_fen"
    },
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_sprite_market",
@@ -1769,7 +1779,7 @@
    "name": "jn_open_sprite_market",
    "note": "jnote_open_sprite_market",
    "size": "large",
-   "appears": "far:wave:3 or site_found:sprite_market",
+   "appears": "far:wave:3 or site_found:sprite_market and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1824,7 +1834,8 @@
    "on_add": {
     "rumor": "sprite_market"
    },
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_raccoon_camp",
@@ -1833,7 +1844,7 @@
    "name": "jn_open_raccoon_camp",
    "note": "jnote_open_raccoon_camp",
    "size": "large",
-   "appears": "far:wave:3 or site_found:raccoon_camp",
+   "appears": "far:wave:3 or site_found:raccoon_camp and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1888,7 +1899,8 @@
    "on_add": {
     "rumor": "raccoon_camp"
    },
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_elf_post",
@@ -1897,7 +1909,7 @@
    "name": "jn_open_elf_post",
    "note": "jnote_open_elf_post",
    "size": "large",
-   "appears": "far:wave:3 or site_found:elf_post",
+   "appears": "far:wave:3 or site_found:elf_post and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -1952,7 +1964,8 @@
    "on_add": {
     "rumor": "elf_post"
    },
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_ring_of_nine",
@@ -1961,7 +1974,7 @@
    "name": "jn_open_ring_of_nine",
    "note": "jnote_open_ring_of_nine",
    "size": "large",
-   "appears": "far:wave:3 or site_found:ring_of_nine",
+   "appears": "far:wave:3 or site_found:ring_of_nine and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -2011,7 +2024,8 @@
    "on_add": {
     "rumor": "ring_of_nine"
    },
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_teeth",
@@ -2020,7 +2034,7 @@
    "name": "jn_open_teeth",
    "note": "jnote_open_teeth",
    "size": "large",
-   "appears": "far:wave:3 or site_found:teeth",
+   "appears": "far:wave:3 or site_found:teeth and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -2075,7 +2089,8 @@
    "on_add": {
     "rumor": "teeth"
    },
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_right_eye_island",
@@ -2084,7 +2099,7 @@
    "name": "jn_open_right_eye_island",
    "note": "jnote_open_right_eye_island",
    "size": "large",
-   "appears": "far:wave:4 or site_found:right_eye_island",
+   "appears": "far:wave:4 or site_found:right_eye_island and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -2134,7 +2149,8 @@
    "on_add": {
     "rumor": "right_eye_island"
    },
-   "_6b": "0.9.14"
+   "_6b": "0.9.14",
+   "_bg": "0.10.52"
   },
   {
    "id": "open_nose_island",
@@ -2143,7 +2159,7 @@
    "name": "jn_open_nose_island",
    "note": "jnote_open_nose_island",
    "size": "large",
-   "appears": "far:wave:4 or site_found:nose_island",
+   "appears": "far:wave:4 or site_found:nose_island and job_done:mend_bridge",
    "steps": [
     {
      "kind": "pack",
@@ -2188,7 +2204,8 @@
    "on_add": {
     "rumor": "nose_island"
    },
-   "_6b": "0.9.14"
+   "_6b": "0.9.14",
+   "_bg": "0.10.52"
   },
   {
    "id": "piece_pond_dock",

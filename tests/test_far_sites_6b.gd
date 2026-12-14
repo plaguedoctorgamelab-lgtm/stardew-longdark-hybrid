@@ -64,11 +64,21 @@ func test_wave_one_jobs_come_after_the_bridge(t: TestCase) -> void:
 		t.check(s.jobs.known.has(id), "%s reaches the clipboard once the bridge is mended" % id)
 
 
-func test_a_site_found_early_puts_its_job_up(t: TestCase) -> void:
+func test_a_site_found_early_waits_for_the_bridge(t: TestCase) -> void:
+	# 0.10.52: found by the ford, the ice or the canoe, a far site's job waits
+	# until the bridge is mended.
 	var s := TestCase.new_session()
-	s.sites_found["beaver_ponds"] = true
+	for id: String in ["beaver_ponds", "river_landing", "birch_point"]:
+		s.sites_found[id] = true
 	s.jobs.update(true)
-	t.check(s.jobs.known.has("open_beaver_ponds"), "found by wandering: the job is up")
+	for id: String in ["open_beaver_ponds", "open_landing", "open_birch_point"]:
+		t.check(not s.jobs.known.has(id), "%s: found early, but no job before the bridge" % id)
+	s.jobs.add("mend_bridge", "given")
+	s.debug_far_bank("bridge")
+	s.jobs.known["mend_bridge"]["finished"] = true
+	s.jobs.update(true)
+	for id: String in ["open_beaver_ponds", "open_landing", "open_birch_point"]:
+		t.check(s.jobs.known.has(id), "%s comes in once the bridge is mended" % id)
 
 
 func test_the_hollow_giant_is_a_shelter(t: TestCase) -> void:

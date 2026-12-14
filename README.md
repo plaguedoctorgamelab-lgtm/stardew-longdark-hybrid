@@ -135,6 +135,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.12.x to 0.15.x | Phases 9 to 12, one region each |
 | 1.0.0 | every phase done |
 
+### 0.10.52 (14 December 2026): the bridge waits for the Hollowpine Woods
+
+- **Mend the bridge comes later:** finding the broken Old Bridge is still a Lantern Meadows job, but the Chief only sends the job to mend it once the Old Fire Road is open and the Hollowpine Woods are reached. When Stage 2 is built it will need the old bridge irons from the Charcoal Kiln (H2) instead.
+- **The far bank's jobs wait for the bridge:** the summer ford, the winter ice and the canoe still cross, and nothing over there is walled off, but finding a far-bank site no longer puts its job on the clipboard. Sites found early bring their jobs in the day the bridge is mended. This changes the Region Development Spec's answer 2 ("the far bank is open early"). Saves that already have the bridge or its jobs keep them.
+
 ### 0.10.51 (14 December 2026): Lantern Meadows play test fixes (#160-#162)
 
 - **#161, Bev's window stones:** Bev wouldn't take the three stones. Her row only offered favor things (keys, parcels), and Give leaves out anything a job wants, so ordinary things like stones had no way in. Her row now offers "Bev, I brought the stones." Any favor that asks for an ordinary thing works the same way.

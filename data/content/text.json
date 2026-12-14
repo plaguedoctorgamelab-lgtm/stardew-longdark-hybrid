@@ -4585,11 +4585,6 @@
    "placeholder": true
   },
   {
-   "id": "jdone_find_bridge",
-   "text": "The bridge is out: a gap you can't cross. That's beyond you for now, and that's all right.",
-   "placeholder": true
-  },
-  {
    "id": "js_tidy_station",
    "text": "Tidy the station: the desk, the shelf, the boots",
    "placeholder": true
@@ -23792,6 +23787,16 @@
    "id": "hint_x_hum_stone",
    "text": "X: strike the stone",
    "_fx51": "0.10.51"
+  },
+  {
+   "id": "jdone_find_bridge",
+   "text": "The bridge is out: a gap you can't cross, and the old irons that held it are gone. That's beyond you for now, and that's all right.",
+   "_bg": "0.10.52"
+  },
+  {
+   "id": "rg_fire_road_done_bridge",
+   "text": "The Chief, on the radio: \"Road's open? Good work. Hollowpine Woods is next: the Old Fire Road runs north to it. And that bridge over the Dusk River: I've put it on your clipboard. Time we got the far bank back.\"",
+   "_bg": "0.10.52"
   }
  ]
 }
