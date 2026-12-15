@@ -23734,11 +23734,6 @@
    "_rg": "0.10.48"
   },
   {
-   "id": "rg_bird_7",
-   "text": "Some sparrows",
-   "_rg": "0.10.48"
-  },
-  {
    "id": "area_sub_northern_line",
    "text": "{park}, the old railway",
    "_rg": "0.10.48"
@@ -23797,6 +23792,11 @@
    "id": "rg_fire_road_done_bridge",
    "text": "The Chief, on the radio: \"Road's open? Good work. Hollowpine Woods is next: the Old Fire Road runs north to it. And that bridge over the Dusk River: I've put it on your clipboard. Time we got the far bank back.\"",
    "_bg": "0.10.52"
+  },
+  {
+   "id": "rg_bird_7",
+   "text": "A sparrow",
+   "_fx53": "0.10.53"
   }
  ]
 }

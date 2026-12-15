@@ -86,7 +86,9 @@ def bake(R, G, otypes, r1_rect):
             if not R.inside(*t) or _in_structure(R, t):
                 continue
             g = R.ground[t[1]][t[0]]
-            if g in ("deep_water", "lake", "rock", "railbed"):
+            # The road cuts through rock: the ridge north of the gate is
+            # solid rock right across the park (tracker #164).
+            if g in ("deep_water", "lake", "railbed"):
                 continue
             k = R.objects.get(t, "")
             if k and not _clearable(k):

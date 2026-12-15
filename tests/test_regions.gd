@@ -50,6 +50,18 @@ func test_the_map_has_the_railbed_and_the_fire_road(t: TestCase) -> void:
 	var gate: Array = s.world.meta["trail_job_points"]["fire_road_gate"]
 	t.equal(s.world.ground_at(Vector2i(int(gate[0]), int(gate[1]))), "trail", "the Old Fire Road is an old road at its gate")
 	t.check((s.world.meta["trail_job_points"]["fire_road_first"] as Array).size() >= 3, "deadfall lies across its first stretch")
+	# Tracker #164: the road cuts through the rock north of the gate. Every
+	# row from the gate to the end of the first stretch has road on it.
+	var gap_rows: Array[int] = []
+	for y in range(1150, int(gate[1])):
+		var road := false
+		for x in range(0, 60):
+			if s.world.ground_at(Vector2i(x, y)) == "trail":
+				road = true
+				break
+		if not road:
+			gap_rows.append(y)
+	t.equal(gap_rows, [] as Array[int], "no row of the Old Fire Road's first stretch is cut off")
 
 
 func test_the_new_sites_are_on_the_land(t: TestCase) -> void:
@@ -175,6 +187,27 @@ func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
 	s.jobs.known["rg_fire_road"]["finished"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("mend_bridge"), "the fire road open: the Chief sends the bridge job")
+
+
+func test_a_badgers_digging_does_not_cut_the_trail(t: TestCase) -> void:
+	# Tracker #163: a hole the badgers dig in the trail is a hole to fill, not
+	# a break that leaves every site past it unjoined.
+	var s := TestCase.new_session()
+	var home := Vector2i(s.door_front("ranger_station"))
+	var before: Dictionary = s._trail_reach_from(home)
+	var outlook := s.site_reached("outlook")
+	var hole := Vector2i.ZERO
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(2, 0), Vector2i(0, 2)]:
+		if s.world.ground_at(home + d) == "trail":
+			hole = home + d
+			break
+	t.check(hole != Vector2i.ZERO, "trail by the station door")
+	s.park.diggings[hole] = ""
+	s.world.set_ground(hole, "dug_earth")
+	s._reach_cache.clear()
+	t.equal(s._trail_reach_from(home).size(), before.size(), "the station's trail reaches as far with a badgers' hole in it")
+	t.equal(s.site_reached("outlook"), outlook, "the Scenic Outlook stays as joined as it was")
+	t.check(outlook, "the outlook is joined in a new game")
 
 
 func test_the_weekly_supply_drop(t: TestCase) -> void:

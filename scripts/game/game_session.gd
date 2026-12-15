@@ -3913,6 +3913,15 @@ func _watch_visits() -> void:
 			break
 
 
+## The ground a trail search sees: a badgers' digging is still the trail, a
+## hole to fill and not a break that cuts every site past it off (tracker #163).
+func trail_ground_at(t: Vector2i) -> String:
+	var g := world.ground_at(t)
+	if g == "dug_earth" and park.diggings.has(t):
+		return "trail"
+	return g
+
+
 ## Steps along trail, boardwalk and short fords from tile a to every trail
 ## tile it joins: {tile: steps}. The same ground site_reached walks on.
 func _trail_steps_from(a: Vector2i) -> Dictionary:
@@ -3930,7 +3939,7 @@ func _trail_steps_from(a: Vector2i) -> Dictionary:
 			var n := t + d
 			if steps.has(n) or world.is_solid(n):
 				continue
-			var g := world.ground_at(n)
+			var g := trail_ground_at(n)
 			var r := 0
 			if g == "shallows":
 				r = int(run[t]) + 1
@@ -5206,7 +5215,7 @@ func trail_joins(a: Vector2i, b: Vector2i, margin: int) -> bool:
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var box := Rect2i(Vector2i(mini(a.x, b.x), mini(a.y, b.y)), Vector2i(absi(a.x - b.x) + 1, absi(a.y - b.y) + 1)).grow(margin)
 	var ok := false
-	if grounds.has(world.ground_at(a)) and not world.is_solid(a):
+	if grounds.has(trail_ground_at(a)) and not world.is_solid(a):
 		var seen := {a: true}
 		var queue: Array[Vector2i] = [a]
 		var head := 0
@@ -5217,7 +5226,7 @@ func trail_joins(a: Vector2i, b: Vector2i, margin: int) -> bool:
 				var n := t + d
 				if seen.has(n) or not box.has_point(n) or world.is_solid(n):
 					continue
-				var g := world.ground_at(n)
+				var g := trail_ground_at(n)
 				if not grounds.has(g) and g != "shallows":
 					continue
 				seen[n] = true
@@ -5259,7 +5268,7 @@ func trail_reach_near(from: Vector2, to: Vector2, r: int) -> bool:
 func _trail_reach_from(a: Vector2i) -> Dictionary:
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var ford_max := tuning.integer("sites.ford_max_tiles")
-	if world.is_solid(a) or not grounds.has(world.ground_at(a)):
+	if world.is_solid(a) or not grounds.has(trail_ground_at(a)):
 		return {}
 	var best := {a: 0}   # tile -> fewest shallows waded in a row to get there
 	var queue: Array = [[a, 0]]
@@ -5273,7 +5282,7 @@ func _trail_reach_from(a: Vector2i) -> Dictionary:
 			var n := t + d
 			if world.is_solid(n):
 				continue
-			var g := world.ground_at(n)
+			var g := trail_ground_at(n)
 			var r := 0
 			if g == "shallows":
 				r = run + 1

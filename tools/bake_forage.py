@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORAGE = os.path.join(ROOT, "data", "content", "forage.json")
 MAGIC = os.path.join(ROOT, "data", "content", "spoiler_magic.json")
 TUNING = os.path.join(ROOT, "data", "tuning", "tuning.json")
+REGION_SITES = os.path.join(ROOT, "data", "content", "region_sites.json")
+JOB_SPOTS = os.path.join(ROOT, "data", "content", "job_spots.json")
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 NEAR_TRAIL = 3
@@ -76,6 +78,37 @@ def _open_tiles(R, reach):
     return sorted(t for t in reach if t not in covered)
 
 
+def _site_pieces():
+    """Tiles the Region Development sites put things on (see bake)."""
+    out = []
+    if not os.path.exists(REGION_SITES):
+        return out
+    with open(REGION_SITES, encoding="utf-8") as f:
+        sites = json.load(f)["rows"]
+    with open(JOB_SPOTS, encoding="utf-8") as f:
+        spots = {r["id"]: r for r in json.load(f)["rows"]}
+    for r in sites:
+        if not r.get("spot"):
+            continue
+        sx, sy = int(r["spot"][0]), int(r["spot"][1])
+        out.append((sx, sy))
+        na = r.get("notice_at", [-3, -2])
+        out.append((sx + int(na[0]), sy + int(na[1])))
+        for pr in r.get("props", []):
+            at = pr.get("at")
+            if at:
+                out.append((sx + int(at[0]), sy + int(at[1])))
+    for r in spots.values():
+        if not r.get("_rg") or r.get("where") != "outdoor":
+            continue
+        x0, y0 = int(r["pos"][0]), int(r["pos"][1])
+        w, h = (r.get("size") or [1, 1])
+        for yy in range(y0, y0 + int(h)):
+            for xx in range(x0, x0 + int(w)):
+                out.append((xx, yy))
+    return out
+
+
 def bake(R, out_dir, seed, start):
     with open(FORAGE, encoding="utf-8") as f:
         forage = json.load(f)["rows"]
@@ -98,6 +131,13 @@ def bake(R, out_dir, seed, start):
         for oy in range(-2, 3):
             for ox in range(-2, 3):
                 keep_clear.add((int(p[0]) + ox, int(p[1]) + oy))
+    # The Region Development sites' own pieces keep clear too: the spot, its
+    # notice post, its props (the Hum Stones) and its job spots (the hide),
+    # so forage never sits on something solid (0.10.53).
+    for p in _site_pieces():
+        for oy in range(-1, 2):
+            for ox in range(-1, 2):
+                keep_clear.add((p[0] + ox, p[1] + oy))
     # Tiles within NEAR_TRAIL of a trail: casual walks pass these.
     near = set()
     for y in range(R.H):

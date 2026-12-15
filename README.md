@@ -139,6 +139,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.10.53 (14 December 2026): the bird blind opens, and the Old Fire Road gets through the rock (#163, #164)
+
+- **#164, the Old Fire Road ran into rock:** just north of the gate, a ridge of solid rock crosses the whole park, and the line that lays the road skipped rock tiles, so the road stopped dead at a wall. The road now cuts through the ridge (11 tiles, `tools/ring_lines.py`). Saves get the cut when they load.
+- **#163, the Meadow Bird Blind wouldn't open:** the badgers had dug holes in the trail (one right outside the station door), and each hole counted as a break. Everything past it stopped counting as joined to the station, so "Join it to the park's trails" never ticked, even with a trail dug all the way to the hide. X then said only "The bird log is full". A badgers' hole is now still the trail when sites are joined: a hole to fill, not a break. Saves with holes in their trails count as joined again; the holes are still there to fill.
+- Forage spots keep clear of the new sites' pieces (the Hum Stones, notice posts, the bird hide, the anglers' dock), so the rebake for #164 couldn't put wildflowers under a Hum Stone (`tools/bake_forage.py`). Like any rebake, it reshuffles where forage grows.
+- The hide's bird log says "A sparrow goes past the slot" (it was "Some sparrows goes").
+
 ### 0.10.52 (14 December 2026): the bridge waits for the Hollowpine Woods
 
 - **Mend the bridge comes later:** finding the broken Old Bridge is still a Lantern Meadows job, but the Chief only sends the job to mend it once the Old Fire Road is open and the Hollowpine Woods are reached. When Stage 2 is built it will need the old bridge irons from the Charcoal Kiln (H2) instead.
