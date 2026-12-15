@@ -783,7 +783,7 @@ func _elf_doors(item: String) -> void:
 func post_shelters() -> Array:
 	var g := s()
 	var out := []
-	for id: String in ["ranger_station", "test_cabin", "static_tower", "hollow_giant", "hemlock_tower"]:
+	for id: String in ["ranger_station", "test_cabin", "static_tower", "hollow_giant", "hemlock_tower", "cedar_knob", "hollowpine_halt"]:
 		if id == "ranger_station" or g.structures.is_open(id):
 			out.append(id)
 	return out

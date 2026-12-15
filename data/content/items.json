@@ -3570,6 +3570,54 @@
    "stack": 1,
    "icon": "item_gate_key",
    "_rg": "0.10.48"
+  },
+  {
+   "id": "bridge_irons",
+   "name": "item_bridge_irons",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_bridge_irons",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "line_key",
+   "name": "item_line_key",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_line_key",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "aerial_wire",
+   "name": "item_aerial_wire",
+   "kind": "material",
+   "stack": 5,
+   "icon": "item_aerial_wire",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_bucket",
+   "name": "item_sap_bucket",
+   "kind": "material",
+   "stack": 8,
+   "icon": "item_sap_bucket",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "maple_syrup",
+   "name": "item_maple_syrup",
+   "kind": "food",
+   "stack": 10,
+   "icon": "item_maple_syrup",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "tarn_chart",
+   "name": "item_tarn_chart",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_tarn_chart",
+   "_hw": "0.11.0"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

@@ -13,7 +13,7 @@ extends RefCounted
 const MYSTERIES: Array[String] = ["ranger", "lighthouse", "signs"]
 const STAMPS: Array[String] = ["sites", "map", "visitors", "upkeep", "wildlife"]
 const LANDING := "nose_landing"
-const SHELTERS: Array[String] = ["test_cabin", "static_tower", "hollow_giant", "hemlock_tower"]
+const SHELTERS: Array[String] = ["test_cabin", "static_tower", "hollow_giant", "hemlock_tower", "cedar_knob", "hollowpine_halt"]
 
 var _s: WeakRef
 var content: ContentDB

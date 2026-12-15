@@ -176,7 +176,8 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 
 func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
 	# 0.10.52: finding the broken bridge stays a Lantern Meadows job; mending
-	# it waits until the Old Fire Road is open.
+	# it waits for Hollowpine. 0.11.0 (the bridge gate, step 2): for the
+	# Charcoal Kiln's bridge irons (test_hollowpine has the rest).
 	var s := TestCase.new_session()
 	_start_done(s)
 	s.jobs.add("find_bridge", "given")
@@ -186,7 +187,11 @@ func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
 	s.jobs.add("rg_fire_road", "given")
 	s.jobs.known["rg_fire_road"]["finished"] = true
 	s.jobs.update(true)
-	t.check(s.jobs.known.has("mend_bridge"), "the fire road open: the Chief sends the bridge job")
+	t.check(not s.jobs.known.has("mend_bridge"), "the fire road open: not yet, the irons are in Hollowpine")
+	s.jobs.add("open_charcoal_kiln", "given")
+	s.jobs.known["open_charcoal_kiln"]["finished"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.known.has("mend_bridge"), "the kiln done: the Chief sends the bridge job")
 
 
 func test_a_badgers_digging_does_not_cut_the_trail(t: TestCase) -> void:

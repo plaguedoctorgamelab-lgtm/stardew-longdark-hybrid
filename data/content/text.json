@@ -14594,11 +14594,6 @@
    "_7b": "0.10.3"
   },
   {
-   "id": "item_star_chart",
-   "text": "Star chart",
-   "_7b": "0.10.3"
-  },
-  {
    "id": "item_hearty_stew",
    "text": "Hearty stew",
    "_7b": "0.10.3"
@@ -15226,11 +15221,6 @@
   {
    "id": "item_desc_bird_list",
    "text": "A little list to tick off the birds you see.",
-   "_7b": "0.10.3"
-  },
-  {
-   "id": "item_desc_star_chart",
-   "text": "The night sky, mapped. For clear nights at the outlook.",
    "_7b": "0.10.3"
   },
   {
@@ -22055,6 +22045,16 @@
    "_tt": "0.10.39"
   },
   {
+   "id": "item_star_chart",
+   "text": "Star chart",
+   "_7b": "0.10.3"
+  },
+  {
+   "id": "item_desc_star_chart",
+   "text": "The night sky, mapped. For clear nights at the outlook.",
+   "_7b": "0.10.3"
+  },
+  {
    "id": "te_today",
    "text": "today",
    "_te": "0.10.22"
@@ -23795,13 +23795,664 @@
   },
   {
    "id": "rg_fire_road_done_bridge",
-   "text": "The Chief, on the radio: \"Road's open? Good work. Hollowpine Woods is next: the Old Fire Road runs north to it. And that bridge over the Dusk River: I've put it on your clipboard. Time we got the far bank back.\"",
-   "_bg": "0.10.52"
+   "text": "The Chief, on the radio: \"Road's open? Good work. Hollowpine Woods is next: the Old Fire Road runs north to it. And that bridge over the Dusk River: it needs its old irons. The charcoal burners in Hollowpine used to keep a stack. Find the kiln.\"",
+   "_bg": "0.10.52",
+   "_hw_text": "0.11.0"
   },
   {
    "id": "rg_bird_7",
    "text": "A sparrow",
    "_fx53": "0.10.53"
+  },
+  {
+   "id": "structure_cedar_knob",
+   "text": "Cedar Knob Fire Tower",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "structure_hollowpine_halt",
+   "text": "Hollowpine Halt",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "repair_step_platform",
+   "text": "Platform",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_ledger_story",
+   "text": "The charcoal burners' ledger, found in the Charcoal Kiln's ash pit: cords of wood and sacks of charcoal, and in the margins their notes. \"Owls loud tonight.\" \"Snow on the Knob.\" \"Saw the stars in the little tarn again. Joe won't go up there.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_ledger_label",
+   "text": "The burners' ledger, in the Log",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jt_r_unlock_report_in",
+   "text": "Report in: at any fire tower's radio, the Chief hears what you've finished",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_day",
+   "text": "A small dark pool in the pines, ringed with mossy stones. Just water, by day. The notice said to come on a clear night.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_cloud",
+   "text": "Clouds over the tarn: the water shows nothing but dark. A clear night, then.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_moon",
+   "text": "The full moon lies on the water and washes everything else out. Another night.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_early",
+   "text": "Not dark enough yet. The stars come into the tarn after nine.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_today",
+   "text": "You've copied tonight's page already. The tarn's stars don't change till tomorrow night.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_page",
+   "text": "The water is full of stars, bright and close, and none of them are the sky's. You copy what you see. (Page {n} of {of})",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_full",
+   "text": "The fifth page. Laid side by side, the last stars make a shape: an old railway lamp, its light pointing north up the hill, to the Halt. The chart goes in the Log.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_done",
+   "text": "The tarn's stars, the ones from the chart. They're still not the sky's.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_tarn_not_yet",
+   "text": "The notice post first: the tarn's job is written there.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_sap_none",
+   "text": "A tapped maple, spout and bucket. The sap only runs in early spring, the first two weeks.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_sap_got",
+   "text": "The bucket's full of thin sweet sap. You swap it for an empty one.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_sap_today",
+   "text": "This tree's given its bucket today. Tomorrow.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_sap_no_job",
+   "text": "The sap's running, drip by drip. The Sugaring Off job on your clipboard says what to do with it.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_boil_need",
+   "text": "The evaporator takes 4 buckets of sap and 6 firewood. You have {sap} buckets and {wood} firewood.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_boil_done",
+   "text": "Three hours of stoking and stirring, the shack full of sweet steam, and the sap boils down to two jars of dark amber syrup.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_boil_idle",
+   "text": "The sugar shack's evaporator, cold till the sap runs in spring.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_radio_title",
+   "text": "The radio",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_radio_report",
+   "text": "Report in",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_radio_listen",
+   "text": "Listen",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_report_none",
+   "text": "You report in. The Chief, crackly: \"Nothing finished since you last called? That's all right. Take your time out there.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_report_some",
+   "text": "You report in: {list}. The Chief, crackly: \"Good work. That's all logged. Keep at it.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_radio_hiss",
+   "text": "The radio hisses: no aerial. The notice said there's wire in the trunk.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_gate_other_side",
+   "text": "The gate's bolted from the other side. It opens from the woods.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_rail_gate_shut",
+   "text": "A striped railway gate across the track, padlocked. The key would be at the Halt.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_irons_bridge",
+   "text": "The Chief, on the radio: \"Bridge irons from the kiln? That's the Old Bridge sorted, then. I've put it on your clipboard.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_nl_reached",
+   "text": "The Rail Gate swings open. East along the line, the old railway runs on into the trees: the Northern Line.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_charcoal_kiln",
+   "text": "The Charcoal Kiln",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hint_charcoal_kiln",
+   "text": "Kiln?",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_find_charcoal_kiln",
+   "text": "Find the Charcoal Kiln",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_map_charcoal_kiln",
+   "text": "Map it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_repair_charcoal_kiln_0",
+   "text": "Shore up the kiln: 6 planks, 4 nails, 10 stones (hammer)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_kiln_shore",
+   "text": "Shore up the kiln",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_kiln_shore",
+   "text": "Two timber braces hold the cracked side, and the fallen arch is bricked up neat. The kiln stands square again.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_repair_charcoal_kiln_1",
+   "text": "Rake through the ash pit beside it (X)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_kiln_ash_pit",
+   "text": "Rake through the ash pit",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_kiln_ash_pit",
+   "text": "Under the old ash, in a tin box gone green: the burners' ledger. Cords of wood, sacks of charcoal, and in the margins the burners' own notes on the weather and the woods. It goes in the Log.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_join_charcoal_kiln",
+   "text": "Join it to the park's trails",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sign_charcoal_kiln",
+   "text": "Put up a sign naming it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_open_charcoal_kiln",
+   "text": "Declare it open",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_open_charcoal_kiln",
+   "text": "Open the Charcoal Kiln",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_open_charcoal_kiln",
+   "text": "A notice on a post, in the last ranger's hand: \"The old charcoal kiln. The burners made charcoal here for the railway's forges. It's cracked and leaning and I've kept folk away from it. Shore it up and it'll stand another hundred years, and the history walkers would love it. The railway's old bridge irons are still stacked in the yard, by the way.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_cedar_knob",
+   "text": "Cedar Knob Fire Tower",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hint_cedar_knob",
+   "text": "Tower?",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_find_cedar_knob",
+   "text": "Find Cedar Knob Fire Tower",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_map_cedar_knob",
+   "text": "Map it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_repair_cedar_knob",
+   "text": "Repair Cedar Knob Fire Tower (hammer)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_cedar_radio",
+   "text": "String the aerial and call the Chief",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_cedar_radio",
+   "text": "You climb the ladder with the wire and string it from the roof mast. Back at the set, the valves warm, the hiss clears, and the Chief's voice comes through: \"Cedar Knob? Well, I'll be. I hear you loud and clear. Call in from any tower when you've finished something, and I'll log it.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_radio_cedar_knob",
+   "text": "Take the aerial wire from the tower's trunk and call the Chief on the radio (X at the radio)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_join_cedar_knob",
+   "text": "Join it to the park's trails",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sign_cedar_knob",
+   "text": "Put up a sign naming it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_open_cedar_knob",
+   "text": "Declare it open",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_open_cedar_knob",
+   "text": "Open Cedar Knob Fire Tower",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_open_cedar_knob",
+   "text": "A notice on a post: \"CEDAR KNOB LOOKOUT. The second fire tower. The stairs are rotten and the aerial came down in a storm, so the radio's been dead for years. Mend her, string a new aerial (there's a coil of wire in the trunk inside), and call the Chief.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_sap_camp",
+   "text": "The Sugarbush Sap Camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hint_sap_camp",
+   "text": "Shack?",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_find_sap_camp",
+   "text": "Find the Sugarbush Sap Camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_map_sap_camp",
+   "text": "Map it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_repair_sap_camp_0",
+   "text": "Mend the sugar shack's roof and firebox: 6 planks, 6 nails, 1 roofing (hammer)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_sap_shack",
+   "text": "Mend the sugar shack",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_sap_shack",
+   "text": "The shack has a roof again, and the evaporator's firebox is sound. It smells of old smoke and sugar.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_sap_maple",
+   "text": "Tap the maple",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_sap_maple",
+   "text": "You drive a spout into the trunk and hang a covered bucket on it.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_tap_sap_camp",
+   "text": "Tap the four big maples (X at each)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_join_sap_camp",
+   "text": "Join it to the park's trails",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sign_sap_camp",
+   "text": "Put up a sign naming it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_open_sap_camp",
+   "text": "Declare it open",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_open_sap_camp",
+   "text": "Open the Sugarbush Sap Camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_open_sap_camp",
+   "text": "A notice on a post: \"THE SUGARBUSH. Best sugar maples in the park. Fix the shack's roof and its firebox, tap the four big maples (a spout and a bucket each, on the shelf), and every spring when the sap runs we'll boil it down for syrup. The pancake breakfast used to fill the whole clearing.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_star_tarn",
+   "text": "The Star Tarn",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hint_star_tarn",
+   "text": "Pool?",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_find_star_tarn",
+   "text": "Find the Star Tarn",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_map_star_tarn",
+   "text": "Map it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_join_star_tarn",
+   "text": "Join it to the park's trails",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sign_star_tarn",
+   "text": "Put up a sign naming it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_settle_star_tarn",
+   "text": "On a clear night (9 pm to 4 am, not at full moon), X at the tarn's edge: copy one page of the star chart a night, five in all",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_open_star_tarn",
+   "text": "Declare it open",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_open_star_tarn",
+   "text": "Open the Star Tarn",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_open_star_tarn",
+   "text": "A notice on a post, the ink run: \"The little tarn in the pines. On clear nights it shows stars, and they are NOT the sky's stars. I started a chart, one page a night, and never finished. Clear nights only, and not when the moon's full: it washes them out.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hollowpine_halt",
+   "text": "Hollowpine Halt",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "landmark_hint_hollowpine_halt",
+   "text": "Station?",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_find_hollowpine_halt",
+   "text": "Find Hollowpine Halt",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_map_hollowpine_halt",
+   "text": "Map it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_repair_hollowpine_halt",
+   "text": "Repair Hollowpine Halt (hammer)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_light_hollowpine_halt",
+   "text": "Light the stove in the waiting room",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_halt_key",
+   "text": "Reach behind the ticket window",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_halt_key",
+   "text": "On a hook behind the grille: a brass key with a red tag. \"LINE GATE, EAST.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_key_hollowpine_halt",
+   "text": "Take the key from behind the ticket window",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_rail_gate",
+   "text": "Unlock the Rail Gate",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_rail_gate",
+   "text": "The padlock opens with the brass key, and the striped arm swings up off the track.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_gate_hollowpine_halt",
+   "text": "Unlock the Rail Gate on the railbed east",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_join_hollowpine_halt",
+   "text": "Join it to the park's trails",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sign_hollowpine_halt",
+   "text": "Put up a sign naming it",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_open_hollowpine_halt",
+   "text": "Declare it open",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_open_hollowpine_halt",
+   "text": "Open Hollowpine Halt",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_open_hollowpine_halt",
+   "text": "From the Chief, on the radio: \"You've done the whole wood. One more: Hollowpine Halt, the old railway stop up on the line. Get the roof on and the stove lit and you'll have a bed up there. The key to the Rail Gate east hangs behind the ticket window, last I heard. Past that gate is the Northern Line.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_hw_kiln_track",
+   "text": "Clear the brush off the Kiln Track: from the fire road to the kiln and Cedar Knob (saw or axe)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_hw_kiln_track",
+   "text": "The Kiln Track",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_hw_kiln_track",
+   "text": "From the Chief: \"There's an old cart track off the fire road, just north of the gate: the Kiln Track. It runs west to the charcoal kiln and on up to Cedar Knob. Clear the brush off it and you've a way into the wood.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_hw_fire_road_rest",
+   "text": "Clear the four trunks from the rest of the fire road, north to the railway (saw and axe)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_hw_fire_road_rest",
+   "text": "The Rest of the Old Fire Road",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_hw_fire_road_rest",
+   "text": "From the Chief: \"The fire road's open as far as the first stretch. Four more trunks lie across it between there and the railway. Clear them and the whole road's ours again.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_hw_station_road",
+   "text": "Clear the brush off the Station Road (saw or axe)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_verb_station_road_gate",
+   "text": "Draw the bolt",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "fb_done_station_road_gate",
+   "text": "The bolt's stiff, but it draws. The gate swings open onto the meadows.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_hw_station_road_gate",
+   "text": "Open the Station Road gate, from the wood's side (X)",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_hw_station_road",
+   "text": "The Station Road",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_hw_station_road",
+   "text": "From the Chief: \"The old Station Road ran from the Halt down to the meadows by the bird hide. There's a gate where it comes through the rocks, bolted on the wood's side. Clear the road and open the gate, and it's a short way home.\"",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jn_sugaring_off",
+   "text": "Sugaring Off",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "jnote_sugaring_off",
+   "text": "The sap's running at the Sugarbush! Gather a bucket from each tapped maple (X), bring firewood, and boil it down in the shack's evaporator. The sap only runs for the first two weeks of spring.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sugaring_pack",
+   "text": "Gather 4 buckets of sap from the tapped maples, and bring 6 firewood",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "js_sugaring_boil",
+   "text": "Boil it down in the shack's evaporator (X at the shack): 3 hours",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_bridge_irons",
+   "text": "Bridge irons",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_bridge_irons",
+   "text": "The railway's old iron straps and bolts, from the charcoal kiln's yard. They held the Old Bridge together once.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_line_key",
+   "text": "Rail Gate key",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_line_key",
+   "text": "A brass railway key with a red tag: \"LINE GATE, EAST\". From behind Hollowpine Halt's ticket window.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_aerial_wire",
+   "text": "Aerial wire",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_aerial_wire",
+   "text": "A coil of copper wire for a radio aerial.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_sap_bucket",
+   "text": "Bucket of sap",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_sap_bucket",
+   "text": "Maple sap, thin and clear and faintly sweet. Forty buckets boil down to a jar of syrup; the old evaporator is kinder than that.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_maple_syrup",
+   "text": "Maple syrup",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_maple_syrup",
+   "text": "A jar of the Sugarbush's own syrup, dark amber. A good gift, and good on anything.",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_tarn_chart",
+   "text": "Star chart",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "item_desc_tarn_chart",
+   "text": "Five pages of stars that are not in the sky, copied from the Star Tarn. The last page's stars make the shape of a railway lamp.",
+   "_hw": "0.11.0"
   }
  ]
 }

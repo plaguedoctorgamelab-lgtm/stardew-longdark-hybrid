@@ -13,6 +13,11 @@ extends RefCounted
 ##
 ## Stage 1, Lantern Meadows (region_sites): the Picnic Terraces, the Trout
 ## Pool, the Meadow Bird Blind, the Hum Stones, and the Old Fire Road.
+##
+## Stage 2, the Hollowpine Woods (0.11.0): the Star Tarn's star chart (a page
+## a clear night, the bird log's way), the Sugarbush's sap and boil, the
+## towers' radios reporting in once Cedar Knob's is strung, and the Rail
+## Gate, which opens the Northern Line.
 
 signal changed
 
@@ -21,6 +26,13 @@ const CANOE_SLOTS := 2
 const HIDE_DAYS := 5
 const SUPPLY: Dictionary = {"planks": 4, "nails": 6}
 const SUPPLY_CAP: Dictionary = {"planks": 8, "nails": 12}
+const STAR_PAGES := 5
+const SAP_DAYS := 14                # the sap runs on spring's first days
+const BOIL_SAP := 4
+const BOIL_WOOD := 6
+const BOIL_SYRUP := 2
+const BOIL_MINUTES := 180
+const MAPLES := 4
 
 var _s: WeakRef
 var content: ContentDB
@@ -31,6 +43,12 @@ var supply_week: int = -1           # the last week a supply drop came
 var hide_day: int = -1              # the last day the bird log was kept
 var hum_order: Array = []           # stone index -> its pitch (0 lowest .. 4 highest)
 var hum_next: int = 0               # the pitch to strike next
+var tarn_night: int = -1            # the last night a star chart page was copied
+var sap_days: Dictionary = {}       # tapped maple spot id -> the day its bucket was taken
+var boil_day: int = -1              # the last day the sugar shack boiled
+var report_day: int = -1            # the day reporting in began (-1: not yet)
+var reported: Dictionary = {}       # finished job keys already reported in
+var scene_pic: String = ""          # a picture behind the next notice (main shows it)
 var _rows: Array = []
 var _areas: Array = []
 
@@ -44,6 +62,7 @@ func _init(session: GameSession) -> void:
 	cart_bed = Inventory.new(content, CART_SLOTS)
 	canoe_bag = Inventory.new(content, CANOE_SLOTS)
 	session.jobs.job_done.connect(_on_job_done)
+	session.jobs.spots_changed.connect(_on_spots)
 
 
 func s() -> GameSession:
@@ -127,6 +146,22 @@ func _on_job_done(key: String) -> void:
 	# what opens the way north (tracker #159).
 	if key == "mend_bridge" and not s().jobs.is_done("rg_fire_road"):
 		s().note_read.emit(_t("rg_bridge_far_bank"))
+	# The bridge gate, step 2: the kiln's irons bring Mend the bridge.
+	if key == "open_charcoal_kiln" and s().jobs.is_done("find_bridge") and not s().jobs.is_done("mend_bridge"):
+		s().note_read.emit(_t("hw_irons_bridge"))
+
+
+## The Rail Gate unlocked: the Northern Line is reached at once (its jobs
+## come in), before the Halt's own job is declared done. Cedar Knob's radio
+## strung: reporting in starts from today.
+func _on_spots() -> void:
+	var g := s()
+	if g.jobs.spots_done.has("rail_gate") and not reached.has("northern_line") and not area_row("northern_line").is_empty():
+		reached["northern_line"] = today()
+		g.message.emit(_t("hw_nl_reached"))
+		changed.emit()
+	if g.jobs.spots_done.has("cedar_radio") and report_day < 0:
+		report_day = today()
 
 
 ## Whether a point is in a walled area not yet reached (tracker #167): the
@@ -233,6 +268,10 @@ func props() -> Array:
 			var art := str(p["sprite"])
 			if p.has("hum") and hum:
 				art = "obj_hum_stone_glow_%d" % int(p["hum"])
+			elif bool(p.get("maple", false)):
+				art = maple_art()
+			elif bool(p.get("tarn", false)) and stars_showing():
+				art = "obj_star_tarn_night"
 			out.append({"sprite": art, "pos": c + Vector2(float(p["at"][0]), float(p["at"][1])) + Vector2(0.0, 0.5),
 					"frames": int(p.get("frames", 1)), "fps": float(p.get("fps", 2.0)), "site": str(r["id"])})
 	return out
@@ -245,6 +284,13 @@ func solid_tiles() -> Array[Vector2i]:
 		var np := notice_pos(str(r["id"]))
 		out.append(Vector2i(floori(np.x), floori(np.y - 0.5)))
 		for p: Dictionary in r.get("props", []):
+			# A picture that covers ground nobody walks on (the Star Tarn's water).
+			if p.has("block"):
+				var b: Array = p["block"]
+				var at := Vector2i(spot(str(r["id"])).floor())
+				for yy in int(b[3]):
+					for xx in int(b[2]):
+						out.append(at + Vector2i(int(b[0]) + xx, int(b[1]) + yy))
 			var sz: Array = p.get("size", [0, 0])
 			if str(p.get("shows", "")) != "" or int(sz[0]) <= 0:
 				continue
@@ -280,7 +326,172 @@ func interact(pos: Vector2, reach: float) -> bool:
 				and g.jobs.spots_done.has("bird_blind_hide") and g.bare_site_in_reach(reach) != "bird_blind":
 			_sit_in_hide()
 			return true
+		if id == "star_tarn" and pos.distance_to(spot(id) + Vector2(0.0, -1.5)) <= reach + 1.5 and g.bare_site_in_reach(reach) != "star_tarn":
+			_copy_stars()
+			return true
+		if id == "sap_camp":
+			for k in MAPLES:
+				var mid := "sap_maple_%d" % k
+				if g.jobs.spots_done.has(mid) and pos.distance_to(g.jobs.spot_pos(mid)) <= reach + 0.6:
+					_take_sap(mid)
+					return true
+			if g.jobs.spots_done.has("sap_shack") and pos.distance_to(g.jobs.spot_pos("sap_shack")) <= reach + 1.5:
+				_boil()
+				return true
 	return false
+
+
+# --- the Hollowpine Woods ----------------------------------------------------------------------
+
+## A maple's picture this season.
+func maple_art() -> String:
+	match s().clock.season_name():
+		"autumn":
+			return "obj_sugar_maple_autumn"
+		"winter":
+			return "obj_sugar_maple_bare"
+	return "obj_sugar_maple"
+
+
+## The night a time belongs to: after midnight is still last night.
+func night_of() -> int:
+	var m := s().clock.minute
+	return today() if m >= 21 * 60 else today() - 1
+
+
+## Whether the Star Tarn shows its stars now: a clear night, 9 pm to 4 am,
+## not at full moon.
+func stars_showing() -> bool:
+	var g := s()
+	var m := g.clock.minute
+	return (m >= 21 * 60 or m < 4 * 60) and g.current_weather() == "clear" and not g.creatures.is_full_moon_day()
+
+
+func _copy_stars() -> void:
+	var g := s()
+	var have := g.far.fact("star_chart")
+	if have >= STAR_PAGES:
+		g.message.emit(_t("hw_tarn_done") if stars_showing() else _t("hw_tarn_day"))
+		return
+	if not g.jobs.known.has("open_star_tarn"):
+		g.message.emit(_t("hw_tarn_not_yet"))
+		return
+	var m := g.clock.minute
+	if not (m >= 21 * 60 or m < 4 * 60):
+		g.message.emit(_t("hw_tarn_early") if m >= 17 * 60 else _t("hw_tarn_day"))
+		return
+	if g.current_weather() != "clear":
+		g.message.emit(_t("hw_tarn_cloud"))
+		return
+	if g.creatures.is_full_moon_day():
+		g.message.emit(_t("hw_tarn_moon"))
+		return
+	if tarn_night == night_of():
+		g.message.emit(_t("hw_tarn_today"))
+		return
+	tarn_night = night_of()
+	g.pass_minutes(45)
+	g.far.count("star_chart")
+	g.message.emit(_t("hw_tarn_page", {"n": have + 1, "of": STAR_PAGES}))
+	if have + 1 >= STAR_PAGES:
+		g.far.count("star_chart_full")
+		var left := g.backpack.add("tarn_chart", 1)
+		if left > 0:
+			g.to_ground("tarn_chart", left)
+		g.park.add_note(_t("hw_tarn_full"), "strange")
+		scene_pic = "vig_star_tarn"
+		g.note_read.emit(_t("hw_tarn_full"))
+	changed.emit()
+
+
+## Whether the sap runs today: spring's first two weeks.
+func sap_running() -> bool:
+	var g := s()
+	return g.clock.season_name() == "spring" and g.clock.day <= SAP_DAYS
+
+
+func _take_sap(mid: String) -> void:
+	var g := s()
+	if not sap_running():
+		g.message.emit(_t("hw_sap_none"))
+		return
+	if not g.jobs.is_active("sugaring_off"):
+		g.message.emit(_t("hw_sap_no_job"))
+		return
+	if int(sap_days.get(mid, -1)) == today():
+		g.message.emit(_t("hw_sap_today"))
+		return
+	sap_days[mid] = today()
+	var left := g.backpack.add("sap_bucket", 1)
+	if left > 0:
+		g.to_ground("sap_bucket", left)
+	g.pass_minutes(10)
+	g.message.emit(_t("hw_sap_got"))
+	g.jobs.mark_dirty()
+	changed.emit()
+
+
+## The sugar shack's evaporator: 4 buckets of sap and 6 firewood, three
+## hours, two jars of syrup.
+func _boil() -> void:
+	var g := s()
+	if not sap_running() and g.have("sap_bucket") < BOIL_SAP:
+		g.message.emit(_t("hw_boil_idle"))
+		return
+	if g.have("sap_bucket") < BOIL_SAP or g.have("firewood") < BOIL_WOOD:
+		g.message.emit(_t("hw_boil_need", {"sap": g.have("sap_bucket"), "wood": g.have("firewood")}))
+		return
+	g._take("sap_bucket", BOIL_SAP)
+	g._take("firewood", BOIL_WOOD)
+	boil_day = today()
+	g.jobs.spots_changed.emit()
+	g.pass_minutes(BOIL_MINUTES)
+	var left := g.backpack.add("maple_syrup", BOIL_SYRUP)
+	if left > 0:
+		g.to_ground("maple_syrup", left)
+	scene_pic = "vig_sugaring_off"
+	g.note_read.emit(_t("hw_boil_done"))
+	g.jobs.event("collect", {"place": "sugaring"})
+	changed.emit()
+
+
+## Whether a spot is busy today (the sugar shack boiling).
+func busy(id: String) -> bool:
+	return id == "sap_shack" and boil_day == today()
+
+
+## X at a tower's radio. Cedar Knob's needs its aerial strung first; then
+## any tower's radio offers Report in. True when handled here.
+func radio(location: String) -> bool:
+	var g := s()
+	if location == "cedar_knob" and not g.jobs.spots_done.has("cedar_radio"):
+		if g.jobs.is_active("open_cedar_knob") and g.jobs.spot_open("cedar_radio"):
+			g.work_job_spot("cedar_radio")
+		else:
+			g.message.emit(_t("hw_radio_hiss"))
+		return true
+	if not g.jobs.unlocks.has("report_in") or str(content.row("structures", location).get("kind", "")) != "tower":
+		return false
+	g.choice_requested.emit("rg_radio:" + location, _t("hw_radio_title"),
+			[{"id": "report", "label": _t("hw_radio_report")}, {"id": "listen", "label": _t("hw_radio_listen")}, {"id": "", "label": _t("ui_leave_it")}])
+	return true
+
+
+## Report in: the jobs finished since the last report, read back.
+func report_in() -> String:
+	var g := s()
+	var names: PackedStringArray = []
+	for k: String in g.jobs.order:
+		var st: Dictionary = g.jobs.known.get(k, {})
+		if st.is_empty() or not bool(st.get("finished", false)) or int(st.get("fin_day", -1)) < report_day or reported.has(k):
+			continue
+		if str(g.jobs.def(k).get("type", "")) == "townsfolk":
+			continue
+		reported[k] = true
+		names.append(str(g.jobs.def(k)["name"]))
+	var text := _t("hw_report_none") if names.is_empty() else _t("hw_report_some", {"list": ", ".join(names)})
+	g.message.emit(text)
+	return text
 
 
 func _read_notice(id: String) -> void:
@@ -476,6 +687,12 @@ func vehicle_choice(kind: String) -> void:
 
 func on_choice(kind: String, option: String) -> void:
 	var g := s()
+	if kind.begins_with("rg_radio:"):
+		if option == "report":
+			report_in()
+		elif option == "listen":
+			g.tower_radio_listen(kind.substr(9))
+		return
 	if kind.begins_with("rg_vehicle:"):
 		var vk := kind.substr(11)
 		if option == "ride":
@@ -488,7 +705,9 @@ func on_choice(kind: String, option: String) -> void:
 
 func to_dict() -> Dictionary:
 	return {"reached": reached.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "supply_week": supply_week,
-		"hide_day": hide_day, "hum_order": hum_order.duplicate(), "hum_next": hum_next}
+		"hide_day": hide_day, "hum_order": hum_order.duplicate(), "hum_next": hum_next,
+		"tarn_night": tarn_night, "sap_days": sap_days.duplicate(), "boil_day": boil_day, "report_day": report_day,
+		"reported": reported.keys()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -501,3 +720,10 @@ func from_dict(d: Dictionary) -> void:
 	hide_day = int(d.get("hide_day", -1))
 	hum_order = (d.get("hum_order", []) as Array).duplicate()
 	hum_next = int(d.get("hum_next", 0))
+	tarn_night = int(d.get("tarn_night", -1))
+	sap_days = (d.get("sap_days", {}) as Dictionary).duplicate()
+	boil_day = int(d.get("boil_day", -1))
+	report_day = int(d.get("report_day", -1))
+	reported = {}
+	for k: Variant in d.get("reported", []):
+		reported[str(k)] = true

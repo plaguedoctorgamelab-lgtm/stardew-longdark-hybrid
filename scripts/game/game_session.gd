@@ -3078,22 +3078,14 @@ func _interact_inside() -> void:
 		"staff_board":
 			open_staff_board()
 		"radio":
-			if location == "static_tower" and not jobs.unlocks.has("tower_forecast"):
-				if jobs.is_active("tower_radio") and jobs.spot_open("tower_radio") and backpack.has("radio_valve"):
-					work_job_spot("tower_radio")
-				else:
-					message.emit(content.text("jt_radio_hiss"))
+			# Hollowpine Woods: Cedar Knob's radio needs its aerial; once it
+			# works, any tower's radio can report in (regions.radio).
+			if regions.radio(location):
 				return
-			# Phase 6b: Static Tower's dial, mended, tunes in the quiet station.
-			if location == "static_tower" and jobs.is_active("piece_tower_dial") and jobs.spot_open("tower_dial"):
-				work_job_spot("tower_dial")
-				return
-			if location == "static_tower" and jobs.unlocks.has("radio_dial"):
-				use_radio()
-				far.turn_dial()
-				return
-			use_radio()
+			tower_radio_listen(location)
 		"radio_lake":
+			if regions.radio(location):
+				return
 			far.lake_forecast()
 		"job_spot":
 			work_job_spot(str(f["id"]))
@@ -3125,6 +3117,29 @@ func _interact_inside() -> void:
 			discover(str(f["find"]))
 		"exit":
 			leave_building()
+
+
+## A tower's radio, listened to: Static Tower's valve and dial, or the
+## forecast and the quiet station ("Listen", once reporting in starts).
+func tower_radio_listen(where: String) -> void:
+	if where == "hemlock_tower":
+		far.lake_forecast()
+		return
+	if where == "static_tower" and not jobs.unlocks.has("tower_forecast"):
+		if jobs.is_active("tower_radio") and jobs.spot_open("tower_radio") and backpack.has("radio_valve"):
+			work_job_spot("tower_radio")
+		else:
+			message.emit(content.text("jt_radio_hiss"))
+		return
+	# Phase 6b: Static Tower's dial, mended, tunes in the quiet station.
+	if where == "static_tower" and jobs.is_active("piece_tower_dial") and jobs.spot_open("tower_dial"):
+		work_job_spot("tower_dial")
+		return
+	if where == "static_tower" and jobs.unlocks.has("radio_dial"):
+		use_radio()
+		far.turn_dial()
+		return
+	use_radio()
 
 
 func use_radio() -> PackedStringArray:
@@ -5127,7 +5142,7 @@ func site_step_done(site_id: String, step: String) -> bool:
 			return site_reached(site_id)
 		"repair":
 			# Region Development Spec: a new site's own pieces built first.
-			for sp: Variant in (row.get("repair_spots", []) if row.has("_rg") else []):
+			for sp: Variant in row.get("repair_spots", []):
 				if not jobs.spots_done.has(str(sp)):
 					return false
 			return str(row["structure"]) == "" or structures.is_open(row["structure"])

@@ -163,6 +163,9 @@ func refresh() -> void:
 			art_name = art_name + "_lit" if Art.has_picture(art_name + "_lit") else "furniture_stove_lit"
 		elif _night and f["kind"] == "decor" and Art.has_picture(art_name + "_lit"):
 			art_name += "_lit"
+		# Hollowpine Woods: Cedar Knob's radio glows once its aerial is strung.
+		elif f.has("sprite_on") and session.jobs.spots_done.has("cedar_radio"):
+			art_name = str(f["sprite_on"])
 		# First Days: the station's wood box and kindling basket fill up.
 		if str(f.get("fill", "")) == "wood":
 			art_name = "furniture_wood_box_%d" % session.first.wood_level()

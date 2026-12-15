@@ -1062,6 +1062,13 @@
    "meal": true,
    "cooked": true,
    "_gf": "0.10.21"
+  },
+  {
+   "id": "maple_syrup",
+   "item": "maple_syrup",
+   "energy": 12,
+   "warmth": 0,
+   "_hw": "0.11.0"
   }
  ]
 }

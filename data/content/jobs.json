@@ -1006,14 +1006,15 @@
    "name": "jn_mend_bridge",
    "note": "jnote_mend_bridge",
    "size": "medium",
-   "appears": "job_done:find_bridge and job_done:rg_fire_road",
+   "appears": "job_done:find_bridge and job_done:open_charcoal_kiln",
    "steps": [
     {
      "kind": "pack",
      "label": "js_pack",
      "items": {
       "planks": 12,
-      "nails": 6
+      "nails": 6,
+      "bridge_irons": 1
      }
     },
     {
@@ -1043,7 +1044,8 @@
     "hammer"
    ],
    "_6a": "0.9.0",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_hw_bridge": "0.11.0"
   },
   {
    "id": "open_landing",
@@ -2910,6 +2912,513 @@
    "area": "lantern_meadows",
    "last_of_area": true,
    "_rg": "0.10.48"
+  },
+  {
+   "id": "open_charcoal_kiln",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_charcoal_kiln",
+   "note": "jnote_open_charcoal_kiln",
+   "size": "large",
+   "appears": "start_done and site_found:charcoal_kiln",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_charcoal_kiln",
+     "site": "charcoal_kiln"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_charcoal_kiln",
+     "site": "charcoal_kiln"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_charcoal_kiln_0",
+     "spot": "kiln_shore"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_charcoal_kiln_1",
+     "spot": "kiln_ash_pit"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_charcoal_kiln",
+     "site": "charcoal_kiln"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_charcoal_kiln",
+     "site": "charcoal_kiln"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_charcoal_kiln",
+     "site": "charcoal_kiln"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    },
+    {
+     "kind": "things",
+     "items": {
+      "bridge_irons": 1
+     }
+    },
+    {
+     "kind": "story",
+     "text": "hw_ledger_story",
+     "label": "hw_ledger_label"
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "open_cedar_knob",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_cedar_knob",
+   "note": "jnote_open_cedar_knob",
+   "size": "large",
+   "appears": "start_done and site_found:cedar_knob",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_cedar_knob",
+     "site": "cedar_knob"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_cedar_knob",
+     "site": "cedar_knob"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_cedar_knob",
+     "structure": "cedar_knob"
+    },
+    {
+     "kind": "repair",
+     "label": "js_radio_cedar_knob",
+     "spot": "cedar_radio"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_cedar_knob",
+     "site": "cedar_knob"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_cedar_knob",
+     "site": "cedar_knob"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_cedar_knob",
+     "site": "cedar_knob"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "unlock",
+     "what": "report_in"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "open_sap_camp",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_sap_camp",
+   "note": "jnote_open_sap_camp",
+   "size": "large",
+   "appears": "start_done and site_found:sap_camp",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_sap_camp",
+     "site": "sap_camp"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_sap_camp",
+     "site": "sap_camp"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_sap_camp_0",
+     "spot": "sap_shack"
+    },
+    {
+     "kind": "clean",
+     "label": "js_tap_sap_camp",
+     "spots": [
+      "sap_maple_0",
+      "sap_maple_1",
+      "sap_maple_2",
+      "sap_maple_3"
+     ]
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_sap_camp",
+     "site": "sap_camp"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_sap_camp",
+     "site": "sap_camp"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_sap_camp",
+     "site": "sap_camp"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "open_star_tarn",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_star_tarn",
+   "note": "jnote_open_star_tarn",
+   "size": "large",
+   "appears": "start_done and site_found:star_tarn",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_star_tarn",
+     "site": "star_tarn"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_star_tarn",
+     "site": "star_tarn"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_star_tarn",
+     "site": "star_tarn"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_star_tarn",
+     "site": "star_tarn"
+    },
+    {
+     "kind": "settle",
+     "label": "js_settle_star_tarn",
+     "site": "star_tarn"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_star_tarn",
+     "site": "star_tarn"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 100
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "open_hollowpine_halt",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_open_hollowpine_halt",
+   "note": "jnote_open_hollowpine_halt",
+   "size": "large",
+   "appears": "start_done and site_found:hollowpine_halt and site_open:charcoal_kiln and site_open:cedar_knob and site_open:sap_camp and site_open:star_tarn",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_pack"
+    },
+    {
+     "kind": "find",
+     "label": "js_find_hollowpine_halt",
+     "site": "hollowpine_halt"
+    },
+    {
+     "kind": "map",
+     "label": "js_map_hollowpine_halt",
+     "site": "hollowpine_halt"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_hollowpine_halt",
+     "structure": "hollowpine_halt"
+    },
+    {
+     "kind": "light",
+     "label": "js_light_hollowpine_halt",
+     "structure": "hollowpine_halt"
+    },
+    {
+     "kind": "repair",
+     "label": "js_key_hollowpine_halt",
+     "spot": "halt_key"
+    },
+    {
+     "kind": "repair",
+     "label": "js_gate_hollowpine_halt",
+     "spot": "rail_gate"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_hollowpine_halt",
+     "site": "hollowpine_halt"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_hollowpine_halt",
+     "site": "hollowpine_halt"
+    },
+    {
+     "kind": "open",
+     "label": "js_open_hollowpine_halt",
+     "site": "hollowpine_halt"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 200
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "area": "hollowpine_woods",
+   "last_of_area": true,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_kiln_track",
+   "type": "trail",
+   "giver": "chief",
+   "name": "jn_hw_kiln_track",
+   "note": "jnote_hw_kiln_track",
+   "size": "medium",
+   "appears": "job_done:rg_fire_road",
+   "steps": [
+    {
+     "kind": "clear",
+     "label": "js_hw_kiln_track",
+     "points": "road_kiln_track"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 60
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 80
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "saw",
+    "axe"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_fire_road_rest",
+   "type": "trail",
+   "giver": "chief",
+   "name": "jn_hw_fire_road_rest",
+   "note": "jnote_hw_fire_road_rest",
+   "size": "medium",
+   "appears": "job_done:rg_fire_road",
+   "steps": [
+    {
+     "kind": "clear",
+     "label": "js_hw_fire_road_rest",
+     "points": "fire_road_rest"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 80
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 80
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "saw",
+    "axe"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hw_station_road",
+   "type": "trail",
+   "giver": "chief",
+   "name": "jn_hw_station_road",
+   "note": "jnote_hw_station_road",
+   "size": "medium",
+   "appears": "site_open:hollowpine_halt",
+   "steps": [
+    {
+     "kind": "clear",
+     "label": "js_hw_station_road",
+     "points": "road_station_road"
+    },
+    {
+     "kind": "repair",
+     "label": "js_hw_station_road_gate",
+     "spot": "station_road_gate"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 60
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 80
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "saw",
+    "axe"
+   ],
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sugaring_off",
+   "type": "upkeep",
+   "every_year": true,
+   "giver": "last_ranger",
+   "name": "jn_sugaring_off",
+   "note": "jnote_sugaring_off",
+   "size": "medium",
+   "appears": "season:spring and site_open:sap_camp",
+   "steps": [
+    {
+     "kind": "pack",
+     "label": "js_sugaring_pack",
+     "items": {
+      "sap_bucket": 4,
+      "firewood": 6
+     }
+    },
+    {
+     "kind": "collect",
+     "label": "js_sugaring_boil",
+     "place": "sugaring"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 40
+    },
+    {
+     "kind": "xp",
+     "skill": "woodcraft",
+     "n": 60
+    }
+   ],
+   "season": "spring",
+   "area": "hollowpine_woods",
+   "_hw": "0.11.0"
   }
  ]
 }

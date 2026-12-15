@@ -702,6 +702,9 @@ func spot_open(id: String) -> bool:
 func spot_sprite(id: String) -> String:
 	var r := spot_row(id)
 	if spots_done.has(id):
+		# The sugar shack, steaming while the sap boils (Hollowpine Woods).
+		if r.has("sprite_busy") and s().regions.busy(id):
+			return str(r["sprite_busy"])
 		return str(r.get("sprite_done", ""))
 	# A spot worked in several goes (the downed pine): a picture for each.
 	if r.has("stages"):
@@ -709,6 +712,8 @@ func spot_sprite(id: String) -> String:
 		return str(st[clampi(hits_on(id), 0, st.size() - 1)])
 	if r.has("sprite_winter") and s().clock.season_name() == "winter":
 		return str(r["sprite_winter"])
+	if r.has("sprite_autumn") and s().clock.season_name() == "autumn":
+		return str(r["sprite_autumn"])
 	return str(r.get("sprite", ""))
 
 
@@ -733,6 +738,12 @@ func work_spot(id: String) -> String:
 	var g := s()
 	var r := spot_row(id)
 	if r.is_empty() or spots_done.has(id):
+		return ""
+	# A gate bolted on one side (the Station Road gate opens from the woods,
+	# to its west): from_side is the way to stand from it.
+	if r.has("from_side") and not g.is_indoors() \
+			and (g.outdoor_pos - spot_pos(id)).dot(Vector2(float(r["from_side"][0]), float(r["from_side"][1]))) <= 0.0:
+		g.message.emit(_t("hw_gate_other_side"))
 		return ""
 	var needs: Dictionary = r.get("needs", {})
 	# Say everything it takes and what's short, not just the first thing
@@ -1005,6 +1016,9 @@ func check(key: String, i: int) -> Dictionary:
 		"survey":
 			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
 		"light":
+			# Hollowpine Halt: one building's stove.
+			if stp.has("structure"):
+				return {"done": int(st["counts"].get(str(i) + ":" + str(stp["structure"]), 0)) > 0, "n": 0, "total": 0}
 			var bs := _open_buildings()
 			var n := 0
 			for b in bs:
@@ -1925,6 +1939,14 @@ func _season_turn() -> void:
 		elif season not in ["until_done", "template"] and season != g.clock.season_name():
 			retire(k)
 			retired += 1
+	# 0.11.0: a finished "every_year" job (Sugaring Off) comes back each
+	# time its season comes round.
+	for k: String in known.keys():
+		var d := def(k)
+		if bool(d.get("every_year", false)) and bool(known[k].get("finished", false)) \
+				and str(d.get("season", "")) == g.clock.season_name():
+			known.erase(k)
+			order.erase(k)
 	# Notes left on the station board go when the season turns.
 	offers.clear()
 	var before := order.size()

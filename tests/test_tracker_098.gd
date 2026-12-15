@@ -63,6 +63,7 @@ func test_bridge_in_reach_and_repairs_say_what(t: TestCase) -> void:
 	t.check(not said.is_empty() and said[-1].contains("12 planks") and said[-1].contains("short"), "says what it takes")
 	s.backpack.add("planks", 12)
 	s.backpack.add("nails", 4)
+	s.backpack.add("bridge_irons", 1)   # 0.11.0: the kiln's irons
 	s.work_job_spot("bridge_mend")
 	t.check(s.jobs.spots_done.has("bridge_mend"), "mended")
 	t.check(said[-1].contains("Used 12 planks"), "and says what it used")

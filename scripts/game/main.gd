@@ -1006,10 +1006,15 @@ func _update_backdrop() -> void:
 		want = "vig_st_trip" if str(session.slow.scene["kind"]) == "trip" else "vig_st_" + p
 	elif _dialog_kind == "radio" and session.slow != null and session.slow.hour_on():
 		want = "vig_humdrum_hour"
+	# Hollowpine Woods: the boil and the finished star chart, as pictures.
+	elif _dialog_kind == "notice" and session.regions != null and session.regions.scene_pic != "":
+		want = session.regions.scene_pic
 	if want != "" and (not Art.has_picture(want) or not (dialog.visible or choice_screen.visible)):
 		want = ""
 	if want == _backdrop_name:
 		return
+	if want == "" and session.regions != null and _backdrop_name == session.regions.scene_pic:
+		session.regions.scene_pic = ""
 	_backdrop_name = want
 	if _backdrop == null:
 		_backdrop = ColorRect.new()

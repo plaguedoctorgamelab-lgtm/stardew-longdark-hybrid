@@ -101,8 +101,15 @@ def _site_pieces():
             at = pr.get("at")
             if at:
                 out.append((sx + int(at[0]), sy + int(at[1])))
+            # Ground a picture covers (the Star Tarn's water).
+            b = pr.get("block")
+            if b:
+                for yy in range(int(b[3])):
+                    for xx in range(int(b[2])):
+                        out.append((sx + int(b[0]) + xx, sy + int(b[1]) + yy))
     for r in spots.values():
-        if not r.get("_rg") or r.get("where") != "outdoor":
+        # The region sites' own pieces and gates (Lantern Meadows, the Hollowpine Woods).
+        if not (r.get("_rg") or r.get("_hw")) or r.get("where") != "outdoor":
             continue
         x0, y0 = int(r["pos"][0]), int(r["pos"][1])
         w, h = (r.get("size") or [1, 1])

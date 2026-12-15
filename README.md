@@ -139,6 +139,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.0 (15 December 2026): the Hollowpine Woods (Area 2), with Mark's Art Request 44
+
+- **Five new sites** past the fire road gate, each with its notice post and its own kind of job (`docs/Hollowpine Woods Spec.md`):
+  - **The Charcoal Kiln:** shore it up, rake the ash pit for the burners' ledger (a page in the Log), and put up the history sign. It gives the old bridge irons, so Mend the bridge now waits for the kiln (the bridge gate, step 2).
+  - **Cedar Knob Fire Tower:** a new cedar tower with a bed in the cab. Take the aerial wire from its trunk and call the Chief. After that, "Report in" at any fire tower's radio reads back what you've finished since your last report.
+  - **The Sugarbush Sap Camp:** mend the shack and tap four sugar maples, in any season. Every spring, Sugaring Off: a bucket a day from each maple while the sap runs (the first 14 days), then 4 buckets and 6 firewood boil down to 2 jars of maple syrup over three hours.
+  - **The Star Tarn:** on a clear night (9 pm to 4 am, not at full moon) the pool shows stars that aren't in the sky. Copy one page of the chart a night, five in all.
+  - **Hollowpine Halt**, the last job: mend the roof and platform, light the waiting-room stove, take the key from behind the ticket window, and unlock the Rail Gate. The Northern Line is reached at once. The waiting-room bench is a bed.
+- **Trails:** old trails with gaps to dig between the sites, and three easy fixes from the Chief: the Kiln Track, the rest of the Old Fire Road, and the Station Road down to the Bird Blind. The Station Road's gate opens only from the woods' side.
+- **The walls get gates:** the Rail Gate (to the Northern Line) and the Station Road gate stand in gaps kept open through the rock (`tools/ring_lines.py` "gaps"; `tools/check_area_walls.py` now proves each gate opens only its own way).
+- Content: `tools/gen_hollowpine.py` tops the chain (one script for the area). Art: `tools/cut_ar44.py`. Tests: `tests/test_hollowpine.gd`.
+
 ### 0.10.54 (15 December 2026): the areas are walled off, a quarter less mess, old trails to the blind and the pool (#165, #166, #167)
 
 - **#167, one area at a time:** the Old Fire Road's gate now stands in the cut through the rocks, and it's solid until you unlock it. A band of rock runs along every border between Lantern Meadows, the Hollowpine Woods, the Northern Line and River and Swamp, so the gate is the only way north. Lantern Meadows keeps a corridor along the cart trail past the logging camp to the bridge. The far bank is still a visit (the ford, canoe and ice cross). A save left standing in an area that isn't open yet wakes at the station. This replaces the Region Development Spec's "nothing is walled off" (`tools/ring_lines.py`, region.json "area_walls"; `tools/check_area_walls.py` walks the map and proves it). In winter the frozen river still reaches the Northern Line's and River and Swamp's banks: both are empty until they're built.

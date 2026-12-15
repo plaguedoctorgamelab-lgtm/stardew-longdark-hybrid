@@ -353,6 +353,93 @@
    "code": "L5",
    "settle": "fact:hum_tuned",
    "_rg": "0.10.48"
+  },
+  {
+   "id": "charcoal_kiln",
+   "name": "landmark_charcoal_kiln",
+   "structure": "",
+   "landmark": "charcoal_kiln",
+   "spot": [
+    190,
+    1150
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "hollowpine_woods",
+   "code": "H2",
+   "repair_spots": [
+    "kiln_shore",
+    "kiln_ash_pit"
+   ],
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "cedar_knob",
+   "name": "landmark_cedar_knob",
+   "structure": "cedar_knob",
+   "landmark": "cedar_knob",
+   "spot": [
+    150,
+    1040
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "hollowpine_woods",
+   "code": "H3",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_camp",
+   "name": "landmark_sap_camp",
+   "structure": "",
+   "landmark": "sap_camp",
+   "spot": [
+    250,
+    990
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "hollowpine_woods",
+   "code": "H1",
+   "repair_spots": [
+    "sap_shack",
+    "sap_maple_0",
+    "sap_maple_1",
+    "sap_maple_2",
+    "sap_maple_3"
+   ],
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "star_tarn",
+   "name": "landmark_star_tarn",
+   "structure": "",
+   "landmark": "star_tarn",
+   "spot": [
+    180,
+    870
+   ],
+   "magic": true,
+   "reach": "trail",
+   "area": "hollowpine_woods",
+   "code": "H4",
+   "settle": "fact:star_chart_full",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hollowpine_halt",
+   "name": "landmark_hollowpine_halt",
+   "structure": "hollowpine_halt",
+   "landmark": "hollowpine_halt",
+   "spot": [
+    299,
+    751
+   ],
+   "magic": false,
+   "reach": "trail",
+   "area": "hollowpine_woods",
+   "code": "H5",
+   "_hw": "0.11.0"
   }
  ]
 }

@@ -412,6 +412,86 @@
     "rumor": true
    },
    "_rg": "0.10.48"
+  },
+  {
+   "id": "charcoal_kiln",
+   "name": "landmark_charcoal_kiln",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_charcoal_kiln",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "cedar_knob",
+   "name": "landmark_cedar_knob",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_cedar_knob",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_camp",
+   "name": "landmark_sap_camp",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_sap_camp",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "star_tarn",
+   "name": "landmark_star_tarn",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_star_tarn",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "hollowpine_halt",
+   "name": "landmark_hollowpine_halt",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_hollowpine_halt",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_hw": "0.11.0"
   }
  ]
 }

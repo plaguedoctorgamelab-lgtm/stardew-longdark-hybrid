@@ -255,12 +255,14 @@
    "action": "hammer",
    "needs": {
     "planks": 12,
-    "nails": 6
+    "nails": 6,
+    "bridge_irons": 1
    },
    "verb": "fb_verb_mend",
    "done_text": "fb_bridge_mended",
    "minutes": 90,
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "_hw_bridge": "0.11.0"
   },
   {
    "id": "landing_boathouse",
@@ -909,6 +911,242 @@
    "minutes": 20,
    "blocks": true,
    "_rg": "0.10.48"
+  },
+  {
+   "id": "kiln_shore",
+   "where": "outdoor",
+   "pos": [
+    189,
+    1149
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "sprite": "obj_charcoal_kiln",
+   "sprite_done": "obj_charcoal_kiln_shored",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 4,
+    "stones": 10
+   },
+   "verb": "fb_verb_kiln_shore",
+   "done_text": "fb_done_kiln_shore",
+   "minutes": 90,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "kiln_ash_pit",
+   "where": "outdoor",
+   "pos": [
+    194,
+    1152
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_firepit",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_kiln_ash_pit",
+   "done_text": "fb_done_kiln_ash_pit",
+   "minutes": 20,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "cedar_radio",
+   "where": "cedar_knob",
+   "furniture": "radio",
+   "action": "x",
+   "needs": {
+    "aerial_wire": 1
+   },
+   "verb": "fb_verb_cedar_radio",
+   "done_text": "fb_done_cedar_radio",
+   "minutes": 45,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_shack",
+   "where": "outdoor",
+   "pos": [
+    250,
+    988
+   ],
+   "size": [
+    4,
+    1
+   ],
+   "sprite": "building_sugar_shack_broken",
+   "sprite_done": "building_sugar_shack_repaired",
+   "action": "hammer",
+   "needs": {
+    "planks": 6,
+    "nails": 6,
+    "roofing": 1
+   },
+   "verb": "fb_verb_sap_shack",
+   "done_text": "fb_done_sap_shack",
+   "minutes": 90,
+   "sprite_busy": "building_sugar_shack_boiling",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_maple_0",
+   "where": "outdoor",
+   "pos": [
+    244,
+    989
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_sugar_maple",
+   "sprite_autumn": "obj_sugar_maple_autumn",
+   "sprite_winter": "obj_sugar_maple_bare",
+   "sprite_done": "obj_sugar_maple_tapped",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_sap_maple",
+   "done_text": "fb_done_sap_maple",
+   "minutes": 15,
+   "shows": "job_active:open_sap_camp or job_done:open_sap_camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_maple_1",
+   "where": "outdoor",
+   "pos": [
+    245,
+    993
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_sugar_maple",
+   "sprite_autumn": "obj_sugar_maple_autumn",
+   "sprite_winter": "obj_sugar_maple_bare",
+   "sprite_done": "obj_sugar_maple_tapped",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_sap_maple",
+   "done_text": "fb_done_sap_maple",
+   "minutes": 15,
+   "shows": "job_active:open_sap_camp or job_done:open_sap_camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_maple_2",
+   "where": "outdoor",
+   "pos": [
+    254,
+    993
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_sugar_maple",
+   "sprite_autumn": "obj_sugar_maple_autumn",
+   "sprite_winter": "obj_sugar_maple_bare",
+   "sprite_done": "obj_sugar_maple_tapped",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_sap_maple",
+   "done_text": "fb_done_sap_maple",
+   "minutes": 15,
+   "shows": "job_active:open_sap_camp or job_done:open_sap_camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "sap_maple_3",
+   "where": "outdoor",
+   "pos": [
+    257,
+    989
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_sugar_maple",
+   "sprite_autumn": "obj_sugar_maple_autumn",
+   "sprite_winter": "obj_sugar_maple_bare",
+   "sprite_done": "obj_sugar_maple_tapped",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_sap_maple",
+   "done_text": "fb_done_sap_maple",
+   "minutes": 15,
+   "shows": "job_active:open_sap_camp or job_done:open_sap_camp",
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "halt_key",
+   "where": "hollowpine_halt",
+   "furniture": "halt_key",
+   "action": "x",
+   "needs": {},
+   "gives": {
+    "line_key": 1
+   },
+   "verb": "fb_verb_halt_key",
+   "done_text": "fb_done_halt_key",
+   "minutes": 5,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "rail_gate",
+   "where": "outdoor",
+   "pos": [
+    469,
+    740
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_rail_gate",
+   "sprite_done": "obj_rail_gate_open",
+   "action": "x",
+   "needs": {
+    "line_key": 1
+   },
+   "verb": "fb_verb_rail_gate",
+   "done_text": "fb_done_rail_gate",
+   "minutes": 10,
+   "blocks": true,
+   "_hw": "0.11.0"
+  },
+  {
+   "id": "station_road_gate",
+   "where": "outdoor",
+   "pos": [
+    417,
+    950
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_wood_gate",
+   "sprite_done": "obj_wood_gate_open",
+   "action": "x",
+   "needs": {},
+   "from_side": [
+    -1,
+    0
+   ],
+   "verb": "fb_verb_station_road_gate",
+   "done_text": "fb_done_station_road_gate",
+   "minutes": 5,
+   "blocks": true,
+   "_hw": "0.11.0"
   }
  ]
 }

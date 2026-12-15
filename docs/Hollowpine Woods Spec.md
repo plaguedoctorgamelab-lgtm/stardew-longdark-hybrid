@@ -1,6 +1,6 @@
 # Strange Ranger: Hollowpine Woods Spec (Area 2)
 
-Dec 15, 2026 · for @Mark · Region Development Spec, Stage 2 · tracker #155 · art: Art Request 44 · **proposal, waiting for Mark**
+Dec 15, 2026 · for @Mark · Region Development Spec, Stage 2 · tracker #155 · art: Art Request 44 · **approved 15 Dec (accept all), built as 0.11.0**
 
 This is Area 2 of the Region Development Spec: the five Hollowpine sites (H1–H5), their trails, and the gate on to the Northern Line. The sites, jobs and beds are the ones you approved on 10 Dec. What's new here is the detail, plus three changes forced by the walls you asked for in #167 (see "What the walls change").
 
@@ -171,7 +171,7 @@ Each line names the test that proves it. "T3", "T5" and "T6" are the TESTING_PLA
 5. Every Hollowpine job MUST be finishable by a player-legal bot from a new game, in every season it can appear in. → T3 job sweep
 6. The Charcoal Kiln's job MUST give `bridge_irons`, and Mend the bridge MUST NOT appear until that job is done. → T6 static check, `test_hollowpine.gd`
 7. IF a save has already mended the bridge, THEN loading it MUST keep the bridge mended and its far-bank jobs as they were. → T7 save round-trip, `test_hollowpine.gd`
-8. WHEN Cedar Knob's radio job is done, "Report in" at any open fire tower MUST hand in every finished job and pay it, exactly as a note board does. → `test_hollowpine.gd`
+8. WHEN Cedar Knob's radio job is done, "Report in" at any open fire tower MUST read back every job finished since the last report, once each (as built: jobs already pay the moment they're finished). → `test_hollowpine.gd`
 9. The Sap Camp MUST be openable in every season. "Sugaring Off" MUST appear only while the sap runs, and Hollowpine Halt's job MUST NOT wait for syrup. → T6 static check, T3 job sweep
 10. WHEN the evaporator boils 4 sap buckets with 6 firewood for 3 hours, it MUST give 2 maple syrup. → `test_hollowpine.gd`
 11. At the Star Tarn, a page MUST copy only on a clear night between 9 pm and 4 am, not at full moon, at most once a night, and five pages MUST settle the site. → `test_hollowpine.gd`
@@ -180,6 +180,18 @@ Each line names the test that proves it. "T3", "T5" and "T6" are the TESTING_PLA
 14. Every Hollowpine site's spot, notice post and job spots MUST be reachable from the fire road gate on foot once their trails are dug. No forage MUST sit on any of them. → `tools/check_area_walls.py` (extended), `test_hollowpine.gd`
 15. Every new picture in AR44 MUST be in the game, with no stand-in left once the sheets are cut. → `tools/art_audit.py`
 16. The area feels like a quiet working forest after the meadows, and the Halt scene lands. → play test
+
+## As built (0.11.0)
+
+Mark accepted every suggested answer. Where the build differs from the text above:
+
+- **Report in** reads back what you've finished since your last report. There was nothing to hand in: a job pays the moment it's done, wherever you are. The radio still gives no new jobs.
+- **The kiln** is one piece to build (the braces and the arch together: 6 planks, 4 nails, 10 stones), then the ash pit. The ledger is a page in the Log.
+- **Cedar Knob's aerial:** the wire is in the tower's trunk. Stringing it and calling the Chief is one step, at the radio.
+- **Syrup** is a food and a gift. It doesn't stand in for sugar in recipes yet.
+- **Pancake breakfast visitors** come any spring day, not only on weekends.
+- **The Station Road gate** stands at 417, 950, on the woods' edge, so the meadows side can't reach a sliver of the woods.
+- **Art names:** the sheet's maple and star chart pictures are `obj_sugar_maple*` and `item_tarn_chart`. The old names were already in the game: a maple tree and the shop's star chart.
 
 ## Build plan (when AR44 is back)
 
