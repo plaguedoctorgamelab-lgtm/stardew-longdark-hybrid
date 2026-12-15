@@ -139,6 +139,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.10.54 (15 December 2026): the areas are walled off, a quarter less mess, old trails to the blind and the pool (#165, #166, #167)
+
+- **#167, one area at a time:** the Old Fire Road's gate now stands in the cut through the rocks, and it's solid until you unlock it. A band of rock runs along every border between Lantern Meadows, the Hollowpine Woods, the Northern Line and River and Swamp, so the gate is the only way north. Lantern Meadows keeps a corridor along the cart trail past the logging camp to the bridge. The far bank is still a visit (the ford, canoe and ice cross). A save left standing in an area that isn't open yet wakes at the station. This replaces the Region Development Spec's "nothing is walled off" (`tools/ring_lines.py`, region.json "area_walls"; `tools/check_area_walls.py` walks the map and proves it). In winter the frozen river still reaches the Northern Line's and River and Swamp's banks: both are empty until they're built.
+- **#166, a quarter less mess:** visitors drop litter 37.5% of the time (was 50%), troll badgers come 37.5% of the time (was 50%), and a tipped can spills 4 pieces (was 6).
+- **#165, partial trails:** the last ranger's old trail runs from the pond trail to the Meadow Bird Blind, and from the main trail down the creek to the Trout Pool, each with two gaps to dig.
+- Visitors' trail network now rebuilds when the gate opens or shuts. Forage can't land in a pocket shut inside a wall. Like any rebake, this one reshuffles where forage grows.
+
 ### 0.10.53 (14 December 2026): the bird blind opens, and the Old Fire Road gets through the rock (#163, #164)
 
 - **#164, the Old Fire Road ran into rock:** just north of the gate, a ridge of solid rock crosses the whole park, and the line that lays the road skipped rock tiles, so the road stopped dead at a wall. The road now cuts through the ridge (11 tiles, `tools/ring_lines.py`). Saves get the cut when they load.

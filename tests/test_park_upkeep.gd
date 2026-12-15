@@ -123,7 +123,7 @@ func test_badger_mischief(t: TestCase) -> void:
 	var b: Dictionary = s.park.badgers[0]
 	t.check(s.park.do_mischief(b, "tip_can"), "a can tipped")
 	t.check(bool(s.park.things[can]["tipped"]), "tipped over")
-	t.equal(s.park.litter.size(), 6, "six pieces of litter")
+	t.equal(s.park.litter.size(), int(s.content.row("badger_mischief", "tip_can")["litter"]), "the can's litter spilled (4 since 0.10.54)")
 	t.check(s.park.do_mischief(b, "nap_bathroom"), "a nap")
 	t.check(s.park._badger_napping("gate_bathroom"), "the bathroom is closed")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)

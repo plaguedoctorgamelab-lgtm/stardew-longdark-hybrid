@@ -35,7 +35,10 @@ def _rng(seed, name):
 
 
 def reachable(R, start):
-    """Every open tile a walker can reach from start."""
+    """Every open tile a walker can reach from start. The walls between
+    areas (tracker #167) are walked through: the areas behind them open in
+    time, and their forage and magic places are baked now."""
+    walls = getattr(R, "wall_tiles", set())
     seen = set()
     sx, sy = int(start[0]), int(start[1])
     if not R.inside(sx, sy) or R.solid[sy][sx]:
@@ -46,7 +49,7 @@ def reachable(R, start):
         x, y = q.popleft()
         for dx, dy in N4:
             nx, ny = x + dx, y + dy
-            if (nx, ny) in seen or not R.inside(nx, ny) or R.solid[ny][nx]:
+            if (nx, ny) in seen or not R.inside(nx, ny) or (R.solid[ny][nx] and (nx, ny) not in walls):
                 continue
             seen.add((nx, ny))
             q.append((nx, ny))

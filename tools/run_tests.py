@@ -110,6 +110,7 @@ def main():
     print("== bake check")
     ok &= bake_check()
     ok &= ring_one_check()
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_area_walls.py")]).returncode == 0
     print("== wiki check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_wiki.py"), "--build"]).returncode == 0
     print("== godot tests")

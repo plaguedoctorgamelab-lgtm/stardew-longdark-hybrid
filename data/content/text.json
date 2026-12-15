@@ -23754,6 +23754,11 @@
    "_rg": "0.10.48"
   },
   {
+   "id": "rg_walled_back",
+   "text": "You wake at the station. The woods past the rocks are shut to you for now.",
+   "_rg": "0.10.48"
+  },
+  {
    "id": "tt_meet_now",
    "text": "There you are, right on time. Come in, come in.",
    "_fx49": "0.10.49"

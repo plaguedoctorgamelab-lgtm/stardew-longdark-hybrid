@@ -714,6 +714,12 @@ func from_dict(d: Dictionary) -> void:
 	year.from_dict(d.get("year", {}))
 	year.catch_up()
 	regions.from_dict(d.get("regions", {}))
+	jobs.sync_blocks()
+	# 0.10.54 (#167): areas are walled off; a save left standing in one not
+	# yet reached wakes at the station instead of shut in.
+	if location == "" and regions.walled_off(outdoor_pos):
+		outdoor_pos = world.spawn("station")
+		message.emit.call_deferred(content.text("rg_walled_back"))
 	_refresh_spot_rooms()
 	areas.from_dict(d.get("areas", {}))
 	# Phase 7: a save from before has none of it, and plays Just the job.

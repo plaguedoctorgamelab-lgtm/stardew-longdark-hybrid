@@ -243,3 +243,52 @@ func test_every_shelter_has_a_note_board(t: TestCase) -> void:
 			if str(f.get("kind", "")) == "note_board":
 				has = true
 		t.check(has, "%s has a note board" % sh)
+
+
+## 0.10.54, tracker #167: the gate sits in the cut through the ridge and is
+## solid until unlocked; the rock between areas keeps the Hollowpine Woods
+## shut until then.
+func test_the_gate_shuts_the_hollowpine_woods(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var gate: Array = s.world.meta["trail_job_points"]["fire_road_gate"]
+	var g := Vector2i(int(gate[0]), int(gate[1]))
+	t.equal(g.y, 1216, "the gate is in the cut through the ridge")
+	t.check(s.world.is_solid(g), "shut, it fills the road")
+	var station := Vector2i(s.world.spawn("station"))
+	var north := Vector2i(g.x, g.y - 12)
+	t.check(not _walk(s, station, north, 400), "no way round it")
+	s.jobs.spots_done["fire_road_gate"] = true
+	s.jobs.spots_changed.emit()
+	t.check(not s.world.is_solid(g), "unlocked, it swings open")
+	t.check(_walk(s, station, north, 400), "and the road goes on north")
+	# A save loads it shut or open as it was.
+	var s2 := TestCase.new_session()
+	s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	t.check(not s2.world.is_solid(g), "open after a load")
+	var s3 := TestCase.new_session()
+	s3.from_dict(JSON.parse_string(JSON.stringify(TestCase.new_session().to_dict())))
+	t.check(s3.world.is_solid(g), "shut after a load")
+
+
+func test_a_save_shut_in_an_area_wakes_at_the_station(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
+	d["ranger"]["outdoor_pos"] = [220.5, 900.5]
+	var s2 := TestCase.new_session()
+	s2.from_dict(d)
+	t.check(s2.outdoor_pos.distance_to(s2.world.spawn("station")) < 1.0, "the Hollowpine Woods aren't open: home")
+	t.check(s2.regions.walled_off(Vector2(220.5, 900.5)), "they're walled off")
+	t.check(not s2.regions.walled_off(Vector2(1200.5, 700.5)), "the far bank isn't: a visit, no jobs")
+	t.check(not s2.regions.walled_off(Vector2(754.5, 850.5)), "the logging camp is the meadows' now")
+
+
+## 0.10.54, tracker #165: an old trail runs to the bird blind and the trout
+## pool, with two gaps each left to dig.
+func test_old_trails_run_to_the_blind_and_the_pool(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var st: Dictionary = s.world.meta.get("site_trails", {})
+	for id: String in ["bird_blind", "trout_pool"]:
+		var row: Dictionary = st.get(id, {})
+		t.check(int(row.get("tiles", 0)) > 100, id + ": an old trail most of the way")
+		t.equal((row.get("gaps", []) as Array).size(), 2, id + ": two gaps to dig")
+		t.check(not s.site_reached(id), id + ": not joined until they're dug")

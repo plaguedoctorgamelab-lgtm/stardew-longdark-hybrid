@@ -779,7 +779,7 @@
     ]
    ],
    "radius": 0.9,
-   "gate_y": 1246,
+   "gate_y": 1216,
    "first_until_y": 1150,
    "trunks_first": [
     0.48,
@@ -926,6 +926,100 @@
      1368
     ]
    ]
+  },
+  "area_walls": {
+   "note": "0.10.54 (tracker #167): a band of rock along every border between these areas (shapes from tools/gen_regions.py AREAS), so each area is shut until the gate into it opens. The fire road's cut through the ridge is left open for its gate. Rivers and ponds stay water; shallows under a wall go deep.",
+   "areas": [
+    "lantern_meadows",
+    "hollowpine_woods",
+    "northern_line",
+    "river_and_swamp"
+   ],
+   "half_width": 1.5,
+   "wobble": 1.2,
+   "seed": 20261215,
+   "far_pairs": [
+    [
+     "river_and_swamp",
+     "skull_lake_north"
+    ],
+    [
+     "river_and_swamp",
+     "skull_lake_south"
+    ]
+   ]
+  },
+  "site_trails": {
+   "note": "0.10.54 (tracker #165): the last ranger's old trail from the nearest trail to a site, with gaps (fractions of its length) left to dig.",
+   "bird_blind": {
+    "points": [
+     [
+      488,
+      1043
+     ],
+     [
+      474,
+      1026
+     ],
+     [
+      458,
+      1010
+     ],
+     [
+      446,
+      999
+     ],
+     [
+      440,
+      994
+     ]
+    ],
+    "gaps": [
+     [
+      0.22,
+      0.42
+     ],
+     [
+      0.62,
+      0.78
+     ]
+    ]
+   },
+   "trout_pool": {
+    "points": [
+     [
+      252,
+      1331
+     ],
+     [
+      243,
+      1352
+     ],
+     [
+      240,
+      1382
+     ],
+     [
+      241,
+      1410
+     ],
+     [
+      238,
+      1435
+     ]
+    ],
+    "gaps": [
+     [
+      0.18,
+      0.34
+     ],
+     [
+      0.58,
+      0.74
+     ]
+    ]
+   },
+   "radius": 0.9
   }
  }
 }

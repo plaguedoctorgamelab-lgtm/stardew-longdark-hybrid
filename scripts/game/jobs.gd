@@ -62,6 +62,7 @@ func _init(session: GameSession) -> void:
 		_tpl[r["id"]] = r
 	for r: Dictionary in c.rows("job_spots") + c.rows("spoiler_job_spots"):
 		_spots[r["id"]] = r
+	spots_changed.connect(sync_blocks)
 	# A new piece (nothing there until it's built, and it takes things) only
 	# shows once a job asks for it (tracker #131: a dock went up at the pond
 	# while the ranger was picking up litter, before any job wanted one).
@@ -73,6 +74,29 @@ func _init(session: GameSession) -> void:
 			if not _piece_jobs.has(sp):
 				_piece_jobs[sp] = []
 			(_piece_jobs[sp] as Array).append(k)
+
+
+## Spots marked "blocks" (the fire road's gate, tracker #167) are solid
+## until they are done. Called whenever spots change and after a load.
+func sync_blocks() -> void:
+	var g := s()
+	if g == null or g.world == null:
+		return
+	var changed := false
+	for id: String in _spots:
+		var r: Dictionary = _spots[id]
+		if not bool(r.get("blocks", false)) or str(r.get("where", "")) != "outdoor":
+			continue
+		var on := not spots_done.has(id)
+		for y in int(r["size"][1]):
+			for x in int(r["size"][0]):
+				var t := Vector2i(int(r["pos"][0]) + x, int(r["pos"][1]) + y)
+				if g.world.is_blocked(t) != on:
+					g.world.set_blocked(t, on)
+					changed = true
+	# Visitors' trail network walks through an open gate, never a shut one.
+	if changed and g.park != null and g.park.net != null:
+		g.park.net.mark_dirty()
 
 
 ## A spot that is nothing until built and takes things to build.

@@ -23,7 +23,7 @@ A big park that feels like a journey, not a to-do list. You work through one are
 
 1. **Six areas, in order:** Lantern Meadows, Hollowpine Woods, the Northern Line, Skull Lake North, Skull Lake South, River and Swamp. The cave comes later.
 2. **An area's last job leads on.** Finishing it opens the next area's jobs and points the ranger there: a note, a map mark, or the Chief on the radio.
-3. **Nothing is walled off.** The ranger can walk anywhere at any time. An area's new jobs simply wait until the area is reached in the chain. Exploring early is still fun: the sites are there, just quiet.
+3. **Each area is walled off until it opens** (changed 15 Dec 2026, tracker #167: with everything open the park felt overwhelming). A band of rock runs along every border between the inland areas, and the one way in is a locked gate opened by the area before's last job (Lantern Meadows: the Old Fire Road's gate, in the cut through the ridge). Lantern Meadows keeps a corridor along the cart trail past the logging camp to the bridge. The far bank stays a visit (bridge gate, 14 Dec): the ford, canoe and ice still cross. Each new area's spec places its exit gate on its wall. *Was:* "Nothing is walled off."
 4. **A site opens itself.** You find the site, and its first job is right there, on a sign, a register box or a note on the door. You don't fetch it from the station.
 5. **Every area has a bed** (see Beds).
 6. **Jobs are handed in where you are:** at the site, at any shelter's note board, or by radio from a fire tower (once the radio is set up at Cedar Knob, H3).

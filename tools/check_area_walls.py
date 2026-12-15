@@ -1,0 +1,184 @@
+"""Checks the walls between areas (0.10.54, tracker #167) on the baked world.
+
+Walks the baked tiles from the station door, four ways, the way the ranger
+can (baked solid tiles block; in winter lakes and rivers bear weight):
+
+1. With the fire road's gate shut, no tile of the Hollowpine Woods, the
+   Northern Line or River and Swamp is reached in summer, nor the Hollowpine
+   Woods in winter. (In winter the frozen Dusk River runs past the far bank
+   to the Northern Line's and River and Swamp's banks: reported, not failed,
+   until those areas are built.)
+2. With the gate open, the Hollowpine Woods are reached, and still not the
+   Northern Line or River and Swamp (summer).
+3. With the gate shut, everything Lantern Meadows' jobs use is reached: its
+   landmarks, site spots, notice posts, job spots and job points.
+4. From the far bank's landing, every far-bank landmark is still reached.
+
+Run: python -I tools/check_area_walls.py
+"""
+import json
+import os
+import sys
+from collections import deque
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gen_regions  # noqa: E402
+
+WORLD = os.path.join(ROOT, "data", "world")
+WATER = {"deep_water", "lake", "shallows"}
+SHUT = ["hollowpine_woods", "northern_line", "river_and_swamp"]
+NEAR = 3
+
+
+def in_poly(x, y, poly):
+    inside = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def area(x, y):
+    for a in gen_regions.AREAS:
+        if in_poly(x + 0.5, y + 0.5, a["shape"]):
+            return a["id"]
+    return ""
+
+
+def load():
+    with open(os.path.join(WORLD, "world.json"), encoding="utf-8") as f:
+        w = json.load(f)
+    cs, codes = w["chunk_size"], w["ground_codes"]
+    solid, ground = {}, {}
+    for name in os.listdir(os.path.join(WORLD, "chunks")):
+        with open(os.path.join(WORLD, "chunks", name), encoding="utf-8") as f:
+            c = json.load(f)
+        ox, oy = c["cx"] * cs, c["cy"] * cs
+        for y, row in enumerate(c["solid"]):
+            grow = c["ground"][y]
+            for x, ch in enumerate(row):
+                solid[(ox + x, oy + y)] = ch == "1"
+                ground[(ox + x, oy + y)] = codes[grow[x]]
+    return w, solid, ground
+
+
+def walk(start, solid, ground, shut, winter, cleared):
+    def blocked(t):
+        if t in shut or t not in solid:
+            return True
+        if t in cleared:
+            return ground[t] in ("rock", "deep_water", "lake")
+        if winter and ground[t] in WATER:
+            return False
+        return solid[t]
+
+    seen = {start}
+    q = deque([start])
+    while q:
+        x, y = q.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            t = (x + dx, y + dy)
+            if t not in seen and not blocked(t):
+                seen.add(t)
+                q.append(t)
+    return seen
+
+
+def near(seen, p, r=NEAR):
+    x, y = int(p[0]), int(p[1])
+    return any((x + dx, y + dy) in seen for dy in range(-r, r + 1) for dx in range(-r, r + 1))
+
+
+def reach_of(ground, p):
+    """A landmark out on the water (a pond's middle) counts from its shore."""
+    return 16 if ground.get((int(p[0]), int(p[1]))) in WATER else NEAR
+
+
+def main():
+    w, solid, ground = load()
+    fails = []
+    tjp = w["trail_job_points"]
+    # The fire road's first stretch is the meadows' last job: count it cleared.
+    cleared = {tuple(p) for p in tjp["fire_road_first"]}
+    with open(os.path.join(ROOT, "data", "content", "job_spots.json"), encoding="utf-8") as f:
+        spots = {r["id"]: r for r in json.load(f)["rows"]}
+    g = spots["fire_road_gate"]
+    gate = {(g["pos"][0] + dx, g["pos"][1] + dy) for dx in range(g["size"][0]) for dy in range(g["size"][1])}
+    if not g.get("blocks"):
+        fails.append("the fire road gate does not block")
+    start = tuple(int(v) for v in w["spawns"]["station"])
+
+    shut_summer = walk(start, solid, ground, gate, False, cleared)
+    got = sorted({area(*t) for t in shut_summer} & set(SHUT))
+    if got:
+        fails.append("gate shut: reached %s" % got)
+    winter = {area(*t) for t in walk(start, solid, ground, gate, True, cleared)}
+    if "hollowpine_woods" in winter:
+        fails.append("gate shut (winter): reached hollowpine_woods")
+    notes = sorted(winter & {"northern_line", "river_and_swamp"})
+    opened = walk(start, solid, ground, set(), False, cleared)
+    got = {area(*t) for t in opened}
+    if "hollowpine_woods" not in got:
+        fails.append("gate open: the Hollowpine Woods are not reached")
+    for a in ("northern_line", "river_and_swamp"):
+        if a in got:
+            fails.append("gate open: reached " + a)
+
+    # Everything the meadows use, reached with the gate shut.
+    need = {}
+    for k, v in w["landmarks"].items():
+        need["landmark " + k] = v
+    for k, v in tjp.items():
+        if isinstance(v, list) and v and isinstance(v[0], list):
+            for i, p in enumerate(v):
+                need["point %s %d" % (k, i)] = p
+        elif isinstance(v, list) and len(v) == 2:
+            need["point " + k] = v
+    for k, r in spots.items():
+        if r.get("where") == "outdoor" and isinstance(r.get("pos"), list):
+            need["spot " + k] = r["pos"]
+    for k, p in need.items():
+        if area(int(p[0]), int(p[1])) == "lantern_meadows" and not near(shut_summer, p, reach_of(ground, p)) \
+                and not k.startswith("point fire_road") and k != "spot fire_road_gate":
+            fails.append("not reached with the gate shut: %s %s" % (k, p))
+
+    # The far bank: every landmark there still reached from the landing.
+    # Islands are reached on the ice (or by canoe): summer or winter will do,
+    # but the Upfalls are reached on foot in summer.
+    landing = tuple(int(v) for v in w["spawns"]["landing"])
+    far = walk(landing, solid, ground, set(), False, cleared)
+    far_ice = walk(landing, solid, ground, set(), True, cleared)
+    for k, v in w["landmarks"].items():
+        # The Upfalls sit on the far shore, inside the Northern Line's shape.
+        r = reach_of(ground, v)
+        if k == "upfalls" and not near(far, v, r):
+            fails.append("the Upfalls are not reached from the landing in summer")
+        elif area(int(v[0]), int(v[1])).startswith("skull_lake") and not near(far, v, r) and not near(far_ice, v, r):
+            fails.append("far bank landmark not reached from the landing: %s" % k)
+
+    # No forage or magic place shut in where nobody can stand beside it.
+    with open(os.path.join(WORLD, "forage.json"), encoding="utf-8") as f:
+        fo = json.load(f)
+    for kind, places in list(fo["spots"].items()) + list(fo["magic"].items()):
+        for p in places:
+            x, y = p
+            if all(solid.get((x + dx, y + dy), True) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                fails.append("%s at %s is shut in" % (kind, p))
+    if notes:
+        print("area walls: note: in winter the river ice reaches %s (empty until built)" % ", ".join(notes))
+    for f in fails:
+        print("area walls FAILED:", f)
+    if not fails:
+        print("area walls: OK (%d tiles of wall; %d tiles reached from the station with the gate shut)"
+              % (w.get("area_walls", {}).get("tiles", 0), len(shut_summer)))
+    return 0 if not fails else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -115,6 +115,9 @@ The rest of the net (T4 talk sweep, T5 world sweep, T7 saves, T8 year sim, T10â€
 Reachability in every season, the world sweep, the golden path and balance join the gate in Phase 6, when those suites exist.
 
 ### How each area runs
+- Areas are walled off (15 Dec, tracker #167): each spec puts its exit gate on its wall, and `tools/check_area_walls.py` proves the gate is the only way in.
+- Hollowpine Woods (Area 2) is built once Mark's art is back, not with placeholders first (15 Dec).
+
 1. Write the spec with acceptance lines, and the art request.
 2. Build with placeholders: the area's tests first, then content.
 3. Gate.

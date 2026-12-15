@@ -8,11 +8,19 @@
    "shape": [
     [
      0,
-     1210
+     1214
+    ],
+    [
+     212,
+     1214
+    ],
+    [
+     214,
+     1188
     ],
     [
      300,
-     1196
+     1184
     ],
     [
      360,
@@ -27,8 +35,48 @@
      844
     ],
     [
-     700,
+     740,
      844
+    ],
+    [
+     760,
+     826
+    ],
+    [
+     800,
+     822
+    ],
+    [
+     828,
+     808
+    ],
+    [
+     880,
+     806
+    ],
+    [
+     880,
+     840
+    ],
+    [
+     840,
+     870
+    ],
+    [
+     800,
+     872
+    ],
+    [
+     775,
+     882
+    ],
+    [
+     740,
+     892
+    ],
+    [
+     718,
+     930
     ],
     [
      700,
@@ -60,7 +108,8 @@
     1330
    ],
    "emblem": "map_area_lantern_meadows",
-   "last_job": "rg_fire_road"
+   "last_job": "rg_fire_road",
+   "walled": true
   },
   {
    "id": "hollowpine_woods",
@@ -89,11 +138,19 @@
     ],
     [
      300,
-     1196
+     1184
+    ],
+    [
+     214,
+     1188
+    ],
+    [
+     212,
+     1214
     ],
     [
      0,
-     1210
+     1214
     ]
    ],
    "center": [
@@ -101,7 +158,8 @@
     900
    ],
    "emblem": "map_area_hollowpine_woods",
-   "last_job": ""
+   "last_job": "",
+   "walled": true
   },
   {
    "id": "northern_line",
@@ -134,7 +192,8 @@
     700
    ],
    "emblem": "",
-   "last_job": ""
+   "last_job": "",
+   "walled": true
   },
   {
    "id": "river_and_swamp",
@@ -179,7 +238,8 @@
     1250
    ],
    "emblem": "",
-   "last_job": ""
+   "last_job": "",
+   "walled": true
   },
   {
    "id": "skull_lake_north",
@@ -216,7 +276,8 @@
     680
    ],
    "emblem": "map_area_skull_lake_country",
-   "last_job": ""
+   "last_job": "",
+   "walled": false
   },
   {
    "id": "skull_lake_south",
@@ -245,7 +306,8 @@
     1260
    ],
    "emblem": "",
-   "last_job": ""
+   "last_job": "",
+   "walled": false
   }
  ]
 }

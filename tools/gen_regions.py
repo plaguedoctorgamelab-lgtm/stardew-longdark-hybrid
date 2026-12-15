@@ -26,11 +26,15 @@ BUILD = "0.10.48"
 # --- the six areas (tile coordinates; the first shape a point falls in wins) ---------------------
 AREAS = [
     {"id": "lantern_meadows", "name": "Lantern Meadows", "sub": "{park}, the meadows by the station",
-     "shape": [[0, 1210], [300, 1196], [360, 1104], [400, 964], [540, 844], [700, 844], [700, 964], [660, 1104],
-               [470, 1144], [385, 1184], [385, 1472], [0, 1472]],
+     # 0.10.54 (tracker #167): the west edge follows ring one's ridge (the
+     # fire road's cut is the one way north), keeps the creek inside, and a
+     # corridor runs along the cart trail past the logging camp to the bridge.
+     "shape": [[0, 1214], [212, 1214], [214, 1188], [300, 1184], [360, 1104], [400, 964], [540, 844], [740, 844],
+               [760, 826], [800, 822], [828, 808], [880, 806], [880, 840], [840, 870], [800, 872], [775, 882],
+               [740, 892], [718, 930], [700, 964], [660, 1104], [470, 1144], [385, 1184], [385, 1472], [0, 1472]],
      "center": [190, 1330], "emblem": "map_area_lantern_meadows", "last_job": "rg_fire_road"},
     {"id": "hollowpine_woods", "name": "The Hollowpine Woods", "sub": "{park}, the first forest",
-     "shape": [[0, 544], [470, 544], [470, 904], [400, 964], [360, 1104], [300, 1196], [0, 1210]],
+     "shape": [[0, 544], [470, 544], [470, 904], [400, 964], [360, 1104], [300, 1184], [214, 1188], [212, 1214], [0, 1214]],
      "center": [220, 900], "emblem": "map_area_hollowpine_woods", "last_job": ""},
     {"id": "northern_line", "name": "The Northern Line", "sub": "{park}, the old railway",
      "shape": [[470, 544], [880, 544], [880, 844], [540, 844], [470, 904]],
@@ -242,7 +246,8 @@ def main():
                                  "sprite": "obj_fire_road_gate", "sprite_done": "obj_fire_road_gate_open", "action": "x",
                                  "needs": {"gate_key": 1}, "verb": text("fb_verb_fire_road_gate", "Unlock the gate"),
                                  "done_text": text("fb_done_fire_road_gate", "The padlock gives with a shriek of rust. The chain slides off and the gate swings open onto the old road north."),
-                                 "minutes": 20}))
+                                 # 0.10.54 (#167): shut, it fills the cut through the ridge.
+                                 "minutes": 20, "blocks": True}))
     jobs["rows"].append(tagged({"id": fr["id"], "type": "exploring", "giver": "chief", "name": text("jn_" + fr["id"], fr["name"]),
                                 "note": text("jnote_" + fr["id"], fr["note"]), "size": "large",
                                 "appears": " and ".join("site_open:" + s["id"] for s in SITES),
@@ -257,11 +262,16 @@ def main():
     # The areas.
     areas = {"note": "Region Development Spec: the park's six areas, in order (written by tools/gen_regions.py). shape: tile coordinates; the first shape a point falls in wins. last_job: finishing it opens the next area.",
              "rows": []}
+    # walled: rock along its borders with the other walled areas (0.10.54,
+    # tracker #167; laid by tools/ring_lines.py from region.json "area_walls").
+    with open(os.path.join(ROOT, "data", "world", "region.json"), encoding="utf-8") as f:
+        walled = set(json.load(f)["lines"].get("area_walls", {}).get("areas", []))
     for k, a in enumerate(AREAS):
         text("area_" + a["id"], a["name"])
         text("area_sub_" + a["id"], a["sub"])
         areas["rows"].append({"id": a["id"], "order": k + 1, "name": "area_" + a["id"], "shape": a["shape"], "center": a["center"],
-                              "emblem": a["emblem"], "last_job": a["last_job"]})
+                              "emblem": a["emblem"], "last_job": a["last_job"], "walled": a["id"] in walled})
+    text("rg_walled_back", "You wake at the station. The woods past the rocks are shut to you for now.")
     # Stage 0: a note board in every shelter (the towers have theirs).
     sd = load("structures")
     for r in sd["rows"]:

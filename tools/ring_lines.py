@@ -38,6 +38,132 @@ def _set(R, t, ground, ring_one):
             R.edits.append((x, y))
 
 
+def _in_poly(x, y, poly):
+    inside = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def _lay_area_walls(R, C, road, protected, touched, ring_one):
+    """Rock along every border between the walled areas (tracker #167).
+
+    A tile is wall when a tile of another walled area lies within
+    half_width (plus a little noise, so the band wanders) of it: at least two
+    tiles thick, so nothing slips through on a diagonal. The fire road and the
+    notice posts are left alone; the fire road's gate shuts its cut.
+    """
+    cfg = C.get("area_walls")
+    if not cfg:
+        return
+    import gen_regions
+    walled = set(cfg["areas"])
+    # Borders with the far bank, walled too: they run down the river, so it is
+    # mostly shallows made deep, and nobody walks round the end of a wall.
+    pairs = {frozenset(p) for p in cfg.get("far_pairs", [])}
+
+    def walls_off(a, b):
+        return a != b and ((a in walled and b in walled) or frozenset((a, b)) in pairs)
+
+    polys = [(a["id"], a["shape"]) for a in gen_regions.AREAS]
+    cache = {}
+
+    def area(t):
+        if t not in cache:
+            cache[t] = ""
+            for aid, poly in polys:
+                if _in_poly(t[0] + 0.5, t[1] + 0.5, poly):
+                    cache[t] = aid
+                    break
+        return cache[t]
+
+    noise = bw.Noise(cfg["seed"], 9)
+    hw, wob = cfg["half_width"], cfg["wobble"]
+    reach = int(hw + wob) + 1
+    keep = set(road) | set(protected)
+    cand = set()
+    for aid, poly in polys:
+        if aid not in walled and not any(aid in p for p in pairs):
+            continue
+        for i in range(len(poly)):
+            (ax, ay), (bx, by) = poly[i], poly[(i + 1) % len(poly)]
+            n = int(max(abs(bx - ax), abs(by - ay)) * 2) + 1
+            for k in range(n + 1):
+                px, py = ax + (bx - ax) * k / n, ay + (by - ay) * k / n
+                for t in disc(px, py, reach + 1):
+                    cand.add(t)
+    walls = []
+    for t in sorted(cand):
+        if not R.inside(*t) or t in keep or _in_structure(R, t):
+            continue
+        a = area(t)
+        if a not in walled and not any(a in p for p in pairs):
+            continue
+        r = hw + wob * noise.at(t[0], t[1])
+        ri = int(r) + 1
+        wall = False
+        for dy in range(-ri, ri + 1):
+            for dx in range(-ri, ri + 1):
+                if dx * dx + dy * dy > r * r:
+                    continue
+                b = area((t[0] + dx, t[1] + dy))
+                if walls_off(a, b):
+                    wall = True
+                    break
+            if wall:
+                break
+        if not wall:
+            continue
+        g = R.ground[t[1]][t[0]]
+        if g in ("deep_water", "lake", "rock"):
+            continue
+        R.objects.pop(t, None)
+        _set(R, t, "deep_water" if g == "shallows" else "rock", ring_one)
+        touched.add(t)
+        walls.append(t)
+    # The noise can leave a pocket of open ground shut inside the band: fill
+    # it, or forage (a lodestone beside rock) lands where no one can stand.
+    wallset = set(walls)
+
+    def open_tile(t):
+        return R.inside(*t) and t not in wallset and not R.solid[t[1]][t[0]] \
+            and R.ground[t[1]][t[0]] not in bw.SOLID_GROUNDS
+
+    seen = set()
+    for t in sorted(cand):
+        if t in seen or not open_tile(t):
+            continue
+        comp, q, escapes = [t], [t], False
+        seen.add(t)
+        while q:
+            x, y = q.pop()
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                u = (x + d[0], y + d[1])
+                if u in seen or not open_tile(u):
+                    continue
+                if u not in cand:
+                    escapes = True
+                    continue
+                seen.add(u)
+                comp.append(u)
+                q.append(u)
+        if escapes or any(u in keep for u in comp):
+            continue
+        for u in comp:
+            R.objects.pop(u, None)
+            g = R.ground[u[1]][u[0]]
+            _set(R, u, "deep_water" if g == "shallows" else "rock", ring_one)
+            touched.add(u)
+            walls.append(u)
+    R.extra["area_walls"] = {"tiles": len(walls)}
+    R.wall_tiles = set(walls)
+
+
 def bake(R, G, otypes, r1_rect):
     C = G.get("lines")
     if not C:
@@ -186,6 +312,40 @@ def bake(R, G, otypes, r1_rect):
             R.objects[t] = "wild_rose"
             touched.add(t)
 
+    # --- old trails to sites, with gaps to dig (tracker #165) ------------------------------------
+    stc = C.get("site_trails", {})
+    protected = set(tuple(t) for t in notice_tiles)
+    for sid, cfg in stc.items():
+        if not isinstance(cfg, dict):
+            continue
+        spts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
+        skip = set()
+        gaps = []
+        for (a, b) in cfg.get("gaps", []):
+            i0, i1 = int(a * len(spts)), int(b * len(spts))
+            skip.update(range(i0, i1))
+            gaps.append([[int(spts[i0][0]), int(spts[i0][1])], [int(spts[i1][0]), int(spts[i1][1])]])
+        laid = 0
+        for i, (px, py) in enumerate(spts):
+            if i in skip:
+                continue
+            for t in disc(px, py, stc.get("radius", 0.9)):
+                if not R.inside(*t) or _in_structure(R, t) or t in protected:
+                    continue
+                if R.ground[t[1]][t[0]] in ("deep_water", "shallows", "lake", "rock", "railbed"):
+                    continue
+                k = R.objects.get(t, "")
+                if k and not _clearable(k):
+                    continue
+                R.objects.pop(t, None)
+                _set(R, t, "trail", ring_one)
+                touched.add(t)
+                laid += 1
+        R.extra.setdefault("site_trails", {})[sid] = {"tiles": laid, "gaps": gaps}
+
+    # --- walls between areas (tracker #167) -------------------------------------------------------
+    _lay_area_walls(R, C, road, protected, touched, ring_one)
+
     # Ring one keeps a list of every tile changed there (its check allows only those).
     listed = set(R.edits)
     for t in sorted(touched):
@@ -211,7 +371,12 @@ def bake(R, G, otypes, r1_rect):
     # A notice post is solid, so nothing else (forage) lands on it.
     for (x, y) in notice_tiles:
         R.solid[y][x] = True
-    xs = [t[0] for t in touched]
-    ys = [t[1] for t in touched]
+    # The walls reach the park's far edges: mark only the chunks they touch,
+    # not the box round them (that would bake empty rock chunks).
+    walls = getattr(R, "wall_tiles", set())
+    xs = [t[0] for t in touched if t not in walls]
+    ys = [t[1] for t in touched if t not in walls]
     if xs:
         R.mark_baked_rect(min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+    for (x, y) in walls:
+        R.mark_baked_rect(x, y, x + 1, y + 1)

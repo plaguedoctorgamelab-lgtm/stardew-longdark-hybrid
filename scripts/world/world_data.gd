@@ -304,6 +304,11 @@ func set_blocked(t: Vector2i, on: bool) -> void:
 		_blocked.erase(t)
 
 
+## Whether set_blocked has made a tile solid.
+func is_blocked(t: Vector2i) -> bool:
+	return _blocked.has(t)
+
+
 ## Changes a tile's ground for this save, as digging trail does; "" undoes it.
 func set_ground(t: Vector2i, ground: String) -> void:
 	if ground == "":

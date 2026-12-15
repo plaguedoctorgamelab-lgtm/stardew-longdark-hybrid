@@ -658,7 +658,8 @@
     "filthy_below": 15,
     "can_capacity": 20,
     "can_reach_tiles": 15,
-    "litter_chance": 0.5,
+    "_note": "0.10.54 (tracker #166): litter_chance 0.5 -> 0.375, a quarter less dropped litter.",
+    "litter_chance": 0.375,
     "litter_door_clear_tiles": 3.5,
     "belonging_chance": 0.02,
     "belongings": 6,
@@ -678,8 +679,9 @@
     "scout_litter_per_day": 6
   },
   "badgers": {
+    "_note": "0.10.54 (tracker #166): chance 0.5 -> 0.375, a quarter fewer badger visits; a tipped can spills 4, not 6.",
     "mess_nights": 2,
-    "chance": 0.5,
+    "chance": 0.375,
     "most": 3,
     "shoo_minutes": 10,
     "shoo_energy": 2,
