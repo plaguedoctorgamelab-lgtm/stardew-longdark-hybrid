@@ -2,7 +2,8 @@ class_name Music
 extends Node
 ## Plays Mark's music. Which piece plays comes from data/content/music.json:
 ## the first row whose "when" matches the moment (title, winter, night,
-## indoors, outdoors). A change of piece fades across; a piece that ends is
+## indoors, area, outdoors). An "area" row plays out of doors by day where
+## its "area" is: a park area id, or "town" for Humdrum's streets. A change of piece fades across; a piece that ends is
 ## played again after a little quiet. The volume is the player's own setting
 ## (Options: Music), kept in user://settings.json.
 
@@ -29,7 +30,7 @@ func setup(c: ContentDB, t: Tuning) -> void:
 
 
 ## The row id that matches the moment: "title", or the game's state.
-static func pick(rows: Array, on_title: bool, season: String, night: bool, indoors: bool) -> String:
+static func pick(rows: Array, on_title: bool, season: String, night: bool, indoors: bool, place: String = "") -> String:
 	for r: Dictionary in rows:
 		var ok := false
 		match str(r["when"]):
@@ -41,6 +42,8 @@ static func pick(rows: Array, on_title: bool, season: String, night: bool, indoo
 				ok = not on_title and night and not indoors
 			"indoors":
 				ok = not on_title and indoors
+			"area":
+				ok = not on_title and not night and not indoors and place != "" and place == str(r.get("area", ""))
 			"outdoors":
 				ok = not on_title and not indoors
 		if ok:
@@ -49,10 +52,10 @@ static func pick(rows: Array, on_title: bool, season: String, night: bool, indoo
 
 
 ## Called every frame with the moment; fades to the right piece.
-func update(delta: float, on_title: bool, season: String, night: bool, indoors: bool) -> void:
+func update(delta: float, on_title: bool, season: String, night: bool, indoors: bool, place: String = "") -> void:
 	if _players.is_empty():
 		return
-	var id := pick(content.rows("music"), on_title, season, night, indoors)
+	var id := pick(content.rows("music"), on_title, season, night, indoors, place)
 	var file := str(content.row("music", id)["file"]) if id != "" else ""
 	if file != _file:
 		_switch(file)

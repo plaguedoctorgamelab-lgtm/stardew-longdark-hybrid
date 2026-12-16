@@ -139,6 +139,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.1 (16 December 2026): Mark's music for each area and the town (Music Request 1)
+
+- Six new pieces from Mark, each playing out of doors by day in its own place: Across the Wildflowers (Lantern Meadows), Dawn Beneath the Pines (the Hollowpine Woods), Rails Through the Canopy (the Northern Line), Cattails in the Current (River and Swamp), Sunken Stone Ritual (Skull Lake) and Afternoon at the Village Square (Humdrum's streets).
+- Winter, night and indoors keep their pieces and come first. Trail Through the Pines plays anywhere else. The music fades across as you cross into an area (`data/content/music.json` "area" rows, `scripts/audio/music.gd`).
+- This is music ahead of Phase 7 so Mark can try it while he plays. The rest of the request (night, aurora, spring, autumn, cabin, festival) goes in when it comes back.
+
 ### 0.11.0 (15 December 2026): the Hollowpine Woods (Area 2), with Mark's Art Request 44
 
 - **Five new sites** past the fire road gate, each with its notice post and its own kind of job (`docs/Hollowpine Woods Spec.md`):

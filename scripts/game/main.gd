@@ -615,12 +615,19 @@ func _night_glows() -> Array[Vector4]:
 	return out
 
 
-## The music follows the moment: the title, the season, night, indoors.
+## The music follows the moment: the title, the season, night, indoors, and
+## where you are (Music Request 1: each area and the town has its own piece).
 func _update_music(delta: float) -> void:
 	var on_title := not started or title_screen.visible
 	var season := session.clock.season_name() if not on_title else ""
 	var night := false if on_title else Daylight.is_night(session.tuning, season, session.clock.minute)
-	music.update(delta, on_title, season, night, not on_title and (session.is_indoors() or session.in_town_room()))
+	var place := ""
+	if not on_title:
+		if session.in_town:
+			place = "town"
+		elif session.regions != null:
+			place = session.regions.area_at(session.outdoor_pos)
+	music.update(delta, on_title, season, night, not on_title and (session.is_indoors() or session.in_town_room()), place)
 
 
 ## An on/off setting on the Options screen.

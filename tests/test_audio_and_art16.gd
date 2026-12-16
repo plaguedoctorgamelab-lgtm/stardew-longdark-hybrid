@@ -13,6 +13,14 @@ func test_each_moment_has_its_piece(t: TestCase) -> void:
 	t.equal(Music.pick(rows, false, "autumn", true, true), "indoors", "an autumn night indoors")
 	t.equal(Music.pick(rows, false, "winter", false, false), "winter", "a winter day")
 	t.equal(Music.pick(rows, false, "winter", false, true), "winter", "winter indoors")
+	# Music Request 1: each area and the town by day.
+	t.equal(Music.pick(rows, false, "summer", false, false, "hollowpine_woods"), "hollowpine_woods", "a summer day in the Hollowpine Woods")
+	t.equal(Music.pick(rows, false, "spring", false, false, "town"), "town", "Humdrum's streets")
+	t.equal(Music.pick(rows, false, "spring", true, false, "lantern_meadows"), "night", "night still has its own")
+	t.equal(Music.pick(rows, false, "spring", false, true, "town"), "indoors", "inside a shop")
+	t.equal(Music.pick(rows, false, "spring", false, false, "nowhere"), "outdoors", "anywhere else")
+	for r: Dictionary in rows:
+		t.check(ResourceLoader.exists(str(r["file"])), "%s's piece is in" % r["id"])
 
 
 func test_every_music_file_loads(t: TestCase) -> void:

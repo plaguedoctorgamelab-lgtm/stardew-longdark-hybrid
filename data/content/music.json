@@ -1,10 +1,17 @@
 {
- "note": "Mark's music (22 Nov 2026, replacing the 21 Nov pieces) and when each piece plays. The first row whose 'when' matches is the one that plays: title (the title screen), winter (any time in winter), night (after dark), indoors (inside a building), outdoors (anywhere else). A piece that ends is played again after tuning audio.gap_seconds of quiet; a change of place fades across over audio.fade_seconds.",
+ "note": "Mark's music (22 Nov 2026, replacing the 21 Nov pieces) and when each piece plays. The first row whose 'when' matches is the one that plays: title (the title screen), winter (any time in winter), night (after dark), indoors (inside a building), outdoors (anywhere else). A piece that ends is played again after tuning audio.gap_seconds of quiet; a change of place fades across over audio.fade_seconds. Music Request 1 (16 Dec 2026): 'area' rows play out of doors by day in that park area, or 'town' in Humdrum's streets; winter, night and indoors still come first.",
  "rows": [
   {"id": "title", "when": "title", "file": "res://audio/music/ranger_station_morning.mp3", "name": "Ranger Station Morning"},
   {"id": "winter", "when": "winter", "file": "res://audio/music/snowbound_ridge.mp3", "name": "Snowbound Ridge"},
   {"id": "night", "when": "night", "file": "res://audio/music/snowbound_ridge.mp3", "name": "Snowbound Ridge"},
   {"id": "indoors", "when": "indoors", "file": "res://audio/music/ranger_station_morning.mp3", "name": "Ranger Station Morning"},
+  {"id": "town", "when": "area", "area": "town", "file": "res://audio/music/afternoon_at_the_village_square.mp3", "name": "Afternoon at the Village Square"},
+  {"id": "lantern_meadows", "when": "area", "area": "lantern_meadows", "file": "res://audio/music/across_the_wildflowers.mp3", "name": "Across the Wildflowers"},
+  {"id": "hollowpine_woods", "when": "area", "area": "hollowpine_woods", "file": "res://audio/music/dawn_beneath_the_pines.mp3", "name": "Dawn Beneath the Pines"},
+  {"id": "northern_line", "when": "area", "area": "northern_line", "file": "res://audio/music/rails_through_the_canopy.mp3", "name": "Rails Through the Canopy"},
+  {"id": "river_and_swamp", "when": "area", "area": "river_and_swamp", "file": "res://audio/music/cattails_in_the_current.mp3", "name": "Cattails in the Current"},
+  {"id": "skull_lake_north", "when": "area", "area": "skull_lake_north", "file": "res://audio/music/sunken_stone_ritual.mp3", "name": "Sunken Stone Ritual"},
+  {"id": "skull_lake_south", "when": "area", "area": "skull_lake_south", "file": "res://audio/music/sunken_stone_ritual.mp3", "name": "Sunken Stone Ritual"},
   {"id": "outdoors", "when": "outdoors", "file": "res://audio/music/trail_through_the_pines.mp3", "name": "Trail Through the Pines"}
  ]
 }
