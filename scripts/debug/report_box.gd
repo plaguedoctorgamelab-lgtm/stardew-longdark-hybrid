@@ -166,6 +166,7 @@ static func state_of(g: GameSession, version: String) -> Dictionary:
 		"guard": g.ledger.guard_log.slice(-20) if g.ledger != null else [],
 		# 0.10.28: the last lines on screen and what became of each.
 		"messages": g.message_log.slice(-30),
+		"events": g.events.duplicate(true),
 		"save": g.to_dict(),
 	}
 

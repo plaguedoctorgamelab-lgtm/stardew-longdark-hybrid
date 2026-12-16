@@ -1,0 +1,30 @@
+extends RefCounted
+## Player Bot Spec, Stage 4: the golden path, on demand only
+## (python tools/run_tests.py golden). One seed by default; set
+## SR_GOLDEN_SEEDS=3 for three, SR_GOLDEN_GOALS to stop early.
+
+const ON_DEMAND := "golden"
+
+
+func _seeds() -> Array[int]:
+	var n := int(OS.get_environment("SR_GOLDEN_SEEDS")) if OS.get_environment("SR_GOLDEN_SEEDS") != "" else 1
+	var out: Array[int] = []
+	for i in n:
+		out.append(2026 + i)
+	return out
+
+
+func test_golden_path(t: TestCase) -> void:
+	var goals := int(OS.get_environment("SR_GOLDEN_GOALS")) if OS.get_environment("SR_GOLDEN_GOALS") != "" else GoldenPath.GOALS.size()
+	for sd: int in _seeds():
+		var g := GoldenPath.new(sd, "steady")
+		var reached := g.run(goals)
+		var path := g.write_log()
+		print("        seed %d: reached %d of %d goals; log %s" % [sd, reached, goals, path])
+		if not g.bot.ok():
+			print("        stopped: %s" % g.bot.failed)
+		t.equal(reached, goals, "seed %d reaches every goal (%s)" % [sd, g.bot.failed])
+		t.equal(g.bot.d.debug_calls.size(), 0, "no debug call after the start (%s)" % [g.bot.d.debug_calls])
+		for gid: String in g.checkpoints:
+			t.check(bool(g.checkpoints[gid]["same"]), "the %s checkpoint loads back the same" % gid)
+		t.equal(g.pack_problems.size(), 0, "the morning pack check stays clean (%s)" % [g.pack_problems])

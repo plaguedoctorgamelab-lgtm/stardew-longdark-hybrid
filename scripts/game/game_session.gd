@@ -91,6 +91,11 @@ var debug_overlay: bool = false
 ## 0.10.28 (tracker #138, #142): the last lines said on screen and what
 ## became of each (shown, or let go as too late); the F9 report carries it.
 var message_log: Array = []
+## Player Bot Spec (TESTING_PLAN T1.4): the last events_max things that
+## happened, with game time: travel, jobs, talks, choices, saves, sleeps,
+## collapses. In F9 reports and the bot's failure dumps.
+var events: Array = []
+const EVENTS_MAX := 200
 var debug_show_visitors: bool = false
 var _collapsing: bool = false
 
@@ -343,6 +348,31 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.job_done.connect(_on_job_done_7b)
 	jobs.job_done.connect(_on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
+	_wire_events()
+
+
+## The events log's listeners (Player Bot Spec, Stage 1).
+func _wire_events() -> void:
+	location_changed.connect(func(loc: String) -> void: log_event("travel", loc))
+	town_changed.connect(func(b: bool) -> void: log_event("travel", "town" if b else "park"))
+	area_entered.connect(func(a: String) -> void: log_event("area", a))
+	jobs.job_added.connect(func(k: String, src: String) -> void: log_event("job_offered", "%s (%s)" % [k, src]))
+	jobs.step_done.connect(func(k: String, i: int) -> void: log_event("step_done", "%s #%d" % [k, i]))
+	jobs.job_done.connect(func(k: String) -> void: log_event("job_done", k))
+	townsperson_spoke.connect(func(t: Dictionary) -> void: log_event("talk", str(t.get("person", t.get("name", "")))))
+	choice_requested.connect(func(k: String, _t: String, _o: Array) -> void: log_event("choice_shown", k))
+	saved.connect(func(ok: bool) -> void: log_event("save", "ok" if ok else "failed"))
+	collapsed.connect(func(_t: String) -> void: log_event("collapse", last_collapse_cause))
+	day_began.connect(func() -> void: log_event("day", "%s day %d" % [clock.season_name(), clock.day]))
+
+
+## Adds one event to the log: {t: "d<day> hh:mm", kind, detail}.
+func log_event(kind: String, detail: String = "") -> void:
+	var day := clock.absolute_day() if clock != null else 0
+	var m := clock.minute if clock != null else 0
+	events.append({"t": "d%d %02d:%02d" % [day, m / 60, m % 60], "kind": kind, "detail": detail})
+	if events.size() > EVENTS_MAX:
+		events = events.slice(events.size() - EVENTS_MAX)
 
 
 # --- starting and loading ---------------------------------------------------
@@ -1421,6 +1451,7 @@ func request_sleep() -> void:
 
 
 func answer_confirm(yes: bool) -> void:
+	log_event("answer", "%s: %s" % [pending_confirm, "yes" if yes else "no"])
 	var kind := pending_confirm
 	pending_confirm = ""
 	if kind.begins_with("favor:"):
@@ -1497,6 +1528,7 @@ func answer_confirm(yes: bool) -> void:
 
 
 func sleep() -> void:
+	log_event("sleep", location)
 	year.on_sleep(location)
 	wellbeing.on_sleep(wellbeing.place_of_bed(location))
 	clock.start_next_day(tuning.integer("time.day_start_minute"))
@@ -2003,6 +2035,7 @@ func show_row() -> void:
 ## The conversation ends at once (the cancel key, or walking away): nothing
 ## is lost and nothing counts twice.
 func cancel_talk() -> void:
+	log_event("talk_closed")
 	convo.end()
 	_pending_reply = {}
 	favor_offer = ""
@@ -2042,6 +2075,7 @@ func open_shop_list(place: String) -> void:
 ## A pick in the row (Town Talk Spec): the favor step, a place choice
 ## (Shop, Research, Esme's reading), Give… or Bye.
 func answer_row(p: String, option_id: String) -> void:
+	log_event("answer", "%s: %s" % [p, option_id])
 	if option_id == "" or option_id == "bye":
 		cancel_talk()
 		return
@@ -2222,6 +2256,7 @@ func _favor_give_line(person: String, item: String) -> String:
 
 ## A choice made in the talk's small menu.
 func answer_talk(person: String, option_id: String) -> void:
+	log_event("answer", "%s: %s" % [person, option_id])
 	if option_id == "" :
 		return
 	# A favor's question straight from the talk menu (tracker #112).
@@ -2432,6 +2467,7 @@ func give_gift(person: String, item: String) -> void:
 func _on_favor_done(key: String) -> void:
 	if not jobs.known.has(key) or str(jobs.def(key)["type"]) != "townsfolk":
 		return
+	favors.forget_lost(key)
 	var p := favors.person_of(key)
 	if p == "":
 		return
@@ -2953,6 +2989,12 @@ func interact() -> void:
 		note_read.emit(talking.hear_question(asker))
 		return
 	if _park_interact():
+		return
+	# The town gate in reach comes before forage: stones beside it took
+	# every press when the pack was full, so the gate never opened (found
+	# by the Player Bot, 0.11.2). People and park things still come first.
+	if not lm.is_empty() and str(lm["interact"]) == "gate":
+		use_gate()
 		return
 	if pick_lost_near():
 		return
@@ -4719,6 +4761,7 @@ func begin_place() -> bool:
 
 ## The answer to a choice: the place a sign should name, or "" to cancel.
 func answer_choice(kind: String, option_id: String) -> void:
+	log_event("answer", "%s: %s" % [kind, option_id])
 	if pending_confirm == kind:
 		pending_confirm = ""
 	if kind == "town_board":
@@ -6717,6 +6760,7 @@ func list_title(kind: String) -> String:
 
 ## A pick from a stay-open list. Returns a new list kind to show, or "".
 func answer_list(kind: String, option_id: String) -> String:
+	log_event("answer", "%s: %s" % [kind, option_id])
 	if option_id == "":
 		return ""
 	# Phase 4, step 5: the shops. "close" asks the list to shut.

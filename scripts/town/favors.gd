@@ -117,6 +117,7 @@ func morning() -> void:
 	if not g.town_open:
 		return
 	rng.seed = hash([g.seed_value, g.clock.absolute_day(), "favors"])
+	_prune_lost()
 	_take_down_old()
 	_stock_board(g.tuning.integer("favors.notes_per_day") + (g.tuning.integer("favors.rain_extra_notes") if g.current_weather() in ["rain", "storm"] else 0))
 	for r: Dictionary in _rows("mail"):
@@ -497,6 +498,8 @@ func _on_taken(key: String) -> void:
 func _put_out_for(o: Dictionary) -> void:
 	var g := s()
 	var key := offer_key(o)
+	if lost.has(key) and bool(lost[key]["found"]) and _lost_stale(key):
+		lost.erase(key)
 	if lost.has(key):
 		return
 	for stp: Dictionary in _offer_def(o)["steps"]:
@@ -594,11 +597,41 @@ func owner_of(item: String) -> Dictionary:
 		for stp: Dictionary in g.jobs.def(k)["steps"]:
 			if str(stp["kind"]) == "give_to" and str(stp["item"]) == item:
 				return {"person": str(stp["person"]), "key": k, "taken": true}
+	# Tracker #168/#169: a finished favor's found thing is forgotten, so
+	# Marge's old keys can't claim the keys found for Wren.
 	for key: String in lost:
 		var e: Dictionary = lost[key]
-		if str(e["item"]) == item and bool(e["found"]):
+		if str(e["item"]) == item and bool(e["found"]) and not _lost_stale(key):
 			return {"person": "", "key": key, "taken": false, "owner": _offer_person_by_key(key)}
 	return {"person": "", "key": "", "taken": false}
+
+
+## Is this kind of thing already lost or held for someone else's favor?
+func thing_out(item: String, except_key: String = "") -> bool:
+	for key: String in lost:
+		if key != except_key and str(lost[key]["item"]) == item and not _lost_stale(key):
+			return true
+	return false
+
+
+## A lost thing whose favor is already finished (kept by older builds).
+func _lost_stale(key: String) -> bool:
+	var g := s()
+	return g.jobs.known.has(key) and bool(g.jobs.known[key].get("finished", false))
+
+
+## A favor is done: its found thing is forgotten, so the same person can
+## lose something again later, and it never names the next owner's thing.
+func forget_lost(key: String) -> void:
+	if lost.has(key) and bool(lost[key]["found"]):
+		lost.erase(key)
+
+
+## Older saves kept finished favors' lost things: drop them.
+func _prune_lost() -> void:
+	for key: String in lost.keys():
+		if bool(lost[key]["found"]) and _lost_stale(key):
+			lost.erase(key)
 
 
 func _offer_person_by_key(key: String) -> String:

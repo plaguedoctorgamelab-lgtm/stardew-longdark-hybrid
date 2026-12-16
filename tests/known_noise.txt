@@ -1,0 +1,12 @@
+# Lines from the Godot test run that are not errors in the game.
+# One regex per line; the reason goes after " # ". Blank lines and lines
+# starting with "#" are skipped. Anything else that matches SCRIPT ERROR,
+# ERROR:, Parse Error or push_error fails the run (Player Bot Spec, Stage 1).
+leaked # objects still alive when the headless run quits (Godot's exit report)
+PagedAllocator # Godot's exit report of pooled memory
+Unreferenced static # Godot's exit report of static strings
+Thread object # Godot's exit report about threads
+wait_to_finish # Godot's exit report about threads
+^\s+at: # the "at:" line under an exit-report warning
+resources still in use at exit # Godot's exit report, like "leaked"
+Parse JSON failed # test_buildings feeds a broken save on purpose

@@ -1316,7 +1316,13 @@ func needs(key: String) -> Dictionary:
 					for it: String in stp.get("items", {}):
 						need[it] = int(need.get(it, 0)) + int(stp["items"][it])
 				else:
-					var chests := _open_buildings() if str(stp["chest"]) == "open_buildings" else [str(stp["chest"])]
+					# Typed, so a single chest doesn't throw (found by the Player Bot:
+					# the job card's "needs" stopped short at the wood box).
+					var chests: Array[String] = []
+					if str(stp["chest"]) == "open_buildings":
+						chests = _open_buildings()
+					else:
+						chests.append(str(stp["chest"]))
 					for it: String in stp["items"]:
 						var more := 0
 						for c: String in chests:
@@ -2112,7 +2118,17 @@ func candidates(tid: String) -> Array:
 				var prev := "tpl:%s:%s" % [tid, id]
 				if known.has(prev) and bool(known[prev].get("finished", false)) and g.clock.absolute_day() - int(known[prev].get("fin_day", -999)) < g.clock.days_per_season():
 					continue
-				var it: String = things[absi(hash(id)) % things.size()]
+				# Tracker #168: two people never lose the same kind of thing
+				# at once, so two sets of keys can't be mixed up.
+				var start := absi(hash(id)) % things.size()
+				var it := ""
+				for n in things.size():
+					var cand: String = things[(start + n) % things.size()]
+					if not g.favors.thing_out(cand, "tpl:%s:%s" % [tid, id]):
+						it = cand
+						break
+				if it == "":
+					continue
 				out.append(_person_blanks(id, {"item": it, "item_name": g.content.item_name(it).to_lower(), "at": "trail"}))
 		"shop_hand":
 			for pl: Dictionary in g.content.rows("town_places"):

@@ -84,6 +84,8 @@ func setup(s: GameSession) -> void:
 	_hour = _spin(r, 6, 26, 6)
 	_btn(r, "Set hour", func() -> void: session.debug_set_time(int(_hour.value) * 60))
 	_btn(r, "+block", session.debug_skip_block)
+	# Player Bot Spec, Stage 1: the newest bot failure's save, to see it.
+	_btn(r, "Load test failure", func() -> void: session.message.emit(load_test_failure(session)))
 	_btn(r, "+day", session.debug_skip_day)
 	_btn(r, "+season", session.debug_skip_season)
 	r = _row()
@@ -463,3 +465,32 @@ func _pick(parent: Control, options: Array[String]) -> OptionButton:
 	o.focus_mode = Control.FOCUS_NONE
 	parent.add_child(o)
 	return o
+
+
+## The newest user://test_failures/<name>/save.json, or "".
+static func newest_failure() -> String:
+	var best := ""
+	var best_t := -1
+	var dir := DirAccess.open("user://test_failures")
+	if dir == null:
+		return ""
+	for nm: String in dir.get_directories():
+		var p := "user://test_failures/%s/save.json" % nm
+		if FileAccess.file_exists(p):
+			var t := FileAccess.get_modified_time(p)
+			if t > best_t:
+				best_t = t
+				best = p
+	return best
+
+
+## Loads the newest bot failure into this session. Says what happened.
+static func load_test_failure(g: GameSession) -> String:
+	var p := newest_failure()
+	if p == "":
+		return "No test failure saved."
+	var res := SaveSystem.read(p, {"size": Vector2i(g.world.width, g.world.height), "ring_one_offset": g.world.ring_one_offset()})
+	if not res["ok"]:
+		return "Couldn't load %s: %s" % [p, res["error"]]
+	g.from_dict(res["data"])
+	return "Loaded " + p.get_base_dir().get_file()

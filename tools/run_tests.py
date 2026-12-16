@@ -4,13 +4,19 @@
 2. The bake check: baking twice gives identical chunks, matching the ones in
    the repository.
 3. The Ranger Wiki: rebuilt, then checked (tools/check_wiki.py).
-4. The Godot tests, headless, with no window.
+4. The Godot tests, headless, with no window. Any SCRIPT ERROR, ERROR:,
+   Parse Error or push_error line in their output fails the run, unless
+   tests/known_noise.txt lists it (Player Bot Spec, Stage 1).
+
+On demand only (never in a plain run): `run_tests.py golden` plays the
+golden path, `run_tests.py styles` the three play styles (tests/bot/).
 
 Run: python tools/run_tests.py [--godot PATH] [--mode job|full] [filter]
 --mode full starts every test's new game in A full life (Phase 7).
 The Godot path can also be set with the GODOT environment variable.
 """
 import argparse
+import re
 import filecmp
 import json
 import os
@@ -97,13 +103,73 @@ def ring_one_check():
     return True
 
 
+ERROR_RE = re.compile(r"SCRIPT ERROR|^\s*ERROR:|Parse Error|push_error")
+
+
+def load_noise(path=None):
+    """tests/known_noise.txt: one regex a line, its reason after " # "."""
+    path = path or os.path.join(ROOT, "tests", "known_noise.txt")
+    out = []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                out.append(re.compile(line.split(" # ")[0]))
+    return out
+
+
+def scan_output(text, noise):
+    """Prints the run's lines without the noise and the RUN markers, and
+    returns the error lines as (test, line)."""
+    errors = []
+    current = "(before any test)"
+    for line in text.splitlines():
+        if line.startswith("  RUN  "):
+            current = line[7:].strip()
+            continue
+        if not line.strip() or any(n.search(line) for n in noise):
+            continue
+        print(line)
+        if ERROR_RE.search(line):
+            errors.append((current, line.strip()))
+    return errors
+
+
+def load_known():
+    """tests/known_failures.json: {test: entry}. Each entry names a tracker item."""
+    path = os.path.join(ROOT, "tests", "known_failures.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {e["test"]: e for e in json.load(f) if isinstance(e, dict) and e.get("test")}
+
+
+def scan_self_test():
+    """The error scan catches a planted error line, and lets noise and the
+    RUN markers through (Player Bot Spec acceptance line 1)."""
+    import io
+    import contextlib
+    noise = load_noise()
+    planted = "  RUN  test_x:test_y\nSCRIPT ERROR: planted\nObjectDB instances leaked at exit\n"
+    with contextlib.redirect_stdout(io.StringIO()):
+        errs = scan_output(planted, noise)
+    ok = errs == [("test_x:test_y", "SCRIPT ERROR: planted")]
+    print("error scan self-test %s" % ("passed" if ok else "FAILED: %s" % errs))
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
     ap.add_argument("filter", nargs="?", default="")
     ap.add_argument("--mode", choices=["job", "full"], default="job", help="the way to play new test games start in (Phase 7: every test runs in both)")
+    ap.add_argument("--seeds", type=int, default=0, help="golden/styles: how many seeds (default 1)")
+    ap.add_argument("--goals", type=int, default=0, help="golden/styles: stop after this many goals")
     args = ap.parse_args()
     ok = True
+    ok &= scan_self_test()
 
     print("== data check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_data.py")]).returncode == 0
@@ -119,13 +185,26 @@ def main():
     if args.filter:
         cmd += ["--", args.filter]
     env = dict(os.environ, SR_MODE=args.mode)
+    if args.seeds:
+        env["SR_GOLDEN_SEEDS"] = str(args.seeds)
+    if args.goals:
+        env["SR_GOLDEN_GOALS"] = str(args.goals)
     print("   (new games start in %s)" % ("A full life" if args.mode == "full" else "Just the job"))
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
-    noise = ("leaked", "PagedAllocator", "Unreferenced static", "Thread object", "wait_to_finish", "   at: ")
-    for line in (r.stdout + r.stderr).splitlines():
-        if line.strip() and not any(n in line for n in noise):
-            print(line)
+    r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 2400)
+    errors = scan_output(r.stdout, load_noise())
     ok &= r.returncode == 0
+    known = load_known()
+    known_errs = [e for e in errors if e[0] in known]
+    errors = [e for e in errors if e[0] not in known]
+    if known_errs:
+        print("== %d error line(s) from known failures (not failing the run):" % len(known_errs))
+        for test in sorted(set(t for t, _ in known_errs)):
+            print("   KNOWN  %s  (tracker #%s)" % (test, known[test].get("tracker_id", "?")))
+    if errors:
+        print("== %d error line(s) in the log (add a line to tests/known_noise.txt only if it isn't a real error):" % len(errors))
+        for test, line in errors:
+            print("   %s: %s" % (test, line))
+        ok = False
     print("== ALL TESTS PASSED" if ok else "== TESTS FAILED")
     sys.exit(0 if ok else 1)
 

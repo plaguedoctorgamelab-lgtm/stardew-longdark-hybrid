@@ -137,3 +137,40 @@ func test_favors_save_and_load(t: TestCase) -> void:
 	s2.from_dict(s.to_dict())
 	t.equal(s2.favors.notes_up(), s.favors.notes_up(), "the board's notes are saved")
 	t.check(s2.favors.declined.has("teo_notebook"), "and who was told not now")
+
+
+## Tracker #168/#169: Marge's keys favor was done, but her found keys were
+## still remembered, so the keys found for Wren were offered to Marge
+## ("Marge, are these yours?", and nothing happened) and Wren's note stayed
+## up. A finished favor's found thing is forgotten now.
+func _report(n: int) -> GameSession:
+	var s := TestCase.new_session()
+	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n)))
+	return s
+
+
+func test_found_keys_go_to_wren_not_marge(t: TestCase) -> void:
+	for n: int in [168, 169]:
+		var s := _report(n)
+		t.equal(s.backpack.count("lost_keys"), 1, "#%d: one set of keys in the pack" % n)
+		var o := s.favors.owner_of("lost_keys")
+		t.equal(str(o.get("owner", "")), "wren", "#%d: they're Wren's keys" % n)
+		t.equal(s.favors.claim("marge", "lost_keys"), "", "#%d: Marge doesn't claim them" % n)
+		var key := s.favors.claim("wren", "lost_keys")
+		t.check(key != "", "#%d: Wren does" % n)
+		var want := s.jobs.wants("wren", "lost_keys")
+		t.check(not want.is_empty(), "#%d: and her favor wants them handed over" % n)
+
+
+func test_finished_favor_forgets_its_found_thing(t: TestCase) -> void:
+	var s := _report(168)
+	s.favors.morning()
+	t.check(not s.favors.lost.has("tpl:fv_lost_thing:marge"), "the next morning, Marge's old keys are forgotten")
+	t.check(not s.favors.thing_out("lost_keys", "tpl:fv_lost_thing:wren"), "so only Wren's keys are out")
+
+
+func test_two_people_never_lose_the_same_thing(t: TestCase) -> void:
+	var s := _report(168)
+	for b: Dictionary in s.jobs.candidates("fv_lost_thing"):
+		if str(b.get("person", "")) != "wren":
+			t.check(str(b.get("item", "")) != "lost_keys", "%s isn't offered as losing keys while Wren's are out" % b.get("person", ""))

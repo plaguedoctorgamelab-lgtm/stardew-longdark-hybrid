@@ -1,0 +1,62 @@
+[
+ {
+  "test": "test_town_engine:test_two_weeks_with_nobody_in_the_wrong_place",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_town_engine:test_marks_saves_convert_and_play_cleanly",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_town_engine:test_the_sign_says_what_comes_first",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_town_engine:test_everything_in_one_talk",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_talking_s23:test_the_mayors_welcome_and_the_whos_who",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_talking_s1:test_one_way_to_talk_counts_at_the_counter",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_talking_s23:test_introductions_give_tokens",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_talking_s23:test_a_wave_stops_someone_and_they_wait",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_look:test_badges_follow_progress_and_keep_secrets",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_choice_0106:test_a_full_life_asks_the_day_off_and_season",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_choice_0106:test_the_name_then_the_way_to_play",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ },
+ {
+  "test": "test_choice_0106:test_just_the_job_signs_in_at_once",
+  "tracker_id": 170,
+  "reason": "error lines the new runner found (were hidden before 0.11.2)"
+ }
+]

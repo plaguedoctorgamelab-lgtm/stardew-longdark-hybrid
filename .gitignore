@@ -20,3 +20,6 @@ __pycache__/
 
 # The Ranger Wiki, built by tools/gen_wiki.py
 /wiki/
+
+# The Player Bot's playthrough logs (python tools/run_tests.py golden / styles)
+/tests/reports/
