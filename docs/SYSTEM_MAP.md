@@ -1,6 +1,6 @@
-# System Map (DRAFT, M0 step 3)
+# System Map
 
-Written 17 Dec 2026 for milestone M0 "Stabilize and Map". This is a draft for Mark and Claude to review together in step 4. Nothing in the game was changed to make it.
+**Signed off by Mark, 17 December 2026 (M0 step 4).** This is the map of what the game really has. Before adding any system, file or layer, find its owner here and extend it; the decisions in [decisions/](decisions/README.md) say how the map changes from here (D1 to D13). If the code and this map disagree, that is a bug: fix the one that's wrong. Written 17 Dec 2026 from the code, read-only (M0 step 3).
 
 **What this is.** One row per system that really exists in the code today. A *system* is one job the game does, such as "the clock" or "the shops". For each one:
 

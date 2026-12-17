@@ -155,7 +155,7 @@ func test_the_jackalopes_coaxed(t: TestCase) -> void:
 	# A campground, a jackalope sketched, spring: they dig in.
 	var pads: Array = s.content.ids("pads").filter(func(p: String) -> bool: return str(s.content.row("pads", p).get("facility", "")) == "campground")
 	if pads.is_empty():
-		t.check(true, "no campground pad in ring one: skipped")
+		t.check(false, "setup missing: no campground pad in ring one (M0 fix 2: a missing setup fails)")
 		return
 	s.debug_build(str(pads[0]))
 	s.wildlife.record("jackalope", "sketch")

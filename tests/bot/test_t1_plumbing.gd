@@ -51,10 +51,6 @@ func test_failure_dump_is_written_and_loads(t: TestCase) -> void:
 	t.equal(g2.clock.minute, s.clock.minute, "the loaded save is the failure's moment")
 
 
-func test_known_failures_name_a_tracker_item(t: TestCase) -> void:
-	var raw := FileAccess.get_file_as_string("res://tests/known_failures.json")
-	var list: Variant = JSON.parse_string(raw)
-	t.check(list is Array, "tests/known_failures.json is a list")
-	if list is Array:
-		for e: Variant in list:
-			t.check(e is Dictionary and str(e.get("test", "")) != "" and str(e.get("tracker_id", "")) != "", "each known failure names its test and a tracker item (%s)" % [e])
+## M0 fix 2: no test is excused by name any more.
+func test_no_test_is_excused_by_name(t: TestCase) -> void:
+	t.check(not FileAccess.file_exists("res://tests/known_failures.json"), "there is no known-failures list")

@@ -2,6 +2,14 @@
 for the mysteries' answers and the hidden things. Rows tagged _6c; safe to
 run again. Run after gen_6c.py: python -I tools/gen_6c_text.py
 """
+# RETIRED (M0 fix 3, decision D8, 17 Dec 2026): this script sits outside the
+# content chain and would undo later work if run. It refuses to run. Its rows
+# are now maintained by the chain (see memory for the chain top) until the
+# chain retires in M1.
+import sys as _sys
+print("%s is retired (M0, decision D8): it would undo later work. Not run." % __file__.replace("\\", "/").rsplit("/", 1)[-1])
+_sys.exit(3)
+
 import os
 import sys
 

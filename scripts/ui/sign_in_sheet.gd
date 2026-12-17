@@ -124,7 +124,8 @@ func _go(s: String) -> void:
 	hint.text = content.text("sign_in_hint" if naming else "sign_in_hint_choose")
 	if naming:
 		line.grab_focus.call_deferred()
-	else:
+	elif line.has_focus():
+		# M0 fix 2: only a field that has focus gives it up (no engine error).
 		line.release_focus()
 		_build()
 

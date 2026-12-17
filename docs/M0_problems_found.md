@@ -1,4 +1,6 @@
-# M0 Problems Found (DRAFT, M0 step 3)
+# M0 Problems Found
+
+**Reviewed by Mark, 17 December 2026 (M0 step 4).** Decided as fixes during the freeze (T20, P7, P8, P1's drop bug, T13, P4/T15's mystery pieces), three design calls and decision records D1 to D13 in [decisions/](decisions/README.md). The rest is built toward those records in M1.
 
 Written 17 Dec 2026, read-only. Nothing was fixed. This is the list for step 4: Mark and Claude decide, problem by problem, which copy to keep. Each decision then gets a record in `docs/decisions/`. The system numbers (like "row 17") refer to [SYSTEM_MAP.md](SYSTEM_MAP.md).
 

@@ -7,10 +7,10 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
-| Gate | **M0: 2 of 7** pass, 2 partly |
+| Gate | **M0: 3 of 7** pass, 2 partly |
 | Build health | (amber) Tests pass (936 passed, 0 failed, 17 Dec), but 12 tests print hidden script errors that are excused as known (#174) |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.5 (17 Dec): the bouquet blocker fixed. The last feature build was 0.11.3 |
+| Build | 0.11.6 (17 Dec): Mark's decisions as records; five blocker and safety fixes. The last feature build was 0.11.3 |
 | Last update | 17 Dec 2026 |
 
 ## The road
@@ -19,7 +19,7 @@ The milestones proposed in the research report. The milestone list is settled at
 
 | Milestone | Status | Progress |
 |---|---|---|
-| M0 Stabilize and map | now | 2 of 7 |
+| M0 Stabilize and map | now | 3 of 7 |
 | M1 Skeleton | next | |
 | M2 Vertical season | later | |
 | M3 Feature complete | later | |
@@ -33,18 +33,22 @@ The milestones proposed in the research report. The milestone list is settled at
 | 1 | Freeze | done |
 | 2 | Pillars | done |
 | 3 | Inventory | done |
-| 4 | Review the map | now |
-| 5 | Safety net | next |
+| 4 | Review the map | done |
+| 5 | Safety net | now |
 | 6 | Close or cut 2b, 3, 4 | later |
 | 7 | Re-order into M1 | later |
 
 ## Waiting on Mark
 
-Questions 1 to 10 are answered (17 Dec). Mark is reviewing the system map and the problems list in the design chat, top five problems first, and will send back decisions.
+Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. Three questions are open, each with a suggested answer (in the 0.11.6 email):
+
+1. Are design calls 7 to 9 (D11 odd things, D12 friendship, D13 coins) built now, during the freeze, or in M1? **Suggested: in M1** (see `docs/M1_order_proposal.md`).
+2. Is D3 (Facts, Conditions, Actions) built inside O3 or before it? **Suggested: inside O3, first.**
+3. The M1 order of work (O1, O5, O3, O2, O4, O6, after the safety net). **Suggested: as proposed**, decided at step 7.
 
 ## Now and next
 
-- **Now:** step 4, Mark's review of the map. The drafts now include the older talk rules still running under Town Talk (27 found, 5 still decide something on their own) and a pillar note on every system.
+- **Now:** Mark's fix 6: every mystery piece reachable in play under today's talk rules, a test for each piece, unreachable pieces moved to a working source, and Gus's piece as his "!" opening line. Counts only, never content.
 - **Next:** step 5, the safety net, starting from `TESTING_PLAN.md` (T1 to T13) and the Player Bot (built content only).
 - **Then:** step 6, close or cut phases 2b, 3 and 4.
 
@@ -53,8 +57,8 @@ Questions 1 to 10 are answered (17 Dec). Mark is reviewing the system map and th
 | | Gate item | Evidence |
 |---|---|---|
 | [x] | The pillars are written, and every spec is tagged with the pillar it serves | Pillars and core loop in `docs/Game Bible.md` (Mark, 17 Dec); 17 specs tagged in `docs/M0 Stabilize and Map.md`, the other 14 in "Specs in the repository only" below (agreed 17 Dec) |
-| [~] | The system map lists every system, and a test confirms the map and the game match | Draft written 17 Dec: `docs/SYSTEM_MAP.md` (96 systems and pipelines). Waits for Mark's review (step 4); no map test yet |
-| [ ] | Every duplicate is merged or has a decision record | `docs/M0_problems_found.md` lists 24 problems, ranked; decisions come at step 4 |
+| [~] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md` (96 systems and pipelines), **signed off by Mark 17 Dec**. No map test yet |
+| [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
 | [~] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Partly: `tools/run_tests.py` runs tests and the data check, but only when the lab runs it; nothing blocks a commit yet; no save round-trip, year-one simulation or rule scans (step 5) |
 | [ ] | Phases 2b, 3 and 4 marked done against the definition of done, or cut | Step 6. Until then 2b, 3 and 4 are **not signed off** |
 | [ ] | The parked specs re-ordered into the M1 list | Step 7. `ROADMAP.md` folds into the milestone list at step 4 and is then retired |
@@ -66,7 +70,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Queue | Count | Top items |
 |---|---|---|
-| Bugs | 1 open, 0 blockers | #174 hidden script errors in old tests. The bouquet blocker was fixed in 0.11.5 |
+| Bugs | 0 open, 0 blockers | #174 done in 0.11.6 (no test excused by name). Fixed in 0.11.6: a plain chat at a counter, the town drop, the self-erasing reminder |
 | Tuning | 0 | |
 | Polish | 1 | Graphics Polish spec (Mark's tag) |
 | Ideas (parked) | 2 | the Northern Line spec (Area 3); the Locations Proposal's unbuilt sites (#155, closed 17 Dec) |
@@ -78,7 +82,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 | Tests | (amber) Full run 17 Dec after the bouquet fix (`python tools/run_tests.py`, 15 min): **936 passed, 0 failed**. 12 tests in 4 files (`test_choice_0106`, `test_look`, `test_talking_s1`/`s23`, `test_town_engine`) print 6,135 script-error lines, excused by `tests/known_failures.json` under #174 |
 | Data check | (green) Passed: 58 tables, 7,334 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
 | Year-one simulation | (red) Not built yet. The Player Bot (0.11.2) plays from a new game on demand and has reached half of Lantern Meadows; it is not a year run. It counts as safety-net work (step 5) |
-| Architecture audit | (amber) First inventory 17 Dec (read-only, from the code; the game was not run): 96 systems, 24 problems. Not yet reviewed |
+| Architecture audit | (amber) First inventory 17 Dec: 96 systems, 24 problems. Reviewed and signed off by Mark 17 Dec; decisions D1 to D13. Most are built in M1 |
 | Rule scans | (red) None yet (step 5) |
 
 ## Parked specs
@@ -122,6 +126,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 ## Recent changes
 
+- 17 Dec: 0.11.6, M0 step 4 done. Mark signed off the system map; his decisions are records D1 to D13 (`docs/decisions/`); `CLAUDE.md` shortened. Fixes, each with a test that failed first: a plain chat at a shop counter opened no talk (found once the name excuses were removed); an item dropped in town landed at the park gate; "my note came down" was used up before it was said; four old scripts now refuse to run; no test is excused by name, three setup-less tests fail properly, the noise filters are narrowed and the import step is checked. `docs/M1_order_proposal.md` maps O1 to O6 onto the decisions.
 - 17 Dec: 0.11.5, a blocker fixed (Mark's answer 10): the bouquet is given through Give…, accepted at 8 hearts, so romance can start again. A test proved it broken first. Mark's answers 7 to 10 in; every spec now has a pillar (gate item 1 passes); the repository-only specs are listed.
 - 17 Dec: the inventory drafts gained Mark's two asks: 27 older talk rules under Town Talk (section 4 of the problems list) and a pillar on every map row. The bouquet can't be given (question 10).
 - 17 Dec: Mark answered questions 1 to 6 and sent the pillars. Townsfolk Talk parked too; Mark's 0.11.3 play test goes ahead; #155 closed (the proposal was built as Region Development, nothing half-done); `ROADMAP.md` to fold into the milestone list then retire; `TESTING_PLAN.md` starts the safety net; 0.11.x through M0. Mark's current Game Bible, Roadmap, M0 tab and research report stored in `docs/`. The status page now draws the road.

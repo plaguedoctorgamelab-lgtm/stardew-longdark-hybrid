@@ -2,11 +2,12 @@
 # One regex per line; the reason goes after " # ". Blank lines and lines
 # starting with "#" are skipped. Anything else that matches SCRIPT ERROR,
 # ERROR:, Parse Error or push_error fails the run (Player Bot Spec, Stage 1).
-leaked # objects still alive when the headless run quits (Godot's exit report)
+^WARNING: ObjectDB instances leaked at exit # Godot's exit report of objects still alive when the headless run quits
+^ERROR: \d+ RID allocations of type '[^']+' were leaked at exit\.$ # Godot's exit report of engine resources still allocated when the run quits
 PagedAllocator # Godot's exit report of pooled memory
 Unreferenced static # Godot's exit report of static strings
 Thread object # Godot's exit report about threads
 wait_to_finish # Godot's exit report about threads
 ^\s+at: # the "at:" line under an exit-report warning
 resources still in use at exit # Godot's exit report, like "leaked"
-Parse JSON failed # test_buildings feeds a broken save on purpose
+@test_buildings:test_bad_saves_fail_clearly Parse JSON failed # this one test feeds a broken save on purpose

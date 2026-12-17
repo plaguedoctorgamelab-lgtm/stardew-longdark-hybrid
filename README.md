@@ -113,6 +113,8 @@ Two extra checks need a window:
 | `tools/gen_wiki.py` | Builds the Ranger Wiki into `wiki/` from the game data (a few seconds). Run it after the content chain on every commit. |
 | `tools/check_wiki.py` | Checks the wiki: every content row has a page, no spoiler shows outside a spoiler block, every link works. `--build` builds it first. |
 | `tools/run_tests.py` | Runs every test (the wiki check included). |
+| `tools/gen_site_jobs.py` | **The top of the content chain** (0.11.3): running it runs every link below it and writes the content tables. Change content only here until the chain retires in M1 (decision D8). |
+| `tools/check_retired_scripts.py` | Checks that the retired generators refuse to run (M0 fix 3). **Retired, never run:** `gen_6b.py`, `gen_6c.py`, `gen_6c_text.py`, `gen_0117.py`. They sit outside the chain and would undo later work; they exit with code 3. |
 
 ## Layout
 
@@ -155,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.6 (17 December 2026): M0 step 4: the decisions, and five blocker and safety fixes
+
+Mark's step 4 review: the system map is signed off, and his decisions are written as records D1 to D13 in `docs/decisions/`. `CLAUDE.md` is shorter and points at them. Each fix below had a test that failed first; nothing else changed.
+
+- **A plain chat could stop half way** (found by fix 2). Talking to someone through a shop counter's Talk stamp, with nothing else to say, opened no talk and didn't count as the day's chat: a typed-list mistake stopped it. The old runner had excused the error by name. Fixed (`test_m0_fixes: test_a_plain_chat_at_the_counter_opens`).
+- **Dropping in town** (fix 4, P1). An item dropped on the town street or in a town room landed in a pile at the park gate. Now the town has nowhere to put things down, as rooms in the park already work: "There's no room to put that down." (`test_town_drop_stays_out_of_the_park`).
+- **"My note came down"** (fix 5, T13). The talk list is worked out more than once per talk, and the first look used the line up before it was said. It now waits until it has been told (`test_note_came_down_waits_until_told`).
+- **Test holes closed** (fix 2, P7). No test is excused by name any more (`tests/known_failures.json` is gone; tracker #174 is done). Several of the 12 excused tests had stopped at an error and passed without running their later checks; each now runs to the end. Five tests of talk rules that Town Talk turned off were removed (each with a note saying why). Three tests that passed when their setup was missing now fail. The two broad noise filters are narrowed (`leaked` to Godot's exact exit line; `Parse JSON failed` to the one test that feeds a broken save), and the import step's exit code and errors are checked.
+- **Dangerous scripts refused** (fix 3, P8). `gen_6b.py`, `gen_6c.py`, `gen_6c_text.py` and `gen_0117.py` now refuse to run (exit code 3); `tools/check_retired_scripts.py` proves it on a copy, in every test run. The README no longer tells anyone to run them, and names `gen_site_jobs.py` as the top of the content chain.
+- `docs/M1_order_proposal.md`: how O1 to O6 map onto the decisions, as the M1 order of work (for step 7).
+
 ### 0.11.5 (17 December 2026): a blocker fixed: the bouquet can be given again
 
 - **The bouquet** (M0 blocker, T20 in `docs/M0_problems_found.md`, Mark's answer 10). Since Town Talk, an item used on a townsperson starts a talk, and Give… left the bouquet out, so romance couldn't start. The bouquet now shows under Give… (past the weekly gift limit, since it isn't a weekly gift) and is accepted only at 8 hearts, as before. Nothing else changed.
@@ -187,7 +200,7 @@ phase is finished; the last number counts every build and runs on past 9
 - **The found keys (#168, #169).** Keys found for one person no longer turn up for someone else, two people can't lose the same thing at once, and a favor that's done forgets its found thing. So no more two sets of keys in the pack, and no job left on the board after it's done.
 - **The Player Bot** (`docs/Player Bot Spec.md`, approved 16 Dec). A bot plays from New game through the game's own verbs (walk, X, C, eat, sleep, answer). It plays First Days, then works through Lantern Meadows: it has opened the Outlook, the Old Cabin, the pond trail and Kettle Pond so far. After each run it writes a playthrough log. It runs only on demand: `python tools/run_tests.py golden` or `... styles` (`--seeds 3`). When it fails it leaves a dump, and F1's new **Load test failure** button opens it.
 - **The events log.** The last 200 moments (travel, job steps, talks, choices, saves, sleeps, collapses) now ride along with every F9 report.
-- **The test runner fails on any error line** in the Godot log, not only on failed tests (`tests/known_noise.txt` lists the harmless ones). It found hidden script errors in 12 older tests: they're listed in `tests/known_failures.json` under tracker #174 until they're fixed.
+- **The test runner fails on any error line** in the Godot log, not only on failed tests (`tests/known_noise.txt` lists the harmless ones). It found hidden script errors in 12 older tests, listed under tracker #174 until they were fixed in 0.11.6, when the list was removed.
 - **Found by the bot:**
   - X at the town gate could pick up stones instead of opening the gate, every time. The gate now comes first.
   - The job card's needs list threw an error for a single chest.
@@ -208,7 +221,7 @@ phase is finished; the last number counts every build and runs on past 9
   - **Hollowpine Halt**, the last job: mend the roof and platform, light the waiting-room stove, take the key from behind the ticket window, and unlock the Rail Gate. The Northern Line is reached at once. The waiting-room bench is a bed.
 - **Trails:** old trails with gaps to dig between the sites, and three easy fixes from the Chief: the Kiln Track, the rest of the Old Fire Road, and the Station Road down to the Bird Blind. The Station Road's gate opens only from the woods' side.
 - **The walls get gates:** the Rail Gate (to the Northern Line) and the Station Road gate stand in gaps kept open through the rock (`tools/ring_lines.py` "gaps"; `tools/check_area_walls.py` now proves each gate opens only its own way).
-- Content: `tools/gen_hollowpine.py` tops the chain (one script for the area). Art: `tools/cut_ar44.py`. Tests: `tests/test_hollowpine.gd`.
+- Content: `tools/gen_hollowpine.py` tops the chain (one script for the area; since 0.11.3 `gen_site_jobs.py` is the top). Art: `tools/cut_ar44.py`. Tests: `tests/test_hollowpine.gd`.
 
 ### 0.10.54 (15 December 2026): the areas are walled off, a quarter less mess, old trails to the blind and the pool (#165, #166, #167)
 
@@ -812,7 +825,7 @@ Built in one go from `docs/Phase 6c Spec.md` (all eight answers approved) and Ma
 - **Twelve badges** for the far bank and the year, with Mark's G8 pictures. Canoe, cart and Nose Island badges are given to older saves.
 - **The hidden things** (in the spoiler notes) and Bigfoot's glimpse in deep winter.
 - **Fix:** 0.9.15's "leave the square?" at a festival never took its answer, and X stopped working after it. Any question the game waits on now gets its answer.
-- **New tools:** `tools/gen_6c.py` and `tools/gen_6c_text.py` write 6c's rows; `tools/cut_ar32.py` cuts G8 and AR32. F1 has a Phase 6c row (pages, a wandering sign, the review, status, settle a creature, midsummer, Bigfoot, the midwinter shadow).
+- **New tools:** `tools/gen_6c.py` and `tools/gen_6c_text.py` write 6c's rows (both retired in 0.11.6: never run); `tools/cut_ar32.py` cuts G8 and AR32. F1 has a Phase 6c row (pages, a wandering sign, the review, status, settle a creature, midsummer, Bigfoot, the midwinter shadow).
 
 ### 0.9.16 (30 November 2026): the Phase 6c spec and Art Request 32
 
@@ -838,7 +851,7 @@ Built to `docs/Phase 6b Spec.md`, section 5. Wave 4's jobs reach the clipboard f
 - **Right Eye Island:** a small lighthouse whose light turns every night (Mark's four beam frames; his first frame with the beam taken out for day). The door is unlocked: X reads the keeper's logbook, which settles the site, and the logbook goes in the pack. Once open, ice walks to the lighthouse earn in winter.
 - **Nose Island:** the cave mouth and its old steps. For now they "go down further than your lantern reaches". The way down comes in 6c.
 - **Both are reached over the ice** (from winter 7) or by canoe. Their signs can stand anywhere near them.
-- `tools/gen_6b.py 4` now writes every wave. Tests cover each site opening, wave timing, and each creature, shelter and small thing.
+- `tools/gen_6b.py 4` now writes every wave (retired in 0.11.6: never run). Tests cover each site opening, wave timing, and each creature, shelter and small thing.
 
 ### 0.9.13 (29 November 2026): Phase 6b, wave 3: autumn and the stranger sites
 
@@ -889,7 +902,7 @@ Built to `docs/Phase 6b Spec.md`, section 3. Wave 2's jobs reach the clipboard f
 
 Built to `docs/Phase 6b Spec.md` (all eight suggested answers approved), with Mark's AR28 sheets G4 to G7 and his Art Request 31 sheets, all cut by `tools/cut_ar31.py`. 6b comes one build per wave: 0.9.10 to 0.9.13.
 
-- **The far bank's sites are placed.** `tools/ring_three.py` clears a spot for each of the fifteen, builds the Hollow Giant and Hemlock Tower into the land, and lays the Teeth's arc. `tools/gen_6b.py` writes each wave's sites, opening jobs, spots, creatures and text from one description.
+- **The far bank's sites are placed.** `tools/ring_three.py` clears a spot for each of the fifteen, builds the Hollow Giant and Hemlock Tower into the land, and lays the Teeth's arc. `tools/gen_6b.py` writes each wave's sites, opening jobs, spots, creatures and text from one description (retired in 0.11.6: never run).
 - **Waves.** A wave's opening jobs reach the clipboard from its season once the bridge is mended. Finding a site earlier always puts its job up.
 - **The Hollow Giant** (north woods): mend the round door and the window, sweep it out, and it's a shelter. It has a round room with a bed, a stove and a pantry chest.
 - **The Beaver Ponds**: two ponds, the dam and two lodges, and beavers by day (new in the guide). Building the boardwalk is the repair step. Once open, it earns wildlife tours from spring to autumn.

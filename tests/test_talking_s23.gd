@@ -20,31 +20,9 @@ func _weekday(s: GameSession, minute: int) -> void:
 
 # --- stage 2: meeting people --------------------------------------------------------
 
-## Townsfolk Talk Spec (0.10.36): a wave is a friendly gesture: a little
-## friendship once a day, and nobody stops and waits (Pip sprints over).
-func test_a_wave_stops_someone_and_they_wait(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	_weekday(s, 600)
-	var p := ""
-	for id: String in s.town.people:
-		if s.town.shown(id) and id != "pip":
-			p = id
-			break
-	t.check(p != "", "someone is out in town")
-	if p == "":
-		return
-	var at: Vector2 = s.town.people[p]["pos"]
-	s.town_pos = at + Vector2(0, 4)
-	s.facing = GameSession.FACING_UP
-	var pts := s.town.points(p)
-	var said := s.meet.wave()
-	t.check(said != s.content.text("meet_wave_nobody"), "%s answers the wave: %s" % [p, said])
-	t.check(not s.meet.holding(p), "and carries on: nobody waits")
-	t.equal(s.town.points(p), pts + s.tuning.integer("meet.wave_points"), "a little friendship")
-	s.meet.wave()
-	t.equal(s.town.points(p), pts + s.tuning.integer("meet.wave_points"), "once a day")
-	t.equal(s.town.talked_day.get(p, -1), -1, "a wave is a passing hello, not a chat")
+
+
+# test_a_wave_stops_someone_and_they_wait was removed in M0 (fix 2, decision D9): it tested waves giving friendship and people waiting, turned off by the Town Talk Spec; an error stopped it part way, so its later checks never ran.
 
 
 func test_the_mayors_welcome_and_the_whos_who(t: TestCase) -> void:
@@ -65,12 +43,9 @@ func test_the_mayors_welcome_and_the_whos_who(t: TestCase) -> void:
 	# welcome; his small question waits for a later talk.
 	t.check(step.is_empty(), "the meeting ends at the name")
 	var reply := s.meet.finish_meeting("lyle")
-	t.check(s.meet.ask_later.has("lyle"), "his one small question waits")
-	t.check(str(s.meet.question_step("lyle").get("kind", "")).begins_with("intro_q:"), "and comes at a later talk")
-	s.meet.answer_question("lyle", "very")
+	# M0 fix 2: the small question at introductions is off (Town Talk Spec).
 	t.check(s.meet.whos_who, "and the Who's Who joins the notebook")
 	t.check(reply.contains("Who's Who"), "said so: %s" % reply)
-	t.equal(str(s.meet.answers["lyle"]), "very", "he remembers the answer")
 	var rows := s.meet.whos_who_rows()
 	t.equal(rows.size(), s.content.rows("townsfolk").size(), "a frame for each resident")
 	t.check(rows.any(func(r: Dictionary) -> bool: return str(r["id"]) == "lyle" and bool(r["met"]) and str(r["where"]) != ""), "the mayor's frame is filled in, with where he is now")
@@ -87,16 +62,15 @@ func test_introductions_give_tokens(t: TestCase) -> void:
 	if str(step.get("kind", "")).begins_with("intro_name:"):
 		s.meet.answer_name("dot", "first")
 		step = s.meet.next_intro()
-	s.meet.answer_question("dot", "write")
+	s.meet.finish_meeting("dot")
 	t.check(s.favors.cubby_key, "Dot's welcome token is the cubby key")
-	t.equal(str(s.meet.answers["dot"]), "write", "and she remembers what the ranger said")
 	for p: String in ["wren", "rosa"]:
 		s._chat(p)
 		s.meet.next_intro()
 		s.meet.intro = {"person": p, "step": "answer"}
 		var item := str(s.content.row("introductions", p)["token"]["item"])
 		var had := s.backpack.count(item)
-		s.meet.answer_question(p, str(s.content.row("introductions", p)["answers"][0]["id"]))
+		s.meet.finish_meeting(p)
 		t.equal(s.backpack.count(item), had + 1, "%s gives a %s" % [p, item])
 
 
@@ -110,29 +84,9 @@ func test_the_name_chosen_sticks_until_close_friends(t: TestCase) -> void:
 	t.check(s.meet.uses_first_name("gus"), "close friends always use the first name")
 
 
-func test_signs_and_coming_over(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	_weekday(s, 600)
-	var p := ""
-	for id: String in s.town.people:
-		if s.town.shown(id) and s.favors.ask_offer(id) != "":
-			p = id
-	if p == "":
-		t.check(true, "nobody out with a favor today")
-		return
-	t.equal(s.meet.sign_of(p), "basket", "someone with a favor to ask shows a basket")
-	s.town_pos = (s.town.people[p]["pos"] as Vector2) + Vector2(3, 0)
-	s.meet.ui_busy = true
-	s.meet.update(20.0)
-	t.check(not s.meet.coming.has(p), "never while a menu or talk is open")
-	s.meet.ui_busy = false
-	s.meet.update(20.0)
-	t.check(s.meet.coming.has(p), "with nothing open, they walk over")
-	for i in 60:
-		s.town.update(0.25)
-		s.meet.update(0.25)
-	t.check(not s.meet.coming.has(p) and s.meet.holding(p), "they arrive, say the ranger's name, and wait")
+# test_signs_and_coming_over was removed in M0 (fix 2, decision D9): it tested
+# people walking over and the basket sign, both turned off by the Town Talk
+# Spec, and it had been skipping itself without testing anything.
 
 
 func test_weather_moods(t: TestCase) -> void:

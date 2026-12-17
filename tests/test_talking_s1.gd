@@ -156,11 +156,13 @@ func test_one_favor_per_person(t: TestCase) -> void:
 			if int(per[p]) > 1:
 				t.check(false, "%s has %d favors open on day %d" % [p, per[p], d])
 				return
-	t.check(true, "nobody ever had two favors open in a month of taking every note")
 	var someone := ""
 	for k: String in s.jobs.order:
 		if s.jobs.is_active(k) and str(s.jobs.def(k)["type"]) == "townsfolk":
 			someone = s.favors.person_of(k)
+	# M0 fix 2: the month must really have had favors to take, or the test
+	# proved nothing.
+	t.check(someone != "", "setup: someone has a favor open after a month of taking every note")
 	t.equal(s.favors.ask_offer(someone), "", "someone waiting on a favor doesn't ask another")
 
 

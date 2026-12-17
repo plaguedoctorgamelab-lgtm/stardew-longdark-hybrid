@@ -81,7 +81,51 @@ From M0 on, the tracker keeps work in four separate queues, each with its own ru
 | Phase 7 | Your day · Forgiving |  |
 | Graphics Polish | None (look) | Polish queue |
 
-**The imbalance.** Nine specs serve Neighbors and none is mainly for Weird, cozy and unexplained, the game’s hook. In step 7, Phase 5 (Creatures and night) moves up so the strange side gets its share before more town work.
+**Balance between pillars.** Nine of these specs serve Neighbors. The inventory showed that Phases 5, 5b, 6, 6b and 6c also have specs in the repository (tagged Weird and Big park), so the strange side isn’t empty, but it has had less recent attention than the town. Step 7 weighs this when ordering M1.
+
+## Step 3 and 4 results: inventory and decisions
+
+**Step 3 done, 17 December 2026.** The lab’s read-only inventory produced `docs/SYSTEM_MAP.md` (about 85 systems, against 13 in CLAUDE.md) and `docs/M0_problems_found.md` (24 problems, plus 27 older talk rules still running under Town Talk). The headline: one hub file of 7,500 lines that every system reaches into, about 60 direct writes into other systems’ data, 350 signals sent by files that don’t own them, and the same facts kept in several places.
+
+**Step 4 done, 17 December 2026.** Reviewed by Mark and Claude. The decisions:
+
+### Fixes during the freeze
+
+Each is proved with a failing test first, and nothing else changes.
+
+| # | Fix | From |
+| --- | --- | --- |
+| 1 | The bouquet can be given under Give…, accepted at 8 hearts, so romance can start | T20 |
+| 2 | Test holes closed: no failures excused by name, setup-less tests fail properly, narrower error filters, import step checked | P7 |
+| 3 | Old generator scripts that would undo recent work refuse to run | P8 |
+| 4 | An item dropped in town no longer lands at the park gate | P1 |
+| 5 | The favor reminder no longer erases itself before it’s shown | T13 |
+| 6 | Every mystery piece is reachable in play, with a test each; unreachable pieces move to a working source; Gus delivers his through his “!” line; Mark sees counts only | P4, T15 |
+
+### Design calls
+
+- **Odd things:** witnessed oddities stay, each with a place condition, at most one a day in town, seen by the ranger and never said by townsfolk. Townsfolk oddity lines stay off.
+- **Friendship:** one owner (Town), one list, every amount in tuning: daily chat 20 (once a day), introduction 20 (no double pay), gifts by taste, favor rewards (Hester’s errands included), station visit 40 and a townsperson inviting the ranger 30 (both through the ledger), festivals and heart events by their own specs. Postcards are switched off and parked.
+- **Money is coins:** a coin icon next to the number on screens, “coins” in sentences, one shared format. Prices keep their numbers.
+
+### Decision records
+
+Approved. Most are built in M1, but from now on every change moves toward them, never away. The lab writes each one in `docs/decisions/`.
+
+| # | Decision |
+| --- | --- |
+| D1 | Every fact has one owner; others ask, never write |
+| D2 | Only the owner sends its signals |
+| D3 | Facts, Conditions, Actions: one world memory, one condition language, one action language, used by every table |
+| D4 | One Place owns where the ranger is; every move goes through it and announces |
+| D5 | Saves are versioned and upgraded in one place; each system saves its own block; fixed load order; save-load-compare test |
+| D6 | Numbers in tuning, words in the text table, checked automatically |
+| D7 | Rules live in systems, never in screens |
+| D8 | Content is edited where it lives; the generator chain retires |
+| D9 | Town Talk is the only talk rule set; retired talk code is deleted, not kept for tests |
+| D10 | Specs have one home, the Design Documents; any task that conflicts with a decision record means stop and ask |
+
+**Next:** the lab proposes how its ROADMAP.md overhauls (O1 to O6) map onto these decisions as the M1 order of work, for step 7, and carries on with the step 5 safety net. Then step 6: close or cut phases 2b, 3 and 4.
 
 ## The status page
 

@@ -266,7 +266,9 @@ static func _check_moment(s: GameSession, out: Array[String]) -> void:
 			continue
 		var keeper_in := false
 		for k: String in p.get("keepers", []):
-			if str(answers[k]["place"]) == pid and str(answers[k]["activity"]) == "work":
+			# M0 fix 2: a keeper may be a hired hand, not one of the townsfolk.
+			var ka: Dictionary = answers[k] if answers.has(k) else town.answer(k)
+			if str(ka["place"]) == pid and str(ka["activity"]) == "work":
 				keeper_in = true
 		if keeper_in != town.is_open(pid):
 			out.append("%s: %s is %s with its keeper %s" % [_when(s), pid, "open" if town.is_open(pid) else "shut", "in" if keeper_in else "out"])

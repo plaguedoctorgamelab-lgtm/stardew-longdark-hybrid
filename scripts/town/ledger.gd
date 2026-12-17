@@ -453,6 +453,9 @@ func mark_told(person: String, item: Dictionary) -> void:
 	var key := str(item.get("key", ""))
 	if key != "":
 		told_items[person + ":" + key] = _day()
+	# M0 fix 5 (T13): the favor note is cleared only once its line is told.
+	if key.begins_with("down:"):
+		s().favors.note_down_told(person)
 	if item.has("book"):
 		book_meet(str(item["book"]))
 	match str(item.get("kind", "")):

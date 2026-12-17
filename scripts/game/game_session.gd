@@ -2011,7 +2011,10 @@ func _talk_today(person: String) -> void:
 			talk["text"] = favor_card_lead(favor_offer)
 		"chat":
 			# Book talk is Hester's chat: who else read it, one more a day.
-			var book: Array[String] = quill.hester_extras() if person == "hester" else []
+			# M0 fix 2: typed both ways (an untyped [] here stopped the talk).
+			var book: Array[String] = []
+			if person == "hester":
+				book = quill.hester_extras()
 			if not book.is_empty():
 				talk["text"] = book[0]
 			else:
@@ -4136,6 +4139,12 @@ func to_ground(item: String, n: int) -> int:
 func drop_slot(inv: Inventory, i: int) -> bool:
 	var s := inv.slot(i)
 	if s.is_empty():
+		return false
+	# M0 fix 4 (P1): the town has nowhere to put things down. Its street and
+	# rooms aren't "indoors", and the park position is the gate, so a drop
+	# here used to make a pile at the park gate.
+	if in_town:
+		message.emit(content.text("msg_drop_full"))
 		return false
 	# A favor thing is never dropped by accident outdoors.
 	if not is_indoors() and str(content.row("items", str(s["item"])).get("kind", "")) == "favor":

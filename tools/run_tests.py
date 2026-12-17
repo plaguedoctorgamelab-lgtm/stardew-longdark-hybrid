@@ -117,7 +117,13 @@ def load_noise(path=None):
                 line = line.rstrip("\n")
                 if not line.strip() or line.lstrip().startswith("#"):
                     continue
-                out.append(re.compile(line.split(" # ")[0]))
+                pat = line.split(" # ")[0]
+                # "@test_file:test_name regex" holds for that one test only
+                # (M0 fix 2: noise is never excused across the whole run).
+                scope = None
+                if pat.startswith("@"):
+                    scope, pat = pat[1:].split(" ", 1)
+                out.append((scope, re.compile(pat)))
     return out
 
 
@@ -130,21 +136,12 @@ def scan_output(text, noise):
         if line.startswith("  RUN  "):
             current = line[7:].strip()
             continue
-        if not line.strip() or any(n.search(line) for n in noise):
+        if not line.strip() or any((sc is None or sc == current) and n.search(line) for sc, n in noise):
             continue
         print(line)
         if ERROR_RE.search(line):
             errors.append((current, line.strip()))
     return errors
-
-
-def load_known():
-    """tests/known_failures.json: {test: entry}. Each entry names a tracker item."""
-    path = os.path.join(ROOT, "tests", "known_failures.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        return {e["test"]: e for e in json.load(f) if isinstance(e, dict) and e.get("test")}
 
 
 def scan_self_test():
@@ -153,10 +150,15 @@ def scan_self_test():
     import io
     import contextlib
     noise = load_noise()
-    planted = "  RUN  test_x:test_y\nSCRIPT ERROR: planted\nObjectDB instances leaked at exit\n"
+    # M0 fix 2: a scoped noise line holds only in its own test, and an
+    # error that merely mentions "leaked" is still an error.
+    planted = ("  RUN  test_x:test_y\nSCRIPT ERROR: planted\nWARNING: ObjectDB instances leaked at exit\n"
+               "ERROR: Parse JSON failed elsewhere\nSCRIPT ERROR: a leaked handle\n"
+               "ERROR: 8 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.\n"
+               "  RUN  test_buildings:test_bad_saves_fail_clearly\nERROR: Parse JSON failed here\n")
     with contextlib.redirect_stdout(io.StringIO()):
         errs = scan_output(planted, noise)
-    ok = errs == [("test_x:test_y", "SCRIPT ERROR: planted")]
+    ok = errs == [("test_x:test_y", "SCRIPT ERROR: planted"), ("test_x:test_y", "ERROR: Parse JSON failed elsewhere"), ("test_x:test_y", "SCRIPT ERROR: a leaked handle")]
     print("error scan self-test %s" % ("passed" if ok else "FAILED: %s" % errs))
     return ok
 
@@ -178,10 +180,20 @@ def main():
     ok &= bake_check()
     ok &= ring_one_check()
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_area_walls.py")]).returncode == 0
+    print("== retired scripts")
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_retired_scripts.py")]).returncode == 0
     print("== wiki check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_wiki.py"), "--build"]).returncode == 0
     print("== godot tests")
-    subprocess.run([args.godot, "--headless", "--path", ROOT, "--import"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+    # M0 fix 2: the import step is checked, not ignored: it must end
+    # cleanly and print no errors.
+    imp = subprocess.run([args.godot, "--headless", "--path", ROOT, "--import"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=600)
+    imp_errors = [l.strip() for l in imp.stdout.splitlines() if ERROR_RE.search(l) and not any(sc is None and n.search(l) for sc, n in load_noise())]
+    if imp.returncode != 0 or imp_errors:
+        print("== the import step failed (exit %d):" % imp.returncode)
+        for l in imp_errors[:20]:
+            print("   " + l)
+        ok = False
     cmd = [args.godot, "--headless", "--path", ROOT, "-s", "tests/run_tests.gd"]
     if args.filter:
         cmd += ["--", args.filter]
@@ -194,13 +206,6 @@ def main():
     r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 2400)
     errors = scan_output(r.stdout, load_noise())
     ok &= r.returncode == 0
-    known = load_known()
-    known_errs = [e for e in errors if e[0] in known]
-    errors = [e for e in errors if e[0] not in known]
-    if known_errs:
-        print("== %d error line(s) from known failures (not failing the run):" % len(known_errs))
-        for test in sorted(set(t for t, _ in known_errs)):
-            print("   KNOWN  %s  (tracker #%s)" % (test, known[test].get("tracker_id", "?")))
     if errors:
         print("== %d error line(s) in the log (add a line to tests/known_noise.txt only if it isn't a real error):" % len(errors))
         for test, line in errors:

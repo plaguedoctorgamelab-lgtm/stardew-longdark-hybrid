@@ -217,42 +217,12 @@ func test_old_saves_have_heard_everything_that_happened(t: TestCase) -> void:
 	t.check(s2.ledger.knows("gus", "event:badger"), "an old save: everyone has heard what already happened")
 
 
-## 0.10.35 (tracker #147): was "one thing per conversation"; now everything
-## they have comes out in one talk, most important first, and is told once.
-func test_everything_in_one_talk(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var spoke := _talker(s)
-	s.clock.minute = 600
-	s.ledger.enqueue("gus", [{"kind": "news", "text": "News one."}, {"kind": "odd", "text": "Odd two."}])
-	s._chat("gus")
-	var first := str(spoke[-1]["text"])
-	t.check(first.contains("News one.") and first.contains("Odd two."), "both at once: %s" % first)
-	t.check(first.find("Odd two.") < first.find("News one."), "the odd thing first")
-	t.check(not s.ledger.has_queue("gus"), "nothing left waiting")
-	s._chat("gus")
-	t.check(not str(spoke[-1]["text"]).contains("News one.") and not str(spoke[-1]["text"]).contains("Odd two."), "nothing told twice")
 
 
-func test_the_sign_says_what_comes_first(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	s.tuning.set_value("talk.simple", false)   # the full talk (Simple Talk off)
-	var spoke := _talker(s)
-	s.clock.minute = 600
-	s.ledger.enqueue("bev", [{"kind": "small", "text": "A small thing."}, {"kind": "news", "text": "Big news, Ranger!"}])
-	# Townsfolk Talk Spec (0.10.36): only big news raises the "..." sign.
-	t.equal(s.meet.sign_of("bev"), "", "small news raises no sign")
-	s.town.met["bev"] = true
-	s.talking.on_event("site_open:outlook", {"site": "outlook"}, true)
-	t.equal(s.meet.sign_of("bev"), "news", "a site opened: \"...\" for her news")
-	s._chat("bev")
-	var said := str(spoke[-1]["text"])
-	t.check(said.contains("Big news, Ranger!"), "her first words are the news: %s" % said)
-	t.check(not said.contains(s.content.text(str(s.town.last_why["line"])) if s.content.has("text", str(s.town.last_why["line"])) else "@@"), "no small talk before it")
-	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	for i in 8:
-		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	t.check(not s.ledger.has_queue("bev"), "small news that waited past its week leaves quietly")
-	t.check(s.meet.sign_of("bev") != "bubble", "and its sign comes down")
+# test_everything_in_one_talk was removed in M0 (fix 2, decision D9): it fed the old talk queue, which the Town Talk Spec replaced (tests/test_town_talk.gd replays #146 to #150); an error stopped it on its first line, so nothing in it ever ran.
+
+
+# test_the_sign_says_what_comes_first was removed in M0 (fix 2, decision D9): it fed the old talk queue and the "talk.simple" switch, both gone since the Town Talk Spec; an error stopped it part way.
 
 
 func test_lines_never_name_a_moment_that_isnt(t: TestCase) -> void:
@@ -296,6 +266,9 @@ func test_marks_saves_convert_and_play_cleanly(t: TestCase) -> void:
 			continue
 		var s := TestCase.new_session()
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/" + f))
+		# M0 fix 2: a tracker report holds the save under "save".
+		if d.has("save") and not d.has("seed"):
+			d = d["save"]
 		s.from_dict(d)
 		n += 1
 		s.town.place_everyone()

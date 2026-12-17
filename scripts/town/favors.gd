@@ -384,13 +384,19 @@ func take_for(person: String, item: String) -> String:
 	return ""
 
 
-## What someone says, once, about a note of theirs that came down.
+## The "my note came down" line has been told: it isn't said again.
+func note_down_told(person: String) -> void:
+	taken_down.erase(person)
+
+
+## What someone says, once, about a note of theirs that came down. Only
+## looks: the talk list is worked out more than once per talk (M0 fix 5,
+## T13), so the note is cleared by note_down_told() once the line is told.
 func note_down_line(person: String) -> String:
 	if not taken_down.has(person):
 		return ""
 	var g := s()
 	var e: Dictionary = taken_down[person]
-	taken_down.erase(person)
 	var key := "fv_down_" + person
 	var line := g.content.text(key) if g.content.has("text", key) else g.content.text("fv_down_any")
 	if str(e.get("season", "")) != "":
