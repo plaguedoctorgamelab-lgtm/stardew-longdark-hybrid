@@ -351,7 +351,8 @@ func test_company_favors(t: TestCase) -> void:
 		pl = s.ledger.appointment(fav)
 		t.check(not pl.is_empty() and int(pl["day"]) > day, fav + ": the storm moves it")
 		t.equal(s.park.letters.size(), letters + 1, fav + ": and leaves a note")
-		t.check(s.meet.sign_of(str(pl["person"])) != "need" or s.ledger.has_ask(str(pl["person"])), fav + ": no sign for a moved plan")
+		# (M0 fix 6: a mystery piece as their opening line is a sign of its own.)
+		t.check(s.meet.sign_of(str(pl["person"])) != "need" or s.ledger.has_ask(str(pl["person"])) or not s.weird.opener_for(str(pl["person"])).is_empty(), fav + ": no sign for a moved plan")
 		s.weather.today = ["clear", "clear", "clear"] as Array[String]
 		# Missed: let go, and the next talk offers a new time.
 		while s.clock.absolute_day() <= int(pl["day"]):

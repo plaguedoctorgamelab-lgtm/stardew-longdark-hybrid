@@ -8,9 +8,9 @@ The single source of truth for where the game stands. The lab rewrites it at the
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
 | Gate | **M0: 3 of 7** pass, 2 partly |
-| Build health | (amber) Tests pass (936 passed, 0 failed, 17 Dec), but 12 tests print hidden script errors that are excused as known (#174) |
+| Build health | (green) Full run 17 Dec on 0.11.7: **962 passed, 0 failed, no error lines**; no test is excused by name any more |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.6 (17 Dec): Mark's decisions as records; five blocker and safety fixes. The last feature build was 0.11.3 |
+| Build | 0.11.7 (17 Dec): every mystery piece can be found (fix 6). 0.11.6: Mark's decisions as records and five fixes. The last feature build was 0.11.3 |
 | Last update | 17 Dec 2026 |
 
 ## The road
@@ -40,7 +40,7 @@ The milestones proposed in the research report. The milestone list is settled at
 
 ## Waiting on Mark
 
-Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. Three questions are open, each with a suggested answer (in the 0.11.6 email):
+Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. Three questions are open, each with a suggested answer (in the 0.11.7 email):
 
 1. Are design calls 7 to 9 (D11 odd things, D12 friendship, D13 coins) built now, during the freeze, or in M1? **Suggested: in M1** (see `docs/M1_order_proposal.md`).
 2. Is D3 (Facts, Conditions, Actions) built inside O3 or before it? **Suggested: inside O3, first.**
@@ -48,8 +48,7 @@ Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. T
 
 ## Now and next
 
-- **Now:** Mark's fix 6: every mystery piece reachable in play under today's talk rules, a test for each piece, unreachable pieces moved to a working source, and Gus's piece as his "!" opening line. Counts only, never content.
-- **Next:** step 5, the safety net, starting from `TESTING_PLAN.md` (T1 to T13) and the Player Bot (built content only).
+- **Now:** step 5, the safety net, starting from `TESTING_PLAN.md` (T1 to T13) and the Player Bot (built content only). Mark's six step 4 fixes are all done (0.11.5 to 0.11.7).
 - **Then:** step 6, close or cut phases 2b, 3 and 4.
 
 ## Milestone gate (M0)
@@ -79,7 +78,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Check | Result |
 |---|---|
-| Tests | (amber) Full run 17 Dec after the bouquet fix (`python tools/run_tests.py`, 15 min): **936 passed, 0 failed**. 12 tests in 4 files (`test_choice_0106`, `test_look`, `test_talking_s1`/`s23`, `test_town_engine`) print 6,135 script-error lines, excused by `tests/known_failures.json` under #174 |
+| Tests | (green) Full run 17 Dec on 0.11.7 (`python tools/run_tests.py`, 17.5 min): **962 passed, 0 failed**, ALL TESTS PASSED. Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
 | Data check | (green) Passed: 58 tables, 7,334 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
 | Year-one simulation | (red) Not built yet. The Player Bot (0.11.2) plays from a new game on demand and has reached half of Lantern Meadows; it is not a year run. It counts as safety-net work (step 5) |
 | Architecture audit | (amber) First inventory 17 Dec: 96 systems, 24 problems. Reviewed and signed off by Mark 17 Dec; decisions D1 to D13. Most are built in M1 |
@@ -126,6 +125,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 ## Recent changes
 
+- 17 Dec: 0.11.7, fix 6: every mystery piece can be found. Before, 15 of 25 (one mystery could never begin); now 25 of 25, a test each. Seven pieces are now someone's "!" opening line; Gus's comes a few days after he's asked.
 - 17 Dec: 0.11.6, M0 step 4 done. Mark signed off the system map; his decisions are records D1 to D13 (`docs/decisions/`); `CLAUDE.md` shortened. Fixes, each with a test that failed first: a plain chat at a shop counter opened no talk (found once the name excuses were removed); an item dropped in town landed at the park gate; "my note came down" was used up before it was said; four old scripts now refuse to run; no test is excused by name, three setup-less tests fail properly, the noise filters are narrowed and the import step is checked. `docs/M1_order_proposal.md` maps O1 to O6 onto the decisions.
 - 17 Dec: 0.11.5, a blocker fixed (Mark's answer 10): the bouquet is given through Give…, accepted at 8 hearts, so romance can start again. A test proved it broken first. Mark's answers 7 to 10 in; every spec now has a pillar (gate item 1 passes); the repository-only specs are listed.
 - 17 Dec: the inventory drafts gained Mark's two asks: 27 older talk rules under Town Talk (section 4 of the problems list) and a pillar on every map row. The bouquet can't be given (question 10).

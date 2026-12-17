@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.7 (17 December 2026): every mystery piece can be found (M0 fix 6)
+
+Mark's fix 6: each mystery piece checked against today's talk rules, with a test per piece (`tests/test_m0_mysteries.gd`, which drives the path a player takes). Counts only here; the pieces are spoilers.
+
+- **Before:** 15 of 25 pieces could be found. 10 couldn't, 3 of them key pieces, so one of the three mysteries could never begin or end. They came only from Ask…, which Town Talk turned off, from a talk that isn't offered any more, or from Gus's line, which was never said.
+- **Now: 25 of 25.** The mystery that couldn't begin now begins when an odd thing is seen. Seven pieces are now said as someone's **"!" opening line** once their mystery has begun: two of them need a few hearts first (as the deeper talk they came from did), and **Gus says his a few days after he's asked** (a talk with him while the mystery is open). The "!" sign goes up for them, and a favor someone is asking for still comes first.
+- A test checks that every piece has its own test, so a new piece can't slip in untested.
+- Content from the top of the chain (`tools/gen_site_jobs.py`, rows marked `_m0_edit`); five new opening lines, written from the pieces' own notes.
+
 ### 0.11.6 (17 December 2026): M0 step 4: the decisions, and five blocker and safety fixes
 
 Mark's step 4 review: the system map is signed off, and his decisions are written as records D1 to D13 in `docs/decisions/`. `CLAUDE.md` is shorter and points at them. Each fix below had a test that failed first; nothing else changed.

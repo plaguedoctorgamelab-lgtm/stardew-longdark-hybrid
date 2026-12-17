@@ -127,12 +127,15 @@ func sign_of(p: String) -> String:
 	var g := s()
 	if g.ledger == null or not g.town.met.has(p):
 		return ""
-	return "need" if g.ledger.has_ask(p) else ""
+	# M0 fix 6: "!" too for a mystery piece as their opening line.
+	return "need" if g.ledger.has_ask(p) or (g.weird != null and not g.weird.opener_for(p).is_empty()) else ""
 
 
 ## Why the sign is up: "favor_ask", or "".
 func sign_reason(p: String) -> String:
-	return "favor_ask" if sign_of(p) == "need" else ""
+	if sign_of(p) != "need":
+		return ""
+	return "favor_ask" if s().ledger.has_ask(p) else "piece"
 
 
 ## What this person calls the ranger now.

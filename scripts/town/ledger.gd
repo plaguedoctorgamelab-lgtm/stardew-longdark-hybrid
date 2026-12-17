@@ -381,6 +381,10 @@ func talk_list(person: String) -> Array:
 	var fid := ask_id(person)
 	if fid != "":
 		out.append({"kind": "favor_ask", "key": "ask:" + fid, "id": fid})
+	# M0 fix 6: a mystery piece said as their "!" opening line.
+	var op: Dictionary = g.weird.opener_for(person) if g.weird != null else {}
+	if not op.is_empty():
+		out.append({"kind": "piece", "key": "piece:" + str(op["id"]), "piece": str(op["id"]), "text": str(op["text"])})
 	if thanks_due.has(person):
 		out.append({"kind": "thanks", "key": "thanks:%d" % _day(), "text": _t("te_thanks", {"name": _first(person)})})
 	for r: Dictionary in _reminders(person):
@@ -453,6 +457,8 @@ func mark_told(person: String, item: Dictionary) -> void:
 	var key := str(item.get("key", ""))
 	if key != "":
 		told_items[person + ":" + key] = _day()
+	if str(item.get("kind", "")) == "piece":
+		s().weird.opener_told(str(item["piece"]))
 	# M0 fix 5 (T13): the favor note is cleared only once its line is told.
 	if key.begins_with("down:"):
 		s().favors.note_down_told(person)

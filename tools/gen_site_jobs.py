@@ -10,6 +10,8 @@ tools/gen_hollowpine.py first (unless --no-chain), then:
 - the kiln's iron is one set, wanted by the bridge and the railcar both: a
   second burn at the kiln makes the other;
 - items and text.
+- M0 fix 6 (0.11.7): every mystery piece reachable under Town Talk (see
+  m0_mysteries at the bottom).
 
 Rows it writes carry "_sj"; rows of other scripts it changes carry
 "_sj_edit". Running it again gives the same files.
@@ -206,5 +208,47 @@ def main():
     print("site jobs: %d jobs shortened, %d text lines" % (n_short, len(texts) + len(REWRITE)))
 
 
+# --- M0 fix 6 (0.11.7): every mystery piece reachable under Town Talk ---------------
+# Ask… is off under Town Talk, so pieces that only came from asking move to a
+# working source (Mark, M0 step 4): the second mystery begins when an odd
+# thing is seen, and pieces once asked for are said as someone's "!" opening
+# line once their mystery has begun (with a few hearts where they came from a
+# deeper talk, and Gus's a few days after he is asked). Spoiler rows.
+M0_EDIT = "_m0_edit"
+M0_BUILD = "0.11.7"
+M0_START_ODD = {"start_odd_clock": "clock"}
+M0_OPENERS = {
+    "piece_a6": ({"kind": "opener", "person": "gus", "topic": "weathervane", "after_talk": True}, None),
+    "piece_b1": ({"kind": "opener", "person": "agnes"},
+                 "\"That town clock of ours. Four minutes ahead since the winter of 1931, Ranger. The night of the first Long Night bonfire. I looked it up.\""),
+    "piece_b2": ({"kind": "opener", "person": "gus", "topic": "odd_clock", "after_talk": True}, None),
+    "piece_b3": ({"kind": "opener", "person": "dot", "hearts": 3},
+                 "\"Funny thing. Letters posted on the Long Night always come out postmarked four minutes before they went in the box. Every year.\""),
+    "piece_b4": ({"kind": "opener", "person": "esme"},
+                 "\"The clock isn't fast, dear. Everything else is slow.\""),
+    "piece_b6": ({"kind": "opener", "person": "lyle", "hearts": 6},
+                 "\"My grandmother called the Long Night 'when the town catches up with itself'. I never did ask her what she meant.\""),
+    "piece_c5": ({"kind": "opener", "person": "pip"},
+                 "\"That letter? A cryptid wrote it. Cryptids have excellent handwriting. Everybody knows that.\""),
+}
+
+
+def m0_mysteries():
+    d = load("spoiler_talk")
+    have = {r["id"]: r for r in d["rows"]}
+    for sid, odd in M0_START_ODD.items():
+        have[sid]["odd"] = odd
+        have[sid][M0_EDIT] = M0_BUILD
+    for pid, (src, said) in M0_OPENERS.items():
+        r = have[pid]
+        r["source"] = src
+        if said is not None:
+            r["said"] = said
+        r[M0_EDIT] = M0_BUILD
+    save("spoiler_talk", d)
+    print("M0 fix 6: %d pieces said as opening lines, %d mystery begun by an odd thing" % (len(M0_OPENERS), len(M0_START_ODD)))
+
+
 if __name__ == "__main__":
     main()
+    m0_mysteries()

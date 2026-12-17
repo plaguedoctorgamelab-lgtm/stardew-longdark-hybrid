@@ -391,13 +391,15 @@
    "mystery": "a",
    "key": false,
    "source": {
-    "kind": "ask",
+    "kind": "opener",
     "person": "gus",
-    "topic": "weathervane"
+    "topic": "weathervane",
+    "after_talk": true
    },
    "note": "Gus: the pegs were pulled out. From the inside.",
    "said": "\"... Weathervane. Pegs pulled out. From the inside.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_a7",
@@ -417,12 +419,13 @@
    "mystery": "b",
    "key": true,
    "source": {
-    "kind": "ask",
-    "person": "agnes",
-    "topic": "odd_clock"
+    "kind": "opener",
+    "person": "agnes"
    },
    "note": "Agnes: the clock has been four minutes ahead since the winter of 1931, the night of the first Long Night bonfire.",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "said": "\"That town clock of ours. Four minutes ahead since the winter of 1931, Ranger. The night of the first Long Night bonfire. I looked it up.\"",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_b2",
@@ -430,13 +433,15 @@
    "mystery": "b",
    "key": false,
    "source": {
-    "kind": "ask",
+    "kind": "opener",
     "person": "gus",
-    "topic": "odd_clock"
+    "topic": "odd_clock",
+    "after_talk": true
    },
    "note": "Gus: the mechanism's perfect. The clock's right. The town's wrong.",
    "said": "\"... Clock. Mechanism's perfect. Clock's right. Town's wrong.\"",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_b3",
@@ -444,12 +449,14 @@
    "mystery": "b",
    "key": true,
    "source": {
-    "kind": "spend",
+    "kind": "opener",
     "person": "dot",
-    "depth": 2
+    "hearts": 3
    },
    "note": "Dot: letters posted on the Long Night are always postmarked four minutes before they were posted.",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "said": "\"Funny thing. Letters posted on the Long Night always come out postmarked four minutes before they went in the box. Every year.\"",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_b4",
@@ -457,12 +464,13 @@
    "mystery": "b",
    "key": false,
    "source": {
-    "kind": "ask",
-    "person": "esme",
-    "topic": "odd_clock"
+    "kind": "opener",
+    "person": "esme"
    },
    "note": "Esme: it isn't fast. Everything else is slow.",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "said": "\"The clock isn't fast, dear. Everything else is slow.\"",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_b5",
@@ -482,12 +490,14 @@
    "mystery": "b",
    "key": true,
    "source": {
-    "kind": "spend",
+    "kind": "opener",
     "person": "lyle",
-    "depth": 3
+    "hearts": 6
    },
    "note": "The mayor's grandmother called the Long Night \"when the town catches up with itself\".",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "said": "\"My grandmother called the Long Night 'when the town catches up with itself'. I never did ask her what she meant.\"",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_c1",
@@ -547,12 +557,13 @@
    "mystery": "c",
    "key": false,
    "source": {
-    "kind": "ask",
-    "person": "pip",
-    "topic": "the_letter"
+    "kind": "opener",
+    "person": "pip"
    },
    "note": "Pip says a cryptid wrote it. Cryptids have excellent handwriting.",
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "said": "\"That letter? A cryptid wrote it. Cryptids have excellent handwriting. Everybody knows that.\"",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "piece_c6",
@@ -570,7 +581,9 @@
    "kind": "start",
    "mystery": "b",
    "times": 2,
-   "_tf": "0.10.11"
+   "_tf": "0.10.11",
+   "odd": "clock",
+   "_m0_edit": "0.11.7"
   },
   {
    "id": "final_lyle_weathervane",

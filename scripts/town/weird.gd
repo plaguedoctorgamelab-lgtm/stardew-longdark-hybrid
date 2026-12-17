@@ -150,6 +150,10 @@ func witness(id: String) -> void:
 	g.message.emit(_fill(str(r["text"])))
 	if r.has("topic"):
 		g.talking.add_topic(str(r["topic"]))
+	# M0 fix 6: an odd thing seen may begin a mystery.
+	for st: Dictionary in _rows("start"):
+		if str(st.get("odd", "")) == id:
+			start(str(st["mystery"]))
 	_piece_from("odd", {"odd": id})
 
 
@@ -370,6 +374,52 @@ func gus_line() -> String:
 					_piece_from("ask", {"person": "gus", "topic": topic})
 					return _fill(str(r["said"]))
 	return ""
+
+
+## M0 fix 6: a mystery piece said as someone's "!" opening line, once its
+## mystery has begun: {id, text} of the first one ready for them, or {}.
+## A piece may want a few hearts first, or (Gus) a few days after he was
+## asked: a talk with him while the mystery is open.
+func opener_for(person: String) -> Dictionary:
+	var g := s()
+	for r: Dictionary in _rows("piece"):
+		var src: Dictionary = r["source"]
+		var id := str(r["id"])
+		var m := str(r["mystery"])
+		if str(src["kind"]) != "opener" or str(src.get("person", "")) != person or pieces.has(id):
+			continue
+		if not started.has(m) or solved.has(m):
+			continue
+		if src.has("hearts") and g.town.hearts(person) < int(src["hearts"]):
+			continue
+		if bool(src.get("after_talk", false)):
+			var topic := str(src.get("topic", ""))
+			if not gus_later.has(topic) or _day() - int(gus_later[topic]) < g.tuning.integer("weird.gus_days"):
+				continue
+		return {"id": id, "text": _fill(str(r.get("said", r["note"])))}
+	return {}
+
+
+## The opening line has been said: the piece is the ranger's.
+func opener_told(id: String) -> void:
+	var r := _row(id)
+	if r.is_empty() or pieces.has(id):
+		return
+	pieces[id] = _day()
+	s().message.emit(s().content.text("wd_piece", {"line": str(r["note"])}))
+	_check_click(str(r["mystery"]))
+
+
+## A talk with someone: for a piece that waits on being asked, the asking.
+func on_talk(person: String) -> void:
+	for r: Dictionary in _rows("piece"):
+		var src: Dictionary = r["source"]
+		if str(src["kind"]) != "opener" or str(src.get("person", "")) != person or not bool(src.get("after_talk", false)):
+			continue
+		var m := str(r["mystery"])
+		var topic := str(src.get("topic", ""))
+		if started.has(m) and not solved.has(m) and not pieces.has(str(r["id"])) and not gus_later.has(topic):
+			gus_later[topic] = _day()
 
 
 ## A favor taken or a step done may start a mystery or be a piece.

@@ -1989,9 +1989,10 @@ func _talk_today(person: String) -> void:
 	var item := ledger.top_item(person)
 	var kind := str(item.get("kind", ""))
 	_pending_reply = {}
-	if talked_today(person) and kind != "favor_ask":
+	if talked_today(person) and kind != "favor_ask" and kind != "piece":
 		_say(person, convo.again_line(person))
 		return
+	weird.on_talk(person)   # M0 fix 6: Gus is asked
 	creatures.on_talk(person)
 	year.on_talk(person)
 	creatures.on_chat(person)
