@@ -30,6 +30,19 @@ copy of the save, in `tracker_data/reports`). The game sends to
 user folder. A copy always stays in the user folder's `reports` folder, so a
 report isn't lost when the tracker can't be reached.
 
+## The status page (M0)
+
+`STATUS.md` at the top of the repository is the single place that says where
+the game stands: the milestone, its gate, what waits on Mark, the queues,
+health and the parked specs. The lab rewrites it at the end of every session.
+`tools/status/server.py` shows it as a read-only page on the home network at
+**http://192.168.50.209:8090** (or http://astroboy:8090), with the last full
+test run from `tracker_data/last_test_run.json` (written by
+`tools/run_tests.py`). The page reloads itself every three minutes, answers
+nothing but GET, and leaves out any line about spoilers. A shortcut in the
+Windows Startup folder runs `tools/status/start_status_hidden.vbs` at log-on;
+`tools\status\start_status.bat` starts it in a window instead.
+
 ## Running the game
 
 Needs Godot 4.7.2 stable (the lab's build uses
@@ -138,6 +151,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.15.x | Overhauls |
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
+
+### 0.11.4 (17 December 2026): M0 begins: the freeze, STATUS.md and the status page
+
+- **The freeze (M0 step 1).** No new features until Mark signs off M0, Stabilize and Map. Parked: Talking and Favors (unbuilt parts), Town Engine, First Days, Dialog Rework and Town Talk. Blocker bugs only.
+- **`STATUS.md`** at the top of the repository, and a **read-only status page** on the home network (port 8090) that shows it, starting by itself at log-on (`tools/status/`).
+- `tools/run_tests.py` writes the last run's counts to `tracker_data/last_test_run.json` for the page.
+- No change to the game.
 
 ### 0.11.3 (16 December 2026): the Site Jobs Rework, with Mark's Art Request 45, and the Old Fire Road play test (#170–#173)
 

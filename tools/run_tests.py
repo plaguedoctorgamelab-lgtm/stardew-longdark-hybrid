@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -206,7 +207,22 @@ def main():
             print("   %s: %s" % (test, line))
         ok = False
     print("== ALL TESTS PASSED" if ok else "== TESTS FAILED")
+    write_last_run(ok, r.stdout, args.filter)
     sys.exit(0 if ok else 1)
+
+
+def write_last_run(ok, godot_out, filt):
+    """tracker_data/last_test_run.json, for the status page (M0). Local only."""
+    m = re.search(r"(\d+) passed, (\d+) failed", godot_out or "")
+    fails = re.findall(r"^FAILED: (.+)$", godot_out or "", re.M)
+    rec = {"ok": bool(ok), "passed": int(m.group(1)) if m else None, "failed": int(m.group(2)) if m else None,
+           "failures": fails, "filter": filt, "finished": time.strftime("%d %b %Y %H:%M")}
+    try:
+        os.makedirs(os.path.join(ROOT, "tracker_data"), exist_ok=True)
+        with open(os.path.join(ROOT, "tracker_data", "last_test_run.json"), "w", encoding="utf-8") as f:
+            json.dump(rec, f, indent=1)
+    except OSError as e:
+        print("(could not write the last test run for the status page: %s)" % e)
 
 
 if __name__ == "__main__":
