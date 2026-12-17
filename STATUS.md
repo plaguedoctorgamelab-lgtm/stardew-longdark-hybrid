@@ -40,11 +40,11 @@ The milestones proposed in the research report. The milestone list is settled at
 
 ## Waiting on Mark
 
-Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. Three questions are open, each with a suggested answer (in the 0.11.7 email):
+Mark answered the three questions (17 Dec): D11 and D12 are built in M1 with O4, D13 with O6; D3 inside O3, first; the order is decided at step 7, and every overhaul ends with a playable build and a passing year-one simulation. He asked which the lab recommends for saves. Open now, each with a suggested answer (in the 0.11.7 email, and in `docs/M1_order_proposal.md`):
 
-1. Are design calls 7 to 9 (D11 odd things, D12 friendship, D13 coins) built now, during the freeze, or in M1? **Suggested: in M1** (see `docs/M1_order_proposal.md`).
-2. Is D3 (Facts, Conditions, Actions) built inside O3 or before it? **Suggested: inside O3, first.**
-3. The M1 order of work (O1, O5, O3, O2, O4, O6, after the safety net). **Suggested: as proposed**, decided at step 7.
+1. Move O5 (save v3) after O3 and O2, so the fresh save baseline is cut once, with the owners, the Facts block and the Place already in it. **Suggested: yes.**
+2. The save is deleted before the new one is renamed into place (`scripts/save/save_system.gd:56-57`), so a crash at that moment loses it. Fix it now as a blocker, with no change to the save's shape. **Suggested: yes, as step 5 work, with a failing test first.**
+3. Only O5 allows a new game (once, at v3). **Suggested: yes.**
 
 ## Now and next
 
@@ -60,7 +60,7 @@ Mark's step 4 decisions came back 17 Dec and are written as records D1 to D13. T
 | [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
 | [~] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Partly: `tools/run_tests.py` runs tests and the data check, but only when the lab runs it; nothing blocks a commit yet; no save round-trip, year-one simulation or rule scans (step 5) |
 | [ ] | Phases 2b, 3 and 4 marked done against the definition of done, or cut | Step 6. Until then 2b, 3 and 4 are **not signed off** |
-| [ ] | The parked specs re-ordered into the M1 list | Step 7. `ROADMAP.md` folds into the milestone list at step 4 and is then retired |
+| [ ] | The parked specs re-ordered into the M1 list | Step 7. The lab's proposal: `docs/M1_order_proposal.md` (revised 17 Dec after Mark's answers). `ROADMAP.md` then retires |
 | [x] | The status page is live and current | `tools/status/server.py`, port 8090, starts at log-on |
 
 ## Queues
