@@ -450,3 +450,26 @@ func test_friendship_sources(t: TestCase) -> void:
 	var s := _session()
 	t.equal(s.tuning.integer("friendship.talk_points"), 20, "the chat is 20")
 	t.equal(s.tuning.integer("meet.intro_points"), 20, "an introduction is 20")
+
+
+## M0 blocker (T20 in docs/M0_problems_found.md): the bouquet is given through
+## Give… like any gift, and accepted only at 8 hearts. Before the fix it never
+## showed under Give…, so romance couldn't start.
+func test_bouquet_through_give(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.town_open = true
+	s.backpack.add("bouquet", 1)
+	s.debug_set_hearts("teo", 7)
+	var ids := (s.gift_options("teo") as Array).map(func(o: Dictionary) -> String: return str(o["id"]))
+	t.check(ids.has("bouquet"), "the bouquet shows under Give… for Teo")
+	var said := [""]
+	s.message.connect(func(m: String) -> void: said[0] = m)
+	s.answer_choice("gift:teo", "bouquet")
+	t.check(not s.life.dating.has("teo"), "seven hearts: not dating")
+	t.equal(s.backpack.count("bouquet"), 1, "seven hearts: the bouquet is kept")
+	t.equal(said[0], s.content.text("romance_not_yet", {"name": "Teo"}), "seven hearts: not yet")
+	s.debug_set_hearts("teo", 8)
+	s.answer_choice("gift:teo", "bouquet")
+	t.check(s.life.dating.has("teo"), "eight hearts: dating")
+	t.equal(s.backpack.count("bouquet"), 0, "eight hearts: the bouquet is given")
+	t.equal(said[0], s.content.text("romance_accept", {"name": "Teo"}), "eight hearts: accepted")

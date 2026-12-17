@@ -2208,10 +2208,14 @@ func gift_options(person: String) -> Array:
 	var out := []
 	if not content.has("townsfolk", person):
 		return out
+	# Town Talk: the bouquet is given through Give… like any gift (accepted
+	# only at 8 hearts); it isn't a weekly gift, so it shows past the limit.
+	if backpack.count("bouquet") > 0:
+		out.append({"id": "bouquet", "label": content.item_name("bouquet")})
 	var bday := town.is_birthday(person) and int(town.birthday_gift_year.get(person, 0)) != clock.year
 	if town.gifts_left(person) <= 0 and not bday:
 		return out
-	var seen := {}
+	var seen := {"bouquet": true}
 	for i in backpack.size():
 		var item := backpack.item_at(i)
 		if item == "" or seen.has(item):
@@ -2449,6 +2453,9 @@ func wave() -> void:
 
 ## A gift from the talk menu's Give…: as C with it held would.
 func give_gift(person: String, item: String) -> void:
+	if item == "bouquet":
+		_give_bouquet(person)
+		return
 	var res := town.give(person, item)
 	var who := str(content.row("townsfolk", person)["name"]).get_slice(" ", 0)
 	if person == "lyle":
@@ -2778,6 +2785,17 @@ func _gift_said(person: String, key: String, args: Dictionary, mood: String = "h
 
 ## Gives something held to someone: a favor's thing, a bouquet, a book lent,
 ## or a gift.
+## The bouquet (Phase 4b, romance): accepted only at 8 hearts. Reached from
+## Give… (Town Talk) and from the held-item path.
+func _give_bouquet(person: String) -> void:
+	var key := life.give_bouquet(person)
+	# Hester and Books: after the longest night, Hester doesn't deflect.
+	if key == "romance_accept" and person == "hester" and life.flags.has("hester_ready"):
+		key = "hq_bouquet_ready"
+	if key != "":
+		message.emit(content.text(key, {"name": shops.first_name(person)}))
+
+
 func _give_to(person: String, item: String) -> void:
 	if person == "gord":
 		if content.has("foods", item):
@@ -2785,12 +2803,7 @@ func _give_to(person: String, item: String) -> void:
 		return
 	# The bouquet (Phase 4b, romance).
 	if item == "bouquet":
-		var key := life.give_bouquet(person)
-		# Hester and Books: after the longest night, Hester doesn't deflect.
-		if key == "romance_accept" and person == "hester" and life.flags.has("hester_ready"):
-			key = "hq_bouquet_ready"
-		if key != "":
-			message.emit(content.text(key, {"name": shops.first_name(person)}))
+		_give_bouquet(person)
 		return
 	# Phase 7b: a book is lent, not given.
 	if str(content.row("items", item).get("kind", "")) == "book" and content.has("townsfolk", person):

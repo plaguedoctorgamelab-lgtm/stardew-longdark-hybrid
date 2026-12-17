@@ -155,6 +155,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.5 (17 December 2026): a blocker fixed: the bouquet can be given again
+
+- **The bouquet** (M0 blocker, T20 in `docs/M0_problems_found.md`, Mark's answer 10). Since Town Talk, an item used on a townsperson starts a talk, and Give… left the bouquet out, so romance couldn't start. The bouquet now shows under Give… (past the weekly gift limit, since it isn't a weekly gift) and is accepted only at 8 hearts, as before. Nothing else changed.
+- A new test (`test_town_talk: test_bouquet_through_give`) failed first and passes now; a screenshot of Give… with the bouquet (`tests/support/screenshots_0115.gd`).
+- `STATUS.md`: Mark's answers 7 to 10, a pillar for every spec, and the specs that live only in the repository.
+
 ### 0.11.4 (17 December 2026): M0 begins: the freeze, STATUS.md and the status page
 
 - **The freeze (M0 step 1).** No new features until Mark signs off M0, Stabilize and Map. Parked: Talking and Favors (unbuilt parts), Town Engine, First Days, Dialog Rework and Town Talk. Blocker bugs only.
