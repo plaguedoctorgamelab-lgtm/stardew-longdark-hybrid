@@ -1,5 +1,7 @@
 # Strange Ranger: the cozy UI plan
 
+*17 Dec: the [UI style guide](ui_style_guide.md) adds the look and reading rules on top of this plan, and lists where the built sheets drift from it.*
+
 From the lab, 24 November 2026. Agreed the same day (see the end); nothing is built yet. Mockups of every page are on the design canvas (https://claude.ai/artifact/UDEjqPphT13N7Zzh7Fb6MS), made from the game's real art, and the art they need is Art Request 24 (`docs/art/art_request_24_cozy_ui.md`).
 
 ## What you asked for

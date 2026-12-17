@@ -304,6 +304,7 @@ Work these in parallel streams. Each stream has its own exit criteria.
 - **Exit:** a friend who has never seen the game finishes First Days with no outside help. Test this with one friend before rollout, by watching or by a written report.
 
 ### 7.2 Graphics and UI
+- **Build to the [UI style guide](docs/ui/ui_style_guide.md)** (17 Dec, from Mark's reference pictures): one kit, one pixel font in two sizes, keepers on shop sheets, the Morning note. Its Acceptance list is this stream's checklist.
 - **A real pixel font.** Today the Godot default font is used at 5–8 px. Text stays sharp at every integer scale.
 - Move absolute-pixel layouts (248 of them) to Containers where screens show text, so text size can change.
 - Carry the area-sign look (the wood plate and lettering Mark loved) through the HUD and the menu frames.
