@@ -35,6 +35,9 @@ report isn't lost when the tracker can't be reached.
 `STATUS.md` at the top of the repository is the single place that says where
 the game stands: the milestone, its gate, what waits on Mark, the queues,
 health and the parked specs. The lab rewrites it at the end of every session.
+At the top, the page draws the road from STATUS.md's "The road" and "M0
+steps" tables and its gate checkboxes: the milestones with "you are here",
+the gate as a bar, and the seven steps as coloured signs.
 `tools/status/server.py` shows it as a read-only page on the home network at
 **http://192.168.50.209:8090** (or http://astroboy:8090), with the last full
 test run from `tracker_data/last_test_run.json` (written by
@@ -156,6 +159,7 @@ phase is finished; the last number counts every build and runs on past 9
 
 - **The freeze (M0 step 1).** No new features until Mark signs off M0, Stabilize and Map. Parked: Talking and Favors (unbuilt parts), Town Engine, First Days, Dialog Rework and Town Talk. Blocker bugs only.
 - **`STATUS.md`** at the top of the repository, and a **read-only status page** on the home network (port 8090) that shows it, starting by itself at log-on (`tools/status/`).
+- The page draws where we are: the milestones, the M0 gate as a bar and its seven steps (Mark's ask, 17 Dec).
 - `tools/run_tests.py` writes the last run's counts to `tracker_data/last_test_run.json` for the page.
 - No change to the game.
 

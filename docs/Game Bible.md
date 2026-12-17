@@ -13,10 +13,12 @@ The player wakes each morning and decides what the day is for. They might hike o
 The game rests on five pillars:
 
 - **Your day, your whim.** Every activity is offered and none is required.
-- **A big place that takes time to know.** Distance is real. Trips need a plan, supplies and somewhere to sleep.
-- **Exploring opens the park.** Nothing becomes a tour, a campsite or an income until the ranger has found it, mapped it and made it ready.
+- **A big park you open by exploring it.** Distance is real, and trips need a plan, supplies and somewhere to sleep. Nothing becomes a tour, a campsite or an income until the ranger has found it, mapped it and made it ready.
+- **Neighbors, not errands.** Humdrum is glad the ranger came. People open up slowly, and time with them is its own reward, never a chore list.
 - **Forgiving, always.** The worst outcome is lost time, a little lost money, a grumpy note, or mischief. The game never ends in failure.
 - **Weird, cozy and unexplained.** The park is full of magic that nobody finds remarkable, and it grows stranger the further in you go.
+
+**The core loop:** wake, check the weather, choose what today is for (exploring, the park or the town), come home tired, and sleep, with the park and the town a little more yours than yesterday. Every feature feeds this loop, and every spec names the pillar it serves.
 
 ## Standing rules
 
@@ -75,7 +77,7 @@ The park has five large regions, each about one in-game day's walk across, so th
 
 ## Days, seasons, weather and night
 
-Time runs at Stardew's pace: a day lasts about 14 real minutes, and the player sleeps to end it; the game saves on sleep and on quit.
+Time runs at Stardew's pace: a day lasts about 14 real minutes, and the player sleeps to end it and save.
 
 **The day.** There is never enough day for everything, by design. Staying out late for the night's magic means a slow morning after. Staying up far too late ends in a collapse and a rescue.
 
@@ -321,3 +323,41 @@ Strange Ranger looks like a cozy 16-bit top-down pixel art game, set in a wilder
 **Art.** Pixel art is made outside the lab from prompts in the art style guide, delivered phase by phase. The lab builds with placeholders under final file names, and real art drops in over them.
 
 **This document.** The bible changes only when the designer approves a change. Each phase's build spec draws on it.
+
+## Decisions since phase one
+
+The designer's first play, on 15 November 2026, added these to the game. Where they differ from the sections above, these win.
+
+**Camping.** With a bedroll and firewood, the ranger can make camp anywhere outdoors: a bedroll and a small fire. Sleeping at camp saves the game and restores three quarters of energy and warmth. Cabins and fire towers stay clearly better, with full recovery, storage, a stove and, in towers, a radio.
+
+**Cross-country travel is free.** Walking through trackless forest is a pleasure and a real choice. Having more than one way to reach a place is part of the fun. Off-trail travel is never slowed, blocked or punished beyond the natural risk of getting lost.
+
+**What trails are for.** The ranger does not need trails to get anywhere. Trails are for the park: visitors can only follow them, the cart will only run on them, and at night a trail keeps the ranger's place on the map. Building a trail to a site is how it is joined to the park.
+
+**The job list and the notebook.** Notes, first from the last ranger, invite the ranger to take on jobs. The job list shows each job and each found site with what it still needs. The notebook keeps the small things the ranger has found. Both are invitations and records, never orders.
+
+**Rumors.** Notes add rough circles to the map that point toward a place without giving its spot.
+
+**Finds.** The park is scattered with small things to discover, required for nothing. The notebook counts those found and never says how many exist.
+
+**Gathering.** Trees can be chopped for firewood and grow back from their stumps.
+
+**A gentle start.** The first day is always clear, and the ground around the station starts mapped.
+
+**The forest is built in rings.** A region plan fixes where everything in the forest is. The land is built outward from the station in permanent rings. The designer does not read the region plan and discovers the park by playing it.
+
+**Proven by play.** The walk from the station to the old cabin felt like a day's hike. Walking speed, day length and the spacing of places follow from that.
+
+## Jobs
+
+Decided with the designer on 19 November 2026. The Jobs Spec tab has the detail.
+
+- **Five types of job,** each with its own giver: Exploring (the last ranger), Park Upkeep and Trail Work (the Chief), Visitor Requests (visitors), and Townsfolk Favors (people in Humdrum, from phase 4). Magic and mystery run through all of them rather than having a type of their own.
+- **Jobs are given or noticed.** Some are asked for; others the ranger spots while walking and jots down to come back to.
+- **There is no taking on.** Every known job is simply available, with no limit. Ignoring them is always fine.
+- **There is usually a choice,** of different types and within a type, from the first morning onward.
+- **Every job pays,** with rewards shown before starting. Unlocks are the best rewards: places, ways of travelling, abilities and hints. About one job in four hides a bonus, shown only as "Something more...".
+- **Jobs are small.** About a day of work at most, at most one night out, and no trail job asks for more than one screen of new trail.
+- **Seasons refresh the clipboard.** Exploring jobs and anything started stay; seasonal jobs end with their season; untouched routine jobs are replaced.
+- **Hand-written and template jobs** are mixed: a few written jobs each season for story, and templates filled from the player's own park for the rest.
+- **Progress is celebrated** at three levels: a quiet tick, a finishing card, and changes drawn onto the map.

@@ -115,6 +115,84 @@ def render(md):
     return "\n".join(out)
 
 
+GRAPHIC_SECTIONS = ("The road", "M0 steps")
+
+
+def sections(md):
+    """{heading: [lines]} for every '## ' section."""
+    out, cur = {}, None
+    for line in md.splitlines():
+        m = re.match(r"^##\s+(.*)", line)
+        if m:
+            cur = m.group(1).strip()
+            out[cur] = []
+        elif cur:
+            out[cur].append(line)
+    return out
+
+
+def table_rows(lines):
+    rows = [l for l in lines if l.startswith("|")]
+    return [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows[2:]]
+
+
+def strip_sections(md, names):
+    keep, skip = [], False
+    for line in md.splitlines():
+        m = re.match(r"^##\s+(.*)", line)
+        if m:
+            skip = m.group(1).strip() in names
+        if not skip:
+            keep.append(line)
+    return "\n".join(keep)
+
+
+def graphic_html(md):
+    """The picture at the top: the road of milestones, the current milestone's
+    gate as a bar, and its steps as a row of signs. All drawn from STATUS.md."""
+    sec = sections(md)
+    road = table_rows(sec.get("The road", []))
+    steps = table_rows(sec.get("M0 steps", []))
+    gate_key = next((k for k in sec if k.startswith("Milestone gate")), None)
+    gate = [r[0] for r in table_rows(sec.get(gate_key, []))] if gate_key else []
+    if not road and not steps and not gate:
+        return ""
+    out = ['<section class="road">']
+    if road:
+        out.append("<h2>Where we are</h2><div class=\"track\">")
+        for i, r in enumerate(road):
+            name = r[0]
+            status = (r[1] if len(r) > 1 else "").lower()
+            prog = r[2] if len(r) > 2 else ""
+            code, _, title = name.partition(" ")
+            cls = {"done": "done", "now": "now", "next": "next"}.get(status, "later")
+            here = '<div class="here">you are here</div>' if cls == "now" else ""
+            out.append('<div class="stop %s">%s<div class="node">%s</div><div class="lbl">%s</div><div class="sub">%s</div></div>'
+                       % (cls, here, html.escape(code), html.escape(title), html.escape(prog or status)))
+            if i < len(road) - 1:
+                out.append('<div class="rail %s"></div>' % ("done" if cls == "done" else ""))
+        out.append("</div>")
+    if gate:
+        n_ok = sum(1 for g in gate if g.lower() == "[x]")
+        n_part = sum(1 for g in gate if g == "[~]")
+        segs = "".join('<span class="seg %s"></span>' % ("green" if g.lower() == "[x]" else "amber" if g == "[~]" else "grey") for g in sorted(gate, key=lambda g: 0 if g.lower() == "[x]" else 1 if g == "[~]" else 2))
+        out.append('<h3>The M0 gate: %d of %d pass, %d partly, %d to go</h3><div class="bar">%s</div>'
+                   % (n_ok, len(gate), n_part, len(gate) - n_ok - n_part, segs))
+    if steps:
+        out.append('<h3>The seven steps of M0</h3><div class="steps">')
+        for r in steps:
+            num, name = r[0], r[1] if len(r) > 1 else ""
+            status = (r[2] if len(r) > 2 else "").lower()
+            cls = {"done": "done", "now": "now", "next": "next"}.get(status, "later")
+            mark = {"done": "&#10003; done", "now": "&#9654; now", "next": "next"}.get(cls, "later")
+            out.append('<div class="step %s"><b>%s</b> %s<span>%s</span></div>' % (cls, html.escape(num), html.escape(name), mark))
+        out.append("</div>")
+        done = sum(1 for r in steps if len(r) > 2 and r[2].lower() == "done")
+        out.append('<p class="note">%d of %d steps done. The gate bar counts the sign-off items; a step can be done while its gate item still waits for review.</p>' % (done, len(steps)))
+    out.append("</section>")
+    return "\n".join(out)
+
+
 def last_run_html():
     if not os.path.exists(LAST_RUN):
         return '<div class="run"><span class="dot amber"></span>No test run recorded on this computer yet.</div>'
@@ -151,6 +229,24 @@ ul{padding-left:1.2rem}li{margin:.3rem 0;list-style:none}
 .dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%%;margin-right:.4rem;vertical-align:-.05rem;border:1px solid #0003}
 .green{background:#3f9b48}.amber{background:#e0a526}.red{background:#c63d32}
 .run{background:#efe7d3;padding:.5rem .7rem;border-radius:4px;margin:.6rem 0}
+.road{background:#f1ead8;border:1px solid #d8cfb8;border-radius:6px;padding:.4rem 1rem 1rem;margin:1rem 0}
+.road h2{border:none;margin-top:.6rem}.road h3{margin:1.1rem 0 .4rem;font-size:1rem;color:#3d5a3a}
+.track{display:flex;align-items:flex-start;padding-top:1.4rem;overflow-x:auto}
+.stop{flex:0 0 6.2rem;text-align:center;position:relative}
+.node{width:3rem;height:3rem;line-height:3rem;margin:auto;border-radius:50%%;font-weight:bold;background:#ddd6c4;color:#6b6553;border:3px solid #c9bd9c}
+.stop.done .node{background:#3f9b48;color:#fff;border-color:#2d7334}
+.stop.now .node{background:#e0a526;color:#fff;border-color:#b07e14;box-shadow:0 0 0 5px #e0a52655}
+.stop.next .node{background:#fffdf7;color:#3d5a3a;border-color:#3d5a3a;border-style:dashed}
+.lbl{font-size:.85rem;margin-top:.35rem;line-height:1.15}.sub{font-size:.75rem;color:#8a836e}
+.here{position:absolute;top:-1.4rem;left:0;right:0;font-size:.72rem;color:#b07e14;font-weight:bold;text-transform:uppercase}
+.rail{flex:1 1 1rem;min-width:.8rem;height:4px;background:#c9bd9c;margin-top:1.5rem}.rail.done{background:#3f9b48}
+.bar{display:flex;gap:4px}.seg{flex:1;height:1.1rem;border-radius:3px}.seg.grey{background:#ddd6c4}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{flex:1 1 5.4rem;padding:.45rem .6rem;border-radius:4px;background:#ddd6c4;color:#6b6553;font-size:.88rem}
+.step span{display:block;font-size:.75rem;margin-top:.15rem}
+.step.done{background:#3f9b48;color:#fff}.step.now{background:#e0a526;color:#fff}
+.step.next{background:#fffdf7;color:#3d5a3a;border:2px dashed #3d5a3a}
+@media (max-width:600px){.track{flex-wrap:wrap;row-gap:1.8rem;overflow:visible}.rail{display:none}.stop{flex:0 0 33%%}}
 .note{color:#6b6553;font-style:italic}footer{color:#8a836e;font-size:.85rem;margin-top:1.5rem}
 </style></head><body><main>
 %(body)s
@@ -167,7 +263,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             with open(STATUS, encoding="utf-8") as f:
-                body = render(f.read())
+                md = f.read()
+            body = render(strip_sections(md, GRAPHIC_SECTIONS))
+            pic = graphic_html(md)
+            # the picture goes right after the title and its first paragraph
+            cut = body.find("<h2>")
+            body = body[:cut] + pic + body[cut:] if cut >= 0 else pic + body
         except OSError:
             body = "<h1>Strange Ranger status</h1><p>STATUS.md is missing.</p>"
         page = PAGE % {"refresh": REFRESH_S, "body": body, "run": last_run_html(),
