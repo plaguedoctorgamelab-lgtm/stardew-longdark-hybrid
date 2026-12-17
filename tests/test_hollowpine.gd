@@ -197,11 +197,9 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	_done(s, "rg_fire_road")
 	s.sites_found["hollowpine_halt"] = true
 	s.jobs.update(true)
-	t.check(not s.jobs.known.has("open_hollowpine_halt"), "not before the other four are open")
-	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn"]:
-		s.sites_open[id] = true
-	s.jobs.update(true)
-	t.check(s.jobs.known.has("open_hollowpine_halt"), "the four open: the Halt's job")
+	# Site Jobs Rework (#170): the Halt's job comes as soon as it's found; its
+	# railcar step waits for the other four sites' pieces.
+	t.check(s.jobs.known.has("open_hollowpine_halt"), "found: the Halt's job")
 	t.check(not s.regions.is_reached("northern_line"), "the line not reached yet")
 	var g := Vector2i(s.jobs.spot_tile("rail_gate"))
 	t.check(s.world.is_solid(g), "the Rail Gate shuts the railbed")

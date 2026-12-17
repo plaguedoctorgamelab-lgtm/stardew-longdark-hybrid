@@ -41,8 +41,9 @@ func test_what_to_bring_comes_first(t: TestCase) -> void:
 	s.sites_found["static_tower"] = true
 	s.jobs.update(true)
 	var d := s.jobs.def("open_tower")
-	t.equal(d["steps"][0]["kind"], "pack", "packing comes first")
-	t.equal(d["steps"][(d["steps"] as Array).size() - 1]["kind"], "open", "opening comes last")
+	# Site Jobs Rework (0.11.3): no pack or open steps; mapping first, the sign last.
+	t.equal(d["steps"][0]["kind"], "map", "mapping comes first")
+	t.equal(d["steps"][(d["steps"] as Array).size() - 1]["kind"], "sign", "the sign comes last")
 	var need := s.jobs.needs("open_tower")
 	t.check(need.has("planks") and need.has("roofing"), "it lists the tower's repair materials")
 	t.check(need.has("shovel") and need.has("hammer"), "and the tools")

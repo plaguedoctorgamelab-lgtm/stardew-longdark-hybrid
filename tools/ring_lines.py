@@ -341,6 +341,45 @@ def bake(R, G, otypes, r1_rect):
         notice_tiles.append(best)
         pts_out["notice_" + sid] = [best[0], best[1]]
 
+    # --- Site Jobs Rework (0.11.3): gravel along the rails, the Halt's platform and railcar -------
+    # Tracker #171: a gravel bed each side of the railbed, all along the line:
+    # two tiles above the track and two below (Mark, 16 Dec).
+    rail_tiles = {tuple(t) for t in rail}
+    for (x, y) in sorted(rail_tiles):
+        for d in [(dx, dy) for dy in range(-2, 3) for dx in range(-2, 3) if (dx, dy) != (0, 0)]:
+            t = (x + d[0], y + d[1])
+            if t in rail_tiles or not R.inside(*t) or _in_structure(R, t):
+                continue
+            if R.ground[t[1]][t[0]] not in ("forest_floor", "tall_grass", "grass"):
+                continue
+            k = R.objects.get(t, "")
+            if k and not _clearable(k):
+                continue
+            R.objects.pop(t, None)
+            _set(R, t, "gravel", ring_one)
+            touched.add(t)
+    halt = next((s for s in R.structures if s["id"] == "hollowpine_halt"), None)
+    if halt is not None and rail_tiles:
+        x0, y0 = halt["pos"]
+        w, h = halt["size"]
+        # The platform: boards from the building's back wall up to the rails.
+        for xx in range(x0 - 3, x0 + w + 3):
+            col = [t for t in rail_tiles if t[0] == xx and t[1] < y0]
+            if not col:
+                continue
+            top = max(t[1] for t in col)
+            for yy in range(top + 1, y0):
+                t = (xx, yy)
+                if R.ground[yy][xx] in ("deep_water", "lake", "rock"):
+                    continue
+                R.objects.pop(t, None)
+                _set(R, t, "boards", ring_one)
+                touched.add(t)
+        # The railcar stands on the rails beside the platform's east end.
+        cx = x0 + w + 2
+        best = min(rail_tiles, key=lambda t: (t[0] - cx) ** 2 + (t[1] - y0) ** 2)
+        pts_out["railcar"] = [best[0], best[1]]
+
     # --- wild roses beside the meadow trail (winter rose hips) -------------------------------------
     for t in C.get("meadow_bushes", {}).get("tiles", []):
         t = (int(t[0]), int(t[1]))

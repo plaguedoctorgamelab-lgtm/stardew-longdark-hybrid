@@ -18,9 +18,10 @@ extends RefCounted
 var _s: WeakRef
 var content: ContentDB
 var tuning: Tuning
-var riding: String = ""              # "", "canoe" or "cart"
+var riding: String = ""              # "", "canoe", "cart" or "railcar"
 var canoe_pos: Vector2 = Vector2.INF # where the canoe waits, on the water
 var cart_pos: Vector2 = Vector2.INF  # where the cart is parked
+var railcar_pos: Vector2 = Vector2.INF  # Site Jobs Rework: where the railcar stands on the rails
 var widened: Dictionary = {}         # tiles the ranger widened to cart trail
 var toll_day: int = -1               # the day the toll was last paid
 var grumbled_day: int = -1
@@ -57,6 +58,17 @@ func has_canoe() -> bool:
 
 func has_cart() -> bool:
 	return s().jobs.unlocks.has("cart")
+
+
+## Site Jobs Rework (0.11.3): Hollowpine Halt's railcar, built from four pieces.
+func has_railcar() -> bool:
+	return s().jobs.unlocks.has("railcar") or s().jobs.spots_done.has("halt_railcar")
+
+
+## The line: the railbed and the gravel bed either side of it (the rails
+## are one tile wide; the gravel gives the railcar room on the bends).
+func is_rail(t: Vector2i) -> bool:
+	return s().world.ground_at(t) in ["railbed", "gravel"]
 
 
 # --- the land's seasons ---------------------------------------------------------------
@@ -183,6 +195,8 @@ func in_reach(pos: Vector2, reach: float) -> String:
 		return "canoe"
 	if has_cart() and cart_pos != Vector2.INF and pos.distance_to(cart_pos) <= reach + 0.8:
 		return "cart"
+	if has_railcar() and railcar_pos != Vector2.INF and pos.distance_to(railcar_pos) <= reach + 0.8:
+		return "railcar"
 	return ""
 
 
@@ -198,6 +212,10 @@ func board(kind: String) -> String:
 		riding = "cart"
 		g.outdoor_pos = cart_pos
 		return content.text("fb_cart_in")
+	if kind == "railcar":
+		riding = "railcar"
+		g.outdoor_pos = railcar_pos
+		return content.text("fb_railcar_in")
 	return ""
 
 
@@ -225,6 +243,8 @@ func leave() -> String:
 	riding = ""
 	if was == "canoe":
 		canoe_pos = here
+	elif was == "railcar":
+		railcar_pos = here
 	else:
 		cart_pos = here
 	g.outdoor_pos = best
@@ -238,6 +258,8 @@ func blocks(t: Vector2i) -> bool:
 		return not is_water(t)
 	if riding == "cart":
 		return g.world.is_solid(t) or not is_cart_trail(t)
+	if riding == "railcar":
+		return g.world.is_solid(t) or not is_rail(t)
 	return g.world.is_solid(t)
 
 
@@ -259,7 +281,7 @@ func flow_at(pos: Vector2) -> Vector2:
 func speed(dir: Vector2) -> float:
 	var g := s()
 	var walk := tuning.num("movement.trail_speed_tiles")
-	if riding == "cart":
+	if riding == "cart" or riding == "railcar":
 		return walk * tuning.num("far_bank.cart_speed")
 	var sp := walk * tuning.num("far_bank.canoe_speed")
 	var f := flow_at(g.outdoor_pos)
@@ -280,6 +302,8 @@ func place_new() -> void:
 		canoe_pos = _point("canoe_put_in")
 	if has_cart() and cart_pos == Vector2.INF:
 		cart_pos = _point("cart")
+	if has_railcar() and railcar_pos == Vector2.INF:
+		railcar_pos = _point("railcar")
 
 
 ## Each frame.
@@ -297,6 +321,8 @@ func update() -> void:
 		canoe_pos = g.outdoor_pos
 	elif riding == "cart":
 		cart_pos = g.outdoor_pos
+	elif riding == "railcar":
+		railcar_pos = g.outdoor_pos
 	# The canoe is put away for winter: off the water with you.
 	if riding == "canoe" and not canoe_season():
 		g.message.emit(leave())
@@ -312,6 +338,7 @@ func to_dict() -> Dictionary:
 		"riding": riding,
 		"canoe": [canoe_pos.x, canoe_pos.y] if canoe_pos != Vector2.INF else [],
 		"cart": [cart_pos.x, cart_pos.y] if cart_pos != Vector2.INF else [],
+		"railcar": [railcar_pos.x, railcar_pos.y] if railcar_pos != Vector2.INF else [],
 		"widened": w, "toll_day": toll_day,
 	}
 
@@ -322,6 +349,8 @@ func from_dict(d: Dictionary) -> void:
 	canoe_pos = Vector2(float(c[0]), float(c[1])) if c.size() == 2 else Vector2.INF
 	var k: Array = d.get("cart", [])
 	cart_pos = Vector2(float(k[0]), float(k[1])) if k.size() == 2 else Vector2.INF
+	var rc: Array = d.get("railcar", [])
+	railcar_pos = Vector2(float(rc[0]), float(rc[1])) if rc.size() == 2 else Vector2.INF
 	widened = {}
 	for v: Array in d.get("widened", []):
 		widened[Vector2i(int(v[0]), int(v[1]))] = true

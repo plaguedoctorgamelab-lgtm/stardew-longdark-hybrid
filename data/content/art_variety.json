@@ -403,6 +403,20 @@
    "weights": [
     1
    ]
+  },
+  {
+   "id": "ground_gravel",
+   "pictures": [
+    "ground_gravel",
+    "ground_gravel_alt_1",
+    "ground_gravel_alt_2"
+   ],
+   "weights": [
+    10,
+    4,
+    4
+   ],
+   "_sj": "0.11.3"
   }
  ]
 }

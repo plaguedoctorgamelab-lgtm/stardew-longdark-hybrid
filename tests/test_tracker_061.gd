@@ -22,8 +22,9 @@ func test_the_pond_is_found_from_its_shore(t: TestCase) -> void:
 	s.outdoor_pos = s.site_door("kettle_pond")
 	s._look_for_sites()
 	var d := s.jobs.def("open_pond")
-	t.check(bool(s.jobs.check("open_pond", 0)["done"]), "Open Kettle Pond's 'Find the pond' ticks at the shore")
-	t.equal(str(d["steps"][0]["kind"]), "find", "the first step is the find")
+	# Site Jobs Rework (0.11.3): finding isn't a step of its own; mapping is first.
+	t.check(s.sites_found.has("kettle_pond"), "Kettle Pond is found from its shore")
+	t.equal(str(d["steps"][0]["kind"]), "map", "the first step is the map")
 
 
 func test_brush_a_job_wants_cleared_is_marked(t: TestCase) -> void:

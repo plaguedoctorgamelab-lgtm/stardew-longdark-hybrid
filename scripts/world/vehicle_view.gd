@@ -11,6 +11,8 @@ var sort_root: Node2D
 var _canoe: Sprite2D
 var _cart: Sprite2D
 var _toll: Sprite2D
+var _railcar: Sprite2D
+var _crates: Dictionary = {}   # site -> Sprite2D (Site Jobs Rework: supply crates)
 var _signs: Array[Sprite2D] = []
 var _signs_on: int = -1
 
@@ -24,6 +26,7 @@ func setup(s: GameSession, root: Node2D) -> void:
 	_cart.region_rect = Rect2(0, 0, 32, 32)
 	_cart.offset = Vector2(-16, -28)
 	_toll = _make("obj_toll_box")
+	_railcar = _make("vehicle_railcar")
 
 
 func _make(art: String) -> Sprite2D:
@@ -48,6 +51,12 @@ func _process(_delta: float) -> void:
 	_cart.visible = outside and v.has_cart() and v.riding != "cart" and v.cart_pos != Vector2.INF
 	if _cart.visible:
 		_cart.position = (v.cart_pos * TILE).round()
+	_railcar.visible = outside and v.has_railcar() and v.railcar_pos != Vector2.INF
+	if _railcar.visible:
+		# The ranger rides on its deck: drawn under them as they pump.
+		_railcar.position = (v.railcar_pos * TILE).round()
+		_railcar.z_index = -1 if v.riding == "railcar" else 0
+	_update_crates(outside)
 	var tb := v.toll_box_pos()
 	_toll.visible = outside and tb != Vector2.INF
 	if _toll.visible:
@@ -64,3 +73,16 @@ func _process(_delta: float) -> void:
 				spr.visible = true
 				spr.position = ((Vector2(float(p[0]), float(p[1])) + Vector2(0.5, 1.0)) * TILE).round()
 				_signs.append(spr)
+
+
+## Site Jobs Rework: a crate by each site's notice post while it holds anything.
+func _update_crates(outside: bool) -> void:
+	var p := session.park
+	for site: String in p.crates:
+		var full := outside and not (p.crates[site] as Inventory).is_empty()
+		if full and not _crates.has(site):
+			var spr := _make("obj_supply_crate")
+			spr.position = (p.crate_pos(site) * TILE).round()
+			_crates[site] = spr
+		if _crates.has(site):
+			(_crates[site] as Sprite2D).visible = full

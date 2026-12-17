@@ -515,6 +515,11 @@ func _atom(a: String) -> bool:
 			return not _atom(arg)
 		"spot_done":
 			return spots_done.has(arg)
+		# Site Jobs Rework: "days_since:spot,n": n days or more since a spot was done.
+		"days_since":
+			var dp := arg.split(",")
+			return dp.size() == 2 and spots_done.has(dp[0]) and flags.has("day:" + dp[0]) \
+					and g.clock.absolute_day() - int(flags["day:" + dp[0]]) >= int(dp[1])
 		# "step_open:job,i": the job is on the clipboard and step i isn't done.
 		"step_open":
 			var parts := arg.split(",")
@@ -770,6 +775,7 @@ func work_spot(id: String) -> String:
 	for it: String in needs:
 		g._take(it, int(needs[it]))
 	spots_done[id] = true
+	flags["day:" + id] = g.clock.absolute_day()
 	if r.has("hits"):
 		flags["hits:" + id] = int(r["hits"])
 	var gives: Dictionary = r.get("gives", {})
@@ -972,6 +978,15 @@ func check(key: String, i: int) -> Dictionary:
 			return {"done": joined(key, stp), "n": 0, "total": 0}
 		"repair":
 			if stp.has("spot"):
+				# Site Jobs Rework: the railcar's step counts the pieces at hand.
+				var sr := spot_row(str(stp["spot"]))
+				if bool(sr.get("count_needs", false)) and not spots_done.has(stp["spot"]):
+					var have := 0
+					var need: Dictionary = sr.get("needs", {})
+					for it: String in need:
+						if g.owned_anywhere(it) >= int(need[it]):
+							have += 1
+					return {"done": false, "n": have, "total": need.size()}
 				return {"done": spots_done.has(stp["spot"]), "n": 0, "total": 0}
 			var sid := str(stp["structure"])
 			var parts := g.content.row("structures", sid)["repair_steps"] as Array

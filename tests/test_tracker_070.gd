@@ -42,8 +42,12 @@ func test_the_tower_step_names_the_trail_still_to_do(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for k in ["open_tower", "stake_east", "stake_west", "reopen_pond_trail"]:
 		s.jobs.add(k, "test")
-	var i := 4
-	t.equal(str(s.jobs.def("open_tower")["steps"][i]["kind"]), "join_trail", "step 5 joins the tower by trail")
+	var i := -1
+	var steps: Array = s.jobs.def("open_tower")["steps"]
+	for k in steps.size():
+		if i < 0 and str(steps[k]["kind"]) == "join_trail":
+			i = k
+	t.check(i >= 0, "a step joins the tower by trail")
 	t.equal(s.jobs.link_of("open_tower", i), "stake_east", "at first it points to Stake Trail, East")
 	s.jobs.debug_finish("stake_east")
 	t.equal(s.jobs.link_of("open_tower", i), "stake_west", "with East done it points to West, not to a finished job (tracker #34)")

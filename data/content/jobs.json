@@ -11,15 +11,6 @@
    "appears": "start_done or site_found:old_cabin",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_cabin",
-     "site": "old_cabin"
-    },
-    {
      "kind": "map",
      "label": "js_map_cabin",
      "site": "old_cabin"
@@ -37,11 +28,6 @@
     {
      "kind": "sign",
      "label": "js_sign_cabin",
-     "site": "old_cabin"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_cabin",
      "site": "old_cabin"
     }
    ],
@@ -77,7 +63,8 @@
    ],
    "on_add": {
     "rumor": "test_cabin"
-   }
+   },
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_outlook",
@@ -88,11 +75,6 @@
    "size": "medium",
    "appears": "start_done or site_found:outlook",
    "steps": [
-    {
-     "kind": "find",
-     "label": "js_find_outlook",
-     "site": "outlook"
-    },
     {
      "kind": "map",
      "label": "js_map_outlook",
@@ -106,11 +88,6 @@
     {
      "kind": "sign",
      "label": "js_sign_outlook",
-     "site": "outlook"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_outlook",
      "site": "outlook"
     }
    ],
@@ -142,7 +119,8 @@
    "season": "until_done",
    "on_add": {
     "rumor": "scenic_outlook"
-   }
+   },
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_pond",
@@ -153,11 +131,6 @@
    "size": "medium",
    "appears": "start_done or site_found:kettle_pond",
    "steps": [
-    {
-     "kind": "find",
-     "label": "js_find_pond",
-     "site": "kettle_pond"
-    },
     {
      "kind": "map",
      "label": "js_map_pond",
@@ -172,11 +145,6 @@
     {
      "kind": "sign",
      "label": "js_sign_pond",
-     "site": "kettle_pond"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_pond",
      "site": "kettle_pond"
     }
    ],
@@ -204,7 +172,8 @@
    "more": "more_pond",
    "on_add": {
     "rumor": "kettle_pond"
-   }
+   },
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_tower",
@@ -215,15 +184,6 @@
    "size": "large",
    "appears": "rumor:static_tower or site_found:static_tower",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_tower",
-     "site": "static_tower"
-    },
     {
      "kind": "map",
      "label": "js_map_tower",
@@ -247,11 +207,6 @@
     {
      "kind": "sign",
      "label": "js_sign_tower",
-     "site": "static_tower"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_tower",
      "site": "static_tower"
     }
    ],
@@ -290,7 +245,8 @@
    ],
    "on_add": {
     "rumor": "static_tower"
-   }
+   },
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "tower_radio",
@@ -1057,15 +1013,6 @@
    "appears": "job_done:mend_bridge",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_landing",
-     "site": "river_landing"
-    },
-    {
      "kind": "map",
      "label": "js_map_landing",
      "site": "river_landing"
@@ -1083,11 +1030,6 @@
     {
      "kind": "sign",
      "label": "js_sign_landing",
-     "site": "river_landing"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_landing",
      "site": "river_landing"
     }
    ],
@@ -1114,7 +1056,8 @@
     "rumor": "dusk_river_landing"
    },
    "_6a": "0.9.0",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "build_canoe",
@@ -1163,15 +1106,6 @@
    "appears": "site_open:static_tower or site_found:logging_camp",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_logging_camp",
-     "site": "logging_camp"
-    },
-    {
      "kind": "map",
      "label": "js_map_logging_camp",
      "site": "logging_camp"
@@ -1190,11 +1124,6 @@
     {
      "kind": "sign",
      "label": "js_sign_logging_camp",
-     "site": "logging_camp"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_logging_camp",
      "site": "logging_camp"
     }
    ],
@@ -1220,7 +1149,8 @@
    "on_add": {
     "rumor": "logging_camp"
    },
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "fix_cart",
@@ -1269,15 +1199,6 @@
    "appears": "job_done:mend_bridge",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_hollow_giant",
-     "site": "hollow_giant"
-    },
-    {
      "kind": "map",
      "label": "js_map_hollow_giant",
      "site": "hollow_giant"
@@ -1295,11 +1216,6 @@
     {
      "kind": "sign",
      "label": "js_sign_hollow_giant",
-     "site": "hollow_giant"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_hollow_giant",
      "site": "hollow_giant"
     }
    ],
@@ -1322,7 +1238,8 @@
     "rumor": "hollow_giant"
    },
    "_6b": "0.9.10",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_beaver_ponds",
@@ -1333,15 +1250,6 @@
    "size": "large",
    "appears": "job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_beaver_ponds",
-     "site": "beaver_ponds"
-    },
     {
      "kind": "map",
      "label": "js_map_beaver_ponds",
@@ -1360,11 +1268,6 @@
     {
      "kind": "sign",
      "label": "js_sign_beaver_ponds",
-     "site": "beaver_ponds"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_beaver_ponds",
      "site": "beaver_ponds"
     }
    ],
@@ -1387,7 +1290,8 @@
     "rumor": "beaver_ponds"
    },
    "_6b": "0.9.10",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_birch_point",
@@ -1398,15 +1302,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:birch_point and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_birch_point",
-     "site": "birch_point"
-    },
     {
      "kind": "map",
      "label": "js_map_birch_point",
@@ -1425,11 +1320,6 @@
     {
      "kind": "sign",
      "label": "js_sign_birch_point",
-     "site": "birch_point"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_birch_point",
      "site": "birch_point"
     }
    ],
@@ -1452,7 +1342,8 @@
     "rumor": "birch_point"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_jawbone_campground",
@@ -1463,15 +1354,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:jawbone_campground and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_jawbone_campground",
-     "site": "jawbone_campground"
-    },
     {
      "kind": "map",
      "label": "js_map_jawbone_campground",
@@ -1490,11 +1372,6 @@
     {
      "kind": "sign",
      "label": "js_sign_jawbone_campground",
-     "site": "jawbone_campground"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_jawbone_campground",
      "site": "jawbone_campground"
     }
    ],
@@ -1517,7 +1394,8 @@
     "rumor": "jawbone_campground"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_hemlock_tower",
@@ -1528,15 +1406,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:hemlock_tower and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_hemlock_tower",
-     "site": "hemlock_tower"
-    },
     {
      "kind": "map",
      "label": "js_map_hemlock_tower",
@@ -1555,11 +1424,6 @@
     {
      "kind": "sign",
      "label": "js_sign_hemlock_tower",
-     "site": "hemlock_tower"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_hemlock_tower",
      "site": "hemlock_tower"
     }
    ],
@@ -1582,7 +1446,8 @@
     "rumor": "hemlock_tower"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_left_eye_island",
@@ -1593,15 +1458,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:left_eye_island and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_left_eye_island",
-     "site": "left_eye_island"
-    },
     {
      "kind": "map",
      "label": "js_map_left_eye_island",
@@ -1615,11 +1471,6 @@
     {
      "kind": "settle",
      "label": "js_settle_left_eye_island",
-     "site": "left_eye_island"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_left_eye_island",
      "site": "left_eye_island"
     }
    ],
@@ -1642,7 +1493,8 @@
     "rumor": "left_eye_island"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_upfalls",
@@ -1653,15 +1505,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:upfalls and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_upfalls",
-     "site": "upfalls"
-    },
     {
      "kind": "map",
      "label": "js_map_upfalls",
@@ -1680,11 +1523,6 @@
     {
      "kind": "settle",
      "label": "js_settle_upfalls",
-     "site": "upfalls"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_upfalls",
      "site": "upfalls"
     }
    ],
@@ -1707,7 +1545,8 @@
     "rumor": "upfalls"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_wisp_fen",
@@ -1718,15 +1557,6 @@
    "size": "large",
    "appears": "far:wave:2 or site_found:wisp_fen and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_wisp_fen",
-     "site": "wisp_fen"
-    },
     {
      "kind": "map",
      "label": "js_map_wisp_fen",
@@ -1745,11 +1575,6 @@
     {
      "kind": "settle",
      "label": "js_settle_wisp_fen",
-     "site": "wisp_fen"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_wisp_fen",
      "site": "wisp_fen"
     }
    ],
@@ -1772,7 +1597,8 @@
     "rumor": "wisp_fen"
    },
    "_6b": "0.9.11",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_sprite_market",
@@ -1783,15 +1609,6 @@
    "size": "large",
    "appears": "far:wave:3 or site_found:sprite_market and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_sprite_market",
-     "site": "sprite_market"
-    },
     {
      "kind": "map",
      "label": "js_map_sprite_market",
@@ -1810,11 +1627,6 @@
     {
      "kind": "settle",
      "label": "js_settle_sprite_market",
-     "site": "sprite_market"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_sprite_market",
      "site": "sprite_market"
     }
    ],
@@ -1837,7 +1649,8 @@
     "rumor": "sprite_market"
    },
    "_6b": "0.9.13",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_raccoon_camp",
@@ -1848,15 +1661,6 @@
    "size": "large",
    "appears": "far:wave:3 or site_found:raccoon_camp and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_raccoon_camp",
-     "site": "raccoon_camp"
-    },
     {
      "kind": "map",
      "label": "js_map_raccoon_camp",
@@ -1875,11 +1679,6 @@
     {
      "kind": "settle",
      "label": "js_settle_raccoon_camp",
-     "site": "raccoon_camp"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_raccoon_camp",
      "site": "raccoon_camp"
     }
    ],
@@ -1902,7 +1701,8 @@
     "rumor": "raccoon_camp"
    },
    "_6b": "0.9.13",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_elf_post",
@@ -1913,15 +1713,6 @@
    "size": "large",
    "appears": "far:wave:3 or site_found:elf_post and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_elf_post",
-     "site": "elf_post"
-    },
     {
      "kind": "map",
      "label": "js_map_elf_post",
@@ -1940,11 +1731,6 @@
     {
      "kind": "settle",
      "label": "js_settle_elf_post",
-     "site": "elf_post"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_elf_post",
      "site": "elf_post"
     }
    ],
@@ -1967,7 +1753,8 @@
     "rumor": "elf_post"
    },
    "_6b": "0.9.13",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_ring_of_nine",
@@ -1978,15 +1765,6 @@
    "size": "large",
    "appears": "far:wave:3 or site_found:ring_of_nine and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_ring_of_nine",
-     "site": "ring_of_nine"
-    },
     {
      "kind": "map",
      "label": "js_map_ring_of_nine",
@@ -2000,11 +1778,6 @@
     {
      "kind": "sign",
      "label": "js_sign_ring_of_nine",
-     "site": "ring_of_nine"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_ring_of_nine",
      "site": "ring_of_nine"
     }
    ],
@@ -2027,7 +1800,8 @@
     "rumor": "ring_of_nine"
    },
    "_6b": "0.9.13",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_teeth",
@@ -2038,15 +1812,6 @@
    "size": "large",
    "appears": "far:wave:3 or site_found:teeth and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_teeth",
-     "site": "teeth"
-    },
     {
      "kind": "map",
      "label": "js_map_teeth",
@@ -2065,11 +1830,6 @@
     {
      "kind": "settle",
      "label": "js_settle_teeth",
-     "site": "teeth"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_teeth",
      "site": "teeth"
     }
    ],
@@ -2092,7 +1852,8 @@
     "rumor": "teeth"
    },
    "_6b": "0.9.13",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_right_eye_island",
@@ -2103,15 +1864,6 @@
    "size": "large",
    "appears": "far:wave:4 or site_found:right_eye_island and job_done:mend_bridge",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_right_eye_island",
-     "site": "right_eye_island"
-    },
     {
      "kind": "map",
      "label": "js_map_right_eye_island",
@@ -2125,11 +1877,6 @@
     {
      "kind": "settle",
      "label": "js_settle_right_eye_island",
-     "site": "right_eye_island"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_right_eye_island",
      "site": "right_eye_island"
     }
    ],
@@ -2152,7 +1899,8 @@
     "rumor": "right_eye_island"
    },
    "_6b": "0.9.14",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_nose_island",
@@ -2164,15 +1912,6 @@
    "appears": "far:wave:4 or site_found:nose_island and job_done:mend_bridge",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_nose_island",
-     "site": "nose_island"
-    },
-    {
      "kind": "map",
      "label": "js_map_nose_island",
      "site": "nose_island"
@@ -2180,11 +1919,6 @@
     {
      "kind": "sign",
      "label": "js_sign_nose_island",
-     "site": "nose_island"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_nose_island",
      "site": "nose_island"
     }
    ],
@@ -2207,7 +1941,8 @@
     "rumor": "nose_island"
    },
    "_6b": "0.9.14",
-   "_bg": "0.10.52"
+   "_bg": "0.10.52",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "piece_pond_dock",
@@ -2620,15 +2355,6 @@
    "appears": "start_done and site_found:picnic_terraces",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_picnic_terraces",
-     "site": "picnic_terraces"
-    },
-    {
      "kind": "map",
      "label": "js_map_picnic_terraces",
      "site": "picnic_terraces"
@@ -2652,11 +2378,6 @@
      "kind": "sign",
      "label": "js_sign_picnic_terraces",
      "site": "picnic_terraces"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_picnic_terraces",
-     "site": "picnic_terraces"
     }
    ],
    "rewards": [
@@ -2675,7 +2396,8 @@
     "hammer"
    ],
    "area": "lantern_meadows",
-   "_rg": "0.10.48"
+   "_rg": "0.10.48",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_trout_pool",
@@ -2686,15 +2408,6 @@
    "size": "large",
    "appears": "start_done and site_found:trout_pool",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_trout_pool",
-     "site": "trout_pool"
-    },
     {
      "kind": "map",
      "label": "js_map_trout_pool",
@@ -2714,11 +2427,6 @@
      "kind": "sign",
      "label": "js_sign_trout_pool",
      "site": "trout_pool"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_trout_pool",
-     "site": "trout_pool"
     }
    ],
    "rewards": [
@@ -2737,7 +2445,8 @@
     "hammer"
    ],
    "area": "lantern_meadows",
-   "_rg": "0.10.48"
+   "_rg": "0.10.48",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_bird_blind",
@@ -2748,15 +2457,6 @@
    "size": "large",
    "appears": "start_done and site_found:bird_blind",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_bird_blind",
-     "site": "bird_blind"
-    },
     {
      "kind": "map",
      "label": "js_map_bird_blind",
@@ -2781,11 +2481,6 @@
      "kind": "settle",
      "label": "js_settle_bird_blind",
      "site": "bird_blind"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_bird_blind",
-     "site": "bird_blind"
     }
    ],
    "rewards": [
@@ -2804,7 +2499,8 @@
     "hammer"
    ],
    "area": "lantern_meadows",
-   "_rg": "0.10.48"
+   "_rg": "0.10.48",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_hum_stones",
@@ -2815,15 +2511,6 @@
    "size": "large",
    "appears": "start_done and site_found:hum_stones",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_hum_stones",
-     "site": "hum_stones"
-    },
     {
      "kind": "map",
      "label": "js_map_hum_stones",
@@ -2843,11 +2530,6 @@
      "kind": "settle",
      "label": "js_settle_hum_stones",
      "site": "hum_stones"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_hum_stones",
-     "site": "hum_stones"
     }
    ],
    "rewards": [
@@ -2866,7 +2548,8 @@
     "hammer"
    ],
    "area": "lantern_meadows",
-   "_rg": "0.10.48"
+   "_rg": "0.10.48",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "rg_fire_road",
@@ -2923,15 +2606,6 @@
    "appears": "start_done and site_found:charcoal_kiln",
    "steps": [
     {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_charcoal_kiln",
-     "site": "charcoal_kiln"
-    },
-    {
      "kind": "map",
      "label": "js_map_charcoal_kiln",
      "site": "charcoal_kiln"
@@ -2954,11 +2628,6 @@
     {
      "kind": "sign",
      "label": "js_sign_charcoal_kiln",
-     "site": "charcoal_kiln"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_charcoal_kiln",
      "site": "charcoal_kiln"
     }
    ],
@@ -2989,7 +2658,8 @@
     "hammer"
    ],
    "area": "hollowpine_woods",
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_cedar_knob",
@@ -3000,15 +2670,6 @@
    "size": "large",
    "appears": "start_done and site_found:cedar_knob",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_cedar_knob",
-     "site": "cedar_knob"
-    },
     {
      "kind": "map",
      "label": "js_map_cedar_knob",
@@ -3033,14 +2694,15 @@
      "kind": "sign",
      "label": "js_sign_cedar_knob",
      "site": "cedar_knob"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_cedar_knob",
-     "site": "cedar_knob"
     }
    ],
    "rewards": [
+    {
+     "kind": "things",
+     "items": {
+      "cedar_decking": 1
+     }
+    },
     {
      "kind": "unlock",
      "what": "report_in"
@@ -3060,7 +2722,8 @@
     "hammer"
    ],
    "area": "hollowpine_woods",
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_sap_camp",
@@ -3071,15 +2734,6 @@
    "size": "large",
    "appears": "start_done and site_found:sap_camp",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_sap_camp",
-     "site": "sap_camp"
-    },
     {
      "kind": "map",
      "label": "js_map_sap_camp",
@@ -3109,14 +2763,15 @@
      "kind": "sign",
      "label": "js_sign_sap_camp",
      "site": "sap_camp"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_sap_camp",
-     "site": "sap_camp"
     }
    ],
    "rewards": [
+    {
+     "kind": "things",
+     "items": {
+      "pump_lever": 1
+     }
+    },
     {
      "kind": "money",
      "n": 120
@@ -3132,7 +2787,8 @@
     "hammer"
    ],
    "area": "hollowpine_woods",
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_star_tarn",
@@ -3143,15 +2799,6 @@
    "size": "large",
    "appears": "start_done and site_found:star_tarn",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_star_tarn",
-     "site": "star_tarn"
-    },
     {
      "kind": "map",
      "label": "js_map_star_tarn",
@@ -3171,14 +2818,15 @@
      "kind": "settle",
      "label": "js_settle_star_tarn",
      "site": "star_tarn"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_star_tarn",
-     "site": "star_tarn"
     }
    ],
    "rewards": [
+    {
+     "kind": "things",
+     "items": {
+      "lamp_glass": 1
+     }
+    },
     {
      "kind": "money",
      "n": 100
@@ -3194,7 +2842,8 @@
     "hammer"
    ],
    "area": "hollowpine_woods",
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "open_hollowpine_halt",
@@ -3203,17 +2852,8 @@
    "name": "jn_open_hollowpine_halt",
    "note": "jnote_open_hollowpine_halt",
    "size": "large",
-   "appears": "start_done and site_found:hollowpine_halt and site_open:charcoal_kiln and site_open:cedar_knob and site_open:sap_camp and site_open:star_tarn",
+   "appears": "start_done and site_found:hollowpine_halt",
    "steps": [
-    {
-     "kind": "pack",
-     "label": "js_pack"
-    },
-    {
-     "kind": "find",
-     "label": "js_find_hollowpine_halt",
-     "site": "hollowpine_halt"
-    },
     {
      "kind": "map",
      "label": "js_map_hollowpine_halt",
@@ -3228,6 +2868,11 @@
      "kind": "light",
      "label": "js_light_hollowpine_halt",
      "structure": "hollowpine_halt"
+    },
+    {
+     "kind": "repair",
+     "label": "js_railcar_hollowpine_halt",
+     "spot": "halt_railcar"
     },
     {
      "kind": "repair",
@@ -3248,14 +2893,13 @@
      "kind": "sign",
      "label": "js_sign_hollowpine_halt",
      "site": "hollowpine_halt"
-    },
-    {
-     "kind": "open",
-     "label": "js_open_hollowpine_halt",
-     "site": "hollowpine_halt"
     }
    ],
    "rewards": [
+    {
+     "kind": "unlock",
+     "what": "railcar"
+    },
     {
      "kind": "money",
      "n": 200
@@ -3272,7 +2916,8 @@
    ],
    "area": "hollowpine_woods",
    "last_of_area": true,
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "hw_kiln_track",
@@ -3419,6 +3064,37 @@
    "season": "spring",
    "area": "hollowpine_woods",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "kiln_burn",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_kiln_burn",
+   "note": "jnote_kiln_burn",
+   "size": "small",
+   "appears": "job_done:open_charcoal_kiln and job_done:mend_bridge and not:spot_done:halt_railcar or job_done:open_charcoal_kiln and spot_done:halt_railcar and not:job_done:mend_bridge",
+   "steps": [
+    {
+     "kind": "repair",
+     "label": "js_kiln_burn_load",
+     "spot": "kiln_burn_load"
+    },
+    {
+     "kind": "repair",
+     "label": "js_kiln_burn_open",
+     "spot": "kiln_burn_open"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "woodcraft",
+     "n": 40
+    }
+   ],
+   "season": "until_done",
+   "area": "hollowpine_woods",
+   "_sj": "0.11.3"
   }
  ]
 }

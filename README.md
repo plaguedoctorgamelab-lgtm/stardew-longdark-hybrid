@@ -139,12 +139,25 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.3 (16 December 2026): the Site Jobs Rework, with Mark's Art Request 45, and the Old Fire Road play test (#170–#173)
+
+- **Shorter site jobs** (`docs/Site Jobs Rework Spec.md`, approved 16 Dec). No pack step, no separate "find" (mapping it finds it), and no "open" step: a place opens by itself once all its work is done. Most site jobs go from seven steps to four.
+- **Supplies to the site.** At the catalog, "Deliver to" sends an order to any site you've found (for a $10 fee). Next morning a supply crate waits by its notice post. Repairs nearby take from it, and X opens it.
+- **Hollowpine builds toward the railcar.** Each site gives a piece: kiln iron (Charcoal Kiln), cedar decking (Cedar Knob), the pump lever (Sap Camp) and lamp glass (Star Tarn). At Hollowpine Halt you build the railcar from all four, then ride the line east. The Halt's job comes as soon as you find the Halt (#170), and its railcar step shows how many pieces you have.
+- **Kiln iron: your choice.** The kiln's first set goes to the Old Bridge or the railcar. A second burn (6 firewood, two days) makes the other.
+- **The railcar** rides the railbed at cart speed, and has a flatbed for 16 stacks.
+- **The railway (#171):** a gravel bed two tiles deep on each side of the track, and a timber platform at the Halt.
+- **Mark's Art Request 45:** the railcar in pieces and mended, the supply crate, three gravel looks, and the three pieces (`tools/cut_ar45.py`).
+- **Trail travel (#172):** the station, every open place in the area you're in, and the open place nearest the station in each other area.
+- **Too much trash (#173):** after you pick up 25 litter in 3 days, the Chief suggests hiring a trail crew. A hired crew also does one ordinary repair a morning where a supply crate holds what it needs.
+- Old saves load, but their half-done site jobs aren't converted: start a new game.
+
 ### 0.11.2 (16 December 2026): the Player Bot, and the found keys fixed (#168, #169)
 
 - **The found keys (#168, #169).** Keys found for one person no longer turn up for someone else, two people can't lose the same thing at once, and a favor that's done forgets its found thing. So no more two sets of keys in the pack, and no job left on the board after it's done.
 - **The Player Bot** (`docs/Player Bot Spec.md`, approved 16 Dec). A bot plays from New game through the game's own verbs (walk, X, C, eat, sleep, answer). It plays First Days, then works through Lantern Meadows: it has opened the Outlook, the Old Cabin, the pond trail and Kettle Pond so far. After each run it writes a playthrough log. It runs only on demand: `python tools/run_tests.py golden` or `... styles` (`--seeds 3`). When it fails it leaves a dump, and F1's new **Load test failure** button opens it.
 - **The events log.** The last 200 moments (travel, job steps, talks, choices, saves, sleeps, collapses) now ride along with every F9 report.
-- **The test runner fails on any error line** in the Godot log, not only on failed tests (`tests/known_noise.txt` lists the harmless ones). It found hidden script errors in 12 older tests: they're listed in `tests/known_failures.json` under tracker #170 until they're fixed.
+- **The test runner fails on any error line** in the Godot log, not only on failed tests (`tests/known_noise.txt` lists the harmless ones). It found hidden script errors in 12 older tests: they're listed in `tests/known_failures.json` under tracker #174 until they're fixed.
 - **Found by the bot:**
   - X at the town gate could pick up stones instead of opening the gate, every time. The gate now comes first.
   - The job card's needs list threw an error for a single chest.

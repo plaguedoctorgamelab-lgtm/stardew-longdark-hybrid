@@ -46,10 +46,10 @@ func test_the_landing_is_declared_open_by_its_clearing(t: TestCase) -> void:
 	s.confirm_requested.connect(func(k: String, _m: String) -> void: asked.append(k))
 	s.interact()
 	t.check(s.map.is_landmark_mapped("dusk_river_landing"), "the first X maps it")
-	s.interact()
-	t.equal(asked, ["open_site"], "X asks to declare it open")
-	s.answer_confirm(true)
+	# Site Jobs Rework (0.11.3): no "declare it open": it opens itself.
+	s._auto_open_sites()
 	t.check(s.sites_open.has("river_landing"), "and it's open")
+	t.equal(asked, [], "no question asked")
 
 
 func test_lantern_night_starts_in_the_square(t: TestCase) -> void:

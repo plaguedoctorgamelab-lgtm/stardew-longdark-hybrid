@@ -57,6 +57,9 @@ var offered: Dictionary = {}     # 0.9.6: pads the Chief has offered (the big su
 var oddballs_seen: Dictionary = {}   # 0.9.7: oddball -> the day the ranger first saw them
 var oddball_week: int = -1           # the week an oddball last came
 var raid_today: Dictionary = {} # place -> true: a badger will raid a picnic there today
+# Site Jobs Rework (0.11.3): catalog orders sent to a site wait there in a crate.
+var crates: Dictionary = {}     # site id -> Inventory
+var deliver_to: String = ""     # "" the station's shelf, or a found site
 
 var rng := RandomNumberGenerator.new()
 var _junction_tiles: Dictionary = {}
@@ -114,6 +117,8 @@ func new_game() -> void:
 	carry = []
 	orders = []
 	shelf_waiting = []
+	crates = {}
+	deliver_to = ""
 	rent_mode = "ranger"
 	booked_day = -1
 	booked_by = ""
@@ -229,6 +234,8 @@ func to_dict() -> Dictionary:
 		"carry": carry.duplicate(true),
 		"orders": orders.duplicate(true),
 		"shelf_waiting": shelf_waiting.duplicate(true),
+		"crates": _crates_to_dict(),
+		"deliver_to": deliver_to,
 		"rent_mode": rent_mode,
 		"booked_day": booked_day,
 		"booked_by": booked_by,
@@ -313,6 +320,10 @@ func from_dict(d: Dictionary) -> void:
 	shelf_waiting = []
 	for w: Array in d.get("shelf_waiting", []):
 		shelf_waiting.append([str(w[0]), int(w[1])])
+	crates = {}
+	for site: String in d.get("crates", {}):
+		crate(site).from_array(d["crates"][site])
+	deliver_to = str(d.get("deliver_to", ""))
 	rent_mode = str(d.get("rent_mode", "ranger"))
 	booked_day = int(d.get("booked_day", -1))
 	booked_by = str(d.get("booked_by", ""))
@@ -618,6 +629,8 @@ func refund_for(pad_id: String) -> int:
 ## What can be ordered now: [{id, cat, pad, label, price, enabled}].
 func catalog_options() -> Array:
 	var out := ordered_lines()
+	if not crate_sites().is_empty():
+		out.append({"id": "dest", "label": content.text("ui_catalog_dest", {"place": dest_name(deliver_to)}), "enabled": true})
 	var jb: Jobs = s().jobs
 	for r: Dictionary in content.rows("catalog"):
 		var price := int(r["price"])
@@ -648,6 +661,8 @@ func ordered_lines() -> Array:
 		var name := content.text(r["name"])
 		if str(o.get("pad", "")) != "":
 			name = content.text("ui_catalog_kit_for", {"name": name, "place": pad_place(str(o["pad"]))})
+		elif str(o.get("site", "")) != "":
+			name = content.text("ui_catalog_ordered_to", {"name": name, "place": dest_name(str(o["site"]))})
 		out.append({"id": "ordered:%d" % n, "label": content.text("ui_catalog_ordered", {"name": name}), "enabled": false})
 		n += 1
 	for w: Array in shelf_waiting:
@@ -666,9 +681,11 @@ func order(option_id: String) -> String:
 	var pad := parts[1] if parts.size() > 1 else ""
 	if r["kind"] == "kit" and (pad == "" or not content.has("facilities", r["facility"]) or (pad_rows().filter(func(x: Dictionary) -> bool: return x["id"] == pad and x["facility"] == r["facility"])).is_empty() or pad_state(pad) != "" or not pad_shown(pad)):
 		return "msg_pad_ordered"
-	if not money.spend(today(), "catalog", int(r["price"])):
+	var site := deliver_to if r["kind"] != "kit" and s().sites_found.has(deliver_to) else ""
+	var price := int(r["price"]) + (tuning.integer("site_jobs.site_fee") if site != "" else 0)
+	if not money.spend(today(), "catalog", price):
 		return "msg_cant_afford"
-	orders.append({"cat": cat_id, "pad": pad})
+	orders.append({"cat": cat_id, "pad": pad, "site": site})
 	if pad != "":
 		pads[pad] = {"state": "ordered", "done": 0, "clean": 100.0}
 	changed.emit()
@@ -686,6 +703,13 @@ func _deliver() -> void:
 		if r["kind"] == "kit":
 			pads[o["pad"]] = {"state": "kit", "done": 0, "clean": 100.0}
 			got_kit = true
+		elif str(o.get("site", "")) != "":
+			# Site Jobs Rework: to the crate by the site's notice post.
+			var site := str(o["site"])
+			crate(site).add(str(r["item"]), int(r["count"]))
+			var line := content.text("msg_crate_arrived", {"place": dest_name(site)})
+			if not morning_lines.has(line):
+				morning_lines.append(line)
 		else:
 			waiting.append([r["item"], int(r["count"])])
 	orders = []
@@ -2280,6 +2304,10 @@ func _staff_work() -> void:
 				_check_clean(place_of(Vector2(t)))
 			for t: Vector2i in diggings.keys():
 				fill_digging(t)
+			# Site Jobs Rework: a repair where a supply crate holds what it needs.
+			var place := s().crew_repair()
+			if place != "":
+				morning_lines.append(content.text("msg_crew_repaired", {"place": place}))
 	changed.emit()
 
 
@@ -2679,4 +2707,70 @@ func job_extra_lines() -> PackedStringArray:
 		out.append(content.text("job_pinned_title"))
 		for c: Dictionary in pins:
 			out.append(content.text("job_pinned", {"text": c["text"]}))
+	return out
+
+
+# --- Site Jobs Rework (0.11.3): supplies sent to a site -----------------------------
+
+## A site's supply crate, made empty the first time it's asked for.
+func crate(site: String) -> Inventory:
+	if not crates.has(site):
+		crates[site] = Inventory.new(content, tuning.integer("site_jobs.crate_slots"))
+	return crates[site]
+
+
+func _crates_to_dict() -> Dictionary:
+	var out := {}
+	for site: String in crates:
+		if not (crates[site] as Inventory).is_empty():
+			out[site] = (crates[site] as Inventory).to_array()
+	return out
+
+
+## The sites an order can go to: every site found, in the table's order.
+func crate_sites() -> Array[String]:
+	var out: Array[String] = []
+	for r: Dictionary in content.rows("sites"):
+		if s().sites_found.has(str(r["id"])):
+			out.append(str(r["id"]))
+	return out
+
+
+func dest_name(site: String) -> String:
+	if site == "" or not content.has("sites", site):
+		return content.text("ui_place_station")
+	return content.text(str(content.row("sites", site)["name"]))
+
+
+## The list of places an order can go: the station first.
+func dest_options() -> Array:
+	var out := [{"id": "station", "label": dest_name(""), "enabled": true}]
+	for site: String in crate_sites():
+		out.append({"id": site, "label": dest_name(site), "enabled": true})
+	return out
+
+
+## Where a site's crate stands: the open tile nearest its notice post.
+func crate_pos(site: String) -> Vector2:
+	var g := s()
+	var base := g.site_pos(site)
+	var pts: Dictionary = g.world.meta.get("trail_job_points", {})
+	if pts.has("notice_" + site):
+		var v: Array = pts["notice_" + site]
+		base = Vector2(float(v[0]) + 0.5, float(v[1]) + 0.5)
+	var bt := Vector2i(floori(base.x), floori(base.y))
+	for r in range(1, 5):
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(0, -1)]:
+			var t := bt + d * r
+			if not g.world.is_solid(t) and not g.vehicles.is_water(t):
+				return Vector2(t) + Vector2(0.5, 0.5)
+	return base
+
+
+## The crates (not empty) within reach of a point: {site: Inventory}.
+func crates_near(p: Vector2, reach: float) -> Dictionary:
+	var out := {}
+	for site: String in crates:
+		if not (crates[site] as Inventory).is_empty() and crate_pos(site).distance_to(p) <= reach:
+			out[site] = crates[site]
 	return out

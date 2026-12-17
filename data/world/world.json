@@ -4909,6 +4909,7 @@
  ],
  "ground_codes": {
   "F": "fen",
+  "G": "gravel",
   "L": "lake",
   "R": "railbed",
   "T": "tall_grass",
@@ -46661,6 +46662,10 @@
     406,
     1128
    ]
+  ],
+  "railcar": [
+   305,
+   743
   ],
   "road_brush": [
    [

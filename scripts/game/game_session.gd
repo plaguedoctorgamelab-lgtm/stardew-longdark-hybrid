@@ -1251,6 +1251,7 @@ func _on_step(_minute: int) -> void:
 		_update_trace()
 		_watch_for_finds()
 		_watch_visits()
+	_auto_open_sites()
 	_check_collapse()
 
 
@@ -2853,6 +2854,10 @@ func interact() -> void:
 	if outdoor_pos.distance_to(vehicles.toll_box_pos()) <= reach + 0.5:
 		message.emit(vehicles.pay_toll())
 		return
+	# Site Jobs Rework: a site's supply crate.
+	for site: String in park.crates_near(outdoor_pos, reach + 0.5):
+		storage_opened.emit(content.text("sj_crate_title", {"place": park.dest_name(site)}), park.crate(site))
+		return
 	# Phase 6c: journal pages, the signal lamp, a door's wisp lantern, the badgers asked.
 	if year.interact(outdoor_pos, reach):
 		return
@@ -3475,6 +3480,7 @@ func hammer() -> Dictionary:
 			target = id
 	if target == "":
 		return {"ok": false, "reason": "nothing"}
+	_crate_to_pack_for(target)
 	var res := structures.repair_action(target, backpack)
 	if not res["ok"]:
 		message.emit(content.text("msg_repair_need_hammer" if res["reason"] == "no_tool" else "msg_repair_need_materials"))
@@ -4060,6 +4066,7 @@ func travel_options() -> Array:
 			continue
 		var minutes := roundi(best * travel_minutes_per_tile())
 		out.append({"id": id, "label": content.text("ui_travel_to", {"name": travel_name(id), "time": content.text("ui_hours_minutes", {"h": minutes / 60, "m": minutes % 60})}), "minutes": minutes})
+	out = _travel_short_list(out, places)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
 	return out
 
@@ -4237,7 +4244,12 @@ func bench_box() -> Inventory:
 ## the ranger stands in the room. Outdoors, none.
 func stores_in_reach() -> Array[Inventory]:
 	var out: Array[Inventory] = []
-	if not is_indoors() or in_town:
+	if in_town:
+		return out
+	# Site Jobs Rework: outdoors, a site's supply crate nearby is at hand.
+	if not is_indoors():
+		for inv: Inventory in park.crates_near(outdoor_pos, tuning.num("site_jobs.crate_reach_tiles")).values():
+			out.append(inv)
 		return out
 	if structures.chests.has(location):
 		out.append(structures.chests[location])
@@ -6540,6 +6552,7 @@ func empty_can(t: Vector2i) -> void:
 
 func pick_litter(t: Vector2i) -> void:
 	var found := park.pick_litter(t)
+	_note_litter_picked()
 	jobs.event("pick_up", {"pos": Vector2(t) + Vector2(0.5, 0.5)})
 	needs.spend(tuning.num("upkeep.litter_energy"))
 	if found != "":
@@ -6727,6 +6740,8 @@ func list_options(kind: String) -> Array:
 		return home.order_options()
 	if kind == "catalog":
 		return park.catalog_options()
+	if kind == "catalog_dest":
+		return park.dest_options()
 	if kind == "staff":
 		return staff_options()
 	if kind.begins_with("assign:"):
@@ -6750,6 +6765,8 @@ func list_title(kind: String) -> String:
 		return content.text("home_menu") + "  ·  %dg" % park.money.wallet
 	if kind == "catalog":
 		return content.text("ui_catalog", {"wallet": park.money.wallet})
+	if kind == "catalog_dest":
+		return content.text("ui_catalog_dest_title")
 	if kind == "staff":
 		return content.text("ui_staff_board")
 	if kind.begins_with("assign:"):
@@ -6842,6 +6859,11 @@ func answer_list(kind: String, option_id: String) -> String:
 			if town_inside == Archive.PLACE:
 				archive.on_read()
 		return "close"
+	if kind == "catalog_dest":
+		park.deliver_to = "" if option_id == "station" else option_id
+		return "catalog"
+	if kind == "catalog" and option_id == "dest":
+		return "catalog_dest"
 	if kind == "catalog":
 		var why := park.order(option_id)
 		if why != "":
@@ -7349,3 +7371,149 @@ func debug_creature_step(c: String) -> String:
 	jobs.mark_dirty()
 	jobs.update(true)
 	return "Done: " + f
+
+
+# --- Site Jobs Rework (0.11.3) ------------------------------------------------------------
+
+## A site opens by itself once all its work is done: there's no separate
+## "declare it open" step any more.
+func _auto_open_sites() -> void:
+	if jobs == null:
+		return
+	for id: String in sites_found.keys():
+		if sites_open.has(id) or not content.has("sites", id) or not site_ready(id):
+			continue
+		if open_site(id):
+			message.emit(content.text("sj_site_opened", {"name": content.text(str(content.row("sites", id)["name"]))}))
+
+
+## A supply crate in reach hands the ranger what a building's next repair
+## step needs, when the pack alone falls short.
+func _crate_to_pack_for(sid: String) -> void:
+	var near := park.crates_near(outdoor_pos, tuning.num("site_jobs.crate_reach_tiles"))
+	if near.is_empty() or structures.choose_step(sid, backpack) != "":
+		return
+	for st: Dictionary in structures.row(sid)["repair_steps"]:
+		if structures.step_done(sid, str(st["id"])):
+			continue
+		var mats: Dictionary = structures.step_materials(sid, str(st["id"]))
+		var ok := true
+		for it: String in mats:
+			var n := backpack.count(it)
+			for inv: Inventory in near.values():
+				n += inv.count(it)
+			if n < int(mats[it]):
+				ok = false
+		if not ok:
+			continue
+		for it: String in mats:
+			var short := int(mats[it]) - backpack.count(it)
+			for inv: Inventory in near.values():
+				if short <= 0:
+					break
+				var k := mini(short, inv.count(it))
+				if k <= 0:
+					continue
+				var moved := k - backpack.add(it, k)
+				inv.remove(it, moved)
+				short -= moved
+		return
+
+
+## #172: the station always; every place in the area the ranger is in; and in
+## each other area only the place nearest the station.
+func _travel_short_list(opts: Array, places: Dictionary) -> Array:
+	var here := regions.area_at(outdoor_pos)
+	var home: Vector2 = places.get("ranger_station", door_front("ranger_station"))
+	var best := {}   # area -> option
+	var out := []
+	for o: Dictionary in opts:
+		var id := str(o["id"])
+		var at: Vector2 = places[id]
+		var area := regions.area_at(at)
+		if id == "ranger_station" or area == here:
+			out.append(o)
+			continue
+		if not best.has(area) or at.distance_to(home) < (places[str(best[area]["id"])] as Vector2).distance_to(home):
+			best[area] = o
+	for area: String in best:
+		out.append(best[area])
+	return out
+
+
+## #173: picking up a lot of litter in a few days brings the Chief's note
+## about the trail crew, once.
+func _note_litter_picked() -> void:
+	var day := clock.absolute_day()
+	var log: Dictionary = jobs.flags.get("litter_days", {})
+	log[str(day)] = int(log.get(str(day), 0)) + 1
+	var days := tuning.integer("site_jobs.crew_nudge_days")
+	var n := 0
+	for k: String in log.keys():
+		if int(k) <= day - days:
+			log.erase(k)
+		else:
+			n += int(log[k])
+	jobs.flags["litter_days"] = log
+	if bool(jobs.flags.get("crew_nudged", false)) or n < tuning.integer("site_jobs.crew_nudge_litter"):
+		return
+	for st: Dictionary in park.staff:
+		if str(st["role"]) == "trail_crew":
+			return
+	jobs.flags["crew_nudged"] = true
+	note_read.emit(content.text("msg_crew_nudge"))
+
+
+## The trail crew's repair (each morning): one ordinary repair at a site whose
+## crate holds what it needs, a building's step or a piece to build. Returns
+## the place's name, or "".
+func crew_repair() -> String:
+	for site: String in park.crates.keys():
+		var crate: Inventory = park.crates[site]
+		if crate.is_empty() or not content.has("sites", site):
+			continue
+		var row := content.row("sites", site)
+		var name := content.text(str(row["name"]))
+		var sid := str(row.get("structure", ""))
+		if sid != "" and not structures.is_open(sid):
+			for st: Dictionary in structures.row(sid)["repair_steps"]:
+				var step := str(st["id"])
+				if structures.step_done(sid, step) or int(structures.progress[sid][step]) > 0:
+					continue
+				var mats: Dictionary = structures.step_materials(sid, step)
+				if crate.has_all(mats):
+					crate.remove_all(mats)
+					structures.debug_complete_step(sid, step)
+					jobs.mark_dirty()
+					return name
+		for sp: Variant in row.get("repair_spots", []):
+			var id := str(sp)
+			var r := jobs.spot_row(id)
+			if r.is_empty() or not jobs.spot_open(id) or str(r.get("action", "")) != "hammer":
+				continue
+			var needs: Dictionary = r.get("needs", {})
+			if needs.is_empty() or not crate.has_all(needs):
+				continue
+			crate.remove_all(needs)
+			jobs.spots_done[id] = true
+			jobs.mark_dirty()
+			jobs.spots_changed.emit()
+			return name
+	return ""
+
+
+## How many of an item the ranger has anywhere: the pack, every building's
+## chests, shelves and boxes, the supply crates and the vehicles' storage.
+## (The railcar's plan counts the pieces got, wherever they're kept.)
+func owned_anywhere(item: String) -> int:
+	var n := backpack.count(item)
+	var seen := {}
+	for group: Dictionary in [structures.chests, structures.shelves, bench_boxes, park.crates]:
+		for k: Variant in group:
+			var inv: Inventory = group[k]
+			if inv != null and not seen.has(inv):
+				seen[inv] = true
+				n += inv.count(item)
+	for vk: String in ["cart", "canoe", "railcar"]:
+		n += regions.storage_of(vk).count(item)
+	return n

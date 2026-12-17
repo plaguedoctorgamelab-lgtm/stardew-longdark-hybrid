@@ -34,6 +34,7 @@ GROUND_CODES = {
     "lake": "L",
     "fen": "F",
     "railbed": "R",
+    "gravel": "G",
 }
 SOLID_GROUNDS = {"deep_water", "rock", "lake"}
 

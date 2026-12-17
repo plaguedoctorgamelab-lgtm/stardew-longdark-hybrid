@@ -1918,8 +1918,9 @@
   },
   {
    "id": "staff_trail_crew_does",
-   "text": "Picks up litter along the trails, fills in badger diggings, and clears one storm-fallen trunk a day.",
-   "placeholder": true
+   "text": "Picks up litter along the trails, fills in badger diggings, clears one storm-fallen trunk a day, and does one repair a day where a supply crate holds what it needs.",
+   "placeholder": true,
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "staff_name_marta",
@@ -24311,8 +24312,9 @@
   },
   {
    "id": "jnote_open_hollowpine_halt",
-   "text": "From the Chief, on the radio: \"You've done the whole wood. One more: Hollowpine Halt, the old railway stop up on the line. Get the roof on and the stove lit and you'll have a bed up there. The key to the Rail Gate east hangs behind the ticket window, last I heard. Past that gate is the Northern Line.\"",
-   "_hw": "0.11.0"
+   "text": "The old railway halt. Mend its roof and platform, light the stove, and build the railcar in the freight shed from four pieces: iron from the kiln, decking from Cedar Knob, the pump lever from the Sap Camp and lamp glass from the Star Tarn. The key to the Rail Gate hangs behind the ticket window. Then ride the line east.",
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "js_hw_kiln_track",
@@ -24396,13 +24398,15 @@
   },
   {
    "id": "item_bridge_irons",
-   "text": "Bridge irons",
-   "_hw": "0.11.0"
+   "text": "Kiln iron",
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "item_desc_bridge_irons",
-   "text": "The railway's old iron straps and bolts, from the charcoal kiln's yard. They held the Old Bridge together once.",
-   "_hw": "0.11.0"
+   "text": "Iron straps and bolts from the charcoal kiln. The Old Bridge needs a set, and so does the railcar.",
+   "_hw": "0.11.0",
+   "_sj_edit": "0.11.3"
   },
   {
    "id": "item_line_key",
@@ -24453,6 +24457,171 @@
    "id": "item_desc_tarn_chart",
    "text": "Five pages of stars that are not in the sky, copied from the Star Tarn. The last page's stars make the shape of a railway lamp.",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "js_railcar_hollowpine_halt",
+   "text": "Build the railcar in the freight shed: kiln iron, cedar decking, a pump lever and lamp glass",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_verb_halt_railcar",
+   "text": "build the railcar",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_done_halt_railcar",
+   "text": "The wheels turn, the lever pumps, and the lamp glows faintly. The railcar is ready to ride the line east.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "jn_kiln_burn",
+   "text": "A Second Burn",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "jnote_kiln_burn",
+   "text": "The kiln's first iron is spoken for. Load it with firewood and seal it, and in two days it'll give another set: enough for the bridge or the railcar, whichever still needs it.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "js_kiln_burn_load",
+   "text": "Load the kiln with 6 firewood and seal it (X at the kiln)",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "js_kiln_burn_open",
+   "text": "Two days later, open the kiln and take the iron (X at the kiln)",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_verb_kiln_burn_load",
+   "text": "load and seal the kiln",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_done_kiln_burn_load",
+   "text": "The kiln is sealed and smoking. Come back in two days.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_verb_kiln_burn_open",
+   "text": "open the kiln",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_done_kiln_burn_open",
+   "text": "The kiln has cooled. Inside, a fresh set of iron straps and bolts.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "sj_piece_got",
+   "text": "A piece for the railcar: {item}. The Halt's job shows what's still missing.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "sj_site_opened",
+   "text": "{name} is open!",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_railcar_in",
+   "text": "You step onto the railcar and take the lever.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_railcar_out",
+   "text": "You step down from the railcar.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "fb_railcar_rails",
+   "text": "The railcar only runs on the rails.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "sj_railcar_bed",
+   "text": "The railcar's flatbed",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "ui_catalog_dest",
+   "text": "Deliver to: {place}  (change)",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "ui_catalog_dest_title",
+   "text": "Where should the order go?",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "ui_catalog_ordered_to",
+   "text": "{name}, to {place}",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crate_arrived",
+   "text": "A supply crate is waiting at {place}.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crate_contents",
+   "text": "The supply crate holds {items}. Repairs nearby take from it.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crate_empty",
+   "text": "The supply crate is empty.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "sj_crate_title",
+   "text": "Supply crate at {place}",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crate_took",
+   "text": "You take {items} from the crate.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crew_nudge",
+   "text": "A note from the Chief: \"That's a lot of litter you've picked up these last few days. You can't be everywhere. Hire a trail crew from the staff board in the station: they'll keep the trails tidy, and they'll do a repair for you where a supply crate has what it needs.\"",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "msg_crew_repaired",
+   "text": "The trail crew did a repair at {place}.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_cedar_decking",
+   "text": "Cedar decking",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_desc_cedar_decking",
+   "text": "Straight cedar boards from Cedar Knob's storeroom, cut for a railcar's deck long ago and never used.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_pump_lever",
+   "text": "Pump lever",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_desc_pump_lever",
+   "text": "A railcar's iron pump lever. The sugarers borrowed it to work their sap pump and never gave it back.",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_lamp_glass",
+   "text": "Lamp glass",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "item_desc_lamp_glass",
+   "text": "A thick round lens from the Star Tarn's shallows. In the dark it holds a little starlight.",
+   "_sj": "0.11.3"
   }
  ]
 }

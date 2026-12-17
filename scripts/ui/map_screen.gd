@@ -36,6 +36,7 @@ const GROUND_COLORS := {
 	"sandbar": Color8(232, 214, 160),
 	"fen": Color8(160, 150, 96),
 	"railbed": Color8(120, 84, 70),
+	"gravel": Color8(150, 140, 125),
 	"trail_snowed": Color8(236, 240, 246),
 }
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0]

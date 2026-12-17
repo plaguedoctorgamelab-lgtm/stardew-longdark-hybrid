@@ -81,7 +81,8 @@
       "ice": 0.85,
       "sandbar": 0.8,
       "fen": 0.5,
-      "railbed": 0.95
+      "railbed": 0.95,
+      "gravel": 0.95
     },
     "exhausted_speed": 0.6,
     "ranger_box_tiles": [
@@ -1900,5 +1901,13 @@
       "magic",
       "postcard"
     ]
+  },
+  "site_jobs": {
+    "note": "Site Jobs Rework (0.11.3): supplies sent to a site, the crate there, the trail crew's nudge.",
+    "site_fee": 10,
+    "crate_reach_tiles": 12,
+    "crate_slots": 24,
+    "crew_nudge_litter": 25,
+    "crew_nudge_days": 3
   }
 }

@@ -3618,6 +3618,30 @@
    "stack": 1,
    "icon": "item_tarn_chart",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "cedar_decking",
+   "name": "item_cedar_decking",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_cedar_decking",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "pump_lever",
+   "name": "item_pump_lever",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_pump_lever",
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "lamp_glass",
+   "name": "item_lamp_glass",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_lamp_glass",
+   "_sj": "0.11.3"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

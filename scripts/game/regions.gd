@@ -23,6 +23,7 @@ signal changed
 
 const CART_SLOTS := 4
 const CANOE_SLOTS := 2
+const RAILCAR_SLOTS := 16
 const HIDE_DAYS := 5
 const SUPPLY: Dictionary = {"planks": 4, "nails": 6}
 const SUPPLY_CAP: Dictionary = {"planks": 8, "nails": 12}
@@ -39,6 +40,7 @@ var content: ContentDB
 var reached: Dictionary = {}        # area id -> the day it was reached
 var cart_bed: Inventory
 var canoe_bag: Inventory
+var railcar_bed: Inventory   # Site Jobs Rework: the railcar's flatbed
 var supply_week: int = -1           # the last week a supply drop came
 var hide_day: int = -1              # the last day the bird log was kept
 var hum_order: Array = []           # stone index -> its pitch (0 lowest .. 4 highest)
@@ -61,6 +63,7 @@ func _init(session: GameSession) -> void:
 	_areas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["order"]) < int(b["order"]))
 	cart_bed = Inventory.new(content, CART_SLOTS)
 	canoe_bag = Inventory.new(content, CANOE_SLOTS)
+	railcar_bed = Inventory.new(content, RAILCAR_SLOTS)
 	session.jobs.job_done.connect(_on_job_done)
 	session.jobs.spots_changed.connect(_on_spots)
 
@@ -674,6 +677,8 @@ func _shelter_name(sh: String) -> String:
 # --- vehicle storage ---------------------------------------------------------------------------
 
 func storage_of(kind: String) -> Inventory:
+	if kind == "railcar":
+		return railcar_bed
 	return cart_bed if kind == "cart" else canoe_bag
 
 
@@ -698,13 +703,13 @@ func on_choice(kind: String, option: String) -> void:
 		if option == "ride":
 			g.message.emit(g.vehicles.board(vk))
 		elif option == "store":
-			g.storage_opened.emit(_t("rg_cart_bed" if vk == "cart" else "rg_canoe_bag"), storage_of(vk))
+			g.storage_opened.emit(_t({"cart": "rg_cart_bed", "railcar": "sj_railcar_bed"}.get(vk, "rg_canoe_bag")), storage_of(vk))
 
 
 # --- saving ------------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"reached": reached.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "supply_week": supply_week,
+	return {"reached": reached.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "railcar": railcar_bed.to_array(), "supply_week": supply_week,
 		"hide_day": hide_day, "hum_order": hum_order.duplicate(), "hum_next": hum_next,
 		"tarn_night": tarn_night, "sap_days": sap_days.duplicate(), "boil_day": boil_day, "report_day": report_day,
 		"reported": reported.keys()}
@@ -716,6 +721,8 @@ func from_dict(d: Dictionary) -> void:
 	canoe_bag.clear()
 	cart_bed.from_array(d.get("cart", []))
 	canoe_bag.from_array(d.get("canoe", []))
+	railcar_bed.clear()
+	railcar_bed.from_array(d.get("railcar", []))
 	supply_week = int(d.get("supply_week", -1))
 	hide_day = int(d.get("hide_day", -1))
 	hum_order = (d.get("hum_order", []) as Array).duplicate()

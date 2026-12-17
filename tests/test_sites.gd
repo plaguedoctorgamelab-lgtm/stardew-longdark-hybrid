@@ -131,13 +131,10 @@ func test_open_the_site(t: TestCase) -> void:
 	t.check(s.debug_put_up(spot, "trail_sign", SITE), "a sign naming the tower")
 	t.check(s.site_step_done(SITE, "sign"), "signposted")
 	t.check(s.site_ready(SITE), "ready to open")
-	var asked := []
-	s.confirm_requested.connect(func(kind: String, _text: String) -> void: asked.append(kind))
-	s.debug_teleport("tower")
-	s.interact()
-	t.equal(asked, ["open_site"], "the door offers to declare it open")
-	s.answer_confirm(true)
+	# Site Jobs Rework (0.11.3): no "declare it open" step; it opens itself.
+	s._auto_open_sites()
 	t.check(s.sites_open.has(SITE), "the site is open")
+	s.debug_teleport("tower")
 	t.check(s.site_lines()[1].contains(s.content.text("site_open", {"name": s.content.text("landmark_static_tower")})), "and the Sites page says so")
 	s.interact()
 	t.check(s.is_indoors(), "after that the door just opens")

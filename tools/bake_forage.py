@@ -135,6 +135,16 @@ def bake(R, out_dir, seed, start):
         for oy in range(0, 3):
             for ox in range(-1, 2):
                 keep_clear.add((dx + ox, dy + oy))
+    # The station's living wing (left) and second room (right) are made solid
+    # by the game, not the bake: keep forage off them (0.11.3, a wild onion
+    # landed on the wing).
+    for s in R.structures:
+        if s["id"] == "ranger_station":
+            x0, y0 = s["pos"]
+            w, h = s["size"]
+            for y in range(y0 - 1, y0 + h + 1):
+                for x in range(x0 - 8, x0 + w + 8):
+                    keep_clear.add((x, y))
     # Hidden finds keep their surroundings clear too, so X beside one looks
     # at it rather than gathering (0.10.48).
     for p in R.extra.get("finds", {}).values():

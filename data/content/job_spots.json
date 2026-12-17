@@ -1147,6 +1147,75 @@
    "minutes": 5,
    "blocks": true,
    "_hw": "0.11.0"
+  },
+  {
+   "id": "halt_railcar",
+   "where": "outdoor",
+   "pos": "point:railcar:0",
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_railcar_frame",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "bridge_irons": 1,
+    "cedar_decking": 1,
+    "pump_lever": 1,
+    "lamp_glass": 1
+   },
+   "count_needs": true,
+   "verb": "fb_verb_halt_railcar",
+   "done_text": "fb_done_halt_railcar",
+   "minutes": 120,
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "kiln_burn_load",
+   "where": "outdoor",
+   "pos": [
+    194,
+    1152
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_firepit",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {
+    "firewood": 6
+   },
+   "verb": "fb_verb_kiln_burn_load",
+   "done_text": "fb_done_kiln_burn_load",
+   "minutes": 30,
+   "_sj": "0.11.3"
+  },
+  {
+   "id": "kiln_burn_open",
+   "where": "outdoor",
+   "pos": [
+    194,
+    1152
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_firepit",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "gives": {
+    "bridge_irons": 1
+   },
+   "shows": "days_since:kiln_burn_load,2",
+   "verb": "fb_verb_kiln_burn_open",
+   "done_text": "fb_done_kiln_burn_open",
+   "minutes": 15,
+   "_sj": "0.11.3"
   }
  ]
 }
