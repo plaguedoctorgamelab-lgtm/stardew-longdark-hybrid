@@ -320,6 +320,80 @@ Most text correctly goes through the `text` table (`grep` found only 8 English s
 
 ---
 
+## 4. Older talk rules still running under Town Talk
+
+Added 17 Dec at Mark's request. `docs/Town Talk Spec.md` (0.10.39) says it is the one set of talk rules. Its "Which document wins" table retires parts of five things:
+- the Talking and Favors Spec
+- the Town Engine Spec
+- the Dialog Rework Spec
+- the lab's Townsfolk Talk Spec (0.10.36)
+- Simple Talk (0.10.38), together with the patches from 0.10.29 to 0.10.35
+
+It also lists what stays "off for now". Each rule below was checked against today's code. The patches came from `git log --oneline`: 0.10.27 a339d2b, 0.10.28 132642f, 0.10.29 0c43c16, 0.10.32 f57e01b, 0.10.33 35e1a61, 0.10.34 a08af43, 0.10.35 298bcce, 0.10.36 3dbe4e3, 0.10.37 ec6dcad, 0.10.38 a312ec3, and Town Talk itself, 0.10.39 bc0acfe.
+
+**Status words:**
+- **Overridden:** Town Talk replaced it. Old code or data may be left behind, but it decides nothing in play.
+- **Half:** Town Talk replaced the front of it, but old code underneath still shapes an outcome.
+- **On its own:** the old rule still decides something, and Town Talk either says nothing about it or says the opposite.
+- **[DR]:** the rule comes from the **Dialog Rework**, which Mark's tags say is to be retired. Most of the Dialog Rework's code lives in `scripts/town/convo.gd`, `scripts/ui/balloon_layer.gd`, the Topics page in `scripts/ui/social_screen.gd`, and the talk kinds in `scripts/ui/choice_screen.gd`.
+
+**Totals:** 27 older rules found. 5 still decide something on their own (T7, T8, T9, T14, T26). 7 are half overridden (T2, T6, T15, T18, T20, T23, T27). 14 are fully overridden, though most leave code or data behind. 1 is kept by Town Talk but broken (T13). Of the 27, 4 come from the Dialog Rework (T4, T20, T21, T22), and a 5th (T23) is Dialog Rework code that Town Talk keeps.
+
+### Still deciding on their own
+
+| # | Older rule (from) | Where it still runs | Status | How sure |
+|---|---|---|---|---|
+| T7 | **Station visit** (Phase 7c "have a friend over"). Town Talk keeps the station invite but changes it: a visit is a plan in the ledger, a visit that can't happen leaves a note, and it pays 40 friendship. | `pastimes.gd:183-184`, `:291-292`; `people.gd:420-427`. It pays `people.host_points` = 20. `people.gd` never calls the ledger, so the visit doesn't hold the guest's time and leaves no note. | **On its own.** The old 7c rule still decides the amount and the timing. The spec asked the lab to report the value so Mark could choose. | Sure |
+| T8 | **Townsfolk invite the ranger** (Phase 7c). Each morning a friend may invite the ranger to fishing, a picnic and so on, and accepting pays 30. | `people.gd:161` (`_invite`, every morning), `:311-344`, `:395-401` (`people.invite_points` 30). | **On its own.** It isn't on Town Talk's "What speaks" table or its five friendship sources. Whether Mark meant to retire it is unclear, because Town Talk's scope only covers talk. | Sure that it runs |
+| T9 | **Postcards** (Talking and Favors, stage 4). Town Talk lists "postcard lines" as off for now. | Still reachable from the post office counter's list (`game_session.gd:6810-6812` → `send_postcard` `:2503`). Each card delivered pays friendship (`slow_time.gd:479`, `slow.card_loved`/`card_liked`). | **On its own.** Switched off in the spec, live in the game. | Sure |
+| T14 | **Odd things** (Talking and Favors, stage 5, `weird.gd`). Town Talk: "odd things and Gus's weird line" are off for now, and when they return every odd line must carry a place condition. | The talk-side odd lines are dead (`talking.gd:599-630`, no callers). But `weird.update` runs every second while playing (`game_session.gd:962` → `weird.gd:60-75`). It "witnesses" oddities that fit the time, weather and place, posts them as messages, adds topics and gives mystery pieces (`weird.gd:141-156`). The same happens on entering a room (`game_session.gd:1845`), meeting Esme (`:2340`), and at the board, the mailbox, a reading and a favor's end. | **On its own.** Odd messages still appear in town. This is the same family as the "cat on the street" play-test bug. | Likely. Mark decides whether "odd things" in the spec meant only what townsfolk say, or these messages too |
+| T26 | **Friendship from more than Town Talk's five sources.** The five are chat 20, gift, favor reward, station visit 40 and introduction 20 ("nothing else gives any"). | The five are in place: `town.gd:745`, `town.gd:1030`, `jobs.gd:1857`, `people.gd:426`, `meeting.gd:234`. Other sources still pay: Hester's errands (`bookshop.gd:682-687`), postcards (T9), townsfolk invitations (T8), and the station visit at 20, not 40 (T7). A first meeting pays both the chat's 20 (`_chat` → `town.talk`, `game_session.gd:2332`) and the introduction's 20 (`meeting.gd:234`). | **On its own.** Festival judging and heart-event steps also pay (`festivals.gd:394,420`, `heart_events.gd:195`), but Town Talk leaves those to their own specs. | Sure for the list. The first-meeting double pay is a Guess about what was intended |
+
+### Half overridden: Town Talk on top, old rule underneath
+
+| # | Older rule (from) | Where it still runs | Status | How sure |
+|---|---|---|---|---|
+| T2 | **Ask about** (Talking and Favors; also a Dialog Rework slot). Retired as a choice in talk. | A favor's "talk to" step that has a topic still shows as "Ask about X" in the row (`talking.gd:192-199` via `convo.gd:131`). Picking it runs the old `talking.ask` (`game_session.gd:2263-2266`), which first calls `weird.on_ask` (`talking.gd:228`). That counts asks toward starting mysteries and holds back Gus's pieces (T15). | **Half.** Town Talk allows a favor's own exchange in the row, but it arrives through the old Ask-about machinery, with Ask-about's side effects. | Sure |
+| T6 | **Someone comes to tell you a plan moved** (Town Engine: "people coming to find you with a sign about a plan"). Town Talk: a moved plan leaves a note. | `ledger.recheck` runs every morning (`slow_time.gd:311`). `_move` marks the plan "moving", and posts a note only if the ranger is out of town (`ledger.gd:216-227`). The answer (`answer_move`) is test-only, and the plan is dropped the next morning (`slow_time.gd:305-309`). The header comment at `ledger.gd:199-200` still promises a heart sign. | **Half.** Company favors use Town Talk's own path (`check_meets`). This old path still runs for any other plan, which can now only come from an old save. | Sure |
+| T15 | **Gus's weird line** (Talking and Favors, stage 5). Off in Town Talk. | Asking Gus a topic still saves `gus_later` and holds the piece back (`weird.gd:355-357`). The line that hands it over, `gus_line` (`:362`), is never called. | **Half.** The hold-back still runs and the delivery is off, so the piece is never given. | Sure |
+| T18 | **Pastime moments and gift tips** (Phase 7b). Off in Town Talk. | Gift tips are dead (`_gift_tip`, `game_session.gd:2379`, no callers). But every gift still records a journal moment (`pastimes.moment("gift")`, `:2461`, `:2819`). | **Half.** It feeds the evening journal, not talk, so it's low harm. | Sure |
+| T20 | **[DR] Gifts by holding an item.** Town Talk: C on a townsperson does what X does, and gifts go only through Give…. The bouquet is "given through Give… like any gift, accepted only at 8 hearts". | C now talks (`game_session.gd:2757-2760`). But the old held-item path, `_give_to` (`:2781-2830`), still holds three rules that can't be reached for townsfolk any more: **the bouquet** (`life.give_bouquet`), **lending a book** (`pastimes.lend`), and **taking a board favor by handing over its thing** (`favors.take_for`, tracker #60). Give… uses `town.give` instead (`:2451`), and the bouquet's kind, "romance", isn't in `town.giftable_kinds` (tuning), so it never shows under Give…. | **Half.** **Likely blocker:** in play no bouquet can be given, so dating can't begin. Book lending to townsfolk and its friendship are gone too. | Sure from reading the code (`grep -rn give_bouquet scripts` finds only `_give_to`); not seen in play |
+| T23 | **[DR] Parts Town Talk keeps:** again lines, the two-answer reply, wave balloons, Spend-time beats for company-favor scenes. | `convo.gd:173-257`. The again line's own "evening" starts at 17:30 (`convo.gd:192`), but Town's line rule starts it at 18:00 (`town.gd:933`). Cancelling a scene still says the Dialog Rework's `dr_spend_left` (`game_session.gd:2047`). | **Half.** Town Talk owns these rules, but the code is still the Dialog Rework's, with its own time rule. These parts need a new home when the Dialog Rework is retired. | Sure |
+| T27 | **Who keeps a shop** (Town Engine "shops open from their keepers", and the Town Talk wave rule "someone due at work doesn't stop"). | The wave's "due at work" reads `town_places.keeper` (`meeting.gd:79`), but shops open from `places.keepers` (`town.gd:147`). | **Half.** It's the same rule read from two tables (see P3). | Likely |
+
+### Kept by Town Talk, but broken
+
+| # | Rule | Where | Status | How sure |
+|---|---|---|---|---|
+| T13 | **Favor reminders** (0.10.32, kept by Town Talk), including "the note came down". | `ledger.gd:422-445`. Working out the list erases the "note came down" line (`favors.gd:391`), and the list is worked out twice per talk (`game_session.gd:1946`, `:1989`). | Kept, but can be used up before it's shown (P4). | Sure |
+
+### Overridden: decides nothing now, but leaves things behind
+
+| # | Older rule (from) | What is left behind | How sure |
+|---|---|---|---|
+| T1 | The six-choice talk menu (Talking and Favors) | `talking.menu`, `ask_options`, `tell_options` (`talking.gd:75`, `:156`, `:421`), kept for tests only | Sure |
+| T3 | Tell about and stories (Talking and Favors) | `talking.tell` (`talking.gd:432-445`) has no caller in play. Its friendship (`talk.story_points`) can't be earned | Sure |
+| T4 | **[DR]** Asking from the notebook's Topics page ("Something else…") | The signal `topics_for_asking` (`game_session.gd:42`) is never sent. Its wiring in `main.gd:148-150`, `social_screen.gd:18`, `:205-214`, and `ask_from_notebook` (`game_session.gd:2122`) can't be reached | Sure |
+| T5 | Spend time and invitations from talk (Talking and Favors, Town Engine) | `slow.invite`, `invite_options`, `ask_time`, `book_later`, `keep` and `game_session.invite_days` (`:2159`) are called only by tests. The daily re-check still runs over old plans (see T6) | Sure |
+| T10 | The personal question at introductions (Talking and Favors) | Only the name is asked now (`meeting.gd:195-210`). Old answers (`meet.answers`) are still saved (`meeting.gd:262`) and read by talking | Sure |
+| T11 | People walking over to the ranger (Talking and Favors, Dialog Rework) | Gone. Four tuning values are left unread: `meet.come_reach_tiles`, `busy_seconds`, `busy_free_slots`, `arrival_quiet_seconds` (the tuning note says so) | Sure |
+| T12 | The four signs (Talking and Favors); the "..." sign (0.10.36); the news sign coming down after one item (0.10.33); the old sign tip (0.10.34); "signs first, all at once" (0.10.35); "a sign is talked through before a held gift" (0.10.29) | One "!" worked out from the list (`meeting.gd:126-131`), and one tip (`game_session.gd:2429-2435`). Left behind: `talking.told_news_today` (`talking.gd:532`, no callers, so `news_day` is written and never read), and `_sign_heard` (`game_session.gd:213`, declared and never used) | Sure |
+| T16 | Memory lines in talk (Talking and Favors) | `talking.memory_line` is test-only (`talking.gd:578`). A different memory line lives on in the wellbeing evening cues (`wellbeing.gd:1102`), outside talk | Likely |
+| T17 | Missed-invitation and porch-gift thank-you lines (Phase 7c, "missed-plan lines" in the off list) | `people.on_talk` (`people.gd:289-304`) has no caller. Nothing replaced it: a gift left on a doorstep is never thanked and never pays friendship, and `missed` and `left_gifts` keep growing in the save | Sure |
+| T19 | Borrowed books going back (Hester) | `bookshop.return_borrowed` (`bookshop.gd:404`) has no caller, so books Hester lends never come back | Sure |
+| T21 | **[DR]** "Ranger!" calls, overheard chatter, passing hellos | Nothing makes them any more. Left behind: the balloon's `call` field (`convo.gd:25`, `:267`, `:288`), and the tables `overheard_chatter`, `invite_first` and `row_choices`, which are loaded at every start and never read | Sure |
+| T22 | **[DR]** Three choices at most, the Ask-about slot, the situational slot | The row is Town Talk's four (`convo.gd:90-107`). Left behind: `MAX_CHOICES` and `_one_default` (`convo.gd:17`, `:111`, unused); 11 retired talk kinds in `choice_screen.gd:112-113` (ask, tell, invite, invday, askl, spendlater, invl, invok, move, spendm, intro_q); and the note "the talk row can hold up to five" (`:116`) | Sure |
+| T24 | "Anything else?" and the old queue order (Town Engine) | Gone. `ledger.LIST_ORDER` (`ledger.gd:361`) describes the new order but is never read | Sure |
+| T25 | The Simple Talk switch (`talk.simple`, 0.10.38) | Fully removed: no `simple` key in tuning, no `gen_simple_talk.py` (checked with grep and `ls tools`) | Sure |
+
+**What to decide in step 4:**
+- **T20, the bouquet.** This looks like a blocker under the freeze rules, because romance can't start.
+- **T7 and T26, friendship numbers and sources.** Town Talk already asks Mark to choose the station-visit value.
+- **T8, T9 and T14: retire or add?** Retire them, or add them to the "What speaks" table.
+- **Where the Dialog Rework's kept parts go (T23)** before `convo.gd` is retired.
+
+---
+
 ## What was checked, and how
 
 - **Six read-only search passes** covered `scripts/town`, `game_session.gd` + `main.gd`, the rest of `scripts/game` + buildings/items/map, park/living/needs/time/core/save, ui/world/debug, and tools/tests/data.

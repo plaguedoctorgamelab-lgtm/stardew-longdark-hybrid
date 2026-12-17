@@ -45,10 +45,11 @@ Questions 1 to 6 were answered on 17 Dec (see Recent changes).
 7. **Review the inventory drafts (step 4).** `docs/SYSTEM_MAP.md` and `docs/M0_problems_found.md`. *Suggested answer:* go through them together in plain English, top five problems first, and decide each duplicate.
 8. **Fourteen specs have no pillar yet.** Your tag table covers 17 specs. *Suggested tags:* Phase 5 and 5b: Weird · Phase 6 and 6b: Big park · Phase 6c: Big park · Weird · Split Station: Your day · Improvements: Your day · Locations Proposal, Region Development, Hollowpine Woods: Big park · Site Jobs Rework: Big park · Forgiving · Townsfolk Talk: Neighbors (parked; superseded by Town Talk) · Player Bot, Ranger Wiki: none (machinery).
 9. **Two specs you tagged "park until after the vertical season" are already built:** Moose & Beaver (0.10.9) and Hester and Books (0.10.19, Hester is in the game). *Suggested answer:* treat them like question 1: the built code stays as it is with blocker fixes only, and anything more for them waits until after the vertical season.
+10. **Is the bouquet a blocker?** The inventory found that no bouquet can be given in play, so romance can't start (T20 in `docs/M0_problems_found.md`). C on a townsperson now talks (`game_session.gd:2759`) and returns before the old bouquet code (`:2788`), and the bouquet's kind, "romance", isn't in `town.giftable_kinds`, so it never shows under Give…. Confirmed by reading the code, not yet seen in play. *Suggested answer:* treat it as a blocker: first prove it with a test, then fix it the Town Talk way (the bouquet under Give…, accepted at 8 hearts), and change nothing else.
 
 ## Now and next
 
-- **Now:** step 4, Mark's review of the map. The inventory session is adding two things Mark asked for: the older talk rules still running under Town Talk, and pillar notes on the map.
+- **Now:** step 4, Mark's review of the map. The drafts now include the older talk rules still running under Town Talk (27 found, 5 still decide something on their own) and a pillar note on every system.
 - **Next:** step 5, the safety net, starting from `TESTING_PLAN.md` (T1 to T13) and the Player Bot (built content only).
 - **Then:** step 6, close or cut phases 2b, 3 and 4.
 
@@ -70,7 +71,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Queue | Count | Top items |
 |---|---|---|
-| Bugs | 1 open, 0 blockers | #174 hidden script errors in old tests (found by the new test runner) |
+| Bugs | 1 open, 1 possible blocker | the bouquet can't be given, so romance can't start (question 10); #174 hidden script errors in old tests |
 | Tuning | 0 | |
 | Polish | 1 | Graphics Polish spec (Mark's tag) |
 | Ideas (parked) | 2 | the Northern Line spec (Area 3); the Locations Proposal's unbuilt sites (#155, closed 17 Dec) |
@@ -101,6 +102,7 @@ Frozen on 17 Dec 2026. Built code stays as it is and gets blocker fixes only; st
 
 ## Recent changes
 
+- 17 Dec: the inventory drafts gained Mark's two asks: 27 older talk rules under Town Talk (section 4 of the problems list) and a pillar on every map row. The bouquet can't be given (question 10).
 - 17 Dec: Mark answered questions 1 to 6 and sent the pillars. Townsfolk Talk parked too; Mark's 0.11.3 play test goes ahead; #155 closed (the proposal was built as Region Development, nothing half-done); `ROADMAP.md` to fold into the milestone list then retire; `TESTING_PLAN.md` starts the safety net; 0.11.x through M0. Mark's current Game Bible, Roadmap, M0 tab and research report stored in `docs/`. The status page now draws the road.
 - 17 Dec: M0 step 3, the inventory: draft system map and problems-found list, read-only (no change to the game).
 - 17 Dec: M0 starts. The freeze is on; STATUS.md and this read-only status page are up (0.11.4, no change to the game).
