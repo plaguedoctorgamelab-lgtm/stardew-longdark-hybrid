@@ -124,9 +124,12 @@ func _go(s: String) -> void:
 	hint.text = content.text("sign_in_hint" if naming else "sign_in_hint_choose")
 	if naming:
 		line.grab_focus.call_deferred()
-	elif line.has_focus():
+	else:
 		# M0 fix 2: only a field that has focus gives it up (no engine error).
-		line.release_focus()
+		# The cards are drawn either way (0.11.8: in 0.11.6 they were drawn
+		# only while the name line still had focus, and Return takes it away).
+		if line.has_focus():
+			line.release_focus()
 		_build()
 
 

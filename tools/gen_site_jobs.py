@@ -11,7 +11,8 @@ tools/gen_hollowpine.py first (unless --no-chain), then:
   second burn at the kiln makes the other;
 - items and text.
 - M0 fix 6 (0.11.7): every mystery piece reachable under Town Talk (see
-  m0_mysteries at the bottom).
+  m0_mysteries at the bottom); M0 blocker B (0.11.8): the catalog's locked
+  lines (m0_text).
 
 Rows it writes carry "_sj"; rows of other scripts it changes carry
 "_sj_edit". Running it again gives the same files.
@@ -249,6 +250,26 @@ def m0_mysteries():
     print("M0 fix 6: %d pieces said as opening lines, %d mystery begun by an odd thing" % (len(M0_OPENERS), len(M0_START_ODD)))
 
 
+# M0, 0.11.8 (Mark's blocker B, 17 Dec): First Days retired Get the Station
+# Shipshape; the catalog opens when the storm mess is cleared, so its locked
+# lines name that job, not the retired one.
+M0_TEXT_BUILD = "0.11.8"
+M0_TEXT = {
+    "jt_catalog_locked": "The catalog's in a drawer under the storm mess. Clear the Storm Mess first.",
+    "jt_lock_catalog": "the storm mess is cleared",
+}
+
+
+def m0_text():
+    d = load("text")
+    have = {r["id"]: r for r in d["rows"]}
+    for k, v in M0_TEXT.items():
+        have[k]["text"] = v
+        have[k][M0_EDIT] = M0_TEXT_BUILD
+    save("text", d)
+    print("M0 blocker B: %d catalog lines name Clear the Storm Mess" % len(M0_TEXT))
+
 if __name__ == "__main__":
     main()
     m0_mysteries()
+    m0_text()

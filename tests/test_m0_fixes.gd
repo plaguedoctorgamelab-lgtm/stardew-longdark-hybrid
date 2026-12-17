@@ -79,3 +79,63 @@ func test_a_plain_chat_at_the_counter_opens(t: TestCase) -> void:
 	s.answer_list("shop:gifts", "talk")
 	t.equal(spoke.size(), 1, "Bev's talk opens")
 	t.check(s.talked_today("bev"), "and counts as today's chat")
+
+
+## The save swap (step 5 blocker, Mark's answer 2 of 17 Dec): the new save is
+## written beside the old one and swapped in so that a whole save is always on
+## disk. A save cut off part way through the swap is still found and loaded.
+const SWAP_DIR := "user://test_saves_m0/"
+
+
+func _swap_dir() -> String:
+	DirAccess.make_dir_recursive_absolute(SWAP_DIR)
+	for f in DirAccess.get_files_at(SWAP_DIR):
+		DirAccess.remove_absolute(SWAP_DIR + f)
+	return SWAP_DIR
+
+
+func _save_data(day: int) -> Dictionary:
+	var d := {"version": SaveSystem.VERSION, "day": day}
+	for k in SaveSystem.REQUIRED_KEYS:
+		d[k] = {}
+	return d
+
+
+func _put(path: String, text: String) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(text)
+	f.close()
+
+
+func test_a_save_cut_off_mid_swap_is_still_found(t: TestCase) -> void:
+	var dir := _swap_dir()
+	var path := SaveSystem.slot_path(1, dir)
+	# The new save is whole beside the old one, and the old one has gone.
+	_put(path + ".tmp", JSON.stringify(_save_data(5)))
+	_put(path + ".bak", JSON.stringify(_save_data(4)))
+	t.equal(SaveSystem.latest(dir), path, "the title still finds the park's save")
+	var res := SaveSystem.read(path)
+	t.check(res["ok"], "it loads")
+	if res["ok"]:
+		t.equal(int(res["data"]["day"]), 5, "the newer whole save wins")
+	# Cut off while the new save was still being written: the old one is used.
+	_swap_dir()
+	_put(path + ".tmp", "{\"version\": 2, \"day\": ")
+	_put(path + ".bak", JSON.stringify(_save_data(4)))
+	res = SaveSystem.read(path)
+	t.check(res["ok"], "a half-written new save falls back to the old one")
+	if res["ok"]:
+		t.equal(int(res["data"]["day"]), 4, "the old whole save is loaded")
+
+
+func test_saving_again_leaves_one_whole_save(t: TestCase) -> void:
+	var dir := _swap_dir()
+	var path := SaveSystem.slot_path(1, dir)
+	t.check(SaveSystem.write(path, _save_data(1)), "first save written")
+	t.check(SaveSystem.write(path, _save_data(2)), "second save written over it")
+	var res := SaveSystem.read(path)
+	t.check(res["ok"], "it loads")
+	if res["ok"]:
+		t.equal(int(res["data"]["day"]), 2, "the newer save is the one on disk")
+	t.equal(Array(DirAccess.get_files_at(dir)), ["slot_1.json"], "nothing left over beside it")
+	_swap_dir()

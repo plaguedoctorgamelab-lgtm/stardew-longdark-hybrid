@@ -16,6 +16,9 @@ static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
 ## The save written most recently in the folder (one file per park since
 ## First Days, and an older slot_1), or "" if there are none.
 static func latest(dir: String = DEFAULT_DIR) -> String:
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".json.bak") or f.ends_with(".json.tmp"):
+			_recover(dir + f.get_basename())
 	var best := ""
 	var best_t := -1
 	for f in DirAccess.get_files_at(dir):
@@ -38,29 +41,62 @@ static func peek_park(path: String, fallback: String) -> String:
 
 
 static func exists(path: String) -> bool:
+	_recover(path)
 	return FileAccess.file_exists(path)
 
 
+## Writes the save beside the old one, then swaps it in, so a whole save is
+## always on disk: first the new save as .tmp, then the old one aside as .bak,
+## then the new one into place, then the old one away. A save cut off part way
+## through is put back together by _recover the next time it is looked for.
 static func write(path: String, data: Dictionary) -> bool:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	data["version"] = VERSION
-	# Write to a temporary file first, then swap it in, so a failed write
-	# never leaves a half-written save.
 	var tmp := path + ".tmp"
+	var bak := path + ".bak"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(data, " "))
 	f.close()
 	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
-	return DirAccess.rename_absolute(tmp, path) == OK
+		if FileAccess.file_exists(bak):
+			DirAccess.remove_absolute(bak)
+		if DirAccess.rename_absolute(path, bak) != OK:
+			return false
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.rename_absolute(bak, path)
+		return false
+	if FileAccess.file_exists(bak):
+		DirAccess.remove_absolute(bak)
+	return true
+
+
+## A save cut off part way through write(): when the save itself is missing,
+## the whole new one (.tmp) is put in its place, or else the old one (.bak).
+static func _recover(path: String) -> void:
+	if FileAccess.file_exists(path):
+		return
+	for side in [path + ".tmp", path + ".bak"]:
+		if FileAccess.file_exists(side) and _whole(side):
+			DirAccess.rename_absolute(side, path)
+			return
+
+
+## True if the file reads as a save (a dictionary with a version). A
+## half-written file is expected here, so it is parsed without an error line.
+static func _whole(path: String) -> bool:
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(path)) != OK:
+		return false
+	return typeof(j.data) == TYPE_DICTIONARY and (j.data as Dictionary).has("version")
 
 
 ## Returns {"ok": bool, "data": Dictionary, "error": text id}.
 ## `world` tells the upgrade steps about the current world: its size and
 ## where ring one sits in it ({"size": Vector2i, "ring_one_offset": Vector2i}).
 static func read(path: String, world: Dictionary = {}) -> Dictionary:
+	_recover(path)
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "data": {}, "error": "msg_save_broken"}
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

@@ -8,10 +8,10 @@ The single source of truth for where the game stands. The lab rewrites it at the
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
 | Gate | **M0: 3 of 7** pass, 2 partly |
-| Build health | (green) Full run 17 Dec on 0.11.7: **962 passed, 0 failed, no error lines**; no test is excused by name any more |
+| Build health | (green) Full run 17 Dec on 0.11.8: **969 passed, 0 failed, no error lines**, the new-game smoke test included |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.7 (17 Dec): every mystery piece can be found (fix 6). 0.11.6: Mark's decisions as records and five fixes. The last feature build was 0.11.3 |
-| Last update | 17 Dec 2026 |
+| Build | 0.11.8 (17 Dec): Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 17 Dec 2026 (0.11.8) |
 
 ## The road
 
@@ -40,15 +40,13 @@ The milestones proposed in the research report. The milestone list is settled at
 
 ## Waiting on Mark
 
-Mark answered the three questions (17 Dec): D11 and D12 are built in M1 with O4, D13 with O6; D3 inside O3, first; the order is decided at step 7, and every overhaul ends with a playable build and a passing year-one simulation. He asked which the lab recommends for saves. Open now, each with a suggested answer (in the 0.11.7 email, and in `docs/M1_order_proposal.md`):
+Mark answered (17 Dec): O5 (save v3) moves after O3 and O2; the save swap fixed now (done, 0.11.8); one fresh start at v3, once only (written into D5). His two new-game blockers are fixed in 0.11.8. Open now, with a suggested answer:
 
-1. Move O5 (save v3) after O3 and O2, so the fresh save baseline is cut once, with the owners, the Facts block and the Place already in it. **Suggested: yes.**
-2. The save is deleted before the new one is renamed into place (`scripts/save/save_system.gd:56-57`), so a crash at that moment loses it. Fix it now as a blocker, with no change to the save's shape. **Suggested: yes, as step 5 work, with a failing test first.**
-3. Only O5 allows a new game (once, at v3). **Suggested: yes.**
+1. Choosing where a catalog order goes ("send it to" a found site, from the Site Jobs Rework) has never been reachable in the real game: the catalog sheet has no control for it, so orders always go to the station shelf. Site jobs still work (supplies are carried out from the station). **Suggested: fix it now with a failing test first: a "Send to" stamp on the catalog sheet, opening the list of places.**
 
 ## Now and next
 
-- **Now:** step 5, the safety net, starting from `TESTING_PLAN.md` (T1 to T13) and the Player Bot (built content only). Mark's six step 4 fixes are all done (0.11.5 to 0.11.7).
+- **Now:** step 5, the safety net (`TESTING_PLAN.md` T1 to T13). Done so far: the save swap and the new-game smoke test (0.11.8). Next: the year-one simulation, which every M1 overhaul must pass.
 - **Then:** step 6, close or cut phases 2b, 3 and 4.
 
 ## Milestone gate (M0)
@@ -58,7 +56,7 @@ Mark answered the three questions (17 Dec): D11 and D12 are built in M1 with O4,
 | [x] | The pillars are written, and every spec is tagged with the pillar it serves | Pillars and core loop in `docs/Game Bible.md` (Mark, 17 Dec); 17 specs tagged in `docs/M0 Stabilize and Map.md`, the other 14 in "Specs in the repository only" below (agreed 17 Dec) |
 | [~] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md` (96 systems and pipelines), **signed off by Mark 17 Dec**. No map test yet |
 | [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
-| [~] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Partly: `tools/run_tests.py` runs tests and the data check, but only when the lab runs it; nothing blocks a commit yet; no save round-trip, year-one simulation or rule scans (step 5) |
+| [~] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Partly: `tools/run_tests.py` runs tests, the data check and (since 0.11.8) a new-game smoke test, but only when the lab runs it; nothing blocks a commit yet; no save round-trip, year-one simulation or rule scans (step 5) |
 | [ ] | Phases 2b, 3 and 4 marked done against the definition of done, or cut | Step 6. Until then 2b, 3 and 4 are **not signed off** |
 | [ ] | The parked specs re-ordered into the M1 list | Step 7. The lab's proposal: `docs/M1_order_proposal.md` (revised 17 Dec after Mark's answers). `ROADMAP.md` then retires |
 | [x] | The status page is live and current | `tools/status/server.py`, port 8090, starts at log-on |
@@ -69,7 +67,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Queue | Count | Top items |
 |---|---|---|
-| Bugs | 0 open, 0 blockers | #174 done in 0.11.6 (no test excused by name). Fixed in 0.11.6: a plain chat at a counter, the town drop, the self-erasing reminder |
+| Bugs | 1 open, 0 blockers | Open: a catalog order can't be sent to a site (question 1). Fixed in 0.11.8: the blank way-to-play cards, the empty catalog, the catalog naming the retired first job, the save swap |
 | Tuning | 0 | |
 | Polish | 1 | Graphics Polish spec (Mark's tag) |
 | Ideas (parked) | 2 | the Northern Line spec (Area 3); the Locations Proposal's unbuilt sites (#155, closed 17 Dec) |
@@ -78,7 +76,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Check | Result |
 |---|---|
-| Tests | (green) Full run 17 Dec on 0.11.7 (`python tools/run_tests.py`, 17.5 min): **962 passed, 0 failed**, ALL TESTS PASSED. Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
+| Tests | (green) Full run 17 Dec on 0.11.8 (`python tools/run_tests.py`, 19.4 min): **969 passed, 0 failed**, ALL TESTS PASSED. A new-game smoke test runs every time (both ways to play, the first morning, every menu). Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
 | Data check | (green) Passed: 58 tables, 7,334 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
 | Year-one simulation | (red) Not built yet. The Player Bot (0.11.2) plays from a new game on demand and has reached half of Lantern Meadows; it is not a year run. It counts as safety-net work (step 5) |
 | Architecture audit | (amber) First inventory 17 Dec: 96 systems, 24 problems. Reviewed and signed off by Mark 17 Dec; decisions D1 to D13. Most are built in M1 |
@@ -125,6 +123,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 ## Recent changes
 
+- 17 Dec: 0.11.8. Mark's two new-game blockers, each with a test that failed first: the way-to-play cards were blank (broken in 0.11.6 by the lab's fix 2); the catalog was an empty table once a site was found (broken in 0.11.3) and named the retired first job (stale since 0.10.25). Nothing else waits on a retired job (a test checks it). The new-game smoke test. The save swap: a whole save is always on disk. Mark's answers on saves recorded (O5 after O3 and O2; D5's one fresh start).
 - 17 Dec: 0.11.7, fix 6: every mystery piece can be found. Before, 15 of 25 (one mystery could never begin); now 25 of 25, a test each. Seven pieces are now someone's "!" opening line; Gus's comes a few days after he's asked.
 - 17 Dec: 0.11.6, M0 step 4 done. Mark signed off the system map; his decisions are records D1 to D13 (`docs/decisions/`); `CLAUDE.md` shortened. Fixes, each with a test that failed first: a plain chat at a shop counter opened no talk (found once the name excuses were removed); an item dropped in town landed at the park gate; "my note came down" was used up before it was said; four old scripts now refuse to run; no test is excused by name, three setup-less tests fail properly, the noise filters are narrowed and the import step is checked. `docs/M1_order_proposal.md` maps O1 to O6 onto the decisions.
 - 17 Dec: 0.11.5, a blocker fixed (Mark's answer 10): the bouquet is given through Give…, accepted at 8 hearts, so romance can start again. A test proved it broken first. Mark's answers 7 to 10 in; every spec now has a pillar (gate item 1 passes); the repository-only specs are listed.

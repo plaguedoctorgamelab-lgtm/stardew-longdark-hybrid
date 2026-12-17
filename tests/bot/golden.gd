@@ -41,13 +41,17 @@ var last_progress_day := 0
 var waits: Array[String] = []
 var sessions := 0        # quit-and-continue count (short evenings)
 var real_seconds := 0.0
+var stop_job := ""        # stop once this job is done (the smoke test's first morning)
 
 
-func _init(seed_v: int = 1, play_style: String = "steady") -> void:
+## `use`: play a game that's already started (the new-game smoke test signs
+## in through the real screens first) instead of a fresh one.
+func _init(seed_v: int = 1, play_style: String = "steady", use: GameSession = null) -> void:
 	seed_value = seed_v
 	style = play_style
-	s = TestCase.new_first_days_session(seed_v)
-	s.save_path = "user://test_saves/golden_%s_%d.json" % [style, seed_v]
+	s = use if use != null else TestCase.new_first_days_session(seed_v)
+	if use == null:
+		s.save_path = "user://test_saves/golden_%s_%d.json" % [style, seed_v]
 	_new_bot()
 	money_start = s.park.money.wallet
 	s.jobs.job_added.connect(_on_added)
@@ -115,7 +119,7 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 				bot.act("GOAL " + str(g["name"]))
 				_checkpoint(str(g["id"]))
 		reached = goal_day.size()
-		if reached >= goals_wanted:
+		if reached >= goals_wanted or (stop_job != "" and s.jobs.is_done(stop_job)):
 			break
 		_real()
 		# Bedtime.

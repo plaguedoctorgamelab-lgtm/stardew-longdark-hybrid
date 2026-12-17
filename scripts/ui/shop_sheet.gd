@@ -268,7 +268,10 @@ func catalog_lines() -> Array:
 	var c := session.content
 	var out := []
 	for o: Dictionary in session.park.catalog_options():
-		if str(o["id"]).begins_with("ordered:"):
+		# Only lines to order: not what's ordered, nor where it goes (0.11.8:
+		# the "send it to" line from 0.11.3 has no catalog row, and stopped
+		# the sheet drawing any line once a site was found).
+		if str(o["id"]).begins_with("ordered:") or not o.has("cat"):
 			continue
 		var r := c.row("catalog", str(o["cat"]))
 		var name := c.text(r["name"])

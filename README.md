@@ -157,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.8 (17 December 2026): two new-game blockers fixed, a whole save always on disk, and a new-game smoke test (M0 step 5)
+
+Each fix had a test that failed first; nothing else changed.
+
+- **Blocker A: the way to play was blank** (Mark's new game). After the name, the two cards (A full life, Just the job) weren't drawn, nor were the day off and season after them, so Return had to be pressed through blank screens (and picked A full life with the usual day off and season). **Broken in 0.11.6 by the lab's own M0 fix 2:** the cards were drawn only while the name line still had focus, and Return takes it away. Checked by running the new test on older builds: it passes on 0.11.5 and 0.11.2. Fixed in `sign_in_sheet.gd`.
+- **Blocker B: the catalog.** Two faults. (1) Once any site has been found, the catalog sheet showed an empty table: the "send it to" line added by the Site Jobs Rework has no catalog row, and the sheet stopped with a script error. Passes on 0.11.2, fails from 0.11.3. Fixed in `shop_sheet.gd`. (2) Before the storm mess is cleared, the catalog said "Get the station shipshape first", the first job First Days retired. The words date from 0.5.0 and went stale in 0.10.25, when First Days moved the catalog's opening to Clear the Storm Mess. Both catalog lines now name that job (changed at the top of the content chain, `gen_site_jobs.py`).
+- **Nothing else waits on a retired job.** Get the Station Shipshape is the only retired job. Its three site rumors come from Survey the Gate Area on day 2, its station spots only show while it's active, and every unlock and every "after job" condition comes from a job a new game reaches. A test now checks this every run.
+- **The new-game smoke test** (`tests/test_m0_new_game.gd`): from the title screen through the real screens with the keyboard, in both ways to play; the Player Bot plays the first morning (to Clear the Storm Mess); then every menu is opened and closed with its key, and the catalog with its lines drawn. Any script error fails it. It fails on 0.11.7.
+- **A whole save is always on disk** (Mark's answer of 17 Dec). Saving used to delete the old save, then rename the new one into its place, so a crash between the two left no save. Now the new save is written beside the old one, the old one is moved aside, the new one into place, and only then is the old one removed. If the game stops part way through, the next look for the save (the title sign, Continue, loading) puts it back: the new save if it was written whole, otherwise the old one. `test_m0_fixes.gd` sets up a save cut off mid-swap (it failed before the fix). No change to the save's shape.
+- Mark's answers recorded: O5 (save v3) comes after O3 and O2 (`docs/M1_order_proposal.md`); D5 now says there is one fresh start, at v3, once only, and from then on every save upgrades through numbered steps, with a sample v3 save kept as a test fixture.
+
 ### 0.11.7 (17 December 2026): every mystery piece can be found (M0 fix 6)
 
 Mark's fix 6: each mystery piece checked against today's talk rules, with a test per piece (`tests/test_m0_mysteries.gd`, which drives the path a player takes). Counts only here; the pieces are spoilers.

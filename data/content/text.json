@@ -5672,13 +5672,15 @@
   },
   {
    "id": "jt_lock_catalog",
-   "text": "the station's shipshape",
-   "placeholder": true
+   "text": "the storm mess is cleared",
+   "placeholder": true,
+   "_m0_edit": "0.11.8"
   },
   {
    "id": "jt_catalog_locked",
-   "text": "The catalog's in a drawer under the old papers. Get the station shipshape first.",
-   "placeholder": true
+   "text": "The catalog's in a drawer under the storm mess. Clear the Storm Mess first.",
+   "placeholder": true,
+   "_m0_edit": "0.11.8"
   },
   {
    "id": "jt_radio_hiss",
