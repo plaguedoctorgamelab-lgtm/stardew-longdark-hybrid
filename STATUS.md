@@ -24,17 +24,17 @@ The single source of truth for where the game stands. The lab rewrites it at the
 
 ## Now and next
 
-- **Now:** step 1, the freeze, and this status page (done).
-- **Next:** step 3, the inventory, in a fresh read-only session: a draft `docs/SYSTEM_MAP.md` and a "problems found" list.
-- **Then:** step 2, the pillars, with Mark; and step 5, the safety net, which can run beside the inventory.
+- **Now:** step 3's drafts are ready for Mark: `docs/SYSTEM_MAP.md` and `docs/M0_problems_found.md`.
+- **Next:** step 4, Mark and Claude review the map in plain English and decide each duplicate; and step 2, the pillars.
+- **Then:** step 5, the safety net (tests that block broken builds, the save round-trip, rule scans, the year-one simulation).
 
 ## Milestone gate (M0)
 
 | | Gate item | Evidence |
 |---|---|---|
 | [ ] | The pillars are written, and every spec is tagged with the pillar it serves | Not started (step 2, Mark and Claude) |
-| [ ] | The system map lists every system, and a test confirms the map and the game match | Inventory starting (step 3) |
-| [ ] | Every duplicate is merged or has a decision record | Waits for the inventory (step 4) |
+| [~] | The system map lists every system, and a test confirms the map and the game match | Draft written 17 Dec: `docs/SYSTEM_MAP.md` (96 systems and pipelines). Waits for Mark's review (step 4); no map test yet |
+| [ ] | Every duplicate is merged or has a decision record | `docs/M0_problems_found.md` lists 24 problems, ranked; decisions come at step 4 |
 | [~] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Partly: `tools/run_tests.py` runs tests and the data check, but only when the lab runs it; nothing blocks a commit yet; no save round-trip, year-one simulation or rule scans (step 5) |
 | [ ] | Phases 2b, 3 and 4 marked done against the definition of done, or cut | Step 6 |
 | [ ] | The parked specs re-ordered into the M1 list | Step 7 |
@@ -58,7 +58,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 | Tests | (amber) Full run 17 Dec (`python tools/run_tests.py`, 21 min): **935 passed, 0 failed**. 12 tests in 4 files (`test_choice_0106`, `test_look`, `test_talking_s1`/`s23`, `test_town_engine`) print 6,135 script-error lines, excused by `tests/known_failures.json` under #174 |
 | Data check | (green) Passed: 58 tables, 7,334 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
 | Year-one simulation | (red) Not built yet. The Player Bot (0.11.2) plays from a new game on demand and has reached half of Lantern Meadows; it is not a year run |
-| Architecture audit | (red) Never run. The inventory (step 3) is the first |
+| Architecture audit | (amber) First inventory 17 Dec (read-only, from the code; the game was not run): 96 systems, 24 problems. Not yet reviewed |
 | Rule scans | (red) None yet (step 5) |
 
 ## Parked specs
@@ -76,6 +76,7 @@ Frozen on 17 Dec 2026, unchanged, to be put in order at step 7.
 
 ## Recent changes
 
+- 17 Dec: M0 step 3, the inventory: draft system map and problems-found list, read-only (no change to the game).
 - 17 Dec: M0 starts. The freeze is on; STATUS.md and this read-only status page are up (0.11.4, no change to the game).
 - 17 Dec: UI style guide written from Mark's reference pictures (docs only).
 - 16 Dec: 0.11.3, the Site Jobs Rework with Art Request 45 (#170 to #173).
