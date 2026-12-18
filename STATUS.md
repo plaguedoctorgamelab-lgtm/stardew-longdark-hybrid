@@ -40,9 +40,7 @@ The milestones proposed in the research report. The milestone list is settled at
 
 ## Waiting on Mark
 
-1. **The pacing check (Phases 5 and 5b).** One creature only starts in spring, once a campground is built; a ranger who hasn't built one ($800) by the 28th of spring waits until spring of year two (day 113) to meet it. Suggested answer: leave it for M2's vertical-season pacing check, with the other magical firsts (the report is in the 0.11.12 email).
-2. **Boardwalks on fen.** To fix the stuck site (#194) boardwalks now go on fen as well as bog and shallows. Suggested answer: keep it (the fen is boggy ground; the help text already says "boggy ground").
-3. **The pack frame.** With the pack at 24, the pack frame (27) adds only 3 slots, not 9. Suggested answer: leave it for now, in the tuning queue (#195) for the next batch.
+Nothing. Mark answered 0.11.12's three questions (18 Dec): the campground creature is filed for M2 as MUST FIX (#196); boardwalks stay on fen; the pack frame goes to the tuning queue and should add a meaningful number of slots again (#195).
 
 ## Now and next
 
@@ -69,7 +67,7 @@ Since 0.11.11 the tracker (port 8080) keeps the four queues as tabs, each with i
 | Queue | Count | Top items |
 |---|---|---|
 | Bugs | 5 open, 0 blockers | #177 Hester's evening scene in the bookshop after hours; #178 a knit cap can't be worn; #180 the signs list never removes signs made (all five held until after M0, Mark 18 Dec). Fixed: #194 a far-bank site could never be joined by trail (0.11.12); #175 the bunting favor and #176 lost trail (0.11.11) |
-| Tuning | 3 open, 1 done | #190 too much trash, and damage and wear start too soon (early upkeep should feel small); #191 too many animals at the gate, too few in the forest; #195 the pack frame adds only 3 slots now. Done in 0.11.12: #182 the pack (24 slots, window glass stacks to 20) |
+| Tuning | 4 open, 1 done | #190 too much trash, and damage and wear start too soon (early upkeep should feel small); #191 too many animals at the gate, too few in the forest; #195 the pack frame adds only 3 slots now (should add a meaningful number again); #196 MUST FIX for M2: a campground built in year one brings its creature in year one. Done in 0.11.12: #182 the pack (24 slots, window glass stacks to 20) |
 | Polish | 4, and the Graphics Polish spec | #183 money hard to read (with D13's coins; Mark's reference picture); #184 nightly journal lines repeat; #185 the old jarring music tracks |
 | Ideas (parked) | 5, and 2 older | #187 a postcard board; #188 what comes after dating (beyond v1); #189 park and town feel like two games (M2); #192 a tool belt (M1); #193 a short scene before each big magical first (M2). Older: the Northern Line spec; the Locations Proposal's unbuilt sites (#155) |
 
