@@ -63,3 +63,31 @@ func test_content_mistakes_are_named_by_table_and_row(t: TestCase) -> void:
 func test_the_debug_boot_checks_content(t: TestCase) -> void:
 	var src := FileAccess.get_file_as_string("res://scripts/game/main.gd")
 	t.check(src.contains("ContentDB.boot_stop_message(session.content)") and src.contains("OS.is_debug_build()"), "main.gd checks content at boot in a debug build")
+
+
+## Acceptance 7: room furniture that code used to add now comes from a table,
+## and the room comes out the same (the station's loose floorboard).
+func test_the_floorboard_comes_from_its_row(t: TestCase) -> void:
+	var g := GameSession.new()
+	var furn: Array = (g.interiors[Home.STATION] as InteriorLayout).furniture
+	var boards := furn.filter(func(f: Dictionary) -> bool: return str(f["kind"]) == "floorboard")
+	t.equal(boards.size(), 1, "the station has one loose floorboard")
+	t.equal(boards[0] if boards.size() > 0 else {}, {"id": "floorboard", "kind": "floorboard", "pos": [8, 9], "size": [1, 1], "sprite": "obj_loose_board", "walk": true}, "the floorboard is where it was, as it was")
+	var src := FileAccess.get_file_as_string("res://scripts/game/game_session.gd")
+	t.check(not src.contains("obj_loose_board"), "game_session.gd no longer places it")
+	g.release()
+
+
+## Acceptance 8: a friend's invitation is timed from its table, not from code,
+## with the same hours as before O1 moved it.
+func test_friend_invitations_come_from_their_table(t: TestCase) -> void:
+	var g := GameSession.new()
+	var before := {"supper": [1020, 1260, 90, true], "cards": [1080, 1320, 90, false], "walk": [780, 1080, 60, false],
+		"fishing": [900, 1170, 90, false], "stars": [1260, 1500, 60, false], "picnic": [660, 960, 90, true]}
+	for kind: String in before:
+		var k := g.people.invite_kind(kind)
+		t.equal([int(k["from"]), int(k["to"]), int(k["minutes"]), bool(k["meal"])], before[kind], "invitation %s keeps its hours" % kind)
+	for r: Dictionary in g.content.rows("people_kindness"):
+		if r.has("invite"):
+			t.check(g.content.has("friend_invites", str(r["invite"])), "%s invites to a known kind" % r["id"])
+	g.release()

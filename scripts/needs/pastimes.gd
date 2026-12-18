@@ -286,8 +286,8 @@ func begin(id: String, minutes: int) -> bool:
 	if id == "invite":
 		var inv := g.people.invite_now()
 		extra["invite"] = inv
-		vig = str(People.INVITE_KINDS[str(inv["kind"])][0])
-		minutes = int(People.INVITE_KINDS[str(inv["kind"])][3])
+		vig = str(g.people.invite_kind(str(inv["kind"]))["vignette"])
+		minutes = int(g.people.invite_kind(str(inv["kind"]))["minutes"])
 	elif id == "have_friend_over":
 		extra["friend"] = g.people.friend_to_host()
 	if g.pet.kind == "cat":

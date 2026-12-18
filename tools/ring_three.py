@@ -15,16 +15,18 @@ the old road's cart trail, for the game to switch by date.
 Positions in region.json are plan coordinates: tiles east and north of the
 park gate.
 """
+import json
 import math
+import os
 import random
 
 import bake_world as bw
 import ring_two as r2mod
 
-OBJECT_TYPES = {
-    "tree_birch": {"size": [1, 1], "sprite": "obj_tree_birch", "solid": True},
-    "tree_hemlock": {"size": [1, 1], "sprite": "obj_tree_hemlock", "solid": True},
-}
+# The object types this ring places live in data/world/region.json (O1, D8:
+# data is edited where it lives, not in a script).
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "world", "region.json"), encoding="utf-8") as _f:
+    OBJECT_TYPES = json.load(_f)["ring_three"]["object_types"]
 SOLID = {"deep_water", "rock", "lake"}
 
 

@@ -1,5 +1,5 @@
 {
- "note": "Baked by tools/bake_town.py. Do not edit by hand.",
+ "note": "Humdrum, the town outside the park gate: its ground, buildings, objects and places. Edited here (O1, D8); tools/bake_town.py, which wrote it, was retired in O1. Ground codes: l lawn, d dark lawn, c cobbles, g gravel, p paving, f flower bed, b boards, s shallow water, w deep water.",
  "size": [
   90,
   60

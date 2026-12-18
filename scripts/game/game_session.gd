@@ -328,7 +328,6 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	for pc: Dictionary in year.room_pieces():
 		if interiors.has(pc["room"]):
 			(interiors[pc["room"]] as InteriorLayout).furniture.append(pc["row"])
-	(interiors[Home.STATION] as InteriorLayout).furniture.append({"id": "floorboard", "kind": "floorboard", "pos": [8, 9], "size": [1, 1], "sprite": "obj_loose_board", "walk": true})
 	areas = Areas.new(self)
 	wellbeing = Wellbeing.new(self)
 	pastimes = Pastimes.new(self)

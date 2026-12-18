@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.18 (18 December 2026): O1 piece 4: data out of code (M1)
+
+Data that lived in scripts now lives in data files, edited where it lives (D8). No change to play.
+
+- **World object types:** ring two's and ring three's 10 object types moved from `ring_two.py` and `ring_three.py` into `data/world/region.json`. The world bake is byte for byte the same (the bake check, the ring one check and the area walls all pass).
+- **The town layout:** `tools/bake_town.py` is retired, and `data/world/town.json` is edited where it lives. Rebaked first, it came out byte for byte the same as the stored file, so nothing was lost. The retired-scripts guard now refuses `bake_town.py` too.
+- **Room furniture:** the station's loose floorboard, which `game_session.gd` placed, is now a row in `spoiler_year`. The room comes out exactly as before (`tests/test_o1_content.gd`).
+- **Invitation timing:** friends' invitations (hours, length, meal, place) moved from `People.INVITE_KINDS` into a new table, `friend_invites`, with the same values (`tests/test_o1_content.gd`). Numbers in code went from 759 to 752.
+
 ### 0.11.17 (18 December 2026): O1 piece 3: content mistakes stop a debug boot (M1)
 
 - **A debug build stops at once on a content mistake**, with a message naming each table and row (for example "table fortune row 23 has duplicate id intro"). It shows a box in a window, and in a headless run it just quits (exit 1). Release builds are unchanged.

@@ -21,16 +21,6 @@ extends RefCounted
 ## Letters and kindness come in both ways to play; anything that reads the
 ## ranger's mood is A full life only. The surprises' words are spoiler rows.
 
-const INVITE_KINDS := {
-	# kind: [vignette, from, to, minutes, meal, place]
-	"supper": ["supper_friend", 1020, 1260, 90, true, "town"],
-	"cards": ["supper_friend", 1080, 1320, 90, false, "town"],
-	"walk": ["walk_friend", 780, 1080, 60, false, "town"],
-	"fishing": ["fishing_invite", 900, 1170, 90, false, "water"],
-	"stars": ["stargaze", 1260, 1500, 60, false, "town"],
-	"picnic": ["picnic_two", 660, 960, 90, true, "water"],
-}
-
 var _s: WeakRef
 var tuning: Tuning
 var content: ContentDB
@@ -351,10 +341,16 @@ func invite_now() -> Dictionary:
 	for inv: Dictionary in invites:
 		if bool(inv["done"]) or int(inv["day"]) != g.clock.absolute_day():
 			continue
-		var k: Array = INVITE_KINDS[str(inv["kind"])]
-		if g.clock.minute >= int(k[1]) and g.clock.minute < int(k[2]) and here.has(str(k[5])):
+		var k := invite_kind(str(inv["kind"]))
+		if g.clock.minute >= int(k["from"]) and g.clock.minute < int(k["to"]) and here.has(str(k["place"])):
 			return inv
 	return {}
+
+
+## What a friend's invitation of this kind is: its scene, hours, length,
+## meal and place (the friend_invites table; O1 moved it out of this file).
+func invite_kind(kind: String) -> Dictionary:
+	return content.row("friend_invites", kind)
 
 
 func invite_label(inv: Dictionary) -> String:
@@ -402,8 +398,8 @@ func on_activity(id: String, a: Dictionary) -> String:
 			g.wellbeing.on_contact(person)
 			if g.life.dating.has(person):
 				g.wellbeing.on_contact(person)
-			var k: Array = INVITE_KINDS[str(inv["kind"])]
-			if bool(k[4]):
+			var k := invite_kind(str(inv["kind"]))
+			if bool(k["meal"]):
 				g.wellbeing.on_shared_meal(person)
 				g.pastimes.moment("friend_meal", {"friend": _first(person)})
 			else:

@@ -172,6 +172,10 @@ func room_pieces() -> Array:
 			continue
 		var room := LANDING if w == "landing" else w
 		out.append({"room": room, "row": {"id": "page_%d" % int(r["n"]), "kind": "page", "pos": r["pos"], "size": [1, 1], "sprite": "obj_page_glint", "page": int(r["n"]), "walk": true}})
+	# The station's loose floorboard (O1: its row, not code, says where it is).
+	for r: Dictionary in content.rows("spoiler_year"):
+		if str(r["kind"]) == "floorboard":
+			out.append({"room": str(r["where"]), "row": {"id": str(r["id"]), "kind": "floorboard", "pos": [int(r["pos"][0]), int(r["pos"][1])], "size": [1, 1], "sprite": str(r["sprite"]), "walk": true}})
 	return out
 
 

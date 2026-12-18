@@ -15,17 +15,10 @@ import bake_world as bw
 
 TUNING = os.path.join(bw.ROOT, "data", "tuning", "tuning.json")
 
-OBJECT_TYPES = {
-    "fence": {"size": [1, 1], "sprite": "obj_fence", "solid": True},
-    "brush": {"size": [1, 1], "sprite": "obj_brush", "solid": True},
-    "thicket": {"size": [1, 1], "sprite": "obj_thicket", "solid": True},
-    "survey_stake": {"size": [1, 1], "sprite": "obj_survey_stake", "solid": False, "interact": "find:survey_stakes"},
-    "cairn": {"size": [1, 1], "sprite": "obj_cairn", "solid": True, "interact": "landmark:kettle_pond"},
-    "bridge_post": {"size": [1, 1], "sprite": "obj_bridge_post", "solid": True, "interact": "landmark:broken_bridge"},
-    "tree_tamarack": {"size": [1, 1], "sprite": "obj_tree_tamarack", "solid": True},
-    # The meadow trail's wild roses (Region Development Spec): rose hips in winter only.
-    "wild_rose": {"size": [1, 1], "sprite": "obj_bush", "solid": True},
-}
+# The object types this ring places live in data/world/region.json (O1, D8:
+# data is edited where it lives, not in a script).
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "world", "region.json"), encoding="utf-8") as _f:
+    OBJECT_TYPES = json.load(_f)["ring_two"]["object_types"]
 
 SOLID_GROUNDS = {"deep_water", "rock"}
 

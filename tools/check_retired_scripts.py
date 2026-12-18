@@ -15,20 +15,23 @@ import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ALLOWED = {"gen_wiki.py"}
+# Other writers retired in O1: their output is now edited where it lives.
+RETIRED_ALSO = {"bake_town.py"}   # data/world/town.json
 
 
 def found(tools_dir=TOOLS):
-    return sorted(os.path.basename(p) for p in glob.glob(os.path.join(tools_dir, "gen_*.py"))
-                  if os.path.basename(p) not in ALLOWED)
+    return sorted(os.path.basename(p) for p in glob.glob(os.path.join(tools_dir, "*.py"))
+                  if (os.path.basename(p).startswith("gen_") and os.path.basename(p) not in ALLOWED)
+                  or os.path.basename(p) in RETIRED_ALSO)
 
 
 def main():
     if "--self-test" in sys.argv:
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            for n in ("gen_wiki.py", "gen_regions.py"):
+            for n in ("gen_wiki.py", "gen_regions.py", "bake_town.py", "bake_world.py"):
                 open(os.path.join(d, n), "w").close()
-            ok = found(d) == ["gen_regions.py"]
+            ok = found(d) == ["bake_town.py", "gen_regions.py"]
         print("retired scripts self-test: %s" % ("passed" if ok else "FAILED"))
         sys.exit(0 if ok else 1)
     back = found()

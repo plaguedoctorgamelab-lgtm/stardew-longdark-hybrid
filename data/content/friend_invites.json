@@ -1,0 +1,65 @@
+{
+ "note": "A full life (Phase 7): what a friend invites the ranger to (People). vignette: the pastime scene it plays; from, to: the minutes of the day it can be taken up; minutes: how long it lasts; meal: a shared meal; place: a pastimes place kind (town or water). Moved out of scripts/needs/people.gd in O1.",
+ "rows": [
+  {
+   "id": "supper",
+   "vignette": "supper_friend",
+   "from": 1020,
+   "to": 1260,
+   "minutes": 90,
+   "meal": true,
+   "place": "town",
+   "_o1": "0.11.18"
+  },
+  {
+   "id": "cards",
+   "vignette": "supper_friend",
+   "from": 1080,
+   "to": 1320,
+   "minutes": 90,
+   "meal": false,
+   "place": "town",
+   "_o1": "0.11.18"
+  },
+  {
+   "id": "walk",
+   "vignette": "walk_friend",
+   "from": 780,
+   "to": 1080,
+   "minutes": 60,
+   "meal": false,
+   "place": "town",
+   "_o1": "0.11.18"
+  },
+  {
+   "id": "fishing",
+   "vignette": "fishing_invite",
+   "from": 900,
+   "to": 1170,
+   "minutes": 90,
+   "meal": false,
+   "place": "water",
+   "_o1": "0.11.18"
+  },
+  {
+   "id": "stars",
+   "vignette": "stargaze",
+   "from": 1260,
+   "to": 1500,
+   "minutes": 60,
+   "meal": false,
+   "place": "town",
+   "_o1": "0.11.18"
+  },
+  {
+   "id": "picnic",
+   "vignette": "picnic_two",
+   "from": 660,
+   "to": 960,
+   "minutes": 90,
+   "meal": true,
+   "place": "water",
+   "_o1": "0.11.18"
+  }
+ ]
+}

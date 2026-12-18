@@ -391,6 +391,75 @@
    "grass": 0.15,
    "tree": 0.15,
    "tamarack_share": 0.7
+  },
+  "object_types": {
+   "fence": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_fence",
+    "solid": true
+   },
+   "brush": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_brush",
+    "solid": true
+   },
+   "thicket": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_thicket",
+    "solid": true
+   },
+   "survey_stake": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_survey_stake",
+    "solid": false,
+    "interact": "find:survey_stakes"
+   },
+   "cairn": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_cairn",
+    "solid": true,
+    "interact": "landmark:kettle_pond"
+   },
+   "bridge_post": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_bridge_post",
+    "solid": true,
+    "interact": "landmark:broken_bridge"
+   },
+   "tree_tamarack": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_tree_tamarack",
+    "solid": true
+   },
+   "wild_rose": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_bush",
+    "solid": true
+   }
   }
  },
  "ring_three": {
@@ -725,6 +794,24 @@
    "nose_island": {
     "island": "nose_island",
     "clear": 5
+   }
+  },
+  "object_types": {
+   "tree_birch": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_tree_birch",
+    "solid": true
+   },
+   "tree_hemlock": {
+    "size": [
+     1,
+     1
+    ],
+    "sprite": "obj_tree_hemlock",
+    "solid": true
    }
   }
  },
