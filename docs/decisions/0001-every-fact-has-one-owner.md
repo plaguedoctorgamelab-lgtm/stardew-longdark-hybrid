@@ -20,4 +20,4 @@ About 60 direct writes (P2), progress tracked five ways (P5), facts kept twice (
 
 ## How it's checked
 
-Not yet checked automatically. Step 5 adds a rule scan for writes into another system's fields.
+`tools/check_rules.py` (owner_writes, since 0.11.10) counts writes into another system's fields through the session; the count per file may only go down (`tests/rule_baseline.json`). The writes themselves move in M1 (O3).

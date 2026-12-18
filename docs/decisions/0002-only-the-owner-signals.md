@@ -20,4 +20,4 @@ GameSession's signals are used as a shared notice board (P2). See `docs/M0_probl
 
 ## How it's checked
 
-Not yet checked automatically. Step 5 adds a rule scan for `.emit(` on objects other than `self`.
+`tools/check_rules.py` (foreign_emit, since 0.11.10) counts `.emit(` on objects other than `self`; the count per file may only go down. They move in M1 (O3).

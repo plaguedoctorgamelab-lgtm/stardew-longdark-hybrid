@@ -207,6 +207,13 @@ func _smoke(t: TestCase, mode: String) -> void:
 	t.check(main.shop_sheet.list.get_child_count() > 0, "%s: with its lines drawn" % mode)
 	await _close_all(main)
 	t.check(not main.menu_open(), "%s: and it closes" % mode)
+	# Closing the window saves the game as it stands (T7, save on quit).
+	DirAccess.remove_absolute(s.save_path)
+	var day := s.clock.absolute_day()
+	main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	t.check(FileAccess.file_exists(s.save_path), "%s: closing the window saves" % mode)
+	var res := SaveSystem.read(s.save_path)
+	t.check(res["ok"] and int(res["data"]["clock"]["day"]) == s.clock.day and s.clock.absolute_day() == day, "%s: the day as it stands" % mode)
 	main.queue_free()
 	await _frames(3)
 

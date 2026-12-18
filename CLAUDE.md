@@ -19,6 +19,9 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 - Run the game: `C:\Godot\Godot_v4.7.2-stable_win64.exe --path .`
 - All tests (data, bake, wiki, Godot headless; about 15 min): `python tools/run_tests.py`. One file: `python tools/run_tests.py <filter>`.
 - Data check only: `python -I tools/check_data.py`
+- Rule scans (D1, D2, D6 as a ratchet: counts may only go down): `python -I tools/check_rules.py`; `--list <rule>` shows where; `--update` once a count has gone down.
+- Year-one simulation: `python tools/run_tests.py test_year_one` (in the full run; every M1 overhaul must pass it).
+- Commits are checked by `.githooks/pre-commit` (`git config core.hooksPath .githooks`): fast checks always; a commit that changes the game needs a full run that passed on exactly those files. Never `--no-verify`.
 - Wiki: `python tools/gen_wiki.py`, checked by `tools/check_wiki.py`
 - Play-test exe: `--export-debug "Windows Desktop" export/StrangeRanger.exe`, zip to `export/StrangeRanger.zip`, write `export/build_info.json`. Never upload the zip.
 - Tracker: `tools\tracker\start_tracker.bat` (port 8080). Status page: `tools\status\start_status.bat` (port 8090; starts at log-on).

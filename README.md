@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.10 (18 December 2026): the safety net: a year-one simulation, save round trips, rule scans, and a check that blocks a broken commit (M0 step 5)
+
+No change to how the game plays. Each check was shown to fail on a fault planted on purpose.
+
+- **The year-one simulation** (`tests/test_year_one.gd`, `tests/support/year_sim.gd`): a new game runs a whole year (112 days) on the real clock, in both ways to play, the ranger waiting indoors at the station. Every ten game minutes it checks the clock only moves forward, the town (each shop open only with its keeper in, everyone where they may be), the weather (a known kind the season allows), money and needs; every night that sleep moves on one day and leaves a whole save; every festival is on its day; and at each season's end the save comes back the same through JSON. About 40 seconds a year. Every M1 overhaul must pass it. The last result is on the status page.
+- **Save round trips and old saves** (`tests/test_save_round_trip.gd`): a lived-in game through a real file, a new game, a day played on from a save equal to the day played straight through, broken and too-new saves failing with their message and never written over, the newest park continued with its name, and an old-save fixture made by the Player Bot (`tests/fixtures/saves/v2.json`, the end of First Days) that loads, comes back the same and plays on. The new-game smoke test now also checks that closing the window saves. A broken save no longer prints an engine error as well as its message.
+- **Rule scans** (`tools/check_rules.py`, in the full run and every commit): D1 writes into another system's fields, D2 signals sent on another object, D6 words and numbers in code. Today's code breaks these in many places (M1 moves them), so each is a ratchet: `tests/rule_baseline.json` holds today's count per file, and a scan fails if any count goes up.
+- **A broken commit is blocked** (`.githooks/pre-commit`, `tools/commit_check.py`): every commit runs the data check, the rule scans and the retired-scripts guard; a commit that changes the game also needs a full test run that passed on exactly the files being committed.
+- **Step 6 widened** (Mark, 18 Dec): every built phase never signed off is closed or cut: 2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework.
+
 ### 0.11.9 (17 December 2026): the catalog can send an order to a site (Mark's answer)
 
 A test failed first; nothing else changed.

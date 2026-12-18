@@ -20,4 +20,4 @@ Numbers in code (P17), words in code (P22). See `docs/M0_problems_found.md`.
 
 ## How it's checked
 
-Step 5 adds rule scans for both.
+`tools/check_rules.py` (words_in_code and numbers_in_code, since 0.11.10) counts words and numbers written in scripts; the count per file may only go down.

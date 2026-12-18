@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STATUS = os.path.join(ROOT, "STATUS.md")
 LAST_RUN = os.path.join(ROOT, "tracker_data", "last_test_run.json")
+LAST_YEAR = os.path.join(ROOT, "tracker_data", "last_year_sim.json")
 PORT = int(os.environ.get("STATUS_PORT", "8090"))
 REFRESH_S = 180
 
@@ -210,7 +211,30 @@ def last_run_html():
     fails = [f for f in r.get("failures", []) if not SPOILER_RE.search(f)]
     if fails:
         text += ". Failing: " + ", ".join(fails[:10])
-    return '<div class="run"><span class="dot %s"></span>%s</div>' % (cls, html.escape(text))
+    return '<div class="run"><span class="dot %s"></span>%s</div>' % (cls, html.escape(text)) + last_year_html()
+
+
+def last_year_html():
+    """The last year-one simulation (tests/test_year_one.gd), one line. Counts only."""
+    if not os.path.exists(LAST_YEAR):
+        return '<div class="run"><span class="dot amber"></span>No year-one simulation recorded on this computer yet.</div>'
+    try:
+        with open(LAST_YEAR, encoding="utf-8") as f:
+            r = json.load(f)
+    except (OSError, ValueError):
+        return '<div class="run"><span class="dot amber"></span>The last year-one simulation file could not be read.</div>'
+    parts = []
+    ok = True
+    for mode, name in (("full", "A full life"), ("job", "Just the job")):
+        m = r.get(mode)
+        if not m:
+            continue
+        ok = ok and bool(m.get("ok"))
+        parts.append("%s: %s days, %s festivals, %s save round trips, %s problems" % (
+            name, m.get("days", "?"), len(m.get("festivals", [])), m.get("round_trips", "?"), m.get("problems", "?")))
+    when = max((m.get("finished", "") for m in r.values() if isinstance(m, dict)), default="?")
+    text = "Last year-one simulation %s: %s" % (when.replace("T", " ")[:16], "; ".join(parts))
+    return '<div class="run"><span class="dot %s"></span>%s</div>' % ("green" if ok and parts else "red", html.escape(text))
 
 
 PAGE = """<!DOCTYPE html>

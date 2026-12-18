@@ -1,0 +1,210 @@
+"""Rule scans (M0 step 5): the decision records' rules, checked in the code.
+
+Today's code breaks some of these rules in many places; M1's overhauls move
+them (D1/D2 in O3, D6 with each owner). So each scan works as a ratchet:
+tests/rule_baseline.json holds the count per rule per file as it stands, and
+the scan fails when any count goes UP, or a new file breaks a rule. A count
+that goes down is reported, and --update writes the lower count back, so the
+ratchet only ever tightens.
+
+  D1  owner_writes     a write into another system's field, through the
+                       session (s().park.deliver_to = ..., g.jobs.unlocks[k] = ...,
+                       or park.orders.append(...) in game_session.gd)
+  D2  foreign_emit     a signal sent on another object (x.sig.emit(...))
+  D6  words_in_code    words the player may read, written in a script
+                       rather than the text table
+  D6  numbers_in_code  a number in a game script (not a screen) rather than
+                       in data/tuning (0, 1, 2, -1, 0.5 and their floats aside;
+                       drawing-only views aside)
+
+Not scanned: scripts/debug/ (the F1 panel and the report box are the lab's
+tools and reach into systems on purpose), and TownCheck's reports (words for
+the lab, not the player).
+
+Run: python -I tools/check_rules.py [--update] [--list RULE]
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASELINE = os.path.join(ROOT, "tests", "rule_baseline.json")
+RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code")
+RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6"}
+
+HANDLES = r"(?:s\(\)|g|gs|session|_s|game)"
+SMALL = {"0", "1", "2", "-1", "0.0", "1.0", "2.0", "0.5", "-1.0", "0.25", "0.75"}
+QUIET_CALLS = re.compile(r"\b(print|prints|printerr|push_error|push_warning|assert|log_event|print_debug|get_node|load|preload|has_method|connect|set_meta|get_meta|has_meta|is_action_pressed|is_action_released|is_action_just_pressed)\s*\(")
+
+
+def systems():
+    """The session's systems: GameSession's fields typed with a class of ours."""
+    classes = set()
+    for f in glob.glob(os.path.join(ROOT, "scripts", "**", "*.gd"), recursive=True):
+        m = re.search(r"^class_name (\w+)", open(f, encoding="utf-8").read(), re.M)
+        if m:
+            classes.add(m.group(1))
+    gs = open(os.path.join(ROOT, "scripts", "game", "game_session.gd"), encoding="utf-8").read()
+    return sorted(n for n, t in re.findall(r"^var (\w+): (\w+)", gs, re.M) if t in classes and n not in ("tuning", "content"))
+
+
+def split_line(line):
+    """(code with strings blanked, [string literals]); comments dropped."""
+    code, strings, i, n = [], [], 0, len(line)
+    while i < n:
+        c = line[i]
+        if c == "#":
+            break
+        if c in "\"'":
+            q = c
+            if line.startswith(q * 3, i):
+                return "".join(code), strings  # a docstring: skip the rest
+            j = i + 1
+            buf = []
+            while j < n and line[j] != q:
+                if line[j] == "\\" and j + 1 < n:
+                    buf.append(line[j:j + 2])
+                    j += 2
+                    continue
+                buf.append(line[j])
+                j += 1
+            strings.append("".join(buf))
+            code.append(q + q)
+            i = j + 1
+            continue
+        code.append(c)
+        i += 1
+    return "".join(code), strings
+
+
+def scan_file(path, sysnames):
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    is_session = rel == "scripts/game/game_session.gd"
+    is_screen = rel.startswith("scripts/ui/") or re.search(r"(_view|_sprite|/polish|/shadow|/hint_overlay)\.gd$", rel) is not None
+    lab_words = rel == "scripts/town/town_check.gd"
+    sysre = "(?:" + "|".join(map(re.escape, sysnames)) + ")"
+    via = r"(?:%s\.)" % HANDLES + ("?" if is_session else "")
+    write_re = re.compile(r"(?<![\w.])%s%s\.\w+(?:\[[^\]]*\])*\s*(?:=(?!=)|\+=|-=|\*=|/=)" % (via, sysre))
+    mutate_re = re.compile(r"(?<![\w.])%s%s\.\w+\.(?:append|append_array|erase|clear|merge|push_back|push_front|pop_back|pop_front|remove_at|insert|sort|shuffle)\(" % (via, sysre))
+    emit_re = re.compile(r"(?<![\w])([A-Za-z_][\w]*(?:\(\))?(?:\.[A-Za-z_]\w*(?:\(\))?)*)\.(\w+)\.emit\(")
+    num_re = re.compile(r"(?<![\w.\]])(-?\d+\.\d+|-?\d+)(?![\w.])")
+    words_re = re.compile(r"[A-Za-z][a-z']+[ ,.!?;:]+[A-Za-z][a-z']*")
+    found = {r: [] for r in RULES}
+    for no, raw in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
+        code, strings = split_line(raw)
+        s = code.strip()
+        if not s:
+            continue
+        where = "%s:%d" % (rel, no)
+        if write_re.search(code) or mutate_re.search(code):
+            found["owner_writes"].append(where)
+        for m in emit_re.finditer(code):
+            if m.group(1) != "self":
+                found["foreign_emit"].append(where)
+        if strings and not lab_words and not QUIET_CALLS.search(code) and not s.startswith(("const ", "@")):
+            for t in strings:
+                if words_re.search(t) and not re.fullmatch(r"[\w./:%-]+", t) and not t.startswith(("res://", "user://")):
+                    found["words_in_code"].append(where)
+                    break
+        if not is_screen and not s.startswith(("const ", "@", "enum ", "class_name", "extends")) and not QUIET_CALLS.search(code):
+            bare = re.sub(r"\b(Vector2i?|Color8?|Rect2i?)\([^)]*\)", "", code)
+            bare = re.sub(r"\[\s*-?\d+\s*\]", "", bare)  # indexes: [3]
+            for m in num_re.finditer(bare):
+                if m.group(1) not in SMALL:
+                    found["numbers_in_code"].append(where)
+                    break
+    return rel, found
+
+
+def scan():
+    sysnames = systems()
+    out = {r: {} for r in RULES}
+    where = {r: [] for r in RULES}
+    for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "**", "*.gd"), recursive=True)):
+        if os.path.relpath(path, ROOT).replace("\\", "/").startswith("scripts/debug/"):
+            continue
+        rel, found = scan_file(path, sysnames)
+        for r in RULES:
+            if found[r]:
+                out[r][rel] = len(found[r])
+                where[r].extend(found[r])
+    return out, where
+
+
+PLANTED = """extends RefCounted
+func f() -> void:
+	g.park.deliver_to = "kiln"
+	g.message.emit(content.text("msg_ok"))
+	label.text = "Welcome to the park, ranger"
+	if wait > 45:
+		pass
+	var fine := g.park.deliver_to == "kiln"
+	changed.emit()
+	print("Some words for the lab")
+	var n := 1
+"""
+
+
+def self_test():
+    """Each rule catches its planted line, and the clean lines pass."""
+    import tempfile
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, "planted.gd")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(PLANTED)
+    _, found = scan_file(path, ["park", "jobs"])
+    lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6]}
+    if lines != want:
+        print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
+        return False
+    return True
+
+
+def main():
+    args = sys.argv[1:]
+    if not self_test():
+        return 1
+    counts, where = scan()
+    if "--list" in args:
+        rule = args[args.index("--list") + 1]
+        print("\n".join(where[rule]))
+        return 0
+    base = {}
+    if os.path.exists(BASELINE):
+        with open(BASELINE, encoding="utf-8") as f:
+            base = json.load(f).get("counts", {})
+    worse, better = [], []
+    for r in RULES:
+        old = base.get(r, {})
+        for rel, n in sorted(counts[r].items()):
+            if n > int(old.get(rel, 0)):
+                worse.append("%s (%s) %s: %d, was %d" % (r, RECORD[r], rel, n, int(old.get(rel, 0))))
+        for rel, n in sorted(old.items()):
+            if counts[r].get(rel, 0) < int(n):
+                better.append("%s %s: %d, was %d" % (r, rel, counts[r].get(rel, 0), int(n)))
+    totals = ", ".join("%s %s %d" % (RECORD[r], r, sum(counts[r].values())) for r in RULES)
+    if "--update" in args:
+        if worse and "--allow-worse" not in args:
+            print("rule scans: not updating, these went up:\n  " + "\n  ".join(worse))
+            return 1
+        with open(BASELINE, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"note": "The rule scans' ratchet (tools/check_rules.py): counts per rule per file. A count may only go down; --update writes it back once it has.",
+                       "counts": counts}, f, indent=1, sort_keys=True)
+            f.write("\n")
+        print("rule scans: baseline written (%s)" % totals)
+        return 0
+    if better:
+        print("rule scans: %d count(s) went down; run python -I tools/check_rules.py --update to tighten the ratchet:\n  %s" % (len(better), "\n  ".join(better[:10])))
+    if worse:
+        print("rule scans FAILED: a rule is broken in more places than before (see docs/decisions/):\n  " + "\n  ".join(worse))
+        print("  To see where: python -I tools/check_rules.py --list <rule>")
+        return 1
+    print("rule scans passed (%s; none went up)" % totals)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

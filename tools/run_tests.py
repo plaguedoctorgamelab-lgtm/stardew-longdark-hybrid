@@ -173,6 +173,9 @@ def main():
     args = ap.parse_args()
     ok = True
     ok &= scan_self_test()
+    # M0 step 5: the files tested, for the commit check (tools/commit_check.py).
+    import commit_check
+    tested = commit_check.fingerprint()
 
     print("== data check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_data.py")]).returncode == 0
@@ -180,6 +183,8 @@ def main():
     ok &= bake_check()
     ok &= ring_one_check()
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_area_walls.py")]).returncode == 0
+    print("== rule scans")
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_rules.py")]).returncode == 0
     print("== retired scripts")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_retired_scripts.py")]).returncode == 0
     print("== wiki check")
@@ -212,16 +217,20 @@ def main():
             print("   %s: %s" % (test, line))
         ok = False
     print("== ALL TESTS PASSED" if ok else "== TESTS FAILED")
-    write_last_run(ok, r.stdout, args.filter)
+    # A file changed during the run: the run can't vouch for what's there now.
+    if commit_check.fingerprint() != tested:
+        print("   (the game's files changed during this run; the commit check will want another run)")
+        tested = "changed during the run"
+    write_last_run(ok, r.stdout, args.filter, tested)
     sys.exit(0 if ok else 1)
 
 
-def write_last_run(ok, godot_out, filt):
+def write_last_run(ok, godot_out, filt, tested=""):
     """tracker_data/last_test_run.json, for the status page (M0). Local only."""
     m = re.search(r"(\d+) passed, (\d+) failed", godot_out or "")
     fails = re.findall(r"^FAILED: (.+)$", godot_out or "", re.M)
     rec = {"ok": bool(ok), "passed": int(m.group(1)) if m else None, "failed": int(m.group(2)) if m else None,
-           "failures": fails, "filter": filt, "finished": time.strftime("%d %b %Y %H:%M")}
+           "failures": fails, "filter": filt, "finished": time.strftime("%d %b %Y %H:%M"), "fingerprint": tested}
     try:
         os.makedirs(os.path.join(ROOT, "tracker_data"), exist_ok=True)
         with open(os.path.join(ROOT, "tracker_data", "last_test_run.json"), "w", encoding="utf-8") as f:

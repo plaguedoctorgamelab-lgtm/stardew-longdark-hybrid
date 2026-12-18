@@ -1,0 +1,4 @@
+#!/bin/sh
+# M0 step 5: block a broken commit (tools/commit_check.py). Turned on with
+#   git config core.hooksPath .githooks
+exec python -I tools/commit_check.py

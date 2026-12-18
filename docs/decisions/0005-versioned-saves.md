@@ -24,4 +24,4 @@ Version 2, repaired on load in many places (P6, P9). See `docs/M0_problems_found
 
 ## How it's checked
 
-`tests/test_m0_fixes.gd` proves the save swap. Step 5 adds the save-load-compare test and old-save fixtures; the upgrade steps and the version 3 fixture are built in M1 (ROADMAP O5).
+`tests/test_m0_fixes.gd` proves the save swap. `tests/test_save_round_trip.gd` (0.11.10) is the save-load-compare test, with the bot-made fixture `tests/fixtures/saves/v2.json`; the year-one simulation round-trips the save at each season's end. The upgrade steps and the version 3 fixture are built in M1 (ROADMAP O5).

@@ -33,7 +33,7 @@ static func latest(dir: String = DEFAULT_DIR) -> String:
 
 ## A save's park name, without loading it (the title sign).
 static func peek_park(path: String, fallback: String) -> String:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var parsed: Variant = _parse(path)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return fallback
 	var n := str(((parsed as Dictionary).get("first_days", {}) as Dictionary).get("park_name", ""))
@@ -99,7 +99,7 @@ static func read(path: String, world: Dictionary = {}) -> Dictionary:
 	_recover(path)
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "data": {}, "error": "msg_save_broken"}
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var parsed: Variant = _parse(path)
 	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("version"):
 		return {"ok": false, "data": {}, "error": "msg_save_broken"}
 	var data: Dictionary = parsed
@@ -111,6 +111,15 @@ static func read(path: String, world: Dictionary = {}) -> Dictionary:
 		if not data.has(key):
 			return {"ok": false, "data": {}, "error": "msg_save_broken"}
 	return {"ok": true, "data": data, "error": ""}
+
+
+## A file's JSON, or null when it doesn't parse. Quietly: a broken save is
+## told to the player with msg_save_broken, not as an engine error (M0 step 5).
+static func _parse(path: String) -> Variant:
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(path)) != OK:
+		return null
+	return j.data
 
 
 ## Upgrades an older save one version at a time; each version adds one step.
