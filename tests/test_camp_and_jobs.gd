@@ -195,6 +195,43 @@ func test_stumps_regrow_and_save(t: TestCase) -> void:
 	t.check(s.world.is_solid(tree), "the tree is solid again")
 
 
+## M0 blocker (Mark's play test, 18 Dec): trail dug through chopped trees
+## toward the stones disappeared. A stump regrew into a tree a week later even
+## where trail had been dug over it, covering the trail and blocking it.
+func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.debug_add_item("axe")
+	var tree := _near_tree(s)
+	s.chop()
+	t.check(s.can_dig(tree), "the stump's ground can be dug")
+	s.debug_dig(tree)
+	t.check(s.dug.has(tree), "trail dug over the stump")
+	s.debug_teleport("station")
+	for i in s.tuning.integer("axe.regrow_days") + 2:
+		s.debug_skip_day()
+	t.equal(s.world.ground_at(tree), "trail", "the trail is still there")
+	t.check(not s.world.is_solid(tree), "and nothing grew on it: it can be walked")
+	t.check(s.chopped.has(tree), "the stump stays a stump under the trail")
+
+
+## A save from before the fix, where the tree already grew back over the
+## trail: on load the trail is clear again.
+func test_dug_trail_under_a_regrown_tree_is_cleared_on_load(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.debug_add_item("axe")
+	var tree := _near_tree(s)
+	s.chop()
+	s.debug_dig(tree)
+	s._set_chopped(tree, -1)   # the old regrow, as it happened before the fix
+	t.check(s.world.is_solid(tree), "the old save: a tree over the trail")
+	s.save_game()
+	var again := GameSession.new()
+	again.save_path = s.save_path
+	t.equal(again.load_game(), "", "loaded")
+	t.check(again.dug.has(tree), "the dug trail is in the save")
+	t.check(not again.world.is_solid(tree), "and is clear again after loading")
+
+
 ## Jobs rebuild: the cabin's job counts what the repair still needs, as
 ## materials for parts not begun, and finishes when the cabin opens.
 func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:

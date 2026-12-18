@@ -49,8 +49,17 @@ IMAGE_TYPES = {"png": "image/png", "jpg": "image/jpeg", "gif": "image/gif", "web
 MAX_SHOT = 15 * 1048576     # one picture
 MAX_REPORT = 40 * 1048576   # a game report: picture, state and save
 
-KINDS = ["bug", "feature"]
-PRIORITIES = ["high", "medium", "low"]
+# M0 (18 Dec 2026): the four queues, each with its own rule. "feature" was the
+# old second kind; old items keep it as history but new ones can't take it.
+KINDS = ["bug", "tuning", "polish", "idea"]
+OLD_KINDS = ["feature"]
+QUEUE_RULES = {
+    "bug": "Ranked by severity; blockers interrupt everything",
+    "tuning": "Numbers only, in the tuning file; batched weekly",
+    "polish": "Batched after its feature's milestone",
+    "idea": "Parked by default; promoted only at a milestone boundary, by cutting something of equal size",
+}
+PRIORITIES = ["blocker", "high", "medium", "low"]
 STATUSES = ["open", "in progress", "fixed", "won't fix"]
 FIELDS = {"title", "kind", "priority", "status", "version", "fixed_in", "notes", "who", "fix", "check"}
 # fix: what the lab changed; check: how to test that it is fixed.
@@ -144,7 +153,7 @@ def clean(fields, base=None):
         if k not in FIELDS:
             continue
         v = str(v).strip()[:4000]
-        if k == "kind" and v not in KINDS:
+        if k == "kind" and v not in KINDS and not (v in OLD_KINDS and (base or {}).get("kind") == v):
             continue
         if k == "priority" and v not in PRIORITIES:
             continue
@@ -295,7 +304,8 @@ class Handler(BaseHTTPRequestHandler):
             with _lock:
                 d = load()
             self._json(200, {"items": d["items"], "version": project_version(), "build": build_info(),
-                             "choices": {"kind": KINDS, "priority": PRIORITIES, "status": STATUSES}})
+                             "choices": {"kind": KINDS, "priority": PRIORITIES, "status": STATUSES},
+                             "rules": QUEUE_RULES})
         elif path.startswith("/shots/"):
             name = path[len("/shots/"):]
             self._file(SHOTS, name, IMAGE_TYPES.get(name.rsplit(".", 1)[-1].lower(), "application/octet-stream"))

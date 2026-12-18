@@ -107,6 +107,59 @@ func test_the_parcel_and_the_mailbox(t: TestCase) -> void:
 	t.check(s.jobs.is_done("lyle_bunting"), "brought to the mayor: done")
 
 
+## M0 blocker (Mark's play test, 18 Dec): with a parcel favor and the
+## bunting both waiting at the post office, one pickup ticked both collect
+## steps; the bunting never reached the pack, nothing waited at Dot's counter
+## any more (so X there got the mayor), and the favor could never finish.
+func test_two_parcels_at_the_post_office_are_each_handed_over(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_town(s)
+	var pk := s.jobs.draw("fv_parcel", s.jobs.candidates("fv_parcel")[0])
+	t.check(pk != "", "a parcel favor is taken")
+	s.jobs.add("lyle_bunting", "board")
+	s.enter_town()
+	s.enter_town_room("town_hall")
+	t.equal(s.parcels_waiting().size(), 2, "two things wait on the counter")
+	t.check(s.collect_parcel(false), "the first is picked up")
+	t.equal(s.parcels_waiting().size(), 1, "and the other still waits")
+	t.check(s.collect_parcel(false), "the second is picked up too")
+	t.equal(s.backpack.count("bunting"), 1, "the bunting is in the pack")
+	t.equal(s.backpack.count("parcel"), 1, "and so is the parcel")
+	s.leave_town_room()
+	_hand(s, "lyle", "bunting")
+	s.jobs.update(true)
+	t.check(s.jobs.is_done("lyle_bunting"), "the bunting favor finishes")
+
+
+## A save from before the fix: the bunting's collect step is ticked but the
+## bunting is nowhere. It waits on Dot's counter again, and X there hands it
+## over (not the mayor's talk).
+func test_a_stuck_bunting_waits_again(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_town(s)
+	s.jobs.add("lyle_bunting", "board")
+	s.jobs.known["lyle_bunting"]["counts"]["0"] = 1
+	s.jobs.update(true)
+	t.check(bool(s.jobs.check("lyle_bunting", 0)["done"]), "the old save: collected, on paper")
+	t.equal(s.owned_anywhere("bunting"), 0, "but no bunting anywhere")
+	while s.clock.weekday() != 2:
+		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
+	s.clock.minute = 600
+	s.enter_town()
+	s.town.place_everyone()
+	s.enter_town_room("town_hall")
+	t.equal(s.parcels_waiting(), ["bunting"] as Array[String], "it waits on the counter again")
+	s.interior_pos = Vector2(3.5, 5.5)
+	s.facing = GameSession.FACING_UP
+	s.interact()
+	t.equal(s.backpack.count("bunting"), 1, "X at Dot's counter hands it over")
+	t.equal(s.parcels_waiting().size(), 0, "and nothing more waits")
+	s.leave_town_room()
+	_hand(s, "lyle", "bunting")
+	s.jobs.update(true)
+	t.check(s.jobs.is_done("lyle_bunting"), "and the favor finishes")
+
+
 func test_helping_at_a_shop(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)

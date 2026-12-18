@@ -8,10 +8,10 @@ The single source of truth for where the game stands. The lab rewrites it at the
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
 | Gate | **M0: 4 of 7** pass, 1 partly |
-| Build health | (green) Full run 18 Dec on 0.11.10: **978 passed, 0 failed, no error lines**, the new-game smoke test included |
+| Build health | (green) Full run 18 Dec on 0.11.11: **983 passed, 0 failed, no error lines**, the new-game smoke test and year-one simulation included |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 18 Dec 2026 (0.11.10) |
+| Build | 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 18 Dec 2026 (0.11.11) |
 
 ## The road
 
@@ -35,17 +35,19 @@ The milestones proposed in the research report. The milestone list is settled at
 | 3 | Inventory | done |
 | 4 | Review the map | done |
 | 5 | Safety net | now |
-| 6 | Close or cut the 10 unsigned phases | later |
+| 6 | Close or cut the 10 unsigned phases | 1 of 10 (2b) |
 | 7 | Re-order into M1 | later |
 
 ## Waiting on Mark
 
-Mark answered (17 Dec): O5 (save v3) moves after O3 and O2; the save swap fixed now (done, 0.11.8); one fresh start at v3, once only (written into D5). His two new-game blockers are fixed in 0.11.8; the catalog's Send to, which he said to fix now, is in 0.11.9. Nothing open.
+1. **The pack (tuning queue).** What fills it, from Mark's last 16 F9 reports: tools take 8 to 10 of the 18 slots in every one (shovel, hammer, lantern, map, compass, axe, bedroll, binoculars, saw; one slot each), building materials most of the rest (each kind its own slot; window glass stacks only 6). Suggested answer: in the first weekly tuning batch, the pack goes from 18 to 24 slots and window glass stacks to 20; a tool belt that holds tools outside the pack would be a feature, so it goes to Ideas for M1.
+2. **The bug queue's five held items** (Hester's evening scene, the knit cap, the chimney flag, the signs list, Agnes and the library). Suggested answer: hold all five until after M0, as Mark's note says; none is a blocker.
+3. **Glowcap in spring.** No glowcap place can be walked to in spring on any of three seeds (all are past a locked area gate); the lodestone sliver can be, so 2b passes. Suggested answer: leave it (the night magic grows deeper in), and look again at M2's vertical season.
 
 ## Now and next
 
-- **Now:** step 5, the safety net (`TESTING_PLAN.md` T1 to T13). Done: the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10). Left: the Stop hook (the lab can't report "done" with failing tests).
-- **Then:** step 6, close or cut every built phase never signed off (Mark, 18 Dec): 2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework.
+- **Now:** step 5's last piece, the Stop hook (the lab can't report "done" with failing tests). Done: the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10).
+- **Then:** step 6, close or cut every built phase never signed off (Mark, 18 Dec). Done: **2b** (0.11.11). Left: 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework.
 
 ## Milestone gate (M0)
 
@@ -55,28 +57,28 @@ Mark answered (17 Dec): O5 (save v3) moves after O3 and O2; the save swap fixed 
 | [~] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md` (96 systems and pipelines), **signed off by Mark 17 Dec**. No map test yet |
 | [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
 | [x] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Since 0.11.10: every commit runs the data check, the rule scans and the retired-scripts guard, and a commit that changes the game needs a full run (`tools/run_tests.py`) that passed on exactly those files (`.githooks/pre-commit`). The full run holds the tests, the save round-trip tests, the year-one simulation and the new-game smoke test. Each was shown to fail on a planted fault |
-| [ ] | Every built phase never signed off (2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework) marked done against the definition of done, or cut | Step 6, widened by Mark 18 Dec from 2b, 3 and 4. Until then all ten are **not signed off** |
+| [ ] | Every built phase never signed off (2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework) marked done against the definition of done, or cut | Step 6, widened by Mark 18 Dec from 2b, 3 and 4. **1 of 10:** 2b signed off 18 Dec (Mark's decision; `tests/test_m0_2b_magic.gd` passes). The other nine are not signed off |
 | [ ] | The parked specs re-ordered into the M1 list | Step 7. The lab's proposal: `docs/M1_order_proposal.md` (revised 17 Dec after Mark's answers). `ROADMAP.md` then retires |
 | [x] | The status page is live and current | `tools/status/server.py`, port 8090, starts at log-on |
 
 ## Queues
 
-The tracker keeps one mixed list today; splitting it into the four queues is part of M0.
+Since 0.11.11 the tracker (port 8080) keeps the four queues as tabs, each with its rule. Counts are open items.
 
 | Queue | Count | Top items |
 |---|---|---|
-| Bugs | 0 open | Fixed in 0.11.9: a catalog order can be sent to a site. Fixed in 0.11.8: the blank way-to-play cards, the empty catalog, the catalog naming the retired first job, the save swap |
-| Tuning | 0 | |
-| Polish | 1 | Graphics Polish spec (Mark's tag) |
-| Ideas (parked) | 2 | the Northern Line spec (Area 3); the Locations Proposal's unbuilt sites (#155, closed 17 Dec) |
+| Bugs | 5 open, 0 blockers | #177 Hester's evening scene in the bookshop after hours; #178 a knit cap can't be worn; #180 the signs list never removes signs made (all held for after M0). Fixed in 0.11.11: the two blockers, #175 the bunting favor and #176 lost trail |
+| Tuning | 1 | #182 too many items eat pack space (report: Waiting on Mark 1) |
+| Polish | 4, and the Graphics Polish spec | #183 money hard to read (with D13's coins; Mark's reference picture); #184 nightly journal lines repeat; #185 the old jarring music tracks |
+| Ideas (parked) | 3, and 2 older | #187 a postcard board; #188 what comes after dating (beyond v1); #189 park and town feel like two games (M2). Older: the Northern Line spec; the Locations Proposal's unbuilt sites (#155) |
 
 ## Health
 
 | Check | Result |
 |---|---|
-| Tests | (green) Full run 18 Dec on 0.11.10 (`python tools/run_tests.py`, 20.6 min): **978 passed, 0 failed**, ALL TESTS PASSED. A new-game smoke test runs every time (both ways to play, the first morning, every menu). Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
+| Tests | (green) Full run 18 Dec on 0.11.11 (`python tools/run_tests.py`, 24.2 min): **983 passed, 0 failed**, ALL TESTS PASSED. A new-game smoke test runs every time (both ways to play, the first morning, every menu). Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
 | Data check | (green) Passed: 58 tables, 7,337 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
-| Year-one simulation | (green) 18 Dec on 0.11.10: a whole year (112 days) in both ways to play, **0 problems**; 4 of 4 festivals on their days, 4 of 4 save round trips the same. About 40 s a year (`tests/test_year_one.gd`). The ranger waits at the station; the bot playing the year comes later |
+| Year-one simulation | (green) 18 Dec on 0.11.11: a whole year (112 days) in both ways to play, **0 problems**; 4 of 4 festivals on their days, 4 of 4 save round trips the same. About 40 s a year (`tests/test_year_one.gd`). The ranger waits at the station; the bot playing the year comes later |
 | Architecture audit | (amber) First inventory 17 Dec: 96 systems, 24 problems. Reviewed and signed off by Mark 17 Dec; decisions D1 to D13. Most are built in M1 |
 | Rule scans | (amber) Built 18 Dec (`tools/check_rules.py`), as a ratchet: none may go up. Today: D1 writes into another system 152, D2 signals sent for another object 357, D6 words in code 42, numbers in code 759. M1 brings them down |
 
@@ -100,6 +102,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 | Spec in `docs/` | Pillar | Build status |
 |---|---|---|
+| Phase 2b Spec | Big park · Weird | Built; **signed off 18 Dec** (Mark: done for foraging, crafting and skills; the magic slot proved in spring by a test) |
 | Phase 5 Spec | Weird | Built (5a, 0.8.0; fixes 0.8.1, 0.8.2) |
 | Phase 5b Spec | Weird | Built (0.8.4) |
 | Phase 6 Spec | Big park | 6a built (0.9.0); never signed off |
@@ -121,6 +124,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 ## Recent changes
 
+- 18 Dec: 0.11.11. Mark's play test: two blockers fixed, each with a test that failed first (the bunting favor could never finish when a parcel waited too; dug trail disappeared under trees growing back after 7 days; old saves recover both). Phase 2b signed off (a magical ingredient and its refit can be had in spring). The tracker split into four queues; Mark's notes filed; #174 closed.
 - 18 Dec: 0.11.10, step 5: the year-one simulation (both ways to play, 0 problems), save round trips with a bot-made old-save fixture, rule scans for D1, D2 and D6 (a ratchet), and a commit check that blocks a broken commit. Step 6 widened by Mark to every built phase never signed off (ten).
 - 17 Dec: 0.11.9. Mark's answer: the catalog sheet can send an order to a found site's crate (a Send to stamp, Q/E, the carrying fee shown). It was in the game since 0.11.3 but never reachable. A test failed first.
 - 17 Dec: 0.11.8. Mark's two new-game blockers, each with a test that failed first: the way-to-play cards were blank (broken in 0.11.6 by the lab's fix 2); the catalog was an empty table once a site was found (broken in 0.11.3) and named the retired first job (stale since 0.10.25). Nothing else waits on a retired job (a test checks it). The new-game smoke test. The save swap: a whole save is always on disk. Mark's answers on saves recorded (O5 after O3 and O2; D5's one fresh start).

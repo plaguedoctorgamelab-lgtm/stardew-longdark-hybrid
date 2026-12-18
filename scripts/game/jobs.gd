@@ -905,6 +905,9 @@ func _event_matches(key: String, stp: Dictionary, kind: String, data: Dictionary
 		"give_to":
 			return kind == "give_to" and str(stp["person"]) == str(data.get("person", "")) and str(stp["item"]) == str(data.get("item", ""))
 		"collect", "help":
+			# A pickup names its favor: it ticks that favor's step only.
+			if data.has("key") and str(data["key"]) != key:
+				return false
 			return kind == str(stp["kind"]) and str(stp["place"]) == str(data.get("place", ""))
 		# Talking and Favors: company favors finish with Spend time, an
 		# invitation, or a park trip.
@@ -2187,15 +2190,40 @@ func _person_blanks(person: String, extra: Dictionary) -> Dictionary:
 ## each collect step there whose turn has come.
 func collect_here(place: String) -> Array[String]:
 	var out: Array[String] = []
+	for w: Dictionary in collect_waiting(place):
+		out.append(str(w["item"]))
+	return out
+
+
+## The same, with each thing's favor: [{key, item}]. M0 blocker (Mark's play
+## test, 18 Dec): a thing whose collect step was ticked but which never
+## reached the ranger (an old save, from when one pickup ticked every favor
+## waiting there) waits again, so its favor can still finish.
+func collect_waiting(place: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	for k: String in order:
 		if not is_active(k) or str(def(k)["type"]) != "townsfolk":
 			continue
 		var d := def(k)
 		for i in (d["steps"] as Array).size():
 			var stp: Dictionary = d["steps"][i]
-			if str(stp["kind"]) == "collect" and str(stp["place"]) == place and not bool(check(k, i)["done"]) and _earlier_done(k, i):
-				out.append(str(stp["item"]))
+			if str(stp["kind"]) != "collect" or str(stp["place"]) != place or not _earlier_done(k, i):
+				continue
+			if not bool(check(k, i)["done"]) or _collected_but_lost(k, i):
+				out.append({"key": k, "item": str(stp["item"])})
 	return out
+
+
+## A collect step ticked whose thing is still wanted by a later give-to step
+## of the same favor, but which the ranger has nowhere.
+func _collected_but_lost(key: String, i: int) -> bool:
+	var d := def(key)
+	var item := str(d["steps"][i]["item"])
+	for j in range(i + 1, (d["steps"] as Array).size()):
+		var later: Dictionary = d["steps"][j]
+		if str(later["kind"]) == "give_to" and str(later["item"]) == item and not bool(check(key, j)["done"]):
+			return s() != null and s().owned_anywhere(item) == 0
+	return false
 
 
 ## The give-to step of an active favor that wants this item from the ranger

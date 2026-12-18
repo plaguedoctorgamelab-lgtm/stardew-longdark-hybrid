@@ -2612,17 +2612,17 @@ func parcels_waiting() -> Array[String]:
 ## Picks up the next waiting parcel: from Dot's shelf, or the cubby outside
 ## hours. A full pack says so and the parcel waits.
 func collect_parcel(cubby: bool) -> bool:
-	var waiting := parcels_waiting()
+	var waiting := jobs.collect_waiting(POST_OFFICE)
 	if waiting.is_empty():
 		return false
 	if cubby and not favors.cubby_key:
 		message.emit(content.text("po_cubby_locked"))
 		return false
-	var item: String = waiting[0]
+	var item := str(waiting[0]["item"])
 	if backpack.add(item, 1) > 0:
 		message.emit(content.text("msg_no_room"))
 		return false
-	jobs.event("collect", {"place": POST_OFFICE})
+	jobs.event("collect", {"place": POST_OFFICE, "key": str(waiting[0]["key"])})
 	pickup_toast.emit(item, 1)
 	message.emit(content.text("po_from_cubby" if cubby else "po_from_shelf"))
 	return true
@@ -3725,6 +3725,10 @@ func _regrow_trees() -> void:
 	for t: Vector2i in chopped.keys():
 		if clock.absolute_day() - int(chopped[t]) < days:
 			continue
+		# M0 blocker (Mark's play test): never over trail the ranger dug or
+		# boards laid on the stump; the stump stays a stump under them.
+		if dug.has(t) or boardwalk.has(t):
+			continue
 		# Never grow a tree where the ranger stands or the camp is.
 		var here := Rect2(outdoor_pos - size / 2.0, size)
 		if not is_indoors() and here.intersects(Rect2(Vector2(t), Vector2.ONE)):
@@ -3773,6 +3777,16 @@ func land_from_dict(d: Dictionary) -> void:
 		land_changed.emit(t)
 	for e: Array in d.get("boardwalk", []):
 		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
+	_clear_trees_off_trail()
+
+
+## Saves from before 0.11.11, where a stump regrew over dug trail: the tree
+## comes off the trail again (a stump, as the ranger left it).
+func _clear_trees_off_trail() -> void:
+	var trees: Array = tuning.value("axe.trees")
+	for t: Vector2i in dug.keys() + boardwalk.keys():
+		if trees.has(world.object_at(t)) and not chopped.has(t) and not _kept_trees().has(t):
+			_set_chopped(t, clock.absolute_day())
 
 
 func _obstacle_row_for(kind: String) -> Dictionary:

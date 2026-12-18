@@ -58,6 +58,18 @@ textarea { min-height: 70px; resize: vertical; }
 .tag { border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; color: var(--muted); }
 .tag.bug { color: var(--bug); border-color: var(--bug); }
 .tag.feature { color: var(--feature); border-color: var(--feature); }
+.tag.tuning { color: var(--medium); border-color: var(--medium); }
+.tag.polish { color: var(--low); border-color: var(--low); }
+.tag.idea { color: var(--feature); border-color: var(--feature); }
+.tag.blocker { color: var(--accent-ink); background: var(--high); border-color: var(--high); font-weight: 600; }
+.item.p-blocker { border-left-color: var(--high); border-left-width: 9px; }
+.queues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+@media (max-width: 640px) { .queues { grid-template-columns: 1fr 1fr; } }
+.queues button { text-align: left; padding: 8px 10px; }
+.queues button b { display: block; }
+.queues button small { color: var(--muted); }
+.queues button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.qrule { color: var(--muted); font-size: 13px; margin: 0 0 10px; min-height: 1em; }
 .tag.high { color: var(--high); } .tag.medium { color: var(--medium); } .tag.low { color: var(--low); }
 .notes { white-space: pre-wrap; margin-top: 6px; color: var(--ink); font-size: 14px; }
 .item select.status { width: auto; padding: 4px 6px; font-size: 13px; }
@@ -82,7 +94,7 @@ textarea { min-height: 70px; resize: vertical; }
 <body>
 <main>
   <h1>Strange Ranger Tracker</h1>
-  <p class="sub">Bugs and feature requests, and the latest build. Game version now: <span id="ver">…</span> · <a href="/dev">How it's coming along (the plan and every version) &rarr;</a> · <a href="/wiki/">Ranger Wiki &rarr;</a></p>
+  <p class="sub">The four queues (bugs, tuning, polish and parked ideas), and the latest build. Game version now: <span id="ver">…</span> · <a href="/dev">How it's coming along (the plan and every version) &rarr;</a> · <a href="/wiki/">Ranger Wiki &rarr;</a></p>
 
   <section class="card build" id="build"></section>
 
@@ -105,9 +117,11 @@ textarea { min-height: 70px; resize: vertical; }
     </form>
   </section>
 
+  <div class="queues" id="queues"></div>
+  <p class="qrule" id="qrule"></p>
   <div class="filters">
     <input class="search" id="f-q" placeholder="Search">
-    <select id="f-kind"><option value="">All types</option></select>
+    <select id="f-kind"><option value="">All queues</option></select>
     <select id="f-status"><option value="active">Not done</option><option value="">All statuses</option></select>
     <select id="f-priority"><option value="">All priorities</option></select>
   </div>
@@ -118,11 +132,13 @@ textarea { min-height: 70px; resize: vertical; }
 <div class="viewer" id="viewer"><img alt=""></div>
 
 <script>
-let state = { items: [], choices: { kind: [], priority: [], status: [] }, version: "" };
+let state = { items: [], choices: { kind: [], priority: [], status: [] }, rules: {}, version: "" };
+// M0: the four queues (the item's type is its queue).
+const QNAME = { bug: "Bugs", tuning: "Tuning", polish: "Polish", idea: "Ideas (parked)" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CLOSED = ["fixed", "won't fix"];
-const PRANK = { high: 0, medium: 1, low: 2 };
+const PRANK = { blocker: -1, high: 0, medium: 1, low: 2 };
 const SRANK = { "in progress": 0, open: 1, fixed: 2, "won't fix": 3 };
 let openEdit = null;
 let pending = [];   // pictures waiting to go with the next Add
@@ -193,12 +209,17 @@ function render() {
     (!q || [it.title, it.notes, it.fix, it.check, it.who, it.version, it.fixed_in, "#" + it.id].join(" ").toLowerCase().includes(q)));
   items.sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (PRANK[a.priority] - PRANK[b.priority]) || (SRANK[a.status] - SRANK[b.status]) || (b.id - a.id));
   const open = state.items.filter((i) => !CLOSED.includes(i.status));
-  $("counts").textContent = `${open.filter((i) => i.kind === "bug").length} open bugs · ${open.filter((i) => i.kind === "feature").length} open requests · ${state.items.length} in all · showing ${items.length}`;
+  const blockers = open.filter((i) => i.kind === "bug" && i.priority === "blocker").length;
+  const qbtn = (q, name, n, extra) => `<button type="button" data-q="${q}" class="${k === q ? "on" : ""}"><b>${name}</b><small>${n} open${extra}</small></button>`;
+  $("queues").innerHTML = state.choices.kind.map((q) => qbtn(q, QNAME[q] || q, open.filter((i) => i.kind === q).length,
+    q === "bug" && blockers ? ` · ${blockers} blocker${blockers === 1 ? "" : "s"}` : "")).join("") + qbtn("", "Everything", open.length, "");
+  $("qrule").textContent = k && state.rules ? (state.rules[k] || "") : "Four queues, each with its own rule (M0). Pick one to see its rule.";
+  $("counts").textContent = `${state.items.length} in all · showing ${items.length}`;
   $("list").innerHTML = items.length ? items.map(row).join("") : `<div class="empty">Nothing here yet.</div>`;
 }
 
 function row(it) {
-  const sel = (name, list, v) => `<select name="${name}">${list.map((o) => `<option ${o === v ? "selected" : ""} value="${esc(o)}">${esc(o[0].toUpperCase() + o.slice(1))}</option>`).join("")}</select>`;
+  const sel = (name, list, v) => `<select name="${name}">${(list.includes(v) ? list : [v, ...list]).map((o) => `<option ${o === v ? "selected" : ""} value="${esc(o)}">${esc(o[0].toUpperCase() + o.slice(1))}</option>`).join("")}</select>`;
   const fixed = it.status === "fixed";
   return `<div class="item p-${esc(it.priority)} ${CLOSED.includes(it.status) && !fixed ? "closed" : ""} ${fixed ? "is-fixed" : ""} ${openEdit === it.id ? "open-edit" : ""}" data-id="${it.id}">
     <div class="top">
@@ -206,8 +227,8 @@ function row(it) {
       <select class="status" data-act="status" aria-label="Status">${state.choices.status.map((o) => `<option ${o === it.status ? "selected" : ""} value="${esc(o)}">${esc(o[0].toUpperCase() + o.slice(1))}</option>`).join("")}</select>
     </div>
     <div class="tags">
-      <span class="tag ${esc(it.kind)}">${esc(it.kind)}</span>
-      <span class="tag ${esc(it.priority)}">${esc(it.priority)} priority</span>
+      <span class="tag ${esc(it.kind)}">${esc(QNAME[it.kind] || it.kind)}</span>
+      <span class="tag ${esc(it.priority)}">${it.priority === "blocker" ? "blocker" : esc(it.priority) + " priority"}</span>
       ${it.version ? `<span class="tag">found in ${esc(it.version)}</span>` : ""}
       ${it.fixed_in ? `<span class="tag ${fixed ? "fixedtag" : ""}">${fixed ? "✓ " : ""}fixed in ${esc(it.fixed_in)}</span>` : ""}
       ${it.who ? `<span class="tag">from ${esc(it.who)}</span>` : ""}
@@ -316,6 +337,7 @@ document.addEventListener("click", (e) => {
 $("viewer").addEventListener("click", () => $("viewer").classList.remove("show"));
 
 ["f-q", "f-kind", "f-status", "f-priority"].forEach((id) => $(id).addEventListener("input", render));
+$("queues").addEventListener("click", (e) => { const b = e.target.closest("button[data-q]"); if (b) { $("f-kind").value = b.dataset.q; render(); } });
 refresh();
 setInterval(() => { if (openEdit === null && document.activeElement?.closest?.("form") == null) refresh(); }, 30000);
 </script>

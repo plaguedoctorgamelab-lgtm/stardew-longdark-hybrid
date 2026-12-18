@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.11 (18 December 2026): Mark's two play-test blockers fixed, Phase 2b signed off, and the tracker split into four queues (M0)
+
+Each fix had a test that failed first; nothing else in the game changed.
+
+- **The bunting favor can be finished.** With a parcel favor and the bunting both waiting at the post office, one pickup ticked both: the bunting never reached the pack, nothing waited on Dot's counter any more (so X there talked to the mayor), and the mayor could never be given it. Each pickup now ticks only its own favor, and a thing whose pickup was ticked but which the ranger has nowhere (an old save) waits on the counter again, so stuck saves recover. Fixed in `jobs.gd` (`collect_waiting`) and `collect_parcel`; proved by two new tests in `tests/test_favors.gd`.
+- **Dug trail no longer disappears.** A chopped tree grew back after 7 days even where trail had been dug over its stump, covering the trail and blocking it (so a trail toward a site came apart). Trees no longer regrow under dug trail or boardwalk, and on loading, any tree standing on dug trail is taken off it again, so trail lost this way comes back in old saves. Fixed in `game_session.gd`; proved by two new tests in `tests/test_camp_and_jobs.gd`.
+- **Phase 2b signed off** (Mark's decision): done for foraging, crafting and skills. For the magic slot, `tests/test_m0_2b_magic.gd` shows that in a new game's spring the Player Bot can walk to a magical ingredient from the station with no gate opened (three seeds), take it, and make its changed recipe at the workbench; the year-one simulation covers the rest of the year. First of the ten phases in step 6.
+- **The tracker has four queues** (M0's rule): Bugs (ranked by severity, with a new Blocker level), Tuning, Polish and Ideas (parked), as tabs with each queue's rule. Mark's play-test notes are in as items; #174 is closed (fixed in 0.11.6); the next item number no longer repeats #174.
+
 ### 0.11.10 (18 December 2026): the safety net: a year-one simulation, save round trips, rule scans, and a check that blocks a broken commit (M0 step 5)
 
 No change to how the game plays. Each check was shown to fail on a fault planted on purpose.
