@@ -10,7 +10,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "data", "content")
-TABLES = ["items", "foods", "weather_types", "weather_odds", "structures", "landmarks", "jobs", "obstacles", "recipes", "sites", "notes", "text", "spoiler_finds", "spoiler_text", "art_variety", "forage", "skills", "specialties", "magic_variants", "ideas", "spoiler_magic", "facilities", "placeables", "catalog", "income_sources", "visitor_types", "staff_roles", "staff_people", "badger_mischief", "suggestion_cards", "chief_letters", "pads", "spoiler_pads", "spoiler_cards", "job_types", "givers", "job_steps", "rewards", "job_templates", "job_spots", "spoiler_jobs", "spoiler_job_spots", "noticeables", "spoiler_more", "music", "townsfolk", "town_places", "routines", "gift_tastes", "dialogue", "spoiler_dialogue", "shops", "town_interiors", "books", "clothing", "festivals", "town_favors"]
+def table_names(content_dir=None):
+    """The tables are the .json files in data/content/, sorted (O1, D8): a new
+    table is a new file, with no list to keep. The game reads them the same way
+    (ContentDB.table_names in scripts/core/content.gd)."""
+    d = content_dir or CONTENT
+    return sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json"))
 
 
 # O1 (M1): while the content pipeline is rebuilt, no table may change by accident.
@@ -66,6 +71,16 @@ def write_snapshot(accept=None):
 
 
 def main():
+    if "--self-test" in sys.argv:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("text", "o1_new_table"):
+                with open(os.path.join(d, n + ".json"), "w", encoding="utf-8") as f:
+                    json.dump({"rows": [{"id": "a"}]}, f)
+            open(os.path.join(d, "notes.txt"), "w").close()
+            ok = table_names(d) == ["o1_new_table", "text"]
+        print("data check self-test: %s" % ("passed" if ok else "FAILED: a new table file is not found from the folder"))
+        sys.exit(0 if ok else 1)
     if "--snapshot" in sys.argv:
         write_snapshot()
         print("O1 snapshot written: %d tables" % len(content_hashes()))
@@ -77,7 +92,7 @@ def main():
         return
     problems = snapshot_problems()
     data = {}
-    for t in TABLES:
+    for t in table_names():
         path = os.path.join(CONTENT, t + ".json")
         try:
             with open(path, encoding="utf-8") as f:

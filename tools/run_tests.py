@@ -179,6 +179,7 @@ def main():
 
     print("== data check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_data.py")]).returncode == 0
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_data.py"), "--self-test"]).returncode == 0
     print("== bake check")
     ok &= bake_check()
     ok &= ring_one_check()

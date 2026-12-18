@@ -7,7 +7,7 @@ extends RefCounted
 func test_tables_load(t: TestCase) -> void:
 	var c := ContentDB.new()
 	t.check(c.errors.is_empty(), "content loads without errors: %s" % [c.errors])
-	for table in ContentDB.TABLES:
+	for table in ContentDB.table_names():
 		t.check(c.rows(table).size() > 0, "table %s has rows" % table)
 
 
@@ -20,7 +20,7 @@ func test_tuning_loads(t: TestCase) -> void:
 
 func test_ids_unique(t: TestCase) -> void:
 	var c := ContentDB.new()
-	for table in ContentDB.TABLES:
+	for table in ContentDB.table_names():
 		var seen := {}
 		for r: Dictionary in c.rows(table):
 			t.check(not seen.has(r["id"]), "%s id %s unique" % [table, r["id"]])

@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.16 (18 December 2026): O1 piece 2: tables from the folder (M1)
+
+- **The game and the data check find content tables from `data/content/`**: every `.json` file there is a table, so a new table is a new file, with no list to keep. The two hand-kept lists (111 and 58 tables) are gone.
+- The data check now loads all 111 tables (9,585 rows) for its id rules; the per-table rules still cover the same tables until piece 7.
+- Proved by `tests/test_o1_content.gd` (a scratch folder with an unlisted table loads; the game loads exactly the files on disk), `check_data.py --self-test`, and an exported pack, which found 111 tables with no errors.
+
 ### 0.11.15 (18 December 2026): O1 piece 1: the generator chain is gone (M1)
 
 The first piece of O1, One Content Pipeline (`docs/O1 One Content Pipeline Spec.md`). Content is now edited in its table (D8). No change to play.
