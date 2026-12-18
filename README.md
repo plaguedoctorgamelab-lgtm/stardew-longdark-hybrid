@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.17 (18 December 2026): O1 piece 3: content mistakes stop a debug boot (M1)
+
+- **A debug build stops at once on a content mistake**, with a message naming each table and row (for example "table fortune row 23 has duplicate id intro"). It shows a box in a window, and in a headless run it just quits (exit 1). Release builds are unchanged.
+- Content mistakes it catches: a file that doesn't parse, a table with no rows, a row with no id, and a duplicate id. Broken references between tables come with the data-check rules in piece 7.
+- Proved by `tests/test_o1_content.gd` (a broken scratch folder) and by a real boot with one table broken for a moment and then restored: exit 1 with the message. Sound content boots as before.
+
 ### 0.11.16 (18 December 2026): O1 piece 2: tables from the folder (M1)
 
 - **The game and the data check find content tables from `data/content/`**: every `.json` file there is a table, so a new table is a new file, with no list to keep. The two hand-kept lists (111 and 58 tables) are gone.

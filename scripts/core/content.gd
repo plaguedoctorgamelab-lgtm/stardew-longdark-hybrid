@@ -35,8 +35,10 @@ static func table_names(dir: String = CONTENT_DIR) -> Array[String]:
 func _load_table(dir: String, table: String) -> void:
 	var file_path := dir + table + ".json"
 	var text := FileAccess.get_file_as_string(file_path)
-	var parsed: Variant = JSON.parse_string(text)
-	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("rows"):
+	var json := JSON.new()
+	var parsed: Variant = json.data if json.parse(text) == OK else null
+	# A file that doesn't parse, or a table with no rows, loaded nothing (O1).
+	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("rows") or ((parsed as Dictionary)["rows"] as Array).is_empty():
 		errors.append("table %s did not load" % table)
 		tables[table] = []
 		index[table] = {}
@@ -44,14 +46,24 @@ func _load_table(dir: String, table: String) -> void:
 	var rows: Array = parsed["rows"]
 	tables[table] = rows
 	var by_id := {}
-	for row: Dictionary in rows:
+	for n in rows.size():
+		var row: Dictionary = rows[n]
 		var id := str(row.get("id", ""))
 		if id.is_empty():
-			errors.append("table %s has a row with no id" % table)
+			errors.append("table %s row %d has no id" % [table, n + 1])
 		elif by_id.has(id):
-			errors.append("table %s has duplicate id %s" % [table, id])
+			errors.append("table %s row %d has duplicate id %s" % [table, n + 1, id])
 		by_id[id] = row
 	index[table] = by_id
+
+
+## O1 (acceptance 5): a content mistake stops a debug boot at once. The lab's
+## message, one mistake a line, naming each table and row; empty when the
+## content is sound. main.gd shows it and quits.
+static func boot_stop_message(c: ContentDB) -> String:
+	if c.errors.is_empty():
+		return ""
+	return "\n".join(PackedStringArray([c.CONTENT_DIR] + c.errors))
 
 
 func rows(table: String) -> Array:

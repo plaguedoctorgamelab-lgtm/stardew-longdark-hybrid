@@ -78,6 +78,13 @@ func _ready() -> void:
 	Settings.apply_window()
 	ui_theme = _make_theme()
 	session = GameSession.new()
+	# O1: a content mistake stops a debug build at once, naming table and row.
+	if OS.is_debug_build() and not ContentDB.boot_stop_message(session.content).is_empty():
+		push_error(ContentDB.boot_stop_message(session.content))
+		if DisplayServer.get_name() != "headless":   # a box to click; a headless run just stops
+			OS.alert(ContentDB.boot_stop_message(session.content))
+		get_tree().quit(1)
+		return
 	music = Music.new()
 	add_child(music)
 	music.setup(session.content, session.tuning)
