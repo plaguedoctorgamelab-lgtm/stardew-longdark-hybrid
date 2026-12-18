@@ -157,6 +157,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.14 (18 December 2026): M0 signed off; the status page fixed and checked (M1)
+
+Mark signed off M0 on 18 Dec, and M1, Foundation, begins (`docs/M1 Foundation.md`); the system map test moved to M1, built alongside O1. No change to play.
+
+- **The status page showed no "you are here" after the step 7 update.** The road read a milestone's status only when it was exactly "now", so "now: waiting for Mark's sign-off" drew M0 as later. The page now reads the first word, and the server wasn't running; it was started again.
+- **A check that STATUS.md still draws the page** (`python -I tools/status/server.py --check`): the road must be there with exactly one milestone now and known statuses, the gate and step tables must read, and the page must draw. It runs on every commit (`.githooks/pre-commit`) and at the end of every lab turn (the Stop hook blocks until it's fixed). Shown to catch five planted breaks.
+
 ### 0.11.13 (18 December 2026): step 5 done: the Stop hook (M0)
 
 The last piece of the safety net: the lab can't report "done" while the tests fail. No change to play.

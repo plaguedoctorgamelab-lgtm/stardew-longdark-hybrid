@@ -7,7 +7,7 @@ The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab
 - Every overhaul that is needed is finished.
 - The rule scans (`tools/check_rules.py`) reach **zero** for D1 owner writes, D2 borrowed signals and words in code. Numbers in code come down to a short list Mark approves.
 - No file is over about 1,500 lines.
-- The system map test passes.
+- The system map test passes. It moved here from M0's gate at Mark's sign-off (18 Dec) and is built early, alongside O1: every system on `docs/SYSTEM_MAP.md` is found in the code, and every system in the code is on the map.
 
 ## The order (approved as proposed)
 
@@ -26,7 +26,7 @@ The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab
 
 | Overhaul | Must? | Estimate | Started | Status |
 |---|---|---|---|---|
-| O1 One content pipeline | when needed | set before it starts | | next |
+| O1 One content pipeline (with the system map test) | when needed | set before it starts | | next |
 | O3 Split GameSession (D3 first) | must | set before it starts | | |
 | O2 One Place | when needed | set before it starts | | |
 | O5 Save discipline | when needed | set before it starts | | |

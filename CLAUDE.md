@@ -5,8 +5,9 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 ## Where things stand
 
 - **[STATUS.md](STATUS.md)** is the single source of truth: milestone, gate, what waits on Mark, queues, health. Read it at the start of every session and rewrite it at the end. The read-only status page (`tools/status/server.py`, port 8090) shows it.
-- **Milestone M0, Stabilize and Map (from 17 Dec 2026): feature freeze.** No new features until Mark signs off M0. Blocker bugs only (crash, lost save, stuck favor), and the fixes Mark lists. Ideas go to the Ideas queue in STATUS.md.
-- The plan is `docs/M0 Stabilize and Map.md`; the design is `docs/Game Bible.md`. Specs live in Mark's Design Documents; `docs/` holds copies (D10).
+- **Milestone M1, Foundation (from 18 Dec 2026; M0 signed off).** The plan is `docs/M1 Foundation.md`: overhauls O1, O3, O2, O5, O4, O6, each estimated on the status page before it starts (stop and ask Mark at half again over or past a week), each followed by a check build and one thing Mark will feel. Blockers any time; other features only when Mark asks. Ideas go to the Ideas queue in STATUS.md.
+- STATUS.md must keep drawing the status page: `python -I tools/status/server.py --check` (the commit hook and the Stop hook run it).
+- The design is `docs/Game Bible.md`. Specs live in Mark's Design Documents; `docs/` holds copies (D10).
 
 ## Before you change anything
 

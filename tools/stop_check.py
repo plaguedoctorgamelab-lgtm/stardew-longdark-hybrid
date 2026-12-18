@@ -10,6 +10,10 @@ the game files on disk (the fingerprint tools/commit_check.py uses):
   disk hasn't been tested yet.
 - Otherwise (the last run passed on exactly these files, or there is no record): nothing.
 
+First of all it checks that STATUS.md still draws the status page (tools/status/server.py,
+check(); Mark, 18 Dec): if it doesn't, the stop is blocked with what is wrong, so the page
+can't break silently.
+
 It never runs the tests itself (a full run is about 25 minutes). It blocks once per stop: when
 Claude Code says a Stop hook already blocked this stop (stop_hook_active), it lets it go, so the
 lab can never be trapped. Any error lets the stop go too.
@@ -24,12 +28,20 @@ import tempfile
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 import commit_check  # noqa: E402
+sys.path.insert(0, os.path.join(TOOLS, "status"))
+import server as status_page  # noqa: E402
 
 
-def decide(hook_input, last_run, current):
-    """The hook's answer as a dict (empty = say nothing). last_run is the record or None."""
+def decide(hook_input, last_run, current, status_problems=()):
+    """The hook's answer as a dict (empty = say nothing). last_run is the record or None;
+    status_problems is what status_page.check() found in STATUS.md."""
     if hook_input.get("stop_hook_active"):
         return {}
+    if status_problems:
+        return {"decision": "block",
+                "reason": "STATUS.md no longer draws the status page properly: %s. Fix STATUS.md "
+                          "(python -I tools/status/server.py --check) before ending the turn."
+                          % "; ".join(status_problems)}
     if not last_run:
         return {}
     tested = last_run.get("fingerprint") or ""
@@ -65,7 +77,9 @@ def main():
     try:
         raw = sys.stdin.read()
         hook_input = json.loads(raw) if raw.strip() else {}
-        out = decide(hook_input, read_last_run(commit_check.LAST_RUN), commit_check.fingerprint())
+        with open(status_page.STATUS, encoding="utf-8") as f:
+            problems = status_page.check(f.read())
+        out = decide(hook_input, read_last_run(commit_check.LAST_RUN), commit_check.fingerprint(), problems)
     except Exception as e:  # never trap the lab
         out = {"systemMessage": "Stop check could not run: %s" % e}
     if out:
@@ -86,12 +100,22 @@ def self_test():
         ("no record: nothing", {}, None, fp, lambda o: o == {}),
         ("failing filtered run names its filter", {}, dict(failed, filter="test_m0"), fp, lambda o: "run_tests.py test_m0" in o.get("reason", "")),
     ]
+    cases = [c + ((),) for c in cases] + [
+        ("a broken status page blocks", {}, passed, fp, lambda o: o.get("decision") == "block" and "road" in o["reason"], ["the road is empty"]),
+        ("a broken status page, second stop goes", {"stop_hook_active": True}, passed, fp, lambda o: o == {}, ["the road is empty"]),
+    ]
     bad = 0
-    for name, hin, rec, cur, ok in cases:
-        out = decide(hin, rec, cur)
+    for name, hin, rec, cur, ok, sp in cases:
+        out = decide(hin, rec, cur, sp)
         if not ok(out):
             bad += 1
             print("stop_check self-test FAILED: %s -> %s" % (name, out))
+    # The real check finds a planted break in a copy of today's STATUS.md, and none in the file itself.
+    with open(status_page.STATUS, encoding="utf-8") as f:
+        md = f.read()
+    if status_page.check(md) or not status_page.check(md.replace("## The road", "## The roads")):
+        bad += 1
+        print("stop_check self-test FAILED: the status page check should pass on STATUS.md and fail with no road")
     # A record that can't be read counts as no record.
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "last.json")
@@ -100,7 +124,7 @@ def self_test():
         if read_last_run(p) is not None or read_last_run(os.path.join(d, "none.json")) is not None:
             bad += 1
             print("stop_check self-test FAILED: an unreadable record should read as None")
-    print("stop_check self-test: %d of %d passed" % (len(cases) + 1 - bad, len(cases) + 1))
+    print("stop_check self-test: %d of %d passed" % (len(cases) + 2 - bad, len(cases) + 2))
     return 1 if bad else 0
 
 

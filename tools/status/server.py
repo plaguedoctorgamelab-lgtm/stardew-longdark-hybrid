@@ -117,6 +117,15 @@ def render(md):
 
 
 GRAPHIC_SECTIONS = ("The road", "M0 steps")
+STATUSES = ("done", "now", "next", "later")
+GATE_MARKS = ("[x]", "[~]", "[ ]")
+
+
+def status_word(text):
+    """'now: waiting for sign-off' -> 'now'. The first word decides; anything else reads as later."""
+    m = re.match(r"\s*([A-Za-z]+)", text or "")
+    w = m.group(1).lower() if m else ""
+    return w if w in STATUSES else "later"
 
 
 def sections(md):
@@ -163,10 +172,10 @@ def graphic_html(md):
         out.append("<h2>Where we are</h2><div class=\"track\">")
         for i, r in enumerate(road):
             name = r[0]
-            status = (r[1] if len(r) > 1 else "").lower()
+            status = r[1] if len(r) > 1 else ""
             prog = r[2] if len(r) > 2 else ""
             code, _, title = name.partition(" ")
-            cls = {"done": "done", "now": "now", "next": "next"}.get(status, "later")
+            cls = status_word(status)
             here = '<div class="here">you are here</div>' if cls == "now" else ""
             out.append('<div class="stop %s">%s<div class="node">%s</div><div class="lbl">%s</div><div class="sub">%s</div></div>'
                        % (cls, here, html.escape(code), html.escape(title), html.escape(prog or status)))
@@ -183,12 +192,11 @@ def graphic_html(md):
         out.append('<h3>The seven steps of M0</h3><div class="steps">')
         for r in steps:
             num, name = r[0], r[1] if len(r) > 1 else ""
-            status = (r[2] if len(r) > 2 else "").lower()
-            cls = {"done": "done", "now": "now", "next": "next"}.get(status, "later")
+            cls = status_word(r[2] if len(r) > 2 else "")
             mark = {"done": "&#10003; done", "now": "&#9654; now", "next": "next"}.get(cls, "later")
             out.append('<div class="step %s"><b>%s</b> %s<span>%s</span></div>' % (cls, html.escape(num), html.escape(name), mark))
         out.append("</div>")
-        done = sum(1 for r in steps if len(r) > 2 and r[2].lower() == "done")
+        done = sum(1 for r in steps if len(r) > 2 and status_word(r[2]) == "done")
         out.append('<p class="note">%d of %d steps done. The gate bar counts the sign-off items; a step can be done while its gate item still waits for review.</p>' % (done, len(steps)))
     out.append("</section>")
     return "\n".join(out)
@@ -314,6 +322,47 @@ class Handler(BaseHTTPRequestHandler):
         pass   # quiet, and safe under pythonw (no console)
 
 
+def check(md):
+    """What would make the page wrong or blank, as a list of problems (empty = fine).
+    Run after every STATUS.md change: by the commit hook and the lab's Stop hook
+    (python -I tools/status/server.py --check)."""
+    problems = []
+    try:
+        body = render(strip_sections(md, GRAPHIC_SECTIONS))
+        pic = graphic_html(md)
+    except Exception as e:  # the page would fail to draw
+        return ["the page fails to draw: %s: %s" % (type(e).__name__, e)]
+    sec = sections(md)
+    if not md.lstrip().startswith("# "):
+        problems.append("STATUS.md must start with its '# ' title")
+    if not table_rows(sec.get("At a glance", [])):
+        problems.append("the 'At a glance' table is missing or empty")
+    road = table_rows(sec.get("The road", []))
+    if not road:
+        problems.append("'The road' table is missing or empty, so the page draws no road")
+    for r in road:
+        st = r[1] if len(r) > 1 else ""
+        if not re.match(r"\s*(%s)\b" % "|".join(STATUSES), st, re.I):
+            problems.append("road row '%s': status '%s' must start with one of %s" % (r[0], st, ", ".join(STATUSES)))
+    n_now = sum(1 for r in road if len(r) > 1 and status_word(r[1]) == "now")
+    if road and n_now != 1:
+        problems.append("the road must have exactly one milestone marked now (it has %d), or nothing shows 'you are here'" % n_now)
+    gate_key = next((k for k in sec if k.startswith("Milestone gate")), None)
+    gate = table_rows(sec.get(gate_key, [])) if gate_key else []
+    if not gate:
+        problems.append("the 'Milestone gate' table is missing or empty, so the page draws no gate bar")
+    for r in gate:
+        if r[0].lower() not in GATE_MARKS:
+            problems.append("gate row '%s': its first cell must be one of %s" % ((r[1] if len(r) > 1 else r[0])[:50], " ".join(GATE_MARKS)))
+    for r in table_rows(sec.get("M0 steps", [])):
+        st = r[2] if len(r) > 2 else ""
+        if not re.match(r"\s*(%s)\b" % "|".join(STATUSES), st, re.I):
+            problems.append("step %s: status '%s' must start with one of %s" % (r[0], st, ", ".join(STATUSES)))
+    if "<h2>" not in body:
+        problems.append("the page has no sections ('## ' headings)")
+    return problems
+
+
 def main():
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     if sys.stdout:
@@ -324,4 +373,12 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        with open(STATUS, encoding="utf-8") as f:
+            found = check(f.read())
+        for p in found:
+            print("status page check FAILED: " + p)
+        if not found:
+            print("status page check passed")
+        sys.exit(1 if found else 0)
     main()

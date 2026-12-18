@@ -1,4 +1,6 @@
 #!/bin/sh
 # M0 step 5: block a broken commit (tools/commit_check.py). Turned on with
 #   git config core.hooksPath .githooks
+# First: STATUS.md must still draw the status page (Mark, 18 Dec).
+python -I tools/status/server.py --check || exit 1
 exec python -I tools/commit_check.py
