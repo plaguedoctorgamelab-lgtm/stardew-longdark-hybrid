@@ -286,7 +286,42 @@ def m0_text():
     print("M0 blocker B: %d catalog lines name Clear the Storm Mess" % len(M0_TEXT))
     print("M0 send to site: %d catalog lines for the Send to stamp" % len(M0_SEND_TEXT))
 
+# M0 tuning batch 1 (Mark, 18 Dec, answer 1 on tracker #182): the pack fills
+# with tools (8 to 10 of 18 slots in his last 16 F9 reports), so the plain
+# pack goes from 18 to 24 slots, and window glass stacks to 20 (was 6).
+M0_TUNE_BUILD = "0.11.12"
+M0_PACK_SLOTS = 24
+M0_STACKS = {"window_glass": 20}
+# M0 blocker (0.11.12, found by test_m0_sites): the Wisp Fen site's spot sits in
+# a ring of fen five tiles deep; no trail could come within the four tiles
+# that count as reached, so the site could never open. Boardwalks go on fen.
+M0_BOARDWALK_ON_ADD = ["fen"]
+
+
+def m0_tuning():
+    tp = os.path.join(ROOT, "data", "tuning", "tuning.json")
+    with open(tp, encoding="utf-8") as f:
+        raw = f.read()
+    tn = json.loads(raw)
+    tn["storage"]["backpack_slots"] = M0_PACK_SLOTS
+    for g in M0_BOARDWALK_ON_ADD:
+        if g not in tn["trail"]["boardwalk_on"]:
+            tn["trail"]["boardwalk_on"].append(g)
+    indent = 1 if raw.startswith("{\n \"") else 2
+    with open(tp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(tn, f, indent=indent, ensure_ascii=False)
+        f.write("\n")
+    d = load("items")
+    for r in d["rows"]:
+        if r["id"] in M0_STACKS:
+            r["stack"] = M0_STACKS[r["id"]]
+            r[M0_EDIT] = M0_TUNE_BUILD
+    save("items", d)
+    print("M0 tuning batch 1: pack %d slots, %s" % (M0_PACK_SLOTS, ", ".join("%s stacks %d" % kv for kv in M0_STACKS.items())))
+
+
 if __name__ == "__main__":
     main()
     m0_mysteries()
     m0_text()
+    m0_tuning()

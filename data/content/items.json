@@ -118,8 +118,9 @@
    "id": "window_glass",
    "name": "item_window_glass",
    "kind": "material",
-   "stack": 6,
-   "icon": "item_window_glass"
+   "stack": 20,
+   "icon": "item_window_glass",
+   "_m0_edit": "0.11.12"
   },
   {
    "id": "saw",

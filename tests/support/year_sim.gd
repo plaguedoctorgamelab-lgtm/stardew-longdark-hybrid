@@ -31,7 +31,7 @@ func _init(seed_value: int = 2026, mode: String = "job") -> void:
 	if not s.enter_building("ranger_station"):
 		problems.append("the ranger can't go into the station on day one")
 	s.message.connect(_on_message)
-	record = {"days": 0, "festivals": [], "weather": {}, "round_trips": 0, "lines": 0, "repeats": 0}
+	record = {"days": 0, "festivals": [], "auroras": [], "events": [], "weather": {}, "round_trips": 0, "lines": 0, "repeats": 0}
 	_last_abs = _abs_minute()
 
 
@@ -68,12 +68,27 @@ func run(days: int = -1, sleep_at: int = 1320) -> Array[String]:
 		var day_before := s.clock.absolute_day()
 		var festival := str(s.festivals.today().get("id", ""))
 		var festival_on := false
+		# M0 step 6 (Mark, 18 Dec): aurora nights and calendar events.
+		var aurora_day := s.creatures.aurora_on(day_before)
+		var aurora_seen := false
+		for r: Dictionary in s.content.rows("calendar_events"):
+			if r.has("season") and s.creatures._event_today(str(r["id"])):
+				(record["events"] as Array).append("%s:%s" % [r["id"], s.clock.season_name()])
 		_said_today = {}
 		while s.clock.minute < sleep_at and not s.clock.is_day_over():
 			s.process(per_step)
 			_check_step()
 			if festival != "" and s.festivals.on_now():
 				festival_on = true
+			if s.creatures.aurora_now():
+				aurora_seen = true
+		if aurora_day:
+			if aurora_seen:
+				(record["auroras"] as Array).append(s.clock.season_name())
+			else:
+				_problem("an aurora night (day %d) never showed after dusk" % day_before)
+		elif aurora_seen:
+			_problem("an aurora showed on day %d, not an aurora night" % day_before)
 		if festival != "":
 			if festival_on:
 				(record["festivals"] as Array).append(festival)

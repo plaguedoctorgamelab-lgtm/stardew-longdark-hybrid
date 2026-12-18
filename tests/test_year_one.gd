@@ -12,6 +12,13 @@ func test_a_year_runs_with_nothing_wrong(t: TestCase) -> void:
 		t.equal(sim.s.clock.year, 2, "%s: spring of year two" % mode)
 		t.equal(int(sim.record["round_trips"]), 4, "%s: the save round-tripped at each season's end" % mode)
 		t.equal((sim.record["festivals"] as Array).size(), sim.s.content.rows("festivals").size(), "%s: every festival was on its day" % mode)
+		# M0 step 6 (Mark, 18 Dec): aurora nights and calendar events.
+		var auroras: Array = sim.record["auroras"]
+		var per: Array = sim.s.tuning.value("aurora.per_year")
+		t.check(auroras.size() >= int(per[0]) and auroras.size() <= int(per[1]), "%s: %d aurora nights, each seen after dusk (%s)" % [mode, auroras.size(), auroras])
+		t.check(auroras.has("winter"), "%s: one of them in winter" % mode)
+		var dated := sim.s.content.rows("calendar_events").filter(func(r: Dictionary) -> bool: return r.has("season"))
+		t.equal((sim.record["events"] as Array).size(), dated.size(), "%s: every dated calendar event came on its day (%s)" % [mode, sim.record["events"]])
 		t.equal(problems.size(), 0, "%s: no problems: %s" % [mode, problems.slice(0, 8)])
 		_report(mode, sim, problems)
 

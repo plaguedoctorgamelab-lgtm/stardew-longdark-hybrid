@@ -157,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.12 (18 December 2026): step 6 done: every built phase signed off, the first tuning batch, a stuck site fixed (M0)
+
+Mark's decisions of 18 Dec: Phases 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework are done for what he has played, each signed off once its checks pass. They all pass, so step 6 is done (10 of 10, with 2b in 0.11.11).
+
+- **The first tuning batch** (Mark's yes): the pack holds 24 things, not 18 (old saves grow to 24), and window glass stacks to 20, not 6. Written at the top of the content chain (`tools/gen_site_jobs.py`, `m0_tuning`).
+- **A blocker found and fixed: a far-bank site could never open.** The new site test found that one site's spot sits in a ring of fen five tiles deep. Fen could be neither dug nor boardwalked, and trail must come within four tiles, so the site could never be joined by trail. Boardwalks now go on fen as well as bog and shallows (tracker #194; the test failed first).
+- **Phase 4's checks** (`tests/test_m0_phase4.gd`): every romance goes from the bouquet to dating, with its tenth-heart event ready; every station upgrade can be bought at the carpenter's, is built after its days and shows in the station.
+- **Phase 5 and 5b's checks** (`tests/test_m0_creatures.gd`): each of the nine creatures is met through its own trigger and settled, every step done through the creature's own handlers, and its hours near and paw hearts earned a day at a time (no fact or point set by hand). The year-one simulation now also checks every aurora night shows after dusk (two or three a year, one in winter) and every dated calendar event comes on its day.
+- **The Phase 6 group's check** (`tests/test_m0_sites.gd`): in one park with every gate open, trail can be laid from the station to all 27 land sites, and each is found at its door, mapped with X, joined by trail, repaired, signed and declared open; the three islands are found over winter's ice.
+- **The tracker:** Mark's answers filed: two tuning items (trash and early wear; animals at the gate and in the forest) and two ideas (a tool belt for M1; a short scene before each big magical first, for M2).
+
 ### 0.11.11 (18 December 2026): Mark's two play-test blockers fixed, Phase 2b signed off, and the tracker split into four queues (M0)
 
 Each fix had a test that failed first; nothing else in the game changed.

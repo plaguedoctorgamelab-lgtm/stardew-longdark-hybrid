@@ -6,7 +6,7 @@ extends RefCounted
 func test_the_packs(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.park.money.earn(0, "test", 5000)
-	t.equal(s.backpack.size(), 18, "the pack starts at 18 slots")
+	t.equal(s.backpack.size(), s.tuning.integer("storage.backpack_slots"), "the pack starts at its tuned size (24 since 0.11.12)")
 	var ids := s.shops.buy_options("outfitters").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(ids.has("buy:pack_frame_kit"), "the Outfitters sells the pack frame")
 	t.check(not ids.has("buy:expedition_pack"), "but not the expedition pack before the frame")
