@@ -7,11 +7,12 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
+| Overhaul | **O1 one content pipeline: specced, estimate 5 lab days** (stop and ask at 7.5 or one week). Waiting for Mark's read |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 18 Dec on 0.11.14: **997 passed, 0 failed, no error lines**, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
 | Build | 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 18 Dec 2026 (0.11.14) |
+| Last update | 18 Dec 2026 (O1 specced, on 0.11.14) |
 
 ## The road
 
@@ -40,11 +41,11 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-Nothing. Mark signed off M0 on 18 Dec and moved the system map test to M1, built early alongside O1.
+1. **The O1 spec and its estimate** (`docs/O1 One Content Pipeline Spec.md`, sent 18 Dec): **5 lab days**, with four questions, each with a suggested answer (one file per table; words in code to zero inside O1; delete the old scripts; the #190/#191 tuning batch comes after O1).
 
 ## Now and next
 
-- **Now:** M1 Foundation, starting with O1 (one content pipeline) and the system map test beside it. O1's spec and estimate come first and go on this page before work starts; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
+- **Now:** M1 Foundation. **O1 (one content pipeline, with the system map test) is specced, with an estimate of 5 lab days**. If it reaches 7.5 lab days or one calendar week, the lab stops and asks Mark: carry on, shrink, or drop. It starts when Mark has read the spec; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
@@ -127,6 +128,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 - 18 Dec: 0.11.12, step 6 done. Mark's decisions: 3, 4, 5, 5b, 6, 6b, 6c, Region Development and the Site Jobs Rework signed off once their checks passed, and they all pass (romance to dating and every station upgrade; every creature met and settled; aurora nights and calendar events in the year simulation; every site found and opened). The site test found a far-bank site that could never be joined by trail: boardwalks now go on fen (#194, a test that failed first). The first tuning batch: the pack holds 24, window glass stacks to 20. Mark's answers filed in the tracker (#190 to #193).
 
 - 18 Dec: 0.11.11. Mark's play test: two blockers fixed, each with a test that failed first (the bunting favor could never finish when a parcel waited too; dug trail disappeared under trees growing back after 7 days; old saves recover both). Phase 2b signed off (a magical ingredient and its refit can be had in spring). The tracker split into four queues; Mark's notes filed; #174 closed.
+- 18 Dec: O1 specced (`docs/O1 One Content Pipeline Spec.md`): estimate 5 lab days. The survey found the chain is a no-op today (run from its top, nothing in `data/` changed), so freezing the tables costs nothing; 40 generator scripts, the data check covering 58 of 111 tables, 42 words in code.
 - 18 Dec: 0.11.14, **M0 signed off by Mark**; the system map test moves to M1, built alongside O1. The status page drew no "you are here" after the step 7 update (a road status of "now: waiting..." read as later); fixed, and a check now runs on every commit and at the end of every lab turn (`python -I tools/status/server.py --check`).
 - 18 Dec: step 7 done (documents only, on 0.11.13): Mark's decisions recorded in `docs/M1 Foundation.md` (the proposal, renamed): M1 is now Foundation, with its done list; the order O1, O3, O2, O5, O4, O6, O3 and O4 musts; alternate each overhaul with something Mark will feel, a check build after each, time boxes shown here; every parked spec decided. `ROADMAP.md` retired to `docs/retired/`, a pointer left in its place.
 - 18 Dec: 0.11.13, step 5 done: the Stop hook. When the lab is about to end its turn it reads the last test run; a run that failed on exactly the files on disk blocks the stop and names the failing tests; changed files bring a note that the work is untested. Its self-test runs in every full run.
