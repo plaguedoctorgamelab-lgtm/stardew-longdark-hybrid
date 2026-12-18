@@ -8,10 +8,10 @@ The single source of truth for where the game stands. The lab rewrites it at the
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
 | Gate | **M0: 3 of 7** pass, 2 partly |
-| Build health | (green) Full run 17 Dec on 0.11.8: **969 passed, 0 failed, no error lines**, the new-game smoke test included |
+| Build health | (green) Full run 17 Dec on 0.11.9: **970 passed, 0 failed, no error lines**, the new-game smoke test included |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.8 (17 Dec): Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 17 Dec 2026 (0.11.8) |
+| Build | 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 17 Dec 2026 (0.11.9) |
 
 ## The road
 
@@ -40,9 +40,7 @@ The milestones proposed in the research report. The milestone list is settled at
 
 ## Waiting on Mark
 
-Mark answered (17 Dec): O5 (save v3) moves after O3 and O2; the save swap fixed now (done, 0.11.8); one fresh start at v3, once only (written into D5). His two new-game blockers are fixed in 0.11.8. Open now, with a suggested answer:
-
-1. Choosing where a catalog order goes ("send it to" a found site, from the Site Jobs Rework) has never been reachable in the real game: the catalog sheet has no control for it, so orders always go to the station shelf. Site jobs still work (supplies are carried out from the station). **Suggested: fix it now with a failing test first: a "Send to" stamp on the catalog sheet, opening the list of places.**
+Mark answered (17 Dec): O5 (save v3) moves after O3 and O2; the save swap fixed now (done, 0.11.8); one fresh start at v3, once only (written into D5). His two new-game blockers are fixed in 0.11.8; the catalog's Send to, which he said to fix now, is in 0.11.9. Nothing open.
 
 ## Now and next
 
@@ -67,7 +65,7 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Queue | Count | Top items |
 |---|---|---|
-| Bugs | 1 open, 0 blockers | Open: a catalog order can't be sent to a site (question 1). Fixed in 0.11.8: the blank way-to-play cards, the empty catalog, the catalog naming the retired first job, the save swap |
+| Bugs | 0 open | Fixed in 0.11.9: a catalog order can be sent to a site. Fixed in 0.11.8: the blank way-to-play cards, the empty catalog, the catalog naming the retired first job, the save swap |
 | Tuning | 0 | |
 | Polish | 1 | Graphics Polish spec (Mark's tag) |
 | Ideas (parked) | 2 | the Northern Line spec (Area 3); the Locations Proposal's unbuilt sites (#155, closed 17 Dec) |
@@ -76,8 +74,8 @@ The tracker keeps one mixed list today; splitting it into the four queues is par
 
 | Check | Result |
 |---|---|
-| Tests | (green) Full run 17 Dec on 0.11.8 (`python tools/run_tests.py`, 19.4 min): **969 passed, 0 failed**, ALL TESTS PASSED. A new-game smoke test runs every time (both ways to play, the first morning, every menu). Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
-| Data check | (green) Passed: 58 tables, 7,334 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
+| Tests | (green) Full run 17 Dec on 0.11.9 (`python tools/run_tests.py`, 18.4 min): **970 passed, 0 failed**, ALL TESTS PASSED. A new-game smoke test runs every time (both ways to play, the first morning, every menu). Since 0.11.6 nothing is excused by name; the noise list holds only Godot's exact exit-report lines and one test's broken save |
+| Data check | (green) Passed: 58 tables, 7,337 rows. Bake, area-wall and wiki checks passed (780 pages, 0 problems) |
 | Year-one simulation | (red) Not built yet. The Player Bot (0.11.2) plays from a new game on demand and has reached half of Lantern Meadows; it is not a year run. It counts as safety-net work (step 5) |
 | Architecture audit | (amber) First inventory 17 Dec: 96 systems, 24 problems. Reviewed and signed off by Mark 17 Dec; decisions D1 to D13. Most are built in M1 |
 | Rule scans | (red) None yet (step 5) |
@@ -123,6 +121,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 
 ## Recent changes
 
+- 17 Dec: 0.11.9. Mark's answer: the catalog sheet can send an order to a found site's crate (a Send to stamp, Q/E, the carrying fee shown). It was in the game since 0.11.3 but never reachable. A test failed first.
 - 17 Dec: 0.11.8. Mark's two new-game blockers, each with a test that failed first: the way-to-play cards were blank (broken in 0.11.6 by the lab's fix 2); the catalog was an empty table once a site was found (broken in 0.11.3) and named the retired first job (stale since 0.10.25). Nothing else waits on a retired job (a test checks it). The new-game smoke test. The save swap: a whole save is always on disk. Mark's answers on saves recorded (O5 after O3 and O2; D5's one fresh start).
 - 17 Dec: 0.11.7, fix 6: every mystery piece can be found. Before, 15 of 25 (one mystery could never begin); now 25 of 25, a test each. Seven pieces are now someone's "!" opening line; Gus's comes a few days after he's asked.
 - 17 Dec: 0.11.6, M0 step 4 done. Mark signed off the system map; his decisions are records D1 to D13 (`docs/decisions/`); `CLAUDE.md` shortened. Fixes, each with a test that failed first: a plain chat at a shop counter opened no talk (found once the name excuses were removed); an item dropped in town landed at the park gate; "my note came down" was used up before it was said; four old scripts now refuse to run; no test is excused by name, three setup-less tests fail properly, the noise filters are narrowed and the import step is checked. `docs/M1_order_proposal.md` maps O1 to O6 onto the decisions.

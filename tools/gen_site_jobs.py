@@ -260,14 +260,31 @@ M0_TEXT = {
 }
 
 
+# Mark, 17 Dec: the catalog sheet can send an order to a found site's crate
+# (the choice was in the game since 0.11.3, but no sheet ever showed it).
+M0_SEND_BUILD = "0.11.9"
+M0_SEND_TEXT = {
+    "cat_send_to": "Send to {place}",
+    "cat_key_send": "send to",
+    "cat_site_fee": "+{n} to carry it out",
+}
+
+
 def m0_text():
     d = load("text")
     have = {r["id"]: r for r in d["rows"]}
     for k, v in M0_TEXT.items():
         have[k]["text"] = v
         have[k][M0_EDIT] = M0_TEXT_BUILD
+    for k, v in M0_SEND_TEXT.items():
+        if k not in have:
+            have[k] = {"id": k}
+            d["rows"].append(have[k])
+        have[k]["text"] = v
+        have[k][M0_EDIT] = M0_SEND_BUILD
     save("text", d)
     print("M0 blocker B: %d catalog lines name Clear the Storm Mess" % len(M0_TEXT))
+    print("M0 send to site: %d catalog lines for the Send to stamp" % len(M0_SEND_TEXT))
 
 if __name__ == "__main__":
     main()

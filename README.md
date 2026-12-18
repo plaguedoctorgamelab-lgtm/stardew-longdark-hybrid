@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.9 (17 December 2026): the catalog can send an order to a site (Mark's answer)
+
+A test failed first; nothing else changed.
+
+- **Send to.** Choosing where a catalog order goes, a found site's supply crate instead of the station shelf, was added in 0.11.3 but no sheet ever showed it, so orders always went to the station. Once a site has been found, the catalog sheet now has a **Send to** stamp naming where orders go; it and Q/E step through the station and each found site. A line sent to a site shows the carrying fee (+10) and the Order stamp counts it; kits still go to their pad. The order arrives in that site's crate at 6:00, as the Site Jobs Rework planned. Fixed in `shop_sheet.gd`; three new lines of text at the top of the content chain (`gen_site_jobs.py`). Proved by `test_m0_new_game.gd`'s send-to test, which failed on 0.11.8.
+
 ### 0.11.8 (17 December 2026): two new-game blockers fixed, a whole save always on disk, and a new-game smoke test (M0 step 5)
 
 Each fix had a test that failed first; nothing else changed.

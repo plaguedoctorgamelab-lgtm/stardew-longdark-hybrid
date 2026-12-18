@@ -78,6 +78,63 @@ func test_the_catalog_draws_once_a_site_is_found(t: TestCase) -> void:
 	sh.free()
 
 
+## Mark's answer, 17 Dec: once a site is found, the catalog sheet can send
+## an order to its crate. A "Send to" stamp names where orders go; it and
+## Q/E step through the station and the found sites; a line sent to a site
+## costs the carrying fee too, and the order goes to that site's crate.
+func _stamp(sh: ShopSheet, starts: String) -> Button:
+	for b: Node in sh.stamps.get_children():
+		if b is Button and not b.is_queued_for_deletion() and str(b.get_meta("label", "")).begins_with(starts):
+			return b
+	return null
+
+
+func test_the_catalog_sends_an_order_to_a_site(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.jobs.unlocks["catalog"] = true
+	s.debug_money(1000)
+	var sh := ShopSheet.new()
+	sh.setup(s)
+	sh.open("catalog")
+	sh.refresh()
+	var send := s.content.text("cat_send_to", {"place": ""}).strip_edges()
+	t.check(send != "" and _stamp(sh, send) == null, "no site found yet: no Send to stamp")
+	s.sites_found["charcoal_kiln"] = true
+	sh.refresh()
+	var b := _stamp(sh, send)
+	t.check(b != null, "a site found: the sheet has a Send to stamp")
+	t.equal(str(b.get_meta("label", "")) if b != null else "", s.content.text("cat_send_to", {"place": s.park.dest_name("")}), "it starts at the station")
+	sh.handle(_action("tab_next"))
+	t.equal(s.park.deliver_to, "charcoal_kiln", "E sends orders to the kiln")
+	b = _stamp(sh, send)
+	t.equal(str(b.get_meta("label", "")) if b != null else "", s.content.text("cat_send_to", {"place": s.park.dest_name("charcoal_kiln")}), "and the stamp says so")
+	sh.selected = "planks"
+	sh.refresh()
+	var fee := s.tuning.integer("site_jobs.site_fee")
+	var price := int(s.content.row("catalog", "planks")["price"])
+	var order := _stamp(sh, s.content.text("cat_order_for", {"n": 0}).split("0")[0])
+	t.equal(str(order.get_meta("label", "")) if order != null else "", s.content.text("cat_order_for", {"n": price + fee}), "the Order stamp counts the carrying fee")
+	var before := s.park.money.wallet
+	sh.handle(_action("confirm"))
+	t.equal(before - s.park.money.wallet, price + fee, "and charges it")
+	t.equal(s.park.orders.size(), 1, "one order")
+	t.equal(str(s.park.orders[0].get("site", "")) if s.park.orders.size() > 0 else "", "charcoal_kiln", "to the kiln's crate")
+	b = _stamp(sh, send)
+	if b != null:
+		b.pressed.emit()
+	t.equal(s.park.deliver_to, "", "the stamp steps on, back to the station")
+	sh.handle(_action("tab_prev"))
+	t.equal(s.park.deliver_to, "charcoal_kiln", "Q steps back")
+	sh.free()
+
+
+func _action(name: String) -> InputEventAction:
+	var ev := InputEventAction.new()
+	ev.action = name
+	ev.pressed = true
+	return ev
+
+
 ## Blocker B, second half: in First Days the catalog opens with the storm
 ## mess cleared, and before that it says so, not the retired first job.
 func test_a_locked_catalog_names_todays_job(t: TestCase) -> void:

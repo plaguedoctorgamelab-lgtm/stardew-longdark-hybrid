@@ -24624,6 +24624,21 @@
    "id": "item_desc_lamp_glass",
    "text": "A thick round lens from the Star Tarn's shallows. In the dark it holds a little starlight.",
    "_sj": "0.11.3"
+  },
+  {
+   "id": "cat_send_to",
+   "text": "Send to {place}",
+   "_m0_edit": "0.11.9"
+  },
+  {
+   "id": "cat_key_send",
+   "text": "send to",
+   "_m0_edit": "0.11.9"
+  },
+  {
+   "id": "cat_site_fee",
+   "text": "+{n} to carry it out",
+   "_m0_edit": "0.11.9"
   }
  ]
 }

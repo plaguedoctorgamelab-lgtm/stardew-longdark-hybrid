@@ -332,7 +332,16 @@ func _catalog() -> void:
 		detail.add_child(header(str(chosen["icon"]), str(chosen["name"]) + (" ×%d" % int(chosen["count"]) if int(chosen["count"]) > 1 else ""), chips))
 		detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
 		var oid := str(chosen["id"])
-		add_stamp(pick(["verb_buy"]), c.text("cat_order_for", {"n": int(chosen["price"])}), "X", bool(chosen["ok"]), func() -> void: _do_order(oid))
+		var fee := send_fee(oid)
+		if fee > 0:
+			detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("cat_site_fee", {"n": fee})))
+		var cost := int(chosen["price"]) + fee
+		add_stamp(pick(["verb_buy"]), c.text("cat_order_for", {"n": cost}), "X", bool(chosen["ok"]) and session.park.money.can_afford(cost), func() -> void: _do_order(oid))
+	# Mark, 17 Dec: where orders go, once a site is found (the station's
+	# shelf, or a site's crate). The stamp and Q/E step through the places.
+	var sending := not session.park.crate_sites().is_empty()
+	if sending:
+		add_stamp(pick(["job_kind_crates", "icon_map", "verb_read"]), c.text("cat_send_to", {"place": session.park.dest_name(session.park.deliver_to)}), "E", true, func() -> void: step_dest(1))
 	# The cart: what's coming, stacked.
 	var cart := catalog_cart()
 	detail.add_child(heading(c.text("cat_on_order")))
@@ -344,11 +353,33 @@ func _catalog() -> void:
 			row.add_child(tile(str(e["icon"]), str(e["n"]) if int(e["n"]) > 1 else "", "grey" if bool(e["waiting"]) else "gold", str(e["name"])))
 		detail.add_child(row)
 		detail.add_child(voice(c.text("cat_cart_when")))
-	set_keys([[["W", "S"], c.text("key_list")], [["X"], c.text("cat_key_order")], [["Esc"], c.text("key_close")]])
+	var keys := [[["W", "S"], c.text("key_list")], [["X"], c.text("cat_key_order")]]
+	if sending:
+		keys.append([["Q", "E"], c.text("cat_key_send")])
+	keys.append([["Esc"], c.text("key_close")])
+	set_keys(keys)
 
 
 func _do_order(id: String) -> void:
 	session.answer_list("catalog", id)
+	refresh()
+
+
+## The carrying fee a line costs on top when orders go to a site's crate
+## (kits always go to their pad, so never).
+func send_fee(id: String) -> int:
+	var site := session.park.deliver_to
+	if id.contains("@") or site == "" or not session.sites_found.has(site):
+		return 0
+	return session.tuning.integer("site_jobs.site_fee")
+
+
+## Steps where orders go: the station, then each found site, and round again.
+func step_dest(by: int) -> void:
+	var ids: Array = session.park.dest_options().map(func(o: Dictionary) -> String: return str(o["id"]))
+	var now := session.park.deliver_to if session.park.deliver_to != "" else "station"
+	var i := maxi(ids.find(now), 0)
+	session.answer_list("catalog_dest", str(ids[posmod(i + by, ids.size())]))
 	refresh()
 
 
@@ -365,9 +396,13 @@ func handle(event: InputEvent) -> bool:
 				selected = str(ids[clampi(i + (1 if event.is_action_pressed("move_down") else -1), 0, ids.size() - 1)])
 				refresh()
 			return true
+		if event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
+			if not session.park.crate_sites().is_empty():
+				step_dest(-1 if event.is_action_pressed("tab_prev") else 1)
+			return true
 		if event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
 			for g: Dictionary in catalog_lines():
-				if str(g["id"]) == selected and bool(g["ok"]):
+				if str(g["id"]) == selected and bool(g["ok"]) and session.park.money.can_afford(int(g["price"]) + send_fee(selected)):
 					_do_order(selected)
 					break
 			return true
