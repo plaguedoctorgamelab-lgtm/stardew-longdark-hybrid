@@ -1,39 +1,41 @@
-"""M0 fix 3 (P8, decision D8): old generator scripts outside the content
-chain would undo recent work if run. Each must refuse to run.
+"""D8 (content is edited where it lives): the content generator chain is
+retired. O1 (18 Dec 2026, Mark's answer 3) deleted every tools/gen_*.py
+except gen_wiki.py, which only reads content to build the Ranger Wiki.
+Git keeps their history; a kept copy could be run by mistake and undo work.
 
-Runs every retired script from an empty copy of tools/ (never against the
-real data) and checks it exits with code 3 and says it is retired.
+This check fails if any generator script is back, so nothing can quietly
+recreate one. Run on every commit (tools/commit_check.py) and in every full
+run (tools/run_tests.py).
 
     python -I tools/check_retired_scripts.py
 """
+import glob
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-RETIRED = ["gen_6b.py", "gen_6c.py", "gen_6c_text.py", "gen_0117.py"]
+ALLOWED = {"gen_wiki.py"}
+
+
+def found(tools_dir=TOOLS):
+    return sorted(os.path.basename(p) for p in glob.glob(os.path.join(tools_dir, "gen_*.py"))
+                  if os.path.basename(p) not in ALLOWED)
 
 
 def main():
-    bad = []
-    with tempfile.TemporaryDirectory() as tmp:
-        os.makedirs(os.path.join(tmp, "tools"))
-        for name in RETIRED:
-            src = os.path.join(TOOLS, name)
-            if not os.path.exists(src):
-                continue   # deleted is retired too
-            dst = os.path.join(tmp, "tools", name)
-            shutil.copy(src, dst)
-            r = subprocess.run([sys.executable, "-I", dst], cwd=tmp, capture_output=True, text=True, timeout=60)
-            if r.returncode != 3 or "retired" not in (r.stdout + r.stderr).lower():
-                bad.append("%s ran (exit %d) instead of refusing" % (name, r.returncode))
-    if bad:
-        for b in bad:
-            print("retired scripts: " + b)
+    if "--self-test" in sys.argv:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("gen_wiki.py", "gen_regions.py"):
+                open(os.path.join(d, n), "w").close()
+            ok = found(d) == ["gen_regions.py"]
+        print("retired scripts self-test: %s" % ("passed" if ok else "FAILED"))
+        sys.exit(0 if ok else 1)
+    back = found()
+    if back:
+        print("retired scripts FAILED: generator scripts are back (D8: edit content in its table): " + ", ".join(back))
         sys.exit(1)
-    print("retired scripts: all %d refuse to run" % len(RETIRED))
+    print("retired scripts: none (the generator chain is retired; only gen_wiki.py, which reads)")
 
 
 if __name__ == "__main__":

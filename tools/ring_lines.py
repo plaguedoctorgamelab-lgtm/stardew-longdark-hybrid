@@ -69,7 +69,9 @@ def _lay_area_walls(R, C, road, protected, touched, ring_one):
     cfg = C.get("area_walls")
     if not cfg:
         return
-    import gen_regions
+    # The six areas and their shapes, from their content table (O1).
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "content", "park_areas.json"), encoding="utf-8") as f:
+        areas = json.load(f)["rows"]
     walled = set(cfg["areas"])
     # Borders with the far bank, walled too: they run down the river, so it is
     # mostly shallows made deep, and nobody walks round the end of a wall.
@@ -78,7 +80,7 @@ def _lay_area_walls(R, C, road, protected, touched, ring_one):
     def walls_off(a, b):
         return a != b and ((a in walled and b in walled) or frozenset((a, b)) in pairs)
 
-    polys = [(a["id"], a["shape"]) for a in gen_regions.AREAS]
+    polys = [(a["id"], a["shape"]) for a in areas]
     cache = {}
 
     def area(t):

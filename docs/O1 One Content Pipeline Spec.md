@@ -5,6 +5,8 @@ The lab's spec, 18 Dec 2026, for Mark's review. M1 Foundation, the first overhau
 - **Pillar served:** Machinery. Nothing the player sees changes. Every later overhaul edits content, so content needs one safe home first.
 - **Milestone:** M1 Foundation, overhaul O1.
 - **Decisions it builds:** D8 (content is edited where it lives) in full; D6's "words in the text table" part (question 2).
+- **Mark's answers (18 Dec):** all four suggested answers taken (one file per table; words in code to zero; delete the old scripts; the #190/#191 tuning batch after O1). **Order:** (1) delete the scripts and the guard, (2) tables from the folder, (3) content errors stop a debug boot, (4) data out of code, (5) words in code, (6) the system map check, (7) data-check rules for the remaining tables, last. A working, tested build is committed after each piece. If Mark's usage runs out mid-piece, the lab stops at the last green commit and leaves a note in STATUS.md saying exactly where to resume. The time box counts lab days. Emails stay to a few lines.
+- **Built so far:** see STATUS.md, "O1 progress".
 - **Estimate:** **5 lab days.** Mark's rule: stop and ask him at half again over (day 8) or past a week, whichever comes first. The working is under "Estimate" below.
 
 ## What the survey found (18 Dec, on 0.11.14)
@@ -43,7 +45,7 @@ O1 adds no new system. The one new tool is the system map check (`tools/check_sy
 1. **Given** the repository, **when** the checks run, **then** no generator script remains except `gen_wiki.py`, and nothing can recreate one quietly.
    Proved by `tools/check_retired_scripts.py`, widened from a list of 4 to "no `tools/gen_*.py` but `gen_wiki.py`". It runs on every commit and in every full run.
 2. **Given** the content before O1, **when** O1 is done, **then** every table holds the same rows, apart from the data moved in from code.
-   Proved by `tests/test_o1_content.gd`, which compares each table's row ids and contents with a snapshot taken at the start of O1, and by the full run, the new-game smoke test and the year-one simulation.
+   Proved by the O1 snapshot in `tools/check_data.py` (a hash of every table and the tuning file, taken at the start of O1; any change fails every commit and full run until accepted by name), and by the full run, the new-game smoke test and the year-one simulation.
 3. **Given** a new table file in `data/content/`, **when** the game and the data check start, **then** both load it with no list to edit.
    Proved by `tests/test_o1_content.gd`, which loads a scratch content folder with an extra table, and by `check_data.py`'s self-test.
 4. **Given** any table, **when** `check_data.py` runs, **then** the table has a rule: every row has an id, its fields have the right kinds, and every reference to another table points at a real row. The check prints "111 of 111 tables checked" and fails on a table with no rule.

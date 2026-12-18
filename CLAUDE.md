@@ -26,14 +26,14 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 - Wiki: `python tools/gen_wiki.py`, checked by `tools/check_wiki.py`
 - Play-test exe: `--export-debug "Windows Desktop" export/StrangeRanger.exe`, zip to `export/StrangeRanger.zip`, write `export/build_info.json`. Never upload the zip.
 - Tracker: `tools\tracker\start_tracker.bat` (port 8080). Status page: `tools\status\start_status.bat` (port 8090; starts at log-on).
-- Content tables are still written by the `tools/gen_*.py` chain until it retires in M1 (D8). Change content only at the top of the chain (see memory), never by hand in generated rows, and never run a script outside the chain.
+- Content is edited in its table, `data/content/<table>.json` (D8). The generator chain was retired in O1 (18 Dec); `tools/check_retired_scripts.py` fails if a `gen_*.py` other than `gen_wiki.py` comes back. During O1 a snapshot (`tests/fixtures/o1_content_snapshot.json`) fails the data check on any table change; accept one on purpose with `python -I tools/check_data.py --accept <table>`.
 
 ## How a job runs
 
 1. **Spec.** Pillar served, milestone, systems used (from the map), Given/When/Then acceptance lines (each naming the test that proves it), out of scope. Questions come with suggested answers; build on them unless one truly blocks.
 2. **Build.** A failing test first for every fix, then the change, nothing else.
 3. **Review.** For a phase or area build, a fresh read-only reviewer (Sonnet) checks the diff against the acceptance lines and the decision records, runs the full suite, and reports pass/fail. It never edits. Small fixes: run the related tests and take one screenshot.
-4. **Commit.** Bump `config/version` in project.godot (0.11.x through M0). README version-history entry, `docs/dev_plan.json`, `gen_wiki.py`, STATUS.md. Stage your own files by name, never `git add -u` or `-A`; if another session's edits are in the folder, don't export. Push to origin main. Never commit with failing tests.
+4. **Commit.** Bump `config/version` in project.godot (0.11.x). README version-history entry, `docs/dev_plan.json`, `gen_wiki.py`, STATUS.md. Stage your own files by name, never `git add -u` or `-A`; if another session's edits are in the folder, don't export. Push to origin main. Never commit with failing tests.
 5. **Tell Mark.** Email typewritermark@gmail.com: STATUS.md's At a glance and Waiting on Mark first, then what was built, real test results, numbered questions with suggested answers, 3-5 "what to test" steps, next, and how to run. Screenshots inline; never the zip. Never describe spoilers.
 
 ## Working rules

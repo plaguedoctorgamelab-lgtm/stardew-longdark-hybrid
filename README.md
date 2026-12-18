@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.15 (18 December 2026): O1 piece 1: the generator chain is gone (M1)
+
+The first piece of O1, One Content Pipeline (`docs/O1 One Content Pipeline Spec.md`). Content is now edited in its table (D8). No change to play.
+
+- **Deleted:** the 39 old `tools/gen_*.py` scripts and their two line modules (git keeps their history). Only `gen_wiki.py` stays; it only reads.
+- **A guard:** `tools/check_retired_scripts.py` now fails if any `gen_*.py` but `gen_wiki.py` comes back (every commit and full run; it has a self-test).
+- **The area shapes** for the area walls and their check are read from `park_areas.json`, not from a script; the world bake is byte for byte the same.
+- **The O1 content snapshot:** a hash of every table and the tuning file. Until O1 ends, any change fails the data check unless it is accepted by name.
+
 ### 0.11.14 (18 December 2026): M0 signed off; the status page fixed and checked (M1)
 
 Mark signed off M0 on 18 Dec, and M1, Foundation, begins (`docs/M1 Foundation.md`); the system map test moved to M1, built alongside O1. No change to play.

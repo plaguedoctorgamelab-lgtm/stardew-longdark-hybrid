@@ -31,9 +31,11 @@ from collections import deque
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import gen_regions  # noqa: E402
 
 WORLD = os.path.join(ROOT, "data", "world")
+# The six areas and their shapes live in their content table (O1: the table, not a script).
+with open(os.path.join(ROOT, "data", "content", "park_areas.json"), encoding="utf-8") as _f:
+    AREAS = json.load(_f)["rows"]
 WATER = {"deep_water", "lake", "shallows"}
 SHUT = ["hollowpine_woods", "northern_line", "river_and_swamp"]
 NEAR = 3
@@ -52,7 +54,7 @@ def in_poly(x, y, poly):
 
 
 def area(x, y):
-    for a in gen_regions.AREAS:
+    for a in AREAS:
         if in_poly(x + 0.5, y + 0.5, a["shape"]):
             return a["id"]
     return ""

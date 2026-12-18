@@ -13,8 +13,69 @@ CONTENT = os.path.join(ROOT, "data", "content")
 TABLES = ["items", "foods", "weather_types", "weather_odds", "structures", "landmarks", "jobs", "obstacles", "recipes", "sites", "notes", "text", "spoiler_finds", "spoiler_text", "art_variety", "forage", "skills", "specialties", "magic_variants", "ideas", "spoiler_magic", "facilities", "placeables", "catalog", "income_sources", "visitor_types", "staff_roles", "staff_people", "badger_mischief", "suggestion_cards", "chief_letters", "pads", "spoiler_pads", "spoiler_cards", "job_types", "givers", "job_steps", "rewards", "job_templates", "job_spots", "spoiler_jobs", "spoiler_job_spots", "noticeables", "spoiler_more", "music", "townsfolk", "town_places", "routines", "gift_tastes", "dialogue", "spoiler_dialogue", "shops", "town_interiors", "books", "clothing", "festivals", "town_favors"]
 
 
+# O1 (M1): while the content pipeline is rebuilt, no table may change by accident.
+# The snapshot holds a hash of every content table and the tuning file, taken at
+# the start of O1. A piece that moves data in on purpose (piece 4) updates the
+# hashes of the tables it names: python -I tools/check_data.py --accept <table> ...
+# The snapshot is removed when O1 ends (docs/O1 One Content Pipeline Spec.md).
+SNAPSHOT = os.path.join(ROOT, "tests", "fixtures", "o1_content_snapshot.json")
+
+
+def content_hashes():
+    import hashlib
+    out = {}
+    files = [(f[:-5], os.path.join(CONTENT, f)) for f in os.listdir(CONTENT) if f.endswith(".json")]
+    files.append(("tuning", os.path.join(ROOT, "data", "tuning", "tuning.json")))
+    for name, path in sorted(files):
+        with open(path, encoding="utf-8") as f:
+            canon = json.dumps(json.load(f), sort_keys=True, ensure_ascii=False)
+        out[name] = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
+    return out
+
+
+def snapshot_problems():
+    if not os.path.exists(SNAPSHOT):
+        return []
+    with open(SNAPSHOT, encoding="utf-8") as f:
+        snap = json.load(f)["tables"]
+    now = content_hashes()
+    out = []
+    for t in sorted(set(snap) | set(now)):
+        if snap.get(t) != now.get(t):
+            what = "is new" if t not in snap else "is gone" if t not in now else "changed"
+            out.append("O1 snapshot: table %s %s since the start of O1 (if on purpose: --accept %s)" % (t, what, t))
+    return out
+
+
+def write_snapshot(accept=None):
+    now = content_hashes()
+    if accept is not None and os.path.exists(SNAPSHOT):
+        with open(SNAPSHOT, encoding="utf-8") as f:
+            snap = json.load(f)
+        for t in accept:
+            if t in now:
+                snap["tables"][t] = now[t]
+            else:
+                snap["tables"].pop(t, None)
+    else:
+        snap = {"note": "O1: hashes of every content table and tuning at the start of O1 (tools/check_data.py). Removed when O1 ends.", "tables": now}
+    os.makedirs(os.path.dirname(SNAPSHOT), exist_ok=True)
+    with open(SNAPSHOT, "w", encoding="utf-8") as f:
+        json.dump(snap, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
 def main():
-    problems = []
+    if "--snapshot" in sys.argv:
+        write_snapshot()
+        print("O1 snapshot written: %d tables" % len(content_hashes()))
+        return
+    if "--accept" in sys.argv:
+        names = sys.argv[sys.argv.index("--accept") + 1:]
+        write_snapshot(accept=names)
+        print("O1 snapshot: accepted %s" % ", ".join(names))
+        return
+    problems = snapshot_problems()
     data = {}
     for t in TABLES:
         path = os.path.join(CONTENT, t + ".json")
