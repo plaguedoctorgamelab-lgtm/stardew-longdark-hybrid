@@ -8,10 +8,10 @@ The single source of truth for where the game stands. The lab rewrites it at the
 |---|---|
 | Milestone | **M0: Stabilize and Map**, started 17 Dec 2026 |
 | Gate | **M0: 5 of 7** pass, 1 partly |
-| Build health | (green) Full run 18 Dec on 0.11.12: **997 passed, 0 failed, no error lines**, the new-game smoke test and year-one simulation included |
+| Build health | (green) Full run 18 Dec on 0.11.13: **997 passed, 0 failed, no error lines**, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Feature freeze | **On** since 17 Dec 2026. Blocker bugs only (crash, lost save, stuck favor) |
-| Build | 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 18 Dec 2026 (0.11.12) |
+| Build | 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 18 Dec 2026 (0.11.13) |
 
 ## The road
 
@@ -34,9 +34,9 @@ The milestones proposed in the research report. The milestone list is settled at
 | 2 | Pillars | done |
 | 3 | Inventory | done |
 | 4 | Review the map | done |
-| 5 | Safety net | now |
+| 5 | Safety net | done (18 Dec, 0.11.13) |
 | 6 | Close or cut the 10 unsigned phases | done (10 of 10, 18 Dec) |
-| 7 | Re-order into M1 | later |
+| 7 | Re-order into M1 | now |
 
 ## Waiting on Mark
 
@@ -44,8 +44,8 @@ Nothing. Mark answered 0.11.12's three questions (18 Dec): the campground creatu
 
 ## Now and next
 
-- **Now:** step 5's last piece, the Stop hook (the lab can't report "done" with failing tests). Done: the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10).
-- **Then:** step 7, the parked specs re-ordered into the M1 list (the lab's proposal is `docs/M1_order_proposal.md`).
+- **Now:** step 7, the parked specs re-ordered into the M1 list. Mark is reviewing the lab's proposal, `docs/M1_order_proposal.md` (sent to him 18 Dec).
+- **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
 
 ## Milestone gate (M0)
@@ -55,7 +55,7 @@ Nothing. Mark answered 0.11.12's three questions (18 Dec): the campground creatu
 | [x] | The pillars are written, and every spec is tagged with the pillar it serves | Pillars and core loop in `docs/Game Bible.md` (Mark, 17 Dec); 17 specs tagged in `docs/M0 Stabilize and Map.md`, the other 14 in "Specs in the repository only" below (agreed 17 Dec) |
 | [~] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md` (96 systems and pipelines), **signed off by Mark 17 Dec**. No map test yet |
 | [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
-| [x] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Since 0.11.10: every commit runs the data check, the rule scans and the retired-scripts guard, and a commit that changes the game needs a full run (`tools/run_tests.py`) that passed on exactly those files (`.githooks/pre-commit`). The full run holds the tests, the save round-trip tests, the year-one simulation and the new-game smoke test. Each was shown to fail on a planted fault |
+| [x] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Since 0.11.10: every commit runs the data check, the rule scans and the retired-scripts guard, and a commit that changes the game needs a full run (`tools/run_tests.py`) that passed on exactly those files (`.githooks/pre-commit`). The full run holds the tests, the save round-trip tests, the year-one simulation and the new-game smoke test. Each was shown to fail on a planted fault. Since 0.11.13 a Stop hook (`tools/stop_check.py`) blocks the lab from ending its turn while the last run failed on the files on disk; shown to block on a planted failing run |
 | [x] | Every built phase never signed off (2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework) marked done against the definition of done, or cut | Step 6, **10 of 10** signed off 18 Dec on Mark's decisions, each once its checks passed: 2b (`tests/test_m0_2b_magic.gd`); 3 (done, its tuning to the queue); 4 (`tests/test_m0_phase4.gd`: romance to dating, every station upgrade); 5 and 5b (`tests/test_m0_creatures.gd`: every creature met and settled; aurora nights and calendar events in the year-one simulation); 6, 6b, 6c, Region Development and the Site Jobs Rework (`tests/test_m0_sites.gd`: every site found and opened, which found and fixed #194; the year-one simulation) |
 | [ ] | The parked specs re-ordered into the M1 list | Step 7. The lab's proposal: `docs/M1_order_proposal.md` (revised 17 Dec after Mark's answers). `ROADMAP.md` then retires |
 | [x] | The status page is live and current | `tools/status/server.py`, port 8090, starts at log-on |
@@ -126,6 +126,7 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 - 18 Dec: 0.11.12, step 6 done. Mark's decisions: 3, 4, 5, 5b, 6, 6b, 6c, Region Development and the Site Jobs Rework signed off once their checks passed, and they all pass (romance to dating and every station upgrade; every creature met and settled; aurora nights and calendar events in the year simulation; every site found and opened). The site test found a far-bank site that could never be joined by trail: boardwalks now go on fen (#194, a test that failed first). The first tuning batch: the pack holds 24, window glass stacks to 20. Mark's answers filed in the tracker (#190 to #193).
 
 - 18 Dec: 0.11.11. Mark's play test: two blockers fixed, each with a test that failed first (the bunting favor could never finish when a parcel waited too; dug trail disappeared under trees growing back after 7 days; old saves recover both). Phase 2b signed off (a magical ingredient and its refit can be had in spring). The tracker split into four queues; Mark's notes filed; #174 closed.
+- 18 Dec: 0.11.13, step 5 done: the Stop hook. When the lab is about to end its turn it reads the last test run; a run that failed on exactly the files on disk blocks the stop and names the failing tests; changed files bring a note that the work is untested. Its self-test runs in every full run.
 - 18 Dec: 0.11.10, step 5: the year-one simulation (both ways to play, 0 problems), save round trips with a bot-made old-save fixture, rule scans for D1, D2 and D6 (a ratchet), and a commit check that blocks a broken commit. Step 6 widened by Mark to every built phase never signed off (ten).
 - 17 Dec: 0.11.9. Mark's answer: the catalog sheet can send an order to a found site's crate (a Send to stamp, Q/E, the carrying fee shown). It was in the game since 0.11.3 but never reachable. A test failed first.
 - 17 Dec: 0.11.8. Mark's two new-game blockers, each with a test that failed first: the way-to-play cards were blank (broken in 0.11.6 by the lab's fix 2); the catalog was an empty table once a site was found (broken in 0.11.3) and named the retired first job (stale since 0.10.25). Nothing else waits on a retired job (a test checks it). The new-game smoke test. The save swap: a whole save is always on disk. Mark's answers on saves recorded (O5 after O3 and O2; D5's one fresh start).

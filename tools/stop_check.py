@@ -1,0 +1,108 @@
+"""The lab's Stop hook (M0 step 5): the lab can't report "done" with failing tests.
+
+Claude Code runs this when the lab is about to end its turn (.claude/settings.json, hooks.Stop).
+It reads the last test run (tracker_data/last_test_run.json, written by tools/run_tests.py) and
+the game files on disk (the fingerprint tools/commit_check.py uses):
+
+- The last run failed and the files are the ones it tested: the stop is blocked, and the lab is
+  told which tests failed, to fix them or to say plainly that they fail.
+- The game files changed since the last run: the stop goes ahead, with a note that the work on
+  disk hasn't been tested yet.
+- Otherwise (the last run passed on exactly these files, or there is no record): nothing.
+
+It never runs the tests itself (a full run is about 25 minutes). It blocks once per stop: when
+Claude Code says a Stop hook already blocked this stop (stop_hook_active), it lets it go, so the
+lab can never be trapped. Any error lets the stop go too.
+
+python -I tools/stop_check.py --self-test   checks the rules above (run by tools/run_tests.py).
+"""
+import json
+import os
+import sys
+import tempfile
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+import commit_check  # noqa: E402
+
+
+def decide(hook_input, last_run, current):
+    """The hook's answer as a dict (empty = say nothing). last_run is the record or None."""
+    if hook_input.get("stop_hook_active"):
+        return {}
+    if not last_run:
+        return {}
+    tested = last_run.get("fingerprint") or ""
+    same = tested == current
+    if not last_run.get("ok"):
+        if same:
+            fails = last_run.get("failures") or []
+            what = ("; ".join(fails[:10]) + (" (and %d more)" % (len(fails) - 10) if len(fails) > 10 else "")) \
+                if fails else "see the log of the last run (a check outside the Godot tests failed)"
+            run = "python tools/run_tests.py" + (" " + last_run["filter"] if last_run.get("filter") else "")
+            return {"decision": "block",
+                    "reason": ("The last test run (%s, %s) FAILED on exactly the files on disk: %s. "
+                               "Don't report this work as done. Fix the failures and run the tests again, "
+                               "or tell the user plainly which tests fail and why.")
+                              % (last_run.get("finished", "?"), run, what)}
+        return {"systemMessage": "Stop check: the last test run failed, and the game files have changed since. "
+                                 "This work hasn't been tested yet (python tools/run_tests.py)."}
+    if not same:
+        return {"systemMessage": "Stop check: the game files changed since the last test run that passed. "
+                                 "This work hasn't been tested yet (python tools/run_tests.py)."}
+    return {}
+
+
+def read_last_run(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def main():
+    try:
+        raw = sys.stdin.read()
+        hook_input = json.loads(raw) if raw.strip() else {}
+        out = decide(hook_input, read_last_run(commit_check.LAST_RUN), commit_check.fingerprint())
+    except Exception as e:  # never trap the lab
+        out = {"systemMessage": "Stop check could not run: %s" % e}
+    if out:
+        print(json.dumps(out))
+    return 0
+
+
+def self_test():
+    fp = "abc:12"
+    failed = {"ok": False, "failures": ["test_a.gd: x", "test_b.gd: y"], "filter": "", "finished": "18 Dec", "fingerprint": fp}
+    passed = {"ok": True, "failures": [], "filter": "", "finished": "18 Dec", "fingerprint": fp}
+    cases = [
+        ("failing run on these files blocks", {}, failed, fp, lambda o: o.get("decision") == "block" and "test_a.gd" in o["reason"]),
+        ("a stop already blocked once goes", {"stop_hook_active": True}, failed, fp, lambda o: o == {}),
+        ("failing run, files changed: warn only", {}, failed, "zzz:1", lambda o: "decision" not in o and "systemMessage" in o),
+        ("passing run on these files: nothing", {}, passed, fp, lambda o: o == {}),
+        ("passing run, files changed: warn only", {}, passed, "zzz:1", lambda o: "decision" not in o and "systemMessage" in o),
+        ("no record: nothing", {}, None, fp, lambda o: o == {}),
+        ("failing filtered run names its filter", {}, dict(failed, filter="test_m0"), fp, lambda o: "run_tests.py test_m0" in o.get("reason", "")),
+    ]
+    bad = 0
+    for name, hin, rec, cur, ok in cases:
+        out = decide(hin, rec, cur)
+        if not ok(out):
+            bad += 1
+            print("stop_check self-test FAILED: %s -> %s" % (name, out))
+    # A record that can't be read counts as no record.
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "last.json")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("{not json")
+        if read_last_run(p) is not None or read_last_run(os.path.join(d, "none.json")) is not None:
+            bad += 1
+            print("stop_check self-test FAILED: an unreadable record should read as None")
+    print("stop_check self-test: %d of %d passed" % (len(cases) + 1 - bad, len(cases) + 1))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(self_test() if "--self-test" in sys.argv else main())

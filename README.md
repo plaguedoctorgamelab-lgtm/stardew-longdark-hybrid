@@ -157,6 +157,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.13 (18 December 2026): step 5 done: the Stop hook (M0)
+
+The last piece of the safety net: the lab can't report "done" while the tests fail. No change to play.
+
+- **The Stop hook** (`tools/stop_check.py`, set up in `.claude/settings.json`): when the lab is about to end its turn, it reads the last test run. If that run failed on exactly the files on disk, the stop is blocked and the lab is told which tests failed: fix them, or say plainly that they fail. If the game files changed since the last run, the stop goes ahead with a note that the work hasn't been tested yet. It never runs the tests itself, and it blocks a stop only once, so the lab can't be trapped.
+- **Its self-test** runs in every full run (`python -I tools/stop_check.py --self-test`, 8 cases), and it was shown to block on a planted failing run and let the second stop go.
+
 ### 0.11.12 (18 December 2026): step 6 done: every built phase signed off, the first tuning batch, a stuck site fixed (M0)
 
 Mark's decisions of 18 Dec: Phases 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework are done for what he has played, each signed off once its checks pass. They all pass, so step 6 is done (10 of 10, with 2b in 0.11.11).
