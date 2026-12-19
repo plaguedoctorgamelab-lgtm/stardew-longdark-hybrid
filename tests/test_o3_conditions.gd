@@ -62,7 +62,7 @@ func test_every_condition_in_every_table_parses(t: TestCase) -> void:
 						for k: String in inner:
 							for p in s.conditions.problems(str((v as Dictionary).get(k, ""))):
 								bad.append("%s/%s %s.%s: %s" % [table, r.get("id", "?"), field, k, p])
-	t.equal(fields, 14, "the condition fields are marked in the rules")
+	t.equal(fields, 15, "the condition fields are marked in the rules")
 	for p in s.conditions.problems(str(s.tuning.value("town.opens_when"))):
 		bad.append("tuning town.opens_when: %s" % p)
 	t.equal(bad, [], "every condition parses")

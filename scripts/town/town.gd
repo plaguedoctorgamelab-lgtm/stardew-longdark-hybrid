@@ -82,6 +82,9 @@ func register_conditions(c: Conditions) -> void:
 	c.register("hearts", "town", func(a: String) -> bool:
 		var hp := a.split(":")
 		return hearts(hp[0]) >= int(hp[1]))
+	# The town's own idea of weather: wet is any of town.rain_weathers.
+	c.register("wet", "town", func(_a: String) -> bool: return _rainy())
+	c.register("weekday", "town", func(a: String) -> bool: return weekday() == a)
 
 
 func session() -> GameSession:

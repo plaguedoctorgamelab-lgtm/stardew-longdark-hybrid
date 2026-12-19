@@ -350,7 +350,7 @@
      0
     ]
    ],
-   "weather": "clear"
+   "when": "not:wet"
   },
   {
    "id": "he_wren_10",
@@ -413,7 +413,7 @@
      0
     ]
    ],
-   "dating": true
+   "when": "dating:wren"
   },
   {
    "id": "he_teo_2",
@@ -773,7 +773,7 @@
      1
     ]
    ],
-   "dating": true
+   "when": "dating:teo"
   },
   {
    "id": "he_nell_2",
@@ -1116,7 +1116,7 @@
      0
     ]
    ],
-   "dating": true
+   "when": "dating:nell"
   },
   {
    "id": "he_sol_2",
@@ -1339,7 +1339,7 @@
      0
     ]
    ],
-   "weather": "rain"
+   "when": "wet"
   },
   {
    "id": "he_sol_10",
@@ -1390,8 +1390,7 @@
      0
     ]
    ],
-   "dating": true,
-   "weather": "clear"
+   "when": "not:wet and dating:sol"
   },
   {
    "id": "he_rosa_2",
@@ -1564,7 +1563,7 @@
      -1
     ]
    ],
-   "day": "fri"
+   "when": "weekday:fri"
   },
   {
    "id": "he_marge_2",
@@ -1853,7 +1852,7 @@
      0
     ]
    ],
-   "weather": "rain"
+   "when": "wet"
   },
   {
    "id": "he_agnes_8",
@@ -2455,7 +2454,8 @@
      -1
     ]
    ],
-   "festival_day": true
+   "festival_day": true,
+   "when": "festival_day"
   },
   {
    "id": "he_esme_2",
@@ -3040,7 +3040,6 @@
   {
    "id": "he_hester_2",
    "hearts": 2,
-   "season": "spring",
    "where": "town:quill_cobweb",
    "from": 1150,
    "to": 1380,
@@ -3076,12 +3075,12 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:spring"
   },
   {
    "id": "he_hester_4",
    "hearts": 4,
-   "season": "summer",
    "where": "room:quill_cobweb",
    "from": 600,
    "to": 1140,
@@ -3127,18 +3126,16 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:summer"
   },
   {
    "id": "he_hester_6",
    "hearts": 6,
-   "season": "autumn",
    "where": "room:quill_cobweb",
    "from": 1140,
    "to": 1440,
    "after_hours": true,
-   "romancing": false,
-   "needs_flag": "hester_invited",
    "cast": [
     [
      "hester",
@@ -3201,19 +3198,17 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:autumn and not:romancing:hester and heart_flag:hester_invited"
   },
   {
    "id": "he_hester_6r",
    "hearts": 6,
-   "season": "autumn",
    "where": "room:quill_cobweb",
    "from": 1140,
    "to": 1440,
    "after_hours": true,
-   "romancing": true,
    "alt": "he_hester_6",
-   "needs_flag": "hester_invited",
    "cast": [
     [
      "hester",
@@ -3276,16 +3271,15 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:autumn and romancing:hester and heart_flag:hester_invited"
   },
   {
    "id": "he_hester_7",
    "hearts": 7,
-   "season": "winter",
    "where": "park:porch",
    "from": 480,
    "to": 900,
-   "day_to": 14,
    "cast": [
     [
      "margin",
@@ -3329,18 +3323,16 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:winter and season_day_to:14"
   },
   {
    "id": "he_hester_8",
    "hearts": 8,
-   "season": "winter",
    "where": "room:quill_cobweb",
    "from": 1080,
    "to": 1440,
    "after_hours": true,
-   "day_from": 14,
-   "romancing": false,
    "cast": [
     [
      "hester",
@@ -3383,18 +3375,16 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:winter and season_day_from:14 and not:romancing:hester"
   },
   {
    "id": "he_hester_8r",
    "hearts": 8,
-   "season": "winter",
    "where": "room:quill_cobweb",
    "from": 1080,
    "to": 1440,
    "after_hours": true,
-   "day_from": 14,
-   "romancing": true,
    "alt": "he_hester_8",
    "cast": [
     [
@@ -3442,7 +3432,8 @@
     ]
    ],
    "person": "hester",
-   "_hb": "0.10.19"
+   "_hb": "0.10.19",
+   "when": "season:winter and season_day_from:14 and romancing:hester"
   }
  ]
 }

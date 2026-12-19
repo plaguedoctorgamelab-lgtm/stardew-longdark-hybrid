@@ -38,6 +38,14 @@
   "odd": "weird: an oddity showing now",
   "book_done": "pastimes",
   "creature": "creatures: creature:<what>",
-  "far": "far: far:<what>"
+  "far": "far: far:<what>",
+  "season_day_from": "session: day N of the season or later",
+  "season_day_to": "session: day N of the season or earlier",
+  "wet": "town: the weather is one of town.rain_weathers",
+  "weekday": "town: today is this weekday",
+  "dating": "life: dating this person",
+  "romancing": "life: romancing this person (flirting back with Hester, or dating)",
+  "heart_flag": "life: a flag a heart event opened",
+  "festival_day": "festivals: today is a festival's day"
  }
 }

@@ -42,6 +42,14 @@ func s() -> GameSession:
 	return _s.get_ref()
 
 
+## The heart events' condition heads (D3): dating someone, romancing them
+## (flirting back with Hester, or dating), and a flag an event opened.
+func register_conditions(c: Conditions) -> void:
+	c.register("dating", "life", func(a: String) -> bool: return dating.has(a))
+	c.register("romancing", "life", func(a: String) -> bool: return s().quill.is_romancing() or dating.has(a))
+	c.register("heart_flag", "life", func(a: String) -> bool: return flags.has(a))
+
+
 func row(id: String) -> Dictionary:
 	return content.row("spoiler_heart_events", id)
 
@@ -94,36 +102,9 @@ func time_ok(r: Dictionary, minute: int) -> bool:
 	return minute >= int(r["from"]) and minute < int(r["to"])
 
 
-## The weather, weekday, festival and dating an event asks for.
-func conditions_ok(r: Dictionary) -> bool:
-	var g := s()
-	if r.has("weather"):
-		var wet: bool = g.town._rainy()
-		if (str(r["weather"]) == "rain") != wet:
-			return false
-	if r.has("day") and g.town.weekday() != str(r["day"]):
-		return false
-	if bool(r.get("festival_day", false)) and g.festivals.today().is_empty():
-		return false
-	if bool(r.get("dating", false)) and not dating.has(str(r["person"])):
-		return false
-	# Hester and Books: a season (missed, it waits for next year), part of a
-	# season, an ending for romancing or not, a flag first.
-	if r.has("season") and g.clock.season_name() != str(r["season"]):
-		return false
-	if r.has("day_from") and g.clock.day < int(r["day_from"]):
-		return false
-	if r.has("day_to") and g.clock.day > int(r["day_to"]):
-		return false
-	if r.has("romancing") and bool(r["romancing"]) != (g.quill.is_romancing() or dating.has(str(r["person"]))):
-		return false
-	if r.has("needs_flag") and not flags.has(str(r["needs_flag"])):
-		return false
-	return true
-
-
 ## Whether an event is next for its person: not yet seen, the hearts there,
-## the earlier events seen, and what it asks for true (not its place or time).
+## the earlier events seen, and what it asks for ("when", D3) true (not its
+## place or time).
 func ready(id: String) -> bool:
 	if seen.has(id) or not content.has("spoiler_heart_events", id):
 		return false
@@ -138,7 +119,7 @@ func ready(id: String) -> bool:
 		return false
 	if _alt_seen(id):
 		return false
-	return conditions_ok(r)
+	return s().conditions.test(str(r.get("when", "")))
 
 
 ## The event that would start here and now, or "".

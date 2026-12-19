@@ -132,10 +132,10 @@ func test_no_event_can_be_missed_for_good(t: TestCase) -> void:
 		var place := where.get_slice(":", 1)
 		var ok := false
 		for day: String in Town.DAYS:
-			if r.has("day") and str(r["day"]) != day:
+			if _asks(r, "weekday:") != "" and _asks(r, "weekday:") != day:
 				continue
 			for wet: bool in [false, true]:
-				if r.has("weather") and (str(r["weather"]) == "rain") != wet:
+				if (_asks(r, "wet") == "wet" and not wet) or (_asks(r, "not:wet") == "not:wet" and wet):
 					continue
 				for m in range(int(r["from"]), int(r["to"]), 10):
 					# Town Engine: a shop is open when its keeper's day has them at work in it.
@@ -257,8 +257,20 @@ func test_child_safety(t: TestCase) -> void:
 			continue
 		events += 1
 		t.check(str(r["person"]) == "pip", "%s: Pip is only in Pip's own events" % r["id"])
-		t.check(not bool(r.get("dating", false)), "%s needs no dating" % r["id"])
+		t.check(not str(r.get("when", "")).contains("dating:"), "%s needs no dating" % r["id"])
 		var where := str(r["where"])
 		t.check(where.begins_with("town:") or where == "room:library" or where == "park:gate", "%s is in a public place" % r["id"])
 	t.equal(events, 4, "Pip's four events")
 	print("        (review) Pip has %d lines and %d heart events; their ids: %s" % [lines.size(), events, ", ".join(lines)])
+
+
+## An event's "when" atom with this head ("weekday:" gives the day; "wet"
+## gives "wet" when asked for), or "" (O3a a4: the fields became a condition).
+func _asks(r: Dictionary, head: String) -> String:
+	for atom in str(r.get("when", "")).split(" and "):
+		var a := atom.strip_edges()
+		if head.ends_with(":") and a.begins_with(head):
+			return a.substr(head.length())
+		if a == head:
+			return a
+	return ""

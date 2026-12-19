@@ -42,6 +42,11 @@ func s() -> GameSession:
 	return _s.get_ref()
 
 
+## The "festival_day" condition head (D3): today is a festival's day.
+func register_conditions(c: Conditions) -> void:
+	c.register("festival_day", "festivals", func(_a: String) -> bool: return not today().is_empty())
+
+
 ## What the ranger wears on top for the festival on now: the judge's sash
 ## at the Big Foot Supper (Mark's Art Request 23, facing down only), a
 ## flower crown at Midsummer.

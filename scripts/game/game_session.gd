@@ -376,6 +376,8 @@ func _register_conditions() -> void:
 	c.register("find", "session", func(a: String) -> bool: return finds_found.has(a))
 	c.register("town_open", "session", func(_a: String) -> bool: return town_open)
 	c.register("season", "session", func(a: String) -> bool: return clock.season_name() == a)
+	c.register("season_day_from", "session", func(a: String) -> bool: return clock.day >= int(a))
+	c.register("season_day_to", "session", func(a: String) -> bool: return clock.day <= int(a))
 	c.register("day_at_least", "session", func(a: String) -> bool: return clock.absolute_day() + 1 >= int(a))   # day 1 is the first day
 	c.register("time", "session", func(a: String) -> bool:
 		var ab := a.split("-")
@@ -383,7 +385,7 @@ func _register_conditions() -> void:
 	c.register("morning", "session", func(_a: String) -> bool: return clock.minute < tuning.integer("time.noon_minute"))
 	c.register("weather", "session", func(a: String) -> bool: return current_weather() == a)
 	c.register("dry", "session", func(_a: String) -> bool: return not (tuning.value("weather.wet") as Array).has(current_weather()))
-	for sys: Object in [jobs, first, town, talking, weird, pastimes, creatures, far]:
+	for sys: Object in [jobs, first, town, talking, weird, pastimes, creatures, far, life, festivals]:
 		sys.call("register_conditions", c)
 
 

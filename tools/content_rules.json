@@ -3455,26 +3455,6 @@
    ],
    "required": true
   },
-  "dating": {
-   "kinds": [
-    "bool"
-   ]
-  },
-  "day": {
-   "kinds": [
-    "string"
-   ]
-  },
-  "day_from": {
-   "kinds": [
-    "number"
-   ]
-  },
-  "day_to": {
-   "kinds": [
-    "number"
-   ]
-  },
   "festival_day": {
    "kinds": [
     "bool"
@@ -3492,27 +3472,11 @@
    ],
    "required": true
   },
-  "needs_flag": {
-   "kinds": [
-    "string"
-   ]
-  },
   "person": {
    "kinds": [
     "string"
    ],
    "required": true
-  },
-  "romancing": {
-   "kinds": [
-    "bool"
-   ]
-  },
-  "season": {
-   "kinds": [
-    "string"
-   ],
-   "refers_to": "weather_odds"
   },
   "steps": {
    "kinds": [
@@ -3526,11 +3490,11 @@
    ],
    "required": true
   },
-  "weather": {
+  "when": {
    "kinds": [
     "string"
    ],
-   "refers_to": "weather_types"
+   "condition": true
   },
   "where": {
    "kinds": [

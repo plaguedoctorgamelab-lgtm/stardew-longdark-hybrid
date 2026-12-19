@@ -157,6 +157,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.26 (19 December 2026): O3a piece a4: heart events read Conditions (M1)
+
+The last piece of O3a. No change to play.
+
+- **One condition per event:** each heart event now says what it asks for in one `when` condition, read by `session.conditions`. Before, eight fields (weather, weekday, dating, season, the first and last day, romancing, a flag) were read one by one in `heart_events.conditions_ok`, which is gone.
+- **New heads, each registered by its owner:**
+  - the town: `wet`, `weekday`;
+  - the heart events: `dating`, `romancing`, `heart_flag`;
+  - the festivals: `festival_day`;
+  - the session: `season_day_from`, `season_day_to`.
+- 16 event rows reworded. A festival-day event keeps its marker (it alone breaks into a festival) and now also asks for one in its `when`.
+- **Proof the meaning held:** a probe checked every event in 672 states (every day of every season, wet or dry, dating or not, every flag, flirting back or not) on the old code and on the new; the two came out identical.
+- New `tests/test_o3_heart_conditions.gd` (3 tests, failed first). The heart events' reachability test from M0 now reads the weekday and the weather from `when`.
+
 ### 0.11.25 (19 December 2026): O3a piece a3: one action language (M1)
 
 The third piece of O3, D3's actions. No change to play.
