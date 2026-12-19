@@ -319,7 +319,7 @@ func test_the_year_is_saved_and_old_saves_catch_up(t: TestCase) -> void:
 	d.erase("year")
 	var s3 := GameSession.new()
 	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(s3.year.flags.has("first_canoe"), "a canoe built before 6c counts")
+	t.check(s3.facts.has("first_canoe"), "a canoe built before 6c counts")
 
 
 # --- Humdrum grows ---------------------------------------------------------------------------

@@ -178,6 +178,7 @@ var town_pos: Vector2 = Vector2.ZERO
 # 0.6.7: the road to town opens once the ranger has found their feet in the
 # park (tuning town.opens_when), with a letter from the chief.
 var town_open: bool = false
+var facts: Facts = Facts.new()                  # D3: the world's small facts, one store (O3a a2)
 var conditions: Conditions = Conditions.new()   # D3: the one condition reader; each owner registers its heads
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
 # in town). Inside a shop the ranger stands at interior_pos in its room.
@@ -413,6 +414,7 @@ func new_game(new_seed: int = -1) -> void:
 	if new_seed < 0:
 		new_seed = randi()
 	seed_value = new_seed
+	facts.clear()
 	clock.day = 1
 	clock.season = 0
 	clock.year = 1
@@ -574,6 +576,7 @@ func to_dict() -> Dictionary:
 		},
 		"park": park.to_dict(),
 		"visits": visits.duplicate(),
+		"facts": facts.to_dict(),
 		"jobs2": jobs.to_dict(),
 		"first_days": first.to_dict(),
 		"favors": favors.to_dict(),
@@ -612,6 +615,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	seed_value = int(d["seed"])
+	facts.from_dict(d.get("facts", {}))   # first: the systems' loads read it
 	clock.from_dict(d["clock"])
 	weather.from_dict(d["weather"])
 	var r: Dictionary = d["ranger"]
@@ -1314,7 +1318,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	for w: String in weather.today:
 		if ["rain", "storm"].has(w):
 			forage.note_wet_day(clock.absolute_day() - 1)
-			jobs.flags["rain_day"] = clock.absolute_day() - 1
+			facts.put("rain_day", clock.absolute_day() - 1)
 			break
 	weather.roll_day(clock.absolute_day())
 	# Phase 3: the supply shelf is stocked by catalog orders, not for free.
@@ -1341,7 +1345,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	life.morning()
 	home.morning()
 	_after_home()
-	garden.morning(int(jobs.flags.get("rain_day", -9)) == clock.absolute_day() - 1)
+	garden.morning(int(facts.value("rain_day", -9)) == clock.absolute_day() - 1)
 	if garden.thirsty:
 		# How to water, and where to get a can if there's none (tracker #125).
 		wellbeing.morning_lines.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if owns_item("watering_can") else "garden_get_can"))
@@ -7289,7 +7293,7 @@ func debug_year(what: String, arg: int = 0) -> String:
 			clock.day = tuning.integer("year.bigfoot_from_day")
 			clock.set_minute(1320)
 			_apply_seasons()
-			year.flags.erase("bigfoot")
+			facts.erase("bigfoot")
 			outdoor_pos = year.bigfoot_pos() + Vector2(0, 8)
 			far.changed.emit()
 			return ContentDB.lab("lab_deep_winter")
@@ -7437,7 +7441,7 @@ func debug_creature_step(c: String) -> String:
 		creatures.bell_hung = true
 	if f == "badgers_terms" and creatures.terms == "":
 		creatures.terms = "beans"
-	creatures.facts[f] = maxi(creatures.fact(f), want)
+	facts.put(f, maxi(creatures.fact(f), want))
 	jobs.mark_dirty()
 	jobs.update(true)
 	return "Done: " + f
@@ -7515,7 +7519,7 @@ func _travel_short_list(opts: Array, places: Dictionary) -> Array:
 ## about the trail crew, once.
 func _note_litter_picked() -> void:
 	var day := clock.absolute_day()
-	var log: Dictionary = jobs.flags.get("litter_days", {})
+	var log: Dictionary = facts.value("litter_days", {})
 	log[str(day)] = int(log.get(str(day), 0)) + 1
 	var days := tuning.integer("site_jobs.crew_nudge_days")
 	var n := 0
@@ -7524,13 +7528,13 @@ func _note_litter_picked() -> void:
 			log.erase(k)
 		else:
 			n += int(log[k])
-	jobs.flags["litter_days"] = log
-	if bool(jobs.flags.get("crew_nudged", false)) or n < tuning.integer("site_jobs.crew_nudge_litter"):
+	facts.put("litter_days", log)
+	if bool(facts.value("crew_nudged", false)) or n < tuning.integer("site_jobs.crew_nudge_litter"):
 		return
 	for st: Dictionary in park.staff:
 		if str(st["role"]) == "trail_crew":
 			return
-	jobs.flags["crew_nudged"] = true
+	facts.put("crew_nudged", true)
 	note_read.emit(content.text("msg_crew_nudge"))
 
 

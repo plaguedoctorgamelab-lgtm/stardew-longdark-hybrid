@@ -145,7 +145,7 @@ func test_the_second_burn(t: TestCase) -> void:
 		s.jobs.work_spot("kiln_burn_load")
 		t.check(s.jobs.spots_done.has("kiln_burn_load"), first + ": loaded and sealed")
 		t.check(not s.jobs.spot_shown("kiln_burn_open"), first + ": not ready the same day")
-		s.jobs.flags["day:kiln_burn_load"] = s.clock.absolute_day() - 2
+		s.facts.put("day:kiln_burn_load", s.clock.absolute_day() - 2)
 		t.check(s.jobs.spot_shown("kiln_burn_open"), first + ": two days on, ready to open")
 		s.jobs.work_spot("kiln_burn_open")
 		t.equal(s.backpack.count("bridge_irons"), 1, first + ": the second set of iron")

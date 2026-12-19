@@ -21,7 +21,6 @@ var tuning: Tuning
 var pages: Dictionary = {}        # page number (as a string) -> the day it was found
 var clues: Dictionary = {}        # "mystery:clue" -> the day it went in the Log
 var done: Dictionary = {}         # mystery -> the day it was stamped done
-var flags: Dictionary = {}        # small facts: first canoe trip, a night at the market, the heron...
 var thermos_day: int = -1         # the night the thermos was left on the step
 var lamp_placed: bool = false     # the signal lamp is up by Static Tower
 var answered_day: int = -1        # the night the light was answered
@@ -185,8 +184,8 @@ func mayor_trade(item: String) -> bool:
 	if has_page(7) or not g.creatures.settled("raccoons"):
 		return false
 	if item != "bottle_cap":
-		if not flags.has("mayor_page_said"):
-			flags["mayor_page_said"] = true
+		if not s().facts.has("mayor_page_said"):
+			s().facts.put("mayor_page_said", true)
 			g.message.emit(_t("yr_mayor_has_page"))
 			return true
 		return false
@@ -440,7 +439,7 @@ func stamp_sign(t: Vector2i) -> bool:
 		g.message.emit(_t("yr_sign_stamped_already"))
 		return true
 	g.placed[t]["stamped"] = true
-	flags["sign_stayed"] = true
+	s().facts.put("sign_stayed", true)
 	g.message.emit(_t("yr_sign_stamped"))
 	return true
 
@@ -485,8 +484,8 @@ func interact(pos: Vector2, reach: float) -> bool:
 	if last_stall_now() and pos.distance_to(last_stall_pos()) <= r + 0.5:
 		last_stall()
 		return true
-	if heron_now() and pos.distance_to(g.far.ledge_pos()) <= 6.0 and not flags.has("heron"):
-		flags["heron"] = true
+	if heron_now() and pos.distance_to(g.far.ledge_pos()) <= 6.0 and not s().facts.has("heron"):
+		s().facts.put("heron", true)
 		g.note_read.emit(_t("yr_heron"))
 		return true
 	return false
@@ -556,8 +555,8 @@ func hang_lantern() -> bool:
 	g.backpack.remove("wisp_lantern", 1)
 	wisp_lanterns[sh] = true
 	g.far.changed.emit()
-	if not flags.has("wisp_road_told"):
-		flags["wisp_road_told"] = true
+	if not s().facts.has("wisp_road_told"):
+		s().facts.put("wisp_road_told", true)
 		g.note_read.emit(_t("yr_wisp_road_found"))
 	else:
 		g.message.emit(_t("yr_lantern_hung"))
@@ -763,8 +762,8 @@ func stall_sell(option: String) -> void:
 func talk_ottoline() -> void:
 	var g := s()
 	var n := tuning.integer("year.ottoline_lines")
-	var k := 1 if not flags.has("met_ottoline") else 2 + (today() % (n - 1))
-	flags["met_ottoline"] = true
+	var k := 1 if not s().facts.has("met_ottoline") else 2 + (today() % (n - 1))
+	s().facts.put("met_ottoline", true)
 	var mood: String = "happy" if k == 1 else str(["neutral", "happy", "surprised"][today() % 3])
 	g.townsperson_spoke.emit({"person": "ottoline", "name": _t("town_ottoline_name"), "hearts": 0, "no_hearts": true, "mood": mood, "text": _t("town_ottoline_%d" % k, {"percent": int(g.map.percent_revealed())})})
 
@@ -857,8 +856,8 @@ func _review_gifts(got: Dictionary) -> PackedStringArray:
 	var g := s()
 	var out := PackedStringArray()
 	for st: String in STAMPS:
-		if int(got[st]) >= 4 and not flags.has("postcard_" + st):
-			flags["postcard_" + st] = true
+		if int(got[st]) >= 4 and not s().facts.has("postcard_" + st):
+			s().facts.put("postcard_" + st, true)
 			(g.structures.chests[Home.STATION] as Inventory).add("postcard_" + st, 1)
 			out.append(_t("yr_postcard_gift", {"what": content.item_name("postcard_" + st)}))
 	return out
@@ -905,7 +904,7 @@ func heron_now() -> bool:
 ## Bigfoot: once, in deep winter, at the far bank's tree line, after dark.
 func bigfoot_now() -> bool:
 	var g := s()
-	if flags.has("bigfoot") and int(flags["bigfoot"]) != today():
+	if s().facts.has("bigfoot") and int(s().facts.value("bigfoot")) != today():
 		return false
 	return g.clock.season == 3 and g.clock.day >= tuning.integer("year.bigfoot_from_day") and g.wildlife.phase() in ["dusk", "night"] and g.vehicles.bridge_mended()
 
@@ -937,10 +936,10 @@ func last_stall_pos() -> Vector2:
 func last_stall() -> void:
 	var g := s()
 	var key := "stall13_%d" % g.clock.year
-	if flags.has(key):
+	if s().facts.has(key):
 		g.message.emit(_t("yr_stall13_again"))
 		return
-	flags[key] = true
+	s().facts.put(key, true)
 	var things := ["lost_mitten", "lost_button", "odd_sock"]
 	var item: String = things[g.clock.year % things.size()]
 	if g.backpack.add(item, 1) > 0:
@@ -951,29 +950,29 @@ func last_stall() -> void:
 ## Someone in town has something to say about the far bank, once.
 func on_talk(person: String) -> void:
 	var g := s()
-	if person == "nell" and g.creatures.settled("raccoons") and not flags.has("library_card"):
-		flags["library_card"] = true
+	if person == "nell" and g.creatures.settled("raccoons") and not s().facts.has("library_card"):
+		s().facts.put("library_card", true)
 		g.note_read.emit(_t("yr_library_card"))
 
 
 ## Gord, after his first Midsummer with the wicker moose (if he'd been met).
 func gord_moose_line() -> String:
 	var g := s()
-	if flags.has("gord_moose") or g.creatures.fact("gord_met") == 0:
+	if s().facts.has("gord_moose") or g.creatures.fact("gord_met") == 0:
 		return ""
 	var after := g.clock.season > 1 or (g.clock.season == 1 and g.clock.day > tuning.integer("year.midsummer_day")) or g.clock.year > 1
 	if not after:
 		return ""
-	flags["gord_moose"] = true
+	s().facts.put("gord_moose", true)
 	return _t("yr_gord_moose")
 
 
 func floorboard() -> void:
 	var g := s()
-	if flags.has("tin"):
+	if s().facts.has("tin"):
 		g.message.emit(_t("yr_floorboard_empty"))
 		return
-	flags["tin"] = true
+	s().facts.put("tin", true)
 	for it: String in ["old_tin", "old_badge", "old_photo"]:
 		if g.backpack.add(it, 1) > 0:
 			(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
@@ -982,27 +981,27 @@ func floorboard() -> void:
 
 
 func floorboard_shown() -> bool:
-	return s().far.shadows_read.has(str(tuning.value("year.solstice_shadow"))) and not flags.has("tin")
+	return s().far.shadows_read.has(str(tuning.value("year.solstice_shadow"))) and not s().facts.has("tin")
 
 
 ## Things noticed by being there: called a few times a minute.
 func update(_dt: float) -> void:
 	var g := s()
 	if g.vehicles.riding != "":
-		flags["first_" + g.vehicles.riding] = true
+		s().facts.put("first_" + g.vehicles.riding, true)
 	# The review: the letter waits on the station's desk on winter 28's evening.
 	if review_due() and g.location == Home.STATION:
 		deliver_review()
 	if g.is_indoors() or g.in_town:
 		return
 	if g.vehicles.land_state().get("frozen", false) and g.outdoor_pos.distance_to(g.far.spot("nose_island")) <= 8.0:
-		flags["nose_ice"] = true
+		s().facts.put("nose_ice", true)
 	if g.far.has_site("sprite_market") and g.outdoor_pos.distance_to(g.far.spot("sprite_market")) <= 10.0:
 		var m := g.clock.minute
 		if m >= 23 * 60 + 30 or m < 120:
-			flags["sprite_night"] = true
-	if bigfoot_now() and not flags.has("bigfoot") and g.outdoor_pos.distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
-		flags["bigfoot"] = today()
+			s().facts.put("sprite_night", true)
+	if bigfoot_now() and not s().facts.has("bigfoot") and g.outdoor_pos.distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
+		s().facts.put("bigfoot", today())
 		g.park.add_note(_t("yr_bigfoot_note"), "strange")
 		g.message.emit(_t("yr_bigfoot"))
 
@@ -1058,14 +1057,14 @@ func badges() -> Array:
 	return [
 		["far_bank_found", far_all],
 		["skull_on_map", skull],
-		["first_canoe", flags.has("first_canoe")],
-		["first_cart", flags.has("first_cart")],
-		["nose_on_ice", flags.has("nose_ice")],
+		["first_canoe", s().facts.has("first_canoe")],
+		["first_cart", s().facts.has("first_cart")],
+		["nose_on_ice", s().facts.has("nose_ice")],
 		["nine_pages", page_count() >= 9],
 		["lighthouse_answered", done.has("lighthouse")],
-		["sign_stayed", flags.has("sign_stayed")],
+		["sign_stayed", s().facts.has("sign_stayed")],
 		["four_shadows", g.far.shadows_read.size() >= 4],
-		["sprite_night", flags.has("sprite_night")],
+		["sprite_night", s().facts.has("sprite_night")],
 		["five_star", any_outstanding()],
 		["famous", status >= 4],
 	]
@@ -1074,7 +1073,7 @@ func badges() -> Array:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"pages": pages, "clues": clues, "done": done, "flags": flags, "thermos_day": thermos_day, "lamp": lamp_placed,
+	return {"pages": pages, "clues": clues, "done": done, "thermos_day": thermos_day, "lamp": lamp_placed,
 		"answered_day": answered_day, "wandered": wandered, "wander_week": wander_week, "sign_clue_n": sign_clue_n,
 		"nights": nights, "wisp_lanterns": wisp_lanterns, "status": status, "status_day": status_day, "best": best,
 		"reviews": reviews, "moods": moods, "litter_days": litter_days, "camp_nights": camp_nights, "last_mood": _last_mood}
@@ -1103,7 +1102,6 @@ func from_dict(dd: Dictionary) -> void:
 	pages = d.get("pages", {})
 	clues = d.get("clues", {})
 	done = d.get("done", {})
-	flags = d.get("flags", {})
 	thermos_day = int(d.get("thermos_day", -1))
 	lamp_placed = bool(d.get("lamp", false))
 	answered_day = int(d.get("answered_day", -1))
@@ -1128,11 +1126,11 @@ func from_dict(dd: Dictionary) -> void:
 func catch_up() -> void:
 	var g := s()
 	if g.vehicles.has_canoe():
-		flags["first_canoe"] = true
+		s().facts.put("first_canoe", true)
 	if g.vehicles.has_cart():
-		flags["first_cart"] = true
+		s().facts.put("first_cart", true)
 	if g.sites_found.has("nose_island"):
-		flags["nose_ice"] = true
+		s().facts.put("nose_ice", true)
 	if g.far.fact("logbook_read") > 0:
 		clues["lighthouse:logbook"] = clues.get("lighthouse:logbook", today())
 	if g.far.fact("teeth_tune") > 0:

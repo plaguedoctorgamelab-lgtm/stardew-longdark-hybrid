@@ -109,9 +109,9 @@ func test_creature_steps_go_in_order(t: TestCase) -> void:
 	var c := s.creatures
 	s.jobs.add("cj_gord", "given")
 	t.equal(c.current("gord"), "gord_met", "first, meet him")
-	c.facts["wren_late"] = 1
+	c.s().facts.put("wren_late", 1)
 	t.equal(_job_steps_done(s, "cj_gord"), 0, "a later step's fact counts for nothing yet")
-	c.facts["gord_met"] = 1
+	c.s().facts.put("gord_met", 1)
 	t.equal(_job_steps_done(s, "cj_gord"), 1, "the first step done")
 	t.equal(c.current("gord"), "gord_words", "then the words")
 
@@ -126,7 +126,7 @@ func test_the_badgers_deal(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_badgers"), "the job appears")
 	c.watched("troll_badger")
-	c.facts["near:troll_badgers"] = 2
+	c.s().facts.put("near:troll_badgers", 2)
 	s.jobs.update(true)
 	t.equal(c.current("troll_badgers"), "badgers_terms", "then terms")
 	c.on_choice("creature:terms", "beans")
@@ -198,7 +198,7 @@ func test_the_magic_deer_and_the_bell(t: TestCase) -> void:
 	_at(s, 2, 2, 13 * 60)
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_magic_deer"), "from the first autumn")
-	c.facts["deer_seen_yard"] = 1
+	c.s().facts.put("deer_seen_yard", 1)
 	s.jobs.update(true)
 	var board := c.board_lines()
 	t.check(board.size() == 1, "the clue on the note board")
@@ -304,7 +304,7 @@ func test_creatures_are_saved(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := s.creatures
 	c.points["gord"] = 130
-	c.facts["gord_met"] = 1
+	c.s().facts.put("gord_met", 1)
 	c.set_choice("jackalopes", "secret")
 	c.burrows = [Vector2i(3, 4)]
 	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))

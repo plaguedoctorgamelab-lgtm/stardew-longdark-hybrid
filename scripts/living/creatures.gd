@@ -33,7 +33,6 @@ var near_day: Dictionary = {}      # creature -> day an hour near was last count
 var near_min: Dictionary = {}      # creature -> [day, minutes near today]
 var bolted_day: Dictionary = {}    # creature -> day it was startled
 var tastes: Dictionary = {}        # creature -> {item: "loves"/"likes"/"ok"/"wont"}
-var facts: Dictionary = {}         # fact -> count
 var choice: Dictionary = {}        # creature -> "secret", "hint" or "public"
 var choice_turn: Dictionary = {}   # creature -> season number (year * 4 + season) it last changed
 var mischief: Dictionary = {}      # place -> bits of badger mischief there
@@ -98,11 +97,11 @@ func today() -> int:
 
 
 func fact(f: String) -> int:
-	return int(facts.get(f, 0))
+	return s().facts.count(f)
 
 
 func _count(f: String, n: int = 1) -> void:
-	facts[f] = fact(f) + n
+	s().facts.add(f, n)
 	s().jobs.mark_dirty()
 	changed.emit()
 
@@ -1207,7 +1206,7 @@ func to_dict() -> Dictionary:
 	var fl := []
 	for t: Vector2i in filled:
 		fl.append([t.x, t.y])
-	return {"points": points, "fed": fed_day, "near": near_day, "bolted": bolted_day, "tastes": tastes, "facts": facts,
+	return {"points": points, "fed": fed_day, "near": near_day, "bolted": bolted_day, "tastes": tastes,
 		"choice": choice, "choice_turn": choice_turn, "mischief": mischief, "peace": peace, "deal_place": deal_place,
 		"terms": terms, "offered": offered_week.keys(), "burrows": bs, "filled": fl, "trail": trail_laid, "trail_day": trail_day,
 		"heard": heard, "bell": bell_hung, "five": five_seen, "gift_week": gift_week, "spare_waiting": spare_waiting}
@@ -1219,7 +1218,6 @@ func from_dict(d: Dictionary) -> void:
 	near_day = d.get("near", {})
 	bolted_day = d.get("bolted", {})
 	tastes = d.get("tastes", {})
-	facts = d.get("facts", {})
 	choice = d.get("choice", {})
 	choice_turn = d.get("choice_turn", {})
 	mischief = d.get("mischief", {})
@@ -1247,8 +1245,6 @@ func from_dict(d: Dictionary) -> void:
 	_day = -1
 	_last_minute = -1
 	# Saved numbers come back as floats: keep counts whole.
-	for k: String in facts.keys():
-		facts[k] = int(facts[k])
 	for k: String in points.keys():
 		points[k] = int(points[k])
 	for k: String in mischief.keys():

@@ -624,7 +624,7 @@ func earn_for(r: Dictionary, day: int) -> int:
 	var g := s()
 	var e: Dictionary = r["earn"]
 	if str(e.get("only_days", "")) == "rain":
-		if not g.sites_open.has(str(r["id"])) or int(g.jobs.flags.get("rain_day", -99)) != day:
+		if not g.sites_open.has(str(r["id"])) or int(g.facts.value("rain_day", -99)) != day:
 			return 0
 		var n: Array = e["n"]
 		var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]), day])) % (int(n[1]) - int(n[0]) + 1)

@@ -29,7 +29,6 @@ var travel_open: Dictionary = {}    # travel place id -> true
 var seen_landmarks: Dictionary = {} # landmark id -> true: come within finding distance
 var noticed_seen: Dictionary = {}   # noticeable id -> true
 var more_given: Dictionary = {}     # something-more id -> true
-var flags: Dictionary = {}          # small facts: rain_day, first_badger_more ...
 var pinned: String = ""             # the job the player pinned, or ""
 var working: String = ""            # the job last made progress on
 var cards: Array = []               # finishing and season cards waiting to be shown
@@ -157,7 +156,6 @@ func new_game() -> void:
 	seen_landmarks = {}
 	noticed_seen = {}
 	more_given = {}
-	flags = {}
 	pinned = ""
 	working = ""
 	cards = []
@@ -174,7 +172,7 @@ func to_dict() -> Dictionary:
 	for k: String in order:
 		jobs.append(known[k])
 	return {"jobs": jobs, "spots": spots_done.keys(), "unlocks": unlocks.keys(), "travel": travel_open.keys(),
-		"seen": seen_landmarks.keys(), "noticed": noticed_seen.keys(), "more": more_given.keys(), "flags": flags.duplicate(true),
+		"seen": seen_landmarks.keys(), "noticed": noticed_seen.keys(), "more": more_given.keys(),
 		"pinned": pinned, "working": working, "draws": draws_today.duplicate(), "offers": offers.duplicate(true), "lost_offer": lost_offer}
 
 
@@ -209,15 +207,11 @@ func from_dict(d: Dictionary, older: bool) -> void:
 	seen_landmarks = _set_of(d.get("seen", []))
 	noticed_seen = _set_of(d.get("noticed", []))
 	more_given = _set_of(d.get("more", []))
-	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
 	pinned = str(d.get("pinned", ""))
 	working = str(d.get("working", ""))
 	draws_today = (d.get("draws", {}) as Dictionary).duplicate()
 	offers = (d.get("offers", []) as Array).duplicate(true)
 	lost_offer = int(d.get("lost_offer", -1))
-	for kk: Variant in flags.keys():
-		if flags[kk] is float:
-			flags[kk] = int(flags[kk])
 	cards = []
 	_away = []
 	_dirty = true
@@ -453,13 +447,13 @@ func register_conditions(c: Conditions) -> void:
 	# Site Jobs Rework: "days_since:spot,n": n days or more since a spot was done.
 	c.register("days_since", "jobs", func(a: String) -> bool:
 		var dp := a.split(",")
-		return dp.size() == 2 and spots_done.has(dp[0]) and flags.has("day:" + dp[0]) \
-				and s().clock.absolute_day() - int(flags["day:" + dp[0]]) >= int(dp[1]))
+		return dp.size() == 2 and spots_done.has(dp[0]) and s().facts.has("day:" + dp[0]) \
+				and s().clock.absolute_day() - int(s().facts.value("day:" + dp[0])) >= int(dp[1]))
 	# "step_open:job,i": the job is on the clipboard and step i isn't done.
 	c.register("step_open", "jobs", func(a: String) -> bool:
 		var parts := a.split(",")
 		return parts.size() == 2 and is_active(parts[0]) and not bool(check(parts[0], int(parts[1]))["done"]))
-	c.register("rain_recent", "jobs", func(_a: String) -> bool: return int(flags.get("rain_day", -99)) >= s().clock.absolute_day() - 1)
+	c.register("rain_recent", "jobs", func(_a: String) -> bool: return int(s().facts.value("rain_day", -99)) >= s().clock.absolute_day() - 1)
 	c.register("scouts_camped", "jobs", func(_a: String) -> bool: return not _scout_party().is_empty())
 	c.register("site_open_any_building", "jobs", func(_a: String) -> bool: return not _open_buildings().is_empty())
 	# The opening is over (Get the Station Shipshape in an older save, the gate survey now).
@@ -698,7 +692,7 @@ func work_spot(id: String) -> String:
 		g.needs.spend(float(r["energy"]))
 	spot_worked.emit(id)
 	if int(r.get("hits", 1)) > 1 and hits_on(id) + 1 < int(r["hits"]):
-		flags["hits:" + id] = hits_on(id) + 1
+		s().facts.put("hits:" + id, hits_on(id) + 1)
 		_dirty = true
 		spots_changed.emit()
 		if int(r.get("minutes", 0)) > 0:
@@ -707,9 +701,9 @@ func work_spot(id: String) -> String:
 	for it: String in needs:
 		g._take(it, int(needs[it]))
 	spots_done[id] = true
-	flags["day:" + id] = g.clock.absolute_day()
+	s().facts.put("day:" + id, g.clock.absolute_day())
 	if r.has("hits"):
-		flags["hits:" + id] = int(r["hits"])
+		s().facts.put("hits:" + id, int(r["hits"]))
 	var gives: Dictionary = r.get("gives", {})
 	var into: Inventory = g.structures.chests.get(str(r.get("gives_to", "")), null)
 	for it: String in gives:
@@ -734,7 +728,7 @@ func work_spot(id: String) -> String:
 
 ## How many goes a spot has had (the pine's cuts so far).
 func hits_on(id: String) -> int:
-	return int(flags.get("hits:" + id, 0))
+	return int(s().facts.value("hits:" + id, 0))
 
 
 ## A job row's name, before the job is known.
@@ -1369,7 +1363,7 @@ func _appear(season_turn: bool = false) -> void:
 			continue
 		var season := str(r.get("season", "until_done"))
 		if season not in ["until_done", "template"]:
-			if not season_turn or flags.has("retired:%s:%d" % [id, s().clock.year]):
+			if not season_turn or s().facts.has("retired:%s:%d" % [id, s().clock.year]):
 				continue
 		if s().conditions.test(str(r["appears"])):
 			if _goes_on_board(id):
@@ -1673,8 +1667,8 @@ func _finish(k: String) -> void:
 		_appear()
 		var more_id := str(d.get("more", ""))
 		if str(d.get("check", "")) == "badger_at":
-			more_id = "more_badger" if not flags.has("badger_more") else ""
-			flags["badger_more"] = true
+			more_id = "more_badger" if not s().facts.has("badger_more") else ""
+			s().facts.put("badger_more", true)
 		if more_id != "" and not more_given.has(more_id) and s().content.has("spoiler_more", more_id):
 			more_given[more_id] = true
 			card["more"] = _give_more(more_id)
@@ -1832,7 +1826,7 @@ func retire(k: String) -> void:
 		return
 	var st: Dictionary = known[k]
 	if not bool(st["tpl"]):
-		flags["retired:%s:%d" % [st["id"], s().clock.year]] = true
+		s().facts.put("retired:%s:%d" % [st["id"], s().clock.year], true)
 	known.erase(k)
 	order.erase(k)
 	_defs.erase(k)
@@ -1854,13 +1848,13 @@ func morning(first_of_season: bool) -> void:
 	# until the next working morning.
 	if g.wellbeing != null and g.wellbeing.is_rest_day():
 		if first_of_season:
-			flags["held_season_turn"] = true
-		flags["held_morning"] = true
+			s().facts.put("held_season_turn", true)
+		s().facts.put("held_morning", true)
 		return
-	if flags.has("held_season_turn"):
-		flags.erase("held_season_turn")
+	if s().facts.has("held_season_turn"):
+		s().facts.erase("held_season_turn")
 		first_of_season = true
-	flags.erase("held_morning")
+	s().facts.erase("held_morning")
 	if first_of_season and g.clock.absolute_day() > 1:
 		_season_turn()
 	# First Days: the spring upkeep job waits for day 3 of the first spring.
@@ -1873,7 +1867,7 @@ func morning(first_of_season: bool) -> void:
 ## Phase 7: today stopped being a day off (the weekly page chose another
 ## day): the morning that was held happens now.
 func release_held() -> void:
-	if flags.has("held_morning"):
+	if s().facts.has("held_morning"):
 		morning(false)
 
 

@@ -181,14 +181,14 @@ func test_missed_gifts_come_back_next_year(t: TestCase) -> void:
 
 func test_a_full_set_unlocks_nothing(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var flags := s.jobs.flags.duplicate()
+	var flags := s.facts.names()
 	var unlocks := s.jobs.unlocks.duplicate()
 	for id in s.mb.season_set("spring"):
 		s.mb.gifts[id] = 1
 	_inside(s, 12 * 60)
 	s.shops.buy(P, "here", "poutine")
 	t.equal(s.jobs.unlocks, unlocks, "nothing unlocked")
-	for k: String in s.jobs.flags:
+	for k: String in s.facts.names():
 		t.check(flags.has(k) or k == "rain_day", "no new flag %s" % k)
 
 

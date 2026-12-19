@@ -248,7 +248,7 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.far.update(0.1)
 	s.jobs.update(true)
 	t.equal(s.creatures.fact("bears_watched"), 2, "watched at two different hours")
-	s.creatures.facts["near:bears"] = 3
+	s.facts.put("near:bears", 3)
 	s.creatures.points["bears"] = 250
 	s.jobs.update(true)
 	s.far._spring("")
@@ -298,8 +298,8 @@ func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
 	s.sites_found["wisp_fen"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_wisps"), "the wisps' job")
-	s.creatures.facts["wisps_watched"] = 1
-	s.creatures.facts["fed_love:wisps"] = 1
+	s.facts.put("wisps_watched", 1)
+	s.facts.put("fed_love:wisps", 1)
 	s.jobs.update(true)
 	s.backpack.add("wisp_lantern", 3)
 	for i in 3:
@@ -330,7 +330,7 @@ func test_wisp_lanterns_are_made(t: TestCase) -> void:
 ## that aren't under test).
 func _facts(s: GameSession, pairs: Dictionary) -> void:
 	for k: String in pairs:
-		s.creatures.facts[k] = int(pairs[k])
+		s.facts.put(k, int(pairs[k]))
 	s.jobs.update(true)
 
 

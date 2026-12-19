@@ -130,7 +130,28 @@ static func migrate(data: Dictionary, world: Dictionary = {}) -> Dictionary:
 			data = _v1_to_v2(data, world)
 		v += 1
 	data["version"] = VERSION
+	_stores_to_facts(data)
 	return data
+
+
+## O3a a2 (D3, inside version 2): the three private flag stores of a save
+## from before 0.11.24 (jobs2.flags, year.flags, creatures.facts) move into
+## the one "facts" block, keys unchanged. Version 3 (O5) folds it in.
+static func _stores_to_facts(data: Dictionary) -> void:
+	if data.has("facts"):
+		return
+	var out := {}
+	for pair: Array in [["jobs2", "flags"], ["year", "flags"], ["creatures", "facts"]]:
+		var block: Variant = data.get(pair[0], null)
+		if not block is Dictionary or not (block as Dictionary).has(pair[1]):
+			continue
+		var store: Dictionary = (block as Dictionary)[pair[1]]
+		for k: Variant in store:
+			if out.has(k):
+				push_error("SaveSystem: fact %s was in two stores; %s.%s kept" % [k, pair[0], pair[1]])
+			out[k] = store[k]
+		(block as Dictionary).erase(pair[1])
+	data["facts"] = out
 
 
 ## Version 2: the world grew from the phase one test area to the whole

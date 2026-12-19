@@ -511,7 +511,7 @@ func _mysteries() -> void:
 	for m: String in Year.MYSTERIES:
 		if y.clue_count(m) > 0 or y.done.has(m):
 			ids.append(m)
-	if y.flags.has("bigfoot"):
+	if session.facts.has("bigfoot"):
 		ids.append("sightings")
 	if ids.is_empty():
 		empty_label.visible = true

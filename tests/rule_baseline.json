@@ -83,7 +83,7 @@
   "owner_writes": {
    "scripts/game/far_sites.gd": 1,
    "scripts/game/first_days.gd": 3,
-   "scripts/game/game_session.gd": 93,
+   "scripts/game/game_session.gd": 88,
    "scripts/game/home.gd": 1,
    "scripts/game/jobs.gd": 3,
    "scripts/game/main.gd": 7,

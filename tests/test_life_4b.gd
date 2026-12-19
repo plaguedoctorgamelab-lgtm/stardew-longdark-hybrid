@@ -448,7 +448,7 @@ func test_crops_grow_only_on_watered_days_and_never_die(t: TestCase) -> void:
 	for i in 4:
 		s.garden.water(tile)
 		s.clock.start_next_day()
-		s.jobs.flags.erase("rain_day")
+		s.facts.erase("rain_day")
 	t.check(s.garden.ripe(tile), "four watered days: ripe")
 	t.equal(s.garden.pick(tile), "radish", "picked")
 	t.equal(str(s.garden.tiles[tile]["crop"]), "", "a radish doesn't regrow")

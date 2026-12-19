@@ -80,7 +80,7 @@ func _run() -> void:
 	main.social_screen.visible = false
 	# The Log's Creatures page, and the badges.
 	c.points["gord"] = 230
-	c.facts["gord_met"] = 1
+	c.s().facts.put("gord_met", 1)
 	c.set_choice("troll_badgers", "public")
 	main.book_screen.open("creatures")
 	await _shot("7_log_creatures")

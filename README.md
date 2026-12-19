@@ -157,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.24 (19 December 2026): O3a piece a2: one Facts store (M1)
+
+The second piece of O3, D3's world memory. No change to play.
+
+- **One store**, `scripts/core/facts.gd` (`session.facts`), keeps the small facts: a name and a value (true, a day, or a count). Each fact is still written only by the system that owns it (D1).
+- **Three private stores moved in:** `jobs.flags`, `year.flags` and `creatures.facts`, keys unchanged. The town's three stores join in O4, when talk is rebuilt (Mark's answer to question 2).
+- **Saves:** facts are saved in their own `facts` block. A save from 0.11.23 or earlier is moved over by one upgrade step in the save system (`SaveSystem._stores_to_facts`), so it loads with every flag kept. The save version stays 2; O5 brings version 3.
+- New `tests/test_o3_facts.gd` (5 tests, failed first), including an old save made from the 0.11.22 fixture with a flag in each of the three stores. Six older tests now set their facts through the store.
+- Owner writes (D1) went from 152 to 147.
+- The first full run caught one read of the old year store in the game itself: the year book's sightings page (`book_screen.gd`). It now reads Facts.
+
 ### 0.11.23 (19 December 2026): O3a piece a1: one Conditions reader (M1)
 
 The first piece of O3 (`docs/O3 Split GameSession Spec.md`), D3's condition language. No change to play.
