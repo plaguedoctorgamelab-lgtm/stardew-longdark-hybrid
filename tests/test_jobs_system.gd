@@ -207,8 +207,12 @@ func test_the_season_turn_retires_untouched_templates(t: TestCase) -> void:
 	s.debug_open_site("outlook")
 	var key := s.jobs.draw("a_seat", s.jobs.candidates("a_seat")[0])
 	_shipshape(s)
+	var drawn_in := s.clock.season
 	s.debug_skip_season()
-	t.check(not s.jobs.is_active(key), "an untouched template job retires at the season's turn")
+	# The new season's first morning may draw the same job afresh (the outlook
+	# still has no bench; since #190 no litter job takes that morning's slot).
+	var fresh := s.jobs.is_active(key) and int(s.jobs.known[key]["season"]) != drawn_in
+	t.check(not s.jobs.is_active(key) or fresh, "an untouched template job retires at the season's turn")
 	t.check(s.jobs.is_active("open_cabin"), "exploring jobs stay")
 	var found := false
 	for c: Dictionary in s.jobs.cards:

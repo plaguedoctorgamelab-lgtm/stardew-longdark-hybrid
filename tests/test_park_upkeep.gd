@@ -25,6 +25,7 @@ func _can_near_gate(s: GameSession) -> Vector2i:
 
 func test_bathrooms_get_dirty_and_clean(t: TestCase) -> void:
 	var s := _park()
+	s.clock.season = 1   # summer: the first spring wears at half (tracker #190)
 	s.debug_build("gate_bathroom")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)
 	s.park.sim_minute = 480.0

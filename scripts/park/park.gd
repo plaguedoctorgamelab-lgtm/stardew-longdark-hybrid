@@ -1761,7 +1761,7 @@ func _use_bathrooms(p: Dictionary, place: String) -> void:
 			uses += 1
 	if uses == 0:
 		return
-	pads[pad]["clean"] = maxf(0.0, float(pads[pad]["clean"]) - tuning.num("upkeep.bathroom_per_visit") * uses)
+	pads[pad]["clean"] = maxf(0.0, float(pads[pad]["clean"]) - tuning.num("upkeep.bathroom_per_visit") * wear_share() * uses)
 	if st == "grubby":
 		p["mood"] = int(p["mood"]) + int(mood["dirty_bathroom"])
 		events.append({"type": "bathroom_grubby", "place": place})
@@ -1769,6 +1769,19 @@ func _use_bathrooms(p: Dictionary, place: String) -> void:
 		p["clean_used"] = true
 		p["mood"] = int(p["mood"]) + int(mood["clean_bathroom"])
 		events.append({"type": "bathroom_clean", "place": place})
+
+
+## How fast the park wears: gentler in the first spring, so early upkeep
+## feels small and easy (tracker #190).
+func wear_share() -> float:
+	if clock.year == 1 and clock.season == 0:
+		return tuning.num("upkeep.first_spring_share")
+	return 1.0
+
+
+## The chance a visitor with no can nearby drops a piece of trash.
+func litter_chance() -> float:
+	return tuning.num("upkeep.litter_chance") * wear_share()
 
 
 ## Puts the party's trash in a can with room nearby, or drops some of it.
@@ -1793,7 +1806,7 @@ func _drop_trash(p: Dictionary, place: String) -> void:
 		return
 	var dropped := 0
 	for i in int(p["trash"]):
-		if rng.randf() < tuning.num("upkeep.litter_chance"):
+		if rng.randf() < litter_chance():
 			if _drop_litter_near(Vector2i(floori(at.x), floori(at.y))):
 				dropped += 1
 	p["trash"] = 0

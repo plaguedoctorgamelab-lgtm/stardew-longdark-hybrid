@@ -157,6 +157,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.22 (19 December 2026): tuning #190 and #191: an easier first spring, a wilder forest (M1)
+
+Mark's "one thing he'll feel" after O1 (`docs/Tuning 190-191 Spec.md`).
+
+- **#190, early upkeep small and easy.**
+  - Winter's Mess drops 8 litter, not 16, and asks for 7.
+  - A litter job comes up at 8 pieces, not 5.
+  - In the first spring, bathrooms wear, and visitors drop litter, at half the rate (`upkeep.first_spring_share`). From summer on, both are as before.
+- **#191, quieter near home, wilder further in.**
+  - The station is chosen as a home's landmark a fifth as often as the others (`wildlife.anchor_weights`).
+  - Moose and bears never make a home within 50 tiles of it.
+  - Homes are sought 48 tiles round a landmark, up from 34.
+  - Over 7 mornings, homes within 40 tiles of the station went from 22 of 182 to 4 of 182. The Static Tower's surroundings went from 3 to 24.
+- Proved by `tests/test_tuning_190_191.gd` (it failed first).
+- Two older tests adjusted: the bathroom wear test now runs in summer, and the season-turn test accepts the same template job drawn afresh in the new season (with no litter job at 5 pieces, the outlook's missing bench is asked for again).
+
 ### 0.11.21 (18 December 2026): O1 piece 7: a rule for every table (M1)
 
 The last piece of O1. No change to play.

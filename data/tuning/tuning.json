@@ -662,6 +662,8 @@
     "can_reach_tiles": 15,
     "_note": "0.10.54 (tracker #166): litter_chance 0.5 -> 0.375, a quarter less dropped litter.",
     "litter_chance": 0.375,
+    "_first_spring": "Tuning #190 (Mark, 18 Dec: early upkeep should feel small and easy): in the first spring a bathroom wears, and a visitor drops litter, at this share.",
+    "first_spring_share": 0.5,
     "litter_door_clear_tiles": 3.5,
     "belonging_chance": 0.02,
     "belongings": 6,
@@ -726,7 +728,8 @@
     "templates_per_morning": 1,
     "cards_offer_most": 3,
     "cans_full_share": 0.75,
-    "litter_template_min": 5,
+    "_litter_template": "Tuning #190: 5 -> 8, a litter job only once there is a real pile.",
+    "litter_template_min": 8,
     "restock_below": 5,
     "chimney_burn_mult": 1.3333,
     "largest_gap_tiles": 30,
@@ -1193,7 +1196,16 @@
     "note": "Phase 5a. Distances in tiles, speeds in tiles a real second.",
     "dawn_dusk_minutes": 75,
     "home_radius": 6,
-    "home_search_tiles": 34,
+    "_homes": "Tuning #191 (Mark, 18 Dec: quieter near home, wilder further in): home_search_tiles 34 -> 48 spreads homes through the forest; anchor_weights is how often each landmark is chosen for a home (any not named counts 1); wild_kinds never make a home within quiet_tiles of the station.",
+    "home_search_tiles": 48,
+    "anchor_weights": {
+      "station": 0.2
+    },
+    "wild_kinds": [
+      "moose",
+      "bear"
+    ],
+    "quiet_tiles": 50,
     "feather_chance": 0.35,
     "fly_lift_px": 6,
     "spawn_near_tiles": 40,

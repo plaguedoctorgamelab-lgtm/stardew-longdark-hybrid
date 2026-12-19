@@ -7,12 +7,12 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
-| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Review passed. Check build ready; waiting for Mark's play and the time-box check-in. Next: O3 |
+| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Mark, 19 Dec: carry on; first the #190/#191 tuning batch (**done, 0.11.22**), then O3's spec and estimate. Next: O3 spec |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
-| Build health | (green) Full run 18 Dec on 0.11.15: **997 passed, 0 failed, no error lines**, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
+| Build health | (green) Full run 19 Dec on 0.11.22: **1007 passed, 0 failed, no error lines**; year one 0 problems in both ways to play, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
-| Build | 0.11.21 (18 Dec): O1 piece 7, a rule for every table. 0.11.20: O1 piece 6, the system map check. 0.11.19: O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 18 Dec 2026 (0.11.21) |
+| Build | 0.11.22 (19 Dec): tuning #190 and #191, an easier first spring (half the wear and litter, less of Winter's Mess) and a wilder forest (fewer animal homes by the station, no moose or bear there). 0.11.21 (18 Dec): O1 piece 7, a rule for every table. 0.11.20: O1 piece 6, the system map check. 0.11.19: O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 19 Dec 2026 (0.11.22) |
 
 ## The road
 
@@ -21,7 +21,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 | Milestone | Status | Progress |
 |---|---|---|
 | M0 Stabilize and map | done | signed off 18 Dec |
-| M1 Foundation | now | O1 done; next O3 (D3 first); order O1, O3, O2, O5, O4, O6 |
+| M1 Foundation | now | O1 done, its tuning batch done (0.11.22); next O3 (D3 first); order O1, O3, O2, O5, O4, O6 |
 | M2 Vertical season | later | |
 | M3 Feature complete | later | |
 | M4 Content complete | later | |
@@ -41,8 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-1. **The O1 check build** (0.11.21, `export/StrangeRanger.zip`, sent by the lab operator): does anything feel different or broken? Nothing in play should have changed.
-2. **The time-box check-in** after O1 (Mark's rule): O1 took 4.5 of its 5 lab days. Carry on to O3 as planned? Suggested: yes, O3 next with D3 first; its spec and estimate go on this page before it starts.
+1. **The tuning build** (0.11.22, `export/StrangeRanger.zip`, sent by the lab operator): does the first spring feel small and easy, and the forest wilder than the gate? His line on the O1 check build came back as the blank template; taken as fine unless he says otherwise.
 
 ## O1 progress
 
@@ -62,7 +61,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 
 ## Now and next
 
-- **Now:** M1 Foundation. **O1 (one content pipeline, with the system map test) is done** in 4.5 of its 5 lab days, and waits on Mark's check build and check-in. Next is O3 (D3 first), specced and estimated before it starts. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
+- **Now:** M1 Foundation. **O1 is done** (4.5 of 5 lab days). Mark said carry on (19 Dec): the #190/#191 tuning batch first (done, 0.11.22, `docs/Tuning 190-191 Spec.md`), then O3 (D3 first), specced and estimated before it starts, same rules as O1: ordered pieces, a green commit after each, short reports. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
@@ -86,7 +85,7 @@ Since 0.11.11 the tracker (port 8080) keeps the four queues as tabs, each with i
 | Queue | Count | Top items |
 |---|---|---|
 | Bugs | 5 open, 0 blockers | #177 Hester's evening scene in the bookshop after hours; #178 a knit cap can't be worn; #180 the signs list never removes signs made (all five held until after M0, Mark 18 Dec). Fixed: #194 a far-bank site could never be joined by trail (0.11.12); #175 the bunting favor and #176 lost trail (0.11.11) |
-| Tuning | 4 open, 1 done | #190 too much trash, and damage and wear start too soon (early upkeep should feel small); #191 too many animals at the gate, too few in the forest; #195 the pack frame adds only 3 slots now (should add a meaningful number again); #196 MUST FIX for M2: a campground built in year one brings its creature in year one. Done in 0.11.12: #182 the pack (24 slots, window glass stacks to 20) |
+| Tuning | 2 open, 3 done | #195 the pack frame adds only 3 slots now (should add a meaningful number again); #196 MUST FIX for M2: a campground built in year one brings its creature in year one. Done in 0.11.12: #182 the pack (24 slots, window glass stacks to 20). Done in 0.11.22: #190 an easier first spring; #191 fewer animals at the gate, more in the forest |
 | Polish | 4, and the Graphics Polish spec | #183 money hard to read (with D13's coins; Mark's reference picture); #184 nightly journal lines repeat; #185 the old jarring music tracks |
 | Ideas (parked) | 5, and 2 older | #187 a postcard board; #188 what comes after dating (beyond v1); #189 park and town feel like two games (M2); #192 a tool belt (M1); #193 a short scene before each big magical first (M2). Older: the Northern Line spec; the Locations Proposal's unbuilt sites (#155) |
 
@@ -141,6 +140,8 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 | Town Talk Systems Overview, Townsfolk Voice Sheets, Phase 7 Voice Guide | | Writing guides and an overview, not build specs |
 
 ## Recent changes
+
+- 19 Dec: 0.11.22, tuning #190 and #191 (Mark's "one thing he'll feel" after O1). First spring: bathroom wear and visitor litter at half; Winter's Mess drops 8, not 16; a litter job at 8 pieces, not 5. Animal homes: the station picked a fifth as often, no moose or bear within 50 tiles of it, homes spread 48 tiles round each landmark; near the station 22 of 182 homes became 4 of 182. A test that failed first; full run 1007 passed, 0 failed.
 
 - 18 Dec: 0.11.12, step 6 done. Mark's decisions: 3, 4, 5, 5b, 6, 6b, 6c, Region Development and the Site Jobs Rework signed off once their checks passed, and they all pass (romance to dating and every station upgrade; every creature met and settled; aurora nights and calendar events in the year simulation; every site found and opened). The site test found a far-bank site that could never be joined by trail: boardwalks now go on fen (#194, a test that failed first). The first tuning batch: the pack holds 24, window glass stacks to 20. Mark's answers filed in the tracker (#190 to #193).
 

@@ -130,21 +130,49 @@ func _anchors() -> Array[Vector2]:
 	return out
 
 
+## Each anchor's weight, in _anchors() order: quieter near home (tracker #191).
+func _anchor_weights() -> Array[float]:
+	var g := s()
+	var w: Dictionary = tuning.value("wildlife.anchor_weights")
+	var out: Array[float] = []
+	for n: String in (g.world.meta.get("spawns", {}) as Dictionary):
+		out.append(float(w.get(n, 1.0)))
+	return out
+
+
 ## A walkable tile of one of the grounds, near an anchor, or Vector2.INF.
-func _find_ground(rng: RandomNumberGenerator, ground: Array, tries: int = 60) -> Vector2:
+## A wild kind (a moose, a bear) keeps clear of the station.
+func _find_ground(rng: RandomNumberGenerator, ground: Array, kind: String = "", tries: int = 60) -> Vector2:
 	var g := s()
 	var anchors := _anchors()
 	if anchors.is_empty():
 		return Vector2.INF
+	var weights := _anchor_weights()
+	var total := 0.0
+	for x: float in weights:
+		total += x
 	var span := tuning.integer("wildlife.home_search_tiles")
+	var keep_off := (tuning.value("wildlife.wild_kinds") as Array).has(kind)
+	var home := g.world.spawn("station")
 	for i in tries:
-		var a: Vector2 = anchors[rng.randi() % anchors.size()]
+		var a: Vector2 = anchors[_pick(rng, weights, total)]
 		var t := Vector2i(a) + Vector2i(rng.randi_range(-span, span), rng.randi_range(-span, span))
 		if not g.world.in_bounds(t) or g.world.is_solid(t):
+			continue
+		if keep_off and Vector2(t).distance_to(home) <= tuning.num("wildlife.quiet_tiles"):
 			continue
 		if ground.is_empty() or ground.has(g.world.ground_at(t)):
 			return Vector2(t) + Vector2(0.5, 0.5)
 	return Vector2.INF
+
+
+func _pick(rng: RandomNumberGenerator, weights: Array[float], total: float) -> int:
+	var r := rng.randf() * total
+	for i in weights.size():
+		r -= weights[i]
+		if r < 0.0:
+			return i
+	return weights.size() - 1
 
 
 func morning() -> void:
@@ -157,7 +185,7 @@ func morning() -> void:
 		var rng := _rng(str(r["id"]))
 		var list: Array = []
 		for i in int(r["homes"]):
-			var p := _find_ground(rng, r["ground"])
+			var p := _find_ground(rng, r["ground"], str(r["id"]))
 			if p != Vector2.INF:
 				list.append(p)
 		homes[str(r["id"])] = list
