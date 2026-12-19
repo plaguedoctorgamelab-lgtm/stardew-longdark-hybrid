@@ -238,9 +238,9 @@ func options() -> Array:
 		elif id == "invite" and why == "":
 			label = s().people.invite_label(s().people.invite_now())
 		elif id == "have_friend_over":
-			label = content.text("pt_have_friend_over", {"name": s().people._first(s().people.friend_to_host())}) if why == "" else content.text("pt_have_friend_over", {"name": "a friend"})
+			label = content.text("pt_have_friend_over", {"name": s().people._first(s().people.friend_to_host())}) if why == "" else content.text("pt_have_friend_over", {"name": content.text("pt_a_friend")})
 		elif id in ["pet_play", "pet_walk"]:
-			label = content.text("pt_" + id, {"pet": s().people.pet_name() if s().pet.kind != "" else "the pet"})
+			label = content.text("pt_" + id, {"pet": s().people.pet_name() if s().pet.kind != "" else content.text("pt_the_pet")})
 		if why == "":
 			out.append({"id": id, "label": label})
 		elif why != "pt_why_place":

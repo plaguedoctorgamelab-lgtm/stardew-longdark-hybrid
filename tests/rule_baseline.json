@@ -105,19 +105,7 @@
    "scripts/town/slow_time.gd": 3,
    "scripts/ui/journal_screen.gd": 1
   },
-  "words_in_code": {
-   "scripts/core/content.gd": 5,
-   "scripts/game/far_sites.gd": 2,
-   "scripts/game/first_days.gd": 1,
-   "scripts/game/game_session.gd": 17,
-   "scripts/game/jobs.gd": 1,
-   "scripts/game/main.gd": 1,
-   "scripts/needs/pastimes.gd": 1,
-   "scripts/needs/wellbeing.gd": 1,
-   "scripts/town/town.gd": 9,
-   "scripts/ui/message_feed.gd": 3,
-   "scripts/ui/naming_card.gd": 1
-  }
+  "words_in_code": {}
  },
  "note": "The rule scans' ratchet (tools/check_rules.py): counts per rule per file. A count may only go down; --update writes it back once it has."
 }

@@ -24639,6 +24639,26 @@
    "id": "item_desc_lamp_glass",
    "text": "A thick round lens from the Star Tarn's shallows. In the dark it holds a little starlight.",
    "_sj": "0.11.3"
+  },
+  {
+   "id": "ui_park_default",
+   "text": "Dusk River Park",
+   "_o1": "0.11.19"
+  },
+  {
+   "id": "ui_park_default_short",
+   "text": "Dusk River",
+   "_o1": "0.11.19"
+  },
+  {
+   "id": "pt_the_pet",
+   "text": "the pet",
+   "_o1": "0.11.19"
+  },
+  {
+   "id": "pt_a_friend",
+   "text": "a friend",
+   "_o1": "0.11.19"
   }
  ]
 }

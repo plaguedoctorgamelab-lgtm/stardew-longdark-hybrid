@@ -17,8 +17,30 @@ func _init(dir: String = CONTENT_DIR) -> void:
 	# The hidden things' text is kept apart, but read like any other text.
 	for id: String in index.get("spoiler_text", {}):
 		if (index["text"] as Dictionary).has(id):
-			errors.append("text %s is in both text tables" % id)
+			errors.append(ContentDB.lab("lab_text_in_both") % id)
 		index["text"][id] = index["spoiler_text"][id]
+	var titled := _raw_text("ui_ranger_title")
+	globals = {"ranger": titled, "ranger_title": titled, "park": _raw_text("ui_park_default")}
+
+
+## The lab's own words (lab_text: debug replies, reports, content errors), as
+## raw % formats. Static, so any script can reach them; always the game's own
+## table, even when a test loads a scratch content folder. O1, D6.
+static var _lab: Dictionary = {}
+
+
+static func lab(id: String) -> String:
+	if _lab.is_empty():
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(CONTENT_DIR + "lab_text.json")) == OK:
+			for r: Dictionary in json.data["rows"]:
+				_lab[str(r["id"])] = str(r["text"])
+	return str(_lab.get(id, id))
+
+
+## A text row's words as they stand, or "" (a scratch folder may not have it).
+func _raw_text(id: String) -> String:
+	return str((index.get("text", {}) as Dictionary).get(id, {}).get("text", ""))
 
 
 ## The tables are the .json files in the content folder, sorted (O1, D8): a new
@@ -39,7 +61,7 @@ func _load_table(dir: String, table: String) -> void:
 	var parsed: Variant = json.data if json.parse(text) == OK else null
 	# A file that doesn't parse, or a table with no rows, loaded nothing (O1).
 	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("rows") or ((parsed as Dictionary)["rows"] as Array).is_empty():
-		errors.append("table %s did not load" % table)
+		errors.append(ContentDB.lab("lab_table_not_loaded") % table)
 		tables[table] = []
 		index[table] = {}
 		return
@@ -50,9 +72,9 @@ func _load_table(dir: String, table: String) -> void:
 		var row: Dictionary = rows[n]
 		var id := str(row.get("id", ""))
 		if id.is_empty():
-			errors.append("table %s row %d has no id" % [table, n + 1])
+			errors.append(ContentDB.lab("lab_row_no_id") % [table, n + 1])
 		elif by_id.has(id):
-			errors.append("table %s row %d has duplicate id %s" % [table, n + 1, id])
+			errors.append(ContentDB.lab("lab_row_duplicate_id") % [table, n + 1, id])
 		by_id[id] = row
 	index[table] = by_id
 
@@ -94,7 +116,8 @@ func ids(table: String) -> Array[String]:
 ## name ("Ranger" before one is signed), and {ranger_title}, "Ranger" and the
 ## name ("Ranger Robin"). First Days (0.10.25): {park}, the park's name as
 ## carved on its sign ("Dusk River Park" until then).
-var globals: Dictionary = {"ranger": "Ranger", "ranger_title": "Ranger", "park": "Dusk River Park"}
+## Their first words come from the text table (O1, D6), set when content loads.
+var globals: Dictionary = {}
 
 
 func text(id: String, args: Dictionary = {}) -> String:

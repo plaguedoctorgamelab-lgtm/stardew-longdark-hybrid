@@ -1195,10 +1195,10 @@ func debug_lose() -> String:
 	var site := "hollow_giant" if sites.is_empty() else str(sites[0])
 	var c := spot(site)
 	if c == Vector2.INF:
-		return "No far site."
+		return ContentDB.lab("lab_no_far_site")
 	lost = {"pos": [c.x + 6.0, c.y + 2.0], "day": today(), "place": site}
 	changed.emit()
-	return "A visitor is lost near %s." % site
+	return ContentDB.lab("lab_visitor_lost_near") % site
 
 
 # --- saving --------------------------------------------------------------------------------

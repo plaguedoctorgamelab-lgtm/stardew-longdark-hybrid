@@ -1,0 +1,190 @@
+{
+ "note": "Lab words (O1, D6): the lab's own words in debug replies, F1 reports, the events log and content errors. Never shown to players. GDScript % formats, kept exactly as they were in the scripts. Read with ContentDB.lab(id).",
+ "rows": [
+  {
+   "id": "lab_text_in_both",
+   "text": "text %s is in both text tables",
+   "where": "content.gd"
+  },
+  {
+   "id": "lab_table_not_loaded",
+   "text": "table %s did not load",
+   "where": "content.gd"
+  },
+  {
+   "id": "lab_row_no_id",
+   "text": "table %s row %d has no id",
+   "where": "content.gd"
+  },
+  {
+   "id": "lab_row_duplicate_id",
+   "text": "table %s row %d has duplicate id %s",
+   "where": "content.gd"
+  },
+  {
+   "id": "lab_no_far_site",
+   "text": "No far site.",
+   "where": "far_sites.gd"
+  },
+  {
+   "id": "lab_visitor_lost_near",
+   "text": "A visitor is lost near %s.",
+   "where": "far_sites.gd"
+  },
+  {
+   "id": "lab_first_days_line",
+   "text": "first days: on %s, park '%s', night %s, cap %s (%d open), held %s",
+   "where": "first_days.gd"
+  },
+  {
+   "id": "lab_magic_places",
+   "text": "%s: %d places in this save, found: %s",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_ran_days",
+   "text": "Ran %d days: wallet %dg to %dg (lowest %dg), %d parties now in the park, %d badgers, %d litter, %d cards waiting, %d letters.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_bridge_mended",
+   "text": "Bridge mended.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_in_the",
+   "text": "In the %s.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_season_set",
+   "text": "Season set: %s %d.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_sign_wandered",
+   "text": "A sign wandered.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_no_sign_wandered",
+   "text": "No sign could wander (6 signs up, from summer).",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_chief_review",
+   "text": "The Chief's review.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_midsummer_night",
+   "text": "Midsummer night.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_deep_winter",
+   "text": "Deep winter, by the tree line.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_midwinter_shadow",
+   "text": "The midwinter shadow is read.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_no_creature",
+   "text": "No creature %s.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_no_job",
+   "text": "No job.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_turning_day",
+   "text": "A turning day, at dawn.",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_no_step",
+   "text": "No step to do",
+   "where": "game_session.gd"
+  },
+  {
+   "id": "lab_noticed_hidden",
+   "text": "(noticed job: hidden)",
+   "where": "jobs.gd"
+  },
+  {
+   "id": "lab_wellbeing_line",
+   "text": "%s  face %s  off day %d%s  fresh %d  work x%.2f  energy x%.2f  days %d",
+   "where": "wellbeing.gd"
+  },
+  {
+   "id": "lab_walking_to",
+   "text": "walking to %s",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_no_line_yet",
+   "text": "No line said yet.",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_last_line_spoiler",
+   "text": "Last line: (a spoiler line; tick Show spoilers)",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_last_line",
+   "text": "Last line: %s by %s at %s, %s, %s",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_they_were_at",
+   "text": "  they were at %s (%s, by rule: %s)",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_its_conditions",
+   "text": "  its conditions: %s%s%s",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_safe_fallback",
+   "text": "; a safe fallback",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_line_kept",
+   "text": "; today's line kept",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_where_everyone",
+   "text": "Where everyone is now:",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_guard_report",
+   "text": "Guard report: %d this save",
+   "where": "town.gd"
+  },
+  {
+   "id": "lab_dropped_too_many",
+   "text": "dropped: too many",
+   "where": "message_feed.gd"
+  },
+  {
+   "id": "lab_dropped_moved_on",
+   "text": "dropped: moved on",
+   "where": "message_feed.gd"
+  },
+  {
+   "id": "lab_dropped_too_late",
+   "text": "dropped: too late",
+   "where": "message_feed.gd"
+  }
+ ]
+}

@@ -1413,8 +1413,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("skills") and not menu_open():
 		if not session.offer_specialty():
-			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "
-".join(session.skill_lines()))
+			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skill_lines()))
 		return
 	if event.is_action_pressed("backpack"):
 		if map_screen.visible:

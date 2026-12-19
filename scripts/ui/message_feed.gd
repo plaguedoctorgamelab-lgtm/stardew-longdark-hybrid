@@ -51,7 +51,7 @@ func push(text: String, place: String, minute: int, life: float, data: Dictionar
 	_next_id += 1
 	waiting.append({"id": _next_id, "text": text, "data": data, "place": place, "minute": minute, "life": life, "left": life, "up": 0.0})
 	while waiting.size() > most_waiting:
-		_note(waiting.pop_front(), "dropped: too many")
+		_note(waiting.pop_front(), ContentDB.lab("lab_dropped_too_many"))
 
 
 ## Each frame. held: a talk is up (nothing counts down, nothing new shows).
@@ -71,10 +71,10 @@ func update(delta: float, held: bool, place: String, minute: int) -> bool:
 	for e: Dictionary in waiting.duplicate():
 		if drop_on_move and str(e["place"]) != place:
 			waiting.erase(e)
-			_note(e, "dropped: moved on")
+			_note(e, ContentDB.lab("lab_dropped_moved_on"))
 		elif minute - int(e["minute"]) > stale_minutes:
 			waiting.erase(e)
-			_note(e, "dropped: too late")
+			_note(e, ContentDB.lab("lab_dropped_too_late"))
 	for e: Dictionary in shown:
 		e["left"] = float(e["left"]) - delta
 		e["up"] = float(e["up"]) + delta

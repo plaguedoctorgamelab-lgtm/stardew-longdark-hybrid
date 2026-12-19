@@ -94,7 +94,7 @@ func _label(t: String, sz: int, col: Color, outline: int) -> Label:
 
 
 func open() -> void:
-	_edit.text = "Dusk River"
+	_edit.text = session.content.text("ui_park_default_short")
 	_edit.caret_column = _edit.text.length()
 	_why.text = ""
 	visible = true

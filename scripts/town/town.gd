@@ -559,7 +559,7 @@ func _watch_stuck(id: String, p: Dictionary, was: Vector2, delta: float) -> void
 		p["stuck"] = 0.0
 		p["path"] = path_between(Vector2i(p["pos"]), to)
 		return
-	report("stuck", id, "walking to %s" % want)
+	report("stuck", id, ContentDB.lab("lab_walking_to") % want)
 	p["pos"] = Vector2(to) + Vector2(0.5, 0.5)
 	p["path"] = []
 	p["stuck"] = 0.0
@@ -1080,21 +1080,21 @@ func why_text(spoilers: bool) -> String:
 	var out: Array[String] = []
 	var w := last_why
 	if w.is_empty():
-		out.append("No line said yet.")
+		out.append(ContentDB.lab("lab_no_line_yet"))
 	elif bool(w.get("spoiler", false)) and not spoilers:
-		out.append("Last line: (a spoiler line; tick Show spoilers)")
+		out.append(ContentDB.lab("lab_last_line_spoiler"))
 	else:
-		out.append("Last line: %s by %s at %s, %s, %s" % [w["line"], w["person"], w["time"], w["weather"], w["season"]])
-		out.append("  they were at %s (%s, by rule: %s)" % [w["at"], w["doing"], w["rule"]])
-		out.append("  its conditions: %s%s%s" % [", ".join(w["conditions"]) if not (w["conditions"] as Array).is_empty() else "none",
-			"; a safe fallback" if bool(w["fallback"]) else "", "; today's line kept" if bool(w["kept"]) else ""])
+		out.append(ContentDB.lab("lab_last_line") % [w["line"], w["person"], w["time"], w["weather"], w["season"]])
+		out.append(ContentDB.lab("lab_they_were_at") % [w["at"], w["doing"], w["rule"]])
+		out.append(ContentDB.lab("lab_its_conditions") % [", ".join(w["conditions"]) if not (w["conditions"] as Array).is_empty() else "none",
+			ContentDB.lab("lab_safe_fallback") if bool(w["fallback"]) else "", ContentDB.lab("lab_line_kept") if bool(w["kept"]) else ""])
 	out.append("")
-	out.append("Where everyone is now:")
+	out.append(ContentDB.lab("lab_where_everyone"))
 	for r: Dictionary in content.rows("townsfolk"):
 		var a := answer(str(r["id"]))
 		out.append("  %s: %s (%s, %s)" % [r["id"], a["place"], a["activity"], a["rule"]])
 	out.append("")
-	out.append("Guard report: %d this save" % s.ledger.guard_log.size())
+	out.append(ContentDB.lab("lab_guard_report") % s.ledger.guard_log.size())
 	for e: Dictionary in s.ledger.guard_log.slice(-8):
 		out.append("  day %d %s: %s %s %s" % [int(e["day"]), GameClock.time_of(int(e["minute"])), e["kind"], e["person"], e["detail"]])
 	return "\n".join(out)

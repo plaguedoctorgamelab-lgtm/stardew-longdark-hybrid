@@ -91,3 +91,16 @@ func test_friend_invitations_come_from_their_table(t: TestCase) -> void:
 		if r.has("invite"):
 			t.check(g.content.has("friend_invites", str(r["invite"])), "%s invites to a known kind" % r["id"])
 	g.release()
+
+
+## Acceptance 9 (D6): words live in tables. The player's defaults come from the
+## text table; the lab's own words from lab_text, word for word as before.
+func test_words_come_from_tables(t: TestCase) -> void:
+	var c := ContentDB.new()
+	t.equal(c.globals, {"ranger": "Ranger", "ranger_title": "Ranger", "park": "Dusk River Park"}, "the name defaults come from the text table")
+	t.equal(ContentDB.lab("lab_row_duplicate_id") % ["fortune", 23, "intro"], "table fortune row 23 has duplicate id intro", "a lab line reads as it did")
+	t.equal(ContentDB.lab("lab_no_far_site"), "No far site.", "a debug reply reads as it did")
+	var g := GameSession.new()
+	t.equal(g.town_called("lyle"), "Mayor Pruitt", "the mayor is called by his row's name")
+	t.equal(g.town_called("bev"), str(g.content.row("townsfolk", "bev")["name"]).get_slice(" ", 0), "others by their first name")
+	g.release()

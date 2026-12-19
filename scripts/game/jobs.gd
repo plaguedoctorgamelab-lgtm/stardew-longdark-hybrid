@@ -2698,7 +2698,7 @@ func debug_lines(spoilers: bool) -> PackedStringArray:
 	for k: String in order:
 		var d := def(k)
 		if bool(known[k]["noticed"]) and not spoilers:
-			out.append("(noticed job: hidden)")
+			out.append(ContentDB.lab("lab_noticed_hidden"))
 			continue
 		out.append("%s  %s  %d/%d" % [k, "DONE" if is_done(k) else "", steps_done_count(k), (d["steps"] as Array).size()])
 	return out

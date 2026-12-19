@@ -2455,14 +2455,19 @@ func wave() -> void:
 
 
 ## A gift from the talk menu's Give…: as C with it held would.
+## How the ranger's messages name a townsperson: their row's "called" if it
+## has one (the mayor), else their first name.
+func town_called(person: String) -> String:
+	var r: Dictionary = content.row("townsfolk", person)
+	return str(r.get("called", str(r["name"]).get_slice(" ", 0)))
+
+
 func give_gift(person: String, item: String) -> void:
 	if item == "bouquet":
 		_give_bouquet(person)
 		return
 	var res := town.give(person, item)
-	var who := str(content.row("townsfolk", person)["name"]).get_slice(" ", 0)
-	if person == "lyle":
-		who = "Mayor Pruitt"
+	var who := town_called(person)
 	if not res["ok"]:
 		if res["reason"] in ["no", "limit"]:
 			message.emit(content.text("town_gift_" + str(res["reason"]), {"name": who}))
@@ -2833,9 +2838,7 @@ func _give_to(person: String, item: String) -> void:
 	if bool(res.get("ok", false)):
 		wellbeing.on_contact(person)
 		pastimes.moment("gift", {"friend": shops.first_name(person)})
-	var who := str(content.row("townsfolk", person)["name"]).get_slice(" ", 0)
-	if str(person) == "lyle":
-		who = "Mayor Pruitt"
+	var who := town_called(person)
 	if not res["ok"]:
 		if res["reason"] in ["no", "limit"]:
 			_gift_said(person, "town_gift_" + str(res["reason"]), {"name": who}, "neutral")
@@ -6111,7 +6114,7 @@ func debug_magic_text(spoilers: bool) -> String:
 	var lines := PackedStringArray()
 	for id: String in forage.magic_places:
 		var used := forage.magic_used.values().count(id)
-		var line := "%s: %d places in this save, found: %s" % [id, used, "yes" if finds_found.has(id) else "no"]
+		var line := ContentDB.lab("lab_magic_places") % [id, used, "yes" if finds_found.has(id) else "no"]
 		if spoilers:
 			var at := []
 			for t: Vector2i in forage.magic_used:
@@ -7005,7 +7008,7 @@ func debug_run_unattended(days: int) -> String:
 		clock.start_next_day()
 		low = mini(low, park.money.wallet)
 	park.morning_lines = []
-	return "Ran %d days: wallet %dg to %dg (lowest %dg), %d parties now in the park, %d badgers, %d litter, %d cards waiting, %d letters." % [days, start_wallet, park.money.wallet, low, park.parties.size(), park.badgers.size(), park.litter.size(), park.unread_cards().size(), park.letters.size()]
+	return ContentDB.lab("lab_ran_days") % [days, start_wallet, park.money.wallet, low, park.parties.size(), park.badgers.size(), park.litter.size(), park.unread_cards().size(), park.letters.size()]
 
 
 # --- Phase 4b: a life there ----------------------------------------------------------
@@ -7122,9 +7125,7 @@ func _interact_festival() -> bool:
 		"activity":
 			var a := festivals.activity()
 			if a.has("text"):
-				note_read.emit(str(a["text"]) + "
-
-" + festivals.whats_next())
+				note_read.emit(str(a["text"]) + "\n\n" + festivals.whats_next())
 			elif not a.is_empty():
 				choice_requested.emit(str(a["kind"]), str(a["title"]), a["options"])
 			return true
@@ -7186,7 +7187,7 @@ func debug_far_bank(what: String) -> String:
 			jobs.spots_done["bridge_mend"] = true
 			jobs.mark_dirty()
 			vehicles.update()
-			return "Bridge mended."
+			return ContentDB.lab("lab_bridge_mended")
 		"canoe", "cart":
 			jobs.unlocks[what] = true
 			vehicles.riding = ""
@@ -7200,12 +7201,12 @@ func debug_far_bank(what: String) -> String:
 				_apply_seasons()
 			outdoor_pos = (vehicles.canoe_pos if what == "canoe" else vehicles.cart_pos)
 			vehicles.board(what)
-			return "In the %s." % what
+			return ContentDB.lab("lab_in_the") % what
 		"melt", "summer", "freeze":
 			clock.season = {"melt": 0, "summer": 1, "freeze": 3}[what]
 			clock.day = {"melt": 2, "summer": 10, "freeze": 20}[what]
 			_apply_seasons()
-			return "Season set: %s %d." % [clock.season_name(), clock.day]
+			return ContentDB.lab("lab_season_set") % [clock.season_name(), clock.day]
 	return ""
 
 
@@ -7229,14 +7230,14 @@ func debug_year(what: String, arg: int = 0) -> String:
 			year.wander_week = -1
 			var was := year.wandered.size()
 			year.call("_wander")
-			return "A sign wandered." if year.wandered.size() > was else "No sign could wander (6 signs up, from summer)."
+			return ContentDB.lab("lab_sign_wandered") if year.wandered.size() > was else ContentDB.lab("lab_no_sign_wandered")
 		"review":
 			clock.season = 3
 			clock.day = tuning.integer("year.review_day")
 			clock.set_minute(tuning.integer("year.review_minute"))
 			year.reviews.erase(str(clock.year))
 			year.deliver_review()
-			return "The Chief's review."
+			return ContentDB.lab("lab_chief_review")
 		"status":
 			year.status = clampi(arg, 0, 4)
 			year.status_day[str(year.status)] = clock.absolute_day()
@@ -7249,7 +7250,7 @@ func debug_year(what: String, arg: int = 0) -> String:
 			_apply_seasons()
 			far.ledge_done = true
 			far.changed.emit()
-			return "Midsummer night."
+			return ContentDB.lab("lab_midsummer_night")
 		"bigfoot":
 			clock.season = 3
 			clock.day = tuning.integer("year.bigfoot_from_day")
@@ -7258,21 +7259,21 @@ func debug_year(what: String, arg: int = 0) -> String:
 			year.flags.erase("bigfoot")
 			outdoor_pos = year.bigfoot_pos() + Vector2(0, 8)
 			far.changed.emit()
-			return "Deep winter, by the tree line."
+			return ContentDB.lab("lab_deep_winter")
 		"solstice":
 			far.shadows_read["midwinter"] = true
 			_refresh_spot_rooms()
-			return "The midwinter shadow is read."
+			return ContentDB.lab("lab_midwinter_shadow")
 	return ""
 
 
 ## Settles a creature at once (its creature job finished), for F1 and tests.
 func debug_settle(c: String) -> String:
 	if not content.has("creatures", c):
-		return "No creature %s." % c
+		return ContentDB.lab("lab_no_creature") % c
 	var key := str(creatures.row(c).get("job", ""))
 	if key == "":
-		return "No job."
+		return ContentDB.lab("lab_no_job")
 	if not jobs.known.has(key):
 		jobs.add(key, "given")
 	jobs.known[key]["finished"] = true
@@ -7307,7 +7308,7 @@ func debug_far_site(site: String, what: String) -> String:
 			clock.day = tuning.integer("far_sites.turning_day")
 			var sun2: Array = tuning.value("light.sun." + clock.season_name())
 			clock.set_minute(int(sun2[0]) + 10)
-			return "A turning day, at dawn."
+			return ContentDB.lab("lab_turning_day")
 	return ""
 
 
@@ -7386,7 +7387,7 @@ func debug_creature_step(c: String) -> String:
 		return "Added " + key
 	var f := creatures.current(c)
 	if f == "":
-		return "No step to do"
+		return ContentDB.lab("lab_no_step")
 	var i := jobs.next_step(key)
 	var stp: Dictionary = jobs.def(key)["steps"][i]
 	var want := int(stp.get("n", 1))

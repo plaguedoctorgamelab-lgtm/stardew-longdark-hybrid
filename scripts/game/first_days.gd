@@ -366,5 +366,5 @@ func after_night() -> void:
 
 func debug_lines() -> PackedStringArray:
 	var out := PackedStringArray()
-	out.append("first days: on %s, park '%s', night %s, cap %s (%d open), held %s" % [on, park_name, night_seen, cap_on(), open_count(), held])
+	out.append(ContentDB.lab("lab_first_days_line") % [on, park_name, night_seen, cap_on(), open_count(), held])
 	return out

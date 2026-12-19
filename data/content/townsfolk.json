@@ -1,5 +1,5 @@
 {
- "note": "Phase 4: the people of Humdrum, as proposed in the Phase 4 Spec (the designer's to keep, cut or change). birthday: season 0 spring .. 3 winter. sprite: a person's own walk sheet (16 x 32 frames, rows down, right, up, left), or empty for one built from the visitors' layers in look's colours.",
+ "note": "Phase 4: the people of Humdrum, as proposed in the Phase 4 Spec (the designer's to keep, cut or change). birthday: season 0 spring .. 3 winter. sprite: a person's own walk sheet (16 x 32 frames, rows down, right, up, left), or empty for one built from the visitors' layers in look's colours. called (O1): how the ranger's messages name them, when not by first name.",
  "rows": [
   {
    "id": "wren",
@@ -354,7 +354,8 @@
      74
     ],
     "hat": ""
-   }
+   },
+   "called": "Mayor Pruitt"
   },
   {
    "id": "esme",

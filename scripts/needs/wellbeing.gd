@@ -1322,7 +1322,7 @@ func debug_text() -> String:
 	var parts: Array[String] = []
 	for th: String in THREADS:
 		parts.append("%s %.2f %s" % [th, float(values[th]), sky_of(th)])
-	return "%s  face %s  off day %d%s  fresh %d  work x%.2f  energy x%.2f  days %d" % [
+	return ContentDB.lab("lab_wellbeing_line") % [
 		mode + ("->" + pending_mode if pending_mode != "" else ""), face, off_day, " (today)" if is_day_off() else "", int(fresh_left), work_mult(), energy_mult(), days.size()] + "\n" + "  ".join(parts)
 
 

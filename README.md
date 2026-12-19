@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.19 (18 December 2026): O1 piece 5: words in code to zero (M1)
+
+D6's text half is done: the rule scan's words in code went from **42 to 0**. No change to what a player reads.
+
+- **Player words** moved to the text table: the ranger's and park's name defaults, the naming card's "Dusk River", "the pet" and "a friend". The mayor's "Mayor Pruitt" is now a `called` field on his townsfolk row (`GameSession.town_called()`), so the code no longer has a special case for him.
+- **The lab's own words** (debug replies, F1 reports, the events log's outcomes, content errors) moved into a new table, `lab_text`, word for word as they were, read with `ContentDB.lab(id)`. It isn't player text, so it stays out of the text table and the wiki.
+- **A typed line break** inside a string in `main.gd` is now `\n`. The scan had been misreading it as words.
+- Proved by `tests/test_o1_content.gd` (the defaults, a lab line and the mayor read as before) and `tools/check_rules.py` (words in code 0).
+
 ### 0.11.18 (18 December 2026): O1 piece 4: data out of code (M1)
 
 Data that lived in scripts now lives in data files, edited where it lives (D8). No change to play.
