@@ -7,7 +7,7 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
-| Overhaul | **O1 one content pipeline: under way** since 18 Dec, 0.5 of 5 lab days used (stop and ask at 7.5). See O1 progress |
+| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Review passed. Check build ready; waiting for Mark's play and the time-box check-in. Next: O3 |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 18 Dec on 0.11.15: **997 passed, 0 failed, no error lines**, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
@@ -21,7 +21,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 | Milestone | Status | Progress |
 |---|---|---|
 | M0 Stabilize and map | done | signed off 18 Dec |
-| M1 Foundation | now | O1 next; order O1, O3, O2, O5, O4, O6 |
+| M1 Foundation | now | O1 done; next O3 (D3 first); order O1, O3, O2, O5, O4, O6 |
 | M2 Vertical season | later | |
 | M3 Feature complete | later | |
 | M4 Content complete | later | |
@@ -41,7 +41,8 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-Nothing. Mark approved the O1 spec on 18 Dec with all four suggested answers, and set the order of its seven pieces.
+1. **The O1 check build** (0.11.21, `export/StrangeRanger.zip`, sent by the lab operator): does anything feel different or broken? Nothing in play should have changed.
+2. **The time-box check-in** after O1 (Mark's rule): O1 took 4.5 of its 5 lab days. Carry on to O3 as planned? Suggested: yes, O3 next with D3 first; its spec and estimate go on this page before it starts.
 
 ## O1 progress
 
@@ -57,11 +58,11 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 | 6 | The system map check | **done**, 0.11.20 (full run 1004 passed, 0 failed); failed first on the old map (43 problems) |
 | 7 | Data-check rules for the remaining tables | **done**, 0.11.21 (full run 1004 passed, 0 failed): 113 of 113 tables |
 
-**Resume here:** piece 7 is built (0.11.21: `tools/content_rules.json`, the rule check in `check_data.py`, `docs/How to add content.md`, the snapshot removed) and waiting on its full run. Then: the read-only review of all of O1, the check build, and the email to Mark (a few lines; the time-box check-in).
+**O1 is done.** All seven pieces committed (0.11.15 to 0.11.21), each after a full run that passed. The read-only review passed (its full run: 1004 passed, 0 failed). The check build is exported (0.11.21, c92fd89): it finds all 113 tables with no errors and boots cleanly. Next: Mark's check-in, then O3's spec and estimate.
 
 ## Now and next
 
-- **Now:** M1 Foundation. **O1 (one content pipeline, with the system map test) is under way**, estimate 5 lab days; at 7.5 lab days the lab stops and asks Mark: carry on, shrink, or drop. Its seven pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
+- **Now:** M1 Foundation. **O1 (one content pipeline, with the system map test) is done** in 4.5 of its 5 lab days, and waits on Mark's check build and check-in. Next is O3 (D3 first), specced and estimated before it starts. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
@@ -71,7 +72,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 | | Gate item | Evidence |
 |---|---|---|
 | [x] | The pillars are written, and every spec is tagged with the pillar it serves | Pillars and core loop in `docs/Game Bible.md` (Mark, 17 Dec); 17 specs tagged in `docs/M0 Stabilize and Map.md`, the other 14 in "Specs in the repository only" below (agreed 17 Dec) |
-| [~] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md` (96 systems and pipelines), **signed off by Mark 17 Dec**. No map test yet: **moved to M1** by Mark at sign-off, built early alongside O1 |
+| [x] | The system map lists every system, and a test confirms the map and the game match | `docs/SYSTEM_MAP.md`, **signed off by Mark 17 Dec**; the map test, moved to M1, was built in O1 (0.11.20, `tools/check_system_map.py`, every full run). It failed first on the signed-off map (43 problems), and the rows were fixed |
 | [x] | Every duplicate is merged or has a decision record | Mark's decisions D1 to D13 in `docs/decisions/` (17 Dec) cover the 24 problems in `docs/M0_problems_found.md`; most are built in M1 |
 | [x] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Since 0.11.10: every commit runs the data check, the rule scans and the retired-scripts guard, and a commit that changes the game needs a full run (`tools/run_tests.py`) that passed on exactly those files (`.githooks/pre-commit`). The full run holds the tests, the save round-trip tests, the year-one simulation and the new-game smoke test. Each was shown to fail on a planted fault. Since 0.11.13 a Stop hook (`tools/stop_check.py`) blocks the lab from ending its turn while the last run failed on the files on disk; shown to block on a planted failing run |
 | [x] | Every built phase never signed off (2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework) marked done against the definition of done, or cut | Step 6, **10 of 10** signed off 18 Dec on Mark's decisions, each once its checks passed: 2b (`tests/test_m0_2b_magic.gd`); 3 (done, its tuning to the queue); 4 (`tests/test_m0_phase4.gd`: romance to dating, every station upgrade); 5 and 5b (`tests/test_m0_creatures.gd`: every creature met and settled; aurora nights and calendar events in the year-one simulation); 6, 6b, 6c, Region Development and the Site Jobs Rework (`tests/test_m0_sites.gd`: every site found and opened, which found and fixed #194; the year-one simulation) |
@@ -144,6 +145,16 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 - 18 Dec: 0.11.12, step 6 done. Mark's decisions: 3, 4, 5, 5b, 6, 6b, 6c, Region Development and the Site Jobs Rework signed off once their checks passed, and they all pass (romance to dating and every station upgrade; every creature met and settled; aurora nights and calendar events in the year simulation; every site found and opened). The site test found a far-bank site that could never be joined by trail: boardwalks now go on fen (#194, a test that failed first). The first tuning batch: the pack holds 24, window glass stacks to 20. Mark's answers filed in the tracker (#190 to #193).
 
 - 18 Dec: 0.11.11. Mark's play test: two blockers fixed, each with a test that failed first (the bunting favor could never finish when a parcel waited too; dug trail disappeared under trees growing back after 7 days; old saves recover both). Phase 2b signed off (a magical ingredient and its refit can be had in spring). The tracker split into four queues; Mark's notes filed; #174 closed.
+- 18 Dec: **O1 done** (0.11.15 to 0.11.21, 4.5 of 5 lab days):
+  - the generator chain deleted, with a guard;
+  - tables found from the folder;
+  - a content mistake stops a debug boot;
+  - data out of code (object types, the town layout, the floorboard, invitation times);
+  - words in code 42 to 0;
+  - the system map check;
+  - a rule for all 113 tables.
+
+  The review passed, and the check build is exported.
 - 18 Dec: O1 specced (`docs/O1 One Content Pipeline Spec.md`): estimate 5 lab days. The survey found the chain is a no-op today (run from its top, nothing in `data/` changed), so freezing the tables costs nothing; 40 generator scripts, the data check covering 58 of 111 tables, 42 words in code.
 - 18 Dec: 0.11.14, **M0 signed off by Mark**; the system map test moves to M1, built alongside O1. The status page drew no "you are here" after the step 7 update (a road status of "now: waiting..." read as later); fixed, and a check now runs on every commit and at the end of every lab turn (`python -I tools/status/server.py --check`).
 - 18 Dec: step 7 done (documents only, on 0.11.13): Mark's decisions recorded in `docs/M1 Foundation.md` (the proposal, renamed): M1 is now Foundation, with its done list; the order O1, O3, O2, O5, O4, O6, O3 and O4 musts; alternate each overhaul with something Mark will feel, a check build after each, time boxes shown here; every parked spec decided. `ROADMAP.md` retired to `docs/retired/`, a pointer left in its place.
