@@ -108,6 +108,35 @@ def rules_condition_problems(rules, data, heads):
     return out
 
 
+VERBS = os.path.join(ROOT, "tools", "action_verbs.json")
+
+
+def action_problems(a, verbs):
+    """D3 (O3a a3): what is wrong with one action: no kind, an unknown verb, a field it needs missing."""
+    if not isinstance(a, dict) or "kind" not in a:
+        return ["an action without a kind: %s" % json.dumps(a)]
+    if a["kind"] not in verbs:
+        return ["unknown verb '%s'" % a["kind"]]
+    return ["%s needs a field '%s'" % (a["kind"], f) for f in verbs[a["kind"]]["needs"] if f not in a]
+
+
+def rules_action_problems(rules, data, verbs):
+    """Every field a rule marks "actions" is a list of actions that parse, named by table and row."""
+    out = []
+    for t in sorted(data):
+        for k, f in rules.get(t, {}).items():
+            if not f.get("actions"):
+                continue
+            for rid, r in data[t].items():
+                if k not in r:
+                    continue
+                if not isinstance(r[k], list):
+                    out.append("%s/%s %s: not a list of actions" % (t, rid, k))
+                    continue
+                out += ["%s/%s %s: %s" % (t, rid, k, p) for a in r[k] for p in action_problems(a, verbs)]
+    return out
+
+
 def draft_rule(t, data):
     """A starting rule for table t, read from its rows: kinds, required, and a
     reference wherever every value is an id of exactly one other table."""
@@ -179,6 +208,14 @@ def main():
         if cgot != cwant:
             print("data check self-test FAILED: conditions gave %s" % cgot)
             got.append("conditions")
+        # O3a a3: planted bad actions are named by table and row.
+        adata = {"jobs": {"j": {"id": "j", "rewards": [{"kind": "money", "n": 1}, {"kind": "frobnicate"}, {"kind": "xp", "n": 2}], "on_add": {"rumor": "x"}}}}
+        arules = {"jobs": {"rewards": {"kinds": ["list"], "actions": True}, "on_add": {"kinds": ["list"], "actions": True}}}
+        agot = rules_action_problems(arules, adata, {"money": {"needs": ["n"]}, "xp": {"needs": ["skill", "n"]}})
+        awant = ["jobs/j rewards: unknown verb 'frobnicate'", "jobs/j rewards: xp needs a field 'skill'", "jobs/j on_add: not a list of actions"]
+        if sorted(agot) != sorted(awant):
+            print("data check self-test FAILED: actions gave %s" % agot)
+            got.append("actions")
         rules_ok = sorted(got) == sorted(want)
         if not rules_ok:
             print("data check self-test FAILED: rules found %s" % got)
@@ -580,6 +617,10 @@ def main():
     problems += rules_condition_problems(rules, data, heads)
     with open(os.path.join(ROOT, "data", "tuning", "tuning.json"), encoding="utf-8") as f:
         problems += ["tuning town.opens_when: %s" % p for p in condition_problems(json.load(f)["town"]["opens_when"], heads)]
+    with open(VERBS, encoding="utf-8") as f:
+        verbs = json.load(f)["verbs"]
+    problems += rules_action_problems(rules, data, verbs)
+    n_act = sum(1 for t in rules for f in rules[t].values() if f.get("actions"))
     n_cond = sum(1 for t in rules for f in rules[t].values() if f.get("condition") or f.get("condition_in"))
     for t in sorted(set(rules) - set(data)):
         problems.append("tools/content_rules.json has a rule for %s, which is not a table" % t)
@@ -587,7 +628,7 @@ def main():
         for p in problems:
             print("DATA PROBLEM:", p)
         sys.exit(1)
-    print("data check passed: %d of %d tables checked by their rules, %d rows, %d condition fields parsed" % (len(set(rules) & set(data)), len(data), sum(len(v) for v in data.values()), n_cond))
+    print("data check passed: %d of %d tables checked by their rules, %d rows, %d condition fields and %d action fields parsed" % (len(set(rules) & set(data)), len(data), sum(len(v) for v in data.values()), n_cond, n_act))
 
 
 if __name__ == "__main__":

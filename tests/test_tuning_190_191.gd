@@ -15,7 +15,11 @@ func _park() -> GameSession:
 func test_winter_mess_drops_less_litter(t: TestCase) -> void:
 	var s := _park()
 	var r := s.content.row("jobs", "winter_mess")
-	t.equal(int(r["on_add"]["litter"]["n"]), 8, "Winter's Mess drops 8 litter")
+	var n := 0
+	for a: Dictionary in r["on_add"]:
+		if str(a["kind"]) == "litter":
+			n = int(a["n"])
+	t.equal(n, 8, "Winter's Mess drops 8 litter")
 	t.equal(int(r["steps"][0]["n"]), 7, "and asks for 7")
 	var before := s.park.litter.size()
 	s.jobs.add("winter_mess", "test")

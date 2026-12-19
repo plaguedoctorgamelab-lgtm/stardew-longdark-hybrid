@@ -1,0 +1,119 @@
+{
+ "note": "D3 (O3a piece a3): every action verb the game registers with session.actions, its owner and the fields an action of it needs. An action is {\"kind\": verb, ...fields}; rewards, on_add and effects are lists of them. The data check reads this list to catch an unknown verb or a missing field by table and row; tests/test_o3_actions.gd holds it equal to the code.",
+ "verbs": {
+  "money": {
+   "needs": [
+    "n"
+   ],
+   "what": "jobs: money earned (a template's is spread a little)"
+  },
+  "xp": {
+   "needs": [
+    "skill",
+    "n"
+   ],
+   "what": "jobs: experience in a skill"
+  },
+  "rumor": {
+   "needs": [
+    "landmark"
+   ],
+   "what": "jobs: a rumor on the map, with its job (job, optional)"
+  },
+  "travel": {
+   "needs": [],
+   "what": "jobs: a place opened to travel (site or place, label optional)"
+  },
+  "reveal": {
+   "needs": [
+    "label"
+   ],
+   "what": "jobs: a circle of the map shown (landmark or point; radius or radius_key)"
+  },
+  "unlock": {
+   "needs": [
+    "what"
+   ],
+   "what": "jobs: something unlocked"
+  },
+  "job": {
+   "needs": [
+    "job"
+   ],
+   "what": "jobs: a job added"
+  },
+  "story": {
+   "needs": [
+    "text",
+    "label"
+   ],
+   "what": "jobs: a note in the notebook, or a letter (letter: true)"
+  },
+  "things": {
+   "needs": [
+    "items"
+   ],
+   "what": "jobs: items in the backpack (the rest to the station's chest)"
+  },
+  "card": {
+   "needs": [
+    "label"
+   ],
+   "what": "jobs: a thank-you card"
+  },
+  "tip": {
+   "needs": [
+    "label"
+   ],
+   "what": "jobs: a line on the card"
+  },
+  "note": {
+   "needs": [
+    "label"
+   ],
+   "what": "jobs: a line on the card"
+  },
+  "friendship": {
+   "needs": [
+    "person",
+    "n"
+   ],
+   "what": "jobs: friendship points with someone"
+  },
+  "recipe": {
+   "needs": [
+    "recipe"
+   ],
+   "what": "jobs: a recipe learned"
+  },
+  "mark_rumor": {
+   "needs": [
+    "landmark"
+   ],
+   "what": "jobs, on_add: a rumor marked when the job appears"
+  },
+  "litter": {
+   "needs": [
+    "at",
+    "n",
+    "r"
+   ],
+   "what": "jobs, on_add: litter scattered when the job appears"
+  },
+  "notebook": {
+   "needs": [],
+   "what": "jobs, a hidden extra's effect: its text in the notebook"
+  },
+  "chest": {
+   "needs": [
+    "structure",
+    "items"
+   ],
+   "what": "jobs, a hidden extra's effect: items in a chest"
+  },
+  "stoves": {
+   "needs": [],
+   "what": "jobs, a hidden extra's effect: the open buildings' stoves lit"
+  }
+ }
+}

@@ -38,13 +38,14 @@
     405,
     1115
    ],
-   "on_add": {
-    "litter": {
+   "on_add": [
+    {
+     "kind": "litter",
      "at": "point_xy:405,1115",
      "n": 7,
      "r": 5
     }
-   }
+   ]
   },
   {
    "id": "notice_middle_stake",

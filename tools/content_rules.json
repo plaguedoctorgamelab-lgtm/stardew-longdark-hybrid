@@ -481,7 +481,8 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "season": {
    "kinds": [
@@ -1902,7 +1903,8 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "size": {
    "kinds": [
@@ -2033,14 +2035,16 @@
   },
   "on_add": {
    "kinds": [
-    "object"
-   ]
+    "list"
+   ],
+   "actions": true
   },
   "rewards": {
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "season": {
    "kinds": [
@@ -2278,8 +2282,9 @@
   },
   "on_add": {
    "kinds": [
-    "object"
-   ]
+    "list"
+   ],
+   "actions": true
   },
   "pos": {
    "kinds": [
@@ -3653,7 +3658,8 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "season": {
    "kinds": [
@@ -3700,7 +3706,8 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "text": {
    "kinds": [
@@ -4466,7 +4473,8 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "actions": true
   },
   "season": {
    "kinds": [

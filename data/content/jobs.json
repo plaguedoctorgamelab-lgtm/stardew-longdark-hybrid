@@ -61,9 +61,12 @@
     "bedroll",
     "axe"
    ],
-   "on_add": {
-    "rumor": "test_cabin"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "test_cabin"
+    }
+   ],
    "_sj_edit": "0.11.3"
   },
   {
@@ -117,9 +120,12 @@
     }
    ],
    "season": "until_done",
-   "on_add": {
-    "rumor": "scenic_outlook"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "scenic_outlook"
+    }
+   ],
    "_sj_edit": "0.11.3"
   },
   {
@@ -170,9 +176,12 @@
    ],
    "season": "until_done",
    "more": "more_pond",
-   "on_add": {
-    "rumor": "kettle_pond"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "kettle_pond"
+    }
+   ],
    "_sj_edit": "0.11.3"
   },
   {
@@ -243,9 +252,12 @@
    "handy": [
     "bedroll"
    ],
-   "on_add": {
-    "rumor": "static_tower"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "static_tower"
+    }
+   ],
    "_sj_edit": "0.11.3"
   },
   {
@@ -440,13 +452,14 @@
     }
    ],
    "season": "until_done",
-   "on_add": {
-    "litter": {
+   "on_add": [
+    {
+     "kind": "litter",
      "at": "place:gate",
      "n": 6,
      "r": 7
     }
-   }
+   ]
   },
   {
    "id": "stock_cabin",
@@ -544,13 +557,14 @@
    ],
    "season": "spring",
    "more": "more_winter_mess",
-   "on_add": {
-    "litter": {
+   "on_add": [
+    {
+     "kind": "litter",
      "at": "place:gate",
      "n": 8,
      "r": 30
     }
-   }
+   ]
   },
   {
    "id": "ready_crowds",
@@ -947,13 +961,14 @@
     }
    ],
    "season": "until_done",
-   "on_add": {
-    "litter": {
+   "on_add": [
+    {
+     "kind": "litter",
      "at": "scout_camp",
      "n": 11,
      "r": 8
     }
-   }
+   ]
   },
   {
    "id": "mend_bridge",
@@ -1052,9 +1067,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "dusk_river_landing"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "dusk_river_landing"
+    }
+   ],
    "_6a": "0.9.0",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1146,9 +1164,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "logging_camp"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "logging_camp"
+    }
+   ],
    "_6a": "0.9.0",
    "_sj_edit": "0.11.3"
   },
@@ -1234,9 +1255,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "hollow_giant"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "hollow_giant"
+    }
+   ],
    "_6b": "0.9.10",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1286,9 +1310,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "beaver_ponds"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "beaver_ponds"
+    }
+   ],
    "_6b": "0.9.10",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1338,9 +1365,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "birch_point"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "birch_point"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1390,9 +1420,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "jawbone_campground"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "jawbone_campground"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1442,9 +1475,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "hemlock_tower"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "hemlock_tower"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1489,9 +1525,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "left_eye_island"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "left_eye_island"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1541,9 +1580,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "upfalls"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "upfalls"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1593,9 +1635,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "wisp_fen"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "wisp_fen"
+    }
+   ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1645,9 +1690,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "sprite_market"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "sprite_market"
+    }
+   ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1697,9 +1745,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "raccoon_camp"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "raccoon_camp"
+    }
+   ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1749,9 +1800,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "elf_post"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "elf_post"
+    }
+   ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1796,9 +1850,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "ring_of_nine"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "ring_of_nine"
+    }
+   ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1848,9 +1905,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "teeth"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "teeth"
+    }
+   ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1895,9 +1955,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "right_eye_island"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "right_eye_island"
+    }
+   ],
    "_6b": "0.9.14",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"
@@ -1937,9 +2000,12 @@
    "handy": [
     "hammer"
    ],
-   "on_add": {
-    "rumor": "nose_island"
-   },
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "nose_island"
+    }
+   ],
    "_6b": "0.9.14",
    "_bg": "0.10.52",
    "_sj_edit": "0.11.3"

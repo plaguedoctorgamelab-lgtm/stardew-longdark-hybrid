@@ -2,6 +2,21 @@
  "note": "Lab words (O1, D6): the lab's own words in debug replies, F1 reports, the events log and content errors. Never shown to players. GDScript % formats, kept exactly as they were in the scripts. Read with ContentDB.lab(id).",
  "rows": [
   {
+   "id": "lab_act_no_kind",
+   "text": "an action without a kind: %s",
+   "where": "actions.gd"
+  },
+  {
+   "id": "lab_act_unknown_verb",
+   "text": "unknown verb '%s'",
+   "where": "actions.gd"
+  },
+  {
+   "id": "lab_act_missing_field",
+   "text": "%s needs a field '%s'",
+   "where": "actions.gd"
+  },
+  {
    "id": "lab_cond_empty_atom",
    "text": "an empty atom in '%s'",
    "where": "conditions.gd"

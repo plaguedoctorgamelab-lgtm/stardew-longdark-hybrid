@@ -179,7 +179,8 @@ var town_pos: Vector2 = Vector2.ZERO
 # park (tuning town.opens_when), with a letter from the chief.
 var town_open: bool = false
 var facts: Facts = Facts.new()                  # D3: the world's small facts, one store (O3a a2)
-var conditions: Conditions = Conditions.new()   # D3: the one condition reader; each owner registers its heads
+var conditions: Conditions = Conditions.new()
+var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)   # D3: the one condition reader; each owner registers its heads
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
 # in town). Inside a shop the ranger stands at interior_pos in its room.
 var shops: Shops
@@ -235,6 +236,7 @@ func release() -> void:
 	_cut_links(self)
 	# The condition heads hold the session too (O3a a1).
 	conditions.clear()
+	actions.clear()
 
 
 static func _cut_links(o: Object) -> void:
@@ -352,6 +354,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.job_done.connect(_on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 	_register_conditions()
+	jobs.register_actions(actions)
 	_wire_events()
 
 

@@ -157,6 +157,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.25 (19 December 2026): O3a piece a3: one action language (M1)
+
+The third piece of O3, D3's actions. No change to play.
+
+- **One reader**, `scripts/core/actions.gd` (`session.actions`), does what a row causes: a list of actions, each `{"kind": verb, ...fields}`. Each owner registers its verbs and the fields each needs; today that is the jobs, which own the reward card.
+- **What moved:**
+  - the rewards of every job, favor, template, creature job and hidden job (`jobs._give` now hands each one to the actions, with no `match` of its own);
+  - what a job sets going when it appears (`on_add`);
+  - the hidden extras' effects (`_give_more` removed).
+- **Rows reworded:** 25 `on_add` rows (24 jobs, 1 noticeable) became lists of actions (`mark_rumor`, `litter`) with the same meaning. The Winter's Mess tuning test reads the new shape.
+- **Checked every commit:**
+  - the data check parses every action in the 8 action fields (marked in `tools/content_rules.json`) against the verbs in `tools/action_verbs.json`, naming an unknown verb or a missing field by table and row; its self-test plants bad actions;
+  - `tests/test_o3_actions.gd` (6 tests) holds that list to the code.
+
 ### 0.11.24 (19 December 2026): O3a piece a2: one Facts store (M1)
 
 The second piece of O3, D3's world memory. No change to play.
