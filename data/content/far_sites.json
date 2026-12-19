@@ -1,5 +1,5 @@
 {
- "note": "Phase 6b: the far bank's sites, as the game draws and pays them (written by tools/gen_6b.py; do not edit by hand). props: pictures around a site, at in tiles; shows is a jobs condition, with far: atoms (scripts/game/far_sites.gd).",
+ "note": "Phase 6b: the far bank's sites, as the game draws and pays them. props: pictures around a site, at in tiles; shows is a jobs condition, with far: atoms (scripts/game/far_sites.gd). Edited here (D8).",
  "rows": [
   {
    "id": "hollow_giant",

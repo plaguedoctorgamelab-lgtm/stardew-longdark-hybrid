@@ -1,5 +1,5 @@
 {
- "note": "Region Development Spec: the park's six areas, in order (written by tools/gen_regions.py). shape: tile coordinates; the first shape a point falls in wins. last_job: finishing it opens the next area.",
+ "note": "Region Development Spec: the park's six areas, in order. shape: tile coordinates; the first shape a point falls in wins. last_job: finishing it opens the next area. Edited here (D8).",
  "rows": [
   {
    "id": "lantern_meadows",

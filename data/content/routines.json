@@ -1,5 +1,5 @@
 {
- "note": "Town Engine Spec: each person's day, as stops [minute, place, activity] for every weekday; 'rain' for rainy weekdays where they keep one. activity: work (a keeper at work opens their shop), prep (at their workplace before it opens), home or out. Written by tools/gen_town_engine.py from the Phase 4 routines and the old shop hours.",
+ "note": "Town Engine Spec: each person's day, as stops [minute, place, activity] for every weekday; 'rain' for rainy weekdays where they keep one. activity: work (a keeper at work opens their shop), prep (at their workplace before it opens), home or out. First made from the Phase 4 routines and the old shop hours. Edited here (D8).",
  "rows": [
   {
    "id": "wren",

@@ -1,0 +1,4987 @@
+{
+ "again_lines": {
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "time": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "animals": {
+  "chance": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "chance_season": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "chips": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "cols": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "cousin_of": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "eats": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "feather": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  },
+  "flies": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "frame": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "glow": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "ground": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "group": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "homes": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "hours": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "line": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "park": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "seasons": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_odds",
+   "required": true
+  },
+  "shy": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "speed": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "art_variety": {
+  "detail_chance": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "details": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "pictures": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "weights": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "badger_mischief": {
+  "effect": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "litter": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "weight": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "balloon_lines": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "book_readers": {
+  "book": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "ranger_books",
+   "required": true
+  },
+  "exchange": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "feeling": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "gossip": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "reply": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "books": {
+  "needs": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "pages": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "teaches": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "title": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "calendar_events": {
+  "creature": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "day": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "heard": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "campfire_lines": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "catalog": {
+  "count": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "facility": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "facilities"
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "unlock": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "chief_letters": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "trigger": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "clothing": {
+  "effect": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "gift": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "overlay": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "slot": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "speed": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "start": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "warmth": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "creature_jobs": {
+  "appears": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "rewards": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "type": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "creatures": {
+  "animal": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "animals",
+   "required": true
+  },
+  "choice": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "far": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "job": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "out": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "site": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stays": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "crops": {
+  "days": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "regrow": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "regrow_sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_odds",
+   "required": true
+  },
+  "seed": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "stages": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "tall": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  }
+ },
+ "dialogue": {
+  "at_work": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "dating": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "event": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "festival": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "festivals"
+  },
+  "intro": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "max_hearts": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "min_hearts": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "mood": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "not_dating": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "notice_many": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "park_named": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "partner": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "patter": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "replies": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "romancing": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_odds"
+  },
+  "speaker": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "time": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_moods"
+  }
+ },
+ "facilities": {
+  "actions": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "appeal": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "camp": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "closed_season": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "fishing": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "lays": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "needs_open": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "nights": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "offered_season": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "parties": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "picnic": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "solid": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite_badger": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_closed": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text"
+  },
+  "upkeep": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "facts": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "scope": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "fallback_lines": {
+  "lines": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "dialogue",
+   "required": true
+  }
+ },
+ "far_sites": {
+  "earn": {
+   "kinds": [
+    "null",
+    "object"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "needs_unlock": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "piece": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "props": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "spot": {
+   "kinds": [
+    "list",
+    "null"
+   ],
+   "required": true
+  },
+  "wave": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "festivals": {
+  "activity": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "apples": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "area": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "center": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "contest_spots": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "contestants": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "costumes": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "crowns": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "day": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "decor": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "end": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "faces": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "floats": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "judges": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "moose": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "prize_item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "prize_money": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "season": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "sells": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "sells_alt": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "spots": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "stall": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "start": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "supper": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "sweets": {
+   "kinds": [
+    "list"
+   ]
+  }
+ },
+ "foods": {
+  "boost": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "cooked": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "daily": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "energy": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "heat": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "hot_water": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "meal": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "pack": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "raw": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "warmth": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "forage": {
+  "active_share": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "after_weather": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "bake_share": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "chance": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "magic": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "near_trail_share": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "night_only": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "objects": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "overlay": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "refresh": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "regrow": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "season_chance": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "season_days": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "seasons": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_odds",
+   "required": true
+  },
+  "source": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_types"
+  },
+  "where": {
+   "kinds": [
+    "list"
+   ]
+  }
+ },
+ "fortune": {
+  "card": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "friend_invites": {
+  "from": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "meal": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "minutes": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "place": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "to": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "vignette": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "furniture": {
+  "place": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "sold": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "surface": {
+   "kinds": [
+    "bool"
+   ]
+  }
+ },
+ "gazette": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "gift_tastes": {
+  "books": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "dislike": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "hate": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "like": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "love": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "givers": {
+  "how": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "voice": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "grapevine": {
+  "lines": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "hester_stock_rules": {
+  "answers": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "genres": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "spooky": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "volumes": {
+   "kinds": [
+    "object"
+   ]
+  }
+ },
+ "hobbies": {
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "home_upgrades": {
+  "extra_width": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "materials": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "order": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "outside_width": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "warmth": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "humdrum_hour": {
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "ideas": {
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  },
+  "recipes": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "recipes",
+   "required": true
+  },
+  "slot": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "trigger": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "income_sources": {
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "introductions": {
+  "answers": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "answers_all": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "ask_name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text"
+  },
+  "question": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "token": {
+   "kinds": [
+    "object"
+   ]
+  }
+ },
+ "invitations": {
+  "at": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "food": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "hearts": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "meal": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "place": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "places",
+   "required": true
+  }
+ },
+ "invite_first": {
+  "order": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "invitations",
+   "required": true
+  }
+ },
+ "items": {
+  "camp_sprites": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "covers": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "family": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "find": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "icon": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "lays": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "map_when_revealed": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "members": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "foods"
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "names_place": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "needs_tool": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "on": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "opens": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "refit": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "rest_bonus": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "sell": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stack": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "stump_sprite": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "job_spots": {
+  "action": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "blocks": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "blocks_dig": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "count_needs": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "done_text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text"
+  },
+  "energy": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "flat": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "from_side": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "furniture": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "fx": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "gives": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "gives_to": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "hit_text": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "hits": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "marker": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "minutes": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "needs": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list",
+    "string"
+   ]
+  },
+  "shows": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "size": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "solid": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_autumn": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_busy": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_done": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_winter": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stages": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "verb": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text"
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "job_steps": {
+  "label": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "stays_done": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  }
+ },
+ "job_templates": {
+  "card": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "check": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "givers"
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "notes": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "rewards": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "type": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "job_types",
+   "required": true
+  }
+ },
+ "job_types": {
+  "color": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "givers",
+   "required": true
+  },
+  "icon": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "live": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "order": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "picture": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "jobs": {
+  "appears": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "area": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "done_note": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "every_year": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "givers",
+   "required": true
+  },
+  "handy": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items"
+  },
+  "last_of_area": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "more": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_more"
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "on_add": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "rewards": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "type": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "job_types",
+   "required": true
+  }
+ },
+ "lab_text": {
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "landmarks": {
+  "hint": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "outlook": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "reveal_radius": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "magic_variants": {
+  "changes": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "ingredient": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "recipe": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "recipes",
+   "required": true
+  },
+  "result": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  }
+ },
+ "music": {
+  "area": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "file": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "night_finds": {
+  "count": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "every_days": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "gives": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "ground": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_closed": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_open": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stone": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stone_day": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "stones": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "notes": {
+  "at": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "structures",
+   "required": true
+  },
+  "needs_open": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "rumors": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  }
+ },
+ "noticeables": {
+  "condition": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "job": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_jobs",
+   "required": true
+  },
+  "jot": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "on_add": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "radius": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "spot": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_job_spots"
+  }
+ },
+ "obstacles": {
+  "gives": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "object": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "tool": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  }
+ },
+ "oddballs": {
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "photo": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sheet": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "suggestion_cards",
+   "required": true
+  }
+ },
+ "old_maps": {
+  "big": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "desc": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "labels": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "title": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "overheard_chatter": {
+  "group": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "lines": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "people": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "pads": {
+  "after": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "built": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "camp": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "facility": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "facilities",
+   "required": true
+  },
+  "gate_camp": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "parties": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "place_text": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "site": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "spur": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "tents": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "park_areas": {
+  "center": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "emblem": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "last_job": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "jobs",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "order": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "shape": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "walled": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  }
+ },
+ "path_network": {
+  "door_to_spot": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "ground_cost": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "map": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "note_row": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "wall_cost": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "people_kindness": {
+  "count": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "invite": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "friend_invites"
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "notice": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_odds"
+  },
+  "spoiler": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  }
+ },
+ "placeables": {
+  "effect": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "solid": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite_full": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_lit": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite_tipped": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "places": {
+  "always": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "keepers": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "routines"
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "map": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "residents": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "routines"
+  },
+  "staff": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "tile": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "ranger_books": {
+  "chapters": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "for_children": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "genre": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "keeper": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "price": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "reflection": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "series": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "skill": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "skills"
+  },
+  "sold_at_hester": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "teaches": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "title": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "volume": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "ranger_letters": {
+  "from": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "items": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items"
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "news": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "spoiler": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "ranger_memory": {
+  "needs": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "reader_tastes": {
+  "line": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "loves": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "recipes": {
+  "campfire": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "hearts": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "inputs": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "learned": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "once": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "refit": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  },
+  "result": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "station": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "stove_only": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "teacher": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "tool": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "items"
+  }
+ },
+ "region_sites": {
+  "code": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "earn": {
+   "kinds": [
+    "null",
+    "object"
+   ],
+   "required": true
+  },
+  "job": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "jobs",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "notice_at": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "props": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "spot": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "research_folders": {
+  "adds": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "photo": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "title": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "research_topics": {
+  "folder": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "research_folders",
+   "required": true
+  },
+  "unlock": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "rewards": {
+  "icon": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "value": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "routines": {
+  "days": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "home": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "rain": {
+   "kinds": [
+    "object"
+   ]
+  }
+ },
+ "row_choices": {
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "priority": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "shops": {
+  "books": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "buys": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "catalog": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "free_plate": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "here_minutes": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "hester": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sells": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "takeaway_extra": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "upgrades": {
+   "kinds": [
+    "bool"
+   ]
+  }
+ },
+ "sites": {
+  "area": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "code": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "landmark": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "landmarks",
+   "required": true
+  },
+  "magic": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "reach": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "rent_sign": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "repair_spots": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "job_spots"
+  },
+  "settle": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "spot": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "structure": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "wave": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "skills": {
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "perks": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "xp": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "specialties": {
+  "desc": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "effects": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "skill": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "skills",
+   "required": true
+  }
+ },
+ "spend_time": {
+  "after": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "beats": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "before": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "busy_days": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "card": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "endings": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "later": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "likes": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "missed": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "openers": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "place": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "reacts": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "topic": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "trips": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_cards": {
+  "asks": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "chance": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "event": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  }
+ },
+ "spoiler_creatures": {
+  "likes": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "loves": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  },
+  "offerings": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "wont": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "items",
+   "required": true
+  }
+ },
+ "spoiler_dialogue": {
+  "after_first_night": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "min_hearts": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "speaker": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_finds": {
+  "absent_in": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "furniture": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "gives": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "item": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "place": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "when": {
+   "kinds": [
+    "object"
+   ]
+  }
+ },
+ "spoiler_heart_events": {
+  "after_hours": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "alt": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "cast": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "dating": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "day": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "day_from": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "day_to": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "festival_day": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "from": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "hearts": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "needs_flag": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "romancing": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_odds"
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "to": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_types"
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_job_spots": {
+  "action": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "done_text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "gives": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "minutes": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "needs": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list",
+    "string"
+   ],
+   "required": true
+  },
+  "shows": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "size": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite_done": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "verb": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_jobs": {
+  "appears": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "more": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_more"
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  },
+  "noticed": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "rewards": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "type": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "job_types",
+   "required": true
+  }
+ },
+ "spoiler_magic": {
+  "min_spacing": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "rule": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_more": {
+  "effects": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "spoiler_text",
+   "required": true
+  }
+ },
+ "spoiler_pads": {
+  "facility": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "facilities",
+   "required": true
+  },
+  "lookout": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "site": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_talk": {
+  "after": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "at_tower": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "chance": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "dry": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "effect": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "first_snow": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "from": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "gives": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "hint": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "how": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "key": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "line": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "mystery": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "needs": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "odd": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "once": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "opens": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "reveal": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "said": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "solved": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "source": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "starts": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "times": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "to": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "topic": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "topics"
+  },
+  "weather": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_types"
+  },
+  "weekday": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "spoiler_text": {
+  "placeholder": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "spoiler_year": {
+  "at": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "n": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "pos": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "site": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "where": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "staff_people": {
+  "goodbye": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "line": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "suits": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "staff_roles",
+   "required": true
+  }
+ },
+ "staff_roles": {
+  "does": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "jobs": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "litter": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "trunks": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "wage": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "stories": {
+  "book": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "ranger_books"
+  },
+  "cares": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "cond": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "gives": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "public": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "reacts": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "topic": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "structures": {
+  "art_door_px": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "door": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "footprint": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "found_supplies": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "has_bed": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "interior": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "repair_steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "repair_tool": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "shelf_stock": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "side_door": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "sprite_repaired": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "starting_chest": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "starts_repaired": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "wing_tiles": {
+   "kinds": [
+    "number"
+   ]
+  }
+ },
+ "suggestion_cards": {
+  "asks": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "event": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  }
+ },
+ "talk_people": {
+  "reliable": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "text": {
+  "at_work": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "festival": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "festivals"
+  },
+  "placeholder": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "weather_odds"
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "time": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
+ "topic_answers": {
+  "favor": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "town_favors"
+  },
+  "next": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "person": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "rumor": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "spoiler": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "step": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "topic": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "topics",
+   "required": true
+  },
+  "topic_gives": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "topics"
+  }
+ },
+ "topics": {
+  "book": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "ranger_books"
+  },
+  "cond": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "landmark": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "landmarks"
+  },
+  "mystery": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text"
+  },
+  "rkind": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "spoiler": {
+   "kinds": [
+    "bool"
+   ]
+  }
+ },
+ "town_details": {
+  "offset": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "place": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "places"
+  },
+  "pos": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "room": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "town_favors": {
+  "any_order": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "appears": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "from": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "giver": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "keep_items": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "meet": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "offer": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "retired": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "rewards": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "size": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "steps": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "type": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "town_interiors": {
+  "interior": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "town_places": {
+  "always": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "keeper": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "routines"
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "staff": {
+   "kinds": [
+    "bool"
+   ]
+  }
+ },
+ "townsfolk": {
+  "age": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "birthday": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "called": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "child": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "home": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "look": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "role": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "romance": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "sprite": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "visitor_questions": {
+  "good": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "needs": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "question": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  }
+ },
+ "visitor_types": {
+  "day_only": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "guide": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "kids": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "leader": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "litter_badge": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "looks": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "mood": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "most_at_once": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "most_per_day": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "most_per_week": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "needs": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "nights": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "party": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "plan": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "waves": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "week_fee": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "weight": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "weather_moods": {
+  "board_extra": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "first_snow": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "from": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "note": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "places": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "shops_close": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "to": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_types",
+   "required": true
+  }
+ },
+ "weather_odds": {
+  "odds": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  }
+ },
+ "weather_types": {
+  "effect": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "harsh": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "hides_marker": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "icon": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "night_icon": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "speed": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "survey": {
+   "kinds": [
+    "bool"
+   ],
+   "required": true
+  },
+  "tint": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "visibility_tiles": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "warmth": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  }
+ },
+ "weekly_quotes": {
+  "by": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "unlock": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
+ "wellbeing_activities": {
+  "clear_sky": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "drift": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "drift_by_place": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "exercise": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "from": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "full": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "hobby": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "hobbies"
+  },
+  "nature": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "needs": {
+   "kinds": [
+    "string"
+   ]
+  },
+  "night": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "places": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "seasons": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "weather_odds"
+  },
+  "social": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "threads": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "to": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "touch": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "vignettes": {
+   "kinds": [
+    "object"
+   ],
+   "required": true
+  },
+  "warm_weather": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "wash": {
+   "kinds": [
+    "bool"
+   ]
+  }
+ },
+ "wellbeing_lines": {
+  "draft": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "slot": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "spoiler": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "text": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ }
+}

@@ -26,7 +26,7 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 - Wiki: `python tools/gen_wiki.py`, checked by `tools/check_wiki.py`
 - Play-test exe: `--export-debug "Windows Desktop" export/StrangeRanger.exe`, zip to `export/StrangeRanger.zip`, write `export/build_info.json`. Never upload the zip.
 - Tracker: `tools\tracker\start_tracker.bat` (port 8080). Status page: `tools\status\start_status.bat` (port 8090; starts at log-on).
-- Content is edited in its table, `data/content/<table>.json` (D8). The generator chain was retired in O1 (18 Dec); `tools/check_retired_scripts.py` fails if a `gen_*.py` other than `gen_wiki.py` comes back. During O1 a snapshot (`tests/fixtures/o1_content_snapshot.json`) fails the data check on any table change; accept one on purpose with `python -I tools/check_data.py --accept <table>`.
+- Content is edited in its table, `data/content/<table>.json` (D8). The generator chain was retired in O1 (18 Dec); `tools/check_retired_scripts.py` fails if a `gen_*.py` other than `gen_wiki.py` comes back. Every table has a rule in `tools/content_rules.json`, checked by `tools/check_data.py`; how to add content: `docs/How to add content.md`.
 
 ## How a job runs
 

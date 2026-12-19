@@ -1,5 +1,5 @@
 {
- "note": "Town Engine Spec: every place and spot townsfolk can stand. kind: home, shop, caravan, bnb, sight or outdoor. keepers open a shop by being at work in it; staff and residents may be inside when it's shut. always: open with nobody in it (Moose & Beaver). Written by tools/gen_town_engine.py.",
+ "note": "Town Engine Spec: every place and spot townsfolk can stand. kind: home, shop, caravan, bnb, sight or outdoor. keepers open a shop by being at work in it; staff and residents may be inside when it's shut. always: open with nobody in it (Moose & Beaver). Edited here (D8).",
  "rows": [
   {
    "id": "house_pelletier",

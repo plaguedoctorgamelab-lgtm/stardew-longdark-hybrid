@@ -1,5 +1,5 @@
 {
- "note": "Phase 7b: the ranger's own books, all invented. Read a chapter an hour; finishing gives the reflection. skill: helps that skill once; teaches: a recipe. Written by tools/gen_7b.py. Hester and Books spec (0.10.19): price, sold_at_hester (skill books never are: keeper gives them), for_children (Pip reads only these), series/volume/season (Pennywhistle). Written by tools/gen_7b.py and tools/gen_hester.py.",
+ "note": "Phase 7b: the ranger's own books, all invented. Read a chapter an hour; finishing gives the reflection. skill: helps that skill once; teaches: a recipe. Hester and Books spec (0.10.19): price, sold_at_hester (skill books never are: keeper gives them), for_children (Pip reads only these), series/volume/season (Pennywhistle). Edited here (D8).",
  "rows": [
   {
    "id": "the_lighthouse_ledger",

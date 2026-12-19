@@ -157,6 +157,23 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.21 (18 December 2026): O1 piece 7: a rule for every table (M1)
+
+The last piece of O1. No change to play.
+
+- **Every table has a rule** in `tools/content_rules.json`. A rule lists each field's kinds, whether every row needs it, and the table it points at (141 references, such as `topics.book` to `ranger_books`). The data check now reports "113 of 113 tables checked by their rules", up from 58 tables, and fails on:
+  - a table with no rule;
+  - a field the rule doesn't know;
+  - a missing required field;
+  - a wrong kind;
+  - a reference to a missing row.
+
+  The rules were drafted from today's rows and are edited by hand from now on (`--draft-rule <table>` starts one for a new table).
+- Proved by `check_data.py --self-test` (each kind of mistake, plus a new site missing its job row, named by table) and by one mistake of each kind planted in real tables, each caught and then put back.
+- **`docs/How to add content.md`**: where content lives, how to check it, and the tables a new site needs.
+- **Fifteen table notes** no longer say "written by tools/gen_…, do not edit by hand"; they say "Edited here (D8)". Only the notes changed.
+- **The O1 snapshot is removed**, as the spec planned. The rules guard the tables now.
+
 ### 0.11.20 (18 December 2026): O1 piece 6: the system map check (M1)
 
 The system map test Mark moved from M0 to M1. No change to play.

@@ -18,59 +18,83 @@ def table_names(content_dir=None):
     return sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json"))
 
 
-# O1 (M1): while the content pipeline is rebuilt, no table may change by accident.
-# The snapshot holds a hash of every content table and the tuning file, taken at
-# the start of O1. A piece that moves data in on purpose (piece 4) updates the
-# hashes of the tables it names: python -I tools/check_data.py --accept <table> ...
-# The snapshot is removed when O1 ends (docs/O1 One Content Pipeline Spec.md).
-SNAPSHOT = os.path.join(ROOT, "tests", "fixtures", "o1_content_snapshot.json")
+# O1 piece 7: every table has a rule in tools/content_rules.json. A rule names
+# each field a row may have: its kinds (string, number, bool, list, object),
+# whether every row must have it, and the table its values point at. "id" and
+# fields starting with "_" (version tags) need no entry. A table with no rule,
+# a field the rule doesn't know, a missing required field, a wrong kind or a
+# reference to a missing row fails the check. Rules were drafted from the rows
+# on 18 Dec 2026 and are edited by hand; --draft-rule <table> prints a starting
+# rule for a new table.
+RULES = os.path.join(ROOT, "tools", "content_rules.json")
 
 
-def content_hashes():
-    import hashlib
-    out = {}
-    files = [(f[:-5], os.path.join(CONTENT, f)) for f in os.listdir(CONTENT) if f.endswith(".json")]
-    files.append(("tuning", os.path.join(ROOT, "data", "tuning", "tuning.json")))
-    for name, path in sorted(files):
-        with open(path, encoding="utf-8") as f:
-            canon = json.dumps(json.load(f), sort_keys=True, ensure_ascii=False)
-        out[name] = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
-    return out
+def _kind(v):
+    return {bool: "bool", int: "number", float: "number", str: "string", list: "list", dict: "object"}.get(type(v), "null")
 
 
-def snapshot_problems():
-    if not os.path.exists(SNAPSHOT):
-        return []
-    with open(SNAPSHOT, encoding="utf-8") as f:
-        snap = json.load(f)["tables"]
-    now = content_hashes()
+def rule_problems(rules, data):
+    """data: table -> {id: row}. Returns problems, one a line."""
     out = []
-    for t in sorted(set(snap) | set(now)):
-        if snap.get(t) != now.get(t):
-            what = "is new" if t not in snap else "is gone" if t not in now else "changed"
-            out.append("O1 snapshot: table %s %s since the start of O1 (if on purpose: --accept %s)" % (t, what, t))
+    ids = {t: set(rows) for t, rows in data.items()}
+    for t in sorted(data):
+        rule = rules.get(t)
+        if rule is None:
+            out.append("%s has no rule in tools/content_rules.json (start one with --draft-rule %s)" % (t, t))
+            continue
+        for rid, r in data[t].items():
+            for k, v in r.items():
+                if k == "id" or k.startswith("_"):
+                    continue
+                f = rule.get(k)
+                if f is None:
+                    out.append("%s/%s: field %s is not in its rule" % (t, rid, k))
+                    continue
+                if _kind(v) not in f["kinds"]:
+                    out.append("%s/%s: %s is a %s, its rule says %s" % (t, rid, k, _kind(v), " or ".join(f["kinds"])))
+                target = f.get("refers_to")
+                if target:
+                    vals = v if isinstance(v, list) else [v]
+                    for x in vals:
+                        if isinstance(x, str) and x and x not in ids.get(target, set()):
+                            out.append("%s/%s: %s points at missing %s row '%s'" % (t, rid, k, target, x))
+            for k, f in rule.items():
+                if f.get("required") and k not in r:
+                    out.append("%s/%s: has no %s, which its rule requires" % (t, rid, k))
     return out
 
 
-def write_snapshot(accept=None):
-    now = content_hashes()
-    if accept is not None and os.path.exists(SNAPSHOT):
-        with open(SNAPSHOT, encoding="utf-8") as f:
-            snap = json.load(f)
-        for t in accept:
-            if t in now:
-                snap["tables"][t] = now[t]
-            else:
-                snap["tables"].pop(t, None)
-    else:
-        snap = {"note": "O1: hashes of every content table and tuning at the start of O1 (tools/check_data.py). Removed when O1 ends.", "tables": now}
-    os.makedirs(os.path.dirname(SNAPSHOT), exist_ok=True)
-    with open(SNAPSHOT, "w", encoding="utf-8") as f:
-        json.dump(snap, f, indent=1, sort_keys=True)
-        f.write("\n")
+def draft_rule(t, data):
+    """A starting rule for table t, read from its rows: kinds, required, and a
+    reference wherever every value is an id of exactly one other table."""
+    rows = list(data[t].values())
+    ids = {u: set(r) for u, r in data.items()}
+    out = {}
+    for k in sorted({k for r in rows for k in r if k != "id" and not k.startswith("_")}):
+        have = [r[k] for r in rows if k in r]
+        e = {"kinds": sorted({_kind(v) for v in have})}
+        if len(have) == len(rows):
+            e["required"] = True
+        vals = [x for v in have for x in (v if isinstance(v, list) else [v]) if isinstance(x, str) and x]
+        given = [x for v in have for x in (v if isinstance(v, list) else [v]) if x not in ("", None)]
+        if len(set(vals)) >= 2 and len(vals) == len(given):
+            cands = [u for u in ids if u != t and all(x in ids[u] for x in vals)]
+            if "text" in cands:
+                cands = ["text"]
+            if len(cands) == 1:
+                e["refers_to"] = cands[0]
+        out[k] = e
+    return out
 
 
 def main():
+    if "--draft-rule" in sys.argv:
+        data = {}
+        for t in table_names():
+            with open(os.path.join(CONTENT, t + ".json"), encoding="utf-8") as f:
+                data[t] = {r["id"]: r for r in json.load(f)["rows"]}
+        print(json.dumps({t: draft_rule(t, data) for t in sys.argv[sys.argv.index("--draft-rule") + 1:]}, indent=1))
+        return
     if "--self-test" in sys.argv:
         import tempfile
         with tempfile.TemporaryDirectory() as d:
@@ -79,18 +103,35 @@ def main():
                     json.dump({"rows": [{"id": "a"}]}, f)
             open(os.path.join(d, "notes.txt"), "w").close()
             ok = table_names(d) == ["o1_new_table", "text"]
-        print("data check self-test: %s" % ("passed" if ok else "FAILED: a new table file is not found from the folder"))
-        sys.exit(0 if ok else 1)
-    if "--snapshot" in sys.argv:
-        write_snapshot()
-        print("O1 snapshot written: %d tables" % len(content_hashes()))
-        return
-    if "--accept" in sys.argv:
-        names = sys.argv[sys.argv.index("--accept") + 1:]
-        write_snapshot(accept=names)
-        print("O1 snapshot: accepted %s" % ", ".join(names))
-        return
-    problems = snapshot_problems()
+        data = {"text": {"hi": {"id": "hi", "text": "Hi"}},
+                "shelf": {"a": {"id": "a", "name": "hi", "n": 1}, "b": {"id": "b", "name": "gone", "n": "two", "odd": 1}, "c": {"id": "c", "_v": "0.1"}},
+                "loose": {"x": {"id": "x"}}}
+        rules = {"text": {"text": {"kinds": ["string"], "required": True}},
+                 "shelf": {"name": {"kinds": ["string"], "required": True, "refers_to": "text"}, "n": {"kinds": ["number"]}}}
+        got = rule_problems(rules, data)
+        want = ["loose has no rule in tools/content_rules.json (start one with --draft-rule loose)",
+                "shelf/b: field odd is not in its rule",
+                "shelf/b: n is a string, its rule says number",
+                "shelf/b: name points at missing text row 'gone'",
+                "shelf/c: has no name, which its rule requires"]
+        # Acceptance 11 (docs/How to add content.md): a new site missing one of
+        # its rows is named, with the table it is missing from.
+        with open(RULES, encoding="utf-8") as f:
+            real = json.load(f)
+        site = {"id": "o1_new_site", "code": "X1", "spot": [0, 0], "notice_at": [0, 0], "job": "open_o1_new_site", "props": [], "earn": None, "name": "landmark_o1_new_site"}
+        sdata = {"region_sites": {"o1_new_site": site}, "jobs": {}, "text": {"landmark_o1_new_site": {"id": "landmark_o1_new_site", "text": "New Site"}}}
+        got_site = rule_problems({"region_sites": real["region_sites"], "jobs": real["jobs"], "text": real["text"]}, sdata)
+        if got_site != ["region_sites/o1_new_site: job points at missing jobs row 'open_o1_new_site'"]:
+            print("data check self-test FAILED: a site missing its job gave %s" % got_site)
+            got.append("site")
+        rules_ok = sorted(got) == sorted(want)
+        if not rules_ok:
+            print("data check self-test FAILED: rules found %s" % got)
+        if not ok:
+            print("data check self-test FAILED: a new table file is not found from the folder")
+        print("data check self-test: %s" % ("passed" if ok and rules_ok else "FAILED"))
+        sys.exit(0 if ok and rules_ok else 1)
+    problems = []
     data = {}
     for t in table_names():
         path = os.path.join(CONTENT, t + ".json")
@@ -476,11 +517,16 @@ def main():
                     for m in pat.finditer(f.read()):
                         ref("text", m.group(1), "scripts/%s" % fn)
 
+    with open(RULES, encoding="utf-8") as f:
+        rules = json.load(f)
+    problems += rule_problems(rules, data)
+    for t in sorted(set(rules) - set(data)):
+        problems.append("tools/content_rules.json has a rule for %s, which is not a table" % t)
     if problems:
         for p in problems:
             print("DATA PROBLEM:", p)
         sys.exit(1)
-    print("data check passed: %d tables, %d rows" % (len(data), sum(len(v) for v in data.values())))
+    print("data check passed: %d of %d tables checked by their rules, %d rows" % (len(set(rules) & set(data)), len(data), sum(len(v) for v in data.values())))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
- "note": "Region Development Spec: the new sites as the game draws and pays them (written by tools/gen_regions.py; do not edit by hand). Read by scripts/game/regions.gd. props as in far_sites.json; notice: the site notice post (rule 4), at its spot plus notice_at.",
+ "note": "Region Development Spec: the new sites as the game draws and pays them. Read by scripts/game/regions.gd. props as in far_sites.json; notice: the site notice post (rule 4), at its spot plus notice_at. Edited here (D8).",
  "rows": [
   {
    "id": "picnic_terraces",
