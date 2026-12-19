@@ -11,8 +11,8 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 18 Dec on 0.11.15: **997 passed, 0 failed, no error lines**, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
-| Build | 0.11.19 (18 Dec): O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 18 Dec 2026 (0.11.19) |
+| Build | 0.11.20 (18 Dec): O1 piece 6, the system map check. 0.11.19: O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 18 Dec 2026 (0.11.20) |
 
 ## The road
 
@@ -45,7 +45,7 @@ Nothing. Mark approved the O1 spec on 18 Dec with all four suggested answers, an
 
 ## O1 progress
 
-O1 started 18 Dec 2026. **Lab days used: 3 of 5** (stop and ask Mark at 7.5). Each piece ends with a tested commit.
+O1 started 18 Dec 2026. **Lab days used: 3.5 of 5** (stop and ask Mark at 7.5). Each piece ends with a tested commit.
 
 | # | Piece | Status |
 |---|---|---|
@@ -54,10 +54,10 @@ O1 started 18 Dec 2026. **Lab days used: 3 of 5** (stop and ask Mark at 7.5). Ea
 | 3 | Content errors stop a debug boot | **done**, 0.11.17 (full run 1001 passed, 0 failed); broken references come with piece 7 |
 | 4 | Data out of code | **done**, 0.11.18 (full run 1003 passed, 0 failed; year one 0 problems) |
 | 5 | Words in code to zero | **done**, 0.11.19 (full run 1004 passed, 0 failed); the scan reads 0 |
-| 6 | The system map check | now |
-| 7 | Data-check rules for the remaining tables | |
+| 6 | The system map check | **done**, 0.11.20 (full run 1004 passed, 0 failed); failed first on the old map (43 problems) |
+| 7 | Data-check rules for the remaining tables | now |
 
-**Resume here:** piece 5 is committed (0.11.19). Piece 6 is drafted: `check_system_map.py` (in the lab's scratchpad until piece 5's run ended), and the map's rows fixed in `docs/SYSTEM_MAP.md` (uncommitted). Move the check into `tools/`, call it from `run_tests.py`, and run the full suite.
+**Resume here:** piece 6 is committed (0.11.20). Start piece 7: a rule for every table in `tools/content_rules.json` (fields, kinds, required, references; drafted from today's rows), checked by `check_data.py`, which fails on a table with no rule; then `docs/How to add content.md`.
 
 ## Now and next
 

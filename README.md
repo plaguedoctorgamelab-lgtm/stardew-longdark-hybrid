@@ -157,6 +157,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.20 (18 December 2026): O1 piece 6: the system map check (M1)
+
+The system map test Mark moved from M0 to M1. No change to play.
+
+- **`tools/check_system_map.py`**, in every full run, checks that:
+  - every file a row of `docs/SYSTEM_MAP.md` names exists (a path, a file name, or a pattern like `tools/cut_ar*.py`);
+  - every script in `scripts/` and every tool in `tools/` is on some row (one tool is excused, with its reason);
+  - the map's table count matches `data/content/`.
+
+  It has a self-test.
+- **It failed first:** the map as signed off on 17 Dec had 43 problems: names deleted in O1, 17 screens and views it described but didn't name, 25 tools, and the table count. The rows are corrected: 77, 82, 86 to 89, 91, 92, 95 and the counts.
+
 ### 0.11.19 (18 December 2026): O1 piece 5: words in code to zero (M1)
 
 D6's text half is done: the rule scan's words in code went from **42 to 0**. No change to what a player reads.

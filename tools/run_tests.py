@@ -189,6 +189,9 @@ def main():
     print("== retired scripts")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_retired_scripts.py")]).returncode == 0
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_retired_scripts.py"), "--self-test"]).returncode == 0
+    print("== system map")
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_system_map.py"), "--self-test"]).returncode == 0
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_system_map.py")]).returncode == 0
     print("== stop hook")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "stop_check.py"), "--self-test"]).returncode == 0
     print("== wiki check")
