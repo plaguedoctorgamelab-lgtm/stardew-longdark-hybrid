@@ -211,22 +211,9 @@ func showing(id: String) -> bool:
 	return on
 
 
-## Whether a detail's "when" holds now.
-func detail_on(when: String) -> bool:
-	var g := s()
-	if when == "always":
-		return true
-	if when == "dry":
-		return not g.current_weather() in ["rain", "storm", "snow", "blizzard"]
-	if when == "morning":
-		return g.clock.minute < 720
-	if when.begins_with("season:"):
-		return (when.substr(7).split(" ") as Array).has(g.clock.season_name())
-	if when.begins_with("weather:"):
-		return (when.substr(8).split(" ") as Array).has(g.current_weather())
-	if when.begins_with("odd:"):
-		return showing(when.substr(4))
-	return false
+## The "odd:" condition head (D3): an oddity showing now.
+func register_conditions(c: Conditions) -> void:
+	c.register("odd", "weird", func(a: String) -> bool: return showing(a))
 
 
 ## The town's details showing now: [{id, sprite, foot}].
@@ -234,7 +221,7 @@ func town_details() -> Array:
 	var g := s()
 	var out := []
 	for r: Dictionary in g.content.rows("town_details"):
-		if not r.has("place") or not g.town.places.has(str(r["place"])) or not detail_on(str(r["when"])):
+		if not r.has("place") or not g.town.places.has(str(r["place"])) or not g.conditions.test(str(r["when"])):
 			continue
 		var off: Array = r["offset"]
 		out.append({"id": str(r["id"]), "sprite": str(r["sprite"]), "foot": Vector2(g.town.places[str(r["place"])]) + Vector2(0.5 + float(off[0]), 1.0 + float(off[1]))})
@@ -252,7 +239,7 @@ func room_details(place: String) -> Array:
 		if room == "cat":
 			var shops: Array = g.tuning.value("weird.cat_shops")
 			room = str(shops[g.clock.weekday() % shops.size()])
-		if room != place or not detail_on(str(r["when"])):
+		if room != place or not g.conditions.test(str(r["when"])):
 			continue
 		out.append({"id": str(r["id"]), "sprite": str(r["sprite"]), "pos": Vector2(r["pos"][0], r["pos"][1])})
 	return out

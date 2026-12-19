@@ -2,6 +2,16 @@
  "note": "Lab words (O1, D6): the lab's own words in debug replies, F1 reports, the events log and content errors. Never shown to players. GDScript % formats, kept exactly as they were in the scripts. Read with ContentDB.lab(id).",
  "rows": [
   {
+   "id": "lab_cond_empty_atom",
+   "text": "an empty atom in '%s'",
+   "where": "conditions.gd"
+  },
+  {
+   "id": "lab_cond_unknown_head",
+   "text": "unknown head '%s' in '%s'",
+   "where": "conditions.gd"
+  },
+  {
    "id": "lab_text_in_both",
    "text": "text %s is in both text tables",
    "where": "content.gd"

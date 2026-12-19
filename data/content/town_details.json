@@ -42,7 +42,7 @@
     -1.6,
     -0.2
    ],
-   "when": "season:spring summer",
+   "when": "season:spring or season:summer",
    "_tf": "0.10.11"
   },
   {
@@ -86,7 +86,7 @@
     2.0,
     1.0
    ],
-   "when": "weather:rain storm",
+   "when": "weather:rain or weather:storm",
    "_tf": "0.10.11"
   },
   {
@@ -207,7 +207,7 @@
     10.6,
     6.3
    ],
-   "when": "weather:rain storm snow fog",
+   "when": "weather:rain or weather:storm or weather:snow or weather:fog",
    "_hb": "0.10.19"
   },
   {

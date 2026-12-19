@@ -103,8 +103,13 @@ func new_game() -> void:
 
 # --- conditions: the "far:" atoms ------------------------------------------------------------
 
-## Conditions for props, jobs and spots (jobs' far: atoms).
-func cond(arg: String) -> bool:
+## The "far:" condition head (D3), registered with session.conditions.
+func register_conditions(c: Conditions) -> void:
+	c.register("far", "far", func(a: String) -> bool: return atom(a))
+
+
+## A "far:" atom, for props, jobs and spots.
+func atom(arg: String) -> bool:
 	var g := s()
 	var i := arg.find(":")
 	var head := arg if i < 0 else arg.substr(0, i)
@@ -135,26 +140,6 @@ func cond(arg: String) -> bool:
 	return false
 
 
-## A prop's "shows": the jobs' format, with "not:" in front of an atom.
-func shows(text: String) -> bool:
-	if text == "":
-		return true
-	for part in text.split(" or "):
-		var all := true
-		for atom in part.split(" and "):
-			var a := atom.strip_edges()
-			var neg := a.begins_with("not:")
-			if neg:
-				a = a.substr(4)
-			var v := s().jobs.cond(a)
-			if v == neg:
-				all = false
-				break
-		if all:
-			return true
-	return false
-
-
 # --- the props ------------------------------------------------------------------------------
 
 ## Every prop to draw now: [{sprite, pos (feet, in tiles), frames, fps, solid size}].
@@ -167,7 +152,7 @@ func props_now() -> Array:
 			continue
 		var c := spot(str(r["id"]))
 		for p: Dictionary in r.get("props", []):
-			if not shows(str(p.get("shows", ""))):
+			if not s().conditions.test(str(p.get("shows", ""))):
 				continue
 			var pos := _prop_pos(str(r["id"]), p, c)
 			if pos == Vector2.INF:
@@ -1135,7 +1120,7 @@ func earn_for(r: Dictionary, day: int) -> int:
 		"full_moon":
 			if not g.creatures.is_full_moon_day(dom):
 				return 0
-	if e.has("shows") and not shows(str(e["shows"])):
+	if e.has("shows") and not s().conditions.test(str(e["shows"])):
 		return 0
 	var n: Array = e["n"]
 	var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]), day])) % (int(n[1]) - int(n[0]) + 1)

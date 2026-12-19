@@ -9,6 +9,8 @@
     "toast_stale_minutes": 30
   },
   "time": {
+    "_noon": "O3a: the conditions' \"morning\" is before noon_minute (was inline in weird.gd).",
+    "noon_minute": 720,
     "real_seconds_per_step": 7.0,
     "minutes_per_step": 10,
     "day_start_minute": 360,
@@ -122,6 +124,13 @@
     "chilled_energy_multiplier": 2.0
   },
   "weather": {
+    "_wet": "O3a: the conditions' \"dry\" is any weather not in wet (was inline in weird.gd).",
+    "wet": [
+      "rain",
+      "storm",
+      "snow",
+      "blizzard"
+    ],
     "keep_chance": 0.5,
     "forecast_accuracy": 0.85,
     "warning_minutes": 60,

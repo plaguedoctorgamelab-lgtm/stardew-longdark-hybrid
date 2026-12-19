@@ -80,7 +80,13 @@ These are fixed when their piece reaches them, each with a test that fails first
 - The Place (O2) and save v3 (O5). The location fields stay as they are, and saves stay version 2.
 - Screens (O6), and the other files over 1,500 lines (`park.gd` 2,789, `jobs.gd` 2,704, `main.gd` 1,579). Those are M1's done list, not O3's exit; question 4.
 
-## Questions, with suggested answers
+## Mark's answers (19 Dec)
+
+"O3 approved, with your suggested answers to questions 2, 3 and 4. Question 1: yes to three parts, but do one thing I'll feel after EACH part, not just at the end (a held bug or a tuning item). Start O3a."
+
+So each part ends with a check build **and** one thing Mark will feel: a held bug or a tuning item. The lab proposes which one in the part's report.
+
+## Questions, with suggested answers (as asked)
 
 1. **Three parts, each with its own time box and check build?** O3 is about 17 lab days, more than a week. *Suggested:* yes, split as above. After each part comes a check build and a check-in. The "one thing you'll feel" comes after the whole of O3, unless you want one after each part.
 2. **Which flag stores join Facts in O3?** *Suggested:* the three outside the town (`jobs`, `year`, `creatures`) in O3. The town stores (`talking.flags`, `heart_events.flags`, `festivals.done`) join in O4, when talk is rebuilt on Facts, so the town is only rebuilt once.

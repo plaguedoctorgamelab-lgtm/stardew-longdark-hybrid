@@ -122,7 +122,7 @@ func morning() -> void:
 	_stock_board(g.tuning.integer("favors.notes_per_day") + (g.tuning.integer("favors.rain_extra_notes") if g.current_weather() in ["rain", "storm"] else 0))
 	for r: Dictionary in _rows("mail"):
 		var id := str(r["id"])
-		if mailed.has(id) or _taken(id) or not g.jobs.cond(str(r["appears"])) or not _free(str(r["from"])):
+		if mailed.has(id) or _taken(id) or not g.conditions.test(str(r["appears"])) or not _free(str(r["from"])):
 			continue
 		mailed[id] = true
 		mailbox.append(id)
@@ -131,7 +131,7 @@ func morning() -> void:
 	# they can be found first.
 	for r: Dictionary in _rows("ask"):
 		var id := str(r["id"])
-		if not _taken(id) and g.jobs.cond(str(r["appears"])):
+		if not _taken(id) and g.conditions.test(str(r["appears"])):
 			_put_out_for({"id": id})
 	if auto_take:
 		read_board()
@@ -171,7 +171,7 @@ func _stock_board(n: int) -> void:
 	var cands := []
 	for r: Dictionary in _rows("board"):
 		var id := str(r["id"])
-		if not _taken(id) and not _on_board(id) and not _resting(id) and g.jobs.cond(str(r["appears"])) and _free(str(r["from"])):
+		if not _taken(id) and not _on_board(id) and not _resting(id) and g.conditions.test(str(r["appears"])) and _free(str(r["from"])):
 			cands.append({"id": id})
 	var keys := {}
 	for o: Dictionary in board:
@@ -417,7 +417,7 @@ func ask_offer(person: String) -> String:
 			continue
 		if declined.has(id) and g.clock.absolute_day() < int(declined[id]) + g.tuning.integer("favors.not_now_days"):
 			continue
-		if g.jobs.cond(str(r["appears"])):
+		if g.conditions.test(str(r["appears"])):
 			return id
 	return ""
 
@@ -429,7 +429,7 @@ func another_waiting(person: String) -> String:
 	if open == "":
 		return ""
 	for r: Dictionary in _rows("ask"):
-		if str(r["from"]) == person and not _taken(str(r["id"])) and g.jobs.cond(str(r["appears"])):
+		if str(r["from"]) == person and not _taken(str(r["id"])) and g.conditions.test(str(r["appears"])):
 			return g.content.text("fv_another_later", {"thing": str(g.jobs.def(open)["name"])})
 	return ""
 

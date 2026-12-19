@@ -7,12 +7,12 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
-| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. Waiting for Mark's read |
+| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. **Approved by Mark 19 Dec; O3a started 19 Dec** |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 19 Dec on 0.11.22: **1007 passed, 0 failed, no error lines**; year one 0 problems in both ways to play, the new-game smoke test, year-one simulation and the Stop hook's self-test included |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
-| Build | 0.11.22 (19 Dec): tuning #190 and #191, an easier first spring (half the wear and litter, less of Winter's Mess) and a wilder forest (fewer animal homes by the station, no moose or bear there). 0.11.21 (18 Dec): O1 piece 7, a rule for every table. 0.11.20: O1 piece 6, the system map check. 0.11.19: O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
-| Last update | 19 Dec 2026 (0.11.22) |
+| Build | 0.11.23 (19 Dec): O3a piece a1, one Conditions reader. No change to play. 0.11.22 (19 Dec): tuning #190 and #191, an easier first spring (half the wear and litter, less of Winter's Mess) and a wilder forest (fewer animal homes by the station, no moose or bear there). 0.11.21 (18 Dec): O1 piece 7, a rule for every table. 0.11.20: O1 piece 6, the system map check. 0.11.19: O1 piece 5, words in code 42 to 0. 0.11.18: O1 piece 4, data out of code. 0.11.17: O1 piece 3, a content mistake stops a debug boot. 0.11.16: O1 piece 2, tables found from the folder. 0.11.15: O1 piece 1, the generator chain deleted (D8). No change to play. 0.11.14 (18 Dec): M0 signed off; the status page fixed, and a check that it still draws on every commit and lab turn. No change to play. 0.11.13 (18 Dec): step 5 done, the Stop hook (the lab can't report "done" while the tests fail). No change to play. 0.11.12 (18 Dec): step 6 done (every built phase signed off once its checks passed), the first tuning batch (pack 24, window glass stacks 20), a stuck far-bank site fixed (boardwalks on fen). 0.11.11 (18 Dec): Mark's two play-test blockers fixed (the bunting favor; dug trail lost under regrowing trees), Phase 2b signed off, the tracker in four queues. 0.11.10 (18 Dec): the safety net: year-one simulation, save round trips, rule scans, commit check. No change to play. 0.11.9 (17 Dec): the catalog can send an order to a site (Mark's answer). 0.11.8: Mark's two new-game blockers fixed, a whole save always on disk, a new-game smoke test. 0.11.7: every mystery piece can be found. The last feature build was 0.11.3 |
+| Last update | 19 Dec 2026 (0.11.23) |
 
 ## The road
 
@@ -41,16 +41,15 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-1. **The O3 spec** (`docs/O3 Split GameSession Spec.md`) and its four questions, with suggested answers: (1) three parts, each with its own time box and check build; (2) the jobs, year and creatures flag stores join Facts now, the town's in O4; (3) keep today's condition syntax as D3's language (touches a decision record); (4) `park.gd`, `jobs.gd` and `main.gd` stay out of O3. Work starts once he's read it.
-2. **The tuning build** (0.11.22, `export/StrangeRanger.zip`, sent by the lab operator): does the first spring feel small and easy, and the forest wilder than the gate?
+1. **The tuning build** (0.11.22, `export/StrangeRanger.zip`, sent by the lab operator): does the first spring feel small and easy, and the forest wilder than the gate?
 
 ## O3 plan
 
-Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit.
+Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a started 19 Dec. Lab days used: 0.5 of 4.5.** a1 done in 0.11.23 (one Conditions reader). Next: a2, one Facts store.
 
 | Part | Pieces | Estimate | Status |
 |---|---|---|---|
-| O3a Facts, Conditions, Actions (D3) | a1 one Conditions reader; a2 one Facts store; a3 one Actions language; a4 heart events on Conditions | 4.5 lab days | specced, waiting for Mark |
+| O3a Facts, Conditions, Actions (D3) | a1 one Conditions reader; a2 one Facts store; a3 one Actions language; a4 heart events on Conditions | 4.5 lab days | **started 19 Dec**; a1 done (0.11.23) |
 | O3b GameSession's routers | b1 interact registry; b2 typed choices; b3 DebugTools; b4 ranger work part 1 (trail, crafting, foraging) | 6 lab days | after O3a |
 | O3c The rest, D1 and D2 to zero | c1 ranger work part 2 (signs, sites, park, boards); c2 load and save under 1,500 lines; c3 borrowed signals 357 to 0; c4 owner writes 152 to 0 | 6.5 lab days | after O3b |
 
@@ -72,7 +71,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 
 ## Now and next
 
-- **Now:** M1 Foundation. **O1 is done** (4.5 of 5 lab days). Mark said carry on (19 Dec): the #190/#191 tuning batch first (done, 0.11.22, `docs/Tuning 190-191 Spec.md`), then O3 (D3 first): specced 19 Dec (`docs/O3 Split GameSession Spec.md`), 17 lab days in three parts, waiting for Mark's read. Same rules as O1: ordered pieces, a green commit after each, short reports. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
+- **Now:** M1 Foundation. **O1 is done** (4.5 of 5 lab days). Mark said carry on (19 Dec): the #190/#191 tuning batch first (done, 0.11.22, `docs/Tuning 190-191 Spec.md`), then O3 (D3 first): specced and approved 19 Dec (`docs/O3 Split GameSession Spec.md`), 17 lab days in three parts, each ending with a check build and one thing Mark will feel. O3a is under way. Same rules as O1: ordered pieces, a green commit after each, short reports. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
@@ -151,6 +150,8 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 | Town Talk Systems Overview, Townsfolk Voice Sheets, Phase 7 Voice Guide | | Writing guides and an overview, not build specs |
 
 ## Recent changes
+
+- 19 Dec: 0.11.23, O3a piece a1: one Conditions reader (`session.conditions`); five readers removed; each system registers its own heads; 12 rows reworded to the one language with the same meaning; every condition in 14 fields checked by the data check and a test.
 
 - 19 Dec: the O3 spec (`docs/O3 Split GameSession Spec.md`): GameSession 7,556 lines to under 1,500, D3 built first, D1 and D2 scans to zero. 17 lab days in three parts (O3a 4.5, O3b 6, O3c 6.5), each timed on its own; four questions to Mark.
 

@@ -1106,8 +1106,13 @@ func step_pos(stp: Dictionary) -> Vector2:
 	return s().far.step_pos(stp)
 
 
-## Conditions for jobs appearing (creature: atoms).
-func cond(arg: String) -> bool:
+## The "creature:" condition head (D3), registered with session.conditions.
+func register_conditions(c: Conditions) -> void:
+	c.register("creature", "creatures", func(a: String) -> bool: return atom(a))
+
+
+## A "creature:" atom, for jobs appearing.
+func atom(arg: String) -> bool:
 	var g := s()
 	match arg:
 		"badger_trouble":

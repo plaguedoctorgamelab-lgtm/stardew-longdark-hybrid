@@ -130,10 +130,10 @@ func test_the_berries_favour_waits_for_summer(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var r := s.content.row("town_favors", "dot_berries")
 	s.town.met["dot"] = true
-	t.check(not s.jobs.cond(str(r["appears"])), "not in spring (#94)")
+	t.check(not s.conditions.test(str(r["appears"])), "not in spring (#94)")
 	s.clock.season = 1
 	t.equal(s.clock.season_name(), "summer", "summer")
-	t.check(s.jobs.cond(str(r["appears"])), "in summer")
+	t.check(s.conditions.test(str(r["appears"])), "in summer")
 
 
 func test_shop_lines_are_said_in_the_shop(t: TestCase) -> void:

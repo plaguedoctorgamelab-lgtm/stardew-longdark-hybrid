@@ -266,7 +266,7 @@ func props() -> Array:
 		var c := spot(str(r["id"]))
 		out.append({"sprite": "obj_site_notice", "pos": notice_pos(str(r["id"])), "frames": 1, "fps": 1.0, "site": str(r["id"])})
 		for p: Dictionary in r.get("props", []):
-			if not g.far.shows(str(p.get("shows", ""))):
+			if not g.conditions.test(str(p.get("shows", ""))):
 				continue
 			var art := str(p["sprite"])
 			if p.has("hum") and hum:
@@ -507,7 +507,7 @@ func _read_notice(id: String) -> void:
 		parts.append(_t(str(jr["note"])))
 	if g.sites_open.has(id):
 		parts.append(_t("rg_notice_done"))
-	elif not g.jobs.known.has(job) and not g.jobs.cond("start_done"):
+	elif not g.jobs.known.has(job) and not g.conditions.test("start_done"):
 		parts.append(_t("rg_notice_later"))
 	g.note_read.emit("\n\n".join(parts))
 	g.jobs.mark_dirty()

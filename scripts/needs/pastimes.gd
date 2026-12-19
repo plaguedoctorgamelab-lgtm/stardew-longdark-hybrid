@@ -60,6 +60,11 @@ func s() -> GameSession:
 	return _s.get_ref()
 
 
+## The "book_done" condition head (D3): a book the ranger has finished.
+func register_conditions(c: Conditions) -> void:
+	c.register("book_done", "pastimes", func(a: String) -> bool: return finished_books.has(a))
+
+
 func w(key: String) -> float:
 	return tuning.num("pastimes." + key)
 

@@ -45,26 +45,13 @@ func topic_name(topic: String) -> String:
 	return s().talking.topic_name(topic) if c.has("topics", topic) else topic
 
 
-func _unlocked(u: String) -> bool:
-	var g := s()
-	if u == "always":
-		return true
-	if u.begins_with("topic:"):
-		return g.talking.topics.has(u.substr(6))
-	if u.begins_with("site:"):
-		return g.sites_open.has(u.substr(5))
-	if u.begins_with("mapped:"):
-		return g.map.is_landmark_mapped(u.substr(7))
-	return false
-
-
 ## What the ranger could ask Agnes to research now: [{id, label}].
 func options() -> Array:
 	var g := s()
 	var out := []
 	for r: Dictionary in g.content.rows("research_topics"):
 		var id := str(r["id"])
-		if asked.has(id) or not _unlocked(str(r["unlock"])):
+		if asked.has(id) or not g.conditions.test(str(r["unlock"])):
 			continue
 		out.append({"id": id, "label": topic_name(id)})
 	return out

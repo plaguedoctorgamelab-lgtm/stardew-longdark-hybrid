@@ -178,6 +178,7 @@ var town_pos: Vector2 = Vector2.ZERO
 # 0.6.7: the road to town opens once the ranger has found their feet in the
 # park (tuning town.opens_when), with a letter from the chief.
 var town_open: bool = false
+var conditions: Conditions = Conditions.new()   # D3: the one condition reader; each owner registers its heads
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
 # in town). Inside a shop the ranger stands at interior_pos in its room.
 var shops: Shops
@@ -231,6 +232,8 @@ func release() -> void:
 		if v is Object and is_instance_valid(v):
 			_cut_links(v)
 	_cut_links(self)
+	# The condition heads hold the session too (O3a a1).
+	conditions.clear()
 
 
 static func _cut_links(o: Object) -> void:
@@ -347,7 +350,37 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.job_done.connect(_on_job_done_7b)
 	jobs.job_done.connect(_on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
+	_register_conditions()
 	_wire_events()
+
+
+## D3: the condition heads. Each system registers its own; the session
+## registers the ones it still owns (the sites, rumors and finds it keeps,
+## the clock, the weather and the map).
+func _register_conditions() -> void:
+	var c := conditions
+	c.register("always", "session", func(_a: String) -> bool: return true)
+	c.register("new_game", "session", func(_a: String) -> bool: return true)
+	c.register("never", "session", func(_a: String) -> bool: return false)
+	c.register("site_found", "session", func(a: String) -> bool: return sites_found.has(a))
+	c.register("site_open", "session", func(a: String) -> bool: return sites_open.has(a))
+	c.register("site_mapped", "session", func(a: String) -> bool: return map.is_landmark_mapped(str(content.row("sites", a)["landmark"])))
+	c.register("landmark_mapped", "session", func(a: String) -> bool: return map.is_landmark_mapped(a))
+	# Talk's old "site_found" on a landmark: mapped, or its site open.
+	c.register("landmark_known", "session", func(a: String) -> bool: return sites_open.has(a) or map.is_landmark_mapped(a))
+	c.register("rumor", "session", func(a: String) -> bool: return rumors.has(a))
+	c.register("find", "session", func(a: String) -> bool: return finds_found.has(a))
+	c.register("town_open", "session", func(_a: String) -> bool: return town_open)
+	c.register("season", "session", func(a: String) -> bool: return clock.season_name() == a)
+	c.register("day_at_least", "session", func(a: String) -> bool: return clock.absolute_day() + 1 >= int(a))   # day 1 is the first day
+	c.register("time", "session", func(a: String) -> bool:
+		var ab := a.split("-")
+		return clock.minute >= int(ab[0]) and clock.minute <= int(ab[1]))
+	c.register("morning", "session", func(_a: String) -> bool: return clock.minute < tuning.integer("time.noon_minute"))
+	c.register("weather", "session", func(a: String) -> bool: return current_weather() == a)
+	c.register("dry", "session", func(_a: String) -> bool: return not (tuning.value("weather.wet") as Array).has(current_weather()))
+	for sys: Object in [jobs, first, town, talking, weird, pastimes, creatures, far]:
+		sys.call("register_conditions", c)
 
 
 ## The events log's listeners (Player Bot Spec, Stage 1).
@@ -1724,7 +1757,7 @@ func use_gate() -> void:
 ## (the first job, or a few days gone by), the road to Humdrum opens and the
 ## chief writes to say so.
 func _check_town_opens() -> void:
-	if town_open or not jobs.cond(str(tuning.value("town.opens_when"))):
+	if town_open or not conditions.test(str(tuning.value("town.opens_when"))):
 		return
 	open_town()
 	park.morning_lines.append(content.text("msg_town_opens"))

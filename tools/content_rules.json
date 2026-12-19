@@ -454,7 +454,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "giver": {
    "kinds": [
@@ -850,7 +851,10 @@
     "null",
     "object"
    ],
-   "required": true
+   "required": true,
+   "condition_in": [
+    "shows"
+   ]
   },
   "name": {
    "kinds": [
@@ -873,7 +877,10 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "condition_in": [
+    "shows"
+   ]
   },
   "spot": {
    "kinds": [
@@ -1788,7 +1795,8 @@
   "shows": {
    "kinds": [
     "string"
-   ]
+   ],
+   "condition": true
   },
   "size": {
    "kinds": [
@@ -1967,7 +1975,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "area": {
    "kinds": [
@@ -2250,7 +2259,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "job": {
    "kinds": [
@@ -2943,7 +2953,10 @@
    "kinds": [
     "list"
    ],
-   "required": true
+   "required": true,
+   "condition_in": [
+    "shows"
+   ]
   },
   "spot": {
    "kinds": [
@@ -2996,7 +3009,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   }
  },
  "rewards": {
@@ -3560,7 +3574,8 @@
   "shows": {
    "kinds": [
     "string"
-   ]
+   ],
+   "condition": true
   },
   "size": {
    "kinds": [
@@ -3599,7 +3614,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "giver": {
    "kinds": [
@@ -4027,7 +4043,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "gives": {
    "kinds": [
@@ -4300,7 +4317,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "kind": {
    "kinds": [
@@ -4375,7 +4393,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   }
  },
  "town_favors": {
@@ -4388,7 +4407,8 @@
    "kinds": [
     "string"
    ],
-   "required": true
+   "required": true,
+   "condition": true
   },
   "from": {
    "kinds": [

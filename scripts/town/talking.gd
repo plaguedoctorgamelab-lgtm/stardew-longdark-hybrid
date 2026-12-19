@@ -97,7 +97,7 @@ func update_topics() -> void:
 		var id := str(r["id"])
 		if topics.has(id) or str(r.get("cond", "")) == "" or str(r["cond"]) == "given":
 			continue
-		if _cond(str(r["cond"])):
+		if s().conditions.test(str(r["cond"])):
 			add_topic(id)
 
 
@@ -113,24 +113,12 @@ func topic_name(id: String) -> String:
 	return _t(str(s().content.row("topics", id)["name"]))
 
 
-func _cond(c: String) -> bool:
-	var g := s()
-	if c == "always":
-		return true
-	if c.begins_with("met:"):
-		return g.town.met.has(c.substr(4))
-	if c.begins_with("site_found:"):
-		var id := c.substr(11)
-		return g.sites_open.has(id) or g.map.is_landmark_mapped(id) if g.content.has("landmarks", id) else g.sites_open.has(id)
-	if c.begins_with("rumor:"):
-		return g.rumors.has(c.substr(6))
-	if c.begins_with("favor:"):
-		return g.jobs.known.has(c.substr(6))
-	if c.begins_with("talk:"):
-		return flags.has(c.substr(5))
-	if c.begins_with("book_done:"):
-		return g.pastimes.finished_books.has(c.substr(10))
-	return g.jobs.cond(c)
+## The condition heads talk owns (D3: read by session.conditions).
+func register_conditions(c: Conditions) -> void:
+	c.register("talk", "talking", func(a: String) -> bool: return flags.has(a))
+	c.register("topic", "talking", func(a: String) -> bool: return topics.has(a))
+	# A topic only ever given by someone, never by itself.
+	c.register("given", "talking", func(_a: String) -> bool: return false)
 
 
 ## The topics in the notebook, by kind, in the order they joined.
@@ -266,7 +254,7 @@ func _answer(person: String, topic: String) -> Dictionary:
 	for r: Dictionary in g.content.rows("topic_answers"):
 		if str(r["topic"]) != topic or str(r["person"]) != person or r.has("favor"):
 			continue
-		if r.has("cond") and not _cond(str(r["cond"])):
+		if r.has("cond") and not s().conditions.test(str(r["cond"])):
 			continue
 		any.append(r)
 		if _day() - int(said.get(str(r["id"]), -999)) >= g.tuning.integer("talk.no_repeat_days"):
@@ -414,7 +402,7 @@ func right_about(topic: String) -> Array[String]:
 func update_stories() -> void:
 	for r: Dictionary in s().content.rows("stories"):
 		var id := str(r["id"])
-		if not stories.has(id) and _cond(str(r["cond"])):
+		if not stories.has(id) and s().conditions.test(str(r["cond"])):
 			stories[id] = _day()
 
 

@@ -119,7 +119,7 @@ func test_creature_steps_go_in_order(t: TestCase) -> void:
 func test_the_badgers_deal(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := s.creatures
-	t.check(not s.jobs.cond("creature:badger_trouble"), "no trouble yet")
+	t.check(not s.conditions.test("creature:badger_trouble"), "no trouble yet")
 	for k in 3:
 		c.on_mischief("old_cabin")
 	t.equal(c.deal_place, "old_cabin", "third mischief: the deal is about this place")

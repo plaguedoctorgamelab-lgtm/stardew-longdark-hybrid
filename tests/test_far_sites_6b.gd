@@ -233,9 +233,9 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.clock.season = 1
 	s.clock.day = 3
 	t.check(s.far.bears_day(), "odd days are the bears'")
-	t.check(s.far.cond("bears_bathing"), "they're in the spring")
+	t.check(s.conditions.test("far:bears_bathing"), "they're in the spring")
 	s.clock.day = 4
-	t.check(not s.far.cond("bears_bathing"), "even days: visitors'")
+	t.check(not s.conditions.test("far:bears_bathing"), "even days: visitors'")
 	# Their job, step by step.
 	s.sites_found["left_eye_island"] = true
 	s.jobs.update(true)
@@ -381,7 +381,7 @@ func test_raccoon_camp_and_its_deal(t: TestCase) -> void:
 	_facts(s, {"near:raccoons": 2})
 	s.far.on_choice("far:deal", "leftovers")
 	t.equal(s.far.deal, "leftovers", "the leftovers deal")
-	t.check(s.far.cond("deal:leftovers"), "the bin goes up")
+	t.check(s.conditions.test("far:deal:leftovers"), "the bin goes up")
 	s.jobs.update(true)
 	s.creatures.points["raccoons"] = 250
 	s.backpack.add("apple", 3)

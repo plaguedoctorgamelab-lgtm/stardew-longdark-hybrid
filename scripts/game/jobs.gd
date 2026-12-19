@@ -443,95 +443,27 @@ func is_done(key: String) -> bool:
 
 # --- conditions ---------------------------------------------------------------------
 
-## The shared condition format: atoms joined by " and " and " or " ("and"
-## binds tighter). See the spec's "Conditions".
-func cond(text: String) -> bool:
-	if text == "" or text == "always" or text == "new_game":
-		return true
-	for part in text.split(" or "):
-		var all := true
-		for atom in part.split(" and "):
-			if not _atom(atom.strip_edges()):
-				all = false
-				break
-		if all:
-			return true
-	return false
-
-
-func _atom(a: String) -> bool:
-	var g := s()
-	var i := a.find(":")
-	var head := a if i < 0 else a.substr(0, i)
-	var arg := "" if i < 0 else a.substr(i + 1)
-	match head:
-		"always", "new_game":
-			return true
-		"never":
-			return false
-		"job_done":
-			return is_done(arg)
-		"job_active":
-			return is_active(arg)
-		"not_done":
-			return not is_done(arg)
-		"site_found":
-			return g.sites_found.has(arg)
-		"site_open":
-			return g.sites_open.has(arg)
-		"site_mapped":
-			return g.map.is_landmark_mapped(g.content.row("sites", arg)["landmark"])
-		"rumor":
-			return g.rumors.has(arg)
-		"season":
-			return g.clock.season_name() == arg
-		"weather":
-			return g.current_weather() == arg
-		"time":
-			var ab := arg.split("-")
-			return g.clock.minute >= int(ab[0]) and g.clock.minute <= int(ab[1])
-		"find":
-			return g.finds_found.has(arg)
-		"day_at_least":
-			return g.clock.absolute_day() + 1 >= int(arg)   # day 1 is the first day
-		"rain_recent":
-			return int(flags.get("rain_day", -99)) >= g.clock.absolute_day() - 1
-		"scouts_camped":
-			return not _scout_party().is_empty()
-		"site_open_any_building":
-			return not _open_buildings().is_empty()
-		"met":
-			return g.town.met.has(arg)
-		"hearts":
-			var hp := arg.split(":")
-			return g.town.hearts(hp[0]) >= int(hp[1])
-		"town_open":
-			return g.town_open
-		"creature":
-			return g.creatures.cond(arg)
-		"far":
-			return g.far.cond(arg)
-		"not":
-			return not _atom(arg)
-		"spot_done":
-			return spots_done.has(arg)
-		# Site Jobs Rework: "days_since:spot,n": n days or more since a spot was done.
-		"days_since":
-			var dp := arg.split(",")
-			return dp.size() == 2 and spots_done.has(dp[0]) and flags.has("day:" + dp[0]) \
-					and g.clock.absolute_day() - int(flags["day:" + dp[0]]) >= int(dp[1])
-		# "step_open:job,i": the job is on the clipboard and step i isn't done.
-		"step_open":
-			var parts := arg.split(",")
-			return parts.size() == 2 and is_active(parts[0]) and not bool(check(parts[0], int(parts[1]))["done"])
-		# First Days: this save plays the new opening; the opening is over
-		# (Get the Station Shipshape in an older save, the gate survey now).
-		"first_days":
-			return g.first.on
-		"start_done":
-			return is_done("station_shipshape") or is_done("fd_survey")
-	push_error("Jobs: unknown condition %s" % a)
-	return false
+## The condition heads the jobs own (D3: read by session.conditions).
+func register_conditions(c: Conditions) -> void:
+	c.register("job_done", "jobs", func(a: String) -> bool: return is_done(a))
+	c.register("job_active", "jobs", func(a: String) -> bool: return is_active(a))
+	c.register("not_done", "jobs", func(a: String) -> bool: return not is_done(a))
+	c.register("favor", "jobs", func(a: String) -> bool: return known.has(a))
+	c.register("spot_done", "jobs", func(a: String) -> bool: return spots_done.has(a))
+	# Site Jobs Rework: "days_since:spot,n": n days or more since a spot was done.
+	c.register("days_since", "jobs", func(a: String) -> bool:
+		var dp := a.split(",")
+		return dp.size() == 2 and spots_done.has(dp[0]) and flags.has("day:" + dp[0]) \
+				and s().clock.absolute_day() - int(flags["day:" + dp[0]]) >= int(dp[1]))
+	# "step_open:job,i": the job is on the clipboard and step i isn't done.
+	c.register("step_open", "jobs", func(a: String) -> bool:
+		var parts := a.split(",")
+		return parts.size() == 2 and is_active(parts[0]) and not bool(check(parts[0], int(parts[1]))["done"]))
+	c.register("rain_recent", "jobs", func(_a: String) -> bool: return int(flags.get("rain_day", -99)) >= s().clock.absolute_day() - 1)
+	c.register("scouts_camped", "jobs", func(_a: String) -> bool: return not _scout_party().is_empty())
+	c.register("site_open_any_building", "jobs", func(_a: String) -> bool: return not _open_buildings().is_empty())
+	# The opening is over (Get the Station Shipshape in an older save, the gate survey now).
+	c.register("start_done", "jobs", func(_a: String) -> bool: return is_done("station_shipshape") or is_done("fd_survey"))
 
 
 ## Stock delivered for a job is used once the job is done, so it can't be
@@ -696,7 +628,7 @@ func spot_shown(id: String) -> bool:
 		return false
 	if not spots_done.has(id) and not piece_asked(id):
 		return false
-	return cond(str(r.get("shows", "")))
+	return s().conditions.test(str(r.get("shows", "")))
 
 
 ## Whether a spot is there to work on now.
@@ -1439,7 +1371,7 @@ func _appear(season_turn: bool = false) -> void:
 		if season not in ["until_done", "template"]:
 			if not season_turn or flags.has("retired:%s:%d" % [id, s().clock.year]):
 				continue
-		if cond(str(r["appears"])):
+		if s().conditions.test(str(r["appears"])):
 			if _goes_on_board(id):
 				_offer({"id": id})
 			elif not s().first.hold_back(id):
@@ -1573,7 +1505,7 @@ func _notice() -> void:
 			pos = Vector2(float(n["pos"][0]) + 0.5, float(n["pos"][1]) + 0.5)
 		if pos == Vector2.INF or g.outdoor_pos.distance_to(pos) > float(n.get("radius", g.tuning.num("jobs.notice_radius_tiles"))):
 			continue
-		if not cond(str(n.get("condition", ""))):
+		if not s().conditions.test(str(n.get("condition", ""))):
 			continue
 		noticed_seen[nid] = true
 		var id := str(n["job"])
@@ -1982,7 +1914,7 @@ func _draw_templates() -> void:
 	var g := s()
 	# First Days: none until the opening is over, and none in the first
 	# week (its jobs come from going out, not the morning's letter).
-	if not cond("start_done") or g.first.cap_on():
+	if not g.conditions.test("start_done") or g.first.cap_on():
 		return
 	rng.seed = hash([g.seed_value, g.clock.absolute_day()])
 	for typ: String in ["upkeep", "trail"]:

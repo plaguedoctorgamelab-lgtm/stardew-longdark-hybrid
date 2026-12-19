@@ -157,6 +157,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.23 (19 December 2026): O3a piece a1: one Conditions reader (M1)
+
+The first piece of O3 (`docs/O3 Split GameSession Spec.md`), D3's condition language. No change to play.
+
+- **One reader**, `scripts/core/conditions.gd` (`session.conditions`), reads every condition: atoms joined by `and` and `or`, `not:` to turn one round. It knows no rules of its own. Each system registers the heads it owns (`register_conditions` in jobs, first days, the town, talking, weird, pastimes, creatures and far sites; the session registers the clock, weather, sites and map heads).
+- **Five readers removed:** `jobs.cond`, `far.shows`, `talking._cond`, `weird.detail_on` and `archive._unlocked`. `creatures.cond` and `far.cond` became the handlers of their own `creature:` and `far:` heads.
+- **A few rows reworded so they read the one language with the same meaning:**
+  - 3 town details: a list such as `season:spring summer` became `season:spring or season:summer`;
+  - 5 research topics: `site:` became `site_open:`, and `mapped:` became `landmark_mapped:`;
+  - 4 topics: talk's `site_found:` on a landmark (mapped, or its site open) became `landmark_known:`, because the jobs' `site_found:` means only "found".
+- **Checked every commit:**
+  - the data check parses every condition in the 14 condition fields (marked in `tools/content_rules.json`) and tuning's `town.opens_when`, against the heads in `tools/condition_heads.json`, naming any unknown head by table and row;
+  - `tests/test_o3_conditions.gd` (failed first) holds that list equal to the heads the code registers.
+- Noon and the wet weathers moved to tuning (`time.noon_minute`, `weather.wet`). Numbers in code went from 752 to 738.
+- The first full run caught a leak: the condition handlers held each finished game, so the test run ran out of memory. `GameSession.release()` now lets them go, and a test (failed first) checks that a released game is freed.
+
 ### 0.11.22 (19 December 2026): tuning #190 and #191: an easier first spring, a wilder forest (M1)
 
 Mark's "one thing he'll feel" after O1 (`docs/Tuning 190-191 Spec.md`).

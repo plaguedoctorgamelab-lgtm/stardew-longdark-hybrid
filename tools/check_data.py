@@ -64,6 +64,50 @@ def rule_problems(rules, data):
     return out
 
 
+HEADS = os.path.join(ROOT, "tools", "condition_heads.json")
+
+
+def condition_problems(text, heads):
+    """D3 (O3a a1): what is wrong with one condition: unknown heads, empty atoms."""
+    out = []
+    if not isinstance(text, str) or text.strip() == "":
+        return out
+    for part in text.split(" or "):
+        for atom in part.split(" and "):
+            a = atom.strip()
+            while a.startswith("not:"):
+                a = a[4:]
+            if a == "":
+                out.append("an empty atom in '%s'" % text)
+                continue
+            head = a.split(":", 1)[0]
+            if head not in heads:
+                out.append("unknown head '%s' in '%s'" % (head, text))
+    return out
+
+
+def rules_condition_problems(rules, data, heads):
+    """Every field a rule marks "condition" (or "condition_in" for keys inside
+    it) parses, named by table and row."""
+    out = []
+    for t in sorted(data):
+        for k, f in rules.get(t, {}).items():
+            inner = f.get("condition_in", [])
+            if not f.get("condition") and not inner:
+                continue
+            for rid, r in data[t].items():
+                if k not in r:
+                    continue
+                if f.get("condition"):
+                    out += ["%s/%s %s: %s" % (t, rid, k, p) for p in condition_problems(r[k], heads)]
+                vals = r[k] if isinstance(r[k], list) else [r[k]]
+                for v in vals:
+                    if isinstance(v, dict):
+                        for ik in inner:
+                            out += ["%s/%s %s.%s: %s" % (t, rid, k, ik, p) for p in condition_problems(v.get(ik, ""), heads)]
+    return out
+
+
 def draft_rule(t, data):
     """A starting rule for table t, read from its rows: kinds, required, and a
     reference wherever every value is an id of exactly one other table."""
@@ -124,6 +168,17 @@ def main():
         if got_site != ["region_sites/o1_new_site: job points at missing jobs row 'open_o1_new_site'"]:
             print("data check self-test FAILED: a site missing its job gave %s" % got_site)
             got.append("site")
+        # O3a a1: a planted unknown condition head is named by table and row.
+        cdata = {"jobs": {"j": {"id": "j", "appears": "season:spring and frobnicate:x"}},
+                 "far_sites": {"f": {"id": "f", "props": [{"shows": "not:never or bogus"}]}}}
+        crules = {"jobs": {"appears": {"kinds": ["string"], "condition": True}},
+                  "far_sites": {"props": {"kinds": ["list"], "condition_in": ["shows"]}}}
+        cgot = rules_condition_problems(crules, cdata, {"season", "never"})
+        cwant = ["far_sites/f props.shows: unknown head 'bogus' in 'not:never or bogus'",
+                 "jobs/j appears: unknown head 'frobnicate' in 'season:spring and frobnicate:x'"]
+        if cgot != cwant:
+            print("data check self-test FAILED: conditions gave %s" % cgot)
+            got.append("conditions")
         rules_ok = sorted(got) == sorted(want)
         if not rules_ok:
             print("data check self-test FAILED: rules found %s" % got)
@@ -520,13 +575,19 @@ def main():
     with open(RULES, encoding="utf-8") as f:
         rules = json.load(f)
     problems += rule_problems(rules, data)
+    with open(HEADS, encoding="utf-8") as f:
+        heads = set(json.load(f)["heads"])
+    problems += rules_condition_problems(rules, data, heads)
+    with open(os.path.join(ROOT, "data", "tuning", "tuning.json"), encoding="utf-8") as f:
+        problems += ["tuning town.opens_when: %s" % p for p in condition_problems(json.load(f)["town"]["opens_when"], heads)]
+    n_cond = sum(1 for t in rules for f in rules[t].values() if f.get("condition") or f.get("condition_in"))
     for t in sorted(set(rules) - set(data)):
         problems.append("tools/content_rules.json has a rule for %s, which is not a table" % t)
     if problems:
         for p in problems:
             print("DATA PROBLEM:", p)
         sys.exit(1)
-    print("data check passed: %d of %d tables checked by their rules, %d rows" % (len(set(rules) & set(data)), len(data), sum(len(v) for v in data.values())))
+    print("data check passed: %d of %d tables checked by their rules, %d rows, %d condition fields parsed" % (len(set(rules) & set(data)), len(data), sum(len(v) for v in data.values()), n_cond))
 
 
 if __name__ == "__main__":

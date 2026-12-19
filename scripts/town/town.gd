@@ -76,6 +76,14 @@ func _init(session: GameSession, path: String = "res://data/world/town.json") ->
 			_solid[Vector2i(int(b[0]), int(b[1]))] = true
 
 
+## The town's condition heads (D3): someone met, and hearts ("hearts:mira:3").
+func register_conditions(c: Conditions) -> void:
+	c.register("met", "town", func(a: String) -> bool: return met.has(a))
+	c.register("hearts", "town", func(a: String) -> bool:
+		var hp := a.split(":")
+		return hearts(hp[0]) >= int(hp[1]))
+
+
 func session() -> GameSession:
 	return _s.get_ref()
 

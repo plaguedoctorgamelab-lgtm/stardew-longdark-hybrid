@@ -129,31 +129,31 @@
   },
   {
    "id": "river_landing",
-   "unlock": "site:river_landing",
+   "unlock": "site_open:river_landing",
    "folder": "f_ferry",
    "_hb": "0.10.19"
   },
   {
    "id": "hollow_giant_h",
-   "unlock": "site:logging_camp",
+   "unlock": "site_open:logging_camp",
    "folder": "f_homesteader_diary",
    "_hb": "0.10.19"
   },
   {
    "id": "birch_point_h",
-   "unlock": "site:river_landing",
+   "unlock": "site_open:river_landing",
    "folder": "f_fishing_notes",
    "_hb": "0.10.19"
   },
   {
    "id": "hemlock_h",
-   "unlock": "site:static_tower",
+   "unlock": "site_open:static_tower",
    "folder": "f_fire_letter",
    "_hb": "0.10.19"
   },
   {
    "id": "jawbone_h",
-   "unlock": "mapped:skull_lake",
+   "unlock": "landmark_mapped:skull_lake",
    "folder": "f_club_camp",
    "_hb": "0.10.19"
   },

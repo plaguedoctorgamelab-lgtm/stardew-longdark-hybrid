@@ -35,6 +35,11 @@ func s() -> GameSession:
 	return _s.get_ref() as GameSession
 
 
+## The "first_days" condition head (D3): this save plays the First Days opening.
+func register_conditions(c: Conditions) -> void:
+	c.register("first_days", "first", func(_a: String) -> bool: return on)
+
+
 func _t(id: String, args: Dictionary = {}) -> String:
 	return s().content.text(id, args)
 

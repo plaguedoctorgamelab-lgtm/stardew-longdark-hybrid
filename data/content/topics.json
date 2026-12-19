@@ -1,5 +1,5 @@
 {
- "note": "Talking and Favors spec, stage 3: the notebook's Topics. kind: place, person, odd, mentioned or always; cond: when it joins (always, met:, site_found:, rumor:, favor:, or a job condition; 'given' when an answer gives it); landmark: a place rumor circles are drawn round; rkind: the kind of thing, for how reliable people are.",
+ "note": "Talking and Favors spec, stage 3: the notebook's Topics. kind: place, person, odd, mentioned or always; cond: when it joins (always, met:, landmark_known:, rumor:, favor:, or a job condition; 'given' when an answer gives it); landmark: a place rumor circles are drawn round; rkind: the kind of thing, for how reliable people are.",
  "rows": [
   {
    "id": "q_how",
@@ -90,7 +90,7 @@
    "id": "kettle_pond",
    "kind": "place",
    "name": "topic_kettle_pond",
-   "cond": "site_found:kettle_pond",
+   "cond": "landmark_known:kettle_pond",
    "note": "topic_note_kettle_pond",
    "landmark": "kettle_pond",
    "rkind": "park",
@@ -100,7 +100,7 @@
    "id": "outlook",
    "kind": "place",
    "name": "topic_outlook",
-   "cond": "site_found:scenic_outlook",
+   "cond": "landmark_known:scenic_outlook",
    "note": "topic_note_outlook",
    "landmark": "scenic_outlook",
    "rkind": "park",
@@ -110,7 +110,7 @@
    "id": "old_cabin",
    "kind": "place",
    "name": "topic_old_cabin",
-   "cond": "site_found:test_cabin",
+   "cond": "landmark_known:test_cabin",
    "note": "topic_note_old_cabin",
    "landmark": "test_cabin",
    "rkind": "buildings",
@@ -120,7 +120,7 @@
    "id": "static_tower",
    "kind": "place",
    "name": "topic_static_tower",
-   "cond": "site_found:static_tower",
+   "cond": "landmark_known:static_tower",
    "note": "topic_note_static_tower",
    "landmark": "static_tower",
    "rkind": "buildings",
