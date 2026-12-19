@@ -41,11 +41,12 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-1. **The tuning build** (0.11.22, `export/StrangeRanger.zip`, sent by the lab operator): does the first spring feel small and easy, and the forest wilder than the gate?
+1. **The O3a check build** (0.11.27, `export/StrangeRanger.zip`, sent by the lab operator; it carries the 0.11.22 tuning too): does the first spring feel small and easy, the forest wilder than the gate, and do the packs (24, 32, 40) feel right? Emailed 19 Dec.
+2. **Two questions** (19 Dec email): keep the packs at 24, 32, 40 (the expedition pack went 36 to 40)? Start O3b (6 lab days) with #178 in its first piece? Suggested: yes to both.
 
 ## O3 plan
 
-Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a built 19 Dec. Lab days used: 2 of 4.5.** a1 done in 0.11.23 (one Conditions reader); a2 in 0.11.24 (one Facts store); a3 in 0.11.25 (one action language); a4 in 0.11.26 (heart events read Conditions). The thing Mark feels: #195, the packs go 24, 32, 40 (0.11.27). Next: the O3a check build and a short report to Mark, then O3b.
+Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a built 19 Dec. Lab days used: 2 of 4.5.** a1 done in 0.11.23 (one Conditions reader); a2 in 0.11.24 (one Facts store); a3 in 0.11.25 (one action language); a4 in 0.11.26 (heart events read Conditions). The thing Mark feels: #195, the packs go 24, 32, 40 (0.11.27). The check build (0.11.27, commit 7df4685) was exported and reported to Mark on 19 Dec. Next: O3b, once Mark says go.
 
 | Part | Pieces | Estimate | Status |
 |---|---|---|---|
