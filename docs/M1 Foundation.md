@@ -26,8 +26,8 @@ The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab
 
 | Overhaul | Must? | Estimate | Started | Status |
 |---|---|---|---|---|
-| O1 One content pipeline (with the system map test) | when needed | **5 lab days**; stop and ask at 7.5 or one week (`docs/O1 One Content Pipeline Spec.md`) | | specced 18 Dec, waiting for Mark |
-| O3 Split GameSession (D3 first) | must | set before it starts | | |
+| O1 One content pipeline (with the system map test) | when needed | **5 lab days**; stop and ask at 7.5 or one week (`docs/O1 One Content Pipeline Spec.md`) | 18 Dec | done 18 Dec in 4.5 lab days (0.11.15 to 0.11.21) |
+| O3 Split GameSession (D3 first) | must | **17 lab days in three parts:** O3a D3 4.5, O3b routers 6, O3c the rest and D1/D2 6.5; each part stops and asks at half again over or past a week (`docs/O3 Split GameSession Spec.md`) | | specced 19 Dec, waiting for Mark |
 | O2 One Place | when needed | set before it starts | | |
 | O5 Save discipline | when needed | set before it starts | | |
 | O4 One conversation pipeline | must | set before it starts | | |
