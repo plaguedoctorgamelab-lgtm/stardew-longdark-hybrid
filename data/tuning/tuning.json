@@ -174,7 +174,7 @@
     "chest_slots": 12,
     "pile_slots": 20,
     "bench_slots": 10,
-    "expedition_pack_slots": 36,
+    "expedition_pack_slots": 40,
     "_why_expedition": "0.9.6: the Outfitters' expedition pack, four rows"
   },
   "world": {
@@ -537,7 +537,8 @@
   },
   "crafting": {
     "minutes": 10,
-    "pack_frame_slots": 27
+    "_pack_frame": "Tracker #195 (0.11.27): with the pack at 24 the frame adds 8 again (it first added 9, 18 to 27), and the expedition pack 8 more, 40, the most the pack screen holds.",
+    "pack_frame_slots": 32
   },
   "refits": {
     "glowcap_lantern_radius": 8,

@@ -129,7 +129,7 @@ var skills: Skills
 var recipes_known: Dictionary = {}   # recipe id -> true
 var ideas_had: Dictionary = {}       # idea id -> true
 var pack_frame: bool = false         # the pack frame is made: the backpack is bigger
-var expedition_pack: bool = false    # 0.9.6: bought at the Outfitters, once the frame is had: 36 slots
+var expedition_pack: bool = false    # 0.9.6: bought at the Outfitters, once the frame is had (storage.expedition_pack_slots)
 var kits_set: Dictionary = {}        # structure id -> true: a workbench set up there from a kit
 var boardwalk: Dictionary = {}       # tile -> true: boardwalk the ranger laid
 var pending_wake: Array = []         # [skill id, level]: level-ups told on waking

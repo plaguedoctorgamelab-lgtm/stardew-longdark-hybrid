@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.27 (19 December 2026): the bigger packs add a good step again (#195) (M1)
+
+The one thing Mark will feel after O3a (his answer to the O3 spec's question 1).
+
+- With the pack at 24 slots (0.11.12), the pack frame's 27 added only 3. The packs now go 24, 32, 40: the frame adds 8 (it first added 9) and the expedition pack 8 more. 40 is the belt and three full rows, the most the pack screen holds.
+- The Outfitters' lines say the new sizes ("the pack holds 32", "40").
+- New `tests/test_tuning_195.gd` (3 tests; failed first at 27): each bigger pack adds 8 or more, the biggest fits the screen, and the shop's lines show the tuned sizes. `tests/test_packs_camp_096.gd` read 27 and 36 as fixed numbers; it now reads the tuned sizes.
+
 ### 0.11.26 (19 December 2026): O3a piece a4: heart events read Conditions (M1)
 
 The last piece of O3a. No change to play.
