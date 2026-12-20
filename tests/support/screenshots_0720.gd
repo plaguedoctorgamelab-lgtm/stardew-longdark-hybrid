@@ -32,7 +32,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._begin()
 	s.debug.set_time(10 * 60)
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.jobs.unlocks["catalog"] = true
 	s.debug.money(800)
 	# The catalog sheet with things on order (#51).

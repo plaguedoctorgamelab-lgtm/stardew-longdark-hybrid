@@ -69,8 +69,8 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	if s.park.week.is_empty():
 		s.park._reset_week()
-	if s.recipes_known.is_empty():
-		s._reset_recipes()
+	if s.crafting.recipes_known.is_empty():
+		s.crafting._reset_recipes()
 	s.home.apply()
 	if s.wellbeing.today.is_empty():
 		s.wellbeing.today = s.wellbeing._fresh_today()

@@ -56,18 +56,18 @@ func _nearest_reachable(s: GameSession, b: Bot, id: String) -> Vector2i:
 func _take(s: GameSession, id: String, p: Vector2i) -> bool:
 	if id == "glowcap":
 		s.debug.set_time(23 * 60)
-		return bool(s.pick_forage(p).get("ok", false))
+		return bool(s.forage.pick_forage(p).get("ok", false))
 	for f: int in [GameSession.FACING_UP, GameSession.FACING_DOWN, GameSession.FACING_LEFT, GameSession.FACING_RIGHT]:
 		s.facing = f
 		if s.ranger_tile() + s.facing_vector() == p:
-			return bool(s.dig().get("dug_up", false))
+			return bool(s.land.dig().get("dug_up", false))
 	# Not beside it in a straight line: step onto the tile next to it.
 	for dv: Vector2i in [Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0)]:
 		if not s.world.is_solid(p + dv) and s.ranger_pos().distance_to(Vector2(p + dv) + Vector2(0.5, 0.5)) <= 2.5:
 			s.outdoor_pos = Vector2(p + dv) + Vector2(0.5, 0.5)
 			s.facing = {Vector2i(0, 1): GameSession.FACING_UP, Vector2i(0, -1): GameSession.FACING_DOWN,
 				Vector2i(1, 0): GameSession.FACING_LEFT, Vector2i(-1, 0): GameSession.FACING_RIGHT}[dv]
-			return bool(s.dig().get("dug_up", false))
+			return bool(s.land.dig().get("dug_up", false))
 	return false
 
 
@@ -94,12 +94,12 @@ func test_a_magic_ingredient_and_its_refit_can_be_had_in_spring(t: TestCase) -> 
 		t.check(got != "", "seed %d: at least one magical ingredient can be reached on foot in spring" % seed_v)
 		if got == "" or seed_v != SEEDS[0]:
 			continue
-		t.check(s.ideas_had.has(got), "seed %d: the first find gives the idea for its slot" % seed_v)
+		t.check(s.crafting.ideas_had.has(got), "seed %d: the first find gives the idea for its slot" % seed_v)
 		var r: Array = SLOT[got]
 		s.enter_building("ranger_station")
-		var shown := s.recipe_options("workbench").map(func(o: Dictionary) -> String: return o["id"])
+		var shown := s.crafting.recipe_options("workbench").map(func(o: Dictionary) -> String: return o["id"])
 		t.check(shown.has(r[0]), "seed %d: the workbench shows %s's slot" % [seed_v, r[1]])
 		t.check(s.backpack.has(r[1]), "seed %d: the %s is in the pack" % [seed_v, r[1]])
-		t.check(s.craft(r[0]), "seed %d: the changed recipe is made (%s)" % [seed_v, r[0]])
+		t.check(s.crafting.craft(r[0]), "seed %d: the changed recipe is made (%s)" % [seed_v, r[0]])
 		t.equal(s.backpack.count(r[2]), 1, "seed %d: the changed tool is in the pack" % seed_v)
 		t.equal(s.backpack.count(got), 0, "seed %d: the ingredient is used up" % seed_v)

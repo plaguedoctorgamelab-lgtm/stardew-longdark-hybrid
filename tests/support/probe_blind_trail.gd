@@ -23,5 +23,5 @@ func _initialize() -> void:
 			if hs.has(t + d):
 				breaks[t] = true
 	for t: Vector2i in breaks:
-		print("break ", t, " solid ", s.world.is_solid(t), " ground ", s.world.ground_at(t), " placed ", s.placed.get(t, {}), " obstacle ", s.obstacle_at(t))
+		print("break ", t, " solid ", s.world.is_solid(t), " ground ", s.world.ground_at(t), " placed ", s.placed.get(t, {}), " obstacle ", s.land.obstacle_at(t))
 	quit(0)

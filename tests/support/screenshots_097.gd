@@ -35,7 +35,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	s.set_ranger_name("Robin")
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false

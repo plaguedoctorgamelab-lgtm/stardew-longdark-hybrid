@@ -100,7 +100,7 @@ func _run() -> void:
 	main.book_screen.close()
 	# The map with trail travel on offer.
 	ParkHelpers.open_route(s, "cabin")
-	s.visits["old_cabin"] = 2
+	s.travel.visits["old_cabin"] = 2
 	s.outdoor_pos = s.door_front("ranger_station")
 	main.map_screen.open()
 	await _shot("fb_6_map_travel")

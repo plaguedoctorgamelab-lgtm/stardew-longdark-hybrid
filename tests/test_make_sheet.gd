@@ -41,7 +41,7 @@ func test_only_known_recipes_in_kind_order(t: TestCase) -> void:
 	t.check(not ids.is_empty(), "the starting recipes are listed")
 	var last := -1
 	for id in ids:
-		t.check(s.recipes_known.has(id), "%s is known" % id)
+		t.check(s.crafting.recipes_known.has(id), "%s is known" % id)
 		var g := MakeSheet.GROUPS.find(m.group_of(id))
 		t.check(g >= last, "%s comes in its kind's place" % id)
 		last = g

@@ -143,7 +143,7 @@ func carve(n: String) -> String:
 		return "fd_name_set"
 	if not g.backpack.remove("good_board", 1):
 		var taken := false
-		for inv: Inventory in g.stores_in_reach():
+		for inv: Inventory in g.crafting.stores_in_reach():
 			if inv.remove("good_board", 1):
 				taken = true
 				break

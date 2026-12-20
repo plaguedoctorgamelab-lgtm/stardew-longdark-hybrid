@@ -47,6 +47,12 @@ var actions_override: int = 0
 var plank_mult: float = 1.0
 
 
+## The Carpentry skill's effects on repairs (Skills puts them in place).
+func set_repair_skill(actions: int, planks: float) -> void:
+	actions_override = actions
+	plank_mult = planks
+
+
 func actions_per_step() -> int:
 	if actions_override > 0:
 		return actions_override

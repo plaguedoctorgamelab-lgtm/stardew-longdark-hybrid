@@ -24,7 +24,7 @@ func _initialize() -> void:
 			var c: String = key[g]
 			if s.world.is_solid(t):
 				c = "#" if s.world.object_at(t) == "" else "T"
-			if not s.obstacle_at(t).is_empty():
+			if not s.land.obstacle_at(t).is_empty():
 				c = "O"
 			if firsts.has(t) or firsts.has(t + Vector2i(0, 1)):
 				c = "*"

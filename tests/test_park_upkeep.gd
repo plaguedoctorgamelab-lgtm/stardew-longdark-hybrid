@@ -92,12 +92,12 @@ func test_mess_and_badgers(t: TestCase) -> void:
 	t.check(s.park.messy("gate"), "the gate is messy")
 	s.debug.skip_day()
 	t.equal(s.park.badgers.size(), 0, "no badger after one night")
-	var signs_before := JSON.stringify(s.land_to_dict()["placed"])
+	var signs_before := JSON.stringify(s.land.land_to_dict()["placed"])
 	s.debug.skip_day()
 	t.equal(s.park.badgers.size(), 1, "one comes after two nights of mess")
 	s.debug.skip_day()
 	t.equal(s.park.badgers.filter(func(b: Dictionary) -> bool: return str(b["place"]) == "gate").size(), 1, "never two at a site")
-	t.equal(JSON.stringify(s.land_to_dict()["placed"]), signs_before, "badgers never touch a sign")
+	t.equal(JSON.stringify(s.land.land_to_dict()["placed"]), signs_before, "badgers never touch a sign")
 	s.shoo_badger(0)
 	t.equal(s.park.badger_near(Vector2(s.park.badgers[0]["tile"]), 3.0), -1, "shooed for the day")
 	s.debug.skip_day()
@@ -142,7 +142,7 @@ func test_badger_mischief(t: TestCase) -> void:
 	s.outdoor_pos = Vector2(hole) + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
 	s.debug.add_item("shovel")
-	s.dig()
+	s.land.dig()
 	t.equal(s.world.ground_at(hole), "trail", "the shovel fills it in")
 	t.check(s.park.net.has(hole), "back on the network")
 

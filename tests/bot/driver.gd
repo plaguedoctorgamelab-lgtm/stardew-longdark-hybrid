@@ -91,7 +91,7 @@ func pick_slot(i: int) -> void:
 ## The backpack screen: drag a thing into the item bar, so a number key holds
 ## it. Returns the bar slot, or -1 if it isn't in the pack.
 func to_bar(item: String) -> int:
-	var bar := s.bar_slots()
+	var bar := s.crafting.bar_slots()
 	for i in bar:
 		if s.backpack.item_at(i) == item:
 			return i
@@ -205,7 +205,7 @@ func take(item: String, n: int = -1) -> int:
 ## The Make sheet (K): make something. Anywhere, as the sheet allows.
 func craft(recipe: String) -> bool:
 	_count("craft")
-	return s.craft(recipe)
+	return s.crafting.craft(recipe)
 
 
 ## The carving card: the park's name.

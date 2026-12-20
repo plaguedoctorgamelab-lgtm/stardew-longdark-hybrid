@@ -43,7 +43,7 @@ func _run() -> void:
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	_close_all()

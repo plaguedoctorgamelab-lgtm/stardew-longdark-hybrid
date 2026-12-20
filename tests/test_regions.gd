@@ -168,7 +168,7 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 	t.check(s.jobs.spots_done.has("fire_road_gate"), "the gate unlocked")
 	t.check(not s.backpack.has("gate_key"), "the key stays in the padlock")
 	for p: Array in s.world.meta["trail_job_points"]["fire_road_first"]:
-		s.cleared[Vector2i(int(p[0]), int(p[1]))] = true
+		s.land.cleared[Vector2i(int(p[0]), int(p[1]))] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("rg_fire_road"), "the first stretch cleared: done")
 	t.check(s.regions.is_reached("hollowpine_woods"), "and the Hollowpine Woods are reached")

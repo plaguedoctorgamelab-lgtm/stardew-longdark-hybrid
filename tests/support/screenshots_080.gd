@@ -50,7 +50,7 @@ func _run() -> void:
 	s.debug.set_time(int((s.tuning.value("light.sun.summer") as Array)[1]) - 20)
 	s.pet.choose("dog")
 	s.pet.offered = true
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.wildlife.morning()
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)

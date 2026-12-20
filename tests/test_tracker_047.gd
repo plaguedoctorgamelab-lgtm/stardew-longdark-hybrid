@@ -65,12 +65,12 @@ func test_trail_gap_is_flagged_until_dug(t: TestCase) -> void:
 
 func test_workshop_hides_unlearned_and_tells_new(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.check(not s.recipe_options("anywhere").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("#learn:")), "unlearned recipes are hidden")
-	t.equal(s.take_new_recipes_text(), "", "nothing new at the start")
-	s.learn_recipe("boardwalk")
-	var text := s.take_new_recipes_text()
+	t.check(not s.crafting.recipe_options("anywhere").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("#learn:")), "unlearned recipes are hidden")
+	t.equal(s.crafting.take_new_recipes_text(), "", "nothing new at the start")
+	s.crafting.learn_recipe("boardwalk")
+	var text := s.crafting.take_new_recipes_text()
 	t.check(text.contains(s.content.text("recipe_boardwalk")) and text.contains(s.content.text("recipe_use_boardwalk")), "a pop-up names the new recipe and what it is for")
-	t.equal(s.take_new_recipes_text(), "", "told once")
+	t.equal(s.crafting.take_new_recipes_text(), "", "told once")
 	for r: Dictionary in s.content.rows("recipes"):
 		t.check(s.content.has("text", "recipe_use_" + str(r["id"])), "%s says what it is for" % r["id"])
 
@@ -78,28 +78,28 @@ func test_workshop_hides_unlearned_and_tells_new(t: TestCase) -> void:
 func test_workbench_box_takes_what_the_backpack_cannot(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.enter_building("ranger_station")
-	t.check(s.at_workbench(), "at the station's workbench")
-	var ids := s.recipe_options("workbench").map(func(o: Dictionary) -> String: return o["id"])
+	t.check(s.crafting.at_workbench(), "at the station's workbench")
+	var ids := s.crafting.recipe_options("workbench").map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("#bench_box"), "the workbench offers its box")
-	var box := s.bench_box()
+	var box := s.crafting.bench_box()
 	t.equal(box.size(), s.tuning.integer("storage.bench_slots"), "the box has the tuned slots")
 	box.add("planks", 4)
 	box.add("nails", 8)
 	var others := 0
-	for inv: Inventory in s.stores_in_reach():
+	for inv: Inventory in s.crafting.stores_in_reach():
 		if inv != box:
 			others += inv.count("planks")
-	t.equal(s.have("planks"), 4 + others, "what is in the box counts for making")
+	t.equal(s.crafting.have("planks"), 4 + others, "what is in the box counts for making")
 	# Fill the backpack so a bench can't fit.
 	while s.backpack.room_for("stones") > 0:
 		s.backpack.add("stones", s.backpack.room_for("stones"))
-	t.check(s.craft("repair_kit"), "made with a full backpack")
+	t.check(s.crafting.craft("repair_kit"), "made with a full backpack")
 	t.equal(box.count("repair_kit"), 1, "it went in the workbench's box")
 	s.save_game()
 	var s2 := TestCase.new_session()
 	s2.save_path = s.save_path
 	s2.load_game()
-	t.equal((s2.bench_boxes["ranger_station"] as Inventory).count("repair_kit"), 1, "the box is saved")
+	t.equal((s2.crafting.bench_boxes["ranger_station"] as Inventory).count("repair_kit"), 1, "the box is saved")
 
 
 func test_hover_tips_follow_the_setting(t: TestCase) -> void:
@@ -119,11 +119,11 @@ func test_clicking_forage_in_reach_picks_it(t: TestCase) -> void:
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 6)
 	s.debug.spawn_forage(c, "stones")
 	s.outdoor_pos = Vector2(c) + Vector2(1.5, 0.5)
-	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 0.5)), c, "the forage under the mouse is in reach")
-	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 9.5)), Vector2i(-1, -1), "empty ground is not")
+	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 0.5)), c, "the forage under the mouse is in reach")
+	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 9.5)), Vector2i(-1, -1), "empty ground is not")
 	var before := s.backpack.count("stones")
-	t.check(s.pick_at(c).get("ok", false), "a click picks it")
+	t.check(s.forage.pick_at(c).get("ok", false), "a click picks it")
 	t.equal(s.backpack.count("stones"), before + 1, "into the backpack")
 	s.debug.spawn_forage(c, "stones")
 	s.outdoor_pos = Vector2(c) + Vector2(8.5, 0.5)
-	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 0.5)), Vector2i(-1, -1), "too far away to reach")
+	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 0.5)), Vector2i(-1, -1), "too far away to reach")

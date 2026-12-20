@@ -206,9 +206,9 @@ func test_finishing_a_book_and_a_skill_book_helps_once(t: TestCase) -> void:
 
 func test_a_cookbook_teaches_its_recipe(t: TestCase) -> void:
 	var s := _full()
-	t.check(not s.recipes_known.has("hearty_stew"), "not known")
+	t.check(not s.crafting.recipes_known.has("hearty_stew"), "not known")
 	s.pastimes.read_chapters("one_pot_suppers", 9.0)
-	t.check(s.recipes_known.has("hearty_stew"), "learned from the book")
+	t.check(s.crafting.recipes_known.has("hearty_stew"), "learned from the book")
 
 
 func test_lending_a_book_comes_back_with_friendship(t: TestCase) -> void:
@@ -279,14 +279,14 @@ func test_cooking_takes_time_in_a_full_life_only(t: TestCase) -> void:
 	for mode: String in ["full", "job"]:
 		var s := TestCase.new_session()
 		s.wellbeing.new_game(mode)
-		s.learn_recipe("bean_chili")
+		s.crafting.learn_recipe("bean_chili")
 		s.backpack.add("beans", 2)
 		s.backpack.add("tomato", 1)
 		_home(s)
 		s.structures.stove_minutes[Home.STATION] = 600
 		s.clock.set_minute(1080)
 		var m0 := s.clock.minute
-		t.check(s.craft("bean_chili"), "%s: cooked" % mode)
+		t.check(s.crafting.craft("bean_chili"), "%s: cooked" % mode)
 		var took := s.clock.minute - m0
 		if mode == "full":
 			t.check(took >= s.tuning.integer("pastimes.cook_meal_minutes"), "a proper supper takes a while (%d)" % took)
@@ -298,7 +298,7 @@ func test_townsfolk_teach_their_recipe_at_a_few_hearts(t: TestCase) -> void:
 	var s := _full()
 	s.debug.set_hearts("teo", s.tuning.integer("pastimes.teach_hearts"))
 	var said := s.pastimes.on_talk("teo")
-	t.check(s.recipes_known.has("bean_chili"), "Teo teaches his chili")
+	t.check(s.crafting.recipes_known.has("bean_chili"), "Teo teaches his chili")
 	t.check(said.size() >= 1, "and says so")
 
 

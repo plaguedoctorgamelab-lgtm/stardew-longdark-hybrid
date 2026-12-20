@@ -116,7 +116,7 @@ func test_firewood_with_a_full_pack_lands_on_the_ground(t: TestCase) -> void:
 	for id: String in s.content.ids("items"):
 		s.backpack.add(id, 999)
 	t.equal(s.backpack.add("firewood", 1), 1, "the pack is full")
-	var res := s.chop()
+	var res := s.land.chop()
 	t.check(res.get("ok", false), "the tree is felled")
 	t.check(s.piles.has(s.ranger_tile()), "a pile at your feet")
 	t.check((s.piles[s.ranger_tile()] as Inventory).count("firewood") > 0, "of firewood")

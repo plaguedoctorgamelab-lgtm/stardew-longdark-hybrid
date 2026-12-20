@@ -14,7 +14,7 @@ func test_each_bigger_pack_adds_a_good_step(t: TestCase) -> void:
 	var expedition := s.tuning.integer("storage.expedition_pack_slots")
 	t.check(framed - plain >= STEP, "the frame adds %d (%d to %d)" % [framed - plain, plain, framed])
 	t.check(expedition - framed >= STEP, "the expedition pack adds %d (%d to %d)" % [expedition - framed, framed, expedition])
-	s._set_pack_frame(true)
+	s.crafting._set_pack_frame(true)
 	t.equal(s.backpack.size(), framed, "the made frame grows the pack")
 
 

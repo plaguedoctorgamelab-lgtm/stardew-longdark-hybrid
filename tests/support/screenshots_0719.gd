@@ -32,7 +32,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._begin()
 	s.debug.set_time(10 * 60)
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.town_open = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
@@ -41,7 +41,7 @@ func _run() -> void:
 	s.park.add_note("Behind a loose board: a chipped mug, painted with a moose. It's still warm.", "strange")
 	s.park.add_note("A badger has dug in by the gate.", "badger")
 	s.park.letters.append({"day": 0, "text": "Ranger, welcome to Dusk River. The station is yours. Keep the trails open and the visitors happy. - The Chief", "read": true})
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	main.open_tab("book")
 	await _shot("1_log_park")
 	main.book_screen.show_page("ledger")
@@ -64,7 +64,7 @@ func _run() -> void:
 	main.shop_sheet.refresh()
 	await _shot("7_shop_sell")
 	main.shop_sheet.close()
-	s.recipes_new.append("trail_mix")
+	s.crafting.recipes_new.append("trail_mix")
 	main.hud.world_hint = s.content.text("hint_x_go_in")
 	await _shot("8_world_chip_toast")
 	quit(0)

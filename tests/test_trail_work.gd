@@ -48,11 +48,11 @@ func test_brush_needs_the_axe(t: TestCase) -> void:
 	t.check(b.x >= 0, "there is brush across an old trail")
 	t.check(s.world.is_solid(b), "brush blocks the way")
 	t.check(_stand_by(s, b), "room to stand by it")
-	t.equal(s.clear_obstacle().get("reason", ""), "no_tool", "no clearing without the axe")
+	t.equal(s.land.clear_obstacle().get("reason", ""), "no_tool", "no clearing without the axe")
 	s.debug.add_item("axe")
 	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
-	var res := s.clear_obstacle()
+	var res := s.land.clear_obstacle()
 	t.check(res.get("cleared", false), "one axe action clears brush")
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("clearing.brush.energy"), "costs its energy")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("clearing.brush.minutes"), "takes its time")
@@ -70,12 +70,12 @@ func test_trunks_need_the_saw_and_several_actions(t: TestCase) -> void:
 	t.check(tr.x >= 0, "a fallen trunk across an old trail")
 	t.check(_stand_by(s, tr + Vector2i(1, 0)), "room to stand by it")
 	s.debug.add_item("axe")
-	t.equal(s.clear_obstacle().get("reason", ""), "no_tool", "the axe will not do for a trunk")
+	t.equal(s.land.clear_obstacle().get("reason", ""), "no_tool", "the axe will not do for a trunk")
 	s.debug.add_item("saw")
 	s.debug.set_needs(200, 100)
 	var total := s.tuning.integer("clearing.fallen_trunk.actions")
 	var m0 := s.clock.minute
-	var res := s.clear_obstacle()
+	var res := s.land.clear_obstacle()
 	t.check(res.get("ok", false) and not res.get("cleared", true), "the first cut does not clear it")
 	t.equal(int(res["done"]), 1, "one of %d" % total)
 	t.check(s.world.is_solid(tr + Vector2i(1, 0)), "still in the way")
@@ -83,9 +83,9 @@ func test_trunks_need_the_saw_and_several_actions(t: TestCase) -> void:
 	var s2 := TestCase.new_session(1)
 	s2.save_path = s.save_path
 	s2.load_game()
-	t.equal(int(s2.clearing_progress.get(res["origin"], 0)), 1, "progress kept between visits")
+	t.equal(int(s2.land.clearing_progress.get(res["origin"], 0)), 1, "progress kept between visits")
 	for i in total - 1:
-		res = s.clear_obstacle()
+		res = s.land.clear_obstacle()
 	t.check(res.get("cleared", false), "cleared after %d actions" % total)
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("clearing.fallen_trunk.energy") * total, "each action costs energy")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("clearing.fallen_trunk.minutes") * total, "each action takes time")
@@ -97,14 +97,14 @@ func test_digging_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var g := _open_grass(s)
 	t.check(g.x >= 0, "open grass by the station")
-	t.equal(s.dig().get("reason", ""), "no_tool", "no digging without the shovel")
+	t.equal(s.land.dig().get("reason", ""), "no_tool", "no digging without the shovel")
 	s.debug.add_item("shovel")
 	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
-	var res := s.dig()
+	var res := s.land.dig()
 	t.check(res.get("ok", false), "dug")
 	t.equal(s.world.ground_at(g), "trail", "the grass is now trail")
-	t.equal((res["tiles"] as Array).size(), mini(s.tuning.integer("trail.tiles_per_action"), 2 if s.can_dig(g + Vector2i(1, 0)) or s.world.ground_at(g + Vector2i(1, 0)) == "trail" else 1), "digs %d tiles a go" % s.tuning.integer("trail.tiles_per_action"))
+	t.equal((res["tiles"] as Array).size(), mini(s.tuning.integer("trail.tiles_per_action"), 2 if s.land.can_dig(g + Vector2i(1, 0)) or s.world.ground_at(g + Vector2i(1, 0)) == "trail" else 1), "digs %d tiles a go" % s.tuning.integer("trail.tiles_per_action"))
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("trail.energy"), "digging costs energy")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("trail.minutes"), "and time")
 	s.outdoor_pos = Vector2(g) + Vector2(0.5, 0.5)
@@ -139,7 +139,7 @@ func test_cannot_dig_rock_water_or_solid(t: TestCase) -> void:
 			if g in ["rock", "deep_water", "shallows"] or (w.is_solid(tile) and g == "forest_floor"):
 				if not tested.has(key):
 					tested[key] = true
-					t.check(not s.can_dig(tile), "no digging on %s" % key)
+					t.check(not s.land.can_dig(tile), "no digging on %s" % key)
 	t.check(tested.size() >= 3, "tried several kinds (%s)" % ", ".join(tested.keys()))
 
 
@@ -156,4 +156,4 @@ func test_debug_land_tools(t: TestCase) -> void:
 	s.debug.dig(g, false)
 	t.equal(s.world.ground_at(g), "grass", "and undoes")
 	s.new_game(5)
-	t.check(s.cleared.is_empty() and s.dug.is_empty(), "a new game starts with untouched land")
+	t.check(s.land.cleared.is_empty() and s.land.dug.is_empty(), "a new game starts with untouched land")

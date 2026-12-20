@@ -30,7 +30,7 @@ func test_piece_waits_for_its_job(t: TestCase) -> void:
 	t.equal(s.jobs.spot_in_reach("hammer", s.outdoor_pos, 3.0), "", "so the hammer finds nothing there")
 	s.interact()
 	t.check(not s.jobs.spots_done.has("pond_dock"), "and X builds nothing")
-	t.equal(s.have("planks"), 6, "nothing used")
+	t.equal(s.crafting.have("planks"), 6, "nothing used")
 	s.jobs.add("piece_pond_dock", "test")
 	t.check(s.jobs.spot_shown("pond_dock"), "shown once the job is given")
 
@@ -47,11 +47,11 @@ func test_building_asks_first(t: TestCase) -> void:
 	t.check(not asked.is_empty() and asked[-1].contains("6 planks"), "saying what it takes (%s)" % [asked])
 	s.answer_confirm(false)
 	t.check(not s.jobs.spots_done.has("pond_dock"), "no: not built")
-	t.equal(s.have("planks"), 6, "nothing used")
+	t.equal(s.crafting.have("planks"), 6, "nothing used")
 	s.interact()
 	s.answer_confirm(true)
 	t.check(s.jobs.spots_done.has("pond_dock"), "yes: built")
-	t.equal(s.have("planks"), 0, "and the planks used")
+	t.equal(s.crafting.have("planks"), 0, "and the planks used")
 
 
 ## #131: short of something, it says so instead of asking.
@@ -90,12 +90,12 @@ func test_marks_dock_comes_down(t: TestCase) -> void:
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s.from_dict(d)
 	t.check(not s.jobs.spots_done.has("pond_dock"), "taken down")
-	t.equal(s.have("planks"), 10, "6 planks back (4 + 6)")
-	t.equal(s.have("nails"), 38, "6 nails back (32 + 6)")
+	t.equal(s.crafting.have("planks"), 10, "6 planks back (4 + 6)")
+	t.equal(s.crafting.have("nails"), 38, "6 nails back (32 + 6)")
 	t.check(said.any(func(m: String) -> bool: return m.contains("Kettle Pond") and m.contains("back in your pack")), "and says so (%s)" % [said])
 	var again := TestCase.new_session()
 	again.from_dict(s.to_dict())
-	t.equal(again.have("planks"), 10, "only once")
+	t.equal(again.crafting.have("planks"), 10, "only once")
 
 
 ## #134: parties standing at the same place each get their own patch, and

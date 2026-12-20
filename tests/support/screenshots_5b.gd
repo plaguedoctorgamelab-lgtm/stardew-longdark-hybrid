@@ -35,7 +35,7 @@ func _run() -> void:
 	s.save_path = "user://screenshots/save_5b.json"
 	s.debug.sites_open_start(4242)
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	# Gord the moose by day, in his meadow.

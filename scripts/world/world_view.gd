@@ -105,7 +105,7 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 		sort_root.add_child(spr)
 	Shadow.attach(_camp_fire, TILE, session.tuning)
 	session.camp_changed.connect(refresh_camp)
-	session.tree_changed.connect(_on_tree_changed)
+	session.land.tree_changed.connect(_on_tree_changed)
 	session.land_changed.connect(_on_land_changed)
 	refresh_camp()
 	_berry = Sprite2D.new()
@@ -514,7 +514,7 @@ func object_texture(t: Vector2i, standing: bool = false) -> Texture2D:
 	var kind := session.world.object_at(t)
 	if kind == "" or not _object_source.has(kind):
 		return null
-	if session.chopped.has(t) and not standing:
+	if session.land.chopped.has(t) and not standing:
 		return Art.texture(session.content.row("items", "axe")["stump_sprite"])
 	var src_id: int = (_object_source[kind] as Array)[pick(t, _object_weights[kind], 1)]
 	var src := object_layer.tile_set.get_source(src_id) as TileSetAtlasSource
@@ -548,10 +548,10 @@ func _draw_object(t: Vector2i) -> void:
 	var kind := session.world.object_at(t)
 	if kind == "":
 		return
-	if session.cleared.has(t) or session.seasonal_hidden.has(t):
+	if session.land.cleared.has(t) or session.seasonal_hidden.has(t):
 		object_layer.erase_cell(t)
 		shadow_layer.erase_cell(t)
-	elif session.chopped.has(t):
+	elif session.land.chopped.has(t):
 		object_layer.set_cell(t, _stump_source, Vector2i.ZERO)
 		shadow_layer.erase_cell(t)
 	else:
@@ -926,10 +926,10 @@ var _forage_day: int = -1
 func _daily_forage(c: Vector2i) -> Dictionary:
 	var out := {}
 	for t: Vector2i in session.forage.by_chunk.get(c, []):
-		if session.forage_showing(t):
+		if session.forage.forage_showing(t):
 			out["f%d,%d" % [t.x, t.y]] = [t, session.content.row("forage", session.forage.spots[t])["sprite"], 0.0]
 	for ot: Vector2i in _overlay_tiles(c):
-		var r := session.object_forage_ready(ot)
+		var r := session.forage.object_forage_ready(ot)
 		if r.has("overlay"):
 			out["o%d,%d" % [ot.x, ot.y]] = [ot, r["overlay"], 0.5]
 	return out
@@ -958,9 +958,9 @@ func refresh_forage() -> void:
 			for key: String in got:
 				want[key] = got[key]
 		for t: Vector2i in session.forage.magic_used:
-			if loaded.has(w.chunk_of(t)) and session.forage_showing(t):
+			if loaded.has(w.chunk_of(t)) and session.forage.forage_showing(t):
 				want["f%d,%d" % [t.x, t.y]] = [t, session.content.row("forage", session.forage.magic_at(t))["sprite"], 0.0]
-		for t: Vector2i in session.sparkle_tiles():
+		for t: Vector2i in session.forage.sparkle_tiles():
 			want["s%d,%d" % [t.x, t.y]] = [t, "fx_sparkle", 1.0]
 	for key: String in forage_sprites.keys():
 		if not want.has(key):

@@ -207,13 +207,13 @@ func test_the_station_is_in_reach(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.location = Home.STATION
 	var chest: Inventory = s.structures.chests[Home.STATION]
-	var before := s.have("planks")
+	var before := s.crafting.have("planks")
 	chest.add("planks", 3)
-	t.equal(s.have("planks"), before + 3, "the chest's planks count anywhere in the station, not only at the workbench")
-	s._take("planks", before + 3)
-	t.equal(s.have("planks"), 0, "and are used from where they sit")
+	t.equal(s.crafting.have("planks"), before + 3, "the chest's planks count anywhere in the station, not only at the workbench")
+	s.crafting._take("planks", before + 3)
+	t.equal(s.crafting.have("planks"), 0, "and are used from where they sit")
 	s.location = ""
-	t.equal(s.have("planks"), s.backpack.count("planks"), "outdoors only the pack counts")
+	t.equal(s.crafting.have("planks"), s.backpack.count("planks"), "outdoors only the pack counts")
 
 
 func test_hearts_read_the_same_everywhere(t: TestCase) -> void:
@@ -250,7 +250,7 @@ func test_marks_saves_are_mended(t: TestCase) -> void:
 				match str(stp["kind"]):
 					"find_thing":
 						var out := s.favors.lost.has(k) and not bool(s.favors.lost[k]["found"])
-						t.check(out or s.have(str(stp["item"])) > 0 or s.favors._held_anywhere(str(stp["item"])), "#%d %s: the %s can still be found" % [n, k, stp["item"]])
+						t.check(out or s.crafting.have(str(stp["item"])) > 0 or s.favors._held_anywhere(str(stp["item"])), "#%d %s: the %s can still be found" % [n, k, stp["item"]])
 					"give_to":
 						var item := str(stp["item"])
 						if str(s.content.row("items", item).get("kind", "")) == "favor":

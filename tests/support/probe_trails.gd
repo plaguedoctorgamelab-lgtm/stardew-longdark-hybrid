@@ -235,7 +235,7 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 			var t2 := Vector2i(int(p2[0]), int(p2[1]))
 			if s.world.is_solid(t2):
 				why[t2] = "solid:%s:%s" % [s.world.object_at(t2), s.world.ground_at(t2)]
-			elif not s.can_dig(t2) and s.world.ground_at(t2) != "trail":
+			elif not s.land.can_dig(t2) and s.world.ground_at(t2) != "trail":
 				why[t2] = "cant_dig:%s:%s:%s" % [s.world.object_at(t2), s.world.ground_at(t2), s.jobs.spot_blocks_dig(t2)]
 		print("   in the way: ", why)
 		if prev.has(b):

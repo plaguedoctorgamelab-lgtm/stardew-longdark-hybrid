@@ -278,7 +278,7 @@ func open_workbench() -> void:
 
 ## Shows a station's recipes: workbench, cook or personal.
 func open_station(station: String) -> void:
-	open(station, session.content.text(STATIONS[station]), session.recipe_options(station), true)
+	open(station, session.content.text(STATIONS[station]), session.crafting.recipe_options(station), true)
 
 
 ## Shows a fresh list in place, keeping the screen open (the catalog, the
@@ -294,7 +294,7 @@ func is_station() -> bool:
 
 func refresh() -> void:
 	if visible and is_station():
-		_fill(session.recipe_options(kind))
+		_fill(session.crafting.recipe_options(kind))
 
 
 func close() -> void:

@@ -158,18 +158,18 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	var text := s.festivals.choose("fest:carve", "moose")
 	t.check(text.contains("Agnes"), "the judges speak")
 	t.equal(s.park.money.wallet, w + 100, "100g for Best Pumpkin")
-	t.check(s.have("decor_ribbon_samhain") > 0, "and the rosette")
-	t.check(s.have("decor_jack_moose") > 0, "and the jack-o'-lantern to keep")
-	t.equal(s.have("pumpkin"), 0, "the pumpkin was carved")
+	t.check(s.crafting.have("decor_ribbon_samhain") > 0, "and the rosette")
+	t.check(s.crafting.have("decor_jack_moose") > 0, "and the jack-o'-lantern to keep")
+	t.equal(s.crafting.have("pumpkin"), 0, "the pumpkin was carved")
 	t.check(s.festivals.activity().has("text"), "one carving")
 	t.equal(str(s.festivals.apples()["kind"]), "fest:apples", "apple bobbing")
 	s.festivals.choose("fest:apples", "deep")
-	t.check(s.have("apple") > 0, "an apple won")
+	t.check(s.crafting.have("apple") > 0, "an apple won")
 	t.check(s.festivals.apples().has("text"), "one go")
 	s.festivals.sweets(0)
 	s.festivals.sweets(0)
 	s.festivals.sweets(1)
-	t.equal(s.have("sweets"), 2, "sweets from each bowl, once")
+	t.equal(s.crafting.have("sweets"), 2, "sweets from each bowl, once")
 	t.equal(s.festivals.costume_of("pip"), "ghost", "Pip is a ghost")
 	t.check(TownView.costume_texture(Art.texture("npc_pip"), "ghost") != null, "a ghost sheet for Pip")
 	s.festivals.end()
@@ -180,7 +180,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	w = s.park.money.wallet
 	s.festivals.choose("fest:carve", "cat")
 	t.equal(s.park.money.wallet, w, "no prize for a town pumpkin")
-	t.check(s.have("decor_jack_cat") > 0, "but you keep the carving")
+	t.check(s.crafting.have("decor_jack_cat") > 0, "but you keep the carving")
 	s.festivals.end()
 	s.clock.year = 1
 	# Lantern Night: a colour, a wish, a kind word, a lantern.
@@ -189,7 +189,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	s.festivals.choose("fest:colour", "blue")
 	t.equal(str(s.festivals.activity()["kind"]), "fest:wish", "then a wish")
 	t.check(s.festivals.choose("fest:wish", "park") != "", "someone answers it")
-	t.check(s.have("decor_paper_lantern") > 0, "the paper lantern")
+	t.check(s.crafting.have("decor_paper_lantern") > 0, "the paper lantern")
 	s.festivals.end()
 	# The Big Foot Supper: judge, and eat.
 	s.debug.start_festival("big_foot_supper")
@@ -202,7 +202,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	s.festivals.supper()
 	t.near(s.needs.energy, s.needs.max_energy(), 0.01, "the supper restores full energy")
 	t.near(s.needs.warmth, s.needs.max_warmth(), 0.01, "and warmth")
-	t.check(s.have("judges_sash") > 0, "the judge's sash")
+	t.check(s.crafting.have("judges_sash") > 0, "the judge's sash")
 	t.equal(s.festivals.overlay(), "ranger_wear_sash", "worn while judging")
 	t.check(Art.has_picture("ranger_wear_sash"), "Mark's sash is drawn")
 	s.festivals.end()
@@ -217,7 +217,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	var story := s.festivals.choose("fest:gave", "_word")
 	t.check(story.contains(s.content.text("fest_story_1")), "year one's story")
 	t.equal(s.park.notes.size(), notes + 1, "added to the notebook")
-	t.check(s.have("decor_wicker_moose") > 0, "the little wicker moose")
+	t.check(s.crafting.have("decor_wicker_moose") > 0, "the little wicker moose")
 	t.equal(s.festivals.moose_stage(), "burning", "and it burns")
 	s.festivals.end()
 	t.equal(s.festivals.moose_stage(), "embers", "embers after")
@@ -298,9 +298,9 @@ func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
 	s.enter_building("ranger_station")
 	var r := s.home.layout().find("range")
 	s.interior_pos = Vector2(float(r["pos"][0]) + 0.5, float(r["pos"][1]) + 1.5)
-	t.check(s.can_cook_here(), "at the range: cooking, no fire lit")
+	t.check(s.crafting.can_cook_here(), "at the range: cooking, no fire lit")
 	s.interior_pos = s.home.layout().entry
-	t.check(not s.can_cook_here(), "not across the room")
+	t.check(not s.crafting.can_cook_here(), "not across the room")
 
 
 func _in_station(s: GameSession) -> void:
@@ -495,11 +495,11 @@ func test_picking_a_first_tomato_gives_an_idea(t: TestCase) -> void:
 	s.garden.dig(tile)
 	s.backpack.add("seeds_tomato", 1)
 	s.garden.plant(tile, "seeds_tomato")
-	s.recipes_known.erase("tomato_soup")
+	s.crafting.recipes_known.erase("tomato_soup")
 	for i in 8:
 		s.garden.morning(true)
 	s.garden.pick(tile)
-	t.check(s.recipes_known.has("tomato_soup"), "tomato soup, from the first tomato")
+	t.check(s.crafting.recipes_known.has("tomato_soup"), "tomato soup, from the first tomato")
 
 
 func test_seeds_are_sold_in_season(t: TestCase) -> void:

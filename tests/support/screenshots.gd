@@ -99,7 +99,7 @@ func _run() -> void:
 	s.outdoor_pos += Vector2(3, 3)
 	for i in 3:
 		s.facing = i % 4
-		s.chop()
+		s.land.chop()
 	s.facing = GameSession.FACING_RIGHT
 	s.make_camp()
 	s.outdoor_pos += Vector2(0, 1.2)
@@ -130,8 +130,8 @@ func _run() -> void:
 	s.debug.add_item("shovel")
 	s.outdoor_pos += Vector2(4, 4)
 	s.facing = GameSession.FACING_RIGHT
-	s.dig()
-	s.dig()
+	s.land.dig()
+	s.land.dig()
 	await _shot("2a_marker_and_dug_trail")
 	main.map_screen.open()
 	main.map_screen.change_zoom(-2)
@@ -184,7 +184,7 @@ func _run() -> void:
 	main.world_view.refresh_forage()
 	await _shot("2b_glowcap_at_night")
 	s.debug.set_time(11 * 60)
-	s.pick_forage(here + Vector2i(-2, -3))
+	s.forage.pick_forage(here + Vector2i(-2, -3))
 	s.enter_building("ranger_station")
 	s.backpack.clear()
 	for it in ["lantern", "map", "compass", "bedroll"]:
@@ -194,14 +194,14 @@ func _run() -> void:
 	main.choice_screen.open_workbench()
 	await _shot("2b_workbench_slot")
 	main.choice_screen.close()
-	s.craft("pack_frame")
+	s.crafting.craft("pack_frame")
 	main.inventory_screen.open(null, "")
 	await _shot("2b_pack_frame")
 	main.inventory_screen.close()
 	s.debug.repair_all("test_cabin", true)
 	s.debug.add_item("workbench_kit")
 	s.enter_building("test_cabin")
-	s.set_up_kit()
+	s.crafting.set_up_kit()
 	await _shot("2b_cabin_workbench")
 	s.debug.set_skill("foraging", 5)
 	s.debug.set_skill("woodcraft", 3)
@@ -210,10 +210,10 @@ func _run() -> void:
 	main._close_dialog(true)
 	await _shot("2b_specialty_choice")
 	main.choice_screen.close()
-	s.choose_specialty("foraging", "gatherer")
+	s.skills.choose_specialty("foraging", "gatherer")
 	main._show_dialog("notice", s.content.text("ui_skills_title") + "
 
 " + "
-".join(s.skill_lines()))
+".join(s.skills.skill_lines()))
 	await _shot("2b_skills")
 	quit(0)

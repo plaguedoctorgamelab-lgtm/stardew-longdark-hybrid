@@ -166,7 +166,7 @@ func _grid_wire() -> void:
 	if _grid_wired:
 		return
 	_grid_wired = true
-	s.tree_changed.connect(_grid_tile)
+	s.land.tree_changed.connect(_grid_tile)
 	s.land_changed.connect(_grid_tile)
 	s.land_season_changed.connect(func() -> void: _grid_dirty = true)
 
@@ -684,7 +684,7 @@ func hold(item: String) -> bool:
 
 ## Hold nothing in hand (an empty bar slot), for X with empty hands.
 func hold_nothing() -> void:
-	for i in s.bar_slots():
+	for i in s.crafting.bar_slots():
 		if s.backpack.item_at(i) == "":
 			d.pick_slot(i)
 			return

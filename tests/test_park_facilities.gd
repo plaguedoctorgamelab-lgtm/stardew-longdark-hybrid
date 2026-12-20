@@ -153,10 +153,10 @@ func test_gift_shelf_sells_only_what_is_stocked(t: TestCase) -> void:
 
 func test_gift_ideas_at_the_empty_shelf(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.check(not s.recipes_known.has("painted_stone"), "not known at first")
+	t.check(not s.crafting.recipes_known.has("painted_stone"), "not known at first")
 	s.open_gift_shelf()
 	for rid: String in s.content.row("ideas", "gift_shelf")["recipes"]:
-		t.check(s.recipes_known.has(rid), "%s learned at the empty shelf" % rid)
+		t.check(s.crafting.recipes_known.has(rid), "%s learned at the empty shelf" % rid)
 
 
 func test_cabin_for_rent(t: TestCase) -> void:

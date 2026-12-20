@@ -32,7 +32,7 @@ func _run() -> void:
 	s.save_path = "user://screenshots/save_0915.json"
 	s.debug.sites_open_start(4242)
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	main.dialog.visible = false
 	# #73: rain in the station's windows.
 	s.debug.force_weather("rain")

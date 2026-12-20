@@ -674,8 +674,8 @@ func work_spot(id: String) -> String:
 	# missing (tracker #69: the sawmill took its things without a word).
 	var short := {}
 	for it: String in needs:
-		if g.have(it) < int(needs[it]):
-			short[it] = int(needs[it]) - g.have(it)
+		if g.crafting.have(it) < int(needs[it]):
+			short[it] = int(needs[it]) - g.crafting.have(it)
 	if not short.is_empty():
 		g.message.emit(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
 		return ""
@@ -692,7 +692,7 @@ func work_spot(id: String) -> String:
 			g.pass_minutes(int(r["minutes"]))
 		return _t(str(r.get("hit_text", "fd_cut")), {"n": hits_on(id), "total": int(r["hits"])})
 	for it: String in needs:
-		g._take(it, int(needs[it]))
+		g.crafting._take(it, int(needs[it]))
 	spots_done[id] = true
 	s().facts.put("day:" + id, g.clock.absolute_day())
 	if r.has("hits"):
@@ -874,7 +874,7 @@ func check(key: String, i: int) -> Dictionary:
 		"pack":
 			var need := needs(key)
 			for it: String in need:
-				if g.have(it) < int(need[it]):
+				if g.crafting.have(it) < int(need[it]):
 					return {"done": _others_done(key, i), "n": 0, "total": 0}
 			return {"done": true, "n": 0, "total": 0}
 		"go_to":
@@ -1057,7 +1057,7 @@ func _check_clear(stp: Dictionary) -> Dictionary:
 	var tot := 0
 	for t: Vector2i in tg["tiles"]:
 		tot += 1
-		if g.cleared.has(t) or g.obstacle_at(t).is_empty():
+		if g.land.cleared.has(t) or g.land.obstacle_at(t).is_empty():
 			n += 1
 	for sp: String in tg["spots"]:
 		tot += 1
@@ -1224,7 +1224,7 @@ func needs(key: String) -> Dictionary:
 			"clear":
 				var tg := _clear_targets(stp)
 				for t: Vector2i in tg["tiles"]:
-					var ob := g.obstacle_at(t)
+					var ob := g.land.obstacle_at(t)
 					if not ob.is_empty():
 						need[str(g.content.row("obstacles", ob["id"])["tool"])] = 1
 				for sp: String in tg["spots"]:
@@ -1712,7 +1712,7 @@ func register_actions(a: Actions) -> void:
 		return _t("jt_r_money_got", {"n": n}))
 	a.register("xp", "jobs", ["skill", "n"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		s().skills.add_xp(str(r["skill"]), int(r["n"]))
-		return _t("jt_r_xp", {"n": int(r["n"]), "skill": s()._skill_name(str(r["skill"]))}))
+		return _t("jt_r_xp", {"n": int(r["n"]), "skill": s().skills._skill_name(str(r["skill"]))}))
 	a.register("rumor", "jobs", ["landmark"], func(r: Dictionary, ctx: Dictionary) -> String:
 		var g := s()
 		var lm := str(r["landmark"])
@@ -1732,7 +1732,7 @@ func register_actions(a: Actions) -> void:
 			return _dup(_value_of("travel"))
 		travel_open[place] = true
 		_card_map(ctx, {"kind": "travel", "place": place})
-		return _t(str(r["label"])) if r.has("label") else _t("jt_r_travel", {"name": s().travel_name(place)}))
+		return _t(str(r["label"])) if r.has("label") else _t("jt_r_travel", {"name": s().travel.travel_name(place)}))
 	a.register("reveal", "jobs", ["label"], func(r: Dictionary, ctx: Dictionary) -> String:
 		var g := s()
 		var at := Vector2.INF
@@ -1798,7 +1798,7 @@ func register_actions(a: Actions) -> void:
 		return Hearts.gain_words(g, int(r["n"]), who))
 	a.register("recipe", "jobs", ["recipe"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var rid := str(r["recipe"])
-		s().learn_recipe(rid)
+		s().crafting.learn_recipe(rid)
 		return _t("jt_r_recipe", {"name": _t(s().content.row("recipes", rid)["name"])}))
 	# What a job sets going when it appears (on_add).
 	a.register("mark_rumor", "jobs", ["landmark"], func(r: Dictionary, _ctx: Dictionary) -> String:
@@ -2406,7 +2406,7 @@ func step_pos(k: String, i: int) -> Vector2:
 				if not spots_done.has(sp):
 					return spot_pos(sp)
 			for t: Vector2i in tg["tiles"]:
-				if not g.obstacle_at(t).is_empty():
+				if not g.land.obstacle_at(t).is_empty():
 					return Vector2(t) + Vector2(0.5, 0.5)
 		"clean":
 			if stp.has("spots"):
@@ -2500,7 +2500,7 @@ func clear_marks() -> Array:
 				continue
 			var tg := _clear_targets(stp)
 			for t: Vector2i in tg["tiles"]:
-				var ob := g.obstacle_at(t)
+				var ob := g.land.obstacle_at(t)
 				if ob.is_empty() or seen.has(ob["origin"]):
 					continue
 				var o: Vector2i = ob["origin"]

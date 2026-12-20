@@ -223,9 +223,9 @@ func test_library_books(t: TestCase) -> void:
 			teaches = str(b["id"])
 			break
 	var recipe := str(s.content.row("books", teaches)["teaches"])
-	s.recipes_known.erase(recipe)
+	s.crafting.recipes_known.erase(recipe)
 	t.equal(s.answer_list("books", teaches), "close", "reading closes the list")
-	t.check(s.recipes_known.has(recipe), "a book teaches its recipe the first time")
+	t.check(s.crafting.recipes_known.has(recipe), "a book teaches its recipe the first time")
 	t.check(s.shops.books_read.has(teaches), "and is marked read")
 
 

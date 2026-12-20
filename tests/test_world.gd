@@ -142,7 +142,7 @@ func test_ground_and_tree_variety(t: TestCase) -> void:
 					if s.world.object_at(tile) != "":
 						on_objects += 1
 				var kind := s.world.object_at(tile)
-				if kind.begins_with("tree_") and not s.chopped.has(tile):
+				if kind.begins_with("tree_") and not s.land.chopped.has(tile):
 					trees[view.object_layer.get_cell_source_id(tile)] = true
 	var versions := (s.content.row("art_variety", "ground_grass")["pictures"] as Array).size()
 	t.equal(seen.size(), versions, "all %d grass versions are used" % versions)
@@ -168,7 +168,7 @@ func test_things_cast_shadows(t: TestCase) -> void:
 		for y in s.world.chunk_size:
 			for x in s.world.chunk_size:
 				var tile := c * s.world.chunk_size + Vector2i(x, y)
-				if s.world.object_at(tile).begins_with("tree_") and not s.chopped.has(tile) and not s.cleared.has(tile):
+				if s.world.object_at(tile).begins_with("tree_") and not s.land.chopped.has(tile) and not s.land.cleared.has(tile):
 					trees += 1
 					if view.shadow_layer.get_cell_source_id(tile) >= 0:
 						shaded += 1

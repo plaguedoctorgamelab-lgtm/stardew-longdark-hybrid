@@ -38,14 +38,14 @@ func _build_trail_to_tower(s: GameSession) -> Array[Vector2i]:
 		s.debug.clear_obstacle(Vector2i(int(o[0]), int(o[1])))
 	var dug: Array[Vector2i] = []
 	for t in tiles:
-		if s.can_dig(t):
+		if s.land.can_dig(t):
 			s.debug.dig(t)
 			dug.append(t)
 	# The plateau between the steps and the tower's door.
 	var door := Vector2i(s.door_front(SITE))
 	var path := _route_tiles_between(s, Vector2(door) + Vector2(0.5, 0.5), s.world.route("tower")[s.world.route("tower").size() - 1])
 	for t in path:
-		if s.can_dig(t):
+		if s.land.can_dig(t):
 			s.debug.dig(t)
 	return dug
 

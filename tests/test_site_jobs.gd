@@ -85,7 +85,7 @@ func test_supplies_go_to_the_site(t: TestCase) -> void:
 	s.park.crate("charcoal_kiln").add("stones", 10)
 	s.leave_town()
 	s.outdoor_pos = s.jobs.spot_pos("kiln_shore") + Vector2(0, 1)
-	t.equal(s.have("planks"), 6, "at the kiln, the crate's planks are at hand")
+	t.equal(s.crafting.have("planks"), 6, "at the kiln, the crate's planks are at hand")
 	s.jobs.work_spot("kiln_shore")
 	t.check(s.jobs.spots_done.has("kiln_shore"), "the kiln shored up from the crate")
 	t.equal(s.park.crate("charcoal_kiln").count("stones"), 0, "its stones used")

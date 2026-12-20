@@ -155,12 +155,12 @@ func row(id: String) -> Dictionary:
 ## The book the ranger would read now: one already started first.
 func book_to_read() -> String:
 	var g := s()
-	if prefer_book != "" and not finished_books.has(prefer_book) and g.have(str(book_row(prefer_book)["item"])) > 0:
+	if prefer_book != "" and not finished_books.has(prefer_book) and g.crafting.have(str(book_row(prefer_book)["item"])) > 0:
 		return prefer_book
 	var best := ""
 	for r: Dictionary in content.rows("ranger_books"):
 		var id := str(r["id"])
-		if finished_books.has(id) or g.have(str(r["item"])) <= 0:
+		if finished_books.has(id) or g.crafting.have(str(r["item"])) <= 0:
 			continue
 		if chapters.has(id):
 			return id
@@ -505,7 +505,7 @@ func read_chapters(id: String, n: float) -> String:
 	if r.has("skill"):
 		g.skills.add_xp(str(r["skill"]), tuning.integer("pastimes.skill_book_xp"))
 		out.append(content.text("pt_book_skill", {"skill": content.text(str(content.row("skills", str(r["skill"]))["name"]))}))
-	if r.has("teaches") and g.learn_recipe(str(r["teaches"])):
+	if r.has("teaches") and g.crafting.learn_recipe(str(r["teaches"])):
 		out.append(content.text("book_teaches", {"name": content.text(str(content.row("recipes", str(r["teaches"]))["name"]))}))
 	return " ".join(out)
 
@@ -573,12 +573,12 @@ func on_talk(person: String) -> Array[String]:
 	# One recipe a talk, each at its own hearts (More Food: Wren's baked
 	# apples come later than her cinnamon rolls).
 	for r: Dictionary in content.rows("recipes"):
-		if str(r.get("teacher", "")) != person or str(r["learned"]) != "person" or g.recipes_known.has(str(r["id"])):
+		if str(r.get("teacher", "")) != person or str(r["learned"]) != "person" or g.crafting.recipes_known.has(str(r["id"])):
 			continue
 		if g.town.hearts(person) < int(r.get("hearts", tuning.integer("pastimes.teach_hearts"))):
 			continue
 		taught[person] = true
-		if g.learn_recipe(str(r["id"])):
+		if g.crafting.learn_recipe(str(r["id"])):
 			var key := "wb_teach_" + str(r["id"])
 			out.append(content.text(key if content.has("text", key) else "wb_teach_" + person))
 		break

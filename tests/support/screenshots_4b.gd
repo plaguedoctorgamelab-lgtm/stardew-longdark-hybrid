@@ -111,7 +111,7 @@ func _run() -> void:
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "deco_rocking_chair":
 			k = i
-	if k >= s.bar_slots():
+	if k >= s.crafting.bar_slots():
 		s.backpack.swap(0, k)
 		k = 0
 	s.selected_slot = maxi(0, k)

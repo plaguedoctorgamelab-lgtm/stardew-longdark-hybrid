@@ -282,12 +282,12 @@ func sell_options(place: String) -> Array:
 func _stocked(it: Dictionary) -> bool:
 	var s := session()
 	if it.has("learn"):
-		return not s.recipes_known.has(str(it["learn"]))
+		return not s.crafting.recipes_known.has(str(it["learn"]))
 	match str(it.get("pack", "")):
 		"frame":
-			return not s.pack_frame
+			return not s.crafting.pack_frame
 		"expedition":
-			return s.pack_frame and not s.expedition_pack
+			return s.crafting.pack_frame and not s.crafting.expedition_pack
 	return true
 
 
@@ -324,10 +324,10 @@ func buy(place: String, kind: String, item: String) -> String:
 			return "shop_cant_afford"
 		s.park.money.spend(s.clock.absolute_day(), "shops", price)
 		if it.has("learn"):
-			s.learn_recipe(str(it["learn"]))
+			s.crafting.learn_recipe(str(it["learn"]))
 			s.message.emit(content.text("shop_learned_card", {"recipe": content.text("recipe_" + str(it["learn"])).to_lower(), "price": price}))
 		else:
-			s.buy_pack(str(it["pack"]))
+			s.crafting.buy_pack(str(it["pack"]))
 			s.message.emit(content.text("shop_bought_pack", {"item": content.item_name(item).to_lower(), "slots": s.backpack.size(), "price": price}))
 		return ""
 	var count := int(it.get("count", 1))
@@ -448,7 +448,7 @@ func read_book(id: String) -> String:
 	var first := not books_read.has(id)
 	books_read[id] = true
 	var text := str(b["title"]) + "\n\n" + "\n\n".join(PackedStringArray(b["pages"]))
-	if first and str(b.get("teaches", "")) != "" and session().learn_recipe(str(b["teaches"])):
+	if first and str(b.get("teaches", "")) != "" and session().crafting.learn_recipe(str(b["teaches"])):
 		text += "\n\n" + content.text("book_teaches", {"name": content.text(str(content.row("recipes", b["teaches"])["name"]))})
 	return text
 

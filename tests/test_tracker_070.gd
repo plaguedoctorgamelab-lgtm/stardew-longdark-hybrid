@@ -82,7 +82,7 @@ func test_burnt_trees_can_be_chopped(t: TestCase) -> void:
 			break
 	s.backpack.add("axe", 1)
 	var before := s.backpack.count("firewood")
-	var res := s.chop()
+	var res := s.land.chop()
 	t.check(bool(res.get("ok", false)) and res.get("tile") == tree, "the axe fells it (tracker #31)")
 	t.equal(s.backpack.count("firewood") - before, s.tuning.integer("axe.firewood") + 1, "dry wood: one more firewood than a green tree")
 

@@ -15,6 +15,12 @@ signal changed
 
 const SEASONS: Array[String] = ["spring", "summer", "autumn", "winter"]
 
+# O3b b4: the ranger's side of this system reaches the game through g.
+var _s: WeakRef
+## The game, held weakly as Park and Vehicles hold it, so it can be freed.
+var g: GameSession:
+	get:
+		return null if _s == null else _s.get_ref()
 var content: ContentDB
 var tuning: Tuning
 var world: WorldData
@@ -34,7 +40,8 @@ var wet_days: Dictionary = {}       # absolute day -> true: it rained that day
 static var _baked: Dictionary = {}  # world dir -> parsed forage.json
 
 
-func _init(c: ContentDB, t: Tuning, w: WorldData) -> void:
+func _init(c: ContentDB, t: Tuning, w: WorldData, session: GameSession = null) -> void:
+	_s = null if session == null else weakref(session)
 	content = c
 	tuning = t
 	world = w
@@ -319,3 +326,334 @@ func from_dict(d: Dictionary, save_seed: int) -> void:
 	for v: Variant in d.get("wet", []):
 		wet_days[int(v)] = true
 	changed.emit()
+
+
+# --- the ranger's side (O3b piece b4, from GameSession) ---------------------
+
+var _trembling: bool = false
+var _sensing: bool = false
+
+
+func forage_ctx() -> Dictionary:
+	return {"night": g.is_night(), "weather": g.current_weather()}
+
+
+func magic_regrow_mult() -> float:
+	return g.skills.value("magic_regrow", 1.0)
+
+
+## True when a spot shows something to pick: ground forage grown and not yet
+## picked, or a magical ingredient there under its own conditions. Buried
+## things never show.
+func forage_showing(t: Vector2i) -> bool:
+	if g.is_indoors():
+		return false
+	var today := g.clock.absolute_day()
+	var id := magic_at(t)
+	if id != "":
+		if str(content.row("forage", id).get("source", "")) == "buried":
+			return false
+		return has_magic(t, today, forage_ctx(), magic_regrow_mult())
+	return has_ground_now(t, today)
+
+
+## The showing spot in reach: the one in front, else the nearest; (-1, -1) if none.
+func forage_in_reach() -> Vector2i:
+	if g.is_indoors():
+		return Vector2i(-1, -1)
+	var reach := tuning.num("forage.reach_tiles")
+	var front := g.ranger_tile() + g.facing_vector()
+	if forage_showing(front) and g.outdoor_pos.distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
+		return front
+	var best := Vector2i(-1, -1)
+	var best_d := reach
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var t := g.ranger_tile() + Vector2i(dx, dy)
+			if not spots.has(t) and magic_at(t) == "":
+				continue
+			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			if d <= best_d and forage_showing(t):
+				best_d = d
+				best = t
+	return best
+
+
+## Picks a spot: one of its item, or two on a double pick (Foraging 4 and the
+## Gatherer). A magical ingredient is logged as a find the first time.
+## The forage under the mouse (p, in tiles) when the ranger can reach it:
+## a ground spot or a bush with fruit, within the gathering radius of the
+## ranger. (-1, -1) when there is none, or it is too far (tracker #8).
+func forage_at(p: Vector2) -> Vector2i:
+	if g.is_indoors():
+		return Vector2i(-1, -1)
+	var t := Vector2i(floori(p.x), floori(p.y))
+	if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) > tuning.num("forage.pick_radius_tiles"):
+		return Vector2i(-1, -1)
+	if (spots.has(t) or magic_at(t) != "") and forage_showing(t):
+		return t
+	if not object_forage_ready(t).is_empty():
+		return t
+	return Vector2i(-1, -1)
+
+
+## Picks the forage the mouse clicked on, by the same rules as X: a ground
+## spot gathers everything close by, a bush gives its fruit.
+func pick_at(t: Vector2i) -> Dictionary:
+	if g.pending_confirm != "":
+		return {"ok": false}
+	if spots.has(t) or magic_at(t) != "":
+		return pick_forage_around(t)
+	return pick_object(t)
+
+
+## Picks the spot in reach and every other spot showing within the tuned
+## radius, nearest first, told in one line.
+func pick_forage_around(first: Vector2i) -> Dictionary:
+	var r := tuning.num("forage.pick_radius_tiles")
+	var tiles: Array[Vector2i] = [first]
+	var reach := ceili(r)
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var t := g.ranger_tile() + Vector2i(dx, dy)
+			if t == first or (not spots.has(t) and magic_at(t) == ""):
+				continue
+			if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage_showing(t):
+				tiles.append(t)
+	tiles.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a == first or b == first:
+			return a == first and b != first
+		return g.outdoor_pos.distance_squared_to(Vector2(a)) < g.outdoor_pos.distance_squared_to(Vector2(b)))
+	if tiles.size() == 1:
+		return pick_forage(first)
+	var got := {}
+	var order: Array[String] = []
+	var full := false
+	for t in tiles:
+		var res := pick_forage(t, true)
+		if not bool(res["ok"]):
+			full = res["reason"] == "full"
+			if full:
+				break
+			continue
+		if not got.has(res["item"]):
+			order.append(res["item"])
+		got[res["item"]] = int(got.get(res["item"], 0)) + int(res["count"])
+	if order.is_empty():
+		if full:
+			g.tell(content.text("msg_backpack_full"))
+		return {"ok": false, "reason": "full" if full else "nothing"}
+	var parts: PackedStringArray = []
+	for item in order:
+		parts.append(content.text("msg_picked_part", {"n": got[item], "item": content.item_name(item).to_lower()}))
+	g.tell(content.text("msg_picked_many_full" if full else "msg_picked_many", {"list": ", ".join(parts)}))
+	return {"ok": true, "items": got}
+
+
+func pick_forage(t: Vector2i, quiet: bool = false) -> Dictionary:
+	if not forage_showing(t):
+		return {"ok": false, "reason": "nothing"}
+	var today := g.clock.absolute_day()
+	var magic := magic_at(t) != ""
+	var id := magic_at(t) if magic else str(spots[t])
+	var item: String = content.row("forage", id)["item"]
+	var n := 1
+	if not magic and _roll_double(t):
+		n = 2
+	g.crafting.hold_ideas(true)
+	var left := g.backpack.add(item, n)
+	g.crafting.hold_ideas(false)
+	if left >= n:
+		if not quiet:
+			g.tell(content.text("msg_backpack_full"))
+		return {"ok": false, "reason": "full"}
+	if magic:
+		mark_picked(t, today)
+	else:
+		take_ground(t, today)
+	_after_pick(item, n - left, magic, quiet)
+	return {"ok": true, "item": item, "count": n - left}
+
+
+func _roll_double(t: Vector2i) -> bool:
+	var chance := g.skills.value("double_pick_chance", 0.0)
+	if chance <= 0.0:
+		return false
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([g.seed_value, t, g.clock.absolute_day(), g.clock.minute, "double"])
+	return rng.randf() < chance
+
+
+func _after_pick(item: String, got: int, magic: bool, quiet: bool = false) -> void:
+	var name := content.item_name(item).to_lower()
+	if quiet:
+		pass
+	elif magic:
+		g.tell(content.text("msg_picked_magic", {"item": name}))
+	elif got > 1:
+		g.tell(content.text("msg_picked_extra", {"item": name}))
+	else:
+		g.tell(content.text("msg_picked", {"item": name}))
+	g.skills.act("pick_magic" if magic else "pick")
+	if magic and not g.finds_found.has(item):
+		g.finds_found[item] = true
+		g.show_note(content.text("find_" + item))
+	g.crafting._check_ideas()
+
+
+## Days before a bush or pine gives again, after skills.
+func object_refresh_days(r: Dictionary) -> int:
+	var key := str(r["refresh"])
+	var days := tuning.num(key)
+	if key == "forage.bush_refruit_days":
+		days = g.skills.value("bush_refruit_days", days)
+	return maxi(1, roundi(days))
+
+
+## What the bush or pine at t gives now, or {} if nothing (out of season,
+## picked lately, chopped).
+func object_forage_ready(t: Vector2i) -> Dictionary:
+	var kind := world.object_at(t)
+	if kind == "" or not object_rows.has(kind) or g.land.chopped.has(t) or g.land.cleared.has(t):
+		return {}
+	var today := g.clock.absolute_day()
+	var r := object_row(kind, today)
+	if r.is_empty() or not object_ready(t, r, today, object_refresh_days(r)):
+		return {}
+	return r
+
+
+## A bush or pine in reach with something to give: the one in front, else the
+## nearest; (-1, -1) if none.
+func object_forage_in_reach() -> Vector2i:
+	if g.is_indoors():
+		return Vector2i(-1, -1)
+	var reach := tuning.num("forage.reach_tiles") + 0.5
+	var front := g.ranger_tile() + g.facing_vector()
+	if not object_forage_ready(front).is_empty():
+		return front
+	var best := Vector2i(-1, -1)
+	var best_d := reach
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var t := g.ranger_tile() + Vector2i(dx, dy)
+			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			if d <= best_d and not object_forage_ready(t).is_empty():
+				best_d = d
+				best = t
+	return best
+
+
+## Picks from a bush or pine: berries, rose hips or pine resin.
+func pick_object(t: Vector2i) -> Dictionary:
+	var r := object_forage_ready(t)
+	if r.is_empty():
+		return {"ok": false, "reason": "nothing"}
+	var item: String = r["item"]
+	var n := 2 if _roll_double(t) else 1
+	g.crafting.hold_ideas(true)
+	var left := g.backpack.add(item, n)
+	g.crafting.hold_ideas(false)
+	if left >= n:
+		g.tell(content.text("msg_backpack_full"))
+		return {"ok": false, "reason": "full"}
+	mark_object(t, r["id"], g.clock.absolute_day())
+	if item == "pine_resin":
+		g.tell(content.text("msg_resin_taken"))
+		g.skills.act("pick")
+		g.crafting._check_ideas()
+	else:
+		_after_pick(item, n - left, false)
+	return {"ok": true, "item": item, "count": n - left}
+
+
+## Digs up the buried ingredient at t, for good.
+func dig_up(t: Vector2i) -> Dictionary:
+	var item: String = content.row("forage", magic_at(t))["item"]
+	g.crafting.hold_ideas(true)
+	var left := g.backpack.add(item, 1)
+	g.crafting.hold_ideas(false)
+	if left > 0:
+		g.tell(content.text("msg_backpack_full"))
+		return {"ok": false, "reason": "full"}
+	mark_dug(t)
+	g.needs.spend(tuning.num("trail.energy") * g.skills.energy_for("dig_tile"))
+	g.tell(content.text("msg_dug_up", {"item": content.item_name(item).to_lower()}))
+	g.skills.act("pick_magic")
+	if not g.finds_found.has(item):
+		g.finds_found[item] = true
+		g.show_note(content.text("find_" + item))
+	g.crafting._check_ideas()
+	g.work_minutes(tuning.integer("trail.minutes"))
+	g._check_collapse()
+	return {"ok": true, "item": item, "dug_up": true}
+
+
+## Tiles each dig lays, after skills.
+func dig_tiles() -> int:
+	return maxi(1, roundi(g.skills.value("dig_tiles", tuning.num("trail.tiles_per_action"))))
+
+
+## Whether a place of an ingredient that is still there to be found lies
+## within r tiles of the ranger (only: just that ingredient).
+func _magic_within(r: float, only: String = "") -> bool:
+	var today := g.clock.absolute_day()
+	for t: Vector2i in magic_used:
+		if only != "" and magic_at(t) != only:
+			continue
+		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
+			return true
+	return false
+
+
+## True while the ranger carries the compass near a buried lodestone sliver.
+func compass_trembling() -> bool:
+	if g.is_indoors() or g.backpack.find_family("compass") < 0:
+		return false
+	return _magic_within(tuning.num("magic.compass_tremble_tiles"), "lodestone_sliver")
+
+
+## The compass trembling, and the Seeker's sense, each said once on coming near.
+func _watch_magic() -> void:
+	if g.is_indoors():
+		return
+	var tremble := compass_trembling()
+	if tremble and not _trembling:
+		g.tell(content.text("msg_compass_trembles"))
+	_trembling = tremble
+	var sense := g.skills.value("sense_magic_tiles", 0.0)
+	var sensing := sense > 0.0 and _magic_within(sense)
+	if sensing and not _sensing:
+		g.tell(content.text("msg_sense_magic"))
+	_sensing = sensing
+
+
+## The tiles the glowcap lantern makes sparkle: finds not yet logged, inside
+## its light.
+func sparkle_tiles() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if g.is_indoors() or g.refit_of(g.selected_item()) != "glowcap":
+		return out
+	var r := g.lantern_radius()
+	var finds: Dictionary = world.meta.get("finds", {})
+	for id: String in finds:
+		if g.finds_found.has(id):
+			continue
+		var t := Vector2i(int(finds[id][0]), int(finds[id][1]))
+		if g.seasonal_hidden.has(t):
+			continue
+		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
+			out.append(t)
+	var today := g.clock.absolute_day()
+	for t: Vector2i in magic_used:
+		if g.finds_found.has(magic_at(t)):
+			continue
+		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
+			out.append(t)
+	return out
+
+
+## Nothing sensed: a new game or a load starts with the compass still.
+func calm_sensing() -> void:
+	_trembling = false
+	_sensing = false

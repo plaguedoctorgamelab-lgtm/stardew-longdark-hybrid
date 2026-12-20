@@ -59,7 +59,7 @@ func _run() -> void:
 	main.map_screen.close()
 	s.enter_building("ranger_station")
 	main._on_location_changed(s.location)
-	s.learn_recipe("boardwalk")
+	s.crafting.learn_recipe("boardwalk")
 	await _frames(4)
 	await _shot("3_new_recipe")
 	main._close_dialog(false)

@@ -154,7 +154,7 @@ func test_cutting_gives_firewood_and_one_board(t: TestCase) -> void:
 func test_naming_the_park(t: TestCase) -> void:
 	var s := _fd()
 	_firewood(s)
-	t.check(s.recipes_known.has("carve_park_sign"), "the firewood teaches the sign")
+	t.check(s.crafting.recipes_known.has("carve_park_sign"), "the firewood teaches the sign")
 	for bad: String in ["ab", "A name far too long for the board", "Pine*Hollow", "   ", "'--'"]:
 		t.check(s.first.name_problem(bad) != "", "'%s' is refused" % bad)
 	t.equal(s.first.name_problem("O'Hara's Hollow-2"), "", "letters, digits, spaces, apostrophes, hyphens")
@@ -347,7 +347,7 @@ func test_a_collapse_keeps_the_day(t: TestCase) -> void:
 	s.collapse()
 	t.check(s.jobs.is_done("fd_firewood"), "the day's job stays done")
 	t.check(s.jobs.spots_done.has("fd_pine"), "the tree stays cut")
-	t.check(s.recipes_known.has("carve_park_sign"), "what was learned stays learned")
+	t.check(s.crafting.recipes_known.has("carve_park_sign"), "what was learned stays learned")
 	t.equal(s.park.money.wallet, wallet - fee, "the fee is taken once")
 	t.equal(saves[0], 1, "and the game has saved")
 

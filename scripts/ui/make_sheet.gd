@@ -48,9 +48,9 @@ func recipes() -> Array[String]:
 	for g in GROUPS:
 		for r: Dictionary in session.content.rows("recipes"):
 			var id := str(r["id"])
-			if not session.recipes_known.has(id) or group_of(id) != g:
+			if not session.crafting.recipes_known.has(id) or group_of(id) != g:
 				continue
-			if r.has("refit") and session.slot_variant(id).is_empty():
+			if r.has("refit") and session.crafting.slot_variant(id).is_empty():
 				continue
 			if tab != "all" and str(r["station"]) != tab:
 				continue
@@ -83,7 +83,7 @@ func group_of(id: String) -> String:
 func picture_of(id: String) -> String:
 	var r := session.content.row("recipes", id)
 	if r.has("refit"):
-		var v := session.slot_variant(id)
+		var v := session.crafting.slot_variant(id)
 		var res := str(v.get("result", r["refit"]))
 		return _item_icon(res) if _item_icon(res) != "" else _item_icon(str(r["refit"]))
 	var item := str((r["result"] as Dictionary).get("item", ""))
@@ -103,7 +103,7 @@ func _item_icon(item: String) -> String:
 
 ## The few words on a card: "ready", "short", "at a workbench"...
 func status_of(id: String) -> Array:
-	var why := session.craft_problem(id)
+	var why := session.crafting.craft_problem(id)
 	var c := session.content
 	match why:
 		"":
@@ -125,19 +125,19 @@ func inputs_of(id: String) -> Array:
 	var out := []
 	if r.has("refit"):
 		var fam := str(r["refit"])
-		out.append({"item": fam, "need": 1, "have": 1 if session.has_tool(fam) else 0})
-		var v := session.slot_variant(id)
+		out.append({"item": fam, "need": 1, "have": 1 if session.crafting.has_tool(fam) else 0})
+		var v := session.crafting.slot_variant(id)
 		if not v.is_empty():
-			out.append({"item": str(v["ingredient"]), "need": 1, "have": session.have(str(v["ingredient"]))})
+			out.append({"item": str(v["ingredient"]), "need": 1, "have": session.crafting.have(str(v["ingredient"]))})
 		return out
 	for k: String in r["inputs"]:
-		out.append({"item": k, "need": int(r["inputs"][k]), "have": session.have(k)})
+		out.append({"item": k, "need": int(r["inputs"][k]), "have": session.crafting.have(k)})
 	return out
 
 
 ## How many could be made in a row with what's at hand (up to MAKE_MANY).
 func how_many(id: String) -> int:
-	if session.craft_problem(id) != "":
+	if session.crafting.craft_problem(id) != "":
 		return 0
 	var r := session.content.row("recipes", id)
 	if r.has("refit") or bool(r.get("once", false)) or not (r["result"] as Dictionary).has("item"):
@@ -206,11 +206,11 @@ func _fill_detail() -> void:
 		var r := c.row("recipes", id)
 		var at := str(r["station"])
 		var chips: Array[Control] = []
-		var here := session.station_ok(at)
+		var here := session.crafting.station_ok(at)
 		chips.append(chip(pick(STATION_PICTURES[at]), c.text("make_where_" + at), "" if here else "bad"))
 		if r.has("tool"):
 			var tl := str(r["tool"])
-			chips.append(chip(_item_icon(tl), c.item_name(tl), "" if session.has_tool(tl) else "bad"))
+			chips.append(chip(_item_icon(tl), c.item_name(tl), "" if session.crafting.has_tool(tl) else "bad"))
 		chips.append(chip(pick(["icon_time"]), c.text("make_minutes", {"n": session.tuning.integer("crafting.minutes")})))
 		detail.add_child(header(picture_of(id), c.text(r["name"]), chips))
 		var item := str((r["result"] as Dictionary).get("item", ""))
@@ -251,12 +251,12 @@ func _fill_detail() -> void:
 			add_stamp(pick(["verb_make", "item_hammer"]), c.text("make_stamp_n", {"n": n}), "", true, func() -> void: make(n))
 	if station == "fire":
 		add_stamp(pick(["item_firewood"]), c.text("make_firewood", {"n": session.backpack.count("firewood")}), "", session.backpack.has("firewood"), func() -> void:
-			session.choose_recipe("#firewood")
+			session.crafting.choose_recipe("#firewood")
 			refresh())
-	elif station == "workbench" and session.bench_box() != null:
+	elif station == "workbench" and session.crafting.bench_box() != null:
 		add_stamp(pick(["furniture_workbench", "item_workbench_kit"]), c.text("make_bench_box"), "", true, func() -> void:
 			close()
-			session.choose_recipe("#bench_box"))
+			session.crafting.choose_recipe("#bench_box"))
 
 
 ## What a recipe's result does, as chips: energy and warmth for food, or the
@@ -281,7 +281,7 @@ func _does(id: String) -> Array[Control]:
 func make(n: int) -> int:
 	var made := 0
 	for i in n:
-		if selected == "" or not session.craft(selected):
+		if selected == "" or not session.crafting.craft(selected):
 			break
 		made += 1
 	refresh()

@@ -143,11 +143,11 @@ func test_picking_takes_the_forage(t: TestCase) -> void:
 	var p := _full_spot(s, "wild_onion")
 	t.check(p.x >= 0, "a wild onion is out somewhere in spring")
 	_stand_by(s, p)
-	var res := s.pick_forage(p)
+	var res := s.forage.pick_forage(p)
 	t.check(res.get("ok", false), "picked")
 	t.equal(s.backpack.count("wild_onion"), 1, "it goes in the backpack")
-	t.check(not s.forage_showing(p), "and is gone from the ground")
-	t.check(not s.pick_forage(p).get("ok", false), "it cannot be picked twice")
+	t.check(not s.forage.forage_showing(p), "and is gone from the ground")
+	t.check(not s.forage.pick_forage(p).get("ok", false), "it cannot be picked twice")
 
 
 func test_active_spots_follow_the_seed(t: TestCase) -> void:
@@ -180,23 +180,23 @@ func test_bushes_and_pines(t: TestCase) -> void:
 	var bush := _find_object(s, "bush")
 	t.check(bush.x >= 0, "a bush near the station")
 	_stand_by(s, bush)
-	t.equal(str(s.object_forage_ready(bush).get("item", "")), "berries", "a bush has berries in summer")
-	t.check(s.pick_object(bush).get("ok", false), "berries picked")
-	t.check(s.object_forage_ready(bush).is_empty(), "the bush is bare for now")
+	t.equal(str(s.forage.object_forage_ready(bush).get("item", "")), "berries", "a bush has berries in summer")
+	t.check(s.forage.pick_object(bush).get("ok", false), "berries picked")
+	t.check(s.forage.object_forage_ready(bush).is_empty(), "the bush is bare for now")
 	s.clock.day += s.tuning.integer("forage.bush_refruit_days")
-	t.equal(str(s.object_forage_ready(bush).get("item", "")), "berries", "it fruits again after %d days" % s.tuning.integer("forage.bush_refruit_days"))
+	t.equal(str(s.forage.object_forage_ready(bush).get("item", "")), "berries", "it fruits again after %d days" % s.tuning.integer("forage.bush_refruit_days"))
 	_season(s, "winter")
-	t.equal(str(s.object_forage_ready(bush).get("item", "")), "rose_hips", "in winter it has rose hips")
+	t.equal(str(s.forage.object_forage_ready(bush).get("item", "")), "rose_hips", "in winter it has rose hips")
 	_season(s, "spring")
-	t.check(s.object_forage_ready(bush).is_empty(), "and in spring nothing")
+	t.check(s.forage.object_forage_ready(bush).is_empty(), "and in spring nothing")
 	var pine := _find_object(s, "tree_pine")
 	_stand_by(s, pine)
-	t.check(s.pick_object(pine).get("ok", false), "resin from a pine")
+	t.check(s.forage.pick_object(pine).get("ok", false), "resin from a pine")
 	t.equal(s.backpack.count("pine_resin"), 1, "one pine resin")
 	s.clock.day += s.tuning.integer("forage.resin_days") - 1
-	t.check(s.object_forage_ready(pine).is_empty(), "the pine gives once a week")
+	t.check(s.forage.object_forage_ready(pine).is_empty(), "the pine gives once a week")
 	s.clock.day += 1
-	t.check(not s.object_forage_ready(pine).is_empty(), "and again after a week")
+	t.check(not s.forage.object_forage_ready(pine).is_empty(), "and again after a week")
 
 
 func _find_object(s: GameSession, kind: String) -> Vector2i:
@@ -282,7 +282,7 @@ func _walk_hour(s: GameSession, season: String, start: float = 0.0) -> int:
 					if s.forage.spots.has(tt) and s.forage.has_ground_now(tt, s.clock.absolute_day()):
 						item = s.content.row("forage", s.forage.spots[tt])["item"]
 					elif s.content.row("forage", "berries")["objects"].has(s.world.object_at(tt)) or s.content.row("forage", "rose_hips")["objects"].has(s.world.object_at(tt)):
-						item = str(s.object_forage_ready(tt).get("item", ""))
+						item = str(s.forage.object_forage_ready(tt).get("item", ""))
 					if item != "":
 						seen[tt] = true
 						got[item] = int(got.get(item, 0)) + 1
@@ -323,16 +323,16 @@ func test_glowcap_only_at_night_and_regrows(t: TestCase) -> void:
 	_stand_by(s, p)
 	s.debug.force_weather("clear")
 	s.debug.set_time(12 * 60)
-	t.check(not s.forage_showing(p), "not seen by day")
-	t.check(not s.pick_forage(p).get("ok", false), "nor picked by day")
+	t.check(not s.forage.forage_showing(p), "not seen by day")
+	t.check(not s.forage.pick_forage(p).get("ok", false), "nor picked by day")
 	s.debug.set_time(23 * 60)
-	t.check(s.forage_showing(p), "seen at night")
-	t.check(s.pick_forage(p).get("ok", false), "picked at night")
+	t.check(s.forage.forage_showing(p), "seen at night")
+	t.check(s.forage.pick_forage(p).get("ok", false), "picked at night")
 	var regrow := s.tuning.integer("magic.glowcap_regrow_days")
 	s.clock.day += regrow - 1
-	t.check(not s.forage_showing(p), "not back before %d days" % regrow)
+	t.check(not s.forage.forage_showing(p), "not back before %d days" % regrow)
 	s.clock.day += 1
-	t.check(s.forage_showing(p), "back after %d days" % regrow)
+	t.check(s.forage.forage_showing(p), "back after %d days" % regrow)
 
 
 func test_ember_moss_only_in_snowy_weather(t: TestCase) -> void:
@@ -342,26 +342,26 @@ func test_ember_moss_only_in_snowy_weather(t: TestCase) -> void:
 	s.debug.set_time(12 * 60)
 	for w in ["clear", "rain", "fog", "storm"]:
 		s.debug.force_weather(w)
-		t.check(not s.forage_showing(p), "no ember moss in %s" % w)
+		t.check(not s.forage.forage_showing(p), "no ember moss in %s" % w)
 	for w in ["snow", "blizzard"]:
 		s.debug.force_weather(w)
-		t.check(s.forage_showing(p), "ember moss in %s" % w)
-	t.check(s.pick_forage(p).get("ok", false), "picked in the snow")
+		t.check(s.forage.forage_showing(p), "ember moss in %s" % w)
+	t.check(s.forage.pick_forage(p).get("ok", false), "picked in the snow")
 
 
 func test_lodestone_is_dug_up_once(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var p := _magic_place(s, "lodestone_sliver")
 	_stand_by(s, p)
-	t.check(not s.forage_showing(p), "it does not show: it is buried")
-	t.check(not s.pick_forage(p).get("ok", false), "and cannot be picked")
+	t.check(not s.forage.forage_showing(p), "it does not show: it is buried")
+	t.check(not s.forage.pick_forage(p).get("ok", false), "and cannot be picked")
 	s.debug.add_item("shovel")
-	var res := s.dig()
+	var res := s.land.dig()
 	t.check(res.get("dug_up", false), "the shovel digs it up")
 	t.equal(s.backpack.count("lodestone_sliver"), 1, "one sliver")
 	s.clock.day += 60
-	t.check(not s.forage.has_magic(p, s.clock.absolute_day(), s.forage_ctx()), "it never comes back")
-	t.check(not s.dig().get("dug_up", false), "digging again finds nothing")
+	t.check(not s.forage.has_magic(p, s.clock.absolute_day(), s.forage.forage_ctx()), "it never comes back")
+	t.check(not s.land.dig().get("dug_up", false), "digging again finds nothing")
 
 
 func test_compass_trembles_only_in_range(t: TestCase) -> void:
@@ -370,12 +370,12 @@ func test_compass_trembles_only_in_range(t: TestCase) -> void:
 	var r := s.tuning.num("magic.compass_tremble_tiles")
 	s.location = ""
 	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0)
-	t.check(s.compass_trembling(), "the compass trembles within %d tiles" % int(r))
+	t.check(s.forage.compass_trembling(), "the compass trembles within %d tiles" % int(r))
 	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r + 3.0, 0)
-	t.check(not s.compass_trembling(), "but not further away")
+	t.check(not s.forage.compass_trembling(), "but not further away")
 	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0)
 	s.backpack.remove("compass", 1)
-	t.check(not s.compass_trembling(), "only when the compass is carried")
+	t.check(not s.forage.compass_trembling(), "only when the compass is carried")
 
 
 func test_first_find_is_logged_with_an_idea(t: TestCase) -> void:
@@ -384,29 +384,29 @@ func test_first_find_is_logged_with_an_idea(t: TestCase) -> void:
 	s.note_read.connect(func(text: String) -> void: notes.append(text))
 	s.debug.spawn_forage(Vector2i(s.ranger_tile() + Vector2i(1, 0)), "glowcap")
 	s.debug.set_time(23 * 60)
-	t.check(s.pick_forage(s.ranger_tile() + Vector2i(1, 0)).get("ok", false), "a glowcap picked")
+	t.check(s.forage.pick_forage(s.ranger_tile() + Vector2i(1, 0)).get("ok", false), "a glowcap picked")
 	t.check(s.finds_found.has("glowcap"), "logged in the notebook as a find")
 	t.equal(notes.size(), 1, "with its note")
-	t.check(s.ideas_had.has("glowcap"), "and it gives an idea")
+	t.check(s.crafting.ideas_had.has("glowcap"), "and it gives an idea")
 
 
 # --- crafting and ideas ----------------------------------------------------------
 
 func _option_ids(s: GameSession, station: String) -> Array:
-	return s.recipe_options(station).map(func(o: Dictionary) -> String: return o["id"])
+	return s.crafting.recipe_options(station).map(func(o: Dictionary) -> String: return o["id"])
 
 
 func test_a_recipe_is_hidden_until_learned(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(not _option_ids(s, "anywhere").has("rope"), "rope is not shown before the idea")
-	t.check(not s.craft("rope"), "nor can it be made")
+	t.check(not s.crafting.craft("rope"), "nor can it be made")
 	s.debug.add_item("reeds", 3)
 	t.check(_option_ids(s, "anywhere").has("rope"), "the first reeds teach rope")
-	t.check(s.craft("rope"), "rope is made")
+	t.check(s.crafting.craft("rope"), "rope is made")
 	t.check(not _option_ids(s, "anywhere").has("trail_mix"), "trail mix waits for hazelnuts")
 	for r: Dictionary in s.content.rows("recipes"):
 		if r["learned"] == "start":
-			t.check(s.recipes_known.has(r["id"]), "%s is known from the start" % r["id"])
+			t.check(s.crafting.recipes_known.has(r["id"]), "%s is known from the start" % r["id"])
 
 
 func test_each_recipe_uses_and_gives_what_its_row_says(t: TestCase) -> void:
@@ -436,7 +436,7 @@ func test_each_recipe_uses_and_gives_what_its_row_says(t: TestCase) -> void:
 		var before := s.backpack.count(res["item"])
 		var m0 := s.clock.minute
 		var e0 := s.needs.energy
-		t.check(s.craft(r["id"]), "%s is made" % r["id"])
+		t.check(s.crafting.craft(r["id"]), "%s is made" % r["id"])
 		for k: String in ins:
 			t.equal(s.backpack.count(k), 1, "%s uses %d %s" % [r["id"], int(ins[k]), k])
 		t.equal(s.backpack.count(res["item"]) - before, int(res["count"]), "%s gives %d %s" % [r["id"], int(res["count"]), res["item"]])
@@ -457,17 +457,17 @@ func test_workbench_and_fire_recipes_only_there(t: TestCase) -> void:
 	s.debug.add_item("saw")
 	s.debug.add_item("mushrooms", 2)
 	s.debug.add_item("wild_onion", 1)
-	t.check(not s.craft("planks"), "planks need a workbench")
-	t.check(not s.craft("hot_soup"), "soup needs a fire")
+	t.check(not s.crafting.craft("planks"), "planks need a workbench")
+	t.check(not s.crafting.craft("hot_soup"), "soup needs a fire")
 	_at_workbench(s)
-	t.check(not s.craft("hot_soup"), "the station has no stove")
-	t.check(s.craft("planks"), "planks at the workbench")
+	t.check(not s.crafting.craft("hot_soup"), "the station has no stove")
+	t.check(s.crafting.craft("planks"), "planks at the workbench")
 	s.debug.repair_all("test_cabin", true)
 	s.enter_building("test_cabin")
 	s.feed_stove()
-	t.check(s.can_cook_here(), "the cabin stove is lit")
-	t.check(s.craft("hot_soup"), "soup at the stove")
-	t.check(not s.craft("planks"), "but no planks without a workbench there")
+	t.check(s.crafting.can_cook_here(), "the cabin stove is lit")
+	t.check(s.crafting.craft("hot_soup"), "soup at the stove")
+	t.check(not s.crafting.craft("planks"), "but no planks without a workbench there")
 
 
 func test_chest_items_count_only_in_that_building(t: TestCase) -> void:
@@ -475,19 +475,19 @@ func test_chest_items_count_only_in_that_building(t: TestCase) -> void:
 	var chest: Inventory = s.structures.chests["ranger_station"]
 	chest.add("planks", 2)
 	chest.add("nails", 2)
-	t.equal(s.have("planks"), 0, "outdoors the station chest does not count")
-	t.check(not s.craft("trail_sign"), "so no sign outdoors")
+	t.equal(s.crafting.have("planks"), 0, "outdoors the station chest does not count")
+	t.check(not s.crafting.craft("trail_sign"), "so no sign outdoors")
 	_at_workbench(s)
 	# Talking and Favors: every container in the station counts, the supply
 	# shelf included.
 	var shelf: int = (s.structures.shelves["ranger_station"] as Inventory).count("planks") if s.structures.shelves.has("ranger_station") else 0
-	t.equal(s.have("planks"), 2 + shelf, "at the station workbench its chest counts")
-	t.check(s.craft("trail_sign"), "a sign from the chest's planks")
+	t.equal(s.crafting.have("planks"), 2 + shelf, "at the station workbench its chest counts")
+	t.check(s.crafting.craft("trail_sign"), "a sign from the chest's planks")
 	t.equal(chest.count("planks"), 0, "the planks came out of the chest")
 	s.debug.repair_all("test_cabin", true)
 	s.enter_building("test_cabin")
 	chest.add("planks", 2)
-	t.equal(s.have("planks"), 0, "the station chest does not count in the cabin")
+	t.equal(s.crafting.have("planks"), 0, "the station chest does not count in the cabin")
 
 
 func test_each_idea_fires_once(t: TestCase) -> void:
@@ -504,7 +504,7 @@ func test_each_idea_fires_once(t: TestCase) -> void:
 		s.backpack.remove(r["item"], 2)
 		t.equal(heard.count(s.content.text(r["text"])), 1, "the %s idea is told once" % r["id"])
 		for rid: String in r["recipes"]:
-			t.check(s.recipes_known.has(rid), "the %s idea teaches %s" % [r["id"], rid])
+			t.check(s.crafting.recipes_known.has(rid), "the %s idea teaches %s" % [r["id"], rid])
 
 
 # --- the magic slot and refits ---------------------------------------------------
@@ -516,16 +516,16 @@ func test_the_slot_is_hidden_until_its_idea(t: TestCase) -> void:
 	s.debug.add_item("glowcap", 2)
 	t.check(_option_ids(s, "workbench").has("refit_lantern"), "after it, the lantern shows its slot")
 	var label := ""
-	for o: Dictionary in s.recipe_options("workbench"):
+	for o: Dictionary in s.crafting.recipe_options("workbench"):
 		if o["id"] == "refit_lantern":
 			label = o["label"]
 	t.check(label.contains("?"), "marked with a question mark")
 	var slot := s.backpack.find_family("lantern")
-	t.check(s.craft("refit_lantern"), "the lantern is refitted")
+	t.check(s.crafting.craft("refit_lantern"), "the lantern is refitted")
 	t.equal(s.backpack.item_at(slot), "glowcap_lantern", "the changed lantern is in the lantern's slot")
 	t.equal(s.backpack.count("lantern"), 0, "the old lantern is gone")
 	t.equal(s.backpack.count("glowcap"), 1, "one glowcap used")
-	t.check(s.craft("refit_lantern"), "refitting again")
+	t.check(s.crafting.craft("refit_lantern"), "refitting again")
 	t.equal(s.backpack.count("glowcap"), 0, "uses another glowcap")
 	t.equal(s.backpack.count("glowcap_lantern"), 1, "and the new magic replaces the old: still one lantern")
 
@@ -539,15 +539,15 @@ func test_glowcap_lantern(t: TestCase) -> void:
 	s.outdoor_pos = Vector2(at) + Vector2(3.5, 0.5)
 	s.selected_slot = s.backpack.find_family("lantern")
 	t.near(s.lantern_radius(), s.tuning.num("light.lantern_radius_tiles"), 0.01, "the plain lantern lights its radius")
-	t.check(s.sparkle_tiles().is_empty(), "and shows no sparkles")
+	t.check(s.forage.sparkle_tiles().is_empty(), "and shows no sparkles")
 	s.backpack.replace_at(s.selected_slot, "glowcap_lantern")
 	t.near(s.lantern_radius(), s.tuning.num("refits.glowcap_lantern_radius"), 0.01, "the glowcap lantern lights its tuned radius")
-	t.check(s.sparkle_tiles().has(at), "an unlogged find sparkles in its light")
+	t.check(s.forage.sparkle_tiles().has(at), "an unlogged find sparkles in its light")
 	s.finds_found[id] = true
-	t.check(not s.sparkle_tiles().has(at), "a logged one does not")
+	t.check(not s.forage.sparkle_tiles().has(at), "a logged one does not")
 	s.finds_found.erase(id)
 	s.outdoor_pos = Vector2(at) + Vector2(s.tuning.num("refits.glowcap_lantern_radius") + 3.0, 0.5)
-	t.check(not s.sparkle_tiles().has(at), "nor one outside the light")
+	t.check(not s.forage.sparkle_tiles().has(at), "nor one outside the light")
 
 
 func test_ember_bedroll(t: TestCase) -> void:
@@ -594,9 +594,9 @@ func test_true_compass(t: TestCase) -> void:
 
 func test_cairns_show_on_the_map_only_on_revealed_ground(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.check(s.recipes_known.has("cairn"), "the cairn is known from the start")
+	t.check(s.crafting.recipes_known.has("cairn"), "the cairn is known from the start")
 	s.debug.add_item("stones", 3)
-	t.check(s.craft("cairn"), "a cairn made anywhere")
+	t.check(s.crafting.craft("cairn"), "a cairn made anywhere")
 	s.debug.teleport("fork")
 	s.map.wipe()
 	var front := s.ranger_tile() + s.facing_vector()
@@ -618,7 +618,7 @@ func test_boardwalk_counts_as_trail(t: TestCase) -> void:
 	t.check(wet.x >= 0, "wet ground found")
 	t.check(_stand_by(s, wet), "room to stand by it")
 	s.debug.add_item("boardwalk", 1)
-	t.check(s.lay_boardwalk(), "boardwalk laid")
+	t.check(s.land.lay_boardwalk(), "boardwalk laid")
 	t.equal(s.world.ground_at(wet), "boards", "the ground is boards")
 	t.check((s.tuning.value("sites.reach_grounds") as Array).has("boards"), "which a site's trail step counts")
 	s.outdoor_pos = Vector2(wet) + Vector2(0.5, 0.5)
@@ -626,22 +626,22 @@ func test_boardwalk_counts_as_trail(t: TestCase) -> void:
 	var grass := _ground_near_station(s, ["grass"])
 	_stand_by(s, grass)
 	s.debug.add_item("boardwalk", 1)
-	t.check(not s.lay_boardwalk(), "not on dry grass")
+	t.check(not s.land.lay_boardwalk(), "not on dry grass")
 
 
 func test_workbench_kit_only_in_a_repaired_building(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.add_item("workbench_kit")
 	s.debug.teleport("station")
-	t.check(not s.set_up_kit(), "not outdoors")
+	t.check(not s.crafting.set_up_kit(), "not outdoors")
 	_at_workbench(s)
-	t.check(not s.set_up_kit(), "not in the station, which has one")
+	t.check(not s.crafting.set_up_kit(), "not in the station, which has one")
 	t.check(not s.enter_building("test_cabin"), "the cabin is still broken")
 	s.debug.repair_all("test_cabin", true)
 	s.enter_building("test_cabin")
-	t.check(not s.at_workbench(), "the cabin has no workbench")
-	t.check(s.set_up_kit(), "set up in the repaired cabin")
-	t.check(s.at_workbench(), "now it has one")
+	t.check(not s.crafting.at_workbench(), "the cabin has no workbench")
+	t.check(s.crafting.set_up_kit(), "set up in the repaired cabin")
+	t.check(s.crafting.at_workbench(), "now it has one")
 	t.equal(s.backpack.count("workbench_kit"), 0, "the kit is used")
 	var d := s.to_dict()
 	var s2 := TestCase.new_session()
@@ -654,7 +654,7 @@ func test_pack_frame(t: TestCase) -> void:
 	var base := s.tuning.integer("storage.backpack_slots")
 	t.equal(s.backpack.size(), base, "the backpack starts at %d slots" % base)
 	s.debug.add_item("rope", 2)
-	t.check(s.recipes_known.has("pack_frame"), "the first rope gives the pack frame idea")
+	t.check(s.crafting.recipes_known.has("pack_frame"), "the first rope gives the pack frame idea")
 	s.debug.add_item("sticks", 4)
 	s.debug.add_item("pine_resin", 1)
 	var fill := ["apple", "sandwich", "tin_of_beans", "firewood"]
@@ -662,12 +662,12 @@ func test_pack_frame(t: TestCase) -> void:
 		s.debug.add_item(item, 1)
 	var before := s.backpack.to_array()
 	_at_workbench(s)
-	t.check(s.craft("pack_frame"), "the pack frame is made")
+	t.check(s.crafting.craft("pack_frame"), "the pack frame is made")
 	t.equal(s.backpack.size(), s.tuning.integer("crafting.pack_frame_slots"), "the backpack grows to its tuned size")
 	for item: String in fill:
 		t.equal(s.backpack.count(item), 1, "no %s lost" % item)
 	t.equal(s.backpack.count("rope"), 0, "the rope is used")
-	t.check(not s.craft("pack_frame"), "it is made only once")
+	t.check(not s.crafting.craft("pack_frame"), "it is made only once")
 	var s2 := TestCase.new_session()
 	s2.from_dict(s.to_dict())
 	t.equal(s2.backpack.size(), s.backpack.size(), "the bigger backpack is kept in the save")
@@ -690,12 +690,12 @@ func test_actions_in_play_give_experience(t: TestCase) -> void:
 	_season(s, "spring")
 	var p := _full_spot(s, "wild_onion")
 	_stand_by(s, p)
-	s.pick_forage(p)
+	s.forage.pick_forage(p)
 	t.equal(int(s.skills.xp["foraging"]), int(s.content.row("skills", "foraging")["xp"]["pick"]), "picking gives Foraging experience")
 	s.debug.add_item("firewood", 2)
 	s.debug.add_item("saw")
 	_at_workbench(s)
-	s.craft("planks")
+	s.crafting.craft("planks")
 	t.equal(int(s.skills.xp["woodcraft"]), int(s.content.row("skills", "woodcraft")["xp"]["workbench"]), "the workbench gives Woodcraft experience")
 
 
@@ -722,7 +722,7 @@ func test_each_level_cuts_energy(t: TestCase) -> void:
 	_stand_by(s, at)
 	s.debug.add_item("axe")
 	var e0 := s.needs.energy
-	s.chop()
+	s.land.chop()
 	t.near(e0 - s.needs.energy, s.tuning.num("axe.energy") * (1.0 - 2 * share), 0.6, "a chop at level 2 costs 6% less")
 
 
@@ -734,9 +734,9 @@ func test_perks_do_what_their_rows_say(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var base_dig := s.tuning.integer("trail.tiles_per_action")
 	s.debug.set_skill("trailcraft", 2)
-	t.equal(s.dig_tiles(), base_dig + 1, "Trailcraft 2: each dig lays a tile more")
+	t.equal(s.forage.dig_tiles(), base_dig + 1, "Trailcraft 2: each dig lays a tile more")
 	s.debug.set_skill("trailcraft", 3)
-	t.check(s.recipes_known.has("boardwalk"), "Trailcraft 3: boardwalk")
+	t.check(s.crafting.recipes_known.has("boardwalk"), "Trailcraft 3: boardwalk")
 	s.debug.set_skill("trailcraft", 4)
 	t.near(s.skills.value("brush_minutes", 10.0), 0.0, 0.001, "Trailcraft 4: brush takes no time")
 	s.debug.set_skill("surveying", 2)
@@ -752,15 +752,15 @@ func test_perks_do_what_their_rows_say(t: TestCase) -> void:
 	s.debug.set_time(23 * 60)
 	t.equal(s._survey_conditions_ok(), "msg_survey_dark", "but not in full night")
 	s.debug.set_skill("woodcraft", 2)
-	t.check(s.recipes_known.has("roofing"), "Woodcraft 2: roofing")
+	t.check(s.crafting.recipes_known.has("roofing"), "Woodcraft 2: roofing")
 	s.debug.set_skill("woodcraft", 3)
-	t.check(s.recipes_known.has("workbench_kit"), "Woodcraft 3: workbench kit")
+	t.check(s.crafting.recipes_known.has("workbench_kit"), "Woodcraft 3: workbench kit")
 	s.debug.set_skill("woodcraft", 4)
 	t.equal(s.fire_minutes_per_firewood(), 240, "Woodcraft 4: fires burn 4 hours")
 	s.debug.set_skill("foraging", 2)
-	t.check(s.recipes_known.has("berry_preserve"), "Foraging 2: berry preserve")
+	t.check(s.crafting.recipes_known.has("berry_preserve"), "Foraging 2: berry preserve")
 	s.debug.set_skill("foraging", 3)
-	t.check(s.recipes_known.has("roast_hazelnuts"), "Foraging 3: roast hazelnuts")
+	t.check(s.crafting.recipes_known.has("roast_hazelnuts"), "Foraging 3: roast hazelnuts")
 	t.near(s.skills.value("double_pick_chance", 0.0), 0.0, 0.001, "no double picks before Foraging 4")
 	s.debug.set_skill("foraging", 4)
 	t.near(s.skills.value("double_pick_chance", 0.0), 0.1, 0.001, "Foraging 4: a 10% double pick")
@@ -770,7 +770,7 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var base_dig := s.tuning.integer("trail.tiles_per_action")
 	s.debug.choose_specialty("trail_builder")
-	t.equal(s.dig_tiles(), base_dig + 2, "Trail builder: one more tile again")
+	t.equal(s.forage.dig_tiles(), base_dig + 2, "Trail builder: one more tile again")
 	t.near(s.skills.value("dig_energy", 1.0), 0.5, 0.001, "for half the energy")
 	s = TestCase.new_session()
 	s.debug.choose_specialty("sawyer")
@@ -806,7 +806,7 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	s = TestCase.new_session()
 	s.debug.choose_specialty("gatherer")
 	t.near(s.skills.value("double_pick_chance", 0.0), 0.25, 0.001, "Gatherer: a 25% double pick")
-	t.equal(s.object_refresh_days(s.content.row("forage", "berries")), 2, "and bushes fruit again in two days")
+	t.equal(s.forage.object_refresh_days(s.content.row("forage", "berries")), 2, "and bushes fruit again in two days")
 	s = TestCase.new_session()
 	s.debug.choose_specialty("seeker")
 	var p := _magic_place(s, "glowcap")
@@ -817,7 +817,7 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	s._last_tile = Vector2i(-9999, -9999)
 	s._update_trace()
 	t.check(said.has(s.content.text("msg_sense_magic")), "Seeker: senses a magical ingredient within 10 tiles")
-	t.near(s.magic_regrow_mult(), 0.5, 0.001, "and they come back twice as fast")
+	t.near(s.forage.magic_regrow_mult(), 0.5, 0.001, "and they come back twice as fast")
 
 
 func test_level_ups_are_told_on_waking(t: TestCase) -> void:
@@ -842,13 +842,13 @@ func test_a_specialty_is_offered_once(t: TestCase) -> void:
 	t.check(not s.wake_offer, "not before waking")
 	s.wake_lines()
 	t.check(s.wake_offer, "a level 5 wake-up offers the choice")
-	t.check(s.offer_specialty(), "offered")
+	t.check(s.skills.offer_specialty(), "offered")
 	t.equal(offers.size(), 1, "one offer")
 	t.equal(int(offers[0][1]), 2, "of two specialties")
 	s.wake_lines()
 	t.check(not s.wake_offer, "not offered again on the next waking")
-	t.check(s.choose_specialty("foraging", "gatherer"), "chosen")
-	t.check(not s.choose_specialty("foraging", "seeker"), "and the choice is permanent")
+	t.check(s.skills.choose_specialty("foraging", "gatherer"), "chosen")
+	t.check(not s.skills.choose_specialty("foraging", "seeker"), "and the choice is permanent")
 	s.skills.add_xp("foraging", 20000)
 	s.wake_lines()
 	t.check(not s.wake_offer, "higher levels offer nothing more")
@@ -867,8 +867,8 @@ func test_a_phase_2a_save_loads(t: TestCase) -> void:
 	s2.from_dict(d)
 	t.equal(s2.skills.level("foraging"), 0, "everyone starts at level 0")
 	t.equal(s2.backpack.size(), s2.tuning.integer("storage.backpack_slots"), "with the plain backpack")
-	t.check(s2.recipes_known.has("cairn") and not s2.recipes_known.has("rope"), "and the starting recipes")
-	t.check(s2.ideas_had.is_empty(), "and no ideas")
+	t.check(s2.crafting.recipes_known.has("cairn") and not s2.crafting.recipes_known.has("rope"), "and the starting recipes")
+	t.check(s2.crafting.ideas_had.is_empty(), "and no ideas")
 
 
 func test_new_state_saves_and_loads_exactly(t: TestCase) -> void:
@@ -876,19 +876,19 @@ func test_new_state_saves_and_loads_exactly(t: TestCase) -> void:
 	_season(s, "spring")
 	var p := _full_spot(s, "wild_onion")
 	_stand_by(s, p)
-	s.pick_forage(p)
+	s.forage.pick_forage(p)
 	s.debug.add_item("reeds", 3)
 	s.skills.add_xp("trailcraft", 500)
 	s.debug.choose_specialty("seeker")
 	s.debug.repair_all("test_cabin", true)
 	s.debug.add_item("workbench_kit")
 	s.enter_building("test_cabin")
-	s.set_up_kit()
+	s.crafting.set_up_kit()
 	s.leave_building()
 	var wet := _ground_near_station(s, ["bog", "shallows"], 200)
 	_stand_by(s, wet)
 	s.debug.add_item("boardwalk")
-	s.lay_boardwalk()
+	s.land.lay_boardwalk()
 	s.forage.note_wet_day(3)
 	var bush := _find_object(s, "bush")
 	s.forage.mark_object(bush, "berries", 2)
@@ -896,7 +896,7 @@ func test_new_state_saves_and_loads_exactly(t: TestCase) -> void:
 	var s2 := TestCase.new_session(4242)
 	s2.from_dict(d)
 	t.equal(JSON.stringify(s2.to_dict()), JSON.stringify(d), "everything new saves and loads exactly")
-	t.check(not s2.forage_showing(p), "the picked spot stays picked")
+	t.check(not s2.forage.forage_showing(p), "the picked spot stays picked")
 	t.equal(s2.world.ground_at(wet), "boards", "the boardwalk is still there")
 
 
@@ -948,19 +948,19 @@ func test_the_proving_scene(t: TestCase) -> void:
 	_season(s, "summer")
 	var bush := _find_object(s, "bush")
 	_stand_by(s, bush)
-	t.check(s.pick_object(bush).get("ok", false), "berries gathered on the walk")
+	t.check(s.forage.pick_object(bush).get("ok", false), "berries gathered on the walk")
 	s.debug.add_item("reeds", 3)
-	t.check(s.recipes_known.has("rope"), "the reeds give an idea")
+	t.check(s.crafting.recipes_known.has("rope"), "the reeds give an idea")
 	var glow := _magic_place(s, "glowcap")
 	_stand_by(s, glow)
 	s.debug.force_weather("clear")
 	s.debug.set_time(23 * 60)
-	t.check(s.forage_showing(glow), "something glowing on the forest floor at night")
-	t.check(s.pick_forage(glow).get("ok", false), "picked")
+	t.check(s.forage.forage_showing(glow), "something glowing on the forest floor at night")
+	t.check(s.forage.pick_forage(glow).get("ok", false), "picked")
 	_at_workbench(s)
 	var ids := _option_ids(s, "workbench")
 	t.check(ids.has("refit_lantern"), "at the workbench the lantern shows a slot")
-	t.check(s.craft("refit_lantern"), "the lantern is refitted")
+	t.check(s.crafting.craft("refit_lantern"), "the lantern is refitted")
 	var finds: Dictionary = s.world.meta["finds"]
 	var id: String = finds.keys()[0]
 	var at := Vector2i(int(finds[id][0]), int(finds[id][1]))
@@ -968,4 +968,4 @@ func test_the_proving_scene(t: TestCase) -> void:
 	s.outdoor_pos = Vector2(at) + Vector2(4.5, 0.5)
 	s.selected_slot = s.backpack.find_family("lantern")
 	s.debug.set_time(23 * 60)
-	t.check(s.sparkle_tiles().has(at), "the next night it shows a find that was walked past")
+	t.check(s.forage.sparkle_tiles().has(at), "the next night it shows a find that was walked past")

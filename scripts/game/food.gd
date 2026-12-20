@@ -239,7 +239,7 @@ func before_eat(item: String) -> bool:
 		g.message.emit(c.text("msg_for_cooking"))
 		return true
 	if bool(f.get("heat", false)):
-		if not g.can_cook_here():
+		if not g.crafting.can_cook_here():
 			g.message.emit(c.text("msg_needs_heat"))
 			return true
 		g.pass_minutes(int(t("heat_minutes")))
@@ -252,7 +252,7 @@ func before_eat(item: String) -> bool:
 
 func hot_water() -> bool:
 	var g := s()
-	return g.can_cook_here() or g.location == Home.STATION or g.backpack.has("thermos") or g.backpack.has("thermos_coffee")
+	return g.crafting.can_cook_here() or g.location == Home.STATION or g.backpack.has("thermos") or g.backpack.has("thermos_coffee")
 
 
 # --- the shops' daily things ------------------------------------------------------------------
@@ -381,7 +381,7 @@ func on_enter_room(place: String) -> void:
 
 ## At a real stove: a lit woodstove or the kitchen's range, indoors.
 func at_stove() -> bool:
-	return s().is_indoors() and s().can_cook_here()
+	return s().is_indoors() and s().crafting.can_cook_here()
 
 
 ## The stove's own recipes are hidden at a campfire.

@@ -70,7 +70,7 @@ func test_birds_fly_off_and_drop_feathers(t: TestCase) -> void:
 	var fe := s.wildlife.feather_in_reach(Vector2(s.wildlife.feathers[0]["pos"]), 1.0)
 	t.equal(fe, 0, "within reach")
 	t.check(s.wildlife.take_feather(fe), "picked up")
-	t.equal(s.have("feather_crow"), 1, "a crow feather")
+	t.equal(s.crafting.have("feather_crow"), 1, "a crow feather")
 	t.equal(s.wildlife.feathers.size(), 0, "gone from the ground")
 
 

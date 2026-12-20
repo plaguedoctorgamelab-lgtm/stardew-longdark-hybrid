@@ -12,6 +12,12 @@ extends RefCounted
 signal levelled(skill_id: String, level: int)
 signal specs_changed
 
+# O3b b4: the ranger's side of this system reaches the game through g.
+var _s: WeakRef
+## The game, held weakly as Park and Vehicles hold it, so it can be freed.
+var g: GameSession:
+	get:
+		return null if _s == null else _s.get_ref()
 var content: ContentDB
 var tuning: Tuning
 var xp: Dictionary = {}       # skill id -> experience
@@ -19,9 +25,10 @@ var chosen: Dictionary = {}   # skill id -> specialty id, or "" if none yet
 var offered: Dictionary = {}  # skill id -> true once the specialty has been offered
 
 
-func _init(c: ContentDB, t: Tuning) -> void:
+func _init(c: ContentDB, t: Tuning, session: GameSession = null) -> void:
 	content = c
 	tuning = t
+	_s = null if session == null else weakref(session)
 	reset()
 
 
@@ -217,3 +224,74 @@ func from_dict(d: Dictionary) -> void:
 	for id: Variant in d.get("offered", []):
 		offered[str(id)] = true
 	specs_changed.emit()
+
+
+# --- the ranger's side (O3b piece b4, from GameSession) ---------------------
+
+
+
+func _skill_name(id: String) -> String:
+	return content.text(content.row("skills", id)["name"])
+
+
+## A level reached: its perk's recipes are learned now; the level-up is told
+## on waking.
+func _on_skill_level(id: String, l: int) -> void:
+	g.pending_wake.append([id, l])
+	var p := perk_at(id, l)
+	for rid: String in p.get("recipes", []):
+		g.crafting.learn_recipe(rid)
+
+
+## Offers the first specialty waiting to be chosen. False if none is waiting.
+func offer_specialty() -> bool:
+	g.wake_offer = false
+	var waits := waiting()
+	if waits.is_empty():
+		return false
+	var id: String = waits[0]
+	offered[id] = true
+	var opts := []
+	for sp: Dictionary in offered_specialties(id):
+		opts.append({"id": sp["id"], "label": content.text("ui_specialty_option", {"name": content.text(sp["name"]), "desc": content.text(sp["desc"])}), "enabled": true})
+	g.ask_choice("specialty:" + id, content.text("ui_specialty_title", {"skill": _skill_name(id), "level": specialty_level()}), opts)
+	return true
+
+
+func choose_specialty(id: String, spec_id: String) -> bool:
+	if not choose(id, spec_id):
+		return false
+	g.tell(content.text("msg_specialty_chosen", {"skill": _skill_name(id), "name": content.text(content.row("specialties", spec_id)["name"])}))
+	return true
+
+
+## Puts skill changes that live outside the session in place.
+func _apply_skills() -> void:
+	g.structures.set_repair_skill(roundi(value("repair_actions", 0.0)), value("repair_planks", 1.0))
+
+
+## The Skills page: each skill's level and progress, what it has given so far,
+## and its specialty.
+func skill_lines() -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for r: Dictionary in content.rows("skills"):
+		var id: String = r["id"]
+		var l := level(id)
+		var p := progress(id)
+		if l >= max_level():
+			lines.append(content.text("ui_skill_line_max", {"name": _skill_name(id), "level": l}))
+		else:
+			lines.append(content.text("ui_skill_line", {"name": _skill_name(id), "level": l, "xp": int(p.x), "next": int(p.y)}))
+		var got: PackedStringArray = []
+		for pk: Dictionary in perks_reached(id):
+			got.append(content.text(pk["text"]))
+		if not got.is_empty():
+			lines.append(content.text("ui_skill_perks", {"list": "; ".join(got)}))
+		var sp := str(chosen[id])
+		if sp != "":
+			lines.append(content.text("ui_skill_specs", {"name": content.text(content.row("specialties", sp)["name"])}))
+		elif waiting().has(id):
+			lines.append(content.text("ui_skill_choose"))
+	lines.append("")
+	lines.append(content.text("ui_known_recipes", {"n": g.crafting.recipes_known.size()}))
+	return lines

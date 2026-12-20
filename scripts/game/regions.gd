@@ -438,14 +438,14 @@ func _take_sap(mid: String) -> void:
 ## hours, two jars of syrup.
 func _boil() -> void:
 	var g := s()
-	if not sap_running() and g.have("sap_bucket") < BOIL_SAP:
+	if not sap_running() and g.crafting.have("sap_bucket") < BOIL_SAP:
 		g.message.emit(_t("hw_boil_idle"))
 		return
-	if g.have("sap_bucket") < BOIL_SAP or g.have("firewood") < BOIL_WOOD:
-		g.message.emit(_t("hw_boil_need", {"sap": g.have("sap_bucket"), "wood": g.have("firewood")}))
+	if g.crafting.have("sap_bucket") < BOIL_SAP or g.crafting.have("firewood") < BOIL_WOOD:
+		g.message.emit(_t("hw_boil_need", {"sap": g.crafting.have("sap_bucket"), "wood": g.crafting.have("firewood")}))
 		return
-	g._take("sap_bucket", BOIL_SAP)
-	g._take("firewood", BOIL_WOOD)
+	g.crafting._take("sap_bucket", BOIL_SAP)
+	g.crafting._take("firewood", BOIL_WOOD)
 	boil_day = today()
 	g.jobs.spots_changed.emit()
 	g.pass_minutes(BOIL_MINUTES)

@@ -91,9 +91,9 @@ func x_hint() -> String:
 		return park
 	if s.pile_in_reach().x >= 0:
 		return _t("hint_x_pile")
-	if s.forage_in_reach().x >= 0:
+	if s.forage.forage_in_reach().x >= 0:
 		return _t("hint_x_gather")
-	if s.object_forage_in_reach().x >= 0:
+	if s.forage.object_forage_in_reach().x >= 0:
 		return _t("hint_x_pick")
 	if s.placed_in_reach().x >= 0:
 		return _t("hint_x_read_sign")
@@ -237,13 +237,13 @@ func use_hint(item: String = "") -> String:
 			var why := s._survey_conditions_ok()
 			return _t("hint_c_survey") if why == "" else _t("hint_c_cant", {"why": _t(why)})
 		"axe":
-			if not s.obstacle_in_reach("axe").is_empty():
+			if not s.land.obstacle_in_reach("axe").is_empty():
 				return _t("hint_c_clear")
-			return _t("hint_c_chop") if s.tree_in_reach().x >= 0 else _t("hint_c_axe_what")
+			return _t("hint_c_chop") if s.land.tree_in_reach().x >= 0 else _t("hint_c_axe_what")
 		"saw":
-			return _t("hint_c_saw") if not s.obstacle_in_reach("saw").is_empty() else _t("hint_c_saw_what")
+			return _t("hint_c_saw") if not s.land.obstacle_in_reach("saw").is_empty() else _t("hint_c_saw_what")
 		"shovel":
-			return _t("hint_c_dig") if s.can_dig(front) else _t("hint_c_dig_where")
+			return _t("hint_c_dig") if s.land.can_dig(front) else _t("hint_c_dig_where")
 		"firewood":
 			if s.fire_ring_in_reach().x >= 0:
 				return _t("hint_x_fire_ring")
@@ -277,7 +277,7 @@ func boardwalk_ok(t: Vector2i) -> bool:
 	if s.is_indoors():
 		return false
 	var on: Array = s.tuning.value("trail.boardwalk_on")
-	return s.world.in_bounds(t) and not s.world.is_solid(t) and not s.boardwalk.has(t) and on.has(s.world.ground_at(t)) and s.forage.magic_at(t) == ""
+	return s.world.in_bounds(t) and not s.world.is_solid(t) and not s.land.boardwalk.has(t) and on.has(s.world.ground_at(t)) and s.forage.magic_at(t) == ""
 
 
 ## The tile the held item would go on and whether it may: {tile, ok}, or {}
@@ -297,7 +297,7 @@ func aim() -> Dictionary:
 		"park_thing":
 			return {"tile": t, "ok": s.park.place_problem(t) == ""}
 	if item == "shovel":
-		return {"tile": t, "ok": s.can_dig(t)}
+		return {"tile": t, "ok": s.land.can_dig(t)}
 	return {}
 
 
@@ -372,11 +372,11 @@ func where_to_get(item: String) -> String:
 	for id in open_ids:
 		if s.structures.shelves.has(id) and (s.structures.shelves[id] as Inventory).has(item):
 			return c.text("where_shelf", {"place": c.text(c.row("structures", id)["name"])})
-	for id: String in s.bench_boxes:
-		if (s.bench_boxes[id] as Inventory).has(item):
+	for id: String in s.crafting.bench_boxes:
+		if (s.crafting.bench_boxes[id] as Inventory).has(item):
 			return c.text("where_bench", {"place": c.text(c.row("structures", id)["name"])})
 	for r: Dictionary in c.rows("recipes"):
-		if s.recipes_known.has(r["id"]) and str((r["result"] as Dictionary).get("item", "")) == item:
+		if s.crafting.recipes_known.has(r["id"]) and str((r["result"] as Dictionary).get("item", "")) == item:
 			return c.text("where_make", {"where": c.text("ui_where_" + str(r["station"]))})
 	for r: Dictionary in c.rows("catalog"):
 		if str(r.get("item", "")) == item:

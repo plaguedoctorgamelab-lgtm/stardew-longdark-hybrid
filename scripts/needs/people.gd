@@ -543,8 +543,8 @@ func _family_parcel() -> String:
 		if it == "recipe_card_family":
 			# More Food: the family's recipes come one letter at a time.
 			for rid: String in ["pancakes", "chicken_noodle_soup", "potato_hash"]:
-				if not g.recipes_known.has(rid) and g.content.has("recipes", rid):
-					g.learn_recipe(rid)
+				if not g.crafting.recipes_known.has(rid) and g.content.has("recipes", rid):
+					g.crafting.learn_recipe(rid)
 					break
 	return content.fill(str(r["text"]))
 

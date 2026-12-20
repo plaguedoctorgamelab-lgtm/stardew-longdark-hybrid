@@ -198,7 +198,7 @@ func setup(s: GameSession) -> void:
 func _fill_travel() -> void:
 	for c in travel_box.get_children():
 		c.queue_free()
-	var opts := session.travel_options()
+	var opts := session.travel.travel_options()
 	travel_box.visible = not opts.is_empty()
 	if opts.is_empty():
 		return
@@ -229,7 +229,7 @@ func _fill_travel() -> void:
 		if pic != "":
 			b.add_child(Sheet._pic(pic, Vector2(4, 4), Vector2(16, 16)))
 		var nm := Label.new()
-		nm.text = session.travel_name(id)
+		nm.text = session.travel.travel_name(id)
 		nm.position = Vector2(23, 1)
 		nm.size = Vector2(Sheet.LIST_W - 30, 10)
 		nm.clip_text = true
@@ -244,7 +244,7 @@ func _fill_travel() -> void:
 		Sheet._ignore_mouse(tc)
 		b.pressed.connect(func() -> void:
 			close()
-			session.travel_to(id))
+			session.travel.travel_to(id))
 		b.set_meta("place", id)
 		travel_box.add_child(b)
 
@@ -425,7 +425,7 @@ func _change_pos(ch: Dictionary) -> Vector2:
 		"reveal":
 			return ch["pos"]
 		"travel":
-			var places := session.travel_places()
+			var places := session.travel.travel_places()
 			return places.get(str(ch["place"]), Vector2.INF)
 	return Vector2.INF
 

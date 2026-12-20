@@ -32,12 +32,12 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._begin()
 	s.debug.set_time(10 * 60)
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	for it: Array in [["planks", 12], ["nails", 20], ["stones", 4], ["firewood", 3], ["berries", 6]]:
 		s.backpack.add(it[0], it[1])
 	for r in ["hot_soup", "trail_mix", "rope", "painted_stone", "berry_preserve"]:
-		s.recipes_known[r] = true
-	s.recipes_new.clear()
+		s.crafting.recipes_known[r] = true
+	s.crafting.recipes_new.clear()
 	var m: MakeSheet = main.make_sheet
 	main.open_tab("crafting")
 	m.selected = "cairn"

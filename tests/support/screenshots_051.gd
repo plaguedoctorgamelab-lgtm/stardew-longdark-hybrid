@@ -89,7 +89,7 @@ func _run() -> void:
 	s.park.put_thing(Vector2i(16, 1442), "bench")
 	s.park.put_thing(Vector2i(17, 1442), "picnic_table")
 	main.dialog.visible = false
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	await _shot("13_gate")
 	main.inventory_screen.open(s.structures.chests["ranger_station"], s.content.text("ui_chest"))
 	await _shot("10_backpack_framed")

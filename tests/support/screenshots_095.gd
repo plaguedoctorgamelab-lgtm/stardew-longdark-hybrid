@@ -37,7 +37,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	s.set_ranger_name("Robin")
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false
@@ -76,8 +76,8 @@ func _run() -> void:
 	s._apply_seasons()
 	main.world_view.redraw_land()
 	# The Pack sheet with the expedition pack.
-	s.buy_pack("frame")
-	s.buy_pack("expedition")
+	s.crafting.buy_pack("frame")
+	s.crafting.buy_pack("expedition")
 	s.backpack.add("flour", 4)
 	s.backpack.add("eggs", 6)
 	s.backpack.add("pancakes", 2)

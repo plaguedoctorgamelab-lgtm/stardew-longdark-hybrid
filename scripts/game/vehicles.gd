@@ -167,9 +167,9 @@ func widen(t: Vector2i, facing: Vector2i) -> Array[Vector2i]:
 			continue
 		var ground := g.world.ground_at(u)
 		if ground != "trail" and ground != "boards":
-			if not g.can_dig(u):
+			if not g.land.can_dig(u):
 				continue
-			g._set_dug(u, true)
+			g.land._set_dug(u, true)
 		widened[u] = true
 		out.append(u)
 		g.map.touch(u)

@@ -237,7 +237,7 @@ func _tool_at(k: String, i: int, stp: Dictionary, tool: String) -> bool:
 			return false
 		# The obstacle there says which tool cuts it (trunks want the saw).
 		var use := tool
-		var ob: Dictionary = s.obstacle_at(Vector2i(p.floor()))
+		var ob: Dictionary = s.land.obstacle_at(Vector2i(p.floor()))
 		if not ob.is_empty():
 			use = str(s.content.row("obstacles", ob["id"]).get("tool", tool))
 			if not s.backpack.has(use) and not _fetch(use, 1):
@@ -308,7 +308,7 @@ func _dig(k: String, i: int, stp: Dictionary) -> bool:
 
 
 func _is_trail(t: Vector2i) -> bool:
-	return s.world.ground_at(t) in ["trail", "boards"] or s.dug.has(t)
+	return s.world.ground_at(t) in ["trail", "boards"] or s.land.dug.has(t)
 
 
 ## From a (on the trail) to b, digging each tile on the way.
@@ -412,11 +412,11 @@ func _to_furniture(building: String, f: Dictionary) -> bool:
 ## The Make sheet: the carving recipe; the card asks the name.
 func _named() -> bool:
 	for r: Dictionary in s.content.rows("recipes"):
-		if str(r["id"]).begins_with("carve_") and s.craft_problem(str(r["id"])) == "":
+		if str(r["id"]).begins_with("carve_") and s.crafting.craft_problem(str(r["id"])) == "":
 			bot.d.craft(str(r["id"]))
 			bot.after_frame()
 			return true
-	return bot.fail("nothing to carve on the Make sheet (%s)" % s.craft_problem("carve_park_sign"))
+	return bot.fail("nothing to carve on the Make sheet (%s)" % s.crafting.craft_problem("carve_park_sign"))
 
 
 func _place(k: String, i: int, stp: Dictionary) -> bool:
@@ -559,7 +559,7 @@ func _make(item: String, n: int, depth: int = 0) -> bool:
 		return false
 	for r: Dictionary in s.content.rows("recipes"):
 		var res: Dictionary = r.get("result", {})
-		if str(res.get("item", "")) != item or not s.recipes_known.has(str(r["id"])):
+		if str(res.get("item", "")) != item or not s.crafting.recipes_known.has(str(r["id"])):
 			continue
 		if str(r.get("station", "anywhere")) != "anywhere":
 			continue
@@ -571,7 +571,7 @@ func _make(item: String, n: int, depth: int = 0) -> bool:
 				if s.backpack.count(inp) < want:
 					if not _take_from_station(inp, want - s.backpack.count(inp)) and not _make(inp, want - s.backpack.count(inp), depth + 1):
 						break
-			if s.craft_problem(str(r["id"])) != "":
+			if s.crafting.craft_problem(str(r["id"])) != "":
 				break
 			bot.act("make %s" % r["id"])
 			bot.d.craft(str(r["id"]))

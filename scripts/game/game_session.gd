@@ -18,7 +18,6 @@ signal saved(ok: bool)
 signal day_began
 signal survey_changed(active: bool, progress: float)
 signal camp_changed
-signal tree_changed(tile: Vector2i)
 signal note_read(text: String)
 signal land_changed(tile: Vector2i)
 ## Phase 6a: the season changed the land in many places at once.
@@ -26,7 +25,6 @@ signal land_season_changed
 signal workbench_opened
 signal choice_requested(kind: String, title: String, options: Array)
 signal cooking_opened
-signal backpack_grew
 signal list_requested(kind: String, title: String, options: Array)
 ## A survey finished: the map opens so the ranger sees what was drawn.
 signal survey_finished
@@ -40,8 +38,6 @@ signal town_changed(in_town: bool)
 ## A townsperson spoke: {"person", "name", "text", "hearts"}.
 signal townsperson_spoke(talk: Dictionary)
 signal topics_for_asking(person: String)   # Dialog Rework: "Something else…" opens the notebook's Topics page to ask from
-## The ranger walked the trail somewhere in one go (trail travel).
-signal traveled
 ## What the ranger wears changed: the views redraw the ranger.
 signal clothes_changed
 ## Phase 4b: a heart event starts (ScenePlayer plays it), and Esme's cards.
@@ -101,16 +97,11 @@ var _collapsing: bool = false
 
 # The ranger's camp, if one is made: {"bed": Vector2i, "fire": Vector2i, "fire_minutes": int}.
 var camp: Dictionary = {}
-# Chopped trees: tile -> the absolute day it was chopped. They regrow.
-var chopped: Dictionary = {}
 # Rumored places the ranger has heard of: landmark id -> true.
 var rumors: Dictionary = {}
 # Notes from the last ranger already read: note id -> true.
 var notes_read: Dictionary = {}
 # Changes to the land in this save. The baked world never changes.
-var cleared: Dictionary = {}            # obstacle's top-left tile -> obstacle id, cleared for good
-var clearing_progress: Dictionary = {}  # obstacle's top-left tile -> actions done so far
-var dug: Dictionary = {}                # tile -> true, trail dug by the ranger
 var placed: Dictionary = {}             # tile -> {"item": id, "place": id}, signs and markers put up
 var _pending_place: Vector2i = Vector2i(-1, -1)
 # Sites: places to open. Found and opened sites, and debug overrides.
@@ -126,18 +117,12 @@ var _pending_item: String = ""
 # Phase 2b: living out there.
 var forage: Forage
 var skills: Skills
-var recipes_known: Dictionary = {}   # recipe id -> true
-var ideas_had: Dictionary = {}       # idea id -> true
-var pack_frame: bool = false         # the pack frame is made: the backpack is bigger
-var expedition_pack: bool = false    # 0.9.6: bought at the Outfitters, once the frame is had (storage.expedition_pack_slots)
-var kits_set: Dictionary = {}        # structure id -> true: a workbench set up there from a kit
-var boardwalk: Dictionary = {}       # tile -> true: boardwalk the ranger laid
+var land: Land                       # O3b b4: felling, clearing, digging trail, boardwalk (scripts/world/land.gd)
+var travel: TrailTravel              # O3b b4: trail travel (scripts/game/travel.gd)
+var crafting: Crafting               # O3b b4: crafting, recipes and ideas (scripts/items/crafting.gd)
 var pending_wake: Array = []         # [skill id, level]: level-ups told on waking
 var wake_offer: bool = false         # a specialty is to be offered once the wake-up note closes
-var _trembling: bool = false
-var _sensing: bool = false
 var _loading: bool = false
-var _hold_ideas: bool = false
 var park: Park                       # phase 3: money, visitors, facilities and upkeep
 var box_offer: bool = false          # pinning cards is offered once the box's note closes
 var _pending_pad: String = ""
@@ -159,16 +144,11 @@ var quill: Bookshop                  # Hester and Books: Quill & Cobweb, readers
 var archive: Archive                 # Hester and Books: the Historical Society's research, folders and old maps
 var radio_day: int = -1              # the day the ranger last heard the forecast
 var _pending_reply: Dictionary = {}  # a chat line's quick reply, offered once it's read
-var visits: Dictionary = {}          # travel place id -> times the ranger has arrived there
-var _near_place: String = ""         # the travel place the ranger is at now, if any
-var _traveling: bool = false
 var _reach_cache: Dictionary = {}   # "station" -> the tiles trail joins to the station, until the land changes
 var last_collapse_cause: String = ""   # why the ranger last passed out
-var bench_boxes: Dictionary = {}       # structure id -> Inventory: each workbench's own small box
 var ranger_name: String = ""            # signed on the sign-in sheet (0.9.4)
 var areas: Areas                        # the park's three named areas (0.9.4)
 signal area_entered(area: String)
-var recipes_new: Array[String] = []    # recipes learned since the last "you can make this now" pop-up
 var shelf_seen: Dictionary = {}      # structure id -> the supply shelf as last looked at
 # Phase 4: Humdrum, outside the gate. While in town the park still has the
 # ranger at its gate (outdoor_pos), so the park's rules carry on unchanged.
@@ -277,13 +257,16 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	map = MapState.new(world.width, world.height, world.explorable_mask(), world.chunk_size)
 	for r: Dictionary in content.rows("structures"):
 		interiors[r["id"]] = InteriorLayout.new(r)
-	forage = Forage.new(content, tuning, world)
-	skills = Skills.new(content, tuning)
-	skills.levelled.connect(_on_skill_level)
-	skills.specs_changed.connect(_apply_skills)
+	forage = Forage.new(content, tuning, world, self)
+	skills = Skills.new(content, tuning, self)
+	land = Land.new(self)
+	travel = TrailTravel.new(self)
+	crafting = Crafting.new(self)
+	skills.levelled.connect(skills._on_skill_level)
+	skills.specs_changed.connect(skills._apply_skills)
 	backpack.changed.connect(func() -> void:
-		if not _hold_ideas and not _loading:
-			_check_ideas())
+		if not crafting._hold_ideas and not _loading:
+			crafting._check_ideas())
 	clock.step_passed.connect(_on_step)
 	clock.day_started.connect(_on_day_started)
 	clock.day_end_reached.connect(_on_day_end)
@@ -294,7 +277,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	land_changed.connect(func(_t: Vector2i) -> void:
 		park.net.mark_dirty()
 		_reach_cache.clear())
-	tree_changed.connect(func(_t: Vector2i) -> void: _reach_cache.clear())
+	land.tree_changed.connect(func(_t: Vector2i) -> void: _reach_cache.clear())
 	park.note.connect(func(text: String) -> void: message.emit(text))
 	guide = Guide.new(self)
 	first = FirstDays.new(self)
@@ -309,7 +292,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	quill = Bookshop.new(self)
 	archive = Archive.new(self)
 	land_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
-	tree_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
+	land.tree_changed.connect(func(_t: Vector2i) -> void: jobs.mark_dirty())
 	backpack.changed.connect(func() -> void: jobs.mark_dirty())
 	# The small things jobs ask about indoors stand in their rooms like furniture.
 	for id: String in jobs.spot_ids():
@@ -440,9 +423,7 @@ func new_game(new_seed: int = -1) -> void:
 	weather.new_game(seed_value, clock.absolute_day())
 	needs.refill()
 	_loading = true
-	ideas_had = {}
-	expedition_pack = false
-	_set_pack_frame(false)
+	crafting.pack_from_dict({})
 	backpack.clear()
 	_loading = false
 	# Mapping needs only the map and compass (tracker #76: no pencil).
@@ -469,8 +450,8 @@ func new_game(new_seed: int = -1) -> void:
 	survey_steps_left = 0
 	_last_tile = Vector2i(-9999, -9999)
 	camp = {}
-	for t: Vector2i in chopped.keys():
-		_set_chopped(t, -1)
+	for t: Vector2i in land.chopped.keys():
+		land._set_chopped(t, -1)
 	rumors = {}
 	notes_read = {}
 	sites_found = {}
@@ -479,22 +460,18 @@ func new_game(new_seed: int = -1) -> void:
 	finds_found = {}
 	forage.start(seed_value)
 	skills.reset()
-	_reset_recipes()
-	_set_kits({})
+	crafting.recipes_from_dict({})
 	pending_wake = []
 	wake_offer = false
-	_trembling = false
-	_sensing = false
-	_reset_land()
+	forage.calm_sensing()
+	land._reset_land()
 	_apply_seasons()
 	_reach_cache.clear()
-	bench_boxes = {}
-	recipes_new.clear()
+	crafting.boxes_from_list([])
 	gate_camp.new_game()
 	food.new_game()
 	park.new_game()
-	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
-	_near_place = ""
+	travel.visits_from_dict({})
 	piles = {}
 	piles_changed.emit()
 	camp_changed.emit()
@@ -576,24 +553,24 @@ func to_dict() -> Dictionary:
 			"fire_minutes": camp["fire_minutes"],
 			"ember": bool(camp.get("ember", false)),
 		},
-		"chopped": chopped.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, chopped[t]]),
+		"chopped": land.chopped.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, land.chopped[t]]),
 		"rumors": rumors.keys(),
 		"notes_read": notes_read.keys(),
 		"sites": {"found": sites_found.keys(), "open": sites_open.keys()},
 		"finds": finds_found.keys(),
-		"land": land_to_dict(),
+		"land": land.land_to_dict(),
 		"living": {
 			"forage": forage.to_dict(),
 			"skills": skills.to_dict(),
-			"recipes": recipes_known.keys(),
-			"ideas": ideas_had.keys(),
-			"pack_frame": pack_frame,
-			"expedition_pack": expedition_pack,
-			"kits": kits_set.keys(),
+			"recipes": crafting.recipes_known.keys(),
+			"ideas": crafting.ideas_had.keys(),
+			"pack_frame": crafting.pack_frame,
+			"expedition_pack": crafting.expedition_pack,
+			"kits": crafting.kits_set.keys(),
 			"wake": pending_wake.duplicate(true),
 		},
 		"park": park.to_dict(),
-		"visits": visits.duplicate(),
+		"visits": travel.visits.duplicate(),
 		"facts": facts.to_dict(),
 		"jobs2": jobs.to_dict(),
 		"first_days": first.to_dict(),
@@ -626,7 +603,7 @@ func to_dict() -> Dictionary:
 		"people": people.to_dict(),
 		"areas": areas.to_dict(),
 		"ranger_name": ranger_name,
-		"bench_boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
+		"bench_boxes": crafting.bench_boxes.keys().map(func(k: String) -> Array: return [k, (crafting.bench_boxes[k] as Inventory).to_array()]),
 		"piles": piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()]),
 	}
 
@@ -676,12 +653,7 @@ func from_dict(d: Dictionary) -> void:
 	# starting recipes and no ideas.
 	var lv: Dictionary = d.get("living", {})
 	_loading = true
-	ideas_had = {}
-	for id: Variant in lv.get("ideas", []):
-		if content.has("ideas", str(id)):
-			ideas_had[str(id)] = true
-	expedition_pack = bool(lv.get("expedition_pack", false))
-	_set_pack_frame(bool(lv.get("pack_frame", false)))
+	crafting.pack_from_dict(lv)
 	backpack.from_array(d["backpack"])
 	# The pencil is gone (tracker #76): an old save's frees its slot.
 	backpack.remove("pencil", backpack.count("pencil"))
@@ -696,17 +668,17 @@ func from_dict(d: Dictionary) -> void:
 		"fire_minutes": int(c["fire_minutes"]),
 		"ember": bool(c.get("ember", false)),
 	}
-	for t: Vector2i in chopped.keys():
-		_set_chopped(t, -1)
+	for t: Vector2i in land.chopped.keys():
+		land._set_chopped(t, -1)
 	for e: Array in d.get("chopped", []):
-		_set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))
+		land._set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))
 	rumors = {}
 	for id: String in d.get("rumors", []):
 		rumors[id] = true
 	notes_read = {}
 	for id: String in d.get("notes_read", []):
 		notes_read[id] = true
-	land_from_dict(d.get("land", {}))
+	land.land_from_dict(d.get("land", {}))
 	var sd: Dictionary = d.get("sites", {})
 	sites_found = {}
 	sites_open = {}
@@ -720,20 +692,12 @@ func from_dict(d: Dictionary) -> void:
 		finds_found[id] = true
 	forage.from_dict(lv.get("forage", {}), seed_value)
 	skills.from_dict(lv.get("skills", {}))
-	_reset_recipes()
-	for id: Variant in lv.get("recipes", []):
-		if content.has("recipes", str(id)):
-			recipes_known[str(id)] = true
-	var kits := {}
-	for id: Variant in lv.get("kits", []):
-		kits[str(id)] = true
-	_set_kits(kits)
+	crafting.recipes_from_dict(lv)
 	pending_wake = []
 	for e: Variant in lv.get("wake", []):
 		pending_wake.append([str(e[0]), int(e[1])])
 	wake_offer = false
-	_trembling = false
-	_sensing = false
+	forage.calm_sensing()
 	_apply_seasons()
 	# Gate Campground: a save from before has a full woodpile and the pad ready to build.
 	gate_camp.from_dict(d.get("gate_camp", {}))
@@ -741,16 +705,8 @@ func from_dict(d: Dictionary) -> void:
 	food.from_dict(d.get("food", {}))
 	park.from_dict(d.get("park", {}))
 	_reach_cache.clear()
-	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
-	for k: String in d.get("visits", {}):
-		visits[k] = maxi(int(visits.get(k, 0)), int(d["visits"][k]))
-	bench_boxes = {}
-	for e: Array in d.get("bench_boxes", []):
-		var inv := Inventory.new(content, tuning.integer("storage.bench_slots"))
-		inv.from_array(e[1])
-		bench_boxes[str(e[0])] = inv
-	recipes_new.clear()
-	_near_place = ""
+	travel.visits_from_dict(d.get("visits", {}))
+	crafting.boxes_from_list(d.get("bench_boxes", []))
 	piles = {}
 	for e: Array in d.get("piles", []):
 		var inv := Inventory.new(content, tuning.integer("storage.pile_slots"))
@@ -853,6 +809,38 @@ func message_place() -> String:
 	return location if location != "" else "park"
 
 
+## A line for the message feed. The systems that moved out of the session
+## (O3b b4) say things through this rather than sending its signal.
+func tell(text: String) -> void:
+	message.emit(text)
+
+
+## The land changed at a tile: the views, the trail network and the jobs
+## look again (for the systems that moved out, as tell is).
+func land_changed_at(tile: Vector2i) -> void:
+	land_changed.emit(tile)
+
+
+## Asks the ranger to pick one: the choice screen opens.
+func ask_choice(kind: String, title: String, options: Array) -> void:
+	choice_requested.emit(kind, title, options)
+
+
+## Opens a box's storage screen.
+func open_storage(title: String, inventory: Inventory) -> void:
+	storage_opened.emit(title, inventory)
+
+
+## A found thing's note, shown to be read.
+func show_note(text: String) -> void:
+	note_read.emit(text)
+
+
+## The room the ranger is in was changed (a kit set up): it redraws.
+func room_changed() -> void:
+	location_changed.emit(location)
+
+
 ## The game's minute counted from the first day, for how long a line waited.
 func message_minute() -> int:
 	return clock.absolute_day() * 1440 + clock.minute
@@ -920,7 +908,7 @@ func ground_here() -> String:
 
 ## On trail, or on boardwalk the ranger laid (which counts as trail).
 func on_trail() -> bool:
-	return not is_indoors() and (world.ground_at(ranger_tile()) == "trail" or boardwalk.has(ranger_tile()))
+	return not is_indoors() and (world.ground_at(ranger_tile()) == "trail" or land.boardwalk.has(ranger_tile()))
 
 
 func on_outlook() -> bool:
@@ -1248,7 +1236,7 @@ func _update_trace() -> void:
 			map.reveal_circle(outdoor_pos, tuning.num("map.trail_reveal_radius"))
 		_look_for_sites()
 		_watch_for_finds()
-		_watch_magic()
+		forage._watch_magic()
 	if visible and map.has_pending():
 		map.flush_pending()
 
@@ -1262,7 +1250,7 @@ func needs_context() -> Dictionary:
 		"weather": weather_row(),
 		"season": clock.season_name(),
 		"night": is_night(),
-		"walked": _walked_this_step > 0.05 or _traveling,
+		"walked": _walked_this_step > 0.05 or travel._traveling,
 		"rough": _rough_this_step,
 		"campfire": near_lit_fire() or near_warm_camp(),
 		"clothing": wardrobe.warmth(),
@@ -1304,7 +1292,7 @@ func _on_step(_minute: int) -> void:
 	if not is_indoors():
 		_update_trace()
 		_watch_for_finds()
-		_watch_visits()
+		travel._watch_visits()
 	_auto_open_sites()
 	_check_collapse()
 
@@ -1345,7 +1333,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	if not camp.is_empty():
 		camp["fire_minutes"] = 0
 		camp_changed.emit()
-	_regrow_trees()
+	land._regrow_trees()
 	_apply_seasons()
 	weather.check_change(clock.minute)
 	park.start_day()
@@ -1636,7 +1624,7 @@ func wake_lines() -> PackedStringArray:
 	for e: Array in pending_wake:
 		var id: String = e[0]
 		var l := int(e[1])
-		lines.append(content.text("msg_skill_level", {"skill": _skill_name(id), "level": l}))
+		lines.append(content.text("msg_skill_level", {"skill": skills._skill_name(id), "level": l}))
 		var p := skills.perk_at(id, l)
 		if not p.is_empty():
 			lines.append(content.text("msg_skill_perk", {"perk": content.text(p["text"])}))
@@ -3164,13 +3152,13 @@ func _ix_pile(_p: Dictionary) -> bool:
 
 
 func _ix_forage(_p: Dictionary) -> bool:
-	var spot := forage_in_reach()
+	var spot := forage.forage_in_reach()
 	if spot.x >= 0:
-		pick_forage_around(spot)
+		forage.pick_forage_around(spot)
 		return true
-	var source := object_forage_in_reach()
+	var source := forage.object_forage_in_reach()
 	if source.x >= 0:
-		pick_object(source)
+		forage.pick_object(source)
 		return true
 	return false
 
@@ -3422,7 +3410,7 @@ func work_job_spot(id: String, sure: bool = false) -> void:
 	# Building a new piece uses things up, so it asks first (tracker #131).
 	# Short of something, work_spot says what's missing instead.
 	var needs: Dictionary = r.get("needs", {})
-	if not sure and jobs.is_new_piece(id) and needs.keys().all(func(it: String) -> bool: return have(it) >= int(needs[it])):
+	if not sure and jobs.is_new_piece(id) and needs.keys().all(func(it: String) -> bool: return crafting.have(it) >= int(needs[it])):
 		pending_confirm = "build_spot:" + id
 		confirm_requested.emit(pending_confirm, content.text("fx_build_confirm", {"verb": content.text(str(r.get("verb", "fb_verb_repair"))), "what": _lower_first(jobs.piece_name(id)), "needs": jobs.needs_text(needs)}))
 		return
@@ -3503,11 +3491,11 @@ func use_item() -> void:
 	elif row["kind"] == "park_thing":
 		place_park_thing()
 	elif row["kind"] == "placeable" and row.has("lays"):
-		lay_boardwalk()
+		land.lay_boardwalk()
 	elif row["kind"] == "placeable":
 		begin_place()
 	elif row["kind"] == "kit":
-		set_up_kit()
+		crafting.set_up_kit()
 	elif row["kind"] == "page":
 		discover(str(row["find"]))
 	elif item in ["hammer", "axe"] and not is_indoors() and jobs.spot_in_reach(item, outdoor_pos, tuning.num("clearing.reach_tiles")) != "":
@@ -3527,17 +3515,17 @@ func use_item() -> void:
 	elif item == "camera" and not is_indoors() and not in_town:
 		photo_taken.emit(wildlife.take_photo())
 	elif item == "axe":
-		if not obstacle_in_reach("axe").is_empty():
-			_landed(item, clear_obstacle())
+		if not land.obstacle_in_reach("axe").is_empty():
+			_landed(item, land.clear_obstacle())
 		else:
-			var r := chop()
+			var r := land.chop()
 			if bool(r.get("ok", false)):
 				tool_landed.emit(item, r["tile"], "fell")
 	elif item == "saw":
-		_landed(item, clear_obstacle())
+		_landed(item, land.clear_obstacle())
 	elif item == "shovel":
 		var t := ranger_tile() + facing_vector()
-		if bool(dig().get("ok", false)):
+		if bool(land.dig().get("ok", false)):
 			tool_landed.emit(item, t, "dirt")
 	elif family_of(item) == "bedroll":
 		make_camp()
@@ -3795,489 +3783,6 @@ func camp_sleep() -> void:
 		_tell_morning(woke)
 
 
-# --- chopping trees -------------------------------------------------------------
-
-func _is_choppable(t: Vector2i) -> bool:
-	var trees: Array = tuning.value("axe.trees")
-	return trees.has(world.object_at(t)) and not chopped.has(t) and not _kept_trees().has(t)
-
-
-## Trees the axe leaves alone: the dead tree that marks the fork (tuning
-## axe.keep, in the first ring's tiles), though the burn's dead trees are
-## felled (tracker #31).
-var _kept_tree_set: Dictionary = {}
-func _kept_trees() -> Dictionary:
-	if _kept_tree_set.is_empty():
-		for p: Array in tuning.value("axe.keep")["ring_one_tiles"]:
-			_kept_tree_set[world.r1(int(p[0]), int(p[1]))] = true
-		_kept_tree_set[Vector2i(-99999, -99999)] = true   # filled, even if there are none
-	return _kept_tree_set
-
-
-## The tree the axe would hit: the one in front if any, else the nearest in reach.
-func tree_in_reach() -> Vector2i:
-	var reach := tuning.num("axe.reach_tiles")
-	var front := ranger_tile() + facing_vector()
-	if _is_choppable(front) and outdoor_pos.distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
-		return front
-	var best := Vector2i(-1, -1)
-	var best_d := reach
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var t := ranger_tile() + Vector2i(dx, dy)
-			var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-			if d <= best_d and _is_choppable(t):
-				best_d = d
-				best = t
-	return best
-
-
-func _set_chopped(t: Vector2i, day: int) -> void:
-	if day < 0:
-		chopped.erase(t)
-		world.set_cleared(t, false)
-	else:
-		chopped[t] = day
-		world.set_cleared(t, true)
-	tree_changed.emit(t)
-
-
-func chop() -> Dictionary:
-	if is_indoors():
-		return {"ok": false}
-	if _day_off_refuses():
-		return {"ok": false, "reason": "day_off"}
-	if not backpack.has("axe"):
-		message.emit(content.text("msg_chop_need_axe"))
-		return {"ok": false}
-	var t := tree_in_reach()
-	if t.x < 0:
-		message.emit(content.text("msg_no_tree"))
-		return {"ok": false}
-	var extra := int((tuning.value("axe.firewood_extra") as Dictionary).get(world.object_at(t), 0))
-	_set_chopped(t, clock.absolute_day())
-	var n := roundi(skills.value("chop_firewood", tuning.num("axe.firewood"))) + extra
-	var left := backpack.add("firewood", n)
-	needs.spend(tuning.num("axe.energy") * skills.energy_for("chop"))
-	skills.act("chop")
-	message.emit(content.text("msg_chopped", {"n": n}))
-	if left > 0:
-		left = to_ground("firewood", left)
-	work_minutes(tuning.integer("axe.minutes"))
-	_check_collapse()
-	return {"ok": true, "tile": t, "firewood": n}
-
-
-func _regrow_trees() -> void:
-	var days := tuning.integer("axe.regrow_days")
-	var box: Array = tuning.value("movement.ranger_box_tiles")
-	var size := Vector2(float(box[0]), float(box[1]))
-	for t: Vector2i in chopped.keys():
-		if clock.absolute_day() - int(chopped[t]) < days:
-			continue
-		# M0 blocker (Mark's play test): never over trail the ranger dug or
-		# boards laid on the stump; the stump stays a stump under them.
-		if dug.has(t) or boardwalk.has(t):
-			continue
-		# Never grow a tree where the ranger stands or the camp is.
-		var here := Rect2(outdoor_pos - size / 2.0, size)
-		if not is_indoors() and here.intersects(Rect2(Vector2(t), Vector2.ONE)):
-			continue
-		if not camp.is_empty() and (camp["bed"] == t or camp["fire"] == t):
-			continue
-		_set_chopped(t, -1)
-
-
-# --- clearing and building trail ---------------------------------------------
-
-func _reset_land() -> void:
-	for t: Vector2i in cleared.keys():
-		_set_cleared(t, "", false)
-	for t: Vector2i in dug.keys():
-		_set_dug(t, false)
-	for t: Vector2i in placed.keys():
-		placed.erase(t)
-		land_changed.emit(t)
-	for t: Vector2i in boardwalk.keys():
-		_set_boardwalk(t, false)
-	clearing_progress = {}
-
-
-func land_to_dict() -> Dictionary:
-	return {
-		"cleared": cleared.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, cleared[t]]),
-		"progress": clearing_progress.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, clearing_progress[t]]),
-		"dug": dug.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
-		"placed": placed.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, placed[t]["item"], placed[t]["place"]]),
-		"boardwalk": boardwalk.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
-	}
-
-
-func land_from_dict(d: Dictionary) -> void:
-	_reset_land()
-	for e: Array in d.get("cleared", []):
-		_set_cleared(Vector2i(int(e[0]), int(e[1])), str(e[2]), true)
-	for e: Array in d.get("progress", []):
-		clearing_progress[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
-	for e: Array in d.get("dug", []):
-		_set_dug(Vector2i(int(e[0]), int(e[1])), true)
-	for e: Array in d.get("placed", []):
-		var t := Vector2i(int(e[0]), int(e[1]))
-		placed[t] = {"item": str(e[2]), "place": str(e[3])}
-		land_changed.emit(t)
-	for e: Array in d.get("boardwalk", []):
-		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
-	_clear_trees_off_trail()
-
-
-## Saves from before 0.11.11, where a stump regrew over dug trail: the tree
-## comes off the trail again (a stump, as the ranger left it).
-func _clear_trees_off_trail() -> void:
-	var trees: Array = tuning.value("axe.trees")
-	for t: Vector2i in dug.keys() + boardwalk.keys():
-		if trees.has(world.object_at(t)) and not chopped.has(t) and not _kept_trees().has(t):
-			_set_chopped(t, clock.absolute_day())
-
-
-func _obstacle_row_for(kind: String) -> Dictionary:
-	for r: Dictionary in content.rows("obstacles"):
-		if r["object"] == kind:
-			return r
-	return {}
-
-
-## The obstacle covering a tile: {"origin", "id"}, or empty.
-func obstacle_at(t: Vector2i) -> Dictionary:
-	for dx in range(0, 3):
-		var o := t - Vector2i(dx, 0)
-		var kind := world.object_at(o)
-		if kind == "" or cleared.has(o):
-			continue
-		var row := _obstacle_row_for(kind)
-		if row.is_empty():
-			continue
-		var size: Array = world.object_type(kind)["size"]
-		if dx < int(size[0]):
-			return {"origin": o, "id": row["id"]}
-	return {}
-
-
-## The obstacle a tool would work on: the one in front, else the nearest in
-## reach. With a tool given, only obstacles that tool clears.
-func obstacle_in_reach(tool: String = "") -> Dictionary:
-	if is_indoors():
-		return {}
-	var reach := tuning.num("clearing.reach_tiles")
-	var front := ranger_tile() + facing_vector()
-	var best := {}
-	var best_d := INF
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var t := ranger_tile() + Vector2i(dx, dy)
-			var ob := obstacle_at(t)
-			if ob.is_empty():
-				continue
-			if tool != "" and content.row("obstacles", ob["id"])["tool"] != tool:
-				continue
-			var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-			if d > reach + 0.5:
-				continue
-			if t == front:
-				d -= 1.0
-			if d < best_d:
-				best_d = d
-				best = ob
-	return best
-
-
-func _set_cleared(origin: Vector2i, id: String, on: bool) -> void:
-	var kind := world.object_at(origin)
-	var size: Array = world.object_type(kind).get("size", [1, 1]) if kind != "" else [1, 1]
-	for dy in int(size[1]):
-		for dx in int(size[0]):
-			world.set_cleared(origin + Vector2i(dx, dy), on)
-	if on:
-		cleared[origin] = id
-	else:
-		cleared.erase(origin)
-	clearing_progress.erase(origin)
-	land_changed.emit(origin)
-
-
-## One action on the obstacle in reach. Each obstacle needs its own tool and
-## takes its set number of actions, each costing time and energy.
-func clear_obstacle() -> Dictionary:
-	if _day_off_refuses():
-		return {"ok": false, "reason": "day_off"}
-	var ob := obstacle_in_reach()
-	if ob.is_empty():
-		message.emit(content.text("msg_nothing_to_clear"))
-		return {"ok": false, "reason": "nothing"}
-	var row := content.row("obstacles", ob["id"])
-	var what := content.text(row["name"])
-	var tool: String = row["tool"]
-	if not backpack.has(tool):
-		message.emit(content.text("msg_clear_need_tool", {"tool": content.item_name(tool).to_lower(), "what": what}))
-		return {"ok": false, "reason": "no_tool"}
-	var key := "clearing." + str(ob["id"])
-	var origin: Vector2i = ob["origin"]
-	var done := int(clearing_progress.get(origin, 0)) + 1
-	# Each obstacle's experience: a cut at a fallen trunk, or clearing brush.
-	var action := "trunk_chop" if ob["id"] == "fallen_trunk" else "clear_brush"
-	var total := tuning.integer(key + ".actions")
-	if ob["id"] == "fallen_trunk":
-		total = roundi(skills.value("trunk_actions", total))
-	total = maxi(1, total)
-	needs.spend(tuning.num(key + ".energy") * skills.energy_for(action))
-	var finished := done >= total
-	if ob["id"] == "fallen_trunk":
-		skills.act(action)
-	if finished:
-		_set_cleared(origin, ob["id"], true)
-		if ob["id"] != "fallen_trunk":
-			skills.act(action)
-		message.emit(content.text("msg_cleared", {"what": what}))
-		var gives: Dictionary = row.get("gives", {})
-		for item: String in gives:
-			var over := backpack.add(item, int(gives[item]))
-			if over > 0:
-				to_ground(item, over)
-	else:
-		clearing_progress[origin] = done
-		message.emit(content.text("msg_clear_progress", {"what": what, "done": done, "total": total}))
-	var minutes := float(tuning.integer(key + ".minutes"))
-	if ob["id"] == "brush":
-		minutes = skills.value("brush_minutes", minutes)
-	if minutes > 0.0:
-		work_minutes(roundi(minutes))
-	_check_collapse()
-	return {"ok": true, "id": ob["id"], "origin": origin, "done": done, "total": total, "cleared": finished}
-
-
-func can_dig(t: Vector2i) -> bool:
-	if not world.in_bounds(t) or world.is_solid(t) or dug.has(t):
-		return false
-	if jobs.spot_blocks_dig(t):
-		return false
-	var diggable: Array = tuning.value("trail.diggable")
-	if not diggable.has(world.ground_at(t)):
-		return false
-	if not camp.is_empty() and (camp["bed"] == t or camp["fire"] == t):
-		return false
-	return true
-
-
-func _set_dug(t: Vector2i, on: bool) -> void:
-	if on:
-		dug[t] = true
-		world.set_ground(t, "trail")
-	else:
-		dug.erase(t)
-		world.set_ground(t, "")
-	map.touch(t)
-	land_changed.emit(t)
-
-
-## Digs the faced tile (and more, if tuned) into trail.
-func dig() -> Dictionary:
-	if is_indoors():
-		return {"ok": false}
-	if _day_off_refuses():
-		return {"ok": false, "reason": "day_off"}
-	if not backpack.has("shovel"):
-		message.emit(content.text("msg_dig_need_shovel"))
-		return {"ok": false, "reason": "no_tool"}
-	var made: Array[Vector2i] = []
-	var t := ranger_tile() + facing_vector()
-	if park.diggings.has(t):
-		park.fill_digging(t)
-		message.emit(content.text("msg_badger_dig_filled"))
-		work_minutes(tuning.integer("trail.minutes"))
-		return {"ok": true, "tiles": [t]}
-	# Something buried here comes up first.
-	if forage.magic_at(t) != "" and forage.has_magic(t, clock.absolute_day(), forage_ctx()):
-		return dig_up(t)
-	# Phase 6a: the shovel on trail widens it to cart trail.
-	if world.ground_at(t) in ["trail", "boards"] and not vehicles.is_cart_trail(t):
-		var wide := vehicles.widen(t, facing_vector())
-		if wide.is_empty():
-			message.emit(content.text("msg_cant_dig"))
-			return {"ok": false, "reason": "here"}
-		needs.spend(tuning.num("trail.energy") * skills.value("dig_energy", 1.0) * skills.energy_for("dig_tile"))
-		skills.act("dig_tile", wide.size())
-		message.emit(content.text("fb_widened"))
-		work_minutes(tuning.integer("trail.minutes"))
-		_check_collapse()
-		return {"ok": true, "tiles": wide}
-	for i in dig_tiles():
-		if not can_dig(t):
-			break
-		_set_dug(t, true)
-		made.append(t)
-		t += facing_vector()
-	if made.is_empty():
-		message.emit(content.text("msg_cant_dig"))
-		return {"ok": false, "reason": "here"}
-	needs.spend(tuning.num("trail.energy") * skills.value("dig_energy", 1.0) * skills.energy_for("dig_tile"))
-	skills.act("dig_tile", made.size())
-	message.emit(content.text("msg_dug"))
-	work_minutes(tuning.integer("trail.minutes"))
-	_check_collapse()
-	return {"ok": true, "tiles": made}
-
-
-# --- trail travel --------------------------------------------------------------
-
-## The places trail travel can reach: the station and every site found.
-## {id: door point}.
-func travel_places() -> Dictionary:
-	var out := {"ranger_station": door_front("ranger_station")}
-	for r: Dictionary in content.rows("sites"):
-		if jobs.travel_open.has(r["id"]):
-			out[r["id"]] = site_door(r["id"])
-	if jobs.travel_open.has("bridge"):
-		out["bridge"] = world.spawn("bridge")
-	return out
-
-
-func travel_name(id: String) -> String:
-	if id == "ranger_station":
-		return content.text("ui_place_station")
-	if id == "bridge":
-		return content.text("ui_place_bridge_end")
-	if not content.has("sites", id):
-		return id
-	return content.text(content.row("sites", id)["name"])
-
-
-## Counts an arrival each time the ranger comes to a place after being well
-## away from it.
-func _watch_visits() -> void:
-	var places := travel_places()
-	if _near_place != "" and places.has(_near_place) and outdoor_pos.distance_to(places[_near_place]) > tuning.num("travel.leave_radius_tiles"):
-		_near_place = ""
-	for id: String in places:
-		if id != _near_place and outdoor_pos.distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
-			_near_place = id
-			visits[id] = int(visits.get(id, 0)) + 1
-			break
-
-
-## The ground a trail search sees: a badgers' digging is still the trail, a
-## hole to fill and not a break that cuts every site past it off (tracker #163).
-func trail_ground_at(t: Vector2i) -> String:
-	var g := world.ground_at(t)
-	if g == "dug_earth" and park.diggings.has(t):
-		return "trail"
-	return g
-
-
-## Steps along trail, boardwalk and short fords from tile a to every trail
-## tile it joins: {tile: steps}. The same ground site_reached walks on.
-func _trail_steps_from(a: Vector2i) -> Dictionary:
-	var grounds: Array = tuning.value("sites.reach_grounds")
-	var ford_max := tuning.integer("sites.ford_max_tiles")
-	var steps := {a: 0}
-	var run := {a: 0}
-	var queue: Array[Vector2i] = [a]
-	var head := 0
-	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-	while head < queue.size():
-		var t := queue[head]
-		head += 1
-		for d in dirs:
-			var n := t + d
-			if steps.has(n) or world.is_solid(n):
-				continue
-			var g := trail_ground_at(n)
-			var r := 0
-			if g == "shallows":
-				r = int(run[t]) + 1
-				if r > ford_max:
-					continue
-			elif not grounds.has(g):
-				continue
-			steps[n] = int(steps[t]) + 1
-			run[n] = r
-			queue.append(n)
-	return steps
-
-
-## The trail tile under or right beside the ranger, or (-1, -1).
-func _trail_start() -> Vector2i:
-	var grounds: Array = tuning.value("sites.reach_grounds")
-	var here := ranger_tile()
-	for d: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		if grounds.has(world.ground_at(here + d)) and not world.is_solid(here + d):
-			return here + d
-	return Vector2i(-1, -1)
-
-
-func travel_minutes_per_tile() -> float:
-	var game_min_per_sec := tuning.num("time.minutes_per_step") / tuning.num("time.real_seconds_per_step")
-	return game_min_per_sec / tuning.num("movement.trail_speed_tiles") * tuning.num("travel.time_mult")
-
-
-## Where the ranger can walk the trail to from here, in one go:
-## [{id, label, minutes}]. Only from the trail, outdoors, to places arrived at
-## often enough and joined to here by trail. Empty when none.
-func travel_options() -> Array:
-	var out := []
-	if is_indoors() or survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
-		return out
-	var start := _trail_start()
-	if start.x < 0:
-		return out
-	var steps := _trail_steps_from(start)
-	var places := travel_places()
-	for id: String in places:
-		if outdoor_pos.distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
-			continue
-		# Trail travel reaches a place when trail comes within a few tiles of
-		# its door, as a site counts as joined (tracker #15).
-		var door := Vector2i(places[id])
-		var best := -1
-		var r := tuning.integer("sites.spot_reach_tiles")
-		for dy in range(-r, r + 1):
-			for dx in range(-r, r + 1):
-				var t := door + Vector2i(dx, dy)
-				if steps.has(t) and Vector2(t).distance_to(Vector2(door)) <= r and (best < 0 or int(steps[t]) < best):
-					best = int(steps[t])
-		if best < 0:
-			continue
-		var minutes := roundi(best * travel_minutes_per_tile())
-		out.append({"id": id, "label": content.text("ui_travel_to", {"name": travel_name(id), "time": content.text("ui_hours_minutes", {"h": minutes / 60, "m": minutes % 60})}), "minutes": minutes})
-	out = _travel_short_list(out, places)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
-	return out
-
-
-## Walks the trail to a place in one go: the time passes and the walk tires
-## the ranger as walking does; the way is not seen again.
-func travel_to(id: String) -> bool:
-	var opt := {}
-	for o: Dictionary in travel_options():
-		if o["id"] == id:
-			opt = o
-	if opt.is_empty():
-		message.emit(content.text("msg_travel_cant"))
-		return false
-	if wellbeing.turns_back(outdoor_pos, travel_places()[id]):
-		message.emit(wellbeing.pick("day_off", "turn_back"))
-		return false
-	outdoor_pos = travel_places()[id]
-	facing = FACING_DOWN
-	_near_place = id
-	_traveling = true
-	pass_minutes(int(opt["minutes"]))
-	_traveling = false
-	_update_trace()
-	traveled.emit()
-	message.emit(content.text("msg_traveled", {"name": travel_name(id)}))
-	_check_collapse()
-	return true
-
-
 # --- dropping and throwing away ------------------------------------------------
 
 ## What won't fit in the backpack lands on the ground where the ranger
@@ -4386,452 +3891,6 @@ func tidy_piles() -> void:
 	piles_changed.emit()
 
 
-# --- crafting (phase 2b) ---------------------------------------------------------
-
-## The recipes listed at a station: anywhere (the Crafting page), workbench
-## (everything but cooking) or fire.
-func recipes_at(station: String) -> Array:
-	return content.rows("recipes").filter(func(r: Dictionary) -> bool:
-		if station == "workbench":
-			return r["station"] == "workbench" or r["station"] == "anywhere"
-		# More Food: the stove's own recipes aren't for a campfire.
-		if station == "fire" and food.hidden_here(r):
-			return false
-		return r["station"] == station)
-
-
-## In a building with a workbench (the station's, or one set up from a kit).
-func at_workbench() -> bool:
-	return is_indoors() and not (interiors[location] as InteriorLayout).find("workbench").is_empty()
-
-
-## The building's chest, when its things count for making: at a workbench or a
-## lit stove inside that building. Otherwise null.
-func craft_chest() -> Inventory:
-	if not is_indoors() or not structures.chests.has(location):
-		return null
-	if at_workbench() or can_cook_here():
-		return structures.chests[location]
-	return null
-
-
-## The workbench's own small box in this building, when the ranger is at a
-## workbench; otherwise null. Made things go in it when the backpack is
-## full, and what is in it counts for making (tracker #4).
-func bench_box() -> Inventory:
-	if not at_workbench():
-		return null
-	if not bench_boxes.has(location):
-		bench_boxes[location] = Inventory.new(content, tuning.integer("storage.bench_slots"))
-	return bench_boxes[location]
-
-
-## Every container in reach while inside a building (Talking and Favors
-## spec): its chests, the workbench's box and the supply shelf, wherever
-## the ranger stands in the room. Outdoors, none.
-func stores_in_reach() -> Array[Inventory]:
-	var out: Array[Inventory] = []
-	if in_town:
-		return out
-	# Site Jobs Rework: outdoors, a site's supply crate nearby is at hand.
-	if not is_indoors():
-		for inv: Inventory in park.crates_near(outdoor_pos, tuning.num("site_jobs.crate_reach_tiles")).values():
-			out.append(inv)
-		return out
-	if structures.chests.has(location):
-		out.append(structures.chests[location])
-	var layout: InteriorLayout = interiors.get(location, null)
-	if layout != null:
-		for f: Dictionary in layout.furniture:
-			if f.has("store") and structures.chests.has(str(f["store"])) and not out.has(structures.chests[str(f["store"])]):
-				out.append(structures.chests[str(f["store"])])
-	if bench_boxes.has(location):
-		out.append(bench_boxes[location])
-	if structures.shelves.has(location):
-		out.append(structures.shelves[location])
-	# More Food: the station's pantry, wherever the ranger stands inside.
-	if location == Home.STATION:
-		out.append(home.pantry)
-	return out
-
-
-## How many of an item are at hand: the backpack, and inside a building
-## every container there, without moving anything.
-func have(item: String) -> int:
-	# More Food: "any deli sandwich" counts each kind.
-	var group := food.members(item)
-	if not group.is_empty():
-		var g := 0
-		for m: String in group:
-			g += have(m)
-		return g
-	var n := backpack.count(item)
-	for inv: Inventory in stores_in_reach():
-		n += inv.count(item)
-	return n
-
-
-func has_tool(family: String) -> bool:
-	if backpack.find_family(family) >= 0:
-		return true
-	for inv: Inventory in stores_in_reach():
-		if inv.find_family(family) >= 0:
-			return true
-	return false
-
-
-## Takes n of an item: from the backpack first, then the workbench's box,
-## then the room's other containers.
-func _take(item: String, n: int) -> void:
-	var group := food.members(item)
-	if not group.is_empty():
-		var want := n
-		for m: String in group:
-			var k := mini(want, have(m))
-			if k > 0:
-				_take(m, k)
-				want -= k
-		return
-	var left := n
-	var from: Array = [backpack, bench_box()]
-	# More Food: cooking in the station uses the pantry first.
-	if location == Home.STATION:
-		from.push_front(home.pantry)
-	from.append_array(stores_in_reach())
-	for inv: Inventory in from:
-		if inv == null or left <= 0:
-			continue
-		var k := mini(left, inv.count(item))
-		if k > 0:
-			inv.remove(item, k)
-			left -= k
-
-
-## Whether the ranger can make things of this station here.
-func station_ok(station: String) -> bool:
-	match station:
-		"anywhere":
-			return true
-		"workbench":
-			return at_workbench()
-		"fire":
-			return can_cook_here()
-	return false
-
-
-## The magic slot a recipe shows: the variant whose ingredient the ranger has
-## had the idea for, or {}. The slot is invisible until then.
-func slot_variant(recipe_id: String) -> Dictionary:
-	for v: Dictionary in content.rows("magic_variants"):
-		if v["recipe"] == recipe_id and ideas_had.has(v["ingredient"]):
-			return v
-	return {}
-
-
-## "" if the recipe can be made now, or the text id saying why not.
-func craft_problem(recipe_id: String) -> String:
-	if not recipes_known.has(recipe_id):
-		return "msg_craft_missing"
-	var r := content.row("recipes", recipe_id)
-	if bool(r.get("once", false)) and _made_once(recipe_id):
-		return "msg_craft_missing"
-	if not station_ok(r["station"]):
-		return "msg_cook_need_fire" if r["station"] == "fire" else "msg_craft_need_workbench"
-	if food.hidden_here(r):
-		return "msg_cook_need_stove"
-	if r.has("tool") and not has_tool(str(r["tool"])):
-		return "msg_craft_need_tool"
-	if r.has("refit"):
-		var v := slot_variant(recipe_id)
-		if v.is_empty() or not has_tool(str(r["refit"])) or have(v["ingredient"]) < 1:
-			return "msg_craft_missing"
-		return ""
-	for k: String in r["inputs"]:
-		if have(k) < int(r["inputs"][k]):
-			return "msg_craft_missing"
-	var res: Dictionary = r["result"]
-	if res.has("item"):
-		# Room is counted after the inputs leave the backpack.
-		var after := Inventory.new(content, backpack.size())
-		after.from_array(backpack.to_array())
-		for k: String in r["inputs"]:
-			after.remove(k, mini(int(r["inputs"][k]), after.count(k)))
-		var box := bench_box()
-		if after.room_for(res["item"]) < int(res["count"]) and (box == null or box.room_for(res["item"]) < int(res["count"])):
-			return "msg_backpack_full"
-	return ""
-
-
-func _made_once(recipe_id: String) -> bool:
-	return recipe_id == "pack_frame" and pack_frame
-
-
-## What a recipe needs and what is at hand: {name, inputs, can}.
-func recipe_status(recipe_id: String) -> Dictionary:
-	var r := content.row("recipes", recipe_id)
-	var inputs := []
-	for k: String in r["inputs"]:
-		inputs.append({"item": k, "need": int(r["inputs"][k]), "have": have(k)})
-	return {"name": content.text(r["name"]), "inputs": inputs, "can": craft_problem(recipe_id) == ""}
-
-
-func recipe_line(recipe_id: String) -> String:
-	var st := recipe_status(recipe_id)
-	var parts: PackedStringArray = []
-	for e: Dictionary in st["inputs"]:
-		parts.append(content.text("ui_recipe_input", {"name": content.item_name(e["item"]), "have": e["have"], "need": e["need"]}))
-	return content.text("ui_recipe_line", {"name": st["name"], "inputs": ", ".join(parts)})
-
-
-## Makes a recipe here. A refit takes the ranger's tool and the magical
-## ingredient in its slot, and gives back the changed tool in the same place.
-## Making anything takes the tuned time and no energy.
-func craft(recipe_id: String) -> bool:
-	if not content.has("recipes", recipe_id):
-		return false
-	var why := craft_problem(recipe_id)
-	var r := content.row("recipes", recipe_id)
-	if why != "":
-		message.emit(content.text(why, {"tool": content.item_name(str(r.get("tool", "saw"))).to_lower()}))
-		return false
-	# First Days: carving the sign opens the naming card; the board is used
-	# once a name is carved (FirstDays.carve).
-	if str((r["result"] as Dictionary).get("effect", "")) == "carve_sign":
-		first.hint("carve")
-		first.naming_requested.emit()
-		return true
-	_hold_ideas = true
-	if r.has("refit"):
-		var v := slot_variant(recipe_id)
-		var family: String = r["refit"]
-		_take(v["ingredient"], 1)
-		var inv := backpack
-		var i := backpack.find_family(family)
-		for other: Inventory in stores_in_reach():
-			if i < 0 and other != null:
-				inv = other
-				i = inv.find_family(family)
-		inv.replace_at(i, v["result"])
-		message.emit(content.text("msg_refitted", {"tool": content.item_name(family).to_lower(), "ingredient": content.item_name(v["ingredient"]).to_lower()}))
-	else:
-		for k: String in r["inputs"]:
-			_take(k, int(r["inputs"][k]))
-		var res: Dictionary = r["result"]
-		if str(res.get("effect", "")) == "pack_frame":
-			_set_pack_frame(true)
-			message.emit(content.text("msg_pack_frame"))
-		else:
-			var name := content.item_name(res["item"]).to_lower()
-			var left := backpack.add(res["item"], int(res["count"]))
-			if left > 0 and bench_box() != null:
-				# The backpack is full: what is left goes in the bench's box.
-				bench_box().add(res["item"], left)
-				# A meal made with a full pack: eat it now, or leave it in
-				# the box (tracker #109: the pancakes seemed to vanish).
-				if content.has("foods", str(res["item"])):
-					_cooked_full = str(res["item"])
-				else:
-					message.emit(content.text("msg_crafted_to_box", {"item": name}))
-			elif left > 0:
-				# Nowhere else: on the ground, never lost.
-				to_ground(str(res["item"]), left)
-			else:
-				message.emit(content.text("msg_cooked" if r["station"] == "fire" else "msg_crafted", {"item": name}))
-	_hold_ideas = false
-	if r["station"] == "fire":
-		skills.act("cook")
-		_cooked_7b(r)
-		food.on_cooked(r)
-	elif r["station"] == "workbench":
-		skills.act("workbench")
-	_check_ideas()
-	work_minutes(tuning.integer("crafting.minutes"))
-	_check_collapse()
-	if _cooked_full != "":
-		var item := _cooked_full
-		_cooked_full = ""
-		var nm := content.item_name(item).to_lower()
-		choice_requested.emit("cooked_full:" + item, content.text("cook_full_title", {"item": nm}), [
-			{"id": "eat", "label": content.text("cook_full_drink" if is_drink(item) else "cook_full_eat", {"item": nm})},
-			{"id": "", "label": content.text("cook_full_leave")}])
-	return true
-
-
-var _cooked_full: String = ""   # a meal that went in the workbench box, to offer eating
-
-
-## The pack frame: the backpack grows to its tuned size, keeping every item.
-## How many backpack slots the item bar shows, and number keys reach.
-func bar_slots() -> int:
-	return mini(tuning.integer("storage.bar_slots"), backpack.size())
-
-
-## A pack bought at the Outfitters (0.9.6): "frame" or "expedition".
-func buy_pack(kind: String) -> void:
-	if kind == "expedition":
-		expedition_pack = true
-	_set_pack_frame(true)
-
-
-func _set_pack_frame(on: bool) -> void:
-	pack_frame = on
-	var n := tuning.integer("crafting.pack_frame_slots") if on else tuning.integer("storage.backpack_slots")
-	if on and expedition_pack:
-		n = tuning.integer("storage.expedition_pack_slots")
-	if backpack.size() != n:
-		if n < backpack.size():
-			backpack.clear()
-		backpack.resize(n)
-		selected_slot = mini(selected_slot, n - 1)
-		backpack_grew.emit()
-
-
-## The choices at a station: [{id, label, enabled}]. A refit shows its magic
-## slot, marked with a question mark; the game never says what it will do.
-## At a fire, adding firewood comes first.
-func recipe_options(station: String) -> Array:
-	var out := []
-	if station == "fire":
-		out.append({"id": "#firewood", "label": content.text("ui_add_firewood", {"n": backpack.count("firewood")}), "enabled": backpack.has("firewood")})
-	# The Crafting page (K) lists every recipe known, wherever it is made; a
-	# workbench or fire lists its own.
-	var rows: Array = content.rows("recipes") if station == "anywhere" else recipes_at(station)
-	if station == "workbench":
-		var box := bench_box()
-		out.append({"id": "#bench_box", "label": content.text("ui_bench_box", {"n": box.size() - box.slots.filter(func(x: Dictionary) -> bool: return x.is_empty()).size(), "m": box.size()}), "enabled": true})
-	# Only recipes the ranger knows are shown: a new one is told in a pop-up
-	# when it is learned (tracker #4).
-	for r: Dictionary in rows:
-		var id: String = r["id"]
-		if not recipes_known.has(id):
-			continue
-		var can := craft_problem(id) == ""
-		var label := ""
-		if r.has("refit"):
-			var v := slot_variant(id)
-			if v.is_empty():
-				continue
-			var tool := content.text("ui_recipe_input", {"name": content.item_name(r["refit"]), "have": 1 if has_tool(r["refit"]) else 0, "need": 1})
-			label = content.text("ui_slot_option", {"name": content.text(r["name"]), "inputs": tool, "ingredient": content.item_name(v["ingredient"]), "have": have(v["ingredient"])})
-		else:
-			label = recipe_line(id)
-			if r.has("tool") and not has_tool(str(r["tool"])):
-				label += " " + content.text("ui_needs_tool", {"tool": content.item_name(r["tool"]).to_lower()})
-			if bool(r.get("once", false)) and _made_once(id):
-				label += " " + content.text("ui_made_once")
-		if not station_ok(r["station"]):
-			label += " " + content.text("ui_made_at_" + str(r["station"]))
-		if content.has("text", "recipe_use_" + id):
-			label += "\n" + content.text("ui_recipe_use", {"use": content.text("recipe_use_" + id)})
-		out.append({"id": id, "label": label, "enabled": can})
-	return out
-
-
-## How a recipe not yet known is learned, in a few words, or "" to keep it
-## out of the lists (magic refits, and anything made with a magical
-## ingredient, stay unseen until found).
-func learn_hint(recipe_id: String) -> String:
-	var r := content.row("recipes", recipe_id)
-	if r.has("refit"):
-		return ""
-	for k: String in r["inputs"]:
-		if str(content.row("items", k).get("kind", "")) == "magic":
-			return ""
-	match str(r["learned"]):
-		"skill":
-			for s: Dictionary in content.rows("skills"):
-				for p: Dictionary in s.get("perks", []):
-					if (p.get("recipes", []) as Array).has(recipe_id):
-						return content.text("ui_learn_skill", {"skill": content.text(s["name"]), "level": int(p["level"])})
-		"book":
-			for b: Dictionary in content.rows("ranger_books"):
-				if str(b.get("teaches", "")) == recipe_id:
-					return content.text("ui_learn_book", {"book": b["title"]})
-		"person":
-			if content.has("townsfolk", str(r.get("teacher", ""))):
-				return content.text("ui_learn_person", {"name": shops.first_name(str(r["teacher"]))})
-		"idea":
-			for idea: Dictionary in content.rows("ideas"):
-				if (idea["recipes"] as Array).has(recipe_id):
-					if idea.has("item"):
-						return content.text("ui_learn_idea", {"item": content.item_name(idea["item"]).to_lower()})
-					return content.text("ui_learn_idea_" + str(idea["id"]))
-	return ""
-
-
-## Acts on one choice from recipe_options.
-func choose_recipe(option_id: String) -> bool:
-	if option_id == "#bench_box":
-		storage_opened.emit(content.text("ui_bench_box_title"), bench_box())
-		return true
-	if option_id.begins_with("#") and option_id != "#firewood":
-		return false
-	if option_id == "#firewood":
-		return feed_stove() if is_indoors() else feed_campfire()
-	return craft(option_id)
-
-
-## Sets up a workbench kit inside a repaired cabin or tower that has none.
-func set_up_kit() -> bool:
-	var ok := is_indoors() and structures.is_open(location) and ["cabin", "tower"].has(str(content.row("structures", location)["kind"]))
-	if ok:
-		var layout: InteriorLayout = interiors[location]
-		ok = backpack.has("workbench_kit") and layout.set_up_workbench()
-		if ok:
-			var spot := layout.furniture_rect(layout.find("workbench"))
-			if spot.has_point(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
-				interior_pos = layout.entry
-	if not ok:
-		message.emit(content.text("msg_kit_bad_place"))
-		return false
-	backpack.remove("workbench_kit", 1)
-	kits_set[location] = true
-	location_changed.emit(location)
-	message.emit(content.text("msg_kit_set_up"))
-	return true
-
-
-func _set_kits(kits: Dictionary) -> void:
-	kits_set = {}
-	for id: String in interiors:
-		(interiors[id] as InteriorLayout).remove_kit_workbench()
-	for id: String in kits:
-		if interiors.has(id) and (interiors[id] as InteriorLayout).set_up_workbench():
-			kits_set[id] = true
-
-
-## Lays a stretch of boardwalk on the faced tile, on boggy ground or shallows.
-## It counts as trail.
-func lay_boardwalk() -> bool:
-	if is_indoors() or _day_off_refuses():
-		return false
-	var t := ranger_tile() + facing_vector()
-	var on: Array = tuning.value("trail.boardwalk_on")
-	if not world.in_bounds(t) or world.is_solid(t) or boardwalk.has(t) or not on.has(world.ground_at(t)) or forage.magic_at(t) != "":
-		message.emit(content.text("msg_boardwalk_bad_spot"))
-		return false
-	if not backpack.remove("boardwalk", 1):
-		return false
-	_set_boardwalk(t, true)
-	needs.spend(tuning.num("trail.boardwalk_energy") * skills.energy_for("boardwalk"))
-	skills.act("boardwalk")
-	message.emit(content.text("msg_boardwalk_laid"))
-	work_minutes(tuning.integer("trail.boardwalk_minutes"))
-	_check_collapse()
-	return true
-
-
-func _set_boardwalk(t: Vector2i, on: bool) -> void:
-	if on:
-		boardwalk[t] = true
-		world.set_ground(t, "boards")
-	else:
-		boardwalk.erase(t)
-		world.set_ground(t, "")
-	map.touch(t)
-	land_changed.emit(t)
-
-
 # --- signs and trail markers -----------------------------------------------------
 
 ## Places a sign can name: the station, every site found and every place
@@ -4903,7 +3962,7 @@ func place_problem(t: Vector2i, item: String) -> String:
 		return "msg_place_need_hammer"
 	if not world.in_bounds(t) or world.is_solid(t) or placed.has(t):
 		return "msg_place_bad_spot"
-	if world.object_at(t) != "" and not cleared.has(t) and not chopped.has(t):
+	if world.object_at(t) != "" and not land.cleared.has(t) and not land.chopped.has(t):
 		return "msg_place_bad_spot"
 	if not camp.is_empty() and (camp["bed"] == t or camp["fire"] == t):
 		return "msg_place_bad_spot"
@@ -4996,7 +4055,7 @@ func _register_choice_answers() -> void:
 	c.add("grocer", "shops", _ch_grocer)
 	c.add("specialty", "skills", func(q: Dictionary, o: String) -> void:
 		if o != "":
-			choose_specialty(q["arg"].get_slice(":", 0), o))
+			skills.choose_specialty(q["arg"].get_slice(":", 0), o))
 	c.add("fest", "festivals", func(q: Dictionary, o: String) -> void:
 		if o != "":
 			answer_festival(q["kind"], o))
@@ -5079,9 +4138,9 @@ func _ch_pc_card(_q: Dictionary, o: String) -> void:
 
 func _ch_cooked_full(q: Dictionary, o: String) -> void:
 	var item: String = q["arg"]
-	if o == "eat" and bench_box() != null:
-		eat(item, bench_box())
-	elif bench_box() != null:
+	if o == "eat" and crafting.bench_box() != null:
+		eat(item, crafting.bench_box())
+	elif crafting.bench_box() != null:
 		message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
 
 
@@ -5504,7 +4563,7 @@ func trail_joins(a: Vector2i, b: Vector2i, margin: int) -> bool:
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var box := Rect2i(Vector2i(mini(a.x, b.x), mini(a.y, b.y)), Vector2i(absi(a.x - b.x) + 1, absi(a.y - b.y) + 1)).grow(margin)
 	var ok := false
-	if grounds.has(trail_ground_at(a)) and not world.is_solid(a):
+	if grounds.has(travel.trail_ground_at(a)) and not world.is_solid(a):
 		var seen := {a: true}
 		var queue: Array[Vector2i] = [a]
 		var head := 0
@@ -5515,7 +4574,7 @@ func trail_joins(a: Vector2i, b: Vector2i, margin: int) -> bool:
 				var n := t + d
 				if seen.has(n) or not box.has_point(n) or world.is_solid(n):
 					continue
-				var g := trail_ground_at(n)
+				var g := travel.trail_ground_at(n)
 				if not grounds.has(g) and g != "shallows":
 					continue
 				seen[n] = true
@@ -5557,7 +4616,7 @@ func trail_reach_near(from: Vector2, to: Vector2, r: int) -> bool:
 func _trail_reach_from(a: Vector2i) -> Dictionary:
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var ford_max := tuning.integer("sites.ford_max_tiles")
-	if world.is_solid(a) or not grounds.has(trail_ground_at(a)):
+	if world.is_solid(a) or not grounds.has(travel.trail_ground_at(a)):
 		return {}
 	var best := {a: 0}   # tile -> fewest shallows waded in a row to get there
 	var queue: Array = [[a, 0]]
@@ -5571,7 +4630,7 @@ func _trail_reach_from(a: Vector2i) -> Dictionary:
 			var n := t + d
 			if world.is_solid(n):
 				continue
-			var g := trail_ground_at(n)
+			var g := travel.trail_ground_at(n)
 			var r := 0
 			if g == "shallows":
 				r = run + 1
@@ -5790,457 +4849,6 @@ func map_location(landmark_id: String) -> void:
 	_check_collapse()
 
 
-# --- foraging (phase 2b) ---------------------------------------------------------
-
-func forage_ctx() -> Dictionary:
-	return {"night": is_night(), "weather": current_weather()}
-
-
-func magic_regrow_mult() -> float:
-	return skills.value("magic_regrow", 1.0)
-
-
-## True when a spot shows something to pick: ground forage grown and not yet
-## picked, or a magical ingredient there under its own conditions. Buried
-## things never show.
-func forage_showing(t: Vector2i) -> bool:
-	if is_indoors():
-		return false
-	var today := clock.absolute_day()
-	var id := forage.magic_at(t)
-	if id != "":
-		if str(content.row("forage", id).get("source", "")) == "buried":
-			return false
-		return forage.has_magic(t, today, forage_ctx(), magic_regrow_mult())
-	return forage.has_ground_now(t, today)
-
-
-## The showing spot in reach: the one in front, else the nearest; (-1, -1) if none.
-func forage_in_reach() -> Vector2i:
-	if is_indoors():
-		return Vector2i(-1, -1)
-	var reach := tuning.num("forage.reach_tiles")
-	var front := ranger_tile() + facing_vector()
-	if forage_showing(front) and outdoor_pos.distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
-		return front
-	var best := Vector2i(-1, -1)
-	var best_d := reach
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var t := ranger_tile() + Vector2i(dx, dy)
-			if not forage.spots.has(t) and forage.magic_at(t) == "":
-				continue
-			var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-			if d <= best_d and forage_showing(t):
-				best_d = d
-				best = t
-	return best
-
-
-## Picks a spot: one of its item, or two on a double pick (Foraging 4 and the
-## Gatherer). A magical ingredient is logged as a find the first time.
-## The forage under the mouse (p, in tiles) when the ranger can reach it:
-## a ground spot or a bush with fruit, within the gathering radius of the
-## ranger. (-1, -1) when there is none, or it is too far (tracker #8).
-func forage_at(p: Vector2) -> Vector2i:
-	if is_indoors():
-		return Vector2i(-1, -1)
-	var t := Vector2i(floori(p.x), floori(p.y))
-	if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) > tuning.num("forage.pick_radius_tiles"):
-		return Vector2i(-1, -1)
-	if (forage.spots.has(t) or forage.magic_at(t) != "") and forage_showing(t):
-		return t
-	if not object_forage_ready(t).is_empty():
-		return t
-	return Vector2i(-1, -1)
-
-
-## Picks the forage the mouse clicked on, by the same rules as X: a ground
-## spot gathers everything close by, a bush gives its fruit.
-func pick_at(t: Vector2i) -> Dictionary:
-	if pending_confirm != "":
-		return {"ok": false}
-	if forage.spots.has(t) or forage.magic_at(t) != "":
-		return pick_forage_around(t)
-	return pick_object(t)
-
-
-## Picks the spot in reach and every other spot showing within the tuned
-## radius, nearest first, told in one line.
-func pick_forage_around(first: Vector2i) -> Dictionary:
-	var r := tuning.num("forage.pick_radius_tiles")
-	var tiles: Array[Vector2i] = [first]
-	var reach := ceili(r)
-	for dy in range(-reach, reach + 1):
-		for dx in range(-reach, reach + 1):
-			var t := ranger_tile() + Vector2i(dx, dy)
-			if t == first or (not forage.spots.has(t) and forage.magic_at(t) == ""):
-				continue
-			if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage_showing(t):
-				tiles.append(t)
-	tiles.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		if a == first or b == first:
-			return a == first and b != first
-		return outdoor_pos.distance_squared_to(Vector2(a)) < outdoor_pos.distance_squared_to(Vector2(b)))
-	if tiles.size() == 1:
-		return pick_forage(first)
-	var got := {}
-	var order: Array[String] = []
-	var full := false
-	for t in tiles:
-		var res := pick_forage(t, true)
-		if not bool(res["ok"]):
-			full = res["reason"] == "full"
-			if full:
-				break
-			continue
-		if not got.has(res["item"]):
-			order.append(res["item"])
-		got[res["item"]] = int(got.get(res["item"], 0)) + int(res["count"])
-	if order.is_empty():
-		if full:
-			message.emit(content.text("msg_backpack_full"))
-		return {"ok": false, "reason": "full" if full else "nothing"}
-	var parts: PackedStringArray = []
-	for item in order:
-		parts.append(content.text("msg_picked_part", {"n": got[item], "item": content.item_name(item).to_lower()}))
-	message.emit(content.text("msg_picked_many_full" if full else "msg_picked_many", {"list": ", ".join(parts)}))
-	return {"ok": true, "items": got}
-
-
-func pick_forage(t: Vector2i, quiet: bool = false) -> Dictionary:
-	if not forage_showing(t):
-		return {"ok": false, "reason": "nothing"}
-	var today := clock.absolute_day()
-	var magic := forage.magic_at(t) != ""
-	var id := forage.magic_at(t) if magic else str(forage.spots[t])
-	var item: String = content.row("forage", id)["item"]
-	var n := 1
-	if not magic and _roll_double(t):
-		n = 2
-	_hold_ideas = true
-	var left := backpack.add(item, n)
-	_hold_ideas = false
-	if left >= n:
-		if not quiet:
-			message.emit(content.text("msg_backpack_full"))
-		return {"ok": false, "reason": "full"}
-	if magic:
-		forage.mark_picked(t, today)
-	else:
-		forage.take_ground(t, today)
-	_after_pick(item, n - left, magic, quiet)
-	return {"ok": true, "item": item, "count": n - left}
-
-
-func _roll_double(t: Vector2i) -> bool:
-	var chance := skills.value("double_pick_chance", 0.0)
-	if chance <= 0.0:
-		return false
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, t, clock.absolute_day(), clock.minute, "double"])
-	return rng.randf() < chance
-
-
-func _after_pick(item: String, got: int, magic: bool, quiet: bool = false) -> void:
-	var name := content.item_name(item).to_lower()
-	if quiet:
-		pass
-	elif magic:
-		message.emit(content.text("msg_picked_magic", {"item": name}))
-	elif got > 1:
-		message.emit(content.text("msg_picked_extra", {"item": name}))
-	else:
-		message.emit(content.text("msg_picked", {"item": name}))
-	skills.act("pick_magic" if magic else "pick")
-	if magic and not finds_found.has(item):
-		finds_found[item] = true
-		note_read.emit(content.text("find_" + item))
-	_check_ideas()
-
-
-## Days before a bush or pine gives again, after skills.
-func object_refresh_days(r: Dictionary) -> int:
-	var key := str(r["refresh"])
-	var days := tuning.num(key)
-	if key == "forage.bush_refruit_days":
-		days = skills.value("bush_refruit_days", days)
-	return maxi(1, roundi(days))
-
-
-## What the bush or pine at t gives now, or {} if nothing (out of season,
-## picked lately, chopped).
-func object_forage_ready(t: Vector2i) -> Dictionary:
-	var kind := world.object_at(t)
-	if kind == "" or not forage.object_rows.has(kind) or chopped.has(t) or cleared.has(t):
-		return {}
-	var today := clock.absolute_day()
-	var r := forage.object_row(kind, today)
-	if r.is_empty() or not forage.object_ready(t, r, today, object_refresh_days(r)):
-		return {}
-	return r
-
-
-## A bush or pine in reach with something to give: the one in front, else the
-## nearest; (-1, -1) if none.
-func object_forage_in_reach() -> Vector2i:
-	if is_indoors():
-		return Vector2i(-1, -1)
-	var reach := tuning.num("forage.reach_tiles") + 0.5
-	var front := ranger_tile() + facing_vector()
-	if not object_forage_ready(front).is_empty():
-		return front
-	var best := Vector2i(-1, -1)
-	var best_d := reach
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var t := ranger_tile() + Vector2i(dx, dy)
-			var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-			if d <= best_d and not object_forage_ready(t).is_empty():
-				best_d = d
-				best = t
-	return best
-
-
-## Picks from a bush or pine: berries, rose hips or pine resin.
-func pick_object(t: Vector2i) -> Dictionary:
-	var r := object_forage_ready(t)
-	if r.is_empty():
-		return {"ok": false, "reason": "nothing"}
-	var item: String = r["item"]
-	var n := 2 if _roll_double(t) else 1
-	_hold_ideas = true
-	var left := backpack.add(item, n)
-	_hold_ideas = false
-	if left >= n:
-		message.emit(content.text("msg_backpack_full"))
-		return {"ok": false, "reason": "full"}
-	forage.mark_object(t, r["id"], clock.absolute_day())
-	if item == "pine_resin":
-		message.emit(content.text("msg_resin_taken"))
-		skills.act("pick")
-		_check_ideas()
-	else:
-		_after_pick(item, n - left, false)
-	return {"ok": true, "item": item, "count": n - left}
-
-
-## Digs up the buried ingredient at t, for good.
-func dig_up(t: Vector2i) -> Dictionary:
-	var item: String = content.row("forage", forage.magic_at(t))["item"]
-	_hold_ideas = true
-	var left := backpack.add(item, 1)
-	_hold_ideas = false
-	if left > 0:
-		message.emit(content.text("msg_backpack_full"))
-		return {"ok": false, "reason": "full"}
-	forage.mark_dug(t)
-	needs.spend(tuning.num("trail.energy") * skills.energy_for("dig_tile"))
-	message.emit(content.text("msg_dug_up", {"item": content.item_name(item).to_lower()}))
-	skills.act("pick_magic")
-	if not finds_found.has(item):
-		finds_found[item] = true
-		note_read.emit(content.text("find_" + item))
-	_check_ideas()
-	work_minutes(tuning.integer("trail.minutes"))
-	_check_collapse()
-	return {"ok": true, "item": item, "dug_up": true}
-
-
-## Tiles each dig lays, after skills.
-func dig_tiles() -> int:
-	return maxi(1, roundi(skills.value("dig_tiles", tuning.num("trail.tiles_per_action"))))
-
-
-## Whether a place of an ingredient that is still there to be found lies
-## within r tiles of the ranger (only: just that ingredient).
-func _magic_within(r: float, only: String = "") -> bool:
-	var today := clock.absolute_day()
-	for t: Vector2i in forage.magic_used:
-		if only != "" and forage.magic_at(t) != only:
-			continue
-		if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage.magic_waiting(t, today, magic_regrow_mult()):
-			return true
-	return false
-
-
-## True while the ranger carries the compass near a buried lodestone sliver.
-func compass_trembling() -> bool:
-	if is_indoors() or backpack.find_family("compass") < 0:
-		return false
-	return _magic_within(tuning.num("magic.compass_tremble_tiles"), "lodestone_sliver")
-
-
-## The compass trembling, and the Seeker's sense, each said once on coming near.
-func _watch_magic() -> void:
-	if is_indoors():
-		return
-	var tremble := compass_trembling()
-	if tremble and not _trembling:
-		message.emit(content.text("msg_compass_trembles"))
-	_trembling = tremble
-	var sense := skills.value("sense_magic_tiles", 0.0)
-	var sensing := sense > 0.0 and _magic_within(sense)
-	if sensing and not _sensing:
-		message.emit(content.text("msg_sense_magic"))
-	_sensing = sensing
-
-
-## The tiles the glowcap lantern makes sparkle: finds not yet logged, inside
-## its light.
-func sparkle_tiles() -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	if is_indoors() or refit_of(selected_item()) != "glowcap":
-		return out
-	var r := lantern_radius()
-	var finds: Dictionary = world.meta.get("finds", {})
-	for id: String in finds:
-		if finds_found.has(id):
-			continue
-		var t := Vector2i(int(finds[id][0]), int(finds[id][1]))
-		if seasonal_hidden.has(t):
-			continue
-		if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
-			out.append(t)
-	var today := clock.absolute_day()
-	for t: Vector2i in forage.magic_used:
-		if finds_found.has(forage.magic_at(t)):
-			continue
-		if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage.magic_waiting(t, today, magic_regrow_mult()):
-			out.append(t)
-	return out
-
-
-# --- recipes and ideas (phase 2b) -------------------------------------------------
-
-## Cooking needs a lit stove indoors or a lit camp fire outdoors.
-func can_cook_here() -> bool:
-	# The kitchen's range cooks without a fire (Phase 4b).
-	if location == Home.STATION and home.has("kitchen"):
-		var lay: InteriorLayout = interiors[location]
-		var r := lay.find("range")
-		if not r.is_empty():
-			var rr := lay.furniture_rect(r)
-			var c := Vector2(clampf(interior_pos.x, rr.position.x, rr.end.x), clampf(interior_pos.y, rr.position.y, rr.end.y))
-			if c.distance_to(interior_pos) <= tuning.num("world.interact_reach_tiles") + 0.5:
-				return true
-	if is_indoors():
-		return structures.stove_minutes.has(location) and structures.stove_lit(location)
-	return near_lit_fire()
-
-
-func _reset_recipes() -> void:
-	recipes_known = {}
-	for r: Dictionary in content.rows("recipes"):
-		if str(r["learned"]) == "start":
-			recipes_known[r["id"]] = true
-
-
-func learn_recipe(recipe_id: String) -> bool:
-	if recipes_known.has(recipe_id) or not content.has("recipes", recipe_id):
-		return false
-	recipes_known[recipe_id] = true
-	# Told in a pop-up: "you can make this now", what it is for and where.
-	if not _loading:
-		recipes_new.append(recipe_id)
-	return true
-
-
-## The pop-up for recipes just learned, and clears them; "" when none.
-func take_new_recipes_text() -> String:
-	if recipes_new.is_empty():
-		return ""
-	var lines := PackedStringArray([content.text("msg_recipes_new_title")])
-	for id: String in recipes_new:
-		var r := content.row("recipes", id)
-		var use := content.text("recipe_use_" + id) if content.has("text", "recipe_use_" + id) else ""
-		lines.append(content.text("msg_recipe_new_line", {"name": content.text(r["name"]), "where": content.text("ui_where_" + str(r["station"])), "use": use}))
-	recipes_new.clear()
-	return "\n".join(lines)
-
-
-## Ideas: the first time an item is in the backpack, the ranger learns what it
-## might make, told in one line.
-func _check_ideas() -> void:
-	for r: Dictionary in content.rows("ideas"):
-		if ideas_had.has(r["id"]) or not r.has("item") or not backpack.has(r["item"]):
-			continue
-		ideas_had[r["id"]] = true
-		for rid: String in r["recipes"]:
-			learn_recipe(rid)
-		message.emit(content.text(r["text"]))
-
-
-# --- skills (phase 2b) -------------------------------------------------------------
-
-func _skill_name(id: String) -> String:
-	return content.text(content.row("skills", id)["name"])
-
-
-## A level reached: its perk's recipes are learned now; the level-up is told
-## on waking.
-func _on_skill_level(id: String, l: int) -> void:
-	pending_wake.append([id, l])
-	var p := skills.perk_at(id, l)
-	for rid: String in p.get("recipes", []):
-		learn_recipe(rid)
-
-
-## Offers the first specialty waiting to be chosen. False if none is waiting.
-func offer_specialty() -> bool:
-	wake_offer = false
-	var waiting := skills.waiting()
-	if waiting.is_empty():
-		return false
-	var id: String = waiting[0]
-	skills.offered[id] = true
-	var opts := []
-	for sp: Dictionary in skills.offered_specialties(id):
-		opts.append({"id": sp["id"], "label": content.text("ui_specialty_option", {"name": content.text(sp["name"]), "desc": content.text(sp["desc"])}), "enabled": true})
-	choice_requested.emit("specialty:" + id, content.text("ui_specialty_title", {"skill": _skill_name(id), "level": skills.specialty_level()}), opts)
-	return true
-
-
-func choose_specialty(id: String, spec_id: String) -> bool:
-	if not skills.choose(id, spec_id):
-		return false
-	message.emit(content.text("msg_specialty_chosen", {"skill": _skill_name(id), "name": content.text(content.row("specialties", spec_id)["name"])}))
-	return true
-
-
-## Puts skill changes that live outside the session in place.
-func _apply_skills() -> void:
-	structures.actions_override = roundi(skills.value("repair_actions", 0.0))
-	structures.plank_mult = skills.value("repair_planks", 1.0)
-
-
-## The Skills page: each skill's level and progress, what it has given so far,
-## and its specialty.
-func skill_lines() -> PackedStringArray:
-	var lines: PackedStringArray = []
-	for r: Dictionary in content.rows("skills"):
-		var id: String = r["id"]
-		var l := skills.level(id)
-		var p := skills.progress(id)
-		if l >= skills.max_level():
-			lines.append(content.text("ui_skill_line_max", {"name": _skill_name(id), "level": l}))
-		else:
-			lines.append(content.text("ui_skill_line", {"name": _skill_name(id), "level": l, "xp": int(p.x), "next": int(p.y)}))
-		var got: PackedStringArray = []
-		for pk: Dictionary in skills.perks_reached(id):
-			got.append(content.text(pk["text"]))
-		if not got.is_empty():
-			lines.append(content.text("ui_skill_perks", {"list": "; ".join(got)}))
-		var sp := str(skills.chosen[id])
-		if sp != "":
-			lines.append(content.text("ui_skill_specs", {"name": content.text(content.row("specialties", sp)["name"])}))
-		elif skills.waiting().has(id):
-			lines.append(content.text("ui_skill_choose"))
-	lines.append("")
-	lines.append(content.text("ui_known_recipes", {"n": recipes_known.size()}))
-	return lines
-
-
 # --- the park (phase 3) ------------------------------------------------------------
 
 ## Whether a building's bed and chest are a renter's tonight.
@@ -6292,7 +4900,7 @@ func thing_in_reach() -> Vector2i:
 ## Something small X would pick up or open here: litter, a stone pile,
 ## forage (tracker #160: these come before an idle badger stone).
 func pickup_in_reach() -> bool:
-	return litter_in_reach().x >= 0 or pile_in_reach().x >= 0 or forage_in_reach().x >= 0 or object_forage_in_reach().x >= 0
+	return litter_in_reach().x >= 0 or pile_in_reach().x >= 0 or forage.forage_in_reach().x >= 0 or forage.object_forage_in_reach().x >= 0
 
 
 func litter_in_reach() -> Vector2i:
@@ -6398,15 +5006,13 @@ func _park_interact() -> bool:
 
 
 func open_gift_shelf() -> void:
-	if park.gift_shelf.size() > 0 and not ideas_had.has("gift_shelf"):
+	if park.gift_shelf.size() > 0 and not crafting.ideas_had.has("gift_shelf"):
 		var empty := true
 		for i in park.gift_shelf.size():
 			if park.gift_shelf.item_at(i) != "":
 				empty = false
 		if empty:
-			ideas_had["gift_shelf"] = true
-			for rid: String in content.row("ideas", "gift_shelf")["recipes"]:
-				learn_recipe(rid)
+			crafting.have_idea("gift_shelf")
 			message.emit(content.text("msg_gift_ideas"))
 	storage_opened.emit(content.text("ui_gift_shelf"), park.gift_shelf)
 	message.emit(content.text("msg_gift_shelf_how"))
@@ -7116,7 +5722,7 @@ func crew_repair() -> String:
 func owned_anywhere(item: String) -> int:
 	var n := backpack.count(item)
 	var seen := {}
-	for group: Dictionary in [structures.chests, structures.shelves, bench_boxes, park.crates]:
+	for group: Dictionary in [structures.chests, structures.shelves, crafting.bench_boxes, park.crates]:
 		for k: Variant in group:
 			var inv: Inventory = group[k]
 			if inv != null and not seen.has(inv):

@@ -282,10 +282,10 @@ func test_meals_are_not_snacks_and_buffs_only_in_just_the_job(t: TestCase) -> vo
 
 func test_a_packed_lunch_is_a_real_meal(t: TestCase) -> void:
 	var s := _full()
-	t.check(s.recipes_known.has("packed_lunch"), "known from the start")
+	t.check(s.crafting.recipes_known.has("packed_lunch"), "known from the start")
 	s.backpack.add("sandwich")
 	s.backpack.add("apple")
-	t.check(s.craft("packed_lunch"), "packed")
+	t.check(s.crafting.craft("packed_lunch"), "packed")
 	s.clock.set_minute(12 * 60)
 	t.check(s.eat("packed_lunch"), "eaten out on the trail")
 	t.check((s.wellbeing.today["meals"] as Dictionary).has("lunch"), "it counts as lunch")

@@ -54,7 +54,7 @@ func _run() -> void:
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
 	main._begin()
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.pet.choose("cat")
 	s.pet.offered = true
 	for p: String in ["rosa", "wren", "agnes", "sol"]:

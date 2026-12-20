@@ -59,9 +59,9 @@ func choose_specialty(spec_id: String) -> bool:
 
 func unlock_recipes() -> void:
 	for r: Dictionary in g.content.rows("recipes"):
-		g.recipes_known[r["id"]] = true
+		g.crafting.recipes_known[r["id"]] = true
 	for r: Dictionary in g.content.rows("ideas"):
-		g.ideas_had[r["id"]] = true
+		g.crafting.ideas_had[r["id"]] = true
 
 
 func regrow_forage() -> void:
@@ -195,11 +195,11 @@ func open_route(route_name: String) -> void:
 			var p := a.lerp(b, float(k) / n)
 			for o: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
 				var t := Vector2i(floori(p.x), floori(p.y)) + o
-				if not g.obstacle_at(t).is_empty():
+				if not g.land.obstacle_at(t).is_empty():
 					clear_obstacle(t)
 				if g.world.ground_at(t) != "trail" and g.world.ground_at(t) != "boards":
 					if (g.tuning.value("trail.boardwalk_on") as Array).has(g.world.ground_at(t)):
-						g._set_boardwalk(t, true)
+						g.land._set_boardwalk(t, true)
 					else:
 						dig(t)
 
@@ -289,25 +289,25 @@ func wipe_map() -> void:
 ## Clears or restores the obstacle covering a tile.
 func clear_obstacle(t: Vector2i, on: bool = true) -> bool:
 	if on:
-		var ob := g.obstacle_at(t)
+		var ob := g.land.obstacle_at(t)
 		if ob.is_empty():
 			return false
-		g._set_cleared(ob["origin"], ob["id"], true)
+		g.land._set_cleared(ob["origin"], ob["id"], true)
 		return true
 	for dx in range(0, 3):
 		var o := t - Vector2i(dx, 0)
-		if g.cleared.has(o):
-			g._set_cleared(o, "", false)
+		if g.land.cleared.has(o):
+			g.land._set_cleared(o, "", false)
 			return true
 	return false
 
 
 ## Digs, or undoes the digging of, one tile of trail.
 func dig(t: Vector2i, on: bool = true) -> void:
-	if on and g.can_dig(t):
-		g._set_dug(t, true)
-	elif not on and g.dug.has(t):
-		g._set_dug(t, false)
+	if on and g.land.can_dig(t):
+		g.land._set_dug(t, true)
+	elif not on and g.land.dug.has(t):
+		g.land._set_dug(t, false)
 
 
 func reload_tuning() -> bool:

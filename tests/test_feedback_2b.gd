@@ -29,7 +29,7 @@ func test_survey_opens_the_map(t: TestCase) -> void:
 
 func test_crafting_page_shows_every_recipe(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var opts := s.recipe_options("anywhere")
+	var opts := s.crafting.recipe_options("anywhere")
 	var ids := opts.map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("planks"), "a workbench recipe shows on the crafting page")
 	var planks: Dictionary = opts[ids.find("planks")]
@@ -44,11 +44,11 @@ func test_crafting_page_shows_every_recipe(t: TestCase) -> void:
 
 func test_cooking_lists_known_recipes(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var ids := s.recipe_options("fire").map(func(o: Dictionary) -> String: return o["id"])
+	var ids := s.crafting.recipe_options("fire").map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("#firewood"), "adding firewood is still there")
 	t.check(not ids.has("hot_soup"), "hot soup waits until it is learned")
-	s.learn_recipe("hot_soup")
-	ids = s.recipe_options("fire").map(func(o: Dictionary) -> String: return o["id"])
+	s.crafting.learn_recipe("hot_soup")
+	ids = s.crafting.recipe_options("fire").map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("hot_soup"), "and shows once it is")
 
 
@@ -82,7 +82,7 @@ func test_gathering_takes_everything_close_by(t: TestCase) -> void:
 		tiles.append(c + o)
 	s.outdoor_pos = Vector2(c) + Vector2(0.5, 0.5)
 	var before := s.backpack.count("stones")
-	var res := s.pick_forage_around(s.forage_in_reach())
+	var res := s.forage.pick_forage_around(s.forage.forage_in_reach())
 	t.check(res["ok"], "gathered")
 	t.equal(s.backpack.count("stones") - before, 3, "all three spots picked at once")
 	for tt in tiles:
@@ -197,19 +197,19 @@ func test_trail_travel(t: TestCase) -> void:
 	ParkHelpers.open_route(s, "cabin")
 	s.sites_found["old_cabin"] = true
 	s.outdoor_pos = s.door_front("ranger_station")
-	t.equal(s.travel_options().size(), 0, "not before it is given (jobs rebuild: a reward)")
+	t.equal(s.travel.travel_options().size(), 0, "not before it is given (jobs rebuild: a reward)")
 	var door := s.site_door("old_cabin")
 	s.jobs.travel_open["old_cabin"] = true
-	var opts := s.travel_options()
+	var opts := s.travel.travel_options()
 	t.equal(opts.size(), 1, "the cabin is on offer")
 	var m0 := s.clock.absolute_day() * 10000 + s.clock.minute
 	var e0 := s.needs.energy
-	t.check(s.travel_to("old_cabin"), "walked there")
+	t.check(s.travel.travel_to("old_cabin"), "walked there")
 	t.check(s.outdoor_pos.distance_to(door) < 1.0, "the ranger is at the cabin")
 	t.check(s.clock.absolute_day() * 10000 + s.clock.minute > m0, "time passed")
 	t.check(s.needs.energy < e0, "and it was tiring")
 	s.enter_building("ranger_station")
-	t.equal(s.travel_options().size(), 0, "not from indoors")
+	t.equal(s.travel.travel_options().size(), 0, "not from indoors")
 
 
 ## The hints ask about sites several times a second: the trail search behind
@@ -225,7 +225,7 @@ func test_trail_search_is_kept_until_the_land_changes(t: TestCase) -> void:
 	var spot := Vector2i(-1, -1)
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 8)
 	for dx in range(-10, 10):
-		if spot.x < 0 and s.can_dig(c + Vector2i(dx, 0)):
+		if spot.x < 0 and s.land.can_dig(c + Vector2i(dx, 0)):
 			spot = c + Vector2i(dx, 0)
 	s.debug.dig(spot)
 	t.check(not s._reach_cache.has("station"), "digging forgets it")

@@ -70,7 +70,7 @@ func rebuild_slots() -> void:
 	slot_icons.clear()
 	slot_counts.clear()
 	slot_keys.clear()
-	var n := mini(session.bar_slots(), session.backpack.size())
+	var n := mini(session.crafting.bar_slots(), session.backpack.size())
 	var x0 := (480 - SLOT * n) / 2.0
 	for i in n:
 		var p := Panel.new()
@@ -447,7 +447,7 @@ func _process(delta: float) -> void:
 	if session.needs.is_chilled():
 		st.append(session.content.text("hud_chilled"))
 	status_label.text = " ".join(st)
-	var tremble := session.compass_trembling()
+	var tremble := session.forage.compass_trembling()
 	for i in mini(session.backpack.size(), slot_icons.size()):
 		var s := session.backpack.slot(i)
 		slot_icons[i].position = slot_panels[i].position + Vector2(1, 1)

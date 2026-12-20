@@ -65,14 +65,14 @@ func test_pantry_capacity(t: TestCase) -> void:
 ## Cooking from both: pantry first, then the backpack.
 func test_cooking_from_both(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.learn_recipe("pancakes")
+	s.crafting.learn_recipe("pancakes")
 	_station(s)
 	s.home.pantry.add("flour", 1)
 	s.home.pantry.add("eggs", 1)
 	s.backpack.add("flour", 1)
 	s.backpack.add("milk", 1)
-	t.equal(s.have("flour"), 2, "both counted")
-	t.check(s.craft("pancakes"), "cooked from both")
+	t.equal(s.crafting.have("flour"), 2, "both counted")
+	t.check(s.crafting.craft("pancakes"), "cooked from both")
 	t.equal(s.home.pantry.count("flour"), 0, "pantry flour used first")
 	t.equal(s.backpack.count("flour"), 1, "the pack's flour kept")
 	t.equal(s.backpack.count("milk"), 0, "milk from the pack")
@@ -81,20 +81,20 @@ func test_cooking_from_both(t: TestCase) -> void:
 ## Leftovers: a stove supper puts one meal in the pantry; a campfire meal doesn't.
 func test_leftovers(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.learn_recipe("pancakes")
+	s.crafting.learn_recipe("pancakes")
 	_station(s)
 	for it: String in ["flour", "eggs", "milk"]:
 		s.backpack.add(it, 1)
-	t.check(s.craft("pancakes"), "cooked")
+	t.check(s.crafting.craft("pancakes"), "cooked")
 	t.equal(s.backpack.count("pancakes"), 1, "one to eat")
 	t.equal(s.home.pantry.count("pancakes"), 1, "one in the pantry")
 	t.equal(s.food.ready_meals(), 1, "counted on the door")
 	var s2 := TestCase.new_session()
-	s2.learn_recipe("pancakes")
+	s2.crafting.learn_recipe("pancakes")
 	t.check(_camp(s2), "a camp fire")
 	for it: String in ["flour", "eggs", "milk"]:
 		s2.backpack.add(it, 1)
-	t.check(s2.craft("pancakes"), "cooked at camp")
+	t.check(s2.crafting.craft("pancakes"), "cooked at camp")
 	t.equal(s2.home.pantry.count("pancakes"), 0, "no leftover at a campfire")
 
 
@@ -236,8 +236,8 @@ func test_campfire_meals_count(t: TestCase) -> void:
 	s.clock.set_minute(1100)
 	s.backpack.add("eggs", 1)
 	s.backpack.add("bacon", 1)
-	t.check(s.recipes_known.has("eggs_bacon"), "known from the start")
-	t.check(s.craft("eggs_bacon"), "cooked at the fire")
+	t.check(s.crafting.recipes_known.has("eggs_bacon"), "known from the start")
+	t.check(s.crafting.craft("eggs_bacon"), "cooked at the fire")
 	t.check(s.eat("eggs_bacon"), "eaten")
 	t.check((s.wellbeing.today["meals"] as Dictionary).has("supper"), "supper counted")
 	var ids := []
@@ -324,11 +324,11 @@ func test_stove_and_campfire_recipes(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.unlock_recipes()
 	t.check(_camp(s), "a camp fire")
-	var at_fire := s.recipes_at("fire").map(func(r: Dictionary) -> String: return str(r["id"]))
+	var at_fire := s.crafting.recipes_at("fire").map(func(r: Dictionary) -> String: return str(r["id"]))
 	t.check(not at_fire.has("vegetable_soup"), "no stove soup at camp")
 	t.check(at_fire.has("foil_potatoes"), "foil potatoes at camp")
 	s.backpack.add("turkey_club", 1)
-	t.check(s.craft("toasted_sandwich"), "any deli sandwich toasts")
+	t.check(s.crafting.craft("toasted_sandwich"), "any deli sandwich toasts")
 	t.equal(s.backpack.count("turkey_club"), 0, "the turkey club used")
 	var stove := 0
 	for r: Dictionary in s.content.rows("recipes"):
@@ -343,14 +343,14 @@ func test_new_recipes_taught(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_hearts(s, "rosa", 3)
 	s.pastimes.on_talk("rosa")
-	t.check(s.recipes_known.has("rice_beans"), "Rosa teaches rice and beans")
+	t.check(s.crafting.recipes_known.has("rice_beans"), "Rosa teaches rice and beans")
 	_hearts(s, "wren", 3)
 	s.pastimes.on_talk("wren")
-	t.check(s.recipes_known.has("cinnamon_rolls"), "Wren's rolls first")
-	t.check(not s.recipes_known.has("baked_apples"), "not the apples yet")
+	t.check(s.crafting.recipes_known.has("cinnamon_rolls"), "Wren's rolls first")
+	t.check(not s.crafting.recipes_known.has("baked_apples"), "not the apples yet")
 	_hearts(s, "wren", 6)
 	s.pastimes.on_talk("wren")
-	t.check(s.recipes_known.has("baked_apples"), "baked apples at 6 hearts")
+	t.check(s.crafting.recipes_known.has("baked_apples"), "baked apples at 6 hearts")
 
 
 ## Campers share a plate about one evening in four.

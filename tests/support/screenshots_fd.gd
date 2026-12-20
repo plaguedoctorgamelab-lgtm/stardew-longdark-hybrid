@@ -87,7 +87,7 @@ func _run() -> void:
 	await _shot("5_wood_box")
 	# 6. The carving card.
 	_quiet()
-	s.craft("carve_park_sign")
+	s.crafting.craft("carve_park_sign")
 	await _shot("6_carving_card")
 	main.naming_card._edit.text = "Pine Hollow"
 	main.naming_card._carve()

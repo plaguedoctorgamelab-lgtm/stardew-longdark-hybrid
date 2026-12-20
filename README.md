@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.31 (20 December 2026): O3b piece b4: ranger work moves to its owners (M1)
+
+No change to play.
+
+- GameSession's ranger-work sections moved to the systems that own them (`session.<system>`): chopping, clearing obstacles, digging trail and boardwalk to **Land** (`scripts/world/land.gd`, `session.land`); trail travel to **TrailTravel** (`scripts/game/travel.gd`, `session.travel`); crafting, the workbench box, kits, the pack frame, recipes and ideas to **Crafting** (`scripts/items/crafting.gd`, `session.crafting`); foraging, digging up and the compass's trembling to **Forage**; the Skills page and specialties to **Skills**. 84 functions and their state moved; 410 calls in 87 files were repointed. GameSession is about 1,400 lines shorter (7,127 to 5,733).
+- The moved systems say things through GameSession's functions rather than sending its signals (`tell`, `land_changed_at`, `ask_choice`, `open_storage`, `show_note`, `room_changed`), and the save and new-game code hands each system its own part (`crafting.pack_from_dict`, `travel.visits_from_dict` and others). The rule scans: owner writes 103 to 100, borrowed signals and numbers in code unchanged in total (350, 702). Ten numbers (tile neighbourhoods) and one borrowed signal moved with their code into the new files, so those files' counts were written to the ratchet.
+- New `tests/test_o3_ranger_work.gd` (4 tests; failed first): the sections are gone from GameSession, each owner is on the session, the work runs through its owner, and a game let go of is freed. The new owners hold the game weakly, as Park and Vehicles do; holding it strongly made the first full run run out of memory, and the last test catches that (checked by putting a strong hold back: it fails). System map rows 21, 22, 24, 29 and 37 name the new owners.
+
 ### 0.11.30 (20 December 2026): O3b piece b3: the debug tools in one place (M1)
 
 No change to play.

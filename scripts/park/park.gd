@@ -744,7 +744,7 @@ func thing_for_item(item: String) -> String:
 func place_problem(t: Vector2i) -> String:
 	if not world.in_bounds(t) or world.is_solid(t) or things.has(t) or litter.has(t):
 		return "msg_place_bad_spot"
-	if world.object_at(t) != "" and not s().cleared.has(t) and not s().chopped.has(t):
+	if world.object_at(t) != "" and not s().land.cleared.has(t) and not s().land.chopped.has(t):
 		return "msg_place_bad_spot"
 	if s().placed.has(t) or diggings.has(t):
 		return "msg_place_bad_spot"

@@ -148,18 +148,18 @@ func test_chop_tree_for_firewood(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var tree := _near_tree(s)
 	t.check(tree.x > 0, "found a tree")
-	t.equal(s.chop().get("ok", false), false, "no chopping without an axe")
+	t.equal(s.land.chop().get("ok", false), false, "no chopping without an axe")
 	s.debug.add_item("axe")
 	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
-	var res := s.chop()
+	var res := s.land.chop()
 	t.check(res["ok"], "chopped")
 	t.equal(res["tile"], tree, "the tree in front was chopped")
 	t.equal(s.backpack.count("firewood"), s.tuning.integer("axe.firewood"), "got firewood")
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("axe.energy"), "chopping costs energy")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("axe.minutes"), "chopping takes time")
 	t.check(not s.world.is_solid(tree), "the stump can be walked over")
-	var again := s.chop()
+	var again := s.land.chop()
 	t.check(not again.get("ok", false) or again["tile"] != tree, "a stump cannot be chopped again")
 
 
@@ -170,7 +170,7 @@ func test_dead_landmark_tree_is_not_choppable(t: TestCase) -> void:
 	t.equal(s.world.object_at(dead), "tree_dead", "the dead tree at the fork")
 	s.outdoor_pos = Vector2(dead) + Vector2(-0.5, 0.5)
 	s.facing = GameSession.FACING_RIGHT
-	var res := s.chop()
+	var res := s.land.chop()
 	t.check(not res.get("ok", false) or res["tile"] != dead, "the dead tree is a landmark and stays")
 
 
@@ -178,20 +178,20 @@ func test_stumps_regrow_and_save(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.add_item("axe")
 	var tree := _near_tree(s)
-	s.chop()
-	t.check(s.chopped.has(tree), "stump recorded")
+	s.land.chop()
+	t.check(s.land.chopped.has(tree), "stump recorded")
 	s.save_game()
 	var again := GameSession.new()
 	again.save_path = s.save_path
 	t.equal(again.load_game(), "", "loaded")
-	t.check(again.chopped.has(tree) and not again.world.is_solid(tree), "the stump survives save and load")
+	t.check(again.land.chopped.has(tree) and not again.world.is_solid(tree), "the stump survives save and load")
 	var days := s.tuning.integer("axe.regrow_days")
 	s.debug.teleport("station")
 	for i in days - 1:
 		s.debug.skip_day()
-	t.check(s.chopped.has(tree), "still a stump before %d days" % days)
+	t.check(s.land.chopped.has(tree), "still a stump before %d days" % days)
 	s.debug.skip_day()
-	t.check(not s.chopped.has(tree), "regrown after %d days" % days)
+	t.check(not s.land.chopped.has(tree), "regrown after %d days" % days)
 	t.check(s.world.is_solid(tree), "the tree is solid again")
 
 
@@ -202,16 +202,16 @@ func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.add_item("axe")
 	var tree := _near_tree(s)
-	s.chop()
-	t.check(s.can_dig(tree), "the stump's ground can be dug")
+	s.land.chop()
+	t.check(s.land.can_dig(tree), "the stump's ground can be dug")
 	s.debug.dig(tree)
-	t.check(s.dug.has(tree), "trail dug over the stump")
+	t.check(s.land.dug.has(tree), "trail dug over the stump")
 	s.debug.teleport("station")
 	for i in s.tuning.integer("axe.regrow_days") + 2:
 		s.debug.skip_day()
 	t.equal(s.world.ground_at(tree), "trail", "the trail is still there")
 	t.check(not s.world.is_solid(tree), "and nothing grew on it: it can be walked")
-	t.check(s.chopped.has(tree), "the stump stays a stump under the trail")
+	t.check(s.land.chopped.has(tree), "the stump stays a stump under the trail")
 
 
 ## A save from before the fix, where the tree already grew back over the
@@ -220,15 +220,15 @@ func test_dug_trail_under_a_regrown_tree_is_cleared_on_load(t: TestCase) -> void
 	var s := TestCase.new_session()
 	s.debug.add_item("axe")
 	var tree := _near_tree(s)
-	s.chop()
+	s.land.chop()
 	s.debug.dig(tree)
-	s._set_chopped(tree, -1)   # the old regrow, as it happened before the fix
+	s.land._set_chopped(tree, -1)   # the old regrow, as it happened before the fix
 	t.check(s.world.is_solid(tree), "the old save: a tree over the trail")
 	s.save_game()
 	var again := GameSession.new()
 	again.save_path = s.save_path
 	t.equal(again.load_game(), "", "loaded")
-	t.check(again.dug.has(tree), "the dug trail is in the save")
+	t.check(again.land.dug.has(tree), "the dug trail is in the save")
 	t.check(not again.world.is_solid(tree), "and is clear again after loading")
 
 

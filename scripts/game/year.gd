@@ -590,7 +590,7 @@ func travel(to: String) -> void:
 	g.outdoor_pos = g.door_front(to) + Vector2(1.0, 0.0)
 	g.needs.spend(tuning.num("year.wisp_energy"))
 	g.pass_minutes(tuning.integer("year.wisp_minutes"))
-	g.traveled.emit()
+	g.travel.traveled.emit()
 	g.location_changed.emit(g.location)
 	g.message.emit(_t("yr_wisp_arrived", {"place": g.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
 

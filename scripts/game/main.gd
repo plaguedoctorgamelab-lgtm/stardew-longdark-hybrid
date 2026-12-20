@@ -203,7 +203,7 @@ func _ready() -> void:
 			scene_player.pick(int(option_id))
 			return
 		if choice_screen.STATIONS.has(kind):
-			session.choose_recipe(option_id)
+			session.crafting.choose_recipe(option_id)
 			choice_screen.refresh()
 		elif kind in ["catalog", "staff", "books", "fstall", "home"] or kind.begins_with("assign:") or kind.begins_with("shop:") or kind.begins_with("buy:") or kind.begins_with("sell:"):
 			var nxt := session.answer_list(kind, option_id)
@@ -222,7 +222,7 @@ func _ready() -> void:
 		choice_screen.refresh()
 		make_sheet.refresh()
 		shop_sheet.refresh())
-	session.traveled.connect(func() -> void:
+	session.travel.traveled.connect(func() -> void:
 		_on_location_changed(session.location)
 		world_view.reset_chunks())
 	session.survey_finished.connect(func() -> void:
@@ -234,7 +234,7 @@ func _ready() -> void:
 		ranger.freeze(int(frames.get("fell" if kind == "fell" else tool, 3))))
 	ranger.bob_delay = session.tuning.num("look.polish.idle_bob_delay")
 	ranger.bob_period = session.tuning.num("look.polish.idle_bob_period")
-	session.backpack_grew.connect(func() -> void:
+	session.crafting.backpack_grew.connect(func() -> void:
 		hud.rebuild_slots()
 		inventory_screen.rebuild_slots())
 	_show_title()
@@ -257,7 +257,7 @@ func _update_world_hint(delta: float) -> void:
 	var p := world.get_canvas_transform().affine_inverse() * mouse / TILE
 	hud.world_hint = session.guide.x_hint_at(p)
 	# Over forage the ranger can reach, the cursor shows a plus: a click picks it.
-	_hover_forage = session.forage_at(p)
+	_hover_forage = session.forage.forage_at(p)
 	_set_cursor("cursor_pick" if _hover_forage.x >= 0 else "cursor_arrow")
 
 
@@ -1256,7 +1256,7 @@ func _close_dialog(yes: bool) -> void:
 		session.offer_pins()
 	# A level 5 wake-up offers the specialty once the wake-up note is read.
 	if not dialog.visible and session.wake_offer:
-		session.offer_specialty()
+		session.skills.offer_specialty()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1412,8 +1412,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		make_sheet.open("anywhere")
 		return
 	if event.is_action_pressed("skills") and not menu_open():
-		if not session.offer_specialty():
-			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skill_lines()))
+		if not session.skills.offer_specialty():
+			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skills.skill_lines()))
 		return
 	if event.is_action_pressed("backpack"):
 		if map_screen.visible:
@@ -1448,7 +1448,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# A click on forage in reach picks it, whichever button (tracker #8).
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and _hover_forage.x >= 0 			and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
-		session.pick_at(_hover_forage)
+		session.forage.pick_at(_hover_forage)
 		_hover_forage = Vector2i(-1, -1)
 		_hover_wait = 0.0
 		return
@@ -1459,12 +1459,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("wave"):
 		session.wave()
 	# Number keys and the wheel reach the item bar's slots.
-	for i in session.bar_slots():
+	for i in session.crafting.bar_slots():
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):
 			session.selected_slot = i
 	if event is InputEventMouseButton and event.pressed:
 		var mb := event as InputEventMouseButton
-		var n := session.bar_slots()
+		var n := session.crafting.bar_slots()
 		if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			session.selected_slot = (session.selected_slot + 1) % n
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -1503,11 +1503,11 @@ func _process(delta: float) -> void:
 		return
 	session.clock.paused = menu_open()
 	# Recipes just learned: "you can make this now" (tracker #4).
-	if not menu_open() and not session.recipes_new.is_empty():
+	if not menu_open() and not session.crafting.recipes_new.is_empty():
 		# Mark's toast card for each, top right; play goes on (cozy UI plan).
-		for id: String in session.recipes_new:
+		for id: String in session.crafting.recipes_new:
 			hud.show_toast(make_sheet.picture_of(id) if session.content.has("recipes", id) else "", session.content.text(session.content.row("recipes", id)["name"]))
-		session.recipes_new.clear()
+		session.crafting.take_new_recipes_text()
 	# Phase 7: the weekly page, on a week's first morning, once the
 	# wake-up note is read.
 	# Phase 7c: a new season's page first, and the ranger's year after the review.

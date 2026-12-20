@@ -95,7 +95,7 @@ func test_network_updates_at_once(t: TestCase) -> void:
 	var spur := Vector2i(-1, -1)
 	for tile: Vector2i in net.tiles():
 		var n := tile + Vector2i(0, 1)
-		if s.can_dig(n) and s.can_dig(n + Vector2i(0, 1)):
+		if s.land.can_dig(n) and s.land.can_dig(n + Vector2i(0, 1)):
 			spur = n
 			break
 	t.check(spur.x >= 0, "a place to dig")

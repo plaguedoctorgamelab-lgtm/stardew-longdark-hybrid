@@ -172,8 +172,8 @@ func pick(t: Vector2i) -> String:
 	picked_ever[str(c["id"])] = true
 	if first:
 		for r: Dictionary in content.rows("recipes"):
-			if str(r.get("learned", "")) == "garden" and (r["inputs"] as Dictionary).has(item) and not g.recipes_known.has(str(r["id"])):
-				g.learn_recipe(str(r["id"]))
+			if str(r.get("learned", "")) == "garden" and (r["inputs"] as Dictionary).has(item) and not g.crafting.recipes_known.has(str(r["id"])):
+				g.crafting.learn_recipe(str(r["id"]))
 	return item
 
 

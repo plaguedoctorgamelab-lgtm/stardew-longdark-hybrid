@@ -46,9 +46,9 @@ func _walks(s: GameSession, trail_only: bool = false) -> PackedInt32Array:
 			var u := t + d
 			if u.x < 0 or u.y < 0 or u.x >= W or u.y >= W or from[u.y * W + u.x] >= 0:
 				continue
-			if s.world.is_solid(u) and s.obstacle_at(u).is_empty():
+			if s.world.is_solid(u) and s.land.obstacle_at(u).is_empty():
 				continue
-			if trail_only and not can.has(s.trail_ground_at(u)):
+			if trail_only and not can.has(s.travel.trail_ground_at(u)):
 				continue
 			from[u.y * W + u.x] = i
 			q.append(u.y * W + u.x)
@@ -106,12 +106,12 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		var i := near.y * W + near.x
 		while from[i] != i:
 			var tt := Vector2i(i % W, i / W)
-			if not s.obstacle_at(tt).is_empty():
+			if not s.land.obstacle_at(tt).is_empty():
 				s.debug.clear_obstacle(tt)
 			var g := s.world.ground_at(tt)
 			if g != "trail" and g != "boards":
 				if (s.tuning.value("trail.boardwalk_on") as Array).has(g):
-					s._set_boardwalk(tt, true)
+					s.land._set_boardwalk(tt, true)
 				else:
 					s.debug.dig(tt)
 			i = from[i]

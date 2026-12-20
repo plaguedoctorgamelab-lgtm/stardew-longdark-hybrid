@@ -43,9 +43,9 @@ func test_what_the_grocery_sells(t: TestCase) -> void:
 func test_a_recipe_card_teaches_the_recipe(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.park.money.earn(0, "test", 500)
-	t.check(not s.recipes_known.has("pancakes"), "pancakes aren't known at first")
+	t.check(not s.crafting.recipes_known.has("pancakes"), "pancakes aren't known at first")
 	t.equal(s.shops.buy("grocery", "buy", "card_pancakes"), "", "buying the card")
-	t.check(s.recipes_known.has("pancakes"), "teaches the recipe")
+	t.check(s.crafting.recipes_known.has("pancakes"), "teaches the recipe")
 	t.equal(s.backpack.count("card_pancakes"), 0, "with nothing to carry")
 	t.check(not _shop_ids(s, "grocery").has("buy:card_pancakes"), "and the card isn't sold again")
 	var r := s.content.row("recipes", "pancakes")

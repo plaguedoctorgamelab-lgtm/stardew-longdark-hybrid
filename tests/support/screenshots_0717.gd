@@ -32,7 +32,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._begin()
 	s.debug.set_time(10 * 60)
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	s.town_open = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
@@ -41,7 +41,7 @@ func _run() -> void:
 	s.wardrobe.keep("rain_shell")
 	s.wardrobe.keep("waterproof_boots")
 	s.park.money.earn(s.clock.absolute_day(), "test", 1240)
-	s.recipes_new.clear()
+	s.crafting.recipes_new.clear()
 	main.open_tab("backpack")
 	await _shot("1_pack")
 	main.inventory_screen.show_item("hot_soup", 2)

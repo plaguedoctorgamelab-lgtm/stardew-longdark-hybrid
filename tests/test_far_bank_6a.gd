@@ -167,7 +167,7 @@ func test_the_cart_and_cart_trail(t: TestCase) -> void:
 	s.backpack.add("shovel", 1)
 	s.outdoor_pos = Vector2(tr) + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
-	var r := s.dig()
+	var r := s.land.dig()
 	t.check(bool(r.get("ok", false)), "the shovel widens it")
 	t.check(v.is_cart_trail(tr), "cart trail now")
 

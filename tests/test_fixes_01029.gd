@@ -42,7 +42,7 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
 	s.interact()
 	t.check(not lists.has("shop:" + Bookshop.PLACE), "X at the counter talks; no shop list first")
-	t.equal(s.have("moonflower"), 1, "the moonflower isn't given")
+	t.equal(s.crafting.have("moonflower"), 1, "the moonflower isn't given")
 	t.equal(s.favor_offer, "hester_delivery", "she has her favor ready to ask")
 	t.check(said[0].begins_with(s.content.text("te_favor_lead")), "her favor first: " + said[0])
 	s.after_talk()
@@ -70,7 +70,7 @@ func test_no_sign_gift_at_once(t: TestCase) -> void:
 	var gift: Array = rows.filter(func(r: Array) -> bool: return str(r[0]).begins_with("gift:"))
 	t.check(not gift.is_empty(), "Give… opens the pack")
 	s.answer_choice("gift:hester", "moonflower")
-	t.equal(s.have("moonflower"), 0, "given")
+	t.equal(s.crafting.have("moonflower"), 0, "given")
 
 
 ## #142: passing out in town carries the ranger home through the gate.

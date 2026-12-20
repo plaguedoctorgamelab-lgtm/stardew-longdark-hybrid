@@ -360,11 +360,11 @@ func test_fire_for_cooking_and_light(t: TestCase) -> void:
 	_build(s)
 	_at(s, 900)
 	s.outdoor_pos = s.gate_camp.fire_pos() + Vector2(0, 1)
-	t.check(not s.can_cook_here(), "no fire in the afternoon")
+	t.check(not s.crafting.can_cook_here(), "no fire in the afternoon")
 	var w := s.gate_camp.wood
 	t.check(s.gate_camp.light(), "the ranger lights it")
 	t.equal(s.gate_camp.wood, w - 1, "with a log from the pile")
-	t.check(s.can_cook_here(), "and can cook")
+	t.check(s.crafting.can_cook_here(), "and can cook")
 	_at(s, 1260)
 	var p := _camper(s)
 	t.check(s.gate_camp.tent_lit(p), "lit tent")

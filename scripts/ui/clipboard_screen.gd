@@ -498,7 +498,7 @@ func _text(t: String, sz: int, col: Color, w: float) -> Label:
 
 func _item_tile(k: String, item: String, n: int, handy: bool) -> Control:
 	var jb := session.jobs
-	var have := session.have(item)
+	var have := session.crafting.have(item)
 	var p := Panel.new()
 	p.custom_minimum_size = Vector2(80, 26)
 	var art := "ui_tile_grey" if handy else "ui_tile"
@@ -599,7 +599,7 @@ func _reward_label(r: Dictionary) -> String:
 		"money":
 			return c.text("jt_r_money", {"n": int(r["n"])})
 		"xp":
-			return c.text("jt_r_xp", {"n": int(r["n"]), "skill": session._skill_name(str(r["skill"]))})
+			return c.text("jt_r_xp", {"n": int(r["n"]), "skill": session.skills._skill_name(str(r["skill"]))})
 		"rumor":
 			return c.text("jt_r_rumor")
 		"friendship":
@@ -607,7 +607,7 @@ func _reward_label(r: Dictionary) -> String:
 		"travel":
 			if r.has("label"):
 				return c.text(r["label"])
-			return c.text("jt_r_travel", {"name": session.travel_name(str(r.get("site", r.get("place", ""))))})
+			return c.text("jt_r_travel", {"name": session.travel.travel_name(str(r.get("site", r.get("place", ""))))})
 		"unlock":
 			return c.text("jt_r_unlock_" + str(r["what"]))
 		"job":

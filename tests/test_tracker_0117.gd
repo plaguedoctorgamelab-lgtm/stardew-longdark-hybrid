@@ -87,19 +87,19 @@ func test_a_meal_with_a_full_pack(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.enter_building("ranger_station")
 	s.structures.stove_minutes["ranger_station"] = 600
-	s.learn_recipe("pancakes")
+	s.crafting.learn_recipe("pancakes")
 	for it: String in ["flour", "eggs", "milk"]:
-		s.bench_box().add(it, 1)
+		s.crafting.bench_box().add(it, 1)
 	while s.backpack.room_for("stones") > 0:
 		s.backpack.add("stones", s.backpack.room_for("stones"))
 	var asked: Array = []
 	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: asked.append(k))
-	t.check(s.craft("pancakes"), "pancakes made")
+	t.check(s.crafting.craft("pancakes"), "pancakes made")
 	t.check(asked.has("cooked_full:pancakes"), "a full pack asks: eat them now?")
-	t.equal(s.bench_box().count("pancakes"), 1, "they wait in the workbench box")
+	t.equal(s.crafting.bench_box().count("pancakes"), 1, "they wait in the workbench box")
 	s.needs.energy = 10.0
 	s.answer_choice("cooked_full:pancakes", "eat")
-	t.equal(s.bench_box().count("pancakes"), 0, "eaten from the box")
+	t.equal(s.crafting.bench_box().count("pancakes"), 0, "eaten from the box")
 	t.check(s.needs.energy > 10.0, "and filling")
 
 
