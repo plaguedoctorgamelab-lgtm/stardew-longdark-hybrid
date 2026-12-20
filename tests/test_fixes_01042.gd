@@ -14,7 +14,7 @@ func test_hester_flat_not_too_late(t: TestCase) -> void:
 	var s := _load(151)
 	t.equal(s.clock.minute, 580, "9:40 am, as reported")
 	t.check(s.town.can_visit(Bookshop.FLAT), "Hester is home and it's visiting hours")
-	var line := s.place_line(Bookshop.FLAT)
+	var line := s.visit.place_line(Bookshop.FLAT)
 	t.check(not line.contains("too early"), "the flat's line isn't 'too late' (%s)" % line)
 
 
@@ -25,7 +25,7 @@ func test_meeting_does_not_open_the_shop(t: TestCase) -> void:
 	t.equal(s.clock.minute, 1160, "7:20 pm, as reported")
 	t.check(not s.town.is_open(Bookshop.PLACE), "Quill & Cobweb is shut after 7")
 	t.check(s.town.plan_here(Bookshop.PLACE), "but Hester waits inside for the delivery")
-	t.check(not s.place_line(Bookshop.PLACE).contains(": open"), "the door doesn't say open")
+	t.check(not s.visit.place_line(Bookshop.PLACE).contains(": open"), "the door doesn't say open")
 	s.clock.minute = 1260
 	t.check(not s.town.plan_here(Bookshop.PLACE), "after the meeting nobody waits")
 	s.clock.minute = 700
@@ -36,7 +36,7 @@ func test_meeting_does_not_open_the_shop(t: TestCase) -> void:
 func test_spend_favor_no_thanks_later(t: TestCase) -> void:
 	var s := _load(152)
 	s.ledger.thanks_due.erase("hester")
-	s._on_favor_done("hester_delivery")
+	s.visit._on_favor_done("hester_delivery")
 	t.check(not s.ledger.thanks_due.has("hester"), "no thanks due after an evening together")
 
 
@@ -46,7 +46,7 @@ func test_heart_scene_waits_after_spend(t: TestCase) -> void:
 	var s := _load(153)
 	s.slow.spent.erase("hester")
 	s.ledger.plans.clear()
-	s.enter_town()
+	s.visit.enter_town()
 	var p: Vector2i = s.town.places["quill_cobweb"]
 	s.town_pos = Vector2(p) + Vector2(0.5, 0.5)
 	var before := s.life.due()
@@ -63,7 +63,7 @@ func test_day_off_litter_counts(t: TestCase) -> void:
 	var at := s.jobs._where("spruce_gate", "place:gate")
 	var tile := Vector2i(at)
 	s.park.litter[tile] = 1
-	s.pick_litter(tile)
+	s.park_work.pick_litter(tile)
 	t.equal(int(s.jobs.known["spruce_gate"]["counts"].get("0", 0)), 1, "the pick counts")
 	s.jobs.event("talk", {"person": "wren"})
 	t.check(not bool(s.jobs.known["spruce_gate"].get("finished", false)), "and nothing finishes on the day off")

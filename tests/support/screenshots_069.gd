@@ -38,7 +38,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
 	main.dialog.visible = false
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_open = true
 	var spots := {"main_street": Vector2(62, 31), "square": Vector2(35, 33), "houses": Vector2(17, 9), "houses_east": Vector2(60, 9), "south": Vector2(50, 47), "creek": Vector2(26, 52)}
 	for t in [[12 * 60, "day"], [21 * 60 + 30, "night"]]:

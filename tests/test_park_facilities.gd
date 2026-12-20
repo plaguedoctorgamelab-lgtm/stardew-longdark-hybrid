@@ -34,15 +34,15 @@ func test_building_a_bathroom(t: TestCase) -> void:
 	var n := int(s.content.row("facilities", "bathroom")["actions"])
 	var m0 := s.clock.minute
 	for i in n - 1:
-		var r := s.hammer()
+		var r := s.hands.hammer()
 		t.check(r["ok"] and not r["built"], "hammer action %d" % (i + 1))
 	t.equal(s.clock.minute - m0, (n - 1) * 20, "each action takes 20 minutes")
-	t.check(s.hammer()["built"], "built after %d actions" % n)
+	t.check(s.hands.hammer()["built"], "built after %d actions" % n)
 	t.check(s.park.built("gate_bathroom"), "the bathroom stands")
 	var rc := s.park.pad_rect("gate_bathroom")
 	t.check(s.world.is_solid(rc.position), "it is solid")
 	var w := s.park.money.wallet
-	s.hammer()
+	s.hands.hammer()
 	t.equal(s.pending_confirm, "take_down:gate_bathroom", "the hammer offers to take it down")
 	s.answer_confirm(true)
 	t.equal(s.park.money.wallet - w, 200, "half its price back")
@@ -87,11 +87,11 @@ func test_placing_small_things(t: TestCase) -> void:
 	s.selected_slot = s.backpack.find_family("bench")
 	s.outdoor_pos = Vector2(near) + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
-	t.check(s.place_park_thing(), "a bench put down")
+	t.check(s.park_work.place_park_thing(), "a bench put down")
 	t.equal(s.park.things[near]["id"], "bench", "it is there")
 	t.check(s.world.is_solid(near), "and solid")
 	s.selected_slot = s.backpack.find_family("hammer")
-	var r := s.hammer()
+	var r := s.hands.hammer()
 	t.equal(r["reason"], "picked_up", "the hammer picks it up again")
 	t.equal(s.backpack.count("bench"), 1, "back in the backpack, whole")
 	s.map.wipe()
@@ -154,7 +154,7 @@ func test_gift_shelf_sells_only_what_is_stocked(t: TestCase) -> void:
 func test_gift_ideas_at_the_empty_shelf(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(not s.crafting.recipes_known.has("painted_stone"), "not known at first")
-	s.open_gift_shelf()
+	s.park_work.open_gift_shelf()
 	for rid: String in s.content.row("ideas", "gift_shelf")["recipes"]:
 		t.check(s.crafting.recipes_known.has(rid), "%s learned at the empty shelf" % rid)
 
@@ -167,18 +167,18 @@ func test_cabin_for_rent(t: TestCase) -> void:
 	s.sleep()
 	t.check(s.park.cabin_booked(), "booked for tonight")
 	var lines := "\n".join(s.wake_lines())
-	t.check(s.read_note_board().contains(s.content.text("msg_cabin_booked", {"party": s.park.booked_by})), "the station's board says so")
+	t.check(s.boards.read_note_board().contains(s.content.text("msg_cabin_booked", {"party": s.park.booked_by})), "the station's board says so")
 	t.equal(int(s.park.money.totals(s.clock.absolute_day(), s.clock.absolute_day()).get("cabin_rent", 0)), 40, "$40 a night")
-	t.check(s.bed_taken("test_cabin"), "the bed is the renters'")
+	t.check(s.park_work.bed_taken("test_cabin"), "the bed is the renters'")
 	s.enter_building("test_cabin")
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var bed := layout.furniture_rect(layout.find("bed"))
 	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
-	s.interact()
+	s.hands.interact()
 	t.equal(s.pending_confirm, "", "no sleeping in a booked bed")
 	t.equal(s.nearest_bed(), "ranger_station", "a rescue goes elsewhere tonight")
 	s.park.rent_mode = "ranger"
 	s.leave_building()
 	s.sleep()
-	t.check(not s.bed_taken("test_cabin"), "the ranger's again the next night")
+	t.check(not s.park_work.bed_taken("test_cabin"), "the ranger's again the next night")
 	t.check(lines == lines, "announced in the morning")

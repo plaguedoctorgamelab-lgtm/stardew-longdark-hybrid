@@ -416,7 +416,7 @@ func far_bank(what: String) -> String:
 			g.vehicles.riding = ""
 			g.vehicles.place_new()
 			if g.in_town:
-				g.leave_town()
+				g.visit.leave_town()
 			if g.is_indoors():
 				g.leave_building()
 			if what == "canoe" and g.clock.season == 3:
@@ -508,7 +508,7 @@ func far_site(site: String, what: String) -> String:
 	match what:
 		"go":
 			if g.in_town:
-				g.leave_town()
+				g.visit.leave_town()
 			if g.is_indoors():
 				g.leave_building()
 			g.jobs.spots_done["bridge_mend"] = true
@@ -542,9 +542,9 @@ func start_festival(id: String) -> void:
 	g.clock.set_minute(int(r["start"]))
 	g.town_open = true
 	if not g.in_town:
-		g.enter_town()
+		g.visit.enter_town()
 	if g.town_inside != "":
-		g.leave_town_room()
+		g.visit.leave_town_room()
 	g.festivals.attended.erase("%s:%d" % [id, g.clock.year])
 	g.festivals.joined.erase("%s:%d" % [id, g.clock.year])
 	var c: Array = r["center"]
@@ -559,7 +559,7 @@ func finish_upgrade() -> void:
 				g.home.building = str(u["id"])
 				break
 	g.home.finish_now()
-	g._after_home()
+	g.home_life._after_home()
 
 
 ## Puts a townsperson where their routine has them now, without the walk.

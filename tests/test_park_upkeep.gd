@@ -39,7 +39,7 @@ func test_bathrooms_get_dirty_and_clean(t: TestCase) -> void:
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 10.0, "visitors avoid a filthy bathroom")
 	var m0 := s.clock.minute
 	var e0 := s.needs.energy
-	s.clean_bathroom("gate_bathroom")
+	s.park_work.clean_bathroom("gate_bathroom")
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 100.0, "spotless again")
 	t.equal(s.clock.minute - m0, 20, "20 minutes")
 	t.near(e0 - s.needs.energy, 10.0, 0.5, "10 energy")
@@ -62,13 +62,13 @@ func test_trash_cans_and_litter(t: TestCase) -> void:
 	t.check(s.park.litter.size() > 0, "a full can: trash dropped as litter")
 	t.equal(int(s.park.things[can]["trash"]), 20, "a full can takes no more")
 	var m0 := s.clock.minute
-	s.empty_can(can)
+	s.park_work.empty_can(can)
 	t.equal(int(s.park.things[can]["trash"]), 0, "emptied")
 	t.equal(s.clock.minute - m0, 10, "10 minutes")
 	var lt: Vector2i = s.park.litter.keys()[0]
 	var e0 := s.needs.energy
 	m0 = s.clock.minute
-	s.pick_litter(lt)
+	s.park_work.pick_litter(lt)
 	t.check(not s.park.litter.has(lt), "litter picked up")
 	t.equal(s.clock.minute, m0, "no time")
 	t.near(e0 - s.needs.energy, 1.0, 0.01, "1 energy")
@@ -98,12 +98,12 @@ func test_mess_and_badgers(t: TestCase) -> void:
 	s.debug.skip_day()
 	t.equal(s.park.badgers.filter(func(b: Dictionary) -> bool: return str(b["place"]) == "gate").size(), 1, "never two at a site")
 	t.equal(JSON.stringify(s.land.land_to_dict()["placed"]), signs_before, "badgers never touch a sign")
-	s.shoo_badger(0)
+	s.park_work.shoo_badger(0)
 	t.equal(s.park.badger_near(Vector2(s.park.badgers[0]["tile"]), 3.0), -1, "shooed for the day")
 	s.debug.skip_day()
 	t.check(s.park.badgers[0]["away_until"] <= s.clock.absolute_day(), "back the next day, the mess remains")
 	for tile: Vector2i in s.park.litter.keys():
-		s.pick_litter(tile)
+		s.park_work.pick_litter(tile)
 	t.equal(s.park.badgers.size(), 0, "clearing the mess sends it off for good")
 
 
@@ -131,7 +131,7 @@ func test_badger_mischief(t: TestCase) -> void:
 	s.park.sim_minute = 480.0
 	s.park.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 100.0, "nobody can use it")
-	s.clean_bathroom("gate_bathroom")
+	s.park_work.clean_bathroom("gate_bathroom")
 	t.check(not s.park._badger_napping("gate_bathroom"), "shooing it opens the bathroom")
 	t.check(s.park.do_mischief(b, "raid_picnic"), "a picnic raided")
 	t.check(s.park.raid_today.has("gate"), "today, at the gate")
@@ -156,15 +156,15 @@ func test_lost_and_found(t: TestCase) -> void:
 	s.park.note.connect(func(x: String) -> void: heard.append(x))
 	t.check(s.debug.lose_party(), "a party is lost")
 	t.check(not heard.is_empty(), "announced")
-	t.check(not s.lost_hint().is_empty(), "a circle on the map")
-	t.check(s.use_radio()[-1].contains(s.park.party_name(p)), "on the radio")
+	t.check(not s.park_work.lost_hint().is_empty(), "a circle on the map")
+	t.check(s.hands.use_radio()[-1].contains(s.park.party_name(p)), "on the radio")
 	var p2 := s.park.spawn("day_hiker", 1)
 	p2["state"] = "walk"
 	t.check(not s.park.lose(p2, s.park.gate_node()), "only one lost at a time")
 	s.outdoor_pos = p["pos"]
 	var w := s.park.money.wallet
 	var xp := s.skills.progress("surveying")
-	s.interact()
+	s.hands.interact()
 	t.check(s.park.lost.is_empty(), "found")
 	t.check(s.park.money.wallet - w >= 20 and s.park.money.wallet - w <= 50, "a tip of $20 to $50")
 	t.check(s.skills.progress("surveying") != xp, "Surveying experience")
@@ -234,7 +234,7 @@ func test_cards_come_from_what_happened(t: TestCase) -> void:
 			if r["event"] in ["bench", "want_picnic"] and s.content.text(r["text"], {"site": s.park.place_name("outlook")}) == c["text"]:
 				ok = true
 		t.check(ok, "card '%s' matches its event" % c["text"])
-	t.equal(s.read_box(), "\n\n".join(s.park.cards.map(func(c: Dictionary) -> String: return c["text"])), "the box reads them")
+	t.equal(s.park_work.read_box(), "\n\n".join(s.park.cards.map(func(c: Dictionary) -> String: return c["text"])), "the box reads them")
 	t.check(s.park.unread_cards().is_empty(), "read")
 
 
@@ -254,7 +254,7 @@ func test_the_chief_writes(t: TestCase) -> void:
 				grumbles += 1
 	t.check(grumbles >= 1, "a grumble about the filthy bathroom")
 	t.check(grumbles <= 2, "at most one a week (%d in two weeks)" % grumbles)
-	var t2 := s.read_note_board()
+	var t2 := s.boards.read_note_board()
 	t.check(t2.contains("WEEKLY REPORT"), "letters are on the station's note board")
 
 

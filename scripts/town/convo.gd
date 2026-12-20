@@ -101,7 +101,7 @@ func row(p: String) -> Array:
 		out.append({"id": "research", "label": _t("ts_research")})
 	elif p == "esme" and g.fortune.open_now() and not g.in_town_room() and not g.fortune.read_today():
 		out.append({"id": "reading", "label": _t("tt_reading")})
-	if not g.gift_options(p).is_empty():
+	if not g.visit.gift_options(p).is_empty():
 		out.append({"id": "give", "label": _t("ts_give")})
 	out.append({"id": "bye", "label": _t("dr_bye"), "default": fav.is_empty()})
 	return out.slice(0, ROW_SLOTS)
@@ -126,7 +126,7 @@ func favor_action(p: String) -> Dictionary:
 	var g := s()
 	if not g.content.has("townsfolk", p):
 		return {}
-	for o: Dictionary in g.favor_lines(p):
+	for o: Dictionary in g.visit.favor_lines(p):
 		return {"id": str(o["id"]), "label": str(o["label"]), "favor": true}
 	for o: Dictionary in g.talking.favor_menu_lines(p):
 		return {"id": str(o["id"]), "label": str(o["label"]), "favor": true}

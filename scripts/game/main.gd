@@ -156,11 +156,11 @@ func _ready() -> void:
 		social_screen.open_asking(person))
 	social_screen.topic_picked.connect(func(person: String, topic: String) -> void:
 		social_screen.close()
-		session.ask_from_notebook(person, topic))
+		session.visit.ask_from_notebook(person, topic))
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.waved.connect(func() -> void: ranger.wave())
 	session.pickup_toast.connect(func(item: String, n: int) -> void:
-		var label := session.item_label(item)
+		var label := session.hands.item_label(item)
 		hud.show_toast(str(session.content.row("items", item)["icon"]), "+%d  %s" % [n, label if label != "" else session.content.item_name(item)]))
 	session.radio_heard.connect(func(lines: PackedStringArray) -> void: _show_dialog("radio", "\n".join(lines)))
 	session.confirm_requested.connect(func(kind: String, text: String) -> void: _show_dialog(kind, text))
@@ -383,7 +383,7 @@ func _build_menus() -> void:
 	fortune_screen.setup(session)
 	social_screen.friends_asked.connect(func(person: String) -> void:
 		social_screen.close()
-		session.ask_just_friends(person))
+		session.home_life.ask_just_friends(person))
 	balloons = BalloonLayer.new()
 	root.add_child(balloons)
 	dialog = Panel.new()
@@ -895,7 +895,7 @@ func _update_look() -> void:
 	if menu_open():
 		return
 	if session.in_town:
-		var who := session.town_person_in_reach()
+		var who := session.visit.town_person_in_reach()
 		if who != "":
 			hud.look_text = str(session.content.row("townsfolk", who)["name"]) if session.content.has("townsfolk", who) else session.content.text("cr_name_gord_man")
 			var head := interior_view.head_of(who) if session.in_town_room() else town_view.head_of(who)
@@ -905,8 +905,8 @@ func _update_look() -> void:
 			return
 	elif not session.is_indoors():
 		return
-	var f := session.furniture_in_reach()
-	var label := session.furniture_label(f)
+	var f := session.hands.furniture_in_reach()
+	var label := session.hands.furniture_label(f)
 	if label == "":
 		return
 	var r := Rect2(Vector2(f["pos"][0], f["pos"][1]), Vector2(f["size"][0], f["size"][1]))
@@ -1248,12 +1248,12 @@ func _close_dialog(yes: bool) -> void:
 	# a favor they'd like to ask, Esme's reading.
 	if kind == "talk" and not dialog.visible:
 		if yes:
-			session.after_talk()
+			session.visit.after_talk()
 		else:
-			session.cancel_talk()
+			session.visit.cancel_talk()
 	# After reading the suggestion box: pin a card that asks for something.
-	if not dialog.visible and session.box_offer:
-		session.offer_pins()
+	if not dialog.visible and session.park_work.box_offer:
+		session.park_work.offer_pins()
 	# A level 5 wake-up offers the specialty once the wake-up note is read.
 	if not dialog.visible and session.wake_offer:
 		session.skills.offer_specialty()
@@ -1453,11 +1453,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hover_wait = 0.0
 		return
 	if event.is_action_pressed("interact"):
-		session.interact()
+		session.hands.interact()
 	elif event.is_action_pressed("use_item"):
-		session.use_item()
+		session.hands.use_item()
 	elif event.is_action_pressed("wave"):
-		session.wave()
+		session.visit.wave()
 	# Number keys and the wheel reach the item bar's slots.
 	for i in session.crafting.bar_slots():
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):

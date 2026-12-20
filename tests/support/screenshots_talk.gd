@@ -51,10 +51,10 @@ func _run() -> void:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.debug.set_time(10 * 60)
 	# 1. The welcome: the mayor waiting by the town sign.
-	s.enter_town()
+	s.visit.enter_town()
 	await _shot("1_welcome")
 	_clear()
-	s.after_talk()
+	s.visit.after_talk()
 	await _shot("2_introduction")
 	_clear()
 	s.meet.answer_name("lyle", "first")
@@ -74,16 +74,16 @@ func _run() -> void:
 	s.favors.auto_take = false
 	for i in 3:
 		s.favors._stock_board(1)
-	s.read_town_note(0)
+	s.boards.read_town_note(0)
 	await _shot("4_board_note")
 	_clear()
 	# 5. The talk menu, and asking Bev about the bridge for Wren's favor.
 	s.jobs.add("wren_rumor_run", "board")
 	s.town.friendship["bev"] = 300
-	s.enter_town_room("gifts")
+	s.visit.enter_town_room("gifts")
 	s.town.place_everyone()
 	s.interior_pos = Vector2(5.5, 5.5)
-	s._talk_to("bev")
+	s.visit._talk_to("bev")
 	await _shot("5_talk_menu")
 	_clear()
 	s.answer_choice("talk:bev", "ask")
@@ -92,19 +92,19 @@ func _run() -> void:
 	s.answer_choice("ask:bev", "old_bridge")
 	await _shot("7_bev_on_the_bridge")
 	_clear()
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	# 8. Dot's counter with a parcel waiting.
 	s.jobs.add("lyle_parcel", "mail")
-	s.enter_town_room("town_hall")
+	s.visit.enter_town_room("town_hall")
 	s.town.place_everyone()
 	s.interior_pos = Vector2(3.5, 6.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("8_dots_counter")
 	_clear()
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	# 9. The map with rumor circles.
 	s.talking.add_circle("old_bridge", "agnes")
-	s.leave_town()
+	s.visit.leave_town()
 	main.map_screen.visible = true
 	main.map_screen.refresh() if main.map_screen.has_method("refresh") else null
 	await _shot("9_rumor_circles")

@@ -36,19 +36,19 @@ func _run() -> void:
 	s.save_path = "user://screenshots/save_077.json"
 	s.debug.sites_open_start(4242)
 	main._start_playtest() if false else main._begin()
-	s.enter_town()
+	s.visit.enter_town()
 	main._on_location_changed(s.location)
 	s.debug.set_time(11 * 60)
 	await _frames(5)
-	s._talk_to("gus")
+	s.visit._talk_to("gus")
 	await _shot("1_gus")
 	main._close_dialog(true)
 	main._close_dialog(false)
 	s.pending_confirm = ""
-	s.favor_offer = "teo_notebook"
-	s.offer_favor()
+	s.visit.favor_offer = "teo_notebook"
+	s.visit.offer_favor()
 	await _shot("2_teo_asks")
 	main._close_dialog(false)
-	s._talk_to("wren")
+	s.visit._talk_to("wren")
 	await _shot("3_wren")
 	quit(0)

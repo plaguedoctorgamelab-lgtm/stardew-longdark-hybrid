@@ -51,7 +51,7 @@ func test_indoors_and_stove(t: TestCase) -> void:
 	s.debug.teleport("cabin")
 	t.check(s.enter_building("test_cabin"), "entered the repaired cabin")
 	s.debug.add_item("firewood", 2)
-	t.check(s.feed_stove(), "lit the stove")
+	t.check(s.hands.feed_stove(), "lit the stove")
 	s.debug.set_needs(200, 30)
 	s.clock.advance_step()
 	t.equal(s.needs.warmth, 55.0, "stove lit +25")
@@ -65,7 +65,7 @@ func test_hot_soup_warms(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.set_needs(100, 50)
 	s.debug.add_item("hot_soup")
-	t.check(s.eat("hot_soup"), "ate soup")
+	t.check(s.hands.eat("hot_soup"), "ate soup")
 	t.equal(s.needs.warmth, 85.0, "hot soup +35 warmth (0.7.0, tracker #32)")
 	t.equal(s.needs.energy, 170.0, "hot soup +70 energy")
 
@@ -78,7 +78,7 @@ func test_foods_restore_their_amounts(t: TestCase) -> void:
 			continue
 		s.debug.set_needs(50, 50)
 		s.debug.add_item(f["item"])
-		t.check(s.eat(f["item"]), "ate %s" % f["item"])
+		t.check(s.hands.eat(f["item"]), "ate %s" % f["item"])
 		t.equal(s.needs.energy, 50.0 + float(f["energy"]), "%s energy" % f["item"])
 	var tun := s.tuning
 	var expected := {"tin_of_beans": 60, "apple": 25, "sandwich": 50, "hot_soup": 70}
@@ -127,7 +127,7 @@ func test_action_costs(t: TestCase) -> void:
 	s.debug.add_item("planks", 2)
 	s.debug.add_item("nails", 4)
 	s.debug.set_needs(200, 100)
-	var res := s.hammer()
+	var res := s.hands.hammer()
 	t.check(res.get("ok", false), "hammered")
 	t.near(s.needs.energy, 200.0 - 8.0, 0.01, "a repair action costs 8")
 	# Survey: 4

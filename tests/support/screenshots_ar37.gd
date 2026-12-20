@@ -52,18 +52,18 @@ func _run() -> void:
 	while s.clock.weekday() != 4:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.debug.set_time(10 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	s.town.place_everyone()
 	# 1. The post office: Dot behind the counter, parcels waiting, the new furniture.
 	s.jobs.add("lyle_bunting", "board")
 	s.slow.give_card("kettle_pond")
-	s.enter_town_room("town_hall")
+	s.visit.enter_town_room("town_hall")
 	s.town.place_everyone()
 	s.interior_pos = Vector2(4.5, 6.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("1_post_office")
 	_clear()
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	# 2. The town board with notes pinned, and the post box and cubby.
 	s.favors.auto_take = false
 	for i in 3:
@@ -82,13 +82,13 @@ func _run() -> void:
 	s.town.friendship["wren"] = 300
 	s.debug.set_time(18 * 60 + 30)
 	s.town.place_everyone()
-	s.answer_talk("wren", "spend")
+	s.visit.answer_talk("wren", "spend")
 	await _shot("5_spend_time_wren")
 	_clear()
 	s.slow.scene = {}
 	# 6. The Humdrum Hour.
 	s.debug.set_time(19 * 60 + 10)
-	s.use_radio()
+	s.hands.use_radio()
 	await _shot("6_the_hour")
 	_clear()
 	# 7. The Who's Who.

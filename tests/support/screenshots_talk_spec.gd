@@ -49,7 +49,7 @@ func _run() -> void:
 	if s.in_town:
 		s.town_changed.emit(true)
 	else:
-		s.enter_town()
+		s.visit.enter_town()
 	s.town.place_everyone()
 	# Gus at 2 hearts has a favor to ask: his "!" on the street.
 	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
@@ -59,49 +59,49 @@ func _run() -> void:
 	await _shot("street")
 	# Marge, doing her favor (Settle It): its step tops the row.
 	s.town_pos = (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)
-	s._talk_to("marge")
+	s.visit._talk_to("marge")
 	await _shot("marge_says")
 	await _read_all()
 	await _shot("marge_row")
-	s.cancel_talk()
+	s.visit.cancel_talk()
 	main.choice_screen.visible = false
 	# Gus: the favor card.
 	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(0, 1.2)
-	s._talk_to("gus")
+	s.visit._talk_to("gus")
 	await _shot("gus_card")
 	await _read_all()
 	await _shot("gus_yes_no")
-	s.cancel_talk()
+	s.visit.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# Give…: "Never mind" first and highlighted.
 	s.backpack.add("berries", 2)
 	s.town_pos = (s.town.people["rosa"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s.convo.begin("rosa")
-	s.answer_row("rosa", "give")
+	s.visit.answer_row("rosa", "give")
 	await _shot("give")
-	s.cancel_talk()
+	s.visit.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# A company favor's card names its time and place.
 	s.town.friendship["teo"] = s.tuning.integer("friendship.points_per_heart") * 4
 	s.town_pos = (s.town.people["teo"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s.convo.begin("teo")
-	s.favor_offer = "teo_first_listener"
-	s.offer_favor()
+	s.visit.favor_offer = "teo_first_listener"
+	s.visit.offer_favor()
 	await _shot("teo_card")
-	s.cancel_talk()
+	s.visit.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# The grocery's own clerk, back behind her counter.
 	s.debug.set_time(10 * 60)
-	s.enter_town_room("grocery")
+	s.visit.enter_town_room("grocery")
 	for i in 30:
 		await process_frame
-	s._talk_to(Shops.GROCER)
+	s.visit._talk_to(Shops.GROCER)
 	await _shot("grocer")
 	main.choice_screen.visible = false
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	main.social_screen.page = "howto"
 	main.social_screen.visible = true
 	main.social_screen.refresh()

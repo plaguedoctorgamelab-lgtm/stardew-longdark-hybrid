@@ -50,7 +50,7 @@ func _run() -> void:
 	s.debug.reveal_map()
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		s.jobs.work_spot(id)
-	s.enter_town()
+	s.visit.enter_town()
 	main.dialog.visible = false
 	s.debug.set_time(10 * 60)
 	s.town.place_everyone()
@@ -59,7 +59,7 @@ func _run() -> void:
 	s.facing = GameSession.FACING_UP
 	await _shot("2_percolator")
 	s.town.talk("wren")
-	s.interact()
+	s.hands.interact()
 	await _shot("3_talk_wren")
 	main._close_dialog(false)
 	s.town_pos = Vector2(36.5, 34.5)

@@ -8,7 +8,7 @@ func _town(s: GameSession, meet_all: bool = true) -> void:
 	if meet_all:
 		for r: Dictionary in s.content.rows("townsfolk"):
 			s.town.met[str(r["id"])] = true
-	s.enter_town()
+	s.visit.enter_town()
 
 
 func _weekday(s: GameSession, minute: int) -> void:
@@ -30,7 +30,7 @@ func test_the_mayors_welcome_and_the_whos_who(t: TestCase) -> void:
 	s.town_open = true
 	var spoke := []
 	s.townsperson_spoke.connect(func(talk: Dictionary) -> void: spoke.append(talk))
-	s.enter_town()
+	s.visit.enter_town()
 	t.check(s.meet.welcomed, "the mayor's welcome happens on the first walk in")
 	t.check(not spoke.is_empty() and str(spoke[0]["person"]) == "lyle", "Mayor Pruitt is waiting, and speaks first")
 	t.check(str(spoke[0]["text"]).contains("ordinary town"), "the most ordinary town you'll ever have the pleasure of")
@@ -56,7 +56,7 @@ func test_introductions_give_tokens(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s, false)
 	s.favors.cubby_key = false
-	s._chat("dot")
+	s.visit._chat("dot")
 	t.equal(str(s.meet.intro.get("person", "")), "dot", "meeting Dot is an introduction")
 	var step := s.meet.next_intro()
 	if str(step.get("kind", "")).begins_with("intro_name:"):
@@ -65,7 +65,7 @@ func test_introductions_give_tokens(t: TestCase) -> void:
 	s.meet.finish_meeting("dot")
 	t.check(s.favors.cubby_key, "Dot's welcome token is the cubby key")
 	for p: String in ["wren", "rosa"]:
-		s._chat(p)
+		s.visit._chat(p)
 		s.meet.next_intro()
 		s.meet.intro = {"person": p, "step": "answer"}
 		var item := str(s.content.row("introductions", p)["token"]["item"])
@@ -120,7 +120,7 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	s.jobs.add("wren_rumor_run", "board")
-	s._chat("bev")
+	s.visit._chat("bev")
 	t.check(not bool(s.jobs.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
 	var asks := s.talking.ask_options("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(asks.size() > 0 and asks[0] == "old_bridge", "the favor's question comes first")

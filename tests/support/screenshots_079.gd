@@ -43,7 +43,7 @@ func _run() -> void:
 	s.wardrobe.keep("rain_shell")
 	s.wardrobe.keep("waterproof_boots")
 	s.backpack.add("wool_toque", 1)
-	s.put_on("wool_toque")
+	s.hands.put_on("wool_toque")
 	main.open_tab("backpack")
 	await _shot("1_backpack")
 	var inv: InventoryScreen = main.inventory_screen

@@ -82,7 +82,7 @@ func test_every_kind_asked_is_answered(t: TestCase) -> void:
 	var missing: Array[String] = []
 	for path: String in _scripts():
 		var text: String = _scripts()[path]
-		for k in _found(text, "choice_requested\\.emit\\(\"([a-z_]+)"):
+		for k in _found(text, "(?:choice_requested\\.emit|ask_choice)\\(\"([a-z_]+)"):
 			asked += 1
 			if not s.choices.handles(k):
 				missing.append("choice %s (%s)" % [k, path])
@@ -90,7 +90,7 @@ func test_every_kind_asked_is_answered(t: TestCase) -> void:
 			asked += 1
 			if not s.choices.handles(k):
 				missing.append("choice %s (%s)" % [k, path])
-		for k in _found(text, "list_requested\\.emit\\(\"([a-z_]+)"):
+		for k in _found(text, "(?:list_requested\\.emit|ask_list)\\(\"([a-z_]+)"):
 			asked += 1
 			if not s.lists.handles(k):
 				missing.append("list %s (%s)" % [k, path])

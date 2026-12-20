@@ -128,8 +128,8 @@ func _run() -> void:
 	_log("STEP", "C: into town at 2 pm; the mayor's welcome; each box/row read 3 s")
 	s.debug.set_time(14 * 60)
 	if not s.town_open:
-		s.open_town()
-	s.enter_town()
+		s.visit.open_town()
+	s.visit.enter_town()
 	await _frames(1.0)
 	var guard := 0
 	while main.menu_open() and guard < 120:
@@ -137,9 +137,9 @@ func _run() -> void:
 		await _frames(0.5, 3.0)
 	await _frames(4.0, 3.0)
 	_log("STEP", "D: into the bookshop; chat with Hester, 4 s a box/row")
-	s.enter_town_room(Bookshop.PLACE)
+	s.visit.enter_town_room(Bookshop.PLACE)
 	await _frames(1.0)
-	s._chat("hester")
+	s.visit._chat("hester")
 	await _frames(1.0)
 	guard = 0
 	while main.menu_open() and guard < 120:
@@ -147,9 +147,9 @@ func _run() -> void:
 		await _frames(0.5, 4.0)
 	_log("STEP", "   ...talk over; out of the shop, out of town, into the station")
 	await _frames(1.0)
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	await _frames(2.0, 3.0)
-	s.leave_town()
+	s.visit.leave_town()
 	await _frames(3.0, 3.0)
 	s.enter_building("ranger_station")
 	await _frames(30.0, 3.0)
@@ -161,7 +161,7 @@ func _run() -> void:
 
 	_log("STEP", "F: standing on Main Street, 5 pm to dusk, 3 real minutes")
 	s.leave_building()
-	s.enter_town()
+	s.visit.enter_town()
 	s.debug.set_time(17 * 60)
 	await _frames(180.0, 3.0)
 	var n_said := 0

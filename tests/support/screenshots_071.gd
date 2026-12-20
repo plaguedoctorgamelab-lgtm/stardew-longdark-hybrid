@@ -51,8 +51,8 @@ func _run() -> void:
 	await _frames(4)
 	await _shot("2_roped_pad")
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_pos = Vector2(50.5, 28.5)
-	s.enter_town_room("percolator")
+	s.visit.enter_town_room("percolator")
 	await _shot("3_percolator_floor")
 	quit(0)

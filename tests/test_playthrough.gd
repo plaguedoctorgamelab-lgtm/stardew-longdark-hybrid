@@ -27,7 +27,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	var s := TestCase.new_session(2026)
 	# Morning at the station: hear the forecast, pack the backpack.
 	t.check(s.enter_building("ranger_station"), "start inside the station")
-	var lines := s.use_radio()
+	var lines := s.hands.use_radio()
 	t.equal(lines.size(), 5, "heard the forecast")
 	var shelf: Inventory = s.structures.shelves["ranger_station"]
 	for i in shelf.size():
@@ -48,27 +48,27 @@ func test_the_proving_scene(t: TestCase) -> void:
 	t.check(minutes >= 220 and minutes <= 280, "about four hours on the trail (%d minutes)" % minutes)
 	t.check(s.map.is_traced(s.ranger_tile()) or s.map.has_pending(), "the walk left a trace")
 	# Find and map the cabin, then repair it.
-	s.interact()
+	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("test_cabin"), "mapped the cabin")
-	s.interact()
+	s.hands.interact()
 	t.equal(s.location, "", "cannot enter the run-down cabin")
 	s.selected_slot = 0
 	t.equal(s.selected_item(), "hammer", "holding the hammer")
 	var actions := 0
 	while not s.structures.is_open("test_cabin") and actions < 20:
-		s.use_item()
+		s.hands.use_item()
 		actions += 1
 	t.check(s.structures.is_open("test_cabin"), "repaired the cabin in %d hammer actions" % actions)
 	t.equal(actions, 12, "four steps of three actions")
 	print("        repaired by %s; energy %.0f, warmth %.0f, weather %s" % [s.clock.time_text(), s.needs.energy, s.needs.warmth, s.current_weather()])
 	t.equal(s.current_weather(), "rain", "caught by the change in the weather while working")
 	# Warm up: enter, light the stove, warm, sleep.
-	s.interact()
+	s.hands.interact()
 	t.equal(s.location, "test_cabin", "inside the cabin")
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var stove := layout.furniture_rect(layout.find("stove"))
 	s.interior_pos = Vector2(stove.position.x + 0.5, stove.end.y + 0.6)
-	s.interact()
+	s.hands.interact()
 	t.check(s.structures.stove_lit("test_cabin"), "lit the stove")
 	var w0 := s.needs.warmth
 	s.clock.advance_step()
@@ -76,7 +76,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	var bed := layout.furniture_rect(layout.find("bed"))
 	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
 	var day := s.clock.day
-	s.interact()
+	s.hands.interact()
 	t.equal(s.pending_confirm, "sleep", "the bed asks to sleep")
 	s.answer_confirm(true)
 	t.equal(s.clock.day, day + 1, "slept until the next day")

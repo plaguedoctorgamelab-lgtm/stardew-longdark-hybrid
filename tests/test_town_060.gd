@@ -28,7 +28,7 @@ func test_days_are_named_through_a_year(t: TestCase) -> void:
 
 func test_the_gate_leads_to_town_and_back(t: TestCase) -> void:
 	var s := _session()
-	s.enter_town()
+	s.visit.enter_town()
 	t.check(s.in_town, "through the gate into Humdrum")
 	t.check(not s.is_indoors(), "the town is outdoors")
 	t.equal(s.ranger_pos(), s.town.entry, "the ranger stands at the park road's end")
@@ -58,7 +58,7 @@ func test_people_walk_their_routines_along_paths(t: TestCase) -> void:
 	# this walks Pip home from the green at 16:30, with the ranger watching
 	# (off screen, people are simply where they should be).
 	var s := _session()
-	s.enter_town()
+	s.visit.enter_town()
 	s.debug.set_time(16 * 60 + 20)
 	s.town.place_everyone()
 	var start: Vector2 = s.town.people["pip"]["pos"]
@@ -188,7 +188,7 @@ func test_town_saves_and_loads(t: TestCase) -> void:
 	var s := _session()
 	s.town.add_points("teo", 320)
 	s.town.talk("sol")
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_pos = Vector2(40.5, 30.5)
 	var d := s.to_dict()
 	var s2 := _session()

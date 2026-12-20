@@ -79,7 +79,7 @@ func test_cans_and_a_bench_count_for_a_site_job(t: TestCase) -> void:
 		s.outdoor_pos = Vector2(spot + off) + Vector2(0.5, 1.5)
 		s.facing = 2
 		var before := s.park.things.size()
-		s.use_item()
+		s.hands.use_item()
 		if s.park.things.size() > before:
 			n += 1
 	s.jobs.update(true)
@@ -135,7 +135,7 @@ func test_x_at_the_pond_cairn_maps_it_among_reeds(t: TestCase) -> void:
 			s.outdoor_pos = p0 + off
 			break
 	s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
-	s.interact()
+	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "X maps the cairn, not the reeds (tracker #25)")
 
 
@@ -155,7 +155,7 @@ func test_a_camp_packs_up_with_the_hammer(t: TestCase) -> void:
 	s.backpack.add("hammer", 1)
 	t.check(s.camping.make_camp(), "camp made")
 	_hold(s, "hammer")
-	s.use_item()
+	s.hands.use_item()
 	t.check(s.camping.camp.is_empty(), "the hammer packs it up (tracker #20)")
 
 

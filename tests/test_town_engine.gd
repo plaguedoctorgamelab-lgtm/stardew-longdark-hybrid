@@ -93,7 +93,7 @@ func test_a_closed_day_is_never_offered(t: TestCase) -> void:
 	var said := s.slow.invite("wren", "supper", 0)
 	t.equal(int(s.ledger.plans[0]["day"]), day + 1, "Wren suggests the next day that does")
 	t.check(said.contains("Tuesday") or said.contains("tomorrow") or said.contains("shut"), "in her own voice: %s" % said)
-	var opts := s.invite_days("wren", "supper")
+	var opts := s.visit.invite_days("wren", "supper")
 	t.check(not opts.any(func(o: Dictionary) -> bool: return str(o["id"]) == "0"), "today isn't on the menu")
 
 
@@ -247,7 +247,7 @@ func test_every_person_has_fallbacks(t: TestCase) -> void:
 func test_the_why_view_and_flag(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var spoke := _talker(s)
-	s._chat("wren")
+	s.visit._chat("wren")
 	t.equal(str(s.town.last_why["person"]), "wren", "the last line is remembered with who said it")
 	t.check(str(s.town.last_why["at"]) != "", "and where they were")
 	var st := ReportBox.state_of(s, "test")

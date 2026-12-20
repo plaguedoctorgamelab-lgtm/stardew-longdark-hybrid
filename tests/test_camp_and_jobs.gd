@@ -72,7 +72,7 @@ func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "bedroll":
 			s.selected_slot = i
-	s.use_item()
+	s.hands.use_item()
 	t.check(not s.camping.camp.is_empty(), "using the bedroll makes camp")
 
 
@@ -112,7 +112,7 @@ func test_sleep_at_camp(t: TestCase) -> void:
 	var day := s.clock.day
 	var saves := s.save_count
 	var bed: Vector2i = s.camping.camp["bed"]
-	s.interact()
+	s.hands.interact()
 	t.equal(s.pending_confirm, "camp_sleep", "the bedroll asks to sleep")
 	s.answer_confirm(true)
 	t.equal(s.clock.day, day + 1, "next day")
@@ -246,7 +246,7 @@ func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:
 	s.debug.drain(false, false)
 	s.debug.add_item("planks", 2)
 	s.debug.add_item("nails", 4)
-	s.hammer()
+	s.hands.hammer()
 	t.equal(int(s.jobs.needs("open_cabin")["planks"]), 6, "door planks no longer needed once begun")
 	for step in ["door", "walls", "roof", "window"]:
 		s.debug.cabin_step(step, true)

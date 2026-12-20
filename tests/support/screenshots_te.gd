@@ -58,7 +58,7 @@ func _run() -> void:
 		s.town.met[str(r["id"])] = true
 		s.town.add_points(str(r["id"]), 600)
 	s.clock.minute = 600
-	s.enter_town()
+	s.visit.enter_town()
 	s.town.place_everyone()
 	# 1. A storm moves supper with Wren; she brings it to the ranger.
 	s.ledger.book("wren", "supper", s.clock.absolute_day(), "casa_luna", 1110)
@@ -67,9 +67,9 @@ func _run() -> void:
 	s.ledger.recheck(true)
 	s.town_pos = s.town.people["wren"]["pos"] + Vector2(0, 1.2)
 	main._on_location_changed(s.location)
-	s._talk_to("wren")
+	s.visit._talk_to("wren")
 	await _shot("1_plan_moved")
-	s.after_talk()
+	s.visit.after_talk()
 	await _shot("1b_plan_choice")
 	s.answer_choice("move:wren", "yes")
 	_hide_all()
@@ -83,9 +83,9 @@ func _run() -> void:
 	s.ledger.enqueue("bev", [{"kind": "news", "text": "\"Did you hear? The pond's open again, Ranger!\""}, {"kind": "odd", "text": "\"And something funny about the old bridge...\""}])
 	s.town_pos = s.town.people["bev"]["pos"] + Vector2(0, 1.2)
 	main._on_location_changed(s.location)
-	s._chat("bev")
+	s.visit._chat("bev")
 	await _shot("3_one_thing")
-	s.after_talk()
+	s.visit.after_talk()
 	await _shot("4_anything_else")
 	_hide_all()
 	# 5. The Why? view.

@@ -33,11 +33,11 @@ func test_x_at_the_old_bench_uses_the_hammer(t: TestCase) -> void:
 	s.outdoor_pos = s.jobs.spot_pos("old_bench") + Vector2(0, 1)
 	s.backpack.remove("hammer", s.backpack.count("hammer"))
 	t.check(s.guide.x_hint().contains(s.content.item_name("hammer").to_lower()), "#48: the hint names the hammer: %s" % s.guide.x_hint())
-	s.interact()
+	s.hands.interact()
 	t.check(not s.jobs.spots_done.has("old_bench"), "without the hammer nothing happens")
 	t.check(said.any(func(m: String) -> bool: return m.contains(s.content.item_name("hammer").to_lower())), "but it says the hammer is wanted: %s" % [said])
 	s.backpack.add("hammer", 1)
-	s.interact()
+	s.hands.interact()
 	t.check(s.jobs.spots_done.has("old_bench"), "with the hammer in the pack, X takes it up")
 
 
@@ -51,7 +51,7 @@ func test_the_hammer_takes_down_a_cairn_beside_it(t: TestCase) -> void:
 	var side := s.ranger_tile() + Vector2i(1, 0) if front != s.ranger_tile() + Vector2i(1, 0) else s.ranger_tile() + Vector2i(-1, 0)
 	t.check(s.debug.put_up(side, "cairn"), "a cairn goes up beside the ranger")
 	var before := s.backpack.count("cairn")
-	t.check(bool(s.hammer().get("ok", false)), "#56: the hammer takes it down")
+	t.check(bool(s.hands.hammer().get("ok", false)), "#56: the hammer takes it down")
 	t.equal(s.backpack.count("cairn"), before + 1, "and it's back in the pack")
 
 
@@ -61,13 +61,13 @@ func test_the_booked_cabin_chest_opens(t: TestCase) -> void:
 	s.storage_opened.connect(func(_title: String, _inv: Inventory) -> void: opened.append(true))
 	s.park.booked_by = "the Testers"
 	s.park.booked_day = s.park.today()
-	t.check(s.bed_taken("test_cabin"), "the cabin is booked")
+	t.check(s.park_work.bed_taken("test_cabin"), "the cabin is booked")
 	s.location = "test_cabin"
 	var lay: InteriorLayout = s.interiors["test_cabin"]
 	for f: Dictionary in lay.furniture:
 		if str(f["kind"]) == "chest":
 			s.interior_pos = Vector2(f["pos"][0], f["pos"][1]) + Vector2(0.5, 1.5)
-	s._interact_inside()
+	s.hands._interact_inside()
 	t.check(not opened.is_empty(), "#57: the chest opens while guests have the cabin")
 
 

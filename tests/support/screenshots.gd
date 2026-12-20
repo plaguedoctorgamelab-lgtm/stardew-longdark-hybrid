@@ -72,14 +72,14 @@ func _run() -> void:
 	main.world_view.reset_chunks()
 	s.enter_building("ranger_station")
 	await _shot("10_station_inside")
-	s.use_radio()
+	s.hands.use_radio()
 	await _shot("11_radio")
 	main._close_dialog(false)
 	# Added after the first play: note board, job list, map hint, camp, stumps.
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var board := layout.furniture_rect(layout.find("note_board"))
 	s.interior_pos = Vector2(board.position.x + 0.5, board.end.y + 0.5)
-	s.interact()
+	s.hands.interact()
 	await _shot("12_note_board")
 	main._close_dialog(false)
 	main._show_dialog("jobs", s.content.text("job_list_title") + "\n\n" + "\n".join(s.job_lines()))

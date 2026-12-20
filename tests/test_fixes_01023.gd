@@ -28,7 +28,7 @@ func test_piece_waits_for_its_job(t: TestCase) -> void:
 	t.check(not s.jobs.spot_shown("pond_dock"), "no dock marker before its job")
 	_ready_to_build(s)
 	t.equal(s.jobs.spot_in_reach("hammer", s.outdoor_pos, 3.0), "", "so the hammer finds nothing there")
-	s.interact()
+	s.hands.interact()
 	t.check(not s.jobs.spots_done.has("pond_dock"), "and X builds nothing")
 	t.equal(s.crafting.have("planks"), 6, "nothing used")
 	s.jobs.add("piece_pond_dock", "test")
@@ -42,13 +42,13 @@ func test_building_asks_first(t: TestCase) -> void:
 	_ready_to_build(s)
 	var asked: Array[String] = []
 	s.confirm_requested.connect(func(k: String, q: String) -> void: asked.append(q))
-	s.interact()
+	s.hands.interact()
 	t.equal(s.pending_confirm, "build_spot:pond_dock", "X asks")
 	t.check(not asked.is_empty() and asked[-1].contains("6 planks"), "saying what it takes (%s)" % [asked])
 	s.answer_confirm(false)
 	t.check(not s.jobs.spots_done.has("pond_dock"), "no: not built")
 	t.equal(s.crafting.have("planks"), 6, "nothing used")
-	s.interact()
+	s.hands.interact()
 	s.answer_confirm(true)
 	t.check(s.jobs.spots_done.has("pond_dock"), "yes: built")
 	t.equal(s.crafting.have("planks"), 0, "and the planks used")
@@ -63,7 +63,7 @@ func test_short_says_so(t: TestCase) -> void:
 	s.backpack.add("hammer", 1)
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	s.work_job_spot("pond_dock")
+	s.hands.work_job_spot("pond_dock")
 	t.equal(s.pending_confirm, "", "no question")
 	t.check(not said.is_empty() and said[-1].contains("short"), "says what's short")
 
@@ -75,7 +75,7 @@ func test_litter_first(t: TestCase) -> void:
 	_ready_to_build(s)
 	var lt := s.ranger_tile()
 	s.park.litter[lt] = 1
-	s.interact()
+	s.hands.interact()
 	t.check(not s.park.litter.has(lt), "the litter is picked up")
 	t.equal(s.pending_confirm, "", "and no build question")
 

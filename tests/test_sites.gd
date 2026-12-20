@@ -78,7 +78,7 @@ func test_find_and_map(t: TestCase) -> void:
 	s.debug.teleport("tower")
 	t.check(s.sites.site_step_done(SITE, "find"), "found by coming close")
 	t.check(s.sites.site_lines().size() == 2 and s.sites.site_lines()[1].contains(s.content.text("landmark_static_tower")), "now on the Sites page")
-	s.interact()
+	s.hands.interact()
 	t.check(s.sites.site_step_done(SITE, "map"), "mapped at the door")
 
 
@@ -114,7 +114,7 @@ func test_open_the_site(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.set_needs(270, 100)
 	s.debug.teleport("tower")
-	s.interact()
+	s.hands.interact()
 	_build_trail_to_tower(s)
 	for st: Dictionary in s.content.row("structures", SITE)["repair_steps"]:
 		s.structures.debug_complete_step(SITE, st["id"])
@@ -136,7 +136,7 @@ func test_open_the_site(t: TestCase) -> void:
 	t.check(s.sites.sites_open.has(SITE), "the site is open")
 	s.debug.teleport("tower")
 	t.check(s.sites.site_lines()[1].contains(s.content.text("site_open", {"name": s.content.text("landmark_static_tower")})), "and the Sites page says so")
-	s.interact()
+	s.hands.interact()
 	t.check(s.is_indoors(), "after that the door just opens")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)

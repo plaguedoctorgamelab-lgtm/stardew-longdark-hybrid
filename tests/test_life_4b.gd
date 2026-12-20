@@ -31,7 +31,7 @@ func test_a_reading_costs_ten_once_a_day(t: TestCase) -> void:
 		s.town.met[str(r["id"])] = true
 	s.debug.set_weekday("mon")
 	s.debug.set_time(19 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	t.check(s.fortune.open_now(), "Esme reads in the evening")
 	var w := s.park.money.wallet
 	var r := s.fortune.reading()
@@ -267,7 +267,7 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	t.equal(s.home.station_sprite(), "building_station_shipshape", "the station looks cared-for")
 	var w0 := 50.0
 	s.needs.set_values(100, w0)
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.door_front("ranger_station")
 	s.enter_building("ranger_station")
 	s._on_step(s.clock.minute)
@@ -287,7 +287,7 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	t.check(not s.home.layout().find("reading_chair").is_empty(), "with a reading chair")
 	t.check(s.home.way_ok(), "and nothing blocked")
 	t.check(s.world.is_solid(Vector2i(20, 1437)), "the new room is solid outside")
-	t.equal(s.mailbox_pos().x, 25.5, "the mailbox moves along")
+	t.equal(s.visit.mailbox_pos().x, 25.5, "the mailbox moves along")
 
 
 func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
@@ -304,7 +304,7 @@ func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
 
 
 func _in_station(s: GameSession) -> void:
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.door_front("ranger_station")
 	s.enter_building("ranger_station")
 
@@ -410,7 +410,7 @@ func test_the_bed_moves_but_stays(t: TestCase) -> void:
 # --- the garden ------------------------------------------------------------------------
 
 func _garden(s: GameSession) -> Vector2i:
-	s.leave_town()
+	s.visit.leave_town()
 	var t := s.garden.origin + Vector2i(2, 2)
 	s.outdoor_pos = Vector2(t) + Vector2(0.5, -0.5)
 	s.facing = GameSession.FACING_DOWN

@@ -43,7 +43,7 @@ func _run() -> void:
 	s.jobs.auto_take = true
 	main._begin()
 	main.dialog.visible = false
-	s.leave_town()
+	s.visit.leave_town()
 	s.debug.set_time(11 * 60)
 	s.debug.force_weather("clear")
 	if not s.jobs.known.has("station_shipshape"):

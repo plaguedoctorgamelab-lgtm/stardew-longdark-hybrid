@@ -82,8 +82,8 @@ func test_forecast_accuracy(t: TestCase) -> void:
 
 func test_forecast_is_stable_within_a_day(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var a := s.use_radio()
-	var b := s.use_radio()
+	var a := s.hands.use_radio()
+	var b := s.hands.use_radio()
 	t.equal(a, b, "asking twice gives the same forecast")
 	t.equal(a.size(), 5, "header, three blocks and tomorrow")
 

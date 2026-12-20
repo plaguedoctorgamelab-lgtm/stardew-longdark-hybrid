@@ -63,7 +63,7 @@ func _run() -> void:
 	await _shot("2_fortune")
 	main.fortune_screen.close()
 	# The garden in summer, and the station after all three upgrades.
-	s.leave_town()
+	s.visit.leave_town()
 	s.clock.season = 1
 	s.clock.day = 3
 	s.debug.set_time(11 * 60)
@@ -124,8 +124,8 @@ func _run() -> void:
 	s.debug.set_hearts("gus", 2)
 	s.debug.set_time(10 * 60)
 	s.debug.set_weekday("mon")
-	s.enter_town()
-	s.enter_town_room("carpentry")
+	s.visit.enter_town()
+	s.visit.enter_town_room("carpentry")
 	main._on_location_changed(s.location)
 	s.debug.play_event("he_gus_2")
 	await _shot("9_event_spoiler")

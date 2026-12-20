@@ -35,12 +35,12 @@ func _run() -> void:
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_147.json"))
 	s.from_dict(d["save"])
 	s.debug.set_time(12 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	main._on_location_changed(s.location)
 	s.backpack.add("bouquet", 1)
 	s.debug.set_hearts("teo", 8)
 	# 1. Give… for Teo, with the bouquet in the list.
-	s.answer_talk("teo", "give")
+	s.visit.answer_talk("teo", "give")
 	await _shot("1_give_list")
 	# Teo takes it (the message is checked in test_town_talk).
 	s.answer_choice("gift:teo", "bouquet")

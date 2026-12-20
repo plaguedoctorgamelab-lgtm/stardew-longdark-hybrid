@@ -42,7 +42,7 @@ func _run() -> void:
 	s.first.legacy_start()
 	main._begin()
 	main.dialog.visible = false
-	s.leave_town()
+	s.visit.leave_town()
 	s.debug.set_time(11 * 60)
 	s.debug.force_weather("clear")
 	s.clock.season = 1

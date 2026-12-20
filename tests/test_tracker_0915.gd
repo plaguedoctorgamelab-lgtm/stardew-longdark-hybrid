@@ -20,7 +20,7 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 		if str(r["structure"]) != "":
 			continue
 		var id := str(r["id"])
-		if TestCase.new_session()._landmark_has_post(str(r["landmark"])):
+		if TestCase.new_session().hands._landmark_has_post(str(r["landmark"])):
 			continue
 		for where in ["spot", "landmark"]:
 			var s := TestCase.new_session()
@@ -31,7 +31,7 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 			var at := s.sites.site_door(id) if where == "spot" else s.sites.site_pos(id)
 			s.outdoor_pos = _free_near(s, at)
 			s.sites.sites_found[id] = true
-			s.interact()
+			s.hands.interact()
 			t.check(s.map.is_landmark_mapped(str(r["landmark"])), "%s maps with X by its %s" % [id, where])
 
 
@@ -44,7 +44,7 @@ func test_the_landing_is_declared_open_by_its_clearing(t: TestCase) -> void:
 	s.outdoor_pos = _free_near(s, s.sites.site_pos("river_landing"))
 	var asked: Array = []
 	s.confirm_requested.connect(func(k: String, _m: String) -> void: asked.append(k))
-	s.interact()
+	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("dusk_river_landing"), "the first X maps it")
 	# Site Jobs Rework (0.11.3): no "declare it open": it opens itself.
 	s.sites._auto_open_sites()
@@ -58,7 +58,7 @@ func test_lantern_night_starts_in_the_square(t: TestCase) -> void:
 	s.clock.season = 0
 	s.clock.day = 20
 	s.clock.set_minute(1100)
-	s.enter_town()
+	s.visit.enter_town()
 	var said: Array = []
 	s.message.connect(func(m: String) -> void: said.append(m))
 	# Walk from the gate to the square's middle.

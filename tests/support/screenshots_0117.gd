@@ -47,15 +47,15 @@ func _run() -> void:
 	s.town.place_everyone()
 	for i in 20:
 		await process_frame
-	s._talk_to("gus")
+	s.visit._talk_to("gus")
 	await _shot("1_talk_gus")
 	main.choice_screen.visible = false
 	# Bev's Ask list (#112, #117), in the gift shop.
 	s = _load(112)
 	s.town.place_everyone()
-	s._talk_to("bev")
+	s.visit._talk_to("bev")
 	await _shot("2_talk_bev_favor")
-	s.answer_talk("bev", "ask")
+	s.visit.answer_talk("bev", "ask")
 	await _shot("3_ask_bev")
 	main.choice_screen.visible = false
 	# A long message on its plate (#115, #121), and the face (#120).

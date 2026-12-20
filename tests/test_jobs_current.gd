@@ -35,7 +35,7 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 						at = p
 		t.check(at != Vector2.ZERO, "%s: a spot by its post" % site)
 		s.outdoor_pos = at
-		s.interact()
+		s.hands.interact()
 		t.check(s.map.is_landmark_mapped(lm), "%s: X at the post maps it" % site)
 		for step in ["find", "reach", "sign"]:
 			s.debug.site_step(site, step, true)
@@ -43,7 +43,7 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 		t.equal(s.guide.x_hint(), s.content.text("hint_x_open_site"), "%s: the hint says X declares it open" % site)
 		var asked := [""]
 		s.confirm_requested.connect(func(kind: String, _text: String) -> void: asked[0] = kind)
-		s.interact()
+		s.hands.interact()
 		t.equal(asked[0], "open_site", "%s: X asks to declare it open" % site)
 		s.answer_confirm(true)
 		t.check(s.sites.sites_open.has(site), "%s: and it is open" % site)

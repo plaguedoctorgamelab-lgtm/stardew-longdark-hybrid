@@ -117,7 +117,7 @@ func show_item(item: String, count: int = 1, heading: String = "") -> void:
 		return
 	var row := session.content.row("items", item)
 	_pic.texture = Art.texture(str(row["icon"])) if Art.has_picture(str(row["icon"])) else null
-	var label := session.item_label(item)
+	var label := session.hands.item_label(item)
 	_name.text = (label if label != "" else session.content.item_name(item)) + ("  ×%d" % count if count > 1 else "")
 	_kind.text = (heading if heading != "" else kind_text(session, item)).to_upper()
 	_kind.get_parent().visible = _kind.text != ""

@@ -47,7 +47,7 @@ func _run() -> void:
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.clock.minute = 700
-	s.enter_town()
+	s.visit.enter_town()
 	var b := s.town.building("quill_cobweb")
 	s.town_pos = Vector2(float(b["front"][0]) + 2.5, float(b["front"][1]) + 1.5)
 	s.town.place_everyone()
@@ -62,7 +62,7 @@ func _run() -> void:
 	# Inside, in the afternoon.
 	s.clock.minute = 840
 	s.town.place_everyone()
-	s.enter_town_room("quill_cobweb")
+	s.visit.enter_town_room("quill_cobweb")
 	s.interior_pos = Vector2(6.5, 6.6)
 	main._on_location_changed(s.location)
 	_hide_all()
@@ -72,24 +72,24 @@ func _run() -> void:
 	await _shot("4_shelves")
 	_hide_all()
 	s.pastimes.finished_books["the_lantern_house"] = s.clock.absolute_day()
-	s._talk_to("hester")
-	s.answer_talk("hester", "chat")
+	s.visit._talk_to("hester")
+	s.visit.answer_talk("hester", "chat")
 	await _shot("5_hester_talks")
 	_hide_all()
 	# The flat, in the evening.
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	s.clock.minute = 1200
 	s.town.place_everyone()
-	s.enter_town_room("hester_flat")
+	s.visit.enter_town_room("hester_flat")
 	s.interior_pos = Vector2(4.5, 5.5)
 	main._on_location_changed(s.location)
 	_hide_all()
 	await _shot("6_flat")
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	# The Historical Society.
 	s.clock.minute = 700
 	s.town.place_everyone()
-	s.enter_town_room("library")
+	s.visit.enter_town_room("library")
 	s.interior_pos = Vector2(7.5, 7.5)
 	main._on_location_changed(s.location)
 	_hide_all()

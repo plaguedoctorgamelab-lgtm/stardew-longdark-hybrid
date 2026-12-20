@@ -171,11 +171,11 @@ func test_question_marks(t: TestCase) -> void:
 	t.check(s.guide.markers().size() > 0, "the station shows a ? for its unread note board")
 	s.enter_building("ranger_station")
 	t.check(s.guide.markers().size() > 0, "inside, over the board")
-	s.read_note_board()
+	s.boards.read_note_board()
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var r := layout.furniture_rect(layout.find("shelf"))
 	s.interior_pos = Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5)
-	s._interact_inside()
+	s.hands._interact_inside()
 	t.equal(s.guide.markers().size(), 0, "reading the board and looking at the shelf clear their ?")
 	s.leave_building()
 	t.equal(s.guide.markers().size(), 0, "and the door's")

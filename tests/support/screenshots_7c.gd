@@ -74,7 +74,7 @@ func _run() -> void:
 	# 2. An invitation in the pass-time list, in town at supper time.
 	s.people._add_invite("rosa", "supper", s.clock.absolute_day())
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	s.debug.set_time(18 * 60)
 	main._on_location_changed(s.location)
 	_close_all()

@@ -36,13 +36,13 @@ func test_bare_site_opens_at_its_spot(t: TestCase) -> void:
 	s.sites.sites_found["logging_camp"] = true
 	s.outdoor_pos = s.sites.site_door("logging_camp")
 	var reach := s.tuning.num("world.interact_reach_tiles")
-	t.equal(s.bare_site_in_reach(reach), "logging_camp", "still to map: X maps it")
+	t.equal(s.hands.bare_site_in_reach(reach), "logging_camp", "still to map: X maps it")
 	s.map.mark_landmark("logging_camp")
-	t.equal(s.bare_site_in_reach(reach), "", "mapped, not ready: nothing")
+	t.equal(s.hands.bare_site_in_reach(reach), "", "mapped, not ready: nothing")
 	for step in GameSession.SITE_STEPS:
 		s.debug.site_step("logging_camp", step, true)
-	t.equal(s.bare_site_in_reach(reach), "logging_camp", "ready: X declares it open")
-	s.interact()
+	t.equal(s.hands.bare_site_in_reach(reach), "logging_camp", "ready: X declares it open")
+	s.hands.interact()
 	t.equal(s.pending_confirm, "open_site", "asks to open it")
 
 
@@ -59,12 +59,12 @@ func test_bridge_in_reach_and_repairs_say_what(t: TestCase) -> void:
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s.backpack.add("hammer", 1)
 	s.backpack.add("nails", 2)
-	s.work_job_spot("bridge_mend")
+	s.hands.work_job_spot("bridge_mend")
 	t.check(not said.is_empty() and said[-1].contains("12 planks") and said[-1].contains("short"), "says what it takes")
 	s.backpack.add("planks", 12)
 	s.backpack.add("nails", 4)
 	s.backpack.add("bridge_irons", 1)   # 0.11.0: the kiln's irons
-	s.work_job_spot("bridge_mend")
+	s.hands.work_job_spot("bridge_mend")
 	t.check(s.jobs.spots_done.has("bridge_mend"), "mended")
 	t.check(said[-1].contains("Used 12 planks"), "and says what it used")
 
@@ -81,7 +81,7 @@ func test_parcel_favor_pays(t: TestCase) -> void:
 	s.jobs.event("collect", {"place": "town_hall"})
 	s.backpack.add("parcel", 1)
 	var before := s.town.points("teo")
-	s._hand_over("teo", "parcel", s.jobs.wants("teo", "parcel"))
+	s.visit._hand_over("teo", "parcel", s.jobs.wants("teo", "parcel"))
 	t.check(s.jobs.is_done(key), "delivered")
 	t.check(s.town.points("teo") > before, "and Teo's friendship paid")
 

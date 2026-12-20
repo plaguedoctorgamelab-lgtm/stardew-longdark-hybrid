@@ -11,7 +11,7 @@ func test_the_knitted_hat_can_be_worn(t: TestCase) -> void:
 	t.equal(str(s.content.row("items", "knitted_hat")["kind"]), "clothing", "it is clothing")
 	var warm_before := s.wardrobe.warmth()
 	s.backpack.add("knitted_hat", 1)
-	t.check(s.put_on("knitted_hat"), "it goes on from the pack")
+	t.check(s.hands.put_on("knitted_hat"), "it goes on from the pack")
 	t.equal(str(s.wardrobe.worn["hat"]), "knitted_hat", "it is the hat worn")
 	t.equal(s.backpack.count("knitted_hat"), 0, "it left the pack")
 	t.check(s.wardrobe.spare.has("ranger_hat"), "the ranger hat went to the spare pegs")

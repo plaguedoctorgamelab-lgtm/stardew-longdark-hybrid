@@ -221,5 +221,5 @@ func test_the_pet_never_keeps_you_out(t: TestCase) -> void:
 	s.outdoor_pos = door
 	s.pet.pos = door + Vector2(0.4, 0.2)
 	s.facing = GameSession.FACING_UP
-	s.interact()
+	s.hands.interact()
 	t.check(s.is_indoors(), "X at the door goes in")

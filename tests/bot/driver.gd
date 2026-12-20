@@ -73,13 +73,13 @@ func step(dir: Vector2, dt: float = DT) -> void:
 ## X: interact with what's in reach.
 func x() -> void:
 	_count("interact")
-	s.interact()
+	s.hands.interact()
 
 
 ## C: use the held item.
 func c() -> void:
 	_count("use_item")
-	s.use_item()
+	s.hands.use_item()
 
 
 ## A number key: hold an item bar slot.
@@ -116,7 +116,7 @@ func _swap(inv: Inventory, a: int, b: int) -> void:
 ## Eat something from the pack (the backpack screen's Eat).
 func eat(item: String) -> bool:
 	_count("eat")
-	return s.eat(item)
+	return s.hands.eat(item)
 
 
 ## Answer the yes/no box (sleep, and the like).
@@ -146,7 +146,7 @@ func choose_list(option_id: String) -> String:
 ## A talk's row: pick a choice.
 func talk(person: String, option_id: String) -> void:
 	_count("answer_talk")
-	s.answer_talk(person, option_id)
+	s.visit.answer_talk(person, option_id)
 
 
 func talk_row(person: String) -> Array:
@@ -158,12 +158,12 @@ func talk_row(person: String) -> Array:
 func read_line() -> void:
 	said.clear()
 	_count("after_talk")
-	s.after_talk()
+	s.visit.after_talk()
 
 
 func bye() -> void:
 	_count("cancel_talk")
-	s.cancel_talk()
+	s.visit.cancel_talk()
 
 
 ## Close whatever box is up (Escape).

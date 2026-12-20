@@ -6,10 +6,10 @@ extends RefCounted
 func _in(t: TestCase, place: String, minute: int) -> GameSession:
 	var s := TestCase.new_session()
 	s.park.money.wallet = 1000
-	s.open_town()
+	s.visit.open_town()
 	s.debug.set_time(minute)
-	s.enter_town()
-	s.enter_town_room(place)
+	s.visit.enter_town()
+	s.visit.enter_town_room(place)
 	t.equal(s.town_inside, place, "in " + place)
 	return s
 

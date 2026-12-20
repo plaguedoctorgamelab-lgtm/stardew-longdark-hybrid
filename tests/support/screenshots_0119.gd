@@ -44,7 +44,7 @@ func _run() -> void:
 	s.jobs.unlocks["catalog"] = true
 	s.debug.money(200)
 	s.sites.sites_found["charcoal_kiln"] = true
-	s.open_catalog()
+	s.park_work.open_catalog()
 	await _frames(10)
 	main.shop_sheet.step_dest(1)
 	main.shop_sheet.selected = "planks"

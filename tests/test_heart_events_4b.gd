@@ -18,15 +18,15 @@ func _put(s: GameSession, where: String) -> void:
 	s.leave_building()
 	match kind:
 		"room":
-			s.enter_town()
-			s.enter_town_room(id)
+			s.visit.enter_town()
+			s.visit.enter_town_room(id)
 		"town":
-			s.enter_town()
-			s.leave_town_room()
+			s.visit.enter_town()
+			s.visit.leave_town_room()
 			var p: Vector2i = s.town.places[id]
 			s.town_pos = Vector2(p) + Vector2(0.5, 0.5)
 		"park":
-			s.leave_town()
+			s.visit.leave_town()
 			match id:
 				"station":
 					s.outdoor_pos = s.door_front("ranger_station")
@@ -34,7 +34,7 @@ func _put(s: GameSession, where: String) -> void:
 				"porch":
 					s.outdoor_pos = s.door_front("ranger_station")
 				"gate":
-					s.outdoor_pos = s.gate_front()
+					s.outdoor_pos = s.visit.gate_front()
 				"outlook", "tower_or_outlook":
 					s.outdoor_pos = s.sites.site_pos("outlook")
 				"tower":
@@ -102,7 +102,7 @@ func test_an_event_plays_once_in_its_place_and_hours(t: TestCase) -> void:
 	s.debug.set_time(int(r["to"]))
 	t.equal(s.life.due(), "", "not outside its hours")
 	s.debug.set_time(int(r["from"]))
-	s.leave_town()
+	s.visit.leave_town()
 	t.equal(s.life.due(), "", "not somewhere else")
 	_put(s, str(r["where"]))
 	s.life.play_through("he_wren_2")

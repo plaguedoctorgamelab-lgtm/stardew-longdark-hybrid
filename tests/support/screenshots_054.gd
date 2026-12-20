@@ -63,7 +63,7 @@ func _run() -> void:
 	await _shot("1_cabin_day")
 	s.debug.set_time(22 * 60)
 	s.backpack.add("firewood", 3)
-	s.feed_stove()
+	s.hands.feed_stove()
 	await _shot("2_cabin_night")
 	s.debug.set_time(10 * 60)
 	_out(s, s.door_front("ranger_station") + Vector2(0, 4))

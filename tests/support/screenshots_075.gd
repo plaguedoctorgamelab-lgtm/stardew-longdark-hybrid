@@ -36,7 +36,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._start_playtest() if false else main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.enter_town()
+	s.visit.enter_town()
 	main._on_location_changed(s.location)
 	var k := 1
 	for place: String in ["house_pelletier", "house_kowalski", "house_thistlewood", "house_pruitt", "house_abernathy", "house_mendoza", "house_lindqvist", "house_arden"]:
@@ -47,12 +47,12 @@ func _run() -> void:
 				break
 		s.debug.set_time(m if m >= 0 else 20 * 60)
 		s.town.place_everyone()
-		s.enter_town_room(place)
+		s.visit.enter_town_room(place)
 		main._on_location_changed(s.location)
 		s.interior_pos = Vector2(5.5, 7.5)
 		await _frames(6)
 		await _shot("%d_%s" % [k, place])
-		s.leave_town_room()
+		s.visit.leave_town_room()
 		main._on_location_changed(s.location)
 		k += 1
 	quit(0)

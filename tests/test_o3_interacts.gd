@@ -36,7 +36,7 @@ static func _lines_of(path: String, header: String) -> int:
 
 
 func test_interact_is_short(t: TestCase) -> void:
-	var n := _lines_of("res://scripts/game/game_session.gd", "func interact() -> void:")
+	var n := _lines_of("res://scripts/game/hands.gd", "func interact() -> void:")  # O3c c1: X moved to Hands
 	t.check(n > 0, "interact() is found")
 	t.check(n < MAX_LINES, "interact() is %d lines (under %d)" % [n, MAX_LINES])
 
@@ -78,5 +78,5 @@ func test_x_at_the_station_door_goes_in(t: TestCase) -> void:
 		if str(st["id"]) == "ranger_station":
 			s.outdoor_pos = Vector2(float(st["door"][0]) + 0.5, float(st["door"][1]) + 1.0)
 	t.equal(s.structure_at_door(s.outdoor_pos), "ranger_station", "the ranger stands at the station door")
-	s.interact()
+	s.hands.interact()
 	t.check(s.is_indoors(), "X went in")

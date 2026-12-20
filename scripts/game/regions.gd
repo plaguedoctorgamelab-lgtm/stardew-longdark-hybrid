@@ -326,10 +326,10 @@ func interact(pos: Vector2, reach: float) -> bool:
 			_strike(stone)
 			return true
 		if id == "bird_blind" and pos.distance_to(g.jobs.spot_pos("bird_blind_hide")) <= reach + 1.2 \
-				and g.jobs.spots_done.has("bird_blind_hide") and g.bare_site_in_reach(reach) != "bird_blind":
+				and g.jobs.spots_done.has("bird_blind_hide") and g.hands.bare_site_in_reach(reach) != "bird_blind":
 			_sit_in_hide()
 			return true
-		if id == "star_tarn" and pos.distance_to(spot(id) + Vector2(0.0, -1.5)) <= reach + 1.5 and g.bare_site_in_reach(reach) != "star_tarn":
+		if id == "star_tarn" and pos.distance_to(spot(id) + Vector2(0.0, -1.5)) <= reach + 1.5 and g.hands.bare_site_in_reach(reach) != "star_tarn":
 			_copy_stars()
 			return true
 		if id == "sap_camp":
@@ -469,7 +469,7 @@ func radio(location: String) -> bool:
 	var g := s()
 	if location == "cedar_knob" and not g.jobs.spots_done.has("cedar_radio"):
 		if g.jobs.is_active("open_cedar_knob") and g.jobs.spot_open("cedar_radio"):
-			g.work_job_spot("cedar_radio")
+			g.hands.work_job_spot("cedar_radio")
 		else:
 			g.message.emit(_t("hw_radio_hiss"))
 		return true
@@ -696,7 +696,7 @@ func on_choice(kind: String, option: String) -> void:
 		if option == "report":
 			report_in()
 		elif option == "listen":
-			g.tower_radio_listen(kind.substr(9))
+			g.hands.tower_radio_listen(kind.substr(9))
 		return
 	if kind.begins_with("rg_vehicle:"):
 		var vk := kind.substr(11)

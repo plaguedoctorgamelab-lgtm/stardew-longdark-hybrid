@@ -28,7 +28,7 @@ func test_workbench_in_the_station(t: TestCase) -> void:
 	var r := layout.furniture_rect(layout.find("workbench"))
 	s.interior_pos = Vector2(r.position.x + 1.0, r.end.y + 0.5)
 	s.facing = GameSession.FACING_UP
-	s.interact()
+	s.hands.interact()
 	t.equal(opened[0], 1, "using it opens the workbench")
 	var n := s.content.rows("recipes").filter(func(r: Dictionary) -> bool: return r["station"] == "workbench" or r["station"] == "anywhere").size()
 	t.equal(s.crafting.recipes_at("workbench").size(), n, "the workbench lists its recipes and the ones made anywhere")
@@ -65,7 +65,7 @@ func test_repair_kit_stands_in_for_loose_materials(t: TestCase) -> void:
 	# A real repair with a kit.
 	s.debug.teleport("cabin")
 	s.debug.add_item("repair_kit", 1)
-	var res := s.hammer()
+	var res := s.hands.hammer()
 	t.check(res.get("ok", false), "the hammer starts a step paid with a kit")
 
 
@@ -104,7 +104,7 @@ func test_put_up_read_and_take_down_a_sign(t: TestCase) -> void:
 	s2.load_game()
 	t.equal(str(s2.signs.placed.get(spot, {}).get("place", "")), "test_cabin", "the sign is kept in the save")
 	s.selected_slot = _slot_of(s, "hammer")
-	t.check(s.hammer().get("ok", false), "the hammer takes it down")
+	t.check(s.hands.hammer().get("ok", false), "the hammer takes it down")
 	t.check(not s.signs.placed.has(spot), "gone")
 	t.equal(s.backpack.count("trail_sign"), 1, "back in the backpack")
 	t.check(s.debug.put_up(spot, "trail_sign", "ranger_station"), "and it can go up again")

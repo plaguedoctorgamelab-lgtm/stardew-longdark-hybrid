@@ -46,12 +46,12 @@ func _run() -> void:
 	for pass_n in 2:
 		print("\n=== talk ", pass_n + 1)
 		if room != "":
-			s.enter_town()
-			s.enter_town_room(room)
+			s.visit.enter_town()
+			s.visit.enter_town_room(room)
 		else:
-			s.enter_town()
+			s.visit.enter_town()
 		await _frames(5)
-		s._talk_to(person)
+		s.visit._talk_to(person)
 		await _frames(5)
 		var guard := 0
 		while main.menu_open() and guard < 30:

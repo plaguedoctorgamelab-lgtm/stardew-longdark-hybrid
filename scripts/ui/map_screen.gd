@@ -323,7 +323,7 @@ static func hints(s: GameSession) -> Array:
 	if s.talking != null:
 		out.append_array(s.talking.map_circles())
 	# A lost party: a rough circle around where they were last seen.
-	var lost := s.lost_hint()
+	var lost := s.park_work.lost_hint()
 	if not lost.is_empty():
 		out.append(lost)
 	return out

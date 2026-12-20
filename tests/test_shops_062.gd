@@ -16,10 +16,10 @@ func _session() -> GameSession:
 ## Into town at a minute of today, and through a shop's door.
 func _into(s: GameSession, place: String, minute: int) -> void:
 	s.debug.set_time(minute)
-	s.enter_town()
+	s.visit.enter_town()
 	var b := s.town.building(place)
 	s.town_pos = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.0)
-	s.interact()
+	s.hands.interact()
 
 
 ## Walks the ranger up to the counter, in front of it.
@@ -81,7 +81,7 @@ func test_shops_open_and_close_on_time(t: TestCase) -> void:
 	t.equal(s.town_inside, "percolator", "open at 9:00: in through the door")
 	t.check(s.in_town_room() and not s.is_indoors(), "inside a town shop, not a park building")
 	t.check(s.needs_context()["indoors"], "under a roof, out of the weather")
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	_into(s, "casa_luna", 12 * 60)
 	t.equal(s.town_inside, "", "Casa Luna is closed on Mondays")
 	# Closing time sees the ranger out onto the street.
@@ -167,7 +167,7 @@ func test_eating_here_and_taking_away(t: TestCase) -> void:
 	t.equal(s.park.money.wallet, w - 20 - 20, "to take away costs 2g more")
 	t.equal(s.backpack.count("tamales"), 1, "wrapped in the backpack")
 	var e := s.needs.energy
-	s.eat("tamales")
+	s.hands.eat("tamales")
 	t.check(s.needs.energy > e, "eaten later, at full effect")
 
 

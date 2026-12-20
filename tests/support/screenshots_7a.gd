@@ -96,7 +96,7 @@ func _run() -> void:
 	await _shot("5_day_off_clipboard")
 	main.clipboard.close()
 	# 6. The Closed today sign by the gate, and turning back at home's edge.
-	s.outdoor_pos = s.gate_front() + Vector2(2, -1)
+	s.outdoor_pos = s.visit.gate_front() + Vector2(2, -1)
 	main._on_location_changed(s.location)
 	_close_all()
 	await _shot("6_closed_today")

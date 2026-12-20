@@ -8,7 +8,7 @@ func _session() -> GameSession:
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_147.json"))
 	s.from_dict(rep["save"])
 	s.debug.set_time(12 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	return s
 
 
@@ -20,9 +20,9 @@ func test_favor_first(t: TestCase) -> void:
 	t.equal(s.meet.sign_of("gus"), "need", "the \"!\" shows")
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
-	s._talk_to("gus")
+	s.visit._talk_to("gus")
 	var lead := s.content.text("te_favor_lead")
 	var at: int = said[0].find(lead)
 	t.check(at >= 0, "the favor is asked")
 	t.check(said[0].find("Old Cabin") < 0 or said[0].find("Old Cabin") > at, "before any news")
-	t.check(s.favor_offer != "", "the favor's choice follows")
+	t.check(s.visit.favor_offer != "", "the favor's choice follows")

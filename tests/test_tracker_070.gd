@@ -57,18 +57,18 @@ func test_the_tower_step_names_the_trail_still_to_do(t: TestCase) -> void:
 
 func test_a_door_says_it_is_shut_today(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.enter_town()
+	s.visit.enter_town()
 	# Day 3 is a Wednesday: the Percolator's day off.
 	while s.town.weekday() != "wed":
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.debug.set_time(16 * 60 + 20)
-	var line := s.place_line("percolator")
+	var line := s.visit.place_line("percolator")
 	t.check(line.contains(s.content.text("day_wed")), "the door says why it is shut at 4:20 on a Wednesday: %s (tracker #30)" % line)
 	t.check(not s.town.is_open("percolator"), "and it is shut")
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.debug.set_time(16 * 60 + 20)
 	t.check(s.town.is_open("percolator"), "on Thursday at 4:20 it is open")
-	t.check(s.place_line("percolator").contains(s.content.text("day_wed")), "and its hours still name its day off")
+	t.check(s.visit.place_line("percolator").contains(s.content.text("day_wed")), "and its hours still name its day off")
 
 
 func test_burnt_trees_can_be_chopped(t: TestCase) -> void:
@@ -93,7 +93,7 @@ func test_hot_soup_warms_and_says_so(t: TestCase) -> void:
 	s.backpack.add("hot_soup", 1)
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	t.check(s.eat("hot_soup"), "the soup is eaten")
+	t.check(s.hands.eat("hot_soup"), "the soup is eaten")
 	t.check(s.needs.warmth >= 30.0 + 34.0, "it warms a good deal: %d (tracker #32)" % s.needs.warmth)
 	t.check(not said.is_empty() and str(said[-1]).contains(s.content.text("msg_ate_warmth", {"n": 35})), "and says how much: %s" % [said])
 
@@ -134,7 +134,7 @@ func test_every_reward_has_its_icon(t: TestCase) -> void:
 func test_the_map_in_town_shows_humdrum(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	var m := MapScreen.new()
 	m.setup(s)
 	m.open()
@@ -144,7 +144,7 @@ func test_the_map_in_town_shows_humdrum(t: TestCase) -> void:
 	for b: Dictionary in s.town.buildings:
 		t.check(m.map_name(str(b["id"])) != "", "%s is named on it" % b["id"])
 	m.close()
-	s.leave_town()
+	s.visit.leave_town()
 	m.open()
 	t.check(m.clip.visible and not m.town_plan.visible, "back in the park, the park's map")
 	m.free()

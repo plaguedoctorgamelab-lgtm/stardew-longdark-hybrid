@@ -107,7 +107,7 @@ func owned(book: String) -> bool:
 	var g := s()
 	if g.pastimes.finished_books.has(book) or borrowed.has(book):
 		return true
-	return g.owns_item(item_of(book))
+	return g.hands.owns_item(item_of(book))
 
 
 ## A Pennywhistle volume is out from its season in the first year on.

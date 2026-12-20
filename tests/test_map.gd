@@ -93,7 +93,7 @@ func test_map_location_reveals_landmark(t: TestCase) -> void:
 	s.debug.set_time(23 * 60)
 	s.debug.teleport("cabin")
 	var m0 := s.clock.minute
-	s.interact()
+	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("test_cabin"), "interacting with the cabin maps it, even at night in a blizzard")
 	t.equal(s.clock.minute, m0 + 20, "mapping a location takes 20 minutes")
 	var r := s.tuning.num("map.location_radius")

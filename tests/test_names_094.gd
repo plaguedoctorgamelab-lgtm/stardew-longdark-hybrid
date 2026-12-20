@@ -22,7 +22,7 @@ func test_the_ranger_signs_in(t: TestCase) -> void:
 
 func test_the_three_areas(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	t.equal(s.areas.area_at(s.door_front("ranger_station")), "lantern_meadows", "the station is in Lantern Meadows")
 	# Region Development Spec (0.10.48): six areas; Static Tower and Kettle Pond moved into Lantern Meadows.
 	t.equal(s.areas.area_at(s.world.landmark_pos("static_tower")), "lantern_meadows", "Static Tower is in Lantern Meadows now")
@@ -35,7 +35,7 @@ func test_the_three_areas(t: TestCase) -> void:
 
 func test_a_banner_when_walking_in(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.door_front("ranger_station")
 	t.equal(s.areas.update(), "", "no banner for where you start")
 	s.outdoor_pos = Vector2(150, 1000)

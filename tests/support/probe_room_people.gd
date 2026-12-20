@@ -32,8 +32,8 @@ func _run() -> void:
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k))
 	print("clock ", s.clock.time_text(), " in_town ", s.in_town, " inside ", s.town_inside)
 	if not s.in_town:
-		s.enter_town()
-	s.enter_town_room(room)
+		s.visit.enter_town()
+	s.visit.enter_town_room(room)
 	s.interior_pos = Vector2(rep["pos"][0], rep["pos"][1])
 	for step in 12:
 		for i in 60:

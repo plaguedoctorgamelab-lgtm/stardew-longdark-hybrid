@@ -115,7 +115,7 @@ func test_sugaring_off(t: TestCase) -> void:
 	t.equal(str(open_row["season"]), "until_done", "the camp's job keeps through every season")
 	t.check(not str(open_row["appears"]).contains("season"), "and it waits for no season")
 	t.check(not str(s.content.row("jobs", "open_hollowpine_halt")["appears"]).contains("sugaring"), "the Halt never waits for syrup")
-	s.leave_town()
+	s.visit.leave_town()
 	_start_done(s)
 	s.sites.sites_open["sap_camp"] = true
 	for k in 4:
@@ -156,7 +156,7 @@ func test_sugaring_off(t: TestCase) -> void:
 ## Acceptance 11: the star chart, a page a clear night.
 func test_the_star_chart(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	_start_done(s)
 	s.sites.sites_found["star_tarn"] = true
 	s.map.mark_landmark("star_tarn")
@@ -203,7 +203,7 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	t.check(not s.regions.is_reached("northern_line"), "the line not reached yet")
 	var g := Vector2i(s.jobs.spot_tile("rail_gate"))
 	t.check(s.world.is_solid(g), "the Rail Gate shuts the railbed")
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.jobs.spot_pos("rail_gate") + Vector2(-1, 0)
 	t.equal(s.jobs.work_spot("rail_gate"), "", "no key: it stays locked")
 	s.jobs.work_spot("halt_key")
@@ -217,7 +217,7 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 ## Acceptance 3: the Station Road gate opens only from the woods.
 func test_the_station_road_gate_is_one_way(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	var g := Vector2i(s.jobs.spot_tile("station_road_gate"))
 	t.check(s.world.is_solid(g), "shut, it fills the gap in the rocks")
 	s.outdoor_pos = s.jobs.spot_pos("station_road_gate") + Vector2(1.2, 0)

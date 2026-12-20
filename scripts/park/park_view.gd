@@ -36,10 +36,10 @@ func setup(s: GameSession, root: Node2D) -> void:
 	session = s
 	sort_root = root
 	_rent = _sprite("obj_rent_sign")
-	var rt := session.rent_sign_tile()
+	var rt := session.park_work.rent_sign_tile()
 	_place(_rent, Vector2(rt) + Vector2(0.5, 1.0))
 	_mailbox = _sprite("obj_station_mailbox")
-	_place(_mailbox, session.mailbox_pos() + Vector2(0, 0.5))
+	_place(_mailbox, session.visit.mailbox_pos() + Vector2(0, 0.5))
 	session.park.changed.connect(refresh)
 	session.day_began.connect(refresh)
 	refresh()
@@ -107,7 +107,7 @@ func refresh() -> void:
 	_mailbox.visible = session.town_open
 	_set_art(_mailbox, "obj_station_mailbox_full" if not session.favors.mailbox.is_empty() or not session.life.mail_gifts.is_empty() else "obj_station_mailbox")
 	# The second room pushes the mailbox along (Phase 4b).
-	_place(_mailbox, session.mailbox_pos() + Vector2(0, 0.5))
+	_place(_mailbox, session.visit.mailbox_pos() + Vector2(0, 0.5))
 	# Facilities, pads and kits.
 	var want := {}
 	for r: Dictionary in park.pad_rows():

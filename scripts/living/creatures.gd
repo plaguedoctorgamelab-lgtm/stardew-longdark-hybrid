@@ -679,7 +679,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 		"stone":
 			# Tracker #160: at the gate the stone sits among litter and the
 			# stone piles. While it has nothing to ask, those come first.
-			if _stone_idle() and g.pickup_in_reach():
+			if _stone_idle() and g.park_work.pickup_in_reach():
 				return false
 			_at_stone(item)
 		"burrow":

@@ -141,10 +141,10 @@ func test_new_place_checks_jobs(t: TestCase) -> void:
 	s.leave_building()
 	t.check(s.jobs._dirty, "leaving a building asks for a check")
 	s.jobs.update(true)
-	s.open_town()
-	s.enter_town()
+	s.visit.open_town()
+	s.visit.enter_town()
 	s.jobs.update(true)
-	s.enter_town_room(Bookshop.PLACE)
+	s.visit.enter_town_room(Bookshop.PLACE)
 	t.check(s.jobs._dirty, "into a shop asks for a check")
 
 
@@ -153,10 +153,10 @@ func test_message_place(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.leave_building()
 	t.equal(s.message_place(), "park", "outdoors")
-	s.open_town()
-	s.enter_town()
+	s.visit.open_town()
+	s.visit.enter_town()
 	t.equal(s.message_place(), "town:street", "on the street")
-	s.enter_town_room(Bookshop.PLACE)
+	s.visit.enter_town_room(Bookshop.PLACE)
 	t.equal(s.message_place(), "town:" + Bookshop.PLACE, "in the bookshop")
 
 

@@ -73,7 +73,7 @@ func _run() -> void:
 	s.meet.whos_who = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.enter_town()
+	s.visit.enter_town()
 	_quiet()
 	var here: Vector2 = s.town.people["bev"]["pos"] + Vector2(-1.2, 0)
 	s.town_pos = here
@@ -82,7 +82,7 @@ func _run() -> void:
 	_empty_hand(s)
 	s.meet._since_arrival = -9999.0
 	# 1. Bev speaks first: one line in the box.
-	s._talk_to("bev")
+	s.visit._talk_to("bev")
 	await create_timer(0.3).timeout
 	await _shot("1_line_typing")
 	main._typing = -1.0
@@ -107,7 +107,7 @@ func _run() -> void:
 	s.convo.begin("wren")
 	s._pending_reply = {"speaker": "wren", "replies": s.content.row("dialogue", "tf_chat_wren_0")["replies"]}
 	s.convo.last_line = "Big day out there?"
-	s.after_talk()
+	s.visit.after_talk()
 	await _shot("7_reply")
 	main.choice_screen.close()
 	_quiet()
@@ -124,7 +124,7 @@ func _run() -> void:
 		if s.backpack.item_at(i) == gift:
 			s.selected_slot = i
 	await _shot("8_gift_icon")
-	s._talk_to("rosa")
+	s.visit._talk_to("rosa")
 	main._typing = -1.0
 	main.dialog_label.visible_characters = -1
 	await _shot("9_gift_reaction")
@@ -152,7 +152,7 @@ func _run() -> void:
 	s.wellbeing.mode = "full"
 	s.wellbeing.off_day = s.clock.absolute_day()
 	s.convo.begin("sol")
-	s.answer_row("sol", "spend")
+	s.visit.answer_row("sol", "spend")
 	await create_timer(0.25).timeout
 	await _shot("12_fading_in")
 	main._typing = -1.0

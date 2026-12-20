@@ -26,10 +26,10 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	if not s.town_open:
-		s.open_town()
-	s.enter_town()
+		s.visit.open_town()
+	s.visit.enter_town()
 	if room != "":
-		s.enter_town_room(room)
+		s.visit.enter_town_room(room)
 	s.debug.set_time(s.tuning.integer("time.day_end_minute") - 2)
 	print("before: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "'")
 	s.collapsed.connect(func(_t: String) -> void: print("COLLAPSED"))

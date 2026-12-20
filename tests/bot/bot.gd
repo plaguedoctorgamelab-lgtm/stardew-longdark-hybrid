@@ -485,7 +485,7 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 					return fail("couldn't walk out of town")
 		elif cur == "park":
 			if place == "town" or place.begins_with("room:"):
-				if not walk_to(s.gate_front(), 0.8, "to the town gate"):
+				if not walk_to(s.visit.gate_front(), 0.8, "to the town gate"):
 					return false
 				var guard := 0
 				while ok() and not s.in_town and guard < 240:

@@ -7,7 +7,7 @@ func _town() -> GameSession:
 	var s := TestCase.new_session()
 	s.town_open = true
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.enter_town()
+	s.visit.enter_town()
 	return s
 
 
@@ -33,7 +33,7 @@ func test_town_drop_stays_out_of_the_park(t: TestCase) -> void:
 			room = str(r["id"])
 			break
 	if t.check(room != "", "a town room to test in"):
-		s.enter_town_room(room)
+		s.visit.enter_town_room(room)
 		t.check(not s.ground.drop_slot(s.backpack, i), "in a town room: not dropped")
 		t.equal(s.backpack.count("firewood"), 3, "in a town room: still in the backpack")
 		t.check(not s.ground.piles.has(gate), "still nothing at the park gate's tile")
@@ -78,7 +78,7 @@ func test_a_plain_chat_at_the_counter_opens(t: TestCase) -> void:
 	t.equal(s.shops.keeper("gifts"), "bev", "Bev keeps the gift shop")
 	s.answer_list("shop:gifts", "talk")
 	t.equal(spoke.size(), 1, "Bev's talk opens")
-	t.check(s.talked_today("bev"), "and counts as today's chat")
+	t.check(s.visit.talked_today("bev"), "and counts as today's chat")
 
 
 ## The save swap (step 5 blocker, Mark's answer 2 of 17 Dec): the new save is

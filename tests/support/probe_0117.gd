@@ -22,7 +22,7 @@ func _initialize() -> void:
 		print(" step ", i, " ", s.jobs.check("lyle_weathervane", i))
 	print("bev favor asks: ", s.talking._favor_asks("bev"))
 	print("bev ask options: ", s.talking.ask_options("bev").map(func(o: Dictionary) -> String: return str(o["id"])))
-	print("bev menu: ", s.talk_options("bev"))
+	print("bev menu: ", s.visit.talk_options("bev"))
 	print("ASK: ", s.talking.ask("bev", "weathervane"))
 	s.jobs.update(true)
 	for i in 5:

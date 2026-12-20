@@ -448,7 +448,7 @@ func _meet(k: String, i: int, stp: Dictionary) -> bool:
 func _meet_wait(k: String, i: int, stp: Dictionary) -> bool:
 	var p := _where(k, i)
 	if p == Vector2.INF:
-		p = s.gate_front()
+		p = s.visit.gate_front()
 	if not bot.go("park", p, 2.0, k):
 		return false
 	for n in 240:

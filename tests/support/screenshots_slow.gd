@@ -53,11 +53,11 @@ func _run() -> void:
 	while s.clock.weekday() != 4:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.debug.set_time(21 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	s.town.place_everyone()
 	# 1. Spend time with Teo on the footbridge, late.
 	s.town_pos = Vector2(s.town.places["creek_bridge"]) + Vector2(0.5, 1.5)
-	s.answer_talk("teo", "spend")
+	s.visit.answer_talk("teo", "spend")
 	await _shot("1_spend_time")
 	_clear()
 	s.answer_choice("spend:teo", "share")
@@ -68,7 +68,7 @@ func _run() -> void:
 	_clear()
 	# 4. Inviting Wren.
 	s.town.friendship["wren"] = 300
-	s.answer_talk("wren", "invite")
+	s.visit.answer_talk("wren", "invite")
 	await _shot("4_invite")
 	_clear()
 	# 5. A postcard pinned in Sol's house.
@@ -76,13 +76,13 @@ func _run() -> void:
 	s.slow._deliver("rosa", "pc_outlook")
 	s.debug.set_time(11 * 60)
 	s.town.place_everyone()
-	s.enter_town_room("casa_luna")
+	s.visit.enter_town_room("casa_luna")
 	s.interior_pos = Vector2(6.5, 6.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("5_postcards_pinned")
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	# 6. The Humdrum Hour, Friday evening.
 	s.debug.set_time(19 * 60 + 15)
-	s.use_radio()
+	s.hands.use_radio()
 	await _shot("6_the_hour")
 	quit(0)

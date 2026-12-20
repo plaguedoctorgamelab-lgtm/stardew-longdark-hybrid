@@ -122,15 +122,15 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		t.check(s.sites.sites_found.has(id), "%s: found at its door" % id)
 		s.clock.set_minute(12 * 60)
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
-			s.interact()
+			s.hands.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
 			s.outdoor_pos = _free_near(s, s.sites.site_pos(id))
-			s.interact()
+			s.hands.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
 			var post := _post_of(s, str(r["landmark"]), s.sites.site_door(id))
 			if post != Vector2.INF:
 				s.outdoor_pos = _free_near(s, post + Vector2(0, 1))
-				s.interact()
+				s.hands.interact()
 		t.check(s.sites.site_step_done(id, "map"), "%s: mapped with X" % id)
 		t.check(s.sites.site_step_done(id, "reach"), "%s: joined to the station by trail" % id)
 		for sp: Variant in r.get("repair_spots", []):

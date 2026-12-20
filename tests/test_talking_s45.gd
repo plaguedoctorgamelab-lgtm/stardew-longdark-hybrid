@@ -8,7 +8,7 @@ func _town(s: GameSession) -> void:
 	s.meet.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.enter_town()
+	s.visit.enter_town()
 
 
 func _weekday(s: GameSession, wd: int, minute: int) -> void:
@@ -33,7 +33,7 @@ func test_deeper_at_their_best_setting_and_busy_people_name_a_time(t: TestCase) 
 	t.check(said != "", "Rosa in the lunch rush names a time instead: %s" % said)
 	t.equal(s.slow.plans.size(), 1, "and it goes on the calendar")
 	s.clock.minute = 1290
-	s.enter_town_room("casa_luna")
+	s.visit.enter_town_room("casa_luna")
 	t.check(s.slow.at_best("rosa"), "after the dinner rush at Casa Luna is her best setting")
 	s.slow.start("rosa", "spend")
 	var plain := 1 + (1 if s.town.hearts("rosa") >= 3 else 0)
@@ -53,7 +53,7 @@ func test_park_trips(t: TestCase) -> void:
 	t.check(s.slow.invite_options("marge").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("park_trip:")), "from 6 hearts, a park trip")
 	_weekday(s, 0, 600)
 	s.slow.invite("pip", "park_trip:forest_edge", 0)
-	s.leave_town()
+	s.visit.leave_town()
 	t.equal(str(s.slow.trip.get("person", "")), "pip", "the trip starts at the gate")
 	s.clock.minute = s.tuning.integer("slow.pip_home_by")
 	var said := s.slow.update_trip()
@@ -108,7 +108,7 @@ func _play(s: GameSession, key: String) -> void:
 				s.backpack.add(str(stp["item"]), int(stp.get("n", 1)))
 				var want := s.jobs.wants(str(stp["person"]), str(stp["item"]))
 				if not want.is_empty():
-					s._hand_over(str(stp["person"]), str(stp["item"]), want)
+					s.visit._hand_over(str(stp["person"]), str(stp["item"]), want)
 			"talk_to":
 				s.talking.ask(str(stp["person"]), str(stp.get("topic", "q_how")))
 			"find_thing":
@@ -225,7 +225,7 @@ func _play_vane(s: GameSession) -> void:
 		s.favors.pick_lost("lyle_weathervane")
 	s.jobs.update(true)
 	var want := s.jobs.wants("lyle", "weathervane")
-	s._hand_over("lyle", "weathervane", want)
+	s.visit._hand_over("lyle", "weathervane", want)
 	s.jobs.update(true)
 
 

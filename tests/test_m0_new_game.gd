@@ -141,7 +141,7 @@ func test_a_locked_catalog_names_todays_job(t: TestCase) -> void:
 	var s := TestCase.new_first_days_session()
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	s.open_catalog()
+	s.park_work.open_catalog()
 	var job := s.content.text("jn_fd_storm")
 	t.check(said.size() == 1 and said[0].contains(job), "the locked catalog names %s: %s" % [job, said])
 	t.check(said.size() == 1 and not said[0].to_lower().contains("shipshape"), "and not the retired first job")
@@ -201,7 +201,7 @@ func _smoke(t: TestCase, mode: String) -> void:
 		await _close_all(main)
 		t.check(not main.menu_open(), "%s: %s closes (%s)" % [mode, action, _open(main)])
 	# The catalog, as X at the station's catalog opens it.
-	s.open_catalog()
+	s.park_work.open_catalog()
 	await _frames(2)
 	t.check(main.shop_sheet.visible and main.shop_sheet.place == "catalog", "%s: the catalog opens after the storm mess" % mode)
 	t.check(main.shop_sheet.list.get_child_count() > 0, "%s: with its lines drawn" % mode)

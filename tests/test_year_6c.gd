@@ -207,7 +207,7 @@ func test_a_shelter_is_furnished_on_its_own(t: TestCase) -> void:
 	_hold(s, item)
 	s.interior_pos = Vector2(4.5, 3.5)
 	s.facing = GameSession.FACING_UP
-	s.decorate(item)
+	s.home_life.decorate(item)
 	var hg: Home = s.shelter_homes["hollow_giant"]
 	t.equal(hg.placed.size(), 1, "the postcard hangs in the Hollow Giant")
 	t.equal(s.home.placed.size(), 0, "not in the station")

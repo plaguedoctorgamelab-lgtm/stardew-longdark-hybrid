@@ -42,7 +42,7 @@ func _run() -> void:
 	await _shot("1_doorway")
 	s.leave_building()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_pos = Vector2(30.5, 23.5)
 	main._on_location_changed(s.location)
 	await _shot("2_square")

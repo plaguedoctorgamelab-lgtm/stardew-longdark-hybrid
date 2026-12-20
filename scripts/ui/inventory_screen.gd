@@ -300,7 +300,7 @@ func show_item(item: String, count: int = 1, heading: String = "") -> void:
 	var c := session.content
 	var row := c.row("items", item)
 	_strip_pic.texture = Art.texture(str(row["icon"])) if Art.has_picture(str(row["icon"])) else null
-	var label := session.item_label(item)
+	var label := session.hands.item_label(item)
 	_strip_name.text = (label if label != "" else c.item_name(item)) + ("  ×%d" % count if count > 1 else "")
 	_strip_kind.text = (heading if heading != "" else ItemTip.kind_text(session, item)).to_upper()
 	_clear_chips()
@@ -398,7 +398,7 @@ func _can_wear(_at: Vector2, d: Variant, slot: String) -> bool:
 
 
 func _wear_drop(_at: Vector2, d: Variant) -> void:
-	session.put_on(_dragged_item(d))
+	session.hands.put_on(_dragged_item(d))
 	refresh()
 
 
@@ -408,7 +408,7 @@ func _can_hang(_at: Vector2, d: Variant) -> bool:
 
 
 func _hang_drop(_at: Vector2, d: Variant) -> void:
-	session.hang_up(d["inv"], int(d["i"]))
+	session.hands.hang_up(d["inv"], int(d["i"]))
 	refresh()
 
 
@@ -423,7 +423,7 @@ func _refresh_spares() -> void:
 		var b := _slot_button(_spare_drop.position + Vector2(4 + (k % 4) * 26, 2 + (k / 4) * 22), "peg")
 		b.icon = _icon(id)
 		b.visible = other == null
-		b.pressed.connect(func() -> void: session.put_on(id))
+		b.pressed.connect(func() -> void: session.hands.put_on(id))
 		b.mouse_entered.connect(func() -> void: show_item(id, 1, session.content.text("ui_gear_spare_tag")))
 		b.mouse_exited.connect(_idle_strip)
 		b.set_drag_forwarding(func(_at: Vector2) -> Variant: return null, _can_hang, _hang_drop)

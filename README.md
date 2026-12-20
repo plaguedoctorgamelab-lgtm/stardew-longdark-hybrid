@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.33 (20 December 2026): O3c piece c1 done: the rest of the ranger's work to its owners (M1)
+
+No change to play.
+
+- GameSession's remaining ranger work moved out: the town visit (the gate, rooms, talking, gifts, waving) to **TownVisit** (`scripts/town/town_visit.gd`), the boards and the post office to **Boards** (`scripts/town/boards.gd`), X and the item in hand (the interact handlers, using, eating, hammering, the radio and stove) to **Hands** (`scripts/game/hands.gd`), the ranger's park work (litter, cans, bathrooms, fire rings, placing park things, the catalog, the staff board) to **ParkWork** (`scripts/park/park_work.gd`; Park itself is untouched, as O3 leaves it), and Phase 4b's life to **HomeLife** (`scripts/game/home_life.gd`). 594 calls in 147 files were repointed; GameSession went from 4,590 to 2,158 lines. What is left: the clock, starting and loading, the frame and ten-minute steps, collapse and sleep, buildings, and the routers' answers (c2 next).
+- The moved code tells the views through small GameSession helpers (`ask_confirm`, `ask_list`, `speak`, `tool_hit`, `town_moved`, `dressed` and others), so no signal is borrowed that wasn't before; Talking gains `take_gazette()`. Rule scans unchanged in total (98, 349, 0, 702).
+- `tests/test_o3c_ranger_work.gd` checks the whole of c1 (every section and its key functions gone from GameSession, all eleven owners on the session); the two O3b structure tests now look for `interact()` in Hands and for kinds asked through the helpers.
+
 ### 0.11.32 (20 December 2026): O3c piece c1, first half: the ranger's outdoor work to its owners; #179 and #180 (M1)
 
 Two held bugs fixed (the thing Mark feels after O3c is #180); otherwise no change to play.

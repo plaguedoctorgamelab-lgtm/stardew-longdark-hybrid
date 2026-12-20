@@ -17,7 +17,7 @@ func test_a_favors_question_is_in_the_talk_menu(t: TestCase) -> void:
 	var menu := s.talking.menu("bev")
 	var line := menu.filter(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane")
 	t.equal(line.size(), 1, "Bev's menu asks about the weathervane straight away")
-	s.answer_talk("bev", "fask:weathervane")
+	s.visit.answer_talk("bev", "fask:weathervane")
 	s.jobs.update(true)
 	t.check(bool(s.jobs.check("lyle_weathervane", 0)["done"]), "and the step ticks")
 	t.check(s.talking.menu("pip").any(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane"), "next, Pip's menu asks it")
@@ -61,8 +61,8 @@ func test_lantern_night_runs_on_and_says_whats_next(t: TestCase) -> void:
 	t.check(s.clock.minute > m, "the clock runs")
 	var notes: Array = []
 	s.note_read.connect(func(n: String) -> void: notes.append(n))
-	s.answer_festival("fest:colour", "blue")
-	s.answer_festival("fest:wish", "park")
+	s.home_life.answer_festival("fest:colour", "blue")
+	s.home_life.answer_festival("fest:wish", "park")
 	t.check(str(notes[-1]).contains(s.content.text("fest_whats_next", {"name": s.festivals.name_of("lantern_night"), "time": GameClock.time_of(int(s.festivals.row("lantern_night")["end"]))})), "the wish ends with what's left to do")
 
 
@@ -70,14 +70,14 @@ func test_lantern_night_runs_on_and_says_whats_next(t: TestCase) -> void:
 func test_hot_chocolate_in_town(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	s.backpack.add("hot_chocolate", 1)
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "hot_chocolate":
 			s.selected_slot = i
 	t.equal(s.guide.use_hint("hot_chocolate"), s.content.text("hint_c_drink"), "C: drink")
 	s.needs.warmth = 10.0
-	s.use_item()
+	s.hands.use_item()
 	t.equal(s.backpack.count("hot_chocolate"), 0, "drunk")
 	t.check(s.needs.warmth > 10.0, "and warming")
 
@@ -116,12 +116,12 @@ func test_the_mayor_across_his_desk(t: TestCase) -> void:
 func test_walking_into_the_gate(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.outdoor_pos = s.gate_front()
+	s.outdoor_pos = s.visit.gate_front()
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
 	t.check(not s.in_town, "the first time, X at the gate (the mayor's welcome)")
 	s.meet.welcomed = true
-	s.outdoor_pos = s.gate_front()
+	s.outdoor_pos = s.visit.gate_front()
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
 		if s.in_town:
@@ -134,7 +134,7 @@ func test_walking_into_the_gate(t: TestCase) -> void:
 func test_first_lines_fit_where_they_are(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	t.equal(str(s.town.choose_line("rosa", true)["id"]), "rosa_intro_out", "Rosa in the street asks you round")
 	t.equal(str(s.town.choose_line("wren", true)["id"]), "wren_intro_out", "Wren too")
 	var r := s.content.row("routines", "rosa")
@@ -151,7 +151,7 @@ func test_a_visitors_question(t: TestCase) -> void:
 	s.outdoor_pos = p["pos"]
 	var notes: Array = []
 	s.note_read.connect(func(n: String) -> void: notes.append(n))
-	s.interact()
+	s.hands.interact()
 	t.equal(notes.size(), 1, "X hears their question, in the talk box")
 	t.check(not s.talking.asking(str(p["id"])), "and it's answered")
 
@@ -159,10 +159,10 @@ func test_a_visitors_question(t: TestCase) -> void:
 ## #125: the thirsty garden says how to water, and where to get a can.
 func test_watering_is_explained(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.check(not s.owns_item("watering_can"), "no can yet")
+	t.check(not s.hands.owns_item("watering_can"), "no can yet")
 	t.check(s.content.text("garden_get_can").contains("Outfitters"), "where to buy one")
 	s.backpack.add("watering_can", 1)
-	t.check(s.owns_item("watering_can"), "with one")
+	t.check(s.hands.owns_item("watering_can"), "with one")
 	t.check(s.content.text("garden_how_water").contains("C"), "how to use it")
 
 

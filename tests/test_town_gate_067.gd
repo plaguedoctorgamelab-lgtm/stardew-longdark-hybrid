@@ -12,7 +12,7 @@ func _session() -> GameSession:
 
 
 func _try_gate(s: GameSession) -> void:
-	s.use_gate()
+	s.visit.use_gate()
 
 
 func test_the_road_is_closed_at_first(t: TestCase) -> void:
@@ -64,5 +64,5 @@ func test_saves_keep_it_and_old_saves_are_open(t: TestCase) -> void:
 
 func test_debug_can_still_go_to_town(t: TestCase) -> void:
 	var s := _session()
-	s.enter_town()
+	s.visit.enter_town()
 	t.check(s.in_town, "enter_town (the debug panel's way in) is not gated")

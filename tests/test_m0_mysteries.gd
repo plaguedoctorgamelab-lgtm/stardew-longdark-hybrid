@@ -14,7 +14,7 @@ func _s() -> GameSession:
 	s.meet.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.enter_town()
+	s.visit.enter_town()
 	s.clock.minute = 660
 	s.town.place_everyone()
 	return s
@@ -64,12 +64,12 @@ func _favor_step(t: TestCase, id: String) -> void:
 		if str(st["kind"]) != "talk_to" or str(st["person"]) == p:
 			break
 		s.convo.begin(str(st["person"]))
-		s.answer_row(str(st["person"]), str(s.convo.favor_action(str(st["person"])).get("id", "")))
-		s.cancel_talk()
+		s.visit.answer_row(str(st["person"]), str(s.convo.favor_action(str(st["person"])).get("id", "")))
+		s.visit.cancel_talk()
 	s.convo.begin(p)
 	var step := s.convo.favor_action(p)
 	t.equal(str(step.get("id", "")), "fask:" + str(src["topic"]), "%s: the step is offered in the row" % id)
-	s.answer_row(p, str(step.get("id", "")))
+	s.visit.answer_row(p, str(step.get("id", "")))
 	t.check(s.weird.pieces.has(id), "%s: held after the talk" % id)
 
 
@@ -89,8 +89,8 @@ func _opener(t: TestCase, id: String) -> void:
 		_hearts(s, p, int(src["hearts"]))
 	if bool(src.get("after_talk", false)):
 		t.equal(s.meet.sign_of(p), "", "%s: not before being asked" % id)
-		s._talk_to(p)
-		s.cancel_talk()
+		s.visit._talk_to(p)
+		s.visit.cancel_talk()
 		_days(s, s.tuning.integer("weird.gus_days") - 1)
 		t.equal(s.meet.sign_of(p), "", "%s: not the day before" % id)
 		_days(s, 1)
@@ -98,18 +98,18 @@ func _opener(t: TestCase, id: String) -> void:
 	# would (taken), then the piece is next.
 	var fid := s.ledger.ask_id(p)
 	if fid != "":
-		s._talk_to(p)
+		s.visit._talk_to(p)
 		s.answer_choice("favask:%s:%s" % [p, fid], "yes")
-		s.cancel_talk()
+		s.visit.cancel_talk()
 		t.equal(s.ledger.ask_id(p), "", "%s: their favor answered first" % id)
 	t.equal(s.meet.sign_of(p), "need", "%s: the \"!\" sign is up" % id)
 	t.equal(s.meet.sign_reason(p), "piece", "%s: for the piece" % id)
 	var spoke := []
 	s.townsperson_spoke.connect(func(talk: Dictionary) -> void: spoke.append(talk))
-	s._talk_to(p)
+	s.visit._talk_to(p)
 	t.check(not spoke.is_empty() and str(spoke[-1].get("text", "")) != "", "%s: the talk opens with the line" % id)
 	t.check(s.weird.pieces.has(id), "%s: held once said" % id)
-	s.cancel_talk()
+	s.visit.cancel_talk()
 	t.equal(s.meet.sign_of(p), "", "%s: the sign comes down" % id)
 
 
@@ -222,7 +222,7 @@ func test_piece_b5(t: TestCase) -> void:
 		while s.clock.weekday() != s.tuning.integer("slow.hour_weekday"):
 			_days(s, 1)
 		s.clock.minute = s.tuning.integer("slow.hour_from") + 10
-		s.use_radio()
+		s.hands.use_radio()
 	t.check(s.weird.pieces.has("piece_b5"), "piece_b5: heard on the Hour within forty weeks")
 
 
@@ -273,7 +273,7 @@ func test_piece_c6(t: TestCase) -> void:
 			opened = true
 			break
 	t.check(opened, "piece_c6: Esme offers a reading")
-	s.read_fortune()
+	s.home_life.read_fortune()
 	t.check(s.weird.pieces.has("piece_c6"), "piece_c6: held after the reading")
 
 

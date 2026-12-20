@@ -33,7 +33,7 @@ func test_pictures_are_used(t: TestCase) -> void:
 func test_town_details_show_at_their_times(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	var ids := s.weird.town_details().map(func(d: Dictionary) -> String: return str(d["id"]))
 	t.check(ids.has("post_box") and ids.has("parcel_cubby"), "the post box and the parcel cubby stand by the post office")
 	s.weather.today.assign(["rain", "rain", "rain"])

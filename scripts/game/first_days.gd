@@ -228,7 +228,7 @@ func on_job_done(key: String) -> void:
 	match key:
 		"fd_storm":
 			# The Chief on the station radio: walk down and meet the mayor.
-			g.open_town()
+			g.visit.open_town()
 			g.note_read.emit(_t("fd_chief_radio"))
 		"fd_mayor":
 			hint("evening")

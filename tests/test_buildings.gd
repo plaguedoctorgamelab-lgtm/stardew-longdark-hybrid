@@ -105,7 +105,7 @@ func _at_cabin() -> GameSession:
 
 func test_cabin_needs_hammer_and_materials(t: TestCase) -> void:
 	var s := _at_cabin()
-	var res := s.hammer()
+	var res := s.hands.hammer()
 	t.equal(res.get("reason", ""), "no_materials", "nothing happens without materials")
 	s.debug.add_item("planks", 2)
 	s.debug.add_item("nails", 4)
@@ -113,7 +113,7 @@ func test_cabin_needs_hammer_and_materials(t: TestCase) -> void:
 	res = s.structures.repair_action("test_cabin", s.backpack)
 	t.equal(res.get("reason", ""), "no_tool", "nothing happens without the hammer")
 	s.debug.add_item("hammer")
-	res = s.hammer()
+	res = s.hands.hammer()
 	t.check(res.get("ok", false), "hammer and door materials start the door")
 	t.equal(res["step"], "door", "the door step")
 	t.equal(s.backpack.count("planks"), 0, "door planks used")
@@ -163,11 +163,11 @@ func test_three_actions_of_twenty_minutes(t: TestCase) -> void:
 	s.debug.add_item("planks", 2)
 	s.debug.add_item("nails", 4)
 	for i in 3:
-		var res := s.hammer()
+		var res := s.hands.hammer()
 		t.equal(res["done"], i + 1, "action %d" % (i + 1))
 	t.equal(s.clock.minute, 9 * 60 + 60, "three actions take an hour")
 	t.check(s.structures.step_done("test_cabin", "door"), "door finished")
-	t.equal(s.hammer().get("reason", ""), "no_materials", "no further work without materials")
+	t.equal(s.hands.hammer().get("reason", ""), "no_materials", "no further work without materials")
 
 
 func test_progress_persists_and_cabin_opens_last(t: TestCase) -> void:
@@ -177,7 +177,7 @@ func test_progress_persists_and_cabin_opens_last(t: TestCase) -> void:
 	s.debug.add_item("nails", 20)
 	s.debug.add_item("roofing", 4)
 	s.debug.add_item("window_glass", 1)
-	s.hammer()
+	s.hands.hammer()
 	# Leave and come back another day: progress kept.
 	s.debug.teleport("station")
 	s.sleep()
@@ -188,7 +188,7 @@ func test_progress_persists_and_cabin_opens_last(t: TestCase) -> void:
 		t.check(not s.structures.is_open("test_cabin"), "still closed before the last action (%d)" % i)
 		if i == 5:
 			t.check(not s.enter_building("test_cabin"), "cannot enter yet")
-		var res := s.hammer()
+		var res := s.hands.hammer()
 		if res.get("opened", false):
 			opened_at = i
 	t.equal(opened_at, 10, "opened on the twelfth action")
@@ -222,7 +222,7 @@ func test_sleep_advances_and_saves(t: TestCase) -> void:
 	var saves := s.save_count
 	var bed := (s.interiors["ranger_station"] as InteriorLayout).furniture_rect((s.interiors["ranger_station"] as InteriorLayout).find("bed"))
 	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
-	s.interact()
+	s.hands.interact()
 	t.equal(s.pending_confirm, "sleep", "the bed asks for confirmation")
 	s.answer_confirm(false)
 	t.equal(s.clock.day, day, "saying no does nothing")

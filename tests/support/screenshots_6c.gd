@@ -86,13 +86,13 @@ func _run() -> void:
 	s.clock.season = 1
 	s.clock.day = 6
 	s.debug.set_time(10 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_pos = Vector2(22.5, 47.5)
 	main._on_location_changed(s.location)
 	await _shot("6_bnb")
 	s.town_pos = Vector2(36.5, 36.0)
 	await _shot("7_saturday_stall")
-	s.leave_town()
+	s.visit.leave_town()
 	# 8. The badges page.
 	_close_all()
 	main.book_screen.open("badges")

@@ -93,7 +93,6 @@ var rumors: Dictionary = {}
 var notes_read: Dictionary = {}
 # Changes to the land in this save. The baked world never changes.
 # Sites: places to open. Found and opened sites, and debug overrides.
-var _pending_site: String = ""
 # Hidden things noticed: id -> true. Objects away for the season: tile -> true.
 
 # Phase 2b: living out there.
@@ -108,17 +107,20 @@ var finds: Finds                     # O3c c1: hidden things, seasonal objects (
 var surveys: Surveys                 # O3c c1: surveys and mapping (scripts/map/surveys.gd)
 var camping: Camping                 # O3c c1: camp, the camp fire (scripts/game/camping.gd)
 var ground: Ground                   # O3c c1: things dropped on the ground (scripts/items/ground.gd)
+var visit: TownVisit                 # O3c c1: the ranger in town (scripts/town/town_visit.gd)
+var boards: Boards                   # O3c c1: the boards and the post office (scripts/town/boards.gd)
+var hands: Hands                     # O3c c1: X and the item in hand (scripts/game/hands.gd)
+var park_work: ParkWork              # O3c c1: the ranger's work on the park (scripts/park/park_work.gd)
+var home_life: HomeLife              # O3c c1: Phase 4b's life there (scripts/game/home_life.gd)
 var pending_wake: Array = []         # [skill id, level]: level-ups told on waking
 var wake_offer: bool = false         # a specialty is to be offered once the wake-up note closes
 var _loading: bool = false
 var park: Park                       # phase 3: money, visitors, facilities and upkeep
-var box_offer: bool = false          # pinning cards is offered once the box's note closes
 var _pending_pad: String = ""
 var guide: Guide                     # what X and C do here, the "?" marks
 var jobs: Jobs                       # the jobs module: every job, its steps and rewards
 var first: FirstDays                 # the First Days opening: the day-1 chain, the park's name, the first week
 var favors: Favors                   # where Townsfolk Favors come from: the board, asking, the mailbox
-var favor_offer: String = ""         # a favor the person just talked to would ask for
 var meet: Meeting                    # Talking and Favors, stage 2: waves, signs, the welcome, introductions
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
 var convo: Convo                     # Dialog Rework (0.10.27): how a conversation plays; balloons and overheard chatter
@@ -129,13 +131,11 @@ var food: Food                       # More Food spec: the pantry, deliveries, t
 var gate_camp: GateCamp              # Gate Campground spec: the campground in the clearing's north-west corner
 var quill: Bookshop                  # Hester and Books: Quill & Cobweb, readers and book chats, Hester's romance and hints
 var archive: Archive                 # Hester and Books: the Historical Society's research, folders and old maps
-var radio_day: int = -1              # the day the ranger last heard the forecast
 var _pending_reply: Dictionary = {}  # a chat line's quick reply, offered once it's read
 var last_collapse_cause: String = ""   # why the ranger last passed out
 var ranger_name: String = ""            # signed on the sign-in sheet (0.9.4)
 var areas: Areas                        # the park's three named areas (0.9.4)
 signal area_entered(area: String)
-var shelf_seen: Dictionary = {}      # structure id -> the supply shelf as last looked at
 # Phase 4: Humdrum, outside the gate. While in town the park still has the
 # ranger at its gate (outdoor_pos), so the park's rules carry on unchanged.
 var town: Town
@@ -185,8 +185,6 @@ var walking_slow: bool = false       # Shift: quieter, and animals let you neare
 ## 0.10.29 (tracker #141, #143): a sign over someone's head is heard before a
 ## gift is given: person -> the day a sign was talked through first.
 var _sign_heard: Dictionary = {}
-var _counter_next: String = ""     # 0.10.36: the next talk is at this shop's counter (its row has Shop)
-var _reading_offer: bool = false     # talking to Esme at her caravan offers a reading
 
 
 ## Every game made, weakly, so the test runner can let them go (0.10.0):
@@ -254,6 +252,11 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	surveys = Surveys.new(self)
 	camping = Camping.new(self)
 	ground = Ground.new(self)
+	visit = TownVisit.new(self)
+	boards = Boards.new(self)
+	hands = Hands.new(self)
+	park_work = ParkWork.new(self)
+	home_life = HomeLife.new(self)
 	skills.levelled.connect(skills._on_skill_level)
 	skills.specs_changed.connect(skills._apply_skills)
 	backpack.changed.connect(func() -> void:
@@ -336,11 +339,11 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
 	jobs.job_done.connect(_on_job_done_7b)
-	jobs.job_done.connect(_on_favor_done)
+	jobs.job_done.connect(visit._on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 	_register_conditions()
 	jobs.register_actions(actions)
-	_register_interacts()
+	hands._register_interacts()
 	_register_choices()
 	debug = DebugTools.new(self)
 	_wire_events()
@@ -494,7 +497,7 @@ func new_game(new_seed: int = -1) -> void:
 	wellbeing.new_game()
 	pastimes.new_game()
 	people.new_game()
-	_after_home()
+	home_life._after_home()
 
 
 ## Rooms hide the small job things once they are done and gone.
@@ -577,7 +580,7 @@ func to_dict() -> Dictionary:
 		"fortune": fortune.to_dict(),
 		"festivals": festivals.to_dict(),
 		"home": home.to_dict(),
-		"shelter_homes": _shelter_homes_dict(),
+		"shelter_homes": home_life._shelter_homes_dict(),
 		"garden": garden.to_dict(),
 		"wildlife": wildlife.to_dict(),
 		"pet": pet.to_dict(),
@@ -688,7 +691,7 @@ func from_dict(d: Dictionary) -> void:
 	# from the world, and those already done are finished and paid.
 	first.from_dict(d.get("first_days", {}))
 	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
-	_hand_back_unasked()
+	park_work._hand_back_unasked()
 	favors.from_dict(d.get("favors", {}))
 	meet.from_dict(d.get("meet", {}))
 	talking.from_dict(d.get("talking", {}))
@@ -733,7 +736,7 @@ func from_dict(d: Dictionary) -> void:
 	pastimes.from_dict(d.get("pastimes", {}))
 	people.from_dict(d.get("people", {}))
 	set_ranger_name(str(d.get("ranger_name", "")))
-	_after_home()
+	home_life._after_home()
 	if location == Home.STATION and (interiors[location] as InteriorLayout).is_solid(Vector2i(floori(interior_pos.x), floori(interior_pos.y))):
 		interior_pos = clear_spot(interiors[location], (interiors[location] as InteriorLayout).entry)
 	if home.rearranged:
@@ -805,6 +808,76 @@ func show_note(text: String) -> void:
 ## The room the ranger is in was changed (a kit set up): it redraws.
 func room_changed() -> void:
 	location_changed.emit(location)
+
+
+## Asks the ranger to confirm something (a yes/no sheet).
+func ask_confirm(kind: String, text: String) -> void:
+	confirm_requested.emit(kind, text)
+
+
+## Opens a list sheet of things to pick from.
+func ask_list(kind: String, title: String, options: Array) -> void:
+	list_requested.emit(kind, title, options)
+
+
+## A townsperson (or a creature who talks) says something.
+func speak(talk: Dictionary) -> void:
+	townsperson_spoke.emit(talk)
+
+
+## A tool landed on a tile: the world shows the hit.
+func tool_hit(tool: String, tile: Vector2i, kind: String) -> void:
+	tool_landed.emit(tool, tile, kind)
+
+
+## The radio's lines are heard.
+func hear_radio(lines: PackedStringArray) -> void:
+	radio_heard.emit(lines)
+
+
+## The workbench sheet opens.
+func open_bench() -> void:
+	workbench_opened.emit()
+
+
+## The cooking sheet opens.
+func open_cooking() -> void:
+	cooking_opened.emit()
+
+
+## The small "+1" over a thing picked up.
+func pickup_shown(item: String, n: int) -> void:
+	pickup_toast.emit(item, n)
+
+
+## The ranger raised a hand.
+func raised_hand() -> void:
+	waved.emit()
+
+
+## A fortune reading opens.
+func show_fortune(reading: Dictionary) -> void:
+	fortune_read.emit(reading)
+
+
+## A photo was taken through the lens.
+func photo(result: Dictionary) -> void:
+	photo_taken.emit(result)
+
+
+## The binoculars went up or down.
+func binoculars(on: bool) -> void:
+	binoculars_changed.emit(on)
+
+
+## The ranger changed clothes.
+func dressed() -> void:
+	clothes_changed.emit()
+
+
+## The ranger went into town (true) or out of it (false).
+func town_moved(in_town_now: bool) -> void:
+	town_changed.emit(in_town_now)
 
 
 ## The game's minute counted from the first day, for how long a line waited.
@@ -972,7 +1045,7 @@ func process(real_delta: float) -> void:
 		talking.update(real_delta)
 		var tr := slow.update_trip()
 		if tr == "TRIP_SCENE":
-			_spend_beat(str(slow.scene["person"]))
+			visit._spend_beat(str(slow.scene["person"]))
 		elif tr != "":
 			message.emit(tr)
 	# 0.10.17 (tracker #113): time runs on at a festival too.
@@ -987,7 +1060,7 @@ func process(real_delta: float) -> void:
 		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside) and not town.plan_here(town_inside) and not (town_inside == Bookshop.PLACE and quill.after_hours_ok()):
 			var home := str(content.row("town_places", town_inside)["kind"]) == "home"
 			var k := town.residents(town_inside)[0] if home else shops.keeper(town_inside)
-			leave_town_room()
+			visit.leave_town_room()
 			message.emit(content.text("town_home_late" if home else "town_closing", {"keeper": shops.first_name(k)}))
 		festivals.update()
 	life.check(real_delta)
@@ -1034,14 +1107,14 @@ func move(direction: Vector2, real_delta: float) -> void:
 		var room: InteriorLayout = shops.rooms[town_inside]
 		interior_pos = Mover.move(interior_pos, motion, box, room.is_solid)
 		if Vector2i(floori(interior_pos.x), floori(interior_pos.y)) == room.door_tile:
-			leave_town_room()
+			visit.leave_town_room()
 		return
 	if in_town:
 		town_pos = Mover.move(town_pos, motion, box, town.is_solid)
 		_walked_this_step += motion.length()
 		# The park road's end, east: back through the gate.
 		if town_pos.x >= town.exit_x:
-			leave_town()
+			visit.leave_town()
 		return
 	if is_indoors():
 		var layout: InteriorLayout = interiors[location]
@@ -1074,8 +1147,8 @@ func move(direction: Vector2, real_delta: float) -> void:
 	_walked_this_step += moved
 	# 0.10.17 (tracker #119): once the ranger has been to town, walking
 	# into the park gate goes through it; no X needed.
-	if dir.x < -0.5 and town_open and meet.welcomed and _at_gate():
-		enter_town()
+	if dir.x < -0.5 and town_open and meet.welcomed and visit._at_gate():
+		visit.enter_town()
 		return
 	var tuned_rough: Array = tuning.value("energy.rough_grounds")
 	if moved > 0.0 and tuned_rough.has(ground_here()):
@@ -1300,15 +1373,15 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 		wellbeing.morning_lines.append(l)
 	for l: String in archive.morning():
 		wellbeing.morning_lines.append(l)
-	_check_town_opens()
+	visit._check_town_opens()
 	festivals.active = ""
 	life.morning()
 	home.morning()
-	_after_home()
+	home_life._after_home()
 	garden.morning(int(facts.value("rain_day", -9)) == clock.absolute_day() - 1)
 	if garden.thirsty:
 		# How to water, and where to get a can if there's none (tracker #125).
-		wellbeing.morning_lines.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if owns_item("watering_can") else "garden_get_can"))
+		wellbeing.morning_lines.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if hands.owns_item("watering_can") else "garden_get_can"))
 	wildlife.morning()
 	pet.morning()
 	far.morning()
@@ -1345,7 +1418,7 @@ func nearest_bed() -> String:
 	var best_d := INF
 	for r: Dictionary in content.rows("structures"):
 		var id: String = r["id"]
-		if not r.get("has_bed", false) or not structures.is_open(id) or bed_taken(id):
+		if not r.get("has_bed", false) or not structures.is_open(id) or park_work.bed_taken(id):
 			continue
 		var p: Dictionary = world.structure_placement(id)
 		var d := here.distance_to(Vector2(float(p["door"][0]) + 0.5, float(p["door"][1]) + 1.0))
@@ -1376,10 +1449,10 @@ func collapse() -> void:
 	# through the gate: out of town first, so the bed is the park's nearest
 	# and the screen isn't left drawing a town room around a park bed.
 	if in_town:
-		cancel_talk()
+		visit.cancel_talk()
 		in_town = false
 		town_inside = ""
-		outdoor_pos = gate_front()
+		outdoor_pos = visit.gate_front()
 		_last_tile = Vector2i(-9999, -9999)
 		town_changed.emit(false)
 	var bed := nearest_bed()
@@ -1472,14 +1545,14 @@ func _register_choices() -> void:
 			festivals.stay())
 	cf.add("fortune", "fortune", func(_q: Dictionary, yes: bool) -> void:
 		if yes:
-			read_fortune())
+			home_life.read_fortune())
 	cf.add("friends", "life", _cf_friends)
 	cf.add("take_down", "park", func(q: Dictionary, yes: bool) -> void:
 		if yes:
-			_take_down_facility(q["arg"]))
+			park_work._take_down_facility(q["arg"]))
 	cf.add("build_spot", "jobs", func(q: Dictionary, yes: bool) -> void:
 		if yes:
-			work_job_spot(q["arg"], true))
+			hands.work_job_spot(q["arg"], true))
 	cf.add("rent_sign", "park", _cf_rent_sign)
 	cf.add("sleep", "clock", _cf_sleep)
 	cf.add("camp_sleep", "camp", _cf_sleep)
@@ -1497,7 +1570,7 @@ func _cf_letter(q: Dictionary, yes: bool) -> void:
 	_say_if(favors.answer_letter(q["arg"], yes))
 	# The next letter, if there is one.
 	if favors.next_letter() != "":
-		offer_letter()
+		boards.offer_letter()
 
 
 func _cf_friends(q: Dictionary, yes: bool) -> void:
@@ -1526,8 +1599,8 @@ func _cf_sleep(q: Dictionary, yes: bool) -> void:
 
 
 func _cf_open_site(_q: Dictionary, yes: bool) -> void:
-	var site := _pending_site
-	_pending_site = ""
+	var site := hands._pending_site
+	hands._pending_site = ""
 	if yes:
 		sites.open_site(site)
 	else:
@@ -1667,7 +1740,7 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 		message.emit(content.text("msg_cabin_locked", {"steps": ", ".join(names)}))
 		return false
 	surveys._cancel_survey()
-	if bed_taken(structure_id):
+	if park_work.bed_taken(structure_id):
 		message.emit(content.text("msg_cabin_booked_note", {"party": park.booked_by}))
 	location = structure_id
 	creatures.on_enter(structure_id)
@@ -1689,7 +1762,7 @@ func leave_building(door: String = "main") -> void:
 	if not is_indoors():
 		return
 	if location == Home.STATION or shelter_homes.has(location):
-		home_here().drop_carrying()
+		home_life.home_here().drop_carrying()
 	outdoor_pos = side_door_front(location) if door == "side" and side_door_tile(location).x >= 0 else door_front(location)
 	location = ""
 	facing = FACING_DOWN
@@ -1698,1914 +1771,14 @@ func leave_building(door: String = "main") -> void:
 	_update_trace()
 
 
-# --- interacting and using items -------------------------------------------
-
-## Through the park gate into Humdrum (Phase 4): like walking into a
-## building, but outdoors.
-func enter_town() -> void:
-	if in_town:
-		return
-	surveys._cancel_survey()
-	in_town = true
-	town_pos = town.entry
-	facing = FACING_LEFT
-	town.place_everyone()
-	town_changed.emit(true)
-	message.emit(content.text("msg_town_enter"))
-	meet.on_enter_town()
-	# Talking and Favors: the first time, the mayor is waiting by the sign.
-	if meet.maybe_welcome():
-		_chat("lyle")
-
-
-## X at the park gate: through to town, or the road-closed sign before the
-## road opens (0.6.7).
-func use_gate() -> void:
-	if town_open:
-		enter_town()
-	else:
-		message.emit(content.text("msg_town_road_closed"))
-
-
-## Each morning: once the ranger has done what tuning town.opens_when asks
-## (the first job, or a few days gone by), the road to Humdrum opens and the
-## chief writes to say so.
-func _check_town_opens() -> void:
-	if town_open or not conditions.test(str(tuning.value("town.opens_when"))):
-		return
-	open_town()
-	park.morning_lines.append(content.text("msg_town_opens"))
-
-
-## The gate to town opens: in a morning (_check_town_opens), or on day 1
-## once the storm mess is cleared (First Days).
-func open_town() -> void:
-	if town_open:
-		return
-	town_open = true
-	park.letters.append({"day": park.today(), "text": content.text("letter_town_opens"), "read": false})
-
-
-## Back out of town to the park side of the gate.
-func leave_town() -> void:
-	if not in_town:
-		return
-	in_town = false
-	town_inside = ""
-	outdoor_pos = gate_front()
-	var trip_line := slow.on_enter_park()
-	if trip_line != "":
-		message.emit.call_deferred(trip_line)
-	facing = FACING_RIGHT
-	_last_tile = Vector2i(-9999, -9999)
-	town_changed.emit(false)
-
-
-## Whether the ranger is up against the park gate, walking into it.
-func _at_gate() -> bool:
-	var g: Array = world.meta.get("gate", [2, 1442])
-	var front := gate_front()
-	return outdoor_pos.x < front.x - 0.4 and absf(outdoor_pos.y - front.y) <= 1.2 and outdoor_pos.distance_to(Vector2(float(g[0]) + 0.5, float(g[1]) + 0.5)) <= 3.5
-
-
-## The park side of the gate, where the ranger comes back from town.
-func gate_front() -> Vector2:
-	var g: Array = world.meta.get("gate", [2, 1442])
-	var p := Vector2(float(g[0]) + float(tuning.value("town.gate_offset")[0]), float(g[1]) + float(tuning.value("town.gate_offset")[1]))
-	if world.is_solid(Vector2i(p)):
-		return world.spawn("station")
-	return p
-
-
-## X in town: talk to the person in reach; read the notice board; or a
-## building's door, with its name and hours.
-func _interact_town() -> void:
-	if town_inside != "":
-		_interact_town_room()
-		return
-	# At a festival its stall, activity and supper table come first.
-	if festivals.active != "" and _interact_festival():
-		return
-	var person := town.person_near(town_pos, tuning.num("town.talk_reach_tiles"))
-	if person != "":
-		_talk_to(person)
-		return
-	# Phase 6c: the postcard rack, the Saturday stall, the B&B and Ottoline.
-	if year.town_interact(town_pos):
-		return
-	# The caravan's door, while Esme reads: a reading.
-	if town.door_at(town_pos, tuning.num("town.door_reach_tiles")) == "caravan" and fortune.open_now():
-		_reading_offer = true
-		offer_reading()
-		return
-	if town.notice_board_near(town_pos, tuning.num("town.door_reach_tiles")):
-		open_town_board()
-		return
-	var door := town.door_at(town_pos, tuning.num("town.door_reach_tiles"))
-	# The post office's parcel cubby, by its door, outside hours.
-	if door == POST_OFFICE and not town.is_open(door) and not parcels_waiting().is_empty():
-		collect_parcel(true)
-		return
-	# Tracker #152: shut, but someone is inside waiting for the ranger (a
-	# booked meeting): in, with a line that says so, not the hours.
-	if door != "" and shops.has_room(door) and not town.is_open(door) and town.plan_here(door):
-		town_inside = door
-		interior_pos = (shops.rooms[door] as InteriorLayout).entry
-		facing = FACING_UP
-		town_changed.emit(true)
-		message.emit(content.text("town_meet_in", {"name": content.row("town_places", door)["name"]}))
-		return
-	if door == Bookshop.PLACE and not town.is_open(door):
-		if quill.after_hours_ok():
-			enter_town_room(door)
-			if life.flags.has("hester_key"):
-				message.emit(content.text("hq_key_late"))
-			return
-		if town.can_visit(Bookshop.FLAT):
-			enter_town_room(Bookshop.FLAT)
-			message.emit(content.text("town_hester_up"))
-			return
-	if door != "" and content.has("town_places", door):
-		if shops.has_room(door) and town.is_open(door):
-			enter_town_room(door)
-		elif shops.has_room(door) and town.can_visit(door):
-			# A house: knock, and whoever is home lets the ranger in.
-			enter_town_room(door)
-			message.emit(content.text("town_knock_in", {"name": shops.first_name(town.someone_home(door))}))
-		else:
-			message.emit(place_line(door))
-
-
-## Through a shop's door into its room (Phase 4, step 5).
-func enter_town_room(place: String) -> void:
-	if not in_town or not shops.has_room(place):
-		return
-	town_inside = place
-	interior_pos = (shops.rooms[place] as InteriorLayout).entry
-	facing = FACING_UP
-	food.on_enter_room(place)
-	town_changed.emit(true)
-	message.emit(place_line(place))
-	if place == MooseBeaver.PLACE:
-		mb.on_enter()
-	weird.on_enter_room(place)
-	creatures.on_enter_room(place)
-	if place == Bookshop.PLACE:
-		quill.on_enter_shop()
-	# A parcel waiting on Dot's shelf: she calls out.
-	if place == POST_OFFICE and not parcels_waiting().is_empty() and shops.people_in(place).has("dot"):
-		message.emit(content.text("po_one_for_you"))
-
-
-## Out of a shop onto the street, in front of its door.
-func leave_town_room() -> void:
-	if town_inside == "":
-		return
-	# Hester's flat is up the shop's stair: out through the shop's door.
-	var b := town.building(Bookshop.PLACE if town_inside == Bookshop.FLAT else town_inside)
-	town_inside = ""
-	if not b.is_empty():
-		var f: Array = b.get("front", [b["door"][0], int(b["door"][1]) + 1])
-		town_pos = Vector2(float(f[0]) + 0.5, float(f[1]) + 0.5)
-	facing = FACING_DOWN
-	town_changed.emit(true)
-
-
-## X inside a shop: the counter's menu, a bookshelf, or someone to talk to.
-func _interact_town_room() -> void:
-	var room: InteriorLayout = shops.rooms[town_inside]
-	var f := room.furniture_near(interior_pos, tuning.num("shops.counter_reach_tiles"))
-	var kind := str(f.get("kind", ""))
-	if kind == "counter" and town_inside == POST_OFFICE and not parcels_waiting().is_empty():
-		collect_parcel(false)
-		return
-	if kind == "counter":
-		var k := shops.keeper(town_inside)
-		if k != "" and not shops.people_in(town_inside).has(k):
-			if (shops.shop(town_inside).get("sells", []) as Array).is_empty():
-				message.emit(content.text("shop_away", {"name": shops.first_name(k)}))
-				return
-			message.emit(content.text("shop_honour_jar", {"name": shops.first_name(k)}))
-		# Townsfolk Talk Spec (0.10.36): X at the counter talks to the keeper
-		# like anywhere else; Shop is the first button in the row.
-		elif k != "" and ((content.has("townsfolk", k) and not MooseBeaver.is_staff(k)) or k == Shops.GROCER):
-			_counter_next = town_inside
-			_talk_to(k)
-			return
-		open_shop_list(town_inside)
-		return
-	if kind == "bookshelf":
-		list_requested.emit("books", content.text("books_title"), shops.book_options())
-		return
-	# Hester and Books: the creaky stair up to the flat; the map drawers.
-	if kind == "stair":
-		if town.can_visit(Bookshop.FLAT):
-			enter_town_room(Bookshop.FLAT)
-			message.emit(content.text("town_stair_up"))
-		else:
-			message.emit(content.text("town_stair_shut"))
-		return
-	if kind == "map_drawers":
-		var mo := archive.map_options()
-		mo.append({"id": "", "label": content.text("talk_bye")})
-		choice_requested.emit("oldmaps", content.text("books_title_hs"), mo)
-		return
-	var person := shops.person_near(town_inside, interior_pos, tuning.num("town.room_talk_reach_tiles"))
-	if person != "":
-		_talk_to(person)
-
-
-## Where the station's mailbox stands: against the station's right-hand
-## wall, off the path.
-func mailbox_pos() -> Vector2:
-	var p: Dictionary = world.structure_placement("ranger_station")
-	var extra := home.extra_width() if home != null else 0
-	return Vector2(float(p["pos"][0]) + float(p["size"][0]) + extra + 1.5, float(p["pos"][1]) + float(p["size"][1]) - 0.5)
-
-
-## Town Talk Spec: every talk with a townsperson runs through this one path,
-## on the street, in a shop, at a counter or in a doorway (C does the same).
-##   1. At a shop counter, the talk is with the keeper.
-##   2. Not met yet: the first meeting.
-##   3. First talk today: the top item on their list, then the row.
-##   4. Already talked today: an "again" line, then the row (a favor ask at
-##      the top of their list is still asked: the "!" is always kept).
-func _talk_to(person: String, _talk_only: bool = false) -> void:
-	var at_counter := _counter_next
-	_counter_next = ""
-	ledger.check_meets()
-	if content.has("townsfolk", person):
-		convo.begin(person)
-		convo.counter = at_counter
-	else:
-		convo.end()
-	# Town Talk Spec: Dot's introduction and the cubby key happen only at
-	# her own counter; met anywhere else, she says where to find her.
-	if person == "dot" and not town.met.has(person) and town_inside != POST_OFFICE:
-		_say(person, content.text("tt_dot_at_counter"), "happy")
-		return
-	if not content.has("townsfolk", person) or not town.met.has(person) or MooseBeaver.is_staff(person) or person == "gord":
-		_chat(person)
-		return
-	# Closing time: at a shut counter, a step that can be done now comes
-	# first; otherwise the keeper says when and where to find them.
-	if at_counter != "" and not town.is_open(at_counter) and convo.favor_action(person).is_empty() and ledger.top_item(person).get("kind", "") != "favor_ask":
-		_say(person, closing_line(person))
-		return
-	_talk_today(person)
-
-
-## The grocery clerk's line: one of her own that fits now, in turn.
-var _grocer_talks := 0
-func grocer_line() -> String:
-	var fits: Array[String] = []
-	for i in 40:
-		var id := "grocer_line_%d" % i
-		if not content.has("text", id):
-			break
-		var r := content.row("text", id)
-		var cond := r.duplicate()
-		cond.erase("at_work")
-		if town.line_fits(Shops.GROCER, cond):
-			fits.append(str(r["text"]))
-	_grocer_talks += 1
-	return content.text("grocer_greet") if fits.is_empty() else fits[_grocer_talks % fits.size()]
-
-
-## A keeper after hours: "We're closed now. Find me at the grocery tomorrow
-## from 8:00 am."
-func closing_line(person: String) -> String:
-	var w := town.next_work(person)
-	if w.is_empty():
-		return convo.again_line(person)
-	var at := GameClock.time_of(int(w["minute"]))
-	var when := content.text("tt_when_today", {"time": at}) if int(w["days"]) == 0 		else content.text("tt_when_tomorrow", {"time": at}) if int(w["days"]) == 1 		else content.text("tt_when_day", {"day": content.text("day_" + Town.DAYS[posmod(clock.absolute_day() + int(w["days"]), 7)]), "time": at})
-	return content.text("tt_closing_where", {"place": str(content.row("places", str(w["place"])).get("name", w["place"])), "when": when})
-
-
-## Whether the day's real talk with them has happened.
-func talked_today(person: String) -> bool:
-	return int(town.talked_day.get(person, -1)) == clock.absolute_day()
-
-
-## Town Talk Spec: the day's one thing (the top of their list), or an
-## "again" line.
-func _talk_today(person: String) -> void:
-	jobs.update()
-	var item := ledger.top_item(person)
-	var kind := str(item.get("kind", ""))
-	_pending_reply = {}
-	if talked_today(person) and kind != "favor_ask" and kind != "piece":
-		_say(person, convo.again_line(person))
-		return
-	weird.on_talk(person)   # M0 fix 6: Gus is asked
-	creatures.on_talk(person)
-	year.on_talk(person)
-	creatures.on_chat(person)
-	var was_name: String = content.globals["ranger"]
-	if ranger_name != "" and not meet.uses_first_name(person):
-		content.globals["ranger"] = "Ranger"
-	var before := town.hearts(person)
-	var talk := town.talk(person)   # friendship, once a day
-	talk["hearts_before"] = before
-	content.globals["ranger"] = was_name
-	wellbeing.on_talk(person)
-	jobs.event("talk", {"person": person})
-	match kind:
-		"favor_ask":
-			favor_offer = str(item["id"])
-			quill.on_favor_offered(person)
-			talk["text"] = favor_card_lead(favor_offer)
-		"chat":
-			# Book talk is Hester's chat: who else read it, one more a day.
-			# M0 fix 2: typed both ways (an untyped [] here stopped the talk).
-			var book: Array[String] = []
-			if person == "hester":
-				book = quill.hester_extras()
-			if not book.is_empty():
-				talk["text"] = book[0]
-			else:
-				var lr := town.line_row(person)
-				_pending_reply = lr if lr.has("replies") else {}
-		_:
-			talk["text"] = str(item.get("text", ""))
-	ledger.mark_told(person, item)
-	talk["person"] = person
-	townsperson_spoke.emit(talk)
-
-
-## The row under the box (Dialog Rework): at most three choices.
-func show_row() -> void:
-	var p := convo.person
-	if p == "" or not content.has("townsfolk", p):
-		convo.end()
-		return
-	choice_requested.emit("row:" + p, str(content.row("townsfolk", p)["name"]), convo.row(p))
-
-
-## The conversation ends at once (the cancel key, or walking away): nothing
-## is lost and nothing counts twice.
-func cancel_talk() -> void:
-	log_event("talk_closed")
-	convo.end()
-	_pending_reply = {}
-	favor_offer = ""
-	_reading_offer = false
-	if not slow.scene.is_empty():
-		_spend_choice = {}
-		slow.skip()
-		message.emit(content.text("dr_spend_left", {"name": shops.first_name(_spend_person)}))
-	if not meet.intro.is_empty():
-		_finish_intro_quietly(str(meet.intro["person"]))
-	elif meet.welcome_due != "":
-		_finish_intro_quietly(meet.welcome_due)
-
-
-## An introduction left halfway: the highlighted name stands, and the
-## welcome token is still given (0.10.36: the question waits for later).
-func _finish_intro_quietly(p: String) -> void:
-	# Town Talk Spec: cut short, the meeting still counts; the name defaults
-	# to "Ranger".
-	if not meet.call_name.has(p):
-		meet.answer_name(p, "ranger")
-	meet.intro = {}
-	var said := meet.finish_meeting(p)
-	if said != "":
-		message.emit(said.get_slice("\n\n", said.get_slice_count("\n\n") - 1))
-
-
-var _spend_lead: String = ""     # "Sure, walk with me", before a Spend time's first line
-var _gift_in_box: bool = false   # a gift by right-click: their reaction in the box
-
-
-## The counter's list (buy, sell and the rest) for a shop.
-func open_shop_list(place: String) -> void:
-	list_requested.emit("shop:" + place, list_title("shop:" + place), list_options("shop:" + place))
-
-
-## A pick in the row (Town Talk Spec): the favor step, a place choice
-## (Shop, Research, Esme's reading), Give… or Bye.
-func answer_row(p: String, option_id: String) -> void:
-	log_event("answer", "%s: %s" % [p, option_id])
-	if option_id == "" or option_id == "bye":
-		cancel_talk()
-		return
-	if option_id == "shop":
-		var place := convo.counter
-		cancel_talk()
-		open_shop_list(place)
-		return
-	if option_id == "reading":
-		cancel_talk()
-		_reading_offer = true
-		offer_reading()
-		return
-	if option_id == "errand":
-		_say(p, quill.errand_line(p), "happy")
-		return
-	# A company favor's appointment kept: its scene, with its vignette.
-	if option_id.begins_with("meet:"):
-		var fav := option_id.substr(5)
-		var pl := ledger.appointment(fav)
-		var place := str(pl.get("place", ""))
-		if not pl.is_empty():
-			ledger.drop(pl)
-		convo.end()
-		slow.start(p, "spend", {"place": place, "favor": fav})
-		_spend_beat(p)
-		return
-	if option_id == "report":
-		var rs := convo.report_step(p)
-		jobs.event("talk", {"person": p})
-		var ex := talking._favor_exchange(str(rs.get("key", "")), int(rs.get("i", -1)), p) if not rs.is_empty() else {}
-		_say(p, talking._fill(str(ex.get("text", content.text("dr_report_any")))) if not ex.is_empty() else content.text("dr_report_any"), "happy")
-		return
-	if option_id.begins_with("give:") or option_id.begins_with("claim:"):
-		answer_talk(p, option_id)
-		_say(p, _handed_line(p), "happy")
-		return
-	answer_talk(p, option_id)
-
-
-## A topic picked on the notebook's Topics page ("Something else…"); none
-## picked, back to the row.
-func ask_from_notebook(p: String, topic: String) -> void:
-	if convo.person != p:
-		return
-	if topic == "":
-		show_row()
-		return
-	_say(p, talking.ask(p, topic))
-
-
-## Their thanks for a favor's thing handed over.
-func _handed_line(p: String) -> String:
-	var k := "dr_handed_" + p
-	return content.fill(content.text(k if content.has("text", k) else "dr_handed_any", {"name": shops.first_name(p)}).replace("{ranger}", meet._call(p)))
-
-
-## Town Engine: the invite's day menu offers only days the plan can happen
-## (the place open, the person free, no festival); if none of the next
-## three work, the first day that does.
-func invite_days(person: String, activity: String) -> Array:
-	var act := activity.get_slice(":", 0) if activity.begins_with("park_trip:") else activity
-	var ids := ["inv_today", "inv_tomorrow", "inv_day_after"]
-	var out := []
-	for i in 3:
-		if ledger.why_not(person, act, clock.absolute_day() + i) == "":
-			out.append({"id": str(i), "label": content.text(ids[i])})
-	if out.is_empty():
-		var nd := ledger.next_good_day(person, act, clock.absolute_day() + 3)
-		if nd >= 0:
-			out.append({"id": str(nd - clock.absolute_day()), "label": content.text("day_" + Town.DAYS[posmod(nd, 7)])})
-	out.append({"id": "", "label": content.text("talk_bye")})
-	return out
-
-
-## The talk menu's own lines for favor things in the pack (stage 1).
-func talk_options(person: String) -> Array:
-	var out := favor_lines(person)
-	out.append({"id": "chat", "label": content.text("talk_chat")})
-	return out
-
-
-## Favor things to hand over to someone: "Teo, I found your keys!"
-func favor_lines(person: String) -> Array:
-	var out := []
-	if not content.has("townsfolk", person):
-		return out
-	var seen := {}
-	for i in backpack.size():
-		var item := backpack.item_at(i)
-		if item == "" or seen.has(item):
-			continue
-		seen[item] = true
-		# Anything an open favor asks of them, ordinary things too: Bev's
-		# three stones never showed, and Give hides job things (#161).
-		var want := jobs.wants(person, item)
-		if not want.is_empty():
-			out.append({"id": "give:" + item, "label": _favor_give_line(person, item)})
-			continue
-		var o := favors.owner_of(item)
-		if not o.is_empty() and not bool(o.get("taken", true)) and str(o.get("owner", "")) == person:
-			out.append({"id": "claim:" + item, "label": content.text("talk_yours", {"name": shops.first_name(person), "thing": _thing(item)})})
-	return out
-
-
-## Things in the pack someone could be given as a gift (Town Talk Spec): no
-## tools, favor items or job items, and nothing once their gift limit is
-## reached ([] then, so Give… leaves the row).
-func gift_options(person: String) -> Array:
-	var out := []
-	if not content.has("townsfolk", person):
-		return out
-	# Town Talk: the bouquet is given through Give… like any gift (accepted
-	# only at 8 hearts); it isn't a weekly gift, so it shows past the limit.
-	if backpack.count("bouquet") > 0:
-		out.append({"id": "bouquet", "label": content.item_name("bouquet")})
-	var bday := town.is_birthday(person) and int(town.birthday_gift_year.get(person, 0)) != clock.year
-	if town.gifts_left(person) <= 0 and not bday:
-		return out
-	var seen := {"bouquet": true}
-	for i in backpack.size():
-		var item := backpack.item_at(i)
-		if item == "" or seen.has(item):
-			continue
-		seen[item] = true
-		if str(content.row("items", item).get("kind", "")) in ["favor", "tool", "job"] or town.taste(person, item) == "no":
-			continue
-		if _job_item(item):
-			continue
-		out.append({"id": item, "label": content.item_name(item)})
-	return out
-
-
-## Whether some open job or favor wants this item from anyone (it is handed
-## over only through the favor step in its owner's row).
-func _job_item(item: String) -> bool:
-	if not favors.owner_of(item).is_empty() or item in ["returned_book", "unread_book"]:
-		return true
-	for r: Dictionary in content.rows("townsfolk"):
-		if not jobs.wants(str(r["id"]), item).is_empty():
-			return true
-	return false
-
-
-## Someone's answer or reaction, shown in the talk box (no friendship for
-## the talk itself).
-func _say(person: String, text: String, mood: String = "neutral") -> void:
-	townsperson_spoke.emit({"person": person, "name": str(content.row("townsfolk", person)["name"]), "text": text, "hearts": town.hearts(person), "mood": mood})
-
-
-func _thing(item: String) -> String:
-	return content.text("fv_thing_" + item) if content.has("text", "fv_thing_" + item) else content.item_name(item).to_lower()
-
-
-func _favor_give_line(person: String, item: String) -> String:
-	var who := shops.first_name(person)
-	if item == "parcel":
-		return content.text("talk_give_parcel", {"name": who})
-	if item in Favors.LOST_THINGS:
-		return content.text("talk_found_yours", {"name": who, "thing": _thing(item)})
-	return content.text("talk_give", {"name": who, "item": content.item_name(item).to_lower()})
-
-
-## A choice made in the talk's small menu.
-func answer_talk(person: String, option_id: String) -> void:
-	log_event("answer", "%s: %s" % [person, option_id])
-	if option_id == "" :
-		return
-	# A favor's question straight from the talk menu (tracker #112).
-	if option_id.begins_with("fask:"):
-		_say(person, talking.ask(person, option_id.substr(5)))
-		return
-	if option_id == "research":
-		var ro := archive.options()
-		if not archive.request.is_empty():
-			_say(person, archive.collect() if archive.ready() else content.text("hs_research_waiting"))
-			return
-		if ro.is_empty():
-			_say(person, content.text("hs_research_none"))
-			return
-		ro.append({"id": "", "label": content.text("talk_bye")})
-		choice_requested.emit("research", content.text("hs_research_title"), ro)
-		return
-	if option_id.begins_with("skillbook:"):
-		_say(person, quill.give_skill_book(person, option_id.substr(10)), "happy")
-		return
-	if option_id == "give":
-		# Town Talk Spec: "Give Rosa…", with "Never mind" highlighted, so
-		# pressing on never gives.
-		var opts := gift_options(person)
-		opts.push_front({"id": "", "label": content.text("tt_never_mind"), "default": true})
-		choice_requested.emit("gift:" + person, content.text("tt_give_title", {"name": shops.first_name(person)}), opts)
-		return
-	if option_id.begins_with("give:"):
-		var item := option_id.substr(5)
-		var want := jobs.wants(person, item)
-		if not want.is_empty():
-			_hand_over(person, item, want)
-		return
-	if option_id.begins_with("claim:"):
-		var item := option_id.substr(6)
-		if favors.claim(person, item) != "":
-			var want := jobs.wants(person, item)
-			if not want.is_empty():
-				_hand_over(person, item, want)
-
-
-## A first meeting with a townsperson, or the talk of someone who isn't one
-## (Moose & Beaver's counter people and Gord have their own).
-func _chat(person: String) -> void:
-	# 0.10.28: the jobs catch up before the talk holds the world still.
-	jobs.update()
-	if MooseBeaver.is_staff(person):
-		mb.talk(person)
-		return
-	if person == "gord":
-		creatures.talk_gord()
-		return
-	# The grocery's clerk: one of her own lines, then Shop and Bye.
-	if person == Shops.GROCER:
-		var opts := []
-		if town.is_open("grocery"):
-			opts.append({"id": "shop", "label": content.text("ts_shop")})
-		opts.append({"id": "", "label": content.text("dr_bye"), "default": true})
-		convo.last_line = "\"" + grocer_line() + "\""
-		choice_requested.emit("grocer:" + person, shops.first_name(person), opts)
-		return
-	creatures.on_talk(person)
-	year.on_talk(person)
-	creatures.on_chat(person)
-	var was_name: String = content.globals["ranger"]
-	if ranger_name != "" and not meet.uses_first_name(person):
-		content.globals["ranger"] = "Ranger"
-	var townsfolk := content.has("townsfolk", person)
-	var first := townsfolk and not town.met.has(person)
-	var before := town.hearts(person) if townsfolk else 0
-	var welcome := meet.intro_line(person)
-	var talk := town.talk(person)
-	talk["hearts_before"] = before
-	if welcome != "":
-		talk["text"] = welcome
-	if first:
-		# Town Talk Spec: who they are, and where you'll usually find them;
-		# then their name for you and their welcome token (after_talk).
-		meet.start_intro(person)
-		weird.on_intro(person)
-		for extra: String in [_find_me(person), _cubby_key_from(person)]:
-			if extra != "":
-				talk["text"] = str(talk.get("text", "")) + PARA + extra
-	content.globals["ranger"] = was_name
-	_pending_reply = {}
-	wellbeing.on_talk(person)
-	jobs.event("talk", {"person": person})
-	talk["person"] = person
-	townsperson_spoke.emit(talk)
-
-
 const PARA := "\n\n"
 
-
-## "You'll usually find Bev at Gifts & Notions." for someone who keeps a
-## place in town; "" for the rest.
-func _find_me(p: String) -> String:
-	for r: Dictionary in content.rows("town_places"):
-		var staff: Array = content.row("places", str(r["id"])).get("staff", []) if content.has("places", str(r["id"])) else []
-		if (str(r.get("keeper", "")) == p or staff.has(p)) and r.has("name"):
-			var n := str(r["name"])
-			n = content.text(n) if content.has("text", n) else n
-			if n.begins_with("The "):
-				n = "the " + n.substr(4)
-			return content.text("ts_find_me", {"name": shops.first_name(p), "place": n})
-	return ""
-
-
-## Townsfolk Talk Spec (0.10.36): a favor asked in person is their lead line
-## in the box; the card shows over "I'll do it" / "Not now" (offer_favor).
-func favor_card_lead(_id: String) -> String:
-	return content.text("te_favor_lead")
-
-
-## A thing someone would love that the ranger doesn't know yet, said as a
-## tip; it is noted as known. "" when there is none.
-func _gift_tip(person: String) -> String:
-	if not content.has("townsfolk", person):
-		return ""
-	var known: Dictionary = town.gifts_known.get(person, {})
-	for item: String in town.taste_list(person, "love"):
-		if not known.has(item) and content.has("items", item):
-			known[item] = "love"
-			town.gifts_known[person] = known
-			return content.text("wb_tip_love", {"name": shops.first_name(person), "item": content.item_name(item).to_lower()})
-	return ""
-
-
-## After someone's line is read: the next beat of a first meeting, a chat's
-## two-answer reply, a favor card, or the row.
-func after_talk() -> void:
-	if not _spend_choice.is_empty():
-		var c := _spend_choice
-		_spend_choice = {}
-		var beat := int(slow.scene.get("beat", 0)) if not slow.scene.is_empty() else 0
-		choice_requested.emit("spend:" + _spend_person, str(c["title"]), convo.spend_options(_spend_person, beat))
-		return
-	var step := meet.next_intro()
-	if step.is_empty() and meet.welcome_due != "":
-		var wp := meet.welcome_due
-		var w := meet.finish_meeting(wp)
-		if w != "":
-			_say(wp, w, "happy")
-			return
-	if not step.is_empty():
-		var so: Array = step["options"]
-		if not so.is_empty():
-			(so[0] as Dictionary)["default"] = true
-		choice_requested.emit(str(step["kind"]), str(step["title"]), so)
-		return
-	if not _pending_reply.is_empty():
-		var r := _pending_reply
-		var p := str(r.get("speaker", ""))
-		choice_requested.emit("reply:" + p, str(content.row("townsfolk", p)["name"]), Convo.reply_options(r["replies"]))
-		return
-	if favor_offer != "":
-		offer_favor()
-		return
-	if offer_reading():
-		return
-	if convo.active():
-		show_row()
-
-
-## Town Talk Spec: the first time a "!" is on screen outside a talk, the
-## tip, once per save.
-func sign_seen() -> void:
-	if talking.flags.has("tip_tt") or convo.active() or meet.ui_busy:
-		return
-	talking.flags["tip_tt"] = true
-	message.emit(content.text("tt_tip"))
-
-
-## F: wave. A townsperson answers in a balloon and waits (or, due at work,
-## keeps walking); park visitors wave back.
-func wave() -> void:
-	waved.emit()
-	var said := meet.wave()
-	# Dialog Rework: a townsperson's answer floats over their head.
-	if meet.last_waver != "":
-		convo.balloon(meet.last_waver, said)
-		meet.last_waver = ""
-		return
-	if said != "":
-		message.emit(said)
-
-
-## A gift from the talk menu's Give…: as C with it held would.
-## How the ranger's messages name a townsperson: their row's "called" if it
-## has one (the mayor), else their first name.
-func town_called(person: String) -> String:
-	var r: Dictionary = content.row("townsfolk", person)
-	return str(r.get("called", str(r["name"]).get_slice(" ", 0)))
-
-
-func give_gift(person: String, item: String) -> void:
-	if item == "bouquet":
-		_give_bouquet(person)
-		return
-	var res := town.give(person, item)
-	var who := town_called(person)
-	if not res["ok"]:
-		if res["reason"] in ["no", "limit"]:
-			message.emit(content.text("town_gift_" + str(res["reason"]), {"name": who}))
-		return
-	wellbeing.on_contact(person)
-	pastimes.moment("gift", {"friend": shops.first_name(person)})
-	var key := "town_gift_birthday" if bool(res.get("birthday", false)) else "town_gift_" + str(res["taste"])
-	_say(person, content.text(key, {"name": who, "item": content.item_name(item).to_lower()}), "happy")
-
-
-## A favor finished: the town hears; if it finished away from the person,
-## they'll want to say thank you.
-func _on_favor_done(key: String) -> void:
-	if not jobs.known.has(key) or str(jobs.def(key)["type"]) != "townsfolk":
-		return
-	favors.forget_lost(key)
-	var p := favors.person_of(key)
-	if p == "":
-		return
-	talking.on_event("favor_done:" + p)
-	weird.on_favor_done(str(jobs.known[key]["id"]))
-	var steps: Array = jobs.def(key)["steps"]
-	# Tracker #153: Spend time and a trip end in their company, so no thanks
-	# left waiting for later.
-	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to", "spend", "trip"]:
-		ledger.thanks_due[p] = true
-
-
-## The next beat of a Spend time, as a small choice.
-func _spend_beat(person: String) -> void:
-	var b := slow.beat()
-	if b.is_empty():
-		return
-	# What they say shows in the talk box; the four ways to answer follow
-	# once it's read.
-	_spend_choice = b
-	_spend_person = person
-	var lead := _spend_lead
-	_spend_lead = ""
-	_say(person, (lead + "\n\n" if lead != "" else "") + str(b["line"]), "happy")
-
-
-var _spend_choice: Dictionary = {}   # a Spend time's beat, its choice shown once the line is read
-var _spend_person: String = ""
-
-
-## The post office counter: send a postcard.
-func send_postcard() -> void:
-	var cards := slow.cards_held()
-	if cards.is_empty():
-		message.emit(content.text("pc_none"))
-		return
-	cards.append({"id": "", "label": content.text("talk_bye")})
-	choice_requested.emit("pc_card", content.text("pc_choose"), cards)
-
-
-## Whether the ranger heard today's forecast.
-func forecast_heard_today() -> bool:
-	return radio_day == clock.absolute_day()
-
-
-## After someone's line is read: the favor they ask, as a yes or no.
-func offer_favor() -> void:
-	if favor_offer == "":
-		return
-	var id := favor_offer
-	favor_offer = ""
-	var r := content.row("town_favors", id)
-	# Dialog Rework: asked in person, the answer fills the row. Townsfolk
-	# Talk Spec (0.10.36): the favor card shows over it, whole.
-	if convo.active():
-		convo.last_line = favors.card_text({"id": id})
-		choice_requested.emit("favask:%s:%s" % [convo.person, id], str(content.row("townsfolk", convo.person)["name"]), [
-			{"id": "yes", "label": content.text("dr_favor_yes"), "default": true}, {"id": "no", "label": content.text("dr_favor_no")}])
-		return
-	pending_confirm = "favor:" + id
-	confirm_requested.emit(pending_confirm, content.text("fv_ask", {"name": shops.first_name(str(r["from"])), "name_job": content.text(str(r["name"])), "note": content.text(str(r["note"]))}))
-
-
-# --- the boards, the post office and favor things (Talking and Favors, stage 1) ---
 
 const POST_OFFICE := "town_hall"
 
 
-## The town board: its notes, read one at a time.
-func open_town_board() -> void:
-	weird.on_board()
-	if favors.auto_take:
-		note_read.emit(content.text("fv_board_title") + "\n\n" + favors.read_board())
-		return
-	var opts := favors.board_options()
-	if not talking.gazettes.is_empty():
-		opts.insert(opts.size() - 1, {"id": "gazette", "label": content.text("gz_board_line")})
-	if opts.size() <= 1:
-		note_read.emit(content.text("fv_board_title") + "\n\n" + content.text("fv_board_empty"))
-		return
-	choice_requested.emit("town_board", content.text("fv_board_title"), opts)
-
-
-## Whether the search for the lost party is on the clipboard.
-func _searching_lost() -> bool:
-	for k: String in jobs.order:
-		if jobs.is_active(k) and str(jobs.known[k]["id"]) == "find_lost":
-			return true
-	return false
-
-
-## The lost party, offered: Take it or Leave it.
-func offer_lost_party(before: String) -> void:
-	var lp := park.lost_party()
-	if lp.is_empty():
-		return
-	var t := content.text("jt_lost_offer", {"party": park.party_name(lp), "place": park.lost_place_name()}) + "\n\n" + content.text("fv_take_or_leave")
-	pending_confirm = "lost_radio"
-	confirm_requested.emit(pending_confirm, (before + "\n\n" if before != "" else "") + t)
-
-
-## A note on the station board, read close: Take it or Leave it.
-func read_job_offer(i: int) -> void:
-	pending_confirm = "joboffer:%d" % i
-	confirm_requested.emit(pending_confirm, jobs.offer_text(i))
-
-
-## One note, read close: Take it or Leave it.
-func read_town_note(i: int) -> void:
-	if i < 0 or i >= favors.board.size():
-		return
-	pending_confirm = "fvnote:%d" % i
-	confirm_requested.emit(pending_confirm, favors.note_text(favors.board[i]))
-
-
-## The mailbox's next favor letter: Take it or Leave it.
-func offer_letter() -> void:
-	var id := favors.next_letter()
-	if id == "":
-		return
-	pending_confirm = "fvletter:" + id
-	confirm_requested.emit(pending_confirm, content.text("fv_mailbox") + "\n\n" + favors.letter_text(id))
-
-
-## Parcels waiting at the post office for the ranger now.
-func parcels_waiting() -> Array[String]:
-	return jobs.collect_here(POST_OFFICE)
-
-
-## Picks up the next waiting parcel: from Dot's shelf, or the cubby outside
-## hours. A full pack says so and the parcel waits.
-func collect_parcel(cubby: bool) -> bool:
-	var waiting := jobs.collect_waiting(POST_OFFICE)
-	if waiting.is_empty():
-		return false
-	if cubby and not favors.cubby_key:
-		message.emit(content.text("po_cubby_locked"))
-		return false
-	var item := str(waiting[0]["item"])
-	if backpack.add(item, 1) > 0:
-		message.emit(content.text("msg_no_room"))
-		return false
-	jobs.event("collect", {"place": POST_OFFICE, "key": str(waiting[0]["key"])})
-	pickup_toast.emit(item, 1)
-	message.emit(content.text("po_from_cubby" if cubby else "po_from_shelf"))
-	return true
-
-
-## Dot's cubby key, given at the first meeting.
-func _cubby_key_from(person: String) -> String:
-	if person != "dot" or favors.cubby_key:
-		return ""
-	favors.cubby_key = true
-	return content.text("po_cubby_key")
-
-
-## Why someone won't take a favor thing that isn't for them.
-func _not_for_you(person: String, item: String) -> String:
-	var o := favors.owner_of(item)
-	var whose := str(o.get("person", ""))
-	if whose != "" and whose != person:
-		return content.text("fv_not_mine", {"name": shops.first_name(person), "owner": shops.first_name(whose)})
-	if whose == person:
-		return content.text("fv_not_yet", {"name": shops.first_name(person)})
-	return content.text("fv_not_mine_someone", {"name": shops.first_name(person)})
-
-
-## How a favor item is named in the pack ("Teo's keys, for Teo"), or "".
-func item_label(item: String) -> String:
-	return favors.item_label(item) if favors != null else ""
-
-
-## X near a lost thing lying in the park: picked up like a rock.
-func pick_lost_near() -> bool:
-	var reach := tuning.num("world.interact_reach_tiles") + 0.5
-	for e: Dictionary in favors.lying():
-		var t: Vector2i = e["tile"]
-		if outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
-			var key := favors.lost_at(t)
-			if favors.pick_lost(key):
-				pickup_toast.emit(str(e["item"]), 1)
-				var label := item_label(str(e["item"]))
-				message.emit(content.text("msg_found_thing", {"thing": label if label != "" else content.item_name(str(e["item"]))}))
-				skills.act("pick")
-			return true
-	return false
-
-
-## A building's door: its name, and whether it is open.
-func place_line(place: String) -> String:
-	if place == "house_fairweather":
-		return content.text("town_bnb_sign" if year.has_addition("bnb") else "town_empty_house")
-	var r := content.row("town_places", place)
-	# Town Engine: hours come from the keeper's days.
-	var keeps: Array = content.row("places", place).get("keepers", []) if content.has("places", place) else []
-	if keeps.is_empty() and not bool(r.get("always", false)):
-		if str(r["kind"]) == "home" and shops.has_room(place):
-			if town.someone_home(place) == "":
-				return content.text("town_home_nobody", {"name": r["name"]})
-			# Tracker #151: going in (a knock, Hester's stair) isn't "too late".
-			if town.can_visit(place):
-				return content.text("town_door_home", {"name": r["name"]})
-			return content.text("town_home_too_late", {"name": r["name"]})
-		return content.text("town_door_home", {"name": r["name"]})
-	var usual: Array = []
-	for d: String in Town.DAYS:
-		if usual.is_empty():
-			usual = town.hours(place, d)
-	var today := town.hours(place, town.weekday())
-	if not today.is_empty():
-		usual = today
-	var hours := content.text("town_hours_always") if bool(r.get("always", false)) or usual.is_empty() 		else content.text("town_hours", {"open": GameClock.time_of(int(usual[0])), "close": GameClock.time_of(int(usual[1]))})
-	# The days it shuts are part of its hours (tracker #30: the Percolator
-	# was shut on a Wednesday while its door said "open 5 am to 6 pm").
-	var shut: Array = [] if bool(r.get("always", false)) else town.closed_days(place)
-	if not shut.is_empty():
-		var names: Array[String] = []
-		for d: String in shut:
-			names.append(content.text("day_" + d))
-		hours = content.text("town_hours_closed_days", {"hours": hours, "days": ", ".join(names)})
-	if town.is_open(place):
-		return content.text("town_door_open", {"name": r["name"], "hours": hours})
-	if shut.has(town.weekday()):
-		return content.text("town_door_closed_today", {"name": r["name"], "day": content.text("day_" + town.weekday()), "hours": hours})
-	return content.text("town_door_closed", {"name": r["name"], "hours": hours})
-
-
-## The name over the person X would talk to in town, or "".
-func town_person_in_reach() -> String:
-	if in_town_room():
-		return shops.person_near(town_inside, interior_pos, tuning.num("town.room_talk_reach_tiles"))
-	if not in_town:
-		return ""
-	return town.person_near(town_pos, tuning.num("town.talk_reach_tiles"))
-
-
-## Hands a favor's things to the person who asked: not a gift, and not
-## counted against the week's gifts. Something only shown is handed back.
-func _hand_over(person: String, item: String, want: Dictionary) -> void:
-	var n := mini(backpack.count(item), int(want["left"]))
-	if n <= 0:
-		return
-	var keep := bool(want["keep"])
-	# Only what the step really counts for leaves the pack: the count is
-	# checked first, and if it doesn't move the things come back.
-	var key := str(want["key"])
-	var was := int((jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0))
-	if not keep:
-		backpack.remove(item, n)
-	town.met[person] = true
-	# Town Talk Spec: a hand-over gives friendship only through the favor's
-	# reward (no talk points here any more); the day's chat stays theirs.
-	jobs.event("give_to", {"person": person, "item": item, "n": n})
-	if jobs.known.has(key) and int((jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0)) == was and not jobs.is_done(key):
-		if not keep:
-			backpack.add(item, n)
-		message.emit(_not_for_you(person, item))
-		return
-	var who := shops.first_name(person)
-	var name := content.item_name(item).to_lower()
-	if keep:
-		message.emit(content.text("fv_shown", {"name": who, "item": name}))
-	elif int(want["left"]) > n:
-		message.emit(content.text("fv_handed_n", {"name": who, "n": n, "item": name, "have": n, "want": int(want["left"])}))
-	else:
-		message.emit(content.text("fv_handed", {"name": who, "item": name}))
-
-
-## C in town with something held: give it to the person in reach.
-func _use_in_town() -> void:
-	var person := town_person_in_reach()
-	var item := selected_item()
-	if item != "" and person == "" and wardrobe.is_clothing(item):
-		put_on(item)
-		return
-	# 0.10.17 (tracker #114): eat or drink in town too, with nobody to give it to.
-	if item != "" and person == "" and str(content.row("items", item).get("kind", "")) == "food":
-		eat(item)
-		return
-	# Phase 7c: something left on a friend's step.
-	if item != "" and person == "" and not in_town_room():
-		var door := town.door_at(town_pos, tuning.num("town.talk_reach_tiles") + 0.5)
-		if door != "":
-			var left := people.leave_gift(door, item)
-			if left != "":
-				message.emit(left)
-				return
-	# Town Talk Spec: C on a townsperson does exactly what X does.
-	if person != "" and content.has("townsfolk", person):
-		_talk_to(person)
-		return
-	if person == "" or item == "":
-		return
-	_give_to(person, item)
-
-
-## A gift's outcome: in the box (a right-click), else as a message.
-func _gift_said(person: String, key: String, args: Dictionary, mood: String = "happy") -> void:
-	if _gift_in_box and content.has("townsfolk", person):
-		var dk := key.replace("town_gift_", "dr_gift_")
-		var pk := dk + "_" + person
-		var k := pk if content.has("text", pk) else (dk if content.has("text", dk) else key)
-		_say(person, content.fill(content.text(k, args).replace("{ranger}", meet._call(person))), mood)
-	else:
-		message.emit(content.text(key, args))
-
-
-## Gives something held to someone: a favor's thing, a bouquet, a book lent,
-## or a gift.
-## The bouquet (Phase 4b, romance): accepted only at 8 hearts. Reached from
-## Give… (Town Talk) and from the held-item path.
-func _give_bouquet(person: String) -> void:
-	var key := life.give_bouquet(person)
-	# Hester and Books: after the longest night, Hester doesn't deflect.
-	if key == "romance_accept" and person == "hester" and life.flags.has("hester_ready"):
-		key = "hq_bouquet_ready"
-	if key != "":
-		message.emit(content.text(key, {"name": shops.first_name(person)}))
-
-
-func _give_to(person: String, item: String) -> void:
-	if person == "gord":
-		if content.has("foods", item):
-			creatures.feed("gord", item)
-		return
-	# The bouquet (Phase 4b, romance).
-	if item == "bouquet":
-		_give_bouquet(person)
-		return
-	# Phase 7b: a book is lent, not given.
-	if str(content.row("items", item).get("kind", "")) == "book" and content.has("townsfolk", person):
-		var said := pastimes.lend(person, item)
-		if said != "":
-			message.emit(said)
-		return
-	var want := jobs.wants(person, item)
-	# Something a favor pinned on the board asks of this person: take the
-	# favor on and hand it over, rather than it going as a gift (tracker #60).
-	if want.is_empty() and favors.take_for(person, item) != "":
-		want = jobs.wants(person, item)
-	if want.is_empty() and favors.claim(person, item) != "":
-		want = jobs.wants(person, item)
-	if not want.is_empty():
-		_hand_over(person, item, want)
-		return
-	# A favor item is never an ordinary gift: it's kept, and they say why
-	# (Talking and Favors spec: nothing is taken for nothing).
-	if str(content.row("items", item).get("kind", "")) == "favor":
-		message.emit(_not_for_you(person, item))
-		return
-	var res := town.give(person, item)
-	if bool(res.get("ok", false)):
-		wellbeing.on_contact(person)
-		pastimes.moment("gift", {"friend": shops.first_name(person)})
-	var who := town_called(person)
-	if not res["ok"]:
-		if res["reason"] in ["no", "limit"]:
-			_gift_said(person, "town_gift_" + str(res["reason"]), {"name": who}, "neutral")
-		return
-	var key := "town_gift_birthday" if bool(res.get("birthday", false)) else "town_gift_" + str(res["taste"])
-	_gift_said(person, key, {"name": who, "item": content.item_name(item).to_lower()}, "happy" if str(res["taste"]) in ["love", "like"] or bool(res.get("birthday", false)) else "neutral")
-
-
-## X outdoors (O3b b1): the registry asks each handler in its order, and the
-## first that takes the press wins. The order is `_register_interacts`.
-func interact() -> void:
-	if pending_confirm != "":
-		return
-	if in_town:
-		_interact_town()
-		return
-	if is_indoors():
-		_interact_inside()
-		return
-	interacts.run({"pos": outdoor_pos, "reach": tuning.num("world.interact_reach_tiles"), "at_door": structure_at_door(outdoor_pos) != ""})
-
-
-## What X reaches outdoors, in the order it is asked (O3b b1). The systems
-## with their own `interact(pos, reach)` register it as it is; the rest are
-## handled here until their sections move to their owners (b4, c1).
-func _register_interacts() -> void:
-	var r := interacts
-	r.add("porch", "people", _ix_porch)   # Phase 7c: something left on the porch
-	r.add("vehicle", "vehicles", _ix_vehicle)   # Phase 6a: out of the canoe or cart, or into one; the toll box
-	r.add("crate", "park", _ix_crate)   # Site Jobs Rework: a site's supply crate
-	r.add_at("year", "year", year.interact, false)   # Phase 6c: pages, the signal lamp, a wisp lantern, the badgers
-	r.add("mailbox", "favors", _ix_mailbox)
-	r.add("pet", "pet", _ix_pet)   # a door comes first: a pet along waits by it
-	r.add_at("regions", "regions", regions.interact, true)   # a new site's notice post, the Hum Stones, the bird hide
-	r.add("bare_site", "sites", _ix_bare_site)   # tracker #68, #77: before the far bank's pieces on the same spots
-	r.add_at("creatures", "creatures", creatures.interact, true)   # Phase 5b
-	r.add_at("far", "far", far.interact, true)   # Phase 6b
-	r.add("wildlife", "wildlife", _ix_wildlife)   # a night find, a feather
-	r.add("garden", "garden", _ix_garden)
-	r.add("door", "structures", _ix_door)
-	r.add("camp", "camp", _ix_camp)
-	r.add("landmark_first", "map", _ix_landmark_first)   # tracker #25: before forage or a sign beside a cairn
-	r.add("job_spot", "jobs", _ix_job_spot)
-	r.add("park_sign", "first", _ix_park_sign)   # First Days: the park's own sign
-	r.add("tool_spot", "jobs", _ix_tool_spot)   # tracker #48
-	r.add("visitor", "talking", _ix_visitor)   # tracker #124
-	r.add("park", "park", func(_p: Dictionary) -> bool: return _park_interact())
-	r.add("gate", "world", _ix_gate)   # 0.11.2: before forage, or a full pack kept it shut
-	r.add("lost", "session", func(_p: Dictionary) -> bool: return pick_lost_near())
-	r.add("pile", "session", _ix_pile)
-	r.add("forage", "forage", _ix_forage)
-	r.add("placed", "signs", _ix_placed)
-	r.add("world_thing", "world", _ix_world_thing)   # a find, the gate, a landmark
-
-
-func _ix_porch(_p: Dictionary) -> bool:
-	if not people.porch_in_reach():
-		return false
-	note_read.emit(people.take_porch())
-	return true
-
-
-func _ix_vehicle(p: Dictionary) -> bool:
-	if vehicles.riding != "":
-		message.emit(vehicles.leave())
-		return true
-	var vk := vehicles.in_reach(p["pos"], p["reach"])
-	if vk != "":
-		# Region Development Spec: a parked vehicle has storage too.
-		regions.vehicle_choice(vk)
-		return true
-	if Vector2(p["pos"]).distance_to(vehicles.toll_box_pos()) <= float(p["reach"]) + 0.5:
-		message.emit(vehicles.pay_toll())
-		return true
-	return false
-
-
-func _ix_crate(p: Dictionary) -> bool:
-	for site: String in park.crates_near(p["pos"], float(p["reach"]) + 0.5):
-		storage_opened.emit(content.text("sj_crate_title", {"place": park.dest_name(site)}), park.crate(site))
-		return true
-	return false
-
-
-## The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
-func _ix_mailbox(p: Dictionary) -> bool:
-	if not town_open or Vector2(p["pos"]).distance_to(mailbox_pos()) > 1.5:
-		return false
-	weird.on_mailbox()
-	var gifts := life.take_mail_gifts()
-	if talking.gazette_unread:
-		talking.gazette_unread = false
-		gifts.append(content.text("gz_in_mail") + "\n\n" + talking.gazette_text())
-	# Talking and Favors spec: a favor's letter is Take it or Leave it.
-	if favors.next_letter() != "" and not favors.auto_take:
-		if not gifts.is_empty():
-			note_read.emit("\n\n".join(PackedStringArray([content.text("fv_mailbox")]) + PackedStringArray(gifts)))
-		offer_letter()
-		return true
-	var had_mail := not favors.mailbox.is_empty()
-	var mail := favors.read_mail()
-	var parts := PackedStringArray([content.text("fv_mailbox")])
-	parts.append_array(gifts)
-	if had_mail or gifts.is_empty():
-		parts.append(mail)
-	note_read.emit("\n\n".join(parts))
-	return true
-
-
-## The pet and its bowl (Phase 5a). A door comes first: a pet along waits
-## by it and mustn't keep you out.
-func _ix_pet(p: Dictionary) -> bool:
-	if bool(p["at_door"]):
-		return false
-	var pos: Vector2 = p["pos"]
-	var reach := float(p["reach"])
-	if pet.bowl_in_reach(pos, reach) and not pet.in_reach(pos, reach):
-		pet.fill_bowl()
-		return true
-	if pet.in_reach(pos, reach):
-		if selected_item() == "pet_treat" and pet.give_treat():
-			return true
-		pet.touch()
-		return true
-	if pet.spare_in_reach(pos, reach):
-		pet.swap()
-		return true
-	return false
-
-
-## A site with no building and no post (the logging camp, the landing, the
-## far bank's sites) is mapped and declared open at its spot or by its
-## landmark (tracker #68, #77).
-func _ix_bare_site(p: Dictionary) -> bool:
-	var bare := "" if bool(p["at_door"]) else bare_site_in_reach(p["reach"])
-	if bare == "":
-		return false
-	_interact_landmark(str(content.row("sites", bare)["landmark"]))
-	return true
-
-
-func _ix_wildlife(p: Dictionary) -> bool:
-	var nf := wildlife.night_find_in_reach(p["pos"], p["reach"])
-	if nf != "":
-		wildlife.take_night_find(nf)
-		return true
-	var fe := wildlife.feather_in_reach(p["pos"], p["reach"])
-	if fe >= 0:
-		wildlife.take_feather(fe)
-		return true
-	return false
-
-
-## The garden: pick what's ripe, clear what's withered, or see how it's doing.
-func _ix_garden(_p: Dictionary) -> bool:
-	var gt := garden.faced()
-	if gt.x < 0:
-		return false
-	var picked := garden.pick(gt)
-	if picked != "":
-		message.emit(content.text("garden_picked", {"item": content.item_name(picked).to_lower()}))
-		return true
-	if garden.tiles.has(gt) and bool(garden.tiles[gt]["withered"]):
-		message.emit(content.text(garden.dig(gt)))
-		return true
-	var st := garden.status_text(gt)
-	if st != "":
-		message.emit(st)
-		return true
-	return false
-
-
-## A building's door: map its landmark, declare its site open, or go in.
-func _ix_door(p: Dictionary) -> bool:
-	var sid := structure_at_door(p["pos"])
-	if sid == "":
-		return false
-	if _landmark_for_structure(sid) != "" and not map.is_landmark_mapped(_landmark_for_structure(sid)):
-		surveys.map_location(_landmark_for_structure(sid))
-		return true
-	var site := sites.site_for_structure(sid)
-	if site != "" and not sites.sites_open.has(site) and sites.site_ready(site):
-		_pending_site = site
-		pending_confirm = "open_site"
-		confirm_requested.emit("open_site", content.text("msg_open_site_confirm", {"name": content.text(content.row("sites", site)["name"])}))
-		return true
-	enter_building(sid)
-	return true
-
-
-func _ix_camp(p: Dictionary) -> bool:
-	if camping.camp.is_empty():
-		return false
-	var pos: Vector2 = p["pos"]
-	if pos.distance_to(Vector2(camping.camp["bed"]) + Vector2(0.5, 0.5)) <= float(p["reach"]):
-		pending_confirm = "camp_sleep"
-		confirm_requested.emit("camp_sleep", content.text("msg_camp_sleep_confirm"))
-		return true
-	if pos.distance_to(Vector2(camping.camp["fire"]) + Vector2(0.5, 0.5)) <= float(p["reach"]):
-		if camping.campfire_lit():
-			cooking_opened.emit()
-		else:
-			camping.feed_campfire()
-		return true
-	return false
-
-
-## A landmark still to map, or ready to declare open, comes first: forage
-## or a sign beside a cairn must not take the press (tracker #25: the
-## pond's cairn sits among reeds and was never mapped).
-func _ix_landmark_first(p: Dictionary) -> bool:
-	var lm := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
-	if lm.is_empty() or not str(lm["interact"]).begins_with("landmark:"):
-		return false
-	var lid0 := str(lm["interact"]).substr(9)
-	var site0 := site_for_landmark(lid0)
-	if not map.is_landmark_mapped(lid0) or (site0 != "" and not sites.sites_open.has(site0) and sites.site_ready(site0)):
-		if not (finds.seasonal_hidden.has(Vector2i(floori(lm["pos"].x), floori(lm["pos"].y))) or finds._hidden_near(lm["pos"])):
-			_interact_landmark(lid0)
-			return true
-	return false
-
-
-func _ix_job_spot(p: Dictionary) -> bool:
-	var js := jobs.spot_in_reach("x", p["pos"], p["reach"])
-	if js == "":
-		return false
-	work_job_spot(js)
-	return true
-
-
-func _ix_park_sign(_p: Dictionary) -> bool:
-	if first.sign_in_reach().x < 0:
-		return false
-	first.read_sign()
-	return true
-
-
-## A spot that wants a tool: X uses it from the pack, or says which tool
-## (tracker #48: the outlook's bench had an arrow but X did nothing).
-func _ix_tool_spot(p: Dictionary) -> bool:
-	for tool: String in ["hammer", "axe"]:
-		var ts := jobs.spot_in_reach(tool, p["pos"], p["reach"])
-		if ts != "" and litter_in_reach().x < 0:
-			if backpack.has(tool):
-				work_job_spot(ts)
-			else:
-				message.emit(content.text("msg_spot_needs_tool", {"tool": content.item_name(tool).to_lower()}))
-			return true
-	return false
-
-
-## A visitor with a question (the "?" over them): X hears it (tracker #124).
-func _ix_visitor(p: Dictionary) -> bool:
-	var asker := talking.party_asking_near(p["pos"], tuning.num("talk.visitor_ask_tiles"))
-	if asker.is_empty():
-		return false
-	note_read.emit(talking.hear_question(asker))
-	return true
-
-
-## The town gate in reach comes before forage: stones beside it took every
-## press when the pack was full, so the gate never opened (found by the
-## Player Bot, 0.11.2). People and park things still come first.
-func _ix_gate(p: Dictionary) -> bool:
-	var lm := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
-	if lm.is_empty() or str(lm["interact"]) != "gate":
-		return false
-	use_gate()
-	return true
-
-
-func _ix_pile(_p: Dictionary) -> bool:
-	var pile := ground.pile_in_reach()
-	if pile.x < 0:
-		return false
-	storage_opened.emit(content.text("ui_pile"), ground.piles[pile])
-	return true
-
-
-func _ix_forage(_p: Dictionary) -> bool:
-	var spot := forage.forage_in_reach()
-	if spot.x >= 0:
-		forage.pick_forage_around(spot)
-		return true
-	var source := forage.object_forage_in_reach()
-	if source.x >= 0:
-		forage.pick_object(source)
-		return true
-	return false
-
-
-func _ix_placed(_p: Dictionary) -> bool:
-	var sign_t := signs.placed_in_reach()
-	if sign_t.x < 0:
-		return false
-	# Phase 6c: a sign that wandered is turned back; the elf stamp keeps one put.
-	if year.turn_back(sign_t) or year.stamp_sign(sign_t):
-		return true
-	signs.read_placed(sign_t)
-	return true
-
-
-## Last: a find, the gate or a landmark under X, unless it is hidden.
-func _ix_world_thing(p: Dictionary) -> bool:
-	var obj := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
-	if obj.is_empty():
-		return false
-	var what: String = obj["interact"]
-	if finds.seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or finds._hidden_near(obj["pos"]):
-		return true
-	if what.begins_with("find:"):
-		finds.discover(what.substr(5))
-	elif what == "gate":
-		use_gate()
-	elif what.begins_with("landmark:"):
-		_interact_landmark(what.substr(9))
-	return true
-
-
-## X at a landmark's post or cairn: map it, or declare its site open, or
-## say its name.
-func _interact_landmark(lid: String) -> void:
-	if not map.is_landmark_mapped(lid):
-		surveys.map_location(lid)
-		return
-	# A site with no building (the outlook, the pond) is declared open
-	# here, at its post or cairn, as a building is at its door.
-	var site := site_for_landmark(lid)
-	if site != "" and not sites.sites_open.has(site) and sites.site_ready(site):
-		_pending_site = site
-		pending_confirm = "open_site"
-		confirm_requested.emit("open_site", content.text("msg_open_site_confirm", {"name": content.text(content.row("sites", site)["name"])}))
-		return
-	message.emit(content.text(content.row("landmarks", lid)["name"]))
-
-
-## A found site with no building and no post of its own, in reach, still to
-## map or ready to declare open: X there does it. Or "".
-func bare_site_in_reach(reach: float) -> String:
-	for r: Dictionary in content.rows("sites"):
-		var id := str(r["id"])
-		if str(r["structure"]) != "" or not sites.sites_found.has(id) or sites.sites_open.has(id):
-			continue
-		if _landmark_has_post(str(r["landmark"])):
-			continue
-		if outdoor_pos.distance_to(sites.site_door(id)) > reach + 1.0 and outdoor_pos.distance_to(sites.site_pos(id)) > reach + 1.5:
-			continue
-		if not map.is_landmark_mapped(str(r["landmark"])) or sites.site_ready(id):
-			return id
-	return ""
-
-
-func _landmark_has_post(lid: String) -> bool:
-	var types: Dictionary = world.meta.get("object_types", {})
-	for k: String in types:
-		if str(types[k].get("interact", "")) == "landmark:" + lid:
-			return true
-	return false
-
-
-## The site a landmark belongs to, or "".
-func site_for_landmark(landmark_id: String) -> String:
-	for r: Dictionary in content.rows("sites"):
-		if r["landmark"] == landmark_id:
-			return r["id"]
-	return ""
-
-
-func _landmark_for_structure(structure_id: String) -> String:
-	return structure_id if content.has("landmarks", structure_id) else ""
-
-
-## The piece of furniture X would use now, or {} (outdoors, or none near).
-func furniture_in_reach() -> Dictionary:
-	if in_town_room():
-		return (shops.rooms[town_inside] as InteriorLayout).furniture_near(interior_pos, tuning.num("shops.counter_reach_tiles"))
-	if not is_indoors():
-		return {}
-	var layout: InteriorLayout = interiors[location]
-	return layout.furniture_near(interior_pos, tuning.num("world.interact_reach_tiles"))
-
-
-## The name shown over the piece X would use (Interior Art Guide: "what am I
-## looking at?"), or "" for a piece with no name to show.
-func furniture_label(f: Dictionary) -> String:
-	if f.is_empty() or not content.has("text", "furn_" + str(f["kind"])):
-		return ""
-	return content.text("furn_" + str(f["kind"]))
-
-
-func _interact_inside() -> void:
-	var layout: InteriorLayout = interiors[location]
-	var f := layout.furniture_near(interior_pos, tuning.num("world.interact_reach_tiles"))
-	if f.is_empty():
-		return
-	if year.interact_inside(f):
-		return
-	match str(f["kind"]):
-		"bed":
-			if bed_taken(location):
-				message.emit(content.text("msg_cabin_booked_note", {"party": park.booked_by}))
-				return
-			request_sleep()
-		"catalog":
-			open_catalog()
-		"staff_board":
-			open_staff_board()
-		"radio":
-			# Hollowpine Woods: Cedar Knob's radio needs its aerial; once it
-			# works, any tower's radio can report in (regions.radio).
-			if regions.radio(location):
-				return
-			tower_radio_listen(location)
-		"radio_lake":
-			if regions.radio(location):
-				return
-			far.lake_forecast()
-		"job_spot":
-			work_job_spot(str(f["id"]))
-		"shelf":
-			shelf_seen[location] = str((structures.shelves[location] as Inventory).to_array())
-			storage_opened.emit(content.text("ui_shelf"), structures.shelves[location])
-		"chest":
-			# The chest stays the ranger's while guests have the bed, so it can
-			# be stocked for them (tracker #57).
-			storage_opened.emit(content.text("ui_chest"), structures.chests[str(f.get("store", location))])
-		"stove":
-			if structures.stove_lit(location):
-				cooking_opened.emit()
-			else:
-				feed_stove()
-		"note_board":
-			read_note_board()
-		"range":
-			cooking_opened.emit()
-		"pantry":
-			food.pantry_x()
-		"reading_chair":
-			needs.add_energy(tuning.num("home.reading_chair_energy"))
-			pass_minutes(tuning.integer("home.reading_chair_minutes"))
-			message.emit(content.text("home_read_chair", {"n": tuning.integer("home.reading_chair_energy")}))
-		"workbench":
-			workbench_opened.emit()
-		"find":
-			finds.discover(str(f["find"]))
-		"exit":
-			leave_building()
-
-
-## A tower's radio, listened to: Static Tower's valve and dial, or the
-## forecast and the quiet station ("Listen", once reporting in starts).
-func tower_radio_listen(where: String) -> void:
-	if where == "hemlock_tower":
-		far.lake_forecast()
-		return
-	if where == "static_tower" and not jobs.unlocks.has("tower_forecast"):
-		if jobs.is_active("tower_radio") and jobs.spot_open("tower_radio") and backpack.has("radio_valve"):
-			work_job_spot("tower_radio")
-		else:
-			message.emit(content.text("jt_radio_hiss"))
-		return
-	# Phase 6b: Static Tower's dial, mended, tunes in the quiet station.
-	if where == "static_tower" and jobs.is_active("piece_tower_dial") and jobs.spot_open("tower_dial"):
-		work_job_spot("tower_dial")
-		return
-	if where == "static_tower" and jobs.unlocks.has("radio_dial"):
-		use_radio()
-		far.turn_dial()
-		return
-	use_radio()
-
-
-func use_radio() -> PackedStringArray:
-	radio_day = clock.absolute_day()
-	# Fridays at seven: the Humdrum Hour.
-	if slow.hour_on():
-		var hl := slow.hour_lines()
-		radio_heard.emit(hl)
-		if location == "static_tower" and slow.hour_called != slow.week():
-			var opts := []
-			for r: Dictionary in content.rows("stories"):
-				if talking.stories.has(str(r["id"])):
-					opts.append({"id": str(r["id"]), "label": content.text(str(r["name"]))})
-			if not opts.is_empty():
-				opts.append({"id": "", "label": content.text("talk_bye")})
-				choice_requested.emit("callin", content.text("hh_callin_title"), opts)
-		return hl
-	var fc := weather.forecast(clock.absolute_day())
-	var names := []
-	for w: String in fc["blocks"]:
-		names.append(content.text(weather.row(w)["name"]))
-	var lines := PackedStringArray([
-		content.text("radio_header"),
-		content.text("radio_block_morning", {"weather": names[0]}),
-		content.text("radio_block_afternoon", {"weather": names[1]}),
-		content.text("radio_block_evening", {"weather": names[2]}),
-		content.text("radio_tomorrow", {"weather": content.text(weather.row(fc["tomorrow"])["name"]).to_lower()}),
-	])
-	var lp := park.lost_party()
-	if not lp.is_empty():
-		lines.append(content.text("msg_lost_radio", {"party": park.party_name(lp), "place": park.lost_place_name()}))
-	# A lost party not yet searched for: Take it or Leave it (left, they
-	# still turn up at the gate by morning).
-	if not lp.is_empty() and jobs.lost_offer >= 0 and not _searching_lost():
-		offer_lost_party("\n".join(lines))
-		return lines
-	radio_heard.emit(lines)
-	return lines
-
-
-func feed_stove() -> bool:
-	if not is_indoors() or not structures.stove_minutes.has(location):
-		return false
-	var was_lit := structures.stove_lit(location)
-	var mult := camping.fire_burn_mult()
-	if location == "test_cabin" and jobs.unlocks.has("cabin_chimney"):
-		mult *= tuning.num("jobs.chimney_burn_mult")
-	if not structures.feed_stove(location, backpack, mult):
-		message.emit(content.text("msg_stove_no_wood"))
-		return false
-	message.emit(content.text("msg_stove_fed" if was_lit else "msg_stove_lit"))
-	jobs.event("light", {"structure": location})
-	return true
-
-
-## Works a small thing a job asks about: tidies it, chops it, opens it.
-func work_job_spot(id: String, sure: bool = false) -> void:
-	if wellbeing.is_day_off():
-		message.emit(wellbeing.refusal_line())
-		return
-	var r := jobs.spot_row(id)
-	var tool := str(r.get("action", ""))
-	if tool in ["axe", "hammer"] and not backpack.has(tool):
-		message.emit(content.text("jt_spot_need", {"what": content.item_name(tool).to_lower()}))
-		return
-	# Building a new piece uses things up, so it asks first (tracker #131).
-	# Short of something, work_spot says what's missing instead.
-	var needs: Dictionary = r.get("needs", {})
-	if not sure and jobs.is_new_piece(id) and needs.keys().all(func(it: String) -> bool: return crafting.have(it) >= int(needs[it])):
-		pending_confirm = "build_spot:" + id
-		confirm_requested.emit(pending_confirm, content.text("fx_build_confirm", {"verb": content.text(str(r.get("verb", "fb_verb_repair"))), "what": _lower_first(jobs.piece_name(id)), "needs": jobs.needs_text(needs)}))
-		return
-	var text := jobs.work_spot(id)
-	if text != "":
-		message.emit(text)
-	_check_collapse()
-
-
-## Uses the held item.
-## Puts on a piece of clothing from the backpack; what it replaces goes
-## into the backpack in its place (Phase 4, 4a step 6).
-## Puts on a piece from the backpack or the spare clothes. What comes off
-## goes with the spare clothes, so it never needs room in the backpack.
-func put_on(item: String) -> bool:
-	if not wardrobe.is_clothing(item):
-		return false
-	if wardrobe.spare.has(item):
-		pass
-	elif backpack.count(item) > 0:
-		backpack.remove(item, 1)
-	else:
-		return false
-	wardrobe.put_on(item)
-	message.emit(content.text("msg_put_on", {"item": content.item_name(item).to_lower()}))
-	clothes_changed.emit()
-	return true
-
-
-## Hangs a piece of clothing from a backpack or chest slot on the gear
-## wall's spare pegs, out of the pack (0.7.9). Returns false if it isn't
-## clothing.
-func hang_up(inv: Inventory, i: int) -> bool:
-	var item := inv.item_at(i)
-	if item == "" or not wardrobe.is_clothing(item):
-		return false
-	var n := int(inv.slot(i)["count"])
-	inv.remove(item, n)
-	for k in n:
-		wardrobe.keep(item)
-	clothes_changed.emit()
-	return true
-
-
-func use_item() -> void:
-	if pending_confirm != "":
-		return
-	if in_town:
-		_use_in_town()
-		return
-	var item := selected_item()
-	# The camp radio: the forecast, and the Hour on Fridays, anywhere.
-	if item == "camp_radio":
-		use_radio()
-		return
-	# A book in hand: read it, choosing how long (tracker #82, #90, #91).
-	if item != "" and str(content.row("items", item).get("kind", "")) == "book":
-		read_book_item(item)
-		return
-	# Decorating the station (Phase 4b): set down, pick up, move.
-	if (location == Home.STATION or shelter_homes.has(location)) and (item == "" or content.has("furniture", item) or not home_here().carrying.is_empty()):
-		decorate(item)
-		return
-	if item == "":
-		return
-	var row := content.row("items", item)
-	if content.has("furniture", item) and not is_indoors():
-		message.emit(content.text("home_only_station"))
-		return
-	# The garden: seeds, the watering can, the shovel on the plot.
-	if not is_indoors() and garden.faced().x >= 0 and (row["kind"] == "seed" or item == "watering_can" or item == "shovel"):
-		use_in_garden(item)
-		return
-	if row["kind"] == "clothing":
-		put_on(item)
-	elif row["kind"] == "food":
-		eat(item)
-	elif row["kind"] == "park_thing":
-		place_park_thing()
-	elif row["kind"] == "placeable" and row.has("lays"):
-		land.lay_boardwalk()
-	elif row["kind"] == "placeable":
-		signs.begin_place()
-	elif row["kind"] == "kit":
-		crafting.set_up_kit()
-	elif row["kind"] == "page":
-		finds.discover(str(row["find"]))
-	elif item in ["hammer", "axe"] and not is_indoors() and jobs.spot_in_reach(item, outdoor_pos, tuning.num("clearing.reach_tiles")) != "":
-		work_job_spot(jobs.spot_in_reach(item, outdoor_pos, tuning.num("clearing.reach_tiles")))
-	elif item == "hammer" and not is_indoors() and regions.hum_stone_in_reach(outdoor_pos, tuning.num("world.interact_reach_tiles")) >= 0:
-		# The Hum Stones: the hammer strikes one, as X does (tracker #156).
-		regions.strike(regions.hum_stone_in_reach(outdoor_pos, tuning.num("world.interact_reach_tiles")))
-	elif item == "hammer":
-		if bool(hammer().get("ok", false)):
-			tool_landed.emit(item, ranger_tile() + facing_vector(), "hammer")
-	elif item == "map":
-		surveys.start_survey()
-	elif item == "binoculars" and not is_indoors() and not in_town:
-		var on := wildlife.toggle_binoculars()
-		binoculars_changed.emit(on)
-		message.emit(content.text("guide_binoculars_on" if on else "guide_binoculars_off"))
-	elif item == "camera" and not is_indoors() and not in_town:
-		photo_taken.emit(wildlife.take_photo())
-	elif item == "axe":
-		if not land.obstacle_in_reach("axe").is_empty():
-			_landed(item, land.clear_obstacle())
-		else:
-			var r := land.chop()
-			if bool(r.get("ok", false)):
-				tool_landed.emit(item, r["tile"], "fell")
-	elif item == "saw":
-		_landed(item, land.clear_obstacle())
-	elif item == "shovel":
-		var t := ranger_tile() + facing_vector()
-		if bool(land.dig().get("ok", false)):
-			tool_landed.emit(item, t, "dirt")
-	elif family_of(item) == "bedroll":
-		camping.make_camp()
-	elif item == "firewood" and fire_ring_in_reach().x >= 0:
-		light_fire_ring(fire_ring_in_reach())
-	elif item == "firewood":
-		if is_indoors() and (interiors[location] as InteriorLayout).find("stove").size() > 0:
-			feed_stove()
-		elif not camping.camp.is_empty() and outdoor_pos.distance_to(Vector2(camping.camp["fire"]) + Vector2(0.5, 0.5)) <= tuning.num("world.interact_reach_tiles"):
-			camping.feed_campfire()
-
-
-## Tells the views a tool landed on an obstacle: what it was made of.
-func _landed(tool: String, res: Dictionary) -> void:
-	if not bool(res.get("ok", false)) or not res.has("origin"):
-		return
-	var id := str(res.get("id", ""))
-	tool_landed.emit(tool, res["origin"], "trunk" if id == "fallen_trunk" else ("stone" if id.contains("rock") or id.contains("boulder") else "brush"))
-
-
-func eat(item: String, from: Inventory = null) -> bool:
-	var inv := from if from != null else backpack
-	# More Food: a box opens, a staple is for cooking, a meal to heat.
-	if from == null and inv.has(item) and food.before_eat(item):
-		return false
-	if not content.has("foods", item) or not inv.remove(item, 1):
-		return false
-	var food := content.row("foods", item).duplicate()
-	if bool(food.get("cooked", false)):
-		var k := skills.value("cooked_food", 1.0)
-		food["energy"] = float(food["energy"]) * k
-		food["warmth"] = float(food["warmth"]) * k
-	var e0 := needs.energy
-	var w0 := needs.warmth
-	needs.eat(food)
-	# Say what it did (tracker #32: hot soup seemed not to warm at all).
-	var gains: Array[String] = []
-	if needs.warmth > w0 + 0.5:
-		gains.append(content.text("msg_ate_warmth", {"n": roundi(needs.warmth - w0)}))
-	if needs.energy > e0 + 0.5:
-		gains.append(content.text("msg_ate_energy", {"n": roundi(needs.energy - e0)}))
-	var line := content.text("msg_drank" if is_drink(item) else "msg_ate", {"item": content.item_name(item).to_lower()})
-	if not gains.is_empty():
-		line += " " + content.text("msg_ate_gains", {"gains": ", ".join(gains)})
-	var said := meal_eaten(item, food)
-	if said != "":
-		line += " " + said
-	message.emit(line)
-	return true
-
-
-## Whether the ranger has one of these anywhere: the pack or the station's
-## chest.
-func owns_item(item: String) -> bool:
-	if backpack.has(item):
-		return true
-	var c: Variant = structures.chests.get("ranger_station")
-	return c != null and (c as Inventory).count(item) > 0
-
-
 ## Drinks are drunk, not eaten (tracker #114).
 const DRINKS := ["coffee", "hot_chocolate", "tea", "rose_hip_tea", "milk"]
-
-
-static func is_drink(item: String) -> bool:
-	return item in DRINKS
-
-
-## Phase 7: a proper meal, as Body and Heart notice it (A full life), or
-## the meal buff (Just the job). Returns a line to add now and then.
-func meal_eaten(item: String, food: Dictionary) -> String:
-	var with_person := ""
-	var near := town_person_in_reach()
-	if near != "" and content.has("townsfolk", near) and town.hearts(near) >= tuning.integer("wellbeing.friend_hearts") - 1:
-		with_person = near
-	var where := "indoors"
-	if in_town or in_town_room():
-		where = "town"
-	elif location == Home.STATION:
-		where = "home"
-	elif not is_indoors():
-		where = "outdoors"
-	if with_person != "" and bool(food.get("meal", false)):
-		pastimes.moment("friend_meal", {"friend": shops.first_name(with_person)})
-	return wellbeing.on_eat(item, food, with_person, where)
-
-
-func hammer() -> Dictionary:
-	if _day_off_refuses():
-		return {"ok": false, "reason": "day_off"}
-	if not is_indoors():
-		# A sign or cairn in reach, not only the tile in front (tracker #56).
-		var pt := signs.placed_in_reach()
-		if pt.x >= 0:
-			return {"ok": signs.take_down(pt), "reason": "took_down"}
-		if camping.camp_in_reach():
-			return {"ok": camping.pack_up_camp(), "reason": "packed_camp"}
-		var th := thing_in_reach()
-		if th.x >= 0:
-			return {"ok": pick_up_park_thing(th), "reason": "picked_up"}
-		var pad := pad_in_reach(tuning.num("facilities.reach_tiles"))
-		if pad != "":
-			return hammer_pad(pad)
-	var target := ""
-	for id in structures.ids():
-		if not structures.is_open(id) and near_structure(id, tuning.num("repair.reach_tiles")):
-			target = id
-	if target == "":
-		return {"ok": false, "reason": "nothing"}
-	sites._crate_to_pack_for(target)
-	var res := structures.repair_action(target, backpack)
-	if not res["ok"]:
-		message.emit(content.text("msg_repair_need_hammer" if res["reason"] == "no_tool" else "msg_repair_need_materials"))
-		return res
-	needs.spend(tuning.num("energy.repair_action") * skills.energy_for("repair"))
-	skills.act("repair")
-	var step_name := content.text(structures.step_row(target, res["step"])["name"])
-	if res["opened"]:
-		message.emit(content.text("msg_cabin_repaired"))
-	elif res["step_finished"]:
-		message.emit(content.text("msg_repair_step_done", {"step": step_name}))
-	else:
-		message.emit(content.text("msg_repair_progress", {"step": step_name, "done": res["done"], "total": res["total"]}))
-	work_minutes(tuning.integer("repair.minutes_per_action"))
-	_check_collapse()
-	return res
 
 
 func facing_vector() -> Vector2i:
@@ -3628,9 +1801,9 @@ func _register_choice_answers() -> void:
 	var c := choices
 	c.add("town_board", "talking", _ch_town_board)
 	c.add("station_board", "jobs", _ch_station_board)
-	c.add("row", "convo", func(q: Dictionary, o: String) -> void: answer_row(q["arg"], o))
+	c.add("row", "convo", func(q: Dictionary, o: String) -> void: visit.answer_row(q["arg"], o))
 	c.add("favask", "favors", _ch_favask)
-	c.add("talk", "talking", func(q: Dictionary, o: String) -> void: answer_talk(q["arg"], o))
+	c.add("talk", "talking", func(q: Dictionary, o: String) -> void: visit.answer_talk(q["arg"], o))
 	c.add("spend", "slow", _ch_spend)
 	c.add("pc_card", "slow", _ch_pc_card)
 	c.add("pc_to", "slow", func(q: Dictionary, o: String) -> void:
@@ -3654,7 +1827,7 @@ func _register_choice_answers() -> void:
 			skills.choose_specialty(q["arg"].get_slice(":", 0), o))
 	c.add("fest", "festivals", func(q: Dictionary, o: String) -> void:
 		if o != "":
-			answer_festival(q["kind"], o))
+			home_life.answer_festival(q["kind"], o))
 	c.add("pet", "pet", func(_q: Dictionary, o: String) -> void:
 		if o != "":
 			pet.choose(o))
@@ -3688,37 +1861,37 @@ func _ch_town_board(_q: Dictionary, o: String) -> void:
 	if o == "gazette":
 		note_read.emit(talking.gazette_text())
 	elif o != "":
-		read_town_note(int(o))
+		boards.read_town_note(int(o))
 
 
 func _ch_station_board(_q: Dictionary, o: String) -> void:
 	if o == "lost":
-		offer_lost_party("")
+		boards.offer_lost_party("")
 	elif o != "":
-		read_job_offer(int(o))
+		boards.read_job_offer(int(o))
 
 
 func _ch_favask(q: Dictionary, o: String) -> void:
 	var p := str(q["arg"]).get_slice(":", 0)
 	var id := str(q["arg"]).get_slice(":", 1)
 	if o == "":
-		cancel_talk()
+		visit.cancel_talk()
 		return
 	var said := favors.answer(id, o == "yes")
 	if o == "yes":
 		message.emit(content.text("dr_favor_taken"))
-	_say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if o == "yes" else "neutral")
+	visit._say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if o == "yes" else "neutral")
 
 
 func _ch_spend(q: Dictionary, o: String) -> void:
 	var p: String = q["arg"]
 	var end := slow.respond(o) if o != "" else slow.skip()
 	if end == "":
-		_spend_beat(p)
+		visit._spend_beat(p)
 	else:
 		# A finished Spend time ends the conversation.
 		convo.end()
-		_say(p, end, "happy")
+		visit._say(p, end, "happy")
 
 
 func _ch_pc_card(_q: Dictionary, o: String) -> void:
@@ -3735,31 +1908,31 @@ func _ch_pc_card(_q: Dictionary, o: String) -> void:
 func _ch_cooked_full(q: Dictionary, o: String) -> void:
 	var item: String = q["arg"]
 	if o == "eat" and crafting.bench_box() != null:
-		eat(item, crafting.bench_box())
+		hands.eat(item, crafting.bench_box())
 	elif crafting.bench_box() != null:
 		message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
 
 
 func _ch_research(_q: Dictionary, o: String) -> void:
 	if o == "" and convo.active():
-		cancel_talk()
+		visit.cancel_talk()
 	if o != "":
-		_say("agnes", archive.ask(o))
+		visit._say("agnes", archive.ask(o))
 
 
 func _ch_gift(q: Dictionary, o: String) -> void:
 	if o != "":
-		give_gift(q["arg"], o)
+		visit.give_gift(q["arg"], o)
 	elif convo.active():
-		show_row()
+		visit.show_row()
 
 
 func _ch_intro_name(q: Dictionary, o: String) -> void:
 	if o == "":
-		cancel_talk()
+		visit.cancel_talk()
 		return
 	meet.answer_name(q["arg"], o)
-	after_talk()
+	visit.after_talk()
 
 
 func _ch_reply(q: Dictionary, o: String) -> void:
@@ -3767,19 +1940,19 @@ func _ch_reply(q: Dictionary, o: String) -> void:
 	var r: Dictionary = _pending_reply
 	_pending_reply = {}
 	if o == "":
-		cancel_talk()
+		visit.cancel_talk()
 		return
 	for a: Dictionary in r.get("replies", []):
 		if str(a["label"]) == o:
 			if a.has("sets"):
 				quill.on_reply_set(p, str(a["sets"]))
-			_say(p, "\"" + str(a["answer"]) + "\"")
+			visit._say(p, "\"" + str(a["answer"]) + "\"")
 
 
 func _ch_grocer(_q: Dictionary, o: String) -> void:
 	convo.last_line = ""
 	if o == "shop":
-		open_shop_list("grocery")
+		visit.open_shop_list("grocery")
 
 
 func _ch_pastime(_q: Dictionary, o: String) -> void:
@@ -3805,452 +1978,6 @@ func _ch_pin_card(_q: Dictionary, o: String) -> void:
 const SITE_STEPS: Array[String] = ["find", "map", "reach", "repair", "sign", "settle"]
 
 
-# --- jobs ------------------------------------------------------------------------
-
-## Reads the note board where the ranger stands: the station's jobs, and any
-## notes from the last ranger pinned up here. A note can add rumors: rough
-## circles on the map around places not yet found.
-func read_note_board() -> String:
-	var here := location if is_indoors() else "ranger_station"
-	var texts: PackedStringArray = []
-	var heard := false
-	for n: Dictionary in content.rows("notes"):
-		if n["at"] != here or not structures.is_open(n["needs_open"]):
-			continue
-		texts.append(content.text(n["text"]))
-		if not notes_read.has(n["id"]):
-			notes_read[n["id"]] = true
-			for lm: String in n["rumors"]:
-				if not rumors.has(lm):
-					rumors[lm] = true
-					heard = true
-	if here == "ranger_station":
-		texts.append_array(creatures.board_lines())
-		for l: Dictionary in park.unread_letters():
-			texts.append(str(l["text"]))
-			l["read"] = true
-		if park.cabin_booked():
-			texts.append(content.text("msg_cabin_booked", {"party": park.booked_by}))
-		var lp := park.lost_party()
-		if not lp.is_empty():
-			texts.append(content.text("msg_lost_board", {"party": park.party_name(lp), "place": park.lost_place_name()}))
-	if texts.is_empty():
-		texts.append(content.text("msg_note_board_empty"))
-	var text := "\n\n".join(texts)
-	note_read.emit(text)
-	# Talking and Favors spec: the Chief's jobs pinned here, Take it or Leave it.
-	# Region Development Spec: every shelter's board has the station's notes too.
-	if (here == "ranger_station" or here in Year.SHELTERS) and (not jobs.offers.is_empty() or jobs.lost_offer >= 0):
-		choice_requested.emit("station_board", content.text("jt_station_board"), jobs.offer_options())
-		return text
-	# Settled creatures: what visitors hear can change, a step a season.
-	if here == "ranger_station" and not creatures.change_options().is_empty():
-		var opts := creatures.change_options()
-		opts.append({"id": "", "label": content.text("ui_leave_it")})
-		choice_requested.emit("creature_change", content.text("cr_change_title"), opts)
-	if heard:
-		message.emit(content.text("msg_rumor_added"))
-	return text
-
-
-# --- the park (phase 3) ------------------------------------------------------------
-
-## Whether a building's bed and chest are a renter's tonight.
-func bed_taken(structure_id: String) -> bool:
-	return structure_id == "test_cabin" and park.cabin_booked()
-
-
-func _dist_to_rect(r: Rect2i) -> float:
-	var rf := Rect2(Vector2(r.position), Vector2(r.size))
-	var closest := Vector2(clampf(outdoor_pos.x, rf.position.x, rf.end.x), clampf(outdoor_pos.y, rf.position.y, rf.end.y))
-	return closest.distance_to(outdoor_pos)
-
-
-## The pad in reach that the ranger can see: a stake, a kit or a facility.
-func pad_in_reach(reach: float) -> String:
-	if is_indoors():
-		return ""
-	var best := ""
-	var best_d := reach
-	for r: Dictionary in park.pad_rows():
-		var id: String = r["id"]
-		if not park.pad_shown(id) and not park.built(id):
-			continue
-		var d := _dist_to_rect(park.pad_rect(id))
-		if r["facility"] == "tower_lookout":
-			d = outdoor_pos.distance_to(door_front(r["site"] if not content.has("sites", r["site"]) else content.row("sites", r["site"])["structure"]))
-		if d <= best_d:
-			best_d = d
-			best = id
-	return best
-
-
-func thing_in_reach() -> Vector2i:
-	if is_indoors():
-		return Vector2i(-1, -1)
-	var front := ranger_tile() + facing_vector()
-	if park.things.has(front):
-		return front
-	var best := Vector2i(-1, -1)
-	var best_d := tuning.num("world.interact_reach_tiles")
-	for t: Vector2i in park.things:
-		var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-		if d <= best_d:
-			best_d = d
-			best = t
-	return best
-
-
-## Something small X would pick up or open here: litter, a stone pile,
-## forage (tracker #160: these come before an idle badger stone).
-func pickup_in_reach() -> bool:
-	return litter_in_reach().x >= 0 or ground.pile_in_reach().x >= 0 or forage.forage_in_reach().x >= 0 or forage.object_forage_in_reach().x >= 0
-
-
-func litter_in_reach() -> Vector2i:
-	if is_indoors():
-		return Vector2i(-1, -1)
-	var best := Vector2i(-1, -1)
-	var best_d := tuning.num("upkeep.litter_reach_tiles")
-	var c := ranger_tile()
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var t := c + Vector2i(dx, dy)
-			if not park.litter.has(t):
-				continue
-			var d := outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
-			if d <= best_d:
-				best_d = d
-				best = t
-	return best
-
-
-func fire_ring_in_reach() -> Vector2i:
-	var t := thing_in_reach()
-	if t.x >= 0 and park.things[t]["id"] == "fire_ring":
-		return t
-	return Vector2i(-1, -1)
-
-
-func rent_sign_tile() -> Vector2i:
-	var r := content.row("sites", "old_cabin")
-	return Vector2i(int(r["rent_sign"][0]), int(r["rent_sign"][1]))
-
-
-## X near something of the park's. Returns true if it did something.
-func _park_interact() -> bool:
-	var reach := tuning.num("world.interact_reach_tiles")
-	# A lost party first: they are what matters most.
-	var lp := park.lost_party()
-	if not lp.is_empty() and outdoor_pos.distance_to(lp["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
-		jobs.event("talk", {"party": "lost"})
-		var tip := park.find_lost()
-		skills.act("find_lost_party")
-		talking.on_event("lost_found")
-		talking.flags["lost_found"] = true
-		message.emit(content.text("msg_found_party", {"n": tip}))
-		return true
-	var bi := park.badger_near(outdoor_pos, tuning.num("badgers.reach_tiles"))
-	if bi >= 0:
-		shoo_badger(bi)
-		return true
-	# The scouts' troop leader, for their litter badge.
-	if jobs.is_active("scouts_badge"):
-		for p: Dictionary in park.parties:
-			if str(p["kind"]) == "scout_troop" and outdoor_pos.distance_to(p["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
-				jobs.event("talk", {"party": "scout_troop"})
-				message.emit(content.text("jt_talk_scouts"))
-				return true
-	var lt := litter_in_reach()
-	if lt.x >= 0:
-		pick_litter(lt)
-		return true
-	# Gate Campground: its fire, woodpile, board and pump.
-	if gate_camp.interact():
-		return true
-	var th := thing_in_reach()
-	if th.x >= 0:
-		var id: String = park.things[th]["id"]
-		if id == "trash_can":
-			empty_can(th)
-		elif id == "fire_ring":
-			if int(park.things[th]["lit"]) <= 0:
-				light_fire_ring(th)
-		elif id == "bench":
-			pass
-		elif id == "free_library":
-			message.emit(pastimes.use_library())
-		return true
-	if structures.is_open("test_cabin") and outdoor_pos.distance_to(Vector2(rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
-		pending_confirm = "rent_sign"
-		confirm_requested.emit("rent_sign", content.text("msg_rent_sign", {"mode": content.text("rent_for_rent" if park.rent_mode == "rent" else "rent_ranger_only")}))
-		return true
-	var pad := pad_in_reach(reach)
-	if pad != "":
-		var fac: String = park.pad_row(pad)["facility"]
-		var name := content.text(park.fac_row(pad)["name"]).to_lower()
-		match park.pad_state(pad):
-			"":
-				message.emit(content.text("msg_pad_here", {"name": name}))
-			"ordered":
-				message.emit(content.text("msg_pad_ordered", {"name": name}))
-			"kit", "building":
-				message.emit(content.text("msg_build_progress", {"name": name, "done": int(park.pads[pad]["done"]), "total": int(park.fac_row(pad)["actions"])}))
-			"built":
-				if fac == "kiosk":
-					open_gift_shelf()
-				elif fac == "suggestion_box":
-					read_box()
-				elif fac == "bathroom":
-					clean_bathroom(pad)
-				else:
-					message.emit(content.text(park.fac_row(pad)["name"]))
-		return true
-	return false
-
-
-func open_gift_shelf() -> void:
-	if park.gift_shelf.size() > 0 and not crafting.ideas_had.has("gift_shelf"):
-		var empty := true
-		for i in park.gift_shelf.size():
-			if park.gift_shelf.item_at(i) != "":
-				empty = false
-		if empty:
-			crafting.have_idea("gift_shelf")
-			message.emit(content.text("msg_gift_ideas"))
-	storage_opened.emit(content.text("ui_gift_shelf"), park.gift_shelf)
-	message.emit(content.text("msg_gift_shelf_how"))
-
-
-func read_box() -> String:
-	var got := park.read_cards()
-	if got.is_empty():
-		message.emit(content.text("msg_box_empty") + " " + content.text("msg_box_how"))
-		return ""
-	var texts: PackedStringArray = []
-	for c: Dictionary in got:
-		texts.append(str(c["text"]))
-	var text := "\n\n".join(texts)
-	box_offer = got.any(func(c: Dictionary) -> bool: return bool(c["asks"]) and not jobs.card_template(c).is_empty())
-	note_read.emit(text)
-	return text
-
-
-## After reading the box: offers to pin cards that ask for something.
-func offer_pins() -> bool:
-	box_offer = false
-	var opts := []
-	var offered := 0
-	for i in range(park.cards.size() - 1, -1, -1):
-		var c: Dictionary = park.cards[i]
-		if bool(c["asks"]) and not bool(c.get("taken", false)) and bool(c["read"]) and not jobs.card_template(c).is_empty() and offered < tuning.integer("jobs.cards_offer_most"):
-			opts.append({"id": str(i), "label": content.text("ui_box_pin", {"text": c["text"]})})
-			offered += 1
-	if opts.is_empty():
-		return false
-	pending_confirm = "pin_card"
-	choice_requested.emit("pin_card", content.text("ui_box_pin_title"), opts)
-	return true
-
-
-func clean_bathroom(pad: String) -> void:
-	var bi := -1
-	for i in park.badgers.size():
-		if str(park.badgers[i].get("nap", "")) == pad and int(park.badgers[i]["away_until"]) <= clock.absolute_day():
-			bi = i
-	if bi >= 0:
-		message.emit(content.text("msg_bathroom_badger"))
-		shoo_badger(bi)
-		return
-	park.clean_bathroom(pad)
-	jobs.event("clean", {"pad": pad})
-	needs.spend(tuning.num("upkeep.clean_energy"))
-	message.emit(content.text("msg_bathroom_cleaned"))
-	work_minutes(tuning.integer("upkeep.clean_minutes"))
-	_check_collapse()
-
-
-func empty_can(t: Vector2i) -> void:
-	if int(park.things[t]["trash"]) <= 0 and not bool(park.things[t]["tipped"]):
-		message.emit(content.text("msg_can_empty"))
-		return
-	park.empty_can(t)
-	jobs.event("empty", {"place": park.place_of(Vector2(t))})
-	needs.spend(tuning.num("upkeep.empty_energy"))
-	message.emit(content.text("msg_can_emptied"))
-	work_minutes(tuning.integer("upkeep.empty_minutes"))
-	_check_collapse()
-
-
-func pick_litter(t: Vector2i) -> void:
-	var found := park.pick_litter(t)
-	sites._note_litter_picked()
-	jobs.event("pick_up", {"pos": Vector2(t) + Vector2(0.5, 0.5)})
-	needs.spend(tuning.num("upkeep.litter_energy"))
-	if found != "":
-		message.emit(content.text("msg_belonging", {"thing": found}))
-	else:
-		message.emit(content.text("msg_litter_picked"))
-	_check_collapse()
-
-
-func shoo_badger(i: int) -> void:
-	var b: Dictionary = park.badgers[i]
-	if not park.met_badger:
-		park.met_badger = true
-		park.add_note(content.text("note_first_badger", {"place": park.place_name(b["place"])}), "badger")
-		message.emit(content.text("msg_badger_first"))
-	park.shoo(i)
-	jobs.event("shoo", {"place": str(b["place"])})
-	needs.spend(tuning.num("badgers.shoo_energy"))
-	if park.met_badger:
-		message.emit(content.text("msg_badger_shooed"))
-	work_minutes(tuning.integer("badgers.shoo_minutes"))
-	_check_collapse()
-
-
-func light_fire_ring(t: Vector2i) -> bool:
-	if not backpack.remove("firewood", 1):
-		message.emit(content.text("msg_fire_ring_cold"))
-		return false
-	park.things[t]["lit"] = int(park.things[t]["lit"]) + camping.fire_minutes_per_firewood()
-	park.changed.emit()
-	message.emit(content.text("msg_fire_ring_lit"))
-	return true
-
-
-## Puts down the held bench, trash can, picnic table or fire ring in front.
-func place_park_thing() -> bool:
-	if is_indoors():
-		return false
-	var item := selected_item()
-	var id := park.thing_for_item(item)
-	var t := Vector2i(-1, -1)
-	var why := ""
-	for c: Vector2i in signs.place_tiles():
-		var w := "msg_place_bad_spot" if not camping.camp.is_empty() and (camping.camp["bed"] == c or camping.camp["fire"] == c) else park.place_problem(c)
-		if w == "":
-			t = c
-			break
-		if why == "":
-			why = w
-	if t.x < 0:
-		message.emit(content.text(why))
-		return false
-	if not backpack.remove(item, 1):
-		return false
-	var said := jobs.placed_feedback(t, id)
-	park.put_thing(t, id)
-	land_changed.emit(t)
-	message.emit(content.text("msg_thing_placed", {"name": content.item_name(item).to_lower()}))
-	for line in said:
-		message.emit(line)
-	work_minutes(tuning.integer("signs.put_up_minutes"))
-	return true
-
-
-func pick_up_park_thing(t: Vector2i) -> bool:
-	var id: String = park.things[t]["id"]
-	var item: String = content.row("placeables", id)["item"]
-	if backpack.room_for(item) < 1:
-		message.emit(content.text("msg_backpack_full"))
-		return false
-	park.pick_up_thing(t)
-	backpack.add(item, 1)
-	land_changed.emit(t)
-	message.emit(content.text("msg_thing_picked_up", {"name": content.item_name(item).to_lower()}))
-	return true
-
-
-## The hammer at a pad: build its kit, or offer to take the facility down.
-func hammer_pad(pad: String) -> Dictionary:
-	var name := content.text(park.fac_row(pad)["name"]).to_lower()
-	var st := park.pad_state(pad)
-	if st == "built":
-		if bool(park.pad_row(pad).get("built", false)):
-			return {"ok": false, "reason": "fixed"}
-		pending_confirm = "take_down:" + pad
-		confirm_requested.emit(pending_confirm, content.text("msg_take_down_confirm", {"name": name, "n": park.refund_for(pad)}))
-		return {"ok": true, "reason": "confirm"}
-	if st != "kit" and st != "building":
-		message.emit(content.text("msg_pad_here", {"name": name}))
-		return {"ok": false, "reason": "no_kit"}
-	var res := park.build_action(pad)
-	needs.spend(tuning.num("facilities.energy_per_action") * skills.energy_for("repair"))
-	skills.act("repair")
-	if res["built"]:
-		message.emit(content.text("msg_built", {"name": name}))
-	else:
-		message.emit(content.text("msg_build_progress", {"name": name, "done": res["done"], "total": res["total"]}))
-	work_minutes(tuning.integer("facilities.minutes_per_action"))
-	_check_collapse()
-	return res
-
-
-func _lower_first(t: String) -> String:
-	return t.left(1).to_lower() + t.substr(1)
-
-
-## Old saves: a new piece built before any job asked for it comes down,
-## and what it took goes back in the pack (tracker #131).
-func _hand_back_unasked() -> void:
-	var down := jobs.take_down_unasked()
-	for id: String in down:
-		var needs: Dictionary = down[id]
-		for it: String in needs:
-			var left := backpack.add(it, int(needs[it]))
-			if left > 0:
-				ground.add_to_pile(Vector2i(floori(outdoor_pos.x), floori(outdoor_pos.y)), it, left)
-		var said := content.text("fx_piece_returned", {"what": jobs.piece_name(id), "needs": jobs.needs_text(needs)})
-		message.emit(said.left(1).to_upper() + said.substr(1))
-
-
-func _take_down_facility(pad: String) -> void:
-	var name := content.text(park.fac_row(pad)["name"]).to_lower()
-	var n := park.take_down(pad)
-	message.emit(content.text("msg_taken_down_fac", {"name": name, "n": n}))
-
-
-func open_catalog() -> void:
-	if not jobs.unlocks.has("catalog"):
-		message.emit(content.text("jt_catalog_locked"))
-		return
-	list_requested.emit("catalog", content.text("ui_catalog", {"wallet": park.money.wallet}), park.catalog_options())
-
-
-func staff_options() -> Array:
-	var out := []
-	for st: Dictionary in park.staff:
-		var pr := content.row("staff_people", st["person"])
-		var role := content.text(content.row("staff_roles", st["role"])["name"])
-		out.append({"id": "go:" + str(st["person"]), "label": content.text("ui_staff_hired", {"name": content.text(pr["name"]), "role": role, "status": content.text("ui_staff_off" if bool(st["off"]) else "ui_staff_working")})})
-		if st["role"] == "custodian":
-			out.append({"id": "assign:" + str(st["person"]), "label": content.text("ui_staff_assign", {"name": content.text(pr["name"]), "n": (st["assigned"] as Array).size(), "most": int(content.row("staff_roles", "custodian")["jobs"])})})
-	for pid: String in park.board:
-		var pr := content.row("staff_people", pid)
-		var role := content.row("staff_roles", pr["suits"])
-		out.append({"id": "hire:" + pid, "label": content.text("ui_staff_hire", {"name": content.text(pr["name"]), "role": content.text(role["name"]).to_lower(), "wage": int(role["wage"]), "line": content.text(pr["line"])})})
-	if out.is_empty():
-		out.append({"id": "", "label": content.text("ui_staff_none"), "enabled": false})
-	return out
-
-
-func open_staff_board() -> void:
-	list_requested.emit("staff", content.text("ui_staff_board"), staff_options())
-
-
-func assign_options(person: String) -> Array:
-	var st := {}
-	for o: Dictionary in park.staff:
-		if o["person"] == person:
-			st = o
-	var out := []
-	for j: Dictionary in park.jobs_for_custodian():
-		var on := (st.get("assigned", []) as Array).has(j["key"])
-		out.append({"id": str(j["key"]), "label": content.text("ui_assign_line", {"mark": content.text("ui_assign_on" if on else "ui_assign_off"), "name": j["label"]})})
-	return out
-
-
 ## The stay-open lists (O3b b2): each verb's answer, what it shows and its
 ## title. An answer returns the next list's kind, "close", or "".
 func _register_lists() -> void:
@@ -4274,9 +2001,9 @@ func _register_lists() -> void:
 		func(_q: Dictionary) -> String: return content.text("ui_catalog_dest_title"))
 	l.add("catalog", "park", _ls_catalog, func(_q: Dictionary) -> Array: return park.catalog_options(),
 		func(_q: Dictionary) -> String: return content.text("ui_catalog", {"wallet": park.money.wallet}))
-	l.add("staff", "park", _ls_staff, func(_q: Dictionary) -> Array: return staff_options(),
+	l.add("staff", "park", _ls_staff, func(_q: Dictionary) -> Array: return park_work.staff_options(),
 		func(_q: Dictionary) -> String: return content.text("ui_staff_board"))
-	l.add("assign", "park", _ls_assign, func(q: Dictionary) -> Array: return assign_options(q["arg"]), _ls_assign_title)
+	l.add("assign", "park", _ls_assign, func(q: Dictionary) -> Array: return park_work.assign_options(q["arg"]), _ls_assign_title)
 
 
 ## What a stay-open list shows now, after a pick.
@@ -4308,7 +2035,7 @@ func _ls_shop(q: Dictionary, o: String) -> String:
 				return "close"
 			# 0.10.29: "Talk" picked from the counter's menu talks; it
 			# never gives what's in hand.
-			_talk_to(who, true)
+			visit._talk_to(who, true)
 			return "close"
 		"buy":
 			return "buy:" + place
@@ -4325,10 +2052,10 @@ func _ls_shop(q: Dictionary, o: String) -> String:
 			mb.tip()
 			return ""
 		"postcard":
-			send_postcard()
+			visit.send_postcard()
 			return "close"
 		"skillbooks":
-			_say("hester", quill.skill_pointer())
+			visit._say("hester", quill.skill_pointer())
 			return "close"
 	return ""
 
@@ -4427,164 +2154,5 @@ func _ls_assign(q: Dictionary, o: String) -> String:
 func _ls_assign_title(q: Dictionary) -> String:
 	var pr := content.row("staff_people", q["arg"])
 	return content.text("ui_assign_title", {"name": content.text(pr["name"]), "most": int(content.row("staff_roles", "custodian")["jobs"])})
-
-
-## The rough circle on the map around a lost party, or {}.
-func lost_hint() -> Dictionary:
-	if park.lost.is_empty():
-		return {}
-	return {"center": park.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
-
-
-# --- Phase 4b: a life there ----------------------------------------------------------
-
-## After the station's upgrades change: the second room's extra footprint is
-## solid outside, and the room is rebuilt.
-func _after_home() -> void:
-	var p: Dictionary = world.structure_placement(Home.STATION)
-	var w := int(p["size"][0])
-	var most := int(home.upgrade("second_room").get("outside_width", 4))
-	for x in range(w, w + most):
-		for y in int(p["size"][1]):
-			world.set_blocked(Vector2i(int(p["pos"][0]) + x, int(p["pos"][1]) + y), x < w + home.extra_width())
-	# The living wing on the station's left (0.9.3) is always there.
-	var wing := int(content.row("structures", Home.STATION).get("wing_tiles", 0))
-	for x in range(-wing, 0):
-		for y in int(p["size"][1]):
-			world.set_blocked(Vector2i(int(p["pos"][0]) + x, int(p["pos"][1]) + y), true)
-	structures.changed.emit(Home.STATION)
-
-
-## The Home of the room the ranger is in: the station's, or a shelter's (6c).
-func home_here() -> Home:
-	return shelter_homes.get(location, home)
-
-
-func _shelter_homes_dict() -> Dictionary:
-	var out := {}
-	for sh: String in shelter_homes:
-		out[sh] = (shelter_homes[sh] as Home).to_dict()
-	return out
-
-
-## C in the station (or a shelter, 6c) with furniture held, or an empty hand.
-func decorate(item: String) -> void:
-	var args := {"what": content.text("home_way_door")}
-	var h := home_here()
-	var room := h.room_id
-	if not h.carrying.is_empty() or item == "" or not content.has("furniture", item):
-		var r0 := h.use_empty_hand()
-		structures.changed.emit(room)
-		if r0 != "" and r0 != "picked" and r0 != "lifted":
-			message.emit(content.text(r0, args))
-		return
-	var why := h.place_held(item)
-	structures.changed.emit(room)
-	if why != "":
-		message.emit(content.text(why, args))
-		return
-	var key := "home_surface" if bool(content.row("furniture", item).get("surface", false)) else "home_placed"
-	message.emit(content.text(key, {"item": content.item_name(item).to_lower()}))
-
-
-## C on the garden plot with seeds, the watering can or the shovel.
-func use_in_garden(item: String) -> void:
-	var gt := garden.faced()
-	var kind := str(content.row("items", item)["kind"])
-	var res := ""
-	if kind == "seed":
-		res = garden.plant(gt, item)
-	elif item == "watering_can":
-		res = garden.water(gt)
-		if res == "garden_watered":
-			tool_landed.emit(item, gt, "water")
-	else:
-		res = garden.dig(gt)
-		if res == "garden_dug" or res == "garden_cleared":
-			needs.spend(tuning.num("trail.energy"))
-			tool_landed.emit(item, gt, "dirt")
-	if res == "":
-		return
-	var cid := garden.crop_for_seed(item)
-	var season := content.text("season_" + str(garden.crop(cid)["season"])) if cid != "" else ""
-	message.emit(content.text(res, {"item": content.item_name(item).to_lower(), "season": season}))
-
-
-## After Esme's line at her open caravan: a reading, as a yes or no.
-func offer_reading() -> bool:
-	if not _reading_offer:
-		return false
-	_reading_offer = false
-	if fortune.read_today():
-		message.emit(fortune.line("already"))
-		return false
-	pending_confirm = "fortune"
-	confirm_requested.emit("fortune", fortune.line("offer"))
-	return true
-
-
-func read_fortune() -> void:
-	weird.on_reading()
-	var r := fortune.reading()
-	if r.is_empty():
-		message.emit(fortune.line("already" if fortune.read_today() else "shut"))
-		return
-	if bool(r.get("cant_afford", false)):
-		message.emit(content.text("fortune_cant_afford"))
-		return
-	fortune_read.emit(r)
-
-
-## The Social page: a sweetheart's row asks about just being friends.
-func ask_just_friends(person: String) -> void:
-	if not life.dating.has(person):
-		return
-	pending_confirm = "friends:" + person
-	confirm_requested.emit(pending_confirm, content.text("romance_friends_ask", {"name": shops.first_name(person)}))
-
-
-## X at the festival's spots: the activity, the stall or the supper table.
-func _interact_festival() -> bool:
-	var spot := festivals.spot_here(town_pos)
-	match spot:
-		"activity":
-			var a := festivals.activity()
-			if a.has("text"):
-				note_read.emit(str(a["text"]) + "\n\n" + festivals.whats_next())
-			elif not a.is_empty():
-				choice_requested.emit(str(a["kind"]), str(a["title"]), a["options"])
-			return true
-		"stall":
-			list_requested.emit("fstall", content.text("fest_stall_title") + "  ·  %dg" % park.money.wallet, festivals.stall_options())
-			return true
-		"supper":
-			note_read.emit(festivals.supper())
-			return true
-		"apples":
-			var ap := festivals.apples()
-			if ap.has("text"):
-				note_read.emit(str(ap["text"]))
-			else:
-				choice_requested.emit(str(ap["kind"]), str(ap["title"]), ap["options"])
-			return true
-	if spot.begins_with("sweets:"):
-		message.emit(festivals.sweets(int(spot.get_slice(":", 1))))
-		return true
-	return false
-
-
-## The festival's activity answered: the judges, the wish, the winner, the
-## fire. A lantern's colour asks for the wish next.
-func answer_festival(kind: String, option: String) -> void:
-	var text := festivals.choose(kind, option)
-	# Once the activity's done, say what's left to do (tracker #113).
-	if text != "" and kind != "fest:colour" and kind != "fest:apples":
-		text += "\n\n" + festivals.whats_next()
-	if text != "":
-		note_read.emit(text)
-	if kind == "fest:colour":
-		var a := festivals.activity()
-		if a.has("kind"):
-			choice_requested.emit(str(a["kind"]), str(a["title"]), a["options"])
 
 

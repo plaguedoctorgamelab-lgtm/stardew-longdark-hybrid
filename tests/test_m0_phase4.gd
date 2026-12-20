@@ -18,7 +18,7 @@ func _town(minute: int = 660) -> GameSession:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.clock.minute = minute
 	s.park.money.wallet = 20000
-	s.enter_town()
+	s.visit.enter_town()
 	s.town.place_everyone()
 	return s
 
@@ -36,7 +36,7 @@ func test_every_romance_goes_from_the_bouquet_to_dating(t: TestCase) -> void:
 	for p: String in people:
 		var s := _town()
 		# The bouquet, bought at the gift shop's counter.
-		s.enter_town_room("gifts")
+		s.visit.enter_town_room("gifts")
 		t.check(_ids(s.shops.menu_options("gifts")).has("buy"), "%s: the gift shop's counter sells" % p)
 		var buy := "buy:gifts"
 		t.check(_ids(s.list_options(buy)).has("buy:bouquet"), "%s: a bouquet is on its Buy list" % p)
@@ -44,10 +44,10 @@ func test_every_romance_goes_from_the_bouquet_to_dating(t: TestCase) -> void:
 		s.answer_list(buy, "buy:bouquet")
 		t.equal(s.backpack.count("bouquet"), 1, "%s: a bouquet bought" % p)
 		t.check(s.park.money.wallet < w0, "%s: and paid for" % p)
-		s.leave_town_room()
+		s.visit.leave_town_room()
 		# Given at eight hearts, through Give….
 		s.debug.set_hearts(p, 8)
-		t.check(_ids(s.gift_options(p)).has("bouquet"), "%s: the bouquet shows under Give…" % p)
+		t.check(_ids(s.visit.gift_options(p)).has("bouquet"), "%s: the bouquet shows under Give…" % p)
 		s.answer_choice("gift:" + p, "bouquet")
 		t.check(s.life.dating.has(p), "%s: dating" % p)
 		t.equal(s.backpack.count("bouquet"), 0, "%s: the bouquet is given" % p)
@@ -71,7 +71,7 @@ func test_each_station_upgrade_can_be_bought_and_appears(t: TestCase) -> void:
 	var width0 := s.home.layout().size.x
 	for r: Dictionary in rows:
 		var id := str(r["id"])
-		s.enter_town_room("carpentry")
+		s.visit.enter_town_room("carpentry")
 		t.check(_ids(s.shops.menu_options("carpentry")).has("home"), "%s: Gus's counter takes upgrade orders" % id)
 		t.equal(s.answer_list("shop:carpentry", "home"), "home", "%s: the upgrade list opens" % id)
 		var opt := ""
@@ -86,7 +86,7 @@ func test_each_station_upgrade_can_be_bought_and_appears(t: TestCase) -> void:
 		t.equal(s.park.money.wallet, w0 - int(r["price"]), "%s: bought for its price" % id)
 		for m: String in (r["materials"] as Dictionary):
 			t.equal(s.backpack.count(m), 0, "%s: its %s are taken" % [id, m])
-		s.leave_town_room()
+		s.visit.leave_town_room()
 		var days := s.tuning.integer("home.build_days")
 		for i in days:
 			s.clock.start_next_day()

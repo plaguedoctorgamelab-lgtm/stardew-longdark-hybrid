@@ -77,13 +77,13 @@ func menu(person: String) -> Array:
 	var out := []
 	if not g.content.has("townsfolk", person):
 		return [{"id": "chat"}]
-	out.append_array(g.favor_lines(person))
+	out.append_array(g.visit.favor_lines(person))
 	out.append_array(favor_menu_lines(person))
 	out.append({"id": "chat", "label": _t("talk_chat")})
 	out.append({"id": "ask", "label": _t("talk_ask")})
 	if not tell_options(person).is_empty():
 		out.append({"id": "tell", "label": _t("talk_tell")})
-	if not g.gift_options(person).is_empty():
+	if not g.visit.gift_options(person).is_empty():
 		out.append({"id": "give", "label": _t("talk_give_menu")})
 	return out
 
@@ -799,7 +799,7 @@ func _good_answer(needs: String, args: Dictionary) -> bool:
 		"bathroom":
 			return not g.park.built_pads("bathroom", "gate").is_empty() or g.sites.sites_open.size() > 0
 		"forecast":
-			return g.forecast_heard_today()
+			return g.visit.forecast_heard_today()
 		"guide":
 			args["thing"] = _t("vis_thing_jay")
 			return true
@@ -863,3 +863,10 @@ func from_dict(d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+## The Gazette in the mailbox is taken: true if there was an unread one.
+func take_gazette() -> bool:
+	var was := gazette_unread
+	gazette_unread = false
+	return was

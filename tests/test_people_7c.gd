@@ -24,14 +24,14 @@ func _talk_text(s: GameSession, person: String) -> String:
 	var said := {}
 	var f := func(talk: Dictionary) -> void: said["t"] = str(talk.get("text", ""))
 	s.townsperson_spoke.connect(f)
-	s._talk_to(person)
+	s.visit._talk_to(person)
 	s.townsperson_spoke.disconnect(f)
 	return str(said.get("t", ""))
 
 
 func _in_town(s: GameSession) -> void:
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 
 
 # --- kindness -------------------------------------------------------------------------------

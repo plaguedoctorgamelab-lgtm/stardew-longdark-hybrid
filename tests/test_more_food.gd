@@ -109,7 +109,7 @@ func test_pack_a_lunch(t: TestCase) -> void:
 	t.equal(s.home.pantry.count("ham_cheese_sandwich"), 0, "out of the pantry")
 	s.clock.set_minute(760)
 	s.needs.energy = 20.0
-	t.check(s.eat("ham_cheese_sandwich"), "eaten at lunch")
+	t.check(s.hands.eat("ham_cheese_sandwich"), "eaten at lunch")
 	t.equal(roundi(s.needs.energy), 100, "the full +80")
 
 
@@ -238,7 +238,7 @@ func test_campfire_meals_count(t: TestCase) -> void:
 	s.backpack.add("bacon", 1)
 	t.check(s.crafting.recipes_known.has("eggs_bacon"), "known from the start")
 	t.check(s.crafting.craft("eggs_bacon"), "cooked at the fire")
-	t.check(s.eat("eggs_bacon"), "eaten")
+	t.check(s.hands.eat("eggs_bacon"), "eaten")
 	t.check((s.wellbeing.today["meals"] as Dictionary).has("supper"), "supper counted")
 	var ids := []
 	for r: Dictionary in s.content.rows("recipes"):
@@ -255,7 +255,7 @@ func test_snacks_arent_meals(t: TestCase) -> void:
 		t.check(not bool(s.content.row("foods", it).get("meal", false)), "%s is a snack" % it)
 	s.clock.set_minute(1100)
 	s.backpack.add("jerky", 1)
-	s.eat("jerky")
+	s.hands.eat("jerky")
 	t.check(not (s.wellbeing.today["meals"] as Dictionary).has("supper"), "jerky isn't supper")
 
 
@@ -268,7 +268,7 @@ func test_no_buffs(t: TestCase) -> void:
 			t.check(not r.has("boost"), "%s gives no buff" % r["id"])
 	s.backpack.add("turkey_club", 1)
 	s.clock.set_minute(760)
-	s.eat("turkey_club")
+	s.hands.eat("turkey_club")
 	t.check(s.wellbeing.fed_until <= s.clock.absolute_day() * 1440 + s.clock.minute, "well fed isn't set")
 
 
@@ -302,20 +302,20 @@ func test_heat_open_and_staples(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("station")
 	s.backpack.add("prep_lasagna", 1)
-	t.check(not s.eat("prep_lasagna"), "cold: not out here")
+	t.check(not s.hands.eat("prep_lasagna"), "cold: not out here")
 	t.equal(s.backpack.count("prep_lasagna"), 1, "kept")
 	_station(s)
 	var m0 := s.clock.minute
-	t.check(s.eat("prep_lasagna"), "heated at the stove")
+	t.check(s.hands.eat("prep_lasagna"), "heated at the stove")
 	t.check(s.clock.minute - m0 >= 5, "five minutes")
 	s.backpack.add("rice", 1)
-	t.check(not s.eat("rice"), "rice is for cooking")
+	t.check(not s.hands.eat("rice"), "rice is for cooking")
 	t.equal(s.backpack.count("rice"), 1, "kept")
 	s.backpack.add("cookie_box", 1)
-	s.eat("cookie_box")
+	s.hands.eat("cookie_box")
 	t.equal(s.backpack.count("cookie"), 12, "a dozen cookies")
 	s.backpack.add("whole_pie", 1)
-	s.eat("whole_pie")
+	s.hands.eat("whole_pie")
 	t.equal(s.backpack.count("pie_slice"), 8, "eight slices")
 
 

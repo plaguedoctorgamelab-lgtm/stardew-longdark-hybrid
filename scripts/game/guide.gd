@@ -32,7 +32,7 @@ func x_hint() -> String:
 	var reach := s.tuning.num("world.interact_reach_tiles")
 	var sid := s.structure_at_door(s.outdoor_pos)
 	if sid != "":
-		var lm := s._landmark_for_structure(sid)
+		var lm := s.hands._landmark_for_structure(sid)
 		if lm != "" and not s.map.is_landmark_mapped(lm):
 			return _t("hint_x_map")
 		var site := s.sites.site_for_structure(sid)
@@ -57,13 +57,13 @@ func x_hint() -> String:
 	var hk := s.regions.hum_stone_in_reach(s.outdoor_pos, reach)
 	if hk >= 0 and s.outdoor_pos.distance_to(s.regions.notice_pos("hum_stones")) >= s.outdoor_pos.distance_to(s.regions._hum_pos("hum_stones", hk)):
 		return _t("hint_x_hum_stone")
-	var bare := s.bare_site_in_reach(reach)
+	var bare := s.hands.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")
 	# The badgers' stone, as X does: an idle stone gives way to litter,
 	# piles and forage (#160).
 	var cr := s.creatures.in_reach(s.outdoor_pos, reach)
-	if str(cr.get("what", "")) == "stone" and not (s.creatures._stone_idle() and s.pickup_in_reach()):
+	if str(cr.get("what", "")) == "stone" and not (s.creatures._stone_idle() and s.park_work.pickup_in_reach()):
 		return _t("hint_x_badger_stone" if s.creatures._stone_idle() else "hint_x_badger_offer")
 	var js := s.jobs.spot_in_reach("x", s.outdoor_pos, reach)
 	if js != "":
@@ -73,7 +73,7 @@ func x_hint() -> String:
 	var lm_first := false
 	if not lm0.is_empty() and str(lm0["interact"]).begins_with("landmark:"):
 		var lid0 := str(lm0["interact"]).substr(9)
-		var site0 := s.site_for_landmark(lid0)
+		var site0 := s.hands.site_for_landmark(lid0)
 		lm_first = not s.map.is_landmark_mapped(lid0) or (site0 != "" and not s.sites.sites_open.has(site0) and s.sites.site_ready(site0))
 	for tool: String in ([] if lm_first else ["hammer", "axe"]):
 		var ts := s.jobs.spot_in_reach(tool, s.outdoor_pos, reach)
@@ -109,7 +109,7 @@ func x_hint() -> String:
 		var lid := what.substr(9)
 		if not s.map.is_landmark_mapped(lid):
 			return _t("hint_x_map")
-		var site := s.site_for_landmark(lid)
+		var site := s.hands.site_for_landmark(lid)
 		if site != "" and not s.sites.sites_open.has(site) and s.sites.site_ready(site):
 			return _t("hint_x_open_site")
 	return ""
@@ -161,12 +161,12 @@ func _x_park(s: GameSession, reach: float) -> String:
 		return _t("hint_x_lost")
 	if s.park.badger_near(s.outdoor_pos, s.tuning.num("badgers.reach_tiles")) >= 0:
 		return _t("hint_x_badger")
-	if s.litter_in_reach().x >= 0:
+	if s.park_work.litter_in_reach().x >= 0:
 		return _t("hint_x_litter")
 	var gc := s.gate_camp.hint(s.outdoor_pos)
 	if gc != "":
 		return gc
-	var th := s.thing_in_reach()
+	var th := s.park_work.thing_in_reach()
 	if th.x >= 0:
 		match str(s.park.things[th]["id"]):
 			"trash_can":
@@ -174,9 +174,9 @@ func _x_park(s: GameSession, reach: float) -> String:
 			"fire_ring":
 				return _t("hint_x_fire_ring") if int(s.park.things[th]["lit"]) <= 0 else ""
 		return ""
-	if s.structures.is_open("test_cabin") and s.outdoor_pos.distance_to(Vector2(s.rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
+	if s.structures.is_open("test_cabin") and s.outdoor_pos.distance_to(Vector2(s.park_work.rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
 		return _t("hint_x_rent_sign")
-	var pad := s.pad_in_reach(reach)
+	var pad := s.park_work.pad_in_reach(reach)
 	if pad == "":
 		return ""
 	var fac: String = s.park.pad_row(pad)["facility"]
@@ -205,7 +205,7 @@ func use_hint(item: String = "") -> String:
 	var kind := str(row["kind"])
 	var front := s.ranger_tile() + s.facing_vector()
 	if kind == "food":
-		return _t("hint_c_drink" if GameSession.is_drink(item) else "hint_c_eat")
+		return _t("hint_c_drink" if Hands.is_drink(item) else "hint_c_eat")
 	if kind == "park_thing":
 		if s.is_indoors():
 			return _t("hint_c_outdoors")
@@ -245,7 +245,7 @@ func use_hint(item: String = "") -> String:
 		"shovel":
 			return _t("hint_c_dig") if s.land.can_dig(front) else _t("hint_c_dig_where")
 		"firewood":
-			if s.fire_ring_in_reach().x >= 0:
+			if s.park_work.fire_ring_in_reach().x >= 0:
 				return _t("hint_x_fire_ring")
 			if s.is_indoors() and not (s.interiors[s.location] as InteriorLayout).find("stove").is_empty():
 				return _t("hint_x_light_stove")
@@ -261,9 +261,9 @@ func _hammer_hint(s: GameSession, front: Vector2i) -> String:
 			return _t("hint_c_take_down")
 		if s.camping.camp_in_reach():
 			return _t("hint_c_pack_camp")
-		if s.thing_in_reach().x >= 0:
+		if s.park_work.thing_in_reach().x >= 0:
 			return _t("hint_c_pick_up_thing")
-		var pad := s.pad_in_reach(s.tuning.num("facilities.reach_tiles"))
+		var pad := s.park_work.pad_in_reach(s.tuning.num("facilities.reach_tiles"))
 		if pad != "" and s.park.pad_state(pad) in ["kit", "building"]:
 			return _t("hint_c_build")
 	for id in s.structures.ids():
@@ -349,7 +349,7 @@ func _furniture_new(s: GameSession, where: String, kind: String) -> bool:
 			if not s.structures.shelves.has(where):
 				return false
 			var shelf: Inventory = s.structures.shelves[where]
-			return not shelf.is_empty() and str(shelf.to_array()) != str(s.shelf_seen.get(where, ""))
+			return not shelf.is_empty() and str(shelf.to_array()) != str(s.hands.shelf_seen.get(where, ""))
 	return false
 
 

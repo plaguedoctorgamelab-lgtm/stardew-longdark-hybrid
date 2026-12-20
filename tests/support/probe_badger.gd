@@ -41,5 +41,5 @@ func _run() -> void:
 	# walk a line past the stone and press X at each step
 	for dx in range(-4, 5):
 		s.outdoor_pos = st + Vector2(dx * 0.5, 1.0)
-		print("at ", s.outdoor_pos, " stone hit: ", s.creatures.in_reach(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles")), " pickup: ", s.pickup_in_reach(), " hint: ", s.guide.x_hint())
+		print("at ", s.outdoor_pos, " stone hit: ", s.creatures.in_reach(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles")), " pickup: ", s.park_work.pickup_in_reach(), " hint: ", s.guide.x_hint())
 	quit(0)

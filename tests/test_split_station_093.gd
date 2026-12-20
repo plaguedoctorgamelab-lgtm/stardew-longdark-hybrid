@@ -7,7 +7,7 @@ extends RefCounted
 
 func _session() -> GameSession:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	return s
 
 

@@ -406,7 +406,7 @@ func _update_sign(id: String, node: Node2D) -> void:
 	if kind == "need" and session.convo != null and session.convo.balloons.any(func(b: Dictionary) -> bool: return str(b["who"]) == id):
 		kind = ""
 	if kind == "need":
-		session.sign_seen()
+		session.visit.sign_seen()
 	if kind == "" or not Art.has_picture(sign_picture(kind)):
 		if spr != null:
 			spr.visible = false

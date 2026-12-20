@@ -2,12 +2,17 @@ extends RefCounted
 ## O3c piece c1, first half (docs/O3 Split GameSession Spec.md): ranger work,
 ## part 2, moves out of GameSession to its owners: signs (Signs), sites and
 ## the Site Jobs Rework (Sites), hidden things (Finds), surveys (Surveys),
-## camp (Camping) and things on the ground (Ground).
+## camp (Camping) and things on the ground (Ground); then the town visit
+## (TownVisit), the boards (Boards), X and the item in hand (Hands), the park
+## work (ParkWork) and Phase 4b's life (HomeLife).
 
 const GONE_SECTIONS := ["camping", "dropping and throwing away", "signs and trail markers",
-	"hidden things", "sites", "mapping", "Site Jobs Rework"]
+	"hidden things", "sites", "mapping", "Site Jobs Rework", "interacting and using items",
+	"the boards, the post office", "the park (phase 3)", "Phase 4b: a life there", "jobs"]
 const GONE_FUNCS := ["make_camp", "drop_slot", "put_up", "sign_places", "discover", "open_site",
-	"site_signed", "start_survey", "map_location", "crew_repair"]
+	"site_signed", "start_survey", "map_location", "crew_repair", "enter_town", "answer_talk",
+	"open_town_board", "collect_parcel", "interact", "use_item", "eat", "pick_litter", "open_catalog",
+	"decorate", "read_fortune"]
 
 
 func test_the_sections_are_gone_from_the_session(t: TestCase) -> void:
@@ -30,6 +35,11 @@ func test_each_owner_is_on_the_session(t: TestCase) -> void:
 	t.check(s.get("surveys") is Surveys, "session.surveys")
 	t.check(s.get("camping") is Camping, "session.camping")
 	t.check(s.get("ground") is Ground, "session.ground")
+	t.check(s.get("visit") is TownVisit, "session.visit")
+	t.check(s.get("boards") is Boards, "session.boards")
+	t.check(s.get("hands") is Hands, "session.hands")
+	t.check(s.get("park_work") is ParkWork, "session.park_work")
+	t.check(s.get("home_life") is HomeLife, "session.home_life")
 
 
 ## The owners load their own parts of a save.

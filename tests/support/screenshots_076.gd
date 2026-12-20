@@ -43,14 +43,14 @@ func _run() -> void:
 	s.debug.set_time(9 * 60)
 	s.favors.morning()
 	main.park_view.refresh() if "park_view" in main else null
-	s.outdoor_pos = s.mailbox_pos() + Vector2(-1.0, 1.2)
+	s.outdoor_pos = s.visit.mailbox_pos() + Vector2(-1.0, 1.2)
 	await _frames(10)
 	await _shot("1_mailbox")
-	s.outdoor_pos = s.mailbox_pos() + Vector2(0, 0.6)
-	s.interact()
+	s.outdoor_pos = s.visit.mailbox_pos() + Vector2(0, 0.6)
+	s.hands.interact()
 	await _shot("2_letter")
 	main._close_dialog(true)
-	s.enter_town()
+	s.visit.enter_town()
 	main._on_location_changed(s.location)
 	var board := Vector2.ZERO
 	for o: Dictionary in s.town.objects:
@@ -59,11 +59,11 @@ func _run() -> void:
 	s.town_pos = board + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
 	await _frames(6)
-	s.interact()
+	s.hands.interact()
 	await _shot("3_board")
 	main._close_dialog(true)
-	s.favor_offer = "teo_notebook"
-	s.offer_favor()
+	s.visit.favor_offer = "teo_notebook"
+	s.visit.offer_favor()
 	await _shot("4_asked")
 	main._close_dialog(true)
 	main.clipboard.open("wren_rumor_run")

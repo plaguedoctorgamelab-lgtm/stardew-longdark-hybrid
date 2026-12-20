@@ -40,12 +40,12 @@ func test_placed_things_can_be_found(t: TestCase) -> void:
 		t.check(_stand_next_to(s, at), "%s: room to stand by it" % id)
 		var shown := []
 		s.note_read.connect(func(text: String) -> void: shown.append(text))
-		s.interact()
+		s.hands.interact()
 		t.check(s.finds.finds_found.has(id), "%s: found by looking at it" % id)
 		t.equal(shown.size(), 1, "%s: its text is shown" % id)
 		if shown.size() == 1:
 			t.equal(shown[0], s.content.text(s.content.row("spoiler_finds", id)["text"]), "%s: the right text" % id)
-		s.interact()
+		s.hands.interact()
 		t.equal(shown.size(), 1, "%s: noticed only once" % id)
 
 
@@ -61,7 +61,7 @@ func test_stakes(t: TestCase) -> void:
 							stake = Vector2i(cx, cy) * s.world.chunk_size + Vector2i(int(o[0]), int(o[1]))
 	t.check(stake.x >= 0, "a survey stake near the pond")
 	s.outdoor_pos = Vector2(stake) + Vector2(0.5, 1.5)
-	s.interact()
+	s.hands.interact()
 	t.check(s.finds.finds_found.has("survey_stakes"), "the first stake touched is noticed")
 
 
@@ -69,13 +69,13 @@ func test_cache_tin_gives_once(t: TestCase) -> void:
 	var s := TestCase.new_session(31)
 	s.backpack.clear()
 	_stand_next_to(s, _spot(s, "cache_tin"))
-	s.interact()
+	s.hands.interact()
 	var got := 0
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) != "":
 			got += int(s.backpack.slot(i)["count"])
 	t.check(got > 0, "the tin holds supplies (%d)" % got)
-	s.interact()
+	s.hands.interact()
 	var again := 0
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) != "":
@@ -114,7 +114,7 @@ func test_seasonal_thing(t: TestCase) -> void:
 	t.equal(s.clock.season_name(), "winter", "winter")
 	t.check(not s.world.is_solid(at), "gone all winter")
 	_stand_next_to(s, at)
-	s.interact()
+	s.hands.interact()
 	t.check(not s.finds.finds_found.has("sleeping_boulder"), "nothing to notice while it is away")
 	s.debug.skip_season()
 	t.check(s.world.is_solid(at), "back in spring")
@@ -130,7 +130,7 @@ func test_tower_things(t: TestCase) -> void:
 	var r := layout.furniture_rect(layout.find("find"))
 	s.interior_pos = Vector2(r.position.x + 0.5, r.position.y - 0.5)
 	s.facing = GameSession.FACING_DOWN
-	s.interact()
+	s.hands.interact()
 	t.check(s.finds.finds_found.has("lookout_log"), "the log on the desk")
 	var chest: Inventory = s.structures.chests["static_tower"]
 	t.equal(chest.count("journal_page_one"), 1, "a page in the chest")
@@ -139,7 +139,7 @@ func test_tower_things(t: TestCase) -> void:
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "journal_page_one":
 			s.selected_slot = i
-	s.use_item()
+	s.hands.use_item()
 	t.check(s.finds.finds_found.has("journal_page_one"), "read, it is noticed")
 
 

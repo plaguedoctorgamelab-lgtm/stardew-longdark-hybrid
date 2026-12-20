@@ -32,18 +32,18 @@ func test_tower_is_a_shelter(t: TestCase) -> void:
 	var heard := []
 	s.radio_heard.connect(func(lines: PackedStringArray) -> void: heard.append(lines))
 	_stand_at(s, "radio")
-	s.interact()
+	s.hands.interact()
 	t.equal(heard.size(), 0, "the tower radio wants its valve first (jobs rebuild)")
 	s.jobs.unlocks["tower_forecast"] = true
-	s.interact()
+	s.hands.interact()
 	t.equal(heard.size(), 1, "with it fitted, the tower radio gives the forecast")
 	s.debug.add_item("firewood", 1)
-	t.check(s.feed_stove(), "the stove lights")
+	t.check(s.hands.feed_stove(), "the stove lights")
 	t.check(s.needs_context()["stove_lit"], "and warms the room")
 	var asked := []
 	s.confirm_requested.connect(func(kind: String, _text: String) -> void: asked.append(kind))
 	_stand_at(s, "bed")
-	s.interact()
+	s.hands.interact()
 	t.equal(asked, ["sleep"], "the bed offers sleep")
 	var saves := s.save_count
 	s.answer_confirm(true)
@@ -110,7 +110,7 @@ func test_rumors_from_jobs(t: TestCase) -> void:
 	s.debug.teleport("tower")
 	s.enter_building(TOWER)
 	_stand_at(s, "note_board")
-	var text := s.read_note_board()
+	var text := s.boards.read_note_board()
 	t.check(text.contains(s.content.text("note_bridge")), "the tower's note still reads")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)

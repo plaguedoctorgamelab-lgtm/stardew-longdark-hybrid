@@ -15,8 +15,8 @@ func _at_hester(t: TestCase) -> GameSession:
 	var s := _load(143)
 	s.debug.set_time(15 * 60)
 	if not s.in_town:
-		s.enter_town()
-	s.enter_town_room(Bookshop.PLACE)
+		s.visit.enter_town()
+	s.visit.enter_town_room(Bookshop.PLACE)
 	s.town.place_everyone()
 	var here := s.shops.people_in(Bookshop.PLACE)
 	t.check(here.has("hester"), "Hester is in her shop")
@@ -40,12 +40,12 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: rows.append(k))
 	s.list_requested.connect(func(k: String, _ti: String, _o: Array) -> void: lists.append(k))
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
-	s.interact()
+	s.hands.interact()
 	t.check(not lists.has("shop:" + Bookshop.PLACE), "X at the counter talks; no shop list first")
 	t.equal(s.crafting.have("moonflower"), 1, "the moonflower isn't given")
-	t.equal(s.favor_offer, "hester_delivery", "she has her favor ready to ask")
+	t.equal(s.visit.favor_offer, "hester_delivery", "she has her favor ready to ask")
 	t.check(said[0].begins_with(s.content.text("te_favor_lead")), "her favor first: " + said[0])
-	s.after_talk()
+	s.visit.after_talk()
 	t.check(s.convo.last_line.contains("for Hester"), "the favor card shows over I'll do it / Not now: " + s.convo.last_line)
 	if s.content.has("text", "fvs_hester_delivery_0"):
 		t.check(s.convo.last_line.contains(s.content.text("fvs_hester_delivery_0")), "with its steps")
@@ -54,7 +54,7 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	t.check(s.jobs.is_active("hester_delivery"), "yes: on the clipboard")
 	var row_ids: Array = s.convo.row("hester").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(row_ids.has("shop") and row_ids.has("give"), "the row has Shop and Give… (%s)" % [row_ids])
-	s.answer_row("hester", "shop")
+	s.visit.answer_row("hester", "shop")
 	t.check(lists.has("shop:" + Bookshop.PLACE), "Shop opens her counter's list")
 
 
@@ -63,10 +63,10 @@ func test_no_sign_gift_at_once(t: TestCase) -> void:
 	var s := _at_hester(t)
 	var rows: Array = []
 	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: rows.append([k, o]))
-	s._talk_to("hester")
-	s.cancel_talk()
-	s._talk_to("hester")
-	s.answer_row("hester", "give")
+	s.visit._talk_to("hester")
+	s.visit.cancel_talk()
+	s.visit._talk_to("hester")
+	s.visit.answer_row("hester", "give")
 	var gift: Array = rows.filter(func(r: Array) -> bool: return str(r[0]).begins_with("gift:"))
 	t.check(not gift.is_empty(), "Give… opens the pack")
 	s.answer_choice("gift:hester", "moonflower")
@@ -76,9 +76,9 @@ func test_no_sign_gift_at_once(t: TestCase) -> void:
 ## #142: passing out in town carries the ranger home through the gate.
 func test_pass_out_in_town(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.open_town()
-	s.enter_town()
-	s.enter_town_room(Bookshop.PLACE)
+	s.visit.open_town()
+	s.visit.enter_town()
+	s.visit.enter_town_room(Bookshop.PLACE)
 	s.collapse()
 	t.check(not s.in_town, "out of town")
 	t.equal(s.town_inside, "", "and out of the shop")

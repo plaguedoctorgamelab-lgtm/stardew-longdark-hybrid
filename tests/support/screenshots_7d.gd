@@ -46,7 +46,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	# Outside, by day and at night.
 	s.debug.set_time(12 * 60)
-	s.enter_town()
+	s.visit.enter_town()
 	s.town_pos = Vector2(80.5, 47.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("1_outside_day")
@@ -54,7 +54,7 @@ func _run() -> void:
 	await _shot("2_outside_night")
 	# Inside by day: Lorraine at the counter, Gus and others by the window.
 	s.debug.set_time(12 * 60)
-	s.enter_town_room("moose_beaver")
+	s.visit.enter_town_room("moose_beaver")
 	s.interior_pos = Vector2(10.5, 5.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("3_inside_day")
@@ -67,17 +67,17 @@ func _run() -> void:
 	s.debug.set_time(23 * 60)
 	s.clock.season = 3
 	s.structures.changed.emit("moose_beaver")
-	s.leave_town_room()
-	s.enter_town_room("moose_beaver")
+	s.visit.leave_town_room()
+	s.visit.enter_town_room("moose_beaver")
 	s.interior_pos = Vector2(10.5, 5.5)
 	await _shot("6_inside_winter_night")
 	for n in 3:
 		s.mb.late_nights[100 + n] = true
 	s.mb.late_orders["poutine"] = 3
-	s._talk_to(MooseBeaver.NIGHT)
+	s.visit._talk_to(MooseBeaver.NIGHT)
 	await _shot("7_the_usual")
 	main.choice_screen.visible = false
-	s._talk_to(MooseBeaver.DAY)
+	s.visit._talk_to(MooseBeaver.DAY)
 	await _shot("8_lorraine")
 	main.dialog.visible = false
 	# The booth at night.
@@ -90,8 +90,8 @@ func _run() -> void:
 	# The collector's shelf at the station, with a year's gifts on it.
 	for id: String in ["gift_spring_1", "gift_spring_3", "gift_summer_1", "gift_summer_2", "gift_summer_3", "gift_summer_4", "gift_autumn_2", "gift_winter_1", "gift_winter_3"]:
 		s.mb.gifts[id] = 1
-	s.leave_town_room()
-	s.leave_town()
+	s.visit.leave_town_room()
+	s.visit.leave_town()
 	s.debug.set_time(14 * 60)
 	s.enter_building(Home.STATION)
 	s.backpack.add("gift_shelf", 1)

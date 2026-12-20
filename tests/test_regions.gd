@@ -91,7 +91,7 @@ func test_a_site_opens_itself_when_found(t: TestCase) -> void:
 	_start_done(s)
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("open_trout_pool"), "found: its job is on the clipboard, from its notice")
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.regions.notice_pos("trout_pool") + Vector2(0, 1)
 	var said := []
 	s.note_read.connect(func(x: String) -> void: said.append(x))
@@ -112,7 +112,7 @@ func test_a_site_waits_for_its_pieces(t: TestCase) -> void:
 
 func test_the_bird_log(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	s.clock.minute = 600
 	var at := s.jobs.spot_pos("bird_blind_hide")
 	s.outdoor_pos = at + Vector2(0, 1)
@@ -130,7 +130,7 @@ func test_the_bird_log(t: TestCase) -> void:
 
 func test_the_hum_stones(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.leave_town()
+	s.visit.leave_town()
 	var msgs := []
 	s.message.connect(func(x: String) -> void: msgs.append(x))
 	s.clock.minute = 720

@@ -88,7 +88,7 @@ func at(where: String) -> bool:
 				"porch":
 					return g.location == "" and g.outdoor_pos.distance_to(g.door_front("ranger_station")) <= reach
 				"gate":
-					return g.location == "" and g.outdoor_pos.distance_to(g.gate_front()) <= reach
+					return g.location == "" and g.outdoor_pos.distance_to(g.visit.gate_front()) <= reach
 				"outlook":
 					return g.location == "" and g.outdoor_pos.distance_to(g.sites.site_pos("outlook")) <= tuning.num("heart_events.outlook_reach_tiles")
 				"tower":

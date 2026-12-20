@@ -124,7 +124,7 @@ func _initialize() -> void:
 				s.outdoor_pos = p0 + off
 				break
 		s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
-		s.interact()
+		s.hands.interact()
 		print("pond mapped after X: ", s.map.is_landmark_mapped("kettle_pond"), " pending ", s.pending_confirm)
 	# A sign naming the pond, put up as a player would: face a tile beside
 	# the trail near the pond, use the sign, answer which place.
@@ -143,7 +143,7 @@ func _initialize() -> void:
 				for i in s.backpack.size():
 					if s.backpack.item_at(i) == "trail_sign":
 						s.selected_slot = i
-				s.use_item()
+				s.hands.use_item()
 				print("sign ask: ", s.pending_confirm, " places: ", s.signs.sign_places().map(func(e: Dictionary) -> String: return e["id"]))
 				s.answer_choice("sign_place", "kettle_pond")
 				done_sign = true

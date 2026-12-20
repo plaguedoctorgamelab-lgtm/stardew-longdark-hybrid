@@ -72,7 +72,7 @@ func _run() -> void:
 	await _shot("5_lantern_spring")
 	s.festivals.end()
 	# Birds in the park by day.
-	s.leave_town()
+	s.visit.leave_town()
 	s.clock.season = 1
 	s.clock.day = 3
 	s.debug.set_time(11 * 60)

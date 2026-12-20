@@ -65,7 +65,7 @@ func _run() -> void:
 		s.backpack.add("hammer", 1)
 	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(0, 1)
 	main._on_location_changed(s.location)
-	s.interact()
+	s.hands.interact()
 	await _shot("3_build_question")
 	s.answer_confirm(false)
 	main.dialog.visible = false

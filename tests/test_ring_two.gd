@@ -80,11 +80,11 @@ func test_ring_two_landmarks_can_be_mapped(t: TestCase) -> void:
 		if near.is_empty():
 			continue
 		s.outdoor_pos = near["pos"] + Vector2(0, 1.2)
-		s.interact()
+		s.hands.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "the pond can be mapped")
 	t.check(s.map.is_landmark_mapped("broken_bridge"), "the bridge can be mapped")
 	s.debug.teleport("tower")
-	s.interact()
+	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("static_tower"), "the tower is mapped at its door")
 
 

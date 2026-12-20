@@ -217,7 +217,7 @@ func finish() -> String:
 	# A shared meal is a proper meal.
 	if bool(extra.get("meal", false)) and g.content.has("foods", str(extra.get("food", ""))):
 		g.backpack.add(str(extra["food"]), 1)
-		g.eat(str(extra["food"]))
+		g.hands.eat(str(extra["food"]))
 	g.jobs.event("spend", {"person": p, "kind": kind, "place": str(extra.get("place", ""))})
 	g.pass_minutes(g.tuning.integer("slow.minutes_" + ("trip" if kind == "trip" else "spend")))
 	scene = {}

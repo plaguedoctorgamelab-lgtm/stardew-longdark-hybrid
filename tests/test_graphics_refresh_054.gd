@@ -30,7 +30,7 @@ func test_a_felled_tree_tells_the_views(t: TestCase) -> void:
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "axe":
 			s.selected_slot = i
-	s.use_item()
+	s.hands.use_item()
 	t.equal(heard.size(), 1, "one landing heard")
 	if heard.size() == 1:
 		t.equal(str(heard[0][2]), "fell", "the tree fell")
@@ -123,4 +123,4 @@ func test_the_faced_piece_has_a_name(t: TestCase) -> void:
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var r := layout.furniture_rect(layout.find("stove"))
 	s.interior_pos = Vector2(r.get_center().x, r.end.y + 0.5)
-	t.equal(s.furniture_label(s.furniture_in_reach()), "Wood stove", "the stove is named")
+	t.equal(s.hands.furniture_label(s.hands.furniture_in_reach()), "Wood stove", "the stove is named")

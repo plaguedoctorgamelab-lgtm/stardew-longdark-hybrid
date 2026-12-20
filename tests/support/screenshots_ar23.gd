@@ -49,7 +49,7 @@ func _run() -> void:
 	await _shot("1_sash")
 	s.festivals.end()
 	# Scaffolding while Gus's crew works.
-	s.leave_town()
+	s.visit.leave_town()
 	s.debug.set_time(11 * 60)
 	s.home.building = "shipshape"
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)

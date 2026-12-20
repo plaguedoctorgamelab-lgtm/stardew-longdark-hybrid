@@ -362,7 +362,7 @@ func buy(place: String, kind: String, item: String) -> String:
 		var vignette := s.pastimes.active.is_empty() and Pastimes.EAT_OUT.has(place)
 		if not vignette:
 			s.pass_minutes(int(r.get("here_minutes", 0)))
-		var said := s.meal_eaten(item, food)
+		var said := s.hands.meal_eaten(item, food)
 		if said != "":
 			s.message.emit(said)
 		if place == MooseBeaver.PLACE:

@@ -43,7 +43,7 @@ func _run() -> void:
 	main.map_screen.open()
 	await _shot("1_playtest_map")
 	main.map_screen.close()
-	s.enter_town()
+	s.visit.enter_town()
 	main._on_location_changed(s.location)
 	# Everyone lined up on the square for the picture, facing each way.
 	s.debug.set_time(12 * 60 + 30)
@@ -63,15 +63,15 @@ func _run() -> void:
 	# The outfitters' list, then the ranger in a wool coat and toque.
 	s.debug.set_time(10 * 60)
 	s.town_pos = s.town_pos
-	s.enter_town_room("outfitters")
+	s.visit.enter_town_room("outfitters")
 	main._on_location_changed(s.location)
 	s.list_requested.emit("buy:outfitters", s.list_title("buy:outfitters"), s.list_options("buy:outfitters"))
 	await _shot("3_outfitters")
 	main.choice_screen.visible = false
 	for id: String in ["wool_coat", "wool_toque", "insulated_boots"]:
 		s.backpack.add(id, 1)
-		s.put_on(id)
-	s.leave_town_room()
+		s.hands.put_on(id)
+	s.visit.leave_town_room()
 	main._on_location_changed(s.location)
 	await _frames(10)
 	await _shot("4_wearing_out")

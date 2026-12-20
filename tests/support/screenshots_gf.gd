@@ -37,7 +37,7 @@ func _hide_all() -> void:
 
 func _outside(s: GameSession, at: Vector2, minute: int) -> void:
 	if s.in_town:
-		s.leave_town()
+		s.visit.leave_town()
 	if s.is_indoors():
 		s.location = ""
 		s.location_changed.emit("")
@@ -122,9 +122,9 @@ func _run() -> void:
 		s.town.met[str(r["id"])] = true
 	s.park.money.wallet = 300
 	s.clock.minute = 600
-	s.enter_town()
+	s.visit.enter_town()
 	s.town.place_everyone()
-	s.enter_town_room("grocery")
+	s.visit.enter_town_room("grocery")
 	s.interior_pos = Vector2(6.5, 6.6)
 	main._on_location_changed(s.location)
 	_hide_all()
@@ -132,10 +132,10 @@ func _run() -> void:
 	main.shop_sheet.open("grocery")
 	await _shot("9_grocery_sheet")
 	_hide_all()
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	s.clock.minute = 420
 	s.town.place_everyone()
-	s.enter_town_room("percolator")
+	s.visit.enter_town_room("percolator")
 	s.interior_pos = Vector2(6.5, 6.6)
 	main._on_location_changed(s.location)
 	_hide_all()
@@ -143,11 +143,11 @@ func _run() -> void:
 	main.shop_sheet.open("percolator")
 	await _shot("11_bakery_sheet")
 	_hide_all()
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	s.clock.minute = 540
 	s.clock.day += 1   # Casa Luna is shut on Mondays
 	s.town.place_everyone()
-	s.enter_town_room("casa_luna")
+	s.visit.enter_town_room("casa_luna")
 	s.interior_pos = Vector2(7.5, 6.6)
 	main._on_location_changed(s.location)
 	_hide_all()
@@ -155,8 +155,8 @@ func _run() -> void:
 	main.shop_sheet.open("casa_luna")
 	await _shot("13_casa_sheet")
 	_hide_all()
-	s.leave_town_room()
-	s.leave_town()
+	s.visit.leave_town_room()
+	s.visit.leave_town()
 	# 14. A campfire's recipes.
 	s.debug.teleport("station")
 	s.outdoor_pos += Vector2(4, 3)

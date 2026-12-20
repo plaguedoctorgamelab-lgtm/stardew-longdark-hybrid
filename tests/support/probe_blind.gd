@@ -36,7 +36,7 @@ func _initialize() -> void:
 		said.clear()
 		s.pending_confirm = ""
 		s.outdoor_pos = p
-		var b := s.bare_site_in_reach(reach)
-		s.interact()
+		var b := s.hands.bare_site_in_reach(reach)
+		s.hands.interact()
 		print("X at ", p, " bare=", b, ": ", said)
 	quit(0)

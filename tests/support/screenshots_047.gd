@@ -41,7 +41,7 @@ func _run() -> void:
 	s.weather.check_change(s.clock.minute)
 	s.debug.set_time(10 * 60)
 	s.enter_building("ranger_station")
-	s.read_note_board()
+	s.boards.read_note_board()
 	main._close_dialog(false)
 	s.leave_building()
 	s.sites.sites_found["static_tower"] = true

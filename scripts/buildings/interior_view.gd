@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	if _anim_t >= 0.5:
 		_anim_t = 0.0
 		_anim_k += 1
-		if current == GameSession.POST_OFFICE and session.parcels_waiting().size() != _parcels:
+		if current == GameSession.POST_OFFICE and session.boards.parcels_waiting().size() != _parcels:
 			refresh()
 		for id: String in _furniture_sprites:
 			if (_furniture_sprites[id]["row"] as Dictionary).has("frames") or (_furniture_sprites[id]["row"] as Dictionary).has("fill"):
@@ -221,7 +221,7 @@ func _fill_parcels(spr: Sprite2D) -> void:
 	for c: Node in spr.get_children():
 		if c.name.begins_with("parcel"):
 			c.queue_free()
-	_parcels = session.parcels_waiting().size()
+	_parcels = session.boards.parcels_waiting().size()
 	for k in mini(_parcels, 3):
 		var g := Sprite2D.new()
 		g.name = "parcel_%d" % k
@@ -326,7 +326,7 @@ func _draw_room() -> void:
 ## Decorating: the held piece, faint, where C would put it, edged green if it
 ## fits and red if not; a lifted station piece the same way.
 func _draw_ghost() -> void:
-	var h := session.home_here()
+	var h := session.home_life.home_here()
 	if session.location != h.room_id or current != h.room_id:
 		return
 	var item := session.selected_item()

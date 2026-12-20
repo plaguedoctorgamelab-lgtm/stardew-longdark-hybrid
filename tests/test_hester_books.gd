@@ -9,7 +9,7 @@ func _town(s: GameSession) -> void:
 	s.meet.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.enter_town()
+	s.visit.enter_town()
 
 
 func _next_day(s: GameSession) -> void:
@@ -218,7 +218,7 @@ func test_skill_books_are_given(t: TestCase) -> void:
 	var keeper := str(s.quill.row(book)["keeper"])
 	t.equal(s.quill.skill_menu_lines(keeper).size(), 1, "%s can be asked for it" % keeper)
 	t.check(s.quill.give_skill_book(keeper, book) != "", "and gives it")
-	t.check(s.owns_item(s.quill.item_of(book)), "it's the ranger's")
+	t.check(s.hands.owns_item(s.quill.item_of(book)), "it's the ranger's")
 
 
 # --- research -------------------------------------------------------------------------------
@@ -299,7 +299,7 @@ func test_no_borrowing(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	s.clock.minute = 600
-	s.enter_town_room("library")
+	s.visit.enter_town_room("library")
 	var n_before := 0
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) != "":
@@ -372,7 +372,7 @@ func test_old_saves(t: TestCase) -> void:
 	t.check(s.archive.folders.is_empty() and s.archive.request.is_empty(), "no research")
 	var kept := 0
 	for r: Dictionary in s.content.rows("ranger_books"):
-		if s.owns_item(str(r["item"])):
+		if s.hands.owns_item(str(r["item"])):
 			kept += 1
 	t.check(kept >= 0, "books in the pack and chest are kept (%d)" % kept)
 	t.check(s.content.has("townsfolk", "hester") and not s.town.met.has("hester"), "Hester not met yet")
@@ -396,9 +396,9 @@ func test_the_shop_door_and_the_flat(t: TestCase) -> void:
 	t.equal(s.town.routine_place("hester"), "hester_flat", "Hester's up in the flat")
 	t.check(s.town.can_visit("hester_flat"), "the ranger may knock")
 	s.town_pos = Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)
-	s.interact()
+	s.hands.interact()
 	t.equal(s.town_inside, "hester_flat", "up the stair")
-	s.leave_town_room()
+	s.visit.leave_town_room()
 	t.check(s.town_pos.distance_to(Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)) < 0.1, "out through the shop's door")
 	t.check(s.town.lit("quill_cobweb"), "the window lit till midnight")
 
@@ -416,7 +416,7 @@ func test_beats_wait_for_their_season(t: TestCase) -> void:
 	s.debug.skip_season()
 	t.check(s.life.ready("he_hester_4"), "in summer it's ready")
 	s.life.play_through("he_hester_4")
-	t.check(s.backpack.count("returned_book") == 1 or s.owns_item("returned_book"), "a book for Agnes")
+	t.check(s.backpack.count("returned_book") == 1 or s.hands.owns_item("returned_book"), "a book for Agnes")
 	t.check(s.quill.errand_line("agnes").contains("Folder 9"), "Agnes files the note")
 	s.debug.skip_season()
 	_hearts(s, "hester", 6)

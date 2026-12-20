@@ -83,7 +83,7 @@ func test_supplies_go_to_the_site(t: TestCase) -> void:
 	t.equal(s.park.crate("charcoal_kiln").count("planks"), 6, "next morning: the planks in the kiln's crate")
 	t.equal(s.structures.shelves["ranger_station"].count("planks"), shelf_before, "and not on the station's shelf")
 	s.park.crate("charcoal_kiln").add("stones", 10)
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.jobs.spot_pos("kiln_shore") + Vector2(0, 1)
 	t.equal(s.crafting.have("planks"), 6, "at the kiln, the crate's planks are at hand")
 	s.jobs.work_spot("kiln_shore")
@@ -138,7 +138,7 @@ func test_the_second_burn(t: TestCase) -> void:
 			s.jobs.spots_done["halt_railcar"] = true
 		s.jobs.update(true)
 		t.check(s.jobs.known.has("kiln_burn"), first + " first: the second burn comes")
-		s.leave_town()
+		s.visit.leave_town()
 		s.outdoor_pos = s.jobs.spot_pos("kiln_burn_load") + Vector2(0, 1)
 		t.equal(s.jobs.work_spot("kiln_burn_load"), "", first + ": no firewood, no burn")
 		s.backpack.add("firewood", 6)
@@ -160,7 +160,7 @@ func test_the_railcar_rides_the_line(t: TestCase) -> void:
 	t.check(s.vehicles.railcar_pos != Vector2.INF, "built: it stands by the Halt")
 	var rt := Vector2i(floori(s.vehicles.railcar_pos.x), floori(s.vehicles.railcar_pos.y))
 	t.equal(s.world.ground_at(rt), "railbed", "on the rails")
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.vehicles.railcar_pos + Vector2(0, 0.6)
 	t.equal(s.vehicles.in_reach(s.outdoor_pos, 1.0), "railcar", "X beside it")
 	s.vehicles.board("railcar")
@@ -207,7 +207,7 @@ func test_the_travel_list(t: TestCase) -> void:
 	var opts := []
 	for id: String in places:
 		opts.append({"id": id, "minutes": 10})
-	s.leave_town()
+	s.visit.leave_town()
 	s.outdoor_pos = s.sites.site_door("star_tarn")
 	var ids := s.sites._travel_short_list(opts, places).map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(ids.has("ranger_station"), "the station, always")

@@ -267,16 +267,16 @@ func test_meals_are_not_snacks_and_buffs_only_in_just_the_job(t: TestCase) -> vo
 	var wb := s.wellbeing
 	s.clock.set_minute(420)
 	s.backpack.add("apple")
-	s.eat("apple")
+	s.hands.eat("apple")
 	t.check((wb.today["meals"] as Dictionary).is_empty(), "an apple is a snack")
 	s.backpack.add("oat_porridge")
-	s.eat("oat_porridge")
+	s.hands.eat("oat_porridge")
 	t.check((wb.today["meals"] as Dictionary).has("breakfast"), "porridge is breakfast")
 	t.equal(wb.walk_mult(), 1.0, "no buff in A full life")
 	var j := _job()
 	j.clock.set_minute(420)
 	j.backpack.add("oat_porridge")
-	j.eat("oat_porridge")
+	j.hands.eat("oat_porridge")
 	t.check(j.wellbeing.walk_mult() < 1.0, "Just the job: well fed")
 
 
@@ -287,7 +287,7 @@ func test_a_packed_lunch_is_a_real_meal(t: TestCase) -> void:
 	s.backpack.add("apple")
 	t.check(s.crafting.craft("packed_lunch"), "packed")
 	s.clock.set_minute(12 * 60)
-	t.check(s.eat("packed_lunch"), "eaten out on the trail")
+	t.check(s.hands.eat("packed_lunch"), "eaten out on the trail")
 	t.check((s.wellbeing.today["meals"] as Dictionary).has("lunch"), "it counts as lunch")
 
 

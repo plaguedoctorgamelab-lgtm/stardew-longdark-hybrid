@@ -294,7 +294,7 @@ func craft(recipe_id: String) -> bool:
 		_cooked_full = ""
 		var nm := content.item_name(item).to_lower()
 		g.ask_choice("cooked_full:" + item, content.text("cook_full_title", {"item": nm}), [
-			{"id": "eat", "label": content.text("cook_full_drink" if g.is_drink(item) else "cook_full_eat", {"item": nm})},
+			{"id": "eat", "label": content.text("cook_full_drink" if Hands.is_drink(item) else "cook_full_eat", {"item": nm})},
 			{"id": "", "label": content.text("cook_full_leave")}])
 	return true
 
@@ -406,7 +406,7 @@ func choose_recipe(option_id: String) -> bool:
 	if option_id.begins_with("#") and option_id != "#firewood":
 		return false
 	if option_id == "#firewood":
-		return g.feed_stove() if g.is_indoors() else g.camping.feed_campfire()
+		return g.hands.feed_stove() if g.is_indoors() else g.camping.feed_campfire()
 	return craft(option_id)
 
 

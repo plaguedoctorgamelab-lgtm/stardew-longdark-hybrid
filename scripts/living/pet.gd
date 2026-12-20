@@ -80,12 +80,12 @@ func choose(k: String) -> void:
 ## clear of the door (0.8.2: by the door, X kept patting it instead of
 ## going in).
 func home_spot() -> Vector2:
-	return s().mailbox_pos() + tuning_vec("pet.home_from_mailbox")
+	return s().visit.mailbox_pos() + tuning_vec("pet.home_from_mailbox")
 
 
 ## The water bowl, beside its bed.
 func bowl_spot() -> Vector2:
-	return s().mailbox_pos() + tuning_vec("pet.bowl_from_mailbox")
+	return s().visit.mailbox_pos() + tuning_vec("pet.bowl_from_mailbox")
 
 
 func tuning_vec(key: String) -> Vector2:
@@ -225,11 +225,11 @@ func other_kind() -> String:
 
 ## The second pet's bed, beside the first.
 func spare_spot() -> Vector2:
-	return s().mailbox_pos() + tuning_vec("pet.spare_home_from_mailbox")
+	return s().visit.mailbox_pos() + tuning_vec("pet.spare_home_from_mailbox")
 
 
 func spare_bowl_spot() -> Vector2:
-	return s().mailbox_pos() + tuning_vec("pet.spare_bowl_from_mailbox")
+	return s().visit.mailbox_pos() + tuning_vec("pet.spare_bowl_from_mailbox")
 
 
 func spare_in_reach(p: Vector2, reach: float) -> bool:

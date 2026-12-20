@@ -27,7 +27,7 @@ func test_every_house_has_a_room_and_residents(t: TestCase) -> void:
 func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	var place := "house_lindqvist"
 	var m := _house_open(s, place)
 	t.check(m >= 0, "Gus is home at some visiting hour")
@@ -37,7 +37,7 @@ func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 	var b := s.town.building(place)
 	s.town_pos = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.2)
 	s.facing = GameSession.FACING_UP
-	s.interact()
+	s.hands.interact()
 	t.equal(s.town_inside, place, "Gus lets the ranger in")
 	t.check(s.shops.people_in(place).has("gus"), "and is there inside")
 	# Late in the evening he sees the ranger out.
@@ -49,6 +49,6 @@ func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 func test_nobody_home_keeps_the_door_shut(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.enter_town()
+	s.visit.enter_town()
 	t.check(not s.town.can_visit("house_lindqvist", 3 * 60), "nobody knocks at three in the morning")
 	t.check(not s.town.can_visit("percolator", 9 * 60), "a shop is not a house")
