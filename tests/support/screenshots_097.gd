@@ -32,7 +32,7 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_097.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	s.set_ranger_name("Robin")
 	main._begin()
 	s.recipes_new.clear()
@@ -40,7 +40,7 @@ func _run() -> void:
 	s.pet.offered = true
 	main.dialog.visible = false
 	s.clock.season = 1
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.leave_building()
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(8, 3)
 	# Parties at the gate, standing about.

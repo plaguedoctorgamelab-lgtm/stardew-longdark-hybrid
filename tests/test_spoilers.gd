@@ -35,7 +35,7 @@ func test_placed_things_can_be_found(t: TestCase) -> void:
 	t.check(placed.size() >= 10, "the placed hidden things are in the world (%d)" % placed.size())
 	for id: String in placed:
 		var s := TestCase.new_session()
-		s.debug_set_time(12 * 60)
+		s.debug.set_time(12 * 60)
 		var at := _spot(s, id)
 		t.check(_stand_next_to(s, at), "%s: room to stand by it" % id)
 		var shown := []
@@ -89,16 +89,16 @@ func test_dawn_moment(t: TestCase) -> void:
 	s.outdoor_pos = s.world.landmark_pos(w["landmark"]) + Vector2(0, float(w["within"]) - 2.0)
 	while s.world.is_solid(Vector2i(s.outdoor_pos)):
 		s.outdoor_pos.y += 1.0
-	s.debug_force_weather("fog")
-	s.debug_set_time(int(w["from"]))
+	s.debug.force_weather("fog")
+	s.debug.set_time(int(w["from"]))
 	s.clock.advance_step()
 	t.check(not s.finds_found.has("dawn_ripple"), "not in fog")
-	s.debug_set_time(12 * 60)
-	s.debug_force_weather(w["weather"])
+	s.debug.set_time(12 * 60)
+	s.debug.force_weather(w["weather"])
 	s.clock.advance_step()
 	t.check(not s.finds_found.has("dawn_ripple"), "not at noon")
-	s.debug_set_time(int(w["from"]))
-	s.debug_force_weather(w["weather"])
+	s.debug.set_time(int(w["from"]))
+	s.debug.force_weather(w["weather"])
 	t.check(s.find_moment_now("dawn_ripple"), "the moment is now")
 	s.clock.advance_step()
 	t.check(s.finds_found.has("dawn_ripple"), "seen at the right time and place")
@@ -108,15 +108,15 @@ func test_seasonal_thing(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var at := _spot(s, "sleeping_boulder")
 	t.check(s.world.is_solid(at), "there in spring")
-	s.debug_skip_season()
-	s.debug_skip_season()
-	s.debug_skip_season()
+	s.debug.skip_season()
+	s.debug.skip_season()
+	s.debug.skip_season()
 	t.equal(s.clock.season_name(), "winter", "winter")
 	t.check(not s.world.is_solid(at), "gone all winter")
 	_stand_next_to(s, at)
 	s.interact()
 	t.check(not s.finds_found.has("sleeping_boulder"), "nothing to notice while it is away")
-	s.debug_skip_season()
+	s.debug.skip_season()
 	t.check(s.world.is_solid(at), "back in spring")
 
 
@@ -124,7 +124,7 @@ func test_tower_things(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for st: Dictionary in s.content.row("structures", "static_tower")["repair_steps"]:
 		s.structures.debug_complete_step("static_tower", st["id"])
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	s.enter_building("static_tower")
 	var layout: InteriorLayout = s.interiors["static_tower"]
 	var r := layout.furniture_rect(layout.find("find"))

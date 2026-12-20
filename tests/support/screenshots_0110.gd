@@ -42,8 +42,8 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.leave_town()
-	s.debug_set_time(11 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(11 * 60)
+	s.debug.force_weather("clear")
 	s.clock.season = 0
 	s.clock.day = 5
 	if not s.jobs.known.has("station_shipshape"):
@@ -69,7 +69,7 @@ func _run() -> void:
 	for sp: String in ["kiln_shore", "kiln_ash_pit", "sap_shack", "sap_maple_0", "sap_maple_1", "sap_maple_2", "sap_maple_3"]:
 		s.jobs.spots_done[sp] = true
 	for st: String in ["cedar_knob", "hollowpine_halt"]:
-		s.debug_repair_all(st, true)
+		s.debug.repair_all(st, true)
 	for id: String in ["charcoal_kiln", "sap_camp"]:
 		s.sites_open[id] = true
 	s.jobs.spots_changed.emit()
@@ -94,12 +94,12 @@ func _run() -> void:
 		if not s.creatures.is_full_moon_day(d):
 			s.clock.day = d
 			break
-	s.debug_set_time(23 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(23 * 60)
+	s.debug.force_weather("clear")
 	await _go(s, s.regions.spot("star_tarn") + Vector2(0, 3))
 	await _shot("star_tarn_night")
 	# Inside.
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.enter_building("hollowpine_halt")
 	await _shot("halt_inside")
 	s.leave_building()

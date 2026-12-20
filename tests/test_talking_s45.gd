@@ -45,7 +45,7 @@ func test_deeper_at_their_best_setting_and_busy_people_name_a_time(t: TestCase) 
 
 func test_park_trips(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	_town(s)
 	_hearts(s, "pip", 6)
 	_hearts(s, "marge", 6)
@@ -134,7 +134,7 @@ func _play(s: GameSession, key: String) -> void:
 func test_every_favor_can_be_finished(t: TestCase) -> void:
 	for day_off in [false, true]:
 		var s := TestCase.new_session()
-		s.debug_sites_open_start(7272)
+		s.debug.sites_open_start(7272)
 		_town(s)
 		if day_off:
 			s.wellbeing.mode = "full"
@@ -194,7 +194,7 @@ func test_strange_sides_at_the_deepest_talks(t: TestCase) -> void:
 
 func test_the_three_mysteries(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	_town(s)
 	for m: String in ["a", "b", "c"]:
 		var ps := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "piece" and str(r["mystery"]) == m and str(r["source"]["kind"]) != "research")

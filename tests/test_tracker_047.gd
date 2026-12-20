@@ -52,7 +52,7 @@ func test_what_to_bring_comes_first(t: TestCase) -> void:
 func test_trail_gap_is_flagged_until_dug(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.sites_found["static_tower"] = true
-	s.debug_site_step("static_tower", "map", true)
+	s.debug.site_step("static_tower", "map", true)
 	var gap := s.trail_gap("static_tower")
 	t.check(not gap.is_empty(), "the tower is not joined yet: there is a gap")
 	t.check((s._reach_cache["station"] as Dictionary).has(gap["a"]), "one flag is on the station's trail")
@@ -117,13 +117,13 @@ func test_hover_tips_follow_the_setting(t: TestCase) -> void:
 func test_clicking_forage_in_reach_picks_it(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 6)
-	s.debug_spawn_forage(c, "stones")
+	s.debug.spawn_forage(c, "stones")
 	s.outdoor_pos = Vector2(c) + Vector2(1.5, 0.5)
 	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 0.5)), c, "the forage under the mouse is in reach")
 	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 9.5)), Vector2i(-1, -1), "empty ground is not")
 	var before := s.backpack.count("stones")
 	t.check(s.pick_at(c).get("ok", false), "a click picks it")
 	t.equal(s.backpack.count("stones"), before + 1, "into the backpack")
-	s.debug_spawn_forage(c, "stones")
+	s.debug.spawn_forage(c, "stones")
 	s.outdoor_pos = Vector2(c) + Vector2(8.5, 0.5)
 	t.equal(s.forage_at(Vector2(c) + Vector2(0.5, 0.5)), Vector2i(-1, -1), "too far away to reach")

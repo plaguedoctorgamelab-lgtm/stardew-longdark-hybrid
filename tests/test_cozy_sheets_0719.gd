@@ -36,7 +36,7 @@ func test_notes_know_their_kind_and_doodle(t: TestCase) -> void:
 func test_buying_and_selling_on_the_shop_sheet(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.debug_money(500)
+	s.debug.money(500)
 	var sh := ShopSheet.new()
 	sh.setup(s)
 	sh.open("outfitters")

@@ -7,7 +7,7 @@ func _session() -> GameSession:
 	var s := TestCase.new_session()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_147.json"))
 	s.from_dict(rep["save"])
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.enter_town()
 	return s
 

@@ -37,7 +37,7 @@ func _run() -> void:
 	main.title_screen.visible = false
 	s = main.session
 	s.save_path = "user://screenshots/save_ar37.json"
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("job")
 	main._begin()
@@ -51,7 +51,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	while s.clock.weekday() != 4:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.enter_town()
 	s.town.place_everyone()
 	# 1. The post office: Dot behind the counter, parcels waiting, the new furniture.
@@ -80,14 +80,14 @@ func _run() -> void:
 	await _shot("4_signs_and_wave")
 	# 5. A Spend time picture.
 	s.town.friendship["wren"] = 300
-	s.debug_set_time(18 * 60 + 30)
+	s.debug.set_time(18 * 60 + 30)
 	s.town.place_everyone()
 	s.answer_talk("wren", "spend")
 	await _shot("5_spend_time_wren")
 	_clear()
 	s.slow.scene = {}
 	# 6. The Humdrum Hour.
-	s.debug_set_time(19 * 60 + 10)
+	s.debug.set_time(19 * 60 + 10)
 	s.use_radio()
 	await _shot("6_the_hour")
 	_clear()

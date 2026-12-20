@@ -35,23 +35,23 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_6c.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	_close_all()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	# 1. A journal page glinting in the Hollow Giant.
-	s.debug_repair_all("hollow_giant", true)
+	s.debug.repair_all("hollow_giant", true)
 	s.enter_building("hollow_giant")
 	s.interior_pos = Vector2(5.5, 6.5)
 	main._on_location_changed(s.location)
 	await _shot("1_page_glint")
 	s.leave_building()
 	# 2. The landing under Nose Island.
-	s.debug_year("pages")
-	s.debug_far_site("nose_island", "go")
+	s.debug.year("pages")
+	s.debug.far_site("nose_island", "go")
 	s.year.cave()
 	main._on_location_changed(s.location)
 	_close_all()
@@ -70,22 +70,22 @@ func _run() -> void:
 	s.year.lamp_placed = true
 	s.year.answered_day = s.clock.absolute_day()
 	s.outdoor_pos = s.year.lamp_pos() + Vector2(-1, 2)
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	s.far.changed.emit()
 	main._on_location_changed(s.location)
 	await _shot("4_signal_lamp")
 	# 5. The review and status on the Log's park page.
-	s.debug_year("status", 3)
-	s.debug_year("review")
+	s.debug.year("status", 3)
+	s.debug.year("review")
 	_close_all()
 	main.book_screen.open("park")
 	await _shot("5_log_status_review")
 	main.book_screen.visible = false
 	# 6. Humdrum: the Saturday stall, the B&B and Ottoline.
-	s.debug_year("status", 4)
+	s.debug.year("status", 4)
 	s.clock.season = 1
 	s.clock.day = 6
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.enter_town()
 	s.town_pos = Vector2(22.5, 47.5)
 	main._on_location_changed(s.location)
@@ -99,7 +99,7 @@ func _run() -> void:
 	await _shot("8_badges")
 	main.book_screen.visible = false
 	# 9. The heron on midsummer night.
-	s.debug_year("midsummer")
+	s.debug.year("midsummer")
 	s.outdoor_pos = s.far.ledge_pos() + Vector2(-2, 2)
 	s.far.changed.emit()
 	main._on_location_changed(s.location)

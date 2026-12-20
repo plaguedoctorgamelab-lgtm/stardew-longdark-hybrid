@@ -4,7 +4,7 @@ extends RefCounted
 
 func test_state_says_when_and_where(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(15 * 60)
+	s.debug.set_time(15 * 60)
 	var st := ReportBox.state_of(s, "9.9.9")
 	t.equal(st["version"], "9.9.9", "version")
 	t.check(str(st["when"]).begins_with("Day %d " % s.clock.day), "the day: %s" % st["when"])

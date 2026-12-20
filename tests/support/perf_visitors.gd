@@ -23,16 +23,16 @@ func _run() -> void:
 	s.save_path = "user://perf_save.json"
 	s.new_game(99)
 	main._begin()
-	s.debug_drain(false, false)
+	s.debug.drain(false, false)
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.clock.season = 1
 	for id: String in ["old_cabin", "outlook"]:
 		ParkHelpers.ready_site(s, id)
-	s.debug_build("gate_bathroom")
-	s.debug_build("gate_picnic")
+	s.debug.build("gate_bathroom")
+	s.debug.build("gate_picnic")
 	s.park.sim_day = s.clock.absolute_day()
 	s.park.schedule = []
-	s.debug_set_time(8 * 60)
+	s.debug.set_time(8 * 60)
 	s.park.sim_minute = 480.0
 	# 30 visitors near the gate, 50 more out on the trails.
 	var near := 0

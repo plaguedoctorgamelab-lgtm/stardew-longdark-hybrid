@@ -37,7 +37,7 @@ func _run() -> void:
 	main.title_screen.visible = false
 	s = main.session
 	s.save_path = "user://screenshots/save_slow.json"
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("job")
 	main._begin()
@@ -52,7 +52,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	while s.clock.weekday() != 4:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.debug_set_time(21 * 60)
+	s.debug.set_time(21 * 60)
 	s.enter_town()
 	s.town.place_everyone()
 	# 1. Spend time with Teo on the footbridge, late.
@@ -74,7 +74,7 @@ func _run() -> void:
 	# 5. A postcard pinned in Sol's house.
 	s.slow._deliver("rosa", "pc_kettle_pond")
 	s.slow._deliver("rosa", "pc_outlook")
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.town.place_everyone()
 	s.enter_town_room("casa_luna")
 	s.interior_pos = Vector2(6.5, 6.5)
@@ -82,7 +82,7 @@ func _run() -> void:
 	await _shot("5_postcards_pinned")
 	s.leave_town_room()
 	# 6. The Humdrum Hour, Friday evening.
-	s.debug_set_time(19 * 60 + 15)
+	s.debug.set_time(19 * 60 + 15)
 	s.use_radio()
 	await _shot("6_the_hour")
 	quit(0)

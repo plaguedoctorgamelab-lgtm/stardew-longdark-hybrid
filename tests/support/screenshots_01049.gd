@@ -34,8 +34,8 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.from_dict(rep["save"])
-	s.debug_set_time(14 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(14 * 60)
+	s.debug.force_weather("clear")
 	s.outdoor_pos = s.jobs.spot_pos("terrace_walls") + Vector2(-1.0, 2.0)
 	main.world_view.reset_chunks()
 	main.world_view.refresh_job_spots()

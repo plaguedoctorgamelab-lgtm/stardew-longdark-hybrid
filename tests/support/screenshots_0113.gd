@@ -43,8 +43,8 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.leave_town()
-	s.debug_set_time(11 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(11 * 60)
+	s.debug.force_weather("clear")
 	s.clock.season = 1
 	s.clock.day = 5
 	if not s.jobs.known.has("station_shipshape"):
@@ -60,7 +60,7 @@ func _run() -> void:
 	var car := s.jobs.spot_pos("halt_railcar")
 	await _go(s, car + Vector2(-1, 3))
 	await _shot("halt_railcar_frame")
-	s.debug_repair_all("hollowpine_halt", true)
+	s.debug.repair_all("hollowpine_halt", true)
 	s.jobs.spots_done["halt_railcar"] = true
 	s.jobs.spots_changed.emit()
 	s.vehicles.place_new()

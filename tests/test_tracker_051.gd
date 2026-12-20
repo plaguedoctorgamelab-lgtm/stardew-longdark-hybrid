@@ -7,7 +7,7 @@ extends RefCounted
 
 
 func _start(s: GameSession) -> void:
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		s.jobs.work_spot(id)
 	s.backpack.add("axe")
@@ -33,7 +33,7 @@ func _clear(s: GameSession, job: String, i: int) -> void:
 		s.jobs.add(job, "given")
 	var tg := s.jobs._clear_targets(s.jobs.def(job)["steps"][i])
 	for t: Vector2i in tg["tiles"]:
-		s.debug_clear_obstacle(t)
+		s.debug.clear_obstacle(t)
 	for sp: String in tg["spots"]:
 		s.jobs.spots_done[sp] = true
 
@@ -43,7 +43,7 @@ func _dig(s: GameSession, gname: String) -> void:
 	var a := Vector2i(int(gp["a"][0]), int(gp["a"][1]))
 	var b := Vector2i(int(gp["b"][0]), int(gp["b"][1]))
 	for p: Array in gp["tiles"]:
-		s.debug_dig(Vector2i(int(p[0]), int(p[1])))
+		s.debug.dig(Vector2i(int(p[0]), int(p[1])))
 	if s.trail_joins(a, b, 6):
 		return
 	var prev := {a: a}
@@ -59,14 +59,14 @@ func _dig(s: GameSession, gname: String) -> void:
 				q.append(n)
 	var c := b
 	while prev.has(b) and c != a:
-		s.debug_dig(c)
+		s.debug.dig(c)
 		c = prev[c]
 
 
 func test_cans_and_a_bench_count_for_a_site_job(t: TestCase) -> void:
 	var s := TestCase.new_session(777)
 	_start(s)
-	s.debug_open_site("outlook")
+	s.debug.open_site("outlook")
 	var k := s.jobs.draw("more_cans", {"site_id": "outlook", "site": "Scenic Outlook", "_at": "outlook", "count": 2})
 	var k2 := s.jobs.draw("a_seat", {"site_id": "outlook", "site": "Scenic Outlook", "_at": "outlook"})
 	t.equal(str(s.jobs.def(k)["steps"][0]["at"]), "place:outlook", "the blank inside the place is filled in")
@@ -91,7 +91,7 @@ func test_cans_and_a_bench_count_for_a_site_job(t: TestCase) -> void:
 func test_the_pond_trail_joins_once_its_work_is_done(t: TestCase) -> void:
 	var s := TestCase.new_session(777)
 	_start(s)
-	s.debug_open_site("old_cabin")
+	s.debug.open_site("old_cabin")
 	s.jobs.update(true)
 	_clear(s, "reopen_pond_trail", 1)
 	_dig(s, "pond_gap_1")
@@ -106,11 +106,11 @@ func test_the_pond_trail_joins_once_its_work_is_done(t: TestCase) -> void:
 func test_the_stake_trail_reaches_the_tower(t: TestCase) -> void:
 	var s := TestCase.new_session(777)
 	_start(s)
-	s.debug_open_site("old_cabin")
+	s.debug.open_site("old_cabin")
 	_clear(s, "reopen_pond_trail", 1)
 	_dig(s, "pond_gap_1")
 	_dig(s, "pond_gap_2")
-	s.debug_open_site("kettle_pond")
+	s.debug.open_site("kettle_pond")
 	_clear(s, "stake_west", 1)
 	_clear(s, "stake_east", 1)
 	_dig(s, "stake_gap_west")
@@ -125,7 +125,7 @@ func test_the_stake_trail_reaches_the_tower(t: TestCase) -> void:
 
 func test_x_at_the_pond_cairn_maps_it_among_reeds(t: TestCase) -> void:
 	var s := TestCase.new_session(777)
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	s.map.mapped_landmarks.erase("kettle_pond")
 	var lm := s.world.interactive_near(s.site_door("kettle_pond"), 8.0)
 	t.check(not lm.is_empty(), "the pond has its cairn")
@@ -134,7 +134,7 @@ func test_x_at_the_pond_cairn_maps_it_among_reeds(t: TestCase) -> void:
 		if not s.world.is_solid(Vector2i(p0 + off)):
 			s.outdoor_pos = p0 + off
 			break
-	s.debug_spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
+	s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
 	s.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "X maps the cairn, not the reeds (tracker #25)")
 
@@ -161,7 +161,7 @@ func test_a_camp_packs_up_with_the_hammer(t: TestCase) -> void:
 
 func test_placing_tries_the_tiles_beside_the_faced_one(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	var tiles := s.place_tiles()
 	t.equal(tiles.size(), 5, "the faced tile and four beside")
 	t.equal(tiles[0], s.ranger_tile() + s.facing_vector(), "the faced tile first")

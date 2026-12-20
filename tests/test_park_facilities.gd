@@ -29,7 +29,7 @@ func test_pads_show_when_their_site_is_ready(t: TestCase) -> void:
 func test_building_a_bathroom(t: TestCase) -> void:
 	var s := _park()
 	s.park.order("kit_bathroom@gate_bathroom")
-	s.debug_skip_day()
+	s.debug.skip_day()
 	_stand_by_pad(s, "gate_bathroom")
 	var n := int(s.content.row("facilities", "bathroom")["actions"])
 	var m0 := s.clock.minute
@@ -55,7 +55,7 @@ func test_dock_lays_boards(t: TestCase) -> void:
 	var rc := s.park.pad_rect("pond_dock")
 	var water := rc.position
 	t.equal(s.world.ground_at(water), "shallows", "water before")
-	s.debug_build("pond_dock")
+	s.debug.build("pond_dock")
 	t.equal(s.world.ground_at(water), "boards", "boards after")
 	s.park.take_down("pond_dock")
 	t.equal(s.world.ground_at(water), "shallows", "water again")
@@ -83,7 +83,7 @@ func test_placing_small_things(t: TestCase) -> void:
 	if far.x >= 0:
 		s.map.reveal_circle(Vector2(far), 3.0)
 		t.equal(s.park.place_problem(far), "msg_place_thing_far", "not far from a trail")
-	s.debug_add_item("bench", 1)
+	s.debug.add_item("bench", 1)
 	s.selected_slot = s.backpack.find_family("bench")
 	s.outdoor_pos = Vector2(near) + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
@@ -124,7 +124,7 @@ func test_fishing_permits(t: TestCase) -> void:
 	for r in ["pond"]:
 		ParkHelpers.open_route(s, r)
 	ParkHelpers.ready_site(s, "kettle_pond")
-	s.debug_build("pond_dock")
+	s.debug.build("pond_dock")
 	s.park.sim_minute = 480.0
 	var p := s.park.spawn("anglers", 2)
 	var day := s.clock.absolute_day()
@@ -161,7 +161,7 @@ func test_gift_ideas_at_the_empty_shelf(t: TestCase) -> void:
 
 func test_cabin_for_rent(t: TestCase) -> void:
 	var s := _park()
-	s.debug_repair_all("test_cabin", true)
+	s.debug.repair_all("test_cabin", true)
 	s.park.rent_mode = "rent"
 	s.tuning.set_value("visitors.cabin_book_chance", 1.0)
 	s.sleep()

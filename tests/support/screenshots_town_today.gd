@@ -41,7 +41,7 @@ func _run() -> void:
 	s.enter_town()
 	var spots := {"main_street": Vector2(62, 31), "square": Vector2(35, 33), "houses": Vector2(30, 15), "houses_east": Vector2(60, 15), "south": Vector2(50, 50), "creek": Vector2(24, 52)}
 	for t in [[12 * 60, "day"], [21 * 60 + 30, "night"]]:
-		s.debug_set_time(t[0])
+		s.debug.set_time(t[0])
 		s.town.place_everyone()
 		for k: String in spots:
 			if t[1] == "night" and k not in ["main_street", "square"]:

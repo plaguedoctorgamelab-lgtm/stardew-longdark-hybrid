@@ -52,7 +52,7 @@ func test_a_staked_pad_is_roped_off(t: TestCase) -> void:
 		t.check(corners.has(c), "a stake at %s" % c)
 	t.check(not (view._fac[pad] as Sprite2D).visible, "no lone stake in the middle")
 	s.park.order("kit_bathroom@" + pad)
-	s.debug_skip_day()
+	s.debug.skip_day()
 	view.refresh()
 	t.check(not view._rope.has(pad), "once the kit arrives the roping comes down")
 	view.free()

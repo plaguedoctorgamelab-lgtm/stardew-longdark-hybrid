@@ -112,7 +112,7 @@ func test_campers_use_it(t: TestCase) -> void:
 	var seen := 0
 	var second := 0
 	for d in 30:
-		s.debug_skip_day()
+		s.debug.skip_day()
 		for a: Dictionary in s.park.schedule:
 			if str(a["home"]) == PAD:
 				seen += 1

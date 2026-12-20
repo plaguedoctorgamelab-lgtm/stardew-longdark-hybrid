@@ -31,7 +31,7 @@ func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 	var place := "house_lindqvist"
 	var m := _house_open(s, place)
 	t.check(m >= 0, "Gus is home at some visiting hour")
-	s.debug_set_time(m)
+	s.debug.set_time(m)
 	s.town.place_everyone()
 	t.check(s.town.can_visit(place), "his door can be knocked at")
 	var b := s.town.building(place)
@@ -41,7 +41,7 @@ func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 	t.equal(s.town_inside, place, "Gus lets the ranger in")
 	t.check(s.shops.people_in(place).has("gus"), "and is there inside")
 	# Late in the evening he sees the ranger out.
-	s.debug_set_time(s.tuning.integer("town.visit_until") + 10)
+	s.debug.set_time(s.tuning.integer("town.visit_until") + 10)
 	s.process(0.01)
 	t.equal(s.town_inside, "", "late in the evening he sees the ranger to the door")
 

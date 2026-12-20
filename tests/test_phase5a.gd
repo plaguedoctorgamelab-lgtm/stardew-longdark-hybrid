@@ -143,7 +143,7 @@ func test_night_paths_grow_with_the_park(t: TestCase) -> void:
 	s.sites_open = {}
 	s.wildlife.morning()
 	var none := s.wildlife.paths.size()
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	s.wildlife.morning()
 	t.check(s.wildlife.paths.size() > none, "more sites open, more paths (%d)" % s.wildlife.paths.size())
 

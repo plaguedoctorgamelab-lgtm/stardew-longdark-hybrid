@@ -37,11 +37,11 @@ func _run() -> void:
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_money(300)
+	s.debug.money(300)
 	main.dialog.visible = false
 	s.enter_town()
 	for place in ["percolator", "outfitters", "gifts", "carpentry", "library", "town_hall"]:
-		s.debug_set_time(11 * 60)
+		s.debug.set_time(11 * 60)
 		s.town.place_everyone()
 		s.leave_town_room()
 		s.enter_town_room(place)
@@ -51,7 +51,7 @@ func _run() -> void:
 		await _shot("inside_" + place)
 	s.leave_town_room()
 	s.clock.start_next_day()
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.town.place_everyone()
 	s.enter_town_room("casa_luna")
 	await _shot("inside_casa_luna")

@@ -32,7 +32,7 @@ func test_first_spring_wears_at_half(t: TestCase) -> void:
 	t.equal(s.clock.year, 1, "year one")
 	t.equal(s.clock.season, 0, "spring")
 	t.near(s.park.wear_share(), 0.5, 0.001, "the first spring wears at half")
-	s.debug_build("gate_bathroom")
+	s.debug.build("gate_bathroom")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)
 	s.park.sim_minute = 480.0
 	s.park.spawn("day_hiker", 2)
@@ -40,7 +40,7 @@ func test_first_spring_wears_at_half(t: TestCase) -> void:
 	t.near(s.park.litter_chance(), s.tuning.num("upkeep.litter_chance") * 0.5, 0.0001, "half the litter chance")
 	s.clock.season = 1
 	t.near(s.park.wear_share(), 1.0, 0.001, "summer wears as before")
-	s.debug_set_clean("gate_bathroom", 100)
+	s.debug.set_clean("gate_bathroom", 100)
 	s.park.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 92.0, "two visits, 4 each in summer")
 	t.near(s.park.litter_chance(), s.tuning.num("upkeep.litter_chance"), 0.0001, "the full litter chance")

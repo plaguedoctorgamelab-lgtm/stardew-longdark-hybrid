@@ -16,7 +16,7 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tracker_data/reports/%s.json" % (args[0] if args.size() > 0 else "147")))
 	s.from_dict(rep["save"])
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.enter_town()
 	s.townsperson_spoke.connect(func(t: Dictionary) -> void: print("SAYS ", str(t.get("text", "")).replace("\n\n", " // ")))
 	for p: String in ["pip", "gus", "wren", "marge", "nell", "hester", "dot"]:

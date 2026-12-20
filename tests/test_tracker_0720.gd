@@ -45,11 +45,11 @@ func test_the_hammer_takes_down_a_cairn_beside_it(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.backpack.add("hammer", 1)
 	s.backpack.add("cairn", 1)
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	var front := s.ranger_tile() + s.facing_vector()
 	# A cairn beside the ranger, not in front (tracker #56).
 	var side := s.ranger_tile() + Vector2i(1, 0) if front != s.ranger_tile() + Vector2i(1, 0) else s.ranger_tile() + Vector2i(-1, 0)
-	t.check(s.debug_put_up(side, "cairn"), "a cairn goes up beside the ranger")
+	t.check(s.debug.put_up(side, "cairn"), "a cairn goes up beside the ranger")
 	var before := s.backpack.count("cairn")
 	t.check(bool(s.hammer().get("ok", false)), "#56: the hammer takes it down")
 	t.equal(s.backpack.count("cairn"), before + 1, "and it's back in the pack")
@@ -117,15 +117,15 @@ func test_signs_say_whether_they_count_for_a_job(t: TestCase) -> void:
 	var at := s.world.spawn("fork")
 	var far := _sign_tile(s, at, 11.0, 16.0)
 	t.check(far.x >= 0, "a trail tile a little too far from the fork")
-	s.debug_put_up(far, "trail_sign", "test_cabin")
+	s.debug.put_up(far, "trail_sign", "test_cabin")
 	t.check(said.any(func(m: String) -> bool: return m.contains("steps short")), "#61: a sign too far says so: %s" % [said])
 	said.clear()
 	var near := _sign_tile(s, at, 0.0, 6.0)
-	s.debug_put_up(near, "trail_sign", "kettle_pond")
+	s.debug.put_up(near, "trail_sign", "kettle_pond")
 	t.check(said.any(func(m: String) -> bool: return m.contains("wants a sign to")), "the wrong place says which places: %s" % [said])
 	said.clear()
 	var near2 := _sign_tile(s, at, 0.0, 6.0)
-	s.debug_put_up(near2, "trail_sign", "test_cabin")
+	s.debug.put_up(near2, "trail_sign", "test_cabin")
 	t.check(said.any(func(m: String) -> bool: return m.contains("counts for")), "the right one says it counts: %s" % [said])
 	# The map draws the circle for the pinned step (tracker #55).
 	s.jobs.pinned = "point_fork"
@@ -153,7 +153,7 @@ func test_the_busiest_place_is_named_and_kept(t: TestCase) -> void:
 
 func test_the_sign_question_says_where_you_are(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	var title := s.sign_where_title()
 	t.check(title.contains("steps from"), "#54: %s" % title)
 	for o: Dictionary in s.sign_places():
@@ -197,7 +197,7 @@ func test_old_notes_can_be_read_again(t: TestCase) -> void:
 
 func test_the_catalog_is_a_sheet_with_a_cart(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_money(1000)
+	s.debug.money(1000)
 	var sh := ShopSheet.new()
 	sh.setup(s)
 	sh.open("catalog")

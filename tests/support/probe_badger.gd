@@ -28,7 +28,7 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.from_dict(rep["save"])
-	s.debug_set_time(11 * 60 + 30)
+	s.debug.set_time(11 * 60 + 30)
 	s.message.connect(func(t: String) -> void: print("MSG  ", t))
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k, " | ", t, " | ", o))
 	s.townsperson_spoke.connect(func(t: Dictionary) -> void: print("SAYS ", t.get("text", "")))

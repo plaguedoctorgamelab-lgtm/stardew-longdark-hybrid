@@ -34,11 +34,11 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_077.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._start_playtest() if false else main._begin()
 	s.enter_town()
 	main._on_location_changed(s.location)
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	await _frames(5)
 	s._talk_to("gus")
 	await _shot("1_gus")

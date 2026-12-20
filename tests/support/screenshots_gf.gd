@@ -158,11 +158,11 @@ func _run() -> void:
 	s.leave_town_room()
 	s.leave_town()
 	# 14. A campfire's recipes.
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.outdoor_pos += Vector2(4, 3)
 	s.facing = GameSession.FACING_RIGHT
-	s.debug_add_item("bedroll")
-	s.debug_add_item("firewood", 2)
+	s.debug.add_item("bedroll")
+	s.debug.add_item("firewood", 2)
 	s.make_camp()
 	for it: String in ["ramen_packet", "potato", "potato", "onion", "butter", "smores_kit", "turkey_club"]:
 		s.backpack.add(it, 1)

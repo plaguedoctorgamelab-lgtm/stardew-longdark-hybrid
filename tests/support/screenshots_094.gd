@@ -38,13 +38,13 @@ func _run() -> void:
 	main.sign_in.line.caret_column = 5
 	await _shot("1_sign_in")
 	main.sign_in._on_submit("Robin")
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	s.set_ranger_name("Robin")
 	s.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	# Walking into the Hollowpine Woods: its banner.
 	s.leave_building()
 	s.outdoor_pos = s.door_front("ranger_station")
@@ -56,7 +56,7 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	await _shot("2_banner")
 	# The map, with the areas' emblems.
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	main.map_screen.open()
 	await _shot("3_map")
 	quit(0)

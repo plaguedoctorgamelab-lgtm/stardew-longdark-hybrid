@@ -54,7 +54,7 @@ func test_the_talk_box_is_small_with_a_face(t: TestCase) -> void:
 ## #113: time runs on at a festival, and the activity says what's next.
 func test_lantern_night_runs_on_and_says_whats_next(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_start_festival("lantern_night")
+	s.debug.start_festival("lantern_night")
 	var m := s.clock.minute
 	for i in 30:
 		s.process(1.0)

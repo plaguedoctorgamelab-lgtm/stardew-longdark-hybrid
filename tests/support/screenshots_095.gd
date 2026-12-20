@@ -34,7 +34,7 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_095.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	s.set_ranger_name("Robin")
 	main._begin()
 	s.recipes_new.clear()
@@ -43,7 +43,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	s.clock.season = 1
 	s.clock.day = 3
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	# Town: the grocery on Main Street.
 	s.enter_town()
 	s.town_pos = Vector2(81.5, 30.5)
@@ -61,7 +61,7 @@ func _run() -> void:
 	await _shot("3_wood_shop")
 	s.leave_town()
 	# The big summer campground at the gate.
-	s.debug_build("gate_campground_big")
+	s.debug.build("gate_campground_big")
 	s.outdoor_pos = s.park.pad_center("gate_campground_big") + Vector2(0, 5)
 	main._on_location_changed(s.location)
 	main.world_view.park_view.refresh()

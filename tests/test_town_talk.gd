@@ -9,7 +9,7 @@ func _session(report: int = 147, minute: int = 12 * 60) -> GameSession:
 	var s := TestCase.new_session()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % report))
 	s.from_dict(rep["save"])
-	s.debug_set_time(minute)
+	s.debug.set_time(minute)
 	s.weather.today = ["clear", "clear", "clear"] as Array[String]
 	s.enter_town()
 	return s
@@ -301,10 +301,10 @@ func _step(s: GameSession, fav: String) -> int:
 func _keep(s: GameSession, fav: String) -> void:
 	var pl := s.ledger.appointment(fav)
 	while s.clock.absolute_day() < int(pl["day"]):
-		s.debug_skip_day()
+		s.debug.skip_day()
 		s.weather.today = ["clear", "clear", "clear"] as Array[String]
 	pl = s.ledger.appointment(fav)
-	s.debug_set_time(int(pl["at"]))
+	s.debug.set_time(int(pl["at"]))
 	var who := str(pl["person"])
 	if str(pl.get("site", "")) != "":
 		var said := s.slow.on_enter_park()
@@ -343,7 +343,7 @@ func test_company_favors(t: TestCase) -> void:
 		t.check(s.jobs.step_label(fav, i).contains("("), fav + ": the clipboard says when")
 		# A storm on the day moves it, with a note and no sign.
 		while s.clock.absolute_day() < int(pl["day"]):
-			s.debug_skip_day()
+			s.debug.skip_day()
 		s.weather.today = ["storm", "storm", "storm"] as Array[String]
 		var letters := s.park.letters.size()
 		var day := int(pl["day"])
@@ -356,7 +356,7 @@ func test_company_favors(t: TestCase) -> void:
 		s.weather.today = ["clear", "clear", "clear"] as Array[String]
 		# Missed: let go, and the next talk offers a new time.
 		while s.clock.absolute_day() <= int(pl["day"]):
-			s.debug_skip_day()
+			s.debug.skip_day()
 			s.weather.today = ["clear", "clear", "clear"] as Array[String]
 		s.ledger.check_meets()
 		t.check(s.ledger.appointment(fav).is_empty(), fav + ": a missed one is let go")
@@ -408,7 +408,7 @@ func test_station_invite(t: TestCase) -> void:
 	t.check(s.content.has("wellbeing_activities", "have_friend_over"), "the T menu's Have someone over is still there")
 	t.check(s.tuning.integer("people.host_points") > 0, "a visit gives friendship")
 	s.town.friendship["pip"] = _heart(s) * 10
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	t.check(s.people.friend_to_host() != "pip", "Pip isn't invited after dusk")
 
 
@@ -460,7 +460,7 @@ func test_bouquet_through_give(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
 	s.backpack.add("bouquet", 1)
-	s.debug_set_hearts("teo", 7)
+	s.debug.set_hearts("teo", 7)
 	var ids := (s.gift_options("teo") as Array).map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(ids.has("bouquet"), "the bouquet shows under Give… for Teo")
 	var said := [""]
@@ -469,7 +469,7 @@ func test_bouquet_through_give(t: TestCase) -> void:
 	t.check(not s.life.dating.has("teo"), "seven hearts: not dating")
 	t.equal(s.backpack.count("bouquet"), 1, "seven hearts: the bouquet is kept")
 	t.equal(said[0], s.content.text("romance_not_yet", {"name": "Teo"}), "seven hearts: not yet")
-	s.debug_set_hearts("teo", 8)
+	s.debug.set_hearts("teo", 8)
 	s.answer_choice("gift:teo", "bouquet")
 	t.check(s.life.dating.has("teo"), "eight hearts: dating")
 	t.equal(s.backpack.count("bouquet"), 0, "eight hearts: the bouquet is given")

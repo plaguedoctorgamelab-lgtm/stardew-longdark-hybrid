@@ -40,7 +40,7 @@ func test_badges_follow_progress_and_keep_secrets(t: TestCase) -> void:
 	var locked := s.content.text("badge_locked")
 	var tips: Array = v._spots.map(func(sp: Array) -> String: return sp[1])
 	t.check(tips.all(func(x: String) -> bool: return x.contains(locked) or x == s.content.text("badge_strange_hidden")), "a new ranger has earned nothing")
-	s.debug_set_skill("trailcraft", 3)
+	s.debug.set_skill("trailcraft", 3)
 	s.finds_found["glowcap"] = true
 	v.queue_redraw()
 	await tree.process_frame

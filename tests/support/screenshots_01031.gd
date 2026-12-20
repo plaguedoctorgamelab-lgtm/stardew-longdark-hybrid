@@ -32,7 +32,7 @@ func _run() -> void:
 	s.park.money.wallet = 1000
 	s.open_town()
 	for c: Array in [["percolator", 9 * 60, "coffee"], ["casa_luna", 18 * 60, "enchiladas"], ["moose_beaver", 13 * 60, "poutine"]]:
-		s.debug_set_time(int(c[1]))
+		s.debug.set_time(int(c[1]))
 		s.enter_town()
 		s.enter_town_room(str(c[0]))
 		s.answer_list("buy:" + str(c[0]), "here:" + str(c[2]))

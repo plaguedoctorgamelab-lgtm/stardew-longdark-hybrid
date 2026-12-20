@@ -46,8 +46,8 @@ func _run() -> void:
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_set_time(10 * 60)
-	s.debug_reveal_map()
+	s.debug.set_time(10 * 60)
+	s.debug.reveal_map()
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		s.jobs.work_spot(id)
 	s.enter_building("ranger_station")
@@ -55,9 +55,9 @@ func _run() -> void:
 	s.interior_pos = Vector2(6.5, 7.5)
 	main.dialog.visible = false
 	await _shot("1_station_day")
-	s.debug_set_time(22 * 60)
+	s.debug.set_time(22 * 60)
 	await _shot("2_station_night")
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	_out(s, s.site_door("kettle_pond") + Vector2(0, 2))
 	await _shot("3_pond_a")
 	await create_timer(1.0).timeout

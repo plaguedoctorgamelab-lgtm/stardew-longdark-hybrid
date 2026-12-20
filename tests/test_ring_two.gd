@@ -9,7 +9,7 @@ extends RefCounted
 ## the trail work would find them.
 func _clear_route_obstacles(s: GameSession) -> void:
 	for o: Array in s.world.meta.get("obstacles_on_routes", []):
-		s.debug_clear_obstacle(Vector2i(int(o[0]), int(o[1])))
+		s.debug.clear_obstacle(Vector2i(int(o[0]), int(o[1])))
 
 
 func _walk(s: GameSession, route_name: String) -> float:
@@ -47,8 +47,8 @@ func _walk(s: GameSession, route_name: String) -> float:
 
 func test_walking_times_to_ring_two(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_drain(false, false)
+	s.debug.force_weather("clear")
+	s.debug.drain(false, false)
 	_clear_route_obstacles(s)
 	var targets: Dictionary = s.world.meta["route_targets_minutes"]
 	for route: String in ["pond", "tower", "bridge"]:
@@ -72,9 +72,9 @@ func test_ring_two_places(t: TestCase) -> void:
 
 func test_ring_two_landmarks_can_be_mapped(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_needs(270, 100)
+	s.debug.set_needs(270, 100)
 	for spot in ["pond", "bridge"]:
-		s.debug_teleport(spot)
+		s.debug.teleport(spot)
 		var near := s.world.interactive_near(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles") + 2.0)
 		t.check(not near.is_empty(), "something to map near the %s" % spot)
 		if near.is_empty():
@@ -83,14 +83,14 @@ func test_ring_two_landmarks_can_be_mapped(t: TestCase) -> void:
 		s.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "the pond can be mapped")
 	t.check(s.map.is_landmark_mapped("broken_bridge"), "the bridge can be mapped")
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	s.interact()
 	t.check(s.map.is_landmark_mapped("static_tower"), "the tower is mapped at its door")
 
 
 func test_river_cannot_be_crossed(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("bridge")
+	s.debug.teleport("bridge")
 	var start := s.outdoor_pos
 	for i in 200:
 		s.move(Vector2.RIGHT, 0.1)

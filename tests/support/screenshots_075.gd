@@ -33,7 +33,7 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_075.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._start_playtest() if false else main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.enter_town()
@@ -45,7 +45,7 @@ func _run() -> void:
 			if s.town.someone_home(place, mm) != "":
 				m = mm
 				break
-		s.debug_set_time(m if m >= 0 else 20 * 60)
+		s.debug.set_time(m if m >= 0 else 20 * 60)
 		s.town.place_everyone()
 		s.enter_town_room(place)
 		main._on_location_changed(s.location)

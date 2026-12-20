@@ -28,7 +28,7 @@ func _shot(name: String) -> void:
 
 
 func _fest(s: GameSession, id: String, dy: float) -> void:
-	s.debug_start_festival(id)
+	s.debug.start_festival(id)
 	var c: Array = s.festivals.row(id)["center"]
 	s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + dy)
 	s.facing = GameSession.FACING_UP
@@ -42,7 +42,7 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_086.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
@@ -75,7 +75,7 @@ func _run() -> void:
 	s.leave_town()
 	s.clock.season = 1
 	s.clock.day = 3
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.wildlife.morning()
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
@@ -94,7 +94,7 @@ func _run() -> void:
 	await _shot("6_birds_day")
 	# An owl, and a three-eyed one, at night.
 	s.content.row("animals", "magic_owl")["chance"] = 1.0
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
 	var owl := {}

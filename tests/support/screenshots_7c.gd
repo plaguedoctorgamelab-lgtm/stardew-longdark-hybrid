@@ -49,7 +49,7 @@ func _run() -> void:
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_7c.json"
 	main.title_screen.visible = false
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
@@ -59,14 +59,14 @@ func _run() -> void:
 	s.pet.offered = true
 	for p: String in ["rosa", "wren", "agnes", "sol"]:
 		s.town.met[p] = true
-		s.debug_set_hearts(p, 4)
+		s.debug.set_hearts(p, 4)
 	s.park.letters.clear()
 	_close_all()
 	# 1. Something on the porch.
 	s.people.porch.append({"person": "wren", "item": "muffin", "count": 1, "note": ""})
 	s.location = ""
 	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(1, 2)
-	s.debug_set_time(8 * 60)
+	s.debug.set_time(8 * 60)
 	main._on_location_changed(s.location)
 	_close_all()
 	await _shot("1_something_on_the_porch")
@@ -75,7 +75,7 @@ func _run() -> void:
 	s.people._add_invite("rosa", "supper", s.clock.absolute_day())
 	s.town_open = true
 	s.enter_town()
-	s.debug_set_time(18 * 60)
+	s.debug.set_time(18 * 60)
 	main._on_location_changed(s.location)
 	_close_all()
 	s.request_pastime()

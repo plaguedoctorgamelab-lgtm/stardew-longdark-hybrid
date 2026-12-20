@@ -55,7 +55,7 @@ func _nearest_reachable(s: GameSession, b: Bot, id: String) -> Vector2i:
 ## picked at night, a lodestone sliver dug up with the shovel.
 func _take(s: GameSession, id: String, p: Vector2i) -> bool:
 	if id == "glowcap":
-		s.debug_set_time(23 * 60)
+		s.debug.set_time(23 * 60)
 		return bool(s.pick_forage(p).get("ok", false))
 	for f: int in [GameSession.FACING_UP, GameSession.FACING_DOWN, GameSession.FACING_LEFT, GameSession.FACING_RIGHT]:
 		s.facing = f

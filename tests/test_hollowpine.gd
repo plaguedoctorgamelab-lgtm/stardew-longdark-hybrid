@@ -24,7 +24,7 @@ func _star_night(s: GameSession) -> void:
 			s.clock.day = d
 			break
 	s.clock.minute = 23 * 60
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 
 
 ## Acceptance 13, 14: the sites stand in the woods, open ground at each.
@@ -167,7 +167,7 @@ func test_the_star_chart(t: TestCase) -> void:
 	s.regions._copy_stars()
 	t.equal(s.far.fact("star_chart"), 0, "nothing by day")
 	_star_night(s)
-	s.debug_force_weather("rain")
+	s.debug.force_weather("rain")
 	s.regions._copy_stars()
 	t.equal(s.far.fact("star_chart"), 0, "nothing under cloud")
 	_star_night(s)

@@ -24,7 +24,7 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 			continue
 		for where in ["spot", "landmark"]:
 			var s := TestCase.new_session()
-			s.debug_far_bank("bridge")
+			s.debug.far_bank("bridge")
 			s.clock.set_minute(12 * 60)
 			if s.map.is_landmark_mapped(str(r["landmark"])):
 				continue
@@ -37,9 +37,9 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 
 func test_the_landing_is_declared_open_by_its_clearing(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	for step in GameSession.SITE_STEPS:
-		s.debug_site_step("river_landing", step, true)
+		s.debug.site_step("river_landing", step, true)
 	s.sites_found["river_landing"] = true
 	s.outdoor_pos = _free_near(s, s.site_pos("river_landing"))
 	var asked: Array = []
@@ -83,8 +83,8 @@ func test_lantern_night_starts_in_the_square(t: TestCase) -> void:
 ## #80: the broken cart has an arrow over it while its job wants it fixed.
 func test_the_cart_to_fix_has_an_arrow(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
-	s.debug_open_site("logging_camp")
+	s.debug.far_bank("bridge")
+	s.debug.open_site("logging_camp")
 	s.jobs.update(true)
 	if not s.jobs.is_active("fix_cart"):
 		s.jobs.add("fix_cart", "test")
@@ -112,7 +112,7 @@ func test_firewood_with_a_full_pack_lands_on_the_ground(t: TestCase) -> void:
 				s.outdoor_pos = Vector2(tile.x - 0.5, tile.y + 0.5)
 				s.facing = GameSession.FACING_RIGHT
 				tree = tile
-	s.debug_add_item("axe")
+	s.debug.add_item("axe")
 	for id: String in s.content.ids("items"):
 		s.backpack.add(id, 999)
 	t.equal(s.backpack.add("firewood", 1), 1, "the pack is full")

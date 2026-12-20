@@ -19,14 +19,14 @@ func _park(open_ring_two: bool = false) -> GameSession:
 func test_no_ready_site_no_visitors(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal(s.park.expected_visitors(), 0.0, "nobody expected")
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.schedule.size(), 0, "nobody comes")
 
 
 func test_visitors_walk_only_on_trail_to_ready_sites(t: TestCase) -> void:
 	var s := _park()
 	s.clock.season = 1
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.check(s.park.schedule.size() > 0, "visitors are coming")
 	var reached := {}
 	var off := 0
@@ -53,7 +53,7 @@ func test_visitors_walk_only_on_trail_to_ready_sites(t: TestCase) -> void:
 func test_day_parties_only_choose_what_they_can_get_back_from(t: TestCase) -> void:
 	var s := _park(true)
 	s.clock.season = 1
-	s.debug_skip_day()
+	s.debug.skip_day()
 	var g := s.park.gate_node()
 	var checked := 0
 	for m in range(480, 700, 2):
@@ -75,29 +75,29 @@ func test_a_campground_and_the_cabin_extend_reach(t: TestCase) -> void:
 	var s := _park(true)
 	var g := s.park.gate_node()
 	t.check(not s.park.visitable_sites().has("static_tower"), "the tower can't be visited yet")
-	s.debug_build("pond_campground")
+	s.debug.build("pond_campground")
 	t.check(s.park.visitable_sites().has("kettle_pond"), "the pond can, with a campground there")
 	t.check(s.park.visitable_sites().has("static_tower"), "and the tower, from camp")
 	t.check(s.park.in_reach(s.park.pad_node("pond_campground"), "static_tower", s.tuning.num("visitors.camp_day_start")), "campers walk to the tower and back in a day")
 	t.check(not s.park.in_reach(g, "static_tower", 480.0), "still not from the gate")
 	var s2 := _park(true)
-	s2.debug_repair_all("test_cabin", true)
+	s2.debug.repair_all("test_cabin", true)
 	s2.park.rent_mode = "rent"
 	t.check(s2.park.visitable_sites().has("kettle_pond"), "a rented cabin opens the pond to the public")
 
 
 func test_campers_stay_and_pay(t: TestCase) -> void:
 	var s := _park(true)
-	s.debug_build("pond_campground")
+	s.debug.build("pond_campground")
 	s.clock.season = 1
 	var p := s.park.spawn("campers", 3, "pond_campground", 2)
 	t.equal(p["legs"][0]["act"], "pitch", "campers head for camp first")
 	var before := int(s.park.money.totals(0, 99).get("camping", 0))
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(int(s.park.money.totals(0, 99).get("camping", 0)) - before, 15, "a night's camping permit")
 	t.check(not s.park.party(int(p["id"])).is_empty(), "still here in the morning")
-	s.debug_skip_day()
-	s.debug_skip_day()
+	s.debug.skip_day()
+	s.debug.skip_day()
 	t.check(s.park.party(int(p["id"])).is_empty(), "gone home after their nights")
 
 
@@ -145,7 +145,7 @@ func test_the_park_never_holds_more_than_80(t: TestCase) -> void:
 	var s := _park()
 	s.clock.season = 1
 	s.tuning.set_value("visitors.base_per_site", 200)
-	s.debug_skip_day()
+	s.debug.skip_day()
 	var most := 0
 	for m in range(360, 1560, 10):
 		s.park.advance_to(float(m))
@@ -162,7 +162,7 @@ func test_storms_send_day_parties_home(t: TestCase) -> void:
 	s.park.sim_minute = 480.0
 	var p := s.park.spawn("day_hiker", 2)
 	s.park.advance_to(600.0)
-	s.debug_force_weather("storm")
+	s.debug.force_weather("storm")
 	s.park.advance_to(620.0)
 	t.equal(p["legs"][-1]["act"], "home", "the hikers head home")
 	t.equal(p["legs"].size(), 1, "with nothing else planned: %s" % str(p["legs"]))
@@ -191,7 +191,7 @@ func test_party_record_unchanged_by_being_drawn(t: TestCase) -> void:
 func test_moods_count_toward_the_week(t: TestCase) -> void:
 	var s := _park()
 	s.clock.season = 1
-	s.debug_skip_day()
+	s.debug.skip_day()
 	s.park.advance_to(1559.0)
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.check(int(s.park.week["mood_n"]) > 0 or int(s.park.week["visitors"]) == 0, "visitors' moods are counted as they leave")

@@ -33,7 +33,7 @@ func test_a_sign_by_the_ford_counts_at_the_edge(t: TestCase) -> void:
 				best = tl
 				best_d = d
 	t.check(best.x >= 0, "a trail tile near the ford")
-	t.check(s.debug_put_up(best, "trail_sign", "ranger_station"), "the sign goes up %.1f tiles from the ford" % best_d)
+	t.check(s.debug.put_up(best, "trail_sign", "ranger_station"), "the sign goes up %.1f tiles from the ford" % best_d)
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("the_sign_in_ford"), "The Sign in the Ford is done")
 
@@ -61,12 +61,12 @@ func test_a_door_says_it_is_shut_today(t: TestCase) -> void:
 	# Day 3 is a Wednesday: the Percolator's day off.
 	while s.town.weekday() != "wed":
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.debug_set_time(16 * 60 + 20)
+	s.debug.set_time(16 * 60 + 20)
 	var line := s.place_line("percolator")
 	t.check(line.contains(s.content.text("day_wed")), "the door says why it is shut at 4:20 on a Wednesday: %s (tracker #30)" % line)
 	t.check(not s.town.is_open("percolator"), "and it is shut")
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.debug_set_time(16 * 60 + 20)
+	s.debug.set_time(16 * 60 + 20)
 	t.check(s.town.is_open("percolator"), "on Thursday at 4:20 it is open")
 	t.check(s.place_line("percolator").contains(s.content.text("day_wed")), "and its hours still name its day off")
 
@@ -89,7 +89,7 @@ func test_burnt_trees_can_be_chopped(t: TestCase) -> void:
 
 func test_hot_soup_warms_and_says_so(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_needs(100, 30)
+	s.debug.set_needs(100, 30)
 	s.backpack.add("hot_soup", 1)
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))

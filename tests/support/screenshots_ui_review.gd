@@ -30,9 +30,9 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_ui_review.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.town_open = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true

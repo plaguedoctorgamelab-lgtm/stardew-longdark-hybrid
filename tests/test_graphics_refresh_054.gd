@@ -118,7 +118,7 @@ func test_the_old_cabin_keeps_the_guides_rules(t: TestCase) -> void:
 
 func test_the_faced_piece_has_a_name(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_repair_all("test_cabin", true)
+	s.debug.repair_all("test_cabin", true)
 	s.enter_building("test_cabin")
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var r := layout.furniture_rect(layout.find("stove"))

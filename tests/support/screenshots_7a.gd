@@ -58,7 +58,7 @@ func _run() -> void:
 	main.sign_in.line.text = "Robin"
 	await _shot("1_sign_in")
 	main.sign_in.visible = false
-	s.debug_sites_open_start(7070)
+	s.debug.sites_open_start(7070)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
@@ -76,7 +76,7 @@ func _run() -> void:
 	# 2. The face beside the clock, outdoors by the station.
 	s.location = ""
 	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(2, 2)
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	main._on_location_changed(s.location)
 	_close_all()
 	await _shot("2_face_by_the_clock")

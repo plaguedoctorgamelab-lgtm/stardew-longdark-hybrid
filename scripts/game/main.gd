@@ -804,9 +804,9 @@ func _show_area_banner(area: String) -> void:
 
 
 ## Playtest builds: a new game with the station shipshape and the cabin,
-## outlook, pond and tower open (GameSession.debug_sites_open_start).
+## outlook, pond and tower open (GameSession.debug.sites_open_start).
 func _start_playtest() -> void:
-	session.debug_sites_open_start()
+	session.debug.sites_open_start()
 	session.save_path = SaveSystem.DEFAULT_DIR + "park_playtest.json"
 	# Nothing from the work done for the player waits to pop up.
 	job_note._waiting.clear()

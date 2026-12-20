@@ -8,8 +8,8 @@ extends RefCounted
 
 func test_walk_whole_map_frame_budget(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_drain(false, false)
-	s.debug_force_weather("clear")
+	s.debug.drain(false, false)
+	s.debug.force_weather("clear")
 	var view := WorldView.new()
 	(Engine.get_main_loop() as SceneTree).root.add_child(view)
 	view.setup(s, RangerSprite.new())

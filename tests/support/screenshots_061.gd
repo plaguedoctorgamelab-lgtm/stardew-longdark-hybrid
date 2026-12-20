@@ -46,7 +46,7 @@ func _run() -> void:
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	main.dialog.visible = false
 	s.jobs.add("stake_west", "debug")
 	s.jobs.add("reopen_pond_trail", "debug")

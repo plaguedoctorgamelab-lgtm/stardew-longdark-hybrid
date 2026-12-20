@@ -29,12 +29,12 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_0720.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.recipes_new.clear()
 	s.jobs.unlocks["catalog"] = true
-	s.debug_money(800)
+	s.debug.money(800)
 	# The catalog sheet with things on order (#51).
 	var lines: Array = []
 	main.shop_sheet.open("catalog")
@@ -52,7 +52,7 @@ func _run() -> void:
 	await _shot("2_pack_warmth")
 	main.open_tab("")
 	# The sign question says where you are (#54).
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	s.backpack.add("trail_sign", 2)
 	s.backpack.add("hammer", 1)
 	main.choice_screen.open("sign_place", s.sign_where_title(), s.sign_places())

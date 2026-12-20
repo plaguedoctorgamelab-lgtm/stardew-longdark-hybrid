@@ -30,9 +30,9 @@ func test_warmth_per_weather_season_night(t: TestCase) -> void:
 
 func test_warmth_applies_each_step_outdoors(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(12 * 60)
-	s.debug_force_weather("rain")
-	s.debug_set_needs(200, 60)
+	s.debug.set_time(12 * 60)
+	s.debug.force_weather("rain")
+	s.debug.set_needs(200, 60)
 	s.clock.advance_step()
 	# Spring, rain, day: -2 -1 +1 = -2
 	t.equal(s.needs.warmth, 58.0, "one step in spring rain")
@@ -40,19 +40,19 @@ func test_warmth_applies_each_step_outdoors(t: TestCase) -> void:
 
 func test_indoors_and_stove(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("blizzard")
-	s.debug_set_needs(200, 30)
+	s.debug.force_weather("blizzard")
+	s.debug.set_needs(200, 30)
 	s.enter_building("ranger_station")
 	s.clock.advance_step()
 	t.equal(s.needs.warmth, 40.0, "indoors +10")
 	for st in ["door", "walls", "roof", "window"]:
-		s.debug_cabin_step(st, true)
+		s.debug.cabin_step(st, true)
 	s.leave_building()
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	t.check(s.enter_building("test_cabin"), "entered the repaired cabin")
-	s.debug_add_item("firewood", 2)
+	s.debug.add_item("firewood", 2)
 	t.check(s.feed_stove(), "lit the stove")
-	s.debug_set_needs(200, 30)
+	s.debug.set_needs(200, 30)
 	s.clock.advance_step()
 	t.equal(s.needs.warmth, 55.0, "stove lit +25")
 	var burn := s.tuning.integer("warmth.stove_minutes_per_firewood")
@@ -63,8 +63,8 @@ func test_indoors_and_stove(t: TestCase) -> void:
 
 func test_hot_soup_warms(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_needs(100, 50)
-	s.debug_add_item("hot_soup")
+	s.debug.set_needs(100, 50)
+	s.debug.add_item("hot_soup")
 	t.check(s.eat("hot_soup"), "ate soup")
 	t.equal(s.needs.warmth, 85.0, "hot soup +35 warmth (0.7.0, tracker #32)")
 	t.equal(s.needs.energy, 170.0, "hot soup +70 energy")
@@ -76,8 +76,8 @@ func test_foods_restore_their_amounts(t: TestCase) -> void:
 		# More Food: heat-up meals and cup noodles want a stove or hot water (tests/test_more_food.gd).
 		if bool(f.get("heat", false)) or bool(f.get("hot_water", false)):
 			continue
-		s.debug_set_needs(50, 50)
-		s.debug_add_item(f["item"])
+		s.debug.set_needs(50, 50)
+		s.debug.add_item(f["item"])
 		t.check(s.eat(f["item"]), "ate %s" % f["item"])
 		t.equal(s.needs.energy, 50.0 + float(f["energy"]), "%s energy" % f["item"])
 	var tun := s.tuning
@@ -106,9 +106,9 @@ func test_walking_energy_per_step(t: TestCase) -> void:
 
 func test_walking_drains_in_play(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("overcast")
-	s.debug_set_time(12 * 60)
-	s.debug_set_needs(200, 100)
+	s.debug.force_weather("overcast")
+	s.debug.set_time(12 * 60)
+	s.debug.set_needs(200, 100)
 	s.outdoor_pos = s.world.spawn("station") + Vector2(8, 0)
 	for i in 72:
 		s.move(Vector2.RIGHT if i % 20 < 10 else Vector2.LEFT, 0.1)
@@ -118,37 +118,37 @@ func test_walking_drains_in_play(t: TestCase) -> void:
 
 func test_action_costs(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_drain(true, false)
-	s.debug_set_time(9 * 60)
-	s.debug_force_weather("clear")
+	s.debug.drain(true, false)
+	s.debug.set_time(9 * 60)
+	s.debug.force_weather("clear")
 	# Repair action: 8
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	s.map.mark_landmark("test_cabin")
-	s.debug_add_item("planks", 2)
-	s.debug_add_item("nails", 4)
-	s.debug_set_needs(200, 100)
+	s.debug.add_item("planks", 2)
+	s.debug.add_item("nails", 4)
+	s.debug.set_needs(200, 100)
 	var res := s.hammer()
 	t.check(res.get("ok", false), "hammered")
 	t.near(s.needs.energy, 200.0 - 8.0, 0.01, "a repair action costs 8")
 	# Survey: 4
-	s.debug_set_needs(200, 100)
-	s.debug_set_time(9 * 60)
+	s.debug.set_needs(200, 100)
+	s.debug.set_time(9 * 60)
 	t.check(s.start_survey(), "survey started")
 	s.pass_minutes(30)
 	t.near(s.needs.energy, 196.0, 0.01, "a survey costs 4")
 	# Mapping a location: 2
-	s.debug_set_needs(200, 100)
-	s.debug_teleport("outlook")
+	s.debug.set_needs(200, 100)
+	s.debug.teleport("outlook")
 	s.map_location("scenic_outlook")
 	t.near(s.needs.energy, 198.0, 0.01, "mapping a location costs 2")
 
 
 func test_exhausted_and_chilled_flags(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_needs(19, 24)
+	s.debug.set_needs(19, 24)
 	t.check(s.needs.is_exhausted(), "exhausted below 20")
 	t.check(s.needs.is_chilled(), "chilled below 25")
-	s.debug_set_needs(20, 25)
+	s.debug.set_needs(20, 25)
 	t.check(not s.needs.is_exhausted() and not s.needs.is_chilled(), "not at the thresholds")
 
 
@@ -158,8 +158,8 @@ func test_blizzard_drains_full_warmth_in_under_two_hours(t: TestCase) -> void:
 	for start in [21 * 60, 10 * 60]:
 		var s := TestCase.new_session()
 		s.clock.season = 3
-		s.debug_set_time(start)
-		s.debug_set_needs(270, 100)
+		s.debug.set_time(start)
+		s.debug.set_needs(270, 100)
 		var steps := 0
 		while s.collapse_count == 0 and steps < 50:
 			s.weather.today.assign(["blizzard", "blizzard", "blizzard"])
@@ -171,24 +171,24 @@ func test_blizzard_drains_full_warmth_in_under_two_hours(t: TestCase) -> void:
 
 func _collapse_case(t: TestCase, how: String) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(15 * 60)
-	s.debug_force_weather("clear")
-	s.debug_teleport("fork")
+	s.debug.set_time(15 * 60)
+	s.debug.force_weather("clear")
+	s.debug.teleport("fork")
 	var saves := s.save_count
 	var day := s.clock.day
 	match how:
 		"energy":
 			s.needs.set_values(0.5, 100)
 			s.outdoor_pos += Vector2(0, 0)
-			s.debug_add_item("planks", 0)
+			s.debug.add_item("planks", 0)
 			s.needs.spend(1.0)
 			s.clock.advance_step()
 		"warmth":
 			s.needs.set_values(200, 1)
-			s.debug_force_weather("storm")
+			s.debug.force_weather("storm")
 			s.clock.advance_step()
 		"late":
-			s.debug_set_time(1550)
+			s.debug.set_time(1550)
 			s.clock.advance_step()
 	t.equal(s.collapse_count, 1, "%s causes a collapse" % how)
 	t.equal(s.clock.day, day + 1, "%s: wakes the next day" % how)
@@ -213,17 +213,17 @@ func test_collapse_at_two_am(t: TestCase) -> void:
 
 func test_collapse_wakes_in_nearer_bed(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	t.equal(s.nearest_bed(), "ranger_station", "a broken cabin is not a valid bed")
 	for st in ["door", "walls", "roof", "window"]:
-		s.debug_cabin_step(st, true)
+		s.debug.cabin_step(st, true)
 	t.equal(s.nearest_bed(), "test_cabin", "the repaired cabin is nearer")
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	var fork := s.outdoor_pos
 	var to_station := fork.distance_to(s.door_front("ranger_station"))
 	var to_cabin := fork.distance_to(s.door_front("test_cabin"))
 	t.equal(s.nearest_bed(), "test_cabin" if to_cabin < to_station else "ranger_station", "nearer bed from the fork")
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	var texts := []
 	s.collapsed.connect(func(text: String) -> void: texts.append(text))
 	s.collapse()

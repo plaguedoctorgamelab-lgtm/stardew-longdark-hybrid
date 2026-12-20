@@ -11,8 +11,8 @@ func _area(r: float) -> float:
 
 func test_trace_while_walking(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(9 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
 	s.map.reveal_circle(s.outdoor_pos, 30)
 	var start := s.outdoor_pos
 	for i in 20:
@@ -28,11 +28,11 @@ func test_trace_while_walking(t: TestCase) -> void:
 
 func test_survey_reveals_its_radius(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
-	s.debug_force_weather("clear")
-	s.debug_set_time(9 * 60)
-	s.debug_teleport("fork")
-	s.debug_wipe_map()   # the trail strip the teleport mapped
+	s.debug.wipe_map()
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
+	s.debug.teleport("fork")
+	s.debug.wipe_map()   # the trail strip the teleport mapped
 	t.check(s.start_survey(), "survey starts")
 	for i in s._survey_total_steps() - 1:
 		s.clock.advance_step()
@@ -46,10 +46,10 @@ func test_survey_reveals_its_radius(t: TestCase) -> void:
 
 func test_moving_cancels_a_survey(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
-	s.debug_force_weather("overcast")
-	s.debug_set_time(9 * 60)
-	s.debug_teleport("fork")
+	s.debug.wipe_map()
+	s.debug.force_weather("overcast")
+	s.debug.set_time(9 * 60)
+	s.debug.teleport("fork")
 	s.start_survey()
 	s.clock.advance_step()
 	s.move(Vector2.RIGHT, 0.1)
@@ -62,36 +62,36 @@ func test_moving_cancels_a_survey(t: TestCase) -> void:
 
 func test_survey_needs_tools(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(9 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
 	s.backpack.remove("compass")
 	t.check(not s.start_survey(), "no survey without the compass")
-	s.debug_add_item("compass")
+	s.debug.add_item("compass")
 	t.check(not s.backpack.has("pencil"), "no pencil")
 	t.check(s.start_survey(), "the map and compass are enough (tracker #76)")
 
 
 func test_survey_refused_at_night_and_in_bad_weather(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(23 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(23 * 60)
+	s.debug.force_weather("clear")
 	t.check(not s.start_survey(), "refused at night")
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	for w in ["fog", "rain", "storm", "snow", "blizzard"]:
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		t.check(not s.start_survey(), "refused in %s" % w)
 	for w in ["clear", "overcast"]:
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		t.check(s.start_survey(), "allowed in %s" % w)
 		s.survey_steps_left = 0
 
 
 func test_map_location_reveals_landmark(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
-	s.debug_force_weather("blizzard")
-	s.debug_set_time(23 * 60)
-	s.debug_teleport("cabin")
+	s.debug.wipe_map()
+	s.debug.force_weather("blizzard")
+	s.debug.set_time(23 * 60)
+	s.debug.teleport("cabin")
 	var m0 := s.clock.minute
 	s.interact()
 	t.check(s.map.is_landmark_mapped("test_cabin"), "interacting with the cabin maps it, even at night in a blizzard")
@@ -102,10 +102,10 @@ func test_map_location_reveals_landmark(t: TestCase) -> void:
 
 func test_outlook_survey_reveals_its_radius(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
-	s.debug_force_weather("clear")
-	s.debug_set_time(9 * 60)
-	s.debug_teleport("outlook")
+	s.debug.wipe_map()
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
+	s.debug.teleport("outlook")
 	t.check(s.on_outlook(), "standing on the outlook")
 	t.check(s.start_survey(), "survey starts")
 	s.pass_minutes(30)
@@ -122,22 +122,22 @@ func test_outlook_survey_reveals_its_radius(t: TestCase) -> void:
 
 func test_marker_three_conditions(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(12 * 60)
-	s.debug_teleport("fork")
-	s.debug_wipe_map()   # the trail strip the teleport mapped
+	s.debug.force_weather("clear")
+	s.debug.set_time(12 * 60)
+	s.debug.teleport("fork")
+	s.debug.wipe_map()   # the trail strip the teleport mapped
 	t.check(not s.marker_visible(), "hidden on unrevealed ground")
 	s.map.record_trace(s.ranger_tile(), true)
 	t.check(not s.marker_visible(), "a trace alone does not count")
 	s.map.reveal_circle(s.outdoor_pos, 15)
 	t.check(s.marker_visible(), "shown on revealed ground by day")
 	for w in ["fog", "storm", "blizzard"]:
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		t.check(not s.marker_visible(), "hidden in %s" % w)
 	for w in ["rain", "snow", "overcast", "clear"]:
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		t.check(s.marker_visible(), "shown in %s" % w)
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	t.check(s.on_trail(), "the fork is on the trail")
 	t.check(s.marker_visible(), "shown at night on a trail")
 	# Step off the trail at night.
@@ -150,16 +150,16 @@ func test_marker_three_conditions(t: TestCase) -> void:
 	t.check(off.x > 0, "found forest floor near the fork")
 	s.outdoor_pos = off
 	t.check(not s.marker_visible(), "hidden at night off the trail")
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	t.check(s.marker_visible(), "shown by day off the trail")
 
 
 func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(12 * 60)
-	s.debug_teleport("fork")
+	s.debug.set_time(12 * 60)
+	s.debug.teleport("fork")
 	s.map.reveal_circle(s.outdoor_pos, 6)
-	s.debug_force_weather("fog")
+	s.debug.force_weather("fog")
 	# Walk east out of the revealed patch in fog: trace held back.
 	var path_tiles: Array[Vector2i] = []
 	for i in 40:
@@ -171,7 +171,7 @@ func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 	var img := MapScreen.render(s)
 	var px := img.get_pixelv(lost_tile)
 	t.check(absf(px.r - MapScreen.PAPER.r) < 0.01 and absf(px.g - MapScreen.PAPER.g) < 0.01 and absf(px.b - MapScreen.PAPER.b) < 0.01, "the map picture does not show it")
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	s.map.reveal_circle(s.outdoor_pos, 3)
 	s.move(Vector2.LEFT, 0.05)
 	t.check(s.map.is_traced(lost_tile), "trace appears once the marker returns")
@@ -180,11 +180,11 @@ func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 
 func test_map_share_and_debug(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
+	s.debug.wipe_map()
 	t.equal(s.map.percent_revealed(), 0.0, "blank at the start")
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	t.equal(s.map.percent_revealed(), 100.0, "debug reveal")
-	s.debug_wipe_map()
+	s.debug.wipe_map()
 	t.equal(s.map.percent_revealed(), 0.0, "debug wipe")
 
 
@@ -206,14 +206,14 @@ func test_home_area_starts_mapped(t: TestCase) -> void:
 
 func test_walking_a_trail_maps_a_strip(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(12 * 60)
-	s.debug_teleport("fork")
+	s.debug.force_weather("clear")
+	s.debug.set_time(12 * 60)
+	s.debug.teleport("fork")
 	t.check(s.on_trail(), "on the trail")
 	var r := s.tuning.num("map.trail_reveal_radius")
 	t.check(s.map.is_revealed(Vector2i(s.outdoor_pos + Vector2(0, r - 1))), "the ground beside the trail is mapped")
 	# Off the trail, only the trace.
-	s.debug_wipe_map()
+	s.debug.wipe_map()
 	var off := Vector2(-1, -1)
 	for dy in range(-8, 9):
 		for dx in range(-8, 9):
@@ -229,11 +229,11 @@ func test_walking_a_trail_maps_a_strip(t: TestCase) -> void:
 
 func test_a_lookout_survey_reaches_further(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(9 * 60)
-	s.debug_teleport("bridge")
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
+	s.debug.teleport("bridge")
 	t.check(s.on_lookout(), "the bridge is a lookout")
 	t.near(s.survey_radius_here(), s.tuning.num("map.lookout_radius"), 0.001, "a lookout's reach")
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	t.check(not s.on_lookout(), "the fork is not")
 	t.near(s.survey_radius_here(), s.tuning.num("map.survey_radius"), 0.001, "an ordinary survey")

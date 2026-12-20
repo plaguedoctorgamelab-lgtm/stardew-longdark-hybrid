@@ -44,23 +44,23 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_6a.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	_season(s, 1, 5)
 	# The mended bridge and the toll box.
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	s.jobs.spots_done["landing_boathouse"] = true
 	s.jobs.spots_changed.emit()
 	s.outdoor_pos = _pt(s, "toll_box") + Vector2(-3, 2)
 	main._on_location_changed(s.location)
 	await _shot("1_bridge")
 	# The landing and the canoe on the river.
-	s.debug_far_bank("canoe")
+	s.debug.far_bank("canoe")
 	s.facing = GameSession.FACING_RIGHT
 	s.outdoor_pos += Vector2(4, 0)
 	await _shot("2_canoe")
@@ -80,12 +80,12 @@ func _run() -> void:
 	# The logging camp and the cart.
 	s.jobs.spots_done["sawmill"] = true
 	s.jobs.spots_changed.emit()
-	s.debug_far_bank("cart")
+	s.debug.far_bank("cart")
 	s.facing = GameSession.FACING_RIGHT
 	await _shot("5_cart")
 	s.vehicles.leave()
 	# The map, with the skull showing.
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	main.map_screen.open()
 	s.outdoor_pos = lake
 	await _shot("6_map")

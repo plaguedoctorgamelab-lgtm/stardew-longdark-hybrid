@@ -35,7 +35,7 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.from_dict(rep["save"])
-	s.debug_set_time(hour * 60)
+	s.debug.set_time(hour * 60)
 	print("sign_of: ", s.meet.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person), "'  queue: ", s.ledger.queue.get(person, []))
 	print("chatted today: ", s.convo.chatted_today(person))
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k, " | ", t, " | ", o))

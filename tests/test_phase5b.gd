@@ -96,7 +96,7 @@ func test_paw_hearts_from_food_and_time(t: TestCase) -> void:
 func test_whisperer_and_secret_grow_faster(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := s.creatures
-	s.debug_choose_specialty("whisperer")
+	s.debug.choose_specialty("whisperer")
 	c.add_points("gord", 20)
 	t.equal(int(c.points["gord"]), 30, "Whisperer: half again")
 	c.choice["jackalopes"] = "public"
@@ -157,7 +157,7 @@ func test_the_jackalopes_coaxed(t: TestCase) -> void:
 	if pads.is_empty():
 		t.check(false, "setup missing: no campground pad in ring one (M0 fix 2: a missing setup fails)")
 		return
-	s.debug_build(str(pads[0]))
+	s.debug.build(str(pads[0]))
 	s.wildlife.record("jackalope", "sketch")
 	_at(s, 0, 3, 13 * 60)
 	t.check(c.burrows.size() == 3, "three burrows at the campground")
@@ -240,7 +240,7 @@ func test_gord(t: TestCase) -> void:
 	t.equal(c.current("gord"), "wren_late", "practised")
 	c.on_talk("wren")
 	t.equal(c.fact("wren_late"), 0, "Wren wants two hearts first")
-	s.debug_set_hearts("wren", 2)
+	s.debug.set_hearts("wren", 2)
 	c.on_talk("wren")
 	s.jobs.update(true)
 	t.equal(c.current("gord"), "gord_coffee", "she'll stay open late")

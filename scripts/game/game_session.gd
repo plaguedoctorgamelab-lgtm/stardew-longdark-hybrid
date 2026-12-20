@@ -183,6 +183,7 @@ var conditions: Conditions = Conditions.new()   # D3: the one condition reader; 
 var choices: Choices = Choices.new()   # O3b b2: a choice's answer goes to the handler its owner registered
 var lists: Choices = Choices.new()     # the stay-open lists (shops, the catalog, the staff board)
 var confirms: Choices = Choices.new(false)   # the yes/no questions (a stray yes is ignored, as it always was)
+var debug: DebugTools   # O3b b3: the lab's debug tools (the tests and F1), scripts/debug/debug_tools.gd
 var interacts: Interacts = Interacts.new()   # what X does outdoors, in order; GameSession registers the handlers (O3b b1)
 var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
@@ -245,6 +246,7 @@ func release() -> void:
 	choices.clear()
 	lists.clear()
 	confirms.clear()
+	debug.g = null
 
 
 static func _cut_links(o: Object) -> void:
@@ -365,6 +367,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.register_actions(actions)
 	_register_interacts()
 	_register_choices()
+	debug = DebugTools.new(self)
 	_wire_events()
 
 
@@ -2199,8 +2202,6 @@ func _handed_line(p: String) -> String:
 	return content.fill(content.text(k if content.has("text", k) else "dr_handed_any", {"name": shops.first_name(p)}).replace("{ranger}", meet._call(p)))
 
 
-
-
 ## Town Engine: the invite's day menu offers only days the plan can happen
 ## (the place open, the person free, no festival); if none of the next
 ## three work, the first day that does.
@@ -2402,8 +2403,6 @@ func _chat(person: String) -> void:
 
 
 const PARA := "\n\n"
-
-
 
 
 ## "You'll usually find Bev at Gifts & Notions." for someone who keeps a
@@ -5261,15 +5260,6 @@ func near_marker() -> bool:
 	return false
 
 
-## Puts up a sign or marker anywhere, for tests and the debug panel.
-func debug_put_up(t: Vector2i, item: String, place_id: String = "") -> bool:
-	if backpack.count(item) == 0:
-		backpack.add(item, 1)
-	if not backpack.has("hammer"):
-		backpack.add("hammer", 1)
-	return put_up(t, item, place_id)
-
-
 # --- hidden things -----------------------------------------------------------------
 
 ## Notices a hidden thing. The first time, its text is shown as a note and it
@@ -5361,10 +5351,6 @@ func berry_spot() -> Vector2i:
 		return Vector2i(-1, -1)
 	var p: Array = spots[posmod(hash([seed_value, "berries"]), spots.size())]
 	return Vector2i(int(p[0]), int(p[1]))
-
-
-func debug_finds_text() -> String:
-	return content.text("msg_found_count", {"n": finds_found.size()}) + " " + ", ".join(finds_found.keys())
 
 
 # --- sites -----------------------------------------------------------------------
@@ -5642,16 +5628,6 @@ func site_lines() -> PackedStringArray:
 			parts.append(content.text("site_step_done", {"name": label}) if site_step_done(id, step) else label)
 		out.append(content.text("site_line", {"name": name, "steps": ", ".join(parts)}))
 	return out
-
-
-func debug_site_step(site_id: String, step: String, done: bool) -> void:
-	site_overrides[site_id + ":" + step] = done
-
-
-func debug_open_site(site_id: String) -> void:
-	for step in SITE_STEPS:
-		site_overrides[site_id + ":" + step] = true
-	open_site(site_id)
 
 
 # --- jobs ------------------------------------------------------------------------
@@ -6265,287 +6241,6 @@ func skill_lines() -> PackedStringArray:
 	return lines
 
 
-func debug_set_skill(id: String, l: int) -> void:
-	skills.set_level(id, l)
-
-
-## Gives a specialty, raising the skill to its level if needed and replacing
-## any earlier choice.
-func debug_choose_specialty(spec_id: String) -> bool:
-	if not content.has("specialties", spec_id):
-		return false
-	var id: String = content.row("specialties", spec_id)["skill"]
-	if skills.level(id) < skills.specialty_level():
-		skills.set_level(id, skills.specialty_level())
-	skills.chosen[id] = ""
-	return skills.choose(id, spec_id)
-
-
-func debug_unlock_recipes() -> void:
-	for r: Dictionary in content.rows("recipes"):
-		recipes_known[r["id"]] = true
-	for r: Dictionary in content.rows("ideas"):
-		ideas_had[r["id"]] = true
-
-
-func debug_regrow_forage() -> void:
-	forage.regrow_all()
-
-
-func debug_spawn_forage(t: Vector2i, forage_id: String) -> void:
-	forage.add_spot(t, forage_id)
-
-
-## How many places of each magical ingredient this save uses, and whether it
-## has been found. Where they are is shown only with spoilers on.
-func debug_magic_text(spoilers: bool) -> String:
-	var lines := PackedStringArray()
-	for id: String in forage.magic_places:
-		var used := forage.magic_used.values().count(id)
-		var line := ContentDB.lab("lab_magic_places") % [id, used, "yes" if finds_found.has(id) else "no"]
-		if spoilers:
-			var at := []
-			for t: Vector2i in forage.magic_used:
-				if forage.magic_at(t) == id:
-					at.append("(%d, %d)" % [t.x, t.y])
-			line += "  " + ", ".join(at)
-		lines.append(line)
-	return "\n".join(lines)
-
-
-## Stands the ranger beside the nearest place of an ingredient (spoiler debug).
-func debug_go_to_magic(id: String) -> bool:
-	var best := Vector2i(-1, -1)
-	for t: Vector2i in forage.magic_used:
-		if forage.magic_at(t) == id and (best.x < 0 or outdoor_pos.distance_to(Vector2(t)) < outdoor_pos.distance_to(Vector2(best))):
-			best = t
-	if best.x < 0:
-		return false
-	if is_indoors():
-		location = ""
-		location_changed.emit(location)
-	var dirs: Array[Vector2i] = [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]
-	var faces: Array[int] = [FACING_UP, FACING_LEFT, FACING_RIGHT, FACING_DOWN]
-	for i in dirs.size():
-		if not world.is_solid(best + dirs[i]):
-			outdoor_pos = Vector2(best + dirs[i]) + Vector2(0.5, 0.5)
-			facing = faces[i]
-			break
-	_last_tile = Vector2i(-9999, -9999)
-	_update_trace()
-	return true
-
-
-# --- debug tools (also used by the tests) ---------------------------------
-
-func debug_set_time(minute: int) -> void:
-	clock.set_minute(minute)
-	weather.check_change(clock.minute)
-
-
-func debug_skip_block() -> void:
-	var starts: Array = tuning.value("weather.blocks")
-	var b := weather.block_index(clock.minute)
-	if b + 1 < starts.size():
-		debug_set_time(int(starts[b + 1]))
-	else:
-		debug_skip_day()
-
-
-func debug_skip_day() -> void:
-	clock.start_next_day()
-
-
-func debug_skip_season() -> void:
-	var target := (clock.season + 1) % 4
-	while clock.season != target:
-		clock.start_next_day()
-
-
-func debug_fast(on: bool) -> void:
-	clock.speed_multiplier = tuning.num("time.debug_fast_multiplier") if on else 1.0
-
-
-func debug_force_weather(id: String) -> void:
-	weather.force_now(clock.minute, id)
-	weather.check_change(clock.minute)
-
-
-func debug_set_next_weather(id: String) -> void:
-	weather.set_next_block(clock.minute, id)
-
-
-func debug_set_needs(energy: float, warmth: float) -> void:
-	needs.set_values(energy, warmth)
-
-
-func debug_drain(energy_on: bool, warmth_on: bool) -> void:
-	needs.energy_drain_on = energy_on
-	needs.warmth_drain_on = warmth_on
-
-
-func debug_teleport(spawn_name: String) -> void:
-	if is_indoors():
-		location = ""
-		location_changed.emit(location)
-	outdoor_pos = world.spawn(spawn_name)
-	_last_tile = Vector2i(-9999, -9999)
-	_update_trace()
-
-
-func debug_add_item(item: String, n: int = 1) -> int:
-	return backpack.add(item, n)
-
-
-func debug_cabin_step(step: String, complete: bool) -> void:
-	if complete:
-		structures.debug_complete_step("test_cabin", step)
-	else:
-		structures.debug_undo_step("test_cabin", step)
-
-
-## Completes, or undoes, every repair step of a building.
-## Opens trail along a baked route as a ranger with a shovel and saw
-## would: fells the snags standing in a gap, clears what is in the way and
-## digs where the trail is missing, three tiles wide.
-func debug_open_route(route_name: String) -> void:
-	for id: String in jobs.spot_ids():
-		if bool(jobs.spot_row(id).get("blocks_dig", false)):
-			jobs.spots_done[id] = true
-	var pts := world.route(route_name)
-	for i in range(pts.size() - 1):
-		var a := pts[i]
-		var b := pts[i + 1]
-		var n := maxi(1, ceili(a.distance_to(b) * 2.0))
-		for k in n + 1:
-			var p := a.lerp(b, float(k) / n)
-			for o: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
-				var t := Vector2i(floori(p.x), floori(p.y)) + o
-				if not obstacle_at(t).is_empty():
-					debug_clear_obstacle(t)
-				if world.ground_at(t) != "trail" and world.ground_at(t) != "boards":
-					if (tuning.value("trail.boardwalk_on") as Array).has(world.ground_at(t)):
-						_set_boardwalk(t, true)
-					else:
-						debug_dig(t)
-
-
-## Puts up a sign naming a place on the nearest good spot by a point.
-func debug_sign_near(at: Vector2, place: String) -> bool:
-	for r in range(1, 9):
-		for dy in range(-r, r + 1):
-			for dx in range(-r, r + 1):
-				var t := Vector2i(at) + Vector2i(dx, dy)
-				if place_problem(t, "trail_sign") == "" and debug_put_up(t, "trail_sign", place):
-					return true
-	return false
-
-
-const PLAYTEST_SITES: Array[String] = ["old_cabin", "outlook", "kettle_pond", "static_tower"]
-const PLAYTEST_ROUTES: Array[String] = ["cabin", "outlook", "pond", "tower"]
-const PLAYTEST_TRAIL_JOBS: Array[String] = ["reopen_pond_trail", "stake_west", "stake_east"]
-const PLAYTEST_SEEN := 10.0   # tiles of map seen either side of each trail walked
-
-
-## A playtest start: a new game in which Get the Station Shipshape is done,
-## and the old cabin, the scenic outlook, Kettle Pond and the static tower
-## are found, mapped, joined by trail, repaired, signed and open. All of it
-## is done in the world as a ranger would, so the park is as a player who
-## got this far would find it. It ends on a fresh morning, the road to town
-## open. Offered on the title screen of playtest (debug) builds.
-func debug_sites_open_start(new_seed: int = -1) -> void:
-	new_game(new_seed)
-	# The playtest start skips the First Days opening: the old first job,
-	# done, and the sites open.
-	first.legacy_start()
-	# Get the Station Shipshape.
-	for id in ["station_papers", "station_shelf", "station_boots"]:
-		jobs.work_spot(id)
-	if backpack.count("axe") == 0:
-		backpack.add("axe")
-		structures.chests["ranger_station"].remove("axe", 1)
-	jobs.work_spot("station_branch")
-	jobs.work_spot("station_can")
-	var m := Vector2i(jobs.spot_pos("gate_marker"))
-	for t: Vector2i in [m, m + Vector2i(1, 0), m + Vector2i(-1, 0), m + Vector2i(0, -1)]:
-		if park.place_problem(t) == "" and park.put_thing(t, "trash_can"):
-			backpack.remove("trash_can", 1)
-			break
-	jobs.update(true)
-	# The trail out to each site, and the map of what was seen walking it.
-	for r: String in PLAYTEST_ROUTES:
-		debug_open_route(r)
-		for p: Vector2 in world.route(r):
-			map.reveal_circle(p, PLAYTEST_SEEN)
-	# Each site found, mapped, repaired, signed and opened.
-	for id: String in PLAYTEST_SITES:
-		var row := content.row("sites", id)
-		sites_found[id] = true
-		map.mark_landmark(row["landmark"])
-		if str(row["structure"]) != "":
-			debug_repair_all(row["structure"], true)
-		debug_sign_near(site_door(id), row["landmark"])
-		jobs.update(true)
-		open_site(id)
-	# The trail jobs on the way, done by the digging above.
-	for k: String in PLAYTEST_TRAIL_JOBS:
-		if not jobs.is_done(k):
-			if not jobs.is_active(k):
-				jobs.add(k, "playtest")
-			jobs.debug_finish(k)
-	jobs.update(true)
-	location = ""
-	outdoor_pos = door_front("ranger_station") + Vector2(0, 1)
-	debug_skip_day()
-	# Their "done" cards were for the ranger who did the work, not for the
-	# player starting here.
-	jobs.cards.clear()
-
-
-func debug_repair_all(structure_id: String, complete: bool) -> void:
-	for st: Dictionary in content.row("structures", structure_id)["repair_steps"]:
-		if complete:
-			structures.debug_complete_step(structure_id, st["id"])
-		else:
-			structures.debug_undo_step(structure_id, st["id"])
-
-
-func debug_reveal_map() -> void:
-	map.reveal_all()
-
-
-func debug_wipe_map() -> void:
-	map.wipe()
-
-
-## Clears or restores the obstacle covering a tile.
-func debug_clear_obstacle(t: Vector2i, on: bool = true) -> bool:
-	if on:
-		var ob := obstacle_at(t)
-		if ob.is_empty():
-			return false
-		_set_cleared(ob["origin"], ob["id"], true)
-		return true
-	for dx in range(0, 3):
-		var o := t - Vector2i(dx, 0)
-		if cleared.has(o):
-			_set_cleared(o, "", false)
-			return true
-	return false
-
-
-## Digs, or undoes the digging of, one tile of trail.
-func debug_dig(t: Vector2i, on: bool = true) -> void:
-	if on and can_dig(t):
-		_set_dug(t, true)
-	elif not on and dug.has(t):
-		_set_dug(t, false)
-
-
-func debug_reload_tuning() -> bool:
-	return tuning.reload()
-
-
 # --- the park (phase 3) ------------------------------------------------------------
 
 ## Whether a building's bed and chest are a renter's tonight.
@@ -7134,82 +6829,6 @@ func lost_hint() -> Dictionary:
 	return {"center": park.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
 
 
-# --- park debug tools (also used by the tests) -------------------------------------
-
-func debug_money(n: int) -> void:
-	if n >= 0:
-		park.money.earn(clock.absolute_day(), "budget", n)
-	else:
-		park.money.spend(clock.absolute_day(), "catalog", mini(-n, park.money.wallet))
-
-
-## Skips to the morning of the next seventh day.
-func debug_skip_to_week_end() -> void:
-	clock.start_next_day()
-	while park.week_day() != tuning.integer("money.week_days"):
-		clock.start_next_day()
-
-
-func debug_spawn_party(kind: String) -> Dictionary:
-	var r := content.row("visitor_types", kind)
-	var size := int(r["party"][0])
-	var nights := int(r["nights"][1])
-	var home := ""
-	if nights > 0:
-		var homes := park.camp_homes().keys()
-		if homes.is_empty():
-			return {}
-		home = homes[0]
-	return park.spawn(kind, size, home, nights)
-
-
-func debug_set_clean(pad: String, v: float) -> void:
-	if park.pads.has(pad):
-		park.pads[pad]["clean"] = v
-		park.changed.emit()
-
-
-func debug_set_can(t: Vector2i, n: int) -> void:
-	if park.things.has(t):
-		park.things[t]["trash"] = n
-		park.changed.emit()
-
-
-func debug_send_badger(place: String) -> bool:
-	return park.send_badger(place)
-
-
-func debug_lose_party() -> bool:
-	for p: Dictionary in park.parties:
-		if p["state"] == "walk":
-			var t := park._cur_tile(p)
-			if t.x >= 0 and park.lose(p, t):
-				return true
-	return false
-
-
-## Builds a facility at a pad at once, kit and all.
-func debug_build(pad: String) -> void:
-	park.pads[pad] = {"state": "kit", "done": 0, "clean": 100.0}
-	for i in int(park.fac_row(pad)["actions"]):
-		park.build_action(pad)
-
-
-## Runs the park for a number of days with the ranger doing nothing, and
-## reports what happened.
-func debug_run_unattended(days: int) -> String:
-	var start_wallet := park.money.wallet
-	var visitors := 0
-	var low := park.money.wallet
-	for i in days:
-		park.advance_to(float(tuning.integer("time.day_end_minute")))
-		visitors += int(park.week["visitors"]) if park.week_day() == tuning.integer("money.week_days") - 0 else 0
-		clock.start_next_day()
-		low = mini(low, park.money.wallet)
-	park.morning_lines = []
-	return ContentDB.lab("lab_ran_days") % [days, start_wallet, park.money.wallet, low, park.parties.size(), park.badgers.size(), park.litter.size(), park.unread_cards().size(), park.letters.size()]
-
-
 # --- Phase 4b: a life there ----------------------------------------------------------
 
 ## After the station's upgrades change: the second room's extra footprint is
@@ -7360,253 +6979,6 @@ func answer_festival(kind: String, option: String) -> void:
 		var a := festivals.activity()
 		if a.has("kind"):
 			choice_requested.emit(str(a["kind"]), str(a["title"]), a["options"])
-
-
-# --- 4b debug tools (also used by the tests) -------------------------------------------
-
-func debug_set_hearts(person: String, hearts: int) -> void:
-	town.met[person] = true
-	town.friendship[person] = mini(hearts * tuning.integer("friendship.points_per_heart"), town.cap(person))
-
-
-func debug_play_event(id: String) -> void:
-	if content.has("spoiler_heart_events", id):
-		var who := str(life.row(id)["person"])
-		if town.hearts(who) < int(life.row(id)["hearts"]):
-			debug_set_hearts(who, int(life.row(id)["hearts"]))
-		life.start(id)
-
-
-## Phase 6a debug tools (F1): mend the bridge; put the ranger in the canoe
-## at the landing or the cart at the camp; jump to the melt, low water or
-## the freeze.
-func debug_far_bank(what: String) -> String:
-	match what:
-		"bridge":
-			jobs.spots_done["bridge_mend"] = true
-			jobs.mark_dirty()
-			vehicles.update()
-			return ContentDB.lab("lab_bridge_mended")
-		"canoe", "cart":
-			jobs.unlocks[what] = true
-			vehicles.riding = ""
-			vehicles.place_new()
-			if in_town:
-				leave_town()
-			if is_indoors():
-				leave_building()
-			if what == "canoe" and clock.season == 3:
-				clock.season = 2
-				_apply_seasons()
-			outdoor_pos = (vehicles.canoe_pos if what == "canoe" else vehicles.cart_pos)
-			vehicles.board(what)
-			return ContentDB.lab("lab_in_the") % what
-		"melt", "summer", "freeze":
-			clock.season = {"melt": 0, "summer": 1, "freeze": 3}[what]
-			clock.day = {"melt": 2, "summer": 10, "freeze": 20}[what]
-			_apply_seasons()
-			return ContentDB.lab("lab_season_set") % [clock.season_name(), clock.day]
-	return ""
-
-
-## Phase 6b debug tools (F1): go to a far-bank site or open it; set dawn,
-## day, dusk or night; jump to the season's turning day (the Ring of Nine).
-## Phase 6c's F1 tools: journal pages, a wandering sign, the review now,
-## park status, a creature settled, the hidden things' days.
-func debug_year(what: String, arg: int = 0) -> String:
-	match what:
-		"page":
-			year.take_page(arg)
-			return "Page %d." % arg
-		"pages":
-			for n in range(1, tuning.integer("year.pages")):
-				year.pages[str(n)] = clock.absolute_day()
-				year.clue("ranger", "page_%d" % n)
-			_refresh_spot_rooms()
-			far.changed.emit()
-			return "Pages 1 to 8."
-		"sign":
-			year.wander_week = -1
-			var was := year.wandered.size()
-			year.call("_wander")
-			return ContentDB.lab("lab_sign_wandered") if year.wandered.size() > was else ContentDB.lab("lab_no_sign_wandered")
-		"review":
-			clock.season = 3
-			clock.day = tuning.integer("year.review_day")
-			clock.set_minute(tuning.integer("year.review_minute"))
-			year.reviews.erase(str(clock.year))
-			year.deliver_review()
-			return ContentDB.lab("lab_chief_review")
-		"status":
-			year.status = clampi(arg, 0, 4)
-			year.status_day[str(year.status)] = clock.absolute_day()
-			far.changed.emit()
-			return "Status: %s." % year.status_name()
-		"midsummer":
-			clock.season = 1
-			clock.day = tuning.integer("year.midsummer_day")
-			clock.set_minute(tuning.integer("year.heron_from") + 5)
-			_apply_seasons()
-			far.ledge_done = true
-			far.changed.emit()
-			return ContentDB.lab("lab_midsummer_night")
-		"bigfoot":
-			clock.season = 3
-			clock.day = tuning.integer("year.bigfoot_from_day")
-			clock.set_minute(1320)
-			_apply_seasons()
-			facts.erase("bigfoot")
-			outdoor_pos = year.bigfoot_pos() + Vector2(0, 8)
-			far.changed.emit()
-			return ContentDB.lab("lab_deep_winter")
-		"solstice":
-			far.shadows_read["midwinter"] = true
-			_refresh_spot_rooms()
-			return ContentDB.lab("lab_midwinter_shadow")
-	return ""
-
-
-## Settles a creature at once (its creature job finished), for F1 and tests.
-func debug_settle(c: String) -> String:
-	if not content.has("creatures", c):
-		return ContentDB.lab("lab_no_creature") % c
-	var key := str(creatures.row(c).get("job", ""))
-	if key == "":
-		return ContentDB.lab("lab_no_job")
-	if not jobs.known.has(key):
-		jobs.add(key, "given")
-	jobs.known[key]["finished"] = true
-	jobs.mark_dirty()
-	return "%s settled." % c
-
-
-func debug_far_site(site: String, what: String) -> String:
-	match what:
-		"go":
-			if in_town:
-				leave_town()
-			if is_indoors():
-				leave_building()
-			jobs.spots_done["bridge_mend"] = true
-			vehicles.update()
-			outdoor_pos = site_door(site) + Vector2(0, 1.5)
-			sites_found[site] = true
-			jobs.mark_dirty()
-			return "At %s." % site
-		"open":
-			sites_found[site] = true
-			debug_open_site(site)
-			return "Opened %s." % site
-		"dawn", "day", "dusk", "night":
-			var sun: Array = tuning.value("light.sun." + clock.season_name())
-			var m: int = {"dawn": int(sun[0]) + 10, "day": 720, "dusk": int(sun[1]) + 10, "night": 1380}[what]
-			clock.set_minute(m)
-			wildlife.refresh_creatures()
-			return "It's %s." % what
-		"turning":
-			clock.day = tuning.integer("far_sites.turning_day")
-			var sun2: Array = tuning.value("light.sun." + clock.season_name())
-			clock.set_minute(int(sun2[0]) + 10)
-			return ContentDB.lab("lab_turning_day")
-	return ""
-
-
-func debug_start_festival(id: String) -> void:
-	var r := festivals.row(id)
-	clock.season = int(r["season"])
-	clock.day = int(r["day"])
-	clock.set_minute(int(r["start"]))
-	town_open = true
-	if not in_town:
-		enter_town()
-	if town_inside != "":
-		leave_town_room()
-	festivals.attended.erase("%s:%d" % [id, clock.year])
-	festivals.joined.erase("%s:%d" % [id, clock.year])
-	var c: Array = r["center"]
-	town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5)
-	festivals.update()
-
-
-func debug_finish_upgrade() -> void:
-	if home.building == "":
-		for u: Dictionary in home.upgrades_in_order():
-			if not home.has(str(u["id"])):
-				home.building = str(u["id"])
-				break
-	home.finish_now()
-	_after_home()
-
-
-## Puts a townsperson where their routine has them now, without the walk.
-func debug_person_to_routine(person: String) -> void:
-	if not town.people.has(person):
-		town.place_everyone()
-	var at := town.routine_place(person)
-	var t: Vector2i = town.places.get(at, town.places["square_green"])
-	town.people[person] = {"pos": Vector2(t) + Vector2(0.5, 0.5), "path": [], "facing": FACING_DOWN, "goal": at}
-
-
-func debug_grow_crops() -> void:
-	garden.grow_all()
-
-
-func debug_set_weekday(day: String) -> void:
-	var want := Town.DAYS.find(day)
-	while want >= 0 and town.weekday() != day:
-		clock.start_next_day()
-
-
-# --- Phase 5b debug ---------------------------------------------------------------------
-
-## Jumps to the next full moon's dusk.
-func debug_next_full_moon() -> void:
-	clock.start_next_day()
-	while not creatures.is_full_moon_day():
-		clock.start_next_day()
-	var sun: Array = tuning.value("light.sun." + clock.season_name())
-	clock.set_minute(int(sun[1]) + 20)
-	wildlife.morning()
-	creatures.morning()
-	wildlife.refresh_creatures()
-
-
-func debug_creature_hearts(c: String, n: int) -> void:
-	creatures.points[c] = n * tuning.integer("creatures.points_per_heart")
-	creatures.changed.emit()
-	jobs.mark_dirty()
-
-
-## Finishes the current step of a creature's job (adding the job first if
-## it hasn't appeared). Returns what happened.
-func debug_creature_step(c: String) -> String:
-	var key := str(creatures.row(c).get("job", ""))
-	if not jobs.known.has(key):
-		jobs.add(key, "given")
-		return "Added " + key
-	var f := creatures.current(c)
-	if f == "":
-		return ContentDB.lab("lab_no_step")
-	var i := jobs.next_step(key)
-	var stp: Dictionary = jobs.def(key)["steps"][i]
-	var want := int(stp.get("n", 1))
-	if f == "trail":
-		creatures.trail_laid = creatures.trail_spots().size()
-		want = creatures.trail_laid
-	if f == "burrows_filled":
-		for t: Vector2i in creatures.burrows:
-			creatures.filled[t] = true
-		want = maxi(1, creatures.burrows.size())
-	if str(stp["kind"]) == "have":
-		backpack.add(str(stp["item"]), 1)
-	if f == "bell_hung":
-		creatures.bell_hung = true
-	if f == "badgers_terms" and creatures.terms == "":
-		creatures.terms = "beans"
-	facts.put(f, maxi(creatures.fact(f), want))
-	jobs.mark_dirty()
-	jobs.update(true)
-	return "Done: " + f
 
 
 # --- Site Jobs Rework (0.11.3) ------------------------------------------------------------

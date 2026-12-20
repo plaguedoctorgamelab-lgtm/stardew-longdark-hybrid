@@ -37,7 +37,7 @@ func _run() -> void:
 	main.title_screen.visible = false
 	s = main.session
 	s.save_path = "user://screenshots/save_tf.json"
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("job")
 	main._begin()
@@ -49,7 +49,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	while s.clock.weekday() != 1:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	# 1. The welcome: the mayor waiting by the town sign.
 	s.enter_town()
 	await _shot("1_welcome")

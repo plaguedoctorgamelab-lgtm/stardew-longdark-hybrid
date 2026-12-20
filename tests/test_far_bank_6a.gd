@@ -61,7 +61,7 @@ func test_only_the_mended_bridge_crosses(t: TestCase) -> void:
 	var near := Vector2i(s.world.spawn("bridge"))
 	var landing := Vector2i(s.world.spawn("landing"))
 	t.check(not _walk(s, near, landing), "the gap can't be crossed")
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	t.check(_walk(s, near, landing), "the mended bridge crosses to the landing")
 	t.equal(s.world.ground_at(_pt(s, "bridge_gap")), "boards", "boards over the gap")
 
@@ -113,8 +113,8 @@ func test_the_islands_need_the_ice(t: TestCase) -> void:
 func test_the_canoe(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_season(s, 1, 5)
-	s.debug_far_bank("bridge")
-	s.debug_far_bank("canoe")
+	s.debug.far_bank("bridge")
+	s.debug.far_bank("canoe")
 	var v := s.vehicles
 	t.equal(v.riding, "canoe", "in the canoe")
 	t.check(v.blocks(Vector2i(s.world.spawn("landing"))), "it doesn't go on land")
@@ -142,7 +142,7 @@ func test_the_canoe(t: TestCase) -> void:
 
 func test_the_cart_and_cart_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("cart")
+	s.debug.far_bank("cart")
 	var v := s.vehicles
 	t.equal(v.riding, "cart", "in the cart")
 	t.check(v.is_cart_trail(Vector2i(v.cart_pos)), "parked on cart trail: the old logging road")
@@ -174,7 +174,7 @@ func test_the_cart_and_cart_trail(t: TestCase) -> void:
 
 func test_the_toll(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	s.backpack.add("apple", 2)
 	var hearts := s.creatures.points.get("troll_badgers", 0) as int
 	var said := s.vehicles.pay_toll()
@@ -197,8 +197,8 @@ func test_the_jobs_lead_on(t: TestCase) -> void:
 
 func test_vehicles_save_and_load(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
-	s.debug_far_bank("cart")
+	s.debug.far_bank("bridge")
+	s.debug.far_bank("cart")
 	s.vehicles.leave()
 	s.vehicles.widened[Vector2i(10, 10)] = true
 	var d := s.to_dict()

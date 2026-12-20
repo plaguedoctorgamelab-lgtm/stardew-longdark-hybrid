@@ -59,11 +59,11 @@ func test_people_walk_their_routines_along_paths(t: TestCase) -> void:
 	# (off screen, people are simply where they should be).
 	var s := _session()
 	s.enter_town()
-	s.debug_set_time(16 * 60 + 20)
+	s.debug.set_time(16 * 60 + 20)
 	s.town.place_everyone()
 	var start: Vector2 = s.town.people["pip"]["pos"]
 	s.town_pos = start
-	s.debug_set_time(16 * 60 + 30)
+	s.debug.set_time(16 * 60 + 30)
 	var home: Vector2i = s.town.places["house_abernathy"]
 	for i in 600:
 		s.town.update(0.1)
@@ -76,14 +76,14 @@ func test_people_walk_their_routines_along_paths(t: TestCase) -> void:
 
 func test_keepers_stand_at_their_open_shops(t: TestCase) -> void:
 	var s := _session()
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	t.check(s.town.is_open("percolator"), "The Percolator is open on a Monday morning")
 	t.check(not s.town.is_open("casa_luna"), "Casa Luna is closed on Mondays")
 	s.town.place_everyone()
 	# 0.6.2: shops have rooms, so the keeper is inside behind the counter.
 	t.check(not s.town.shown("wren") and s.shops.people_in("percolator").has("wren"), "Wren is inside her shop, behind the counter")
 	t.check(not s.town.shown("agnes") or s.town.routine_place("agnes") == "library", "Agnes is at the library")
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	s.town.place_everyone()
 	t.check(not s.town.shown("marge"), "at night Marge is home, inside")
 

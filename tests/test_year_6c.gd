@@ -19,7 +19,7 @@ func _hold(s: GameSession, item: String) -> void:
 
 
 func _inside(s: GameSession, room: String) -> void:
-	s.debug_repair_all(room, true)
+	s.debug.repair_all(room, true)
 	s.location = room
 	s._refresh_spot_rooms()
 
@@ -50,7 +50,7 @@ func test_a_page_glints_in_a_room_and_is_taken(t: TestCase) -> void:
 
 func test_every_page_can_be_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	for r: Dictionary in s.year.page_rows():
 		var n := int(r["n"])
 		match str(r["where"]):
@@ -60,16 +60,16 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 					s.far.ledge_done = true
 				else:
 					s.sites_found[site] = true
-					s.debug_open_site(site)
+					s.debug.open_site(site)
 				t.check(s.year.page_shown(n), "page %d shows once %s is open" % [n, site])
 				s.outdoor_pos = s.year.page_pos(n)
 				t.check(s.year.interact(s.outdoor_pos, 1.5), "X takes page %d" % n)
 			"raccoon":
-				s.debug_settle("raccoons")
+				s.debug.settle("raccoons")
 				s.backpack.add("bottle_cap", 1)
 				t.check(s.year.mayor_trade("bottle_cap"), "the mayor trades page %d for a bottle cap" % n)
 			"post":
-				s.debug_settle("elves")
+				s.debug.settle("elves")
 				s.year.morning()
 			"landing":
 				t.check(s.year.page_shown(n), "page 9 shows once eight are in")
@@ -83,11 +83,11 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 
 func test_the_steps_open_after_eight_pages(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	s.outdoor_pos = s.far.spot("nose_island") + Vector2(0, 1)
 	s.year.cave()
 	t.equal(s.location, "", "not yet with no pages")
-	s.debug_year("pages")
+	s.debug.year("pages")
 	s.year.cave()
 	t.equal(s.location, Year.LANDING, "down the steps to the landing")
 	var f := (s.interiors[Year.LANDING] as InteriorLayout).find("page")
@@ -98,7 +98,7 @@ func test_the_steps_open_after_eight_pages(t: TestCase) -> void:
 
 func test_the_thermos_ends_the_last_ranger(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_year("pages")
+	s.debug.year("pages")
 	s.year.take_page(9)
 	_night(s, 3, 10)
 	s.location = Year.LANDING
@@ -179,7 +179,7 @@ func test_signs_wander_and_are_turned_back(t: TestCase) -> void:
 func test_the_elves_own_up_and_stamp_a_sign(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var list := _signs(s, 6)
-	s.debug_settle("elves")
+	s.debug.settle("elves")
 	for i in range(1, 5):
 		s.year.clue("signs", "clue_%d" % i)
 	t.check(not s.year.ask_elves(), "not before the badgers are asked")
@@ -200,7 +200,7 @@ func test_the_elves_own_up_and_stamp_a_sign(t: TestCase) -> void:
 
 func test_a_shelter_is_furnished_on_its_own(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_repair_all("hollow_giant", true)
+	s.debug.repair_all("hollow_giant", true)
 	s.enter_building("hollow_giant")
 	var item := "postcard_map"
 	s.backpack.add(item, 1)
@@ -227,9 +227,9 @@ func test_the_second_home_follows_where_you_sleep(t: TestCase) -> void:
 
 func test_the_wisp_road(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_settle("wisps")
+	s.debug.settle("wisps")
 	for sh: String in ["test_cabin", "static_tower"]:
-		s.debug_repair_all(sh, true)
+		s.debug.repair_all(sh, true)
 		s.outdoor_pos = s.door_front(sh) + Vector2(0, -0.5)
 		s.backpack.add("wisp_lantern", 1)
 		_hold(s, "wisp_lantern")
@@ -296,7 +296,7 @@ func test_the_floorboard_after_the_midwinter_shadow(t: TestCase) -> void:
 	var lay: InteriorLayout = s.interiors[Home.STATION]
 	var f := lay.find("floorboard")
 	t.check(lay.hidden.has(str(f["id"])), "hidden before the shadow")
-	s.debug_year("solstice")
+	s.debug.year("solstice")
 	t.check(not lay.hidden.has(str(f["id"])), "loose once the shadow is read")
 	s.location = Home.STATION
 	s.year.interact_inside(f)
@@ -314,7 +314,7 @@ func test_the_year_is_saved_and_old_saves_catch_up(t: TestCase) -> void:
 	t.equal(s2.year.sign_clues(), 1, "clues kept")
 	var d := s.to_dict()
 	d.erase("year")
-	s.debug_far_bank("canoe")
+	s.debug.far_bank("canoe")
 	d = s.to_dict()
 	d.erase("year")
 	var s3 := GameSession.new()

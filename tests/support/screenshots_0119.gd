@@ -42,7 +42,7 @@ func _run() -> void:
 	await _key(KEY_ENTER)
 	await _frames(30)
 	s.jobs.unlocks["catalog"] = true
-	s.debug_money(200)
+	s.debug.money(200)
 	s.sites_found["charcoal_kiln"] = true
 	s.open_catalog()
 	await _frames(10)

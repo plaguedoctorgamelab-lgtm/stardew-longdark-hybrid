@@ -34,9 +34,9 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_079.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	for it: Array in [["hot_soup", 2], ["berries", 7], ["planks", 12], ["nails", 20], ["glowcap", 1], ["painted_stone", 1], ["wool_coat", 1]]:
 		s.backpack.add(it[0], it[1])
 	s.park.money.earn(s.clock.absolute_day(), "test", 1240)

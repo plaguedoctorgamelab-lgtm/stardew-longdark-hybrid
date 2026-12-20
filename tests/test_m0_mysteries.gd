@@ -9,7 +9,7 @@ extends RefCounted
 
 func _s() -> GameSession:
 	var s := TestCase.new_session()
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.town_open = true
 	s.meet.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):

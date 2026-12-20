@@ -29,7 +29,7 @@ func _run() -> void:
 	s.set_ranger_name("Robin")
 	main._begin()
 	main.dialog.visible = false
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	if not s.is_indoors():
 		s.enter_building("ranger_station")
 	s.interior_pos = Vector2(9.5, 7.5)

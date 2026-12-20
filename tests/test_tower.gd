@@ -19,7 +19,7 @@ func _stand_at(s: GameSession, kind: String) -> void:
 
 func test_tower_is_a_shelter(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	t.check(not s.enter_building(TOWER), "locked until repaired")
 	_repair_tower(s)
 	t.check(s.enter_building(TOWER), "repaired, it opens")
@@ -37,7 +37,7 @@ func test_tower_is_a_shelter(t: TestCase) -> void:
 	s.jobs.unlocks["tower_forecast"] = true
 	s.interact()
 	t.equal(heard.size(), 1, "with it fitted, the tower radio gives the forecast")
-	s.debug_add_item("firewood", 1)
+	s.debug.add_item("firewood", 1)
 	t.check(s.feed_stove(), "the stove lights")
 	t.check(s.needs_context()["stove_lit"], "and warms the room")
 	var asked := []
@@ -54,13 +54,13 @@ func test_tower_is_a_shelter(t: TestCase) -> void:
 func test_tower_survey(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_repair_tower(s)
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	s.enter_building(TOWER)
-	s.debug_force_weather("clear")
-	s.debug_set_time(23 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(23 * 60)
 	t.check(not s.start_survey(), "no survey in the dark")
-	s.debug_set_time(10 * 60)
-	s.debug_wipe_map()
+	s.debug.set_time(10 * 60)
+	s.debug.wipe_map()
 	t.check(s.start_survey(), "the cab survey starts by day")
 	s.pass_minutes(s.tuning.integer("map.survey_minutes"))
 	var r := s.tuning.num("map.tower_radius")
@@ -72,12 +72,12 @@ func test_tower_survey(t: TestCase) -> void:
 
 func test_collapse_wakes_in_the_nearest_shelter(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	s.collapse()
 	t.check(s.location != TOWER, "a run-down tower is no shelter")
 	_repair_tower(s)
 	s.leave_building()
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	var texts := []
 	s.collapsed.connect(func(text: String) -> void: texts.append(text))
 	s.collapse()
@@ -107,7 +107,7 @@ func test_rumors_from_jobs(t: TestCase) -> void:
 	s.map.mark_landmark(TOWER)
 	t.check(not (ids.call() as Array).has(s.content.text("landmark_hint_static_tower")), "mapped, the rumor goes")
 	_repair_tower(s)
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	s.enter_building(TOWER)
 	_stand_at(s, "note_board")
 	var text := s.read_note_board()
@@ -121,7 +121,7 @@ func test_rumors_from_jobs(t: TestCase) -> void:
 
 func test_debug_repairs_the_tower(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_repair_all(TOWER, true)
+	s.debug.repair_all(TOWER, true)
 	t.check(s.structures.is_open(TOWER), "the debug panel can repair the tower")
-	s.debug_repair_all(TOWER, false)
+	s.debug.repair_all(TOWER, false)
 	t.check(not s.structures.is_open(TOWER), "and undo it")

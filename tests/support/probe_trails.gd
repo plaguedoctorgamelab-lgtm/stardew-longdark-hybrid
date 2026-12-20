@@ -9,7 +9,7 @@ func _initialize() -> void:
 	var s := GameSession.new()
 	s.save_path = "user://probe_save2.json"
 	s.new_game(777)
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		s.jobs.work_spot(id)
 	s.backpack.add("axe")
@@ -19,7 +19,7 @@ func _initialize() -> void:
 	s.park.put_thing(m, "trash_can")
 	s.jobs.update(true)
 	for site in ["old_cabin", "outlook"]:
-		s.debug_open_site(site)
+		s.debug.open_site(site)
 	s.jobs.update(true)
 	_show(s, "after cabin+outlook")
 	# Clear what the pond trail job asks for, then dig each gap.
@@ -87,7 +87,7 @@ func _initialize() -> void:
 			near = dd
 			nt = x
 	print("closest of pond-net to gap2b: ", nt, " d=", near, " pond door ", s.site_door("kettle_pond"))
-	s.debug_open_site("kettle_pond")
+	s.debug.open_site("kettle_pond")
 	s.jobs.update(true)
 	_clear_step(s, "stake_west", 1)
 	_clear_step(s, "stake_east", 1)
@@ -108,7 +108,7 @@ func _initialize() -> void:
 		for d: Vector2i in [Vector2i(r, 0), Vector2i(-r, 0), Vector2i(0, r), Vector2i(0, -r)]:
 			var t := Vector2i(ms) + d
 			if not put and s.place_problem(t, "cairn") == "":
-				put = s.debug_put_up(t, "cairn", "")
+				put = s.debug.put_up(t, "cairn", "")
 				print("cairn at ", t, " ok ", put)
 	s.jobs.update(true)
 	_show(s, "cairn up")
@@ -123,7 +123,7 @@ func _initialize() -> void:
 			if not s.world.is_solid(Vector2i(p0 + off)):
 				s.outdoor_pos = p0 + off
 				break
-		s.debug_spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
+		s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
 		s.interact()
 		print("pond mapped after X: ", s.map.is_landmark_mapped("kettle_pond"), " pending ", s.pending_confirm)
 	# A sign naming the pond, put up as a player would: face a tile beside
@@ -160,7 +160,7 @@ func _clear_step(s: GameSession, job: String, i: int) -> void:
 	var stp: Dictionary = s.jobs.def(job)["steps"][i]
 	var tg := s.jobs._clear_targets(stp)
 	for t: Vector2i in tg["tiles"]:
-		s.debug_clear_obstacle(t)
+		s.debug.clear_obstacle(t)
 	for sp: String in tg["spots"]:
 		s.jobs.spots_done[sp] = true
 	print("cleared ", job, " ", (tg["tiles"] as Array).size(), " tiles, ", (tg["spots"] as Array).size(), " spots")
@@ -211,9 +211,9 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 			# Step round: dig the tiles beside it.
 			for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 1), Vector2i(-1, 1)]:
 				if not s.world.is_solid(t + d) and s.world.object_at(t + d) == "":
-					s.debug_dig(t + d)
+					s.debug.dig(t + d)
 			continue
-		s.debug_dig(t)
+		s.debug.dig(t)
 	if not s.trail_joins(a, b, 6):
 		# Route round whatever is in the way, the shortest open walk.
 		var prev := {a: a}
@@ -241,7 +241,7 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 		if prev.has(b):
 			var t3 := b
 			while t3 != a:
-				s.debug_dig(t3)
+				s.debug.dig(t3)
 				t3 = prev[t3]
 		print("   routed: ", prev.has(b))
 	print(gname, " a=", a, " b=", b, " tiles=", tiles.size(), " blocked=", blocked, " joins=", s.trail_joins(a, b, 6), " check=", s.jobs._check_dig({"gap": gname}))

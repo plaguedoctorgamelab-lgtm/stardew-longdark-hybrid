@@ -5,7 +5,7 @@ extends RefCounted
 
 
 func _outdoors_on_grass(s: GameSession) -> void:
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.outdoor_pos += Vector2(4, 3)
 	s.facing = GameSession.FACING_RIGHT
 
@@ -42,9 +42,9 @@ func test_axe_and_bedroll_in_station_chest(t: TestCase) -> void:
 func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_outdoors_on_grass(s)
-	s.debug_add_item("bedroll")
+	s.debug.add_item("bedroll")
 	t.check(not s.make_camp(), "no camp without firewood")
-	s.debug_add_item("firewood", 2)
+	s.debug.add_item("firewood", 2)
 	s.enter_building("ranger_station")
 	t.check(not s.make_camp(), "no camp indoors")
 	s.leave_building()
@@ -54,7 +54,7 @@ func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 	t.check(s.campfire_lit(), "the fire is lit")
 	t.equal(s.camp["fire"], s.camp["bed"] + Vector2i(1, 0), "the fire is in front of the bedroll")
 	# Water is not a camp site.
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	var ford := Vector2i(-1, -1)
 	for p in s.world.route("fork"):
 		if s.world.ground_at(Vector2i(p)) == "shallows":
@@ -67,8 +67,8 @@ func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_outdoors_on_grass(s)
-	s.debug_add_item("bedroll")
-	s.debug_add_item("firewood")
+	s.debug.add_item("bedroll")
+	s.debug.add_item("firewood")
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "bedroll":
 			s.selected_slot = i
@@ -79,11 +79,11 @@ func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
 func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_outdoors_on_grass(s)
-	s.debug_add_item("bedroll")
-	s.debug_add_item("firewood", 3)
+	s.debug.add_item("bedroll")
+	s.debug.add_item("firewood", 3)
 	s.make_camp()
-	s.debug_set_time(22 * 60)
-	s.debug_force_weather("overcast")
+	s.debug.set_time(22 * 60)
+	s.debug.force_weather("overcast")
 	var ctx := s.needs_context()
 	t.check(ctx["campfire"], "beside the lit fire")
 	var with_fire := s.needs.warmth_delta(ctx)
@@ -92,7 +92,7 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 	s.outdoor_pos += Vector2(6, 0)
 	t.check(not s.needs_context()["campfire"], "no warmth away from the fire")
 	s.outdoor_pos -= Vector2(6, 0)
-	s.debug_set_time(8 * 60)
+	s.debug.set_time(8 * 60)
 	s.pass_minutes(s.tuning.integer("camp.fire_minutes_per_firewood"))
 	t.check(not s.campfire_lit(), "the fire burns out")
 	t.check(s.feed_campfire(), "more wood relights it")
@@ -101,14 +101,14 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 
 func test_sleep_at_camp(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	s.outdoor_pos += Vector2(-3, 1)
 	s.facing = GameSession.FACING_RIGHT
-	s.debug_add_item("bedroll")
-	s.debug_add_item("firewood", 2)
+	s.debug.add_item("bedroll")
+	s.debug.add_item("firewood", 2)
 	t.check(s.make_camp(), "camp beside the run-down cabin")
-	s.debug_set_time(21 * 60)
-	s.debug_set_needs(40, 30)
+	s.debug.set_time(21 * 60)
+	s.debug.set_needs(40, 30)
 	var day := s.clock.day
 	var saves := s.save_count
 	var bed: Vector2i = s.camp["bed"]
@@ -127,7 +127,7 @@ func test_sleep_at_camp(t: TestCase) -> void:
 	t.equal(s.backpack.count("bedroll"), 1, "the bedroll is back in the backpack")
 	# Camp sleep never lowers energy or warmth.
 	s.camp = {"bed": bed, "fire": bed + Vector2i(0, 1), "fire_minutes": 0}
-	s.debug_set_needs(260, 95)
+	s.debug.set_needs(260, 95)
 	s.camp_sleep()
 	t.equal(s.needs.energy, 260.0, "energy kept when already higher")
 
@@ -149,8 +149,8 @@ func test_chop_tree_for_firewood(t: TestCase) -> void:
 	var tree := _near_tree(s)
 	t.check(tree.x > 0, "found a tree")
 	t.equal(s.chop().get("ok", false), false, "no chopping without an axe")
-	s.debug_add_item("axe")
-	s.debug_set_needs(200, 100)
+	s.debug.add_item("axe")
+	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
 	var res := s.chop()
 	t.check(res["ok"], "chopped")
@@ -165,7 +165,7 @@ func test_chop_tree_for_firewood(t: TestCase) -> void:
 
 func test_dead_landmark_tree_is_not_choppable(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("axe")
+	s.debug.add_item("axe")
 	var dead := s.world.r1(243, 96)
 	t.equal(s.world.object_at(dead), "tree_dead", "the dead tree at the fork")
 	s.outdoor_pos = Vector2(dead) + Vector2(-0.5, 0.5)
@@ -176,7 +176,7 @@ func test_dead_landmark_tree_is_not_choppable(t: TestCase) -> void:
 
 func test_stumps_regrow_and_save(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("axe")
+	s.debug.add_item("axe")
 	var tree := _near_tree(s)
 	s.chop()
 	t.check(s.chopped.has(tree), "stump recorded")
@@ -186,11 +186,11 @@ func test_stumps_regrow_and_save(t: TestCase) -> void:
 	t.equal(again.load_game(), "", "loaded")
 	t.check(again.chopped.has(tree) and not again.world.is_solid(tree), "the stump survives save and load")
 	var days := s.tuning.integer("axe.regrow_days")
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	for i in days - 1:
-		s.debug_skip_day()
+		s.debug.skip_day()
 	t.check(s.chopped.has(tree), "still a stump before %d days" % days)
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.check(not s.chopped.has(tree), "regrown after %d days" % days)
 	t.check(s.world.is_solid(tree), "the tree is solid again")
 
@@ -200,15 +200,15 @@ func test_stumps_regrow_and_save(t: TestCase) -> void:
 ## where trail had been dug over it, covering the trail and blocking it.
 func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("axe")
+	s.debug.add_item("axe")
 	var tree := _near_tree(s)
 	s.chop()
 	t.check(s.can_dig(tree), "the stump's ground can be dug")
-	s.debug_dig(tree)
+	s.debug.dig(tree)
 	t.check(s.dug.has(tree), "trail dug over the stump")
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	for i in s.tuning.integer("axe.regrow_days") + 2:
-		s.debug_skip_day()
+		s.debug.skip_day()
 	t.equal(s.world.ground_at(tree), "trail", "the trail is still there")
 	t.check(not s.world.is_solid(tree), "and nothing grew on it: it can be walked")
 	t.check(s.chopped.has(tree), "the stump stays a stump under the trail")
@@ -218,10 +218,10 @@ func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
 ## trail: on load the trail is clear again.
 func test_dug_trail_under_a_regrown_tree_is_cleared_on_load(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("axe")
+	s.debug.add_item("axe")
 	var tree := _near_tree(s)
 	s.chop()
-	s.debug_dig(tree)
+	s.debug.dig(tree)
 	s._set_chopped(tree, -1)   # the old regrow, as it happened before the fix
 	t.check(s.world.is_solid(tree), "the old save: a tree over the trail")
 	s.save_game()
@@ -241,15 +241,15 @@ func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:
 	t.equal(int(need["planks"]), 8, "every plank for the four parts")
 	t.equal(int(need["nails"]), 20, "and the nails")
 	t.equal(int(need["hammer"]), 1, "and the hammer")
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	s.map.mark_landmark("test_cabin")
-	s.debug_drain(false, false)
-	s.debug_add_item("planks", 2)
-	s.debug_add_item("nails", 4)
+	s.debug.drain(false, false)
+	s.debug.add_item("planks", 2)
+	s.debug.add_item("nails", 4)
 	s.hammer()
 	t.equal(int(s.jobs.needs("open_cabin")["planks"]), 6, "door planks no longer needed once begun")
 	for step in ["door", "walls", "roof", "window"]:
-		s.debug_cabin_step(step, true)
+		s.debug.cabin_step(step, true)
 	s.jobs.update(true)
 	var rep := -1
 	for i in (s.jobs.def("open_cabin")["steps"] as Array).size():

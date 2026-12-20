@@ -18,11 +18,11 @@ func _station(s: GameSession) -> void:
 
 
 func _camp(s: GameSession) -> bool:
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.outdoor_pos += Vector2(4, 3)
 	s.facing = GameSession.FACING_RIGHT
-	s.debug_add_item("bedroll")
-	s.debug_add_item("firewood", 1)
+	s.debug.add_item("bedroll")
+	s.debug.add_item("firewood", 1)
 	return s.make_camp()
 
 
@@ -122,7 +122,7 @@ func test_never_spoils(t: TestCase) -> void:
 	var p0 := s.home.pantry.to_array()
 	var b0 := s.backpack.count("soup_tomato")
 	for d in 20:
-		s.debug_skip_day()
+		s.debug.skip_day()
 	t.equal(s.home.pantry.to_array(), p0, "the pantry is as it was")
 	t.equal(s.backpack.count("soup_tomato"), b0, "the pack too")
 
@@ -283,7 +283,7 @@ func test_daily_dishes(t: TestCase) -> void:
 		soups[str(offered[0]["id"])] = true
 		var rosa := s.shops.buy_options("casa_luna").filter(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("here:rosa_special_"))
 		t.equal(rosa.size(), 1, "one special a day")
-		s.debug_skip_day()
+		s.debug.skip_day()
 	t.check(soups.size() >= 3, "it changes (%d kinds)" % soups.size())
 
 
@@ -300,7 +300,7 @@ func test_rosa_bigger_plate(t: TestCase) -> void:
 ## Prepared meals heat at a stove or fire; staples are for cooking; boxes open.
 func test_heat_open_and_staples(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.backpack.add("prep_lasagna", 1)
 	t.check(not s.eat("prep_lasagna"), "cold: not out here")
 	t.equal(s.backpack.count("prep_lasagna"), 1, "kept")
@@ -322,7 +322,7 @@ func test_heat_open_and_staples(t: TestCase) -> void:
 ## The stove's recipes stay off a campfire; the campfire's work anywhere with fire.
 func test_stove_and_campfire_recipes(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_unlock_recipes()
+	s.debug.unlock_recipes()
 	t.check(_camp(s), "a camp fire")
 	var at_fire := s.recipes_at("fire").map(func(r: Dictionary) -> String: return str(r["id"]))
 	t.check(not at_fire.has("vegetable_soup"), "no stove soup at camp")

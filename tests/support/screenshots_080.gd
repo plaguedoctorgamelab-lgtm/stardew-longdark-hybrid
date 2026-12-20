@@ -44,10 +44,10 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_080.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.clock.season = 1
-	s.debug_set_time(int((s.tuning.value("light.sun.summer") as Array)[1]) - 20)
+	s.debug.set_time(int((s.tuning.value("light.sun.summer") as Array)[1]) - 20)
 	s.pet.choose("dog")
 	s.pet.offered = true
 	s.recipes_new.clear()
@@ -76,7 +76,7 @@ func _run() -> void:
 	await _shot("5_guide_cousins")
 	main.open_tab("")
 	# Night: moonflowers and a night path.
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	if not s.wildlife.paths.is_empty():
 		var p: Dictionary = s.wildlife.paths[0]
 		s.outdoor_pos = Vector2(p["spot"]) + Vector2(-3, 1.5)
@@ -85,7 +85,7 @@ func _run() -> void:
 		s.outdoor_pos = Vector2(s.wildlife.flowers[0]) + Vector2(-2, 1)
 		await _shot("7_moonflower")
 	# The pet at home by the station door, and the letter that offers it.
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	s.pet.along = false
 	s.pet.pos = s.pet.home_spot()
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)

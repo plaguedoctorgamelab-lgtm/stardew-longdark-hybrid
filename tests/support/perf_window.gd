@@ -24,12 +24,12 @@ func _run() -> void:
 	s.save_path = "user://perf_save.json"
 	s.new_game(99)
 	main._begin()
-	s.debug_drain(false, false)
-	s.debug_force_weather("rain")
-	s.debug_set_time(17 * 60)
+	s.debug.drain(false, false)
+	s.debug.force_weather("rain")
+	s.debug.set_time(17 * 60)
 	s.tuning.set_value("movement.trail_speed_tiles", 13.5)
 	for o: Array in s.world.meta.get("obstacles_on_routes", []):
-		s.debug_clear_obstacle(Vector2i(int(o[0]), int(o[1])))
+		s.debug.clear_obstacle(Vector2i(int(o[0]), int(o[1])))
 	var route := s.world.route("bridge")
 	s.outdoor_pos = route[0]
 	main.world_view.reset_chunks()

@@ -26,14 +26,14 @@ func _can_near_gate(s: GameSession) -> Vector2i:
 func test_bathrooms_get_dirty_and_clean(t: TestCase) -> void:
 	var s := _park()
 	s.clock.season = 1   # summer: the first spring wears at half (tracker #190)
-	s.debug_build("gate_bathroom")
+	s.debug.build("gate_bathroom")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)
 	s.park.sim_minute = 480.0
 	s.park.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 92.0, "two visits, 4 each")
-	s.debug_set_clean("gate_bathroom", 30)
+	s.debug.set_clean("gate_bathroom", 30)
 	t.equal(s.park.bath_state("gate_bathroom"), "grubby", "below 40 is grubby")
-	s.debug_set_clean("gate_bathroom", 10)
+	s.debug.set_clean("gate_bathroom", 10)
 	t.equal(s.park.bath_state("gate_bathroom"), "filthy", "below 15 is filthy")
 	s.park.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 10.0, "visitors avoid a filthy bathroom")
@@ -55,7 +55,7 @@ func test_trash_cans_and_litter(t: TestCase) -> void:
 	p["pos"] = Vector2(s.park.gate_node()) + Vector2(0.5, 0.5)
 	s.park._drop_trash(p, "gate")
 	t.equal(int(s.park.things[can]["trash"]), 5, "trash in the can")
-	s.debug_set_can(can, 20)
+	s.debug.set_can(can, 20)
 	p["trash"] = 40
 	s.tuning.set_value("upkeep.litter_chance", 1.0)
 	s.park._drop_trash(p, "gate")
@@ -90,17 +90,17 @@ func test_mess_and_badgers(t: TestCase) -> void:
 	for i in 8:
 		s.park.litter[s.park.gate_node() + Vector2i(3 + i, 3)] = 0
 	t.check(s.park.messy("gate"), "the gate is messy")
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.badgers.size(), 0, "no badger after one night")
 	var signs_before := JSON.stringify(s.land_to_dict()["placed"])
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.badgers.size(), 1, "one comes after two nights of mess")
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.badgers.filter(func(b: Dictionary) -> bool: return str(b["place"]) == "gate").size(), 1, "never two at a site")
 	t.equal(JSON.stringify(s.land_to_dict()["placed"]), signs_before, "badgers never touch a sign")
 	s.shoo_badger(0)
 	t.equal(s.park.badger_near(Vector2(s.park.badgers[0]["tile"]), 3.0), -1, "shooed for the day")
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.check(s.park.badgers[0]["away_until"] <= s.clock.absolute_day(), "back the next day, the mess remains")
 	for tile: Vector2i in s.park.litter.keys():
 		s.pick_litter(tile)
@@ -110,17 +110,17 @@ func test_mess_and_badgers(t: TestCase) -> void:
 func test_never_more_than_three_badgers(t: TestCase) -> void:
 	var s := _park()
 	for place: String in ["gate", "old_cabin", "outlook", "kettle_pond"]:
-		s.debug_send_badger(place)
+		s.debug.send_badger(place)
 	t.equal(s.park.badgers.size(), 3, "three at most")
 
 
 func test_badger_mischief(t: TestCase) -> void:
 	var s := _park()
-	s.debug_build("gate_bathroom")
-	s.debug_build("gate_picnic")
+	s.debug.build("gate_bathroom")
+	s.debug.build("gate_picnic")
 	var can := _can_near_gate(s)
-	s.debug_set_can(can, 10)
-	s.debug_send_badger("gate")
+	s.debug.set_can(can, 10)
+	s.debug.send_badger("gate")
 	var b: Dictionary = s.park.badgers[0]
 	t.check(s.park.do_mischief(b, "tip_can"), "a can tipped")
 	t.check(bool(s.park.things[can]["tipped"]), "tipped over")
@@ -141,7 +141,7 @@ func test_badger_mischief(t: TestCase) -> void:
 	t.check(not s.park.net.has(hole), "and off the network")
 	s.outdoor_pos = Vector2(hole) + Vector2(0.5, 1.5)
 	s.facing = GameSession.FACING_UP
-	s.debug_add_item("shovel")
+	s.debug.add_item("shovel")
 	s.dig()
 	t.equal(s.world.ground_at(hole), "trail", "the shovel fills it in")
 	t.check(s.park.net.has(hole), "back on the network")
@@ -154,7 +154,7 @@ func test_lost_and_found(t: TestCase) -> void:
 	s.park.advance_to(540.0)
 	var heard := []
 	s.park.note.connect(func(x: String) -> void: heard.append(x))
-	t.check(s.debug_lose_party(), "a party is lost")
+	t.check(s.debug.lose_party(), "a party is lost")
 	t.check(not heard.is_empty(), "announced")
 	t.check(not s.lost_hint().is_empty(), "a circle on the map")
 	t.check(s.use_radio()[-1].contains(s.park.party_name(p)), "on the radio")
@@ -177,7 +177,7 @@ func test_unfound_party_turns_up_at_6(t: TestCase) -> void:
 	s.park.sim_minute = 480.0
 	var p := s.park.spawn("day_hiker", 2)
 	s.park.advance_to(540.0)
-	s.debug_lose_party()
+	s.debug.lose_party()
 	s.sleep()
 	t.check(s.park.party(int(p["id"])).is_empty(), "home safe by morning")
 	t.check(s.park.lost.is_empty(), "nobody lost")
@@ -185,8 +185,8 @@ func test_unfound_party_turns_up_at_6(t: TestCase) -> void:
 
 func test_staff(t: TestCase) -> void:
 	var s := _park()
-	s.debug_build("gate_bathroom")
-	s.debug_set_clean("gate_bathroom", 20)
+	s.debug.build("gate_bathroom")
+	s.debug.set_clean("gate_bathroom", 20)
 	var cust := ""
 	var crew := ""
 	s.park.board = s.content.ids("staff_people")
@@ -202,18 +202,18 @@ func test_staff(t: TestCase) -> void:
 	t.check((s.park.staff[0]["assigned"] as Array).has("gate_bathroom"), "the custodian takes the bathroom")
 	for i in 3:
 		s.park.litter[s.park.gate_node() + Vector2i(3 + i, 4)] = 0
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 100.0, "the custodian cleaned it")
 	t.equal(s.park.litter.size(), 0, "the trail crew picked up the litter")
-	s.debug_money(-s.park.money.wallet)
+	s.debug.money(-s.park.money.wallet)
 	s.park._pay_wages()
 	t.equal(s.park.money.wallet, 0, "no debt")
 	t.check(bool(s.park.staff[0]["off"]) and bool(s.park.staff[1]["off"]), "unpaid staff take the week off")
-	s.debug_set_clean("gate_bathroom", 20)
-	s.debug_skip_day()
+	s.debug.set_clean("gate_bathroom", 20)
+	s.debug.skip_day()
 	t.check(float(s.park.pads["gate_bathroom"]["clean"]) <= 20.0, "and do no work")
 	t.equal(s.park.staff.size(), 2, "but nobody quits")
-	s.debug_money(1000)
+	s.debug.money(1000)
 	s.park._pay_wages()
 	t.check(not bool(s.park.staff[0]["off"]) and not bool(s.park.staff[1]["off"]), "paid, they come back")
 	t.check(s.park.let_go(cust) != "", "let go with a kind word")
@@ -221,10 +221,10 @@ func test_staff(t: TestCase) -> void:
 
 func test_cards_come_from_what_happened(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.cards.size(), 0, "no visitors, no cards")
 	s.park.events = [{"type": "bench", "place": "outlook"}, {"type": "want_picnic", "place": "old_cabin"}]
-	s.debug_skip_day()
+	s.debug.skip_day()
 	t.equal(s.park.cards.size(), 2, "one card for each happening")
 	for c: Dictionary in s.park.cards:
 		var ok := false
@@ -240,15 +240,15 @@ func test_cards_come_from_what_happened(t: TestCase) -> void:
 
 func test_the_chief_writes(t: TestCase) -> void:
 	var s := _park()
-	s.debug_skip_to_week_end()
+	s.debug.skip_to_week_end()
 	t.check(not s.park.letters.is_empty(), "a weekly report on the seventh morning")
 	t.check(s.park.letters.any(func(l: Dictionary) -> bool: return str(l["text"]).begins_with("WEEKLY REPORT")), "it is the report")
-	s.debug_build("gate_bathroom")
-	s.debug_set_clean("gate_bathroom", 0)
+	s.debug.build("gate_bathroom")
+	s.debug.set_clean("gate_bathroom", 0)
 	var grumbles := 0
 	for i in 14:
 		var n := s.park.letters.size()
-		s.debug_skip_day()
+		s.debug.skip_day()
 		for l: Dictionary in s.park.letters.slice(n):
 			if str(l["text"]).contains(s.park.place_name("gate")) and str(l["text"]).begins_with("Ranger, I've had a letter"):
 				grumbles += 1
@@ -261,10 +261,10 @@ func test_the_chief_writes(t: TestCase) -> void:
 func test_full_park_saves_exactly(t: TestCase) -> void:
 	var s := _park()
 	s.clock.season = 1
-	s.debug_build("gate_bathroom")
+	s.debug.build("gate_bathroom")
 	_can_near_gate(s)
-	s.debug_send_badger("gate")
-	s.debug_skip_day()
+	s.debug.send_badger("gate")
+	s.debug.skip_day()
 	s.park.advance_to(700.0)
 	s.save_game()
 	var saved := JSON.stringify(s.to_dict())
@@ -277,13 +277,13 @@ func test_full_park_saves_exactly(t: TestCase) -> void:
 
 func test_unattended_month(t: TestCase) -> void:
 	var s := _park()
-	s.debug_build("gate_bathroom")
-	s.debug_build("gate_picnic")
+	s.debug.build("gate_bathroom")
+	s.debug.build("gate_picnic")
 	_can_near_gate(s)
 	var low := s.park.money.wallet
 	for i in 28:
 		s.park.advance_to(1560.0)
-		s.debug_skip_day()
+		s.debug.skip_day()
 		low = mini(low, s.park.money.wallet)
 		t.check(s.park.visitors_in_park() <= 80, "day %d: under the cap" % i)
 	t.check(low >= 0, "the wallet never below zero")

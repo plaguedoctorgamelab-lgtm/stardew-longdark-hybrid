@@ -39,7 +39,7 @@ func _run() -> void:
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	s.enter_building("ranger_station")
 	main._on_location_changed(s.location)
 	s.interior_pos = Vector2(5.5, 6.5)

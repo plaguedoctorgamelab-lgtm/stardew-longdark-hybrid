@@ -13,7 +13,7 @@ func _load(n: int) -> GameSession:
 ## her, holding a moonflower she likes.
 func _at_hester(t: TestCase) -> GameSession:
 	var s := _load(143)
-	s.debug_set_time(15 * 60)
+	s.debug.set_time(15 * 60)
 	if not s.in_town:
 		s.enter_town()
 	s.enter_town_room(Bookshop.PLACE)

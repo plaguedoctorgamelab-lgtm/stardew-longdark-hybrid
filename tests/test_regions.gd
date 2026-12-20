@@ -102,7 +102,7 @@ func test_a_site_opens_itself_when_found(t: TestCase) -> void:
 func test_a_site_waits_for_its_pieces(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for step: String in ["find", "map", "reach", "sign", "settle"]:
-		s.debug_site_step("picnic_terraces", step, true)
+		s.debug.site_step("picnic_terraces", step, true)
 	t.check(not s.site_ready("picnic_terraces"), "the terraces can't open before their walls and tables")
 	s.jobs.spots_done["terrace_walls"] = true
 	t.check(not s.site_ready("picnic_terraces"), "nor with only the walls")
@@ -134,11 +134,11 @@ func test_the_hum_stones(t: TestCase) -> void:
 	var msgs := []
 	s.message.connect(func(x: String) -> void: msgs.append(x))
 	s.clock.minute = 720
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	s.regions._strike(0)
 	t.check(str(msgs[-1]) == s.content.text("rg_hum_quiet"), "quiet on a clear day")
 	s.clock.minute = 1380
-	s.debug_force_weather("rain")
+	s.debug.force_weather("rain")
 	t.check(s.regions.humming(), "a rainy night: they hum")
 	# A wrong stone first starts it over.
 	s.regions._strike(s.regions.stone_with_pitch(3))
@@ -158,7 +158,7 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("rg_fire_road"), "not until the meadows' sites are open")
 	for id: String in NEW_SITES:
-		s.debug_open_site(id)
+		s.debug.open_site(id)
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("rg_fire_road"), "all four open: the Chief asks for the fire road")
 	t.check(s.jobs.spot_shown("fire_road_key"), "the flat stone by the woodpile")

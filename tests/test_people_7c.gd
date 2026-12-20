@@ -17,7 +17,7 @@ func _full() -> GameSession:
 func _friends(s: GameSession, people: Array, hearts: int = 4) -> void:
 	for p: String in people:
 		s.town.met[p] = true
-		s.debug_set_hearts(p, hearts)
+		s.debug.set_hearts(p, hearts)
 
 
 func _talk_text(s: GameSession, person: String) -> String:
@@ -137,11 +137,11 @@ func test_the_first_day_off_has_an_invitation(t: TestCase) -> void:
 func test_first_names_for_friends_and_on_the_day_off(t: TestCase) -> void:
 	var s := _full()
 	s.town.met["dot"] = true
-	s.debug_set_hearts("dot", 1)
+	s.debug.set_hearts("dot", 1)
 	t.check(not s.people.uses_first_name("dot"), "an acquaintance says Ranger")
-	s.debug_set_hearts("dot", 4)
+	s.debug.set_hearts("dot", 4)
 	t.check(s.people.uses_first_name("dot"), "a close friend uses the name")
-	s.debug_set_hearts("dot", 1)
+	s.debug.set_hearts("dot", 1)
 	s.wellbeing.debug_day_off_today(true)
 	t.check(s.people.uses_first_name("dot"), "everyone does on the day off")
 	var j := TestCase.new_session()

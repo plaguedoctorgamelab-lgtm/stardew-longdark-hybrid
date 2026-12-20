@@ -41,7 +41,7 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_4b.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.town_open = true
 	for r: Dictionary in s.content.rows("townsfolk"):
@@ -49,7 +49,7 @@ func _run() -> void:
 	s.park.money.earn(s.clock.absolute_day(), "test", 6000)
 	# The festivals, each in the square.
 	for id: String in ["lantern_night", "midsummer", "samhain", "big_foot_supper"]:
-		s.debug_start_festival(id)
+		s.debug.start_festival(id)
 		var c: Array = s.festivals.row(id)["center"]
 		s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)
 		main._on_location_changed(s.location)
@@ -66,7 +66,7 @@ func _run() -> void:
 	s.leave_town()
 	s.clock.season = 1
 	s.clock.day = 3
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	var crops := ["seeds_tomato", "seeds_beans", "seeds_corn"]
 	for y in s.garden.size.y:
 		for x in s.garden.size.x:
@@ -82,12 +82,12 @@ func _run() -> void:
 	s.outdoor_pos = Vector2(s.garden.origin) + Vector2(3.5, 7.2)
 	main._on_location_changed(s.location)
 	await _shot("3_garden")
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)
 	main._on_location_changed(s.location)
 	await _shot("4_shipshape")
-	s.debug_finish_upgrade()
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
+	s.debug.finish_upgrade()
 	main._on_location_changed(s.location)
 	await _shot("5_two_rooms")
 	# Inside, decorated, with a piece held over the floor.
@@ -121,12 +121,12 @@ func _run() -> void:
 	await _shot("6_decorated")
 	# A heart event under way (lab only: a spoiler).
 	s.leave_building()
-	s.debug_set_hearts("gus", 2)
-	s.debug_set_time(10 * 60)
-	s.debug_set_weekday("mon")
+	s.debug.set_hearts("gus", 2)
+	s.debug.set_time(10 * 60)
+	s.debug.set_weekday("mon")
 	s.enter_town()
 	s.enter_town_room("carpentry")
 	main._on_location_changed(s.location)
-	s.debug_play_event("he_gus_2")
+	s.debug.play_event("he_gus_2")
 	await _shot("9_event_spoiler")
 	quit(0)

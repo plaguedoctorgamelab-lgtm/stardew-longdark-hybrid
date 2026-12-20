@@ -9,7 +9,7 @@ func _fd() -> GameSession:
 			DirAccess.remove_absolute("user://test_saves/" + f)
 	var s := TestCase.new_first_days_session()
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	return s
 
 
@@ -71,7 +71,7 @@ func _chain(s: GameSession) -> void:
 func _survey_at(s: GameSession, p: Vector2) -> void:
 	s.location = ""
 	s.outdoor_pos = p
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.start_survey()
 	for i in 60:
 		if s.survey_steps_left == 0:
@@ -321,7 +321,7 @@ func test_quitting_saves_exactly(t: TestCase) -> void:
 	_firewood(s)
 	s.location = ""
 	s.outdoor_pos = Vector2(40.3, 1441.7)
-	s.debug_set_time(21 * 60 + 40)
+	s.debug.set_time(21 * 60 + 40)
 	s.selected_slot = 2
 	s.save_game()   # what quitting (pause menu or window) does
 	var s2 := TestCase.new_first_days_session()

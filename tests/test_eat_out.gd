@@ -7,7 +7,7 @@ func _in(t: TestCase, place: String, minute: int) -> GameSession:
 	var s := TestCase.new_session()
 	s.park.money.wallet = 1000
 	s.open_town()
-	s.debug_set_time(minute)
+	s.debug.set_time(minute)
 	s.enter_town()
 	s.enter_town_room(place)
 	t.equal(s.town_inside, place, "in " + place)
@@ -43,13 +43,13 @@ func test_percolator_morning_hour(t: TestCase) -> void:
 func test_which_picture(t: TestCase) -> void:
 	var s := _in(t, "casa_luna", 12 * 60)
 	t.equal(s.pastimes.meal_picture("casa_luna"), "eat_casa_luna_lunch", "Casa Luna at noon: lunch")
-	s.debug_set_time(18 * 60)
+	s.debug.set_time(18 * 60)
 	t.equal(s.pastimes.meal_picture("casa_luna"), "eat_casa_luna_supper", "at six: supper")
-	s.debug_set_time(13 * 60)
+	s.debug.set_time(13 * 60)
 	t.equal(s.pastimes.meal_picture("moose_beaver"), "eat_mb_lunch", "Moose & Beaver by day")
-	s.debug_set_time(22 * 60)
+	s.debug.set_time(22 * 60)
 	t.equal(s.pastimes.meal_picture("moose_beaver"), "mb_booth_night", "after dark: the booth at night")
-	s.debug_set_time(14 * 60)
+	s.debug.set_time(14 * 60)
 	var p := s.pastimes.meal_picture("percolator")
 	t.check(p in ["eat_takeaway_bench", "eat_percolator_cold"], "the Percolator in the afternoon: the bench (or cold) (%s)" % p)
 	s.clock.season = 3

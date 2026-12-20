@@ -77,8 +77,8 @@ func _post_of(s: GameSession, landmark: String, at: Vector2) -> Vector2:
 
 
 func _ready_park(s: GameSession, season: String) -> void:
-	s.debug_far_bank("bridge")
-	s.debug_far_bank(season)
+	s.debug.far_bank("bridge")
+	s.debug.far_bank(season)
 	for id: String in s.jobs.spot_ids():
 		if bool(s.jobs.spot_row(id).get("blocks", false)):
 			s.jobs.spots_done[id] = true
@@ -107,13 +107,13 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		while from[i] != i:
 			var tt := Vector2i(i % W, i / W)
 			if not s.obstacle_at(tt).is_empty():
-				s.debug_clear_obstacle(tt)
+				s.debug.clear_obstacle(tt)
 			var g := s.world.ground_at(tt)
 			if g != "trail" and g != "boards":
 				if (s.tuning.value("trail.boardwalk_on") as Array).has(g):
 					s._set_boardwalk(tt, true)
 				else:
-					s.debug_dig(tt)
+					s.debug.dig(tt)
 			i = from[i]
 	for id: String in land:
 		var r := s.content.row("sites", id)
@@ -136,12 +136,12 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		for sp: Variant in r.get("repair_spots", []):
 			s.jobs.spots_done[str(sp)] = true
 		if str(r["structure"]) != "":
-			s.debug_repair_all(str(r["structure"]), true)
+			s.debug.repair_all(str(r["structure"]), true)
 		t.check(s.site_step_done(id, "repair"), "%s: repaired" % id)
-		t.check(s.debug_sign_near(s.site_door(id), str(r["landmark"])), "%s: a sign goes up" % id)
+		t.check(s.debug.sign_near(s.site_door(id), str(r["landmark"])), "%s: a sign goes up" % id)
 		t.check(s.site_step_done(id, "sign"), "%s: signed" % id)
 		if not s.site_step_done(id, "settle"):
-			s.debug_site_step(id, "settle", true)
+			s.debug.site_step(id, "settle", true)
 		if s.open_site(id):
 			opened += 1
 		t.check(s.sites_open.has(id), "%s: declared open" % id)

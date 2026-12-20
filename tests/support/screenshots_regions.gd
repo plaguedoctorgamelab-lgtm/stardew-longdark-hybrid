@@ -44,8 +44,8 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.leave_town()
-	s.debug_set_time(11 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(11 * 60)
+	s.debug.force_weather("clear")
 	if not s.jobs.known.has("station_shipshape"):
 		s.jobs.add("station_shipshape", "given")
 	s.jobs.known["station_shipshape"]["finished"] = true
@@ -75,7 +75,7 @@ func _run() -> void:
 		s.jobs.spots_done[sp] = true
 	s.jobs.spots_changed.emit()
 	for id: String in ["picnic_terraces", "trout_pool", "bird_blind"]:
-		s.debug_open_site(id)
+		s.debug.open_site(id)
 	await _go(s, s.regions.spot("picnic_terraces") + Vector2(0, 2))
 	await _shot("picnic_terraces")
 	await _go(s, s.regions.spot("trout_pool") + Vector2(0, 2))
@@ -85,13 +85,13 @@ func _run() -> void:
 	# The Hum Stones: by day, then humming on a rainy night.
 	await _go(s, s.regions.spot("hum_stones") + Vector2(0, 2))
 	await _shot("hum_stones_day")
-	s.debug_set_time(23 * 60)
-	s.debug_force_weather("rain")
+	s.debug.set_time(23 * 60)
+	s.debug.force_weather("rain")
 	s.regions.changed.emit()
 	await _go(s, s.regions.spot("hum_stones") + Vector2(0, 2))
 	await _shot("hum_stones_night")
-	s.debug_set_time(11 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(11 * 60)
+	s.debug.force_weather("clear")
 	# The vehicle choice and the notice post.
 	await _go(s, s.regions.notice_pos("hum_stones") + Vector2(0, 1))
 	s.regions.interact(s.outdoor_pos, 1.2)

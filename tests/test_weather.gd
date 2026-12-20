@@ -92,19 +92,19 @@ func test_effects_per_weather(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var fx := ScreenEffects.new()
 	fx.session = s
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	for w: String in s.content.ids("weather_types"):
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		var row := s.weather_row()
 		t.equal(fx.visibility_tiles(), float(row["visibility_tiles"]), "%s sight" % w)
 		t.equal(s.speed_tiles_per_second() > 0.0, true, "%s walking" % w)
-	s.debug_force_weather("fog")
+	s.debug.force_weather("fog")
 	t.equal(fx.visibility_tiles(), 6.0, "fog shrinks sight to 6 tiles")
-	s.debug_force_weather("blizzard")
+	s.debug.force_weather("blizzard")
 	t.equal(fx.visibility_tiles(), 4.0, "blizzard shrinks sight to 4 tiles")
-	s.debug_force_weather("storm")
+	s.debug.force_weather("storm")
 	var storm_tint := fx.current_tint()
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	t.check(storm_tint.v < fx.current_tint().v, "a storm darkens the light")
 	fx.free()
 
@@ -120,9 +120,9 @@ func test_warning_before_a_change(t: TestCase) -> void:
 	t.equal(s.weather.warning_amount(11 * 60 + 30), 0.0, "no warning when nothing changes")
 	var fx := ScreenEffects.new()
 	fx.session = s
-	s.debug_set_time(17 * 60 + 30)
+	s.debug.set_time(17 * 60 + 30)
 	var warn_tint := fx.current_tint()
-	s.debug_set_time(16 * 60)
+	s.debug.set_time(16 * 60)
 	t.check(not warn_tint.is_equal_approx(fx.current_tint()), "the light shifts before the change")
 	fx.free()
 
@@ -132,10 +132,10 @@ func test_weather_changes_at_block_boundaries(t: TestCase) -> void:
 	s.weather.today = ["clear", "rain", "fog"]
 	var seen := []
 	s.weather.weather_changed.connect(func(w: String) -> void: seen.append(w))
-	s.debug_set_time(11 * 60 + 50)
+	s.debug.set_time(11 * 60 + 50)
 	s.clock.advance_step()
 	t.equal(s.current_weather(), "rain", "afternoon block")
-	s.debug_set_time(17 * 60 + 50)
+	s.debug.set_time(17 * 60 + 50)
 	s.clock.advance_step()
 	t.equal(s.current_weather(), "fog", "evening block")
 	t.check(seen.has("rain") and seen.has("fog"), "changes are signalled")
@@ -151,11 +151,11 @@ func test_first_day_is_clear(t: TestCase) -> void:
 
 func test_clear_nights_show_the_moon(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_set_time(12 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(12 * 60)
 	t.equal(s.weather_icon(), "weather_clear", "a sun by day")
-	s.debug_set_time(23 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(23 * 60)
+	s.debug.force_weather("clear")
 	t.equal(s.weather_icon(), "weather_clear_night", "a moon on a clear night")
-	s.debug_force_weather("rain")
+	s.debug.force_weather("rain")
 	t.equal(s.weather_icon(), s.weather_row()["icon"], "other weather keeps its symbol at night")

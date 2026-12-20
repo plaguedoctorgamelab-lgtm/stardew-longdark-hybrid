@@ -34,13 +34,13 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_076.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	s.favors.morning()
 	main.park_view.refresh() if "park_view" in main else null
 	s.outdoor_pos = s.mailbox_pos() + Vector2(-1.0, 1.2)

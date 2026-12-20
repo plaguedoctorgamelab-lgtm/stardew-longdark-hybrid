@@ -48,7 +48,7 @@ func _run() -> void:
 		if b is Button and (b as Button).text == s.content.text("ui_new_game"):
 			(b as Button).pressed.emit()
 	await _frames(5)
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	_check(main.started and not main.title_screen.visible, "new game starts from the title screen")
 	var p0 := s.outdoor_pos
 	Input.action_press("move_right")

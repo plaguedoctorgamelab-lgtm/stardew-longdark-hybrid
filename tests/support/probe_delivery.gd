@@ -35,7 +35,7 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.from_dict(rep["save"])
-	s.debug_set_time(int(hour * 60))
+	s.debug.set_time(int(hour * 60))
 	print("plans: ", s.ledger.plans, "  ask: ", s.favors.ask_offer(person))
 	s.note_read.connect(func(t: String) -> void: print("NOTE ", t.left(300)))
 	print("sign_of: ", s.meet.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person))

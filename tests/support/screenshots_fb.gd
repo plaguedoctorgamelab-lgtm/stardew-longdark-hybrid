@@ -50,7 +50,7 @@ func _run() -> void:
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	# Outside the station: the "?" over the door, and the hint line.
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 0.2)
 	s.facing = GameSession.FACING_UP
@@ -75,16 +75,16 @@ func _run() -> void:
 	await _shot("fb_1b_bar_hover")
 	main.hud._bar_hover = -1
 	# Holding boardwalk off the bog: the red square.
-	s.debug_add_item("boardwalk", 3)
+	s.debug.add_item("boardwalk", 3)
 	s.selected_slot = s.backpack.find_family("boardwalk")
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(3, 3)
 	s.facing = GameSession.FACING_RIGHT
 	await _shot("fb_2_boardwalk_aim")
 	# A pile on the ground and the backpack with Drop and Trash.
-	s.debug_add_item("stones", 12)
+	s.debug.add_item("stones", 12)
 	s.drop_slot(s.backpack, s.backpack.find_family("stones"))
-	s.debug_add_item("berries", 25)
-	s.debug_add_item("planks", 18)
+	s.debug.add_item("berries", 25)
+	s.debug.add_item("planks", 18)
 	main.inventory_screen.open(null, "")
 	await _shot("fb_3_backpack")
 	main.inventory_screen.close()

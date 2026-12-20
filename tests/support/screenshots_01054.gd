@@ -43,8 +43,8 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.leave_town()
-	s.debug_set_time(11 * 60)
-	s.debug_force_weather("clear")
+	s.debug.set_time(11 * 60)
+	s.debug.force_weather("clear")
 	if not s.jobs.known.has("station_shipshape"):
 		s.jobs.add("station_shipshape", "given")
 	s.jobs.known["station_shipshape"]["finished"] = true

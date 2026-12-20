@@ -35,18 +35,18 @@ func _build_trail_to_tower(s: GameSession) -> Array[Vector2i]:
 		if bool(s.jobs.spot_row(id).get("blocks_dig", false)):
 			s.jobs.spots_done[id] = true
 	for o: Array in s.world.meta["obstacles_on_routes"]:
-		s.debug_clear_obstacle(Vector2i(int(o[0]), int(o[1])))
+		s.debug.clear_obstacle(Vector2i(int(o[0]), int(o[1])))
 	var dug: Array[Vector2i] = []
 	for t in tiles:
 		if s.can_dig(t):
-			s.debug_dig(t)
+			s.debug.dig(t)
 			dug.append(t)
 	# The plateau between the steps and the tower's door.
 	var door := Vector2i(s.door_front(SITE))
 	var path := _route_tiles_between(s, Vector2(door) + Vector2(0.5, 0.5), s.world.route("tower")[s.world.route("tower").size() - 1])
 	for t in path:
 		if s.can_dig(t):
-			s.debug_dig(t)
+			s.debug.dig(t)
 	return dug
 
 
@@ -75,7 +75,7 @@ func test_steps_start_undone(t: TestCase) -> void:
 
 func test_find_and_map(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	t.check(s.site_step_done(SITE, "find"), "found by coming close")
 	t.check(s.site_lines().size() == 2 and s.site_lines()[1].contains(s.content.text("landmark_static_tower")), "now on the Sites page")
 	s.interact()
@@ -93,9 +93,9 @@ func test_reach_needs_unbroken_cleared_trail(t: TestCase) -> void:
 	var still := true
 	for k in range(dug.size() / 2, dug.size()):
 		var mid := dug[k]
-		s.debug_dig(mid, false)
+		s.debug.dig(mid, false)
 		still = s.site_reached(SITE)
-		s.debug_dig(mid)
+		s.debug.dig(mid)
 		if not still:
 			break
 	t.check(not still, "a gap in the trail breaks the reach")
@@ -104,16 +104,16 @@ func test_reach_needs_unbroken_cleared_trail(t: TestCase) -> void:
 	var o: Array = s.world.meta["obstacles_on_routes"][0]
 	var trunk := Vector2i(int(o[0]), int(o[1]))
 	t.equal(str(o[2]), "fallen_trunk", "the first obstacle is a trunk")
-	s.debug_clear_obstacle(trunk, false)
+	s.debug.clear_obstacle(trunk, false)
 	for dx in range(-3, 6):
-		s.debug_dig(trunk + Vector2i(dx, 0), false)
+		s.debug.dig(trunk + Vector2i(dx, 0), false)
 	t.check(not s.site_reached(SITE), "an uncleared trunk breaks the reach")
 
 
 func test_open_the_site(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_needs(270, 100)
-	s.debug_teleport("tower")
+	s.debug.set_needs(270, 100)
+	s.debug.teleport("tower")
 	s.interact()
 	_build_trail_to_tower(s)
 	for st: Dictionary in s.content.row("structures", SITE)["repair_steps"]:
@@ -128,13 +128,13 @@ func test_open_the_site(t: TestCase) -> void:
 			if spot.x < 0 and s.world.ground_at(c) == "trail" and s.place_problem(c, "trail_sign") in ["", "msg_place_need_hammer"]:
 				spot = c
 	t.check(spot.x >= 0, "a trail tile near the door for a sign")
-	t.check(s.debug_put_up(spot, "trail_sign", SITE), "a sign naming the tower")
+	t.check(s.debug.put_up(spot, "trail_sign", SITE), "a sign naming the tower")
 	t.check(s.site_step_done(SITE, "sign"), "signposted")
 	t.check(s.site_ready(SITE), "ready to open")
 	# Site Jobs Rework (0.11.3): no "declare it open" step; it opens itself.
 	s._auto_open_sites()
 	t.check(s.sites_open.has(SITE), "the site is open")
-	s.debug_teleport("tower")
+	s.debug.teleport("tower")
 	t.check(s.site_lines()[1].contains(s.content.text("site_open", {"name": s.content.text("landmark_static_tower")})), "and the Sites page says so")
 	s.interact()
 	t.check(s.is_indoors(), "after that the door just opens")
@@ -147,9 +147,9 @@ func test_open_the_site(t: TestCase) -> void:
 
 func test_debug_site_tools(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_site_step(SITE, "reach", true)
+	s.debug.site_step(SITE, "reach", true)
 	t.check(s.site_step_done(SITE, "reach"), "debug completes a step")
-	s.debug_site_step(SITE, "reach", false)
+	s.debug.site_step(SITE, "reach", false)
 	t.check(not s.site_step_done(SITE, "reach"), "and undoes it")
-	s.debug_open_site(SITE)
+	s.debug.open_site(SITE)
 	t.check(s.sites_open.has(SITE), "debug opens a site")

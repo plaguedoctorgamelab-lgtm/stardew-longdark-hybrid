@@ -34,9 +34,9 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_078.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.outdoor_pos = s.mailbox_pos() + Vector2(-0.5, 1.2)
 	main._on_location_changed(s.location)
 	await _shot("1_mailbox")

@@ -45,7 +45,7 @@ func _run() -> void:
 	s.from_dict(rep["save"])
 	main._begin()
 	main.dialog.visible = false
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	if s.in_town:
 		s.town_changed.emit(true)
 	else:
@@ -94,7 +94,7 @@ func _run() -> void:
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# The grocery's own clerk, back behind her counter.
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.enter_town_room("grocery")
 	for i in 30:
 		await process_frame

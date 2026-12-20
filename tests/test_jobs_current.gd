@@ -38,7 +38,7 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 		s.interact()
 		t.check(s.map.is_landmark_mapped(lm), "%s: X at the post maps it" % site)
 		for step in ["find", "reach", "sign"]:
-			s.debug_site_step(site, step, true)
+			s.debug.site_step(site, step, true)
 		t.check(s.site_ready(site), "%s: every step done" % site)
 		t.equal(s.guide.x_hint(), s.content.text("hint_x_open_site"), "%s: the hint says X declares it open" % site)
 		var asked := [""]

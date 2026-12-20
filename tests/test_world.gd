@@ -20,7 +20,7 @@ func test_chunks_load_and_unload(t: TestCase) -> void:
 	var first := view.loaded.keys().duplicate()
 	t.check(first.size() > 0 and first.size() <= 9, "a few chunks loaded at the station (%d)" % first.size())
 	t.check(view.loaded.has(s.world.chunk_of(s.ranger_tile())), "the ranger's chunk is loaded")
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	view.update_chunks(true)
 	var second := view.loaded.keys()
 	t.check(second.size() <= 9, "still only a few chunks loaded (%d)" % second.size())
@@ -30,7 +30,7 @@ func test_chunks_load_and_unload(t: TestCase) -> void:
 	t.check(view.ground_layer.get_cell_source_id(s.ranger_tile()) >= 0, "ground drawn under the ranger")
 	t.check(view.ground_layer.get_cell_source_id(s.world.r1(5, 230)) < 0, "ground near the station no longer drawn")
 	# Gradual loading while walking: work is spread over frames.
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	view.update_chunks(true)
 	s.outdoor_pos += Vector2(40, 0)
 	view.update_chunks(false)
@@ -84,8 +84,8 @@ func _walk_route(s: GameSession, route_name: String) -> float:
 
 func test_walking_times(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_drain(false, false)
+	s.debug.force_weather("clear")
+	s.debug.drain(false, false)
 	var targets: Dictionary = s.world.meta["route_targets_minutes"]
 	for route: String in ["forest_edge", "fork", "outlook", "cabin"]:
 		var minutes := _walk_route(s, route)

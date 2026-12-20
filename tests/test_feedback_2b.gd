@@ -17,8 +17,8 @@ func test_survey_opens_the_map(t: TestCase) -> void:
 	var got := [false]
 	s.survey_finished.connect(func() -> void: got[0] = true)
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.debug_force_weather("clear")
-	s.debug_set_time(12 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(12 * 60)
 	t.check(s.start_survey(), "a survey starts")
 	for i in 40:
 		if s.survey_steps_left == 0:
@@ -54,7 +54,7 @@ func test_cooking_lists_known_recipes(t: TestCase) -> void:
 
 func test_sign_goes_beside_the_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("trail_sign", 2)
+	s.debug.add_item("trail_sign", 2)
 	var door := Vector2i(s.site_door("static_tower"))
 	var spot := Vector2i(-1, -1)
 	for dy in range(-6, 7):
@@ -78,7 +78,7 @@ func test_gathering_takes_everything_close_by(t: TestCase) -> void:
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 6)
 	var tiles: Array[Vector2i] = []
 	for o: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 1)]:
-		s.debug_spawn_forage(c + o, "stones")
+		s.debug.spawn_forage(c + o, "stones")
 		tiles.append(c + o)
 	s.outdoor_pos = Vector2(c) + Vector2(0.5, 0.5)
 	var before := s.backpack.count("stones")
@@ -160,7 +160,7 @@ func test_hints_say_what_x_and_c_do(t: TestCase) -> void:
 	s.leave_building()
 	s.selected_slot = s.backpack.find_family("map")
 	t.check(s.guide.use_hint().begins_with("C:"), "the map says what C does")
-	s.debug_add_item("boardwalk", 1)
+	s.debug.add_item("boardwalk", 1)
 	s.selected_slot = s.backpack.find_family("boardwalk")
 	t.equal(s.guide.use_hint(), s.content.text("hint_c_boardwalk_where"), "boardwalk says where it goes")
 	t.check(not bool(s.guide.aim()["ok"]), "and the aim square is red off the bog")
@@ -227,7 +227,7 @@ func test_trail_search_is_kept_until_the_land_changes(t: TestCase) -> void:
 	for dx in range(-10, 10):
 		if spot.x < 0 and s.can_dig(c + Vector2i(dx, 0)):
 			spot = c + Vector2i(dx, 0)
-	s.debug_dig(spot)
+	s.debug.dig(spot)
 	t.check(not s._reach_cache.has("station"), "digging forgets it")
 	t.check(s.site_reached("old_cabin"), "and the answer is the same after")
 

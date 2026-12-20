@@ -69,7 +69,7 @@ func test_chests_hold_twelve(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal((s.structures.chests["ranger_station"] as Inventory).size(), 12, "station chest")
 	t.equal((s.structures.chests["test_cabin"] as Inventory).size(), 12, "cabin chest")
-	s.debug_add_item("apple", 3)
+	s.debug.add_item("apple", 3)
 	var slot := -1
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "apple":
@@ -97,9 +97,9 @@ func test_cabin_supplies_come_from_the_seed(t: TestCase) -> void:
 
 func _at_cabin() -> GameSession:
 	var s := TestCase.new_session()
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	s.map.mark_landmark("test_cabin")
-	s.debug_drain(false, false)
+	s.debug.drain(false, false)
 	return s
 
 
@@ -107,12 +107,12 @@ func test_cabin_needs_hammer_and_materials(t: TestCase) -> void:
 	var s := _at_cabin()
 	var res := s.hammer()
 	t.equal(res.get("reason", ""), "no_materials", "nothing happens without materials")
-	s.debug_add_item("planks", 2)
-	s.debug_add_item("nails", 4)
+	s.debug.add_item("planks", 2)
+	s.debug.add_item("nails", 4)
 	s.backpack.remove("hammer")
 	res = s.structures.repair_action("test_cabin", s.backpack)
 	t.equal(res.get("reason", ""), "no_tool", "nothing happens without the hammer")
-	s.debug_add_item("hammer")
+	s.debug.add_item("hammer")
 	res = s.hammer()
 	t.check(res.get("ok", false), "hammer and door materials start the door")
 	t.equal(res["step"], "door", "the door step")
@@ -159,9 +159,9 @@ func test_each_step_needs_its_materials(t: TestCase) -> void:
 
 func test_three_actions_of_twenty_minutes(t: TestCase) -> void:
 	var s := _at_cabin()
-	s.debug_set_time(9 * 60)
-	s.debug_add_item("planks", 2)
-	s.debug_add_item("nails", 4)
+	s.debug.set_time(9 * 60)
+	s.debug.add_item("planks", 2)
+	s.debug.add_item("nails", 4)
 	for i in 3:
 		var res := s.hammer()
 		t.equal(res["done"], i + 1, "action %d" % (i + 1))
@@ -172,16 +172,16 @@ func test_three_actions_of_twenty_minutes(t: TestCase) -> void:
 
 func test_progress_persists_and_cabin_opens_last(t: TestCase) -> void:
 	var s := _at_cabin()
-	s.debug_set_time(8 * 60)
-	s.debug_add_item("planks", 8)
-	s.debug_add_item("nails", 20)
-	s.debug_add_item("roofing", 4)
-	s.debug_add_item("window_glass", 1)
+	s.debug.set_time(8 * 60)
+	s.debug.add_item("planks", 8)
+	s.debug.add_item("nails", 20)
+	s.debug.add_item("roofing", 4)
+	s.debug.add_item("window_glass", 1)
 	s.hammer()
 	# Leave and come back another day: progress kept.
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.sleep()
-	s.debug_teleport("cabin")
+	s.debug.teleport("cabin")
 	t.equal(int(s.structures.progress["test_cabin"]["door"]), 1, "progress kept between visits")
 	var opened_at := -1
 	for i in 11:
@@ -206,7 +206,7 @@ func test_cabin_picture_changes(t: TestCase) -> void:
 	view.setup(s, RangerSprite.new())
 	var before: Texture2D = (view.building_sprites["test_cabin"] as Sprite2D).texture
 	for st in ["door", "walls", "roof", "window"]:
-		s.debug_cabin_step(st, true)
+		s.debug.cabin_step(st, true)
 	var after: Texture2D = (view.building_sprites["test_cabin"] as Sprite2D).texture
 	t.check(before != after, "the repaired picture replaces the run-down one")
 	t.equal(after.resource_path.get_file(), "building_cabin_repaired.png", "repaired picture")
@@ -216,8 +216,8 @@ func test_cabin_picture_changes(t: TestCase) -> void:
 func test_sleep_advances_and_saves(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.enter_building("ranger_station")
-	s.debug_set_time(22 * 60)
-	s.debug_set_needs(40, 50)
+	s.debug.set_time(22 * 60)
+	s.debug.set_needs(40, 50)
 	var day := s.clock.day
 	var saves := s.save_count
 	var bed := (s.interiors["ranger_station"] as InteriorLayout).furniture_rect((s.interiors["ranger_station"] as InteriorLayout).find("bed"))
@@ -237,7 +237,7 @@ func test_sleep_advances_and_saves(t: TestCase) -> void:
 
 func test_save_and_load_restores_everything(t: TestCase) -> void:
 	var s := TestCase.new_session(31337)
-	s.debug_set_time(14 * 60 + 20)
+	s.debug.set_time(14 * 60 + 20)
 	s.clock.season = 2
 	s.clock.day = 17
 	s.weather.today = ["fog", "rain", "storm"]
@@ -246,8 +246,8 @@ func test_save_and_load_restores_everything(t: TestCase) -> void:
 	s.facing = GameSession.FACING_LEFT
 	s.selected_slot = 3
 	s.needs.set_values(123.5, 42.0)
-	s.debug_add_item("nails", 17)
-	s.debug_cabin_step("roof", true)
+	s.debug.add_item("nails", 17)
+	s.debug.cabin_step("roof", true)
 	s.structures.progress["test_cabin"]["door"] = 2
 	s.structures.stove_minutes["test_cabin"] = 70
 	(s.structures.chests["ranger_station"] as Inventory).add("apple", 4)

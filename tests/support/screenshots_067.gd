@@ -42,7 +42,7 @@ func _run() -> void:
 	s.town_open = true
 	var spots := {"main_street": Vector2(62, 31), "square": Vector2(35, 33), "houses": Vector2(17, 9), "houses_east": Vector2(60, 9), "south": Vector2(50, 47), "creek": Vector2(26, 52)}
 	for t in [[12 * 60, "day"], [21 * 60 + 30, "night"]]:
-		s.debug_set_time(t[0])
+		s.debug.set_time(t[0])
 		s.town.place_everyone()
 		for k: String in spots:
 			if t[1] == "night" and k not in ["main_street", "square", "houses"]:
@@ -51,7 +51,7 @@ func _run() -> void:
 			await _shot("%s_%s" % [k, t[1]])
 	for se in [[1, "summer", 12 * 60], [2, "autumn", 12 * 60], [3, "winter", 21 * 60]]:
 		s.clock.season = se[0]
-		s.debug_set_time(se[2])
+		s.debug.set_time(se[2])
 		s.town_pos = Vector2(62, 31)
 		await _shot("main_street_%s" % se[1])
 	quit(0)

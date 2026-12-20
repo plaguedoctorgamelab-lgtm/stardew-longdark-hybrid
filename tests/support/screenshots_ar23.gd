@@ -34,14 +34,14 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_ar23.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.town_open = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.park.money.earn(s.clock.absolute_day(), "test", 6000)
 	# The judge's sash, facing down at the Big Foot Supper.
-	s.debug_start_festival("big_foot_supper")
+	s.debug.start_festival("big_foot_supper")
 	var c: Array = s.festivals.row("big_foot_supper")["center"]
 	s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)
 	s.facing = GameSession.FACING_DOWN
@@ -50,7 +50,7 @@ func _run() -> void:
 	s.festivals.end()
 	# Scaffolding while Gus's crew works.
 	s.leave_town()
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.home.building = "shipshape"
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)
 	main._on_location_changed(s.location)
@@ -83,7 +83,7 @@ func _run() -> void:
 	await _shot("4_backpack")
 	main.inventory_screen.close()
 	# Dating Wren: her heart on the People page, then her face in the talk box.
-	s.town.debug_set_points("wren", 2000) if s.town.has_method("debug_set_points") else s.debug_set_hearts("wren", 8)
+	s.town.debug_set_points("wren", 2000) if s.town.has_method("debug_set_points") else s.debug.set_hearts("wren", 8)
 	s.life.dating["wren"] = true
 	main.social_screen.open()
 	await _shot("5_people")

@@ -64,8 +64,8 @@ func _run() -> void:
 	s.save_path = "user://screenshots/park_unnamed_dr.json"
 	s.set_ranger_name("Eve")
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.debug_force_weather("clear")
-	s.debug_set_time(10 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(10 * 60)
 	main._begin()
 	_quiet()
 	s.town_open = true

@@ -11,8 +11,8 @@ func _initialize() -> void:
 	s.new_game(777)
 	_shipshape(s)
 	for site in ["old_cabin", "outlook", "kettle_pond", "static_tower"]:
-		s.debug_open_site(site)
-	s.debug_reveal_map()
+		s.debug.open_site(site)
+	s.debug.reveal_map()
 	s.jobs.update(true)
 	print("active: ", _active(s))
 	# Template jobs that want cans and a bench at the outlook and the cabin.

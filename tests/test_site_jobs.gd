@@ -49,11 +49,11 @@ func test_a_site_opens_itself_when_done(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.sites_found["outlook"] = true
 	for step: String in GameSession.SITE_STEPS:
-		s.debug_site_step("outlook", step, false)
+		s.debug.site_step("outlook", step, false)
 	s._auto_open_sites()
 	t.check(not s.sites_open.has("outlook"), "not while work is left")
 	for step: String in GameSession.SITE_STEPS:
-		s.debug_site_step("outlook", step, true)
+		s.debug.site_step("outlook", step, true)
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s._auto_open_sites()

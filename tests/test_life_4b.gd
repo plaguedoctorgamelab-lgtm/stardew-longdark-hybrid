@@ -8,7 +8,7 @@ func _session() -> GameSession:
 	s.town_open = true
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_money(5000)
+	s.debug.money(5000)
 	return s
 
 
@@ -29,8 +29,8 @@ func test_a_reading_costs_ten_once_a_day(t: TestCase) -> void:
 	var s := _session()
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
-	s.debug_set_weekday("mon")
-	s.debug_set_time(19 * 60)
+	s.debug.set_weekday("mon")
+	s.debug.set_time(19 * 60)
 	s.enter_town()
 	t.check(s.fortune.open_now(), "Esme reads in the evening")
 	var w := s.park.money.wallet
@@ -38,7 +38,7 @@ func test_a_reading_costs_ten_once_a_day(t: TestCase) -> void:
 	t.equal((r["cards"] as Array).size(), 3, "three cards")
 	t.equal(s.park.money.wallet, w - 10, "ten gold")
 	t.check(s.fortune.reading().is_empty(), "one reading a day")
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	t.check(not s.fortune.open_now(), "not at noon")
 
 
@@ -89,7 +89,7 @@ func test_the_heart_card_tells_the_truth(t: TestCase) -> void:
 
 func test_a_festival_starts_runs_and_ends(t: TestCase) -> void:
 	var s := _session()
-	s.debug_start_festival("samhain")
+	s.debug.start_festival("samhain")
 	t.equal(s.festivals.active, "samhain", "walking into the square starts it")
 	var m := s.clock.minute
 	for i in 50:
@@ -128,7 +128,7 @@ func test_festivals_fall_on_their_days_and_come_back(t: TestCase) -> void:
 		t.check(s.festivals.on_now(), "on at its start")
 		s.clock.set_minute(int(r["end"]))
 		t.check(not s.festivals.on_now(), "over at its end")
-	s.debug_start_festival("lantern_night")
+	s.debug.start_festival("lantern_night")
 	s.festivals.end()
 	t.check(s.festivals.been_this_year("lantern_night"), "been this year")
 	s.clock.year += 1
@@ -151,7 +151,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	var s := _session()
 	# Samhain: a pumpkin the ranger grew wins Best Pumpkin.
 	s.backpack.add("pumpkin", 1)
-	s.debug_start_festival("samhain")
+	s.debug.start_festival("samhain")
 	var a := s.festivals.activity()
 	t.equal(str(a["kind"]), "fest:carve", "pumpkin carving asks for a face")
 	var w := s.park.money.wallet
@@ -176,7 +176,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	t.equal(s.festivals.costume_of("pip"), "", "costumes off after")
 	# The town's own pumpkin: kind words, no prize.
 	s.clock.year = 2
-	s.debug_start_festival("samhain")
+	s.debug.start_festival("samhain")
 	w = s.park.money.wallet
 	s.festivals.choose("fest:carve", "cat")
 	t.equal(s.park.money.wallet, w, "no prize for a town pumpkin")
@@ -184,7 +184,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	s.festivals.end()
 	s.clock.year = 1
 	# Lantern Night: a colour, a wish, a kind word, a lantern.
-	s.debug_start_festival("lantern_night")
+	s.debug.start_festival("lantern_night")
 	t.equal(str(s.festivals.activity()["kind"]), "fest:colour", "a colour first")
 	s.festivals.choose("fest:colour", "blue")
 	t.equal(str(s.festivals.activity()["kind"]), "fest:wish", "then a wish")
@@ -192,7 +192,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	t.check(s.have("decor_paper_lantern") > 0, "the paper lantern")
 	s.festivals.end()
 	# The Big Foot Supper: judge, and eat.
-	s.debug_start_festival("big_foot_supper")
+	s.debug.start_festival("big_foot_supper")
 	for who: Variant in s.festivals.row("big_foot_supper")["contestants"]:
 		t.check(s.festivals.in_suit(str(who)), "%s is in the suit" % who)
 	var before := s.town.points("marge")
@@ -209,7 +209,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 	t.equal(s.festivals.overlay(), "", "and off again after the supper")
 	# Midsummer: give the wicker moose something; it burns; Agnes's story
 	# goes in the notebook.
-	s.debug_start_festival("midsummer")
+	s.debug.start_festival("midsummer")
 	t.equal(s.festivals.moose_stage(), "standing", "the moose stands")
 	t.check(s.festivals.crowned(), "flower crowns on")
 	t.equal(s.festivals.overlay(), "ranger_wear_crown", "the ranger's too")
@@ -227,7 +227,7 @@ func test_each_activity_gives_its_prize(t: TestCase) -> void:
 
 func test_festival_lines_and_stall(t: TestCase) -> void:
 	var s := _session()
-	s.debug_start_festival("samhain")
+	s.debug.start_festival("samhain")
 	for id: String in s.content.ids("townsfolk"):
 		var line := s.town.choose_line(id, false)
 		t.equal(str(line.get("festival", "")), "samhain", "%s has a Samhain line" % id)
@@ -275,13 +275,13 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	s.backpack.add("planks", 100)
 	s.backpack.add("window_glass", 10)
 	t.equal(s.home.order("kitchen"), "", "then the kitchen")
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
 	t.check(not s.home.layout().find("range").is_empty(), "a cooking range")
 	t.check(not s.home.layout().find("pantry").is_empty(), "a pantry")
 	t.equal(s.home.pantry.size(), s.tuning.integer("home.pantry_slots"), "of its slots (40 since More Food)")
 	t.check(s.home.pantry.accepts("tomato") and not s.home.pantry.accepts("planks"), "that keeps food")
 	t.check(s.home.way_ok(), "the kitchen blocks nothing")
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
 	t.check(s.home.has("second_room"), "the second room")
 	t.equal(s.home.layout().size.x, 30, "the station half grows: a bigger office")
 	t.check(not s.home.layout().find("reading_chair").is_empty(), "with a reading chair")
@@ -292,8 +292,8 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 
 func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
 	var s := _session()
-	s.debug_finish_upgrade()
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
+	s.debug.finish_upgrade()
 	s.outdoor_pos = s.door_front("ranger_station")
 	s.enter_building("ranger_station")
 	var r := s.home.layout().find("range")
@@ -350,8 +350,8 @@ func test_placing_and_picking_up_furniture(t: TestCase) -> void:
 ## and everything else the ranger uses.
 func test_furniture_never_blocks_the_bed_chest_or_door(t: TestCase) -> void:
 	var s := _session()
-	s.debug_finish_upgrade()
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
+	s.debug.finish_upgrade()
 	_in_station(s)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -523,16 +523,16 @@ func test_seeds_are_sold_in_season(t: TestCase) -> void:
 
 func test_everything_saves_and_loads_exactly(t: TestCase) -> void:
 	var s := _session()
-	s.debug_set_hearts("sol", 8)
+	s.debug.set_hearts("sol", 8)
 	s.life.play_through("he_sol_2")
 	s.life.dating["sol"] = true
 	s.life.mail_gifts.append(["sol", "painted_stone"])
 	s.fortune.reading(true)
-	s.debug_start_festival("lantern_night")
+	s.debug.start_festival("lantern_night")
 	s.festivals.choose("fest:colour", "green")
 	s.festivals.end()
-	s.debug_finish_upgrade()
-	s.debug_finish_upgrade()
+	s.debug.finish_upgrade()
+	s.debug.finish_upgrade()
 	_in_station(s)
 	s.backpack.add("deco_fern", 1)
 	s.interior_pos = Vector2(13.5, 7.5)

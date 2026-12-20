@@ -296,7 +296,7 @@ func test_cooking_takes_time_in_a_full_life_only(t: TestCase) -> void:
 
 func test_townsfolk_teach_their_recipe_at_a_few_hearts(t: TestCase) -> void:
 	var s := _full()
-	s.debug_set_hearts("teo", s.tuning.integer("pastimes.teach_hearts"))
+	s.debug.set_hearts("teo", s.tuning.integer("pastimes.teach_hearts"))
 	var said := s.pastimes.on_talk("teo")
 	t.check(s.recipes_known.has("bean_chili"), "Teo teaches his chili")
 	t.check(said.size() >= 1, "and says so")

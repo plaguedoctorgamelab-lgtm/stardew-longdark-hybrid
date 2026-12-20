@@ -66,7 +66,7 @@ func test_the_way_to_play_cards_are_drawn(t: TestCase) -> void:
 func test_the_catalog_draws_once_a_site_is_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.unlocks["catalog"] = true
-	s.debug_money(1000)
+	s.debug.money(1000)
 	s.sites_found["charcoal_kiln"] = true
 	var sh := ShopSheet.new()
 	sh.setup(s)
@@ -92,7 +92,7 @@ func _stamp(sh: ShopSheet, starts: String) -> Button:
 func test_the_catalog_sends_an_order_to_a_site(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.unlocks["catalog"] = true
-	s.debug_money(1000)
+	s.debug.money(1000)
 	var sh := ShopSheet.new()
 	sh.setup(s)
 	sh.open("catalog")

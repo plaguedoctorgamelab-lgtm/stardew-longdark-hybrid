@@ -92,16 +92,16 @@ func test_every_event_is_well_made(t: TestCase) -> void:
 func test_an_event_plays_once_in_its_place_and_hours(t: TestCase) -> void:
 	var s := _session()
 	var r := s.life.row("he_wren_2")
-	s.debug_set_hearts("wren", 1)
-	s.debug_set_weekday("mon")
-	s.debug_set_time(int(r["from"]))
+	s.debug.set_hearts("wren", 1)
+	s.debug.set_weekday("mon")
+	s.debug.set_time(int(r["from"]))
 	_put(s, str(r["where"]))
 	t.equal(s.life.due(), "", "not before the hearts")
-	s.debug_set_hearts("wren", 2)
+	s.debug.set_hearts("wren", 2)
 	t.equal(s.life.due(), "he_wren_2", "with the hearts, in the place and hours")
-	s.debug_set_time(int(r["to"]))
+	s.debug.set_time(int(r["to"]))
 	t.equal(s.life.due(), "", "not outside its hours")
-	s.debug_set_time(int(r["from"]))
+	s.debug.set_time(int(r["from"]))
 	s.leave_town()
 	t.equal(s.life.due(), "", "not somewhere else")
 	_put(s, str(r["where"]))
@@ -112,7 +112,7 @@ func test_an_event_plays_once_in_its_place_and_hours(t: TestCase) -> void:
 
 func test_events_come_in_order(t: TestCase) -> void:
 	var s := _session()
-	s.debug_set_hearts("rosa", 8)
+	s.debug.set_hearts("rosa", 8)
 	t.check(s.life.ready("he_rosa_2"), "the first is ready")
 	t.check(not s.life.ready("he_rosa_4"), "the second waits for the first")
 	s.life.play_through("he_rosa_2")
@@ -161,12 +161,12 @@ func test_a_scene_changes_what_it_should(t: TestCase) -> void:
 				keep += 1
 	t.check(keep >= 8, "keepsakes to be had: %d" % keep)
 	# Agnes opens the archive.
-	s.debug_set_hearts("agnes", 2)
+	s.debug.set_hearts("agnes", 2)
 	s.life.play_through("he_agnes_2")
 	t.check(s.life.flags.has("archive"), "the archive is open")
 	# A choice is followed, and the rest of the scene after it.
 	var before := s.town.points("wren")
-	s.debug_set_hearts("wren", 2)
+	s.debug.set_hearts("wren", 2)
 	before = s.town.points("wren")
 	s.life.play_through("he_wren_2", [0])
 	t.check(s.town.points("wren") > before, "the first choice gave friendship")
@@ -175,12 +175,12 @@ func test_a_scene_changes_what_it_should(t: TestCase) -> void:
 func test_bouquet_only_at_eight_hearts(t: TestCase) -> void:
 	var s := _session()
 	s.backpack.add("bouquet", 1)
-	s.debug_set_hearts("teo", 7)
+	s.debug.set_hearts("teo", 7)
 	t.equal(s.life.give_bouquet("teo"), "romance_not_yet", "seven hearts: not yet")
 	t.equal(s.backpack.count("bouquet"), 1, "the bouquet is kept")
 	t.equal(s.life.give_bouquet("rosa"), "romance_not_them", "Rosa isn't a romance")
 	t.equal(s.life.give_bouquet("pip"), "romance_not_them", "never Pip")
-	s.debug_set_hearts("teo", 8)
+	s.debug.set_hearts("teo", 8)
 	t.equal(s.town.cap("teo") / s.tuning.integer("friendship.points_per_heart"), 8, "the cap is 8 before dating")
 	t.equal(s.life.give_bouquet("teo"), "romance_accept", "eight hearts: yes")
 	t.equal(s.backpack.count("bouquet"), 0, "the bouquet is given")
@@ -195,11 +195,11 @@ func test_bouquet_only_at_eight_hearts(t: TestCase) -> void:
 
 func test_the_ten_heart_event_needs_dating(t: TestCase) -> void:
 	var s := _session()
-	s.debug_set_hearts("nell", 8)
+	s.debug.set_hearts("nell", 8)
 	for h in [2, 4, 6, 8]:
 		s.life.play_through("he_nell_%d" % h)
 	s.life.dating["nell"] = true
-	s.debug_set_hearts("nell", 10)
+	s.debug.set_hearts("nell", 10)
 	t.check(s.life.ready("he_nell_10"), "dating, ten hearts: the last event is ready")
 	s.life.end_dating("nell")
 	t.check(not s.life.ready("he_nell_10"), "not once just friends")

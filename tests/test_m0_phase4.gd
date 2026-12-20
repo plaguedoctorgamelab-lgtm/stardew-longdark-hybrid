@@ -46,7 +46,7 @@ func test_every_romance_goes_from_the_bouquet_to_dating(t: TestCase) -> void:
 		t.check(s.park.money.wallet < w0, "%s: and paid for" % p)
 		s.leave_town_room()
 		# Given at eight hearts, through Give….
-		s.debug_set_hearts(p, 8)
+		s.debug.set_hearts(p, 8)
 		t.check(_ids(s.gift_options(p)).has("bouquet"), "%s: the bouquet shows under Give…" % p)
 		s.answer_choice("gift:" + p, "bouquet")
 		t.check(s.life.dating.has(p), "%s: dating" % p)
@@ -59,7 +59,7 @@ func test_every_romance_goes_from_the_bouquet_to_dating(t: TestCase) -> void:
 			for h in [2, 4, 6, 8]:
 				if s.content.has("heart_events", "he_%s_%d" % [p, h]):
 					s.life.play_through("he_%s_%d" % [p, h])
-			s.debug_set_hearts(p, 10)
+			s.debug.set_hearts(p, 10)
 			t.check(s.life.ready(last), "%s: at ten hearts the last heart event is ready" % p)
 
 

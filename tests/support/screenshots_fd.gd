@@ -52,8 +52,8 @@ func _run() -> void:
 	s.save_path = "user://screenshots/park_unnamed_fd.json"
 	s.set_ranger_name("Eve")
 	s.weather.today.assign(["clear", "clear", "clear"])
-	s.debug_force_weather("clear")
-	s.debug_set_time(8 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(8 * 60)
 	main._begin()
 	_quiet()
 	# 1. Day 1: one job, pinned, by the station door.

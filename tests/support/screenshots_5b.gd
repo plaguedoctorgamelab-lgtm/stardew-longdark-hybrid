@@ -33,7 +33,7 @@ func _run() -> void:
 	var s: GameSession = main.session
 	var c := s.creatures
 	s.save_path = "user://screenshots/save_5b.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
@@ -41,7 +41,7 @@ func _run() -> void:
 	# Gord the moose by day, in his meadow.
 	s.clock.season = 0
 	s.clock.day = 5
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.wildlife.morning()
 	c.morning()
 	s.wildlife._phase = ""
@@ -52,7 +52,7 @@ func _run() -> void:
 	# The full moon: Gord the man, the moon in the sky.
 	s.wildlife.record("gord_moose", "sketch")
 	s.jobs.update(true)
-	s.debug_next_full_moon()
+	s.debug.next_full_moon()
 	s.outdoor_pos = c.gord_meadow() + Vector2(-2.5, 1.0)
 	await _shot("2_gord_full_moon")
 	c.talk_gord()
@@ -60,7 +60,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	# An aurora night.
 	c.forced_aurora = s.clock.absolute_day()
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 4)
@@ -70,7 +70,7 @@ func _run() -> void:
 	for k in 3:
 		c.on_mischief("old_cabin")
 	s.jobs.update(true)
-	s.debug_set_time(13 * 60)
+	s.debug.set_time(13 * 60)
 	if c.stone() != Vector2.INF:
 		s.outdoor_pos = c.stone() + Vector2(-2, 1)
 		await _shot("5_badger_stone")

@@ -33,13 +33,13 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_093.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	s.clock.season = 1
 	s.clock.day = 5
 	s._apply_seasons()
@@ -55,10 +55,10 @@ func _run() -> void:
 	main._on_location_changed(s.location)
 	await _shot("2_inside")
 	# Night: the nightstand's lamp.
-	s.debug_set_time(21 * 60)
+	s.debug.set_time(21 * 60)
 	main._on_location_changed(s.location)
 	await _shot("3_night")
-	s.debug_set_time(11 * 60)
+	s.debug.set_time(11 * 60)
 	# The kitchen and the bigger office.
 	s.park.money.earn(0, "shots", 20000)
 	s.backpack.add("planks", 300)
@@ -67,7 +67,7 @@ func _run() -> void:
 	for u: String in ["shipshape", "kitchen", "second_room"]:
 		if not s.home.has(u):
 			s.home.order(u)
-			s.debug_finish_upgrade()
+			s.debug.finish_upgrade()
 	main._on_location_changed(s.location)
 	await _shot("4_upgraded")
 	s.leave_building()

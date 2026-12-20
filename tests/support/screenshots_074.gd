@@ -34,11 +34,11 @@ func _run() -> void:
 	await _frames(5)
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_074.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	await _frames(5)
 	main.map_screen.open()
 	await _shot("1_playtest_map")
@@ -46,7 +46,7 @@ func _run() -> void:
 	s.enter_town()
 	main._on_location_changed(s.location)
 	# Everyone lined up on the square for the picture, facing each way.
-	s.debug_set_time(12 * 60 + 30)
+	s.debug.set_time(12 * 60 + 30)
 	s.town.place_everyone()
 	var at := Vector2(s.town.places["square_green"]) + Vector2(0.5, 0.5)
 	var k := 0
@@ -61,7 +61,7 @@ func _run() -> void:
 	await _frames(10)
 	await _shot("2_town_people")
 	# The outfitters' list, then the ranger in a wool coat and toque.
-	s.debug_set_time(10 * 60)
+	s.debug.set_time(10 * 60)
 	s.town_pos = s.town_pos
 	s.enter_town_room("outfitters")
 	main._on_location_changed(s.location)

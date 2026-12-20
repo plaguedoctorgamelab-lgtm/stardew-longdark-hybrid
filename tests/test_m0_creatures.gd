@@ -163,7 +163,7 @@ func test_jackalopes(t: TestCase) -> void:
 	t.check(not pads.is_empty(), "jackalopes: a campground pad to build")
 	if pads.is_empty():
 		return
-	s.debug_build(str(pads[0]))
+	s.debug.build(str(pads[0]))
 	s.wildlife.record("jackalope", "sketch")
 	_t2(s, 0, 3, 13 * 60)
 	s.jobs.update(true)

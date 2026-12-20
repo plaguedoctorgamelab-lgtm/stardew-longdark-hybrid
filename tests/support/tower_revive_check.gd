@@ -26,8 +26,8 @@ func _run() -> void:
 	s.save_path = "user://tower_revive.json"
 	s.new_game(4242)
 	main._begin()
-	s.debug_repair_all("static_tower", true)
-	s.debug_repair_all("test_cabin", false)
+	s.debug.repair_all("static_tower", true)
+	s.debug.repair_all("test_cabin", false)
 	s.outdoor_pos = s.door_front("static_tower")
 	s.enter_building("static_tower")
 	await _frames(5)

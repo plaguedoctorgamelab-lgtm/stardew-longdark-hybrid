@@ -15,7 +15,7 @@ func test_wide_doorway(t: TestCase) -> void:
 ## #67: a new animal close by says how to log it, once a day.
 func test_animal_nudge(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_set_time(9 * 60)
+	s.debug.set_time(9 * 60)
 	s.leave_building()
 	s.wildlife.update(0.1)
 	t.check(not s.wildlife.animals.is_empty(), "animals out")
@@ -40,7 +40,7 @@ func test_bare_site_opens_at_its_spot(t: TestCase) -> void:
 	s.map.mark_landmark("logging_camp")
 	t.equal(s.bare_site_in_reach(reach), "", "mapped, not ready: nothing")
 	for step in GameSession.SITE_STEPS:
-		s.debug_site_step("logging_camp", step, true)
+		s.debug.site_step("logging_camp", step, true)
 	t.equal(s.bare_site_in_reach(reach), "logging_camp", "ready: X declares it open")
 	s.interact()
 	t.equal(s.pending_confirm, "open_site", "asks to open it")

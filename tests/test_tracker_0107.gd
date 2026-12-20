@@ -82,7 +82,7 @@ func test_the_meals_line_matches_the_day(t: TestCase) -> void:
 func test_the_next_heart_in_words(t: TestCase) -> void:
 	var s := _full()
 	var per := s.tuning.integer("friendship.points_per_heart")
-	s.debug_set_hearts("nell", 1)
+	s.debug.set_hearts("nell", 1)
 	t.equal(s.town.heart_progress_text("nell"), "", "just made a heart: nothing to say")
 	s.town.friendship["nell"] = per + per / 2
 	t.equal(s.town.heart_progress_text("nell"), s.content.text("town_heart_halfway"), "halfway, in words (#86, #101)")

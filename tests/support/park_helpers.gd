@@ -7,14 +7,14 @@ extends RefCounted
 ## Marks every step of a site done (the debug way), so it counts as ready.
 static func ready_site(s: GameSession, site: String) -> void:
 	for step in GameSession.SITE_STEPS:
-		s.debug_site_step(site, step, true)
+		s.debug.site_step(site, step, true)
 
 
 ## Opens trail along a baked route: clears what is in the way and digs where
 ## the trail is missing, as a ranger with a shovel and saw would. The route
 ## is followed three tiles wide.
 static func open_route(s: GameSession, route: String) -> void:
-	s.debug_open_route(route)
+	s.debug.open_route(route)
 
 
 ## Runs the park from now to a minute of today.

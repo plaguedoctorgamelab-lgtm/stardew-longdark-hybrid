@@ -19,7 +19,7 @@ func test_world_is_the_whole_region(t: TestCase) -> void:
 func test_map_share_counts_only_built_ground(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal(s.map.explorable_count, s.world.baked_count() * s.world.chunk_size * s.world.chunk_size, "every built tile counts")
-	s.debug_reveal_map()
+	s.debug.reveal_map()
 	t.equal(s.map.percent_revealed(), 100.0, "revealing everything is 100%")
 
 
@@ -72,7 +72,7 @@ func _as_v1(s: GameSession) -> Dictionary:
 
 func test_phase_one_saves_upgrade(t: TestCase) -> void:
 	var s := TestCase.new_session(77)
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	s.map.reveal_circle(s.outdoor_pos, 6)
 	s.map.mark_landmark("scenic_outlook")
 	var pos := s.outdoor_pos

@@ -34,9 +34,9 @@ func _season(s: GameSession, season: int, day: int) -> void:
 
 
 func _at(s: GameSession, site: String, off: Vector2, minute: int) -> void:
-	s.debug_far_site(site, "go")
+	s.debug.far_site(site, "go")
 	s.outdoor_pos = s.site_door(site) + off
-	s.debug_set_time(minute)
+	s.debug.set_time(minute)
 	s.far.changed.emit()
 	main._on_location_changed(s.location)
 
@@ -46,14 +46,14 @@ func _run() -> void:
 		await process_frame
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_6b.json"
-	s.debug_sites_open_start(4242)
+	s.debug.sites_open_start(4242)
 	main._begin()
 	s.recipes_new.clear()
 	s.pet.choose("dog")
 	s.pet.offered = true
 	main.dialog.visible = false
 	_season(s, 1, 5)
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	var args := OS.get_cmdline_user_args()
 	var wave := int(args[0]) if not args.is_empty() else 1
 	if wave == 2:
@@ -69,7 +69,7 @@ func _run() -> void:
 		quit(0)
 		return
 	# Wave 1: the Hollow Giant, mended, and inside.
-	s.debug_repair_all("hollow_giant", true)
+	s.debug.repair_all("hollow_giant", true)
 	_at(s, "hollow_giant", Vector2(0, 3), 11 * 60)
 	await _shot("1_hollow_giant")
 	s.enter_building("hollow_giant")
@@ -98,10 +98,10 @@ func _run() -> void:
 
 func _wave2(s: GameSession) -> void:
 	_season(s, 1, 5)
-	s.debug_repair_all("hemlock_tower", true)
+	s.debug.repair_all("hemlock_tower", true)
 	_at(s, "hemlock_tower", Vector2(0, 3), 11 * 60)
 	await _shot("w2_1_hemlock_tower")
-	s.debug_far_site("birch_point", "open")
+	s.debug.far_site("birch_point", "open")
 	s.jobs.spots_done["birch_float"] = true
 	s.jobs.spots_changed.emit()
 	_at(s, "birch_point", Vector2(0, 1), 13 * 60)
@@ -138,6 +138,6 @@ func _wave4(s: GameSession) -> void:
 	_at(s, "nose_island", Vector2(0, 3), 12 * 60)
 	await _shot("w4_2_nose_cave")
 	_at(s, "birch_point", Vector2(2, 0), 12 * 60)
-	s.debug_far_site("birch_point", "open")
+	s.debug.far_site("birch_point", "open")
 	s.far.changed.emit()
 	await _shot("w4_3_birch_point_skating")

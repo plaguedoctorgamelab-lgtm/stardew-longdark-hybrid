@@ -284,7 +284,7 @@ func test_no_markers_from_research(t: TestCase) -> void:
 ## An old map adds detail only on tiles already walked or mapped.
 func test_maps_fill_walked_ground_only(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_wipe_map()
+	s.debug.wipe_map()
 	s.archive.study("fishing")
 	t.equal(s.archive.map_labels().size(), 0, "nothing on unwalked ground")
 	var l: Dictionary = s.content.row("old_maps", "fishing")["labels"][0]
@@ -413,12 +413,12 @@ func test_beats_wait_for_their_season(t: TestCase) -> void:
 	s.life.play_through("he_hester_2")
 	_hearts(s, "hester", 4)
 	t.check(not s.life.ready("he_hester_4"), "the summer beat waits for summer")
-	s.debug_skip_season()
+	s.debug.skip_season()
 	t.check(s.life.ready("he_hester_4"), "in summer it's ready")
 	s.life.play_through("he_hester_4")
 	t.check(s.backpack.count("returned_book") == 1 or s.owns_item("returned_book"), "a book for Agnes")
 	t.check(s.quill.errand_line("agnes").contains("Folder 9"), "Agnes files the note")
-	s.debug_skip_season()
+	s.debug.skip_season()
 	_hearts(s, "hester", 6)
 	s.life.flags["hester_invited"] = true
 	s.quill.romancing = 1
@@ -426,7 +426,7 @@ func test_beats_wait_for_their_season(t: TestCase) -> void:
 	s.life.play_through("he_hester_6r")
 	_hearts(s, "hester", 7)
 	t.check(not s.life.ready("he_hester_6"), "the other never plays too")
-	s.debug_skip_season()
+	s.debug.skip_season()
 	t.check(s.life.ready("he_hester_7"), "early winter: Margin's walk")
 
 

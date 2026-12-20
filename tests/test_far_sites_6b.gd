@@ -6,7 +6,7 @@ extends RefCounted
 
 func _open(s: GameSession, site: String) -> void:
 	s.sites_found[site] = true
-	s.debug_open_site(site)
+	s.debug.open_site(site)
 
 
 ## Walks from a to b over open ground, within a box around both.
@@ -42,7 +42,7 @@ func _sites_in_wave(s: GameSession, wave: int) -> Array[String]:
 
 func test_wave_one_sites_are_on_the_land(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	var landing := Vector2i(s.world.spawn("landing"))
 	for id: String in _sites_in_wave(s, 1):
 		var p := Vector2i(s.site_door(id))
@@ -57,7 +57,7 @@ func test_wave_one_jobs_come_after_the_bridge(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("open_hollow_giant"), "not before the bridge")
 	s.jobs.add("mend_bridge", "given")
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	s.jobs.known["mend_bridge"]["finished"] = true
 	s.jobs.update(true)
 	for id: String in ["open_hollow_giant", "open_beaver_ponds"]:
@@ -74,7 +74,7 @@ func test_a_site_found_early_waits_for_the_bridge(t: TestCase) -> void:
 	for id: String in ["open_beaver_ponds", "open_landing", "open_birch_point"]:
 		t.check(not s.jobs.known.has(id), "%s: found early, but no job before the bridge" % id)
 	s.jobs.add("mend_bridge", "given")
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	s.jobs.known["mend_bridge"]["finished"] = true
 	s.jobs.update(true)
 	for id: String in ["open_beaver_ponds", "open_landing", "open_birch_point"]:
@@ -83,9 +83,9 @@ func test_a_site_found_early_waits_for_the_bridge(t: TestCase) -> void:
 
 func test_the_hollow_giant_is_a_shelter(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_far_bank("bridge")
+	s.debug.far_bank("bridge")
 	t.check(not s.structures.is_open("hollow_giant"), "broken at first")
-	s.debug_repair_all("hollow_giant", true)
+	s.debug.repair_all("hollow_giant", true)
 	t.check(s.structures.is_open("hollow_giant"), "mended")
 	t.check(s.enter_building("hollow_giant"), "the ranger can go in")
 	var layout: InteriorLayout = s.interiors["hollow_giant"]
@@ -180,7 +180,7 @@ func test_an_old_save_loads_with_the_sites_unfound(t: TestCase) -> void:
 # --- wave 2 (0.9.11) ----------------------------------------------------------------------------
 
 func _set_phase(s: GameSession, ph: String) -> void:
-	s.debug_far_site("", ph)
+	s.debug.far_site("", ph)
 
 
 func test_wave_two_jobs_come_in_summer(t: TestCase) -> void:
@@ -198,7 +198,7 @@ func test_wave_two_jobs_come_in_summer(t: TestCase) -> void:
 
 func test_hemlock_tower_and_the_lake_forecast(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_repair_all("hemlock_tower", true)
+	s.debug.repair_all("hemlock_tower", true)
 	t.check(s.enter_building("hemlock_tower"), "the tower can be climbed into")
 	var layout: InteriorLayout = s.interiors["hemlock_tower"]
 	t.check(not layout.find("bed").is_empty(), "a bunk to sleep in")
@@ -415,7 +415,7 @@ func test_the_elves_and_their_post(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.creatures.settled("elves"), "the secret kept: settled")
 	# The post: from the station to the Old Cabin, by morning.
-	s.debug_repair_all("test_cabin", true)
+	s.debug.repair_all("test_cabin", true)
 	s.backpack.add("apple", 1)
 	s.far._post("test_cabin", "apple")
 	t.equal(s.backpack.count("apple"), 0, "posted")
@@ -434,7 +434,7 @@ func test_the_ring_of_nine_shadows(t: TestCase) -> void:
 			stones += 1
 	t.equal(stones, 9, "nine stones")
 	s.clock.season = 0
-	s.debug_far_site("", "turning")
+	s.debug.far_site("", "turning")
 	s.outdoor_pos = s.far.spot("ring_of_nine")
 	s.far._shadow_tick()
 	t.check(s.far.shadow_target.has("pos"), "dawn on the equinox: the shadow points somewhere")

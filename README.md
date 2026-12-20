@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.30 (20 December 2026): O3b piece b3: the debug tools in one place (M1)
+
+No change to play.
+
+- **DebugTools** (`scripts/debug/debug_tools.gd`, `session.debug`): GameSession's 55 `debug_` functions (the clock, weather and needs tools, the park's, Phase 4b's and 5b's) moved out, renamed without the prefix (`session.debug.skip_day()`). The F1 panel, the play-test start and the tests use it; 1,021 calls in 154 files were repointed. GameSession is 631 lines shorter (7,755 to 7,124).
+- The rule scans went down: owner writes 147 to 103, borrowed signals 357 to 350, numbers in code 717 to 702. That is because the debug tools wrote into other systems freely and now live in `scripts/debug/`, which the scans have always left out as lab tooling, not because those writes were fixed.
+- New `tests/test_o3_debug_tools.gd` (4 tests; failed first): no `debug_` function left in GameSession, the tools work through the facade, the F1 panel uses it, and its +day and Clock x10 press through it. Checked by hand in the real game (`tests/support/screenshots_0130.gd`): F1 opens, +day, Set hour and Reveal map work, no errors.
+
 ### 0.11.29 (20 December 2026): O3b piece b2: answers go straight to their owner (M1)
 
 No change to play.

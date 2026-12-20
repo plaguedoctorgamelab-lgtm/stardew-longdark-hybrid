@@ -39,7 +39,7 @@ func _measure_speed(s: GameSession, ground: String) -> float:
 
 func test_ground_speeds(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	var base := s.tuning.num("movement.trail_speed_tiles")
 	var table: Dictionary = s.tuning.value("movement.ground_speed")
 	for g: String in ["trail", "grass", "forest_floor", "tall_grass", "shallows"]:
@@ -51,7 +51,7 @@ func test_ground_speeds(t: TestCase) -> void:
 
 func test_trail_speed_is_fastest(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
+	s.debug.force_weather("clear")
 	var trail := _measure_speed(s, "trail")
 	for g: String in ["grass", "forest_floor", "tall_grass", "shallows"]:
 		t.check(_measure_speed(s, g) < trail, "%s is slower than trail" % g)
@@ -61,16 +61,16 @@ func test_weather_slows_walking(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var table: Dictionary = {"rain": 0.95, "storm": 0.85, "snow": 0.85, "blizzard": 0.6}
 	for w: String in table:
-		s.debug_force_weather(w)
+		s.debug.force_weather(w)
 		var v := _measure_speed(s, "grass")
 		t.near(v, s.tuning.num("movement.trail_speed_tiles") * 0.9 * float(table[w]), 0.01, "grass speed in %s" % w)
 
 
 func test_exhausted_slows_walking(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_force_weather("clear")
-	s.debug_drain(false, false)
-	s.debug_set_needs(10, 100)
+	s.debug.force_weather("clear")
+	s.debug.drain(false, false)
+	s.debug.set_needs(10, 100)
 	var v := _measure_speed(s, "trail")
 	t.near(v, 4.5 * 0.6, 0.01, "exhausted trail speed")
 

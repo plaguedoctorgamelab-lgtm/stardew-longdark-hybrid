@@ -4,7 +4,7 @@ extends RefCounted
 
 
 func _trail_spot(s: GameSession) -> Vector2i:
-	s.debug_teleport("fork")
+	s.debug.teleport("fork")
 	var start := s.ranger_tile()
 	for r in range(1, 12):
 		for dy in range(-r, r + 1):
@@ -38,8 +38,8 @@ func test_crafting(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(not s.craft("trail_sign"), "nothing made without the materials")
 	t.equal(s.backpack.count("trail_sign"), 0, "no sign")
-	s.debug_add_item("planks", 5)
-	s.debug_add_item("nails", 5)
+	s.debug.add_item("planks", 5)
+	s.debug.add_item("nails", 5)
 	t.check(s.recipe_status("trail_sign")["can"], "the recipe can be made")
 	t.check(s.craft("trail_sign"), "a blank sign is made anywhere")
 	t.equal(s.backpack.count("trail_sign"), 1, "it is in the backpack")
@@ -53,18 +53,18 @@ func test_crafting(t: TestCase) -> void:
 
 func test_repair_kit_stands_in_for_loose_materials(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_add_item("repair_kit", 1)
+	s.debug.add_item("repair_kit", 1)
 	t.check(s.backpack.can_pay({"planks": 4, "nails": 8}), "a kit pays for the walls")
 	t.check(not s.backpack.can_pay({"roofing": 4, "nails": 8}), "but not for roofing")
-	s.debug_add_item("roofing", 4)
+	s.debug.add_item("roofing", 4)
 	t.check(s.backpack.can_pay({"roofing": 4, "nails": 8}), "loose roofing plus a kit's nails")
-	s.debug_add_item("nails", 3)
+	s.debug.add_item("nails", 3)
 	t.check(s.backpack.pay({"roofing": 4, "nails": 8}), "paid")
 	t.equal(s.backpack.count("nails"), 0, "loose nails used first")
 	t.equal(s.backpack.count("repair_kit"), 0, "then the kit")
 	# A real repair with a kit.
-	s.debug_teleport("cabin")
-	s.debug_add_item("repair_kit", 1)
+	s.debug.teleport("cabin")
+	s.debug.add_item("repair_kit", 1)
 	var res := s.hammer()
 	t.check(res.get("ok", false), "the hammer starts a step paid with a kit")
 
@@ -88,7 +88,7 @@ func test_put_up_read_and_take_down_a_sign(t: TestCase) -> void:
 	var ids: Array = (asked[0] as Array).map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("ranger_station") and ids.has("test_cabin"), "the station and mapped places are offered")
 	t.check(not ids.has("scenic_outlook"), "unmapped places are not")
-	s.debug_set_needs(200, 100)
+	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
 	s.answer_choice("sign_place", "test_cabin")
 	t.check(s.placed.has(spot), "the sign is up")
@@ -107,12 +107,12 @@ func test_put_up_read_and_take_down_a_sign(t: TestCase) -> void:
 	t.check(s.hammer().get("ok", false), "the hammer takes it down")
 	t.check(not s.placed.has(spot), "gone")
 	t.equal(s.backpack.count("trail_sign"), 1, "back in the backpack")
-	t.check(s.debug_put_up(spot, "trail_sign", "ranger_station"), "and it can go up again")
+	t.check(s.debug.put_up(spot, "trail_sign", "ranger_station"), "and it can go up again")
 
 
 func test_signs_only_on_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	s.backpack.add("trail_sign", 1)
 	var grass := Vector2i(-1, -1)
 	for dx in range(3, 20):
@@ -126,7 +126,7 @@ func test_signs_only_on_trail(t: TestCase) -> void:
 
 func test_marker_counts_as_trail_at_night(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.debug_teleport("station")
+	s.debug.teleport("station")
 	var g := Vector2i(-1, -1)
 	for dx in range(3, 20):
 		var c := s.ranger_tile() + Vector2i(dx, -6)
@@ -134,11 +134,11 @@ func test_marker_counts_as_trail_at_night(t: TestCase) -> void:
 			g = c
 			break
 	s.outdoor_pos = Vector2(g) + Vector2(0.5, 0.5)
-	s.debug_force_weather("clear")
-	s.debug_set_time(23 * 60)
+	s.debug.force_weather("clear")
+	s.debug.set_time(23 * 60)
 	t.check(not s.on_trail(), "standing off the trail")
 	t.check(not s.marker_visible(), "at night the marker is lost off the trail")
-	t.check(s.debug_put_up(g + Vector2i(1, 0), "trail_marker"), "a trail marker goes up")
+	t.check(s.debug.put_up(g + Vector2i(1, 0), "trail_marker"), "a trail marker goes up")
 	t.check(s.marker_visible(), "near a trail marker it counts as trail")
 
 

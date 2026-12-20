@@ -126,7 +126,7 @@ func _run() -> void:
 	await _frames(25.0, 3.0)
 
 	_log("STEP", "C: into town at 2 pm; the mayor's welcome; each box/row read 3 s")
-	s.debug_set_time(14 * 60)
+	s.debug.set_time(14 * 60)
 	if not s.town_open:
 		s.open_town()
 	s.enter_town()
@@ -162,7 +162,7 @@ func _run() -> void:
 	_log("STEP", "F: standing on Main Street, 5 pm to dusk, 3 real minutes")
 	s.leave_building()
 	s.enter_town()
-	s.debug_set_time(17 * 60)
+	s.debug.set_time(17 * 60)
 	await _frames(180.0, 3.0)
 	var n_said := 0
 	for e: Dictionary in said:

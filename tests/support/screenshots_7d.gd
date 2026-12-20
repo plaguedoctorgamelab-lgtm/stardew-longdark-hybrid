@@ -31,7 +31,7 @@ func _run() -> void:
 	main.title_screen.visible = false
 	s = main.session
 	s.save_path = "user://screenshots/save_7d.json"
-	s.debug_sites_open_start(7272)
+	s.debug.sites_open_start(7272)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
@@ -45,15 +45,15 @@ func _run() -> void:
 	s.park.money.wallet = 500
 	s.weather.today.assign(["clear", "clear", "clear"])
 	# Outside, by day and at night.
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.enter_town()
 	s.town_pos = Vector2(80.5, 47.5)
 	s.facing = GameSession.FACING_UP
 	await _shot("1_outside_day")
-	s.debug_set_time(22 * 60 + 30)
+	s.debug.set_time(22 * 60 + 30)
 	await _shot("2_outside_night")
 	# Inside by day: Lorraine at the counter, Gus and others by the window.
-	s.debug_set_time(12 * 60)
+	s.debug.set_time(12 * 60)
 	s.enter_town_room("moose_beaver")
 	s.interior_pos = Vector2(10.5, 5.5)
 	s.facing = GameSession.FACING_UP
@@ -64,7 +64,7 @@ func _run() -> void:
 	s.shops.buy("moose_beaver", "here", "poutine")
 	await _shot("5_poutine_and_a_gift")
 	# Night: Desmond, and the usual.
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	s.clock.season = 3
 	s.structures.changed.emit("moose_beaver")
 	s.leave_town_room()
@@ -92,7 +92,7 @@ func _run() -> void:
 		s.mb.gifts[id] = 1
 	s.leave_town_room()
 	s.leave_town()
-	s.debug_set_time(14 * 60)
+	s.debug.set_time(14 * 60)
 	s.enter_building(Home.STATION)
 	s.backpack.add("gift_shelf", 1)
 	s.backpack.add("mb_mug", 1)

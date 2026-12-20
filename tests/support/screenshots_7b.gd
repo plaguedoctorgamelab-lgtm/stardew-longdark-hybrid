@@ -38,7 +38,7 @@ func _run() -> void:
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_7b.json"
 	main.title_screen.visible = false
-	s.debug_sites_open_start(7171)
+	s.debug.sites_open_start(7171)
 	s.set_ranger_name("Robin")
 	s.wellbeing.new_game("full")
 	s.wellbeing.sign_in("full", 6, 1)
@@ -53,7 +53,7 @@ func _run() -> void:
 	s.location = Home.STATION
 	s.interior_pos = s.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
 	main._on_location_changed(s.location)
-	s.debug_set_time(19 * 60)
+	s.debug.set_time(19 * 60)
 	_close_all()
 	s.request_pastime()
 	await _shot("1_pass_time_list")
@@ -73,7 +73,7 @@ func _run() -> void:
 	var oc: Array = s.world.meta["outlook_center"]
 	s.outdoor_pos = Vector2(float(oc[0]), float(oc[1]))
 	s.weather.today = ["clear", "clear", "clear"]
-	s.debug_set_time(23 * 60)
+	s.debug.set_time(23 * 60)
 	main._on_location_changed(s.location)
 	_close_all()
 	if s.pastimes.begin("stargaze", 60):

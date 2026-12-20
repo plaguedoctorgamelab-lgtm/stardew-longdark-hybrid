@@ -9,13 +9,13 @@ func _session() -> GameSession:
 	var s := TestCase.new_session()
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
-	s.debug_money(500)
+	s.debug.money(500)
 	return s
 
 
 ## Into town at a minute of today, and through a shop's door.
 func _into(s: GameSession, place: String, minute: int) -> void:
-	s.debug_set_time(minute)
+	s.debug.set_time(minute)
 	s.enter_town()
 	var b := s.town.building(place)
 	s.town_pos = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.0)
@@ -87,7 +87,7 @@ func test_shops_open_and_close_on_time(t: TestCase) -> void:
 	# Closing time sees the ranger out onto the street.
 	_into(s, "gifts", 17 * 60 + 50)
 	t.equal(s.town_inside, "gifts", "in Gifts & Notions before 18:00")
-	s.debug_set_time(18 * 60)
+	s.debug.set_time(18 * 60)
 	s.process(0.0)
 	t.equal(s.town_inside, "", "at 18:00 Bev sees the ranger out")
 	t.check(s.in_town and not s.town.is_solid(Vector2i(s.town_pos)), "back on the street, on open ground")
@@ -127,7 +127,7 @@ func test_buying_moves_money_and_items_exactly(t: TestCase) -> void:
 	s.answer_list("buy:carpentry", "buy:nails")
 	t.equal(s.backpack.count("nails"), nails + 10, "nails come ten to a box")
 	t.equal(s.park.money.wallet, w - 8 - 15, "for 15g")
-	s.debug_money(-s.park.money.wallet)
+	s.debug.money(-s.park.money.wallet)
 	s.answer_list("buy:carpentry", "buy:roofing")
 	t.equal(s.backpack.count("roofing"), 0, "nothing without the money")
 
@@ -142,7 +142,7 @@ func test_coffee_here_speeds_the_ranger_for_two_hours(t: TestCase) -> void:
 	t.check(is_equal_approx(s.speed_tiles_per_second(), before * 1.1), "walking 10% faster")
 	s.answer_list("buy:percolator", "here:coffee")
 	t.check(is_equal_approx(s.speed_tiles_per_second(), before * 1.1), "one boost at a time")
-	s.debug_set_time(s.clock.minute + 125)
+	s.debug.set_time(s.clock.minute + 125)
 	s.process(0.0)
 	t.check(is_equal_approx(s.speed_tiles_per_second(), before), "worn off after two hours")
 
@@ -176,7 +176,7 @@ func test_trail_breakfast_only_before_ten(t: TestCase) -> void:
 	_into(s, "percolator", 9 * 60)
 	s.answer_list("buy:percolator", "away:trail_breakfast")
 	t.equal(s.backpack.count("trail_breakfast"), 1, "served at 9:00")
-	s.debug_set_time(10 * 60 + 10)
+	s.debug.set_time(10 * 60 + 10)
 	s.answer_list("buy:percolator", "away:trail_breakfast")
 	t.equal(s.backpack.count("trail_breakfast"), 1, "not after 10:00")
 
