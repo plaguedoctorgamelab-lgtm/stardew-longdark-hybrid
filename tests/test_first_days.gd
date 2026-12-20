@@ -38,8 +38,8 @@ func _sign(s: GameSession, name: String = "Pine Hollow") -> void:
 	s.first.carve(name)
 	var at := Vector2i(s.jobs.spot_pos(FirstDays.SIGN_SPOT))
 	for t: Vector2i in [at + Vector2i(1, 0), at + Vector2i(-1, 0), at + Vector2i(0, 1), at]:
-		if s.place_problem(t, "park_sign") == "":
-			s.put_up(t, "park_sign", "")
+		if s.signs.place_problem(t, "park_sign") == "":
+			s.signs.put_up(t, "park_sign", "")
 			break
 	s.jobs.update(true)
 
@@ -72,9 +72,9 @@ func _survey_at(s: GameSession, p: Vector2) -> void:
 	s.location = ""
 	s.outdoor_pos = p
 	s.debug.set_time(12 * 60)
-	s.start_survey()
+	s.surveys.start_survey()
 	for i in 60:
-		if s.survey_steps_left == 0:
+		if s.surveys.survey_steps_left == 0:
 			break
 		s.clock.advance_step()
 
@@ -143,8 +143,8 @@ func test_cutting_gives_firewood_and_one_board(t: TestCase) -> void:
 	for k in s.backpack.size():
 		if s.backpack.item_at(k) == "good_board":
 			i = k
-	t.check(not s.drop_slot(s.backpack, i), "it can't be dropped")
-	t.check(not s.trash_slot(s.backpack, i), "or thrown away")
+	t.check(not s.ground.drop_slot(s.backpack, i), "it can't be dropped")
+	t.check(not s.ground.trash_slot(s.backpack, i), "or thrown away")
 	for shop: String in s.content.ids("shops"):
 		t.equal(s.shops.sell_price(shop, "good_board"), 0, "%s won't buy it" % shop)
 	t.check(not (s.tuning.value("town.giftable_kinds") as Array).has(str(s.content.row("items", "good_board")["kind"])), "it can't be given")
@@ -166,8 +166,8 @@ func test_naming_the_park(t: TestCase) -> void:
 	t.equal(s.first.carve("Other Name"), "fd_name_set", "the name can't be changed later")
 	t.equal(s.first.sign_sprite(), "obj_park_sign", "the sign is carved")
 	var on_sign := false
-	for tile: Vector2i in s.placed:
-		if str(s.placed[tile]["item"]) == "park_sign":
+	for tile: Vector2i in s.signs.placed:
+		if str(s.signs.placed[tile]["item"]) == "park_sign":
 			on_sign = true
 	t.check(on_sign, "the sign stands by the path")
 	t.equal(s.content.text("title_park"), "Pine Hollow", "the title sign")
@@ -364,8 +364,8 @@ func test_sleeping_saves_in_every_bed(t: TestCase) -> void:
 	s.sleep()
 	t.equal(saves[0], 2, "a cabin bed saves")
 	s.location = ""
-	s.camp = {"bed": Vector2i(30, 1444), "fire": Vector2i(31, 1444), "fire_minutes": 0}
-	s.camp_sleep()
+	s.camping.camp = {"bed": Vector2i(30, 1444), "fire": Vector2i(31, 1444), "fire_minutes": 0}
+	s.camping.camp_sleep()
 	t.equal(saves[0], 3, "a bedroll camp saves")
 
 

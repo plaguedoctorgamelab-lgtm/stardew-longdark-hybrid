@@ -195,7 +195,7 @@ func _sign(k: String, i: int, stp: Dictionary) -> bool:
 	var lm := str(s.content.row("sites", str(stp["site"]))["landmark"])
 	if not s.backpack.has("trail_sign") and not _fetch("trail_sign", 1):
 		return bot.fail("%s step %d: no trail sign to put up" % [k, i])
-	var center := s.site_pos(str(stp["site"]))
+	var center := s.sites.site_pos(str(stp["site"]))
 	var r := maxf(1.5, s.tuning.num("sites.sign_distance_tiles") - 1.5)
 	if not bot.go("park", center, r, k) and not bot.ok():
 		return false
@@ -292,7 +292,7 @@ func _dig(k: String, i: int, stp: Dictionary) -> bool:
 			return true
 		var gp := {}
 		if str(stp["kind"]) == "join_trail" and stp.has("site"):
-			gp = s.trail_gap(str(stp["site"]))
+			gp = s.sites.trail_gap(str(stp["site"]))
 		elif stp.has("gap"):
 			gp = s.jobs.gap(str(stp["gap"]))
 		if gp.is_empty():
@@ -479,7 +479,7 @@ func _survey(k: String, i: int, stp: Dictionary) -> bool:
 	bot.c("survey")
 	for n in 120:
 		bot.idle(0.5)
-		if _done(k, i) or s.survey_steps_left <= 0:
+		if _done(k, i) or s.surveys.survey_steps_left <= 0:
 			break
 	bot.d.close_all()
 	return true

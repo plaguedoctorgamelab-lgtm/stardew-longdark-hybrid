@@ -48,7 +48,7 @@ func test_nothing_charged_when_nothing_is_left(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("landmarks"):
 		s.map.mark_landmark(str(r["id"]))
 	for id: String in s.content.ids("spoiler_finds"):
-		s.finds_found[id] = true
+		s.finds.finds_found[id] = true
 	var w := s.park.money.wallet
 	var r := s.fortune.reading(true)
 	t.check(bool(r["free"]), "nothing left to tell: free")

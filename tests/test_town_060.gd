@@ -175,7 +175,7 @@ func test_park_event_lines_wait_for_their_events(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("dialogue"):
 		if r.has("event"):
 			t.check(not s.town.line_fits(str(r["speaker"]), r), "%s waits for %s" % [r["id"], r["event"]])
-	s.sites_open["old_cabin"] = true
+	s.sites.sites_open["old_cabin"] = true
 	# Town Engine (0.10.22): word reaches town over a day or two.
 	t.check(str(s.town.choose_line("gus", false).get("event", "")) != "site:old_cabin", "Gus hasn't heard the same day")
 	for i in 3:

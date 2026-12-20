@@ -257,7 +257,8 @@
     "take_down_minutes": 10,
     "take_down_energy": 0,
     "marker_radius_tiles": 3,
-    "beside_trail_tiles": 2
+    "beside_trail_tiles": 2,
+    "same_place_tiles": 8
   },
   "sites": {
     "find_radius_tiles": 14,

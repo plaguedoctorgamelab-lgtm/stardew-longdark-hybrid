@@ -400,7 +400,7 @@ func _copy_stars() -> void:
 		g.far.count("star_chart_full")
 		var left := g.backpack.add("tarn_chart", 1)
 		if left > 0:
-			g.to_ground("tarn_chart", left)
+			g.ground.to_ground("tarn_chart", left)
 		g.park.add_note(_t("hw_tarn_full"), "strange")
 		scene_pic = "vig_star_tarn"
 		g.note_read.emit(_t("hw_tarn_full"))
@@ -427,7 +427,7 @@ func _take_sap(mid: String) -> void:
 	sap_days[mid] = today()
 	var left := g.backpack.add("sap_bucket", 1)
 	if left > 0:
-		g.to_ground("sap_bucket", left)
+		g.ground.to_ground("sap_bucket", left)
 	g.pass_minutes(10)
 	g.message.emit(_t("hw_sap_got"))
 	g.jobs.mark_dirty()
@@ -451,7 +451,7 @@ func _boil() -> void:
 	g.pass_minutes(BOIL_MINUTES)
 	var left := g.backpack.add("maple_syrup", BOIL_SYRUP)
 	if left > 0:
-		g.to_ground("maple_syrup", left)
+		g.ground.to_ground("maple_syrup", left)
 	scene_pic = "vig_sugaring_off"
 	g.note_read.emit(_t("hw_boil_done"))
 	g.jobs.event("collect", {"place": "sugaring"})
@@ -505,7 +505,7 @@ func _read_notice(id: String) -> void:
 	var parts := PackedStringArray([_t("rg_notice")])
 	if not jr.is_empty():
 		parts.append(_t(str(jr["note"])))
-	if g.sites_open.has(id):
+	if g.sites.sites_open.has(id):
 		parts.append(_t("rg_notice_done"))
 	elif not g.jobs.known.has(job) and not g.conditions.test("start_done"):
 		parts.append(_t("rg_notice_later"))
@@ -624,7 +624,7 @@ func earn_for(r: Dictionary, day: int) -> int:
 	var g := s()
 	var e: Dictionary = r["earn"]
 	if str(e.get("only_days", "")) == "rain":
-		if not g.sites_open.has(str(r["id"])) or int(g.facts.value("rain_day", -99)) != day:
+		if not g.sites.sites_open.has(str(r["id"])) or int(g.facts.value("rain_day", -99)) != day:
 			return 0
 		var n: Array = e["n"]
 		var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]), day])) % (int(n[1]) - int(n[0]) + 1)

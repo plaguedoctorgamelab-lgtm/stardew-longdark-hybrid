@@ -36,9 +36,9 @@ func _put(s: GameSession, where: String) -> void:
 				"gate":
 					s.outdoor_pos = s.gate_front()
 				"outlook", "tower_or_outlook":
-					s.outdoor_pos = s.site_pos("outlook")
+					s.outdoor_pos = s.sites.site_pos("outlook")
 				"tower":
-					s.sites_open["static_tower"] = true
+					s.sites.sites_open["static_tower"] = true
 					s.outdoor_pos = s.door_front("static_tower")
 					s.enter_building("static_tower")
 

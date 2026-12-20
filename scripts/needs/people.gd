@@ -553,7 +553,7 @@ func _family_parcel() -> String:
 func _news() -> String:
 	var g := s()
 	var opts: Array[String] = []
-	if not g.sites_open.is_empty():
+	if not g.sites.sites_open.is_empty():
 		opts.append("site")
 	if not friends().is_empty():
 		opts.append("friend")

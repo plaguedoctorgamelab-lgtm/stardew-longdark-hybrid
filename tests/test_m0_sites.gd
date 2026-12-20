@@ -97,8 +97,8 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		if str(r.get("reach", "trail")) == "water":
 			continue
 		land.append(id)
-		t.check(_reached_near(walk, Vector2i(s.site_door(id))).x >= 0, "%s: walked to from the station" % id)
-		var near := _reached_near(from, Vector2i(s.site_door(id)))
+		t.check(_reached_near(walk, Vector2i(s.sites.site_door(id))).x >= 0, "%s: walked to from the station" % id)
+		var near := _reached_near(from, Vector2i(s.sites.site_door(id)))
 		t.check(near.x >= 0, "%s: trail can be laid to it from the station" % id)
 		if near.x < 0:
 			continue
@@ -117,34 +117,34 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 			i = from[i]
 	for id: String in land:
 		var r := s.content.row("sites", id)
-		s.outdoor_pos = _free_near(s, s.site_door(id))
-		s._look_for_sites()
-		t.check(s.sites_found.has(id), "%s: found at its door" % id)
+		s.outdoor_pos = _free_near(s, s.sites.site_door(id))
+		s.sites._look_for_sites()
+		t.check(s.sites.sites_found.has(id), "%s: found at its door" % id)
 		s.clock.set_minute(12 * 60)
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
 			s.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
-			s.outdoor_pos = _free_near(s, s.site_pos(id))
+			s.outdoor_pos = _free_near(s, s.sites.site_pos(id))
 			s.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
-			var post := _post_of(s, str(r["landmark"]), s.site_door(id))
+			var post := _post_of(s, str(r["landmark"]), s.sites.site_door(id))
 			if post != Vector2.INF:
 				s.outdoor_pos = _free_near(s, post + Vector2(0, 1))
 				s.interact()
-		t.check(s.site_step_done(id, "map"), "%s: mapped with X" % id)
-		t.check(s.site_step_done(id, "reach"), "%s: joined to the station by trail" % id)
+		t.check(s.sites.site_step_done(id, "map"), "%s: mapped with X" % id)
+		t.check(s.sites.site_step_done(id, "reach"), "%s: joined to the station by trail" % id)
 		for sp: Variant in r.get("repair_spots", []):
 			s.jobs.spots_done[str(sp)] = true
 		if str(r["structure"]) != "":
 			s.debug.repair_all(str(r["structure"]), true)
-		t.check(s.site_step_done(id, "repair"), "%s: repaired" % id)
-		t.check(s.debug.sign_near(s.site_door(id), str(r["landmark"])), "%s: a sign goes up" % id)
-		t.check(s.site_step_done(id, "sign"), "%s: signed" % id)
-		if not s.site_step_done(id, "settle"):
+		t.check(s.sites.site_step_done(id, "repair"), "%s: repaired" % id)
+		t.check(s.debug.sign_near(s.sites.site_door(id), str(r["landmark"])), "%s: a sign goes up" % id)
+		t.check(s.sites.site_step_done(id, "sign"), "%s: signed" % id)
+		if not s.sites.site_step_done(id, "settle"):
 			s.debug.site_step(id, "settle", true)
-		if s.open_site(id):
+		if s.sites.open_site(id):
 			opened += 1
-		t.check(s.sites_open.has(id), "%s: declared open" % id)
+		t.check(s.sites.sites_open.has(id), "%s: declared open" % id)
 	print("    %d land sites found and opened" % opened)
 	t.equal(opened, land.size(), "every land site opened")
 
@@ -153,7 +153,7 @@ func test_every_island_is_found_over_the_ice(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_ready_park(s, "freeze")
 	s.clock.day = 20
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	var from := _walks(s)
 	var n := 0
 	for r: Dictionary in s.content.rows("sites"):
@@ -161,10 +161,10 @@ func test_every_island_is_found_over_the_ice(t: TestCase) -> void:
 		if str(r.get("reach", "trail")) != "water":
 			continue
 		n += 1
-		var near := _reached_near(from, Vector2i(s.site_door(id)))
+		var near := _reached_near(from, Vector2i(s.sites.site_door(id)))
 		t.check(near.x >= 0, "%s: walked to over the ice" % id)
 		s.outdoor_pos = Vector2(near) + Vector2(0.5, 0.5)
-		s._look_for_sites()
-		t.check(s.sites_found.has(id), "%s: found" % id)
-		t.check(s.site_step_done(id, "reach"), "%s: an island counts as reached once found" % id)
+		s.sites._look_for_sites()
+		t.check(s.sites.sites_found.has(id), "%s: found" % id)
+		t.check(s.sites.site_step_done(id, "reach"), "%s: an island counts as reached once found" % id)
 	t.check(n > 0, "the islands are in the table")

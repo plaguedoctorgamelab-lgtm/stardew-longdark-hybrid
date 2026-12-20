@@ -35,15 +35,15 @@ func x_hint() -> String:
 		var lm := s._landmark_for_structure(sid)
 		if lm != "" and not s.map.is_landmark_mapped(lm):
 			return _t("hint_x_map")
-		var site := s.site_for_structure(sid)
-		if site != "" and not s.sites_open.has(site) and s.site_ready(site):
+		var site := s.sites.site_for_structure(sid)
+		if site != "" and not s.sites.sites_open.has(site) and s.sites.site_ready(site):
 			return _t("hint_x_open_site")
 		return _t("hint_x_go_in") if s.structures.is_open(sid) else _t("hint_x_locked")
-	if not s.camp.is_empty():
-		if s.outdoor_pos.distance_to(Vector2(s.camp["bed"]) + Vector2(0.5, 0.5)) <= reach:
+	if not s.camping.camp.is_empty():
+		if s.outdoor_pos.distance_to(Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5)) <= reach:
 			return _t("hint_x_camp_sleep")
-		if s.outdoor_pos.distance_to(Vector2(s.camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
-			return _t("hint_x_cook") if s.campfire_lit() else _t("hint_x_feed_fire")
+		if s.outdoor_pos.distance_to(Vector2(s.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
+			return _t("hint_x_cook") if s.camping.campfire_lit() else _t("hint_x_feed_fire")
 	# The pet, its bowl, and what's only there after dark (Phase 5a).
 	if s.pet.in_reach(s.outdoor_pos, reach):
 		return _t("hint_x_pet" if s.pet.petted_day != s.clock.absolute_day() else ("hint_x_pet_stay" if s.pet.along else "hint_x_pet_along"), {"name": s.pet.name})
@@ -74,7 +74,7 @@ func x_hint() -> String:
 	if not lm0.is_empty() and str(lm0["interact"]).begins_with("landmark:"):
 		var lid0 := str(lm0["interact"]).substr(9)
 		var site0 := s.site_for_landmark(lid0)
-		lm_first = not s.map.is_landmark_mapped(lid0) or (site0 != "" and not s.sites_open.has(site0) and s.site_ready(site0))
+		lm_first = not s.map.is_landmark_mapped(lid0) or (site0 != "" and not s.sites.sites_open.has(site0) and s.sites.site_ready(site0))
 	for tool: String in ([] if lm_first else ["hammer", "axe"]):
 		var ts := s.jobs.spot_in_reach(tool, s.outdoor_pos, reach)
 		if ts != "":
@@ -89,18 +89,18 @@ func x_hint() -> String:
 	var park := _x_park(s, reach)
 	if park != "":
 		return park
-	if s.pile_in_reach().x >= 0:
+	if s.ground.pile_in_reach().x >= 0:
 		return _t("hint_x_pile")
 	if s.forage.forage_in_reach().x >= 0:
 		return _t("hint_x_gather")
 	if s.forage.object_forage_in_reach().x >= 0:
 		return _t("hint_x_pick")
-	if s.placed_in_reach().x >= 0:
+	if s.signs.placed_in_reach().x >= 0:
 		return _t("hint_x_read_sign")
 	var obj := s.world.interactive_near(s.outdoor_pos, reach + 0.5)
 	if obj.is_empty():
 		return ""
-	if s.seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or s._hidden_near(obj["pos"]):
+	if s.finds.seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or s.finds._hidden_near(obj["pos"]):
 		return ""
 	var what: String = obj["interact"]
 	if what.begins_with("find:"):
@@ -110,7 +110,7 @@ func x_hint() -> String:
 		if not s.map.is_landmark_mapped(lid):
 			return _t("hint_x_map")
 		var site := s.site_for_landmark(lid)
-		if site != "" and not s.sites_open.has(site) and s.site_ready(site):
+		if site != "" and not s.sites.sites_open.has(site) and s.sites.site_ready(site):
 			return _t("hint_x_open_site")
 	return ""
 
@@ -216,7 +216,7 @@ func use_hint(item: String = "") -> String:
 	if kind == "placeable":
 		if s.is_indoors():
 			return _t("hint_c_outdoors")
-		var why := s.place_problem(front, item)
+		var why := s.signs.place_problem(front, item)
 		return _t("hint_c_put", {"item": s.content.item_name(item).to_lower()}) if why == "" else _t("hint_c_cant", {"why": _t(why)})
 	if kind == "kit":
 		return _t("hint_c_kit") if s.is_indoors() else _t("hint_c_kit_where")
@@ -234,7 +234,7 @@ func use_hint(item: String = "") -> String:
 		"camera":
 			return "" if s.is_indoors() or s.in_town else _t("hint_c_camera")
 		"map":
-			var why := s._survey_conditions_ok()
+			var why := s.surveys._survey_conditions_ok()
 			return _t("hint_c_survey") if why == "" else _t("hint_c_cant", {"why": _t(why)})
 		"axe":
 			if not s.land.obstacle_in_reach("axe").is_empty():
@@ -257,9 +257,9 @@ func use_hint(item: String = "") -> String:
 
 func _hammer_hint(s: GameSession, front: Vector2i) -> String:
 	if not s.is_indoors():
-		if s.placed.has(front):
+		if s.signs.placed.has(front):
 			return _t("hint_c_take_down")
-		if s.camp_in_reach():
+		if s.camping.camp_in_reach():
 			return _t("hint_c_pack_camp")
 		if s.thing_in_reach().x >= 0:
 			return _t("hint_c_pick_up_thing")
@@ -293,7 +293,7 @@ func aim() -> Dictionary:
 	var t := s.ranger_tile() + s.facing_vector()
 	match str(row["kind"]):
 		"placeable":
-			return {"tile": t, "ok": boardwalk_ok(t) if row.has("lays") else s.place_problem(t, item) == ""}
+			return {"tile": t, "ok": boardwalk_ok(t) if row.has("lays") else s.signs.place_problem(t, item) == ""}
 		"park_thing":
 			return {"tile": t, "ok": s.park.place_problem(t) == ""}
 	if item == "shovel":
@@ -325,8 +325,8 @@ func markers() -> Array[Vector2]:
 				break
 	for row: Dictionary in s.content.rows("sites"):
 		var site: String = row["id"]
-		if s.sites_found.has(site) and not s.sites_open.has(site) and s.site_ready(site):
-			out.append(s.site_door(site) + Vector2(0, -2.6))
+		if s.sites.sites_found.has(site) and not s.sites.sites_open.has(site) and s.sites.site_ready(site):
+			out.append(s.sites.site_door(site) + Vector2(0, -2.6))
 	for pad: String in s.park.pads:
 		var st := s.park.pad_state(pad)
 		var fac := str(s.park.pad_row(pad)["facility"])

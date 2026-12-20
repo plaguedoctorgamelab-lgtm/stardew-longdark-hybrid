@@ -78,12 +78,12 @@ func test_put_up_read_and_take_down_a_sign(t: TestCase) -> void:
 	s.selected_slot = _slot_of(s, "trail_sign")
 	var asked := []
 	s.choice_requested.connect(func(kind: String, _title: String, options: Array) -> void: asked.append(options))
-	s.begin_place()
+	s.signs.begin_place()
 	t.equal(asked.size(), 0, "no hammer, no sign")
 	s.backpack.add("hammer", 1)
 	s.selected_slot = _slot_of(s, "trail_sign")
 	s.map.mark_landmark("test_cabin")
-	t.check(s.begin_place(), "putting up starts")
+	t.check(s.signs.begin_place(), "putting up starts")
 	t.equal(asked.size(), 1, "it asks which place to name")
 	var ids: Array = (asked[0] as Array).map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("ranger_station") and ids.has("test_cabin"), "the station and mapped places are offered")
@@ -91,21 +91,21 @@ func test_put_up_read_and_take_down_a_sign(t: TestCase) -> void:
 	s.debug.set_needs(200, 100)
 	var m0 := s.clock.minute
 	s.answer_choice("sign_place", "test_cabin")
-	t.check(s.placed.has(spot), "the sign is up")
+	t.check(s.signs.placed.has(spot), "the sign is up")
 	t.equal(s.backpack.count("trail_sign"), 0, "and out of the backpack")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("signs.put_up_minutes"), "it takes time")
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("signs.put_up_energy"), "and energy")
-	var text := s.read_placed(spot)
-	t.check(text.contains(s.place_name("test_cabin")), "it reads the place's name: %s" % text)
+	var text := s.signs.read_placed(spot)
+	t.check(text.contains(s.signs.place_name("test_cabin")), "it reads the place's name: %s" % text)
 	t.check(text.contains(s.content.text("dir_e")) or text.contains(s.content.text("dir_ne")), "and points the way, roughly east")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)
 	s2.save_path = s.save_path
 	s2.load_game()
-	t.equal(str(s2.placed.get(spot, {}).get("place", "")), "test_cabin", "the sign is kept in the save")
+	t.equal(str(s2.signs.placed.get(spot, {}).get("place", "")), "test_cabin", "the sign is kept in the save")
 	s.selected_slot = _slot_of(s, "hammer")
 	t.check(s.hammer().get("ok", false), "the hammer takes it down")
-	t.check(not s.placed.has(spot), "gone")
+	t.check(not s.signs.placed.has(spot), "gone")
 	t.equal(s.backpack.count("trail_sign"), 1, "back in the backpack")
 	t.check(s.debug.put_up(spot, "trail_sign", "ranger_station"), "and it can go up again")
 
@@ -120,8 +120,8 @@ func test_signs_only_on_trail(t: TestCase) -> void:
 		if s.world.ground_at(c) == "grass" and not s.world.is_solid(c) and s.world.object_at(c) == "":
 			grass = c
 			break
-	t.equal(s.place_problem(grass, "trail_sign"), "msg_sign_need_trail", "a sign needs trail under it")
-	t.equal(s.place_problem(grass, "trail_marker"), "", "a marker can go on open ground")
+	t.equal(s.signs.place_problem(grass, "trail_sign"), "msg_sign_need_trail", "a sign needs trail under it")
+	t.equal(s.signs.place_problem(grass, "trail_marker"), "", "a marker can go on open ground")
 
 
 func test_marker_counts_as_trail_at_night(t: TestCase) -> void:

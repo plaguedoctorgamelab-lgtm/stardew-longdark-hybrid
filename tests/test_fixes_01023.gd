@@ -13,7 +13,7 @@ func _ready_to_build(s: GameSession) -> void:
 	s.leave_building()
 	# The pond already mapped and open, so its cairn doesn't take the X.
 	s.map.mark_landmark(str(s.content.row("sites", "kettle_pond")["landmark"]))
-	s.sites_open["kettle_pond"] = true
+	s.sites.sites_open["kettle_pond"] = true
 	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(0, 1)
 	s.backpack.add("hammer", 1)
 	s.backpack.add("planks", 6)

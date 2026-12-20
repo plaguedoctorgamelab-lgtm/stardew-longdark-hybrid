@@ -17,7 +17,7 @@ func _view(s: GameSession) -> WorldView:
 
 func test_open_water_moves_and_shores_line_it(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.outdoor_pos = s.site_door("kettle_pond")
+	s.outdoor_pos = s.sites.site_door("kettle_pond")
 	var view := _view(s)
 	var water: Dictionary = s.tuning.value("look.water")
 	var frames := (water["sway"] as Array).size()

@@ -58,7 +58,7 @@ func _run() -> void:
 	s.debug.set_time(22 * 60)
 	await _shot("2_station_night")
 	s.debug.set_time(10 * 60)
-	_out(s, s.site_door("kettle_pond") + Vector2(0, 2))
+	_out(s, s.sites.site_door("kettle_pond") + Vector2(0, 2))
 	await _shot("3_pond_a")
 	await create_timer(1.0).timeout
 	await _shot("4_pond_b")

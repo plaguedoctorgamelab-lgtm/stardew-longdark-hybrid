@@ -96,7 +96,7 @@ func _run() -> void:
 	_outdoors(s, s.jobs.spot_pos(FirstDays.SIGN_SPOT) + Vector2(0, 1.2))
 	s.facing = GameSession.FACING_UP
 	s.selected_slot = s.backpack.to_array().map(func(e: Dictionary) -> String: return str(e.get("item", ""))).find("park_sign")
-	s.begin_place()
+	s.signs.begin_place()
 	s.jobs.update(true)
 	await process_frame
 	_quiet()

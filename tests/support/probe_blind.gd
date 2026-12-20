@@ -15,7 +15,7 @@ func _initialize() -> void:
 	print("new session")
 	s.from_dict(rep["save"])
 	print("loaded")
-	print("gap: ", s.trail_gap("bird_blind"))
+	print("gap: ", s.sites.trail_gap("bird_blind"))
 	s.message.connect(func(m: String) -> void: said.append("msg: " + m))
 	s.note_read.connect(func(m: String) -> void: said.append("note: " + m.left(60)))
 	s.confirm_requested.connect(func(k: String, _m: String) -> void: said.append("CONFIRM " + k))
@@ -24,13 +24,13 @@ func _initialize() -> void:
 	var j: Dictionary = s.jobs.def("open_bird_blind")
 	for i in (j["steps"] as Array).size():
 		print("  card ", j["steps"][i]["kind"], ": ", s.jobs.check("open_bird_blind", i))
-	print("site_ready: ", s.site_ready("bird_blind"), "  open: ", s.sites_open.has("bird_blind"))
+	print("site_ready: ", s.sites.site_ready("bird_blind"), "  open: ", s.sites.sites_open.has("bird_blind"))
 	for st: String in ["find", "map", "reach", "repair", "sign", "settle"]:
-		print("  site step ", st, ": ", s.site_step_done("bird_blind", st))
+		print("  site step ", st, ": ", s.sites.site_step_done("bird_blind", st))
 	print("bird_log ", s.far.fact("bird_log"), " full ", s.far.fact("bird_log_full"), " pending '", s.pending_confirm, "'")
 	print("report pos ", rep.get("pos"), " tile ", rep.get("tile"), " facing ", rep.get("facing"))
 	var reach := s.tuning.num("world.interact_reach_tiles")
-	var c := s.site_door("bird_blind")
+	var c := s.sites.site_door("bird_blind")
 	var t: Array = str(rep["tile"]).split(", ")
 	for p: Vector2 in [Vector2(float(t[0]) + 0.5, float(t[1]) + 0.5), c + Vector2(0, 1), c + Vector2(2, 0), c + Vector2(0, -1)]:
 		said.clear()

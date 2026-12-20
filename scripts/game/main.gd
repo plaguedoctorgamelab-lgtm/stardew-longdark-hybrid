@@ -225,7 +225,7 @@ func _ready() -> void:
 	session.travel.traveled.connect(func() -> void:
 		_on_location_changed(session.location)
 		world_view.reset_chunks())
-	session.survey_finished.connect(func() -> void:
+	session.surveys.survey_finished.connect(func() -> void:
 		if not menu_open():
 			map_screen.open())
 	# A tool landed: the ranger holds still a few frames (hit-stop).
@@ -1573,7 +1573,7 @@ func _process(delta: float) -> void:
 	_update_world_hint(delta)
 	effects.ranger_screen = ranger.get_global_transform_with_canvas().origin
 	job_note.bubble_at = effects.ranger_screen
-	if not session.camp.is_empty():
-		var fire_px := (Vector2(session.camp["fire"]) + Vector2(0.5, 0.5)) * TILE
+	if not session.camping.camp.is_empty():
+		var fire_px := (Vector2(session.camping.camp["fire"]) + Vector2(0.5, 0.5)) * TILE
 		effects.fire_screen = world_view.get_canvas_transform() * fire_px
 	effects.glows = _night_glows()

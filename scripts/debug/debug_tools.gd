@@ -24,21 +24,21 @@ func put_up(t: Vector2i, item: String, place_id: String = "") -> bool:
 		g.backpack.add(item, 1)
 	if not g.backpack.has("hammer"):
 		g.backpack.add("hammer", 1)
-	return g.put_up(t, item, place_id)
+	return g.signs.put_up(t, item, place_id)
 
 
 func finds_text() -> String:
-	return g.content.text("msg_found_count", {"n": g.finds_found.size()}) + " " + ", ".join(g.finds_found.keys())
+	return g.content.text("msg_found_count", {"n": g.finds.finds_found.size()}) + " " + ", ".join(g.finds.finds_found.keys())
 
 
 func site_step(site_id: String, step: String, done: bool) -> void:
-	g.site_overrides[site_id + ":" + step] = done
+	g.sites.site_overrides[site_id + ":" + step] = done
 
 
 func open_site(site_id: String) -> void:
 	for step in GameSession.SITE_STEPS:
-		g.site_overrides[site_id + ":" + step] = true
-	g.open_site(site_id)
+		g.sites.site_overrides[site_id + ":" + step] = true
+	g.sites.open_site(site_id)
 
 
 func set_skill(id: String, l: int) -> void:
@@ -78,7 +78,7 @@ func magic_text(spoilers: bool) -> String:
 	var lines := PackedStringArray()
 	for id: String in g.forage.magic_places:
 		var used := g.forage.magic_used.values().count(id)
-		var line := ContentDB.lab("lab_magic_places") % [id, used, "yes" if g.finds_found.has(id) else "no"]
+		var line := ContentDB.lab("lab_magic_places") % [id, used, "yes" if g.finds.finds_found.has(id) else "no"]
 		if spoilers:
 			var at := []
 			for t: Vector2i in g.forage.magic_used:
@@ -210,7 +210,7 @@ func sign_near(at: Vector2, place: String) -> bool:
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := Vector2i(at) + Vector2i(dx, dy)
-				if g.place_problem(t, "trail_sign") == "" and put_up(t, "trail_sign", place):
+				if g.signs.place_problem(t, "trail_sign") == "" and put_up(t, "trail_sign", place):
 					return true
 	return false
 
@@ -248,13 +248,13 @@ func sites_open_start(new_seed: int = -1) -> void:
 	# Each site found, mapped, repaired, signed and opened.
 	for id: String in PLAYTEST_SITES:
 		var row := g.content.row("sites", id)
-		g.sites_found[id] = true
+		g.sites.sites_found[id] = true
 		g.map.mark_landmark(row["landmark"])
 		if str(row["structure"]) != "":
 			repair_all(row["structure"], true)
-		sign_near(g.site_door(id), row["landmark"])
+		sign_near(g.sites.site_door(id), row["landmark"])
 		g.jobs.update(true)
-		g.open_site(id)
+		g.sites.open_site(id)
 	# The trail jobs on the way, done by the digging above.
 	for k: String in PLAYTEST_TRAIL_JOBS:
 		if not g.jobs.is_done(k):
@@ -421,14 +421,14 @@ func far_bank(what: String) -> String:
 				g.leave_building()
 			if what == "canoe" and g.clock.season == 3:
 				g.clock.season = 2
-				g._apply_seasons()
+				g.finds._apply_seasons()
 			g.outdoor_pos = (g.vehicles.canoe_pos if what == "canoe" else g.vehicles.cart_pos)
 			g.vehicles.board(what)
 			return ContentDB.lab("lab_in_the") % what
 		"melt", "summer", "freeze":
 			g.clock.season = {"melt": 0, "summer": 1, "freeze": 3}[what]
 			g.clock.day = {"melt": 2, "summer": 10, "freeze": 20}[what]
-			g._apply_seasons()
+			g.finds._apply_seasons()
 			return ContentDB.lab("lab_season_set") % [g.clock.season_name(), g.clock.day]
 	return ""
 
@@ -470,7 +470,7 @@ func year(what: String, arg: int = 0) -> String:
 			g.clock.season = 1
 			g.clock.day = g.tuning.integer("year.midsummer_day")
 			g.clock.set_minute(g.tuning.integer("year.heron_from") + 5)
-			g._apply_seasons()
+			g.finds._apply_seasons()
 			g.far.ledge_done = true
 			g.far.changed.emit()
 			return ContentDB.lab("lab_midsummer_night")
@@ -478,7 +478,7 @@ func year(what: String, arg: int = 0) -> String:
 			g.clock.season = 3
 			g.clock.day = g.tuning.integer("year.bigfoot_from_day")
 			g.clock.set_minute(1320)
-			g._apply_seasons()
+			g.finds._apply_seasons()
 			g.facts.erase("bigfoot")
 			g.outdoor_pos = g.year.bigfoot_pos() + Vector2(0, 8)
 			g.far.changed.emit()
@@ -513,12 +513,12 @@ func far_site(site: String, what: String) -> String:
 				g.leave_building()
 			g.jobs.spots_done["bridge_mend"] = true
 			g.vehicles.update()
-			g.outdoor_pos = g.site_door(site) + Vector2(0, 1.5)
-			g.sites_found[site] = true
+			g.outdoor_pos = g.sites.site_door(site) + Vector2(0, 1.5)
+			g.sites.sites_found[site] = true
 			g.jobs.mark_dirty()
 			return "At %s." % site
 		"open":
-			g.sites_found[site] = true
+			g.sites.sites_found[site] = true
 			open_site(site)
 			return "Opened %s." % site
 		"dawn", "day", "dusk", "night":

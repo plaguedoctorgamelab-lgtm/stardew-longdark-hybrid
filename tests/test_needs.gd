@@ -133,13 +133,13 @@ func test_action_costs(t: TestCase) -> void:
 	# Survey: 4
 	s.debug.set_needs(200, 100)
 	s.debug.set_time(9 * 60)
-	t.check(s.start_survey(), "survey started")
+	t.check(s.surveys.start_survey(), "survey started")
 	s.pass_minutes(30)
 	t.near(s.needs.energy, 196.0, 0.01, "a survey costs 4")
 	# Mapping a location: 2
 	s.debug.set_needs(200, 100)
 	s.debug.teleport("outlook")
-	s.map_location("scenic_outlook")
+	s.surveys.map_location("scenic_outlook")
 	t.near(s.needs.energy, 198.0, 0.01, "mapping a location costs 2")
 
 

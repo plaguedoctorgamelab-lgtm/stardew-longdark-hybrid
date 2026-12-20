@@ -28,8 +28,8 @@ func _initialize() -> void:
 		_dig_gap(s, gname)
 	s.jobs.update(true)
 	_show(s, "pond gaps dug")
-	s._reach_cache.clear()
-	var sp := Vector2i(s.site_door("kettle_pond"))
+	s.sites._reach_cache.clear()
+	var sp := Vector2i(s.sites.site_door("kettle_pond"))
 	for dy in range(-4, 6):
 		var row := ""
 		for dx in range(-5, 6):
@@ -44,9 +44,9 @@ func _initialize() -> void:
 				ch = "@"
 			row += ch
 		print("   ", row)
-	print("pond reached from station: ", s.site_reached("kettle_pond"), " joined cabin->pond: ", s.trail_reach_near(s.site_door("old_cabin"), s.site_door("kettle_pond"), 3))
-	var ra := s._trail_reach_from(_near_trail(s, s.site_door("old_cabin")))
-	var rb := s._trail_reach_from(_near_trail(s, s.site_door("kettle_pond")))
+	print("pond reached from station: ", s.sites.site_reached("kettle_pond"), " joined cabin->pond: ", s.sites.trail_reach_near(s.sites.site_door("old_cabin"), s.sites.site_door("kettle_pond"), 3))
+	var ra := s.sites._trail_reach_from(_near_trail(s, s.sites.site_door("old_cabin")))
+	var rb := s.sites._trail_reach_from(_near_trail(s, s.sites.site_door("kettle_pond")))
 	var best := 99999.0
 	var pa := Vector2i.ZERO
 	var pb := Vector2i.ZERO
@@ -68,7 +68,7 @@ func _initialize() -> void:
 		var a := Vector2i(int(gp["a"][0]), int(gp["a"][1]))
 		var b := Vector2i(int(gp["b"][0]), int(gp["b"][1]))
 		print(gname, " a in cabin ", ra.has(a), " in pond ", rb.has(a), " | b in cabin ", ra.has(b), " in pond ", rb.has(b), " a ground ", s.world.ground_at(a), " b ground ", s.world.ground_at(b))
-	var r1 := s._trail_reach_from(Vector2i(int(s.jobs.gap("pond_gap_1")["b"][0]), int(s.jobs.gap("pond_gap_1")["b"][1])))
+	var r1 := s.sites._trail_reach_from(Vector2i(int(s.jobs.gap("pond_gap_1")["b"][0]), int(s.jobs.gap("pond_gap_1")["b"][1])))
 	var g2a := Vector2i(int(s.jobs.gap("pond_gap_2")["a"][0]), int(s.jobs.gap("pond_gap_2")["a"][1]))
 	print("from gap1 b reach ", r1.size(), " has gap2 a ", r1.has(g2a))
 	var near := 9999.0
@@ -86,7 +86,7 @@ func _initialize() -> void:
 		if dd < near:
 			near = dd
 			nt = x
-	print("closest of pond-net to gap2b: ", nt, " d=", near, " pond door ", s.site_door("kettle_pond"))
+	print("closest of pond-net to gap2b: ", nt, " d=", near, " pond door ", s.sites.site_door("kettle_pond"))
 	s.debug.open_site("kettle_pond")
 	s.jobs.update(true)
 	_clear_step(s, "stake_west", 1)
@@ -95,9 +95,9 @@ func _initialize() -> void:
 		_dig_gap(s, gname)
 	s.jobs.update(true)
 	_show(s, "stake gaps dug")
-	s._reach_cache.clear()
-	_diag(s, "pond->mid", s.site_door("kettle_pond"), s.jobs._point("stake_mid", 0))
-	_diag(s, "mid->tower", s.jobs._point("stake_mid", 0), s.site_door("static_tower"))
+	s.sites._reach_cache.clear()
+	_diag(s, "pond->mid", s.sites.site_door("kettle_pond"), s.jobs._point("stake_mid", 0))
+	_diag(s, "mid->tower", s.jobs._point("stake_mid", 0), s.sites.site_door("static_tower"))
 	# The cairn by the middle stake.
 	var ms := s.jobs.spot_pos("middle_stake")
 	print("middle stake at ", ms, " shown ", s.jobs.spot_shown("middle_stake"))
@@ -107,13 +107,13 @@ func _initialize() -> void:
 	for r in range(1, 4):
 		for d: Vector2i in [Vector2i(r, 0), Vector2i(-r, 0), Vector2i(0, r), Vector2i(0, -r)]:
 			var t := Vector2i(ms) + d
-			if not put and s.place_problem(t, "cairn") == "":
+			if not put and s.signs.place_problem(t, "cairn") == "":
 				put = s.debug.put_up(t, "cairn", "")
 				print("cairn at ", t, " ok ", put)
 	s.jobs.update(true)
 	_show(s, "cairn up")
 	# X at the pond's cairn, with forage around it, as a player would.
-	var lmo := s.world.interactive_near(s.site_door("kettle_pond"), 8.0)
+	var lmo := s.world.interactive_near(s.sites.site_door("kettle_pond"), 8.0)
 	print("near pond: ", lmo)
 	s.map.mapped_landmarks.erase("kettle_pond")
 	print("pond mapped before X: ", s.map.is_landmark_mapped("kettle_pond"))
@@ -130,25 +130,25 @@ func _initialize() -> void:
 	# the trail near the pond, use the sign, answer which place.
 	s.pending_confirm = ""
 	s.backpack.add("trail_sign", 2)
-	var target := s.site_door("kettle_pond")
+	var target := s.sites.site_door("kettle_pond")
 	var done_sign := false
 	for r in range(2, 12):
 		for dx in range(-r, r + 1):
 			if done_sign:
 				break
 			var t := Vector2i(target) + Vector2i(dx, r)
-			if s.place_problem(t, "trail_sign") == "":
+			if s.signs.place_problem(t, "trail_sign") == "":
 				s.outdoor_pos = Vector2(t) + Vector2(0.5, 1.5)
 				s.facing = 2
 				for i in s.backpack.size():
 					if s.backpack.item_at(i) == "trail_sign":
 						s.selected_slot = i
 				s.use_item()
-				print("sign ask: ", s.pending_confirm, " places: ", s.sign_places().map(func(e: Dictionary) -> String: return e["id"]))
+				print("sign ask: ", s.pending_confirm, " places: ", s.signs.sign_places().map(func(e: Dictionary) -> String: return e["id"]))
 				s.answer_choice("sign_place", "kettle_pond")
 				done_sign = true
 	s.jobs.update(true)
-	print("pond signed: ", s.site_signed("kettle_pond"))
+	print("pond signed: ", s.sites.site_signed("kettle_pond"))
 	_show(s, "pond sign up")
 	s.save_game()
 	quit(0)
@@ -167,7 +167,7 @@ func _clear_step(s: GameSession, job: String, i: int) -> void:
 
 
 func _diag(s: GameSession, what: String, from: Vector2, to: Vector2) -> void:
-	var ra := s._trail_reach_from(_near_trail(s, from))
+	var ra := s.sites._trail_reach_from(_near_trail(s, from))
 	var best := 99999.0
 	var pa := Vector2i.ZERO
 	for y: Vector2i in ra:
@@ -175,7 +175,7 @@ func _diag(s: GameSession, what: String, from: Vector2, to: Vector2) -> void:
 		if dd < best:
 			best = dd
 			pa = y
-	print(what, ": reach ", ra.size(), " nearest to goal ", pa, " d=", snappedf(best, 0.1), " joined=", s.trail_reach_near(from, to, 4))
+	print(what, ": reach ", ra.size(), " nearest to goal ", pa, " d=", snappedf(best, 0.1), " joined=", s.sites.trail_reach_near(from, to, 4))
 	if best > 4:
 		var line := ""
 		for i in 10:
@@ -214,7 +214,7 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 					s.debug.dig(t + d)
 			continue
 		s.debug.dig(t)
-	if not s.trail_joins(a, b, 6):
+	if not s.sites.trail_joins(a, b, 6):
 		# Route round whatever is in the way, the shortest open walk.
 		var prev := {a: a}
 		var q: Array[Vector2i] = [a]
@@ -244,7 +244,7 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 				s.debug.dig(t3)
 				t3 = prev[t3]
 		print("   routed: ", prev.has(b))
-	print(gname, " a=", a, " b=", b, " tiles=", tiles.size(), " blocked=", blocked, " joins=", s.trail_joins(a, b, 6), " check=", s.jobs._check_dig({"gap": gname}))
+	print(gname, " a=", a, " b=", b, " tiles=", tiles.size(), " blocked=", blocked, " joins=", s.sites.trail_joins(a, b, 6), " check=", s.jobs._check_dig({"gap": gname}))
 
 
 func _show(s: GameSession, when: String) -> void:

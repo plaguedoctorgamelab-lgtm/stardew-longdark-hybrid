@@ -152,7 +152,7 @@ func carve(n: String) -> String:
 	park_name = n.strip_edges()
 	apply_name()
 	if g.backpack.add("park_sign", 1) > 0:
-		g.to_ground("park_sign", 1)
+		g.ground.to_ground("park_sign", 1)
 	var old := g.save_path
 	g.save_path = path_for(park_name, old.get_base_dir() + "/")
 	g.message.emit(_t("fd_carved", {"park": park_name}))
@@ -295,8 +295,8 @@ func sign_in_reach() -> Vector2i:
 	if g.is_indoors():
 		return Vector2i(-1, -1)
 	var reach := g.tuning.num("world.interact_reach_tiles") + 0.6
-	for t: Vector2i in g.placed:
-		if str(g.placed[t]["item"]) == "park_sign" and g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
+	for t: Vector2i in g.signs.placed:
+		if str(g.signs.placed[t]["item"]) == "park_sign" and g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
 			return t
 	return Vector2i(-1, -1)
 

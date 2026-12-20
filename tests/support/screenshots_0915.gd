@@ -67,7 +67,7 @@ func _run() -> void:
 	s.vehicles.update()
 	await _shot("2_cart_fixed")
 	s.debug.far_site("river_landing", "go")
-	s.outdoor_pos = s.site_pos("river_landing")
+	s.outdoor_pos = s.sites.site_pos("river_landing")
 	main._on_location_changed(s.location)
 	await _shot("3_landing")
 	quit(0)

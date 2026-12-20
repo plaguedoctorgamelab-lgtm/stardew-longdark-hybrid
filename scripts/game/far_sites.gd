@@ -852,7 +852,7 @@ func _open_far_sites() -> Array:
 	var out := []
 	for r: Dictionary in _rows:
 		var id := str(r["id"])
-		if content.has("sites", id) and g.sites_open.has(id) and r.get("spot") != null:
+		if content.has("sites", id) and g.sites.sites_open.has(id) and r.get("spot") != null:
 			out.append(id)
 	return out
 
@@ -930,7 +930,7 @@ func turning_today() -> String:
 func _shadow_tick() -> void:
 	var g := s()
 	var tid := turning_today()
-	if tid == "" or shadows_read.has(tid) or not g.sites_open.has("ring_of_nine"):
+	if tid == "" or shadows_read.has(tid) or not g.sites.sites_open.has("ring_of_nine"):
 		return
 	if g.wildlife.phase() != "dawn" or g.outdoor_pos.distance_to(spot("ring_of_nine")) > 6.0:
 		return
@@ -1029,7 +1029,7 @@ func _telescope() -> void:
 	for r: Dictionary in content.rows("sites"):
 		var id := str(r["id"])
 		var lm := str(r["landmark"])
-		if g.sites_found.has(id) or g.map.is_landmark_mapped(lm) or g.rumors.has(lm):
+		if g.sites.sites_found.has(id) or g.map.is_landmark_mapped(lm) or g.rumors.has(lm):
 			continue
 		g.rumors[lm] = true
 		g.map.mark_landmark(lm)
@@ -1100,7 +1100,7 @@ func earn_for(r: Dictionary, day: int) -> int:
 	if bool(r.get("piece", false)):
 		if not g.jobs.unlocks.has(str(r.get("needs_unlock", ""))):
 			return 0
-	elif not g.sites_open.has(str(r["id"])):
+	elif not g.sites.sites_open.has(str(r["id"])):
 		return 0
 	var dps := g.clock.days_per_season()
 	var season := posmod(day, dps * 4) / dps

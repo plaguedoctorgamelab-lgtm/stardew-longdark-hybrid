@@ -31,7 +31,7 @@ func _star_night(s: GameSession) -> void:
 func test_the_five_sites_are_in_the_woods(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for id: String in SITES:
-		var p := Vector2i(s.site_door(id))
+		var p := Vector2i(s.sites.site_door(id))
 		t.check(s.world.in_bounds(p), "%s is on the map" % id)
 		t.check(not s.world.is_solid(p), "%s can be stood at" % id)
 		t.equal(s.regions.area_strict(Vector2(p) + Vector2(0.5, 0.5)), "hollowpine_woods", "%s is in the Hollowpine Woods" % id)
@@ -46,7 +46,7 @@ func test_a_found_site_brings_its_job(t: TestCase) -> void:
 	_start_done(s)
 	_done(s, "rg_fire_road")
 	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn"]:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 	s.jobs.update(true)
 	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn"]:
 		t.check(s.jobs.known.has("open_" + id), "found: open_%s is on the clipboard" % id)
@@ -117,7 +117,7 @@ func test_sugaring_off(t: TestCase) -> void:
 	t.check(not str(s.content.row("jobs", "open_hollowpine_halt")["appears"]).contains("sugaring"), "the Halt never waits for syrup")
 	s.leave_town()
 	_start_done(s)
-	s.sites_open["sap_camp"] = true
+	s.sites.sites_open["sap_camp"] = true
 	for k in 4:
 		s.jobs.spots_done["sap_maple_%d" % k] = true
 	s.jobs.spots_done["sap_shack"] = true
@@ -158,7 +158,7 @@ func test_the_star_chart(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.leave_town()
 	_start_done(s)
-	s.sites_found["star_tarn"] = true
+	s.sites.sites_found["star_tarn"] = true
 	s.map.mark_landmark("star_tarn")
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("open_star_tarn"), "the tarn's job")
@@ -195,7 +195,7 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_start_done(s)
 	_done(s, "rg_fire_road")
-	s.sites_found["hollowpine_halt"] = true
+	s.sites.sites_found["hollowpine_halt"] = true
 	s.jobs.update(true)
 	# Site Jobs Rework (#170): the Halt's job comes as soon as it's found; its
 	# railcar step waits for the other four sites' pieces.
@@ -264,6 +264,6 @@ func test_sugaring_off_comes_back_each_spring(t: TestCase) -> void:
 	s.clock.season = 0
 	s.jobs._season_turn()
 	t.check(not s.jobs.known.has("sugaring_off") or not bool(s.jobs.known["sugaring_off"]["finished"]), "spring again: the finished one is cleared")
-	s.sites_open["sap_camp"] = true
+	s.sites.sites_open["sap_camp"] = true
 	s.jobs._appear(true)
 	t.check(s.jobs.is_active("sugaring_off"), "and the Chief sends it again")

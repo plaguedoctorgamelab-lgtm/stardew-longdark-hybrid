@@ -55,9 +55,9 @@ func _place_as_player(s: GameSession, t: Vector2i, item: String) -> bool:
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == item:
 			s.selected_slot = i
-	var before := s.park.things.size() + s.placed.size()
+	var before := s.park.things.size() + s.signs.placed.size()
 	s.use_item()
-	var ok := s.park.things.size() + s.placed.size() > before
+	var ok := s.park.things.size() + s.signs.placed.size() > before
 	print("   put ", item, " at ", t, " ok=", ok, " why=", s.park.place_problem(t))
 	return ok
 

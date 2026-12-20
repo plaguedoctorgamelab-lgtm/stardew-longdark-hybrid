@@ -27,7 +27,7 @@ func _inside(s: GameSession, room: String) -> void:
 func _night(s: GameSession, season: int, day: int) -> void:
 	s.clock.season = season
 	s.clock.day = day
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	s.clock.set_minute(23 * 60)
 	s.wildlife.refresh_creatures()
 
@@ -59,7 +59,7 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 				if site == "upfalls":
 					s.far.ledge_done = true
 				else:
-					s.sites_found[site] = true
+					s.sites.sites_found[site] = true
 					s.debug.open_site(site)
 				t.check(s.year.page_shown(n), "page %d shows once %s is open" % [n, site])
 				s.outdoor_pos = s.year.page_pos(n)
@@ -152,7 +152,7 @@ func _signs(s: GameSession, n: int) -> Array[Vector2i]:
 	var base := s.ranger_tile() + Vector2i(4, 4)
 	for i in n:
 		var tt := base + Vector2i(i * 3, 0)
-		s.placed[tt] = {"item": "trail_sign", "place": "ranger_station"}
+		s.signs.placed[tt] = {"item": "trail_sign", "place": "ranger_station"}
 		out.append(tt)
 	return out
 
@@ -169,9 +169,9 @@ func test_signs_wander_and_are_turned_back(t: TestCase) -> void:
 	t.equal(s.year.wandered.size(), 1, "only one this week")
 	var k: String = s.year.wandered.keys()[0]
 	var tt := s.year._key_tile(k)
-	t.check(str(s.placed[tt]["place"]) != "ranger_station", "the sign points somewhere else")
+	t.check(str(s.signs.placed[tt]["place"]) != "ranger_station", "the sign points somewhere else")
 	t.check(s.year.turn_back(tt), "X turns it back")
-	t.equal(str(s.placed[tt]["place"]), "ranger_station", "it points home again")
+	t.equal(str(s.signs.placed[tt]["place"]), "ranger_station", "it points home again")
 	t.equal(s.year.sign_clues(), 1, "and left a clue")
 	t.check(list.size() == 6, "six signs")
 
@@ -249,12 +249,12 @@ func test_status_rises_and_never_falls(t: TestCase) -> void:
 	t.equal(s.year.status, 0, "a forgotten backwater")
 	var base := s.park.expected_visitors()
 	for id: String in ["static_tower", "test_cabin", "outlook", "kettle_pond"]:
-		s.sites_open[id] = true
+		s.sites.sites_open[id] = true
 	s.year.check_status()
 	t.equal(s.year.status, 1, "a local secret at four sites")
 	t.check(s.year.has_addition("postcards"), "the postcard rack")
 	t.check(not s.year.has_addition("saturday"), "not the stall yet")
-	s.sites_open = {}
+	s.sites.sites_open = {}
 	s.year.check_status()
 	t.equal(s.year.status, 1, "status never falls")
 	t.check(s.year.visitor_mult() > 1.0, "more visitors")

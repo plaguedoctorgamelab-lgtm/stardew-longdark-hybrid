@@ -114,11 +114,11 @@ func test_choices_reach_their_owners(t: TestCase) -> void:
 	s.answer_choice("pastime_len", "")
 	t.equal(s._pastime_pick, "", "a cancelled length forgets the pastime")
 	# A sign's place, cancelled: nothing is put up and nothing is waiting.
-	s._pending_place = Vector2i(3, 3)
-	s._pending_item = "trail_sign"
+	s.signs._pending_place = Vector2i(3, 3)
+	s.signs._pending_item = "trail_sign"
 	s.answer_choice("sign_place", "")
-	t.equal(s._pending_place, Vector2i(-1, -1), "the sign's place is forgotten")
-	t.check(not s.placed.has(Vector2i(3, 3)), "no sign went up")
+	t.equal(s.signs._pending_place, Vector2i(-1, -1), "the sign's place is forgotten")
+	t.check(not s.signs.placed.has(Vector2i(3, 3)), "no sign went up")
 
 
 func test_lists_reach_their_owners(t: TestCase) -> void:

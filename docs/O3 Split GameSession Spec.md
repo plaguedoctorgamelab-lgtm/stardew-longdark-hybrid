@@ -90,6 +90,10 @@ So each part ends with a check build **and** one thing Mark will feel: a held bu
 
 "0.11.27 feels good; only the known held bugs showed up. Keep the packs at 24, 32, 40. Start O3b, with the knit cap (#178) in its first piece."
 
+## Mark's answers after O3b (20 Dec)
+
+"0.11.31 works: all four checks passed, and the knit cap can be worn. Start O3c, with the signs list (#180) as the thing I'll feel."
+
 ## Questions, with suggested answers (as asked)
 
 1. **Three parts, each with its own time box and check build?** O3 is about 17 lab days, more than a week. *Suggested:* yes, split as above. After each part comes a check build and a check-in. The "one thing you'll feel" comes after the whole of O3, unless you want one after each part.

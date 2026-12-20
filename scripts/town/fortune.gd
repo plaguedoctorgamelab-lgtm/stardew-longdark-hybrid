@@ -95,7 +95,7 @@ func path_targets() -> Array:
 	var where: Dictionary = g.world.meta.get("finds", {})
 	for r: Dictionary in content.rows("spoiler_finds"):
 		var id := str(r["id"])
-		if g.finds_found.has(id) or taken.has("find:" + id) or not where.has(id):
+		if g.finds.finds_found.has(id) or taken.has("find:" + id) or not where.has(id):
 			continue
 		var at := Vector2(float(where[id][0]), float(where[id][1]))
 		if reachable(at):
@@ -128,7 +128,7 @@ func path_done(p: Dictionary) -> bool:
 	if tg.begins_with("landmark:"):
 		return g.map.is_landmark_mapped(id)
 	if tg.begins_with("find:"):
-		return g.finds_found.has(id)
+		return g.finds.finds_found.has(id)
 	return true
 
 

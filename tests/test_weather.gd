@@ -146,7 +146,7 @@ func test_first_day_is_clear(t: TestCase) -> void:
 		var s := TestCase.new_session(sd)
 		t.equal(s.weather.today, ["clear", "clear", "clear"] as Array[String], "seed %d: day one is clear all day" % sd)
 	var s := TestCase.new_session(5)
-	t.check(s.start_survey(), "surveying works at the station door at 6:00 on day one")
+	t.check(s.surveys.start_survey(), "surveying works at the station door at 6:00 on day one")
 
 
 func test_clear_nights_show_the_moon(t: TestCase) -> void:

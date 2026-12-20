@@ -10,9 +10,9 @@ func test_the_playtest_start_opens_the_first_sites(t: TestCase) -> void:
 	for k: String in ["open_cabin", "open_outlook", "open_pond", "open_tower"]:
 		t.check(s.jobs.is_done(k), "%s is done" % k)
 	for id: String in DebugTools.PLAYTEST_SITES:
-		t.check(s.sites_open.has(id), "%s is open" % id)
-		t.check(s.site_reached(id), "%s is joined to the station by trail" % id)
-		t.check(s.site_signed(id), "%s has its sign" % id)
+		t.check(s.sites.sites_open.has(id), "%s is open" % id)
+		t.check(s.sites.site_reached(id), "%s is joined to the station by trail" % id)
+		t.check(s.sites.site_signed(id), "%s has its sign" % id)
 	t.check(s.structures.is_open("test_cabin") and s.structures.is_open("static_tower"), "the cabin and the tower are repaired")
 	for k: String in DebugTools.PLAYTEST_TRAIL_JOBS:
 		t.check(s.jobs.is_done(k), "%s is done" % k)
@@ -33,5 +33,5 @@ func test_the_playtest_start_saves_and_loads(t: TestCase) -> void:
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
 	for id: String in DebugTools.PLAYTEST_SITES:
-		t.check(s2.sites_open.has(id), "%s is still open after a load" % id)
+		t.check(s2.sites.sites_open.has(id), "%s is still open after a load" % id)
 	t.check(s2.jobs.is_done("open_tower"), "and the jobs stay done")

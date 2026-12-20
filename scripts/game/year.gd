@@ -95,7 +95,7 @@ func page_shown(n: int) -> bool:
 			var site := str(r["site"])
 			if site == "upfalls":
 				return g.far.ledge_done
-			return g.sites_open.has(site)
+			return g.sites.sites_open.has(site)
 		"landing":
 			return page_count() >= tuning.integer("year.steps_open_pages")
 		"raccoon", "post":
@@ -136,7 +136,7 @@ func props() -> Array:
 		out.append({"sprite": "obj_bus_stop", "pos": gate, "frames": 1, "fps": 1.0, "site": "gate"})
 		if bus_now():
 			out.append({"sprite": "vehicle_park_bus", "pos": gate + Vector2(4.5, 0.4), "frames": 1, "fps": 1.0, "frame": 0, "site": "gate"})
-	if g.sites_open.has("hemlock_tower"):
+	if g.sites.sites_open.has("hemlock_tower"):
 		out.append({"sprite": "obj_fish_vane", "pos": vane_pos(), "frames": 1, "fps": 1.0, "site": "hemlock_tower"})
 	if last_stall_now():
 		out.append({"sprite": "obj_sprite_stall_last", "pos": last_stall_pos(), "frames": 1, "fps": 1.0, "site": "sprite_market"})
@@ -158,7 +158,7 @@ func page_pos(n: int) -> Vector2:
 		return s().far.ledge_pos() + off
 	var c := s().far.spot(site)
 	if c == Vector2.INF:
-		c = s().site_door(site)
+		c = s().sites.site_door(site)
 	return c + off
 
 
@@ -335,8 +335,8 @@ func _key_tile(k: String) -> Vector2i:
 
 func signs() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for t: Vector2i in s().placed:
-		var p: Dictionary = s().placed[t]
+	for t: Vector2i in s().signs.placed:
+		var p: Dictionary = s().signs.placed[t]
 		if str(p["item"]) == "trail_sign" and str(p.get("place", "")) != "":
 			out.append(t)
 	return out
@@ -351,7 +351,7 @@ func _wander() -> void:
 	var g := s()
 	if done.has("signs") or (g.clock.year == 1 and g.clock.season < tuning.integer("year.signs_from_season")):
 		return
-	var list := signs().filter(func(t: Vector2i) -> bool: return not bool(g.placed[t].get("stamped", false)) and not is_wandered(t))
+	var list := signs().filter(func(t: Vector2i) -> bool: return not bool(g.signs.placed[t].get("stamped", false)) and not is_wandered(t))
 	if signs().size() < tuning.integer("year.signs_min") or list.is_empty():
 		return
 	var week := today() / 7
@@ -361,14 +361,14 @@ func _wander() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([g.seed_value, "wander", week])
 	var t: Vector2i = list[rng.randi() % list.size()]
-	var was := str(g.placed[t]["place"])
+	var was := str(g.signs.placed[t]["place"])
 	var to := ""
 	for sh: String in SHELTERS + ["hollow_giant", "ranger_station"]:
 		if sh != was and g.content.has("structures", sh):
 			to = sh
 			if rng.randf() < 0.5:
 				break
-	g.placed[t]["place"] = to
+	g.signs.repoint(t, to)
 	wandered[_sign_key(t)] = was
 	g.park.add_note(_t("yr_sign_wandered_note"), "strange")
 	g.message.emit(_t("yr_sign_wandered"))
@@ -378,9 +378,9 @@ func _wander() -> void:
 func turn_back(t: Vector2i) -> bool:
 	var g := s()
 	var k := _sign_key(t)
-	if not wandered.has(k) or not g.placed.has(t):
+	if not wandered.has(k) or not g.signs.placed.has(t):
 		return false
-	g.placed[t]["place"] = wandered[k]
+	g.signs.repoint(t, wandered[k])
 	wandered.erase(k)
 	var clues_n := tuning.integer("year.sign_clues")
 	if sign_clue_n < clues_n:
@@ -423,8 +423,8 @@ func ask_elves() -> bool:
 	g.backpack.add("elf_stamp", 1)
 	for k: String in wandered.keys():
 		var t := _key_tile(k)
-		if g.placed.has(t):
-			g.placed[t]["place"] = wandered[k]
+		if g.signs.placed.has(t):
+			g.signs.repoint(t, wandered[k])
 	wandered = {}
 	g.note_read.emit(_t("yr_elves_confess"))
 	return true
@@ -433,12 +433,12 @@ func ask_elves() -> bool:
 ## The elf stamp on a sign: it stays put.
 func stamp_sign(t: Vector2i) -> bool:
 	var g := s()
-	if g.selected_item() != "elf_stamp" or not g.placed.has(t) or str(g.placed[t]["item"]) != "trail_sign":
+	if g.selected_item() != "elf_stamp" or not g.signs.placed.has(t) or str(g.signs.placed[t]["item"]) != "trail_sign":
 		return false
-	if bool(g.placed[t].get("stamped", false)):
+	if bool(g.signs.placed[t].get("stamped", false)):
 		g.message.emit(_t("yr_sign_stamped_already"))
 		return true
-	g.placed[t]["stamped"] = true
+	g.signs.stamp(t)
 	s().facts.put("sign_stayed", true)
 	g.message.emit(_t("yr_sign_stamped"))
 	return true
@@ -477,7 +477,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 			return true
 	if ask_badgers():
 		return true
-	if g.sites_open.has("hemlock_tower") and pos.distance_to(vane_pos()) <= reach:
+	if g.sites.sites_open.has("hemlock_tower") and pos.distance_to(vane_pos()) <= reach:
 		var aurora := g.creatures.aurora_on(today()) or g.creatures.aurora_on(today() + 1)
 		g.message.emit(_t("yr_vane_aurora" if aurora else "yr_vane"))
 		return true
@@ -571,7 +571,7 @@ func wisp_road(from: String) -> void:
 	var opts := []
 	for sh: String in wisp_lanterns:
 		if sh != from:
-			opts.append({"id": sh, "label": g.place_name(sh) if sh != "ranger_station" else _t("ui_place_station")})
+			opts.append({"id": sh, "label": g.signs.place_name(sh) if sh != "ranger_station" else _t("ui_place_station")})
 	if opts.is_empty():
 		g.message.emit(_t("yr_lantern_alone"))
 		return
@@ -592,7 +592,7 @@ func travel(to: String) -> void:
 	g.pass_minutes(tuning.integer("year.wisp_minutes"))
 	g.travel.traveled.emit()
 	g.location_changed.emit(g.location)
-	g.message.emit(_t("yr_wisp_arrived", {"place": g.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
+	g.message.emit(_t("yr_wisp_arrived", {"place": g.signs.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
 
 
 # --- park status -------------------------------------------------------------------------
@@ -604,7 +604,7 @@ func status_rows() -> Array:
 func _status_met(k: int) -> bool:
 	var g := s()
 	var r: Dictionary = status_rows()[k]
-	if g.sites_open.size() < int(r.get("sites", 0)):
+	if g.sites.sites_open.size() < int(r.get("sites", 0)):
 		return false
 	if r.has("map") and g.map.percent_revealed() / 100.0 < float(r["map"]):
 		return false
@@ -775,7 +775,7 @@ func measure(stamp: String) -> float:
 	var g := s()
 	match stamp:
 		"sites":
-			return float(g.sites_open.size()) / maxf(1.0, float(content.rows("sites").size()))
+			return float(g.sites.sites_open.size()) / maxf(1.0, float(content.rows("sites").size()))
 		"map":
 			return g.map.percent_revealed() / 100.0
 		"visitors":
@@ -923,7 +923,7 @@ func vane_pos() -> Vector2:
 ## The thirteenth stall: the night of the year's last full moon.
 func last_stall_now() -> bool:
 	var g := s()
-	if g.clock.season != 3 or g.wildlife.phase() != "night" or not g.sites_open.has("sprite_market"):
+	if g.clock.season != 3 or g.wildlife.phase() != "night" or not g.sites.sites_open.has("sprite_market"):
 		return false
 	var days := g.creatures.full_days()
 	return not days.is_empty() and g.clock.day == int(days[days.size() - 1])
@@ -943,7 +943,7 @@ func last_stall() -> void:
 	var things := ["lost_mitten", "lost_button", "odd_sock"]
 	var item: String = things[g.clock.year % things.size()]
 	if g.backpack.add(item, 1) > 0:
-		g.to_ground(item, 1)
+		g.ground.to_ground(item, 1)
 	g.note_read.emit(_t("yr_stall13", {"item": content.item_name(item).to_lower()}))
 
 
@@ -1048,7 +1048,7 @@ func badges() -> Array:
 	var far_all := true
 	for r: Dictionary in g.far.rows():
 		var id := str(r["id"])
-		if content.has("sites", id) and not g.sites_found.has(id):
+		if content.has("sites", id) and not g.sites.sites_found.has(id):
 			far_all = false
 	var skull := true
 	for site: String in ["left_eye_island", "right_eye_island", "nose_island", "teeth"]:
@@ -1129,7 +1129,7 @@ func catch_up() -> void:
 		s().facts.put("first_canoe", true)
 	if g.vehicles.has_cart():
 		s().facts.put("first_cart", true)
-	if g.sites_found.has("nose_island"):
+	if g.sites.sites_found.has("nose_island"):
 		s().facts.put("nose_ice", true)
 	if g.far.fact("logbook_read") > 0:
 		clues["lighthouse:logbook"] = clues.get("lighthouse:logbook", today())

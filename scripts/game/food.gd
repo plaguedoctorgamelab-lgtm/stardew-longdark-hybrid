@@ -231,7 +231,7 @@ func before_eat(item: String) -> bool:
 		for k: String in opens:
 			var left := g.backpack.add(k, int(opens[k]))
 			if left > 0:
-				g.to_ground(k, left)
+				g.ground.to_ground(k, left)
 			g.message.emit(c.text("msg_opened", {"box": c.item_name(item).to_lower(), "n": int(opens[k]), "item": c.item_name(k).to_lower()}))
 		return true
 	var f := food_row(item)

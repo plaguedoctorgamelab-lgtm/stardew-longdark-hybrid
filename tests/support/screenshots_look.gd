@@ -55,14 +55,14 @@ func _run() -> void:
 	main.inventory_screen.open(null, "")
 	await _shot("3_backpack")
 	main.inventory_screen.close()
-	s.sites_found["old_cabin"] = true
+	s.sites.sites_found["old_cabin"] = true
 	main.book_screen.open("jobs")
 	await _shot("4_book")
 	main.book_screen.close()
 	s.debug.set_skill("trailcraft", 3)
 	s.debug.set_skill("surveying", 5)
 	s.debug.choose_specialty("cartographer")
-	s.finds_found["glowcap"] = true
+	s.finds.finds_found["glowcap"] = true
 	main.book_screen.open("badges")
 	await _shot("4b_badges")
 	main.book_screen.close()

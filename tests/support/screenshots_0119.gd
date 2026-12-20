@@ -43,7 +43,7 @@ func _run() -> void:
 	await _frames(30)
 	s.jobs.unlocks["catalog"] = true
 	s.debug.money(200)
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	s.open_catalog()
 	await _frames(10)
 	main.shop_sheet.step_dest(1)

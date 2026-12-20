@@ -44,7 +44,7 @@ func _run() -> void:
 	s.read_note_board()
 	main._close_dialog(false)
 	s.leave_building()
-	s.sites_found["static_tower"] = true
+	s.sites.sites_found["static_tower"] = true
 	s.debug.site_step("static_tower", "map", true)
 	s.debug.add_item("planks", 5)
 	s.debug.add_item("nails", 12)

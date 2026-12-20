@@ -90,7 +90,7 @@ func test_moved_rows_mean_what_they_meant(t: TestCase) -> void:
 	t.check(c.test("dry") == not (s.current_weather() in ["rain", "storm", "snow", "blizzard"]), "dry is no rain or snow")
 	# Talk's landmark_known: mapped, or its site open.
 	t.check(not c.test("landmark_known:kettle_pond"), "an unknown pond is not known")
-	s.sites_open["kettle_pond"] = true
+	s.sites.sites_open["kettle_pond"] = true
 	t.check(c.test("landmark_known:kettle_pond"), "an open site's landmark is known")
 	# Agnes's research: a site open, a landmark mapped, a topic heard.
 	t.check(c.test("site_open:kettle_pond"), "site_open")

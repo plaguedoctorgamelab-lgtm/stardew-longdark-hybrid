@@ -29,13 +29,13 @@ func _shot(name: String) -> void:
 func _season(s: GameSession, season: int, day: int) -> void:
 	s.clock.season = season
 	s.clock.day = day
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	main.world_view.redraw_land()
 
 
 func _at(s: GameSession, site: String, off: Vector2, minute: int) -> void:
 	s.debug.far_site(site, "go")
-	s.outdoor_pos = s.site_door(site) + off
+	s.outdoor_pos = s.sites.site_door(site) + off
 	s.debug.set_time(minute)
 	s.far.changed.emit()
 	main._on_location_changed(s.location)

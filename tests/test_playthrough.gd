@@ -113,9 +113,9 @@ func test_shortcut_in_fog(t: TestCase) -> void:
 	s.debug.set_time(9 * 60)
 	s.debug.force_weather("clear")
 	s.debug.teleport("outlook")
-	s.start_survey()
+	s.surveys.start_survey()
 	s.pass_minutes(30)
-	s.map_location("scenic_outlook")
+	s.surveys.map_location("scenic_outlook")
 	s.debug.force_weather("fog")
 	t.check(not s.marker_visible(), "fog hides the marker at the outlook")
 	# Head for the cabin across country by the shortest open way, as a player

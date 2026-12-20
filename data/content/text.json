@@ -828,6 +828,10 @@
    "placeholder": true
   },
   {
+   "id": "msg_sign_all_here",
+   "text": "Every place you know already has a sign here."
+  },
+  {
    "id": "msg_sign_up",
    "text": "You put up a sign: {place}.",
    "placeholder": true

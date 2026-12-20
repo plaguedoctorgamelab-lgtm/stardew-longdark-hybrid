@@ -94,7 +94,7 @@ func chop() -> Dictionary:
 	g.skills.act("chop")
 	g.tell(content.text("msg_chopped", {"n": n}))
 	if left > 0:
-		left = g.to_ground("firewood", left)
+		left = g.ground.to_ground("firewood", left)
 	g.work_minutes(tuning.integer("axe.minutes"))
 	g._check_collapse()
 	return {"ok": true, "tile": t, "firewood": n}
@@ -115,7 +115,7 @@ func _regrow_trees() -> void:
 		var here := Rect2(g.outdoor_pos - size / 2.0, size)
 		if not g.is_indoors() and here.intersects(Rect2(Vector2(t), Vector2.ONE)):
 			continue
-		if not g.camp.is_empty() and (g.camp["bed"] == t or g.camp["fire"] == t):
+		if not g.camping.camp.is_empty() and (g.camping.camp["bed"] == t or g.camping.camp["fire"] == t):
 			continue
 		_set_chopped(t, -1)
 
@@ -125,9 +125,7 @@ func _reset_land() -> void:
 		_set_cleared(t, "", false)
 	for t: Vector2i in dug.keys():
 		_set_dug(t, false)
-	for t: Vector2i in g.placed.keys():
-		g.placed.erase(t)
-		g.land_changed_at(t)
+	g.signs.clear_all()
 	for t: Vector2i in boardwalk.keys():
 		_set_boardwalk(t, false)
 	clearing_progress = {}
@@ -138,7 +136,7 @@ func land_to_dict() -> Dictionary:
 		"cleared": cleared.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, cleared[t]]),
 		"progress": clearing_progress.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, clearing_progress[t]]),
 		"dug": dug.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
-		"placed": g.placed.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, g.placed[t]["item"], g.placed[t]["place"]]),
+		"placed": g.signs.placed.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, g.signs.placed[t]["item"], g.signs.placed[t]["place"]]),
 		"boardwalk": boardwalk.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
 	}
 
@@ -151,10 +149,7 @@ func land_from_dict(d: Dictionary) -> void:
 		clearing_progress[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
 	for e: Array in d.get("dug", []):
 		_set_dug(Vector2i(int(e[0]), int(e[1])), true)
-	for e: Array in d.get("placed", []):
-		var t := Vector2i(int(e[0]), int(e[1]))
-		g.placed[t] = {"item": str(e[2]), "place": str(e[3])}
-		g.land_changed_at(t)
+	g.signs.placed_from_list(d.get("placed", []))
 	for e: Array in d.get("boardwalk", []):
 		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
 	_clear_trees_off_trail()
@@ -271,7 +266,7 @@ func clear_obstacle() -> Dictionary:
 		for item: String in gives:
 			var over := g.backpack.add(item, int(gives[item]))
 			if over > 0:
-				g.to_ground(item, over)
+				g.ground.to_ground(item, over)
 	else:
 		clearing_progress[origin] = done
 		g.tell(content.text("msg_clear_progress", {"what": what, "done": done, "total": total}))
@@ -292,7 +287,7 @@ func can_dig(t: Vector2i) -> bool:
 	var diggable: Array = tuning.value("trail.diggable")
 	if not diggable.has(world.ground_at(t)):
 		return false
-	if not g.camp.is_empty() and (g.camp["bed"] == t or g.camp["fire"] == t):
+	if not g.camping.camp.is_empty() and (g.camping.camp["bed"] == t or g.camping.camp["fire"] == t):
 		return false
 	return true
 

@@ -44,7 +44,7 @@ func _dig(s: GameSession, gname: String) -> void:
 	var b := Vector2i(int(gp["b"][0]), int(gp["b"][1]))
 	for p: Array in gp["tiles"]:
 		s.debug.dig(Vector2i(int(p[0]), int(p[1])))
-	if s.trail_joins(a, b, 6):
+	if s.sites.trail_joins(a, b, 6):
 		return
 	var prev := {a: a}
 	var q: Array[Vector2i] = [a]
@@ -96,9 +96,9 @@ func test_the_pond_trail_joins_once_its_work_is_done(t: TestCase) -> void:
 	_clear(s, "reopen_pond_trail", 1)
 	_dig(s, "pond_gap_1")
 	_dig(s, "pond_gap_2")
-	s._reach_cache.clear()
+	s.sites._reach_cache.clear()
 	s.jobs.update(true)
-	t.check(s.site_reached("kettle_pond"), "trail joins the station to the pond (tracker #19)")
+	t.check(s.sites.site_reached("kettle_pond"), "trail joins the station to the pond (tracker #19)")
 	for i in [1, 2, 3, 4]:
 		t.check(bool(s.jobs.check("reopen_pond_trail", i)["done"]), "pond trail step %d done" % i)
 
@@ -115,19 +115,19 @@ func test_the_stake_trail_reaches_the_tower(t: TestCase) -> void:
 	_clear(s, "stake_east", 1)
 	_dig(s, "stake_gap_west")
 	_dig(s, "stake_gap_east")
-	s._reach_cache.clear()
+	s.sites._reach_cache.clear()
 	s.jobs.update(true)
 	for job in ["stake_west", "stake_east"]:
 		for i in [1, 2, 3]:
 			t.check(bool(s.jobs.check(job, i)["done"]), "%s step %d done (tracker #23)" % [job, i])
-	t.check(s.site_reached("static_tower"), "trail joins the station to the tower")
+	t.check(s.sites.site_reached("static_tower"), "trail joins the station to the tower")
 
 
 func test_x_at_the_pond_cairn_maps_it_among_reeds(t: TestCase) -> void:
 	var s := TestCase.new_session(777)
 	s.debug.reveal_map()
 	s.map.mapped_landmarks.erase("kettle_pond")
-	var lm := s.world.interactive_near(s.site_door("kettle_pond"), 8.0)
+	var lm := s.world.interactive_near(s.sites.site_door("kettle_pond"), 8.0)
 	t.check(not lm.is_empty(), "the pond has its cairn")
 	var p0: Vector2 = lm["pos"]
 	for off: Vector2 in [Vector2(0, 1.2), Vector2(1.2, 0), Vector2(-1.2, 0), Vector2(0, -1.2)]:
@@ -153,16 +153,16 @@ func test_a_camp_packs_up_with_the_hammer(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.backpack.add("firewood", 2)
 	s.backpack.add("hammer", 1)
-	t.check(s.make_camp(), "camp made")
+	t.check(s.camping.make_camp(), "camp made")
 	_hold(s, "hammer")
 	s.use_item()
-	t.check(s.camp.is_empty(), "the hammer packs it up (tracker #20)")
+	t.check(s.camping.camp.is_empty(), "the hammer packs it up (tracker #20)")
 
 
 func test_placing_tries_the_tiles_beside_the_faced_one(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.reveal_map()
-	var tiles := s.place_tiles()
+	var tiles := s.signs.place_tiles()
 	t.equal(tiles.size(), 5, "the faced tile and four beside")
 	t.equal(tiles[0], s.ranger_tile() + s.facing_vector(), "the faced tile first")
 
@@ -174,5 +174,5 @@ func test_show_on_map_has_somewhere_for_a_place_not_found(t: TestCase) -> void:
 	if not s.jobs.known.has(k):
 		s.jobs.add(k, "given")
 	t.equal(s.jobs.step_pos(k, 0), Vector2.INF, "finding the pond has no place of its own")
-	if s.hint_known("kettle_pond"):
+	if s.surveys.hint_known("kettle_pond"):
 		t.check(s.jobs.map_pos(k, 0) != Vector2.INF, "but Show on map goes to its rumor (tracker #22)")

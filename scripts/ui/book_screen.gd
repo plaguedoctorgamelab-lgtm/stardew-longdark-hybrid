@@ -241,7 +241,7 @@ func _year_strip() -> void:
 	row.add_child(text(words, 7, KitStyle.TEXT_DARK, 230))
 	_full_box.add_child(row)
 	var sh := y.second_home()
-	_full_box.add_child(text(c.text("log_second_home", {"place": session.place_name(sh)}) if sh != "" else c.text("log_no_second_home"), 7, Color(KitStyle.TEXT_DARK, 0.8), PAPER.size.x - 20))
+	_full_box.add_child(text(c.text("log_second_home", {"place": session.signs.place_name(sh)}) if sh != "" else c.text("log_no_second_home"), 7, Color(KitStyle.TEXT_DARK, 0.8), PAPER.size.x - 20))
 	_full_box.add_child(heading(c.text("log_review")))
 	var got: Dictionary = y.reviews.get(str(session.clock.year), y.reviews.get(str(session.clock.year - 1), {}))
 	if got.is_empty():

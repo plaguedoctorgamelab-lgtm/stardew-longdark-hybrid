@@ -58,10 +58,10 @@ func test_tower_survey(t: TestCase) -> void:
 	s.enter_building(TOWER)
 	s.debug.force_weather("clear")
 	s.debug.set_time(23 * 60)
-	t.check(not s.start_survey(), "no survey in the dark")
+	t.check(not s.surveys.start_survey(), "no survey in the dark")
 	s.debug.set_time(10 * 60)
 	s.debug.wipe_map()
-	t.check(s.start_survey(), "the cab survey starts by day")
+	t.check(s.surveys.start_survey(), "the cab survey starts by day")
 	s.pass_minutes(s.tuning.integer("map.survey_minutes"))
 	var r := s.tuning.num("map.tower_radius")
 	var at := s.door_front(TOWER)
@@ -84,9 +84,9 @@ func test_collapse_wakes_in_the_nearest_shelter(t: TestCase) -> void:
 	t.equal(s.location, TOWER, "near a repaired tower, the ranger wakes there")
 	# Since 0.4.7 the note opens with why the ranger passed out (tracker #6).
 	t.check(texts[0].contains(s.content.text("msg_rescue_tower")), "and the note says so")
-	s.camp = {"bed": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 0), "fire": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 1), "fire_minutes": 0}
+	s.camping.camp = {"bed": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 0), "fire": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 1), "fire_minutes": 0}
 	s.leave_building()
-	s.outdoor_pos = Vector2(s.camp["bed"]) + Vector2(0.5, 0.5)
+	s.outdoor_pos = Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5)
 	s.collapse()
 	t.equal(s.location, "ranger_station", "a camp is never where you wake")
 

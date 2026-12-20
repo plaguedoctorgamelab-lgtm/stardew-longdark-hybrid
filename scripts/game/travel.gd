@@ -32,7 +32,7 @@ func travel_places() -> Dictionary:
 	var out := {"ranger_station": g.door_front("ranger_station")}
 	for r: Dictionary in content.rows("sites"):
 		if g.jobs.travel_open.has(r["id"]):
-			out[r["id"]] = g.site_door(r["id"])
+			out[r["id"]] = g.sites.site_door(r["id"])
 	if g.jobs.travel_open.has("bridge"):
 		out["bridge"] = world.spawn("bridge")
 	return out
@@ -121,7 +121,7 @@ func travel_minutes_per_tile() -> float:
 ## often enough and joined to here by trail. Empty when none.
 func travel_options() -> Array:
 	var out := []
-	if g.is_indoors() or g.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
+	if g.is_indoors() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
 		return out
 	var start := _trail_start()
 	if start.x < 0:
@@ -145,7 +145,7 @@ func travel_options() -> Array:
 			continue
 		var minutes := roundi(best * travel_minutes_per_tile())
 		out.append({"id": id, "label": content.text("ui_travel_to", {"name": travel_name(id), "time": content.text("ui_hours_minutes", {"h": minutes / 60, "m": minutes % 60})}), "minutes": minutes})
-	out = g._travel_short_list(out, places)
+	out = g.sites._travel_short_list(out, places)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
 	return out
 

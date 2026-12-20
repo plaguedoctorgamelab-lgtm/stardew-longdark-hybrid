@@ -224,7 +224,7 @@ func test_the_gazette(t: TestCase) -> void:
 
 func test_park_visitors_a_hi_and_a_question(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_open["kettle_pond"] = true
+	s.sites.sites_open["kettle_pond"] = true
 	var p := s.park.spawn("day_hiker", 2)
 	t.check(not p.is_empty(), "a party at the gate")
 	s.outdoor_pos = p["pos"]

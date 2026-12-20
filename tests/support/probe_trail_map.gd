@@ -7,7 +7,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var s := TestCase.new_session()
-	var home: Dictionary = s._trail_reach_from(Vector2i(s.door_front("ranger_station")))
+	var home: Dictionary = s.sites._trail_reach_from(Vector2i(s.door_front("ranger_station")))
 	var grounds: Array = s.tuning.value("sites.reach_grounds")
 	print("reach grounds ", grounds)
 	for y in range(970, 1215, 3):

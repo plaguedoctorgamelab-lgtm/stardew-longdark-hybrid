@@ -139,9 +139,9 @@ func setup(s: GameSession) -> void:
 
 	r = _row()
 	for step: String in GameSession.SITE_STEPS:
-		_btn(r, step.capitalize(), func() -> void: session.debug.site_step("static_tower", step, not session.site_step_done("static_tower", step)))
+		_btn(r, step.capitalize(), func() -> void: session.debug.site_step("static_tower", step, not session.sites.site_step_done("static_tower", step)))
 	_btn(r, "Open site", func() -> void: session.debug.open_site("static_tower"))
-	_btn(r, "Site status", func() -> void: session.message.emit(" | ".join(session.site_lines())))
+	_btn(r, "Site status", func() -> void: session.message.emit(" | ".join(session.sites.site_lines())))
 	_btn(r, "Spoilers: finds", func() -> void: session.message.emit(session.debug.finds_text()))
 
 	r = _row()

@@ -314,7 +314,7 @@ static func hints(s: GameSession) -> Array:
 	for r: Dictionary in s.content.rows("landmarks"):
 		if not r.has("hint") or s.map.is_landmark_mapped(r["id"]):
 			continue
-		if not s.hint_known(r["id"]):
+		if not s.surveys.hint_known(r["id"]):
 			continue
 		var hint: Dictionary = r["hint"]
 		var off := Vector2(float(hint["offset"][0]), float(hint["offset"][1]))
@@ -458,7 +458,7 @@ func _layout() -> void:
 	for r: Dictionary in session.content.rows("landmarks"):
 		if session.map.is_landmark_mapped(r["id"]):
 			var label := session.content.text(r["name"])
-			if session.sites_open.has(r["id"]):
+			if session.sites.sites_open.has(r["id"]):
 				label = session.content.text("map_site_open", {"name": label})
 			_add_label(label, session.world.landmark_pos(r["id"]), Vector2(3, -6), Color.WHITE, false)
 	# Hester and Books: old names from the Historical Society's maps, on
@@ -559,12 +559,12 @@ func _draw_overlay() -> void:
 	# The station is always on the map, as home.
 	if Art.has_picture("map_icon_ranger_station"):
 		_mark(overlay, map_rect.position + session.door_front("ranger_station") * z + Vector2(0, -8), "ranger_station")
-	for t: Vector2i in session.placed:
+	for t: Vector2i in session.signs.placed:
 		# A cairn shows only once its ground is revealed.
-		if not session.map_shows_placed(t):
+		if not session.signs.map_shows_placed(t):
 			continue
 		var p := map_rect.position + (Vector2(t) + Vector2(0.5, 0.5)) * z
-		var is_sign := str(session.placed[t]["place"]) != ""
+		var is_sign := str(session.signs.placed[t]["place"]) != ""
 		var r := 2.0 if is_sign else 1.0
 		overlay.draw_rect(Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), Color(0.4, 0.22, 0.1) if is_sign else HINT)
 	for h: Dictionary in hints(session):

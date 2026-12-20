@@ -7,7 +7,7 @@ extends RefCounted
 func _season(s: GameSession, season: int, day: int) -> void:
 	s.clock.season = season
 	s.clock.day = day
-	s._apply_seasons()
+	s.finds._apply_seasons()
 
 
 func _pt(s: GameSession, name: String) -> Vector2i:

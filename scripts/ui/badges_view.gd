@@ -204,7 +204,7 @@ func _draw() -> void:
 	for f: Dictionary in c.rows("forage"):
 		if bool(f.get("magic", false)):
 			ids.append(f["item"])
-	var found := ids.filter(func(id: String) -> bool: return session.finds_found.has(id)).size()
+	var found := ids.filter(func(id: String) -> bool: return session.finds.finds_found.has(id)).size()
 	_heading(c.text("badges_strange", {"found": found, "total": ids.size()}), y)
 	y += HEAD + R + 2
 	x = 4.0 + R
@@ -215,7 +215,7 @@ func _draw() -> void:
 			x = 4.0 + R
 			y += STEP
 		var at := Vector2(x, y)
-		if session.finds_found.has(id):
+		if session.finds.finds_found.has(id):
 			n += 1
 			# Each find has its own strange badge, by its place in the list.
 			if not _art("badge_strange_%d" % (k + 1), at, true):

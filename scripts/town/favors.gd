@@ -521,7 +521,7 @@ func _put_out_for(o: Dictionary) -> void:
 		rng.seed = hash([g.seed_value, key, "off"])
 		var off := Vector2(rng.randf_range(-4.0, 4.0), rng.randf_range(-4.0, 4.0))
 		lost[key] = {"item": str(stp["item"]), "x": t.x, "y": t.y, "cx": float(t.x) + 0.5 + off.x, "cy": float(t.y) + 0.5 + off.y, "found": false}
-		g.piles_changed.emit()
+		g.ground.piles_changed.emit()
 		return
 
 
@@ -555,7 +555,7 @@ func _join_lost(key: String) -> void:
 func _take_back_lost(key: String) -> void:
 	if lost.has(key) and not bool(lost[key]["found"]):
 		lost.erase(key)
-		s().piles_changed.emit()
+		s().ground.piles_changed.emit()
 
 
 ## The lost thing lying on this tile, by its offer key, or "".
@@ -585,7 +585,7 @@ func pick_lost(key: String) -> bool:
 		g.message.emit(g.content.text("msg_no_room"))
 		return false
 	e["found"] = true
-	g.piles_changed.emit()
+	g.ground.piles_changed.emit()
 	g.jobs.event("pick", {"item": str(e["item"])})
 	g.weird.on_found(str(e["item"]))
 	return true
@@ -698,7 +698,7 @@ func _tile_near(p: Vector2) -> Vector2i:
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := Vector2i(floori(p.x), floori(p.y)) + Vector2i(dx, dy)
-				if g.world.in_bounds(t) and not g.world.is_solid(t) and not g.piles.has(t):
+				if g.world.in_bounds(t) and not g.world.is_solid(t) and not g.ground.piles.has(t):
 					return t
 	return Vector2i(-1, -1)
 
@@ -709,7 +709,7 @@ func _lost_tile(key: String) -> Vector2i:
 	rng.seed = hash([g.seed_value, key])
 	var routes: Array[String] = ["fork"]
 	var by_site := {"old_cabin": "cabin", "outlook": "outlook", "kettle_pond": "pond", "static_tower": "tower"}
-	for id: String in g.sites_open:
+	for id: String in g.sites.sites_open:
 		if by_site.has(id):
 			routes.append(by_site[id])
 	var used := {}
@@ -724,7 +724,7 @@ func _lost_tile(key: String) -> Vector2i:
 			for dy in range(-r, r + 1):
 				for dx in range(-r, r + 1):
 					var t := Vector2i(floori(p.x), floori(p.y)) + Vector2i(dx, dy)
-					if g.world.ground_at(t) == "trail" and not g.world.is_solid(t) and not g.piles.has(t) and not used.has(t):
+					if g.world.ground_at(t) == "trail" and not g.world.is_solid(t) and not g.ground.piles.has(t) and not used.has(t):
 						return t
 	return Vector2i(-1, -1)
 
@@ -742,8 +742,8 @@ func repair() -> void:
 	var chest: Inventory = g.structures.chests["ranger_station"]
 	var mended := false
 	# Lost things put out in piles the old way.
-	for t: Vector2i in g.piles.keys():
-		var inv: Inventory = g.piles[t]
+	for t: Vector2i in g.ground.piles.keys():
+		var inv: Inventory = g.ground.piles[t]
 		for item: String in LOST_THINGS:
 			if inv.count(item) <= 0:
 				continue
@@ -751,7 +751,7 @@ func repair() -> void:
 				if g.jobs.is_active(k) and not lost.has(k) and _wants_found(k, item):
 					inv.remove(item, 1)
 					lost[k] = {"item": item, "x": t.x, "y": t.y, "cx": float(t.x) + 0.5, "cy": float(t.y) + 0.5, "found": false}
-	g.tidy_piles()
+	g.ground.tidy_piles()
 	for k: String in g.jobs.order:
 		if not g.jobs.is_active(k) or str(g.jobs.def(k)["type"]) != "townsfolk":
 			continue

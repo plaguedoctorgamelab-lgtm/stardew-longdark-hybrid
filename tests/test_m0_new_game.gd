@@ -67,7 +67,7 @@ func test_the_catalog_draws_once_a_site_is_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.unlocks["catalog"] = true
 	s.debug.money(1000)
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	var sh := ShopSheet.new()
 	sh.setup(s)
 	sh.open("catalog")
@@ -99,7 +99,7 @@ func test_the_catalog_sends_an_order_to_a_site(t: TestCase) -> void:
 	sh.refresh()
 	var send := s.content.text("cat_send_to", {"place": ""}).strip_edges()
 	t.check(send != "" and _stamp(sh, send) == null, "no site found yet: no Send to stamp")
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	sh.refresh()
 	var b := _stamp(sh, send)
 	t.check(b != null, "a site found: the sheet has a Send to stamp")

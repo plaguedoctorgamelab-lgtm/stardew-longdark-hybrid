@@ -41,7 +41,7 @@ func test_placed_things_can_be_found(t: TestCase) -> void:
 		var shown := []
 		s.note_read.connect(func(text: String) -> void: shown.append(text))
 		s.interact()
-		t.check(s.finds_found.has(id), "%s: found by looking at it" % id)
+		t.check(s.finds.finds_found.has(id), "%s: found by looking at it" % id)
 		t.equal(shown.size(), 1, "%s: its text is shown" % id)
 		if shown.size() == 1:
 			t.equal(shown[0], s.content.text(s.content.row("spoiler_finds", id)["text"]), "%s: the right text" % id)
@@ -62,7 +62,7 @@ func test_stakes(t: TestCase) -> void:
 	t.check(stake.x >= 0, "a survey stake near the pond")
 	s.outdoor_pos = Vector2(stake) + Vector2(0.5, 1.5)
 	s.interact()
-	t.check(s.finds_found.has("survey_stakes"), "the first stake touched is noticed")
+	t.check(s.finds.finds_found.has("survey_stakes"), "the first stake touched is noticed")
 
 
 func test_cache_tin_gives_once(t: TestCase) -> void:
@@ -92,16 +92,16 @@ func test_dawn_moment(t: TestCase) -> void:
 	s.debug.force_weather("fog")
 	s.debug.set_time(int(w["from"]))
 	s.clock.advance_step()
-	t.check(not s.finds_found.has("dawn_ripple"), "not in fog")
+	t.check(not s.finds.finds_found.has("dawn_ripple"), "not in fog")
 	s.debug.set_time(12 * 60)
 	s.debug.force_weather(w["weather"])
 	s.clock.advance_step()
-	t.check(not s.finds_found.has("dawn_ripple"), "not at noon")
+	t.check(not s.finds.finds_found.has("dawn_ripple"), "not at noon")
 	s.debug.set_time(int(w["from"]))
 	s.debug.force_weather(w["weather"])
-	t.check(s.find_moment_now("dawn_ripple"), "the moment is now")
+	t.check(s.finds.find_moment_now("dawn_ripple"), "the moment is now")
 	s.clock.advance_step()
-	t.check(s.finds_found.has("dawn_ripple"), "seen at the right time and place")
+	t.check(s.finds.finds_found.has("dawn_ripple"), "seen at the right time and place")
 
 
 func test_seasonal_thing(t: TestCase) -> void:
@@ -115,7 +115,7 @@ func test_seasonal_thing(t: TestCase) -> void:
 	t.check(not s.world.is_solid(at), "gone all winter")
 	_stand_next_to(s, at)
 	s.interact()
-	t.check(not s.finds_found.has("sleeping_boulder"), "nothing to notice while it is away")
+	t.check(not s.finds.finds_found.has("sleeping_boulder"), "nothing to notice while it is away")
 	s.debug.skip_season()
 	t.check(s.world.is_solid(at), "back in spring")
 
@@ -131,7 +131,7 @@ func test_tower_things(t: TestCase) -> void:
 	s.interior_pos = Vector2(r.position.x + 0.5, r.position.y - 0.5)
 	s.facing = GameSession.FACING_DOWN
 	s.interact()
-	t.check(s.finds_found.has("lookout_log"), "the log on the desk")
+	t.check(s.finds.finds_found.has("lookout_log"), "the log on the desk")
 	var chest: Inventory = s.structures.chests["static_tower"]
 	t.equal(chest.count("journal_page_one"), 1, "a page in the chest")
 	chest.remove("journal_page_one", 1)
@@ -140,24 +140,24 @@ func test_tower_things(t: TestCase) -> void:
 		if s.backpack.item_at(i) == "journal_page_one":
 			s.selected_slot = i
 	s.use_item()
-	t.check(s.finds_found.has("journal_page_one"), "read, it is noticed")
+	t.check(s.finds.finds_found.has("journal_page_one"), "read, it is noticed")
 
 
 func test_berry_patch_moves_between_saves(t: TestCase) -> void:
 	var spots := {}
 	for sd in range(1, 30):
 		var s := TestCase.new_session(sd)
-		spots[s.berry_spot()] = true
-		t.equal(s.berry_spot(), s.berry_spot(), "the same save keeps its spot")
+		spots[s.finds.berry_spot()] = true
+		t.equal(s.finds.berry_spot(), s.finds.berry_spot(), "the same save keeps its spot")
 	t.check(spots.size() >= 3, "different saves, different spots (%d)" % spots.size())
 
 
 func test_finds_saved(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.discover("carved_tree")
+	s.finds.discover("carved_tree")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)
 	s2.save_path = s.save_path
 	s2.load_game()
-	t.check(s2.finds_found.has("carved_tree"), "noticed things are kept in the save")
+	t.check(s2.finds.finds_found.has("carved_tree"), "noticed things are kept in the save")
 	t.equal(s.content.rows("spoiler_finds").size(), 14, "fourteen hidden things in ring two")

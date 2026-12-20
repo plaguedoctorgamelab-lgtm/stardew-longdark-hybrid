@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.32 (20 December 2026): O3c piece c1, first half: the ranger's outdoor work to its owners; #179 and #180 (M1)
+
+Two held bugs fixed (the thing Mark feels after O3c is #180); otherwise no change to play.
+
+- **#180, the signs list:** putting up a sign no longer offers a place that a sign standing nearby (within 8 tiles, tuning `signs.same_place_tiles`) already names; a sign to the same place from another junction still can be made. When every place known already has a sign here, the ranger is told so instead of an empty list. New `tests/test_180_signs_list.gd` (failed first).
+- **#179, the Old Cabin chimney flag:** the chimney nest's job spot stood on the cabin's roof tiles, where the cabin's picture is drawn over it; it now stands beside the cabin on the chimney's side. New `tests/test_179_chimney_flag.gd` (failed first) checks every outdoor job spot against every building's picture, so no flag can hide again.
+- GameSession's outdoor ranger work moved to its owners: signs and markers to **Signs** (`scripts/world/signs.gd`), sites and the Site Jobs Rework to **Sites** (`scripts/game/sites.gd`), hidden things to **Finds**, surveys and mapping to **Surveys** (`scripts/map/surveys.gd`), camp to **Camping**, and things on the ground to **Ground** (`scripts/items/ground.gd`). 592 calls in 107 files were repointed; GameSession went from 5,733 to about 4,600 lines. Each owner loads its own part of a save, Camping and Ground send their own redraw signals, and the Year's wandering signs, the jobs' spots and landmarks go through owner functions. Rule scans: owner writes 100 to 98, borrowed signals 350 to 349. New `tests/test_o3c_ranger_work.gd` (3 tests).
+
 ### 0.11.31 (20 December 2026): O3b piece b4: ranger work moves to its owners (M1)
 
 No change to play.

@@ -54,7 +54,7 @@ func _run() -> void:
 	s.jobs.known["rg_fire_road"]["finished"] = true
 	s.jobs.spots_done["fire_road_gate"] = true
 	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn", "hollowpine_halt"]:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 	s.jobs.update(true)
 	s.jobs.spots_changed.emit()
 	var car := s.jobs.spot_pos("halt_railcar")

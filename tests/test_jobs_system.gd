@@ -30,7 +30,7 @@ func _sign_near(s: GameSession, at: Vector2, place: String) -> bool:
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := Vector2i(at) + Vector2i(dx, dy)
-				if s.place_problem(t, "trail_sign") == "" and s.debug.put_up(t, "trail_sign", place):
+				if s.signs.place_problem(t, "trail_sign") == "" and s.debug.put_up(t, "trail_sign", place):
 					return true
 	return false
 
@@ -141,23 +141,23 @@ func test_trail_gaps_are_one_screen(t: TestCase) -> void:
 		var b := Vector2i(int(g["b"][0]), int(g["b"][1]))
 		t.check(Vector2(a).distance_to(Vector2(b)) <= most, "%s is no wider than a screen" % name)
 		t.check(grounds.has(s.world.ground_at(a)) and grounds.has(s.world.ground_at(b)), "%s has old trail at both ends" % name)
-		t.check(not s.trail_joins(a, b, 6), "%s really is a gap" % name)
+		t.check(not s.sites.trail_joins(a, b, 6), "%s really is a gap" % name)
 
 
 func test_opening_a_joined_site_gives_trail_travel(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_shipshape(s)
 	ParkHelpers.open_route(s, "cabin")
-	s.sites_found["old_cabin"] = true
+	s.sites.sites_found["old_cabin"] = true
 	s.map.mark_landmark("test_cabin")
 	s.debug.repair_all("test_cabin", true)
-	s.debug.put_up(Vector2i(s.site_door("old_cabin")) + Vector2i(3, 2), "trail_sign", "test_cabin")
+	s.debug.put_up(Vector2i(s.sites.site_door("old_cabin")) + Vector2i(3, 2), "trail_sign", "test_cabin")
 	s.jobs.update(true)
-	t.check(s.site_reached("old_cabin"), "the cabin is joined")
+	t.check(s.sites.site_reached("old_cabin"), "the cabin is joined")
 	s.backpack.add("shovel")
 	s.jobs.update(true)
-	t.check(s.site_ready("old_cabin"), "ready to open")
-	s.open_site("old_cabin")
+	t.check(s.sites.site_ready("old_cabin"), "ready to open")
+	s.sites.open_site("old_cabin")
 	t.check(s.jobs.is_done("open_cabin"), "opening it finishes its job")
 	t.check(s.jobs.travel_open.has("old_cabin"), "and gives trail travel to it (tracker #15)")
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 1)
@@ -170,11 +170,11 @@ func test_an_older_save_is_converted_and_paid(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	# The outlook opened the long way, in the world itself.
 	ParkHelpers.open_route(s, "outlook")
-	s.sites_found["outlook"] = true
+	s.sites.sites_found["outlook"] = true
 	s.map.mark_landmark("scenic_outlook")
-	_sign_near(s, s.site_door("outlook"), "scenic_outlook")
-	t.check(s.site_ready("outlook"), "the outlook is ready to open")
-	s.open_site("outlook")
+	_sign_near(s, s.sites.site_door("outlook"), "scenic_outlook")
+	t.check(s.sites.site_ready("outlook"), "the outlook is ready to open")
+	s.sites.open_site("outlook")
 	var d := s.to_dict()
 	d.erase("jobs2")
 	var s2 := TestCase.new_session()

@@ -68,12 +68,12 @@ func _run() -> void:
 	await _shot("4_campground")
 	s.clock.season = 3
 	s.clock.day = 10
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	main.world_view.redraw_land()
 	main.world_view.park_view.refresh()
 	await _shot("5_campground_winter")
 	s.clock.season = 1
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	main.world_view.redraw_land()
 	# The Pack sheet with the expedition pack.
 	s.crafting.buy_pack("frame")

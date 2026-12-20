@@ -90,11 +90,11 @@ func at(where: String) -> bool:
 				"gate":
 					return g.location == "" and g.outdoor_pos.distance_to(g.gate_front()) <= reach
 				"outlook":
-					return g.location == "" and g.outdoor_pos.distance_to(g.site_pos("outlook")) <= tuning.num("heart_events.outlook_reach_tiles")
+					return g.location == "" and g.outdoor_pos.distance_to(g.sites.site_pos("outlook")) <= tuning.num("heart_events.outlook_reach_tiles")
 				"tower":
-					return g.location == "static_tower" and g.sites_open.has("static_tower")
+					return g.location == "static_tower" and g.sites.sites_open.has("static_tower")
 				"tower_or_outlook":
-					return at("park:tower") if g.sites_open.has("static_tower") else at("park:outlook")
+					return at("park:tower") if g.sites.sites_open.has("static_tower") else at("park:outlook")
 	return false
 
 

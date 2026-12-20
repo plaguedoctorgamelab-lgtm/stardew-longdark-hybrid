@@ -27,7 +27,7 @@ func setup(s: GameSession, root: Node2D) -> void:
 	s.regions.changed.connect(func() -> void: _dirty = true)
 	s.day_began.connect(func() -> void: _dirty = true)
 	s.jobs.spots_changed.connect(func() -> void: _dirty = true)
-	s.land_season_changed.connect(func() -> void: _dirty = true)
+	s.finds.land_season_changed.connect(func() -> void: _dirty = true)
 
 
 func _sprite(art: String, frames: int = 1) -> Sprite2D:

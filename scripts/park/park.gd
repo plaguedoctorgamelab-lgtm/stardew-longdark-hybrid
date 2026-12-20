@@ -452,7 +452,7 @@ func place_node(place: String) -> Vector2i:
 func site_ready(place: String) -> bool:
 	if place == "gate":
 		return true
-	return s().site_ready(place)
+	return s().sites.site_ready(place)
 
 
 func gate_node() -> Vector2i:
@@ -560,7 +560,7 @@ func _footprint(pad_id: String, on: bool) -> void:
 	elif bool(f.get("solid", false)):
 		for t in _pad_tiles(pad_id):
 			world.set_blocked(t, on)
-		s()._reach_cache.clear()
+		s().sites.reach_changed()
 
 
 func _apply_footprints() -> void:
@@ -681,7 +681,7 @@ func order(option_id: String) -> String:
 	var pad := parts[1] if parts.size() > 1 else ""
 	if r["kind"] == "kit" and (pad == "" or not content.has("facilities", r["facility"]) or (pad_rows().filter(func(x: Dictionary) -> bool: return x["id"] == pad and x["facility"] == r["facility"])).is_empty() or pad_state(pad) != "" or not pad_shown(pad)):
 		return "msg_pad_ordered"
-	var site := deliver_to if r["kind"] != "kit" and s().sites_found.has(deliver_to) else ""
+	var site := deliver_to if r["kind"] != "kit" and s().sites.sites_found.has(deliver_to) else ""
 	var price := int(r["price"]) + (tuning.integer("site_jobs.site_fee") if site != "" else 0)
 	if not money.spend(today(), "catalog", price):
 		return "msg_cant_afford"
@@ -746,7 +746,7 @@ func place_problem(t: Vector2i) -> String:
 		return "msg_place_bad_spot"
 	if world.object_at(t) != "" and not s().land.cleared.has(t) and not s().land.chopped.has(t):
 		return "msg_place_bad_spot"
-	if s().placed.has(t) or diggings.has(t):
+	if s().signs.placed.has(t) or diggings.has(t):
 		return "msg_place_bad_spot"
 	var g := world.ground_at(t)
 	if g in ["trail", "boards", "shallows", "deep_water", "rock", "dug_earth"]:
@@ -1551,8 +1551,8 @@ func _wrong_turn(p: Dictionary, t: Vector2i) -> bool:
 		return false
 	var dest := _dest_landmark(p)
 	var r := tuning.num("visitors.pointer_sign_reach_tiles")
-	for st: Vector2i in s().placed:
-		if str(s().placed[st]["place"]) == dest and Vector2(st).distance_to(Vector2(t)) <= r:
+	for st: Vector2i in s().signs.placed:
+		if str(s().signs.placed[st]["place"]) == dest and Vector2(st).distance_to(Vector2(t)) <= r:
 			return false
 	var chance := tuning.num("visitors.wrong_turn_chance")
 	if dest != "" and dest != "ranger_station" and s().map.is_landmark_mapped(dest):
@@ -2150,7 +2150,7 @@ func _dig_spot(place: String) -> Vector2i:
 		return n
 	for attempt in 30:
 		var t := n + Vector2i(rng.randi_range(-6, 6), rng.randi_range(-6, 6))
-		if world.ground_at(t) == "trail" and not world.is_solid(t) and not s().placed.has(t) and not diggings.has(t):
+		if world.ground_at(t) == "trail" and not world.is_solid(t) and not s().signs.placed.has(t) and not diggings.has(t):
 			return t
 	return Vector2i(-1, -1)
 
@@ -2318,7 +2318,7 @@ func _staff_work() -> void:
 			for t: Vector2i in diggings.keys():
 				fill_digging(t)
 			# Site Jobs Rework: a repair where a supply crate holds what it needs.
-			var place := s().crew_repair()
+			var place := s().sites.crew_repair()
 			if place != "":
 				morning_lines.append(content.text("msg_crew_repaired", {"place": place}))
 	changed.emit()
@@ -2744,7 +2744,7 @@ func _crates_to_dict() -> Dictionary:
 func crate_sites() -> Array[String]:
 	var out: Array[String] = []
 	for r: Dictionary in content.rows("sites"):
-		if s().sites_found.has(str(r["id"])):
+		if s().sites.sites_found.has(str(r["id"])):
 			out.append(str(r["id"]))
 	return out
 
@@ -2766,7 +2766,7 @@ func dest_options() -> Array:
 ## Where a site's crate stands: the open tile nearest its notice post.
 func crate_pos(site: String) -> Vector2:
 	var g := s()
-	var base := g.site_pos(site)
+	var base := g.sites.site_pos(site)
 	var pts: Dictionary = g.world.meta.get("trail_job_points", {})
 	if pts.has("notice_" + site):
 		var v: Array = pts["notice_" + site]

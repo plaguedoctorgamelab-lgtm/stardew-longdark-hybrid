@@ -33,8 +33,8 @@ func test_survey_reveals_its_radius(t: TestCase) -> void:
 	s.debug.set_time(9 * 60)
 	s.debug.teleport("fork")
 	s.debug.wipe_map()   # the trail strip the teleport mapped
-	t.check(s.start_survey(), "survey starts")
-	for i in s._survey_total_steps() - 1:
+	t.check(s.surveys.start_survey(), "survey starts")
+	for i in s.surveys._survey_total_steps() - 1:
 		s.clock.advance_step()
 	t.equal(s.map.revealed_count, 0, "nothing until the survey is done")
 	s.clock.advance_step()
@@ -50,14 +50,14 @@ func test_moving_cancels_a_survey(t: TestCase) -> void:
 	s.debug.force_weather("overcast")
 	s.debug.set_time(9 * 60)
 	s.debug.teleport("fork")
-	s.start_survey()
+	s.surveys.start_survey()
 	s.clock.advance_step()
 	s.move(Vector2.RIGHT, 0.1)
 	s.clock.advance_step()
 	s.clock.advance_step()
 	# Only the trail strip walked, not the survey.
 	t.check(s.map.revealed_count < _area(s.tuning.num("map.trail_reveal_radius")) * 3.0, "moving cancelled the survey")
-	t.equal(s.survey_steps_left, 0, "no survey running")
+	t.equal(s.surveys.survey_steps_left, 0, "no survey running")
 
 
 func test_survey_needs_tools(t: TestCase) -> void:
@@ -65,25 +65,25 @@ func test_survey_needs_tools(t: TestCase) -> void:
 	s.debug.force_weather("clear")
 	s.debug.set_time(9 * 60)
 	s.backpack.remove("compass")
-	t.check(not s.start_survey(), "no survey without the compass")
+	t.check(not s.surveys.start_survey(), "no survey without the compass")
 	s.debug.add_item("compass")
 	t.check(not s.backpack.has("pencil"), "no pencil")
-	t.check(s.start_survey(), "the map and compass are enough (tracker #76)")
+	t.check(s.surveys.start_survey(), "the map and compass are enough (tracker #76)")
 
 
 func test_survey_refused_at_night_and_in_bad_weather(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.set_time(23 * 60)
 	s.debug.force_weather("clear")
-	t.check(not s.start_survey(), "refused at night")
+	t.check(not s.surveys.start_survey(), "refused at night")
 	s.debug.set_time(9 * 60)
 	for w in ["fog", "rain", "storm", "snow", "blizzard"]:
 		s.debug.force_weather(w)
-		t.check(not s.start_survey(), "refused in %s" % w)
+		t.check(not s.surveys.start_survey(), "refused in %s" % w)
 	for w in ["clear", "overcast"]:
 		s.debug.force_weather(w)
-		t.check(s.start_survey(), "allowed in %s" % w)
-		s.survey_steps_left = 0
+		t.check(s.surveys.start_survey(), "allowed in %s" % w)
+		s.surveys.survey_steps_left = 0
 
 
 func test_map_location_reveals_landmark(t: TestCase) -> void:
@@ -107,7 +107,7 @@ func test_outlook_survey_reveals_its_radius(t: TestCase) -> void:
 	s.debug.set_time(9 * 60)
 	s.debug.teleport("outlook")
 	t.check(s.on_outlook(), "standing on the outlook")
-	t.check(s.start_survey(), "survey starts")
+	t.check(s.surveys.start_survey(), "survey starts")
 	s.pass_minutes(30)
 	var r := s.tuning.num("map.outlook_radius")
 	# Near the north edge some of the circle falls off the map.
@@ -232,8 +232,8 @@ func test_a_lookout_survey_reaches_further(t: TestCase) -> void:
 	s.debug.force_weather("clear")
 	s.debug.set_time(9 * 60)
 	s.debug.teleport("bridge")
-	t.check(s.on_lookout(), "the bridge is a lookout")
-	t.near(s.survey_radius_here(), s.tuning.num("map.lookout_radius"), 0.001, "a lookout's reach")
+	t.check(s.surveys.on_lookout(), "the bridge is a lookout")
+	t.near(s.surveys.survey_radius_here(), s.tuning.num("map.lookout_radius"), 0.001, "a lookout's reach")
 	s.debug.teleport("fork")
-	t.check(not s.on_lookout(), "the fork is not")
-	t.near(s.survey_radius_here(), s.tuning.num("map.survey_radius"), 0.001, "an ordinary survey")
+	t.check(not s.surveys.on_lookout(), "the fork is not")
+	t.near(s.surveys.survey_radius_here(), s.tuning.num("map.survey_radius"), 0.001, "an ordinary survey")

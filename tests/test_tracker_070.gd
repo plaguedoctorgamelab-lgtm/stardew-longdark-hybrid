@@ -29,7 +29,7 @@ func test_a_sign_by_the_ford_counts_at_the_edge(t: TestCase) -> void:
 		for dx in range(-9, 10):
 			var tl := c + Vector2i(dx, dy)
 			var d := (Vector2(tl) + Vector2(0.5, 0.5)).distance_to(at)
-			if d <= 8.0 and d > best_d and s.place_problem(tl, "trail_sign") == "":
+			if d <= 8.0 and d > best_d and s.signs.place_problem(tl, "trail_sign") == "":
 				best = tl
 				best_d = d
 	t.check(best.x >= 0, "a trail tile near the ford")

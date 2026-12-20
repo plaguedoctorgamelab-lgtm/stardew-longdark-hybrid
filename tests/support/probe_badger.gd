@@ -36,7 +36,7 @@ func _run() -> void:
 	print("stone: ", st, " ranger: ", s.outdoor_pos, " stage: ", s.creatures.current("troll_badgers"))
 	for t in s.park.litter.keys():
 		if Vector2(t).distance_to(st) < 6: print("litter ", t)
-	for t in s.piles.keys():
+	for t in s.ground.piles.keys():
 		if Vector2(t).distance_to(st) < 6: print("pile ", t)
 	# walk a line past the stone and press X at each step
 	for dx in range(-4, 5):

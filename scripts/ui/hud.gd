@@ -233,7 +233,7 @@ func setup(s: GameSession, theme: Theme) -> void:
 	feed.stale_minutes = session.tuning.integer("messages.stale_minutes")
 	feed.history = session.message_log
 	session.message.connect(show_message)
-	session.survey_changed.connect(func(active: bool, progress: float) -> void:
+	session.surveys.survey_changed.connect(func(active: bool, progress: float) -> void:
 		survey_bar.visible = active
 		survey_bar.value = progress)
 

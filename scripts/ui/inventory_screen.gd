@@ -348,11 +348,11 @@ func _build_pack_bar() -> void:
 		refresh())
 	drop_button = Sheet.stamp_button(Sheet.pick(["verb_pick"]), c.text("ui_drop"), "", true, func() -> void: pass)
 	drop_button.set_drag_forwarding(func(_at: Vector2) -> Variant: return null, _can_drop, func(_at: Vector2, d: Variant) -> void:
-		session.drop_slot(d["inv"], d["i"])
+		session.ground.drop_slot(d["inv"], d["i"])
 		refresh())
 	trash_button = Sheet.stamp_button(Sheet.pick(["ui_gear_bin", "item_trash_can"]), c.text("ui_bin"), "", true, func() -> void: pass)
 	trash_button.set_drag_forwarding(func(_at: Vector2) -> Variant: return null, _can_drop, func(_at: Vector2, d: Variant) -> void:
-		session.trash_slot(d["inv"], d["i"])
+		session.ground.trash_slot(d["inv"], d["i"])
 		refresh())
 	for b: Button in [sort_button, drop_button, trash_button]:
 		add_child(b)
@@ -497,7 +497,7 @@ func close() -> void:
 		other.changed.disconnect(refresh)
 	other = null
 	if session != null:
-		session.tidy_piles()
+		session.ground.tidy_piles()
 
 
 ## Remakes the pack's pockets when it grows (the pack frame).

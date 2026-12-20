@@ -144,7 +144,7 @@ func _help() -> void:
 		var finds: Dictionary = g.world.meta.get("finds", {})
 		for fid: String in finds:
 			var t := Vector2i(int(finds[fid][0]), int(finds[fid][1]))
-			if g.finds_found.has(fid):
+			if g.finds.finds_found.has(fid):
 				continue
 			var key := fid
 			if g.outdoor_pos.distance_to(Vector2(t)) <= r and int(_sniffed.get(key, -1)) != g.clock.absolute_day():

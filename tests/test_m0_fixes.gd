@@ -22,11 +22,11 @@ func test_town_drop_stays_out_of_the_park(t: TestCase) -> void:
 		if s.backpack.item_at(k) == "firewood":
 			i = k
 	var gate := s.ranger_tile()
-	var piles_before := s.piles.size()
-	t.check(not s.drop_slot(s.backpack, i), "on the street: not dropped")
+	var piles_before := s.ground.piles.size()
+	t.check(not s.ground.drop_slot(s.backpack, i), "on the street: not dropped")
 	t.equal(s.backpack.count("firewood"), 3, "on the street: still in the backpack")
-	t.equal(s.piles.size(), piles_before, "on the street: no new pile anywhere")
-	t.check(not s.piles.has(gate), "nothing at the park gate's tile")
+	t.equal(s.ground.piles.size(), piles_before, "on the street: no new pile anywhere")
+	t.check(not s.ground.piles.has(gate), "nothing at the park gate's tile")
 	var room := ""
 	for r: Dictionary in s.content.rows("town_places"):
 		if s.shops.has_room(str(r["id"])):
@@ -34,9 +34,9 @@ func test_town_drop_stays_out_of_the_park(t: TestCase) -> void:
 			break
 	if t.check(room != "", "a town room to test in"):
 		s.enter_town_room(room)
-		t.check(not s.drop_slot(s.backpack, i), "in a town room: not dropped")
+		t.check(not s.ground.drop_slot(s.backpack, i), "in a town room: not dropped")
 		t.equal(s.backpack.count("firewood"), 3, "in a town room: still in the backpack")
-		t.check(not s.piles.has(gate), "still nothing at the park gate's tile")
+		t.check(not s.ground.piles.has(gate), "still nothing at the park gate's tile")
 
 
 ## Fix 5 (T13): working out someone's talk list doesn't use up "my note came

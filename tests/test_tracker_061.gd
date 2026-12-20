@@ -9,21 +9,21 @@ func test_every_site_is_found_from_its_door(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for row: Dictionary in s.content.rows("sites"):
 		var id := str(row["id"])
-		var door := s.site_door(id)
+		var door := s.sites.site_door(id)
 		t.check(not s.world.is_solid(Vector2i(door)), "%s: its door is open ground" % id)
 		s.outdoor_pos = door
-		s._look_for_sites()
-		t.check(s.sites_found.has(id), "%s: standing at its door finds it" % id)
+		s.sites._look_for_sites()
+		t.check(s.sites.sites_found.has(id), "%s: standing at its door finds it" % id)
 
 
 func test_the_pond_is_found_from_its_shore(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("open_pond", "debug")
-	s.outdoor_pos = s.site_door("kettle_pond")
-	s._look_for_sites()
+	s.outdoor_pos = s.sites.site_door("kettle_pond")
+	s.sites._look_for_sites()
 	var d := s.jobs.def("open_pond")
 	# Site Jobs Rework (0.11.3): finding isn't a step of its own; mapping is first.
-	t.check(s.sites_found.has("kettle_pond"), "Kettle Pond is found from its shore")
+	t.check(s.sites.sites_found.has("kettle_pond"), "Kettle Pond is found from its shore")
 	t.equal(str(d["steps"][0]["kind"]), "map", "the first step is the map")
 
 

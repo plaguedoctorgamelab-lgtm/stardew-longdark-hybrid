@@ -55,7 +55,7 @@ func _run() -> void:
 	s.debug.teleport("fork")
 	s.backpack.add("trail_sign", 2)
 	s.backpack.add("hammer", 1)
-	main.choice_screen.open("sign_place", s.sign_where_title(), s.sign_places())
+	main.choice_screen.open("sign_place", s.signs.sign_where_title(), s.signs.sign_places())
 	await _shot("3_sign_question")
 	main.choice_screen.visible = false
 	# The map circle for a put-down step (#55).

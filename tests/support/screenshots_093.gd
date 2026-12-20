@@ -42,7 +42,7 @@ func _run() -> void:
 	s.debug.set_time(11 * 60)
 	s.clock.season = 1
 	s.clock.day = 5
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	# Outside: the living wing on the left, the kiosk east of the mailbox.
 	s.leave_building()
 	s.outdoor_pos = s.door_front("ranger_station") + Vector2(2, 2.5)

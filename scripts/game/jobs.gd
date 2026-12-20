@@ -249,7 +249,7 @@ func _convert_older() -> void:
 	_quiet = false
 	# A site opened and joined in the older save gets its trail travel.
 	for site: Dictionary in g.content.rows("sites"):
-		if g.sites_open.has(site["id"]) and g.site_reached(site["id"]):
+		if g.sites.sites_open.has(site["id"]) and g.sites.site_reached(site["id"]):
 			travel_open[site["id"]] = true
 	if not _away.is_empty():
 		cards.append({"kind": "away", "jobs": _away.duplicate()})
@@ -559,7 +559,7 @@ func _busiest() -> String:
 	var g := s()
 	var best := "gate"
 	var most := -1
-	for id: String in g.sites_open:
+	for id: String in g.sites.sites_open:
 		var n := 0
 		for t: Vector2i in g.park.things:
 			if g.park.place_of(Vector2(t)) == id:
@@ -707,7 +707,7 @@ func work_spot(id: String) -> String:
 			# What won't fit lands where the ranger stands, never lost.
 			var left := g.backpack.add(it, int(gives[it]))
 			if left > 0:
-				g.to_ground(it, left)
+				g.ground.to_ground(it, left)
 	var text := _t(str(r["done_text"])) if str(r.get("done_text", "")) != "" else ""
 	if not needs.is_empty():
 		text = (text + " " if text != "" else "") + _t("jt_spot_used", {"needs": needs_text(needs)})
@@ -881,7 +881,7 @@ func check(key: String, i: int) -> Dictionary:
 			return _check_go_to(key, i, stp)
 		"find":
 			if stp.has("site"):
-				return {"done": g.sites_found.has(stp["site"]), "n": 0, "total": 0}
+				return {"done": g.sites.sites_found.has(stp["site"]), "n": 0, "total": 0}
 			return {"done": seen_landmarks.has(stp["landmark"]), "n": 0, "total": 0}
 		"map":
 			var lm := str(stp.get("landmark", ""))
@@ -906,7 +906,7 @@ func check(key: String, i: int) -> Dictionary:
 					var have := 0
 					var need: Dictionary = sr.get("needs", {})
 					for it: String in need:
-						if g.owned_anywhere(it) >= int(need[it]):
+						if g.sites.owned_anywhere(it) >= int(need[it]):
 							have += 1
 					return {"done": false, "n": have, "total": need.size()}
 				return {"done": spots_done.has(stp["spot"]), "n": 0, "total": 0}
@@ -963,9 +963,9 @@ func check(key: String, i: int) -> Dictionary:
 					n += 1
 			return {"done": n >= bs.size() and not bs.is_empty(), "n": n, "total": bs.size() if bs.size() > 1 else 0}
 		"open":
-			return {"done": g.sites_open.has(stp["site"]), "n": 0, "total": 0}
+			return {"done": g.sites.sites_open.has(stp["site"]), "n": 0, "total": 0}
 		"settle":
-			return {"done": g.site_step_done(str(stp["site"]), "settle"), "n": 0, "total": 0}
+			return {"done": g.sites.site_step_done(str(stp["site"]), "settle"), "n": 0, "total": 0}
 		"give_to":
 			var n := int(st["counts"].get(str(i), 0))
 			var want := int(stp["n"])
@@ -1087,7 +1087,7 @@ func _check_dig(stp: Dictionary) -> Dictionary:
 			n += 1
 	var a := Vector2i(int(gp["a"][0]), int(gp["a"][1]))
 	var b := Vector2i(int(gp["b"][0]), int(gp["b"][1]))
-	var done := g.trail_joins(a, b, 6)
+	var done := g.sites.trail_joins(a, b, 6)
 	return {"done": done, "n": n if not done else tiles.size(), "total": tiles.size()}
 
 
@@ -1101,35 +1101,35 @@ func joined(key: String, stp: Dictionary) -> bool:
 	elif stp.has("point"):
 		to = _point(str(stp["point"]), 0)
 	if not stp.has("from_site") and not stp.has("from_point"):
-		return to_site != "" and g.site_reached(to_site)
+		return to_site != "" and g.sites.site_reached(to_site)
 	var from := Vector2.INF
 	if stp.has("from_site"):
-		from = g.site_door(str(stp["from_site"]))
+		from = g.sites.site_door(str(stp["from_site"]))
 	else:
 		from = _point(str(stp["from_point"]), 0)
 	if to_site != "":
-		to = g.site_door(to_site)
+		to = g.sites.site_door(to_site)
 	if from == Vector2.INF or to == Vector2.INF:
 		return false
-	return g.trail_reach_near(from, to, g.tuning.integer("sites.spot_reach_tiles"))
+	return g.sites.trail_reach_near(from, to, g.tuning.integer("sites.spot_reach_tiles"))
 
 
 func _check_sign(key: String, stp: Dictionary) -> Dictionary:
 	var g := s()
 	if stp.has("site"):
-		return {"done": g.site_signed(str(stp["site"])), "n": 0, "total": 0}
+		return {"done": g.sites.site_signed(str(stp["site"])), "n": 0, "total": 0}
 	var at := _where(key, str(stp["at"]))
 	if at == Vector2.INF:
 		return {"done": false, "n": 0, "total": 0}
 	var places: Array = stp.get("places", [])
 	var n := 0
 	for pl: String in places:
-		for t: Vector2i in g.placed:
+		for t: Vector2i in g.signs.placed:
 			# Measured from the tile's middle, with half a tile to spare, as
 			# for things put down (tracker #29).
-			if str(g.placed[t]["item"]) != "trail_sign" or (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) > float(stp["r"]) + 0.5:
+			if str(g.signs.placed[t]["item"]) != "trail_sign" or (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) > float(stp["r"]) + 0.5:
 				continue
-			if pl == "any" or str(g.placed[t]["place"]) == pl:
+			if pl == "any" or str(g.signs.placed[t]["place"]) == pl:
 				n += 1
 				break
 	return {"done": n >= places.size(), "n": n, "total": places.size() if places.size() > 1 else 0}
@@ -1146,8 +1146,8 @@ func _count_placed(key: String, stp: Dictionary) -> int:
 	for t: Vector2i in g.park.things:
 		if str(g.park.things[t]["id"]) == thing and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) <= r + 0.5:
 			n += 1
-	for t: Vector2i in g.placed:
-		if str(g.placed[t]["item"]) == thing and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) <= r + 0.5:
+	for t: Vector2i in g.signs.placed:
+		if str(g.signs.placed[t]["item"]) == thing and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) <= r + 0.5:
 			n += 1
 	return n
 
@@ -1993,7 +1993,7 @@ func candidates(tid: String) -> Array:
 	var out := []
 	var check_id := str(r["check"])
 	var open_places: Array = ["gate"]
-	for id: String in g.sites_open:
+	for id: String in g.sites.sites_open:
 		open_places.append(id)
 	match check_id:
 		"bath_grubby":
@@ -2054,8 +2054,8 @@ func candidates(tid: String) -> Array:
 					seen[pl] = true
 					out.append(_blanks(pl, {}))
 		"name_sign_gone":
-			for id: String in g.sites_open:
-				if not g.site_signed(id):
+			for id: String in g.sites.sites_open:
+				if not g.sites.site_signed(id):
 					out.append(_blanks(id, {}))
 		"tree_down", "junction_no_pointer":
 			pass   # needs storms that drop trees, and named junctions: not yet in the game
@@ -2172,7 +2172,7 @@ func _collected_but_lost(key: String, i: int) -> bool:
 	for j in range(i + 1, (d["steps"] as Array).size()):
 		var later: Dictionary = d["steps"][j]
 		if str(later["kind"]) == "give_to" and str(later["item"]) == item and not bool(check(key, j)["done"]):
-			return s() != null and s().owned_anywhere(item) == 0
+			return s() != null and s().sites.owned_anywhere(item) == 0
 	return false
 
 
@@ -2378,13 +2378,13 @@ func step_pos(k: String, i: int) -> Vector2:
 			return Vector2.INF
 		"map", "open", "sign", "join_trail":
 			if stp.has("site"):
-				if not g.sites_found.has(str(stp["site"])):
+				if not g.sites.sites_found.has(str(stp["site"])):
 					return Vector2.INF
 				if str(stp["kind"]) == "join_trail":
-					var gp := g.trail_gap(str(stp["site"]))
+					var gp := g.sites.trail_gap(str(stp["site"]))
 					if not gp.is_empty():
 						return Vector2(gp["b"]) + Vector2(0.5, 0.5)
-				return g.site_door(str(stp["site"]))
+				return g.sites.site_door(str(stp["site"]))
 			if stp.has("landmark"):
 				return g.world.landmark_pos(str(stp["landmark"])) if seen_landmarks.has(str(stp["landmark"])) else Vector2.INF
 			if stp.has("point"):
@@ -2466,7 +2466,7 @@ func dig_gaps() -> Array:
 				if not gp.is_empty():
 					out.append({"a": Vector2i(int(gp["a"][0]), int(gp["a"][1])), "b": Vector2i(int(gp["b"][0]), int(gp["b"][1]))})
 			elif str(stp["kind"]) == "join_trail" and stp.has("site") and not stp.has("from_site") and not bool(check(k, i)["done"]) and s().map.is_landmark_mapped(str(s().content.row("sites", stp["site"])["landmark"])):
-				var gp := s().trail_gap(str(stp["site"]))
+				var gp := s().sites.trail_gap(str(stp["site"]))
 				if not gp.is_empty() and link_of(k, i) == "":
 					out.append(gp)
 	return out
@@ -2582,7 +2582,7 @@ func placed_feedback(t: Vector2i, thing: String, place_id: String = "") -> Array
 			if not places.has("any") and not places.has(place_id):
 				var names := PackedStringArray()
 				for pl in places:
-					names.append(g.place_name(str(pl)))
+					names.append(g.signs.place_name(str(pl)))
 				out.append(_t("msg_job_sign_wrong", {"job": name, "places": ", ".join(names)}))
 				continue
 		out.append(_t("msg_job_place_counts", {"job": name}))
@@ -2652,3 +2652,15 @@ func debug_lines(spoilers: bool) -> PackedStringArray:
 			continue
 		out.append("%s  %s  %d/%d" % [k, "DONE" if is_done(k) else "", steps_done_count(k), (d["steps"] as Array).size()])
 	return out
+
+
+## A job spot done for good (a site's crate filled): the flags redraw.
+func mark_spot_done(id: String) -> void:
+	spots_done[id] = true
+	mark_dirty()
+	spots_changed.emit()
+
+
+## A landmark seen (mapped) by the ranger.
+func see_landmark(landmark_id: String) -> void:
+	seen_landmarks[landmark_id] = true

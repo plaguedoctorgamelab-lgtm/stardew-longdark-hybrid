@@ -968,7 +968,7 @@ func line_fits(person: String, r: Dictionary) -> bool:
 func park_event(key: String) -> bool:
 	var s := session()
 	if key.begins_with("site:"):
-		return s.sites_open.has(key.substr(5))
+		return s.sites.sites_open.has(key.substr(5))
 	if key.begins_with("milestone:"):
 		return s.park.milestones.has(key.substr(10))
 	if key == "badger":

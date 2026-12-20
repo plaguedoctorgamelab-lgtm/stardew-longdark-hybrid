@@ -276,7 +276,7 @@ func craft(recipe_id: String) -> bool:
 					g.tell(content.text("msg_crafted_to_box", {"item": name}))
 			elif left > 0:
 				# Nowhere else: on the ground, never lost.
-				g.to_ground(str(res["item"]), left)
+				g.ground.to_ground(str(res["item"]), left)
 			else:
 				g.tell(content.text("msg_cooked" if r["station"] == "fire" else "msg_crafted", {"item": name}))
 	_hold_ideas = false
@@ -406,7 +406,7 @@ func choose_recipe(option_id: String) -> bool:
 	if option_id.begins_with("#") and option_id != "#firewood":
 		return false
 	if option_id == "#firewood":
-		return g.feed_stove() if g.is_indoors() else g.feed_campfire()
+		return g.feed_stove() if g.is_indoors() else g.camping.feed_campfire()
 	return craft(option_id)
 
 
@@ -452,7 +452,7 @@ func can_cook_here() -> bool:
 				return true
 	if g.is_indoors():
 		return g.structures.stove_minutes.has(g.location) and g.structures.stove_lit(g.location)
-	return g.near_lit_fire()
+	return g.camping.near_lit_fire()
 
 
 func _reset_recipes() -> void:

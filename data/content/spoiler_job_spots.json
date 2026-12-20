@@ -123,9 +123,10 @@
    "id": "chimney_nest",
    "where": "outdoor",
    "pos": [
-    355,
-    1251
+    350,
+    1253
    ],
+   "_179": "beside the cabin's chimney side, not on its roof tiles, where the cabin's picture hid the flag",
    "size": [
     1,
     1

@@ -140,7 +140,7 @@ func test_moonflowers_open_at_night(t: TestCase) -> void:
 
 func test_night_paths_grow_with_the_park(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_open = {}
+	s.sites.sites_open = {}
 	s.wildlife.morning()
 	var none := s.wildlife.paths.size()
 	s.debug.sites_open_start(4242)

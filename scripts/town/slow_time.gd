@@ -258,7 +258,7 @@ func trip_sites(person: String) -> Array:
 	var g := s()
 	var out := []
 	for site: String in _row(person).get("trips", []):
-		if site == "forest_edge" or g.sites_open.has(site):
+		if site == "forest_edge" or g.sites.sites_open.has(site):
 			out.append(site)
 	return out
 

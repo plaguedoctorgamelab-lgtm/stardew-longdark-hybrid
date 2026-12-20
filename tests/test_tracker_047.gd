@@ -38,7 +38,7 @@ func test_passing_out_says_why(t: TestCase) -> void:
 
 func test_what_to_bring_comes_first(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["static_tower"] = true
+	s.sites.sites_found["static_tower"] = true
 	s.jobs.update(true)
 	var d := s.jobs.def("open_tower")
 	# Site Jobs Rework (0.11.3): no pack or open steps; mapping first, the sign last.
@@ -51,15 +51,15 @@ func test_what_to_bring_comes_first(t: TestCase) -> void:
 
 func test_trail_gap_is_flagged_until_dug(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["static_tower"] = true
+	s.sites.sites_found["static_tower"] = true
 	s.debug.site_step("static_tower", "map", true)
-	var gap := s.trail_gap("static_tower")
+	var gap := s.sites.trail_gap("static_tower")
 	t.check(not gap.is_empty(), "the tower is not joined yet: there is a gap")
-	t.check((s._reach_cache["station"] as Dictionary).has(gap["a"]), "one flag is on the station's trail")
+	t.check((s.sites._reach_cache["station"] as Dictionary).has(gap["a"]), "one flag is on the station's trail")
 	s.jobs.update(true)
 	t.check(s.guide.trail_gaps().size() >= 1, "the map shows flags for the gaps")
 	ParkHelpers.open_route(s, "tower")
-	t.check(s.trail_gap("static_tower").is_empty(), "once joined, no gap")
+	t.check(s.sites.trail_gap("static_tower").is_empty(), "once joined, no gap")
 	t.equal(s.guide.trail_gaps().size(), 0, "and no flags")
 
 

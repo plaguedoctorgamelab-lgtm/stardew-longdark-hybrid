@@ -33,8 +33,8 @@ func test_animal_nudge(t: TestCase) -> void:
 func test_bare_site_opens_at_its_spot(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.leave_building()
-	s.sites_found["logging_camp"] = true
-	s.outdoor_pos = s.site_door("logging_camp")
+	s.sites.sites_found["logging_camp"] = true
+	s.outdoor_pos = s.sites.site_door("logging_camp")
 	var reach := s.tuning.num("world.interact_reach_tiles")
 	t.equal(s.bare_site_in_reach(reach), "logging_camp", "still to map: X maps it")
 	s.map.mark_landmark("logging_camp")

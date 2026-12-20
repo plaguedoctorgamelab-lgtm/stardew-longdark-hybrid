@@ -43,16 +43,16 @@ func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_outdoors_on_grass(s)
 	s.debug.add_item("bedroll")
-	t.check(not s.make_camp(), "no camp without firewood")
+	t.check(not s.camping.make_camp(), "no camp without firewood")
 	s.debug.add_item("firewood", 2)
 	s.enter_building("ranger_station")
-	t.check(not s.make_camp(), "no camp indoors")
+	t.check(not s.camping.make_camp(), "no camp indoors")
 	s.leave_building()
 	_outdoors_on_grass(s)
-	t.check(s.make_camp(), "camp made on open grass")
+	t.check(s.camping.make_camp(), "camp made on open grass")
 	t.equal(s.backpack.count("firewood"), 1, "the fire used one firewood")
-	t.check(s.campfire_lit(), "the fire is lit")
-	t.equal(s.camp["fire"], s.camp["bed"] + Vector2i(1, 0), "the fire is in front of the bedroll")
+	t.check(s.camping.campfire_lit(), "the fire is lit")
+	t.equal(s.camping.camp["fire"], s.camping.camp["bed"] + Vector2i(1, 0), "the fire is in front of the bedroll")
 	# Water is not a camp site.
 	s.debug.teleport("fork")
 	var ford := Vector2i(-1, -1)
@@ -61,7 +61,7 @@ func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 			ford = Vector2i(p)
 			break
 	s.outdoor_pos = Vector2(ford) + Vector2(0.5, 0.5)
-	t.check(not s.make_camp(), "no camp in the ford")
+	t.check(not s.camping.make_camp(), "no camp in the ford")
 
 
 func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
@@ -73,7 +73,7 @@ func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
 		if s.backpack.item_at(i) == "bedroll":
 			s.selected_slot = i
 	s.use_item()
-	t.check(not s.camp.is_empty(), "using the bedroll makes camp")
+	t.check(not s.camping.camp.is_empty(), "using the bedroll makes camp")
 
 
 func test_campfire_warms_and_burns_down(t: TestCase) -> void:
@@ -81,7 +81,7 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 	_outdoors_on_grass(s)
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 3)
-	s.make_camp()
+	s.camping.make_camp()
 	s.debug.set_time(22 * 60)
 	s.debug.force_weather("overcast")
 	var ctx := s.needs_context()
@@ -94,9 +94,9 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 	s.outdoor_pos -= Vector2(6, 0)
 	s.debug.set_time(8 * 60)
 	s.pass_minutes(s.tuning.integer("camp.fire_minutes_per_firewood"))
-	t.check(not s.campfire_lit(), "the fire burns out")
-	t.check(s.feed_campfire(), "more wood relights it")
-	t.check(s.campfire_lit(), "lit again")
+	t.check(not s.camping.campfire_lit(), "the fire burns out")
+	t.check(s.camping.feed_campfire(), "more wood relights it")
+	t.check(s.camping.campfire_lit(), "lit again")
 
 
 func test_sleep_at_camp(t: TestCase) -> void:
@@ -106,12 +106,12 @@ func test_sleep_at_camp(t: TestCase) -> void:
 	s.facing = GameSession.FACING_RIGHT
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 2)
-	t.check(s.make_camp(), "camp beside the run-down cabin")
+	t.check(s.camping.make_camp(), "camp beside the run-down cabin")
 	s.debug.set_time(21 * 60)
 	s.debug.set_needs(40, 30)
 	var day := s.clock.day
 	var saves := s.save_count
-	var bed: Vector2i = s.camp["bed"]
+	var bed: Vector2i = s.camping.camp["bed"]
 	s.interact()
 	t.equal(s.pending_confirm, "camp_sleep", "the bedroll asks to sleep")
 	s.answer_confirm(true)
@@ -122,13 +122,13 @@ func test_sleep_at_camp(t: TestCase) -> void:
 	t.equal(s.location, "", "wakes outdoors at camp")
 	t.check(s.outdoor_pos.distance_to(Vector2(bed) + Vector2(0.5, 0.5)) < 0.01, "where the bedroll was")
 	t.check(s.save_count > saves, "the game saved")
-	t.check(s.camp.is_empty(), "the bedroll is packed up and the fire put out")
-	t.check(not s.campfire_lit(), "no fire is left burning")
+	t.check(s.camping.camp.is_empty(), "the bedroll is packed up and the fire put out")
+	t.check(not s.camping.campfire_lit(), "no fire is left burning")
 	t.equal(s.backpack.count("bedroll"), 1, "the bedroll is back in the backpack")
 	# Camp sleep never lowers energy or warmth.
-	s.camp = {"bed": bed, "fire": bed + Vector2i(0, 1), "fire_minutes": 0}
+	s.camping.camp = {"bed": bed, "fire": bed + Vector2i(0, 1), "fire_minutes": 0}
 	s.debug.set_needs(260, 95)
-	s.camp_sleep()
+	s.camping.camp_sleep()
 	t.equal(s.needs.energy, 260.0, "energy kept when already higher")
 
 

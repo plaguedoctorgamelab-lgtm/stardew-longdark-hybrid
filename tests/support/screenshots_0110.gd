@@ -54,16 +54,16 @@ func _run() -> void:
 	s.jobs.spots_done["fire_road_gate"] = true
 	s.jobs.spots_changed.emit()
 	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn", "hollowpine_halt"]:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 	s.jobs.update(true)
 	# As found.
 	await _go(s, s.regions.spot("charcoal_kiln") + Vector2(0, 3))
 	await _shot("kiln_broken")
-	await _go(s, s.site_door("cedar_knob") + Vector2(0, 3))
+	await _go(s, s.sites.site_door("cedar_knob") + Vector2(0, 3))
 	await _shot("cedar_knob_broken")
 	await _go(s, s.regions.spot("sap_camp") + Vector2(0, 4))
 	await _shot("sap_camp_broken")
-	await _go(s, s.site_door("hollowpine_halt") + Vector2(0, 3))
+	await _go(s, s.sites.site_door("hollowpine_halt") + Vector2(0, 3))
 	await _shot("halt_broken")
 	# Mended.
 	for sp: String in ["kiln_shore", "kiln_ash_pit", "sap_shack", "sap_maple_0", "sap_maple_1", "sap_maple_2", "sap_maple_3"]:
@@ -71,17 +71,17 @@ func _run() -> void:
 	for st: String in ["cedar_knob", "hollowpine_halt"]:
 		s.debug.repair_all(st, true)
 	for id: String in ["charcoal_kiln", "sap_camp"]:
-		s.sites_open[id] = true
+		s.sites.sites_open[id] = true
 	s.jobs.spots_changed.emit()
 	await _go(s, s.regions.spot("charcoal_kiln") + Vector2(0, 3))
 	await _shot("kiln_mended")
-	await _go(s, s.site_door("cedar_knob") + Vector2(0, 3))
+	await _go(s, s.sites.site_door("cedar_knob") + Vector2(0, 3))
 	await _shot("cedar_knob_mended")
 	s.regions.boil_day = s.clock.absolute_day()
 	s.jobs.spots_changed.emit()
 	await _go(s, s.regions.spot("sap_camp") + Vector2(0, 4))
 	await _shot("sap_camp_boiling")
-	await _go(s, s.site_door("hollowpine_halt") + Vector2(0, 3))
+	await _go(s, s.sites.site_door("hollowpine_halt") + Vector2(0, 3))
 	await _shot("halt_mended")
 	await _go(s, s.jobs.spot_pos("rail_gate") + Vector2(-3, 1))
 	await _shot("rail_gate")

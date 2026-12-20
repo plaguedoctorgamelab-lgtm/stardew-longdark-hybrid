@@ -168,7 +168,7 @@ func _grid_wire() -> void:
 	_grid_wired = true
 	s.land.tree_changed.connect(_grid_tile)
 	s.land_changed.connect(_grid_tile)
-	s.land_season_changed.connect(func() -> void: _grid_dirty = true)
+	s.finds.land_season_changed.connect(func() -> void: _grid_dirty = true)
 
 
 func _grid_build() -> void:

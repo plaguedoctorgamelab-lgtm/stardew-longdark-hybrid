@@ -28,9 +28,9 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 			s.clock.set_minute(12 * 60)
 			if s.map.is_landmark_mapped(str(r["landmark"])):
 				continue
-			var at := s.site_door(id) if where == "spot" else s.site_pos(id)
+			var at := s.sites.site_door(id) if where == "spot" else s.sites.site_pos(id)
 			s.outdoor_pos = _free_near(s, at)
-			s.sites_found[id] = true
+			s.sites.sites_found[id] = true
 			s.interact()
 			t.check(s.map.is_landmark_mapped(str(r["landmark"])), "%s maps with X by its %s" % [id, where])
 
@@ -40,15 +40,15 @@ func test_the_landing_is_declared_open_by_its_clearing(t: TestCase) -> void:
 	s.debug.far_bank("bridge")
 	for step in GameSession.SITE_STEPS:
 		s.debug.site_step("river_landing", step, true)
-	s.sites_found["river_landing"] = true
-	s.outdoor_pos = _free_near(s, s.site_pos("river_landing"))
+	s.sites.sites_found["river_landing"] = true
+	s.outdoor_pos = _free_near(s, s.sites.site_pos("river_landing"))
 	var asked: Array = []
 	s.confirm_requested.connect(func(k: String, _m: String) -> void: asked.append(k))
 	s.interact()
 	t.check(s.map.is_landmark_mapped("dusk_river_landing"), "the first X maps it")
 	# Site Jobs Rework (0.11.3): no "declare it open": it opens itself.
-	s._auto_open_sites()
-	t.check(s.sites_open.has("river_landing"), "and it's open")
+	s.sites._auto_open_sites()
+	t.check(s.sites.sites_open.has("river_landing"), "and it's open")
 	t.equal(asked, [], "no question asked")
 
 
@@ -118,8 +118,8 @@ func test_firewood_with_a_full_pack_lands_on_the_ground(t: TestCase) -> void:
 	t.equal(s.backpack.add("firewood", 1), 1, "the pack is full")
 	var res := s.land.chop()
 	t.check(res.get("ok", false), "the tree is felled")
-	t.check(s.piles.has(s.ranger_tile()), "a pile at your feet")
-	t.check((s.piles[s.ranger_tile()] as Inventory).count("firewood") > 0, "of firewood")
+	t.check(s.ground.piles.has(s.ranger_tile()), "a pile at your feet")
+	t.check((s.ground.piles[s.ranger_tile()] as Inventory).count("firewood") > 0, "of firewood")
 
 
 ## #78: litter never lands by a door, where X opens the door instead.

@@ -369,7 +369,7 @@ func _do_order(id: String) -> void:
 ## (kits always go to their pad, so never).
 func send_fee(id: String) -> int:
 	var site := session.park.deliver_to
-	if id.contains("@") or site == "" or not session.sites_found.has(site):
+	if id.contains("@") or site == "" or not session.sites.sites_found.has(site):
 		return 0
 	return session.tuning.integer("site_jobs.site_fee")
 

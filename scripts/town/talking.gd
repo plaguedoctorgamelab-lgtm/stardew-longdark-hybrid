@@ -786,25 +786,25 @@ func _good_answer(needs: String, args: Dictionary) -> bool:
 	match needs:
 		"site_trail":
 			for id: String in ["kettle_pond", "outlook", "old_cabin", "static_tower"]:
-				if g.sites_open.has(id):
+				if g.sites.sites_open.has(id):
 					args["site"] = g.park.place_name(id)
 					return true
 			return false
 		"site_mapped":
 			for id: String in ["kettle_pond", "outlook", "old_cabin", "static_tower"]:
-				if g.sites_open.has(id):
+				if g.sites.sites_open.has(id):
 					args["site"] = g.park.place_name(id)
 					return true
 			return false
 		"bathroom":
-			return not g.park.built_pads("bathroom", "gate").is_empty() or g.sites_open.size() > 0
+			return not g.park.built_pads("bathroom", "gate").is_empty() or g.sites.sites_open.size() > 0
 		"forecast":
 			return g.forecast_heard_today()
 		"guide":
 			args["thing"] = _t("vis_thing_jay")
 			return true
 		"lake":
-			return g.sites_open.has("kettle_pond")
+			return g.sites.sites_open.has("kettle_pond")
 	return false
 
 

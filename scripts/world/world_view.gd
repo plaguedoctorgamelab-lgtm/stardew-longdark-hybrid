@@ -104,7 +104,7 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 		spr.visible = false
 		sort_root.add_child(spr)
 	Shadow.attach(_camp_fire, TILE, session.tuning)
-	session.camp_changed.connect(refresh_camp)
+	session.camping.camp_changed.connect(refresh_camp)
 	session.land.tree_changed.connect(_on_tree_changed)
 	session.land_changed.connect(_on_land_changed)
 	refresh_camp()
@@ -136,11 +136,11 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	far_view = FarView.new()
 	add_child(far_view)
 	far_view.setup(session, sort_root)
-	session.land_season_changed.connect(redraw_land)
+	session.finds.land_season_changed.connect(redraw_land)
 	session.binoculars_changed.connect(func(on: bool) -> void:
 		if on:
 			update_chunks(true))
-	session.piles_changed.connect(refresh_piles)
+	session.ground.piles_changed.connect(refresh_piles)
 	refresh_piles()
 	session.jobs.spots_changed.connect(refresh_job_spots)
 	session.day_began.connect(refresh_job_spots)
@@ -245,8 +245,8 @@ func _spot_fx(id: String) -> void:
 
 ## First Days: the park sign's picture follows the first night and the snow.
 func refresh_park_sign() -> void:
-	for t: Vector2i in session.placed:
-		if str(session.placed[t]["item"]) == "park_sign":
+	for t: Vector2i in session.signs.placed:
+		if str(session.signs.placed[t]["item"]) == "park_sign":
 			_draw_placed(t)
 
 
@@ -258,8 +258,8 @@ func refresh_piles() -> void:
 	for spr in _pile_sprites:
 		spr.queue_free()
 	_pile_sprites.clear()
-	for t: Vector2i in session.piles:
-		var inv: Inventory = session.piles[t]
+	for t: Vector2i in session.ground.piles:
+		var inv: Inventory = session.ground.piles[t]
 		var item := ""
 		for i in inv.size():
 			if inv.item_at(i) != "":
@@ -453,14 +453,14 @@ func _camp_sprite(key: String) -> Texture2D:
 
 ## Shows the camp's bedroll and fire, if there is a camp.
 func refresh_camp() -> void:
-	var has := not session.camp.is_empty()
+	var has := not session.camping.camp.is_empty()
 	_camp_bed.visible = has
 	_camp_fire.visible = has
 	if not has:
 		return
 	_camp_bed.texture = _camp_sprite("bed")
-	_camp_fire.texture = _camp_sprite("fire" if session.campfire_lit() else "fire_out")
-	for pair in [[_camp_bed, session.camp["bed"]], [_camp_fire, session.camp["fire"]]]:
+	_camp_fire.texture = _camp_sprite("fire" if session.camping.campfire_lit() else "fire_out")
+	for pair in [[_camp_bed, session.camping.camp["bed"]], [_camp_fire, session.camping.camp["fire"]]]:
 		var spr: Sprite2D = pair[0]
 		var t: Vector2i = pair[1]
 		spr.position = Vector2(t.x * TILE + TILE / 2.0, (t.y + 1) * TILE)
@@ -490,9 +490,9 @@ func _draw_placed(t: Vector2i) -> void:
 	if _placed_sprites.has(t):
 		(_placed_sprites[t] as Node).queue_free()
 		_placed_sprites.erase(t)
-	if not session.placed.has(t):
+	if not session.signs.placed.has(t):
 		return
-	var item: String = session.placed[t]["item"]
+	var item: String = session.signs.placed[t]["item"]
 	var spr := Sprite2D.new()
 	spr.centered = false
 	spr.texture = Art.texture(session.first.sign_sprite() if item == "park_sign" else str(session.content.row("items", item)["sprite"]))
@@ -500,8 +500,8 @@ func _draw_placed(t: Vector2i) -> void:
 	spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
 	# The arrow is drawn pointing east; a sign to a place in the west turns
 	# round (tracker #54: the ford's sign to the station pointed away).
-	var place := str(session.placed[t].get("place", ""))
-	if place != "" and session.place_pos(place).x < t.x + 0.5:
+	var place := str(session.signs.placed[t].get("place", ""))
+	if place != "" and session.signs.place_pos(place).x < t.x + 0.5:
 		spr.flip_h = true
 	sort_root.add_child(spr)
 	Shadow.attach(spr, TILE, session.tuning)
@@ -548,7 +548,7 @@ func _draw_object(t: Vector2i) -> void:
 	var kind := session.world.object_at(t)
 	if kind == "":
 		return
-	if session.land.cleared.has(t) or session.seasonal_hidden.has(t):
+	if session.land.cleared.has(t) or session.finds.seasonal_hidden.has(t):
 		object_layer.erase_cell(t)
 		shadow_layer.erase_cell(t)
 	elif session.land.chopped.has(t):
@@ -642,7 +642,7 @@ static func pick(t: Vector2i, totals: Array, salt: int) -> int:
 func _draw_detail(t: Vector2i) -> void:
 	var w := session.world
 	var look: Dictionary = _ground_details.get(w.ground_at(t), {})
-	if look.is_empty() or w.object_at(t) != "" or session.placed.has(t) or tile_roll(t, 2) >= int(float(look["chance"]) * 10000.0):
+	if look.is_empty() or w.object_at(t) != "" or session.signs.placed.has(t) or tile_roll(t, 2) >= int(float(look["chance"]) * 10000.0):
 		detail_layer.erase_cell(t)
 		return
 	var coords: Array = look["coords"]
@@ -756,7 +756,7 @@ static func _edge_atlas(src: Image) -> Image:
 
 ## This save's berry patch, drawn where the save's seed put it.
 func refresh_berry() -> void:
-	var t := session.berry_spot()
+	var t := session.finds.berry_spot()
 	_berry.visible = t.x >= 0
 	if t.x >= 0:
 		_berry.position = Vector2(t.x * TILE + TILE / 2.0, (t.y + 1) * TILE)
@@ -764,7 +764,7 @@ func refresh_berry() -> void:
 
 
 func _draw_ripple() -> void:
-	if not session.content.has("spoiler_finds", "dawn_ripple") or not session.find_moment_now("dawn_ripple"):
+	if not session.content.has("spoiler_finds", "dawn_ripple") or not session.finds.find_moment_now("dawn_ripple"):
 		return
 	var w: Dictionary = session.content.row("spoiler_finds", "dawn_ripple")["when"]
 	var c := session.world.landmark_pos(w["landmark"]) * TILE
@@ -850,7 +850,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_ripple.queue_redraw()
 	_fade_buildings(delta)
-	if _camp_fire.visible and session.campfire_lit():
+	if _camp_fire.visible and session.camping.campfire_lit():
 		_camp_fire.modulate = Color(1.0, 0.85 + 0.15 * sin(_time * 11.0), 0.8 + 0.2 * sin(_time * 7.0))
 	else:
 		_camp_fire.modulate = Color.WHITE
@@ -1082,7 +1082,7 @@ func _load_rows(c: Vector2i, row0: int, count: int) -> void:
 		var oy := int(o[1])
 		if oy >= row0 and oy < row0 + count:
 			_draw_object(base + Vector2i(int(o[0]), oy))
-	for t: Vector2i in session.placed:
+	for t: Vector2i in session.signs.placed:
 		if w.chunk_of(t) == c and t.y - base.y >= row0 and t.y - base.y < row0 + count:
 			_draw_placed(t)
 

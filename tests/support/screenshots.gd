@@ -63,7 +63,7 @@ func _run() -> void:
 	s.debug.force_weather("clear")
 	s.debug.teleport("outlook")
 	main.world_view.reset_chunks()
-	s.start_survey()
+	s.surveys.start_survey()
 	s.pass_minutes(30)
 	main.map_screen.open()
 	await _shot("09_map_after_outlook_survey")
@@ -101,7 +101,7 @@ func _run() -> void:
 		s.facing = i % 4
 		s.land.chop()
 	s.facing = GameSession.FACING_RIGHT
-	s.make_camp()
+	s.camping.make_camp()
 	s.outdoor_pos += Vector2(0, 1.2)
 	s.debug.set_time(22 * 60)
 	s.debug.force_weather("clear")
@@ -120,7 +120,7 @@ func _run() -> void:
 	await _shot("2a_tower_repaired")
 	s.enter_building("static_tower")
 	await _shot("2a_tower_inside")
-	s.start_survey()
+	s.surveys.start_survey()
 	s.pass_minutes(30)
 	s.leave_building()
 	s.debug.teleport("fork")
@@ -175,7 +175,7 @@ func _run() -> void:
 	main.choice_screen.close()
 	s.facing = GameSession.FACING_RIGHT
 	s.debug.add_item("firewood", 2)
-	s.make_camp()
+	s.camping.make_camp()
 	main.choice_screen.open_station("fire")
 	await _shot("2b_cooking")
 	main.choice_screen.close()

@@ -25,7 +25,7 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 		var lm: String = pair[1]
 		# Stand where X reaches the place's post.
 		var at := Vector2.ZERO
-		var c := s.site_door(site)
+		var c := s.sites.site_door(site)
 		for dy in range(-6, 7):
 			for dx in range(-6, 7):
 				var p := c + Vector2(dx, dy)
@@ -39,24 +39,24 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 		t.check(s.map.is_landmark_mapped(lm), "%s: X at the post maps it" % site)
 		for step in ["find", "reach", "sign"]:
 			s.debug.site_step(site, step, true)
-		t.check(s.site_ready(site), "%s: every step done" % site)
+		t.check(s.sites.site_ready(site), "%s: every step done" % site)
 		t.equal(s.guide.x_hint(), s.content.text("hint_x_open_site"), "%s: the hint says X declares it open" % site)
 		var asked := [""]
 		s.confirm_requested.connect(func(kind: String, _text: String) -> void: asked[0] = kind)
 		s.interact()
 		t.equal(asked[0], "open_site", "%s: X asks to declare it open" % site)
 		s.answer_confirm(true)
-		t.check(s.sites_open.has(site), "%s: and it is open" % site)
+		t.check(s.sites.sites_open.has(site), "%s: and it is open" % site)
 
 
 ## Joining a site's trail is told the moment it happens, as its job's step
 ## (a toast), and its flags leave the map.
 func test_joining_the_trail_is_told(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["kettle_pond"] = true
+	s.sites.sites_found["kettle_pond"] = true
 	s.map.mark_landmark("kettle_pond")
 	s.jobs.update(true)
-	t.check(not s.site_reached("kettle_pond"), "the pond starts apart from the station's trail")
+	t.check(not s.sites.site_reached("kettle_pond"), "the pond starts apart from the station's trail")
 	var told: Array[String] = []
 	s.jobs.toast.connect(func(_i: String, _c: Color, m: String, _snd: String) -> void: told.append(m))
 	ParkHelpers.open_route(s, "pond")

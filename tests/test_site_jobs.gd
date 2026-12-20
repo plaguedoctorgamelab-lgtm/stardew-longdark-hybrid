@@ -47,17 +47,17 @@ func test_site_jobs_are_shorter(t: TestCase) -> void:
 ## work is done.
 func test_a_site_opens_itself_when_done(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["outlook"] = true
+	s.sites.sites_found["outlook"] = true
 	for step: String in GameSession.SITE_STEPS:
 		s.debug.site_step("outlook", step, false)
-	s._auto_open_sites()
-	t.check(not s.sites_open.has("outlook"), "not while work is left")
+	s.sites._auto_open_sites()
+	t.check(not s.sites.sites_open.has("outlook"), "not while work is left")
 	for step: String in GameSession.SITE_STEPS:
 		s.debug.site_step("outlook", step, true)
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	s._auto_open_sites()
-	t.check(s.sites_open.has("outlook"), "all done: it's open")
+	s.sites._auto_open_sites()
+	t.check(s.sites.sites_open.has("outlook"), "all done: it's open")
 	t.check(said.any(func(m: String) -> bool: return m.contains("open")), "and the ranger is told")
 
 
@@ -67,7 +67,7 @@ func test_supplies_go_to_the_site(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.unlocks["catalog"] = true
 	s.park.money.wallet = 1000
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	t.check(s.park.catalog_options().any(func(o: Dictionary) -> bool: return str(o["id"]) == "dest"), "the catalog offers a place to send it")
 	t.equal(s.answer_list("catalog", "dest"), "catalog_dest", "which opens the list of places")
 	t.check(s.park.dest_options().any(func(o: Dictionary) -> bool: return str(o["id"]) == "charcoal_kiln"), "a found site is on it")
@@ -106,7 +106,7 @@ func test_each_site_gives_a_piece(t: TestCase) -> void:
 				got = true
 		t.check(got, "%s gives %s" % [job, PIECES[job]])
 	_start_done(s)
-	s.sites_found["hollowpine_halt"] = true
+	s.sites.sites_found["hollowpine_halt"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("open_hollowpine_halt"), "the Halt's job, on finding it")
 	var i := -1
@@ -203,19 +203,19 @@ func test_the_travel_list(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var places := {"ranger_station": s.door_front("ranger_station")}
 	for id: String in ["picnic_terraces", "bird_blind", "charcoal_kiln", "cedar_knob"]:
-		places[id] = s.site_door(id)
+		places[id] = s.sites.site_door(id)
 	var opts := []
 	for id: String in places:
 		opts.append({"id": id, "minutes": 10})
 	s.leave_town()
-	s.outdoor_pos = s.site_door("star_tarn")
-	var ids := s._travel_short_list(opts, places).map(func(o: Dictionary) -> String: return str(o["id"]))
+	s.outdoor_pos = s.sites.site_door("star_tarn")
+	var ids := s.sites._travel_short_list(opts, places).map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(ids.has("ranger_station"), "the station, always")
 	t.check(ids.has("charcoal_kiln") and ids.has("cedar_knob"), "every place in the woods, where the ranger is")
 	var meadows := ids.filter(func(i: String) -> bool: return i in ["picnic_terraces", "bird_blind"])
 	t.equal(meadows.size(), 1, "one place in the meadows")
 	var home := s.door_front("ranger_station")
-	var nearest := "picnic_terraces" if s.site_door("picnic_terraces").distance_to(home) < s.site_door("bird_blind").distance_to(home) else "bird_blind"
+	var nearest := "picnic_terraces" if s.sites.site_door("picnic_terraces").distance_to(home) < s.sites.site_door("bird_blind").distance_to(home) else "bird_blind"
 	t.equal(meadows[0] if meadows.size() == 1 else "", nearest, "the one nearest the station")
 
 
@@ -225,12 +225,12 @@ func test_the_crew_note(t: TestCase) -> void:
 	var notes := []
 	s.note_read.connect(func(m: String) -> void: notes.append(m))
 	for i in s.tuning.integer("site_jobs.crew_nudge_litter") - 1:
-		s._note_litter_picked()
+		s.sites._note_litter_picked()
 	t.equal(notes.size(), 0, "not yet")
-	s._note_litter_picked()
+	s.sites._note_litter_picked()
 	t.equal(notes.size(), 1, "now: the Chief's note")
 	for i in 40:
-		s._note_litter_picked()
+		s.sites._note_litter_picked()
 	t.equal(notes.size(), 1, "and never again")
 
 
@@ -239,14 +239,14 @@ func test_the_crew_repairs_from_a_crate(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_start_done(s)
 	_done(s, "rg_fire_road")
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	s.jobs.update(true)
-	t.equal(s.crew_repair(), "", "no crate, no repair")
+	t.equal(s.sites.crew_repair(), "", "no crate, no repair")
 	var c := s.park.crate("charcoal_kiln")
 	c.add("planks", 6)
 	c.add("nails", 4)
 	c.add("stones", 10)
-	t.check(s.crew_repair() != "", "the crew shored up the kiln")
+	t.check(s.sites.crew_repair() != "", "the crew shored up the kiln")
 	t.check(s.jobs.spots_done.has("kiln_shore"), "the kiln's piece is built")
 	t.check(c.is_empty(), "from the crate")
 	t.check(not s.jobs.spots_done.has("kiln_ash_pit"), "the ash pit (the kiln's own task) is still the ranger's")
@@ -255,7 +255,7 @@ func test_the_crew_repairs_from_a_crate(t: TestCase) -> void:
 ## Acceptance 11: crates, the destination and the railcar survive a save.
 func test_saved_and_loaded(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	s.park.crate("charcoal_kiln").add("planks", 3)
 	s.park.deliver_to = "charcoal_kiln"
 	s.jobs.spots_done["halt_railcar"] = true
@@ -277,7 +277,7 @@ func test_finishing_a_site_gives_its_piece(t: TestCase) -> void:
 	for job: String in ["open_cedar_knob", "open_sap_camp", "open_star_tarn"]:
 		s.jobs.add(job, "test")
 		s.jobs.debug_finish(job)
-		t.check(s.owned_anywhere(PIECES[job]) >= 1, "%s done: the ranger has the %s" % [job, PIECES[job]])
+		t.check(s.sites.owned_anywhere(PIECES[job]) >= 1, "%s done: the ranger has the %s" % [job, PIECES[job]])
 
 
 ## Acceptance 9: the litter has to come within the 3 days.
@@ -288,6 +288,6 @@ func test_slow_litter_brings_no_note(t: TestCase) -> void:
 	var per_day := s.tuning.integer("site_jobs.crew_nudge_litter") / (s.tuning.integer("site_jobs.crew_nudge_days") + 1)
 	for d in 10:
 		for i in per_day:
-			s._note_litter_picked()
+			s.sites._note_litter_picked()
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	t.equal(notes.size(), 0, "%d a day for 10 days: no note" % per_day)

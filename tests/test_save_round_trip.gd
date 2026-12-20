@@ -50,7 +50,7 @@ func _lived_in() -> GameSession:
 	var s := sim.s
 	s.jobs.unlocks["catalog"] = true
 	s.debug.money(500)
-	s.sites_found["charcoal_kiln"] = true
+	s.sites.sites_found["charcoal_kiln"] = true
 	s.park.deliver_to = "charcoal_kiln"
 	s.park.order("planks")
 	s.debug.add_item("planks", 3)

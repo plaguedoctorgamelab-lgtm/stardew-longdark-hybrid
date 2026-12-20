@@ -15,13 +15,13 @@ func test_money_reads_gold(t: TestCase) -> void:
 func test_survey_opens_the_map(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var got := [false]
-	s.survey_finished.connect(func() -> void: got[0] = true)
+	s.surveys.survey_finished.connect(func() -> void: got[0] = true)
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.debug.force_weather("clear")
 	s.debug.set_time(12 * 60)
-	t.check(s.start_survey(), "a survey starts")
+	t.check(s.surveys.start_survey(), "a survey starts")
 	for i in 40:
-		if s.survey_steps_left == 0:
+		if s.surveys.survey_steps_left == 0:
 			break
 		s.clock.advance_step()
 	t.check(got[0], "finishing it asks for the map")
@@ -55,20 +55,20 @@ func test_cooking_lists_known_recipes(t: TestCase) -> void:
 func test_sign_goes_beside_the_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.add_item("trail_sign", 2)
-	var door := Vector2i(s.site_door("static_tower"))
+	var door := Vector2i(s.sites.site_door("static_tower"))
 	var spot := Vector2i(-1, -1)
 	for dy in range(-6, 7):
 		for dx in range(-6, 7):
 			var tt := door + Vector2i(dx, dy)
-			if spot.x < 0 and s.world.ground_at(tt) != "trail" and s.world.ground_at(tt) in ["grass", "forest_floor"] and not s.world.is_solid(tt) and s.world.object_at(tt) == "" and s.near_trail(tt):
+			if spot.x < 0 and s.world.ground_at(tt) != "trail" and s.world.ground_at(tt) in ["grass", "forest_floor"] and not s.world.is_solid(tt) and s.world.object_at(tt) == "" and s.signs.near_trail(tt):
 				spot = tt
 	t.check(spot.x >= 0, "grass beside the tower's trail")
-	t.equal(s.place_problem(spot, "trail_sign"), "", "a sign may go there")
-	s.sites_found["static_tower"] = true
-	var names := s.sign_places().map(func(o: Dictionary) -> String: return o["id"])
+	t.equal(s.signs.place_problem(spot, "trail_sign"), "", "a sign may go there")
+	s.sites.sites_found["static_tower"] = true
+	var names := s.signs.sign_places().map(func(o: Dictionary) -> String: return o["id"])
 	t.check(names.has("static_tower"), "a found site can be named before it is mapped")
-	t.check(s.put_up(spot, "trail_sign", "static_tower"), "put up")
-	t.check(s.site_signed("static_tower"), "and it counts for the tower")
+	t.check(s.signs.put_up(spot, "trail_sign", "static_tower"), "put up")
+	t.check(s.sites.site_signed("static_tower"), "and it counts for the tower")
 
 
 func test_gathering_takes_everything_close_by(t: TestCase) -> void:
@@ -121,31 +121,31 @@ func test_drop_and_pick_up_again(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.backpack.add("stones", 7)
 	var i := s.backpack.find_family("stones")
-	t.check(s.drop_slot(s.backpack, i), "dropped")
+	t.check(s.ground.drop_slot(s.backpack, i), "dropped")
 	t.equal(s.backpack.count("stones"), 0, "out of the backpack")
-	t.check(s.piles.has(s.ranger_tile()), "a pile where the ranger stands")
-	t.equal(s.pile_in_reach(), s.ranger_tile(), "and in reach")
-	var pile: Inventory = s.piles[s.ranger_tile()]
+	t.check(s.ground.piles.has(s.ranger_tile()), "a pile where the ranger stands")
+	t.equal(s.ground.pile_in_reach(), s.ranger_tile(), "and in reach")
+	var pile: Inventory = s.ground.piles[s.ranger_tile()]
 	pile.move_slot_to(0, s.backpack)
-	s.tidy_piles()
+	s.ground.tidy_piles()
 	t.equal(s.backpack.count("stones"), 7, "picked up again")
-	t.check(s.piles.is_empty(), "the empty pile is gone")
+	t.check(s.ground.piles.is_empty(), "the empty pile is gone")
 	s.backpack.add("stones", 3)
 	s.save_game()
-	s.drop_slot(s.backpack, s.backpack.find_family("stones"))
+	s.ground.drop_slot(s.backpack, s.backpack.find_family("stones"))
 	s.save_game()
 	var s2 := TestCase.new_session()
 	s2.save_path = s.save_path
 	s2.load_game()
-	t.equal(s2.piles.size(), 1, "a pile is saved")
+	t.equal(s2.ground.piles.size(), 1, "a pile is saved")
 
 
 func test_trash_keeps_tools(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.backpack.add("sticks", 4)
-	t.check(s.trash_slot(s.backpack, s.backpack.find_family("sticks")), "sticks thrown away")
+	t.check(s.ground.trash_slot(s.backpack, s.backpack.find_family("sticks")), "sticks thrown away")
 	t.equal(s.backpack.count("sticks"), 0, "gone")
-	t.check(not s.trash_slot(s.backpack, s.backpack.find_family("map")), "the map is kept")
+	t.check(not s.ground.trash_slot(s.backpack, s.backpack.find_family("map")), "the map is kept")
 	t.check(s.backpack.has("map"), "still there")
 
 
@@ -185,7 +185,7 @@ func test_question_marks(t: TestCase) -> void:
 
 func test_next_step_for_a_found_site(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["static_tower"] = true
+	s.sites.sites_found["static_tower"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("open_tower"), "finding the tower adds its job")
 	var i := s.jobs.next_step("open_tower")
@@ -195,10 +195,10 @@ func test_next_step_for_a_found_site(t: TestCase) -> void:
 func test_trail_travel(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	ParkHelpers.open_route(s, "cabin")
-	s.sites_found["old_cabin"] = true
+	s.sites.sites_found["old_cabin"] = true
 	s.outdoor_pos = s.door_front("ranger_station")
 	t.equal(s.travel.travel_options().size(), 0, "not before it is given (jobs rebuild: a reward)")
-	var door := s.site_door("old_cabin")
+	var door := s.sites.site_door("old_cabin")
 	s.jobs.travel_open["old_cabin"] = true
 	var opts := s.travel.travel_options()
 	t.equal(opts.size(), 1, "the cabin is on offer")
@@ -217,19 +217,19 @@ func test_trail_travel(t: TestCase) -> void:
 func test_trail_search_is_kept_until_the_land_changes(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	ParkHelpers.open_route(s, "cabin")
-	t.check(s.site_reached("old_cabin"), "the cabin is joined by trail")
-	t.check(s._reach_cache.has("station"), "the search is kept")
+	t.check(s.sites.site_reached("old_cabin"), "the cabin is joined by trail")
+	t.check(s.sites._reach_cache.has("station"), "the search is kept")
 	s.guide.markers()
 	s.guide.x_hint()
-	t.check(s._reach_cache.has("station"), "the hints reuse it")
+	t.check(s.sites._reach_cache.has("station"), "the hints reuse it")
 	var spot := Vector2i(-1, -1)
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 8)
 	for dx in range(-10, 10):
 		if spot.x < 0 and s.land.can_dig(c + Vector2i(dx, 0)):
 			spot = c + Vector2i(dx, 0)
 	s.debug.dig(spot)
-	t.check(not s._reach_cache.has("station"), "digging forgets it")
-	t.check(s.site_reached("old_cabin"), "and the answer is the same after")
+	t.check(not s.sites._reach_cache.has("station"), "digging forgets it")
+	t.check(s.sites.site_reached("old_cabin"), "and the answer is the same after")
 
 
 ## Hints show on hover (0.4.4): pointing the mouse at a thing says what X

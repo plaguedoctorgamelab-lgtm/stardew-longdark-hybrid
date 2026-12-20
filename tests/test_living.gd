@@ -70,7 +70,7 @@ func _at_fire(s: GameSession) -> bool:
 	if not s.backpack.has("bedroll"):
 		s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 1)
-	return s.make_camp()
+	return s.camping.make_camp()
 
 
 # --- forage --------------------------------------------------------------------
@@ -385,7 +385,7 @@ func test_first_find_is_logged_with_an_idea(t: TestCase) -> void:
 	s.debug.spawn_forage(Vector2i(s.ranger_tile() + Vector2i(1, 0)), "glowcap")
 	s.debug.set_time(23 * 60)
 	t.check(s.forage.pick_forage(s.ranger_tile() + Vector2i(1, 0)).get("ok", false), "a glowcap picked")
-	t.check(s.finds_found.has("glowcap"), "logged in the notebook as a find")
+	t.check(s.finds.finds_found.has("glowcap"), "logged in the notebook as a find")
 	t.equal(notes.size(), 1, "with its note")
 	t.check(s.crafting.ideas_had.has("glowcap"), "and it gives an idea")
 
@@ -543,9 +543,9 @@ func test_glowcap_lantern(t: TestCase) -> void:
 	s.backpack.replace_at(s.selected_slot, "glowcap_lantern")
 	t.near(s.lantern_radius(), s.tuning.num("refits.glowcap_lantern_radius"), 0.01, "the glowcap lantern lights its tuned radius")
 	t.check(s.forage.sparkle_tiles().has(at), "an unlogged find sparkles in its light")
-	s.finds_found[id] = true
+	s.finds.finds_found[id] = true
 	t.check(not s.forage.sparkle_tiles().has(at), "a logged one does not")
-	s.finds_found.erase(id)
+	s.finds.finds_found.erase(id)
 	s.outdoor_pos = Vector2(at) + Vector2(s.tuning.num("refits.glowcap_lantern_radius") + 3.0, 0.5)
 	t.check(not s.forage.sparkle_tiles().has(at), "nor one outside the light")
 
@@ -557,11 +557,11 @@ func test_ember_bedroll(t: TestCase) -> void:
 	s.facing = GameSession.FACING_RIGHT
 	s.debug.add_item("ember_bedroll")
 	t.equal(s.backpack.count("firewood"), 0, "no firewood")
-	t.check(s.make_camp(), "camp made without firewood")
-	t.check(not s.campfire_lit(), "with no fire")
+	t.check(s.camping.make_camp(), "camp made without firewood")
+	t.check(not s.camping.campfire_lit(), "with no fire")
 	t.check(bool(s.needs_context()["campfire"]), "but it stays warm")
 	s.debug.set_needs(10, 10)
-	s.camp_sleep()
+	s.camping.camp_sleep()
 	var f := s.tuning.num("refits.ember_bedroll_restore")
 	t.near(s.needs.energy, s.needs.max_energy() * f, 0.5, "sleeping restores the tuned share of energy")
 	t.near(s.needs.warmth, s.needs.max_warmth() * f, 0.5, "and of warmth")
@@ -600,16 +600,16 @@ func test_cairns_show_on_the_map_only_on_revealed_ground(t: TestCase) -> void:
 	s.debug.teleport("fork")
 	s.map.wipe()
 	var front := s.ranger_tile() + s.facing_vector()
-	if s.place_problem(front, "cairn") != "":
+	if s.signs.place_problem(front, "cairn") != "":
 		s.facing = GameSession.FACING_UP
 		front = s.ranger_tile() + s.facing_vector()
 	s.selected_slot = s.backpack.find_family("cairn")
-	t.check(s.begin_place(), "set on the ground, no tool needed")
-	t.check(s.placed.has(front), "it stands there")
+	t.check(s.signs.begin_place(), "set on the ground, no tool needed")
+	t.check(s.signs.placed.has(front), "it stands there")
 	s.map.wipe()
-	t.check(not s.map_shows_placed(front), "not on the map on unrevealed ground")
+	t.check(not s.signs.map_shows_placed(front), "not on the map on unrevealed ground")
 	s.map.reveal_circle(Vector2(front), 5)
-	t.check(s.map_shows_placed(front), "on the map once the ground is revealed")
+	t.check(s.signs.map_shows_placed(front), "on the map once the ground is revealed")
 
 
 func test_boardwalk_counts_as_trail(t: TestCase) -> void:
@@ -740,23 +740,23 @@ func test_perks_do_what_their_rows_say(t: TestCase) -> void:
 	s.debug.set_skill("trailcraft", 4)
 	t.near(s.skills.value("brush_minutes", 10.0), 0.0, 0.001, "Trailcraft 4: brush takes no time")
 	s.debug.set_skill("surveying", 2)
-	t.equal(s._survey_total_steps(), 1, "Surveying 2: surveys take 10 minutes")
+	t.equal(s.surveys._survey_total_steps(), 1, "Surveying 2: surveys take 10 minutes")
 	s.debug.set_skill("surveying", 3)
-	t.near(s.survey_radius_here(), s.tuning.num("map.survey_radius") + 10.0, 0.001, "Surveying 3: 10 tiles further")
+	t.near(s.surveys.survey_radius_here(), s.tuning.num("map.survey_radius") + 10.0, 0.001, "Surveying 3: 10 tiles further")
 	s.debug.set_skill("surveying", 4)
 	s.debug.force_weather("clear")
 	var sun: Array = s.tuning.value("light.sun.spring")
 	s.debug.set_time(int(sun[1]) + 20)
 	t.check(s.is_night(), "(dusk counts as night)")
-	t.equal(s._survey_conditions_ok(), "", "Surveying 4: surveys at dusk")
+	t.equal(s.surveys._survey_conditions_ok(), "", "Surveying 4: surveys at dusk")
 	s.debug.set_time(23 * 60)
-	t.equal(s._survey_conditions_ok(), "msg_survey_dark", "but not in full night")
+	t.equal(s.surveys._survey_conditions_ok(), "msg_survey_dark", "but not in full night")
 	s.debug.set_skill("woodcraft", 2)
 	t.check(s.crafting.recipes_known.has("roofing"), "Woodcraft 2: roofing")
 	s.debug.set_skill("woodcraft", 3)
 	t.check(s.crafting.recipes_known.has("workbench_kit"), "Woodcraft 3: workbench kit")
 	s.debug.set_skill("woodcraft", 4)
-	t.equal(s.fire_minutes_per_firewood(), 240, "Woodcraft 4: fires burn 4 hours")
+	t.equal(s.camping.fire_minutes_per_firewood(), 240, "Woodcraft 4: fires burn 4 hours")
 	s.debug.set_skill("foraging", 2)
 	t.check(s.crafting.recipes_known.has("berry_preserve"), "Foraging 2: berry preserve")
 	s.debug.set_skill("foraging", 3)
@@ -778,10 +778,10 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	t.near(s.skills.value("chop_firewood", 2.0), 4.0, 0.001, "and double firewood")
 	s = TestCase.new_session()
 	s.debug.choose_specialty("cartographer")
-	t.near(s.survey_radius_here(), (s.tuning.num("map.survey_radius") + 10.0) * 1.5, 0.001, "Cartographer: half as far again")
+	t.near(s.surveys.survey_radius_here(), (s.tuning.num("map.survey_radius") + 10.0) * 1.5, 0.001, "Cartographer: half as far again")
 	s.debug.set_time(12 * 60)
 	s.debug.force_weather("rain")
-	t.equal(s._survey_conditions_ok(), "", "and surveys in rain")
+	t.equal(s.surveys._survey_conditions_ok(), "", "and surveys in rain")
 	s = TestCase.new_session()
 	s.debug.force_weather("clear")
 	var grass := _ground_near_station(s, ["grass"])

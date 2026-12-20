@@ -288,7 +288,7 @@ func test_staff_have_their_own_day_off(t: TestCase) -> void:
 func test_a_visitor_card_can_come(t: TestCase) -> void:
 	var s := _full()
 	s.tuning.set_value("people.visitor_card_chance", 1.0)
-	s.sites_open["old_cabin"] = true
+	s.sites.sites_open["old_cabin"] = true
 	while s.clock.weekday() != 0 or s.clock.absolute_day() == 0:
 		s.clock.start_next_day()
 	t.check((s.structures.chests[Home.STATION] as Inventory).count("thank_you_card") >= 1, "a thank-you card")

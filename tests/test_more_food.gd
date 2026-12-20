@@ -23,7 +23,7 @@ func _camp(s: GameSession) -> bool:
 	s.facing = GameSession.FACING_RIGHT
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 1)
-	return s.make_camp()
+	return s.camping.make_camp()
 
 
 func _fill_pack(s: GameSession) -> void:

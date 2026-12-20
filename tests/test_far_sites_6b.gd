@@ -5,7 +5,7 @@ extends RefCounted
 
 
 func _open(s: GameSession, site: String) -> void:
-	s.sites_found[site] = true
+	s.sites.sites_found[site] = true
 	s.debug.open_site(site)
 
 
@@ -45,7 +45,7 @@ func test_wave_one_sites_are_on_the_land(t: TestCase) -> void:
 	s.debug.far_bank("bridge")
 	var landing := Vector2i(s.world.spawn("landing"))
 	for id: String in _sites_in_wave(s, 1):
-		var p := Vector2i(s.site_door(id))
+		var p := Vector2i(s.sites.site_door(id))
 		t.check(s.world.in_bounds(p), "%s is on the map" % id)
 		t.check(not s.world.is_solid(p + Vector2i(0, 1)) or not s.world.is_solid(p), "%s can be stood at" % id)
 		t.check(_walk(s, landing, p + Vector2i(0, 1), 200), "%s can be walked to from the landing" % id)
@@ -69,7 +69,7 @@ func test_a_site_found_early_waits_for_the_bridge(t: TestCase) -> void:
 	# until the bridge is mended.
 	var s := TestCase.new_session()
 	for id: String in ["beaver_ponds", "river_landing", "birch_point"]:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 	s.jobs.update(true)
 	for id: String in ["open_beaver_ponds", "open_landing", "open_birch_point"]:
 		t.check(not s.jobs.known.has(id), "%s: found early, but no job before the bridge" % id)
@@ -100,7 +100,7 @@ func test_opening_a_site_and_its_earnings(t: TestCase) -> void:
 	var before := s.park.money.wallet
 	t.equal(s.far.earn_for(s.far.row("beaver_ponds"), s.clock.absolute_day()), 0, "nothing while it's shut")
 	_open(s, "beaver_ponds")
-	t.check(s.sites_open.has("beaver_ponds"), "open")
+	t.check(s.sites.sites_open.has("beaver_ponds"), "open")
 	var amount := s.far.earn_for(s.far.row("beaver_ponds"), s.clock.absolute_day())
 	t.check(amount > 0, "the ponds earn once open")
 	s.far.paid_day = -1
@@ -173,7 +173,7 @@ func test_an_old_save_loads_with_the_sites_unfound(t: TestCase) -> void:
 	d.erase("far")
 	var s2 := TestCase.new_session()
 	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(not s2.sites_found.has("hollow_giant"), "the new sites are there, unfound")
+	t.check(not s2.sites.sites_found.has("hollow_giant"), "the new sites are there, unfound")
 	t.check(s2.far.lost.is_empty(), "nothing odd carried over")
 
 
@@ -207,7 +207,7 @@ func test_hemlock_tower_and_the_lake_forecast(t: TestCase) -> void:
 	t.check(lines.size() >= 2, "the radio gives the lake's forecast")
 	s.clock.season = 3
 	s.clock.day = 20
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	t.check("\n".join(s.far.lake_forecast()).contains("ice"), "in deep winter: the ice is safe")
 
 
@@ -237,7 +237,7 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.clock.day = 4
 	t.check(not s.conditions.test("far:bears_bathing"), "even days: visitors'")
 	# Their job, step by step.
-	s.sites_found["left_eye_island"] = true
+	s.sites.sites_found["left_eye_island"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_bears"), "the bears' job is up once the island's found")
 	s.clock.day = 5
@@ -258,8 +258,8 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.far._spring("")
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("cj_bears"), "the timetable settles them")
-	t.check(s.site_step_done("left_eye_island", "settle"), "and the island's settle step")
-	t.check(s.site_step_done("left_eye_island", "reach"), "an island counts as reached once found")
+	t.check(s.sites.site_step_done("left_eye_island", "settle"), "and the island's settle step")
+	t.check(s.sites.site_step_done("left_eye_island", "reach"), "an island counts as reached once found")
 	# Winter: the bears sleep, the spring is the ranger's.
 	s.clock.season = 3
 	s.needs.warmth = 10.0
@@ -295,7 +295,7 @@ func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
 	t.check(s.far.lost.is_empty(), "found")
 	t.check(s.park.money.wallet > before, "they leave a tip")
 	# The wisps' lanterns.
-	s.sites_found["wisp_fen"] = true
+	s.sites.sites_found["wisp_fen"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_wisps"), "the wisps' job")
 	s.facts.put("wisps_watched", 1)
@@ -354,7 +354,7 @@ func test_the_sprite_market_at_night(t: TestCase) -> void:
 	t.equal(s.backpack.count("bottle_cap"), 0, "a gift for the sprites")
 	t.check(s.creatures.fact("fed:sprites") > 0, "counted")
 	# Settled: a night shop, odd things for sprite goods.
-	s.sites_found["sprite_market"] = true
+	s.sites.sites_found["sprite_market"] = true
 	s.jobs.update(true)
 	_facts(s, {"sprites_visited": 1, "fed:sprites": 3, "near:sprites": 3})
 	s.creatures.points["sprites"] = 250
@@ -373,7 +373,7 @@ func test_the_sprite_market_at_night(t: TestCase) -> void:
 
 func test_raccoon_camp_and_its_deal(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["raccoon_camp"] = true
+	s.sites.sites_found["raccoon_camp"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_raccoons"), "the raccoons' job")
 	s.far._mayor("")
@@ -400,7 +400,7 @@ func test_raccoon_camp_and_its_deal(t: TestCase) -> void:
 
 func test_the_elves_and_their_post(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["elf_post"] = true
+	s.sites.sites_found["elf_post"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_elves"), "the elves' job")
 	_facts(s, {"elves_found": 1})
@@ -500,7 +500,7 @@ func test_right_eye_and_its_lighthouse(t: TestCase) -> void:
 	var r := s.far.row("right_eye_island")
 	s.clock.season = 3
 	s.clock.day = 20
-	s._apply_seasons()
+	s.finds._apply_seasons()
 	t.check(s.far.earn_for(r, 3 * dps + 19) > 0, "ice walks to the lighthouse in winter")
 	t.equal(s.far.earn_for(r, dps + 5), 0, "none in summer")
 
@@ -517,7 +517,7 @@ func test_nose_island_says_not_yet(t: TestCase) -> void:
 func test_a_sign_can_stand_on_an_island(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var p := Vector2i(s.far.spot("nose_island")) + Vector2i(2, 2)
-	t.check(s.near_trail(p), "no trail, but a sign may stand by an island site")
+	t.check(s.signs.near_trail(p), "no trail, but a sign may stand by an island site")
 
 
 func test_every_far_site_can_be_opened(t: TestCase) -> void:
@@ -526,5 +526,5 @@ func test_every_far_site_can_be_opened(t: TestCase) -> void:
 		if not s.content.has("sites", id):
 			continue
 		_open(s, id)
-		t.check(s.sites_open.has(id), "%s opens" % id)
+		t.check(s.sites.sites_open.has(id), "%s opens" % id)
 	t.equal(s.content.rows("sites").filter(func(r: Dictionary) -> bool: return int(r.get("wave", 0)) > 0).size(), 15, "fifteen new sites")

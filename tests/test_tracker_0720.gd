@@ -16,7 +16,7 @@ func _sign_tile(s: GameSession, at: Vector2, lo: float, hi: float) -> Vector2i:
 			for dx in range(-d, d + 1):
 				var tl := c + Vector2i(dx, dy)
 				var dd := (Vector2(tl) + Vector2(0.5, 0.5)).distance_to(at)
-				if dd >= lo and dd <= hi and s.place_problem(tl, "trail_sign") == "":
+				if dd >= lo and dd <= hi and s.signs.place_problem(tl, "trail_sign") == "":
 					return tl
 	return Vector2i(-1, -1)
 
@@ -154,9 +154,9 @@ func test_the_busiest_place_is_named_and_kept(t: TestCase) -> void:
 func test_the_sign_question_says_where_you_are(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("fork")
-	var title := s.sign_where_title()
+	var title := s.signs.sign_where_title()
 	t.check(title.contains("steps from"), "#54: %s" % title)
-	for o: Dictionary in s.sign_places():
+	for o: Dictionary in s.signs.sign_places():
 		t.check(str(o["label"]).contains("("), "each place says which way: %s" % o["label"])
 
 

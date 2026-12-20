@@ -274,7 +274,7 @@ func test_no_markers_from_research(t: TestCase) -> void:
 			s.archive.request = {"topic": topic, "day": s.clock.absolute_day() - 2}
 			s.archive.collect()
 			var lm := str(r["adds"]).substr(8)
-			t.check(not s.map.is_landmark_mapped(lm) and not s.sites_open.has(lm), "%s: words only" % lm)
+			t.check(not s.map.is_landmark_mapped(lm) and not s.sites.sites_open.has(lm), "%s: words only" % lm)
 	for m: Dictionary in s.content.rows("old_maps"):
 		s.archive.study(str(m["id"]))
 	t.equal(s.map.mapped_landmarks.size(), mapped_before, "no landmark marked")

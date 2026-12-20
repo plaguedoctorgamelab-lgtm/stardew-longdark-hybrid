@@ -45,7 +45,7 @@ func test_visitors_walk_only_on_trail_to_ready_sites(t: TestCase) -> void:
 	t.check(ticks > 100, "visitors were about (%d)" % ticks)
 	t.equal(off, 0, "no visitor ever stood off the trail")
 	for place: String in reached:
-		t.check(s.site_ready(place), "%s was ready" % place)
+		t.check(s.sites.site_ready(place), "%s was ready" % place)
 	t.check(reached.has("outlook") or reached.has("old_cabin"), "someone reached a site")
 	t.check(not reached.has("kettle_pond") and not reached.has("static_tower"), "nobody went where there is no trail")
 

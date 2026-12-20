@@ -270,7 +270,7 @@ func test_gord(t: TestCase) -> void:
 # --- the far bank's creatures (Phase 6b) --------------------------------------------------------
 
 func _found(s: GameSession, site: String) -> void:
-	s.sites_found[site] = true
+	s.sites.sites_found[site] = true
 	s.jobs.update(true)
 
 

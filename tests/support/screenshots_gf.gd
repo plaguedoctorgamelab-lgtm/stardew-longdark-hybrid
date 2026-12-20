@@ -163,7 +163,7 @@ func _run() -> void:
 	s.facing = GameSession.FACING_RIGHT
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 2)
-	s.make_camp()
+	s.camping.make_camp()
 	for it: String in ["ramen_packet", "potato", "potato", "onion", "butter", "smores_kit", "turkey_club"]:
 		s.backpack.add(it, 1)
 	s.clock.minute = 1140

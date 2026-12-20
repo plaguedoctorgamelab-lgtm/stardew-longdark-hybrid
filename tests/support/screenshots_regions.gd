@@ -67,7 +67,7 @@ func _run() -> void:
 	await _shot("tamarack_woods")
 	# The four sites, found, with their pieces built.
 	for id: String in ["picnic_terraces", "trout_pool", "bird_blind", "hum_stones"]:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 	s.jobs.update(true)
 	await _go(s, s.regions.spot("trout_pool") + Vector2(0, 2))
 	await _shot("trout_pool_found")

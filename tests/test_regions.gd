@@ -68,7 +68,7 @@ func test_the_new_sites_are_on_the_land(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var home := Vector2i(s.door_front("ranger_station"))
 	for id: String in NEW_SITES:
-		var p := Vector2i(s.site_door(id))
+		var p := Vector2i(s.sites.site_door(id))
 		t.check(s.world.in_bounds(p), "%s is on the map" % id)
 		t.check(not s.world.is_solid(p), "%s can be stood at" % id)
 		t.equal(s.areas.area_at(Vector2(p)), "lantern_meadows", "%s is in Lantern Meadows" % id)
@@ -85,7 +85,7 @@ func test_six_areas_in_order(t: TestCase) -> void:
 
 func test_a_site_opens_itself_when_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites_found["trout_pool"] = true
+	s.sites.sites_found["trout_pool"] = true
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("open_trout_pool"), "not while the station's own first job is on")
 	_start_done(s)
@@ -103,11 +103,11 @@ func test_a_site_waits_for_its_pieces(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for step: String in ["find", "map", "reach", "sign", "settle"]:
 		s.debug.site_step("picnic_terraces", step, true)
-	t.check(not s.site_ready("picnic_terraces"), "the terraces can't open before their walls and tables")
+	t.check(not s.sites.site_ready("picnic_terraces"), "the terraces can't open before their walls and tables")
 	s.jobs.spots_done["terrace_walls"] = true
-	t.check(not s.site_ready("picnic_terraces"), "nor with only the walls")
+	t.check(not s.sites.site_ready("picnic_terraces"), "nor with only the walls")
 	s.jobs.spots_done["terrace_tables"] = true
-	t.check(s.site_ready("picnic_terraces"), "walls and tables: ready to declare open")
+	t.check(s.sites.site_ready("picnic_terraces"), "walls and tables: ready to declare open")
 
 
 func test_the_bird_log(t: TestCase) -> void:
@@ -118,7 +118,7 @@ func test_the_bird_log(t: TestCase) -> void:
 	s.outdoor_pos = at + Vector2(0, 1)
 	t.check(not s.regions.interact(s.outdoor_pos, 1.2), "nothing to sit in before the hide is rebuilt")
 	s.jobs.spots_done["bird_blind_hide"] = true
-	s.sites_found["bird_blind"] = true
+	s.sites.sites_found["bird_blind"] = true
 	s.map.mark_landmark("bird_blind")
 	for d in 5:
 		s.regions.hide_day = -1
@@ -153,7 +153,7 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_start_done(s)
 	for id: String in NEW_SITES:
-		s.sites_found[id] = true
+		s.sites.sites_found[id] = true
 		_build(s, id)
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("rg_fire_road"), "not until the meadows' sites are open")
@@ -199,8 +199,8 @@ func test_a_badgers_digging_does_not_cut_the_trail(t: TestCase) -> void:
 	# a break that leaves every site past it unjoined.
 	var s := TestCase.new_session()
 	var home := Vector2i(s.door_front("ranger_station"))
-	var before: Dictionary = s._trail_reach_from(home)
-	var outlook := s.site_reached("outlook")
+	var before: Dictionary = s.sites._trail_reach_from(home)
+	var outlook := s.sites.site_reached("outlook")
 	var hole := Vector2i.ZERO
 	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(2, 0), Vector2i(0, 2)]:
 		if s.world.ground_at(home + d) == "trail":
@@ -209,9 +209,9 @@ func test_a_badgers_digging_does_not_cut_the_trail(t: TestCase) -> void:
 	t.check(hole != Vector2i.ZERO, "trail by the station door")
 	s.park.diggings[hole] = ""
 	s.world.set_ground(hole, "dug_earth")
-	s._reach_cache.clear()
-	t.equal(s._trail_reach_from(home).size(), before.size(), "the station's trail reaches as far with a badgers' hole in it")
-	t.equal(s.site_reached("outlook"), outlook, "the Scenic Outlook stays as joined as it was")
+	s.sites._reach_cache.clear()
+	t.equal(s.sites._trail_reach_from(home).size(), before.size(), "the station's trail reaches as far with a badgers' hole in it")
+	t.equal(s.sites.site_reached("outlook"), outlook, "the Scenic Outlook stays as joined as it was")
 	t.check(outlook, "the outlook is joined in a new game")
 
 
@@ -296,4 +296,4 @@ func test_old_trails_run_to_the_blind_and_the_pool(t: TestCase) -> void:
 		var row: Dictionary = st.get(id, {})
 		t.check(int(row.get("tiles", 0)) > 100, id + ": an old trail most of the way")
 		t.equal((row.get("gaps", []) as Array).size(), 2, id + ": two gaps to dig")
-		t.check(not s.site_reached(id), id + ": not joined until they're dug")
+		t.check(not s.sites.site_reached(id), id + ": not joined until they're dug")

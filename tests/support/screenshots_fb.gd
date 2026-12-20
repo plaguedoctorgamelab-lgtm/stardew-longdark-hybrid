@@ -82,7 +82,7 @@ func _run() -> void:
 	await _shot("fb_2_boardwalk_aim")
 	# A pile on the ground and the backpack with Drop and Trash.
 	s.debug.add_item("stones", 12)
-	s.drop_slot(s.backpack, s.backpack.find_family("stones"))
+	s.ground.drop_slot(s.backpack, s.backpack.find_family("stones"))
 	s.debug.add_item("berries", 25)
 	s.debug.add_item("planks", 18)
 	main.inventory_screen.open(null, "")
@@ -93,8 +93,8 @@ func _run() -> void:
 	await _shot("fb_4_crafting")
 	main.choice_screen.close()
 	# The book's Next list with a site found.
-	s.sites_found["static_tower"] = true
-	s.sites_found["old_cabin"] = true
+	s.sites.sites_found["static_tower"] = true
+	s.sites.sites_found["old_cabin"] = true
 	main.book_screen.open("jobs")
 	await _shot("fb_5_book_next")
 	main.book_screen.close()

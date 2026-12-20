@@ -495,8 +495,8 @@ func _after_pick(item: String, got: int, magic: bool, quiet: bool = false) -> vo
 	else:
 		g.tell(content.text("msg_picked", {"item": name}))
 	g.skills.act("pick_magic" if magic else "pick")
-	if magic and not g.finds_found.has(item):
-		g.finds_found[item] = true
+	if magic and not g.finds.finds_found.has(item):
+		g.finds.mark_found(item)
 		g.show_note(content.text("find_" + item))
 	g.crafting._check_ideas()
 
@@ -580,8 +580,8 @@ func dig_up(t: Vector2i) -> Dictionary:
 	g.needs.spend(tuning.num("trail.energy") * g.skills.energy_for("dig_tile"))
 	g.tell(content.text("msg_dug_up", {"item": content.item_name(item).to_lower()}))
 	g.skills.act("pick_magic")
-	if not g.finds_found.has(item):
-		g.finds_found[item] = true
+	if not g.finds.finds_found.has(item):
+		g.finds.mark_found(item)
 		g.show_note(content.text("find_" + item))
 	g.crafting._check_ideas()
 	g.work_minutes(tuning.integer("trail.minutes"))
@@ -637,16 +637,16 @@ func sparkle_tiles() -> Array[Vector2i]:
 	var r := g.lantern_radius()
 	var finds: Dictionary = world.meta.get("finds", {})
 	for id: String in finds:
-		if g.finds_found.has(id):
+		if g.finds.finds_found.has(id):
 			continue
 		var t := Vector2i(int(finds[id][0]), int(finds[id][1]))
-		if g.seasonal_hidden.has(t):
+		if g.finds.seasonal_hidden.has(t):
 			continue
 		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
 			out.append(t)
 	var today := g.clock.absolute_day()
 	for t: Vector2i in magic_used:
-		if g.finds_found.has(magic_at(t)):
+		if g.finds.finds_found.has(magic_at(t)):
 			continue
 		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
 			out.append(t)

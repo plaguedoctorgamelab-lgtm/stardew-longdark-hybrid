@@ -141,7 +141,7 @@ func test_a_stuck_bunting_waits_again(t: TestCase) -> void:
 	s.jobs.known["lyle_bunting"]["counts"]["0"] = 1
 	s.jobs.update(true)
 	t.check(bool(s.jobs.check("lyle_bunting", 0)["done"]), "the old save: collected, on paper")
-	t.equal(s.owned_anywhere("bunting"), 0, "but no bunting anywhere")
+	t.equal(s.sites.owned_anywhere("bunting"), 0, "but no bunting anywhere")
 	while s.clock.weekday() != 2:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.clock.minute = 600

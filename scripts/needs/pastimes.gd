@@ -130,7 +130,7 @@ func places_here() -> Array[String]:
 		out.append("view")
 	if g.ground_here() in ["grass", "tall_grass"] and g.areas.area_at(p) == "lantern_meadows":
 		out.append("meadow")
-	if g.near_warm_camp() or g.near_lit_fire():
+	if g.camping.near_warm_camp() or g.camping.near_lit_fire():
 		out.append("camp")
 	if g.gate_camp != null and g.gate_camp.can_sit(p):
 		out.append("gate_fire")

@@ -216,7 +216,7 @@ func _lay_night() -> void:
 			flowers.append(Vector2i(p))
 	paths = []
 	var gr := content.row("night_finds", "glow")
-	var sites: Array = g.sites_open.keys()
+	var sites: Array = g.sites.sites_open.keys()
 	sites.sort()
 	for site: String in sites:
 		var c := g.park.place_spot(site)
