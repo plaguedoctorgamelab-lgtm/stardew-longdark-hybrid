@@ -7,7 +7,7 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
-| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. **Approved by Mark 19 Dec.** O3a done 19 Dec (2 of 4.5 lab days); its check build played by Mark 20 Dec: fine. **O3b built 20 Dec** (b1 to b4, 3.5 of 6 lab days); next its check build |
+| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. **Approved by Mark 19 Dec.** O3a done 19 Dec (2 of 4.5 lab days); its check build played by Mark 20 Dec: fine. **O3b built 20 Dec** (b1 to b4, 3.5 of 6 lab days); its check build 0.11.31 sent 20 Dec, waiting on Mark's play |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 20 Dec on 0.11.31: **1051 passed, 0 failed, no error lines**; year one 0 problems in both ways to play, the new-game smoke test included. Rule scans 100, 350, 0, 702 (owner writes down 3; ten numbers and one borrowed signal moved with their code into the new files, totals unchanged) |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
@@ -21,7 +21,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 | Milestone | Status | Progress |
 |---|---|---|
 | M0 Stabilize and map | done | signed off 18 Dec |
-| M1 Foundation | now | O1 done, its tuning batch done (0.11.22); O3 (17 lab days, three parts): O3a done, O3b built (check build next); order O1, O3, O2, O5, O4, O6 |
+| M1 Foundation | now | O1 done, its tuning batch done (0.11.22); O3 (17 lab days, three parts): O3a done, O3b built (check build with Mark); order O1, O3, O2, O5, O4, O6 |
 | M2 Vertical season | later | |
 | M3 Feature complete | later | |
 | M4 Content complete | later | |
@@ -41,16 +41,16 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-Nothing just now. Mark played the O3a check build (0.11.27) on 20 Dec: "feels good; only the known held bugs showed up." He kept the packs at 24, 32, 40 and said start O3b, with the knit cap (#178) in its first piece. The next check build comes at O3b's end.
+**The O3b check build, 0.11.31** (commit d7037da), exported and reported 20 Dec; the zip goes to Mark through the lab operator. The thing he feels: the knit cap can be worn (#178). Asked: start O3c after playing it? (suggested: yes; #180, the signs list, would be the thing he feels after O3c). Earlier: Mark played the O3a check build (0.11.27) on 20 Dec: "feels good; only the known held bugs showed up."
 
 ## O3 plan
 
-Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a built 19 Dec. Lab days used: 2 of 4.5.** a1 done in 0.11.23 (one Conditions reader); a2 in 0.11.24 (one Facts store); a3 in 0.11.25 (one action language); a4 in 0.11.26 (heart events read Conditions). The thing Mark feels: #195, the packs go 24, 32, 40 (0.11.27). The check build (0.11.27, commit 7df4685) was exported and reported to Mark on 19 Dec; he played it 20 Dec (fine; packs kept). **O3b built 20 Dec. Lab days used: 3.5 of 6** (stop and ask at 9). b1 done in 0.11.28 (the interact registry, with #178 the knit cap); b2 in 0.11.29 (answers to their owners); b3 in 0.11.30 (DebugTools); b4 in 0.11.31 (ranger work part 1 to Land, TrailTravel, Crafting, Forage and Skills). Next: the O3b check build, with the knit cap (#178) as the thing Mark feels, then O3c.
+Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a built 19 Dec. Lab days used: 2 of 4.5.** a1 done in 0.11.23 (one Conditions reader); a2 in 0.11.24 (one Facts store); a3 in 0.11.25 (one action language); a4 in 0.11.26 (heart events read Conditions). The thing Mark feels: #195, the packs go 24, 32, 40 (0.11.27). The check build (0.11.27, commit 7df4685) was exported and reported to Mark on 19 Dec; he played it 20 Dec (fine; packs kept). **O3b built 20 Dec. Lab days used: 3.5 of 6** (stop and ask at 9). b1 done in 0.11.28 (the interact registry, with #178 the knit cap); b2 in 0.11.29 (answers to their owners); b3 in 0.11.30 (DebugTools); b4 in 0.11.31 (ranger work part 1 to Land, TrailTravel, Crafting, Forage and Skills). The check build (0.11.31, commit d7037da) was exported and reported to Mark on 20 Dec, with the knit cap (#178) as the thing he feels. Next: Mark's play, then O3c.
 
 | Part | Pieces | Estimate | Status |
 |---|---|---|---|
 | O3a Facts, Conditions, Actions (D3) | a1 one Conditions reader; a2 one Facts store; a3 one Actions language; a4 heart events on Conditions | 4.5 lab days | **done** 19 Dec in 2 lab days (0.11.23-0.11.27); check build played by Mark 20 Dec: fine |
-| O3b GameSession's routers | b1 interact registry; b2 typed choices; b3 DebugTools; b4 ranger work part 1 (trail, crafting, foraging) | 6 lab days | **built 20 Dec** (3.5 lab days); b1 done (0.11.28, with #178), b2 done (0.11.29), b3 done (0.11.30), b4 done (0.11.31); check build next |
+| O3b GameSession's routers | b1 interact registry; b2 typed choices; b3 DebugTools; b4 ranger work part 1 (trail, crafting, foraging) | 6 lab days | **built 20 Dec** (3.5 lab days); b1 done (0.11.28, with #178), b2 done (0.11.29), b3 done (0.11.30), b4 done (0.11.31); check build 0.11.31 sent 20 Dec |
 | O3c The rest, D1 and D2 to zero | c1 ranger work part 2 (signs, sites, park, boards); c2 load and save under 1,500 lines; c3 borrowed signals 357 to 0; c4 owner writes 152 to 0 | 6.5 lab days | after O3b |
 
 ## O1 progress
@@ -71,7 +71,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 
 ## Now and next
 
-- **Now:** M1 Foundation. **O1 is done** (4.5 of 5 lab days). Mark said carry on (19 Dec): the #190/#191 tuning batch first (done, 0.11.22, `docs/Tuning 190-191 Spec.md`), then O3 (D3 first): specced and approved 19 Dec (`docs/O3 Split GameSession Spec.md`), 17 lab days in three parts, each ending with a check build and one thing Mark will feel. O3a is done and Mark has played its check build; O3b is built (b1 to b4); its check build is next. Same rules as O1: ordered pieces, a green commit after each, short reports. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
+- **Now:** M1 Foundation. **O1 is done** (4.5 of 5 lab days). Mark said carry on (19 Dec): the #190/#191 tuning batch first (done, 0.11.22, `docs/Tuning 190-191 Spec.md`), then O3 (D3 first): specced and approved 19 Dec (`docs/O3 Split GameSession Spec.md`), 17 lab days in three parts, each ending with a check build and one thing Mark will feel. O3a is done and Mark has played its check build; O3b is built (b1 to b4) and its check build sent to Mark; O3c waits on his play. Same rules as O1: ordered pieces, a green commit after each, short reports. O1's pieces are in O1 progress above; the first time-box check-in with Mark is after O1. Each overhaul: a playable build, a passing year-one simulation, a check build for Mark, then one thing he'll feel before the next.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
 - **Done:** step 6 (18 Dec), every built phase never signed off now signed off against its checks: 2b (0.11.11); 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework (0.11.12).
