@@ -179,8 +179,9 @@ var town_pos: Vector2 = Vector2.ZERO
 # park (tuning town.opens_when), with a letter from the chief.
 var town_open: bool = false
 var facts: Facts = Facts.new()                  # D3: the world's small facts, one store (O3a a2)
-var conditions: Conditions = Conditions.new()
-var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)   # D3: the one condition reader; each owner registers its heads
+var conditions: Conditions = Conditions.new()   # D3: the one condition reader; each owner registers its heads
+var interacts: Interacts = Interacts.new()   # what X does outdoors, in order; GameSession registers the handlers (O3b b1)
+var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
 # in town). Inside a shop the ranger stands at interior_pos in its room.
 var shops: Shops
@@ -237,6 +238,7 @@ func release() -> void:
 	# The condition heads hold the session too (O3a a1).
 	conditions.clear()
 	actions.clear()
+	interacts.clear()
 
 
 static func _cut_links(o: Object) -> void:
@@ -355,6 +357,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 	_register_conditions()
 	jobs.register_actions(actions)
+	_register_interacts()
 	_wire_events()
 
 
@@ -2889,6 +2892,8 @@ func _give_to(person: String, item: String) -> void:
 	_gift_said(person, key, {"name": who, "item": content.item_name(item).to_lower()}, "happy" if str(res["taste"]) in ["love", "like"] or bool(res.get("birthday", false)) else "neutral")
 
 
+## X outdoors (O3b b1): the registry asks each handler in its order, and the
+## first that takes the press wins. The order is `_register_interacts`.
 func interact() -> void:
 	if pending_confirm != "":
 		return
@@ -2898,203 +2903,305 @@ func interact() -> void:
 	if is_indoors():
 		_interact_inside()
 		return
-	var reach := tuning.num("world.interact_reach_tiles")
-	# Phase 7c: something left on the porch.
-	if people.porch_in_reach():
-		note_read.emit(people.take_porch())
-		return
-	# Phase 6a: out of the canoe or the cart, or into one; the bridge's toll box.
+	interacts.run({"pos": outdoor_pos, "reach": tuning.num("world.interact_reach_tiles"), "at_door": structure_at_door(outdoor_pos) != ""})
+
+
+## What X reaches outdoors, in the order it is asked (O3b b1). The systems
+## with their own `interact(pos, reach)` register it as it is; the rest are
+## handled here until their sections move to their owners (b4, c1).
+func _register_interacts() -> void:
+	var r := interacts
+	r.add("porch", "people", _ix_porch)   # Phase 7c: something left on the porch
+	r.add("vehicle", "vehicles", _ix_vehicle)   # Phase 6a: out of the canoe or cart, or into one; the toll box
+	r.add("crate", "park", _ix_crate)   # Site Jobs Rework: a site's supply crate
+	r.add_at("year", "year", year.interact, false)   # Phase 6c: pages, the signal lamp, a wisp lantern, the badgers
+	r.add("mailbox", "favors", _ix_mailbox)
+	r.add("pet", "pet", _ix_pet)   # a door comes first: a pet along waits by it
+	r.add_at("regions", "regions", regions.interact, true)   # a new site's notice post, the Hum Stones, the bird hide
+	r.add("bare_site", "sites", _ix_bare_site)   # tracker #68, #77: before the far bank's pieces on the same spots
+	r.add_at("creatures", "creatures", creatures.interact, true)   # Phase 5b
+	r.add_at("far", "far", far.interact, true)   # Phase 6b
+	r.add("wildlife", "wildlife", _ix_wildlife)   # a night find, a feather
+	r.add("garden", "garden", _ix_garden)
+	r.add("door", "structures", _ix_door)
+	r.add("camp", "camp", _ix_camp)
+	r.add("landmark_first", "map", _ix_landmark_first)   # tracker #25: before forage or a sign beside a cairn
+	r.add("job_spot", "jobs", _ix_job_spot)
+	r.add("park_sign", "first", _ix_park_sign)   # First Days: the park's own sign
+	r.add("tool_spot", "jobs", _ix_tool_spot)   # tracker #48
+	r.add("visitor", "talking", _ix_visitor)   # tracker #124
+	r.add("park", "park", func(_p: Dictionary) -> bool: return _park_interact())
+	r.add("gate", "world", _ix_gate)   # 0.11.2: before forage, or a full pack kept it shut
+	r.add("lost", "session", func(_p: Dictionary) -> bool: return pick_lost_near())
+	r.add("pile", "session", _ix_pile)
+	r.add("forage", "forage", _ix_forage)
+	r.add("placed", "signs", _ix_placed)
+	r.add("world_thing", "world", _ix_world_thing)   # a find, the gate, a landmark
+
+
+func _ix_porch(_p: Dictionary) -> bool:
+	if not people.porch_in_reach():
+		return false
+	note_read.emit(people.take_porch())
+	return true
+
+
+func _ix_vehicle(p: Dictionary) -> bool:
 	if vehicles.riding != "":
 		message.emit(vehicles.leave())
-		return
-	var vk := vehicles.in_reach(outdoor_pos, reach)
+		return true
+	var vk := vehicles.in_reach(p["pos"], p["reach"])
 	if vk != "":
 		# Region Development Spec: a parked vehicle has storage too.
 		regions.vehicle_choice(vk)
-		return
-	if outdoor_pos.distance_to(vehicles.toll_box_pos()) <= reach + 0.5:
+		return true
+	if Vector2(p["pos"]).distance_to(vehicles.toll_box_pos()) <= float(p["reach"]) + 0.5:
 		message.emit(vehicles.pay_toll())
-		return
-	# Site Jobs Rework: a site's supply crate.
-	for site: String in park.crates_near(outdoor_pos, reach + 0.5):
+		return true
+	return false
+
+
+func _ix_crate(p: Dictionary) -> bool:
+	for site: String in park.crates_near(p["pos"], float(p["reach"]) + 0.5):
 		storage_opened.emit(content.text("sj_crate_title", {"place": park.dest_name(site)}), park.crate(site))
-		return
-	# Phase 6c: journal pages, the signal lamp, a door's wisp lantern, the badgers asked.
-	if year.interact(outdoor_pos, reach):
-		return
-	# The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
-	if town_open and outdoor_pos.distance_to(mailbox_pos()) <= 1.5:
-		weird.on_mailbox()
-		var gifts := life.take_mail_gifts()
-		if talking.gazette_unread:
-			talking.gazette_unread = false
-			gifts.append(content.text("gz_in_mail") + "\n\n" + talking.gazette_text())
-		# Talking and Favors spec: a favor's letter is Take it or Leave it.
-		if favors.next_letter() != "" and not favors.auto_take:
-			if not gifts.is_empty():
-				note_read.emit("\n\n".join(PackedStringArray([content.text("fv_mailbox")]) + PackedStringArray(gifts)))
-			offer_letter()
-			return
-		var had_mail := not favors.mailbox.is_empty()
-		var mail := favors.read_mail()
-		var parts := PackedStringArray([content.text("fv_mailbox")])
-		parts.append_array(gifts)
-		if had_mail or gifts.is_empty():
-			parts.append(mail)
-		note_read.emit("\n\n".join(parts))
-		return
-	# The pet and its bowl, and what's only there after dark (Phase 5a). A
-	# door comes first: a pet along waits by it and mustn't keep you out.
-	var at_door := structure_at_door(outdoor_pos) != ""
-	if not at_door and pet.bowl_in_reach(outdoor_pos, reach) and not pet.in_reach(outdoor_pos, reach):
+		return true
+	return false
+
+
+## The station's mailbox: letters from town (Phase 4, Townsfolk Favors).
+func _ix_mailbox(p: Dictionary) -> bool:
+	if not town_open or Vector2(p["pos"]).distance_to(mailbox_pos()) > 1.5:
+		return false
+	weird.on_mailbox()
+	var gifts := life.take_mail_gifts()
+	if talking.gazette_unread:
+		talking.gazette_unread = false
+		gifts.append(content.text("gz_in_mail") + "\n\n" + talking.gazette_text())
+	# Talking and Favors spec: a favor's letter is Take it or Leave it.
+	if favors.next_letter() != "" and not favors.auto_take:
+		if not gifts.is_empty():
+			note_read.emit("\n\n".join(PackedStringArray([content.text("fv_mailbox")]) + PackedStringArray(gifts)))
+		offer_letter()
+		return true
+	var had_mail := not favors.mailbox.is_empty()
+	var mail := favors.read_mail()
+	var parts := PackedStringArray([content.text("fv_mailbox")])
+	parts.append_array(gifts)
+	if had_mail or gifts.is_empty():
+		parts.append(mail)
+	note_read.emit("\n\n".join(parts))
+	return true
+
+
+## The pet and its bowl (Phase 5a). A door comes first: a pet along waits
+## by it and mustn't keep you out.
+func _ix_pet(p: Dictionary) -> bool:
+	if bool(p["at_door"]):
+		return false
+	var pos: Vector2 = p["pos"]
+	var reach := float(p["reach"])
+	if pet.bowl_in_reach(pos, reach) and not pet.in_reach(pos, reach):
 		pet.fill_bowl()
-		return
-	if not at_door and pet.in_reach(outdoor_pos, reach):
+		return true
+	if pet.in_reach(pos, reach):
 		if selected_item() == "pet_treat" and pet.give_treat():
-			return
+			return true
 		pet.touch()
-		return
-	if not at_door and pet.spare_in_reach(outdoor_pos, reach):
+		return true
+	if pet.spare_in_reach(pos, reach):
 		pet.swap()
-		return
-	# A site with no building and no post (the logging camp, the landing,
-	# the far bank's sites) is mapped and declared open at its spot or by
-	# its landmark (tracker #68, #77). It comes before the far bank's pieces,
-	# which stand on the same spots and took the press.
-	# Region Development Spec: a new site's notice post, the Hum Stones, the bird hide.
-	if not at_door and regions.interact(outdoor_pos, reach):
-		return
-	var bare := "" if at_door else bare_site_in_reach(reach)
-	if bare != "":
-		_interact_landmark(str(content.row("sites", bare)["landmark"]))
-		return
-	# Phase 5b: a creature, its stone, burrows, trail, the bell's hook, Gord.
-	if not at_door and creatures.interact(outdoor_pos, reach):
-		return
-	# Phase 6b: the far bank's creatures, springs, stalls, stones and post.
-	if not at_door and far.interact(outdoor_pos, reach):
-		return
-	var nf := wildlife.night_find_in_reach(outdoor_pos, reach)
+		return true
+	return false
+
+
+## A site with no building and no post (the logging camp, the landing, the
+## far bank's sites) is mapped and declared open at its spot or by its
+## landmark (tracker #68, #77).
+func _ix_bare_site(p: Dictionary) -> bool:
+	var bare := "" if bool(p["at_door"]) else bare_site_in_reach(p["reach"])
+	if bare == "":
+		return false
+	_interact_landmark(str(content.row("sites", bare)["landmark"]))
+	return true
+
+
+func _ix_wildlife(p: Dictionary) -> bool:
+	var nf := wildlife.night_find_in_reach(p["pos"], p["reach"])
 	if nf != "":
 		wildlife.take_night_find(nf)
-		return
-	var fe := wildlife.feather_in_reach(outdoor_pos, reach)
+		return true
+	var fe := wildlife.feather_in_reach(p["pos"], p["reach"])
 	if fe >= 0:
 		wildlife.take_feather(fe)
-		return
-	# The garden: pick what's ripe, clear what's withered, or see how it's doing.
+		return true
+	return false
+
+
+## The garden: pick what's ripe, clear what's withered, or see how it's doing.
+func _ix_garden(_p: Dictionary) -> bool:
 	var gt := garden.faced()
-	if gt.x >= 0:
-		var picked := garden.pick(gt)
-		if picked != "":
-			message.emit(content.text("garden_picked", {"item": content.item_name(picked).to_lower()}))
-			return
-		if garden.tiles.has(gt) and bool(garden.tiles[gt]["withered"]):
-			message.emit(content.text(garden.dig(gt)))
-			return
-		var st := garden.status_text(gt)
-		if st != "":
-			message.emit(st)
-			return
-	var sid := structure_at_door(outdoor_pos)
-	if sid != "":
-		if _landmark_for_structure(sid) != "" and not map.is_landmark_mapped(_landmark_for_structure(sid)):
-			map_location(_landmark_for_structure(sid))
-			return
-		var site := site_for_structure(sid)
-		if site != "" and not sites_open.has(site) and site_ready(site):
-			_pending_site = site
-			pending_confirm = "open_site"
-			confirm_requested.emit("open_site", content.text("msg_open_site_confirm", {"name": content.text(content.row("sites", site)["name"])}))
-			return
-		enter_building(sid)
-		return
-	if not camp.is_empty():
-		if outdoor_pos.distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= reach:
-			pending_confirm = "camp_sleep"
-			confirm_requested.emit("camp_sleep", content.text("msg_camp_sleep_confirm"))
-			return
-		if outdoor_pos.distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
-			if campfire_lit():
-				cooking_opened.emit()
-			else:
-				feed_campfire()
-			return
-	# A landmark still to map, or ready to declare open, comes first: forage
-	# or a sign beside a cairn must not take the press (tracker #25: the
-	# pond's cairn sits among reeds and was never mapped).
-	var lm := world.interactive_near(outdoor_pos, reach + 0.5)
-	if not lm.is_empty() and str(lm["interact"]).begins_with("landmark:"):
-		var lid0 := str(lm["interact"]).substr(9)
-		var site0 := site_for_landmark(lid0)
-		if not map.is_landmark_mapped(lid0) or (site0 != "" and not sites_open.has(site0) and site_ready(site0)):
-			if not (seasonal_hidden.has(Vector2i(floori(lm["pos"].x), floori(lm["pos"].y))) or _hidden_near(lm["pos"])):
-				_interact_landmark(lid0)
-				return
-	var js := jobs.spot_in_reach("x", outdoor_pos, reach)
-	if js != "":
-		work_job_spot(js)
-		return
-	# First Days: the park's own sign says its name.
-	if first.sign_in_reach().x >= 0:
-		first.read_sign()
-		return
-	# A spot that wants a tool: X uses it from the pack, or says which tool
-	# (tracker #48: the outlook's bench had an arrow but X did nothing).
+	if gt.x < 0:
+		return false
+	var picked := garden.pick(gt)
+	if picked != "":
+		message.emit(content.text("garden_picked", {"item": content.item_name(picked).to_lower()}))
+		return true
+	if garden.tiles.has(gt) and bool(garden.tiles[gt]["withered"]):
+		message.emit(content.text(garden.dig(gt)))
+		return true
+	var st := garden.status_text(gt)
+	if st != "":
+		message.emit(st)
+		return true
+	return false
+
+
+## A building's door: map its landmark, declare its site open, or go in.
+func _ix_door(p: Dictionary) -> bool:
+	var sid := structure_at_door(p["pos"])
+	if sid == "":
+		return false
+	if _landmark_for_structure(sid) != "" and not map.is_landmark_mapped(_landmark_for_structure(sid)):
+		map_location(_landmark_for_structure(sid))
+		return true
+	var site := site_for_structure(sid)
+	if site != "" and not sites_open.has(site) and site_ready(site):
+		_pending_site = site
+		pending_confirm = "open_site"
+		confirm_requested.emit("open_site", content.text("msg_open_site_confirm", {"name": content.text(content.row("sites", site)["name"])}))
+		return true
+	enter_building(sid)
+	return true
+
+
+func _ix_camp(p: Dictionary) -> bool:
+	if camp.is_empty():
+		return false
+	var pos: Vector2 = p["pos"]
+	if pos.distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= float(p["reach"]):
+		pending_confirm = "camp_sleep"
+		confirm_requested.emit("camp_sleep", content.text("msg_camp_sleep_confirm"))
+		return true
+	if pos.distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= float(p["reach"]):
+		if campfire_lit():
+			cooking_opened.emit()
+		else:
+			feed_campfire()
+		return true
+	return false
+
+
+## A landmark still to map, or ready to declare open, comes first: forage
+## or a sign beside a cairn must not take the press (tracker #25: the
+## pond's cairn sits among reeds and was never mapped).
+func _ix_landmark_first(p: Dictionary) -> bool:
+	var lm := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
+	if lm.is_empty() or not str(lm["interact"]).begins_with("landmark:"):
+		return false
+	var lid0 := str(lm["interact"]).substr(9)
+	var site0 := site_for_landmark(lid0)
+	if not map.is_landmark_mapped(lid0) or (site0 != "" and not sites_open.has(site0) and site_ready(site0)):
+		if not (seasonal_hidden.has(Vector2i(floori(lm["pos"].x), floori(lm["pos"].y))) or _hidden_near(lm["pos"])):
+			_interact_landmark(lid0)
+			return true
+	return false
+
+
+func _ix_job_spot(p: Dictionary) -> bool:
+	var js := jobs.spot_in_reach("x", p["pos"], p["reach"])
+	if js == "":
+		return false
+	work_job_spot(js)
+	return true
+
+
+func _ix_park_sign(_p: Dictionary) -> bool:
+	if first.sign_in_reach().x < 0:
+		return false
+	first.read_sign()
+	return true
+
+
+## A spot that wants a tool: X uses it from the pack, or says which tool
+## (tracker #48: the outlook's bench had an arrow but X did nothing).
+func _ix_tool_spot(p: Dictionary) -> bool:
 	for tool: String in ["hammer", "axe"]:
-		var ts := jobs.spot_in_reach(tool, outdoor_pos, reach)
+		var ts := jobs.spot_in_reach(tool, p["pos"], p["reach"])
 		if ts != "" and litter_in_reach().x < 0:
 			if backpack.has(tool):
 				work_job_spot(ts)
 			else:
 				message.emit(content.text("msg_spot_needs_tool", {"tool": content.item_name(tool).to_lower()}))
-			return
-	# A visitor with a question (the "?" over them): X hears it (tracker #124).
-	var asker := talking.party_asking_near(outdoor_pos, tuning.num("talk.visitor_ask_tiles"))
-	if not asker.is_empty():
-		note_read.emit(talking.hear_question(asker))
-		return
-	if _park_interact():
-		return
-	# The town gate in reach comes before forage: stones beside it took
-	# every press when the pack was full, so the gate never opened (found
-	# by the Player Bot, 0.11.2). People and park things still come first.
-	if not lm.is_empty() and str(lm["interact"]) == "gate":
-		use_gate()
-		return
-	if pick_lost_near():
-		return
+			return true
+	return false
+
+
+## A visitor with a question (the "?" over them): X hears it (tracker #124).
+func _ix_visitor(p: Dictionary) -> bool:
+	var asker := talking.party_asking_near(p["pos"], tuning.num("talk.visitor_ask_tiles"))
+	if asker.is_empty():
+		return false
+	note_read.emit(talking.hear_question(asker))
+	return true
+
+
+## The town gate in reach comes before forage: stones beside it took every
+## press when the pack was full, so the gate never opened (found by the
+## Player Bot, 0.11.2). People and park things still come first.
+func _ix_gate(p: Dictionary) -> bool:
+	var lm := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
+	if lm.is_empty() or str(lm["interact"]) != "gate":
+		return false
+	use_gate()
+	return true
+
+
+func _ix_pile(_p: Dictionary) -> bool:
 	var pile := pile_in_reach()
-	if pile.x >= 0:
-		storage_opened.emit(content.text("ui_pile"), piles[pile])
-		return
+	if pile.x < 0:
+		return false
+	storage_opened.emit(content.text("ui_pile"), piles[pile])
+	return true
+
+
+func _ix_forage(_p: Dictionary) -> bool:
 	var spot := forage_in_reach()
 	if spot.x >= 0:
 		pick_forage_around(spot)
-		return
+		return true
 	var source := object_forage_in_reach()
 	if source.x >= 0:
 		pick_object(source)
-		return
+		return true
+	return false
+
+
+func _ix_placed(_p: Dictionary) -> bool:
 	var sign_t := placed_in_reach()
-	if sign_t.x >= 0:
-		# Phase 6c: a sign that wandered is turned back; the elf stamp keeps one put.
-		if year.turn_back(sign_t) or year.stamp_sign(sign_t):
-			return
-		read_placed(sign_t)
-		return
-	var obj := world.interactive_near(outdoor_pos, reach + 0.5)
+	if sign_t.x < 0:
+		return false
+	# Phase 6c: a sign that wandered is turned back; the elf stamp keeps one put.
+	if year.turn_back(sign_t) or year.stamp_sign(sign_t):
+		return true
+	read_placed(sign_t)
+	return true
+
+
+## Last: a find, the gate or a landmark under X, unless it is hidden.
+func _ix_world_thing(p: Dictionary) -> bool:
+	var obj := world.interactive_near(p["pos"], float(p["reach"]) + 0.5)
 	if obj.is_empty():
-		return
+		return false
 	var what: String = obj["interact"]
 	if seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or _hidden_near(obj["pos"]):
-		return
+		return true
 	if what.begins_with("find:"):
 		discover(what.substr(5))
 	elif what == "gate":
 		use_gate()
 	elif what.begins_with("landmark:"):
 		_interact_landmark(what.substr(9))
+	return true
 
 
 ## X at a landmark's post or cairn: map it, or declare its site open, or

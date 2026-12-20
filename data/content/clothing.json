@@ -80,6 +80,15 @@
    "start": false,
    "gift": true,
    "_4b": "4b"
+  },
+  {
+   "id": "knitted_hat",
+   "slot": "hat",
+   "warmth": 1,
+   "price": 0,
+   "overlay": "ranger_wear_wool_toque",
+   "gift": true,
+   "_178": "0.11.28: a gift that is worn (tracker #178); drawn as the toque until it has its own picture"
   }
  ]
 }

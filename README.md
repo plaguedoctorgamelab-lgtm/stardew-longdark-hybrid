@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.28 (20 December 2026): O3b piece b1: X asks a registry; the knit cap can be worn (#178) (M1)
+
+The first piece of O3b, with the held bug Mark asked for in it.
+
+- **The knit cap (#178):** the knitted hat that comes as a gift was a keepsake, so it couldn't be worn. It is a hat now: X with it in hand (or a drop on the hat peg) puts it on, it adds 1 warmth like the wool toque (its tag says so), and the ranger is drawn in a cap (the toque's picture until it has its own). New `tests/test_178_knit_cap.gd` (2 tests; failed first).
+- **What X does outdoors is a registry** (`scripts/core/interacts.gd`, `session.interacts`): 26 handlers, each with a name and an owner, asked in today's order; the first that takes the press wins. `interact()` went from 206 lines to 10. The year, the regions, the creatures and the far bank register their own `interact`; the rest are handlers in GameSession until their sections move to their owners (b4, c1). No change to what X does.
+- New `tests/test_o3_interacts.gd` (4 tests): `interact()` under 60 lines, the order held, the first handler wins (a door before the pet), X at the station door goes in. System map row 100.
+
 ### 0.11.27 (19 December 2026): the bigger packs add a good step again (#195) (M1)
 
 The one thing Mark will feel after O3a (his answer to the O3 spec's question 1).

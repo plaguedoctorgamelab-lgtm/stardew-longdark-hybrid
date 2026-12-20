@@ -8476,6 +8476,11 @@
    "_4b": "4b"
   },
   {
+   "id": "item_use_knitted_hat",
+   "text": "+1 warmth outdoors",
+   "_178": "0.11.28"
+  },
+  {
    "id": "home_shipshape",
    "text": "Shipshape",
    "_4b": "4b"

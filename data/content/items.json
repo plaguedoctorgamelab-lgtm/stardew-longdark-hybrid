@@ -2251,8 +2251,8 @@
   {
    "id": "knitted_hat",
    "name": "item_knitted_hat",
-   "kind": "keepsake",
-   "stack": 5,
+   "kind": "clothing",
+   "stack": 1,
    "icon": "item_knitted_hat",
    "_7b": "0.10.3"
   },
