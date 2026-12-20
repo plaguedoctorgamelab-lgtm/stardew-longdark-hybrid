@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.29 (20 December 2026): O3b piece b2: answers go straight to their owner (M1)
+
+No change to play.
+
+- **Choices as requests** (`scripts/core/choices.gd`): a question's kind (`gift:rosa`, `favask:gus:cedar`, `fest:wish`) is read as a request `{kind, verb, arg}`, and its answer goes to the one handler its owner registered, looked up by the verb exactly. Three registries: `session.choices` (33 verbs), `session.lists` (11, each with what it shows and its title) and `session.confirms` (15 yes/no questions).
+- `answer_choice`, `answer_list`, `answer_confirm`, `list_options` and `list_title` route on no prefix now; each is a few lines (`answer_choice` was 154, `answer_list` 111). Creatures, far sites, regions, the year, food, the pet and the gate camp answer their own; the rest are handlers in GameSession until their sections move (b4, c1).
+- New `tests/test_o3_choices.gd` (7 tests): no prefix routing (failed first on 0.11.28), a kind read as a request, every verb names its owner, every kind asked anywhere in the scripts has an owner to answer it, and choices, lists and yes/no answers reach their owners. System map row 101. The numbers-in-code scan went down, 738 to 717.
+
 ### 0.11.28 (20 December 2026): O3b piece b1: X asks a registry; the knit cap can be worn (#178) (M1)
 
 The first piece of O3b, with the held bug Mark asked for in it.

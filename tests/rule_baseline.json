@@ -37,7 +37,7 @@
    "scripts/game/far_sites.gd": 32,
    "scripts/game/first_days.gd": 6,
    "scripts/game/food.gd": 1,
-   "scripts/game/game_session.gd": 88,
+   "scripts/game/game_session.gd": 67,
    "scripts/game/garden.gd": 3,
    "scripts/game/guide.gd": 4,
    "scripts/game/home.gd": 9,

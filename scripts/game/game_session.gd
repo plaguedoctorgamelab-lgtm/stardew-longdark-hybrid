@@ -180,6 +180,9 @@ var town_pos: Vector2 = Vector2.ZERO
 var town_open: bool = false
 var facts: Facts = Facts.new()                  # D3: the world's small facts, one store (O3a a2)
 var conditions: Conditions = Conditions.new()   # D3: the one condition reader; each owner registers its heads
+var choices: Choices = Choices.new()   # O3b b2: a choice's answer goes to the handler its owner registered
+var lists: Choices = Choices.new()     # the stay-open lists (shops, the catalog, the staff board)
+var confirms: Choices = Choices.new(false)   # the yes/no questions (a stray yes is ignored, as it always was)
 var interacts: Interacts = Interacts.new()   # what X does outdoors, in order; GameSession registers the handlers (O3b b1)
 var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)
 # Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
@@ -239,6 +242,9 @@ func release() -> void:
 	conditions.clear()
 	actions.clear()
 	interacts.clear()
+	choices.clear()
+	lists.clear()
+	confirms.clear()
 
 
 static func _cut_links(o: Object) -> void:
@@ -358,6 +364,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	_register_conditions()
 	jobs.register_actions(actions)
 	_register_interacts()
+	_register_choices()
 	_wire_events()
 
 
@@ -1499,77 +1506,87 @@ func answer_confirm(yes: bool) -> void:
 	log_event("answer", "%s: %s" % [pending_confirm, "yes" if yes else "no"])
 	var kind := pending_confirm
 	pending_confirm = ""
-	if kind.begins_with("favor:"):
-		message.emit(favors.answer(kind.substr(6), yes))
-		return
-	if kind.begins_with("fvnote:"):
-		var i := int(kind.substr(7))
-		var said := favors.take_note(i) if yes else favors.leave_note(i)
-		if said != "":
-			message.emit(said)
-		return
-	if kind.begins_with("fvletter:"):
-		var said := favors.answer_letter(kind.substr(9), yes)
-		if said != "":
-			message.emit(said)
-		# The next letter, if there is one.
-		if favors.next_letter() != "":
-			offer_letter()
-		return
-	if kind.begins_with("joboffer:"):
-		var said := jobs.answer_offer(int(kind.substr(9)), yes)
-		if said != "":
-			message.emit(said)
-		return
-	if kind == "lost_radio":
-		message.emit(jobs.answer_lost_offer(yes))
-		return
-	if kind == "yr_answer":
-		year.answer_light(yes)
-		return
-	if kind == "fest_leave":
+	confirms.answer(kind, yes)
+
+
+## O3b b2: each question's answer goes straight to the handler its owner
+## registered, by its verb (Choices). The yes/no questions, the choices and
+## the stay-open lists, in one place.
+func _register_choices() -> void:
+	var cf := confirms
+	cf.add("favor", "favors", func(q: Dictionary, yes: bool) -> void: message.emit(favors.answer(q["arg"], yes)))
+	cf.add("fvnote", "favors", func(q: Dictionary, yes: bool) -> void: _say_if(favors.take_note(int(q["arg"])) if yes else favors.leave_note(int(q["arg"]))))
+	cf.add("fvletter", "favors", _cf_letter)
+	cf.add("joboffer", "jobs", func(q: Dictionary, yes: bool) -> void: _say_if(jobs.answer_offer(int(q["arg"]), yes)))
+	cf.add("lost_radio", "jobs", func(_q: Dictionary, yes: bool) -> void: message.emit(jobs.answer_lost_offer(yes)))
+	cf.add("yr_answer", "year", func(_q: Dictionary, yes: bool) -> void: year.answer_light(yes))
+	cf.add("fest_leave", "festivals", func(_q: Dictionary, yes: bool) -> void:
 		if yes:
 			festivals.leave()
 		else:
-			festivals.stay()
-		return
-	if kind == "fortune":
+			festivals.stay())
+	cf.add("fortune", "fortune", func(_q: Dictionary, yes: bool) -> void:
 		if yes:
-			read_fortune()
-		return
-	if kind.begins_with("friends:"):
-		var who := kind.substr(8)
-		if yes and life.end_dating(who):
-			message.emit(content.text("romance_friends", {"name": shops.first_name(who)}))
-		return
-	if kind.begins_with("take_down:"):
+			read_fortune())
+	cf.add("friends", "life", _cf_friends)
+	cf.add("take_down", "park", func(q: Dictionary, yes: bool) -> void:
 		if yes:
-			_take_down_facility(kind.substr(10))
-		return
-	if kind.begins_with("build_spot:"):
+			_take_down_facility(q["arg"]))
+	cf.add("build_spot", "jobs", func(q: Dictionary, yes: bool) -> void:
 		if yes:
-			work_job_spot(kind.substr(11), true)
+			work_job_spot(q["arg"], true))
+	cf.add("rent_sign", "park", _cf_rent_sign)
+	cf.add("sleep", "clock", _cf_sleep)
+	cf.add("camp_sleep", "camp", _cf_sleep)
+	cf.add("open_site", "sites", _cf_open_site)
+	_register_choice_answers()
+	_register_lists()
+
+
+func _say_if(said: String) -> void:
+	if said != "":
+		message.emit(said)
+
+
+func _cf_letter(q: Dictionary, yes: bool) -> void:
+	_say_if(favors.answer_letter(q["arg"], yes))
+	# The next letter, if there is one.
+	if favors.next_letter() != "":
+		offer_letter()
+
+
+func _cf_friends(q: Dictionary, yes: bool) -> void:
+	if yes and life.end_dating(q["arg"]):
+		message.emit(content.text("romance_friends", {"name": shops.first_name(q["arg"])}))
+
+
+func _cf_rent_sign(_q: Dictionary, yes: bool) -> void:
+	if not yes:
 		return
-	if kind == "rent_sign":
-		if yes:
-			park.rent_mode = "ranger" if park.rent_mode == "rent" else "rent"
-			message.emit(content.text("msg_rent_now", {"mode": content.text("rent_for_rent" if park.rent_mode == "rent" else "rent_ranger_only")}))
+	park.rent_mode = "ranger" if park.rent_mode == "rent" else "rent"
+	message.emit(content.text("msg_rent_now", {"mode": content.text("rent_for_rent" if park.rent_mode == "rent" else "rent_ranger_only")}))
+
+
+## Bed or bedroll: the evening journal first when it's due, then sleep.
+func _cf_sleep(q: Dictionary, yes: bool) -> void:
+	if not yes:
 		return
-	if yes and (kind == "sleep" or kind == "camp_sleep") and evening_journal.get_connections().size() > 0 and pastimes.journal_due():
-		_sleep_after_journal = kind
+	if evening_journal.get_connections().size() > 0 and pastimes.journal_due():
+		_sleep_after_journal = q["kind"]
 		evening_journal.emit()
-		return
-	if yes and kind == "sleep":
+	elif q["kind"] == "sleep":
 		sleep()
-	elif yes and kind == "camp_sleep":
+	else:
 		camp_sleep()
-	elif kind == "open_site":
-		var site := _pending_site
-		_pending_site = ""
-		if yes:
-			open_site(site)
-		else:
-			enter_building(content.row("sites", site)["structure"])
+
+
+func _cf_open_site(_q: Dictionary, yes: bool) -> void:
+	var site := _pending_site
+	_pending_site = ""
+	if yes:
+		open_site(site)
+	else:
+		enter_building(content.row("sites", site)["structure"])
 
 
 func sleep() -> void:
@@ -2182,23 +2199,6 @@ func _handed_line(p: String) -> String:
 	return content.fill(content.text(k if content.has("text", k) else "dr_handed_any", {"name": shops.first_name(p)}).replace("{ranger}", meet._call(p)))
 
 
-## Answers to the talk's own small lists. Returns true when handled.
-func _answer_convo(kind: String, option_id: String) -> bool:
-	if kind.begins_with("row:"):
-		answer_row(kind.substr(4), option_id)
-		return true
-	if kind.begins_with("favask:"):
-		var p := kind.get_slice(":", 1)
-		var id := kind.get_slice(":", 2)
-		if option_id == "":
-			cancel_talk()
-		else:
-			var said := favors.answer(id, option_id == "yes")
-			if option_id == "yes":
-				message.emit(content.text("dr_favor_taken"))
-			_say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if option_id == "yes" else "neutral")
-		return true
-	return false
 
 
 ## Town Engine: the invite's day menu offers only days the plan can happen
@@ -4959,159 +4959,198 @@ func begin_place() -> bool:
 	return put_up(t, item, "")
 
 
-## The answer to a choice: the place a sign should name, or "" to cancel.
+## The answer to a choice, sent to its owner (O3b b2: `_register_choice_answers`).
 func answer_choice(kind: String, option_id: String) -> void:
 	log_event("answer", "%s: %s" % [kind, option_id])
 	if pending_confirm == kind:
 		pending_confirm = ""
-	if kind == "town_board":
-		if option_id == "gazette":
-			note_read.emit(talking.gazette_text())
-		elif option_id != "":
-			read_town_note(int(option_id))
+	choices.answer(kind, option_id)
+
+
+## The choices' answers (O3b b2), each to its owner. Most still live here
+## until their sections move (b4, c1); creatures, far sites and regions
+## answer their own.
+func _register_choice_answers() -> void:
+	var c := choices
+	c.add("town_board", "talking", _ch_town_board)
+	c.add("station_board", "jobs", _ch_station_board)
+	c.add("row", "convo", func(q: Dictionary, o: String) -> void: answer_row(q["arg"], o))
+	c.add("favask", "favors", _ch_favask)
+	c.add("talk", "talking", func(q: Dictionary, o: String) -> void: answer_talk(q["arg"], o))
+	c.add("spend", "slow", _ch_spend)
+	c.add("pc_card", "slow", _ch_pc_card)
+	c.add("pc_to", "slow", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			message.emit(slow.post(q["arg"], o)))
+	c.add("callin", "slow", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			message.emit(slow.call_in(o)))
+	c.add("cooked_full", "food", _ch_cooked_full)
+	c.add("research", "archive", _ch_research)
+	c.add("oldmaps", "archive", func(_q: Dictionary, o: String) -> void:
+		if o.begins_with("oldmap:"):
+			message.emit(archive.study(o.substr(7))))
+	c.add("gift", "town", _ch_gift)
+	c.add("intro_name", "meet", _ch_intro_name)
+	c.add("reply", "quill", _ch_reply)
+	c.add("mb_usual", "mb", func(_q: Dictionary, o: String) -> void: mb.answer_usual(o))
+	c.add("grocer", "shops", _ch_grocer)
+	c.add("specialty", "skills", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			choose_specialty(q["arg"].get_slice(":", 0), o))
+	c.add("fest", "festivals", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			answer_festival(q["kind"], o))
+	c.add("pet", "pet", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			pet.choose(o))
+	for verb: String in ["creature", "creature_change", "creature_choice"]:
+		c.add(verb, "creatures", func(q: Dictionary, o: String) -> void:
+			if o != "":
+				creatures.on_choice(q["kind"], o))
+	c.add("far", "far", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			far.on_choice(q["kind"], o))
+	for verb: String in ["rg_radio", "rg_vehicle"]:
+		c.add(verb, "regions", func(q: Dictionary, o: String) -> void:
+			if o != "":
+				regions.on_choice(q["kind"], o))
+	c.add("yr_wisp", "year", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			year.travel(o))
+	c.add("gate_fire", "gate_camp", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			gate_camp.answer(o))
+	c.add("pantry", "food", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			food.answer(o))
+	c.add("pastime", "pastimes", _ch_pastime)
+	c.add("pastime_len", "pastimes", _ch_pastime_len)
+	c.add("pin_card", "park", _ch_pin_card)
+	c.add("sign_place", "signs", _ch_sign_place)
+
+
+func _ch_town_board(_q: Dictionary, o: String) -> void:
+	if o == "gazette":
+		note_read.emit(talking.gazette_text())
+	elif o != "":
+		read_town_note(int(o))
+
+
+func _ch_station_board(_q: Dictionary, o: String) -> void:
+	if o == "lost":
+		offer_lost_party("")
+	elif o != "":
+		read_job_offer(int(o))
+
+
+func _ch_favask(q: Dictionary, o: String) -> void:
+	var p := str(q["arg"]).get_slice(":", 0)
+	var id := str(q["arg"]).get_slice(":", 1)
+	if o == "":
+		cancel_talk()
 		return
-	if kind == "station_board":
-		if option_id == "lost":
-			offer_lost_party("")
-		elif option_id != "":
-			read_job_offer(int(option_id))
+	var said := favors.answer(id, o == "yes")
+	if o == "yes":
+		message.emit(content.text("dr_favor_taken"))
+	_say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if o == "yes" else "neutral")
+
+
+func _ch_spend(q: Dictionary, o: String) -> void:
+	var p: String = q["arg"]
+	var end := slow.respond(o) if o != "" else slow.skip()
+	if end == "":
+		_spend_beat(p)
+	else:
+		# A finished Spend time ends the conversation.
+		convo.end()
+		_say(p, end, "happy")
+
+
+func _ch_pc_card(_q: Dictionary, o: String) -> void:
+	if o == "":
 		return
-	if _answer_convo(kind, option_id):
+	var opts := []
+	for id: String in town.met:
+		if content.has("townsfolk", id):
+			opts.append({"id": id, "label": shops.first_name(id)})
+	opts.append({"id": "", "label": content.text("talk_bye")})
+	choice_requested.emit("pc_to:" + o, content.text("pc_to"), opts)
+
+
+func _ch_cooked_full(q: Dictionary, o: String) -> void:
+	var item: String = q["arg"]
+	if o == "eat" and bench_box() != null:
+		eat(item, bench_box())
+	elif bench_box() != null:
+		message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
+
+
+func _ch_research(_q: Dictionary, o: String) -> void:
+	if o == "" and convo.active():
+		cancel_talk()
+	if o != "":
+		_say("agnes", archive.ask(o))
+
+
+func _ch_gift(q: Dictionary, o: String) -> void:
+	if o != "":
+		give_gift(q["arg"], o)
+	elif convo.active():
+		show_row()
+
+
+func _ch_intro_name(q: Dictionary, o: String) -> void:
+	if o == "":
+		cancel_talk()
 		return
-	if kind.begins_with("talk:"):
-		answer_talk(kind.substr(5), option_id)
+	meet.answer_name(q["arg"], o)
+	after_talk()
+
+
+func _ch_reply(q: Dictionary, o: String) -> void:
+	var p := str(q["arg"]).get_slice(":", 0)
+	var r: Dictionary = _pending_reply
+	_pending_reply = {}
+	if o == "":
+		cancel_talk()
 		return
-	if kind.begins_with("spend:"):
-		var p := kind.substr(6)
-		var end := slow.respond(option_id) if option_id != "" else slow.skip()
-		if end == "":
-			_spend_beat(p)
-		else:
-			# A finished Spend time ends the conversation.
-			convo.end()
-			_say(p, end, "happy")
+	for a: Dictionary in r.get("replies", []):
+		if str(a["label"]) == o:
+			if a.has("sets"):
+				quill.on_reply_set(p, str(a["sets"]))
+			_say(p, "\"" + str(a["answer"]) + "\"")
+
+
+func _ch_grocer(_q: Dictionary, o: String) -> void:
+	convo.last_line = ""
+	if o == "shop":
+		open_shop_list("grocery")
+
+
+func _ch_pastime(_q: Dictionary, o: String) -> void:
+	_pastime_pick = o
+	if o != "":
+		choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + o)}), pastimes.length_options())
+
+
+func _ch_pastime_len(_q: Dictionary, o: String) -> void:
+	if o != "" and _pastime_pick != "":
+		if not pastimes.begin(_pastime_pick, pastimes.minutes_for(o)):
+			message.emit(content.text("pt_cant_now"))
+	_pastime_pick = ""
+
+
+func _ch_pin_card(_q: Dictionary, o: String) -> void:
+	if o == "":
 		return
-	if kind == "pc_card":
-		if option_id != "":
-			var opts := []
-			for id: String in town.met:
-				if content.has("townsfolk", id):
-					opts.append({"id": id, "label": shops.first_name(id)})
-			opts.append({"id": "", "label": content.text("talk_bye")})
-			choice_requested.emit("pc_to:" + option_id, content.text("pc_to"), opts)
-		return
-	if kind.begins_with("pc_to:"):
-		if option_id != "":
-			message.emit(slow.post(kind.substr(6), option_id))
-		return
-	if kind == "callin":
-		if option_id != "":
-			message.emit(slow.call_in(option_id))
-		return
-	if kind.begins_with("cooked_full:"):
-		var item := kind.substr(12)
-		if option_id == "eat" and bench_box() != null:
-			eat(item, bench_box())
-		elif bench_box() != null:
-			message.emit(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
-		return
-	if kind == "research":
-		if option_id == "" and convo.active():
-			cancel_talk()
-		if option_id != "":
-			_say("agnes", archive.ask(option_id))
-		return
-	if kind == "oldmaps":
-		if option_id.begins_with("oldmap:"):
-			message.emit(archive.study(option_id.substr(7)))
-		return
-	if kind.begins_with("gift:"):
-		if option_id != "":
-			give_gift(kind.substr(5), option_id)
-		elif convo.active():
-			show_row()
-		return
-	if kind.begins_with("intro_name:"):
-		if option_id == "":
-			cancel_talk()
-			return
-		meet.answer_name(kind.substr(11), option_id)
-		after_talk()
-		return
-	if kind.begins_with("reply:"):
-		var p := kind.get_slice(":", 1)
-		var r: Dictionary = _pending_reply
-		_pending_reply = {}
-		if option_id == "":
-			cancel_talk()
-			return
-		if not r.is_empty():
-			for a: Dictionary in r.get("replies", []):
-				if str(a["label"]) == option_id:
-					if a.has("sets"):
-						quill.on_reply_set(p, str(a["sets"]))
-					_say(p, "\"" + str(a["answer"]) + "\"")
-		return
-	if kind == "mb_usual":
-		mb.answer_usual(option_id)
-		return
-	if kind.begins_with("grocer:"):
-		convo.last_line = ""
-		if option_id == "shop":
-			open_shop_list("grocery")
-		return
-	if kind.begins_with("specialty:") and option_id != "":
-		choose_specialty(kind.split(":")[1], option_id)
-		return
-	if kind.begins_with("fest:"):
-		if option_id != "":
-			answer_festival(kind, option_id)
-		return
-	if kind == "pet":
-		if option_id != "":
-			pet.choose(option_id)
-		return
-	if kind.begins_with("creature"):
-		if option_id != "":
-			creatures.on_choice(kind, option_id)
-		return
-	if kind.begins_with("far:"):
-		if option_id != "":
-			far.on_choice(kind, option_id)
-		return
-	if kind.begins_with("rg_"):
-		if option_id != "":
-			regions.on_choice(kind, option_id)
-		return
-	if kind == "yr_wisp":
-		if option_id != "":
-			year.travel(option_id)
-		return
-	if kind == "gate_fire":
-		if option_id != "":
-			gate_camp.answer(option_id)
-		return
-	if kind == "pantry":
-		if option_id != "":
-			food.answer(option_id)
-		return
-	if kind == "pastime":
-		_pastime_pick = option_id
-		if option_id != "":
-			choice_requested.emit("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + option_id)}), pastimes.length_options())
-		return
-	if kind == "pastime_len":
-		if option_id != "" and _pastime_pick != "":
-			if not pastimes.begin(_pastime_pick, pastimes.minutes_for(option_id)):
-				message.emit(content.text("pt_cant_now"))
-		_pastime_pick = ""
-		return
-	if kind == "pin_card" and option_id != "":
-		park.pin_card(int(option_id))
-		message.emit(content.text("msg_box_pinned"))
-		return
-	if kind == "sign_place" and option_id != "" and _pending_place.x >= 0:
-		put_up(_pending_place, _pending_item, option_id)
+	park.pin_card(int(o))
+	message.emit(content.text("msg_box_pinned"))
+
+
+func _ch_sign_place(_q: Dictionary, o: String) -> void:
+	if o != "" and _pending_place.x >= 0:
+		put_up(_pending_place, _pending_item, o)
 	_pending_place = Vector2i(-1, -1)
 	_pending_item = ""
 
@@ -6910,57 +6949,41 @@ func assign_options(person: String) -> Array:
 	return out
 
 
+## The stay-open lists (O3b b2): each verb's answer, what it shows and its
+## title. An answer returns the next list's kind, "close", or "".
+func _register_lists() -> void:
+	var l := lists
+	var wallet := func() -> String: return "  ·  %dg" % park.money.wallet
+	l.add("shop", "shops", _ls_shop, func(q: Dictionary) -> Array: return shops.menu_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("buy", "shops", _ls_buy_sell, func(q: Dictionary) -> Array: return shops.buy_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title_buy", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("sell", "shops", _ls_buy_sell, func(q: Dictionary) -> Array: return shops.sell_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title_sell", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("fstall", "festivals", _ls_fstall, func(_q: Dictionary) -> Array: return festivals.stall_options(),
+		func(_q: Dictionary) -> String: return content.text("fest_stall_title") + wallet.call())
+	l.add("home", "home", _ls_home, func(_q: Dictionary) -> Array: return home.order_options(),
+		func(_q: Dictionary) -> String: return content.text("home_menu") + wallet.call())
+	l.add("yr_stall", "year", _ls_yr_stall, func(_q: Dictionary) -> Array: return year.stall_options(),
+		func(_q: Dictionary) -> String: return content.text("town_saturday_title") + wallet.call())
+	l.add("books", "shops", _ls_books, func(_q: Dictionary) -> Array: return shops.book_options(),
+		func(_q: Dictionary) -> String: return content.text("books_title"))
+	l.add("catalog_dest", "park", _ls_catalog_dest, func(_q: Dictionary) -> Array: return park.dest_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_catalog_dest_title"))
+	l.add("catalog", "park", _ls_catalog, func(_q: Dictionary) -> Array: return park.catalog_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_catalog", {"wallet": park.money.wallet}))
+	l.add("staff", "park", _ls_staff, func(_q: Dictionary) -> Array: return staff_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_staff_board"))
+	l.add("assign", "park", _ls_assign, func(q: Dictionary) -> Array: return assign_options(q["arg"]), _ls_assign_title)
+
+
 ## What a stay-open list shows now, after a pick.
 func list_options(kind: String) -> Array:
-	if kind.begins_with("shop:"):
-		return shops.menu_options(kind.substr(5))
-	if kind.begins_with("buy:"):
-		return shops.buy_options(kind.substr(4))
-	if kind.begins_with("sell:"):
-		return shops.sell_options(kind.substr(5))
-	if kind == "books":
-		return shops.book_options()
-	if kind == "fstall":
-		return festivals.stall_options()
-	if kind == "yr_stall":
-		return year.stall_options()
-	if kind == "home":
-		return home.order_options()
-	if kind == "catalog":
-		return park.catalog_options()
-	if kind == "catalog_dest":
-		return park.dest_options()
-	if kind == "staff":
-		return staff_options()
-	if kind.begins_with("assign:"):
-		return assign_options(kind.substr(7))
-	return []
+	return lists.options(kind)
 
 
 func list_title(kind: String) -> String:
-	for pre: String in ["shop:", "buy:", "sell:"]:
-		if kind.begins_with(pre):
-			var place := kind.substr(pre.length())
-			var key: String = {"shop:": "shop_title", "buy:": "shop_title_buy", "sell:": "shop_title_sell"}[pre]
-			return content.text(key, {"name": content.row("town_places", place)["name"]}) + "  ·  %dg" % park.money.wallet
-	if kind == "books":
-		return content.text("books_title")
-	if kind == "fstall":
-		return content.text("fest_stall_title") + "  ·  %dg" % park.money.wallet
-	if kind == "yr_stall":
-		return content.text("town_saturday_title") + "  ·  %dg" % park.money.wallet
-	if kind == "home":
-		return content.text("home_menu") + "  ·  %dg" % park.money.wallet
-	if kind == "catalog":
-		return content.text("ui_catalog", {"wallet": park.money.wallet})
-	if kind == "catalog_dest":
-		return content.text("ui_catalog_dest_title")
-	if kind == "staff":
-		return content.text("ui_staff_board")
-	if kind.begins_with("assign:"):
-		var pr := content.row("staff_people", kind.substr(7))
-		return content.text("ui_assign_title", {"name": content.text(pr["name"]), "most": int(content.row("staff_roles", "custodian")["jobs"])})
-	return ""
+	return lists.title(kind)
 
 
 ## A pick from a stay-open list. Returns a new list kind to show, or "".
@@ -6968,113 +6991,140 @@ func answer_list(kind: String, option_id: String) -> String:
 	log_event("answer", "%s: %s" % [kind, option_id])
 	if option_id == "":
 		return ""
-	# Phase 4, step 5: the shops. "close" asks the list to shut.
-	if kind.begins_with("shop:"):
-		var place := kind.substr(5)
-		match option_id:
-			"talk":
-				var who := shops.keeper(place)
-				if MooseBeaver.is_staff(who):
-					mb.talk(who)
-					return "close"
-				# 0.10.29: "Talk" picked from the counter's menu talks; it
-				# never gives what's in hand.
-				_talk_to(who, true)
+	var nxt: Variant = lists.answer(kind, option_id)
+	return "" if nxt == null else str(nxt)
+
+
+## Phase 4, step 5: the shops. "close" asks the list to shut.
+func _ls_shop(q: Dictionary, o: String) -> String:
+	var place: String = q["arg"]
+	match o:
+		"talk":
+			var who := shops.keeper(place)
+			if MooseBeaver.is_staff(who):
+				mb.talk(who)
 				return "close"
-			"buy":
-				return "buy:" + place
-			"sell":
-				return "sell:" + place
-			"catalog":
-				if not jobs.unlocks.has("catalog"):
-					message.emit(content.text("jt_catalog_locked"))
-					return "close"
-				return "catalog"
-			"home":
-				return "home"
-			"tip":
-				mb.tip()
-				return ""
-			"postcard":
-				send_postcard()
-				return "close"
-			"skillbooks":
-				_say("hester", quill.skill_pointer())
-				return "close"
-		return ""
-	if kind == "fstall":
-		if option_id == "back":
+			# 0.10.29: "Talk" picked from the counter's menu talks; it
+			# never gives what's in hand.
+			_talk_to(who, true)
 			return "close"
-		festivals.buy(option_id.get_slice(":", 1))
-		return ""
-	if kind == "home":
-		if option_id == "back":
-			return "shop:carpentry"
-		var up := option_id.get_slice(":", 1)
-		var why := home.order(up)
-		if why == "home_cant_afford":
-			message.emit(home.order_problem_text(up))
-		elif why != "":
-			message.emit(content.text(why))
-		else:
-			message.emit(content.text("home_ordered", {"name": content.text("home_" + up)}))
-			structures.changed.emit(Home.STATION)
-		return ""
-	if kind.begins_with("buy:") or kind.begins_with("sell:"):
-		var place := kind.get_slice(":", 1)
-		if option_id == "back":
-			return "shop:" + place
-		var how := option_id.get_slice(":", 0)
-		var item := option_id.get_slice(":", 1)
-		if how == "sell":
-			shops.sell(place, item)
-		else:
-			shops.buy(place, how, item)
-			# 0.10.31: a meal taken in plays as a vignette; the list closes.
-			if how == "here" and pastimes.is_active():
+		"buy":
+			return "buy:" + place
+		"sell":
+			return "sell:" + place
+		"catalog":
+			if not jobs.unlocks.has("catalog"):
+				message.emit(content.text("jt_catalog_locked"))
 				return "close"
-		return ""
-	if kind == "yr_stall":
-		if option_id == "back":
+			return "catalog"
+		"home":
+			return "home"
+		"tip":
+			mb.tip()
+			return ""
+		"postcard":
+			send_postcard()
 			return "close"
-		year.stall_sell(option_id)
-		return "yr_stall"
-	if kind == "books":
-		var text := shops.read_book(option_id)
-		if text != "":
-			note_read.emit(text)
-			# Hester and Books: the reading room rests a little.
-			if town_inside == Archive.PLACE:
-				archive.on_read()
-		return "close"
-	if kind == "catalog_dest":
-		park.deliver_to = "" if option_id == "station" else option_id
-		return "catalog"
-	if kind == "catalog" and option_id == "dest":
-		return "catalog_dest"
-	if kind == "catalog":
-		var why := park.order(option_id)
-		if why != "":
-			message.emit(content.text(why, {"name": ""}))
-		else:
-			var r := content.row("catalog", option_id.split("@")[0])
-			message.emit(content.text("msg_ordered", {"name": content.text(r["name"])}))
-		return ""
-	if kind == "staff":
-		if option_id.begins_with("hire:"):
-			var pid := option_id.substr(5)
-			if park.hire(pid):
-				message.emit(content.text("msg_staff_hired", {"name": content.text(content.row("staff_people", pid)["name"])}))
-		elif option_id.begins_with("go:"):
-			var bye := park.let_go(option_id.substr(3))
-			if bye != "":
-				note_read.emit(bye)
-		elif option_id.begins_with("assign:"):
-			return option_id
-		return ""
-	if kind.begins_with("assign:"):
-		park.toggle_assign(kind.substr(7), option_id)
+		"skillbooks":
+			_say("hester", quill.skill_pointer())
+			return "close"
 	return ""
+
+
+func _ls_buy_sell(q: Dictionary, o: String) -> String:
+	var place: String = q["arg"]
+	if o == "back":
+		return "shop:" + place
+	var how := o.get_slice(":", 0)
+	var item := o.get_slice(":", 1)
+	if how == "sell":
+		shops.sell(place, item)
+	else:
+		shops.buy(place, how, item)
+		# 0.10.31: a meal taken in plays as a vignette; the list closes.
+		if how == "here" and pastimes.is_active():
+			return "close"
+	return ""
+
+
+func _ls_fstall(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "close"
+	festivals.buy(o.get_slice(":", 1))
+	return ""
+
+
+func _ls_home(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "shop:carpentry"
+	var up := o.get_slice(":", 1)
+	var why := home.order(up)
+	if why == "home_cant_afford":
+		message.emit(home.order_problem_text(up))
+	elif why != "":
+		message.emit(content.text(why))
+	else:
+		message.emit(content.text("home_ordered", {"name": content.text("home_" + up)}))
+		structures.changed.emit(Home.STATION)
+	return ""
+
+
+func _ls_yr_stall(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "close"
+	year.stall_sell(o)
+	return "yr_stall"
+
+
+func _ls_books(_q: Dictionary, o: String) -> String:
+	var text := shops.read_book(o)
+	if text != "":
+		note_read.emit(text)
+		# Hester and Books: the reading room rests a little.
+		if town_inside == Archive.PLACE:
+			archive.on_read()
+	return "close"
+
+
+func _ls_catalog_dest(_q: Dictionary, o: String) -> String:
+	park.deliver_to = "" if o == "station" else o
+	return "catalog"
+
+
+func _ls_catalog(_q: Dictionary, o: String) -> String:
+	if o == "dest":
+		return "catalog_dest"
+	var why := park.order(o)
+	if why != "":
+		message.emit(content.text(why, {"name": ""}))
+	else:
+		var r := content.row("catalog", o.split("@")[0])
+		message.emit(content.text("msg_ordered", {"name": content.text(r["name"])}))
+	return ""
+
+
+func _ls_staff(_q: Dictionary, o: String) -> String:
+	if o.begins_with("hire:"):
+		var pid := o.substr(5)
+		if park.hire(pid):
+			message.emit(content.text("msg_staff_hired", {"name": content.text(content.row("staff_people", pid)["name"])}))
+	elif o.begins_with("go:"):
+		var bye := park.let_go(o.substr(3))
+		if bye != "":
+			note_read.emit(bye)
+	elif o.begins_with("assign:"):
+		return o
+	return ""
+
+
+func _ls_assign(q: Dictionary, o: String) -> String:
+	park.toggle_assign(q["arg"], o)
+	return ""
+
+
+func _ls_assign_title(q: Dictionary) -> String:
+	var pr := content.row("staff_people", q["arg"])
+	return content.text("ui_assign_title", {"name": content.text(pr["name"]), "most": int(content.row("staff_roles", "custodian")["jobs"])})
 
 
 ## The rough circle on the map around a lost party, or {}.
