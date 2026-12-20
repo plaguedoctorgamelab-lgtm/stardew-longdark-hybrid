@@ -317,11 +317,14 @@ func interact(pos: Vector2, reach: float) -> bool:
 			continue
 		# The nearer of a stone and the notice post takes the press: stone 1
 		# stands beside the post (tracker #156).
-		var stone := hum_stone_in_reach(pos, reach) if id == "hum_stones" else -1
-		var nd := pos.distance_to(notice_pos(id))
-		if nd <= reach + 0.5 and (stone < 0 or nd < pos.distance_to(_hum_pos(id, stone))):
+		if notice_for_x(pos, reach) == id:
 			_read_notice(id)
 			return true
+		# A site still to map, or ready to declare open, takes the press
+		# before its stones, as the prompt says (#197).
+		if g.hands.bare_site_in_reach(reach) == id:
+			return false
+		var stone := hum_stone_for_x(pos, reach) if id == "hum_stones" else -1
 		if stone >= 0:
 			_strike(stone)
 			return true
@@ -534,6 +537,34 @@ func _sit_in_hide() -> void:
 		g.far.count("bird_log_full")
 		g.tell(_t("rg_hide_full"))
 	changed.emit()
+
+
+## The new site whose notice post X reads here, or "". The nearer of the
+## post and a stone takes the press (tracker #156), and the nearer of the
+## post and a site still to map or ready to declare open (#197).
+func notice_for_x(pos: Vector2, reach: float) -> String:
+	var bare := s().hands.bare_site_in_reach(reach)
+	for r: Dictionary in _rows:
+		var id := str(r["id"])
+		var nd := pos.distance_to(notice_pos(id))
+		if nd > reach + 0.5:
+			continue
+		if bare == id and pos.distance_to(s().sites.site_door(id)) <= nd:
+			continue
+		var stone := hum_stone_for_x(pos, reach) if id == "hum_stones" else -1
+		if stone >= 0 and pos.distance_to(_hum_pos(id, stone)) <= nd:
+			continue
+		return id
+	return ""
+
+
+## The Hum Stone X strikes here, or -1. While the site is still to map, or
+## ready to declare open, X does that instead: inside the ring a stone is
+## nearly always in reach (tracker #197).
+func hum_stone_for_x(pos: Vector2, reach: float) -> int:
+	if s().hands.bare_site_in_reach(reach) == "hum_stones":
+		return -1
+	return hum_stone_in_reach(pos, reach)
 
 
 ## The Hum Stone in reach (the nearest), or -1. X or the hammer strikes it.

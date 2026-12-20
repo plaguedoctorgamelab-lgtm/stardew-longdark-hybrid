@@ -297,3 +297,65 @@ func test_old_trails_run_to_the_blind_and_the_pool(t: TestCase) -> void:
 		t.check(int(row.get("tiles", 0)) > 100, id + ": an old trail most of the way")
 		t.equal((row.get("gaps", []) as Array).size(), 2, id + ": two gaps to dig")
 		t.check(not s.sites.site_reached(id), id + ": not joined until they're dug")
+
+
+## Tracker #197: "can't map the stones, so the job can't finish". X on the
+## map step's marker maps each new site, by day and on a rainy night, when
+## the Hum Stones hum and a stone used to take every press near the site.
+func test_x_on_the_map_marker_maps_each_new_site(t: TestCase) -> void:
+	for id: String in NEW_SITES:
+		for night: bool in [false, true]:
+			var s := TestCase.new_session()
+			_start_done(s)
+			s.sites.sites_found[id] = true
+			s.jobs.update(true)
+			s.visit.leave_town()
+			s.clock.minute = 1380 if night else 720
+			s.debug.force_weather("rain" if night else "clear")
+			var job := "open_" + id
+			var i := -1
+			var steps: Array = s.jobs.def(job)["steps"]
+			for k in steps.size():
+				if str(steps[k]["kind"]) == "map":
+					i = k
+			s.outdoor_pos = s.jobs.step_pos(job, i)
+			s.hands.interact()
+			var lm := str(s.content.row("sites", id)["landmark"])
+			t.check(s.map.is_landmark_mapped(lm), "%s (%s): X on the map marker maps it" % [id, "rainy night" if night else "day"])
+
+
+## Tracker #197: inside the ring of Hum Stones a stone was nearly always in
+## reach and took the press, so only a few tiles mapped the site. While the
+## site is still to map, X anywhere it's in reach maps it, and the prompt
+## says so; once it's mapped, the stones take the press again.
+func test_the_stones_dont_take_the_map_press(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_start_done(s)
+	s.sites.sites_found["hum_stones"] = true
+	s.jobs.update(true)
+	s.visit.leave_town()
+	s.clock.minute = 1380
+	s.debug.force_weather("rain")
+	var reach := s.tuning.num("world.interact_reach_tiles")
+	var c := s.sites.site_door("hum_stones")
+	var tried := 0
+	var wrong := 0
+	for dy in range(-3, 4):
+		for dx in range(-3, 4):
+			s.outdoor_pos = c + Vector2(dx, dy) * 0.5
+			if s.hands.bare_site_in_reach(reach) != "hum_stones" or s.regions.hum_stone_in_reach(s.outdoor_pos, reach) < 0:
+				continue
+			tried += 1
+			if s.guide.x_hint() not in [s.content.text("hint_x_map"), s.content.text("hint_x_read_notice")]:
+				wrong += 1
+	t.check(tried > 5, "places with a stone and the site both in reach: %d" % tried)
+	t.equal(wrong, 0, "the prompt says map it at every one")
+	s.outdoor_pos = Vector2(94.1, 1412.9)   # Mark's place in #197: the post is nearer than the site
+	t.check(s.guide.x_hint() == s.content.text("hint_x_read_notice"), "nearer the post: the prompt says read it")
+	s.outdoor_pos = Vector2(98.0, 1411.6)   # inside the ring, stone 3 in reach
+	s.hands.interact()
+	t.check(s.map.is_landmark_mapped("hum_stones"), "X there maps the stones")
+	t.equal(s.regions.hum_next, 0, "and strikes none")
+	s.hands.interact()
+	t.check(s.regions.hum_next == 1 or s.regions.hum_next == 0, "mapped: X strikes a stone again")
+	t.check(s.guide.x_hint() == s.content.text("hint_x_hum_stone"), "and the prompt says so")

@@ -157,6 +157,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.37 (20 December 2026): the Hum Stones can be mapped (#197, a blocker) (M1)
+
+- **#197:** inside the ring of Hum Stones a stone was nearly always within reach, so X struck it, and only about six tiles mapped the site: "Open the Hum Stones" could never finish. Now, while a site is still to map or ready to declare open, X does that before striking a stone; its notice post still wins where the post is nearer. The prompt says what X will do, with a new line "X: read the notice". Once the site is mapped, the stones take X again (`regions.notice_for_x`, `regions.hum_stone_for_x`).
+- Two tests in `tests/test_regions.gd`: X on the map marker maps each Lantern Meadows site by day and on a rainy night; inside the ring, the prompt and X map the stones (it failed first: 26 places said "strike the stone").
+- **#199** ("at the trout pool and have not got the job") is not a bug: the First Days Spec's first-week cap holds a fifth open job until day 8 or until a slot frees, and the Trout Pool's job was held (the stuck Hum Stones job filled one of the four slots).
+- Full run: 1060 passed, 0 failed; year one 0 problems in both ways to play.
+
 ### 0.11.36 (20 December 2026): O3c piece c4: D1 at zero, no system writes another's fields; all of O3 built (M1)
 
 No change to play.

@@ -54,8 +54,9 @@ func x_hint() -> String:
 		return _t("hint_x_" + nf.get_slice(":", 0))
 	if s.wildlife.feather_in_reach(s.outdoor_pos, reach) >= 0:
 		return _t("hint_x_feather")
-	var hk := s.regions.hum_stone_in_reach(s.outdoor_pos, reach)
-	if hk >= 0 and s.outdoor_pos.distance_to(s.regions.notice_pos("hum_stones")) >= s.outdoor_pos.distance_to(s.regions._hum_pos("hum_stones", hk)):
+	if s.regions.notice_for_x(s.outdoor_pos, reach) != "":
+		return _t("hint_x_read_notice")
+	if s.regions.hum_stone_for_x(s.outdoor_pos, reach) >= 0:
 		return _t("hint_x_hum_stone")
 	var bare := s.hands.bare_site_in_reach(reach)
 	if bare != "":

@@ -3311,6 +3311,10 @@
    "placeholder": true
   },
   {
+   "id": "hint_x_read_notice",
+   "text": "X: read the notice"
+  },
+  {
    "id": "hint_x_note_board",
    "text": "X: read the note board",
    "placeholder": true
