@@ -321,7 +321,7 @@ func _talk_today(person: String) -> void:
 	g.jobs.update()
 	var item := g.ledger.top_item(person)
 	var kind := str(item.get("kind", ""))
-	g._pending_reply = {}
+	_pending_reply = {}
 	if talked_today(person) and kind != "favor_ask" and kind != "piece":
 		_say(person, g.convo.again_line(person))
 		return
@@ -353,7 +353,7 @@ func _talk_today(person: String) -> void:
 				talk["text"] = book[0]
 			else:
 				var lr := g.town.line_row(person)
-				g._pending_reply = lr if lr.has("replies") else {}
+				_pending_reply = lr if lr.has("replies") else {}
 		_:
 			talk["text"] = str(item.get("text", ""))
 	g.ledger.mark_told(person, item)
@@ -375,7 +375,7 @@ func show_row() -> void:
 func cancel_talk() -> void:
 	g.log_event("talk_closed")
 	g.convo.end()
-	g._pending_reply = {}
+	_pending_reply = {}
 	favor_offer = ""
 	_reading_offer = false
 	if not g.slow.scene.is_empty():
@@ -660,7 +660,7 @@ func _chat(person: String) -> void:
 			if extra != "":
 				talk["text"] = str(talk.get("text", "")) + GameSession.PARA + extra
 	content.globals["ranger"] = was_name
-	g._pending_reply = {}
+	_pending_reply = {}
 	g.wellbeing.on_talk(person)
 	g.jobs.event("talk", {"person": person})
 	talk["person"] = person
@@ -723,8 +723,8 @@ func after_talk() -> void:
 			(so[0] as Dictionary)["default"] = true
 		g.ask_choice(str(step["kind"]), str(step["title"]), so)
 		return
-	if not g._pending_reply.is_empty():
-		var r := g._pending_reply
+	if not _pending_reply.is_empty():
+		var r := _pending_reply
 		var p := str(r.get("speaker", ""))
 		g.ask_choice("reply:" + p, str(content.row("townsfolk", p)["name"]), Convo.reply_options(r["replies"]))
 		return
@@ -1043,3 +1043,186 @@ func _give_to(person: String, item: String) -> void:
 ## Esme's reading is no longer on offer (the talk ended).
 func drop_reading_offer() -> void:
 	_reading_offer = false
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+
+
+func _ch_favask(q: Dictionary, o: String) -> void:
+	var p := str(q["arg"]).get_slice(":", 0)
+	var id := str(q["arg"]).get_slice(":", 1)
+	if o == "":
+		cancel_talk()
+		return
+	var said := g.favors.answer(id, o == "yes")
+	if o == "yes":
+		g.tell(content.text("dr_favor_taken"))
+	_say(p, said.get_slice("\"", 1) if said.contains("\"") else said, "happy" if o == "yes" else "neutral")
+
+
+func _ch_spend(q: Dictionary, o: String) -> void:
+	var p: String = q["arg"]
+	var end := g.slow.respond(o) if o != "" else g.slow.skip()
+	if end == "":
+		_spend_beat(p)
+	else:
+		# A finished Spend time ends the conversation.
+		g.convo.end()
+		_say(p, end, "happy")
+
+
+func _ch_pc_card(_q: Dictionary, o: String) -> void:
+	if o == "":
+		return
+	var opts := []
+	for id: String in g.town.met:
+		if content.has("townsfolk", id):
+			opts.append({"id": id, "label": g.shops.first_name(id)})
+	opts.append({"id": "", "label": content.text("talk_bye")})
+	g.ask_choice("pc_to:" + o, content.text("pc_to"), opts)
+
+
+func _ch_research(_q: Dictionary, o: String) -> void:
+	if o == "" and g.convo.active():
+		cancel_talk()
+	if o != "":
+		_say("agnes", g.archive.ask(o))
+
+
+func _ch_gift(q: Dictionary, o: String) -> void:
+	if o != "":
+		give_gift(q["arg"], o)
+	elif g.convo.active():
+		show_row()
+
+
+func _ch_intro_name(q: Dictionary, o: String) -> void:
+	if o == "":
+		cancel_talk()
+		return
+	g.meet.answer_name(q["arg"], o)
+	after_talk()
+
+
+func _ch_reply(q: Dictionary, o: String) -> void:
+	var p := str(q["arg"]).get_slice(":", 0)
+	var r: Dictionary = _pending_reply
+	_pending_reply = {}
+	if o == "":
+		cancel_talk()
+		return
+	for a: Dictionary in r.get("replies", []):
+		if str(a["label"]) == o:
+			if a.has("sets"):
+				g.quill.on_reply_set(p, str(a["sets"]))
+			_say(p, "\"" + str(a["answer"]) + "\"")
+
+
+func _ch_grocer(_q: Dictionary, o: String) -> void:
+	g.convo.last_line = ""
+	if o == "shop":
+		open_shop_list("grocery")
+
+
+## Phase 4, step 5: the shops. "close" asks the list to shut.
+func _ls_shop(q: Dictionary, o: String) -> String:
+	var place: String = q["arg"]
+	match o:
+		"talk":
+			var who := g.shops.keeper(place)
+			if MooseBeaver.is_staff(who):
+				g.mb.talk(who)
+				return "close"
+			# 0.10.29: "Talk" picked from the counter's menu talks; it
+			# never gives what's in hand.
+			_talk_to(who, true)
+			return "close"
+		"buy":
+			return "buy:" + place
+		"sell":
+			return "sell:" + place
+		"catalog":
+			if not g.jobs.unlocks.has("catalog"):
+				g.tell(content.text("jt_catalog_locked"))
+				return "close"
+			return "catalog"
+		"home":
+			return "home"
+		"tip":
+			g.mb.tip()
+			return ""
+		"postcard":
+			send_postcard()
+			return "close"
+		"skillbooks":
+			_say("hester", g.quill.skill_pointer())
+			return "close"
+	return ""
+
+
+func _ls_buy_sell(q: Dictionary, o: String) -> String:
+	var place: String = q["arg"]
+	if o == "back":
+		return "shop:" + place
+	var how := o.get_slice(":", 0)
+	var item := o.get_slice(":", 1)
+	if how == "sell":
+		g.shops.sell(place, item)
+	else:
+		g.shops.buy(place, how, item)
+		# 0.10.31: a meal taken in plays as a vignette; the list closes.
+		if how == "here" and g.pastimes.is_active():
+			return "close"
+	return ""
+
+
+func _ls_books(_q: Dictionary, o: String) -> String:
+	var text := g.shops.read_book(o)
+	if text != "":
+		g.show_note(text)
+		# Hester and Books: the reading room rests a little.
+		if g.town_inside == Archive.PLACE:
+			g.archive.on_read()
+	return "close"
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+var _pending_reply: Dictionary = {}  # a chat line's quick reply, offered once it's read
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := g.choices
+	var l := g.lists
+	var wallet := func() -> String: return "  ·  %dg" % g.park.money.wallet
+	c.add("row", "convo", func(q: Dictionary, o: String) -> void: answer_row(q["arg"], o))
+	c.add("favask", "favors", _ch_favask)
+	c.add("talk", "talking", func(q: Dictionary, o: String) -> void: answer_talk(q["arg"], o))
+	c.add("spend", "slow", _ch_spend)
+	c.add("pc_card", "slow", _ch_pc_card)
+	c.add("pc_to", "slow", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			g.tell(g.slow.post(q["arg"], o)))
+	c.add("callin", "slow", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			g.tell(g.slow.call_in(o)))
+	c.add("research", "archive", _ch_research)
+	c.add("oldmaps", "archive", func(_q: Dictionary, o: String) -> void:
+		if o.begins_with("oldmap:"):
+			g.tell(g.archive.study(o.substr(7))))
+	c.add("gift", "town", _ch_gift)
+	c.add("intro_name", "meet", _ch_intro_name)
+	c.add("reply", "quill", _ch_reply)
+	c.add("mb_usual", "mb", func(_q: Dictionary, o: String) -> void: g.mb.answer_usual(o))
+	c.add("grocer", "shops", _ch_grocer)
+	l.add("shop", "shops", _ls_shop, func(q: Dictionary) -> Array: return g.shops.menu_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("buy", "shops", _ls_buy_sell, func(q: Dictionary) -> Array: return g.shops.buy_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title_buy", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("sell", "shops", _ls_buy_sell, func(q: Dictionary) -> Array: return g.shops.sell_options(q["arg"]),
+		func(q: Dictionary) -> String: return content.text("shop_title_sell", {"name": content.row("town_places", q["arg"])["name"]}) + wallet.call())
+	l.add("books", "shops", _ls_books, func(_q: Dictionary) -> Array: return g.shops.book_options(),
+		func(_q: Dictionary) -> String: return content.text("books_title"))

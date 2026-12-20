@@ -78,7 +78,7 @@ func setup(s: GameSession) -> void:
 	r = _row()
 	_btn(r, "Low spell", func() -> void: session.wellbeing.debug_low_spell())
 	_btn(r, "Slow day now", func() -> void: session.wellbeing.debug_slow_day())
-	_btn(r, "Pass time (T)", func() -> void: session.request_pastime())
+	_btn(r, "Pass time (T)", func() -> void: session.home_life.request_pastime())
 
 	r = _row()
 	_hour = _spin(r, 6, 26, 6)

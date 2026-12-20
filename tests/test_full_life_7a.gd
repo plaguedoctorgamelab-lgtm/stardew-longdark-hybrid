@@ -297,7 +297,7 @@ func test_a_missed_meal_never_causes_collapse(t: TestCase) -> void:
 	for i in 3:
 		_live(s, 0, 0, [], 1320)
 	t.equal(s.needs.energy, s.needs.max_energy(), "a night's sleep refills as ever")
-	t.check(s.collapse_count == 0, "no collapse from skipped meals")
+	t.check(s.rest.collapse_count == 0, "no collapse from skipped meals")
 	t.check(e > 0.0, "energy as before")
 
 
@@ -307,7 +307,7 @@ func test_collapse_counts_as_poor_sleep_and_costs_the_same(t: TestCase) -> void:
 	for g: GameSession in [s, j]:
 		g.park.money.wallet = 200
 		g.needs.set_values(0.0, g.needs.warmth)
-		g._check_collapse()
+		g.rest._check_collapse()
 	t.equal(s.park.money.wallet, j.park.money.wallet, "the rescue costs the same in both ways to play")
 	t.check(bool(s.wellbeing.days[-1]["f"]["collapsed"]), "it counts as a poor night")
 	t.check(float(s.wellbeing.days[-1]["score"]["body"]) < 0.0, "Body feels it")

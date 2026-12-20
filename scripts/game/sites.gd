@@ -453,3 +453,25 @@ func sites_from_dict(sd: Dictionary) -> void:
 ## The land changed: the trail reach is worked out again when next asked.
 func reach_changed() -> void:
 	_reach_cache.clear()
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+func _cf_open_site(_q: Dictionary, yes: bool) -> void:
+	var site := g.hands.take_pending_site()
+	if yes:
+		open_site(site)
+	else:
+		g.enter_building(content.row("sites", site)["structure"])
+
+
+## The sites found and opened, for a save.
+func sites_to_dict() -> Dictionary:
+	return {"found": sites_found.keys(), "open": sites_open.keys()}
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var cf := g.confirms
+	cf.add("open_site", "sites", _cf_open_site)

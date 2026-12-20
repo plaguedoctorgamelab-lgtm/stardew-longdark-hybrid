@@ -168,3 +168,178 @@ func answer_festival(kind: String, option: String) -> void:
 		var a := g.festivals.activity()
 		if a.has("kind"):
 			g.ask_choice(str(a["kind"]), str(a["title"]), a["options"])
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+var _pastime_pick: String = ""
+
+
+## C with a book: read that book, if it can be read here, for as long as
+## chosen. Says why not otherwise.
+func read_book_item(item: String) -> void:
+	var id := g.pastimes.book_of_item(item)
+	if id == "":
+		return
+	if g.pastimes.finished_books.has(id):
+		g.tell(content.text("pt_book_finished_already", {"book": content.row("ranger_books", id)["title"]}))
+		return
+	g.pastimes.prefer_book = id
+	var why := g.pastimes.problem("read")
+	if why != "":
+		g.tell(content.text("pt_cant_read_here", {"why": content.text(why)}))
+		return
+	_pastime_pick = "read"
+	g.ask_choice("pastime_len", content.text("pt_how_long", {"what": content.text("pt_read_book", {"book": content.row("ranger_books", id)["title"]})}), g.pastimes.length_options())
+
+
+## Asks how long for one pastime (the gate campground's fire).
+func request_pastime_id(id: String) -> void:
+	if g.pastimes.is_active():
+		return
+	var why := g.pastimes.problem(id)
+	if why != "":
+		g.tell(content.text("msg_gc_sit_none") if id == "sit_gate_fire" else content.text("pt_cant_now"))
+		return
+	_pastime_pick = id
+	g.ask_choice("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + id)}), g.pastimes.length_options())
+
+
+## Phase 7b: T, pass some time quietly: what can be done here and now.
+func request_pastime() -> void:
+	if g.pastimes.is_active():
+		return
+	var opts := g.pastimes.options()
+	if opts.is_empty() or not bool((opts[0] as Dictionary).get("enabled", true)):
+		g.tell(content.text("pt_nothing_here"))
+		return
+	g.ask_choice("pastime", content.text("pt_title"), opts)
+
+
+## Phase 7b: a job done: a short line in A full life, and a moment.
+func _on_job_done_7b(key: String) -> void:
+	g.pastimes.moment("job", {"job": str(g.jobs.def(key).get("name", ""))})
+	var l := g.wellbeing.completion_line()
+	if l != "" and g.wellbeing.is_full() and g.park.visitors_in_park() > 0 and randf() < tuning.num("people.meaning_chance"):
+		l = g.wellbeing.pick("completion_meaning", "any")
+	if l != "":
+		g.tell(l)
+
+
+## Phase 7b: cooking at a fire: a little time in A full life, the cooking
+## hobby, and a moment for the journal.
+func _cooked_7b(r: Dictionary) -> void:
+	var item := str(r["result"]["item"])
+	if not content.has("foods", item):
+		return
+	if g.wellbeing.is_full():
+		g.pass_minutes(tuning.integer("pastimes.cook_meal_minutes" if bool(content.row("foods", item).get("meal", false)) else "pastimes.cook_minutes"))
+	g.pastimes.moment("meal_made", {"meal": content.item_name(item).to_lower()})
+	var h := g.pastimes.try_hobby("cooking")
+	if h != "":
+		g.message.emit.call_deferred(h)
+
+
+func _cf_friends(q: Dictionary, yes: bool) -> void:
+	if yes and g.life.end_dating(q["arg"]):
+		g.tell(content.text("romance_friends", {"name": g.shops.first_name(q["arg"])}))
+
+
+func _ch_pastime(_q: Dictionary, o: String) -> void:
+	_pastime_pick = o
+	if o != "":
+		g.ask_choice("pastime_len", content.text("pt_how_long", {"what": content.text("pt_" + o)}), g.pastimes.length_options())
+
+
+func _ch_pastime_len(_q: Dictionary, o: String) -> void:
+	if o != "" and _pastime_pick != "":
+		if not g.pastimes.begin(_pastime_pick, g.pastimes.minutes_for(o)):
+			g.tell(content.text("pt_cant_now"))
+	_pastime_pick = ""
+
+
+func _ls_fstall(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "close"
+	g.festivals.buy(o.get_slice(":", 1))
+	return ""
+
+
+func _ls_home(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "shop:carpentry"
+	var up := o.get_slice(":", 1)
+	var why := g.home.order(up)
+	if why == "home_cant_afford":
+		g.tell(g.home.order_problem_text(up))
+	elif why != "":
+		g.tell(content.text(why))
+	else:
+		g.tell(content.text("home_ordered", {"name": content.text("home_" + up)}))
+		g.structures.changed.emit(Home.STATION)
+	return ""
+
+
+func _ls_yr_stall(_q: Dictionary, o: String) -> String:
+	if o == "back":
+		return "close"
+	g.year.stall_sell(o)
+	return "yr_stall"
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var cf := g.confirms
+	var c := g.choices
+	var l := g.lists
+	var wallet := func() -> String: return "  ·  %dg" % g.park.money.wallet
+	cf.add("yr_answer", "year", func(_q: Dictionary, yes: bool) -> void: g.year.answer_light(yes))
+	cf.add("fest_leave", "festivals", func(_q: Dictionary, yes: bool) -> void:
+		if yes:
+			g.festivals.leave()
+		else:
+			g.festivals.stay())
+	cf.add("fortune", "fortune", func(_q: Dictionary, yes: bool) -> void:
+		if yes:
+			read_fortune())
+	cf.add("friends", "life", _cf_friends)
+	c.add("fest", "festivals", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			answer_festival(q["kind"], o))
+	c.add("pet", "pet", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			g.pet.choose(o))
+	c.add("pastime", "pastimes", _ch_pastime)
+	c.add("pastime_len", "pastimes", _ch_pastime_len)
+	l.add("fstall", "festivals", _ls_fstall, func(_q: Dictionary) -> Array: return g.festivals.stall_options(),
+		func(_q: Dictionary) -> String: return content.text("fest_stall_title") + wallet.call())
+	l.add("home", "home", _ls_home, func(_q: Dictionary) -> Array: return g.home.order_options(),
+		func(_q: Dictionary) -> String: return content.text("home_menu") + wallet.call())
+	l.add("yr_stall", "year", _ls_yr_stall, func(_q: Dictionary) -> Array: return g.year.stall_options(),
+		func(_q: Dictionary) -> String: return content.text("town_saturday_title") + wallet.call())
+
+
+# --- a day off and the work's time, Phase 7 (O3c piece c2, from GameSession) ---
+
+
+
+func _say_turn_back() -> void:
+	var tb := g.wellbeing.turn_back_line()
+	if tb != "":
+		g.tell(tb)
+
+
+## Phase 7: work out in the park on a day off is turned down with a line.
+## True when it is.
+func _day_off_refuses() -> bool:
+	var r := g.wellbeing.work_refusal()
+	if r == "":
+		return false
+	g.tell(r)
+	return true
+
+
+## A piece of work's time: Phase 7's Mind and fresh focus (A full life only).
+func work_minutes(minutes: int) -> void:
+	g.pass_minutes(g.wellbeing.work_minutes(minutes))

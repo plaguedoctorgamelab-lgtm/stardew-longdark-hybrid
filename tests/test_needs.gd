@@ -161,7 +161,7 @@ func test_blizzard_drains_full_warmth_in_under_two_hours(t: TestCase) -> void:
 		s.debug.set_time(start)
 		s.debug.set_needs(270, 100)
 		var steps := 0
-		while s.collapse_count == 0 and steps < 50:
+		while s.rest.collapse_count == 0 and steps < 50:
 			s.weather.today.assign(["blizzard", "blizzard", "blizzard"])
 			s.clock.advance_step()
 			steps += 1
@@ -190,7 +190,7 @@ func _collapse_case(t: TestCase, how: String) -> void:
 		"late":
 			s.debug.set_time(1550)
 			s.clock.advance_step()
-	t.equal(s.collapse_count, 1, "%s causes a collapse" % how)
+	t.equal(s.rest.collapse_count, 1, "%s causes a collapse" % how)
 	t.equal(s.clock.day, day + 1, "%s: wakes the next day" % how)
 	t.equal(s.clock.minute, 600, "%s: wakes at 10:00" % how)
 	t.equal(s.needs.energy, 135.0, "%s: half energy" % how)
@@ -214,19 +214,19 @@ func test_collapse_at_two_am(t: TestCase) -> void:
 func test_collapse_wakes_in_nearer_bed(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("cabin")
-	t.equal(s.nearest_bed(), "ranger_station", "a broken cabin is not a valid bed")
+	t.equal(s.rest.nearest_bed(), "ranger_station", "a broken cabin is not a valid bed")
 	for st in ["door", "walls", "roof", "window"]:
 		s.debug.cabin_step(st, true)
-	t.equal(s.nearest_bed(), "test_cabin", "the repaired cabin is nearer")
+	t.equal(s.rest.nearest_bed(), "test_cabin", "the repaired cabin is nearer")
 	s.debug.teleport("fork")
 	var fork := s.outdoor_pos
 	var to_station := fork.distance_to(s.door_front("ranger_station"))
 	var to_cabin := fork.distance_to(s.door_front("test_cabin"))
-	t.equal(s.nearest_bed(), "test_cabin" if to_cabin < to_station else "ranger_station", "nearer bed from the fork")
+	t.equal(s.rest.nearest_bed(), "test_cabin" if to_cabin < to_station else "ranger_station", "nearer bed from the fork")
 	s.debug.teleport("cabin")
 	var texts := []
-	s.collapsed.connect(func(text: String) -> void: texts.append(text))
-	s.collapse()
+	s.rest.collapsed.connect(func(text: String) -> void: texts.append(text))
+	s.rest.collapse()
 	t.equal(s.location, "test_cabin", "woke in the cabin")
 	t.equal(texts.size(), 1, "a message says who found the ranger")
 	t.check(str(texts[0]).length() > 10, "rescue message has text")

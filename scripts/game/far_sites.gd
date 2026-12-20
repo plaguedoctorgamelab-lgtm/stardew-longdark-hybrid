@@ -1217,3 +1217,12 @@ func from_dict(d: Dictionary) -> void:
 	_phase = ""
 	_last_minute = -1
 	_water = {}
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := s().choices
+	c.add("far", "far", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			on_choice(q["kind"], o))

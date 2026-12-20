@@ -12,7 +12,7 @@ func _walk(s: GameSession, pts: PackedVector2Array) -> int:
 	var frames := 0
 	var i := 1
 	s.outdoor_pos = pts[0] if s.outdoor_pos.distance_to(pts[0]) > 3.0 else s.outdoor_pos
-	while i < pts.size() and frames < 200000 and s.collapse_count == 0:
+	while i < pts.size() and frames < 200000 and s.rest.collapse_count == 0:
 		var to := pts[i] - s.outdoor_pos
 		if to.length() < 0.3:
 			i += 1
@@ -41,7 +41,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	s.weather.today = ["clear", "rain", "storm"]
 	var morning_energy := s.needs.energy
 	var frames := _walk(s, s.world.route("cabin"))
-	t.equal(s.collapse_count, 0, "reached the cabin without collapsing")
+	t.equal(s.rest.collapse_count, 0, "reached the cabin without collapsing")
 	t.check(s.outdoor_pos.distance_to(s.door_front("test_cabin")) < 1.0, "standing at the cabin door")
 	var minutes := s.clock.minute - 360
 	print("        reached the cabin at %s after %d frames (%.0f real seconds); energy %.0f -> %.0f, warmth %.0f, weather %s" % [s.clock.time_text(), frames, frames * DT, morning_energy, s.needs.energy, s.needs.warmth, s.current_weather()])
@@ -88,7 +88,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	var back := s.world.route("cabin")
 	back.reverse()
 	_walk(s, back)
-	t.equal(s.collapse_count, 0, "walked home without collapsing")
+	t.equal(s.rest.collapse_count, 0, "walked home without collapsing")
 	t.check(s.outdoor_pos.distance_to(s.world.spawn("station")) < 2.0, "back at the station")
 	var traced := s.map.traced.count(1) + s.map.pending_trace.count(1)
 	print("        home at %s; traced %d tiles; %.1f%% of the map revealed" % [s.clock.time_text(), traced, s.map.percent_revealed()])
@@ -97,7 +97,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	t.check(s.map.percent_revealed() > 0.0, "part of the map is filled in")
 	# Quit and reload: everything as it was left.
 	t.check(s.enter_building("ranger_station"), "home")
-	s.request_sleep()
+	s.rest.request_sleep()
 	s.answer_confirm(true)
 	var saved := s.to_dict()
 	var again := GameSession.new()
@@ -125,7 +125,7 @@ func test_shortcut_in_fog(t: TestCase) -> void:
 	var goal := s.door_front("test_cabin")
 	var frames := 0
 	var i := 0
-	while i < path.size() and frames < 60 * 600 and s.collapse_count == 0:
+	while i < path.size() and frames < 60 * 600 and s.rest.collapse_count == 0:
 		var target := Vector2(path[i]) + Vector2(0.5, 0.5)
 		var to := target - s.outdoor_pos
 		if to.length() < 0.2:
@@ -141,8 +141,8 @@ func test_shortcut_in_fog(t: TestCase) -> void:
 	t.check(off_trail > path.size() * 0.8, "the shortcut is mostly off the trail")
 	t.check(frames * DT < 147.0 - 105.0 + 168.0 - 105.0, "the shortcut is quicker than the trail round by the fork (%.0f s)" % (frames * DT))
 	var arrived := s.outdoor_pos.distance_to(goal) <= 1.0
-	print("        shortcut: %s after %.0f real seconds (%d game minutes)" % ["arrived" if arrived else ("rescued" if s.collapse_count > 0 else "still walking"), frames * DT, frames * DT / 7.0 * 10.0])
-	t.check(arrived or s.collapse_count > 0, "found the way to the cabin or was rescued")
+	print("        shortcut: %s after %.0f real seconds (%d game minutes)" % ["arrived" if arrived else ("rescued" if s.rest.collapse_count > 0 else "still walking"), frames * DT, frames * DT / 7.0 * 10.0])
+	t.check(arrived or s.rest.collapse_count > 0, "found the way to the cabin or was rescued")
 	t.check(s.map.has_pending() or s.map.is_traced(s.ranger_tile()), "the walk in fog was recorded")
 
 

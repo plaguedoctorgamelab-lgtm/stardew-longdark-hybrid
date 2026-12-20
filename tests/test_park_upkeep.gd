@@ -178,7 +178,7 @@ func test_unfound_party_turns_up_at_6(t: TestCase) -> void:
 	var p := s.park.spawn("day_hiker", 2)
 	s.park.advance_to(540.0)
 	s.debug.lose_party()
-	s.sleep()
+	s.rest.sleep()
 	t.check(s.park.party(int(p["id"])).is_empty(), "home safe by morning")
 	t.check(s.park.lost.is_empty(), "nobody lost")
 
@@ -288,7 +288,7 @@ func test_unattended_month(t: TestCase) -> void:
 		t.check(s.park.visitors_in_park() <= 80, "day %d: under the cap" % i)
 	t.check(low >= 0, "the wallet never below zero")
 	t.check(s.park.letters.size() >= 4, "four weekly reports")
-	t.check(s.collapse_count == 0, "nothing failed")
+	t.check(s.rest.collapse_count == 0, "nothing failed")
 
 
 func test_debug_panel_hides_spoiler_pads(t: TestCase) -> void:

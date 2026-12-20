@@ -59,7 +59,7 @@ func _survey_conditions_ok() -> String:
 
 
 func start_survey() -> bool:
-	if g._day_off_refuses():
+	if g.home_life._day_off_refuses():
 		return false
 	var why := _survey_conditions_ok()
 	if why != "":
@@ -130,9 +130,9 @@ func map_location(landmark_id: String) -> void:
 	g.needs.spend(tuning.num("energy.map_location") * g.skills.energy_for("map_location"))
 	g.skills.act("map_location")
 	g.tell(content.text("msg_map_location", {"name": content.text(row["name"])}))
-	g.work_minutes(tuning.integer("map.location_minutes"))
+	g.home_life.work_minutes(tuning.integer("map.location_minutes"))
 	g._update_trace()
-	g._check_collapse()
+	g.rest._check_collapse()
 
 
 ## No survey under way (a new game, a load, a collapse).

@@ -345,7 +345,7 @@ func answer(option_id: String) -> void:
 	var g := s()
 	match option_id:
 		"sit":
-			g.request_pastime_id("sit_gate_fire")
+			g.home_life.request_pastime_id("sit_gate_fire")
 		"cook":
 			if fire_lit():
 				g.cooking_opened.emit()
@@ -378,7 +378,7 @@ func clear_ash() -> void:
 	var g := s()
 	ash = false
 	ash_load = 0
-	g.work_minutes(20)
+	g.home_life.work_minutes(20)
 	g.message.emit(g.content.text("msg_gc_ash_cleared"))
 	g.jobs.event("clear_ash", {})
 	g.park.changed.emit()

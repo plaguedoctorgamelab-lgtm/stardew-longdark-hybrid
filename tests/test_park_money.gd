@@ -47,14 +47,14 @@ func test_cant_spend_what_is_not_there(t: TestCase) -> void:
 
 func test_rescue_fee(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.collapse()
+	s.rest.collapse()
 	t.equal(s.park.money.wallet, 450, "10% of $500 taken")
 	s.debug.money(5000)
 	var before := s.park.money.wallet
-	s.collapse()
+	s.rest.collapse()
 	t.equal(before - s.park.money.wallet, 250, "no more than $250")
 	s.debug.money(-s.park.money.wallet)
-	s.collapse()
+	s.rest.collapse()
 	t.equal(s.park.money.wallet, 0, "nothing from an empty wallet")
 
 
@@ -64,7 +64,7 @@ func test_ledger_matches_wallet(t: TestCase) -> void:
 	s.park.order("planks")
 	for i in 40:
 		s.debug.skip_day()
-	s.collapse()
+	s.rest.collapse()
 	var m := s.park.money
 	t.equal(m.opening + m.ledger_sum(), m.wallet, "the ledger adds up to the wallet")
 	t.check(s.park.ledger_lines().size() > 4, "the ledger page has lines")

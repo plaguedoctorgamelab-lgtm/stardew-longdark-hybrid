@@ -30,7 +30,7 @@ func test_the_second_list_stays_open(t: TestCase) -> void:
 	cs.chosen.connect(func(k: String, id: String) -> void: s.answer_choice(k, id))
 	s.enter_building(Home.STATION)
 	s.clock.minute = 19 * 60
-	s.request_pastime()
+	s.home_life.request_pastime()
 	t.equal(cs.kind, "pastime", "T opens the pass-time list")
 	cs._pick(str(s.pastimes.options()[0]["id"]))
 	t.equal(cs.kind, "pastime_len", "choosing opens how long")
@@ -49,7 +49,7 @@ func test_a_book_in_hand_can_be_read(t: TestCase) -> void:
 	s.clock.minute = 19 * 60
 	var asked := []
 	s.choice_requested.connect(func(k: String, _title: String, _o: Array) -> void: asked.append(k))
-	s.read_book_item(str(row["item"]))
+	s.home_life.read_book_item(str(row["item"]))
 	t.equal(asked, ["pastime_len"], "C with a book asks how long (#82)")
 	t.equal(s.pastimes.prefer_book, str(row["id"]), "and that book is the one read")
 	t.equal(s.pastimes.book_to_read(), str(row["id"]), "the reading picks it")

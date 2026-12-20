@@ -734,3 +734,13 @@ func from_dict(d: Dictionary) -> void:
 	reported = {}
 	for k: Variant in d.get("reported", []):
 		reported[str(k)] = true
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := s().choices
+	for verb: String in ["rg_radio", "rg_vehicle"]:
+		c.add(verb, "regions", func(q: Dictionary, o: String) -> void:
+			if o != "":
+				on_choice(q["kind"], o))

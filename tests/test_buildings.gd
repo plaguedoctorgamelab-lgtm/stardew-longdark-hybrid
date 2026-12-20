@@ -58,10 +58,10 @@ func test_shelf_stocked_at_start_then_by_orders(t: TestCase) -> void:
 	t.equal(shelf.count("planks"), 10, "shelf stocked at the start")
 	shelf.remove("planks", 10)
 	t.equal(shelf.count("planks"), 0, "planks taken")
-	s.sleep()
+	s.rest.sleep()
 	t.equal(shelf.count("planks"), 0, "no free planks next morning")
 	t.equal(s.park.order("planks"), "", "a plank ordered from the catalog")
-	s.sleep()
+	s.rest.sleep()
 	t.equal(shelf.count("planks"), 1, "it is on the shelf the next morning")
 
 
@@ -180,7 +180,7 @@ func test_progress_persists_and_cabin_opens_last(t: TestCase) -> void:
 	s.hands.hammer()
 	# Leave and come back another day: progress kept.
 	s.debug.teleport("station")
-	s.sleep()
+	s.rest.sleep()
 	s.debug.teleport("cabin")
 	t.equal(int(s.structures.progress["test_cabin"]["door"]), 1, "progress kept between visits")
 	var opened_at := -1
@@ -226,7 +226,7 @@ func test_sleep_advances_and_saves(t: TestCase) -> void:
 	t.equal(s.pending_confirm, "sleep", "the bed asks for confirmation")
 	s.answer_confirm(false)
 	t.equal(s.clock.day, day, "saying no does nothing")
-	s.request_sleep()
+	s.rest.request_sleep()
 	s.answer_confirm(true)
 	t.equal(s.clock.day, day + 1, "next day")
 	t.equal(s.clock.minute, 360, "wakes at 6:00")

@@ -423,7 +423,7 @@ func _interact_inside() -> void:
 			if g.park_work.bed_taken(g.location):
 				g.tell(content.text("msg_cabin_booked_note", {"party": g.park.booked_by}))
 				return
-			g.request_sleep()
+			g.rest.request_sleep()
 		"catalog":
 			g.park_work.open_catalog()
 		"staff_board":
@@ -566,7 +566,7 @@ func work_job_spot(id: String, sure: bool = false) -> void:
 	var text := g.jobs.work_spot(id)
 	if text != "":
 		g.tell(text)
-	g._check_collapse()
+	g.rest._check_collapse()
 
 
 ## Uses the held item.
@@ -617,7 +617,7 @@ func use_item() -> void:
 		return
 	# A book in hand: read it, choosing how long (tracker #82, #90, #91).
 	if item != "" and str(content.row("items", item).get("kind", "")) == "book":
-		g.read_book_item(item)
+		g.home_life.read_book_item(item)
 		return
 	# Decorating the station (Phase 4b): set down, pick up, move.
 	if (g.location == Home.STATION or g.shelter_homes.has(g.location)) and (item == "" or content.has("furniture", item) or not g.home_life.home_here().carrying.is_empty()):
@@ -755,7 +755,7 @@ func meal_eaten(item: String, food: Dictionary) -> String:
 
 
 func hammer() -> Dictionary:
-	if g._day_off_refuses():
+	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
 	if not g.is_indoors():
 		# A sign or cairn in reach, not only the tile in front (tracker #56).
@@ -790,10 +790,44 @@ func hammer() -> Dictionary:
 		g.tell(content.text("msg_repair_step_done", {"step": step_name}))
 	else:
 		g.tell(content.text("msg_repair_progress", {"step": step_name, "done": res["done"], "total": res["total"]}))
-	g.work_minutes(tuning.integer("repair.minutes_per_action"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("repair.minutes_per_action"))
+	g.rest._check_collapse()
 	return res
 
 
 static func is_drink(item: String) -> bool:
 	return item in GameSession.DRINKS
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+func _ch_cooked_full(q: Dictionary, o: String) -> void:
+	var item: String = q["arg"]
+	if o == "eat" and g.crafting.bench_box() != null:
+		eat(item, g.crafting.bench_box())
+	elif g.crafting.bench_box() != null:
+		g.tell(content.text("msg_crafted_to_box", {"item": content.item_name(item).to_lower()}))
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var cf := g.confirms
+	var c := g.choices
+	cf.add("build_spot", "jobs", func(q: Dictionary, yes: bool) -> void:
+		if yes:
+			work_job_spot(q["arg"], true))
+	c.add("cooked_full", "food", _ch_cooked_full)
+	c.add("specialty", "skills", func(q: Dictionary, o: String) -> void:
+		if o != "":
+			g.skills.choose_specialty(q["arg"].get_slice(":", 0), o))
+	c.add("pantry", "food", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			g.food.answer(o))
+
+
+## The site the "open it?" question was about, and it is asked no more.
+func take_pending_site() -> String:
+	var site := _pending_site
+	_pending_site = ""
+	return site

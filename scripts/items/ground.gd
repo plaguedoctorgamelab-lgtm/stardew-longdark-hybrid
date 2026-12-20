@@ -147,3 +147,8 @@ func add_to_pile(t: Vector2i, item: String, n: int) -> void:
 		piles[t] = Inventory.new(content, tuning.integer("storage.pile_slots"))
 	piles[t].add(item, n)
 	piles_changed.emit()
+
+
+## The piles, for a save: [x, y, items].
+func piles_to_list() -> Array:
+	return piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()])

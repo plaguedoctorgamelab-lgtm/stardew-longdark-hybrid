@@ -282,13 +282,13 @@ func craft(recipe_id: String) -> bool:
 	_hold_ideas = false
 	if r["station"] == "fire":
 		g.skills.act("cook")
-		g._cooked_7b(r)
+		g.home_life._cooked_7b(r)
 		g.food.on_cooked(r)
 	elif r["station"] == "workbench":
 		g.skills.act("workbench")
 	_check_ideas()
-	g.work_minutes(tuning.integer("crafting.minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("crafting.minutes"))
+	g.rest._check_collapse()
 	if _cooked_full != "":
 		var item := _cooked_full
 		_cooked_full = ""
@@ -543,3 +543,20 @@ func have_idea(id: String) -> void:
 ## its find first).
 func hold_ideas(on: bool) -> void:
 	_hold_ideas = on
+
+
+## Crafting's part of a save's "living" block (the rest is Forage's, Skills'
+## and the wake list).
+func living_to_dict() -> Dictionary:
+	return {
+		"recipes": recipes_known.keys(),
+		"ideas": ideas_had.keys(),
+		"pack_frame": pack_frame,
+		"expedition_pack": expedition_pack,
+		"kits": kits_set.keys(),
+	}
+
+
+## The bench's boxes, for a save: [id, items].
+func boxes_to_list() -> Array:
+	return bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()])

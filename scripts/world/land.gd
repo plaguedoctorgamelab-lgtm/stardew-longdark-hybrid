@@ -77,7 +77,7 @@ func _set_chopped(t: Vector2i, day: int) -> void:
 func chop() -> Dictionary:
 	if g.is_indoors():
 		return {"ok": false}
-	if g._day_off_refuses():
+	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
 	if not g.backpack.has("axe"):
 		g.tell(content.text("msg_chop_need_axe"))
@@ -95,8 +95,8 @@ func chop() -> Dictionary:
 	g.tell(content.text("msg_chopped", {"n": n}))
 	if left > 0:
 		left = g.ground.to_ground("firewood", left)
-	g.work_minutes(tuning.integer("axe.minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("axe.minutes"))
+	g.rest._check_collapse()
 	return {"ok": true, "tile": t, "firewood": n}
 
 
@@ -232,7 +232,7 @@ func _set_cleared(origin: Vector2i, id: String, on: bool) -> void:
 ## One action on the obstacle in reach. Each obstacle needs its own tool and
 ## takes its set number of actions, each costing time and energy.
 func clear_obstacle() -> Dictionary:
-	if g._day_off_refuses():
+	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
 	var ob := obstacle_in_reach()
 	if ob.is_empty():
@@ -274,8 +274,8 @@ func clear_obstacle() -> Dictionary:
 	if ob["id"] == "brush":
 		minutes = g.skills.value("brush_minutes", minutes)
 	if minutes > 0.0:
-		g.work_minutes(roundi(minutes))
-	g._check_collapse()
+		g.home_life.work_minutes(roundi(minutes))
+	g.rest._check_collapse()
 	return {"ok": true, "id": ob["id"], "origin": origin, "done": done, "total": total, "cleared": finished}
 
 
@@ -307,7 +307,7 @@ func _set_dug(t: Vector2i, on: bool) -> void:
 func dig() -> Dictionary:
 	if g.is_indoors():
 		return {"ok": false}
-	if g._day_off_refuses():
+	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
 	if not g.backpack.has("shovel"):
 		g.tell(content.text("msg_dig_need_shovel"))
@@ -317,7 +317,7 @@ func dig() -> Dictionary:
 	if g.park.diggings.has(t):
 		g.park.fill_digging(t)
 		g.tell(content.text("msg_badger_dig_filled"))
-		g.work_minutes(tuning.integer("trail.minutes"))
+		g.home_life.work_minutes(tuning.integer("trail.minutes"))
 		return {"ok": true, "tiles": [t]}
 	# Something buried here comes up first.
 	if g.forage.magic_at(t) != "" and g.forage.has_magic(t, g.clock.absolute_day(), g.forage.forage_ctx()):
@@ -331,8 +331,8 @@ func dig() -> Dictionary:
 		g.needs.spend(tuning.num("trail.energy") * g.skills.value("dig_energy", 1.0) * g.skills.energy_for("dig_tile"))
 		g.skills.act("dig_tile", wide.size())
 		g.tell(content.text("fb_widened"))
-		g.work_minutes(tuning.integer("trail.minutes"))
-		g._check_collapse()
+		g.home_life.work_minutes(tuning.integer("trail.minutes"))
+		g.rest._check_collapse()
 		return {"ok": true, "tiles": wide}
 	for i in g.forage.dig_tiles():
 		if not can_dig(t):
@@ -346,15 +346,15 @@ func dig() -> Dictionary:
 	g.needs.spend(tuning.num("trail.energy") * g.skills.value("dig_energy", 1.0) * g.skills.energy_for("dig_tile"))
 	g.skills.act("dig_tile", made.size())
 	g.tell(content.text("msg_dug"))
-	g.work_minutes(tuning.integer("trail.minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("trail.minutes"))
+	g.rest._check_collapse()
 	return {"ok": true, "tiles": made}
 
 
 ## Lays a stretch of boardwalk on the faced tile, on boggy ground or shallows.
 ## It counts as trail.
 func lay_boardwalk() -> bool:
-	if g.is_indoors() or g._day_off_refuses():
+	if g.is_indoors() or g.home_life._day_off_refuses():
 		return false
 	var t := g.ranger_tile() + g.facing_vector()
 	var on: Array = tuning.value("trail.boardwalk_on")
@@ -367,8 +367,8 @@ func lay_boardwalk() -> bool:
 	g.needs.spend(tuning.num("trail.boardwalk_energy") * g.skills.energy_for("boardwalk"))
 	g.skills.act("boardwalk")
 	g.tell(content.text("msg_boardwalk_laid"))
-	g.work_minutes(tuning.integer("trail.boardwalk_minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("trail.boardwalk_minutes"))
+	g.rest._check_collapse()
 	return true
 
 
@@ -381,3 +381,16 @@ func _set_boardwalk(t: Vector2i, on: bool) -> void:
 		world.set_ground(t, "")
 	g.map.touch(t)
 	g.land_changed_at(t)
+
+
+## The trees felled, for a save: [x, y, days left].
+func chopped_to_list() -> Array:
+	return chopped.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, chopped[t]])
+
+
+## Every felled tree stands again, then the save's are felled ([] for a new game).
+func chopped_from_list(list: Array) -> void:
+	for t: Vector2i in chopped.keys():
+		_set_chopped(t, -1)
+	for e: Array in list:
+		_set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))

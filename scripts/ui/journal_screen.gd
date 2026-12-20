@@ -96,7 +96,7 @@ func close() -> void:
 		session.people.year_page_due = false
 	if kind == "evening":
 		visible = false
-		session.finish_evening(_chosen.duplicate())
+		session.rest.finish_evening(_chosen.duplicate())
 		closed.emit()
 		return
 	visible = false

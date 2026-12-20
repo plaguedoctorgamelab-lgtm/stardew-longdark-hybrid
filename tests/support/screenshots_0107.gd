@@ -42,7 +42,7 @@ func _run() -> void:
 	await _shot("1_station_rain")
 	# Pass some time: the how-long list now stays up (#89).
 	s.clock.minute = 18 * 60
-	s.request_pastime()
+	s.home_life.request_pastime()
 	await _shot("2_pass_time_list")
 	main.choice_screen._pick(str(s.pastimes.options()[0]["id"]))
 	await _shot("3_how_long")
@@ -51,7 +51,7 @@ func _run() -> void:
 	# A bought book, read with C: the reading screen with its bars (#82, #90).
 	var book: Dictionary = s.content.rows("ranger_books")[0]
 	s.backpack.add(str(book["item"]), 1)
-	s.read_book_item(str(book["item"]))
+	s.home_life.read_book_item(str(book["item"]))
 	main.choice_screen._pick("60")
 	for i in 40:
 		await process_frame

@@ -225,14 +225,14 @@ func test_the_first_night_plays_once_and_waits_for_a_sleep(t: TestCase) -> void:
 	s.first.night_due.connect(func() -> void:
 		plays[0] += 1
 		s.first.after_night())
-	s.collapse()
+	s.rest.collapse()
 	t.equal(plays[0], 0, "a collapse on night one doesn't play it")
 	t.check(not s.first.night_seen, "it waits")
 	s.location = Home.STATION
-	s.sleep()
+	s.rest.sleep()
 	t.equal(plays[0], 1, "the next sleep plays it")
 	t.check(s.first.night_seen, "seen")
-	s.sleep()
+	s.rest.sleep()
 	t.equal(plays[0], 1, "never twice in one save")
 	s.save_game()
 	var s2 := TestCase.new_first_days_session()
@@ -240,7 +240,7 @@ func test_the_first_night_plays_once_and_waits_for_a_sleep(t: TestCase) -> void:
 	t.equal(s2.load_game(), "", "loads")
 	t.check(s2.first.night_seen, "seen stays seen after a reload")
 	s2.first.night_due.connect(func() -> void: plays[0] += 1)
-	s2.sleep()
+	s2.rest.sleep()
 	t.equal(plays[0], 1, "still once")
 
 
@@ -251,7 +251,7 @@ func test_the_trace_is_on_the_sign(t: TestCase) -> void:
 	t.equal(s.first.sign_sprite(), "obj_park_sign", "before the night")
 	s.first.night_due.connect(func() -> void: s.first.after_night())
 	s.location = Home.STATION
-	s.sleep()
+	s.rest.sleep()
 	t.equal(s.first.sign_sprite(), "obj_park_sign_moss", "the morning after")
 
 
@@ -261,7 +261,7 @@ func test_survey_the_gate_area(t: TestCase) -> void:
 	t.check(not s.jobs.known.has("fd_survey"), "not on day 1")
 	s.first.night_due.connect(func() -> void: s.first.after_night())
 	s.location = Home.STATION
-	s.sleep()
+	s.rest.sleep()
 	s.jobs.morning(false)
 	t.check(s.jobs.is_active("fd_survey") and s.jobs.pinned == "fd_survey", "day 2 gives Survey the Gate Area, pinned")
 	var pts: Array = s.tuning.value("first_days.survey_at")
@@ -341,10 +341,10 @@ func test_a_collapse_keeps_the_day(t: TestCase) -> void:
 	_firewood(s)
 	s.park.money.earn(s.park.today(), "jobs", 1000)
 	var wallet := s.park.money.wallet
-	var fee := s.rescue_fee()
+	var fee := s.rest.rescue_fee()
 	var saves := [0]
 	s.saved.connect(func(_ok: bool) -> void: saves[0] += 1)
-	s.collapse()
+	s.rest.collapse()
 	t.check(s.jobs.is_done("fd_firewood"), "the day's job stays done")
 	t.check(s.jobs.spots_done.has("fd_pine"), "the tree stays cut")
 	t.check(s.crafting.recipes_known.has("carve_park_sign"), "what was learned stays learned")
@@ -358,10 +358,10 @@ func test_sleeping_saves_in_every_bed(t: TestCase) -> void:
 	s.saved.connect(func(_ok: bool) -> void: saves[0] += 1)
 	s.first.night_due.connect(func() -> void: s.first.after_night())
 	s.location = Home.STATION
-	s.sleep()
+	s.rest.sleep()
 	t.equal(saves[0], 1, "the station bed saves")
 	s.location = "test_cabin"
-	s.sleep()
+	s.rest.sleep()
 	t.equal(saves[0], 2, "a cabin bed saves")
 	s.location = ""
 	s.camping.camp = {"bed": Vector2i(30, 1444), "fire": Vector2i(31, 1444), "fire_minutes": 0}

@@ -138,11 +138,11 @@ func camp_sleep() -> void:
 	g.facing = GameSession.FACING_DOWN
 	camp = {}
 	camp_changed.emit()
-	var woke := g.wake_lines()
+	var woke := g.rest.wake_lines()
 	g.save_game()
 	g.tell(content.text("msg_camp_woke"))
 	if not g.first.on_sleep(woke):
-		g._tell_morning(woke)
+		g.rest._tell_morning(woke)
 
 
 ## The camp from a save ({} for none, as in a new game).
@@ -169,3 +169,13 @@ func put_out() -> void:
 	if not camp.is_empty():
 		camp["fire_minutes"] = 0
 		camp_changed.emit()
+
+
+## The camp for a save ({} for none).
+func camp_to_dict() -> Dictionary:
+	return {} if camp.is_empty() else {
+		"bed": [camp["bed"].x, camp["bed"].y],
+		"fire": [camp["fire"].x, camp["fire"].y],
+		"fire_minutes": camp["fire_minutes"],
+		"ember": bool(camp.get("ember", false)),
+	}

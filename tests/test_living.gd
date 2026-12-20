@@ -827,10 +827,10 @@ func test_level_ups_are_told_on_waking(t: TestCase) -> void:
 	s.skills.add_xp("trailcraft", 100)
 	t.equal(s.skills.level("trailcraft"), 1, "level 1 reached")
 	t.equal(notes.size(), 0, "nothing told yet")
-	s.sleep()
+	s.rest.sleep()
 	t.equal(notes.size(), 1, "told on waking")
 	t.check((notes[0] as String).contains(s.content.text("msg_skill_level", {"skill": s.content.text("skill_trailcraft"), "level": 1})), "one line for the level")
-	s.sleep()
+	s.rest.sleep()
 	t.equal(notes.size(), 1, "and only once")
 
 
@@ -840,17 +840,17 @@ func test_a_specialty_is_offered_once(t: TestCase) -> void:
 	s.choice_requested.connect(func(kind: String, _title: String, opts: Array) -> void: offers.append([kind, opts.size()]))
 	s.skills.add_xp("foraging", s.skills.xp_for_level(5))
 	t.check(not s.wake_offer, "not before waking")
-	s.wake_lines()
+	s.rest.wake_lines()
 	t.check(s.wake_offer, "a level 5 wake-up offers the choice")
 	t.check(s.skills.offer_specialty(), "offered")
 	t.equal(offers.size(), 1, "one offer")
 	t.equal(int(offers[0][1]), 2, "of two specialties")
-	s.wake_lines()
+	s.rest.wake_lines()
 	t.check(not s.wake_offer, "not offered again on the next waking")
 	t.check(s.skills.choose_specialty("foraging", "gatherer"), "chosen")
 	t.check(not s.skills.choose_specialty("foraging", "seeker"), "and the choice is permanent")
 	s.skills.add_xp("foraging", 20000)
-	s.wake_lines()
+	s.rest.wake_lines()
 	t.check(not s.wake_offer, "higher levels offer nothing more")
 
 

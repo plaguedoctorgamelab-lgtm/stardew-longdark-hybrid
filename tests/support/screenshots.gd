@@ -205,7 +205,7 @@ func _run() -> void:
 	await _shot("2b_cabin_workbench")
 	s.debug.set_skill("foraging", 5)
 	s.debug.set_skill("woodcraft", 3)
-	s.sleep()
+	s.rest.sleep()
 	await _shot("2b_wake_up")
 	main._close_dialog(true)
 	await _shot("2b_specialty_choice")

@@ -183,7 +183,7 @@ func _ready() -> void:
 		_show_dialog("scene", head + text))
 	scene_player.choose.connect(func(title: String, options: Array) -> void: choice_screen.open("scene", title, options))
 	session.fortune_read.connect(func(r: Dictionary) -> void: fortune_screen.open(r))
-	session.collapsed.connect(func(text: String) -> void: _show_dialog("notice", text))
+	session.rest.collapsed.connect(func(text: String) -> void: _show_dialog("notice", text))
 	session.note_read.connect(func(text: String) -> void: _show_dialog("notice", text))
 	session.workbench_opened.connect(func() -> void: make_sheet.open("workbench"))
 	session.cooking_opened.connect(func() -> void: make_sheet.open("fire"))
@@ -344,7 +344,7 @@ func _build_menus() -> void:
 	vignette.closed.connect(func(line: String) -> void:
 		if line != "":
 			session.message.emit(line))
-	session.evening_journal.connect(func() -> void: journal.open_evening())
+	session.rest.evening_journal.connect(func() -> void: journal.open_evening())
 	# First Days (0.10.25): the carving card, the first night, the quiet card.
 	naming_card = NamingCard.new()
 	root.add_child(naming_card)
@@ -1433,7 +1433,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		journal.open_checkin()
 		return
 	if event.is_action_pressed("pass_time") and not menu_open():
-		session.request_pastime()
+		session.home_life.request_pastime()
 		return
 	if event.is_action_pressed("guide") and not menu_open():
 		guide_screen.open()

@@ -233,8 +233,8 @@ func clean_bathroom(pad: String) -> void:
 	g.jobs.event("clean", {"pad": pad})
 	g.needs.spend(tuning.num("upkeep.clean_energy"))
 	g.tell(content.text("msg_bathroom_cleaned"))
-	g.work_minutes(tuning.integer("upkeep.clean_minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("upkeep.clean_minutes"))
+	g.rest._check_collapse()
 
 
 func empty_can(t: Vector2i) -> void:
@@ -245,8 +245,8 @@ func empty_can(t: Vector2i) -> void:
 	g.jobs.event("empty", {"place": g.park.place_of(Vector2(t))})
 	g.needs.spend(tuning.num("upkeep.empty_energy"))
 	g.tell(content.text("msg_can_emptied"))
-	g.work_minutes(tuning.integer("upkeep.empty_minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("upkeep.empty_minutes"))
+	g.rest._check_collapse()
 
 
 func pick_litter(t: Vector2i) -> void:
@@ -258,7 +258,7 @@ func pick_litter(t: Vector2i) -> void:
 		g.tell(content.text("msg_belonging", {"thing": found}))
 	else:
 		g.tell(content.text("msg_litter_picked"))
-	g._check_collapse()
+	g.rest._check_collapse()
 
 
 func shoo_badger(i: int) -> void:
@@ -272,8 +272,8 @@ func shoo_badger(i: int) -> void:
 	g.needs.spend(tuning.num("badgers.shoo_energy"))
 	if g.park.met_badger:
 		g.tell(content.text("msg_badger_shooed"))
-	g.work_minutes(tuning.integer("badgers.shoo_minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("badgers.shoo_minutes"))
+	g.rest._check_collapse()
 
 
 func light_fire_ring(t: Vector2i) -> bool:
@@ -312,7 +312,7 @@ func place_park_thing() -> bool:
 	g.tell(content.text("msg_thing_placed", {"name": content.item_name(item).to_lower()}))
 	for line in said:
 		g.tell(line)
-	g.work_minutes(tuning.integer("signs.put_up_minutes"))
+	g.home_life.work_minutes(tuning.integer("signs.put_up_minutes"))
 	return true
 
 
@@ -349,8 +349,8 @@ func hammer_pad(pad: String) -> Dictionary:
 		g.tell(content.text("msg_built", {"name": name}))
 	else:
 		g.tell(content.text("msg_build_progress", {"name": name, "done": res["done"], "total": res["total"]}))
-	g.work_minutes(tuning.integer("facilities.minutes_per_action"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("facilities.minutes_per_action"))
+	g.rest._check_collapse()
 	return res
 
 
@@ -423,3 +423,77 @@ func lost_hint() -> Dictionary:
 	if g.park.lost.is_empty():
 		return {}
 	return {"center": g.park.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+
+
+func _cf_rent_sign(_q: Dictionary, yes: bool) -> void:
+	if not yes:
+		return
+	g.park.rent_mode = "ranger" if g.park.rent_mode == "rent" else "rent"
+	g.tell(content.text("msg_rent_now", {"mode": content.text("rent_for_rent" if g.park.rent_mode == "rent" else "rent_ranger_only")}))
+
+
+func _ls_catalog_dest(_q: Dictionary, o: String) -> String:
+	g.park.deliver_to = "" if o == "station" else o
+	return "catalog"
+
+
+func _ls_catalog(_q: Dictionary, o: String) -> String:
+	if o == "dest":
+		return "catalog_dest"
+	var why := g.park.order(o)
+	if why != "":
+		g.tell(content.text(why, {"name": ""}))
+	else:
+		var r := content.row("catalog", o.split("@")[0])
+		g.tell(content.text("msg_ordered", {"name": content.text(r["name"])}))
+	return ""
+
+
+func _ls_staff(_q: Dictionary, o: String) -> String:
+	if o.begins_with("hire:"):
+		var pid := o.substr(5)
+		if g.park.hire(pid):
+			g.tell(content.text("msg_staff_hired", {"name": content.text(content.row("staff_people", pid)["name"])}))
+	elif o.begins_with("go:"):
+		var bye := g.park.let_go(o.substr(3))
+		if bye != "":
+			g.show_note(bye)
+	elif o.begins_with("assign:"):
+		return o
+	return ""
+
+
+func _ls_assign(q: Dictionary, o: String) -> String:
+	g.park.toggle_assign(q["arg"], o)
+	return ""
+
+
+func _ls_assign_title(q: Dictionary) -> String:
+	var pr := content.row("staff_people", q["arg"])
+	return content.text("ui_assign_title", {"name": content.text(pr["name"]), "most": int(content.row("staff_roles", "custodian")["jobs"])})
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var cf := g.confirms
+	var c := g.choices
+	var l := g.lists
+	cf.add("take_down", "park", func(q: Dictionary, yes: bool) -> void:
+		if yes:
+			_take_down_facility(q["arg"]))
+	cf.add("rent_sign", "park", _cf_rent_sign)
+	c.add("gate_fire", "gate_camp", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			g.gate_camp.answer(o))
+	l.add("catalog_dest", "park", _ls_catalog_dest, func(_q: Dictionary) -> Array: return g.park.dest_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_catalog_dest_title"))
+	l.add("catalog", "park", _ls_catalog, func(_q: Dictionary) -> Array: return g.park.catalog_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_catalog", {"wallet": g.park.money.wallet}))
+	l.add("staff", "park", _ls_staff, func(_q: Dictionary) -> Array: return staff_options(),
+		func(_q: Dictionary) -> String: return content.text("ui_staff_board"))
+	l.add("assign", "park", _ls_assign, func(q: Dictionary) -> Array: return assign_options(q["arg"]), _ls_assign_title)

@@ -32,11 +32,11 @@ func _run() -> void:
 		s.visit.enter_town_room(room)
 	s.debug.set_time(s.tuning.integer("time.day_end_minute") - 2)
 	print("before: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "'")
-	s.collapsed.connect(func(_t: String) -> void: print("COLLAPSED"))
+	s.rest.collapsed.connect(func(_t: String) -> void: print("COLLAPSED"))
 	if main.choice_screen.visible:
 		main.choice_screen.close()
 	main.dialog.visible = false
-	s.collapse()
+	s.rest.collapse()
 	for i in 600:
 		await process_frame
 		if main.dialog.visible:

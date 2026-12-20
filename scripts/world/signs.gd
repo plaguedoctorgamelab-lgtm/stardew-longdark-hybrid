@@ -144,7 +144,7 @@ func _place_tile(item: String) -> Dictionary:
 ## Starts putting up the held sign or marker on the faced tile (or one
 ## beside it). A sign asks which place it should name first.
 func begin_place() -> bool:
-	if g.is_indoors() or g._day_off_refuses():
+	if g.is_indoors() or g.home_life._day_off_refuses():
 		return false
 	var item := g.selected_item()
 	var pick := _place_tile(item)
@@ -200,8 +200,8 @@ func put_up(t: Vector2i, item: String, place_id: String) -> bool:
 		g.tell(line)
 	if is_sign:
 		g.skills.act("sign")
-	g.work_minutes(tuning.integer("signs.put_up_minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("signs.put_up_minutes"))
+	g.rest._check_collapse()
 	return true
 
 
@@ -254,7 +254,7 @@ func take_down(t: Vector2i) -> bool:
 	g.land_changed_at(t)
 	g.map.touch(t)
 	g.tell(content.text("msg_taken_down", {"item": content.item_name(item).to_lower()}))
-	g.work_minutes(tuning.integer("signs.take_down_minutes"))
+	g.home_life.work_minutes(tuning.integer("signs.take_down_minutes"))
 	return true
 
 
@@ -301,3 +301,10 @@ func repoint(t: Vector2i, place_id: String) -> void:
 ## A sign stamped by the ranger: it will not wander.
 func stamp(t: Vector2i) -> void:
 	placed[t]["stamped"] = true
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := g.choices
+	c.add("sign_place", "signs", _ch_sign_place)

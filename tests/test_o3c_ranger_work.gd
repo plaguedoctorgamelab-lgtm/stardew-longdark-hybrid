@@ -55,3 +55,28 @@ func test_a_save_comes_back_through_the_owners(t: TestCase) -> void:
 	t.check(s2.sites.sites_found.has("old_cabin"), "the site found is kept")
 	t.check(s2.finds.finds_found.has("old_coin"), "the find is kept")
 	t.equal((s2.ground.piles[s.ranger_tile()] as Inventory).count("firewood"), 2, "the pile is kept")
+
+
+## O3c c2: starting and loading hand each system its own part, and the save
+## keeps version 2's layout (O5 cuts version 3 later): the same keys as 0.11.33.
+const SAVE_KEYS := "seed clock weather ranger town shops moose_beaver wardrobe needs backpack structures map camp chopped rumors notes_read sites finds land living park visits facts jobs2 first_days favors meet talking convo slow ledger weird quill gate_camp food archive life fortune festivals home shelter_homes garden wildlife pet creatures vehicles far year regions wellbeing pastimes people areas ranger_name bench_boxes piles"
+const LIVING_KEYS := "forage skills recipes ideas pack_frame expedition_pack kits wake"
+const RANGER_KEYS := "outdoor_pos interior_pos location facing selected_slot in_town town_open town_pos town_inside"
+
+
+static func _sorted(keys: Array) -> Array:
+	var out := keys.duplicate()
+	out.sort()
+	return out
+
+
+func test_the_save_keeps_version_twos_layout(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.new_game()
+	var d := s.to_dict()
+	t.equal(_sorted(d.keys()), _sorted(Array(SAVE_KEYS.split(" "))), "the save's keys")
+	t.equal(_sorted((d["living"] as Dictionary).keys()), _sorted(Array(LIVING_KEYS.split(" "))), "the living block's keys")
+	t.equal(_sorted((d["ranger"] as Dictionary).keys()), _sorted(Array(RANGER_KEYS.split(" "))), "the ranger block's keys")
+	var s2 := TestCase.new_session()
+	s2.from_dict(d)
+	t.equal(JSON.stringify(s2.to_dict(), "", true), JSON.stringify(d, "", true), "a save loaded and saved again is the same")

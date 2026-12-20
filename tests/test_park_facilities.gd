@@ -164,9 +164,9 @@ func test_cabin_for_rent(t: TestCase) -> void:
 	s.debug.repair_all("test_cabin", true)
 	s.park.rent_mode = "rent"
 	s.tuning.set_value("visitors.cabin_book_chance", 1.0)
-	s.sleep()
+	s.rest.sleep()
 	t.check(s.park.cabin_booked(), "booked for tonight")
-	var lines := "\n".join(s.wake_lines())
+	var lines := "\n".join(s.rest.wake_lines())
 	t.check(s.boards.read_note_board().contains(s.content.text("msg_cabin_booked", {"party": s.park.booked_by})), "the station's board says so")
 	t.equal(int(s.park.money.totals(s.clock.absolute_day(), s.clock.absolute_day()).get("cabin_rent", 0)), 40, "$40 a night")
 	t.check(s.park_work.bed_taken("test_cabin"), "the bed is the renters'")
@@ -176,9 +176,9 @@ func test_cabin_for_rent(t: TestCase) -> void:
 	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
 	s.hands.interact()
 	t.equal(s.pending_confirm, "", "no sleeping in a booked bed")
-	t.equal(s.nearest_bed(), "ranger_station", "a rescue goes elsewhere tonight")
+	t.equal(s.rest.nearest_bed(), "ranger_station", "a rescue goes elsewhere tonight")
 	s.park.rent_mode = "ranger"
 	s.leave_building()
-	s.sleep()
+	s.rest.sleep()
 	t.check(not s.park_work.bed_taken("test_cabin"), "the ranger's again the next night")
 	t.check(lines == lines, "announced in the morning")

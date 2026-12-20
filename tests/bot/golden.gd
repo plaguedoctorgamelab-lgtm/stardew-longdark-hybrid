@@ -56,7 +56,7 @@ func _init(seed_v: int = 1, play_style: String = "steady", use: GameSession = nu
 	money_start = s.park.money.wallet
 	s.jobs.job_added.connect(_on_added)
 	s.jobs.job_done.connect(_on_done)
-	s.collapsed.connect(func(_t: String) -> void: collapses.append({"day": s.clock.absolute_day(), "cause": s.last_collapse_cause}))
+	s.rest.collapsed.connect(func(_t: String) -> void: collapses.append({"day": s.clock.absolute_day(), "cause": s.rest.last_collapse_cause}))
 	for k: String in s.jobs.order:
 		if s.jobs.is_active(k):
 			_on_added(k, "start")

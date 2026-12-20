@@ -79,7 +79,7 @@ func test_pass_out_in_town(t: TestCase) -> void:
 	s.visit.open_town()
 	s.visit.enter_town()
 	s.visit.enter_town_room(Bookshop.PLACE)
-	s.collapse()
+	s.rest.collapse()
 	t.check(not s.in_town, "out of town")
 	t.equal(s.town_inside, "", "and out of the shop")
 	t.check(s.location != "", "in a park bed (%s)" % s.location)

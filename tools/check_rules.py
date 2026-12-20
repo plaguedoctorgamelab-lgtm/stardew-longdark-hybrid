@@ -17,6 +17,9 @@ ratchet only ever tightens.
                        in data/tuning (0, 1, 2, -1, 0.5 and their floats aside;
                        drawing-only views aside)
 
+  O3   session_size     game_session.gd stays under 1,500 lines with no function
+                       over 60 (O3c piece c2): not a ratchet, a fixed limit
+
 Not scanned: scripts/debug/ (the F1 panel and the report box are the lab's
 tools and reach into systems on purpose), and TownCheck's reports (words for
 the lab, not the player).
@@ -147,6 +150,44 @@ func f() -> void:
 """
 
 
+SESSION = os.path.join(ROOT, "scripts", "game", "game_session.gd")
+SESSION_MAX_LINES = 1500
+SESSION_MAX_FUNC = 60
+
+
+def func_lengths(text):
+    """[(name, first line, length)] for each func: its header to its last indented line."""
+    lines = text.split("\n")
+    out = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^(?:static )?func (\w+)", l)
+        if not m:
+            continue
+        last = i
+        for k in range(i + 1, len(lines)):
+            if lines[k].strip() == "":
+                continue
+            if lines[k][0] not in "\t ":
+                break
+            last = k
+        out.append((m.group(1), i + 1, last - i + 1))
+    return out
+
+
+def session_size(path=SESSION):
+    """What breaks O3c's limits on GameSession: too many lines, or a long function."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    problems = []
+    n = text.count("\n") + (0 if text.endswith("\n") else 1)
+    if n >= SESSION_MAX_LINES:
+        problems.append("game_session.gd is %d lines (under %d)" % (n, SESSION_MAX_LINES))
+    for name, at, size in func_lengths(text):
+        if size > SESSION_MAX_FUNC:
+            problems.append("%s() at game_session.gd:%d is %d lines (at most %d)" % (name, at, size, SESSION_MAX_FUNC))
+    return problems
+
+
 def self_test():
     """Each rule catches its planted line, and the clean lines pass."""
     import tempfile
@@ -159,6 +200,13 @@ def self_test():
     want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
+        return False
+    long_body = "func a() -> void:\n" + "\tpass\n" * SESSION_MAX_FUNC + "\n\nfunc b() -> void:\n\tpass\n"
+    big = os.path.join(d, "session.gd")
+    with open(big, "w", encoding="utf-8") as f:
+        f.write(long_body)
+    if [p.split("(")[0] for p in session_size(big)] != ["a"]:
+        print("rule scans self-test FAILED: the session size check missed a long function")
         return False
     return True
 
@@ -198,6 +246,10 @@ def main():
         return 0
     if better:
         print("rule scans: %d count(s) went down; run python -I tools/check_rules.py --update to tighten the ratchet:\n  %s" % (len(better), "\n  ".join(better[:10])))
+    size = session_size()
+    if size:
+        print("rule scans FAILED: GameSession is over O3c's limits:\n  " + "\n  ".join(size))
+        return 1
     if worse:
         print("rule scans FAILED: a rule is broken in more places than before (see docs/decisions/):\n  " + "\n  ".join(worse))
         print("  To see where: python -I tools/check_rules.py --list <rule>")

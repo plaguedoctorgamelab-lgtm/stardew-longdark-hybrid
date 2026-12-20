@@ -74,6 +74,6 @@ func _run() -> void:
 	s.leave_building()
 	main._on_location_changed(s.location)
 	s.needs.set_values(s.needs.max_energy(), 0.0)
-	s._check_collapse()
+	s.rest._check_collapse()
 	await _shot("6_passed_out")
 	quit(0)

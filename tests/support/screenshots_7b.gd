@@ -55,7 +55,7 @@ func _run() -> void:
 	main._on_location_changed(s.location)
 	s.debug.set_time(19 * 60)
 	_close_all()
-	s.request_pastime()
+	s.home_life.request_pastime()
 	await _shot("1_pass_time_list")
 	_close_all()
 	# 2. Reading by the stove, with a line drifting up.

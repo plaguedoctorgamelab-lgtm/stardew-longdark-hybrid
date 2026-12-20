@@ -364,7 +364,7 @@ func on_sleep(woke: PackedStringArray) -> bool:
 func after_night() -> void:
 	var w := _woke
 	_woke = PackedStringArray()
-	s()._tell_morning(w)
+	s().rest._tell_morning(w)
 
 
 # --- old saves and debugging -----------------------------------------------------------

@@ -14,7 +14,7 @@ func test_waking_in_any_bed_leaves_room_to_walk(t: TestCase) -> void:
 		if not r.get("has_bed", false):
 			continue
 		var id: String = r["id"]
-		s._put_in_bed(id)
+		s.rest._put_in_bed(id)
 		var layout: InteriorLayout = s.interiors[id]
 		t.check(not Mover.box_hits(s.interior_pos, half, layout.is_solid), "%s: the ranger wakes clear of furniture" % id)
 		var moved := 0
@@ -28,9 +28,9 @@ func test_passing_out_says_why(t: TestCase) -> void:
 	for cause in ["warmth", "energy"]:
 		var s := TestCase.new_session()
 		var told := [""]
-		s.collapsed.connect(func(text: String) -> void: told[0] = text)
+		s.rest.collapsed.connect(func(text: String) -> void: told[0] = text)
 		s.needs.set_values(0.0 if cause == "energy" else s.needs.max_energy(), 0.0 if cause == "warmth" else s.needs.max_warmth())
-		s._check_collapse()
+		s.rest._check_collapse()
 		t.check(told[0].begins_with(s.content.text("msg_collapse_why_" + cause)), "%s: the note says why" % cause)
 		t.check(told[0].contains(s.content.text("msg_collapse_tip_" + cause, {"time": GameClock.time_of(s.tuning.integer("time.day_end_minute"))})), "%s: and what to do next time" % cause)
 	t.equal(GameClock.time_of(1560), "2:00 am", "the end of the day reads as the clock shows it")

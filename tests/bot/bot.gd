@@ -437,7 +437,7 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 				return fail("stuck at %s for 3 game minutes walking to %s" % [tile(), target])
 		if spent > budget:
 			return fail("walk to %s took over 3 times the estimate (%.0f s)" % [target, spent])
-		if s.collapse_count > 0 and s.location != "" and here_space == "park":
+		if s.rest.collapse_count > 0 and s.location != "" and here_space == "park":
 			return true
 	return true
 

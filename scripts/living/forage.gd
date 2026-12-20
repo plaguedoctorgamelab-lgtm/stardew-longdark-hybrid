@@ -584,8 +584,8 @@ func dig_up(t: Vector2i) -> Dictionary:
 		g.finds.mark_found(item)
 		g.show_note(content.text("find_" + item))
 	g.crafting._check_ideas()
-	g.work_minutes(tuning.integer("trail.minutes"))
-	g._check_collapse()
+	g.home_life.work_minutes(tuning.integer("trail.minutes"))
+	g.rest._check_collapse()
 	return {"ok": true, "item": item, "dug_up": true}
 
 

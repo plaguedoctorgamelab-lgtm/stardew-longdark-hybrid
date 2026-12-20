@@ -32,7 +32,7 @@ func _run() -> void:
 	s.enter_building("static_tower")
 	await _frames(5)
 	s.needs.set_values(0.0, s.needs.warmth)
-	s._check_collapse()
+	s.rest._check_collapse()
 	await _frames(5)
 	print("woke in ", s.location, " at ", s.interior_pos, "; dialog open ", main.dialog.visible, "; menu open ", main.menu_open(), "; pending ", s.pending_confirm)
 	main._close_dialog(true)

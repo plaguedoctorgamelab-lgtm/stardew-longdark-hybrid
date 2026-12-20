@@ -78,7 +78,7 @@ func _run() -> void:
 	s.debug.set_time(18 * 60)
 	main._on_location_changed(s.location)
 	_close_all()
-	s.request_pastime()
+	s.home_life.request_pastime()
 	await _shot("2_an_invitation")
 	_close_all()
 	# 3-6. The people's vignettes (the walk, the porch, the book club, the cat).

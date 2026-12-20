@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.34 (20 December 2026): O3c piece c2: starting and loading by parts; GameSession under 1,500 lines (M1)
+
+No change to play; saves are the same (version 2's layout, key for key).
+
+- Starting, loading and saving hand each system its own part. `to_dict` takes every system that saves itself whole from one table (`SAVED_PARTS`, save key to system) and adds the few keys GameSession or a moved owner writes (the camp, the felled trees, the sites, the finds, the bench boxes and piles each come from their owner now). `from_dict` loads in the same order as before, in four steps (where the ranger is; the pack, buildings, map and land; the jobs and the townsfolk; the living park, far bank, year and regions). `new_game` starts the systems in the same order, a list at a time.
+- Collapse, rescue and sleep moved to **Rest** (`scripts/needs/rest.gd`, `session.rest`), which owns `collapsed` and `evening_journal`. The answers to what the game asks moved to the owners they serve, and each owner registers its own (`register_answers()`, as Creatures, Far sites, Regions and Year now do for theirs too); Phase 7's ranger side (reading a book, pastimes, a day off, the work's time) joined HomeLife. `_init` and `move()` were split into steps.
+- GameSession: 2,158 lines to 1,485, no function over 60 lines. `tools/check_rules.py` now holds both limits (it fails the commit if GameSession reaches 1,500 lines or a function in it passes 60), with a self-test that a long function is caught. Rule scans: owner writes 98 to 97, the rest unchanged (349, 0, 702).
+- `tests/test_o3c_ranger_work.gd`: the save keeps every key of version 2's layout, and a save loaded and saved again comes out the same.
+
 ### 0.11.33 (20 December 2026): O3c piece c1 done: the rest of the ranger's work to its owners (M1)
 
 No change to play.

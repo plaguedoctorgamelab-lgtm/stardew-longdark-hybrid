@@ -165,3 +165,50 @@ func read_note_board() -> String:
 	if heard:
 		g.tell(content.text("msg_rumor_added"))
 	return text
+
+
+# --- answers to what the game asks (O3c piece c2, from GameSession) --------
+
+
+
+func _cf_letter(q: Dictionary, yes: bool) -> void:
+	g._say_if(g.favors.answer_letter(q["arg"], yes))
+	# The next letter, if there is one.
+	if g.favors.next_letter() != "":
+		g.boards.offer_letter()
+
+
+func _ch_town_board(_q: Dictionary, o: String) -> void:
+	if o == "gazette":
+		g.show_note(g.talking.gazette_text())
+	elif o != "":
+		g.boards.read_town_note(int(o))
+
+
+func _ch_station_board(_q: Dictionary, o: String) -> void:
+	if o == "lost":
+		g.boards.offer_lost_party("")
+	elif o != "":
+		g.boards.read_job_offer(int(o))
+
+
+func _ch_pin_card(_q: Dictionary, o: String) -> void:
+	if o == "":
+		return
+	g.park.pin_card(int(o))
+	g.tell(content.text("msg_box_pinned"))
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var cf := g.confirms
+	var c := g.choices
+	cf.add("favor", "favors", func(q: Dictionary, yes: bool) -> void: g.tell(g.favors.answer(q["arg"], yes)))
+	cf.add("fvnote", "favors", func(q: Dictionary, yes: bool) -> void: g._say_if(g.favors.take_note(int(q["arg"])) if yes else g.favors.leave_note(int(q["arg"]))))
+	cf.add("fvletter", "favors", _cf_letter)
+	cf.add("joboffer", "jobs", func(q: Dictionary, yes: bool) -> void: g._say_if(g.jobs.answer_offer(int(q["arg"]), yes)))
+	cf.add("lost_radio", "jobs", func(_q: Dictionary, yes: bool) -> void: g.tell(g.jobs.answer_lost_offer(yes)))
+	c.add("town_board", "talking", _ch_town_board)
+	c.add("station_board", "jobs", _ch_station_board)
+	c.add("pin_card", "park", _ch_pin_card)

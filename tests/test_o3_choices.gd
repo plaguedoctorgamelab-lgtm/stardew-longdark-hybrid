@@ -112,7 +112,7 @@ func test_choices_reach_their_owners(t: TestCase) -> void:
 	s.answer_choice("pastime", "read")
 	t.equal(asked, ["pastime_len"], "a pastime asks how long")
 	s.answer_choice("pastime_len", "")
-	t.equal(s._pastime_pick, "", "a cancelled length forgets the pastime")
+	t.equal(s.home_life._pastime_pick, "", "a cancelled length forgets the pastime")
 	# A sign's place, cancelled: nothing is put up and nothing is waiting.
 	s.signs._pending_place = Vector2i(3, 3)
 	s.signs._pending_item = "trail_sign"

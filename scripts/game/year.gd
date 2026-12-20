@@ -1137,3 +1137,12 @@ func catch_up() -> void:
 		clues["lighthouse:tune"] = clues.get("lighthouse:tune", today())
 	if g.far.fact("dial_heard") > 0:
 		clues["lighthouse:radio"] = clues.get("lighthouse:radio", today())
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := s().choices
+	c.add("yr_wisp", "year", func(_q: Dictionary, o: String) -> void:
+		if o != "":
+			travel(o))

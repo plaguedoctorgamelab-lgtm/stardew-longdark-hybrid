@@ -172,7 +172,7 @@ func travel_to(id: String) -> bool:
 	g._update_trace()
 	traveled.emit()
 	g.tell(content.text("msg_traveled", {"name": travel_name(id)}))
-	g._check_collapse()
+	g.rest._check_collapse()
 	return true
 
 
@@ -183,3 +183,8 @@ func visits_from_dict(d: Dictionary) -> void:
 	for k: String in d:
 		visits[k] = maxi(int(visits.get(k, 0)), int(d[k]))
 	_near_place = ""
+
+
+## The places visited, for a save.
+func visits_to_dict() -> Dictionary:
+	return visits.duplicate()

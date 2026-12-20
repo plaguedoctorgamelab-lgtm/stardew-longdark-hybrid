@@ -1250,3 +1250,13 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in mischief.keys():
 		mischief[k] = int(mischief[k])
 	_said = {}
+
+
+## The answers this owner gives to what the game asks (O3c piece c2: each
+## owner registers its own; GameSession only asks each to).
+func register_answers() -> void:
+	var c := s().choices
+	for verb: String in ["creature", "creature_change", "creature_choice"]:
+		c.add(verb, "creatures", func(q: Dictionary, o: String) -> void:
+			if o != "":
+				on_choice(q["kind"], o))

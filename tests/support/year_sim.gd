@@ -98,7 +98,7 @@ func run(days: int = -1, sleep_at: int = 1320) -> Array[String]:
 			if int(_said_today[line]) > 1:
 				record["repeats"] = int(record["repeats"]) + 1
 		var season_before := s.clock.season
-		s.sleep()
+		s.rest.sleep()
 		_check_night(day_before)
 		record["days"] = int(record["days"]) + 1
 		if s.clock.season != season_before:

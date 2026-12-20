@@ -105,7 +105,7 @@ func _run() -> void:
 	_quiet()
 	# 7. A reply: two answers, the light one highlighted.
 	s.convo.begin("wren")
-	s._pending_reply = {"speaker": "wren", "replies": s.content.row("dialogue", "tf_chat_wren_0")["replies"]}
+	s.visit._pending_reply = {"speaker": "wren", "replies": s.content.row("dialogue", "tf_chat_wren_0")["replies"]}
 	s.convo.last_line = "Big day out there?"
 	s.visit.after_talk()
 	await _shot("7_reply")

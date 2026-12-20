@@ -126,3 +126,8 @@ func finds_from_list(list: Array) -> void:
 ## A find noticed for good.
 func mark_found(id: String) -> void:
 	finds_found[id] = true
+
+
+## The finds noticed, for a save.
+func finds_to_list() -> Array:
+	return finds_found.keys()
