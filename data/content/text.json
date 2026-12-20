@@ -23265,6 +23265,10 @@
    "_rg": "0.10.48"
   },
   {
+   "id": "rg_notice_held",
+   "text": "Your clipboard is full this first week. This job comes once one of yours is done, or on day 8."
+  },
+  {
    "id": "rg_notice_later",
    "text": "A notice on a post. The paper says the site's work starts once the station's own first jobs are done.",
    "_rg": "0.10.48"

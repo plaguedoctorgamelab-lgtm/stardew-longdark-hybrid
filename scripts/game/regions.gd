@@ -512,6 +512,8 @@ func _read_notice(id: String) -> void:
 		parts.append(_t("rg_notice_done"))
 	elif not g.jobs.known.has(job) and not g.conditions.test("start_done"):
 		parts.append(_t("rg_notice_later"))
+	elif g.first.is_held(job):
+		parts.append(_t("rg_notice_held"))
 	g.show_note("\n\n".join(parts))
 	g.jobs.mark_dirty()
 

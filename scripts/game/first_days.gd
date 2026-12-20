@@ -183,10 +183,17 @@ func has_room() -> bool:
 ## Whether a job given now waits instead (and keeps its place in the queue).
 func hold_back(id: String) -> bool:
 	if has_room() or id in CHAIN:
+		held.erase(id)   # given now: no longer waiting (#199)
 		return false
 	if not held.has(id):
 		held.append(id)
 	return true
+
+
+## Whether a job is waiting for room on the clipboard (#199: a site's
+## notice post says so).
+func is_held(id: String) -> bool:
+	return held.has(id)
 
 
 ## Held jobs join, oldest first, while there is room (or once the cap lifts).

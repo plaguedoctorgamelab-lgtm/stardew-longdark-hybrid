@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.38 (20 December 2026): a held site job's notice says it waits (#199) (M1)
+
+- **#199** (Mark said yes, 20 Dec): when the first week's cap holds a site's job, the site's notice post says so: "Your clipboard is full this first week. This job comes once one of yours is done, or on day 8." Once it arrives, the line goes.
+- Found while testing: a held job given once there was room stayed on the held list. `FirstDays.hold_back` now drops it.
+- A test in `tests/test_first_days.gd` that failed first.
+
 ### 0.11.37 (20 December 2026): the Hum Stones can be mapped (#197, a blocker) (M1)
 
 - **#197:** inside the ring of Hum Stones a stone was nearly always within reach, so X struck it, and only about six tiles mapped the site: "Open the Hum Stones" could never finish. Now, while a site is still to map or ready to declare open, X does that before striking a stone; its notice post still wins where the post is nearer. The prompt says what X will do, with a new line "X: read the notice". Once the site is mapped, the stones take X again (`regions.notice_for_x`, `regions.hum_stone_for_x`).

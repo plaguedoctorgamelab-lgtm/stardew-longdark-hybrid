@@ -379,3 +379,32 @@ func test_an_older_save_keeps_the_old_opening(t: TestCase) -> void:
 	t.check(not s2.first.on, "an older save plays as it did")
 	t.equal(s2.content.text("title_park"), "Dusk River Park", "and its park is Dusk River Park")
 	t.check(not s2.first.cap_on(), "no cap")
+
+
+## Tracker #199 (Mark, 20 Dec): a site's job held by the first-week cap is
+## not lost, and its notice post says so; once it arrives the post doesn't.
+func test_a_held_sites_notice_says_it_waits(t: TestCase) -> void:
+	var s := _fd()
+	_chain(s)
+	if not s.jobs.known.has("fd_survey"):
+		s.jobs.add("fd_survey", "given")
+	s.jobs.debug_finish("fd_survey")
+	s.jobs.update(true)
+	for id: String in ["reopen_pond_trail", "open_cabin", "open_outlook", "open_pond", "open_tower"]:
+		if not s.jobs.known.has(id) and not s.first.hold_back(id):
+			s.jobs.add(id, "given")
+	s.sites.sites_found["trout_pool"] = true
+	s.jobs.update(true)
+	t.check(s.first.held.has("open_trout_pool"), "the clipboard is full: the Trout Pool's job is held")
+	var said := []
+	s.note_read.connect(func(x: String) -> void: said.append(x))
+	s.visit.leave_town()
+	s.outdoor_pos = s.regions.notice_pos("trout_pool") + Vector2(0, 1)
+	s.regions.interact(s.outdoor_pos, 1.2)
+	t.check(said.size() == 1 and str(said[0]).contains(s.content.text("rg_notice_held")), "the notice says the job waits for room")
+	s.jobs.debug_finish("open_cabin")
+	s.jobs.debug_finish("open_outlook")
+	s.jobs.update(true)
+	t.check(s.jobs.known.has("open_trout_pool"), "slots free: the job arrives, after the one held before it")
+	s.regions.interact(s.outdoor_pos, 1.2)
+	t.check(said.size() == 2 and not str(said[1]).contains(s.content.text("rg_notice_held")), "and the notice no longer says it waits")
