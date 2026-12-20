@@ -517,7 +517,7 @@ func midday() -> void:
 	var before := face
 	var part := _score_day(today, {}, false, false, true)
 	_compute(part)
-	s().needs.cap_mult = energy_mult()
+	s().needs.set_cap_mult(energy_mult())
 	if face != before:
 		face_changed.emit(face, FACES.find(face) < FACES.find(before))
 
@@ -692,7 +692,7 @@ func _compute(part: Dictionary) -> void:
 			den += float(weights[i])
 		values[th] = num / den
 	face = face_for(_mean())
-	s().needs.cap_mult = energy_mult()
+	s().needs.set_cap_mult(energy_mult())
 
 
 func _mean() -> float:
@@ -792,7 +792,7 @@ func _turn_week(d: int) -> void:
 			switched_on = true
 		elif mode == "job":
 			switched_off = true
-			g.needs.cap_mult = 1.0
+			g.needs.set_cap_mult(1.0)
 			morning_lines.append(content.text("wb_now_job"))
 	var day := week_choice if week_choice >= 0 else usual_day_off
 	off_day = week_start + day
@@ -1329,7 +1329,7 @@ func debug_text() -> String:
 func debug_set_thread(thread: String, v: float) -> void:
 	values[thread] = clampf(v, -1.0, 1.0)
 	face = face_for(_mean())
-	s().needs.cap_mult = energy_mult()
+	s().needs.set_cap_mult(energy_mult())
 	face_changed.emit(face, false)
 
 
@@ -1355,7 +1355,7 @@ func debug_mode_now(m: String) -> void:
 	if m == "full":
 		started_day = s().clock.absolute_day()
 		_reset_values()
-	s().needs.cap_mult = energy_mult()
+	s().needs.set_cap_mult(energy_mult())
 	face_changed.emit(face, false)
 
 
@@ -1446,7 +1446,7 @@ func from_dict(d: Dictionary) -> void:
 	days_off_taken = int(d.get("days_off_taken", 0))
 	days_off_year = int(d.get("days_off_year", 0))
 	_year_of_days = int(d.get("year_of_days", 1))
-	g.needs.cap_mult = energy_mult()
+	g.needs.set_cap_mult(energy_mult())
 
 
 func _int_keys(e: Dictionary) -> Dictionary:
@@ -1468,3 +1468,32 @@ func _int_values(d: Dictionary) -> Dictionary:
 	for k: String in d:
 		out[k] = int(d[k])
 	return out
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A line to be told on waking.
+func add_morning_line(line: String) -> void:
+	morning_lines.append(line)
+
+
+## The waking lines, taken (they are told once).
+func take_morning_lines() -> Array:
+	var out := morning_lines
+	morning_lines = []
+	return out
+
+
+## Phase 7c: the Chief gives an extra day off, on that day.
+func set_extra_off(day: int) -> void:
+	extra_off = day
+
+
+## A new season: no days off taken yet.
+func reset_days_off() -> void:
+	days_off_taken = 0
+
+
+## Today's journal page is written.
+func mark_journal_written() -> void:
+	today["journal"] = true

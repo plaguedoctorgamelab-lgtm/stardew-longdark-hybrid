@@ -62,7 +62,7 @@ func wave() -> String:
 		if work != "":
 			# A shop never opens late because of a wave.
 			return _t("tt_on_my_way", {"place": work})
-		g.ledger.waits[p] = now() + wait
+		g.ledger.wait_until(p, now() + wait)
 		_face_ranger(p)
 		return g.convo.balloon_line(p, "wave") if g.convo.balloon_line(p, "wave") != "" else _wave_line(p)
 	if not g.is_indoors():
@@ -111,7 +111,7 @@ func _wave_line(p: String) -> String:
 func _face_ranger(p: String) -> void:
 	var g := s()
 	var d: Vector2 = g.town_pos - (g.town.people[p]["pos"] as Vector2)
-	g.town.people[p]["facing"] = Town._facing_of(d)
+	g.town.face(p, Town._facing_of(d))
 
 
 func _near(p: String, tiles: float) -> bool:
@@ -170,9 +170,8 @@ func maybe_welcome() -> bool:
 	welcomed = true
 	if not g.town.people.has("lyle"):
 		g.town.place_everyone()
-	g.town.people["lyle"]["pos"] = g.town_pos + Vector2(1.2, -0.4)
-	g.town.people["lyle"]["path"] = []
-	g.ledger.waits["lyle"] = now() + g.tuning.integer("meet.wave_wait_minutes")
+	g.town.stand("lyle", g.town_pos + Vector2(1.2, -0.4))
+	g.ledger.wait_until("lyle", now() + g.tuning.integer("meet.wave_wait_minutes"))
 	_face_ranger("lyle")
 	return true
 
@@ -233,7 +232,7 @@ func finish_meeting(p: String) -> String:
 			if g.backpack.add(str(tk["item"]), 1) > 0:
 				(g.structures.chests["ranger_station"] as Inventory).add(str(tk["item"]), 1)
 		if str(tk.get("flag", "")) == "cubby_key":
-			g.favors.cubby_key = true
+			g.favors.give_cubby_key()
 	g.town.add_points(p, g.tuning.integer("meet.intro_points"))
 	if p == "lyle" and not whos_who:
 		whos_who = true
@@ -293,3 +292,20 @@ func new_game() -> void:
 	from_dict({})
 	welcomed = false
 	whos_who = false
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## No first meeting is under way.
+func clear_intro() -> void:
+	intro = {}
+
+
+## No one's wave balloon is showing.
+func clear_last_waver() -> void:
+	last_waver = ""
+
+
+## The game says each frame whether a menu, talk or card is open.
+func set_ui_busy(busy: bool) -> void:
+	ui_busy = busy

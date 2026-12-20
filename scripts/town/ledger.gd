@@ -654,3 +654,15 @@ func from_dict(d: Dictionary, legacy_plans: Array = []) -> void:
 
 func new_game() -> void:
 	from_dict({"plans": [], "events": {}})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A favor of this person's was finished away from them: thanks are due.
+func owe_thanks(person: String) -> void:
+	thanks_due[person] = true
+
+
+## A wave holds this person until that minute.
+func wait_until(person: String, minute: int) -> void:
+	waits[person] = minute

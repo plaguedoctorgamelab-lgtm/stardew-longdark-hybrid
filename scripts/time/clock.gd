@@ -144,3 +144,17 @@ func from_dict(d: Dictionary) -> void:
 	year = int(d["year"])
 	minute = int(d["minute"])
 	_accum = 0.0
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The date (a new game's first morning).
+func set_date(d: int, s: int, y: int) -> void:
+	day = d
+	season = s
+	year = y
+
+
+## Time stops while a menu is open, and goes on when it closes.
+func set_paused(on: bool) -> void:
+	paused = on

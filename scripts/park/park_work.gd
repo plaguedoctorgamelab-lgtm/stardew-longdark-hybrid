@@ -114,7 +114,7 @@ func _park_interact() -> bool:
 		var tip := g.park.find_lost()
 		g.skills.act("find_lost_party")
 		g.talking.on_event("lost_found")
-		g.talking.flags["lost_found"] = true
+		g.talking.set_flag("lost_found")
 		g.tell(content.text("msg_found_party", {"n": tip}))
 		return true
 	var bi := g.park.badger_near(g.outdoor_pos, tuning.num("badgers.reach_tiles"))
@@ -264,7 +264,7 @@ func pick_litter(t: Vector2i) -> void:
 func shoo_badger(i: int) -> void:
 	var b: Dictionary = g.park.badgers[i]
 	if not g.park.met_badger:
-		g.park.met_badger = true
+		g.park.badger_met()
 		g.park.add_note(content.text("note_first_badger", {"place": g.park.place_name(b["place"])}), "badger")
 		g.tell(content.text("msg_badger_first"))
 	g.park.shoo(i)
@@ -280,7 +280,7 @@ func light_fire_ring(t: Vector2i) -> bool:
 	if not g.backpack.remove("firewood", 1):
 		g.tell(content.text("msg_fire_ring_cold"))
 		return false
-	g.park.things[t]["lit"] = int(g.park.things[t]["lit"]) + g.camping.fire_minutes_per_firewood()
+	g.park.feed_fire_ring(t, g.camping.fire_minutes_per_firewood())
 	g.park.mark_changed()
 	g.tell(content.text("msg_fire_ring_lit"))
 	return true
@@ -432,12 +432,12 @@ func lost_hint() -> Dictionary:
 func _cf_rent_sign(_q: Dictionary, yes: bool) -> void:
 	if not yes:
 		return
-	g.park.rent_mode = "ranger" if g.park.rent_mode == "rent" else "rent"
+	g.park.toggle_rent_mode()
 	g.tell(content.text("msg_rent_now", {"mode": content.text("rent_for_rent" if g.park.rent_mode == "rent" else "rent_ranger_only")}))
 
 
 func _ls_catalog_dest(_q: Dictionary, o: String) -> String:
-	g.park.deliver_to = "" if o == "station" else o
+	g.park.set_deliver_to("" if o == "station" else o)
 	return "catalog"
 
 

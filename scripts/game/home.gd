@@ -159,7 +159,7 @@ func finish_now() -> void:
 	done_day = -1
 	level = maxi(level, int(upgrade(id)["order"]))
 	apply()
-	s().park.morning_lines.append(content.text("home_finished", {"name": content.text("home_" + id)}))
+	s().park.add_morning_line(content.text("home_finished", {"name": content.text("home_" + id)}))
 	s().tell(content.text("home_finished", {"name": content.text("home_" + id)}))
 
 

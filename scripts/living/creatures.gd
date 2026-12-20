@@ -460,7 +460,7 @@ func morning() -> void:
 			peace.erase(p)
 	# The bell rings in the night, now and then: a good morning.
 	if bell_hung and settled("magic_deer") and g.clock.season >= 2 and today() % 3 == 0:
-		g.needs.energy = minf(g.needs.max_energy(), g.needs.energy + tuning.num("creatures.bell_energy"))
+		g.needs.add_energy(tuning.num("creatures.bell_energy"))
 		g.tell(_t("crs_bell_rang"))
 	_hear_events()
 	changed.emit()
@@ -990,7 +990,7 @@ func set_choice(c: String, ch: String) -> void:
 	choice_turn[c] = season_number()
 	g.tell(_t("cr_choice_made_" + ch, {"name": name_of(c)}))
 	# The Chief's letter: pleased with the money, curious about what's kept.
-	g.park.letters.append({"day": g.park.today(), "text": _t("cr_chief_" + ch, {"name": name_of(c)}), "read": false})
+	g.park.add_letter(_t("cr_chief_" + ch, {"name": name_of(c)}), false)
 	changed.emit()
 
 

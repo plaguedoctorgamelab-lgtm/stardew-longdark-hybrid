@@ -594,21 +594,21 @@ func morning() -> Array[String]:
 		restock()
 	var h := _due("fog")
 	if h != "":
-		g.weather.today[0] = "fog"
-		g.weather.today[1] = "fog"
+		g.weather.set_block(0, "fog")
+		g.weather.set_block(1, "fog")
 		_done(h)
 	h = _due("letter")
 	if h != "":
-		g.park.letters.append({"day": g.park.today(), "text": _t("hq_hint_h6_letter"), "read": false})
-		g.park.morning_lines.append(_t("msg_letter"))
+		g.park.add_letter(_t("hq_hint_h6_letter"), false)
+		g.park.add_morning_line(_t("msg_letter"))
 		_done(h)
 	h = _due("still_lake")
 	if h != "" and posmod(_day(), 7) == 3:
-		g.weather.today = ["clear", "clear", "clear"] as Array[String]
+		g.weather.set_today(["clear", "clear", "clear"] as Array[String])
 	# The Night of Unread Books: a paper crow brings the invitation.
 	if g.clock.season_name() == "autumn" and g.town.hearts("hester") >= 6 and g.life.seen.has("he_hester_4") and not g.life.flags.has("hester_invited"):
-		g.life.flags["hester_invited"] = true
-		g.park.morning_lines.append(_t("hq_beat3_invite"))
+		g.life.set_flag("hester_invited")
+		g.park.add_morning_line(_t("hq_beat3_invite"))
 	return out
 
 
@@ -680,7 +680,7 @@ func errand_line(person: String) -> String:
 	if person == "agnes" and g.backpack.count("returned_book") > 0:
 		g.backpack.remove("returned_book", 1)
 		g.town.add_points("hester", int(tune("returned_points")))
-		g.life.flags["hester_returned"] = true
+		g.life.set_flag("hester_returned")
 		return _t("hq_returned_agnes")
 	if g.backpack.count("unread_book") > 0 and person == best_friend():
 		g.backpack.remove("unread_book", 1)

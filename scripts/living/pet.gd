@@ -272,3 +272,10 @@ func from_dict(d: Dictionary) -> void:
 	spare = d.get("spare", {})
 	along = false
 	pos = Vector2.INF
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The letter has been offered this game.
+func mark_offered() -> void:
+	offered = true

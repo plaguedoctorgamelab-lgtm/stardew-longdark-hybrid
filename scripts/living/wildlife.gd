@@ -570,7 +570,7 @@ func _maybe_letter() -> void:
 		letters_sent += 1
 		var n := tuning.integer("wildlife.letter_money")
 		g.park.money.earn(g.clock.absolute_day(), "jobs", n)
-		g.park.letters.append({"day": g.park.today(), "text": content.text("guide_chief_letter", {"n": count_known(), "money": n}), "read": false})
+		g.park.add_letter(content.text("guide_chief_letter", {"n": count_known(), "money": n}), false)
 		g.tell(content.text("msg_letter"))
 
 
@@ -741,3 +741,10 @@ func from_dict(d: Dictionary) -> void:
 	binoculars_given = bool(d.get("binoculars", false))
 	_day = -1
 	animals = []
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The binoculars come down.
+func stop_looking() -> void:
+	looking = false

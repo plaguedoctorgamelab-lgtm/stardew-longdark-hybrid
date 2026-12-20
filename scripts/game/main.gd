@@ -727,7 +727,7 @@ func _quit_to_title() -> void:
 
 func _show_title() -> void:
 	title_screen.visible = true
-	session.clock.paused = true
+	session.clock.set_paused(true)
 
 
 ## Draws what the ranger wears.
@@ -1028,7 +1028,7 @@ func _update_backdrop() -> void:
 	if want == _backdrop_name:
 		return
 	if want == "" and session.regions != null and _backdrop_name == session.regions.scene_pic:
-		session.regions.scene_pic = ""
+		session.regions.clear_scene_pic()
 	_backdrop_name = want
 	if _backdrop == null:
 		_backdrop = ColorRect.new()
@@ -1196,7 +1196,7 @@ func _show_dialog_page() -> void:
 	if _dialog_kind == "talk":
 		# No labels, no counts, no hints: the line types out.
 		dialog_label.text = text
-		session.convo.last_line = text
+		session.convo.set_last_line(text)
 		dialog_label.visible_characters = 0
 		_typing = 0.0
 		dialog.visible = true
@@ -1353,7 +1353,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif guide_screen.visible:
 			guide_screen.close()
 		elif session.wildlife.looking:
-			session.wildlife.looking = false
+			session.wildlife.stop_looking()
 		elif social_screen.visible:
 			social_screen.close()
 		elif map_screen.visible:
@@ -1501,7 +1501,7 @@ func _process(delta: float) -> void:
 	_update_music(delta)
 	if not started:
 		return
-	session.clock.paused = menu_open()
+	session.clock.set_paused(menu_open())
 	# Recipes just learned: "you can make this now" (tracker #4).
 	if not menu_open() and not session.crafting.recipes_new.is_empty():
 		# Mark's toast card for each, top right; play goes on (cozy UI plan).
@@ -1529,7 +1529,7 @@ func _process(delta: float) -> void:
 			_map_lines = PackedStringArray()
 	# The Chief's letter offering a dog or a cat (Phase 5a), once play is on.
 	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.is_indoors() and session.pet.offer_due():
-		session.pet.offered = true
+		session.pet.mark_offered()
 		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
 	_update_backdrop()
 	# Dialog Rework: a talk line types out; balloons follow their speakers.
@@ -1543,7 +1543,7 @@ func _process(delta: float) -> void:
 	var sheet_up := menu_open() and not dialog.visible and not choice_screen.visible
 	balloons.show_for(session, town_view if session.in_town and not session.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
-	session.meet.ui_busy = menu_open() or job_card.visible or session.pending_confirm != ""
+	session.meet.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
 	var talking := talk_up()

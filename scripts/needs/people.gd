@@ -449,7 +449,7 @@ func _row_text(rows: Array, args: Dictionary = {}) -> String:
 ## A letter to the station: in the Log's letters, and said on waking.
 func _post(text: String, sign: String) -> void:
 	var g := s()
-	g.park.letters.append({"day": g.park.today(), "text": text + "\n\n" + content.text(sign), "read": false})
+	g.park.add_letter(text + "\n\n" + content.text(sign), false)
 
 
 ## Day one: the Chief's welcome.
@@ -458,7 +458,7 @@ func welcome() -> void:
 		return
 	sent["welcome"] = true
 	_post(_row_text(_letter_rows("chief", "welcome")), "chief_sign")
-	s().park.morning_lines.append(content.text("msg_letter"))
+	s().park.add_morning_line(content.text("msg_letter"))
 
 
 func _letters(d: int) -> Array[String]:
@@ -483,7 +483,7 @@ func _letters(d: int) -> Array[String]:
 		if low >= tuning.integer("people.care_low_mornings") and not sent.has("care:" + key):
 			sent["care:" + key] = true
 			_post(_row_text(_letter_rows("chief", "care")) + "\n\n" + _row_text(_letter_rows("chief", "extra_off")), "chief_sign")
-			g.wellbeing.extra_off = d + 1
+			g.wellbeing.set_extra_off(d + 1)
 			out.append(content.text("msg_letter"))
 		# Six good weeks in a row: noticed.
 		if g.clock.weekday() == 0 and g.wellbeing.mean_history.size() > 0:
@@ -530,7 +530,7 @@ func _family_letter(text: String) -> void:
 	var g := s()
 	family_letters += 1
 	replied = false
-	g.park.letters.append({"day": g.park.today(), "text": text + "\n\n" + content.text("family_sign"), "read": false})
+	g.park.add_letter(text + "\n\n" + content.text("family_sign"), false)
 	(g.structures.chests[Home.STATION] as Inventory).add("letter_home", 1)
 
 
@@ -655,7 +655,7 @@ func _season_turn() -> void:
 			hi = int(season_minutes[id])
 			best = id
 	var days_off := int(g.wellbeing.days_off_taken)
-	g.wellbeing.days_off_taken = 0
+	g.wellbeing.reset_days_off()
 	var last_season := (g.clock.season + 3) % 4
 	season_summary = {"best": best, "season": last_season, "days_off": days_off, "aim": str(season_aim.get("aim", "")),
 		"aim_did": season_aim.has("aim") and int(season_minutes.get(str(season_aim["aim"]), 0)) >= tuning.integer("people.aim_minutes")}
@@ -860,3 +860,15 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in d.get("rare", {}):
 		rare[k] = int(d["rare"][k])
 	good_weeks = int(d.get("good_weeks", 0))
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A rare line has been said (its year or count).
+func mark_rare(key: String, value: int) -> void:
+	rare[key] = value
+
+
+## The year's page is due in the journal (or has been shown).
+func set_year_page_due(due: bool) -> void:
+	year_page_due = due

@@ -1765,7 +1765,7 @@ func register_actions(a: Actions) -> void:
 		var g := s()
 		var text := _t(str(r["text"]))
 		if bool(r.get("letter", false)):
-			g.park.letters.append({"day": g.park.today(), "text": text, "read": false})
+			g.park.add_letter(text, false)
 		else:
 			g.park.add_note(text, "story")
 		return _t(str(r["label"])))
@@ -1786,14 +1786,14 @@ func register_actions(a: Actions) -> void:
 		return _t("jt_r_things_got", {"list": list}))
 	a.register("card", "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var g := s()
-		g.park.cards.append({"day": g.park.today(), "text": _t("jt_thank_you_card"), "asks": false, "read": false, "pinned": false})
+		g.park.add_card({"day": g.park.today(), "text": _t("jt_thank_you_card"), "asks": false, "read": false, "pinned": false})
 		return _t(str(r["label"])))
 	for verb: String in ["tip", "note"]:
 		a.register(verb, "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String: return _t(str(r["label"])))
 	a.register("friendship", "jobs", ["person", "n"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var g := s()
 		var who := str(r["person"])
-		g.town.met[who] = true
+		g.town.mark_met(who)
 		g.town.add_points(who, int(r["n"]))
 		return Hearts.gain_words(g, int(r["n"]), who))
 	a.register("recipe", "jobs", ["recipe"], func(r: Dictionary, _ctx: Dictionary) -> String:
@@ -2669,3 +2669,20 @@ func see_landmark(landmark_id: String) -> void:
 ## The job spots' flags redraw (a spot's state changed outside the jobs).
 func mark_spots_changed() -> void:
 	spots_changed.emit()
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A filled definition is worked out again when next asked.
+func drop_def(key: String) -> void:
+	_defs.erase(key)
+
+
+## These jobs are dropped from the list, and unpinned if pinned.
+func forget(keys: Array) -> void:
+	for k: String in keys:
+		if known.has(k):
+			known.erase(k)
+			order.erase(k)
+	if pinned in keys:
+		pinned = ""

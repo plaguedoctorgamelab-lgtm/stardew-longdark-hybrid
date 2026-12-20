@@ -423,7 +423,7 @@ func ten_minutes(m: int) -> void:
 				and (_rng.randf() < t("sing_chance") or g.park.week_day(day) == g.tuning.integer("money.week_days") - 1):
 			sing_day = day
 			sing_week = week
-			g.park.events.append({"type": "singalong", "place": "gate"})
+			g.park.add_event({"type": "singalong", "place": "gate"})
 			g.park.add_note(g.content.text("msg_gc_sing_tonight"))
 
 

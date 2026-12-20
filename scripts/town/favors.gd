@@ -547,7 +547,7 @@ func _join_lost(key: String) -> void:
 	b["lost_y"] = int(e["y"])
 	b["lost_cx"] = float(e["cx"])
 	b["lost_cy"] = float(e["cy"])
-	g.jobs._defs.erase(key)
+	g.jobs.drop_def(key)
 	if bool(e["found"]):
 		g.jobs.event("pick", {"item": str(e["item"])})
 
@@ -829,3 +829,17 @@ func from_dict(d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## Dot hands over the parcel cubby key.
+func give_cubby_key() -> void:
+	cubby_key = true
+
+
+## The line said once after an older save is mended, taken.
+func take_repair_note() -> String:
+	var n := repair_note
+	repair_note = ""
+	return n

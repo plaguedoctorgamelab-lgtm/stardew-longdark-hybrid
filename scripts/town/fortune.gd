@@ -217,7 +217,7 @@ func reading(force: bool = false) -> Dictionary:
 	if price > 0:
 		g.park.money.spend(g.clock.absolute_day(), "shops", price)
 	read_day = g.clock.absolute_day()
-	g.town.met["esme"] = true
+	g.town.mark_met("esme")
 	# Phase 5b: the day before an aurora, the Sky is the aurora card; and
 	# the magic deer's clue comes on the Path.
 	var sky := {"card": "sky", "text": sky_text()}

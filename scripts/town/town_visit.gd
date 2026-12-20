@@ -63,7 +63,7 @@ func _check_town_opens() -> void:
 	if g.town_open or not g.conditions.test(str(tuning.value("town.opens_when"))):
 		return
 	open_town()
-	g.park.morning_lines.append(content.text("msg_town_opens"))
+	g.park.add_morning_line(content.text("msg_town_opens"))
 
 
 ## The gate to town opens: in a morning (_check_town_opens), or on day 1
@@ -72,7 +72,7 @@ func open_town() -> void:
 	if g.town_open:
 		return
 	g.town_open = true
-	g.park.letters.append({"day": g.park.today(), "text": content.text("letter_town_opens"), "read": false})
+	g.park.add_letter(content.text("letter_town_opens"), false)
 
 
 ## Back out of town to the park side of the gate.
@@ -265,7 +265,7 @@ func _talk_to(person: String, _talk_only: bool = false) -> void:
 	g.ledger.check_meets()
 	if content.has("townsfolk", person):
 		g.convo.begin(person)
-		g.convo.counter = at_counter
+		g.convo.set_counter(at_counter)
 	else:
 		g.convo.end()
 	# Town Talk Spec: Dot's introduction and the cubby key happen only at
@@ -395,7 +395,7 @@ func _finish_intro_quietly(p: String) -> void:
 	# to "Ranger".
 	if not g.meet.call_name.has(p):
 		g.meet.answer_name(p, "ranger")
-	g.meet.intro = {}
+	g.meet.clear_intro()
 	var said := g.meet.finish_meeting(p)
 	if said != "":
 		g.tell(said.get_slice("\n\n", said.get_slice_count("\n\n") - 1))
@@ -634,7 +634,7 @@ func _chat(person: String) -> void:
 		if g.town.is_open("grocery"):
 			opts.append({"id": "shop", "label": content.text("ts_shop")})
 		opts.append({"id": "", "label": content.text("dr_bye"), "default": true})
-		g.convo.last_line = "\"" + grocer_line() + "\""
+		g.convo.set_last_line("\"" + grocer_line() + "\"")
 		g.ask_choice("grocer:" + person, g.shops.first_name(person), opts)
 		return
 	g.creatures.on_talk(person)
@@ -696,7 +696,7 @@ func _gift_tip(person: String) -> String:
 	for item: String in g.town.taste_list(person, "love"):
 		if not known.has(item) and content.has("items", item):
 			known[item] = "love"
-			g.town.gifts_known[person] = known
+			g.town.know_gifts(person, known)
 			return content.text("wb_tip_love", {"name": g.shops.first_name(person), "item": content.item_name(item).to_lower()})
 	return ""
 
@@ -742,7 +742,7 @@ func after_talk() -> void:
 func sign_seen() -> void:
 	if g.talking.flags.has("tip_tt") or g.convo.active() or g.meet.ui_busy:
 		return
-	g.talking.flags["tip_tt"] = true
+	g.talking.set_flag("tip_tt")
 	g.tell(content.text("tt_tip"))
 
 
@@ -754,7 +754,7 @@ func wave() -> void:
 	# Dialog Rework: a townsperson's answer floats over their head.
 	if g.meet.last_waver != "":
 		g.convo.balloon(g.meet.last_waver, said)
-		g.meet.last_waver = ""
+		g.meet.clear_last_waver()
 		return
 	if said != "":
 		g.tell(said)
@@ -799,7 +799,7 @@ func _on_favor_done(key: String) -> void:
 	# Tracker #153: Spend time and a trip end in their company, so no thanks
 	# left waiting for later.
 	if not steps.is_empty() and not str(steps[-1]["kind"]) in ["give_to", "talk_to", "spend", "trip"]:
-		g.ledger.thanks_due[p] = true
+		g.ledger.owe_thanks(p)
 
 
 ## The next beat of a Spend time, as a small choice.
@@ -841,7 +841,7 @@ func offer_favor() -> void:
 	# Dialog Rework: asked in person, the answer fills the row. Townsfolk
 	# Talk Spec (0.10.36): the favor card shows over it, whole.
 	if g.convo.active():
-		g.convo.last_line = g.favors.card_text({"id": id})
+		g.convo.set_last_line(g.favors.card_text({"id": id}))
 		g.ask_choice("favask:%s:%s" % [g.convo.person, id], str(content.row("townsfolk", g.convo.person)["name"]), [
 			{"id": "yes", "label": content.text("dr_favor_yes"), "default": true}, {"id": "no", "label": content.text("dr_favor_no")}])
 		return
@@ -926,7 +926,7 @@ func _hand_over(person: String, item: String, want: Dictionary) -> void:
 	var was := int((g.jobs.known[key]["counts"] as Dictionary).get(str(want["i"]), 0))
 	if not keep:
 		g.backpack.remove(item, n)
-	g.town.met[person] = true
+	g.town.mark_met(person)
 	# Town Talk Spec: a hand-over gives friendship only through the favor's
 	# reward (no talk points here any more); the day's chat stays theirs.
 	g.jobs.event("give_to", {"person": person, "item": item, "n": n})
@@ -1120,7 +1120,7 @@ func _ch_reply(q: Dictionary, o: String) -> void:
 
 
 func _ch_grocer(_q: Dictionary, o: String) -> void:
-	g.convo.last_line = ""
+	g.convo.set_last_line("")
 	if o == "shop":
 		open_shop_list("grocery")
 

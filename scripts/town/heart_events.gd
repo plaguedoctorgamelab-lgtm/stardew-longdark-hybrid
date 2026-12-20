@@ -261,7 +261,7 @@ func give_bouquet(person: String) -> String:
 	if not g.backpack.remove("bouquet", 1):
 		return ""
 	dating[person] = true
-	g.town.met[person] = true
+	g.town.mark_met(person)
 	return "romance_accept"
 
 
@@ -323,3 +323,10 @@ func from_dict(d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## What an event opened.
+func set_flag(key: String) -> void:
+	flags[key] = true

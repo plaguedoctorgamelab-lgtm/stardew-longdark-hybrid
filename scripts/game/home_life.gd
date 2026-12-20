@@ -184,7 +184,7 @@ func read_book_item(item: String) -> void:
 	if g.pastimes.finished_books.has(id):
 		g.tell(content.text("pt_book_finished_already", {"book": content.row("ranger_books", id)["title"]}))
 		return
-	g.pastimes.prefer_book = id
+	g.pastimes.set_prefer_book(id)
 	var why := g.pastimes.problem("read")
 	if why != "":
 		g.tell(content.text("pt_cant_read_here", {"why": content.text(why)}))

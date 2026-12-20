@@ -208,8 +208,8 @@ func finish() -> String:
 	var extra: Dictionary = scene.get("extra", {})
 	# Town Talk Spec: no friendship here. A company favor's scene gives it
 	# only through the favor's reward.
-	g.town.met[p] = true
-	g.town.talked_day[p] = _day()
+	g.town.mark_met(p)
+	g.town.talked_on(p, _day())
 	g.wellbeing.on_contact(p)
 	g.wellbeing.on_talk(p)
 	g.pastimes.moment("talk", {"friend": _first(p)})
@@ -555,7 +555,7 @@ func call_in(story: String) -> String:
 	hour_called = week()
 	g.talking.on_event("callin:" + story, {"story": story}, true)
 	for p: String in g.town.met:
-		g.talking.told[story + ":" + p] = _day()
+		g.talking.mark_told(story + ":" + p, _day())
 	return _t("hh_called_in", {"story": _t(str(g.content.row("stories", story)["name"])).to_lower()})
 
 

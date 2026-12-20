@@ -129,3 +129,15 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	energy = float(d["energy"])
 	warmth = float(d["warmth"])
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## Phase 7: Body's swing on the energy cap (A full life only).
+func set_cap_mult(m: float) -> void:
+	cap_mult = m
+
+
+## Phase 7: well fed after a meal (Just the job only).
+func set_walk_mult(m: float) -> void:
+	walk_mult = m

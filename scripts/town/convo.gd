@@ -309,3 +309,15 @@ func from_dict(_d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## What they last said, shown over the row.
+func set_last_line(text: String) -> void:
+	last_line = text
+
+
+## The shop whose counter this talk is at, or "".
+func set_counter(place: String) -> void:
+	counter = place

@@ -1179,3 +1179,36 @@ func from_dict(d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The ranger has met this person.
+func mark_met(person: String) -> void:
+	met[person] = true
+
+
+## Everyone is placed again when next asked (a new day, a festival).
+func clear_people() -> void:
+	people = {}
+
+
+## What the ranger has learned of a person's tastes by giving.
+func know_gifts(person: String, known: Dictionary) -> void:
+	gifts_known[person] = known
+
+
+## The day the ranger last talked to a person.
+func talked_on(person: String, day: int) -> void:
+	talked_day[person] = day
+
+
+## A person turns to face a way.
+func face(person: String, facing: int) -> void:
+	people[person]["facing"] = facing
+
+
+## A person stands still at a place (a wave answered close by).
+func stand(person: String, pos: Vector2) -> void:
+	people[person]["pos"] = pos
+	people[person]["path"] = []

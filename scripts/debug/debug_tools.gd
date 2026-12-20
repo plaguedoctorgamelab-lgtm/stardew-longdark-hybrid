@@ -629,3 +629,10 @@ func creature_step(c: String) -> String:
 	g.jobs.mark_dirty()
 	g.jobs.update(true)
 	return "Done: " + f
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The game is let go (GameSession.release): the tools hold it no more.
+func let_go() -> void:
+	g = null

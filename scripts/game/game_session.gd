@@ -201,7 +201,7 @@ func release() -> void:
 	choices.clear()
 	lists.clear()
 	confirms.clear()
-	debug.g = null
+	debug.let_go()
 
 
 static func _cut_links(o: Object) -> void:
@@ -301,7 +301,7 @@ func _make_town_and_world() -> void:
 	shops = Shops.new(self)
 	mb = MooseBeaver.new(self)
 	wardrobe = Wardrobe.new(content)
-	clock.day_started.connect(func(_d: int, _s: int, _y: int) -> void: town.people = {})
+	clock.day_started.connect(func(_d: int, _s: int, _y: int) -> void: town.clear_people())
 	life = HeartEvents.new(self)
 	life.scene_started.connect(func(id: String) -> void: scene_started.emit(id))
 	fortune = Fortune.new(self)
@@ -419,9 +419,7 @@ func new_game(new_seed: int = -1) -> void:
 		new_seed = randi()
 	seed_value = new_seed
 	facts.clear()
-	clock.day = 1
-	clock.season = 0
-	clock.year = 1
+	clock.set_date(1, 0, 1)
 	clock.set_minute(tuning.integer("time.day_start_minute"))
 	weather.new_game(seed_value, clock.absolute_day())
 	needs.refill()
@@ -688,12 +686,12 @@ func _people_from_dict(d: Dictionary) -> void:
 	_load(d, ["favors", "meet", "talking", "convo"])
 	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []))
 	for p: String in meet.legacy_thanks:
-		ledger.thanks_due[p] = true
+		ledger.owe_thanks(p)
 	# Hester and Books: a save from before has her at 0 hearts and no research.
 	# Phase 4b: a save from before has none of it.
 	_load(d, ["slow", "weird", "quill", "archive", "life", "fortune", "festivals"])
 	if festivals.active != "" and not (in_town and festivals.on_now()):
-		festivals.active = ""
+		festivals.end_active()
 	home.from_dict(d.get("home", {}))
 	var shd: Dictionary = d.get("shelter_homes", {})
 	for sh: String in shelter_homes:
@@ -1013,9 +1011,9 @@ func speed_tiles_per_second() -> float:
 # --- each frame ---------------------------------------------------------------
 
 func process(real_delta: float) -> void:
-	if favors.repair_note != "":
-		message.emit(favors.repair_note)
-		favors.repair_note = ""
+	var mended := favors.take_repair_note()
+	if mended != "":
+		message.emit(mended)
 	quill.update(real_delta)
 	food.update()
 	convo.update(real_delta)
@@ -1201,7 +1199,7 @@ func _on_step(_minute: int) -> void:
 		clothes_changed.emit()
 		message.emit(content.text("msg_rain_shell_" + shell))
 	var ctx := needs_context()
-	needs.walk_mult = wellbeing.walk_mult()
+	needs.set_walk_mult(wellbeing.walk_mult())
 	needs.step(ctx)
 	wellbeing.on_step(bool(ctx["walked"]), not bool(ctx["indoors"]), needs.is_chilled())
 	if location == Home.STATION and home.warmth_bonus() > 0.0:
@@ -1238,10 +1236,10 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	wellbeing.morning()
 	pastimes.new_day()
 	for l: String in pastimes.morning():
-		wellbeing.morning_lines.append(l)
+		wellbeing.add_morning_line(l)
 	for l: String in people.morning():
 		if l != "":
-			wellbeing.morning_lines.append(l)
+			wellbeing.add_morning_line(l)
 	# The park finishes yesterday first, under yesterday's weather.
 	park.on_new_day()
 	# Yesterday's weather is still in place: remember a wet day for the
@@ -1253,8 +1251,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 			break
 	weather.roll_day(clock.absolute_day())
 	# Phase 3: the supply shelf is stocked by catalog orders, not for free.
-	for id: String in structures.stove_minutes:
-		structures.stove_minutes[id] = 0
+	structures.stoves_out()
 	camping.put_out()
 	land._regrow_trees()
 	finds._apply_seasons()
@@ -1266,18 +1263,18 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	for l: String in slow.morning():
 		message.emit(l)
 	for l: String in quill.morning():
-		wellbeing.morning_lines.append(l)
+		wellbeing.add_morning_line(l)
 	for l: String in archive.morning():
-		wellbeing.morning_lines.append(l)
+		wellbeing.add_morning_line(l)
 	visit._check_town_opens()
-	festivals.active = ""
+	festivals.end_active()
 	life.morning()
 	home.morning()
 	home_life._after_home()
 	garden.morning(int(facts.value("rain_day", -9)) == clock.absolute_day() - 1)
 	if garden.thirsty:
 		# How to water, and where to get a can if there's none (tracker #125).
-		wellbeing.morning_lines.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if hands.owns_item("watering_can") else "garden_get_can"))
+		wellbeing.add_morning_line(content.text("garden_thirsty") + " " + content.text("garden_how_water" if hands.owns_item("watering_can") else "garden_get_can"))
 	wildlife.morning()
 	pet.morning()
 	far.morning()
@@ -1420,7 +1417,7 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 	location_changed.emit(location)
 	# 0.10.7 (tracker #83): the first evening home, a word about T.
 	if structure_id == Home.STATION and not pastimes.intro_told and clock.minute % 1440 >= 17 * 60:
-		pastimes.intro_told = true
+		pastimes.mark_intro_told()
 		message.emit(content.text("pt_intro"))
 	return true
 

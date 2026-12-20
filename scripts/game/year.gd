@@ -872,10 +872,10 @@ func deliver_review(year: int = -1) -> void:
 	var gifts := _review_gifts(got)
 	if not gifts.is_empty():
 		text += "\n\n" + "\n".join(gifts)
-	g.park.letters.append({"day": g.park.today(), "text": text, "read": true})
+	g.park.add_letter(text, true)
 	# Phase 7c: the ranger's year gets its own page in the journal too.
 	if g.people != null and g.wellbeing.is_full():
-		g.people.year_page_due = true
+		g.people.set_year_page_due(true)
 	g.show_note(text)
 
 

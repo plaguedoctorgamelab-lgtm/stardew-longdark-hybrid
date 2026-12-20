@@ -93,7 +93,7 @@ func close() -> void:
 	if kind == "season" and session.people.season_due:
 		session.people.choose_aim("")
 	if kind == "year":
-		session.people.year_page_due = false
+		session.people.set_year_page_due(false)
 	if kind == "evening":
 		visible = false
 		session.rest.finish_evening(_chosen.duplicate())

@@ -238,3 +238,15 @@ func from_dict(d: Dictionary) -> void:
 	today.assign(d["today"])
 	tomorrow.assign(d["tomorrow"])
 	_last_reported = ""
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## One block of today's weather is set (Hester's fog morning).
+func set_block(block: int, id: String) -> void:
+	today[block] = id
+
+
+## Today's three blocks are set (the still lake).
+func set_today(blocks: Array[String]) -> void:
+	today = blocks

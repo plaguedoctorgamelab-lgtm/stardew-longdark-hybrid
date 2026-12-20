@@ -2792,3 +2792,52 @@ func crates_near(p: Vector2, reach: float) -> Dictionary:
 ## Something placed, built, dropped or moved: the park view redraws.
 func mark_changed() -> void:
 	changed.emit()
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A letter from the Chief (or anyone) arrives for the station's desk.
+func add_letter(text: String, read: bool = false) -> void:
+	letters.append({"day": today(), "text": text, "read": read})
+
+
+## A card for the board: {day, text, asks, read, pinned}.
+func add_card(card: Dictionary) -> void:
+	cards.append(card)
+
+
+## A line to be told when the ranger next wakes.
+func add_morning_line(line: String) -> void:
+	morning_lines.append(line)
+
+
+## The lines waiting for the morning, taken (they are told once).
+func take_morning_lines() -> PackedStringArray:
+	var out := morning_lines
+	morning_lines = []
+	return out
+
+
+## Something happened in the park today (for the Gazette and the guests).
+func add_event(e: Dictionary) -> void:
+	events.append(e)
+
+
+## The ranger has met a troll badger.
+func badger_met() -> void:
+	met_badger = true
+
+
+## Firewood on a fire ring: it burns that much longer.
+func feed_fire_ring(t: Vector2i, minutes: int) -> void:
+	things[t]["lit"] = int(things[t]["lit"]) + minutes
+
+
+## The rent sign flips: the ranger runs the campground, or it is let.
+func toggle_rent_mode() -> void:
+	rent_mode = "ranger" if rent_mode == "rent" else "rent"
+
+
+## Where catalog orders are sent: "" the station's shelf, or a found site.
+func set_deliver_to(where: String) -> void:
+	deliver_to = where

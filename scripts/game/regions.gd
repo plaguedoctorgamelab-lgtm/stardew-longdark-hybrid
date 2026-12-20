@@ -667,7 +667,7 @@ func _supply_drop() -> void:
 	if not lines.is_empty():
 		# Three wordings in turn, so no week reads like the last.
 		var key := ["rg_supply_drop", "rg_supply_drop_1", "rg_supply_drop_2"][int(g.clock.absolute_day() / 7) % 3] as String
-		g.wellbeing.morning_lines.append(_t(key, {"list": "; ".join(lines)}))
+		g.wellbeing.add_morning_line(_t(key, {"list": "; ".join(lines)}))
 
 
 func _shelter_name(sh: String) -> String:
@@ -744,3 +744,10 @@ func register_answers() -> void:
 		c.add(verb, "regions", func(q: Dictionary, o: String) -> void:
 			if o != "":
 				on_choice(q["kind"], o))
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The picture behind the notice has been shown.
+func clear_scene_pic() -> void:
+	scene_pic = ""

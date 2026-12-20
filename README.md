@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.36 (20 December 2026): O3c piece c4: D1 at zero, no system writes another's fields; all of O3 built (M1)
+
+No change to play.
+
+- The 97 writes into other systems' fields now go through functions of the field's owner (D1): the park's letters, cards, morning lines and events (`add_letter`, `add_card`, `add_morning_line`, `take_morning_lines`, `add_event`), Wellbeing's morning lines and days off, Needs' Phase 7 multipliers, the town's people and who the ranger has met (`mark_met`, `clear_people`, `stand`, `face`), the talk's last line, the ledger's thanks and waits, the clock's date and pause, and about twenty small ones (`favors.give_cubby_key`, `jobs.forget`, `structures.stoves_out`, `weather.set_block` and others). The bell's energy and the hot spring's warmth now use Needs' own `add_energy` and `add_warmth`, which clamp the same way and also tell the HUD.
+- `tools/check_rules.py`: D1 is now a fixed zero, like D2: one write into another system's field fails the commit, naming the line (checked by planting one).
+- Rule scans: **0, 0, 0, 702**. With this, every piece of O3 is built: GameSession went from 7,519 lines to 1,485, the condition, fact and action languages are one each (D3), and D1 and D2 read zero.
+
 ### 0.11.35 (20 December 2026): O3c piece c3: D2 at zero, no borrowed signals (M1)
 
 No change to play.

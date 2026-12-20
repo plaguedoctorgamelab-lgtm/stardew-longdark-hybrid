@@ -104,7 +104,7 @@ func collect_parcel(cubby: bool) -> bool:
 func _cubby_key_from(person: String) -> String:
 	if person != "dot" or g.favors.cubby_key:
 		return ""
-	g.favors.cubby_key = true
+	g.favors.give_cubby_key()
 	return content.text("po_cubby_key")
 
 

@@ -602,7 +602,7 @@ func _stock_library() -> void:
 			pool.append(id)
 	if not pool.is_empty():
 		library_stock.append(pool[_rng.randi_range(0, pool.size() - 1)])
-		g.park.morning_lines.append(g.wellbeing.pick("book", "library_new"))
+		g.park.add_morning_line(g.wellbeing.pick("book", "library_new"))
 
 
 func _library_boxes() -> Array:
@@ -630,7 +630,7 @@ func use_library() -> String:
 	# Phase 7c: the first book from the box has someone's name inside (once).
 	var touch := ""
 	if not g.people.rare.has("lr_book"):
-		g.people.rare["lr_book"] = g.clock.year
+		g.people.mark_rare("lr_book", g.clock.year)
 		touch = " " + g.wellbeing.pick("last_ranger", "book")
 	if left != "":
 		return content.text("pt_library_swap", {"left": left, "took": took}) + touch
@@ -751,7 +751,7 @@ func write(lines: Array) -> void:
 		return
 	entries.append({"day": g.clock.absolute_day(), "lines": lines.duplicate()})
 	written_day = g.clock.absolute_day()
-	g.wellbeing.today["journal"] = true
+	g.wellbeing.mark_journal_written()
 
 
 ## The evening page is offered: once a day, in the evening.
@@ -804,3 +804,15 @@ func from_dict(d: Dictionary) -> void:
 	written_day = int(d.get("written_day", -1))
 	for k: Variant in d.get("taught", []):
 		taught[str(k)] = true
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The T tip has been shown (tracker #83).
+func mark_intro_told() -> void:
+	intro_told = true
+
+
+## The book picked up to read.
+func set_prefer_book(id: String) -> void:
+	prefer_book = id

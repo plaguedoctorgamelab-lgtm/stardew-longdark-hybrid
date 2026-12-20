@@ -568,7 +568,7 @@ func _spring(item: String) -> void:
 		_bring("bears", st, item)
 		return
 	if g.clock.season == 3:
-		g.needs.warmth = g.needs.max_warmth()
+		g.needs.add_warmth(g.needs.max_warmth())
 		g.pass_minutes(30)
 		g.tell(_t("far_spring_warm"))
 		return

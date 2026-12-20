@@ -74,12 +74,7 @@ func from_dict(d: Dictionary) -> void:
 func legacy_start() -> void:
 	var g := s()
 	on = false
-	for k: String in CHAIN:
-		if g.jobs.known.has(k):
-			g.jobs.known.erase(k)
-			g.jobs.order.erase(k)
-	if g.jobs.pinned in CHAIN:
-		g.jobs.pinned = ""
+	g.jobs.forget(CHAIN)
 	g.jobs.add("station_shipshape", "given")
 	g.jobs.mark_dirty()
 

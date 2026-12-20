@@ -18,7 +18,7 @@ ratchet only ever tightens.
                        in data/tuning (0, 1, 2, -1, 0.5 and their floats aside;
                        drawing-only views aside)
 
-  (D2 is a fixed zero since O3c piece c3, not a ratchet.)
+  (D2 is a fixed zero since O3c piece c3, and D1 since c4: not ratchets.)
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
 
@@ -252,6 +252,11 @@ def main():
     borrowed = where["foreign_emit"]
     if borrowed:
         print("rule scans FAILED: D2 is at zero since O3c c3, and a signal is sent on another object (call its owner's function, for a message the session's tell):\n  " + "\n  ".join(borrowed[:10]))
+        return 1
+    # D1 reached zero in O3c piece c4: likewise a fixed limit.
+    writes = where["owner_writes"]
+    if writes:
+        print("rule scans FAILED: D1 is at zero since O3c c4, and a system writes another system's field (call a function of the field's owner):\n  " + "\n  ".join(writes[:10]))
         return 1
     size = session_size()
     if size:

@@ -181,10 +181,9 @@ func _tell_morning(woke: PackedStringArray) -> void:
 ## Phase 7's lines for this morning, once.
 func take_morning_lines() -> PackedStringArray:
 	var out := PackedStringArray()
-	for l: String in g.wellbeing.morning_lines:
+	for l: String in g.wellbeing.take_morning_lines():
 		if l != "":
 			out.append(l)
-	g.wellbeing.morning_lines = []
 	return out
 
 
@@ -204,8 +203,7 @@ func wake_lines() -> PackedStringArray:
 	for id in g.skills.waiting():
 		if not g.skills.offered.has(id):
 			g.wake_offer = true
-	lines.append_array(g.park.morning_lines)
-	g.park.morning_lines = []
+	lines.append_array(g.park.take_morning_lines())
 	return lines
 
 

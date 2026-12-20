@@ -158,7 +158,7 @@ func leave() -> void:
 	var id := active
 	active = ""
 	g.dressed()
-	g.town.people = {}
+	g.town.clear_people()
 	g.tell(content.text("fest_left", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
 
 
@@ -181,7 +181,7 @@ func end() -> void:
 	attended[_key(id)] = true
 	g.slow.give_card(id)
 	g.dressed()
-	g.town.people = {}
+	g.town.clear_people()
 	g.tell(content.text("fest_end", {"name": name_of(id), "time": g.clock.time_text()}))
 
 
@@ -500,3 +500,10 @@ func from_dict(d: Dictionary) -> void:
 
 func new_game() -> void:
 	from_dict({})
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## The ranger is at no festival now.
+func end_active() -> void:
+	active = ""

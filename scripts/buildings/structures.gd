@@ -217,3 +217,11 @@ func from_dict(d: Dictionary) -> void:
 ## Something in a building changed (a room rearranged): its views redraw.
 func mark_changed(structure_id: String) -> void:
 	changed.emit(structure_id)
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## A new day: every stove has gone out.
+func stoves_out() -> void:
+	for id: String in stove_minutes:
+		stove_minutes[id] = 0

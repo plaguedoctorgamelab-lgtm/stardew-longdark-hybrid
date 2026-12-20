@@ -870,3 +870,15 @@ func take_gazette() -> bool:
 	var was := gazette_unread
 	gazette_unread = false
 	return was
+
+
+# --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
+
+## Something the ranger did that makes a story.
+func set_flag(key: String) -> void:
+	flags[key] = true
+
+
+## A story told to a person ("story:person"), on that day.
+func mark_told(key: String, day: int) -> void:
+	told[key] = day
