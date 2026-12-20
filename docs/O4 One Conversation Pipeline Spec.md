@@ -99,6 +99,10 @@ The Town Talk Spec's one talk path, built as four steps, each with one owner:
 3. **The three things you'll feel**, one after each part. *Suggested:* as listed above (#200 with #177 and #181; the shop hours; D12's friendship and D11's odd things).
 4. **Three bugs from your 19 Dec play that haven't been looked at yet:** the hum stones can't be mapped, so the job can't finish (#197); no Kettle Pond job when you arrive (#199); and what the Scenic Outlook should show (#198). *Suggested:* #197 and #199 are job bugs, not talk, and may block play. The lab looks at them first, before O4a, and fixes them now as blockers if they are, in their own small build. #198 reads as a design idea, so it goes to the Ideas queue for you.
 
+## Mark's answers (20 Dec)
+
+"O4 approved, with your suggested answers to all four questions. Look at #197 and #199 first and fix them if they block play, then start O4a."
+
 ## Next
 
 Once Mark has read this: #197 and #199 first (question 4), then O4a, piece a1, building on the suggested answers unless he changes any. The estimate goes on the status page.

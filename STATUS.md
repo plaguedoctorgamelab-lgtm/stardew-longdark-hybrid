@@ -7,7 +7,7 @@ The single source of truth for where the game stands. The lab rewrites it at the
 | | Now |
 |---|---|
 | Milestone | **M1: Foundation**, from 18 Dec 2026. **M0 signed off by Mark 18 Dec** |
-| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. **Approved by Mark 19 Dec.** O3a done 19 Dec (2 of 4.5 lab days); its check build played by Mark 20 Dec: fine. **O3b built 20 Dec** (b1 to b4, 3.5 of 6 lab days); its check build 0.11.31 played by Mark 20 Dec: all four checks passed. **O3c started 20 Dec** (6.5 lab days; ask at 9.75): c1 done in 0.11.32 and 0.11.33 (eleven new owners; #179 and #180 fixed); c2 done in 0.11.34 (GameSession 1,485 lines); c3 done in 0.11.35 (D2 at zero); c4 done in 0.11.36 (D1 at zero). **O3 done** (9.5 of 17 lab days; check build 0.11.36 played by Mark 20 Dec: all five checks passed). **O4 One conversation pipeline specced 20 Dec: estimate 12 lab days in three parts** (O4a one rule set 3.5, O4b one pipeline 5, O4c friendship, odd things, no names in code 3.5); waiting on Mark |
+| Overhaul | **O1 one content pipeline: done** (18 Dec, 0.11.15 to 0.11.21), in **4.5 of 5 lab days**. Tuning #190/#191 done (0.11.22). **O3 Split GameSession specced (19 Dec): estimate 17 lab days in three parts** (O3a D3 4.5, O3b routers 6, O3c the rest 6.5), each with its own time box. **Approved by Mark 19 Dec.** O3a done 19 Dec (2 of 4.5 lab days); its check build played by Mark 20 Dec: fine. **O3b built 20 Dec** (b1 to b4, 3.5 of 6 lab days); its check build 0.11.31 played by Mark 20 Dec: all four checks passed. **O3c started 20 Dec** (6.5 lab days; ask at 9.75): c1 done in 0.11.32 and 0.11.33 (eleven new owners; #179 and #180 fixed); c2 done in 0.11.34 (GameSession 1,485 lines); c3 done in 0.11.35 (D2 at zero); c4 done in 0.11.36 (D1 at zero). **O3 done** (9.5 of 17 lab days; check build 0.11.36 played by Mark 20 Dec: all five checks passed). **O4 One conversation pipeline specced 20 Dec: estimate 12 lab days in three parts** (O4a one rule set 3.5, O4b one pipeline 5, O4c friendship, odd things, no names in code 3.5); **approved by Mark 20 Dec**; next #197 and #199, then O4a |
 | Gate | M0 signed off with 6 of 7 passed; the seventh, the system map test, moved to M1 (Mark). M1's done list: `docs/M1 Foundation.md` |
 | Build health | (green) Full run 20 Dec on 0.11.36: **1058 passed, 0 failed, no error lines**; year one 0 problems in both ways to play. Rule scans **0, 0**, 0, 702 (D1 and D2 at zero and held there); GameSession 1,485 lines, no function over 60 |
 | Work in M1 | Overhauls, each followed by one thing Mark will feel (a tuning batch, a held bug, or an M2 idea he picks) and a check build. Blockers any time. Other new features only when Mark asks |
@@ -21,7 +21,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 | Milestone | Status | Progress |
 |---|---|---|
 | M0 Stabilize and map | done | signed off 18 Dec |
-| M1 Foundation | now | O1 done, its tuning batch done (0.11.22); O3 done 20 Dec (9.5 of 17 lab days; Mark played the last check build 20 Dec: all five checks passed). **O4 specced 20 Dec: 12 lab days in three parts**, waiting on Mark. Order proposed: O1, O3, **O4, O2**, O5, O6 (Mark asked for O4 next if safe) |
+| M1 Foundation | now | O1 done, its tuning batch done (0.11.22); O3 done 20 Dec (9.5 of 17 lab days; Mark played the last check build 20 Dec: all five checks passed). **O4 approved 20 Dec: 12 lab days in three parts**. Order: O1, O3, **O4, O2**, O5, O6 (Mark, 20 Dec) |
 | M2 Vertical season | later | |
 | M3 Feature complete | later | |
 | M4 Content complete | later | |
@@ -41,7 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-A read of the **O4 spec** (`docs/O4 One Conversation Pipeline Spec.md`, emailed 20 Dec) and its four questions: O4 before O2 (suggested yes, it is safe); three parts like O3 (yes); the thing he feels after each part; and #197/#199 from his 19 Dec play looked at first as possible blockers, #198 to Ideas. Mark played the O3c check build (0.11.36) on 20 Dec: "all five checks passed. Before speccing O2: can O4 (talk, the other must) safely come next instead, since it fixes bugs I've seen? If yes, spec O4 first; if not, spec O2."
+Nothing. **Mark approved O4 on 20 Dec:** "O4 approved, with your suggested answers to all four questions. Look at #197 and #199 first and fix them if they block play, then start O4a." So: the order is O1, O3, O4, O2, O5, O6; three parts with a check build and one thing he feels after each (as in the spec); #198 goes to the Ideas queue. **Resume here:** look at #197 (hum stones can't be mapped) and #199 (no Kettle Pond job on arrival), fix them as blockers in their own build if they block play, then O4a piece a1.
 
 ## O3 plan
 
@@ -55,7 +55,7 @@ Estimate **17 lab days**, more than a week, so it is three parts, each timed on 
 
 ## O4 plan
 
-Specced 20 Dec 2026 (`docs/O4 One Conversation Pipeline Spec.md`). Estimate **12 lab days**, more than a week, so three parts like O3, each timed on its own (stop and ask at half again over or past a week), each ending with a check build and one thing Mark will feel. Builds D9, D11, D12 and finishes D3 for the town. **Waiting on Mark's read.** First, if he agrees: #197 and #199 looked at as possible blockers.
+Specced 20 Dec 2026 (`docs/O4 One Conversation Pipeline Spec.md`). Estimate **12 lab days**, more than a week, so three parts like O3, each timed on its own (stop and ask at half again over or past a week), each ending with a check build and one thing Mark will feel. Builds D9, D11, D12 and finishes D3 for the town. **Approved by Mark 20 Dec** with all four suggested answers. First #197 and #199 (fixed as blockers if they block play), then O4a piece a1. Lab days used: 0 of 12.
 
 | Part | Pieces | Estimate | Thing Mark feels | Status |
 |---|---|---|---|---|
