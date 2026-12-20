@@ -84,7 +84,7 @@ func leave_town() -> void:
 	g.outdoor_pos = gate_front()
 	var trip_line := g.slow.on_enter_park()
 	if trip_line != "":
-		g.message.emit.call_deferred(trip_line)
+		g.tell.call_deferred(trip_line)
 	g.facing = GameSession.FACING_RIGHT
 	g._last_tile = Vector2i(-9999, -9999)
 	g.town_moved(false)

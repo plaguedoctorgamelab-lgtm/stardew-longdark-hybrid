@@ -189,12 +189,12 @@ func give_keepsake(item: String) -> void:
 	var name := content.item_name(item)
 	if g.wardrobe.is_clothing(item):
 		g.wardrobe.keep(item)
-		g.clothes_changed.emit()
+		g.dressed()
 	elif g.backpack.add(item, 1) > 0:
 		(g.structures.chests["ranger_station"] as Inventory).add(item, 1)
-		g.message.emit(content.text("fest_prize_chest", {"item": name}))
+		g.tell(content.text("fest_prize_chest", {"item": name}))
 		return
-	g.message.emit(content.text("fest_prize", {"item": name}))
+	g.tell(content.text("fest_prize", {"item": name}))
 
 
 ## Whether another ending of the same beat has played (its "alt" is this).

@@ -667,7 +667,7 @@ func work_spot(id: String) -> String:
 	# to its west): from_side is the way to stand from it.
 	if r.has("from_side") and not g.is_indoors() \
 			and (g.outdoor_pos - spot_pos(id)).dot(Vector2(float(r["from_side"][0]), float(r["from_side"][1]))) <= 0.0:
-		g.message.emit(_t("hw_gate_other_side"))
+		g.tell(_t("hw_gate_other_side"))
 		return ""
 	var needs: Dictionary = r.get("needs", {})
 	# Say everything it takes and what's short, not just the first thing
@@ -677,7 +677,7 @@ func work_spot(id: String) -> String:
 		if g.crafting.have(it) < int(needs[it]):
 			short[it] = int(needs[it]) - g.crafting.have(it)
 	if not short.is_empty():
-		g.message.emit(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
+		g.tell(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
 		return ""
 	# First Days: some spots take several goes (the pine's four cuts),
 	# each with its own effort and time.
@@ -702,7 +702,7 @@ func work_spot(id: String) -> String:
 	for it: String in gives:
 		if into != null:
 			into.add(it, int(gives[it]))
-			g.pickup_toast.emit(it, int(gives[it]))
+			g.pickup_shown(it, int(gives[it]))
 		else:
 			# What won't fit lands where the ranger stands, never lost.
 			var left := g.backpack.add(it, int(gives[it]))
@@ -2664,3 +2664,8 @@ func mark_spot_done(id: String) -> void:
 ## A landmark seen (mapped) by the ranger.
 func see_landmark(landmark_id: String) -> void:
 	seen_landmarks[landmark_id] = true
+
+
+## The job spots' flags redraw (a spot's state changed outside the jobs).
+func mark_spots_changed() -> void:
+	spots_changed.emit()

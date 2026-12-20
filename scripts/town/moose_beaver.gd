@@ -86,12 +86,12 @@ func talk(person: String) -> void:
 	if person == NIGHT and is_late() and knows_usual():
 		var dish := usual()
 		var price := price_of(dish)
-		g.choice_requested.emit("mb_usual", content.text("mb_usual_ask", {"name": staff_name(NIGHT), "dish": content.item_name(dish)}),
+		g.ask_choice("mb_usual", content.text("mb_usual_ask", {"name": staff_name(NIGHT), "dish": content.item_name(dish)}),
 			[{"id": "yes", "label": content.text("mb_usual_yes", {"price": price}), "enabled": g.park.money.can_afford(price)},
 			{"id": "no", "label": content.text("mb_usual_no")}])
 		return
 	var text := line(person)
-	g.townsperson_spoke.emit({"person": person, "name": staff_name(person), "text": text, "mood": "happy" if talks % 3 == 0 else "neutral",
+	g.speak({"person": person, "name": staff_name(person), "text": text, "mood": "happy" if talks % 3 == 0 else "neutral",
 		"hearts": 0, "no_hearts": true})
 
 
@@ -142,9 +142,9 @@ func answer_usual(option_id: String) -> void:
 	if option_id == "yes":
 		var why := g.shops.buy(PLACE, "here", usual())
 		if why == "":
-			g.message.emit(content.text("mb_usual_served", {"name": staff_name(NIGHT)}))
+			g.tell(content.text("mb_usual_served", {"name": staff_name(NIGHT)}))
 	elif option_id == "no":
-		g.message.emit(content.text("mb_usual_other", {"name": staff_name(NIGHT)}))
+		g.tell(content.text("mb_usual_other", {"name": staff_name(NIGHT)}))
 
 
 # --- after a meal ---------------------------------------------------------------------------
@@ -240,17 +240,17 @@ func tip() -> void:
 	var g := s()
 	var n := int(t("tip"))
 	if not g.park.money.can_afford(n):
-		g.message.emit(content.text("shop_cant_afford"))
+		g.tell(content.text("shop_cant_afford"))
 		return
 	g.park.money.spend(g.clock.absolute_day(), "shops", n)
 	tips += 1
-	g.message.emit(content.text("mb_tipped", {"name": staff_name(on_duty()), "price": n}))
+	g.tell(content.text("mb_tipped", {"name": staff_name(on_duty()), "price": n}))
 
 
 ## Walking in: on a stormy night, a word that the whole town is here.
 func on_enter() -> void:
 	if is_stormy():
-		s().message.emit(content.text("mb_storm_enter"))
+		s().tell(content.text("mb_storm_enter"))
 
 
 # --- saving ---------------------------------------------------------------------------------

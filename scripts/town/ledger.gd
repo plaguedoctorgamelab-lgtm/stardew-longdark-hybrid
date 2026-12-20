@@ -576,7 +576,7 @@ func check_meets() -> void:
 			pl["day"] = nd
 			g.town.changed()
 			var line := _t("tt_meet_moved", {"name": _first(p), "day": day_name(nd)})
-			g.message.emit(line)
+			g.tell(line)
 			g.people._post(line, "te_note_sign")
 
 

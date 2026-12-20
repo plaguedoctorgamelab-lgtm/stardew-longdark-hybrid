@@ -112,9 +112,9 @@ func take_page(n: int) -> void:
 	var text := _t("yr_page_found", {"n": n, "of": tuning.integer("year.pages")}) + "\n\n" + _t("yr_page_%d" % n)
 	if page_count() == tuning.integer("year.steps_open_pages") and not has_page(9):
 		text += "\n\n" + _t("yr_pages_eight")
-	g.note_read.emit(text)
+	g.show_note(text)
 	g._refresh_spot_rooms()
-	g.far.changed.emit()
+	g.far.mark_changed()
 
 
 ## The glints outdoors, for drawing: [{sprite, pos, frames, fps, site}].
@@ -186,7 +186,7 @@ func mayor_trade(item: String) -> bool:
 	if item != "bottle_cap":
 		if not s().facts.has("mayor_page_said"):
 			s().facts.put("mayor_page_said", true)
-			g.message.emit(_t("yr_mayor_has_page"))
+			g.tell(_t("yr_mayor_has_page"))
 			return true
 		return false
 	g.backpack.remove("bottle_cap", 1)
@@ -200,7 +200,7 @@ func mayor_trade(item: String) -> bool:
 func cave() -> void:
 	var g := s()
 	if page_count() < tuning.integer("year.steps_open_pages") and not done.has("ranger"):
-		g.message.emit(_t("far_cave_not_yet") if page_count() < 4 else _t("yr_cave_almost", {"n": page_count()}))
+		g.tell(_t("far_cave_not_yet") if page_count() < 4 else _t("yr_cave_almost", {"n": page_count()}))
 		return
 	g.enter_building(LANDING)
 
@@ -213,23 +213,23 @@ func landing_return() -> Vector2:
 func leave_thermos() -> void:
 	var g := s()
 	if done.has("ranger"):
-		g.message.emit(_t("yr_step_quiet"))
+		g.tell(_t("yr_step_quiet"))
 		return
 	if thermos_day >= 0:
-		g.message.emit(_t("yr_thermos_waiting"))
+		g.tell(_t("yr_thermos_waiting"))
 		return
 	if not has_page(9):
-		g.message.emit(_t("yr_step_cold"))
+		g.tell(_t("yr_step_cold"))
 		return
 	if g.selected_item() != "thermos_coffee":
-		g.message.emit(_t("yr_step_hint"))
+		g.tell(_t("yr_step_hint"))
 		return
 	if g.clock.season != 3 or g.wildlife.phase() not in ["dusk", "night"]:
-		g.message.emit(_t("yr_step_not_now"))
+		g.tell(_t("yr_step_not_now"))
 		return
 	g.backpack.remove("thermos_coffee", 1)
 	thermos_day = today()
-	g.message.emit(_t("yr_thermos_left"))
+	g.tell(_t("yr_thermos_left"))
 
 
 # --- the lighthouse keeper ---------------------------------------------------------------
@@ -240,7 +240,7 @@ func clue(mystery: String, id: String) -> void:
 		return
 	clues[key] = today()
 	if mystery != "ranger":
-		s().message.emit(_t("yr_clue_logged", {"mystery": _t("yr_mystery_" + mystery)}))
+		s().tell(_t("yr_clue_logged", {"mystery": _t("yr_mystery_" + mystery)}))
 
 
 func has_clue(mystery: String, id: String) -> bool:
@@ -293,24 +293,24 @@ func place_lamp() -> bool:
 		return false
 	g.backpack.remove("signal_lamp", 1)
 	lamp_placed = true
-	g.far.changed.emit()
-	g.message.emit(_t("yr_lamp_up"))
+	g.far.mark_changed()
+	g.tell(_t("yr_lamp_up"))
 	return true
 
 
 func lamp() -> void:
 	var g := s()
 	if done.has("lighthouse"):
-		g.message.emit(_t("yr_lamp_hello"))
+		g.tell(_t("yr_lamp_hello"))
 		return
 	if g.wildlife.phase() not in ["dusk", "night"]:
-		g.message.emit(_t("yr_lamp_day"))
+		g.tell(_t("yr_lamp_day"))
 		return
 	if lighthouse_clues() < 3:
-		g.message.emit(_t("yr_lamp_unsure", {"n": lighthouse_clues()}))
+		g.tell(_t("yr_lamp_unsure", {"n": lighthouse_clues()}))
 		return
 	g.pending_confirm = "yr_answer"
-	g.confirm_requested.emit("yr_answer", _t("yr_lamp_ask"))
+	g.ask_confirm("yr_answer", _t("yr_lamp_ask"))
 
 
 func answer_light(yes: bool) -> void:
@@ -318,8 +318,8 @@ func answer_light(yes: bool) -> void:
 		return
 	answered_day = today()
 	clue("lighthouse", "answered")
-	s().far.changed.emit()
-	s().note_read.emit(_t("yr_lamp_answered"))
+	s().far.mark_changed()
+	s().show_note(_t("yr_lamp_answered"))
 
 
 # --- the wandering signs -----------------------------------------------------------------
@@ -371,7 +371,7 @@ func _wander() -> void:
 	g.signs.repoint(t, to)
 	wandered[_sign_key(t)] = was
 	g.park.add_note(_t("yr_sign_wandered_note"), "strange")
-	g.message.emit(_t("yr_sign_wandered"))
+	g.tell(_t("yr_sign_wandered"))
 
 
 ## X at a wandered sign: turned back, and the clue it left goes in the Log.
@@ -386,9 +386,9 @@ func turn_back(t: Vector2i) -> bool:
 	if sign_clue_n < clues_n:
 		sign_clue_n += 1
 		clue("signs", "clue_%d" % sign_clue_n)
-		g.note_read.emit(_t("yr_sign_turned") + "\n\n" + _t("yr_sign_clue_%d" % sign_clue_n))
+		g.show_note(_t("yr_sign_turned") + "\n\n" + _t("yr_sign_clue_%d" % sign_clue_n))
 	else:
-		g.message.emit(_t("yr_sign_turned"))
+		g.tell(_t("yr_sign_turned"))
 	return true
 
 
@@ -408,7 +408,7 @@ func ask_badgers() -> bool:
 	if g.outdoor_pos.distance_to(g.creatures.stone()) > tuning.num("world.interact_reach_tiles") + 1.0:
 		return false
 	clue("signs", "badgers")
-	g.note_read.emit(_t("yr_badgers_asked"))
+	g.show_note(_t("yr_badgers_asked"))
 	return true
 
 
@@ -426,7 +426,7 @@ func ask_elves() -> bool:
 		if g.signs.placed.has(t):
 			g.signs.repoint(t, wandered[k])
 	wandered = {}
-	g.note_read.emit(_t("yr_elves_confess"))
+	g.show_note(_t("yr_elves_confess"))
 	return true
 
 
@@ -436,11 +436,11 @@ func stamp_sign(t: Vector2i) -> bool:
 	if g.selected_item() != "elf_stamp" or not g.signs.placed.has(t) or str(g.signs.placed[t]["item"]) != "trail_sign":
 		return false
 	if bool(g.signs.placed[t].get("stamped", false)):
-		g.message.emit(_t("yr_sign_stamped_already"))
+		g.tell(_t("yr_sign_stamped_already"))
 		return true
 	g.signs.stamp(t)
 	s().facts.put("sign_stayed", true)
-	g.message.emit(_t("yr_sign_stamped"))
+	g.tell(_t("yr_sign_stamped"))
 	return true
 
 
@@ -479,14 +479,14 @@ func interact(pos: Vector2, reach: float) -> bool:
 		return true
 	if g.sites.sites_open.has("hemlock_tower") and pos.distance_to(vane_pos()) <= reach:
 		var aurora := g.creatures.aurora_on(today()) or g.creatures.aurora_on(today() + 1)
-		g.message.emit(_t("yr_vane_aurora" if aurora else "yr_vane"))
+		g.tell(_t("yr_vane_aurora" if aurora else "yr_vane"))
 		return true
 	if last_stall_now() and pos.distance_to(last_stall_pos()) <= r + 0.5:
 		last_stall()
 		return true
 	if heron_now() and pos.distance_to(g.far.ledge_pos()) <= 6.0 and not s().facts.has("heron"):
 		s().facts.put("heron", true)
-		g.note_read.emit(_t("yr_heron"))
+		g.show_note(_t("yr_heron"))
 		return true
 	return false
 
@@ -554,30 +554,30 @@ func hang_lantern() -> bool:
 		return false
 	g.backpack.remove("wisp_lantern", 1)
 	wisp_lanterns[sh] = true
-	g.far.changed.emit()
+	g.far.mark_changed()
 	if not s().facts.has("wisp_road_told"):
 		s().facts.put("wisp_road_told", true)
-		g.note_read.emit(_t("yr_wisp_road_found"))
+		g.show_note(_t("yr_wisp_road_found"))
 	else:
-		g.message.emit(_t("yr_lantern_hung"))
+		g.tell(_t("yr_lantern_hung"))
 	return true
 
 
 func wisp_road(from: String) -> void:
 	var g := s()
 	if not wisp_road_open():
-		g.message.emit(_t("yr_lantern_quiet"))
+		g.tell(_t("yr_lantern_quiet"))
 		return
 	var opts := []
 	for sh: String in wisp_lanterns:
 		if sh != from:
 			opts.append({"id": sh, "label": g.signs.place_name(sh) if sh != "ranger_station" else _t("ui_place_station")})
 	if opts.is_empty():
-		g.message.emit(_t("yr_lantern_alone"))
+		g.tell(_t("yr_lantern_alone"))
 		return
 	# At a door: going in stays a choice.
 	opts.append({"id": "inside:" + from, "label": _t("yr_wisp_inside")})
-	g.choice_requested.emit("yr_wisp", _t("yr_wisp_title"), opts)
+	g.ask_choice("yr_wisp", _t("yr_wisp_title"), opts)
 
 
 func travel(to: String) -> void:
@@ -590,9 +590,9 @@ func travel(to: String) -> void:
 	g.outdoor_pos = g.door_front(to) + Vector2(1.0, 0.0)
 	g.needs.spend(tuning.num("year.wisp_energy"))
 	g.pass_minutes(tuning.integer("year.wisp_minutes"))
-	g.travel.traveled.emit()
-	g.location_changed.emit(g.location)
-	g.message.emit(_t("yr_wisp_arrived", {"place": g.signs.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
+	g.travel.mark_traveled()
+	g.room_changed()
+	g.tell(_t("yr_wisp_arrived", {"place": g.signs.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
 
 
 # --- park status -------------------------------------------------------------------------
@@ -625,7 +625,7 @@ func check_status() -> void:
 		status += 1
 		status_day[str(status)] = today()
 		g.park._send_letter(_t("yr_status_letter_%d" % status, {"status": status_name(status)}))
-		g.message.emit(_t("yr_status_up", {"status": status_name(status)}))
+		g.tell(_t("yr_status_up", {"status": status_name(status)}))
 
 
 func status_name(k: int = -1) -> String:
@@ -698,14 +698,14 @@ func town_interact(pos: Vector2) -> bool:
 			continue
 		match str(p["id"]):
 			"postcards":
-				g.message.emit(_t("town_postcards"))
+				g.tell(_t("town_postcards"))
 			"saturday":
 				if saturday_stall_open():
-					g.list_requested.emit("yr_stall", _t("town_saturday_title") + "  ·  %dg" % g.park.money.wallet, stall_options())
+					g.ask_list("yr_stall", _t("town_saturday_title") + "  ·  %dg" % g.park.money.wallet, stall_options())
 				else:
-					g.message.emit(_t("town_saturday_closed"))
+					g.tell(_t("town_saturday_closed"))
 			"bnb_sign":
-				g.message.emit(_t("town_bnb_sign"))
+				g.tell(_t("town_bnb_sign"))
 			"ottoline":
 				talk_ottoline()
 		return true
@@ -756,7 +756,7 @@ func stall_sell(option: String) -> void:
 	if p <= 0 or not g.backpack.remove(item, 1):
 		return
 	g.park.money.earn(g.clock.absolute_day(), "shop_sales", p)
-	g.message.emit(_t("shop_sold", {"item": content.item_name(item).to_lower(), "price": p}))
+	g.tell(_t("shop_sold", {"item": content.item_name(item).to_lower(), "price": p}))
 
 
 func talk_ottoline() -> void:
@@ -765,7 +765,7 @@ func talk_ottoline() -> void:
 	var k := 1 if not s().facts.has("met_ottoline") else 2 + (today() % (n - 1))
 	s().facts.put("met_ottoline", true)
 	var mood: String = "happy" if k == 1 else str(["neutral", "happy", "surprised"][today() % 3])
-	g.townsperson_spoke.emit({"person": "ottoline", "name": _t("town_ottoline_name"), "hearts": 0, "no_hearts": true, "mood": mood, "text": _t("town_ottoline_%d" % k, {"percent": int(g.map.percent_revealed())})})
+	g.speak({"person": "ottoline", "name": _t("town_ottoline_name"), "hearts": 0, "no_hearts": true, "mood": mood, "text": _t("town_ottoline_%d" % k, {"percent": int(g.map.percent_revealed())})})
 
 
 # --- the yearly review ---------------------------------------------------------------------
@@ -876,7 +876,7 @@ func deliver_review(year: int = -1) -> void:
 	# Phase 7c: the ranger's year gets its own page in the journal too.
 	if g.people != null and g.wellbeing.is_full():
 		g.people.year_page_due = true
-	g.note_read.emit(text)
+	g.show_note(text)
 
 
 func any_outstanding() -> bool:
@@ -937,14 +937,14 @@ func last_stall() -> void:
 	var g := s()
 	var key := "stall13_%d" % g.clock.year
 	if s().facts.has(key):
-		g.message.emit(_t("yr_stall13_again"))
+		g.tell(_t("yr_stall13_again"))
 		return
 	s().facts.put(key, true)
 	var things := ["lost_mitten", "lost_button", "odd_sock"]
 	var item: String = things[g.clock.year % things.size()]
 	if g.backpack.add(item, 1) > 0:
 		g.ground.to_ground(item, 1)
-	g.note_read.emit(_t("yr_stall13", {"item": content.item_name(item).to_lower()}))
+	g.show_note(_t("yr_stall13", {"item": content.item_name(item).to_lower()}))
 
 
 ## Someone in town has something to say about the far bank, once.
@@ -952,7 +952,7 @@ func on_talk(person: String) -> void:
 	var g := s()
 	if person == "nell" and g.creatures.settled("raccoons") and not s().facts.has("library_card"):
 		s().facts.put("library_card", true)
-		g.note_read.emit(_t("yr_library_card"))
+		g.show_note(_t("yr_library_card"))
 
 
 ## Gord, after his first Midsummer with the wicker moose (if he'd been met).
@@ -970,13 +970,13 @@ func gord_moose_line() -> String:
 func floorboard() -> void:
 	var g := s()
 	if s().facts.has("tin"):
-		g.message.emit(_t("yr_floorboard_empty"))
+		g.tell(_t("yr_floorboard_empty"))
 		return
 	s().facts.put("tin", true)
 	for it: String in ["old_tin", "old_badge", "old_photo"]:
 		if g.backpack.add(it, 1) > 0:
 			(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
-	g.note_read.emit(_t("yr_floorboard"))
+	g.show_note(_t("yr_floorboard"))
 	g._refresh_spot_rooms()
 
 
@@ -1003,7 +1003,7 @@ func update(_dt: float) -> void:
 	if bigfoot_now() and not s().facts.has("bigfoot") and g.outdoor_pos.distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
 		s().facts.put("bigfoot", today())
 		g.park.add_note(_t("yr_bigfoot_note"), "strange")
-		g.message.emit(_t("yr_bigfoot"))
+		g.tell(_t("yr_bigfoot"))
 
 
 # --- the day -------------------------------------------------------------------------------
@@ -1014,11 +1014,11 @@ func morning() -> void:
 	if thermos_day >= 0 and thermos_day < today() and not done.has("ranger"):
 		_finish("ranger")
 		g.backpack.add("thermos", 1)
-		g.note_read.emit(_t("yr_thermos_back"))
+		g.show_note(_t("yr_thermos_back"))
 	# The answer on the radio, the morning after.
 	if answered_day >= 0 and answered_day == today() - 1 and not done.has("lighthouse"):
 		_finish("lighthouse")
-		g.note_read.emit(_t("yr_radio_reply"))
+		g.show_note(_t("yr_radio_reply"))
 	# The page that comes by elf post.
 	if not has_page(8) and g.creatures.settled("elves"):
 		take_page(8)

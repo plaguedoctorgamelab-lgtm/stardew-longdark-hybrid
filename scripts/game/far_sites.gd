@@ -388,7 +388,7 @@ func _step(c: String, f: String, said: String) -> void:
 	var g := s()
 	g.skills.act("creature_step")
 	g.creatures.add_points(c, tuning.integer("creatures.step_points"))
-	g.message.emit(_t("far_step_counted", {"name": g.creatures.name_of(c)}))
+	g.tell(_t("far_step_counted", {"name": g.creatures.name_of(c)}))
 
 
 # --- X near something on the far bank ---------------------------------------------------------
@@ -483,11 +483,11 @@ func interact(pos: Vector2, reach: float) -> bool:
 		"creature":
 			var c := str(hit["creature"])
 			if c == "sprites" and item == "":
-				g.message.emit(_t("far_market_wants"))
+				g.tell(_t("far_market_wants"))
 			elif item != "" and (content.has("foods", item) or c == "sprites" or c == "wisps"):
 				g.creatures.feed(c, item)
 			else:
-				g.message.emit(_t("cr_look", {"name": g.creatures.name_of(c), "n": g.creatures.hearts(c)}))
+				g.tell(_t("cr_look", {"name": g.creatures.name_of(c), "n": g.creatures.hearts(c)}))
 		"mayor":
 			_mayor(item)
 		"lantern":
@@ -499,7 +499,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 		"stall":
 			_stall(int(hit["i"]), item)
 		"ring_market":
-			g.message.emit(_t("far_market_closed") if g.wildlife.phase() != "night" else _t("far_market_wants"))
+			g.tell(_t("far_market_closed") if g.wildlife.phase() != "night" else _t("far_market_wants"))
 		"bin":
 			_bin(item)
 		"raccoon_sign":
@@ -509,7 +509,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 		"mailbox":
 			_mailbox(str(hit["shelter"]), item)
 		"ring":
-			g.message.emit(_t("far_ring_quiet"))
+			g.tell(_t("far_ring_quiet"))
 		"tooth":
 			_tooth(int(hit["i"]))
 		"lighthouse":
@@ -535,21 +535,21 @@ func ledge_pos() -> Vector2:
 func _lift() -> void:
 	var g := s()
 	if g.wildlife.phase() not in ["dusk", "night"]:
-		g.message.emit(_t("far_lift_day"))
+		g.tell(_t("far_lift_day"))
 		return
 	var c := spot("upfalls")
 	if g.outdoor_pos.distance_to(ledge_pos()) < g.outdoor_pos.distance_to(c):
 		g.outdoor_pos = c + Vector2(0, 0.6)
-		g.message.emit(_t("far_lift_down"))
+		g.tell(_t("far_lift_down"))
 		return
 	g.outdoor_pos = ledge_pos() + Vector2(0, 0.4)
-	g.message.emit(_t("far_lift_up"))
+	g.tell(_t("far_lift_up"))
 	if not ledge_done:
 		ledge_done = true
 		count("upfalls_ledge")
 		g.map.reveal_circle(ledge_pos() + Vector2(0, -30), tuning.num("far_sites.ledge_reveal"))
 		g.backpack.add("heron_feather", 1)
-		g.note_read.emit(_t("far_ledge") + "\n\n" + _t("far_ledge_feather"))
+		g.show_note(_t("far_ledge") + "\n\n" + _t("far_ledge_feather"))
 
 
 # --- Left Eye's hot spring --------------------------------------------------------------------
@@ -559,10 +559,10 @@ func _spring(item: String) -> void:
 	var st := current_step("bears")
 	if not st.is_empty() and str(st["fact"]) == "bears_learned":
 		if g.creatures.hearts("bears") < 1:
-			g.message.emit(_t("cr_not_sure_yet", {"name": g.creatures.name_of("bears"), "n": 1}))
+			g.tell(_t("cr_not_sure_yet", {"name": g.creatures.name_of("bears"), "n": 1}))
 			return
 		_step("bears", "bears_learned", "")
-		g.note_read.emit(_t("far_bears_learned"))
+		g.show_note(_t("far_bears_learned"))
 		return
 	if not st.is_empty() and str(st["kind"]) == "bring":
 		_bring("bears", st, item)
@@ -570,14 +570,14 @@ func _spring(item: String) -> void:
 	if g.clock.season == 3:
 		g.needs.warmth = g.needs.max_warmth()
 		g.pass_minutes(30)
-		g.message.emit(_t("far_spring_warm"))
+		g.tell(_t("far_spring_warm"))
 		return
 	if bears_day():
-		g.message.emit(_t("far_spring_bears"))
+		g.tell(_t("far_spring_bears"))
 	elif fact("bears_timetable") > 0:
-		g.message.emit(_t("far_timetable"))
+		g.tell(_t("far_timetable"))
 	else:
-		g.message.emit(_t("far_spring_visitors"))
+		g.tell(_t("far_spring_visitors"))
 
 
 ## A bring step: X at the place with the item; it's used up.
@@ -586,16 +586,16 @@ func _bring(c: String, st: Dictionary, item: String) -> void:
 	var want := str(st["item"])
 	var n := int(st.get("count", 1))
 	if g.backpack.count(want) < n:
-		g.message.emit(_t("far_bring_needs", {"n": n, "item": content.item_name(want).to_lower()}))
+		g.tell(_t("far_bring_needs", {"n": n, "item": content.item_name(want).to_lower()}))
 		return
 	if bool(st.get("gate", false)) and not _gate(c):
 		return
 	g.backpack.remove(want, n)
 	_step(c, str(st["fact"]), "")
 	if c == "bears":
-		g.note_read.emit(_t("far_timetable"))
+		g.show_note(_t("far_timetable"))
 	elif c == "elves":
-		g.note_read.emit(_t("far_hinge"))
+		g.show_note(_t("far_hinge"))
 
 
 # --- Wisp Fen's lanterns ----------------------------------------------------------------------
@@ -616,12 +616,12 @@ func lantern_spots() -> Array:
 func _lay_lantern(i: int, item: String) -> void:
 	var g := s()
 	if item != "wisp_lantern":
-		g.message.emit(_t("far_lantern_wants"))
+		g.tell(_t("far_lantern_wants"))
 		return
 	g.backpack.remove("wisp_lantern", 1)
 	laid["wisps:%d" % i] = true
 	count("wisp_lanterns")
-	g.message.emit(_t("far_lantern_laid", {"n": laid.size(), "of": lantern_spots().size()}))
+	g.tell(_t("far_lantern_laid", {"n": laid.size(), "of": lantern_spots().size()}))
 	if laid.size() >= lantern_spots().size():
 		g.skills.act("creature_step")
 		g.creatures.add_points("wisps", tuning.integer("creatures.step_points"))
@@ -633,28 +633,28 @@ func _lay_lantern(i: int, item: String) -> void:
 func _stall(i: int, item: String) -> void:
 	var g := s()
 	if g.wildlife.phase() != "night":
-		g.message.emit(_t("far_market_closed"))
+		g.tell(_t("far_market_closed"))
 		return
 	if not g.creatures.settled("sprites"):
 		if item != "":
 			g.creatures.feed("sprites", item)
 		else:
-			g.message.emit(_t("far_market_not_yet"))
+			g.tell(_t("far_market_not_yet"))
 		return
 	var key := "%d:%d" % [i, today()]
 	if traded.has(key):
-		g.message.emit(_t("far_market_traded"))
+		g.tell(_t("far_market_traded"))
 		return
 	var odd: Array = tuning.value("far_sites.odd_things")
 	if not odd.has(item):
-		g.message.emit(_t("far_market_wants"))
+		g.tell(_t("far_market_wants"))
 		return
 	var goods: Array = tuning.value("far_sites.sprite_goods")
 	var good := str(goods[(i * 2 + g.creatures.moon_phase()) % goods.size()])
 	g.backpack.remove(item, 1)
 	g.backpack.add(good, 1)
 	traded[key] = true
-	g.message.emit(_t("far_market_trade", {"item": content.item_name(item).to_lower(), "good": content.item_name(good).to_lower()}))
+	g.tell(_t("far_market_trade", {"item": content.item_name(item).to_lower(), "good": content.item_name(good).to_lower()}))
 
 
 # --- Raccoon Camp ----------------------------------------------------------------------------
@@ -668,13 +668,13 @@ func _mayor(item: String) -> void:
 		match str(st["fact"]):
 			"raccoons_met":
 				_step("raccoons", "raccoons_met", "")
-				g.note_read.emit(_t("far_mayor_met"))
+				g.show_note(_t("far_mayor_met"))
 				return
 			"raccoons_deal":
 				var opts := []
 				for o: Dictionary in g.creatures.secret_row("raccoons").get("offerings", []):
 					opts.append({"id": str(o["id"]), "label": _t(str(o["label"]))})
-				g.choice_requested.emit("far:deal", _t("far_deal_title"), opts)
+				g.ask_choice("far:deal", _t("far_deal_title"), opts)
 				return
 			"raccoons_weeks":
 				if deal == "caps":
@@ -683,7 +683,7 @@ func _mayor(item: String) -> void:
 	if item != "" and content.has("foods", item):
 		g.creatures.feed("raccoons", item)
 		return
-	g.message.emit(_t("far_mayor"))
+	g.tell(_t("far_mayor"))
 
 
 func _bin(item: String) -> void:
@@ -691,14 +691,14 @@ func _bin(item: String) -> void:
 	if item != "" and content.has("foods", item):
 		_pay_deal(item)
 		return
-	g.message.emit(_t("far_bin"))
+	g.tell(_t("far_bin"))
 
 
 func _raccoon_sign() -> void:
 	if deal == "naming":
 		_pay_deal("")
 	else:
-		s().message.emit(_t("far_mayor"))
+		s().tell(_t("far_mayor"))
 
 
 ## The raccoons' weekly due, by the deal agreed.
@@ -706,17 +706,17 @@ func _pay_deal(item: String) -> void:
 	var g := s()
 	var week := today() / 7
 	if deal_week.has(week):
-		g.message.emit(_t("far_deal_done"))
+		g.tell(_t("far_deal_done"))
 		return
 	match deal:
 		"leftovers":
 			if item == "" or not content.has("foods", item):
-				g.message.emit(_t("far_deal_wants", {"what": _t("far_due_leftovers")}))
+				g.tell(_t("far_deal_wants", {"what": _t("far_due_leftovers")}))
 				return
 			g.backpack.remove(item, 1)
 		"caps":
 			if item != "bottle_cap":
-				g.message.emit(_t("far_deal_wants", {"what": content.item_name("bottle_cap").to_lower()}))
+				g.tell(_t("far_deal_wants", {"what": content.item_name("bottle_cap").to_lower()}))
 				return
 			g.backpack.remove("bottle_cap", 1)
 		"naming":
@@ -727,7 +727,7 @@ func _pay_deal(item: String) -> void:
 	if keeping and fact("raccoons_weeks") + 1 >= 2 and not _gate("raccoons"):
 		return
 	deal_week[week] = true
-	g.message.emit(_t("far_deal_kept"))
+	g.tell(_t("far_deal_kept"))
 	if keeping:
 		_step("raccoons", "raccoons_weeks", "")
 
@@ -745,7 +745,7 @@ func _elf_doors(item: String) -> void:
 				var opts := []
 				for k in 3:
 					opts.append({"id": str(k), "label": _t("far_letter_%d" % k)})
-				g.choice_requested.emit("far:letter", _t("far_letter_title"), opts)
+				g.ask_choice("far:letter", _t("far_letter_title"), opts)
 				return
 			"elves_hinge":
 				_bring("elves", st, item)
@@ -756,12 +756,12 @@ func _elf_doors(item: String) -> void:
 				var opts2 := []
 				for k in 2:
 					opts2.append({"id": str(k), "label": _t("far_secret_%d" % k)})
-				g.choice_requested.emit("far:secret", _t("far_secret_title"), opts2)
+				g.ask_choice("far:secret", _t("far_secret_title"), opts2)
 				return
 	if item != "" and content.has("foods", item):
 		g.creatures.feed("elves", item)
 		return
-	g.message.emit(_t("far_elves_doors"))
+	g.tell(_t("far_elves_doors"))
 
 
 ## The shelters with an elf mailbox: every open one.
@@ -781,13 +781,13 @@ func mailbox_pos(shelter: String) -> Vector2:
 func _mailbox(from: String, item: String) -> void:
 	var g := s()
 	if item == "" or not g.creatures.settled("elves"):
-		g.message.emit(_t("far_post_empty"))
+		g.tell(_t("far_post_empty"))
 		return
 	var opts := []
 	for sh: String in post_shelters():
 		if sh != from:
 			opts.append({"id": sh + ":" + item, "label": _shelter_name(sh)})
-	g.choice_requested.emit("far:post", _t("far_post_title"), opts)
+	g.ask_choice("far:post", _t("far_post_title"), opts)
 
 
 func _shelter_name(sh: String) -> String:
@@ -800,7 +800,7 @@ func _post(to: String, item: String) -> void:
 	var g := s()
 	var have: Array = post.get(to, [])
 	if have.size() >= tuning.integer("far_sites.post_slots"):
-		g.message.emit(_t("far_post_full"))
+		g.tell(_t("far_post_full"))
 		return
 	var n := g.backpack.count(item)
 	if n <= 0:
@@ -808,7 +808,7 @@ func _post(to: String, item: String) -> void:
 	g.backpack.remove(item, 1)
 	have.append(item)
 	post[to] = have
-	g.message.emit(_t("far_post_sent", {"where": _shelter_name(to)}))
+	g.tell(_t("far_post_sent", {"where": _shelter_name(to)}))
 
 
 func _deliver_post() -> void:
@@ -820,7 +820,7 @@ func _deliver_post() -> void:
 		var inv: Inventory = g.structures.chests[sh]
 		for it: String in items:
 			inv.add(it, 1)
-		g.message.emit(_t("far_post_arrived", {"n": items.size(), "where": _shelter_name(sh)}))
+		g.tell(_t("far_post_arrived", {"n": items.size(), "where": _shelter_name(sh)}))
 	post = {}
 
 
@@ -832,13 +832,13 @@ func on_choice(kind: String, option: String) -> void:
 		"far:deal":
 			deal = option
 			_step("raccoons", "raccoons_deal", "")
-			g.message.emit(_t("far_deal_agreed"))
+			g.tell(_t("far_deal_agreed"))
 		"far:letter":
 			_step("elves", "elves_letter", "")
-			g.message.emit(_t("far_letter_left"))
+			g.tell(_t("far_letter_left"))
 		"far:secret":
 			_step("elves", "elves_secret", "")
-			g.note_read.emit(_t("far_secret_kept"))
+			g.show_note(_t("far_secret_kept"))
 		"far:post":
 			var p := option.split(":")
 			if p.size() == 2:
@@ -881,7 +881,7 @@ func _maybe_lose() -> void:
 		if g.world.in_bounds(t) and not g.world.is_solid(t):
 			lost = {"pos": [t.x + 0.5, t.y + 0.7], "day": today(), "place": site}
 			lost_week = week
-			g.message.emit(_t("far_lost_visitor", {"place": _t(str(content.row("sites", site)["name"]))}))
+			g.tell(_t("far_lost_visitor", {"place": _t(str(content.row("sites", site)["name"]))}))
 			changed.emit()
 			return
 
@@ -901,9 +901,9 @@ func _find_lost(by_wisps: bool) -> void:
 	var tip := tuning.integer("far_sites.lost_tip")
 	g.park.money.earn(g.park.today(), "tips", tip)
 	if by_wisps:
-		g.message.emit(_t("far_lost_wisps", {"place": _t(str(content.row("sites", str(lost["place"]))["name"])), "money": "$%d" % tip}))
+		g.tell(_t("far_lost_wisps", {"place": _t(str(content.row("sites", str(lost["place"]))["name"])), "money": "$%d" % tip}))
 	else:
-		g.note_read.emit(_t("far_lost_here") + "
+		g.show_note(_t("far_lost_here") + "
 
 " + _t("far_lost_found", {"money": "$%d" % tip}))
 	lost = {}
@@ -941,7 +941,7 @@ func _shadow_tick() -> void:
 	var gate: Array = g.world.meta.get("gate", [2, 1442])
 	shadow_target = {"id": tid, "pos": [float(gate[0]) + float(to[0]) + 0.5, float(gate[1]) - float(to[1]) + 0.5]}
 	shadows_read[tid] = true
-	g.note_read.emit(_t("far_ring_shadow"))
+	g.show_note(_t("far_ring_shadow"))
 	changed.emit()
 
 
@@ -952,7 +952,7 @@ func _shadow_found() -> void:
 	var gift: Dictionary = gifts.get(tid, {})
 	if gift.has("item"):
 		g.backpack.add(str(gift["item"]), int(gift.get("n", 1)))
-	g.note_read.emit(_t("far_ring_found", {"what": _t("far_shadow_" + tid)}))
+	g.show_note(_t("far_ring_found", {"what": _t("far_shadow_" + tid)}))
 	count("shadow:" + tid)
 	shadow_target = {}
 	changed.emit()
@@ -985,27 +985,27 @@ func _tooth(i: int) -> void:
 	var g := s()
 	var want := tune_stone()
 	if want < 0:
-		g.message.emit(_t("far_teeth_quiet"))
+		g.tell(_t("far_teeth_quiet"))
 		return
 	if tune_night != today():
 		tune_night = today()
 	if i != want:
-		g.message.emit(_t("far_teeth_wrong"))
+		g.tell(_t("far_teeth_wrong"))
 		tune_pos = 0 if tune_half == 0 else tune().size() / 2
 		return
 	tune_pos += 1
 	if tune_pos >= tune().size():
 		count("teeth_tune")
 		g.year.clue("lighthouse", "tune")
-		g.note_read.emit(_t("far_teeth_learned"))
+		g.show_note(_t("far_teeth_learned"))
 		changed.emit()
 		return
 	if tune_half == 0 and tune_pos >= tune().size() / 2:
 		tune_half = 1
-		g.message.emit(_t("far_teeth_half"))
+		g.tell(_t("far_teeth_half"))
 		changed.emit()
 		return
-	g.message.emit(_t("far_teeth_hum"))
+	g.tell(_t("far_teeth_hum"))
 	changed.emit()
 
 
@@ -1019,7 +1019,7 @@ func _lighthouse() -> void:
 			g.backpack.add("lighthouse_logbook", 1)
 	# Phase 6c: the logbook grows a page each week of winter.
 	g.year.clue("lighthouse", "logbook")
-	g.note_read.emit(_t("far_lighthouse") + "\n\n" + g.year.logbook_text())
+	g.show_note(_t("far_lighthouse") + "\n\n" + g.year.logbook_text())
 
 
 # --- the coin telescope, the lake's forecast, Static Tower's dial --------------------------------
@@ -1033,10 +1033,10 @@ func _telescope() -> void:
 			continue
 		g.rumors[lm] = true
 		g.map.mark_landmark(lm)
-		g.message.emit(_t("far_telescope"))
+		g.tell(_t("far_telescope"))
 		g.jobs.mark_dirty()
 		return
-	g.message.emit(_t("far_telescope_none"))
+	g.tell(_t("far_telescope_none"))
 
 
 func lake_forecast() -> PackedStringArray:
@@ -1053,7 +1053,7 @@ func lake_forecast() -> PackedStringArray:
 	else:
 		line = _t("far_lake_open", {"day": int(seasons["freeze_day"])})
 	var lines := PackedStringArray([_t("far_lake_header"), _t("far_lake_forecast", {"line": line})])
-	g.radio_heard.emit(lines)
+	g.hear_radio(lines)
 	return lines
 
 
@@ -1062,7 +1062,7 @@ func turn_dial() -> void:
 	var fc := g.weather.forecast(today())
 	count("dial_heard")
 	g.year.clue("lighthouse", "radio")
-	g.note_read.emit(_t("far_dial", {"weather": content.text(g.weather.row(fc["tomorrow"])["name"]).to_lower()}))
+	g.show_note(_t("far_dial", {"weather": content.text(g.weather.row(fc["tomorrow"])["name"]).to_lower()}))
 
 
 # --- the day ----------------------------------------------------------------------------------
@@ -1090,7 +1090,7 @@ func morning() -> void:
 		parts.append("%s $%d" % [_t(str(r["name"])), amount])
 		g.park.money.earn(g.park.today(), str((e as Dictionary)["source"]), amount)
 	if total > 0:
-		g.message.emit(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
+		g.tell(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
 
 
 ## What a site (or a new piece) earned on a day.
@@ -1226,3 +1226,8 @@ func register_answers() -> void:
 	c.add("far", "far", func(q: Dictionary, o: String) -> void:
 		if o != "":
 			on_choice(q["kind"], o))
+
+
+## Something on the far bank changed: its view redraws.
+func mark_changed() -> void:
+	changed.emit()

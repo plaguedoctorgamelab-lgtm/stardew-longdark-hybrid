@@ -160,7 +160,7 @@ func finish_now() -> void:
 	level = maxi(level, int(upgrade(id)["order"]))
 	apply()
 	s().park.morning_lines.append(content.text("home_finished", {"name": content.text("home_" + id)}))
-	s().message.emit(content.text("home_finished", {"name": content.text("home_" + id)}))
+	s().tell(content.text("home_finished", {"name": content.text("home_" + id)}))
 
 
 # --- the station, outside --------------------------------------------------------
@@ -501,13 +501,13 @@ func use_empty_hand() -> String:
 		placed.erase(p)
 		g.backpack.add(str(p["item"]), 1)
 		apply()
-		g.message.emit(content.text("home_picked", {"item": content.item_name(str(p["item"])).to_lower()}))
+		g.tell(content.text("home_picked", {"item": content.item_name(str(p["item"])).to_lower()}))
 		return "picked"
 	var fx := fixed_faced()
 	if not fx.is_empty():
 		carrying = fx.duplicate(true)
 		apply()
-		g.message.emit(content.text("home_carrying", {"item": furniture_name(fx)}))
+		g.tell(content.text("home_carrying", {"item": furniture_name(fx)}))
 		return "lifted"
 	return ""
 
@@ -532,7 +532,7 @@ func set_down() -> String:
 	var nm := furniture_name(carrying)
 	carrying = {}
 	apply()
-	g.message.emit(content.text("home_placed", {"item": nm}))
+	g.tell(content.text("home_placed", {"item": nm}))
 	return ""
 
 

@@ -140,18 +140,18 @@ func _on_job_done(key: String) -> void:
 		var nxt := str(_areas[i + 1]["id"])
 		if not reached.has(nxt):
 			reached[nxt] = today()
-			s().message.emit(_t("rg_area_reached", {"area": _t(str(_areas[i + 1]["name"]))}))
+			s().tell(_t("rg_area_reached", {"area": _t(str(_areas[i + 1]["name"]))}))
 		if key == "rg_fire_road":
 			# Mend the bridge waits for the road (0.10.52): say it's come in.
-			s().note_read.emit(_t("rg_fire_road_done_bridge" if s().jobs.is_done("find_bridge") else "rg_fire_road_done"))
+			s().show_note(_t("rg_fire_road_done_bridge" if s().jobs.is_done("find_bridge") else "rg_fire_road_done"))
 		changed.emit()
 	# The bridge brings the far bank's jobs: say they hold nothing up, and
 	# what opens the way north (tracker #159).
 	if key == "mend_bridge" and not s().jobs.is_done("rg_fire_road"):
-		s().note_read.emit(_t("rg_bridge_far_bank"))
+		s().show_note(_t("rg_bridge_far_bank"))
 	# The bridge gate, step 2: the kiln's irons bring Mend the bridge.
 	if key == "open_charcoal_kiln" and s().jobs.is_done("find_bridge") and not s().jobs.is_done("mend_bridge"):
-		s().note_read.emit(_t("hw_irons_bridge"))
+		s().show_note(_t("hw_irons_bridge"))
 
 
 ## The Rail Gate unlocked: the Northern Line is reached at once (its jobs
@@ -161,7 +161,7 @@ func _on_spots() -> void:
 	var g := s()
 	if g.jobs.spots_done.has("rail_gate") and not reached.has("northern_line") and not area_row("northern_line").is_empty():
 		reached["northern_line"] = today()
-		g.message.emit(_t("hw_nl_reached"))
+		g.tell(_t("hw_nl_reached"))
 		changed.emit()
 	if g.jobs.spots_done.has("cedar_radio") and report_day < 0:
 		report_day = today()
@@ -374,28 +374,28 @@ func _copy_stars() -> void:
 	var g := s()
 	var have := g.far.fact("star_chart")
 	if have >= STAR_PAGES:
-		g.message.emit(_t("hw_tarn_done") if stars_showing() else _t("hw_tarn_day"))
+		g.tell(_t("hw_tarn_done") if stars_showing() else _t("hw_tarn_day"))
 		return
 	if not g.jobs.known.has("open_star_tarn"):
-		g.message.emit(_t("hw_tarn_not_yet"))
+		g.tell(_t("hw_tarn_not_yet"))
 		return
 	var m := g.clock.minute
 	if not (m >= 21 * 60 or m < 4 * 60):
-		g.message.emit(_t("hw_tarn_early") if m >= 17 * 60 else _t("hw_tarn_day"))
+		g.tell(_t("hw_tarn_early") if m >= 17 * 60 else _t("hw_tarn_day"))
 		return
 	if g.current_weather() != "clear":
-		g.message.emit(_t("hw_tarn_cloud"))
+		g.tell(_t("hw_tarn_cloud"))
 		return
 	if g.creatures.is_full_moon_day():
-		g.message.emit(_t("hw_tarn_moon"))
+		g.tell(_t("hw_tarn_moon"))
 		return
 	if tarn_night == night_of():
-		g.message.emit(_t("hw_tarn_today"))
+		g.tell(_t("hw_tarn_today"))
 		return
 	tarn_night = night_of()
 	g.pass_minutes(45)
 	g.far.count("star_chart")
-	g.message.emit(_t("hw_tarn_page", {"n": have + 1, "of": STAR_PAGES}))
+	g.tell(_t("hw_tarn_page", {"n": have + 1, "of": STAR_PAGES}))
 	if have + 1 >= STAR_PAGES:
 		g.far.count("star_chart_full")
 		var left := g.backpack.add("tarn_chart", 1)
@@ -403,7 +403,7 @@ func _copy_stars() -> void:
 			g.ground.to_ground("tarn_chart", left)
 		g.park.add_note(_t("hw_tarn_full"), "strange")
 		scene_pic = "vig_star_tarn"
-		g.note_read.emit(_t("hw_tarn_full"))
+		g.show_note(_t("hw_tarn_full"))
 	changed.emit()
 
 
@@ -416,20 +416,20 @@ func sap_running() -> bool:
 func _take_sap(mid: String) -> void:
 	var g := s()
 	if not sap_running():
-		g.message.emit(_t("hw_sap_none"))
+		g.tell(_t("hw_sap_none"))
 		return
 	if not g.jobs.is_active("sugaring_off"):
-		g.message.emit(_t("hw_sap_no_job"))
+		g.tell(_t("hw_sap_no_job"))
 		return
 	if int(sap_days.get(mid, -1)) == today():
-		g.message.emit(_t("hw_sap_today"))
+		g.tell(_t("hw_sap_today"))
 		return
 	sap_days[mid] = today()
 	var left := g.backpack.add("sap_bucket", 1)
 	if left > 0:
 		g.ground.to_ground("sap_bucket", left)
 	g.pass_minutes(10)
-	g.message.emit(_t("hw_sap_got"))
+	g.tell(_t("hw_sap_got"))
 	g.jobs.mark_dirty()
 	changed.emit()
 
@@ -439,21 +439,21 @@ func _take_sap(mid: String) -> void:
 func _boil() -> void:
 	var g := s()
 	if not sap_running() and g.crafting.have("sap_bucket") < BOIL_SAP:
-		g.message.emit(_t("hw_boil_idle"))
+		g.tell(_t("hw_boil_idle"))
 		return
 	if g.crafting.have("sap_bucket") < BOIL_SAP or g.crafting.have("firewood") < BOIL_WOOD:
-		g.message.emit(_t("hw_boil_need", {"sap": g.crafting.have("sap_bucket"), "wood": g.crafting.have("firewood")}))
+		g.tell(_t("hw_boil_need", {"sap": g.crafting.have("sap_bucket"), "wood": g.crafting.have("firewood")}))
 		return
 	g.crafting._take("sap_bucket", BOIL_SAP)
 	g.crafting._take("firewood", BOIL_WOOD)
 	boil_day = today()
-	g.jobs.spots_changed.emit()
+	g.jobs.mark_spots_changed()
 	g.pass_minutes(BOIL_MINUTES)
 	var left := g.backpack.add("maple_syrup", BOIL_SYRUP)
 	if left > 0:
 		g.ground.to_ground("maple_syrup", left)
 	scene_pic = "vig_sugaring_off"
-	g.note_read.emit(_t("hw_boil_done"))
+	g.show_note(_t("hw_boil_done"))
 	g.jobs.event("collect", {"place": "sugaring"})
 	changed.emit()
 
@@ -471,11 +471,11 @@ func radio(location: String) -> bool:
 		if g.jobs.is_active("open_cedar_knob") and g.jobs.spot_open("cedar_radio"):
 			g.hands.work_job_spot("cedar_radio")
 		else:
-			g.message.emit(_t("hw_radio_hiss"))
+			g.tell(_t("hw_radio_hiss"))
 		return true
 	if not g.jobs.unlocks.has("report_in") or str(content.row("structures", location).get("kind", "")) != "tower":
 		return false
-	g.choice_requested.emit("rg_radio:" + location, _t("hw_radio_title"),
+	g.ask_choice("rg_radio:" + location, _t("hw_radio_title"),
 			[{"id": "report", "label": _t("hw_radio_report")}, {"id": "listen", "label": _t("hw_radio_listen")}, {"id": "", "label": _t("ui_leave_it")}])
 	return true
 
@@ -493,7 +493,7 @@ func report_in() -> String:
 		reported[k] = true
 		names.append(str(g.jobs.def(k)["name"]))
 	var text := _t("hw_report_none") if names.is_empty() else _t("hw_report_some", {"list": ", ".join(names)})
-	g.message.emit(text)
+	g.tell(text)
 	return text
 
 
@@ -509,7 +509,7 @@ func _read_notice(id: String) -> void:
 		parts.append(_t("rg_notice_done"))
 	elif not g.jobs.known.has(job) and not g.conditions.test("start_done"):
 		parts.append(_t("rg_notice_later"))
-	g.note_read.emit("\n\n".join(parts))
+	g.show_note("\n\n".join(parts))
 	g.jobs.mark_dirty()
 
 
@@ -517,22 +517,22 @@ func _sit_in_hide() -> void:
 	var g := s()
 	var have := g.far.fact("bird_log")
 	if have >= HIDE_DAYS:
-		g.message.emit(_t("rg_hide_full"))
+		g.tell(_t("rg_hide_full"))
 		return
 	if g.wildlife.phase() == "night":
-		g.message.emit(_t("rg_hide_dark"))
+		g.tell(_t("rg_hide_dark"))
 		return
 	if hide_day == today():
-		g.message.emit(_t("rg_hide_today"))
+		g.tell(_t("rg_hide_today"))
 		return
 	hide_day = today()
 	g.pass_minutes(60)
 	g.far.count("bird_log")
 	var bird := _t("rg_bird_%d" % (absi(hash("%d:%d" % [g.seed_value, today()])) % 8))
-	g.message.emit(_t("rg_hide_sit", {"bird": bird, "n": have + 1, "of": HIDE_DAYS}))
+	g.tell(_t("rg_hide_sit", {"bird": bird, "n": have + 1, "of": HIDE_DAYS}))
 	if have + 1 >= HIDE_DAYS:
 		g.far.count("bird_log_full")
-		g.message.emit(_t("rg_hide_full"))
+		g.tell(_t("rg_hide_full"))
 	changed.emit()
 
 
@@ -558,26 +558,26 @@ func strike(k: int) -> void:
 func _strike(k: int) -> void:
 	var g := s()
 	if not humming():
-		g.message.emit(_t("rg_hum_quiet"))
+		g.tell(_t("rg_hum_quiet"))
 		return
 	if hum_order.size() != 5:
 		_shuffle_hum()
 	var pitch := int(hum_order[k])
 	var line := _t("rg_hum_note_%d" % pitch)
 	if g.far.fact("hum_tuned") > 0:
-		g.message.emit(line + " " + _t("rg_hum_played"))
+		g.tell(line + " " + _t("rg_hum_played"))
 		return
 	if pitch != hum_next:
 		hum_next = 0
-		g.message.emit(line + " " + _t("rg_hum_wrong"))
+		g.tell(line + " " + _t("rg_hum_wrong"))
 		return
 	hum_next += 1
 	if hum_next >= 5:
 		hum_next = 0
 		g.far.count("hum_tuned")
-		g.message.emit(line + " " + _t("rg_hum_tuned"))
+		g.tell(line + " " + _t("rg_hum_tuned"))
 	else:
-		g.message.emit(line + " " + _t("rg_hum_right", {"n": hum_next}))
+		g.tell(line + " " + _t("rg_hum_right", {"n": hum_next}))
 	changed.emit()
 
 
@@ -616,7 +616,7 @@ func morning() -> void:
 		parts.append("%s $%d" % [_t(str(r["name"])), amount])
 		g.park.money.earn(g.park.today(), str((r["earn"] as Dictionary)["source"]), amount)
 	if total > 0:
-		g.message.emit(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
+		g.tell(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
 	_supply_drop()
 
 
@@ -686,7 +686,7 @@ func storage_of(kind: String) -> Inventory:
 func vehicle_choice(kind: String) -> void:
 	var g := s()
 	var nm := content.item_word(kind) if content.has("items", kind) else kind
-	g.choice_requested.emit("rg_vehicle:" + kind, _t("rg_vehicle_title", {"vehicle": nm}),
+	g.ask_choice("rg_vehicle:" + kind, _t("rg_vehicle_title", {"vehicle": nm}),
 			[{"id": "ride", "label": _t("rg_vehicle_ride")}, {"id": "store", "label": _t("rg_vehicle_store")}, {"id": "", "label": _t("ui_leave_it")}])
 
 
@@ -701,9 +701,9 @@ func on_choice(kind: String, option: String) -> void:
 	if kind.begins_with("rg_vehicle:"):
 		var vk := kind.substr(11)
 		if option == "ride":
-			g.message.emit(g.vehicles.board(vk))
+			g.tell(g.vehicles.board(vk))
 		elif option == "store":
-			g.storage_opened.emit(_t({"cart": "rg_cart_bed", "railcar": "sj_railcar_bed"}.get(vk, "rg_canoe_bag")), storage_of(vk))
+			g.open_storage(_t({"cart": "rg_cart_bed", "railcar": "sj_railcar_bed"}.get(vk, "rg_canoe_bag")), storage_of(vk))
 
 
 # --- saving ------------------------------------------------------------------------------------

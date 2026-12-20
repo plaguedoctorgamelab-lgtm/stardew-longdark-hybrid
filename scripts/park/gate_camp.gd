@@ -151,11 +151,11 @@ func apply_ground() -> void:
 		for dy in int(size[1]):
 			for dx in int(size[0]):
 				g.world.set_cleared(tt + Vector2i(dx, dy), true)
-		g.land_changed.emit(tt)
+		g.land_changed_at(tt)
 	for tt: Vector2i in spur:
 		if g.world.ground_at(tt) != "trail":
 			g.world.set_ground(tt, "trail")
-			g.land_changed.emit(tt)
+			g.land_changed_at(tt)
 
 
 # --- campers --------------------------------------------------------------------------------
@@ -261,17 +261,17 @@ func interact() -> bool:
 	if not built():
 		# The old fire ring in the corner, before the kit.
 		if g.park.pad_state(PAD) == "" and p.distance_to(piece_pos("before")) <= t("piece_reach_tiles"):
-			g.message.emit(g.content.text("gc_before"))
+			g.tell(g.content.text("gc_before"))
 			return true
 		return false
 	if near("woodpile", p):
 		stock()
 		return true
 	if near("board", p):
-		g.note_read.emit(board_text())
+		g.show_note(board_text())
 		return true
 	if near("pump", p):
-		g.message.emit(g.content.text("msg_gc_pump"))
+		g.tell(g.content.text("msg_gc_pump"))
 		return true
 	if p.distance_to(fire_pos()) <= t("piece_reach_tiles") + 0.4 or _near_bench(p):
 		fire_menu()
@@ -311,17 +311,17 @@ func stock() -> int:
 	var g := s()
 	var most := int(t("wood_most"))
 	if wood >= most:
-		g.message.emit(g.content.text("msg_gc_pile_full"))
+		g.tell(g.content.text("msg_gc_pile_full"))
 		return 0
 	var n := mini(g.backpack.count("firewood"), most - wood)
 	if n <= 0:
-		g.message.emit(g.content.text("msg_gc_need_firewood", {"have": wood, "most": most}))
+		g.tell(g.content.text("msg_gc_need_firewood", {"have": wood, "most": most}))
 		return 0
 	g.backpack.remove("firewood", n)
 	wood += n
-	g.message.emit(g.content.text("msg_gc_stocked", {"n": n, "have": wood, "most": most}))
+	g.tell(g.content.text("msg_gc_stocked", {"n": n, "have": wood, "most": most}))
 	g.jobs.event("stock_woodpile", {"n": n})
-	g.park.changed.emit()
+	g.park.mark_changed()
 	return n
 
 
@@ -338,7 +338,7 @@ func fire_menu() -> void:
 	else:
 		opts.append({"id": "light", "label": c.text("gc_light"), "enabled": not quiet() and wood > 0})
 	opts.append({"id": "", "label": c.text("gc_leave")})
-	g.choice_requested.emit("gate_fire", c.text("gc_fire_title"), opts)
+	g.ask_choice("gate_fire", c.text("gc_fire_title"), opts)
 
 
 func answer(option_id: String) -> void:
@@ -348,7 +348,7 @@ func answer(option_id: String) -> void:
 			g.home_life.request_pastime_id("sit_gate_fire")
 		"cook":
 			if fire_lit():
-				g.cooking_opened.emit()
+				g.open_cooking()
 		"ash":
 			clear_ash()
 		"light":
@@ -358,19 +358,19 @@ func answer(option_id: String) -> void:
 func light() -> bool:
 	var g := s()
 	if quiet():
-		g.message.emit(g.content.text("msg_gc_quiet"))
+		g.tell(g.content.text("msg_gc_quiet"))
 		return false
 	if ash:
-		g.message.emit(g.content.text("msg_gc_ash_first"))
+		g.tell(g.content.text("msg_gc_ash_first"))
 		return false
 	if wood <= 0:
-		g.message.emit(g.content.text("msg_gc_no_wood"))
+		g.tell(g.content.text("msg_gc_no_wood"))
 		return false
 	wood -= 1
 	lit_day = g.clock.absolute_day()
 	lit_until = mini(minute() + int(t("fire_light_minutes")), int(t("quiet_from")))
-	g.message.emit(g.content.text("msg_gc_lit" if not at_camp().is_empty() else "msg_gc_lit_alone"))
-	g.park.changed.emit()
+	g.tell(g.content.text("msg_gc_lit" if not at_camp().is_empty() else "msg_gc_lit_alone"))
+	g.park.mark_changed()
 	return true
 
 
@@ -379,9 +379,9 @@ func clear_ash() -> void:
 	ash = false
 	ash_load = 0
 	g.home_life.work_minutes(20)
-	g.message.emit(g.content.text("msg_gc_ash_cleared"))
+	g.tell(g.content.text("msg_gc_ash_cleared"))
 	g.jobs.event("clear_ash", {})
-	g.park.changed.emit()
+	g.park.mark_changed()
 
 
 func wood_word() -> String:

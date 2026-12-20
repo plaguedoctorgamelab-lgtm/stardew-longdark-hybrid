@@ -556,7 +556,7 @@ func _footprint(pad_id: String, on: bool) -> void:
 		for t in _pad_tiles(pad_id):
 			if world.baked_ground_at(t) in ["shallows", "deep_water"]:
 				world.set_ground(t, f["lays"] if on else "")
-				s().land_changed.emit(t)
+				s().land_changed_at(t)
 	elif bool(f.get("solid", false)):
 		for t in _pad_tiles(pad_id):
 			world.set_blocked(t, on)
@@ -2137,7 +2137,7 @@ func do_mischief(b: Dictionary, what: String) -> bool:
 			diggings[t] = world.ground_at(t) if world.baked_ground_at(t) != world.ground_at(t) else ""
 			world.set_ground(t, "dug_earth")
 			net.mark_dirty()
-			s().land_changed.emit(t)
+			s().land_changed_at(t)
 	events.append({"type": "badger", "place": place})
 	s().creatures.on_mischief(place)
 	changed.emit()
@@ -2163,7 +2163,7 @@ func fill_digging(t: Vector2i) -> bool:
 	diggings.erase(t)
 	world.set_ground(t, was)
 	net.mark_dirty()
-	s().land_changed.emit(t)
+	s().land_changed_at(t)
 	changed.emit()
 	return true
 
@@ -2787,3 +2787,8 @@ func crates_near(p: Vector2, reach: float) -> Dictionary:
 		if not (crates[site] as Inventory).is_empty() and crate_pos(site).distance_to(p) <= reach:
 			out[site] = crates[site]
 	return out
+
+
+## Something placed, built, dropped or moved: the park view redraws.
+func mark_changed() -> void:
+	changed.emit()

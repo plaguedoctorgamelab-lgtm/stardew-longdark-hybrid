@@ -155,7 +155,7 @@ func carve(n: String) -> String:
 		g.ground.to_ground("park_sign", 1)
 	var old := g.save_path
 	g.save_path = path_for(park_name, old.get_base_dir() + "/")
-	g.message.emit(_t("fd_carved", {"park": park_name}))
+	g.tell(_t("fd_carved", {"park": park_name}))
 	g.jobs.mark_dirty()
 	g.jobs.update(true)
 	g.save_game()
@@ -210,7 +210,7 @@ func hint(id: String) -> void:
 	if hints.has(id) or not on:
 		return
 	hints[id] = true
-	s().message.emit(_t("fd_hint_" + id))
+	s().tell(_t("fd_hint_" + id))
 
 
 func on_job_added(key: String) -> void:
@@ -229,7 +229,7 @@ func on_job_done(key: String) -> void:
 		"fd_storm":
 			# The Chief on the station radio: walk down and meet the mayor.
 			g.visit.open_town()
-			g.note_read.emit(_t("fd_chief_radio"))
+			g.show_note(_t("fd_chief_radio"))
 		"fd_mayor":
 			hint("evening")
 	release()
@@ -307,7 +307,7 @@ func read_sign() -> void:
 	if night_seen:
 		picture_shown.emit("lens_park_sign_moss", _t("fd_sign_moss"))
 	else:
-		g.message.emit(_t("fd_sign_read", {"park": shown_name()}))
+		g.tell(_t("fd_sign_read", {"park": shown_name()}))
 
 
 ## The faint path from the station's trail to the downed pine: tiles and
@@ -373,3 +373,8 @@ func debug_lines() -> PackedStringArray:
 	var out := PackedStringArray()
 	out.append(ContentDB.lab("lab_first_days_line") % [on, park_name, night_seen, cap_on(), open_count(), held])
 	return out
+
+
+## The carving card is to be opened.
+func ask_naming() -> void:
+	naming_requested.emit()

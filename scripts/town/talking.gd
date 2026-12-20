@@ -106,7 +106,7 @@ func add_topic(id: String) -> void:
 	if topics.has(id) or not g.content.has("topics", id):
 		return
 	topics[id] = _day()
-	g.message.emit(_t("topic_new", {"name": topic_name(id)}))
+	g.tell(_t("topic_new", {"name": topic_name(id)}))
 
 
 func topic_name(id: String) -> String:
@@ -223,7 +223,7 @@ func ask(person: String, topic: String) -> String:
 		var step_note := _t("ask_step_ticked", {"favor": str(g.jobs.def(str(e["key"]))["name"]), "n": g.jobs.steps_done_count(str(e["key"])), "of": (g.jobs.def(str(e["key"]))["steps"] as Array).size()})
 		_gives(person, topic, ex)
 		# Dialog Rework: no counts in the talk box; the step ticks as a note.
-		g.message.emit(step_note)
+		g.tell(step_note)
 		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "")
 	# Hester and Books: a finished book.
 	if topic.begins_with("bk_"):
@@ -318,7 +318,7 @@ func add_circle(topic: String, person: String) -> void:
 	list.append(c)
 	circles[topic] = list
 	_narrow(topic)
-	g.message.emit(_t("rumor_circle", {"name": _first(person), "topic": topic_name(topic)}))
+	g.tell(_t("rumor_circle", {"name": _first(person), "topic": topic_name(topic)}))
 
 
 ## Overlapping circles make a new, smaller one: their overlap, never below
@@ -338,7 +338,7 @@ func _narrow(topic: String) -> void:
 			cur = o
 	if list.size() >= 2 and not cur.is_empty() and float(cur["r"]) < float(list[0]["r"]) - 0.01:
 		narrowed[topic] = cur
-		g.message.emit(_t("rumor_narrowed", {"topic": topic_name(topic)}))
+		g.tell(_t("rumor_narrowed", {"topic": topic_name(topic)}))
 	elif list.size() >= 2:
 		narrowed.erase(topic)
 
@@ -735,7 +735,7 @@ func update(delta: float) -> void:
 		# question; X near them hears it, in the talk box, not a passing line.
 		if not _q_told.has(pid) and (p["pos"] as Vector2).distance_to(g.outdoor_pos) <= g.tuning.num("talk.visitor_ask_tiles"):
 			_q_told[pid] = true
-			g.message.emit(_t("vis_has_question", {"party": g.park.party_name(p)}))
+			g.tell(_t("vis_has_question", {"party": g.park.party_name(p)}))
 			return
 
 

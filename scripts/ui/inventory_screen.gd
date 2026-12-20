@@ -197,7 +197,7 @@ func _wire(b: Button, i: int, is_pack: bool) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 			var inv := _inv(is_pack)
 			if inv != null and inv.split(i) < 0 and int(inv.slot(i).get("count", 0)) > 1:
-				session.message.emit(session.content.text("msg_backpack_full"))
+				session.tell(session.content.text("msg_backpack_full"))
 			refresh())
 	b.mouse_entered.connect(_on_hover.bind(i, is_pack))
 	b.mouse_exited.connect(_idle_strip)
@@ -602,7 +602,7 @@ func _on_slot(i: int, is_pack: bool) -> void:
 		var before := other.slot(i).duplicate()
 		other.move_slot_to(i, session.backpack)
 		if not before.is_empty() and other.slot(i).get("count", 0) == before["count"]:
-			session.message.emit(session.content.text("msg_backpack_full"))
+			session.tell(session.content.text("msg_backpack_full"))
 	refresh()
 
 

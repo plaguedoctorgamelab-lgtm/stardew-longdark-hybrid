@@ -147,7 +147,7 @@ func witness(id: String) -> void:
 	var first := not seen.has(id)
 	if first:
 		seen[id] = _day()
-	g.message.emit(_fill(str(r["text"])))
+	g.tell(_fill(str(r["text"])))
 	if r.has("topic"):
 		g.talking.add_topic(str(r["topic"]))
 	# M0 fix 6: an odd thing seen may begin a mystery.
@@ -301,7 +301,7 @@ func _piece_from(source: String, args: Dictionary) -> String:
 		if bool(r.get("starts", false)) and not started.has(m):
 			start(m)
 		var line := g.content.text("wd_piece", {"line": str(r["note"])})
-		g.message.emit(line)
+		g.tell(line)
 		_check_click(m)
 		return ""
 	return ""
@@ -324,7 +324,7 @@ func clicked(m: String) -> bool:
 
 func _check_click(m: String) -> void:
 	if clicked(m) and not solved.has(m):
-		s().message.emit(s().content.text("wd_clicked", {"name": s().talking.topic_name("odd_mystery_" + m)}))
+		s().tell(s().content.text("wd_clicked", {"name": s().talking.topic_name("odd_mystery_" + m)}))
 
 
 ## The pieces held for a mystery, in the ranger's own words.
@@ -393,7 +393,7 @@ func opener_told(id: String) -> void:
 	if r.is_empty() or pieces.has(id):
 		return
 	pieces[id] = _day()
-	s().message.emit(s().content.text("wd_piece", {"line": str(r["note"])}))
+	s().tell(s().content.text("wd_piece", {"line": str(r["note"])}))
 	_check_click(str(r["mystery"]))
 
 
@@ -422,7 +422,7 @@ func on_favor_done(id: String) -> void:
 		return
 	var m := str(fin["mystery"])
 	solved[m] = _day()
-	g.message.emit(_fill(str(fin["text"])))
+	g.tell(_fill(str(fin["text"])))
 	if fin.has("gives"):
 		(g.structures.chests["ranger_station"] as Inventory).add(str(fin["gives"]), 1)
 	if fin.has("opens"):
@@ -450,10 +450,10 @@ func _long_night() -> void:
 	long_night = g.clock.year
 	var m := str(g.tuning.value("weird.long_night_mystery"))
 	var fin := _row("final_long_night")
-	g.note_read.emit(_fill(str(fin["text"])))
+	g.show_note(_fill(str(fin["text"])))
 	if clicked(m) and not solved.has(m):
 		solved[m] = _day()
-		g.message.emit(_fill(str(fin["solved"])))
+		g.tell(_fill(str(fin["solved"])))
 	g.pastimes.moment("talk", {"friend": g.shops.first_name("agnes")})
 
 
@@ -467,7 +467,7 @@ func _vane_points() -> void:
 	vane_day = _day()
 	for r: Dictionary in _rows("oddity"):
 		if not seen.has(str(r["id"])) and r.has("hint"):
-			g.message.emit(_fill(g.content.text("wd_vane", {"toward": str(r["hint"])})))
+			g.tell(_fill(g.content.text("wd_vane", {"toward": str(r["hint"])})))
 			return
 
 

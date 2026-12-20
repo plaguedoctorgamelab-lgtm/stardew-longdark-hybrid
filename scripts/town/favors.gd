@@ -379,7 +379,7 @@ func take_for(person: String, item: String) -> String:
 			var key := _take_offer(o, "board")
 			board.erase(o)
 			if key != "":
-				g.message.emit(g.content.text("fv_taken_on", {"name": str(g.jobs.def(key)["name"])}))
+				g.tell(g.content.text("fv_taken_on", {"name": str(g.jobs.def(key)["name"])}))
 			return key
 	return ""
 
@@ -495,7 +495,7 @@ func _on_taken(key: String) -> void:
 	for stp: Dictionary in g.jobs.def(key)["steps"]:
 		if str(stp["kind"]) == "collect" and not cubby_key:
 			cubby_key = true
-			g.message.emit(g.content.text("fv_cubby_key_sent"))
+			g.tell(g.content.text("fv_cubby_key_sent"))
 
 
 # --- lost things -----------------------------------------------------------------
@@ -521,7 +521,7 @@ func _put_out_for(o: Dictionary) -> void:
 		rng.seed = hash([g.seed_value, key, "off"])
 		var off := Vector2(rng.randf_range(-4.0, 4.0), rng.randf_range(-4.0, 4.0))
 		lost[key] = {"item": str(stp["item"]), "x": t.x, "y": t.y, "cx": float(t.x) + 0.5 + off.x, "cy": float(t.y) + 0.5 + off.y, "found": false}
-		g.ground.piles_changed.emit()
+		g.ground.mark_changed()
 		return
 
 
@@ -555,7 +555,7 @@ func _join_lost(key: String) -> void:
 func _take_back_lost(key: String) -> void:
 	if lost.has(key) and not bool(lost[key]["found"]):
 		lost.erase(key)
-		s().ground.piles_changed.emit()
+		s().ground.mark_changed()
 
 
 ## The lost thing lying on this tile, by its offer key, or "".
@@ -582,10 +582,10 @@ func pick_lost(key: String) -> bool:
 	var g := s()
 	var e: Dictionary = lost[key]
 	if g.backpack.add(str(e["item"]), 1) > 0:
-		g.message.emit(g.content.text("msg_no_room"))
+		g.tell(g.content.text("msg_no_room"))
 		return false
 	e["found"] = true
-	g.ground.piles_changed.emit()
+	g.ground.mark_changed()
 	g.jobs.event("pick", {"item": str(e["item"])})
 	g.weird.on_found(str(e["item"]))
 	return true

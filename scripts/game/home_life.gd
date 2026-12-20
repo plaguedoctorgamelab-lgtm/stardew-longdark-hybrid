@@ -34,7 +34,7 @@ func _after_home() -> void:
 	for x in range(-wing, 0):
 		for y in int(p["size"][1]):
 			world.set_blocked(Vector2i(int(p["pos"][0]) + x, int(p["pos"][1]) + y), true)
-	g.structures.changed.emit(Home.STATION)
+	g.structures.mark_changed(Home.STATION)
 
 
 ## The Home of the room the ranger is in: the station's, or a shelter's (6c).
@@ -56,12 +56,12 @@ func decorate(item: String) -> void:
 	var room := h.room_id
 	if not h.carrying.is_empty() or item == "" or not content.has("furniture", item):
 		var r0 := h.use_empty_hand()
-		g.structures.changed.emit(room)
+		g.structures.mark_changed(room)
 		if r0 != "" and r0 != "picked" and r0 != "lifted":
 			g.tell(content.text(r0, args))
 		return
 	var why := h.place_held(item)
-	g.structures.changed.emit(room)
+	g.structures.mark_changed(room)
 	if why != "":
 		g.tell(content.text(why, args))
 		return
@@ -237,7 +237,7 @@ func _cooked_7b(r: Dictionary) -> void:
 	g.pastimes.moment("meal_made", {"meal": content.item_name(item).to_lower()})
 	var h := g.pastimes.try_hobby("cooking")
 	if h != "":
-		g.message.emit.call_deferred(h)
+		g.tell.call_deferred(h)
 
 
 func _cf_friends(q: Dictionary, yes: bool) -> void:
@@ -276,7 +276,7 @@ func _ls_home(_q: Dictionary, o: String) -> String:
 		g.tell(content.text(why))
 	else:
 		g.tell(content.text("home_ordered", {"name": content.text("home_" + up)}))
-		g.structures.changed.emit(Home.STATION)
+		g.structures.mark_changed(Home.STATION)
 	return ""
 
 

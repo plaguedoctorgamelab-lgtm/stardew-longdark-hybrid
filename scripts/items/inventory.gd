@@ -251,7 +251,7 @@ func move_to_slot(i: int, other: Inventory, j: int) -> bool:
 		slots[i] = b
 	changed.emit()
 	if other != self:
-		other.changed.emit()
+		other.mark_changed()
 	return true
 
 
@@ -351,4 +351,9 @@ func from_array(arr: Array) -> void:
 		slots[i] = (arr[i] as Dictionary).duplicate() if i < arr.size() else {}
 		if not (slots[i] as Dictionary).is_empty():
 			slots[i]["count"] = int(slots[i]["count"])
+	changed.emit()
+
+
+## The slots changed from outside (a swap with another inventory).
+func mark_changed() -> void:
 	changed.emit()

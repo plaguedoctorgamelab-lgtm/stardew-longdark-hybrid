@@ -108,7 +108,7 @@ func apply_bridge() -> void:
 		var t := Vector2i(int(v[0]), int(v[1]))
 		g.world.set_ground(t, "boards")
 		g.map.touch(t)
-		g.land_changed.emit(t)
+		g.land_changed_at(t)
 
 
 func toll_box_pos() -> Vector2:
@@ -146,7 +146,7 @@ func _check_toll() -> void:
 		return
 	if g.outdoor_pos.distance_to(_point("toll_box")) < 12.0:
 		grumbled_day = day
-		g.message.emit(content.text("fb_toll_grumble"))
+		g.tell(content.text("fb_toll_grumble"))
 
 
 # --- cart trail ----------------------------------------------------------------------------
@@ -173,7 +173,7 @@ func widen(t: Vector2i, facing: Vector2i) -> Array[Vector2i]:
 		widened[u] = true
 		out.append(u)
 		g.map.touch(u)
-		g.land_changed.emit(u)
+		g.land_changed_at(u)
 	return out
 
 
@@ -325,7 +325,7 @@ func update() -> void:
 		railcar_pos = g.outdoor_pos
 	# The canoe is put away for winter: off the water with you.
 	if riding == "canoe" and not canoe_season():
-		g.message.emit(leave())
+		g.tell(leave())
 
 
 # --- saving -------------------------------------------------------------------------------------

@@ -281,7 +281,7 @@ func light_fire_ring(t: Vector2i) -> bool:
 		g.tell(content.text("msg_fire_ring_cold"))
 		return false
 	g.park.things[t]["lit"] = int(g.park.things[t]["lit"]) + g.camping.fire_minutes_per_firewood()
-	g.park.changed.emit()
+	g.park.mark_changed()
 	g.tell(content.text("msg_fire_ring_lit"))
 	return true
 

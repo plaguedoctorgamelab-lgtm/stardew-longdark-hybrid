@@ -110,7 +110,7 @@ func _say_once(key: String, text_id: String, args: Dictionary = {}) -> void:
 	if int(_said.get(key, -1)) == today():
 		return
 	_said[key] = today()
-	s().message.emit(_t(text_id, args))
+	s().tell(_t(text_id, args))
 
 
 # --- the moon ---------------------------------------------------------------------------
@@ -229,10 +229,10 @@ func add_points(c: String, n: int) -> void:
 	points[c] = int(points.get(c, 0)) + roundi(v)
 	var after := hearts(c)
 	if after > before:
-		g.message.emit(_t("cr_heart_up", {"name": name_of(c), "n": after}))
+		g.tell(_t("cr_heart_up", {"name": name_of(c), "n": after}))
 		if after >= 5 and not five_seen.has(c):
 			five_seen[c] = true
-			g.note_read.emit(_t("crs_five_" + c))
+			g.show_note(_t("crs_five_" + c))
 	s().jobs.mark_dirty()
 	changed.emit()
 
@@ -252,14 +252,14 @@ func taste(c: String, item: String) -> String:
 func feed(c: String, item: String) -> void:
 	var g := s()
 	if int(fed_day.get(c, -1)) == today():
-		g.message.emit(_t("cr_not_hungry", {"name": name_of(c)}))
+		g.tell(_t("cr_not_hungry", {"name": name_of(c)}))
 		return
 	var ta := taste(c, item)
 	if not tastes.has(c):
 		tastes[c] = {}
 	tastes[c][item] = ta
 	if ta == "wont":
-		g.message.emit(_t("cr_taste_wont", {"name": name_of(c), "item": content.item_name(item).to_lower()}))
+		g.tell(_t("cr_taste_wont", {"name": name_of(c), "item": content.item_name(item).to_lower()}))
 		changed.emit()
 		return
 	g.backpack.remove(item, 1)
@@ -268,7 +268,7 @@ func feed(c: String, item: String) -> void:
 	_count("fed:" + c)
 	if ta == "loves":
 		_count("fed_love:" + c)
-	g.message.emit(_t("cr_taste_" + ta, {"name": name_of(c), "item": content.item_name(item).to_lower()}))
+	g.tell(_t("cr_taste_" + ta, {"name": name_of(c), "item": content.item_name(item).to_lower()}))
 	add_points(c, tuning.integer("creatures.%s_points" % ta))
 
 
@@ -461,7 +461,7 @@ func morning() -> void:
 	# The bell rings in the night, now and then: a good morning.
 	if bell_hung and settled("magic_deer") and g.clock.season >= 2 and today() % 3 == 0:
 		g.needs.energy = minf(g.needs.max_energy(), g.needs.energy + tuning.num("creatures.bell_energy"))
-		g.message.emit(_t("crs_bell_rang"))
+		g.tell(_t("crs_bell_rang"))
 	_hear_events()
 	changed.emit()
 
@@ -485,7 +485,7 @@ func _jack_trouble() -> void:
 		if g.world.in_bounds(t) and not g.world.is_solid(t) and not burrows.has(t) and Vector2(t).distance_to(c) > 1.5:
 			burrows.append(t)
 	if not burrows.is_empty():
-		g.message.emit(_t("cr_burrows_dug"))
+		g.tell(_t("cr_burrows_dug"))
 
 
 ## A secret creature leaves a gift on the nearest cabin's step, about once a
@@ -503,7 +503,7 @@ func _gifts() -> void:
 		gift_week[c] = week
 		var chest := "test_cabin" if g.structures.is_open("test_cabin") else "ranger_station"
 		(g.structures.chests[chest] as Inventory).add("creature_gift", 1)
-		g.message.emit(_t("cr_gift_left", {"name": name_of(c), "where": _t("cr_where_" + chest)}))
+		g.tell(_t("cr_gift_left", {"name": name_of(c), "where": _t("cr_where_" + chest)}))
 
 
 ## The second pet (Phase 5b, 8): from the first winter, on a snowy morning,
@@ -522,7 +522,7 @@ func _second_pet() -> void:
 	# The first snowy winter morning (or mid-winter at the latest).
 	if g.weather.today.has("snow") or g.weather.today.has("blizzard") or g.clock.season != 3 or g.clock.day >= 14:
 		spare_waiting = true
-		g.message.emit(_t("pet_spare_waiting", {"kind": _t("pet_kind_" + p.other_kind())}))
+		g.tell(_t("pet_spare_waiting", {"kind": _t("pet_kind_" + p.other_kind())}))
 
 
 func spare_spot() -> Vector2:
@@ -553,7 +553,7 @@ func update(_dt: float) -> void:
 		if str(a["state"]) == "flee":
 			if int(bolted_day.get(c, -1)) != today():
 				bolted_day[c] = today()
-				g.message.emit(_t("cr_bolted"))
+				g.tell(_t("cr_bolted"))
 			continue
 		if Vector2(a["pos"]).distance_to(g.outdoor_pos) <= near:
 			seen[c] = true
@@ -577,7 +577,7 @@ func _near(c: String, dm: int) -> void:
 	if int(nm[1]) >= tuning.integer("creatures.near_minutes"):
 		near_day[c] = today()
 		_count("near:" + c)
-		g.message.emit(_t("cr_near_hour", {"name": name_of(c)}))
+		g.tell(_t("cr_near_hour", {"name": name_of(c)}))
 		add_points(c, tuning.integer("creatures.near_points"))
 
 
@@ -592,7 +592,7 @@ func _waits(seen: Dictionary) -> void:
 	if current("magic_deer") == "deer_rang" and bell_hung and seen.has("magic_deer") and g.outdoor_pos.distance_to(yard()) <= 8.0:
 		if _gate("magic_deer"):
 			_step_done("magic_deer", "deer_rang")
-			g.note_read.emit(_t("crs_deer_rings"))
+			g.show_note(_t("crs_deer_rings"))
 
 
 ## The last step of a creature's job wants two paw hearts first.
@@ -695,7 +695,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 			if item != "" and content.has("foods", item):
 				feed(c, item)
 			else:
-				g.message.emit(_t("cr_look", {"name": name_of(c), "n": hearts(c)}))
+				g.tell(_t("cr_look", {"name": name_of(c), "n": hearts(c)}))
 	return true
 
 
@@ -710,29 +710,29 @@ func _at_stone(item: String) -> void:
 		var opts := []
 		for o: Dictionary in secret_row("troll_badgers").get("offerings", []):
 			opts.append({"id": str(o["id"]), "label": _t(str(o["label"]))})
-		g.choice_requested.emit("creature:terms", _t("crs_terms_title"), opts)
+		g.ask_choice("creature:terms", _t("crs_terms_title"), opts)
 		return
 	if terms == "":
-		g.message.emit(_t("cr_stone"))
+		g.tell(_t("cr_stone"))
 		return
 	var want := str(_offering().get("item", ""))
 	if item != want:
-		g.message.emit(_t("crs_stone_wants", {"item": content.item_name(want).to_lower()}))
+		g.tell(_t("crs_stone_wants", {"item": content.item_name(want).to_lower()}))
 		return
 	var ph := g.wildlife.phase()
 	if not (ph in ["dusk", "night"]):
-		g.message.emit(_t("crs_not_morning_badgers"))
+		g.tell(_t("crs_not_morning_badgers"))
 		return
 	var week := today() / 7
 	if offered_week.has(week):
-		g.message.emit(_t("crs_offered_already"))
+		g.tell(_t("crs_offered_already"))
 		return
 	var keeping := current("troll_badgers") == "badgers_weeks"
 	if keeping and fact("badgers_weeks") + 1 >= _step_n("troll_badgers", "badgers_weeks") and not _gate("troll_badgers"):
 		return
 	g.backpack.remove(want, 1)
 	offered_week[week] = true
-	g.message.emit(_t("crs_offering_left"))
+	g.tell(_t("crs_offering_left"))
 	if keeping:
 		_step_done("troll_badgers", "badgers_weeks")
 	elif g.jobs.is_active("cj_badgers_again"):
@@ -758,16 +758,16 @@ func _step_n(c: String, f: String) -> int:
 func _fill(t: Vector2i) -> void:
 	var g := s()
 	if current("jackalopes") != "burrows_filled":
-		g.message.emit(_t("cr_burrow"))
+		g.tell(_t("cr_burrow"))
 		return
 	if not g.backpack.has("shovel"):
-		g.message.emit(_t("msg_spot_needs_tool", {"tool": content.item_name("shovel").to_lower()}))
+		g.tell(_t("msg_spot_needs_tool", {"tool": content.item_name("shovel").to_lower()}))
 		return
 	if not _gate("jackalopes"):
 		return
 	filled[t] = true
 	_count("burrows_filled")
-	g.message.emit(_t("cr_burrow_filled"))
+	g.tell(_t("cr_burrow_filled"))
 	if fact("burrows_filled") >= burrows.size():
 		g.skills.act("creature_step")
 		add_points("jackalopes", tuning.integer("creatures.step_points"))
@@ -777,16 +777,16 @@ func _lay(item: String) -> void:
 	var g := s()
 	var love: Array = secret_row("jackalopes").get("loves", [])
 	if item == "" or not love.has(item):
-		g.message.emit(_t("crs_trail_wants"))
+		g.tell(_t("crs_trail_wants"))
 		return
 	if trail_day == today():
-		g.message.emit(_t("crs_trail_tomorrow"))
+		g.tell(_t("crs_trail_tomorrow"))
 		return
 	g.backpack.remove(item, 1)
 	trail_laid += 1
 	trail_day = today()
 	_count("trail")
-	g.message.emit(_t("crs_trail_laid", {"n": trail_laid, "of": trail_spots().size()}))
+	g.tell(_t("crs_trail_laid", {"n": trail_laid, "of": trail_spots().size()}))
 	if trail_laid >= trail_spots().size():
 		g.skills.act("creature_step")
 		add_points("jackalopes", tuning.integer("creatures.step_points"))
@@ -795,15 +795,15 @@ func _lay(item: String) -> void:
 func _hang() -> void:
 	var g := s()
 	if bell_hung:
-		g.message.emit(_t("crs_bell_hangs"))
+		g.tell(_t("crs_bell_hangs"))
 		return
 	if not g.backpack.has("old_bell"):
-		g.message.emit(_t("crs_hook"))
+		g.tell(_t("crs_hook"))
 		return
 	g.backpack.remove("old_bell", 1)
 	bell_hung = true
 	_step_done("magic_deer", "bell_hung")
-	g.message.emit(_t("crs_bell_hung"))
+	g.tell(_t("crs_bell_hung"))
 
 
 # --- Gord ---------------------------------------------------------------------------------
@@ -825,7 +825,7 @@ func talk_gord() -> void:
 			var opts := []
 			for k in 3:
 				opts.append({"id": str(k), "label": _t("crs_practise_%d" % k)})
-			g.choice_requested.emit("creature:practise", _t("crs_practise_title"), opts)
+			g.ask_choice("creature:practise", _t("crs_practise_title"), opts)
 			return
 		line = "crs_gord_needs_coat"
 	elif f == "gord_coffee":
@@ -840,7 +840,7 @@ func talk_gord() -> void:
 		line = "crs_gord_waiting"
 	# Phase 6c: his first full moon after Midsummer's wicker moose.
 	var moose := g.year.gord_moose_line() if line in ["crs_gord_hello", "crs_gord_after", "crs_gord_waiting"] else ""
-	g.townsperson_spoke.emit({"name": _t("cr_name_gord_man"), "text": moose if moose != "" else _t(line), "hearts": hearts("gord"), "mood": mood, "person": "gord", "paw": true})
+	g.speak({"name": _t("cr_name_gord_man"), "text": moose if moose != "" else _t(line), "hearts": hearts("gord"), "mood": mood, "person": "gord", "paw": true})
 
 
 ## Talking to someone in town: Wren tells you the words, and agrees to stay
@@ -851,13 +851,13 @@ func on_talk(person: String) -> void:
 		return
 	if current("gord") == "gord_words":
 		_step_done("gord", "gord_words")
-		g.note_read.emit(_t("crs_wren_words"))
+		g.show_note(_t("crs_wren_words"))
 	elif current("gord") == "wren_late":
 		if g.town.hearts("wren") >= tuning.integer("creatures.wren_hearts"):
 			_step_done("gord", "wren_late")
-			g.note_read.emit(_t("crs_wren_late_yes", {"day": next_full_moon_day()}))
+			g.show_note(_t("crs_wren_late_yes", {"day": next_full_moon_day()}))
 		else:
-			g.message.emit(_t("crs_wren_late_not_yet"))
+			g.tell(_t("crs_wren_late_not_yet"))
 
 
 ## Into the Percolator with Gord on the night: he orders.
@@ -869,7 +869,7 @@ func on_enter_room(place: String) -> void:
 		return
 	_step_done("gord", "gord_coffee")
 	gord_along = false
-	g.note_read.emit(_t("crs_gord_coffee_scene"))
+	g.show_note(_t("crs_gord_coffee_scene"))
 
 
 ## The coat for Gord is stocked once you've met him.
@@ -883,12 +883,12 @@ func on_choice(kind: String, option: String) -> void:
 		"creature:terms":
 			terms = option
 			_step_done("troll_badgers", "badgers_terms")
-			g.message.emit(_t("crs_terms_agreed", {"item": content.item_name(str(_offering().get("item", ""))).to_lower()}))
+			g.tell(_t("crs_terms_agreed", {"item": content.item_name(str(_offering().get("item", ""))).to_lower()}))
 		"creature:practise":
 			_step_done("gord", "gord_practised")
 			if option == "0":
 				add_points("gord", tuning.integer("creatures.likes_points"))
-			g.townsperson_spoke.emit({"name": _t("cr_name_gord_man"), "text": _t("crs_practise_reply_" + option), "hearts": hearts("gord"), "mood": "happy", "person": "gord", "paw": true})
+			g.speak({"name": _t("cr_name_gord_man"), "text": _t("crs_practise_reply_" + option), "hearts": hearts("gord"), "mood": "happy", "person": "gord", "paw": true})
 		_:
 			if kind.begins_with("creature_choice:"):
 				var c := kind.substr(16)
@@ -911,12 +911,12 @@ func on_enter(structure: String) -> void:
 	if structure == "static_tower" and current("magic_deer") == "bell_found" and not g.backpack.has("old_bell"):
 		g.backpack.add("old_bell", 1)
 		_step_done("magic_deer", "bell_found")
-		g.note_read.emit(_t("crs_bell_found"))
+		g.show_note(_t("crs_bell_found"))
 	# The aurora's one thing: the tower radio's tune.
 	if structure == "static_tower" and aurora_now():
 		if g.wildlife.level_of("place_tower_tune") == "":
 			g.wildlife.record("place_tower_tune", "photo", true)
-		g.note_read.emit(_t("crs_tower_tune"))
+		g.show_note(_t("crs_tower_tune"))
 
 
 ## The station's note board: the magic deer's clue.
@@ -971,7 +971,7 @@ func on_job_done(key: String) -> void:
 			var opts := []
 			for ch: String in CHOICES:
 				opts.append({"id": ch, "label": _t("cr_choice_" + ch)})
-			g.choice_requested.emit("creature_choice:" + c, _t("cr_choice_title", {"name": name_of(c)}), opts)
+			g.ask_choice("creature_choice:" + c, _t("cr_choice_title", {"name": name_of(c)}), opts)
 			return
 	if key == "cj_badgers_again":
 		var o := _offering()
@@ -988,7 +988,7 @@ func set_choice(c: String, ch: String) -> void:
 	var g := s()
 	choice[c] = ch
 	choice_turn[c] = season_number()
-	g.message.emit(_t("cr_choice_made_" + ch, {"name": name_of(c)}))
+	g.tell(_t("cr_choice_made_" + ch, {"name": name_of(c)}))
 	# The Chief's letter: pleased with the money, curious about what's kept.
 	g.park.letters.append({"day": g.park.today(), "text": _t("cr_chief_" + ch, {"name": name_of(c)}), "read": false})
 	changed.emit()

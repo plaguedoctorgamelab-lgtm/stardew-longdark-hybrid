@@ -160,7 +160,7 @@ func pick(t: Vector2i) -> String:
 	var c := crop(str(d["crop"]))
 	var item := str(c["item"])
 	if g.backpack.room_for(item) < 1:
-		g.message.emit(content.text("shop_no_room"))
+		g.tell(content.text("shop_no_room"))
 		return ""
 	g.backpack.add(item, 1)
 	if int(c["regrow"]) > 0:

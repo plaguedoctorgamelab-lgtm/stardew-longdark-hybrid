@@ -188,3 +188,8 @@ func visits_from_dict(d: Dictionary) -> void:
 ## The places visited, for a save.
 func visits_to_dict() -> Dictionary:
 	return visits.duplicate()
+
+
+## The ranger went somewhere along the trail (or by a wisp lantern).
+func mark_traveled() -> void:
+	traveled.emit()

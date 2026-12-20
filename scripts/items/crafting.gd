@@ -240,7 +240,7 @@ func craft(recipe_id: String) -> bool:
 	# once a name is carved (FirstDays.carve).
 	if str((r["result"] as Dictionary).get("effect", "")) == "carve_sign":
 		g.first.hint("carve")
-		g.first.naming_requested.emit()
+		g.first.ask_naming()
 		return true
 	_hold_ideas = true
 	if r.has("refit"):

@@ -669,7 +669,7 @@ func on_seen(id: String, level: String) -> void:
 	if level == "photo":
 		var h := try_hobby("photography")
 		if h != "":
-			g.message.emit.call_deferred(h)
+			g.tell.call_deferred(h)
 
 
 ## Hobbies kept up lately (practised in the last week).

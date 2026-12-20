@@ -439,7 +439,7 @@ func give_card(id: String) -> void:
 		return
 	if g.backpack.add(card, 1) > 0:
 		(g.structures.chests["ranger_station"] as Inventory).add(card, 1)
-	g.message.emit(_t("pc_got", {"card": g.content.item_name(card)}))
+	g.tell(_t("pc_got", {"card": g.content.item_name(card)}))
 
 
 ## Postcards in the pack, for sending.

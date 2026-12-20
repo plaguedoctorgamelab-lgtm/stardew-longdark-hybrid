@@ -10,13 +10,15 @@ ratchet only ever tightens.
   D1  owner_writes     a write into another system's field, through the
                        session (s().park.deliver_to = ..., g.jobs.unlocks[k] = ...,
                        or park.orders.append(...) in game_session.gd)
-  D2  foreign_emit     a signal sent on another object (x.sig.emit(...))
+  D2  foreign_emit     a signal sent on another object (x.sig.emit(...), or
+                       x.sig.emit.call_deferred(...))
   D6  words_in_code    words the player may read, written in a script
                        rather than the text table
   D6  numbers_in_code  a number in a game script (not a screen) rather than
                        in data/tuning (0, 1, 2, -1, 0.5 and their floats aside;
                        drawing-only views aside)
 
+  (D2 is a fixed zero since O3c piece c3, not a ratchet.)
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
 
@@ -91,7 +93,7 @@ def scan_file(path, sysnames):
     via = r"(?:%s\.)" % HANDLES + ("?" if is_session else "")
     write_re = re.compile(r"(?<![\w.])%s%s\.\w+(?:\[[^\]]*\])*\s*(?:=(?!=)|\+=|-=|\*=|/=)" % (via, sysre))
     mutate_re = re.compile(r"(?<![\w.])%s%s\.\w+\.(?:append|append_array|erase|clear|merge|push_back|push_front|pop_back|pop_front|remove_at|insert|sort|shuffle)\(" % (via, sysre))
-    emit_re = re.compile(r"(?<![\w])([A-Za-z_][\w]*(?:\(\))?(?:\.[A-Za-z_]\w*(?:\(\))?)*)\.(\w+)\.emit\(")
+    emit_re = re.compile(r"(?<![\w])([A-Za-z_][\w]*(?:\(\))?(?:\.[A-Za-z_]\w*(?:\(\))?)*)\.(\w+)\.emit(?:\.call_deferred)?\(")
     num_re = re.compile(r"(?<![\w.\]])(-?\d+\.\d+|-?\d+)(?![\w.])")
     words_re = re.compile(r"[A-Za-z][a-z']+[ ,.!?;:]+[A-Za-z][a-z']*")
     found = {r: [] for r in RULES}
@@ -246,6 +248,11 @@ def main():
         return 0
     if better:
         print("rule scans: %d count(s) went down; run python -I tools/check_rules.py --update to tighten the ratchet:\n  %s" % (len(better), "\n  ".join(better[:10])))
+    # D2 reached zero in O3c piece c3: from then on it is a fixed limit, not a ratchet.
+    borrowed = where["foreign_emit"]
+    if borrowed:
+        print("rule scans FAILED: D2 is at zero since O3c c3, and a signal is sent on another object (call its owner's function, for a message the session's tell):\n  " + "\n  ".join(borrowed[:10]))
+        return 1
     size = session_size()
     if size:
         print("rule scans FAILED: GameSession is over O3c's limits:\n  " + "\n  ".join(size))

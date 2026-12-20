@@ -279,9 +279,9 @@ func _nudge() -> void:
 		_nudged[id] = _day
 		var nm := content.text(str(row(id)["name"]))
 		if g.backpack.has("binoculars") or g.backpack.has("camera"):
-			g.message.emit(content.text("guide_nudge", {"name": nm}))
+			g.tell(content.text("guide_nudge", {"name": nm}))
 		else:
-			g.message.emit(content.text("guide_nudge_chest", {"name": nm}))
+			g.tell(content.text("guide_nudge_chest", {"name": nm}))
 		return
 
 
@@ -481,12 +481,12 @@ func take_feather(i: int) -> bool:
 	var g := s()
 	var item := str(feathers[i]["item"])
 	if g.backpack.room_for(item) < 1:
-		g.message.emit(content.text("msg_backpack_full"))
+		g.tell(content.text("msg_backpack_full"))
 		return false
 	g.backpack.add(item, 1)
 	feathers.remove_at(i)
 	g.skills.act("pick")
-	g.message.emit(content.text("feather_taken", {"item": content.item_name(item).to_lower()}))
+	g.tell(content.text("feather_taken", {"item": content.item_name(item).to_lower()}))
 	return true
 
 
@@ -571,7 +571,7 @@ func _maybe_letter() -> void:
 		var n := tuning.integer("wildlife.letter_money")
 		g.park.money.earn(g.clock.absolute_day(), "jobs", n)
 		g.park.letters.append({"day": g.park.today(), "text": content.text("guide_chief_letter", {"n": count_known(), "money": n}), "read": false})
-		g.message.emit(content.text("msg_letter"))
+		g.tell(content.text("msg_letter"))
 
 
 func _see_badgers() -> void:
@@ -582,7 +582,7 @@ func _see_badgers() -> void:
 		_seen_badger[_day] = true
 		if record("troll_badger", "sketch"):
 			g.skills.act("sketch")
-			g.message.emit(content.text("guide_new_sketch", {"name": content.text("animal_troll_badger")}))
+			g.tell(content.text("guide_new_sketch", {"name": content.text("animal_troll_badger")}))
 
 
 # --- binoculars -----------------------------------------------------------------------------
@@ -614,7 +614,7 @@ func _look(dt: float) -> void:
 		if float(a["look"]) >= tuning.num("wildlife.sketch_seconds") and level_of(id) == "":
 			if record(id, "sketch"):
 				g.skills.act("sketch")
-				g.message.emit(content.text("guide_new_sketch", {"name": content.text(str(row(id)["name"]))}))
+				g.tell(content.text("guide_new_sketch", {"name": content.text(str(row(id)["name"]))}))
 				sketched.emit(id)
 
 
@@ -655,7 +655,7 @@ func take_photo() -> Dictionary:
 			g.skills.act("photo")
 			if good:
 				g.skills.act("good_photo")
-		g.message.emit(content.text("guide_new_photo_good" if new and good else ("guide_new_photo" if new else "guide_photo_again"), {"name": nm}))
+		g.tell(content.text("guide_new_photo_good" if new and good else ("guide_new_photo" if new else "guide_photo_again"), {"name": nm}))
 		photographed.emit(id, good)
 		return {"kind": id, "good": good, "place": ""}
 	# Nothing in frame: a place, if the light is special and a site is near.
@@ -666,9 +666,9 @@ func take_photo() -> Dictionary:
 		var new := record(pid, "photo", true)
 		if new:
 			g.skills.act("photo")
-		g.message.emit(content.text("guide_new_place" if new else "guide_photo_again", {"name": content.text("guide_place_" + cond)}))
+		g.tell(content.text("guide_new_place" if new else "guide_photo_again", {"name": content.text("guide_place_" + cond)}))
 		return {"kind": pid, "good": true, "place": near}
-	g.message.emit(content.text("guide_photo_nothing"))
+	g.tell(content.text("guide_photo_nothing"))
 	return {}
 
 
@@ -718,13 +718,13 @@ func take_night_find(key: String) -> bool:
 	var gives: Dictionary = content.row("night_finds", kind)["gives"]
 	for it: String in gives:
 		if g.backpack.room_for(it) < int(gives[it]):
-			g.message.emit(content.text("msg_backpack_full"))
+			g.tell(content.text("msg_backpack_full"))
 			return false
 	for it: String in gives:
 		g.backpack.add(it, int(gives[it]))
 	picked[key] = g.clock.absolute_day()
 	g.skills.act("pick_magic" if kind == "glow" else "pick")
-	g.message.emit(content.text("night_" + kind + "_taken"))
+	g.tell(content.text("night_" + kind + "_taken"))
 	return true
 
 

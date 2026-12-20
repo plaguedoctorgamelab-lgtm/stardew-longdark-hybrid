@@ -72,7 +72,7 @@ func choose(k: String) -> void:
 	name = default_name(k)
 	offered = true
 	pos = home_spot()
-	s().message.emit(s().content.text("pet_chosen_" + k, {"name": name}))
+	s().tell(s().content.text("pet_chosen_" + k, {"name": name}))
 
 
 ## Where the pet waits at home: beside the station door.
@@ -149,14 +149,14 @@ func _help() -> void:
 			var key := fid
 			if g.outdoor_pos.distance_to(Vector2(t)) <= r and int(_sniffed.get(key, -1)) != g.clock.absolute_day():
 				_sniffed[key] = g.clock.absolute_day()
-				g.message.emit(g.content.text("pet_dog_sniff", {"name": name}))
+				g.tell(g.content.text("pet_dog_sniff", {"name": name}))
 				return
 		var lp: Dictionary = g.park.lost_party()
 		if not lp.is_empty() and int(_sniffed.get("lost", -1)) != g.clock.absolute_day():
 			_sniffed["lost"] = g.clock.absolute_day()
 			var v: Vector2 = (g.park.lost["center"] as Vector2) - g.outdoor_pos
 			var dir: String = ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"][posmod(int(round(v.angle() / (PI / 4.0))), 8)]
-			g.message.emit(g.content.text("pet_dog_lost", {"name": name, "dir": g.content.text(dir)}))
+			g.tell(g.content.text("pet_dog_lost", {"name": name, "dir": g.content.text(dir)}))
 	else:
 		var r := tuning.num("pet.cat_stare_tiles")
 		for a: Dictionary in g.wildlife.visible_animals():
@@ -164,7 +164,7 @@ func _help() -> void:
 				continue
 			if Vector2(a["pos"]).distance_to(g.outdoor_pos) <= r and not _stared.has(int(a["seed"])):
 				_stared[int(a["seed"])] = true
-				g.message.emit(g.content.text("pet_cat_stare", {"name": name}))
+				g.tell(g.content.text("pet_cat_stare", {"name": name}))
 				return
 
 
@@ -183,20 +183,20 @@ func touch() -> String:
 		petted_day = g.clock.absolute_day()
 		points += tuning.integer("pet.pet_points")
 		g.skills.act("pet")
-		g.message.emit(g.content.text("pet_petted_" + kind, {"name": name}))
+		g.tell(g.content.text("pet_petted_" + kind, {"name": name}))
 		return "petted"
 	along = not along
-	g.message.emit(g.content.text("pet_along" if along else "pet_stay", {"name": name}))
+	g.tell(g.content.text("pet_along" if along else "pet_stay", {"name": name}))
 	return "along" if along else "stay"
 
 
 func fill_bowl() -> bool:
 	var g := s()
 	if bowl_day == g.clock.absolute_day():
-		g.message.emit(g.content.text("pet_bowl_full", {"name": name}))
+		g.tell(g.content.text("pet_bowl_full", {"name": name}))
 		return false
 	bowl_day = g.clock.absolute_day()
-	g.message.emit(g.content.text("pet_bowl_filled", {"name": name}))
+	g.tell(g.content.text("pet_bowl_filled", {"name": name}))
 	return true
 
 
@@ -205,7 +205,7 @@ func give_treat() -> bool:
 	if not g.backpack.remove("pet_treat", 1):
 		return false
 	points += tuning.integer("pet.treat_points")
-	g.message.emit(g.content.text("pet_treat", {"name": name}))
+	g.tell(g.content.text("pet_treat", {"name": name}))
 	return true
 
 
@@ -240,7 +240,7 @@ func spare_in_reach(p: Vector2, reach: float) -> bool:
 func adopt_spare() -> void:
 	var k := other_kind()
 	spare = {"kind": k, "name": default_name(k), "points": 0, "petted": -1, "bowl": -1}
-	s().message.emit(s().content.text("pet_spare_adopted", {"name": spare["name"]}))
+	s().tell(s().content.text("pet_spare_adopted", {"name": spare["name"]}))
 
 
 ## X at the pet at home: that one comes along, the other stays.
@@ -255,7 +255,7 @@ func swap() -> void:
 	spare = was
 	along = true
 	pos = spare_spot()
-	g.message.emit(g.content.text("pet_swap", {"name": name, "other": spare["name"]}))
+	g.tell(g.content.text("pet_swap", {"name": name, "other": spare["name"]}))
 
 
 func to_dict() -> Dictionary:

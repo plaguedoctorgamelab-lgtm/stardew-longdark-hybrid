@@ -212,3 +212,8 @@ func from_dict(d: Dictionary) -> void:
 			(shelves[id] as Inventory).from_array(d["shelves"][id])
 	for id: String in d["stoves"]:
 		stove_minutes[id] = int(d["stoves"][id])
+
+
+## Something in a building changed (a room rearranged): its views redraw.
+func mark_changed(structure_id: String) -> void:
+	changed.emit(structure_id)

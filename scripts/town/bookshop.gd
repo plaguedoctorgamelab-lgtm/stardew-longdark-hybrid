@@ -626,11 +626,11 @@ func update(delta: float) -> void:
 		if h != "" and g.town.people.has("teo") and g.town.shown("teo"):
 			var tp: Vector2 = g.town.people["teo"]["pos"]
 			if g.town_pos.distance_to(tp) <= 6.0:
-				g.message.emit(_t("hq_hint_h4_sings"))
+				g.tell(_t("hq_hint_h4_sings"))
 				_done(h)
 		h = _due("found_near_water")
 		if h != "" and g.town.places.has("creek_path") and g.town_pos.distance_to(Vector2(g.town.places["creek_path"])) <= 4.0:
-			g.message.emit(_t("hq_hint_h3_found"))
+			g.tell(_t("hq_hint_h3_found"))
 			if g.backpack.add("painted_stone", 1) <= 0:
 				(g.structures.chests[Home.STATION] as Inventory).add("painted_stone", 1)
 			_done(h)
@@ -638,18 +638,18 @@ func update(delta: float) -> void:
 		if h != "" and g.clock.minute >= 660 and g.clock.minute < 900 and g.town.places.has("bandstand_front"):
 			var d := g.town_pos.distance_to(Vector2(g.town.places["bandstand_front"]))
 			if d <= 12.0:
-				g.message.emit(_t("hq_hint_h7_speech"))
+				g.tell(_t("hq_hint_h7_speech"))
 				if d >= 5.0:
-					g.message.emit(_t("hq_hint_h7_back"))
+					g.tell(_t("hq_hint_h7_back"))
 				_done(h)
 	elif not g.in_town and g.location == "":
 		var h := _due("still_lake")
 		if h != "" and (g.world.meta.get("landmarks", {}) as Dictionary).has("skull_lake") and g.outdoor_pos.distance_to(g.world.landmark_pos("skull_lake")) <= 14.0:
-			g.message.emit(_t("hq_hint_h5_still"))
+			g.tell(_t("hq_hint_h5_still"))
 			_done(h)
 		h = _due("visitor")
 		if h != "" and g.clock.minute >= 1080 and g.outdoor_pos.distance_to(g.door_front("ranger_station")) <= 4.0:
-			g.message.emit(_t("hq_hint_h8_visitor"))
+			g.tell(_t("hq_hint_h8_visitor"))
 			_done(h)
 
 

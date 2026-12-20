@@ -112,7 +112,7 @@ func update() -> void:
 		elif not in_area(active, g.town_pos) and g.pending_confirm == "":
 			# A step out of the square asks first (tracker #79).
 			g.pending_confirm = "fest_leave"
-			g.confirm_requested.emit("fest_leave", content.text("fest_leave_confirm", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))}))
+			g.ask_confirm("fest_leave", content.text("fest_leave_confirm", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))}))
 		return
 	if not g.in_town or g.in_town_room() or not on_now():
 		return
@@ -131,10 +131,10 @@ func start(id: String) -> void:
 		g.wellbeing.on_festival(id)
 		g.pastimes.moment("festival", {"festival": name_of(id)})
 	g.town.place_everyone()
-	g.message.emit(content.text("fest_start_again" if again else "fest_start", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
+	g.tell(content.text("fest_start_again" if again else "fest_start", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
 	if not again:
-		g.message.emit(how_to(id))
-	g.clothes_changed.emit()   # the judge's sash, at the Big Foot Supper
+		g.tell(how_to(id))
+	g.dressed()   # the judge's sash, at the Big Foot Supper
 
 
 ## What there is to do at a festival, said on arriving (tracker #113).
@@ -157,9 +157,9 @@ func leave() -> void:
 	var g := s()
 	var id := active
 	active = ""
-	g.clothes_changed.emit()
+	g.dressed()
 	g.town.people = {}
-	g.message.emit(content.text("fest_left", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
+	g.tell(content.text("fest_left", {"name": name_of(id), "time": GameClock.time_of(int(row(id)["end"]))}))
 
 
 ## Stay after all: back a step into the square.
@@ -180,9 +180,9 @@ func end() -> void:
 	active = ""
 	attended[_key(id)] = true
 	g.slow.give_card(id)
-	g.clothes_changed.emit()
+	g.dressed()
 	g.town.people = {}
-	g.message.emit(content.text("fest_end", {"name": name_of(id), "time": g.clock.time_text()}))
+	g.tell(content.text("fest_end", {"name": name_of(id), "time": g.clock.time_text()}))
 
 
 ## Where a person stands at the festival: the contest's line-up at the Big
@@ -297,14 +297,14 @@ func buy(item: String) -> void:
 		if str(it["item"]) == item:
 			var price := int(it["price"])
 			if not g.park.money.can_afford(price):
-				g.message.emit(content.text("shop_cant_afford"))
+				g.tell(content.text("shop_cant_afford"))
 				return
 			if g.backpack.room_for(item) < 1:
-				g.message.emit(content.text("shop_no_room"))
+				g.tell(content.text("shop_no_room"))
 				return
 			g.park.money.spend(g.clock.absolute_day(), "shops", price)
 			g.backpack.add(item, 1)
-			g.message.emit(content.text("shop_bought", {"item": content.item_name(item).to_lower(), "price": price}))
+			g.tell(content.text("shop_bought", {"item": content.item_name(item).to_lower(), "price": price}))
 			return
 
 

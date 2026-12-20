@@ -97,11 +97,11 @@ func pantry_ok(item: String) -> bool:
 ## word when the pantry is full, or the thing isn't food).
 func put_in_pantry(item: String, n: int) -> int:
 	if not pantry_ok(item):
-		s().message.emit(s().content.text("msg_pantry_only_food"))
+		s().tell(s().content.text("msg_pantry_only_food"))
 		return n
 	var left := pantry().add(item, n)
 	if left > 0:
-		s().message.emit(s().content.text("msg_pantry_full"))
+		s().tell(s().content.text("msg_pantry_full"))
 	return left
 
 
@@ -126,9 +126,9 @@ func pantry_x() -> void:
 	var c := g.content
 	var lunch := lunch_item()
 	if lunch == "" or minute() >= int(t("pack_before")):
-		g.storage_opened.emit(c.text("ui_pantry"), pantry())
+		g.open_storage(c.text("ui_pantry"), pantry())
 		return
-	g.choice_requested.emit("pantry", c.text("pantry_title"), [
+	g.ask_choice("pantry", c.text("pantry_title"), [
 		{"id": "pack", "label": c.text("pantry_pack", {"item": c.item_name(lunch).to_lower()})},
 		{"id": "open", "label": c.text("pantry_open")}])
 
@@ -152,11 +152,11 @@ func pack_lunch() -> bool:
 	var g := s()
 	var it := lunch_item()
 	if it == "" or g.backpack.room_for(it) < 1:
-		g.message.emit(g.content.text("msg_backpack_full"))
+		g.tell(g.content.text("msg_backpack_full"))
 		return false
 	pantry().remove(it, 1)
 	g.backpack.add(it, 1)
-	g.message.emit(g.content.text("msg_pantry_packed", {"item": g.content.item_name(it).to_lower()}))
+	g.tell(g.content.text("msg_pantry_packed", {"item": g.content.item_name(it).to_lower()}))
 	return true
 
 
@@ -165,7 +165,7 @@ func answer(option_id: String) -> void:
 		"pack":
 			pack_lunch()
 		"open":
-			s().storage_opened.emit(s().content.text("ui_pantry"), pantry())
+			s().open_storage(s().content.text("ui_pantry"), pantry())
 
 
 ## Leftovers: a meal cooked at the station's stove or range makes two
@@ -180,7 +180,7 @@ func on_cooked(r: Dictionary) -> void:
 	if extra <= 0:
 		return
 	if pantry().add(it, extra) < extra:
-		g.message.emit.call_deferred(g.content.text("msg_leftover", {"item": g.content.item_name(it).to_lower()}))
+		g.tell.call_deferred(g.content.text("msg_leftover", {"item": g.content.item_name(it).to_lower()}))
 
 
 # --- sending to the pantry -------------------------------------------------------------------
@@ -232,20 +232,20 @@ func before_eat(item: String) -> bool:
 			var left := g.backpack.add(k, int(opens[k]))
 			if left > 0:
 				g.ground.to_ground(k, left)
-			g.message.emit(c.text("msg_opened", {"box": c.item_name(item).to_lower(), "n": int(opens[k]), "item": c.item_name(k).to_lower()}))
+			g.tell(c.text("msg_opened", {"box": c.item_name(item).to_lower(), "n": int(opens[k]), "item": c.item_name(k).to_lower()}))
 		return true
 	var f := food_row(item)
 	if f.is_empty():
-		g.message.emit(c.text("msg_for_cooking"))
+		g.tell(c.text("msg_for_cooking"))
 		return true
 	if bool(f.get("heat", false)):
 		if not g.crafting.can_cook_here():
-			g.message.emit(c.text("msg_needs_heat"))
+			g.tell(c.text("msg_needs_heat"))
 			return true
 		g.pass_minutes(int(t("heat_minutes")))
-		g.message.emit(c.text("msg_heated", {"item": c.item_name(item).to_lower()}))
+		g.tell(c.text("msg_heated", {"item": c.item_name(item).to_lower()}))
 	if bool(f.get("hot_water", false)) and not hot_water():
-		g.message.emit(c.text("msg_needs_hot_water"))
+		g.tell(c.text("msg_needs_hot_water"))
 		return true
 	return false
 
@@ -338,7 +338,7 @@ func on_bought(_place: String, it: Dictionary) -> void:
 	var left := bakes_left(item)
 	if left <= 0 and wren_saves(item):
 		saved[item] = true
-		s().message.emit.call_deferred(s().content.text("shop_wren_saved"))
+		s().tell.call_deferred(s().content.text("shop_wren_saved"))
 		return
 	bought[item] = int(bought.get(item, 0)) + 1
 
@@ -350,7 +350,7 @@ func plate(place: String, item: String, food: Dictionary) -> Dictionary:
 	var f := food.duplicate()
 	f["energy"] = float(f["energy"]) * (1.0 + t("rosa_bigger"))
 	f["warmth"] = float(f["warmth"]) * (1.0 + t("rosa_bigger"))
-	s().message.emit.call_deferred(s().content.text("shop_rosa_bigger"))
+	s().tell.call_deferred(s().content.text("shop_rosa_bigger"))
 	return f
 
 

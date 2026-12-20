@@ -303,44 +303,44 @@ func buy(place: String, kind: String, item: String) -> String:
 	if it.is_empty() or not _stocked(it):
 		return "shop_away"
 	if not s.food.on_sale(place, it):
-		s.message.emit(content.text("shop_sold_out", {"item": content.item_name(item)}))
+		s.tell(content.text("shop_sold_out", {"item": content.item_name(item)}))
 		return "shop_sold_out"
 	if it.has("from") and posmod(s.clock.minute, 1440) < int(it["from"]):
-		s.message.emit(content.text("shop_too_early", {"item": content.item_name(item), "time": GameClock.time_of(int(it["from"]))}))
+		s.tell(content.text("shop_too_early", {"item": content.item_name(item), "time": GameClock.time_of(int(it["from"]))}))
 		return "shop_too_early"
 	if it.has("before") and posmod(s.clock.minute, 1440) >= int(it["before"]):
-		s.message.emit(content.text("shop_too_late", {"item": content.item_name(item), "time": GameClock.time_of(int(it["before"]))}))
+		s.tell(content.text("shop_too_late", {"item": content.item_name(item), "time": GameClock.time_of(int(it["before"]))}))
 		return "shop_too_late"
 	var price := int(it["price"])
 	if kind == "away":
 		price += int(r.get("takeaway_extra", 0))
 	if not s.park.money.can_afford(price):
-		s.message.emit(content.text("shop_cant_afford"))
+		s.tell(content.text("shop_cant_afford"))
 		return "shop_cant_afford"
 	# A recipe card is read on the spot, and a pack is worn: nothing to carry.
 	if it.has("learn") or it.has("pack"):
 		if not s.park.money.can_afford(price):
-			s.message.emit(content.text("shop_cant_afford"))
+			s.tell(content.text("shop_cant_afford"))
 			return "shop_cant_afford"
 		s.park.money.spend(s.clock.absolute_day(), "shops", price)
 		if it.has("learn"):
 			s.crafting.learn_recipe(str(it["learn"]))
-			s.message.emit(content.text("shop_learned_card", {"recipe": content.text("recipe_" + str(it["learn"])).to_lower(), "price": price}))
+			s.tell(content.text("shop_learned_card", {"recipe": content.text("recipe_" + str(it["learn"])).to_lower(), "price": price}))
 		else:
 			s.crafting.buy_pack(str(it["pack"]))
-			s.message.emit(content.text("shop_bought_pack", {"item": content.item_name(item).to_lower(), "slots": s.backpack.size(), "price": price}))
+			s.tell(content.text("shop_bought_pack", {"item": content.item_name(item).to_lower(), "slots": s.backpack.size(), "price": price}))
 		return ""
 	var count := int(it.get("count", 1))
 	var clothes := s.wardrobe.is_clothing(item)
 	if kind != "here" and not clothes and s.backpack.room_for(item) < count:
 		# More Food: food with a full pack goes up to the station's pantry.
 		if not s.food.can_send(item):
-			s.message.emit(content.text("shop_no_room"))
+			s.tell(content.text("shop_no_room"))
 			return "shop_no_room"
 		s.park.money.spend(s.clock.absolute_day(), "shops", price)
 		s.food.send(item, count)
 		s.food.on_bought(place, it)
-		s.message.emit(content.text("msg_sent_to_pantry", {"name": first_name(keeper(place)), "item": content.item_name(item).to_lower()}))
+		s.tell(content.text("msg_sent_to_pantry", {"name": first_name(keeper(place)), "item": content.item_name(item).to_lower()}))
 		return ""
 	s.park.money.spend(s.clock.absolute_day(), "shops", price)
 	s.food.on_bought(place, it)
@@ -352,11 +352,11 @@ func buy(place: String, kind: String, item: String) -> String:
 		var line := content.text("shop_ate_here", {"item": content.item_name(item).to_lower(), "effect": _effect_text(item)})
 		if item == "muffin":
 			line += " " + content.text("shop_muffin_" + s.clock.season_name())
-		s.message.emit(line)
+		s.tell(line)
 		var fp: Dictionary = r.get("free_plate", {})
 		if str(fp.get("item", "")) == item and rng.randf() < float(fp["chance"]):
 			s.needs.eat(food)
-			s.message.emit(content.text("shop_free_plate"))
+			s.tell(content.text("shop_free_plate"))
 		# 0.10.31 (tracker #140): at the three eateries the meal plays as a
 		# vignette, an hour like a shower; elsewhere the old few minutes.
 		var vignette := s.pastimes.active.is_empty() and Pastimes.EAT_OUT.has(place)
@@ -364,27 +364,27 @@ func buy(place: String, kind: String, item: String) -> String:
 			s.pass_minutes(int(r.get("here_minutes", 0)))
 		var said := s.hands.meal_eaten(item, food)
 		if said != "":
-			s.message.emit(said)
+			s.tell(said)
 		if place == MooseBeaver.PLACE:
 			for l: String in s.mb.on_meal(item, kind):
-				s.message.emit(l)
+				s.tell(l)
 		if vignette:
 			s.pastimes.begin_meal(place)
 	elif clothes:
 		# Clothes go with the spare clothes, not the backpack: R to put them on.
 		for i in count:
 			s.wardrobe.keep(item)
-		s.message.emit(content.text("shop_bought_clothes", {"item": content.item_name(item).to_lower(), "price": price}))
+		s.tell(content.text("shop_bought_clothes", {"item": content.item_name(item).to_lower(), "price": price}))
 	else:
 		s.backpack.add(item, count)
-		s.message.emit(content.text("shop_bought", {"item": content.item_word(item), "price": price}))
+		s.tell(content.text("shop_bought", {"item": content.item_word(item), "price": price}))
 		if place == Bookshop.PLACE:
 			var said := s.quill.on_bought(item)
 			if said != "":
-				s.message.emit(said)
+				s.tell(said)
 		if place == MooseBeaver.PLACE and kind == "away":
 			for l: String in s.mb.on_meal(item, kind):
-				s.message.emit(l)
+				s.tell(l)
 	return ""
 
 
@@ -399,9 +399,9 @@ func sell(place: String, item: String) -> String:
 	s.park.money.earn(s.clock.absolute_day(), "shop_sales", p)
 	if place == Bookshop.PLACE:
 		s.quill.on_sold_back(item)
-		s.message.emit(content.text("shop_hester_back", {"item": content.item_name(item), "price": p}))
+		s.tell(content.text("shop_hester_back", {"item": content.item_name(item), "price": p}))
 		return ""
-	s.message.emit(content.text("shop_sold", {"item": content.item_name(item).to_lower(), "price": p}))
+	s.tell(content.text("shop_sold", {"item": content.item_name(item).to_lower(), "price": p}))
 	return ""
 
 
@@ -413,7 +413,7 @@ func now() -> int:
 
 func start_boost() -> void:
 	boost_until = now() + tuning.integer("shops.coffee_minutes")
-	session().message.emit(content.text("shop_coffee_on"))
+	session().tell(content.text("shop_coffee_on"))
 
 
 ## The extra share of walking speed from coffee now (0 when none).
@@ -425,7 +425,7 @@ func speed_boost() -> float:
 func process() -> void:
 	if boost_until >= 0 and boost_until <= now():
 		boost_until = -1
-		session().message.emit(content.text("shop_coffee_off"))
+		session().tell(content.text("shop_coffee_off"))
 
 
 # --- the library ----------------------------------------------------------------

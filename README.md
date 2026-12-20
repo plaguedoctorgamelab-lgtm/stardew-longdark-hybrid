@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.35 (20 December 2026): O3c piece c3: D2 at zero, no borrowed signals (M1)
+
+No change to play.
+
+- Every signal sent on another object now goes through its owner (D2). The 349 found by the scan: 254 messages became the session's `tell`, 41 notes `show_note`, and the session's other signals its helpers (`ask_choice`, `land_changed_at`, `speak`, `dressed`, `open_storage`, `ask_confirm` and the rest); the six deferred messages likewise (`g.tell.call_deferred`). The other owners' own signals got small owner functions: `mark_changed()` on Structures, Park, Far sites, Ground and Inventory, `jobs.mark_spots_changed()`, `travel.mark_traveled()`, `first.ask_naming()`; a wisp lantern's arrival calls `room_changed()`.
+- `tools/check_rules.py`: the borrowed-signal scan also counts `.emit.call_deferred(`, and D2 is now a fixed zero, not a ratchet: one borrowed signal anywhere fails the commit, naming the line (checked by planting one).
+- Rule scans: 97, 0, 0, 702.
+
 ### 0.11.34 (20 December 2026): O3c piece c2: starting and loading by parts; GameSession under 1,500 lines (M1)
 
 No change to play; saves are the same (version 2's layout, key for key).

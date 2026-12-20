@@ -152,3 +152,8 @@ func add_to_pile(t: Vector2i, item: String, n: int) -> void:
 ## The piles, for a save: [x, y, items].
 func piles_to_list() -> Array:
 	return piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()])
+
+
+## The piles changed (things put on them from elsewhere): the view redraws.
+func mark_changed() -> void:
+	piles_changed.emit()

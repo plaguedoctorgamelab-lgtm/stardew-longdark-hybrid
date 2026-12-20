@@ -343,7 +343,7 @@ func _build_menus() -> void:
 	session.pastimes.finished.connect(vignette.note_line)
 	vignette.closed.connect(func(line: String) -> void:
 		if line != "":
-			session.message.emit(line))
+			session.tell(line))
 	session.rest.evening_journal.connect(func() -> void: journal.open_evening())
 	# First Days (0.10.25): the carving card, the first night, the quiet card.
 	naming_card = NamingCard.new()
@@ -423,7 +423,7 @@ func _build_menus() -> void:
 	report_box.setup(session)
 	report_box.finished.connect(func(t: String) -> void:
 		if t != "":
-			session.message.emit(t))
+			session.tell(t))
 	# The title sign names the park played last (First Days).
 	var last := SaveSystem.latest()
 	if last != "":
@@ -1234,7 +1234,7 @@ func _close_dialog(yes: bool) -> void:
 	_dialog_kind = ""
 	# A heart that filled while talking fills now, as the talk closes.
 	if kind == "talk" and _talk_person != "" and session.town.hearts(_talk_person) > _talk_before:
-		session.message.emit(session.content.text("hr_filled", {"name": session.shops.first_name(_talk_person)}))
+		session.tell(session.content.text("hr_filled", {"name": session.shops.first_name(_talk_person)}))
 		_talk_person = ""
 	# Any question the session is waiting on gets its answer (0.9.17: the
 	# festival's "leave the square?" from 0.9.15 never did, and X stuck).
@@ -1271,7 +1271,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("screenshot"):
 		var path := Screenshot.take(get_viewport())
 		if started:
-			session.message.emit(session.content.text("msg_screenshot", {"file": path.get_file()}) if path != "" else session.content.text("msg_screenshot_failed"))
+			session.tell(session.content.text("msg_screenshot", {"file": path.get_file()}) if path != "" else session.content.text("msg_screenshot_failed"))
 		return
 	if not started:
 		return
@@ -1294,7 +1294,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		naming_card.handle(event)
 		return
 	if event.is_action_pressed("show_version"):
-		session.message.emit(version_text())
+		session.tell(version_text())
 		return
 	if options_panel.visible:
 		if event.is_action_pressed("pause"):
