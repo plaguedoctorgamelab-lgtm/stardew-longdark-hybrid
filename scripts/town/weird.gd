@@ -189,7 +189,7 @@ func has_odd(person: String) -> bool:
 	var g := s()
 	for id: String in seen:
 		var topic := str(_row(id).get("topic", ""))
-		if topic == "" or int(g.talking.asked.get(person + ":" + topic, -1)) >= 0:
+		if topic == "" or g.ledger.was_said("asked:%s:%s" % [person, topic]):
 			continue
 		for a: Dictionary in g.content.rows("topic_answers"):
 			if str(a["person"]) == person and str(a["topic"]) == topic:

@@ -17,11 +17,8 @@ extends RefCounted
 
 var _s: WeakRef
 var topics: Dictionary = {}        # topic id -> day it joined the notebook
-var asked: Dictionary = {}         # "person:topic" -> day last asked
 var stories: Dictionary = {}       # story id -> day earned
-var told: Dictionary = {}          # "story:person" -> day told
 var news: Array = []               # [{id, event, day, args}]: public happenings spreading
-var heard: Dictionary = {}         # "news id:person" -> true: they've brought it up
 var circles: Dictionary = {}       # topic -> [{who, x, y, r}]: rumor circles on the map
 var narrowed: Dictionary = {}      # topic -> {x, y, r}: the overlap of its circles
 var gazettes: Array = []           # [{week, items: [text]}]
@@ -162,7 +159,7 @@ func favor_talk(person: String, topic: String) -> String:
 		var ex := _favor_exchange(key, int(e["i"]), person)
 		g.weird.on_favor_talk(person, topic)
 		g.jobs.event("talk", {"person": person, "topic": topic})
-		asked[person + ":" + topic] = _day()
+		g.ledger.note_said("asked:%s:%s" % [person, topic])
 		_gives(person, topic, ex)
 		# Dialog Rework: no counts in the talk box; the step ticks as a note.
 		g.tell(_t("ask_step_ticked", {"favor": str(g.jobs.def(key)["name"]), "n": g.jobs.steps_done_count(key), "of": (g.jobs.def(key)["steps"] as Array).size()}))
@@ -328,7 +325,7 @@ func _news_for(person: String, big_only: bool = false) -> Dictionary:
 	if not big_only:
 		order.append_array(news.filter(func(n: Dictionary) -> bool: return not BIG_NEWS.has(str(n["event"]).get_slice(":", 0))))
 	for n: Dictionary in order:
-		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
+		if g.ledger.was_said("news:%s:%s" % [n["id"], person]) or not knows(person, n):
 			continue
 		if _day() - int(n["day"]) > g.ledger.fresh_days(str(n["event"]).get_slice(":", 0)):
 			continue
@@ -354,7 +351,7 @@ func has_news(person: String, big_only: bool = false) -> bool:
 	for n: Dictionary in news:
 		if not BIG_NEWS.has(str(n["event"]).get_slice(":", 0)):
 			continue
-		if heard.has(str(n["id"]) + ":" + person) or not knows(person, n):
+		if g.ledger.was_said("news:%s:%s" % [n["id"], person]) or not knows(person, n):
 			continue
 		if _day() - int(n["day"]) > g.ledger.fresh_days(str(n["event"]).get_slice(":", 0)):
 			continue
@@ -377,7 +374,7 @@ func news_line(person: String, big_only: bool = false, mark: bool = true) -> Str
 	if n.is_empty():
 		return ""
 	if mark:
-		heard[str(n["id"]) + ":" + person] = true
+		s().ledger.note_said("news:%s:%s" % [n["id"], person])
 	var r := _grape_row(str(n["event"]))
 	var lines: Dictionary = r.get("lines", {})
 	var subject := str(n["event"]).get_slice(":", 1)
@@ -591,14 +588,14 @@ func chief_line() -> String:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"topics": topics.duplicate(), "asked": asked.duplicate(), "stories": stories.duplicate(), "told": told.duplicate(),
-		"news": news.duplicate(true), "heard": heard.keys(), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
+	return {"topics": topics.duplicate(), "stories": stories.duplicate(),
+		"news": news.duplicate(true), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
 		"flags": flags.keys(), "first_snow": first_snow.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
-	for f in ["topics", "asked", "stories", "told"]:
+	for f in ["topics", "stories"]:
 		var m := {}
 		for k: String in d.get(f, {}):
 			m[k] = int(d[f][k])
@@ -606,9 +603,6 @@ func from_dict(d: Dictionary) -> void:
 	news = (d.get("news", []) as Array).duplicate(true)
 	for n: Dictionary in news:
 		n["day"] = int(n["day"])
-	heard = {}
-	for k: Variant in d.get("heard", []):
-		heard[str(k)] = true
 	circles = (d.get("circles", {}) as Dictionary).duplicate(true)
 	narrowed = (d.get("narrowed", {}) as Dictionary).duplicate(true)
 	gazettes = (d.get("gazettes", []) as Array).duplicate(true)
@@ -642,7 +636,3 @@ func take_gazette() -> bool:
 func set_flag(key: String) -> void:
 	flags[key] = true
 
-
-## A story told to a person ("story:person"), on that day.
-func mark_told(key: String, day: int) -> void:
-	told[key] = day

@@ -263,9 +263,12 @@ func _talk_to(person: String, _talk_only: bool = false) -> void:
 	var at_counter := _counter_next
 	_counter_next = ""
 	g.ledger.check_meets()
+	g.jobs.update()
 	if content.has("townsfolk", person):
 		g.convo.begin(person)
 		g.convo.set_counter(at_counter)
+		# O4b b2: their list, built once for the whole talk.
+		g.ledger.begin_talk(person)
 	else:
 		g.convo.end()
 	# Town Talk Spec: Dot's introduction and the cubby key happen only at
@@ -318,7 +321,6 @@ func talked_today(person: String) -> bool:
 ## Town Talk Spec: the day's one thing (the top of their list), or an
 ## "again" line.
 func _talk_today(person: String) -> void:
-	g.jobs.update()
 	var item := g.ledger.top_item(person)
 	var kind := str(item.get("kind", ""))
 	_pending_reply = {}

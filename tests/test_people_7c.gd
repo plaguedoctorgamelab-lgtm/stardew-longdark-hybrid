@@ -129,7 +129,7 @@ func test_the_first_day_off_has_an_invitation(t: TestCase) -> void:
 	while not s.wellbeing.is_day_off():
 		s.clock.start_next_day()
 	var found := false
-	for inv: Dictionary in s.people.invites:
+	for inv: Dictionary in s.ledger.invites():
 		found = found or int(inv["day"]) == s.clock.absolute_day()
 	t.check(found, "someone asks the ranger along on the first day off")
 

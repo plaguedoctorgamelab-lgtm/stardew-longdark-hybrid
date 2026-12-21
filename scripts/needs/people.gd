@@ -29,7 +29,6 @@ var _rng := RandomNumberGenerator.new()
 var porch: Array = []            # waiting on the porch: {person, item, count, note}
 var given: Dictionary = {}       # kindness id -> absolute day it happened
 var left_gifts: Dictionary = {}  # person -> item the ranger left on their step
-var invites: Array = []          # {person, kind, day, done}
 var missed: Dictionary = {}      # person -> invitation kind missed
 var sent: Dictionary = {}        # letter key -> true (once-only letters, season keys)
 var family_letters: int = 0
@@ -65,7 +64,6 @@ func new_game() -> void:
 	porch = []
 	given = {}
 	left_gifts = {}
-	invites = []
 	missed = {}
 	sent = {}
 	family_letters = 0
@@ -138,10 +136,12 @@ func morning() -> Array[String]:
 	var g := s()
 	var d := g.clock.absolute_day()
 	var out: Array[String] = []
-	for inv: Dictionary in invites:
-		if int(inv["day"]) < d and not bool(inv["done"]):
-			missed[str(inv["person"])] = str(inv["kind"])
-	invites = invites.filter(func(inv: Dictionary) -> bool: return int(inv["day"]) >= d)
+	# Friends' invitations are plans in the ledger (O4b b2): one missed
+	# yesterday is let go, and mentioned kindly.
+	for inv: Dictionary in g.ledger.invites():
+		if int(inv["day"]) < d:
+			missed[str(inv["person"])] = TownLedger.invite_kind_of(inv)
+			g.ledger.drop(inv)
 	if g.wellbeing.is_full():
 		_memories(d)
 	out.append_array(_letters(d))
@@ -300,7 +300,7 @@ func on_talk(person: String) -> Array[String]:
 
 func _invite(d: int) -> String:
 	var g := s()
-	for inv: Dictionary in invites:
+	for inv: Dictionary in g.ledger.invites():
 		if int(inv["day"]) == d:
 			return ""
 	var p := partner()
@@ -329,8 +329,10 @@ func _invite(d: int) -> String:
 	return _add_invite(person, kind, d)
 
 
+## A friend asks the ranger along: booked in the ledger, from the kind's
+## first minute.
 func _add_invite(person: String, kind: String, d: int) -> String:
-	invites.append({"person": person, "kind": kind, "day": d, "done": false})
+	s().ledger.book_invite(person, kind, d, int(invite_kind(kind)["from"]))
 	return s().wellbeing.pick("invite", kind, {"name": _first(person)})
 
 
@@ -338,10 +340,10 @@ func _add_invite(person: String, kind: String, d: int) -> String:
 func invite_now() -> Dictionary:
 	var g := s()
 	var here := g.pastimes.places_here()
-	for inv: Dictionary in invites:
-		if bool(inv["done"]) or int(inv["day"]) != g.clock.absolute_day():
+	for inv: Dictionary in g.ledger.invites():
+		if int(inv["day"]) != g.clock.absolute_day():
 			continue
-		var k := invite_kind(str(inv["kind"]))
+		var k := invite_kind(TownLedger.invite_kind_of(inv))
 		if g.clock.minute >= int(k["from"]) and g.clock.minute < int(k["to"]) and here.has(str(k["place"])):
 			return inv
 	return {}
@@ -354,7 +356,7 @@ func invite_kind(kind: String) -> Dictionary:
 
 
 func invite_label(inv: Dictionary) -> String:
-	return content.text("pt_invite_" + str(inv["kind"]), {"name": _first(str(inv["person"]))})
+	return content.text("pt_invite_" + TownLedger.invite_kind_of(inv), {"name": _first(str(inv["person"]))})
 
 
 ## The book club: on the day off, on the green, once the ranger knows a few
@@ -392,13 +394,13 @@ func on_activity(id: String, a: Dictionary) -> String:
 			var inv: Dictionary = a.get("invite", {})
 			if inv.is_empty():
 				return ""
-			inv["done"] = true
+			g.ledger.drop(inv)
 			var person := str(inv["person"])
 			g.town.add_points(person, tuning.integer("people.invite_points"))
 			g.wellbeing.on_contact(person)
 			if g.life.dating.has(person):
 				g.wellbeing.on_contact(person)
-			var k := invite_kind(str(inv["kind"]))
+			var k := invite_kind(TownLedger.invite_kind_of(inv))
 			if bool(k["meal"]):
 				g.wellbeing.on_shared_meal(person)
 				g.pastimes.moment("friend_meal", {"friend": _first(person)})
@@ -825,7 +827,7 @@ func staff_line() -> String:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"porch": porch.duplicate(true), "given": given.duplicate(), "left": left_gifts.duplicate(), "invites": invites.duplicate(true),
+	return {"porch": porch.duplicate(true), "given": given.duplicate(), "left": left_gifts.duplicate(),
 		"missed": missed.duplicate(), "sent": sent.keys(), "family_letters": family_letters, "replied": replied, "memories": memories.duplicate(true),
 		"aim": season_aim.duplicate(), "season_minutes": season_minutes.duplicate(), "summary": season_summary.duplicate(), "season_due": season_due,
 		"year_page_due": year_page_due, "rare": rare.duplicate(), "good_weeks": good_weeks}
@@ -839,8 +841,6 @@ func from_dict(d: Dictionary) -> void:
 		given[k] = int(d["given"][k])
 	for k: String in d.get("left", {}):
 		left_gifts[k] = str(d["left"][k])
-	for e: Dictionary in d.get("invites", []):
-		invites.append({"person": str(e["person"]), "kind": str(e["kind"]), "day": int(e["day"]), "done": bool(e["done"])})
 	for k: String in d.get("missed", {}):
 		missed[k] = str(d["missed"][k])
 	for k: Variant in d.get("sent", []):

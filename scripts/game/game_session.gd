@@ -683,7 +683,7 @@ func _people_from_dict(d: Dictionary) -> void:
 	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
 	park_work._hand_back_unasked()
 	_load(d, ["favors", "meet", "talking", "convo"])
-	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []))
+	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []), d)
 	for p: String in meet.legacy_thanks:
 		ledger.owe_thanks(p)
 	# Hester and Books: a save from before has her at 0 hearts and no research.

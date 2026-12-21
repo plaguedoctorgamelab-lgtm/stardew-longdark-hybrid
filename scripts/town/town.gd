@@ -36,7 +36,6 @@ var talked_day: Dictionary = {}     # id -> absolute day last talked to
 var gifts_week: Dictionary = {}     # id -> [week number, gifts given that week]
 var birthday_gift_year: Dictionary = {}   # id -> year a birthday gift was last given
 var gifts_known: Dictionary = {}    # id -> {item: taste}: what the ranger has learned by giving
-var heard: Dictionary = {}          # line id -> absolute day last said
 var today_line: Dictionary = {}     # id -> [absolute day, line id]: a person keeps one line a day
 var _answers: Dictionary = {}       # Town Engine: answers worked out this minute (a cache, never saved)
 var _asking: Dictionary = {}        # people whose answer is being worked out (loop guard)
@@ -822,7 +821,7 @@ func talk(person: String) -> Dictionary:
 	if line.is_empty():
 		line = choose_line(person, first)
 	if not line.is_empty():
-		heard[str(line["id"])] = day
+		s.ledger.note_said("line:" + str(line["id"]))
 		today_line[person] = [day, str(line["id"])]
 	var ans := answer(person) if content.has("routines", person) else {}
 	last_why = {"line": str(line.get("id", "")), "person": person, "day": day, "time": GameClock.time_of(s.clock.minute), "weather": s.current_weather(),
@@ -872,10 +871,9 @@ func where_until(person: String) -> String:
 
 ## Every line a person could say now, best first: the first meeting, then
 ## lines about something done in the park, then heart lines, then the rest.
-## No line said within the week, unless nothing else is left.
+## The ledger's one picker keeps a line said from coming round too soon.
 func choose_line(person: String, first: bool) -> Dictionary:
 	var s := session()
-	var day := s.clock.absolute_day()
 	var all: Array = []
 	for table in ["dialogue", "spoiler_dialogue"]:
 		for r: Dictionary in content.rows(table):
@@ -891,41 +889,10 @@ func choose_line(person: String, first: bool) -> Dictionary:
 	for r: Dictionary in all:
 		if not bool(r.get("intro", false)) and line_fits(person, r):
 			fit.append(r)
-	var fresh := fit.filter(func(r: Dictionary) -> bool: return day - int(heard.get(str(r["id"]), -9999)) >= 7)
-	var pool := fresh if not fresh.is_empty() else fit
-	if pool.is_empty():
+	if fit.is_empty():
 		return _fallback_line(person)
-	var best := -1
-	var top: Array = []
-	for r: Dictionary in pool:
-		var score := 0
-		if r.has("festival"):
-			score = 5
-		elif r.has("notice_many"):
-			score = 4
-		elif r.has("event") or r.has("park_named") or r.has("after_first_night"):
-			score = 3
-		elif r.has("max_hearts") or r.has("romancing"):
-			# Hester and Books: a stage of her romance comes first.
-			score = 3
-		elif r.has("dating"):
-			score = 2
-		elif r.has("min_hearts"):
-			score = 2
-		elif r.has("season") or r.has("weather") or r.has("time"):
-			score = 1
-		if score > best:
-			best = score
-			top = [r]
-		elif score == best:
-			top.append(r)
-	# Least recently said first, then a fixed order, so a test can follow it.
-	top.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var ha := int(heard.get(str(a["id"]), -9999))
-		var hb := int(heard.get(str(b["id"]), -9999))
-		return ha < hb if ha != hb else str(a["id"]) < str(b["id"]))
 	# The live guard: a line naming a moment it doesn't check never plays.
-	var pick: Dictionary = top[0]
+	var pick: Dictionary = s.ledger.pick_line(fit, line_score)
 	var bad := TownCheck.moment_errors(pick, _moods())
 	if not bad.is_empty():
 		report("line", person, bad[0])
@@ -933,19 +900,34 @@ func choose_line(person: String, first: bool) -> Dictionary:
 	return pick
 
 
+## How high a line stands: festival lines first, then a crowd noticed,
+## then something done in the park or a stage of a romance, then heart
+## lines, then lines for the weather, season or hour, then the rest.
+static func line_score(r: Dictionary) -> int:
+	if r.has("festival"):
+		return 5
+	if r.has("notice_many"):
+		return 4
+	if r.has("event") or r.has("park_named") or r.has("after_first_night"):
+		return 3
+	if r.has("max_hearts") or r.has("romancing"):
+		# Hester and Books: a stage of her romance comes first.
+		return 3
+	if r.has("dating") or r.has("min_hearts"):
+		return 2
+	if r.has("season") or r.has("weather") or r.has("time"):
+		return 1
+	return 0
+
+
 ## Safe small talk (fallback_lines): fits any weather, season and hour.
 func _fallback_line(person: String) -> Dictionary:
 	if not content.has("fallback_lines", person):
 		return {}
-	var ids: Array = content.row("fallback_lines", person)["lines"]
-	if ids.is_empty():
-		return {}
-	var sorted := ids.duplicate()
-	sorted.sort_custom(func(a: String, b: String) -> bool:
-		var ha := int(heard.get(a, -9999))
-		var hb := int(heard.get(b, -9999))
-		return ha < hb if ha != hb else a < b)
-	return _line_by_id(str(sorted[0]))
+	var rows: Array = []
+	for id: Variant in content.row("fallback_lines", person)["lines"]:
+		rows.append(_line_by_id(str(id)))
+	return session().ledger.pick_line(rows.filter(func(r: Dictionary) -> bool: return not r.is_empty()))
 
 
 func _moods() -> Dictionary:
@@ -1196,7 +1178,6 @@ func to_dict() -> Dictionary:
 		"gifts_week": gifts_week.duplicate(true),
 		"birthday_gift_year": birthday_gift_year.duplicate(),
 		"gifts_known": gifts_known.duplicate(true),
-		"heard": heard.duplicate(),
 		"today_line": today_line.duplicate(true),
 	}
 
@@ -1222,9 +1203,6 @@ func from_dict(d: Dictionary) -> void:
 		gifts_known[k] = {}
 		for it: String in d["gifts_known"][k]:
 			gifts_known[k][it] = str(d["gifts_known"][k][it])
-	heard = {}
-	for k: String in d.get("heard", {}):
-		heard[k] = int(d["heard"][k])
 	today_line = {}
 	for k: String in d.get("today_line", {}):
 		today_line[k] = [int(d["today_line"][k][0]), str(d["today_line"][k][1])]

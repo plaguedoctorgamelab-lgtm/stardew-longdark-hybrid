@@ -63,7 +63,8 @@ func wave() -> String:
 			return _t("tt_on_my_way", {"place": work})
 		g.ledger.wait_until(p, now() + wait)
 		_face_ranger(p)
-		return g.convo.balloon_line(p, "wave") if g.convo.balloon_line(p, "wave") != "" else _wave_line(p)
+		var line := g.convo.balloon_line(p, "wave")
+		return line if line != "" else _wave_line(p)
 	if not g.is_indoors():
 		return _wave_visitors()
 	return ""

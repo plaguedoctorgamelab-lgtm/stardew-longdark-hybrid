@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.43 (21 December 2026): O4b piece b2: what can be offered (M1)
+
+One thing changes in play: when someone has already talked with the ranger today, their short "again" lines come round in turn and don't repeat until every other one that fits has been said. Before, the same line could come back on the next talk. Wave balloons follow the same rule.
+
+- Each person's list (favor ask, mystery piece, thanks, reminder, news, the day's chat) is built once per talk, when the talk begins, by the ledger (`begin_talk`, `top_item`). Its order is data (tuning `talk.list_order`); a test counts one build per talk.
+- One line picker, `ledger.pick_line`, with one "don't repeat" rule (tuning `talk.line_rest_days`: a line rests a week unless nothing else fits). Town's day line and fallback lines, "again" lines and balloons all use it; Town keeps only how high a line stands (`Town.line_score`).
+- One memory of what was said: `ledger.said`. `town.heard`, `talking.heard`, `talking.asked`, `talking.told`, `ledger.told_items` and `ledger.knowledge` are gone; an older save moves them in.
+- One invitation system: a friend's invitation is a plan in the ledger (`invite:<kind>`, holding nobody in town). People keeps no invitations of its own; an older save's open ones move in.
+- Tests: `tests/test_o4_b2.gd` (8).
+
 ### 0.11.42 (21 December 2026): O4b piece b1: who is here (M1)
 
 One thing changes in play: a shop's hours on its door are today's real hours. On a stormy day the door says the shop closes early, as it does; before, it showed the usual hours while the shop stood shut (a test found 384 such half-hours in a stormy week). Also, as Mark asked (21 Dec), the last places that still called the Historical Society a library say so now: the town map's label, some scene narration, the mayor's parcel note, a hint and one Gazette headline. Old things keep the word (1958 paper stock, a book written long ago).

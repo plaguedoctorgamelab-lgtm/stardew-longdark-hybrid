@@ -208,7 +208,7 @@ func morning() -> Array[String]:
 	var g := s()
 	var out: Array[String] = []
 	for pl: Dictionary in plans.duplicate():
-		if int(pl["day"]) < _day():
+		if int(pl["day"]) < _day() and not TownLedger.is_invite(pl):
 			g.ledger.drop(pl)
 			if str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and str(pl["state"]) == "booked":
 				missed[str(pl["person"])] = true
@@ -216,7 +216,7 @@ func morning() -> Array[String]:
 	g.ledger.recheck(true)
 	g.ledger.check_meets()
 	for pl: Dictionary in plans:
-		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and str(pl["state"]) == "booked":
+		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and not TownLedger.is_invite(pl) and str(pl["state"]) == "booked":
 			var a := g.content.row("invitations", str(pl["activity"]))
 			out.append(_t("inv_reminder", {"name": _first(str(pl["person"])), "what": _t(str(a["name"])).to_lower(), "time": GameClock.time_of(int(a.get("at", 1080)))}))
 	# Postcards posted yesterday arrive.
@@ -426,7 +426,7 @@ func call_in(story: String) -> String:
 	hour_called = week()
 	g.talking.on_event("callin:" + story, {"story": story}, true)
 	for p: String in g.town.met:
-		g.talking.mark_told(story + ":" + p, _day())
+		g.ledger.note_said("told:%s:%s" % [story, p])
 	return _t("hh_called_in", {"story": _t(str(g.content.row("stories", story)["name"])).to_lower()})
 
 

@@ -202,7 +202,7 @@ func test_nobody_knows_a_thing_before_it_happens(t: TestCase) -> void:
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	t.check(s.ledger.knows("gus", "event:badger"), "then they've heard")
-	s.ledger.learn("pip", "told:secret", "told", true)
+	s.ledger.learn("pip", "told:secret")
 	t.check(s.ledger.knows("pip", "told:secret"), "told in Spend time, Pip knows")
 	t.check(not s.ledger.knows("wren", "told:secret"), "and it never spreads")
 
@@ -232,7 +232,7 @@ func test_lines_never_name_a_moment_that_isnt(t: TestCase) -> void:
 	for i in 30:
 		var l := s.town.choose_line("wren", false)
 		t.check(str(l.get("id", "")) != "x_tonight", "the planted line never plays")
-		s.town.heard[str(l.get("id", ""))] = s.clock.absolute_day()
+		s.ledger.note_said("line:" + str(l.get("id", "")))
 	t.check(s.ledger.guard_log.any(func(e: Dictionary) -> bool: return str(e["kind"]) == "line"), "and it's in the guard report")
 
 

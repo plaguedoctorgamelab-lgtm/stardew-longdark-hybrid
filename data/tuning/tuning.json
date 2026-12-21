@@ -1673,7 +1673,7 @@
     "intro_points": 20
   },
   "talk": {
-    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec).",
+    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec). list_order: a person's list, top first (O4b b2; chat always last). line_rest_days: a line said rests this long before it comes round again, unless nothing else fits (the one \"don't repeat\" rule).",
     "rumor_radius": {
       "small": 8.0,
       "medium": 16.0,
@@ -1706,7 +1706,16 @@
     "visitor_question_chance": 0.25,
     "visitor_ask_tiles": 4.0,
     "chief_notice": 6,
-    "favor_hearts": 1
+    "favor_hearts": 1,
+    "list_order": [
+      "favor_ask",
+      "piece",
+      "thanks",
+      "reminder",
+      "news",
+      "chat"
+    ],
+    "line_rest_days": 7
   },
   "slow": {
     "_note": "Talking and Favors spec, stage 4 (scripts/town/slow_time.gd). beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",

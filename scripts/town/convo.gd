@@ -19,7 +19,6 @@ var last_line: String = ""         # what they last said, shown over the row
 var counter: String = ""           # 0.10.36: the shop whose counter this talk is at, or ""
 var balloons: Array = []           # [{who, text, born, life}] (born: seconds of play)
 var _clock: float = 0.0            # seconds of play, for balloons
-var rng := RandomNumberGenerator.new()
 
 
 func _init(session: GameSession) -> void:
@@ -40,10 +39,6 @@ func _first(p: String) -> String:
 
 func _day() -> int:
 	return s().clock.absolute_day()
-
-
-func _now() -> int:
-	return _day() * 1440 + s().clock.minute
 
 
 func _fill(text: String, p: String = "") -> String:
@@ -67,6 +62,7 @@ func end() -> void:
 	person = ""
 	counter = ""
 	used = {}
+	s().ledger.end_talk()
 
 
 func active() -> bool:
@@ -161,8 +157,13 @@ func again_line(p: String) -> String:
 		fit.append(r)
 	if fit.is_empty():
 		return _fill(_t("dr_again_any"), p)
-	rng.seed = hash([g.seed_value, p, _now() / 30])
-	return _fill(str(fit[rng.randi() % fit.size()]["text"]), p)
+	return _fill(_said(g.ledger.pick_line(fit)), p)
+
+
+## A line picked is a line said: noted in the one memory; its text.
+func _said(r: Dictionary) -> String:
+	s().ledger.note_said("line:" + str(r["id"]))
+	return str(r["text"])
 
 
 ## Conditions a line can carry: time (morning, afternoon, evening), weather
@@ -256,8 +257,7 @@ func balloon_line(p: String, kind: String) -> String:
 	if fit.is_empty():
 		var k := "dr_balloon_" + kind
 		return _fill(_t(k, {"name": _first(p)}), p) if g.content.has("text", k) else ""
-	rng.seed = hash([g.seed_value, p, kind, _now() / 60])
-	return _fill(str(fit[rng.randi() % fit.size()]["text"]), p)
+	return _fill(_said(g.ledger.pick_line(fit)), p)
 
 
 ## Balloons showing now: [{who, text, age, life}].

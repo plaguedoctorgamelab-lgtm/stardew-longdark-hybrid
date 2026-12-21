@@ -21,9 +21,14 @@ extends RefCounted
 var _s: WeakRef
 var plans: Array = []          # [{id, person, activity, place, day, at, end, site, state, offer_day, why}]
 var next_plan: int = 1
-var knowledge: Dictionary = {} # person -> {fact id -> {how: saw/heard/told, day, from, private, version}}
 var events: Dictionary = {}    # fact id -> {day, minute}: when a world event happened
-var told_items: Dictionary = {} # "person:item key" -> day: queue items already delivered
+var said: Dictionary = {}      # O4b b2, the one memory of what was said: key -> the moment (absolute minute) it was last said.
+                               # "line:<line id>" a line (the day's chat, again, balloon, fallback); "news:<news id>:<person>"
+                               # news they've brought up; "item:<person>:<item key>" an item off their list, told;
+                               # "asked:<person>:<topic>" a topic asked about; "told:<story>:<person>" a story told them
+                               # (the Humdrum Hour's call-in); "know:<person>:<fact>" they know a fact.
+var lists_built: int = 0       # how many talk lists were built (a test counts one per talk)
+var _talk: Dictionary = {}     # the talk under way: {person, list}, its list built once
 var guard_log: Array = []      # [{kind, person, detail, day, minute, weather, place}]
 var _last_check: int = -1
 
@@ -136,7 +141,7 @@ func why_not(person: String, activity: String, day: int, ignore: Dictionary = {}
 	# park that day. It can't be on a day they keep (spend_time busy_days).
 	if activity == "park_trip":
 		for pl: Dictionary in plans:
-			if pl != ignore and str(pl["person"]) == person and int(pl["day"]) == day and str(pl["state"]) == "booked":
+			if pl != ignore and not is_invite(pl) and str(pl["person"]) == person and int(pl["day"]) == day and str(pl["state"]) == "booked":
 				return "taken"
 		if _festival_on(day):
 			return "festival"
@@ -149,7 +154,7 @@ func why_not(person: String, activity: String, day: int, ignore: Dictionary = {}
 	if day == _day() and g.clock.minute > at:
 		return "past"
 	for pl: Dictionary in plans:
-		if pl != ignore and str(pl["person"]) == person and int(pl["day"]) == day and str(pl["state"]) == "booked":
+		if pl != ignore and not is_invite(pl) and str(pl["person"]) == person and int(pl["day"]) == day and str(pl["state"]) == "booked":
 			return "taken"
 	if _festival_on(day):
 		return "festival"
@@ -202,7 +207,7 @@ func recheck(force: bool = false) -> void:
 	var g := s()
 	var before := g.tuning.integer("town_engine.recheck_before")
 	for pl: Dictionary in plans:
-		if str(pl["state"]) != "booked" or int(pl["day"]) != _day() or str(pl["activity"]) in ["later", "park_trip"] or str(pl["activity"]).begins_with("favor:"):
+		if str(pl["state"]) != "booked" or int(pl["day"]) != _day() or str(pl["activity"]) in ["later", "park_trip"] or str(pl["activity"]).begins_with("favor:") or is_invite(pl):
 			continue
 		if not force and g.clock.minute < int(pl["at"]) - before - 10 and _last_check == _day():
 			continue
@@ -278,7 +283,7 @@ func knows(person: String, fact: String) -> bool:
 	var g := s()
 	if _repair_pending:
 		_repair_knowledge()
-	if (knowledge.get(person, {}) as Dictionary).has(fact):
+	if was_said("know:%s:%s" % [person, fact]):
 		return true
 	if fact.begins_with("event:"):
 		var key := fact.substr(6)
@@ -296,13 +301,11 @@ func knows(person: String, fact: String) -> bool:
 	return false
 
 
-## The ranger told them, or they were there: they know at once. Private
-## things (from Spend time) never spread.
-func learn(person: String, fact: String, how: String = "told", private: bool = false) -> void:
-	if not knowledge.has(person):
-		knowledge[person] = {}
-	if not (knowledge[person] as Dictionary).has(fact):
-		knowledge[person][fact] = {"how": how, "day": _day(), "private": private}
+## The ranger told them, or they were there: they know at once. Nothing
+## passes what one person knows to another, so a thing told stays theirs.
+func learn(person: String, fact: String) -> void:
+	if not was_said("know:%s:%s" % [person, fact]):
+		note_said("know:%s:%s" % [person, fact])
 
 
 ## Each morning: world events that happened since are noted with their day,
@@ -347,40 +350,173 @@ var waits: Dictionary = {}        # person -> absolute minute a wave holds them 
 ## beats a wait (Town.answer asks plans first).
 func holding(person: String) -> bool:
 	var g := s()
-	return int(waits.get(person, -1)) > _day() * 1440 + g.clock.minute
+	return int(waits.get(person, -1)) > stamp()
 
 
-## Their list, top first: [{kind, key, id?, text?}]. "chat" is always last.
+## Their list, top first: [{kind, key, id?, text?}], in the order the
+## tuning gives (talk.list_order; "chat" last). Built from data, here only.
 func talk_list(person: String) -> Array:
 	var g := s()
 	var out: Array = []
 	if not g.content.has("townsfolk", person) or not g.town.met.has(person):
 		return out
-	var fid := ask_id(person)
-	if fid != "":
-		out.append({"kind": "favor_ask", "key": "ask:" + fid, "id": fid})
-	# M0 fix 6: a mystery piece said as their "!" opening line.
-	var op: Dictionary = g.weird.opener_for(person) if g.weird != null else {}
-	if not op.is_empty():
-		out.append({"kind": "piece", "key": "piece:" + str(op["id"]), "piece": str(op["id"]), "text": str(op["text"])})
-	if thanks_due.has(person):
-		out.append({"kind": "thanks", "key": "thanks:%d" % _day(), "text": _t("te_thanks", {"name": _first(person)})})
-	for r: Dictionary in _reminders(person):
-		if not told(person, str(r["key"])):
-			out.append(r)
-			break
-	if g.talking.has_news(person, true):
-		var line := g.talking.news_line(person, true, false)
-		if line != "":
-			out.append({"kind": "news", "key": "", "text": line})
-	out.append({"kind": "chat", "key": ""})
+	lists_built += 1
+	for kind: String in g.tuning.value("talk.list_order") as Array:
+		var it := _list_item(person, kind)
+		if not it.is_empty():
+			out.append(it)
 	return out
 
 
-## The top item, or {} for someone not met.
+## One kind of item on someone's list now, or {}.
+func _list_item(person: String, kind: String) -> Dictionary:
+	var g := s()
+	match kind:
+		"favor_ask":
+			var fid := ask_id(person)
+			if fid != "":
+				return {"kind": "favor_ask", "key": "ask:" + fid, "id": fid}
+		"piece":
+			# M0 fix 6: a mystery piece said as their "!" opening line.
+			var op: Dictionary = g.weird.opener_for(person) if g.weird != null else {}
+			if not op.is_empty():
+				return {"kind": "piece", "key": "piece:" + str(op["id"]), "piece": str(op["id"]), "text": str(op["text"])}
+		"thanks":
+			if thanks_due.has(person):
+				return {"kind": "thanks", "key": "thanks:%d" % _day(), "text": _t("te_thanks", {"name": _first(person)})}
+		"reminder":
+			for r: Dictionary in _reminders(person):
+				if not told(person, str(r["key"])):
+					return r
+		"news":
+			if g.talking.has_news(person, true):
+				var line := g.talking.news_line(person, true, false)
+				if line != "":
+					return {"kind": "news", "key": "", "text": line}
+		"chat":
+			return {"kind": "chat", "key": ""}
+	return {}
+
+
+## The top item, or {} for someone not met. In a talk, from the list built
+## when it began (once per talk, O4b b2).
 func top_item(person: String) -> Dictionary:
-	var l := talk_list(person)
+	var in_talk := str(_talk.get("person", "")) == person and s().convo.person == person
+	var l: Array = _talk["list"] if in_talk else talk_list(person)
 	return l[0] if not l.is_empty() else {}
+
+
+## A talk begins: their list is built, once, for the whole talk.
+func begin_talk(person: String) -> void:
+	_talk = {"person": person, "list": talk_list(person)}
+
+
+## The talk is over: the next one builds a fresh list.
+func end_talk() -> void:
+	_talk = {}
+
+
+# --- the one memory of what was said (O4b b2) -------------------------------------------------
+
+## Now, as one number: the absolute minute.
+func stamp() -> int:
+	return _day() * _day_len() + s().clock.minute
+
+
+func _day_len() -> int:
+	return s().tuning.integer("town.day_minutes")
+
+
+## When something was last said (its stamp), or -1.
+func said_at(key: String) -> int:
+	return int(said.get(key, -1))
+
+
+func was_said(key: String) -> bool:
+	return said.has(key)
+
+
+func note_said(key: String) -> void:
+	said[key] = stamp()
+
+
+## The one line picker, with the one "don't repeat" rule: of the rows that
+## fit, those not said within talk.line_rest_days come first (all of them
+## when none is fresh); the best by `score`; then the one said longest ago;
+## then by id, so a test can follow it. It notes nothing: whoever says the
+## line notes it (note_said "line:<id>").
+func pick_line(rows: Array, score: Callable = Callable()) -> Dictionary:
+	if rows.is_empty():
+		return {}
+	var rest := s().tuning.integer("talk.line_rest_days")
+	var fresh := rows.filter(func(r: Dictionary) -> bool:
+		var at := said_at("line:" + str(r["id"]))
+		return at < 0 or _day() - at / _day_len() >= rest)
+	var pool: Array = fresh if not fresh.is_empty() else rows
+	if score.is_valid():
+		var best := -1
+		for r: Dictionary in pool:
+			best = maxi(best, int(score.call(r)))
+		pool = pool.filter(func(r: Dictionary) -> bool: return int(score.call(r)) == best)
+	pool = pool.duplicate()
+	pool.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ha := said_at("line:" + str(a["id"]))
+		var hb := said_at("line:" + str(b["id"]))
+		return ha < hb if ha != hb else str(a["id"]) < str(b["id"]))
+	return pool[0]
+
+
+## A save from before O4b b2: its memory stores and friends' invitations
+## come into the ledger. Days become stamps at the start of that day.
+func _old_memory(d: Dictionary, old: Dictionary) -> void:
+	var day := _day_len()
+	for k: String in d.get("told_items", {}):
+		said["item:" + k] = int(d["told_items"][k]) * day
+	for p: String in d.get("knowledge", {}):
+		for f: String in d["knowledge"][p]:
+			said["know:%s:%s" % [p, f]] = int(d["knowledge"][p][f]["day"]) * day
+	var town_old: Dictionary = old.get("town", {})
+	for k: String in town_old.get("heard", {}):
+		said["line:" + k] = int(town_old["heard"][k]) * day
+	var talk_old: Dictionary = old.get("talking", {})
+	for k: Variant in talk_old.get("heard", []):
+		said["news:" + str(k)] = 0
+	for k: String in talk_old.get("asked", {}):
+		said["asked:" + k] = int(talk_old["asked"][k]) * day
+	for k: String in talk_old.get("told", {}):
+		said["told:" + k] = int(talk_old["told"][k]) * day
+	var people_old: Dictionary = old.get("people", {})
+	for inv: Dictionary in people_old.get("invites", []):
+		if bool(inv.get("done", false)):
+			continue
+		plans.append({"id": "pl%d" % next_plan, "person": str(inv["person"]), "activity": INVITE + str(inv["kind"]), "place": "",
+			"day": int(inv["day"]), "at": 0, "end": 0, "site": "", "state": "booked", "offer_day": -1})
+		next_plan += 1
+
+
+# --- friends' invitations (O4b b2: one invitation system, here) --------------------------------
+
+## A friend's invitation is a plan "invite:<kind>" with no town place: it
+## holds nobody anywhere in town and is never moved by the town's checks.
+const INVITE := "invite:"
+
+
+static func is_invite(pl: Dictionary) -> bool:
+	return str(pl["activity"]).begins_with(INVITE)
+
+
+## Friends' invitations still to take up, each a plan.
+func invites() -> Array:
+	return plans.filter(func(pl: Dictionary) -> bool: return is_invite(pl) and str(pl["state"]) == "booked")
+
+
+## A friend asks the ranger along on a day: booked as a plan.
+func book_invite(person: String, kind: String, day: int, at: int) -> Dictionary:
+	return book(person, INVITE + kind, day, "", at)
+
+
+static func invite_kind_of(pl: Dictionary) -> String:
+	return str(pl["activity"]).substr(INVITE.length())
 
 
 ## The favor they'd ask now (first on their list whenever there is one), or
@@ -427,14 +563,14 @@ func _reminders(person: String) -> Array:
 
 ## Whether an item was already told to this person (nothing is told twice).
 func told(person: String, key: String) -> bool:
-	return key != "" and told_items.has(person + ":" + key)
+	return key != "" and was_said("item:%s:%s" % [person, key])
 
 
 ## The item has been delivered: marked in the talk history.
 func mark_told(person: String, item: Dictionary) -> void:
 	var key := str(item.get("key", ""))
 	if key != "":
-		told_items[person + ":" + key] = _day()
+		note_said("item:%s:%s" % [person, key])
 	if str(item.get("kind", "")) == "piece":
 		s().weird.opener_told(str(item["piece"]))
 	# M0 fix 5 (T13): the favor note is cleared only once its line is told.
@@ -598,16 +734,15 @@ func _meet_step_open(fav: String) -> bool:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	var k := {}
-	for p: String in knowledge:
-		k[p] = (knowledge[p] as Dictionary).duplicate(true)
-	return {"plans": plans.duplicate(true), "next_plan": next_plan, "knowledge": k, "events": events.duplicate(true),
-		"told_items": told_items.duplicate(), "guard": guard_log.duplicate(true), "thanks_due": thanks_due.keys()}
+	return {"plans": plans.duplicate(true), "next_plan": next_plan, "events": events.duplicate(true),
+		"said": said.duplicate(), "guard": guard_log.duplicate(true), "thanks_due": thanks_due.keys()}
 
 
 ## Loads; `legacy_plans` are Slow Time's plans from a save made before the
-## ledger (Town Engine save repair, stage 4).
-func from_dict(d: Dictionary, legacy_plans: Array = []) -> void:
+## ledger (Town Engine save repair, stage 4). `old` is the rest of the save,
+## for a save from before O4b b2: the memory stores (town.heard, talking.heard,
+## ledger.told_items) and the friends' invitations (people.invites) move in.
+func from_dict(d: Dictionary, legacy_plans: Array = [], old: Dictionary = {}) -> void:
 	plans = (d.get("plans", []) as Array).duplicate(true)
 	next_plan = int(d.get("next_plan", 1))
 	if not d.has("plans"):
@@ -622,15 +757,12 @@ func from_dict(d: Dictionary, legacy_plans: Array = []) -> void:
 		pl["at"] = int(pl.get("at", 1080))
 		pl["end"] = int(pl.get("end", int(pl["at"]) + 90))
 		pl["offer_day"] = int(pl.get("offer_day", -1))
-	knowledge = {}
-	for p: String in d.get("knowledge", {}):
-		knowledge[p] = (d["knowledge"][p] as Dictionary).duplicate(true)
-		for f: String in knowledge[p]:
-			knowledge[p][f]["day"] = int(knowledge[p][f]["day"])
 	events = (d.get("events", {}) as Dictionary).duplicate(true)
-	told_items = {}
-	for k: String in d.get("told_items", {}):
-		told_items[k] = int(d["told_items"][k])
+	said = {}
+	for k: String in d.get("said", {}):
+		said[k] = int(d["said"][k])
+	if not d.has("said"):
+		_old_memory(d, old)
 	guard_log = (d.get("guard", []) as Array).duplicate(true)
 	thanks_due = {}
 	for p: Variant in d.get("thanks_due", []):
