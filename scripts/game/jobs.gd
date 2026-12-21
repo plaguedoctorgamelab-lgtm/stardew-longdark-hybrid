@@ -2100,7 +2100,8 @@ func candidates(tid: String) -> Array:
 				out.append(_person_blanks(id, {"item": it, "item_name": g.content.item_name(it).to_lower(), "at": "trail"}))
 		"shop_hand":
 			for pl: Dictionary in g.content.rows("town_places"):
-				var keeper := str(pl.get("keeper", ""))
+				var keepers := g.shops.keepers_of(str(pl["id"]))
+				var keeper := str(keepers[0]) if not keepers.is_empty() else ""
 				if str(pl["kind"]) == "shop" and keeper != "" and g.town.met.has(keeper) and g.shops.has_room(str(pl["id"])):
 					var b := _person_blanks(keeper, {"place": str(pl["id"]), "shop_name": str(pl["name"])})
 					b["_at"] = str(pl["id"])

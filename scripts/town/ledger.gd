@@ -109,8 +109,7 @@ func plan_holding(person: String, minute: int) -> Dictionary:
 
 
 func _keeps(person: String, place: String) -> bool:
-	var c := s().content
-	return c.has("places", place) and (c.row("places", place).get("keepers", []) as Array).has(person)
+	return s().shops.keepers_of(place).has(person)
 
 
 ## Whether a plan can happen on a day: the place can be open and the person

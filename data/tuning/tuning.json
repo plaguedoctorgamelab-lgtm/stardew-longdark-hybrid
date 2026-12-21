@@ -759,7 +759,9 @@
     }
   },
   "town": {
-    "note": "Phase 4, Humdrum (4a first pass).",
+    "note": "Phase 4, Humdrum (4a first pass). afternoon_minute, evening_minute: when the day's afternoon and evening start, the one answer for every line and again line (O4a a2, T23).",
+    "afternoon_minute": 720,
+    "evening_minute": 1080,
     "walk_tiles_per_second": 2.2,
     "rain_weathers": [
       "rain",
@@ -1668,8 +1670,7 @@
     "intro_points": 20
   },
   "talk": {
-    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). no_repeat_days: an answer isn't repeated within this many days (a season). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec).",
-    "no_repeat_days": 28,
+    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec).",
     "rumor_radius": {
       "small": 8.0,
       "medium": 16.0,
@@ -1890,32 +1891,13 @@
     "night_seconds": 9.0
   },
   "dialog": {
-    "_note": "Dialog Rework (scripts/town/convo.gd, 0.10.27). The row, Ask about, replies, Spend time beats and Invite never show more than 3 (fixed in code). text_cps: how fast a talk line types out; line_chars: the longest line in the box (longer text splits); fade_seconds: the Spend time scene fading in. balloon_chars, balloon_seconds, balloon_per_word: a balloon's length and time on screen. chatter_reach_tiles: how near the ranger hears a group; chatter_group_tiles: how close together they stand; chatter_repeat_minutes: once per group per game hour; chatter_gap_seconds: between its lines. walk_off_tiles: walking this far from someone who came over gets \"Later, then\". gift_reach_tiles: the gift icon shows within this (talk reach). invite_soon_minutes: \"nearly\" off work. never_gift: item kinds a right-click never gives.",
+    "_note": "Town Talk's kept parts of the Dialog Rework (scripts/town/convo.gd; O4a a2). text_cps: how fast a talk line types out; line_chars: the longest line in the box (longer text splits); fade_seconds: the Spend time scene fading in. balloon_chars, balloon_seconds, balloon_per_word: a balloon's length and time on screen.",
     "text_cps": 60.0,
     "line_chars": 90,
     "fade_seconds": 0.6,
     "balloon_chars": 30,
     "balloon_seconds": 3.0,
-    "balloon_per_word": 0.2,
-    "chatter_reach_tiles": 6.0,
-    "chatter_group_tiles": 3.0,
-    "chatter_repeat_minutes": 60,
-    "chatter_gap_seconds": 2.2,
-    "walk_off_tiles": 4.0,
-    "gift_reach_tiles": 1.5,
-    "invite_soon_minutes": 60,
-    "never_gift": [
-      "tool",
-      "favor",
-      "job",
-      "kit",
-      "group",
-      "page",
-      "placeable",
-      "park_thing",
-      "magic",
-      "postcard"
-    ]
+    "balloon_per_word": 0.2
   },
   "site_jobs": {
     "note": "Site Jobs Rework (0.11.3): supplies sent to a site, the crate there, the trail crew's nudge.",

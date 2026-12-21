@@ -18,7 +18,6 @@ extends RefCounted
 var _s: WeakRef
 var topics: Dictionary = {}        # topic id -> day it joined the notebook
 var asked: Dictionary = {}         # "person:topic" -> day last asked
-var said: Dictionary = {}          # answer or line id -> day last said (no repeats within a season)
 var stories: Dictionary = {}       # story id -> day earned
 var told: Dictionary = {}          # "story:person" -> day told
 var news: Array = []               # [{id, event, day, args}]: public happenings spreading
@@ -141,65 +140,6 @@ func _favor_asks(person: String) -> Array:
 	return out
 
 
-## Asks someone about a topic: their own take, in a line or two. What it
-## gives (a topic, a rumor circle, a favor's step) happens here.
-func ask(person: String, topic: String) -> String:
-	var g := s()
-	var key := person + ":" + topic
-	# A favor's exchange first.
-	g.weird.on_ask(person, topic)
-	for e: Dictionary in _favor_asks(person):
-		if str(e["topic"]) != topic:
-			continue
-		var ex := _favor_exchange(str(e["key"]), int(e["i"]), person)
-		g.jobs.event("talk", {"person": person, "topic": topic})
-		asked[key] = _day()
-		var step_note := _t("ask_step_ticked", {"favor": str(g.jobs.def(str(e["key"]))["name"]), "n": g.jobs.steps_done_count(str(e["key"])), "of": (g.jobs.def(str(e["key"]))["steps"] as Array).size()})
-		_gives(person, topic, ex)
-		# Dialog Rework: no counts in the talk box; the step ticks as a note.
-		g.tell(step_note)
-		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "")
-	# Hester and Books: a finished book.
-	if topic.begins_with("bk_"):
-		asked[key] = _day()
-		return g.quill.ask_book(person, topic.substr(3))
-	if int(asked.get(key, -1)) == _day():
-		return _again_line(person)
-	asked[key] = _day()
-	var r := _answer(person, topic)
-	if r.is_empty():
-		return _fill(_t("ta_none_" + person, {"topic": topic_name(topic)}) if g.content.has("text", "ta_none_" + person) else _t("ta_none_any", {"topic": topic_name(topic)}))
-	said[str(r["id"])] = _day()
-	_gives(person, topic, r)
-	return _fill(str(r["text"]))
-
-
-func _again_line(person: String) -> String:
-	var k := "ta_again_" + person
-	return _t(k) if s().content.has("text", k) else _t("ta_again_any")
-
-
-## The best answer this person has for a topic now: one not said this
-## season first, then any.
-func _answer(person: String, topic: String) -> Dictionary:
-	var g := s()
-	var fresh := []
-	var any := []
-	for r: Dictionary in g.content.rows("topic_answers"):
-		if str(r["topic"]) != topic or str(r["person"]) != person or r.has("favor"):
-			continue
-		if r.has("cond") and not s().conditions.test(str(r["cond"])):
-			continue
-		any.append(r)
-		if _day() - int(said.get(str(r["id"]), -999)) >= g.tuning.integer("talk.no_repeat_days"):
-			fresh.append(r)
-	var pool := fresh if not fresh.is_empty() else any
-	if pool.is_empty():
-		return {}
-	rng.seed = hash([g.seed_value, person, topic, _day()])
-	return pool[rng.randi() % pool.size()]
-
-
 func _favor_exchange(key: String, i: int, person: String) -> Dictionary:
 	var g := s()
 	var id := str(g.jobs.known[key]["id"])
@@ -207,6 +147,27 @@ func _favor_exchange(key: String, i: int, person: String) -> Dictionary:
 		if str(r.get("favor", "")) == id and int(r.get("step", -1)) == i and str(r["person"]) == person:
 			return r
 	return {"text": _t("ta_favor_any", {"name": _first(person)})}
+
+
+## A favor's talk step (Town Talk: a favor's own exchange in the talk row,
+## O4a a2, T2): the person's line, the step ticks, and what the exchange
+## gives (a topic, a rumor circle, a mystery piece). Nothing else: it is not
+## an Ask about. "" when no step of theirs waits on this topic.
+func favor_talk(person: String, topic: String) -> String:
+	var g := s()
+	for e: Dictionary in _favor_asks(person):
+		if str(e["topic"]) != topic:
+			continue
+		var key := str(e["key"])
+		var ex := _favor_exchange(key, int(e["i"]), person)
+		g.weird.on_favor_talk(person, topic)
+		g.jobs.event("talk", {"person": person, "topic": topic})
+		asked[person + ":" + topic] = _day()
+		_gives(person, topic, ex)
+		# Dialog Rework: no counts in the talk box; the step ticks as a note.
+		g.tell(_t("ask_step_ticked", {"favor": str(g.jobs.def(key)["name"]), "n": g.jobs.steps_done_count(key), "of": (g.jobs.def(key)["steps"] as Array).size()}))
+		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "")
+	return ""
 
 
 ## What an answer hands on: a new topic, a rumor circle on the map.
@@ -443,43 +404,6 @@ func _args(n: Dictionary) -> Dictionary:
 	return a
 
 
-## Fog brings the odd things out: someone with something strange to say.
-## The odd thing a question-mark sign promises, told as if asked about
-## (Town Engine: the sign's first line). "" when none.
-func odd_line(person: String) -> String:
-	var g := s()
-	if g.weird != null:
-		for id: String in g.weird.seen:
-			var topic := str(g.weird._row(id).get("topic", ""))
-			if topic == "" or int(asked.get(person + ":" + topic, -1)) >= 0:
-				continue
-			for a: Dictionary in g.content.rows("topic_answers"):
-				if str(a["person"]) == person and str(a["topic"]) == topic:
-					return ask(person, topic)
-	if g.current_weather() == "fog" and int(asked.get(person + ":q_odd", -1)) != _day() and g.content.has("dialogue", "tf_fog_" + person):
-		return ask(person, "q_odd")
-	return ""
-
-
-## 0.10.35 (#147): every odd thing they have to say, so one talk hears them
-## all and the "?" comes down.
-func odd_lines(person: String) -> Array[String]:
-	var out: Array[String] = []
-	while has_odd(person) and out.size() < 4:
-		var line := odd_line(person)
-		if line == "":
-			break
-		out.append(line)
-	return out
-
-
-func has_odd(person: String) -> bool:
-	var g := s()
-	if g.weird != null and g.weird.has_odd(person):
-		return true
-	return g.current_weather() == "fog" and int(asked.get(person + ":q_odd", -1)) != _day() and g.content.has("dialogue", "tf_fog_" + person)
-
-
 # --- the Humdrum Gazette ------------------------------------------------------------------
 
 ## Sunday morning: this week's Gazette, built from the week's deeds and its
@@ -683,14 +607,14 @@ func chief_line() -> String:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"topics": topics.duplicate(), "asked": asked.duplicate(), "said": said.duplicate(), "stories": stories.duplicate(), "told": told.duplicate(),
+	return {"topics": topics.duplicate(), "asked": asked.duplicate(), "stories": stories.duplicate(), "told": told.duplicate(),
 		"news": news.duplicate(true), "heard": heard.keys(), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
 		"flags": flags.keys(), "first_snow": first_snow.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
-	for f in ["topics", "asked", "said", "stories", "told"]:
+	for f in ["topics", "asked", "stories", "told"]:
 		var m := {}
 		for k: String in d.get(f, {}):
 			m[k] = int(d[f][k])

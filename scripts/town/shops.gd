@@ -62,7 +62,15 @@ func keeper(place: String) -> String:
 	# Phase 7d: whoever's on at Moose & Beaver, Lorraine or Desmond.
 	if place == MooseBeaver.PLACE:
 		return session().mb.on_duty()
-	return str(content.row("town_places", place).get("keeper", ""))
+	var keepers := keepers_of(place)
+	return str(keepers[0]) if not keepers.is_empty() else ""
+
+
+## Who keeps a place, from the one source, the places table's keepers (O4a
+## a2, T27: the wave's "due at work", the shop's hours and its keeper all
+## read this). Moose & Beaver's staff are on duty by turns, not keepers.
+func keepers_of(place: String) -> Array:
+	return content.row("places", place).get("keepers", []) if content.has("places", place) else []
 
 
 ## Town Talk Spec, stage 3: the grocery's own clerk. Not a townsperson (no

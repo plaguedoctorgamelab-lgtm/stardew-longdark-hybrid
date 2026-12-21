@@ -551,7 +551,7 @@ func answer_talk(person: String, option_id: String) -> void:
 		return
 	# A favor's question straight from the talk menu (tracker #112).
 	if option_id.begins_with("fask:"):
-		_say(person, g.talking.ask(person, option_id.substr(5)))
+		_say(person, g.talking.favor_talk(person, option_id.substr(5)))
 		return
 	if option_id == "research":
 		var ro := g.archive.options()
@@ -643,7 +643,7 @@ func _chat(person: String) -> void:
 func _find_me(p: String) -> String:
 	for r: Dictionary in content.rows("town_places"):
 		var staff: Array = content.row("places", str(r["id"])).get("staff", []) if content.has("places", str(r["id"])) else []
-		if (str(r.get("keeper", "")) == p or staff.has(p)) and r.has("name"):
+		if (g.shops.keepers_of(str(r["id"])).has(p) or staff.has(p)) and r.has("name"):
 			var n := str(r["name"])
 			n = content.text(n) if content.has("text", n) else n
 			if n.begins_with("The "):

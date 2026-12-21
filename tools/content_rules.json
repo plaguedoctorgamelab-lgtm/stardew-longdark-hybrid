@@ -3772,11 +3772,6 @@
     "string"
    ]
   },
-  "times": {
-   "kinds": [
-    "number"
-   ]
-  },
   "to": {
    "kinds": [
     "number"
@@ -4405,12 +4400,6 @@
    "kinds": [
     "bool"
    ]
-  },
-  "keeper": {
-   "kinds": [
-    "string"
-   ],
-   "refers_to": "routines"
   },
   "kind": {
    "kinds": [

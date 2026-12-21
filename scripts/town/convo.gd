@@ -169,11 +169,8 @@ func again_line(p: String) -> String:
 ## (rain, snow, fog, storm, clear), season, where (indoors, outdoors).
 func _fits(r: Dictionary) -> bool:
 	var g := s()
-	if r.has("time"):
-		var m := g.clock.minute
-		var t := "morning" if m < 720 else ("afternoon" if m < 1050 else "evening")
-		if str(r["time"]) != t:
-			return false
+	if r.has("time") and g.town.day_part(g.clock.minute) != str(r["time"]):
+		return false
 	if r.has("weather") and not g.current_weather().begins_with(str(r["weather"])):
 		return false
 	if r.has("season") and g.clock.season_name().to_lower() != str(r["season"]):

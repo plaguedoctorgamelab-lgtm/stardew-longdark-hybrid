@@ -139,7 +139,7 @@ These rows have no file of their own. The line ranges are their sections inside 
 
 The talk work is spread over 13 files. Rows 59-73 are that cluster. ROADMAP O4 plans to make it one pipeline.
 
-**Older talk rules still running under Town Talk:** 27 of them, listed as T1-T27 in [M0_problems_found.md](M0_problems_found.md), section 4. Row 62 (Convo) is mostly Dialog Rework code, which is to be retired.
+**Older talk rules still running under Town Talk:** 27 of them, listed as T1-T27 in [M0_problems_found.md](M0_problems_found.md), section 4. Row 62 (Convo) holds the Dialog Rework parts Town Talk keeps (again lines, the two-answer reply, wave balloons, company-favor scenes), on Town Talk's rules since O4a a2: one evening (`town.day_part`), wave balloons only. Who keeps a shop has one source, `places.keepers`, read through `shops.keepers_of` (T27).
 
 | # | System | Owner (also touches) | Data | Saves | Announces | Rule |
 |---|---|---|---|---|---|---|

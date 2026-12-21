@@ -401,6 +401,15 @@ func first_snow_today() -> bool:
 	return s.clock.season_name() == "winter" and s.current_weather() == "snow" and int(s.talking.first_snow.get(str(s.clock.year), -1)) == s.clock.absolute_day()
 
 
+## The part of the day at a minute: morning, afternoon or evening. The one
+## answer for every line and again line (O4a a2, T23), from tuning.
+func day_part(minute: int) -> String:
+	var m := minute % 1440
+	if m < session().tuning.integer("town.afternoon_minute"):
+		return "morning"
+	return "afternoon" if m < session().tuning.integer("town.evening_minute") else "evening"
+
+
 ## Whether a person at a place is inside (not seen): at home, or in a shop
 ## (the keeper behind its counter). The caravan's keeper stands at its door.
 func is_inside(person: String, place: String) -> bool:
@@ -415,7 +424,7 @@ func is_inside(person: String, place: String) -> bool:
 			# the keeper behind the counter.
 			if content.has("town_interiors", place):
 				return true
-			return str(r.get("keeper", "")) != person or not is_open(place)
+			return not session().shops.keepers_of(place).has(person) or not is_open(place)
 	return false
 
 
@@ -935,16 +944,13 @@ func line_fits(person: String, r: Dictionary) -> bool:
 				if not first_snow_today():
 					return false
 			"summer_evening":
-				if not weather_moods().any(func(m: Dictionary) -> bool: return str(m["id"]) == "summer_evening") or s.clock.minute < 1080:
+				if not weather_moods().any(func(m: Dictionary) -> bool: return str(m["id"]) == "summer_evening") or day_part(s.clock.minute) != "evening":
 					return false
 			var w:
 				if s.current_weather() != w:
 					return false
-	if r.has("time"):
-		var h := (s.clock.minute / 60) % 24
-		var part := "morning" if h < 12 else ("afternoon" if h < 18 else "evening")
-		if part != str(r["time"]):
-			return false
+	if r.has("time") and day_part(s.clock.minute) != str(r["time"]):
+		return false
 	# First Days: a line about the park's carved name, or its sign's moss.
 	if bool(r.get("park_named", false)) and s.first.park_name == "":
 		return false

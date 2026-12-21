@@ -45,18 +45,32 @@ const RETIRED := [
 	["scripts/town/convo.gd", "_one_default"],
 	# T24, the old queue order
 	["scripts/town/ledger.gd", "LIST_ORDER"],
+	# T2 (O4a a2): a favor's talk step is not an Ask about
+	["scripts/town/talking.gd", "ask"],
+	["scripts/town/talking.gd", "_answer"],
+	["scripts/town/talking.gd", "_again_line"],
+	["scripts/town/talking.gd", "said"],
+	["scripts/town/weird.gd", "on_ask"],
+	["scripts/town/weird.gd", "asked_twice"],
+	["scripts/town/talking.gd", "odd_line"],
+	["scripts/town/talking.gd", "odd_lines"],
+	["scripts/town/talking.gd", "has_odd"],
 ]
 
 ## The owner's name in the session, for "<owner>.<name>" calls.
 const OWNERS := {"scripts/town/talking.gd": "talking", "scripts/town/slow_time.gd": "slow", "scripts/town/ledger.gd": "ledger",
-	"scripts/town/meeting.gd": "meet", "scripts/town/town_visit.gd": "visit", "scripts/town/convo.gd": "convo", "scripts/game/game_session.gd": "session"}
+	"scripts/town/meeting.gd": "meet", "scripts/town/town_visit.gd": "visit", "scripts/town/convo.gd": "convo", "scripts/game/game_session.gd": "session",
+	"scripts/town/weird.gd": "weird"}
 
 ## T16, T21: tables loaded at every start and never read.
 const RETIRED_TABLES := ["ranger_memory", "overheard_chatter", "invite_first", "row_choices"]
 
 ## T3, T11, T5: tuning values nothing reads any more.
 const RETIRED_TUNING := ["meet.come_reach_tiles", "meet.busy_seconds", "meet.busy_free_slots", "meet.arrival_quiet_seconds", "talk.story_points",
-	"slow.invite_hearts", "slow.plan_early", "slow.plan_late"]
+	"slow.invite_hearts", "slow.plan_early", "slow.plan_late", "talk.no_repeat_days",
+	# T21, T23 (O4a a2): chatter, walking off, invitations and the gift icon
+	"dialog.chatter_reach_tiles", "dialog.chatter_group_tiles", "dialog.chatter_repeat_minutes", "dialog.chatter_gap_seconds",
+	"dialog.walk_off_tiles", "dialog.gift_reach_tiles", "dialog.invite_soon_minutes", "dialog.never_gift"]
 
 ## T22: the talk kinds the choice screen no longer offers.
 const RETIRED_KINDS := ["ask", "tell", "invite", "invday", "askl", "spendlater", "invl", "invok", "move", "spendm", "intro_q"]

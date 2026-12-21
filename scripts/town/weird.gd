@@ -21,7 +21,6 @@ var pieces: Dictionary = {}       # piece id -> day found
 var started: Dictionary = {}      # mystery -> day it began
 var solved: Dictionary = {}       # mystery -> day it resolved
 var gus_later: Dictionary = {}    # topic -> day Gus was asked: he answers days later
-var asked_twice: Dictionary = {}  # topic -> times asked
 var gazette_odd: Dictionary = {}  # odd Gazette item id -> week printed
 var calls: Dictionary = {}        # odd call id -> week heard
 var long_night: int = -1          # the year the four minutes were last seen
@@ -336,16 +335,10 @@ func notes_for(m: String) -> Array:
 	return out
 
 
-## Asking someone about a topic may hand over a piece (Gus answers days
-## later, unprompted).
-func on_ask(person: String, topic: String) -> void:
-	asked_twice[topic] = int(asked_twice.get(topic, 0)) + 1
-	var start_row := _row("start_" + topic)
-	if not start_row.is_empty() and int(asked_twice[topic]) >= int(start_row.get("times", 1)):
-		start(str(start_row["mystery"]))
-	if person == "gus" and _rows("piece").any(func(r: Dictionary) -> bool: return str(r["source"].get("person", "")) == "gus" and str(r["source"].get("topic", "")) == topic):
-		gus_later[topic] = _day()
-		return
+## A favor's talk step done (O4a a2, T2): a mystery piece it gives, if one
+## does. Not an Ask about: nothing is counted or held back. (O4c moves the
+## pieces under D11.)
+func on_favor_talk(person: String, topic: String) -> void:
 	_piece_from("ask", {"person": person, "topic": topic})
 
 
@@ -518,12 +511,12 @@ func odd_call(week: int) -> String:
 
 func to_dict() -> Dictionary:
 	return {"seen": seen.duplicate(), "seen_on": seen_on.duplicate(), "sides": sides.duplicate(), "pieces": pieces.duplicate(),
-		"started": started.duplicate(), "solved": solved.duplicate(), "gus_later": gus_later.duplicate(), "asked_twice": asked_twice.duplicate(),
+		"started": started.duplicate(), "solved": solved.duplicate(), "gus_later": gus_later.duplicate(),
 		"gazette_odd": gazette_odd.duplicate(), "calls": calls.duplicate(), "long_night": long_night, "vane_day": vane_day}
 
 
 func from_dict(d: Dictionary) -> void:
-	for f in ["seen", "seen_on", "sides", "pieces", "started", "solved", "gus_later", "asked_twice", "gazette_odd", "calls"]:
+	for f in ["seen", "seen_on", "sides", "pieces", "started", "solved", "gus_later", "gazette_odd", "calls"]:
 		var m := {}
 		for k: String in d.get(f, {}):
 			m[k] = int(d[f][k])

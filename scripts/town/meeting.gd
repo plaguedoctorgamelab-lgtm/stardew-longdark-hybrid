@@ -75,7 +75,7 @@ func _due_at_work(p: String, minutes: int) -> String:
 	var here := g.town.routine_place(p)
 	for m in range(g.clock.minute + 10, mini(g.clock.minute + minutes + 1, 1440), 10):
 		var at := g.town.routine_place(p, m)
-		if at != here and g.content.has("town_places", at) and str(g.content.row("town_places", at).get("keeper", "")) == p:
+		if at != here and g.content.has("town_places", at) and g.shops.keepers_of(at).has(p):
 			return str(g.content.row("town_places", at).get("name", at))
 	return ""
 

@@ -109,7 +109,7 @@ func _play(s: GameSession, key: String) -> void:
 				if not want.is_empty():
 					s.visit._hand_over(str(stp["person"]), str(stp["item"]), want)
 			"talk_to":
-				s.talking.ask(str(stp["person"]), str(stp.get("topic", "q_how")))
+				s.talking.favor_talk(str(stp["person"]), str(stp.get("topic", "q_how")))
 			"find_thing":
 				if s.favors.lost.has(key) and not bool(s.favors.lost[key]["found"]):
 					s.favors.pick_lost(key)
@@ -216,9 +216,9 @@ func test_the_three_mysteries(t: TestCase) -> void:
 func _play_vane(s: GameSession) -> void:
 	for st: Dictionary in s.jobs.def("lyle_weathervane")["steps"]:
 		pass
-	s.talking.ask("bev", "weathervane")
-	s.talking.ask("pip", "weathervane")
-	s.talking.ask("gus", "weathervane")
+	s.talking.favor_talk("bev", "weathervane")
+	s.talking.favor_talk("pip", "weathervane")
+	s.talking.favor_talk("gus", "weathervane")
 	s.favors._join_lost("lyle_weathervane")
 	if s.favors.lost.has("lyle_weathervane"):
 		s.favors.pick_lost("lyle_weathervane")

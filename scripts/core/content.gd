@@ -120,6 +120,9 @@ func ids(table: String) -> Array[String]:
 var globals: Dictionary = {}
 
 
+const THE := "name_own_the"   # the text row with the article a name may bring
+
+
 func text(id: String, args: Dictionary = {}) -> String:
 	var d: Dictionary = index.get("text", {})
 	if not d.has(id):
@@ -127,8 +130,23 @@ func text(id: String, args: Dictionary = {}) -> String:
 		return id
 	var s: String = d[id]["text"]
 	if s.contains("{ranger") or s.contains("{park"):
-		return s.format(globals.merged(args))
-	return s.format(args)
+		return _one_the(s.format(globals.merged(args)))
+	return _one_the(s.format(args)) if not args.is_empty() else s
+
+
+## "the {name}" with a name that brings its own "The" (The Hum Stones) says
+## it once: "You map the Hum Stones." (Mark, 20 Dec, O4a). The word is the
+## text row name_own_the.
+func _one_the(s: String) -> String:
+	var d: Dictionary = index.get("text", {})
+	if not d.has(THE):
+		return s
+	var the: String = d[THE]["text"]
+	var both := the + " " + the + " "
+	var low := the.to_lower() + " " + the + " "
+	if not s.contains(low) and not s.contains(both):
+		return s
+	return s.replace(low, the.to_lower() + " ").replace(both, the + " ")
 
 
 ## Raw words from a table (a townsperson's line) with the game's names put in.

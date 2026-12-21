@@ -94,6 +94,12 @@ GIFTS = by_id("gift_tastes")
 ROUTINES = by_id("routines")
 SHOPS = by_id("shops")
 PLACES = by_id("places")
+
+
+def keeper_of(pid):
+    """Who keeps a place: the places table's keepers (O4a a2, T27, the one source)."""
+    k = (PLACES.get(pid) or {}).get("keepers") or []
+    return k[0] if k else None
 TOWN_PLACES = by_id("town_places")
 SITES = by_id("sites")
 FAR_SITES = by_id("far_sites")
@@ -842,7 +848,7 @@ def render_person(p, pid):
                             "The Corner Grocery's own clerk. She opens the shop and runs the counter.", body)
         return
     bd = t.get("birthday") or {}
-    work = [k for k, v in TOWN_PLACES.items() if v.get("keeper") == pid]
+    work = [k for k in TOWN_PLACES if keeper_of(k) == pid]
     pairs = [("Age", esc(t.get("age", ""))), ("Role", esc(t.get("role", ""))),
              ("Works at", ", ".join(placelink(ctx, w) for w in work) or None),
              ("Home", placelink(ctx, t["home"]) if t.get("home") else None),
@@ -888,7 +894,7 @@ def render_place(p, pid):
     ctx = Ctx(p.url)
     pl = PLACES.get(pid, {})
     tp = TOWN_PLACES.get(pid, {})
-    keeper = tp.get("keeper")
+    keeper = keeper_of(pid)
     kind = pl.get("kind") or tp.get("kind")
     shop = SHOPS.get(pid, {})
     pairs = [("Kind", esc(human(kind))), ("Keeper", plink(ctx, keeper) if keeper else None),
@@ -1163,7 +1169,7 @@ def build_lists():
     ctx = Ctx("list/town.html")
     urls = [u for u in PAGES if u.startswith("place/")]
     inner = table_list(ctx, urls, [("Kind", lambda u, c: esc(human((PLACES.get(u[6:-5]) or TOWN_PLACES.get(u[6:-5]) or {}).get("kind", "")))),
-                                   ("Keeper", lambda u, c: (lambda k: plink(c, k) if k else "")(TOWN_PLACES.get(u[6:-5], {}).get("keeper")))])
+                                   ("Keeper", lambda u, c: (lambda k: plink(c, k) if k else "")(keeper_of(u[6:-5])))])
     inner += "<h2 id='outdoors'>Outdoors</h2>" + ul(esc(human(k)) for k, v in PLACES.items() if v.get("kind") == "outdoor")
     list_page("list/town.html", "Humdrum", inner, "The town's shops, homes and spots.")
 

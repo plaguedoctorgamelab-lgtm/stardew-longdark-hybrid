@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.40 (20 December 2026): O4a piece a2: the half-overridden talk rules, fixed (M1)
+
+Talk plays as before, with two small changes. A name that starts with "The" no longer doubles it ("You map the Hum Stones.", Mark's question 1). Again lines now turn to evening at 6 pm, like every other line (they used 5:30).
+
+- T2: a favor's "talk to" step has its own path (`talking.favor_talk`). It ticks the step and gives what the exchange gives, and is no longer an Ask about: asks aren't counted toward mysteries. Ask about's last code (`talking.ask`, its answer picker and memory), the unread "asked twice" start and the dead odd-thing talk lines are deleted (D9's check lists them).
+- T13: working out a person's list never erases "my note came down" (fixed in 0.11.6); a test now holds it.
+- T27: one source for who keeps a shop, `places.keepers` (`town_places.keeper` deleted). The wave, shop hours, postcards, the wiki and the shop-hand job all read it.
+- T23: one evening, in tuning (`town.afternoon_minute`, `town.evening_minute`), for every line and again line. Balloon lines are wave answers only (58 retired rows gone), and nine unread tuning values are gone.
+- New tests in `tests/test_o4_a2.gd`, each failing first. The favor and mystery tests still pass. Numbers in code 692 to 686.
+
 ### 0.11.39 (20 December 2026): O4a piece a1: the old talk rules' leftovers retired (D9) (M1)
 
 Talk plays as before, with one change: a plan that can't happen (a storm, a closed day) now moves itself to the next good day and leaves a note, instead of waiting for an answer nothing could give (T6). Only plans from older saves can still hit it.

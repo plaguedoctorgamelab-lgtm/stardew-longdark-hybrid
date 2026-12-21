@@ -249,7 +249,7 @@ func test_closing_time(t: TestCase) -> void:
 	var k := ""
 	for r: Dictionary in s.content.rows("town_places"):
 		var id := str(r["id"])
-		var kk := str(r.get("keeper", ""))
+		var kk := s.shops.keeper(id)
 		if s.content.has("townsfolk", kk) and s.shops.has_room(id) and not s.town.is_open(id) and s.favors.open_favor_of(kk) == "" and not s.ledger.has_ask(kk):
 			place = id
 			k = kk

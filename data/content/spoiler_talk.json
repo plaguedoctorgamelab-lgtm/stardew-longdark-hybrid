@@ -580,7 +580,6 @@
    "id": "start_odd_clock",
    "kind": "start",
    "mystery": "b",
-   "times": 2,
    "_tf": "0.10.11",
    "odd": "clock",
    "_m0_edit": "0.11.7"

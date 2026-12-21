@@ -117,15 +117,15 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	t.check(asks.size() > 0 and asks[0] == "fask:old_bridge", "the favor's question is in the row: %s" % [asks])
 	var notes: Array[String] = []
 	s.message.connect(func(m: String) -> void: notes.append(m))
-	var said := s.talking.ask("bev", "old_bridge")
+	var said := s.talking.favor_talk("bev", "old_bridge")
 	t.check(said.contains("'72"), "Bev's own exchange: %s" % said)
 	# Dialog Rework: no counts in the talk box; the step ticks as a note.
 	t.check(notes.any(func(m: String) -> bool: return m.contains("1 of 4")), "the step ticks on screen")
 	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "and counts")
 	t.check(s.talking.circles.has("old_bridge"), "Bev's account goes on the map as a rumor circle")
-	s.talking.ask("marge", "old_bridge")
-	s.talking.ask("agnes", "old_bridge")
-	s.talking.ask("wren", "old_bridge")
+	s.talking.favor_talk("marge", "old_bridge")
+	s.talking.favor_talk("agnes", "old_bridge")
+	s.talking.favor_talk("wren", "old_bridge")
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("wren_rumor_run"), "Bev, Marge and Agnes in any order, then Wren: done")
 
@@ -143,9 +143,6 @@ func test_every_answer_loads(t: TestCase) -> void:
 			if str(stp["kind"]) == "talk_to":
 				t.check(stp.has("topic"), "%s step %d is asked about" % [fv["id"], i])
 				t.check(s.content.rows("topic_answers").any(func(a: Dictionary) -> bool: return str(a.get("favor", "")) == str(fv["id"]) and int(a.get("step", -1)) == i), "%s step %d has its own exchange" % [fv["id"], i])
-	for p: String in ["wren", "gus", "pip"]:
-		t.check(s.talking.ask(p, "t_town") != "", "%s answers anything in character" % p)
-		t.check(s.talking.ask(p, "t_town") != "", "and kindly when asked twice")
 
 
 func test_rumors_narrow(t: TestCase) -> void:

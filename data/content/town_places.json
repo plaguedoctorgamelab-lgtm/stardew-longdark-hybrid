@@ -4,54 +4,46 @@
   {
    "id": "percolator",
    "name": "The Percolator Café & Bakery",
-   "keeper": "wren",
    "kind": "shop",
    "_gf": "0.10.21"
   },
   {
    "id": "casa_luna",
    "name": "Casa Luna",
-   "keeper": "rosa",
    "kind": "shop",
    "_gf": "0.10.21"
   },
   {
    "id": "outfitters",
    "name": "Humdrum Outfitters",
-   "keeper": "marge",
    "kind": "shop"
   },
   {
    "id": "gifts",
    "name": "Gifts & Notions",
-   "keeper": "bev",
    "kind": "shop"
   },
   {
    "id": "carpentry",
    "name": "Lindqvist Carpentry",
-   "keeper": "gus",
    "kind": "shop",
    "_why": "0.9.5: moved down to the town hall's street"
   },
   {
    "id": "library",
    "name": "Humdrum Historical Society",
-   "keeper": "agnes",
    "kind": "shop",
    "_hb": "0.10.19"
   },
   {
    "id": "town_hall",
    "name": "Town Hall and post office",
-   "keeper": "lyle",
    "kind": "shop",
    "_tf": "0.10.11"
   },
   {
    "id": "caravan",
    "name": "The fortune teller's caravan",
-   "keeper": "esme",
    "kind": "caravan"
   },
   {
@@ -102,7 +94,6 @@
   {
    "id": "grocery",
    "name": "The Corner Grocery",
-   "keeper": "grocer",
    "kind": "shop",
    "_tf": "0.10.11",
    "_tt": "0.10.39"
@@ -124,7 +115,6 @@
   {
    "id": "quill_cobweb",
    "name": "Quill & Cobweb",
-   "keeper": "hester",
    "kind": "shop",
    "_hb": "0.10.19"
   },

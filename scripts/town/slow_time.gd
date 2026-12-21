@@ -372,10 +372,7 @@ func cards_in(place: String) -> Array:
 	var out := []
 	for p: String in pinned:
 		var r := g.content.row("townsfolk", p)
-		var works := false
-		for tp: Dictionary in g.content.rows("town_places"):
-			if str(tp["id"]) == place and str(tp.get("keeper", "")) == p:
-				works = true
+		var works := g.content.has("town_places", place) and g.shops.keepers_of(place).has(p)
 		if str(r.get("home", "")) == place or works:
 			out.append_array(pinned[p])
 	return out
