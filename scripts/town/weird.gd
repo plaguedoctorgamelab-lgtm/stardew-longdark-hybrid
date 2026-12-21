@@ -1,14 +1,14 @@
 class_name Weird
 extends RefCounted
-## Talking and Favors spec, stage 5: the weird. Humdrum is quietly strange
-## and nobody there thinks so. Nothing is frightening; nothing is fully
+## The Oddities owner (O4c c2, D11), outside talk. Talking and Favors spec,
+## stage 5: the weird. Humdrum is quietly strange and nobody there thinks so. Nothing is frightening; nothing is fully
 ## explained; nothing is missable for good. Every specific oddity, strange
 ## side and mystery is a spoiler row (table spoiler_talk), never shown in
 ## status emails, sample sheets or debug screens.
-##   Small oddities: witnessed in town, at their times and weathers; each
-##     becomes a topic.
-##   Strange sides: one per townsperson, hinted at in a deeper Spend time
-##     and shown at the deepest.
+##   Small oddities (D11): each witnessed by the ranger at its place, at its
+##     times and weathers, at most one a day in town; townsfolk never say
+##     them. Each becomes a topic. (Strange sides, the townsfolk's own odd
+##     lines, are off: their rows wait in spoiler_talk.)
 ##   Town mysteries: pieces gathered from asking, telling, the Gazette, the
 ##     Hour, favors and the park; when the key pieces are held, a final
 ##     moment resolves it.
@@ -16,11 +16,10 @@ extends RefCounted
 var _s: WeakRef
 var seen: Dictionary = {}         # oddity id -> day first seen
 var seen_on: Dictionary = {}      # oddity id -> day last seen (once a day)
-var sides: Dictionary = {}        # person -> 2 (hinted) or 4 (shown)
 var pieces: Dictionary = {}       # piece id -> day found
 var started: Dictionary = {}      # mystery -> day it began
 var solved: Dictionary = {}       # mystery -> day it resolved
-var gus_later: Dictionary = {}    # topic -> day Gus was asked: he answers days later
+var town_seen: Array = [-1, 0]   # [day, how many odd things seen in town that day] (D11)
 var gazette_odd: Dictionary = {}  # odd Gazette item id -> week printed
 var calls: Dictionary = {}        # odd call id -> week heard
 var long_night: int = -1          # the year the four minutes were last seen
@@ -136,12 +135,21 @@ func _here(where: String) -> bool:
 
 
 ## Seeing an oddity: what the ranger notices, said plainly; it becomes a
-## topic, and may be a piece of a mystery.
-func witness(id: String) -> void:
+## topic, and may be a piece of a mystery. D11: only the ranger sees it,
+## where it is, and in town at most tuning weird.town_per_day a day.
+## Returns whether it was seen.
+func witness(id: String) -> bool:
 	var g := s()
 	var r := _row(id)
 	if r.is_empty():
-		return
+		return false
+	var in_town := not str(r.get("where", "")) in ["porch", "park_storm"]
+	if in_town:
+		if int(town_seen[0]) != _day():
+			town_seen = [_day(), 0]
+		if int(town_seen[1]) >= g.tuning.integer("weird.town_per_day"):
+			return false
+		town_seen[1] = int(town_seen[1]) + 1
 	seen_on[id] = _day()
 	var first := not seen.has(id)
 	if first:
@@ -154,6 +162,7 @@ func witness(id: String) -> void:
 		if str(st.get("odd", "")) == id:
 			start(str(st["mystery"]))
 	_piece_from("odd", {"odd": id})
+	return true
 
 
 ## Special moments: the town board, the mailbox, a home with postcards, and
@@ -181,20 +190,6 @@ func _try_special(where: String) -> void:
 		if str(r.get("where", "")) == where and _now(r) and not (bool(r.get("once", false)) and seen.has(str(r["id"]))):
 			witness(str(r["id"]))
 			return
-
-
-## Whether someone has something odd to tell: fog, or an oddity the ranger
-## saw that they have a take on and haven't been asked about.
-func has_odd(person: String) -> bool:
-	var g := s()
-	for id: String in seen:
-		var topic := str(_row(id).get("topic", ""))
-		if topic == "" or g.ledger.was_said("asked:%s:%s" % [person, topic]):
-			continue
-		for a: Dictionary in g.content.rows("topic_answers"):
-			if str(a["person"]) == person and str(a["topic"]) == topic:
-				return true
-	return false
 
 
 ## Whether an oddity is showing now (its picture is drawn), seen or not.
@@ -242,32 +237,6 @@ func room_details(place: String) -> Array:
 			continue
 		out.append({"id": str(r["id"]), "sprite": str(r["sprite"]), "pos": Vector2(r["pos"][0], r["pos"][1])})
 	return out
-
-
-# --- strange sides ---------------------------------------------------------------------
-
-## At a deeper Spend time: a hint of someone's strange side (depth 2 or 3,
-## once), then the side itself (depth 4, once). "" when neither.
-func strange_side(person: String, depth: int) -> String:
-	var g := s()
-	var r := _row("side_" + person)
-	if r.is_empty():
-		return ""
-	var had := int(sides.get(person, 0))
-	if depth >= 4 and had < 4:
-		sides[person] = 4
-		g.talking.add_topic("odd_side_" + person)
-		g.pastimes.moment("talk", {"friend": g.shops.first_name(person)})
-		return _fill(str(r["reveal"]))
-	if depth >= 2 and had < 2:
-		sides[person] = 2
-		return _fill(str(r["hint"]))
-	return ""
-
-
-## A mystery piece that a deep enough talk with this person gives.
-func spend_piece(person: String, depth: int) -> String:
-	return _piece_from("spend", {"person": person, "depth": depth})
 
 
 # --- the mysteries -----------------------------------------------------------------------
@@ -336,30 +305,15 @@ func notes_for(m: String) -> Array:
 
 
 ## A favor's talk step done (O4a a2, T2): a mystery piece it gives, if one
-## does. Not an Ask about: nothing is counted or held back. (O4c moves the
-## pieces under D11.)
+## does. Not an Ask about: nothing is counted or held back.
 func on_favor_talk(person: String, topic: String) -> void:
 	_piece_from("ask", {"person": person, "topic": topic})
 
 
-## Gus, days after being asked: the true thing, unprompted.
-func gus_line() -> String:
-	var g := s()
-	for topic: String in gus_later.keys():
-		if _day() - int(gus_later[topic]) >= g.tuning.integer("weird.gus_days"):
-			gus_later.erase(topic)
-			for r: Dictionary in _rows("piece"):
-				var src: Dictionary = r["source"]
-				if str(src.get("person", "")) == "gus" and str(src.get("topic", "")) == topic and not pieces.has(str(r["id"])):
-					_piece_from("ask", {"person": "gus", "topic": topic})
-					return _fill(str(r["said"]))
-	return ""
-
-
 ## M0 fix 6: a mystery piece said as someone's "!" opening line, once its
 ## mystery has begun: {id, text} of the first one ready for them, or {}.
-## A piece may want a few hearts first, or (Gus) a few days after he was
-## asked: a talk with him while the mystery is open.
+## A piece may want a few hearts first. (Gus's was held back for days after
+## he was asked; since O4c c2, T15, it isn't.)
 func opener_for(person: String) -> Dictionary:
 	var g := s()
 	for r: Dictionary in _rows("piece"):
@@ -372,10 +326,6 @@ func opener_for(person: String) -> Dictionary:
 			continue
 		if src.has("hearts") and g.town.hearts(person) < int(src["hearts"]):
 			continue
-		if bool(src.get("after_talk", false)):
-			var topic := str(src.get("topic", ""))
-			if not gus_later.has(topic) or _day() - int(gus_later[topic]) < g.tuning.integer("weird.gus_days"):
-				continue
 		return {"id": id, "text": _fill(str(r.get("said", r["note"])))}
 	return {}
 
@@ -388,18 +338,6 @@ func opener_told(id: String) -> void:
 	pieces[id] = _day()
 	s().tell(s().content.text("wd_piece", {"line": str(r["note"])}))
 	_check_click(str(r["mystery"]))
-
-
-## A talk with someone: for a piece that waits on being asked, the asking.
-func on_talk(person: String) -> void:
-	for r: Dictionary in _rows("piece"):
-		var src: Dictionary = r["source"]
-		if str(src["kind"]) != "opener" or str(src.get("person", "")) != person or not bool(src.get("after_talk", false)):
-			continue
-		var m := str(r["mystery"])
-		var topic := str(src.get("topic", ""))
-		if started.has(m) and not solved.has(m) and not pieces.has(str(r["id"])) and not gus_later.has(topic):
-			gus_later[topic] = _day()
 
 
 ## A favor taken or a step done may start a mystery or be a piece.
@@ -510,17 +448,20 @@ func odd_call(week: int) -> String:
 # --- saving --------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"seen": seen.duplicate(), "seen_on": seen_on.duplicate(), "sides": sides.duplicate(), "pieces": pieces.duplicate(),
-		"started": started.duplicate(), "solved": solved.duplicate(), "gus_later": gus_later.duplicate(),
+	return {"seen": seen.duplicate(), "seen_on": seen_on.duplicate(), "pieces": pieces.duplicate(),
+		"started": started.duplicate(), "solved": solved.duplicate(), "town_seen": town_seen.duplicate(),
 		"gazette_odd": gazette_odd.duplicate(), "calls": calls.duplicate(), "long_night": long_night, "vane_day": vane_day}
 
 
 func from_dict(d: Dictionary) -> void:
-	for f in ["seen", "seen_on", "sides", "pieces", "started", "solved", "gus_later", "gazette_odd", "calls"]:
+	# O4c c2: an older save's "sides" and "gus_later" are let go (D11, T15).
+	for f in ["seen", "seen_on", "pieces", "started", "solved", "gazette_odd", "calls"]:
 		var m := {}
 		for k: String in d.get(f, {}):
 			m[k] = int(d[f][k])
 		set(f, m)
+	var ts: Array = d.get("town_seen", [-1, 0])
+	town_seen = [int(ts[0]), int(ts[1])]
 	long_night = int(d.get("long_night", -1))
 	vane_day = int(d.get("vane_day", -1))
 

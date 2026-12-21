@@ -87,13 +87,6 @@ func _opener(t: TestCase, id: String) -> void:
 		_hearts(s, p, int(src["hearts"]) - 1)
 		t.check(s.weird.opener_for(p).is_empty(), "%s: not yet, a heart short" % id)
 		_hearts(s, p, int(src["hearts"]))
-	if bool(src.get("after_talk", false)):
-		t.equal(s.talking.sign_of(p), "", "%s: not before being asked" % id)
-		s.talking._talk_to(p)
-		s.talking.cancel_talk()
-		_days(s, s.tuning.integer("weird.gus_days") - 1)
-		t.equal(s.talking.sign_of(p), "", "%s: not the day before" % id)
-		_days(s, 1)
 	# A favor they're asking for comes first under "!": answered as a player
 	# would (taken), then the piece is next.
 	var fid := s.ledger.ask_id(p)

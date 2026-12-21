@@ -393,13 +393,13 @@
    "source": {
     "kind": "opener",
     "person": "gus",
-    "topic": "weathervane",
-    "after_talk": true
+    "topic": "weathervane"
    },
    "note": "Gus: the pegs were pulled out. From the inside.",
    "said": "\"... Weathervane. Pegs pulled out. From the inside.\"",
    "_tf": "0.10.11",
-   "_m0_edit": "0.11.7"
+   "_m0_edit": "0.11.7",
+   "_o4c_edit": "0.11.46: no longer held for a later talk (T15)"
   },
   {
    "id": "piece_a7",
@@ -435,13 +435,13 @@
    "source": {
     "kind": "opener",
     "person": "gus",
-    "topic": "odd_clock",
-    "after_talk": true
+    "topic": "odd_clock"
    },
    "note": "Gus: the mechanism's perfect. The clock's right. The town's wrong.",
    "said": "\"... Clock. Mechanism's perfect. Clock's right. Town's wrong.\"",
    "_tf": "0.10.11",
-   "_m0_edit": "0.11.7"
+   "_m0_edit": "0.11.7",
+   "_o4c_edit": "0.11.46: no longer held for a later talk (T15)"
   },
   {
    "id": "piece_b3",

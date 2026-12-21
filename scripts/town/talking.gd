@@ -1074,16 +1074,10 @@ func finish() -> String:
 	var r := _row(p)
 	var endings: Array = r.get("endings", [])
 	var parts := PackedStringArray([str(scene.get("last", ""))])
-	# The weird (stage 5): a strange side hinted at, then shown, at the
-	# deepest talks. Otherwise the depth's own ending.
-	var odd := g.weird.strange_side(p, depth) if g.weird != null else ""
-	if odd != "":
-		parts.append(odd)
-	elif not endings.is_empty():
+	# The depth's own ending. (Strange sides are off: D11, townsfolk never
+	# say odd things.)
+	if not endings.is_empty():
 		parts.append(_scene_fill(str(endings[depth - 1])))
-	var piece := g.weird.spend_piece(p, depth) if g.weird != null else ""
-	if piece != "":
-		parts.append(piece)
 	if depth == 1 and r.has("topic"):
 		g.talking.add_topic(str(r["topic"]))
 	# What it's worth.
@@ -1479,7 +1473,6 @@ func _talk_today(person: String) -> void:
 	if talked_today(person) and kind != "favor_ask" and kind != "piece":
 		_say(person, g.convo.again_line(person))
 		return
-	g.weird.on_talk(person)   # M0 fix 6: Gus is asked
 	g.creatures.on_talk(person)
 	g.year.on_talk(person)
 	g.creatures.on_chat(person)

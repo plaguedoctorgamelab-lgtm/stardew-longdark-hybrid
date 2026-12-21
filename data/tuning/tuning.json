@@ -1748,7 +1748,7 @@
     "hour_to": 1200
   },
   "weird": {
-    "_note": "Talking and Favors spec, stage 5 (scripts/town/weird.gd). Spoiler tuning; see docs/spoilers. near_tiles: how near an oddity is seen; cat_shops: where the town cat is each day, Monday first; gus_days: Gus answers this many days later; long_night_day, long_night_from: winter's day and minute; long_night_mystery, vane_mystery: their mysteries; gazette_chance, call_chance: odd items.",
+    "_note": "Talking and Favors spec, stage 5 (scripts/town/weird.gd, the Oddities owner since O4c c2). Spoiler tuning; see docs/spoilers. near_tiles: how near an oddity is seen; cat_shops: where the town cat is each day, Monday first; town_per_day: odd things seen in town in a day, at most (D11); long_night_day, long_night_from: winter's day and minute; long_night_mystery, vane_mystery: their mysteries; gazette_chance, call_chance: odd items.",
     "near_tiles": 6.0,
     "cat_shops": [
       "carpentry",
@@ -1759,7 +1759,7 @@
       "percolator",
       "town_hall"
     ],
-    "gus_days": 3,
+    "town_per_day": 1,
     "long_night_day": 25,
     "long_night_from": 1436,
     "long_night_mystery": "b",

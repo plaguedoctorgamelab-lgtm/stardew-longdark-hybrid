@@ -48,7 +48,7 @@
    "scripts/town/town.gd": 24,
    "scripts/town/town_check.gd": 15,
    "scripts/town/town_visit.gd": 5,
-   "scripts/town/weird.gd": 9,
+   "scripts/town/weird.gd": 7,
    "scripts/weather/weather.gd": 4,
    "scripts/world/areas.gd": 4,
    "scripts/world/land.gd": 5,

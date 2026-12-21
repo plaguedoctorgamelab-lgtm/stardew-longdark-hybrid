@@ -157,6 +157,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.46 (21 December 2026): O4c piece c2: odd things witnessed (M1)
+
+Odd things follow D11. Three things change in play:
+
+- **At most one odd thing a day in town.** Before, every odd thing whose moment it was could appear, one after another, as the ranger walked about. Out in the park they are as before.
+- **Townsfolk never say odd things.** Their strange sides, which a deep enough company scene used to bring out, are off; the scene ends on its own ending. The rows wait in the table.
+- **Gus's mystery pieces are no longer held back** (T15): once a mystery has begun, his "!" line is ready, as everyone else's is. Before, he held it for days after being asked, and nothing then gave it.
+
+- `weird` is the Oddities owner, outside talk: talk no longer tells it about each chat, nor asks it for anything odd to say. `witness` holds the one-a-day rule (tuning `weird.town_per_day`, 1) and says whether the thing was seen.
+- Every odd thing has a place condition naming a real place (a test checks each one).
+- The dependency check ran first: no favor, job or heart event needs the strange sides; every mystery piece can still be found (the 0.11.7 mystery test passes).
+- Gone: `strange_side`, `spend_piece`, `has_odd`, `gus_line`, `on_talk`, the `sides` and `gus_later` stores (an older save's are let go), tuning `weird.gus_days`, and Gus's two pieces' `after_talk` flag in `spoiler_talk`.
+- Tests: `tests/test_o4_c2.gd` (7, one per D11 rule and T15). The strange-sides test now checks they're off; the mystery test no longer waits for Gus.
+
 ### 0.11.45 (21 December 2026): O4c piece c1: friendship from one list (M1)
 
 Friendship now comes only from D12's list, at D12's amounts. Three things change in play:

@@ -177,19 +177,16 @@ func test_oddities_become_topics(t: TestCase) -> void:
 	var first: Dictionary = odd[0]
 	s.weird.witness(str(first["id"]))
 	t.check(s.talking.topics.has(str(first["topic"])), "seeing one adds it as a topic")
-	t.check(s.weird.has_odd(str(s.content.rows("topic_answers").filter(func(a: Dictionary) -> bool: return str(a["topic"]) == str(first["topic"]))[0]["person"])), "and someone has a take on it")
 
 
-func test_strange_sides_at_the_deepest_talks(t: TestCase) -> void:
+## D11 (O4c c2): townsfolk never say odd things; the strange sides are off,
+## their rows kept in the table.
+func test_strange_sides_are_off(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	t.equal(s.weird.strange_side("gus", 1), "", "nothing at the shallowest")
-	t.check(s.weird.strange_side("gus", 2) != "", "a hint at depth 2")
-	t.equal(s.weird.strange_side("gus", 3), "", "the hint only once")
-	t.check(s.weird.strange_side("gus", 4) != "", "shown at depth 4")
-	t.check(s.talking.topics.has("odd_side_gus"), "and it becomes a topic")
+	t.check(not s.weird.has_method("strange_side"), "no strange side is said")
 	var sides := s.content.rows("spoiler_talk").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == "side")
-	t.equal(sides.size(), 14, "one strange side each (Hester's the fourteenth)")
+	t.equal(sides.size(), 14, "the fourteen rows wait in the table")
 
 
 func test_the_three_mysteries(t: TestCase) -> void:
