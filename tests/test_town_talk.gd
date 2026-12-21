@@ -79,7 +79,7 @@ func test_one_chat_a_day(t: TestCase) -> void:
 	s.talking._talk_to("bev")
 	s.talking.cancel_talk()
 	var after_one := int(s.town.friendship.get("bev", 0))
-	t.equal(after_one - before, s.tuning.integer("friendship.talk_points"), "the day's chat gives its 20")
+	t.equal(after_one - before, int(s.tuning.value("friendship.paid")["chat"]), "the day's chat gives its 20")
 	var said := _listen(s)
 	s.talking._talk_to("bev")
 	s.talking.cancel_talk()
@@ -406,7 +406,7 @@ func test_all_favors_finishable(t: TestCase) -> void:
 func test_station_invite(t: TestCase) -> void:
 	var s := _session()
 	t.check(s.content.has("wellbeing_activities", "have_friend_over"), "the T menu's Have someone over is still there")
-	t.check(s.tuning.integer("people.host_points") > 0, "a visit gives friendship")
+	t.equal(int(s.tuning.value("friendship.paid")["station_visit"]), 40, "a visit gives 40 (D12)")
 	s.town.friendship["pip"] = _heart(s) * 10
 	s.debug.set_time(23 * 60)
 	t.check(s.people.friend_to_host() != "pip", "Pip isn't invited after dusk")
@@ -449,8 +449,8 @@ func test_howto_page(t: TestCase) -> void:
 ## their own; the scene adds none.
 func test_friendship_sources(t: TestCase) -> void:
 	var s := _session()
-	t.equal(s.tuning.integer("friendship.talk_points"), 20, "the chat is 20")
-	t.equal(s.tuning.integer("meet.intro_points"), 20, "an introduction is 20")
+	t.equal(int(s.tuning.value("friendship.paid")["chat"]), 20, "the chat is 20")
+	t.equal(int(s.tuning.value("friendship.paid")["introduction"]), 20, "an introduction is 20")
 
 
 ## M0 blocker (T20 in docs/M0_problems_found.md): the bouquet is given through

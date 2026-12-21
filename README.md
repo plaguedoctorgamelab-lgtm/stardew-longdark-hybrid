@@ -157,6 +157,22 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.45 (21 December 2026): O4c piece c1: friendship from one list (M1)
+
+Friendship now comes only from D12's list, at D12's amounts. Three things change in play:
+
+- **A station visit pays 40** (it paid 20), once a day. The visit is a plan in the ledger, kept as it happens.
+- **A first meeting pays once:** 20 between the day's chat and the introduction (it paid both, 40).
+- **Postcards are switched off and parked:** Dot's counter no longer offers to send one. Sites still give their cards, to keep; a card an older save had already posted arrives and is pinned up, for no friendship.
+
+Also: a lent book coming back (lending was already out of reach in play) and the old doorstep-gift thanks (nothing calls it) give no friendship. Hester's errands pay through the favor reward's verb, at their own amounts (unchanged).
+
+- Town owns friendship: `town.befriend(person, source)` is the one way it grows. Fixed amounts are in tuning `friendship.paid` (chat 20, introduction 20, station visit 40, invitation 30); `friendship.carried` lists the sources that bring their own amount (a gift by taste, a favor's reward, a festival's and a heart event's own). A source off the list adds nothing and is reported.
+- The townsperson's invitation (30) and the station visit (40) are kept through the ledger (`keep_invite`, `keep_visit`).
+- Gone from tuning: `friendship.talk_points`, `meet.intro_points`, `people.invite_points`, `host_points`, `gift_points`, `slow.card_liked`, `card_loved`, `spend_points`, `trip_points`, `pastimes.lend_points`, `lend_points_loved`. Gone from code: the postcard sending path at Dot's counter.
+- An older save: everyone already met counts as introduced (`town.introduced`).
+- Tests: `tests/test_o4_c1.gd` (9), D12's check among them: it lists every call that adds friendship and compares it with the record. The tests of lent books, doorstep gifts, postcards and the chat's tuning now check D12's amounts.
+
 ### 0.11.44 (21 December 2026): O4b piece b3: what is shown and what it changes (M1)
 
 No change to play: the talk is moved and rebuilt, and says and does the same. All of O4b is built.

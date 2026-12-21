@@ -1794,7 +1794,7 @@ func register_actions(a: Actions) -> void:
 		var g := s()
 		var who := str(r["person"])
 		g.town.mark_met(who)
-		g.town.add_points(who, int(r["n"]))
+		g.town.befriend(who, "favor", int(r["n"]))
 		return Hearts.gain_words(g, int(r["n"]), who))
 	a.register("recipe", "jobs", ["recipe"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var rid := str(r["recipe"])

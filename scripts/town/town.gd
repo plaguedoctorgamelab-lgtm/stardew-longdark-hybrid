@@ -33,6 +33,8 @@ var people: Dictionary = {}
 var friendship: Dictionary = {}
 var met: Dictionary = {}            # id -> true
 var talked_day: Dictionary = {}     # id -> absolute day last talked to
+var introduced: Dictionary = {}     # id -> absolute day of their introduction (-1: before O4c)
+var unknown_sources: int = 0        # friendship asked for from a source not on D12's list
 var gifts_week: Dictionary = {}     # id -> [week number, gifts given that week]
 var birthday_gift_year: Dictionary = {}   # id -> year a birthday gift was last given
 var gifts_known: Dictionary = {}    # id -> {item: taste}: what the ranger has learned by giving
@@ -761,6 +763,36 @@ func cap(person: String) -> int:
 
 
 ## Adds friendship. A loss never goes below the heart already earned.
+## Friendship (D12): the one way it grows, from the one list. A source in
+## tuning friendship.paid adds its own amount; one in friendship.carried
+## brings its amount with it (a gift by taste, a favor's reward, a festival's
+## or heart event's own). A first meeting pays once: the day's chat and the
+## introduction, whichever comes first. Nothing else gives any. Returns what
+## was added.
+func befriend(person: String, source: String, n: int = 0) -> int:
+	var paid: Dictionary = tuning.value("friendship.paid")
+	if paid.has(source):
+		n = int(paid[source])
+	elif not (tuning.value("friendship.carried") as Array).has(source):
+		unknown_sources += 1
+		push_warning("Town: friendship from %s is not on D12's list" % source)
+		return 0
+	var day := session().clock.absolute_day()
+	match source:
+		"chat":
+			if introduced.has(person) and int(introduced[person]) == day:
+				return 0
+		"introduction":
+			if introduced.has(person):
+				return 0
+			introduced[person] = day
+			if int(talked_day.get(person, -1)) == day:
+				return 0
+	var before := points(person)
+	add_points(person, n)
+	return points(person) - before
+
+
 func add_points(person: String, n: int) -> void:
 	var now := points(person)
 	var floor_pts := hearts(person) * tuning.integer("friendship.points_per_heart")
@@ -809,7 +841,7 @@ func talk(person: String) -> Dictionary:
 	met[person] = true
 	if int(talked_day.get(person, -1)) != day:
 		talked_day[person] = day
-		add_points(person, tuning.integer("friendship.talk_points"))
+		befriend(person, "chat")
 	# Like Stardew: once spoken to today, a person keeps to today's line.
 	var line := {}
 	var kept: Array = today_line.get(person, [-1, ""])
@@ -1074,7 +1106,7 @@ func give(person: String, item: String) -> Dictionary:
 	if not gifts_known.has(person):
 		gifts_known[person] = {}
 	gifts_known[person][item] = t
-	add_points(person, pts)
+	befriend(person, "gift", pts)
 	return {"ok": true, "taste": t, "points": pts, "birthday": bday}
 
 
@@ -1175,6 +1207,7 @@ func to_dict() -> Dictionary:
 		"friendship": friendship.duplicate(),
 		"met": met.keys(),
 		"talked_day": talked_day.duplicate(),
+		"introduced": introduced.duplicate(),
 		"gifts_week": gifts_week.duplicate(true),
 		"birthday_gift_year": birthday_gift_year.duplicate(),
 		"gifts_known": gifts_known.duplicate(true),
@@ -1192,6 +1225,13 @@ func from_dict(d: Dictionary) -> void:
 	talked_day = {}
 	for k: String in d.get("talked_day", {}):
 		talked_day[k] = int(d["talked_day"][k])
+	# O4c c1: a save from before keeps no introductions; everyone met was.
+	introduced = {}
+	for k: String in d.get("introduced", {}):
+		introduced[k] = int(d["introduced"][k])
+	if not d.has("introduced"):
+		for k: String in met:
+			introduced[k] = -1
 	gifts_week = {}
 	for k: String in d.get("gifts_week", {}):
 		gifts_week[k] = [int(d["gifts_week"][k][0]), int(d["gifts_week"][k][1])]

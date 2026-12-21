@@ -93,6 +93,27 @@ func book(person: String, activity: String, day: int, place: String, at: int, si
 	return pl
 
 
+## A townsperson's invitation, kept (D12): it pays its friendship and is let go.
+func keep_invite(inv: Dictionary) -> void:
+	drop(inv)
+	s().town.befriend(str(inv["person"]), "invitation")
+
+
+## A station visit (D12, Town Talk's station invite): a plan in the ledger,
+## kept as it happens, holding the guest for its minutes; it pays its
+## friendship once a day.
+func keep_visit(person: String, minutes: int) -> void:
+	var g := s()
+	for pl: Dictionary in plans:
+		if str(pl["activity"]) == "station_visit" and str(pl["person"]) == person and int(pl["day"]) == _day():
+			return
+	var at := g.clock.minute
+	var pl := book(person, "station_visit", _day(), Home.STATION, at)
+	pl["end"] = at + minutes
+	pl["state"] = "kept"
+	g.town.befriend(person, "station_visit")
+
+
 func drop(pl: Dictionary) -> void:
 	plans.erase(pl)
 	s().town.changed()

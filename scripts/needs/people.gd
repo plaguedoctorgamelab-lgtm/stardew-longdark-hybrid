@@ -287,7 +287,6 @@ func on_talk(person: String) -> Array[String]:
 	if left_gifts.has(person):
 		var l := g.wellbeing.pick("thanks", "any", {"item": content.item_name(str(left_gifts[person])).to_lower()})
 		left_gifts.erase(person)
-		g.town.add_points(person, tuning.integer("people.gift_points"))
 		if l != "":
 			out.append(l)
 	if person == "wren" and not rare.has("lr_bench") and g.town.hearts(person) >= tuning.integer("people.bench_hearts") and int(g.pastimes.tries.get("sat_water", 0)) > 0:
@@ -394,9 +393,8 @@ func on_activity(id: String, a: Dictionary) -> String:
 			var inv: Dictionary = a.get("invite", {})
 			if inv.is_empty():
 				return ""
-			g.ledger.drop(inv)
 			var person := str(inv["person"])
-			g.town.add_points(person, tuning.integer("people.invite_points"))
+			g.ledger.keep_invite(inv)
 			g.wellbeing.on_contact(person)
 			if g.life.dating.has(person):
 				g.wellbeing.on_contact(person)
@@ -421,7 +419,7 @@ func on_activity(id: String, a: Dictionary) -> String:
 				return ""
 			g.wellbeing.on_contact(p)
 			g.wellbeing.on_kindness()
-			g.town.add_points(p, tuning.integer("people.host_points"))
+			g.ledger.keep_visit(p, mins)
 			g.pastimes.moment("talk", {"friend": _first(p)})
 			return g.wellbeing.pick("host", "any", {"name": _first(p)})
 		"pet_play", "pet_walk":

@@ -396,7 +396,7 @@ func choose(kind: String, option: String) -> String:
 			out.append(content.text("fest_carve_own" if own else "fest_carve_town"))
 			for j: Variant in row(active)["judges"]:
 				out.append("%s: %s" % [g.shops.first_name(str(j)), content.text("judge_%s_face_%s" % [j, option])])
-				g.town.add_points(str(j), tuning.integer("festivals.judge_points"))
+				g.town.befriend(str(j), "festival", tuning.integer("festivals.judge_points"))
 			out.append(content.text("fest_carve_rival"))
 			if own:
 				out.append(content.text("fest_carve_win"))
@@ -422,7 +422,7 @@ func choose(kind: String, option: String) -> String:
 			prize()
 		"fest:winner":
 			done[_key(active, "winner")] = option
-			g.town.add_points(option, tuning.integer("festivals.bigfoot_points"))
+			g.town.befriend(option, "festival", tuning.integer("festivals.bigfoot_points"))
 			out.append(content.text("fest_bigfoot_win", {"name": g.shops.first_name(option)}))
 			prize()
 		"fest:gave":

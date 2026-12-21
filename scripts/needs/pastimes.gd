@@ -541,7 +541,6 @@ func morning() -> Array[String]:
 		var person := str(e["person"])
 		var loved := loves(person, str(e["book"]))
 		(g.structures.chests[Home.STATION] as Inventory).add(str(book_row(str(e["book"]))["item"]), 1)
-		g.town.add_points(person, tuning.integer("pastimes.lend_points_loved" if loved else "pastimes.lend_points"))
 		verdicts[person] = [str(e["book"]), loved]
 		out.append(content.text("pt_book_back", {"name": g.shops.first_name(person), "book": str(book_row(str(e["book"]))["title"])}))
 	lent = keep

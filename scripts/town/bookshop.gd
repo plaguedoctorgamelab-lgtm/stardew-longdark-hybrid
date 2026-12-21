@@ -682,12 +682,12 @@ func errand_line(person: String) -> String:
 	var g := s()
 	if person == "agnes" and g.backpack.count("returned_book") > 0:
 		g.backpack.remove("returned_book", 1)
-		g.town.add_points("hester", int(tune("returned_points")))
+		g.actions.do({"kind": "friendship", "person": "hester", "n": int(tune("returned_points"))}, {})
 		g.life.set_flag("hester_returned")
 		return _t("hq_returned_agnes")
 	if g.backpack.count("unread_book") > 0 and person == best_friend():
 		g.backpack.remove("unread_book", 1)
-		g.town.add_points(person, int(tune("unread_points")))
+		g.actions.do({"kind": "friendship", "person": person, "n": int(tune("unread_points"))}, {})
 		return _t("hq_unread_given", {"name": g.shops.first_name(person)})
 	return ""
 

@@ -90,7 +90,7 @@ func test_leaving_something_on_a_step_is_remembered(t: TestCase) -> void:
 	var p0 := s.town.points("bev")
 	var lines := s.people.on_talk("bev")
 	t.check(lines.size() >= 1 and lines[0].contains("berries"), "Bev mentions it")
-	t.check(s.town.points("bev") > p0, "and it's remembered")
+	t.equal(s.town.points("bev"), p0, "for no friendship (D12: not on the list)")
 
 
 # --- invitations and first names -------------------------------------------------------------

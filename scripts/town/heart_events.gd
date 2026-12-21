@@ -173,7 +173,7 @@ func apply_step(id: String, step: Array) -> void:
 		"give":
 			give_keepsake(str(step[1]))
 		"pts":
-			g.town.add_points(who, int(step[1]))
+			g.town.befriend(who, "heart_event", int(step[1]))
 		"note":
 			g.park.add_note(str(step[1]), "heart")
 		"flag":

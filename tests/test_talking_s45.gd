@@ -68,11 +68,12 @@ func test_postcards(t: TestCase) -> void:
 	s.talking.give_card("kettle_pond")
 	t.equal(s.backpack.count("pc_kettle_pond"), 1, "a site gives its postcard")
 	var before := s.town.points("sol")
-	t.check(s.talking.post("pc_kettle_pond", "sol") != "", "posted through Dot")
+	# Sending is parked (D12, O4c c1); a card an older save had posted still arrives.
+	s.talking.outgoing.append({"person": "sol", "card": "pc_kettle_pond", "day": s.clock.absolute_day()})
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.talking.plans_morning()
 	t.equal(s.talking.pinned["sol"], ["pc_kettle_pond"], "pinned up next morning")
-	t.equal(s.town.points("sol") - before, s.tuning.integer("slow.card_loved"), "loved: Sol longs for the pond")
+	t.equal(s.town.points("sol"), before, "for no friendship")
 	t.check(s.talking.card_line("sol") != "", "and Sol mentions it")
 	for i in 10:
 		s.talking._deliver("gus", "pc_outlook")

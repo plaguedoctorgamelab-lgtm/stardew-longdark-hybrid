@@ -379,9 +379,6 @@ func _ls_shop(q: Dictionary, o: String) -> String:
 		"tip":
 			g.mb.tip()
 			return ""
-		"postcard":
-			g.talking.send_postcard()
-			return "close"
 		"skillbooks":
 			g.talking._say("hester", g.quill.skill_pointer())
 			return "close"

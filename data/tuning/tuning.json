@@ -791,10 +791,22 @@
     "visit_until": 1260
   },
   "friendship": {
+    "_note": "D12 (O4c c1): friendship's one list, owned by Town (befriend). paid: a source's fixed amount (the day's chat once a day; an introduction once, and a first meeting pays once between them; a station visit once a day; a townsperson's invitation kept). carried: sources that bring their own amount (a gift by taste, gift_points; a favor's reward; a festival's and a heart event's own spec). Nothing else gives any; postcards are parked.",
     "note": "Phase 4 Spec. Friendship never decays.",
     "points_per_heart": 125,
     "max_hearts": 10,
-    "talk_points": 20,
+    "paid": {
+      "chat": 20,
+      "introduction": 20,
+      "station_visit": 40,
+      "invitation": 30
+    },
+    "carried": [
+      "gift",
+      "favor",
+      "festival",
+      "heart_event"
+    ],
     "gift_points": {
       "love": 80,
       "like": 45,
@@ -1593,8 +1605,6 @@
     "skill_book_xp": 80,
     "lend_days_min": 7,
     "lend_days_extra": 7,
-    "lend_points": 25,
-    "lend_points_loved": 60,
     "taste_chance": 0.35,
     "teach_hearts": 3,
     "hobby_tries": 3,
@@ -1615,15 +1625,12 @@
     "porch_reach": 2.5,
     "greet_chance": 0.6,
     "greet_close_chance": 0.25,
-    "gift_points": 20,
     "bench_hearts": 4,
     "picnic_chance": 0.5,
     "invite_chance": 0.12,
     "winter_invites": 1.6,
     "day_off_invites": 2.5,
     "book_club_readers": 3,
-    "invite_points": 30,
-    "host_points": 20,
     "pet_rare_chance": 0.04,
     "pet_bed_chance": 0.2,
     "visitor_card_chance": 0.35,
@@ -1665,12 +1672,11 @@
     "glint_tiles": 3.0
   },
   "meet": {
-    "_note": "Town Talk Spec (scripts/town/meeting.gd). wave_reach_tiles: how far a wave carries (about half a screen). wave_facing: how squarely the ranger must face someone to wave to them (1 straight ahead, 0 side on). wave_wait_minutes: how long someone waved to waits where they are; someone due at work within it waves back and keeps walking. A wave gives no friendship. close_friend_hearts: close friends use the ranger's first name. intro_points: friendship for an introduction.",
+    "_note": "Town Talk Spec (scripts/town/talking.gd since O4b b3). wave_reach_tiles: how far a wave carries (about half a screen). wave_facing: how squarely the ranger must face someone to wave to them (1 straight ahead, 0 side on). wave_wait_minutes: how long someone waved to waits where they are; someone due at work within it waves back and keeps walking. A wave gives no friendship. close_friend_hearts: close friends use the ranger's first name.",
     "wave_reach_tiles": 15.0,
     "wave_facing": 0.3,
     "wave_wait_minutes": 20,
-    "close_friend_hearts": 6,
-    "intro_points": 20
+    "close_friend_hearts": 6
   },
   "talk": {
     "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec). list_order: a person's list, top first (O4b b2; chat always last). line_rest_days: a line said rests this long before it comes round again, unless nothing else fits (the one \"don't repeat\" rule).",
@@ -1718,7 +1724,7 @@
     "line_rest_days": 7
   },
   "slow": {
-    "_note": "Talking and Favors spec, stage 4 (scripts/town/talking.gd since O4b b3). depth_hearts: hearts at which a Spend time starts a step deeper; depth_most: the deepest it goes. pip_trip_margin: minutes before Pip's home time that a trip no longer starts. crumb_tiles: how far the ranger walks before a friend on a trip takes the next step; crumbs_kept: steps remembered; friend_behind: how many steps back the friend walks. hour_news_days, hour_news_most: the Humdrum Hour reads news this fresh, this many items. beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
+    "_note": "Talking and Favors spec, stage 4 (scripts/town/talking.gd since O4b b3). depth_hearts: hearts at which a Spend time starts a step deeper; depth_most: the deepest it goes. pip_trip_margin: minutes before Pip's home time that a trip no longer starts. crumb_tiles: how far the ranger walks before a friend on a trip takes the next step; crumbs_kept: steps remembered; friend_behind: how many steps back the friend walks. hour_news_days, hour_news_most: the Humdrum Hour reads news this fresh, this many items. beats: choices in a Spend time; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
     "beats": 2,
     "depth_hearts": [
       3,
@@ -1731,16 +1737,12 @@
     "friend_behind": 4,
     "hour_news_days": 7,
     "hour_news_most": 2,
-    "spend_points": 40,
-    "trip_points": 60,
     "minutes_spend": 45,
     "minutes_trip": 60,
     "setting_reach_tiles": 5.0,
     "trip_arrive_tiles": 6.0,
     "pip_home_by": 1080,
     "cards_pinned": 8,
-    "card_liked": 45,
-    "card_loved": 80,
     "hour_weekday": 4,
     "hour_from": 1140,
     "hour_to": 1200

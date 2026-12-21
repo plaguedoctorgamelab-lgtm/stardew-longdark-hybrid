@@ -72,7 +72,7 @@ func test_every_verb_names_its_owner(t: TestCase) -> void:
 		for v: String in reg.verbs():
 			n += 1
 			t.check(reg.owner_of(v) != "", "%s names its owner" % v)
-	t.equal(n, 59, "33 choices, 11 lists and 15 yes/no questions")
+	t.equal(n, 57, "31 choices, 11 lists and 15 yes/no questions (O4c c1: the two postcard choices parked)")
 
 
 ## Every kind the game asks, anywhere in the scripts, has an owner to answer it.

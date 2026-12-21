@@ -868,7 +868,7 @@ func finish_meeting(p: String) -> String:
 				(g.structures.chests["ranger_station"] as Inventory).add(str(tk["item"]), 1)
 		if str(tk.get("flag", "")) == "cubby_key":
 			g.favors.give_cubby_key()
-	g.town.add_points(p, g.tuning.integer("meet.intro_points"))
+	g.town.befriend(p, "introduction")
 	if p == "lyle" and not whos_who:
 		whos_who = true
 		parts.append(_t("meet_whos_who_given"))
@@ -1236,31 +1236,9 @@ func give_card(id: String) -> void:
 	g.tell(_t("pc_got", {"card": g.content.item_name(card)}))
 
 
-## Postcards in the pack, for sending.
-func cards_held() -> Array:
-	var g := s()
-	var out := []
-	var seen := {}
-	for i in g.backpack.size():
-		var it := g.backpack.item_at(i)
-		if it.begins_with("pc_") and not seen.has(it):
-			seen[it] = true
-			out.append({"id": it, "label": g.content.item_name(it)})
-	return out
-
-
-## Posts a card through Dot: it arrives tomorrow morning.
-func post(card: String, person: String) -> String:
-	var g := s()
-	if not g.backpack.remove(card, 1):
-		return ""
-	outgoing.append({"person": person, "card": card, "day": _day()})
-	cards_sent += 1
-	return _t("pc_posted", {"name": _first(person)})
-
-
-## A card arrives: pinned up where they live or work, worth a liked gift,
-## or a loved one if it's a place they love.
+## Sending postcards is switched off and parked (D12, O4c c1): a site still
+## gives its card, to keep. A card an older save had already posted arrives:
+## pinned up where they live or work, for no friendship.
 func _deliver(person: String, card: String) -> void:
 	var g := s()
 	var list: Array = pinned.get(person, [])
@@ -1269,8 +1247,6 @@ func _deliver(person: String, card: String) -> void:
 		list.pop_front()
 		in_drawer[person] = int(in_drawer.get(person, 0)) + 1
 	pinned[person] = list
-	var loved := (_row(person).get("trips", []) as Array).has(card.trim_prefix("pc_"))
-	g.town.add_points(person, g.tuning.integer("slow.card_loved" if loved else "slow.card_liked"))
 	g.talking.on_event("postcard:" + person, {"card": card})
 
 
@@ -2013,17 +1989,6 @@ func _spend_beat(person: String) -> void:
 	_say(person, (lead + "\n\n" if lead != "" else "") + str(b["line"]), "happy")
 
 
-## The post office counter: send a postcard.
-func send_postcard() -> void:
-	var g := s()
-	var cards := cards_held()
-	if cards.is_empty():
-		g.tell(g.content.text("pc_none"))
-		return
-	cards.append({"id": "", "label": g.content.text("talk_bye")})
-	g.ask_choice("pc_card", g.content.text("pc_choose"), cards)
-
-
 ## After someone's line is read: the favor they ask, as a yes or no.
 func offer_favor() -> void:
 	var g := s()
@@ -2146,18 +2111,6 @@ func _ch_spend(q: Dictionary, o: String) -> void:
 		_say(p, end, "happy")
 
 
-func _ch_pc_card(_q: Dictionary, o: String) -> void:
-	var g := s()
-	if o == "":
-		return
-	var opts := []
-	for id: String in g.town.met:
-		if g.content.has("townsfolk", id):
-			opts.append({"id": id, "label": g.shops.first_name(id)})
-	opts.append({"id": "", "label": g.content.text("talk_bye")})
-	g.ask_choice("pc_to:" + o, g.content.text("pc_to"), opts)
-
-
 func _ch_research(_q: Dictionary, o: String) -> void:
 	var g := s()
 	if o == "" and g.convo.active():
@@ -2208,10 +2161,6 @@ func register_answers() -> void:
 	c.add("favask", "favors", _ch_favask)
 	c.add("talk", "talking", func(q: Dictionary, o: String) -> void: answer_talk(q["arg"], o))
 	c.add("spend", "talking", _ch_spend)
-	c.add("pc_card", "talking", _ch_pc_card)
-	c.add("pc_to", "talking", func(q: Dictionary, o: String) -> void:
-		if o != "":
-			g.tell(post(q["arg"], o)))
 	c.add("callin", "talking", func(_q: Dictionary, o: String) -> void:
 		if o != "":
 			g.tell(call_in(o)))

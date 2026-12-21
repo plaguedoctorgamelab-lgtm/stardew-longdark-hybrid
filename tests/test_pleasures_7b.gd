@@ -211,7 +211,7 @@ func test_a_cookbook_teaches_its_recipe(t: TestCase) -> void:
 	t.check(s.crafting.recipes_known.has("hearty_stew"), "learned from the book")
 
 
-func test_lending_a_book_comes_back_with_friendship(t: TestCase) -> void:
+func test_a_lent_book_comes_back(t: TestCase) -> void:
 	var s := _full()
 	_give_book(s, "the_lighthouse_ledger")
 	var p0 := s.town.points("wren")
@@ -222,7 +222,7 @@ func test_lending_a_book_comes_back_with_friendship(t: TestCase) -> void:
 	for i in 15:
 		s.clock.start_next_day()
 	t.equal((s.structures.chests[Home.STATION] as Inventory).count("book_the_lighthouse_ledger"), 1, "back at the station")
-	t.check(s.town.points("wren") - p0 >= s.tuning.integer("pastimes.lend_points_loved"), "a well-chosen book means more")
+	t.equal(s.town.points("wren"), p0, "for no friendship (D12: lending is not on the list)")
 	t.check(not s.pastimes.on_talk("wren").is_empty(), "and Wren talks about it")
 
 
