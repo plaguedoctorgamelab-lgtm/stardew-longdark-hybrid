@@ -46,5 +46,5 @@ func test_the_new_heads(t: TestCase) -> void:
 	s.life.dating["mira"] = true
 	t.check(s.conditions.test("dating:mira") and s.conditions.test("romancing:mira"), "dating, and so romancing")
 	t.check(not s.conditions.test("heart_flag:archive"), "a flag not opened")
-	s.life.flags["archive"] = true
+	s.life.set_flag("archive")
 	t.check(s.conditions.test("heart_flag:archive"), "a flag opened")

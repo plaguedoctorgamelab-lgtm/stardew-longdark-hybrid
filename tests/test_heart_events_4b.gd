@@ -163,7 +163,7 @@ func test_a_scene_changes_what_it_should(t: TestCase) -> void:
 	# Agnes opens the archive.
 	s.debug.set_hearts("agnes", 2)
 	s.life.play_through("he_agnes_2")
-	t.check(s.life.flags.has("archive"), "the archive is open")
+	t.check(s.life.has_flag("archive"), "the archive is open")
 	# A choice is followed, and the rest of the scene after it.
 	var before := s.town.points("wren")
 	s.debug.set_hearts("wren", 2)

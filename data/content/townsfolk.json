@@ -1,11 +1,17 @@
 {
- "note": "Phase 4: the people of Humdrum, as proposed in the Phase 4 Spec (the designer's to keep, cut or change). birthday: season 0 spring .. 3 winter. sprite: a person's own walk sheet (16 x 32 frames, rows down, right, up, left), or empty for one built from the visitors' layers in look's colours. called (O1): how the ranger's messages name them, when not by first name.",
+ "note": "Phase 4: the people of Humdrum, as proposed in the Phase 4 Spec (the designer's to keep, cut or change). birthday: season 0 spring .. 3 winter. sprite: a person's own walk sheet (16 x 32 frames, rows down, right, up, left), or empty for one built from the visitors' layers in look's colours. called (O1): how the ranger's messages name them, when not by first name. flags (O4c c3): what is special about someone, read by Town.who and Town.marked, so no code names a person: mayor, full_name (named in full), fortune_teller, knows_name (knows the ranger's name at a first meeting), child (home by dusk, children's books), wanders (often in the wrong place on a search), postmaster, bookseller, archivist, saves_food, daily_cook, gord_words, last_ranger_bench, far_bank_news, hour_host, hint_favor, hint_sings.",
  "rows": [
   {
    "id": "wren",
    "name": "Wren Okafor",
    "age": "30s",
    "role": "Runs The Percolator Café & Bakery",
+   "flags": [
+    "saves_food",
+    "gord_words",
+    "last_ranger_bench",
+    "hour_host"
+   ],
    "home": "percolator",
    "romance": true,
    "birthday": {
@@ -21,6 +27,10 @@
    "name": "Rosa Mendoza",
    "age": "50s",
    "role": "Runs Casa Luna",
+   "flags": [
+    "daily_cook",
+    "hint_favor"
+   ],
    "home": "house_mendoza",
    "romance": false,
    "birthday": {
@@ -57,6 +67,9 @@
    "name": "Teo Mendoza",
    "age": "20s",
    "role": "Cooks at Casa Luna",
+   "flags": [
+    "hint_sings"
+   ],
    "home": "house_mendoza",
    "romance": true,
    "birthday": {
@@ -134,6 +147,9 @@
    "name": "Nell Pelletier",
    "age": "30s",
    "role": "Works at the outfitters",
+   "flags": [
+    "far_bank_news"
+   ],
    "home": "house_pelletier",
    "romance": true,
    "birthday": {
@@ -175,6 +191,9 @@
    "name": "Agnes Thistlewood",
    "age": "70s",
    "role": "Keeps the Historical Society",
+   "flags": [
+    "archivist"
+   ],
    "home": "house_thistlewood",
    "romance": false,
    "birthday": {
@@ -325,6 +344,10 @@
    "name": "Mayor Lyle Pruitt",
    "age": "60s",
    "role": "Town Hall",
+   "flags": [
+    "mayor",
+    "full_name"
+   ],
    "home": "house_pruitt",
    "romance": false,
    "birthday": {
@@ -362,6 +385,10 @@
    "name": "Esme Vale",
    "age": "Unknown",
    "role": "The fortune teller",
+   "flags": [
+    "fortune_teller",
+    "knows_name"
+   ],
    "home": "caravan",
    "romance": false,
    "birthday": {
@@ -403,6 +430,10 @@
    "name": "Pip Abernathy",
    "age": "10",
    "role": "Wants to be a ranger",
+   "flags": [
+    "child",
+    "wanders"
+   ],
    "home": "house_abernathy",
    "romance": false,
    "birthday": {
@@ -410,7 +441,6 @@
     "day": 19
    },
    "sprite": "npc_pip",
-   "child": true,
    "look": {
     "skin": [
      236,
@@ -445,6 +475,9 @@
    "name": "Dot Fairweather",
    "age": "60s",
    "role": "Postmistress",
+   "flags": [
+    "postmaster"
+   ],
    "home": "grocery",
    "romance": false,
    "birthday": {
@@ -461,6 +494,9 @@
    "name": "Hester Quill",
    "age": "40s",
    "role": "Runs Quill & Cobweb, the bookshop",
+   "flags": [
+    "bookseller"
+   ],
    "home": "hester_flat",
    "romance": true,
    "birthday": {

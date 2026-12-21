@@ -181,7 +181,7 @@ func on_enter_room(place: String) -> void:
 
 
 func on_intro(person: String) -> void:
-	if person == "esme":
+	if s().town.marked(person, "knows_name"):
 		_try_special("intro")
 
 
@@ -358,7 +358,7 @@ func on_favor_done(id: String) -> void:
 		(g.structures.chests["ranger_station"] as Inventory).add(str(fin["gives"]), 1)
 	if fin.has("opens"):
 		g.jobs.add(str(fin["opens"]), "asked")
-	g.pastimes.moment("talk", {"friend": g.shops.first_name(str(fin.get("person", "lyle")))})
+	g.pastimes.moment("talk", {"friend": g.shops.first_name(str(fin.get("person", g.town.who("mayor"))))})
 
 
 ## An Esme reading while a mystery waits on one.
@@ -385,7 +385,7 @@ func _long_night() -> void:
 	if clicked(m) and not solved.has(m):
 		solved[m] = _day()
 		g.tell(_fill(str(fin["solved"])))
-	g.pastimes.moment("talk", {"friend": g.shops.first_name("agnes")})
+	g.pastimes.moment("talk", {"friend": g.shops.first_name(g.town.who("archivist"))})
 
 
 ## After the weathervane is home: on foggy mornings it points toward the

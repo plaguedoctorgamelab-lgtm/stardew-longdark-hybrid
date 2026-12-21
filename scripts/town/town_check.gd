@@ -87,7 +87,7 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 					if str(p.get("kind", "")) in BUILDINGS and not bool(p.get("always", false)) and not belongs(p, id) and not Town.open_in(c, pid, d, m, wet):
 						out.append("routine: %s is in %s on %s at %s (%s), when it's shut" % [id, pid, d, GameClock.time_of(m), "rain" if wet else "dry"])
 						break
-					if id == "pip" and str(p.get("kind", "")) != "home" and m >= 720:
+					if Town.flagged(c, id, "child") and str(p.get("kind", "")) != "home" and m >= 720:
 						for season: String in ["spring", "summer", "autumn", "winter"]:
 							if Daylight.is_night(t, season, m):
 								out.append("routine: pip is out at %s on %s at %s in %s, after dusk" % [pid, d, GameClock.time_of(m), season])
@@ -118,7 +118,7 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 		# Town Talk Spec: Pip's appointments only before dusk, and no
 		# further than the forest edge.
 		var meet: Dictionary = r.get("meet", {})
-		if str(r.get("from", "")) == "pip" and not meet.is_empty():
+		if Town.flagged(c, str(r.get("from", "")), "child") and not meet.is_empty():
 			if int(meet.get("at", 0)) >= 17 * 60:
 				out.append("favor: %s meets Pip after dusk" % r["id"])
 			if meet.has("site") and str(meet["site"]) != "forest_edge":

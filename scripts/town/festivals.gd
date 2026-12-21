@@ -28,7 +28,7 @@ var content: ContentDB
 var tuning: Tuning
 var active: String = ""          # the festival the ranger is at now
 var attended: Dictionary = {}    # "id:year" -> true
-var done: Dictionary = {}        # "id:year:what" -> value (entry, colour, wish, winner, gave, supper)
+const DONE := "fest:"   # "id:year:what" -> value (entry, colour, wish, winner, gave, supper), in Facts (O4c c3)
 var joined: Dictionary = {}      # "id:year" -> true once the ranger has walked in (0.10.17)
 
 
@@ -84,6 +84,19 @@ func on_now(minute: int = -1) -> bool:
 	if minute < 0:
 		minute = s().clock.minute
 	return minute >= int(r["start"]) and minute < int(r["end"])
+
+
+## What was done at a festival, kept as a fact (O4c c3).
+func _done(k: String) -> bool:
+	return s().facts.has(DONE + k)
+
+
+func _got(k: String) -> Variant:
+	return s().facts.value(DONE + k)
+
+
+func _mark(k: String, v: Variant) -> void:
+	s().facts.put(DONE + k, v)
 
 
 func _key(id: String, what: String = "") -> String:
@@ -223,7 +236,7 @@ func moose_stage() -> String:
 	if r.is_empty() or not r.has("moose"):
 		return ""
 	var id := str(r["id"])
-	if done.has(_key(id, "gave")):
+	if _done(_key(id, "gave")):
 		return "burning" if active == id else "embers"
 	return "standing"
 
@@ -316,39 +329,39 @@ func activity() -> Dictionary:
 	var g := s()
 	match active:
 		"samhain":
-			if done.has(_key(active, "carved")):
+			if _done(_key(active, "carved")):
 				return {"text": content.text("fest_carve_done")}
 			var opts := []
 			for f: Variant in row(active)["faces"]:
 				opts.append({"id": str(f), "label": content.text("face_" + str(f))})
 			return {"kind": "fest:carve", "title": content.text("fest_carve_title"), "options": opts}
 		"lantern_night":
-			if not done.has(_key(active, "colour")):
+			if not _done(_key(active, "colour")):
 				var opts := []
 				for c: String in ["red", "orange", "yellow", "green", "blue", "violet"]:
 					opts.append({"id": c, "label": content.text("lantern_" + c)})
 				return {"kind": "fest:colour", "title": content.text("fest_lantern_title"), "options": opts}
-			if not done.has(_key(active, "wish")):
+			if not _done(_key(active, "wish")):
 				var opts := []
 				for w: String in ["park", "friend", "self", "town"]:
 					opts.append({"id": w, "label": content.text("wish_" + w)})
 				return {"kind": "fest:wish", "title": content.text("fest_wish_title"), "options": opts}
 			return {"text": content.text("fest_lantern_done")}
 		"big_foot_supper":
-			if done.has(_key(active, "winner")):
-				return {"text": content.text("fest_bigfoot_done", {"name": g.shops.first_name(str(done[_key(active, "winner")]))})}
+			if _done(_key(active, "winner")):
+				return {"text": content.text("fest_bigfoot_done", {"name": g.shops.first_name(str(_got(_key(active, "winner"))))})}
 			var opts := []
 			for p: Variant in row(active)["contestants"]:
 				opts.append({"id": str(p), "label": "%s: %s" % [g.shops.first_name(str(p)), content.text("bigfoot_" + str(p))]})
 			return {"kind": "fest:winner", "title": content.text("fest_bigfoot_title"), "options": opts}
 		"midsummer":
-			if done.has(_key(active, "gave")):
+			if _done(_key(active, "gave")):
 				return {"text": content.text("fest_bonfire_done")}
 			var opts := [{"id": "_word", "label": content.text("fest_bonfire_word")}]
 			var seen := {}
 			for i in g.backpack.slots.size():
 				var item := g.backpack.item_at(i)
-				if item == "" or seen.has(item) or g.town.taste("agnes", item) == "no":
+				if item == "" or seen.has(item) or g.town.taste("_all", item) == "no":
 					continue
 				seen[item] = true
 				opts.append({"id": item, "label": content.item_name(item)})
@@ -358,7 +371,7 @@ func activity() -> Dictionary:
 
 ## Samhain's apple bobbing: the choice of apple, once a year.
 func apples() -> Dictionary:
-	if done.has(_key(active, "apples")):
+	if _done(_key(active, "apples")):
 		return {"text": content.text("fest_apples_done")}
 	var opts := []
 	for k: String in ["red", "green", "deep"]:
@@ -370,11 +383,11 @@ func apples() -> Dictionary:
 func sweets(bowl: int) -> String:
 	var g := s()
 	var k := _key(active, "sweets%d" % bowl)
-	if done.has(k):
+	if _done(k):
 		return content.text("fest_sweets_done")
 	if g.backpack.room_for("sweets") < 1:
 		return content.text("shop_no_room")
-	done[k] = true
+	_mark(k, true)
 	g.backpack.add("sweets", 1)
 	return content.text("fest_sweets")
 
@@ -387,7 +400,7 @@ func choose(kind: String, option: String) -> String:
 		"fest:carve":
 			if not (row(active)["faces"] as Array).has(option):
 				return ""
-			done[_key(active, "carved")] = option
+			_mark(_key(active, "carved"), option)
 			# A pumpkin the ranger grew wins Best Pumpkin; the town's own
 			# pumpkins get kind words.
 			var own := g.backpack.has("pumpkin")
@@ -407,26 +420,26 @@ func choose(kind: String, option: String) -> String:
 			out.append(content.text("fest_carve_keep"))
 			g.life.give_keepsake("decor_jack_" + option)
 		"fest:apples":
-			if done.has(_key(active, "apples")):
+			if _done(_key(active, "apples")):
 				return ""
-			done[_key(active, "apples")] = option
+			_mark(_key(active, "apples"), option)
 			out.append(content.text("fest_apples_" + option))
 			if g.backpack.room_for("apple") >= 1:
 				g.backpack.add("apple", 1)
 		"fest:colour":
-			done[_key(active, "colour")] = option
+			_mark(_key(active, "colour"), option)
 			return content.text("fest_lantern_set", {"colour": content.text("lantern_" + option).to_lower()})
 		"fest:wish":
-			done[_key(active, "wish")] = option
+			_mark(_key(active, "wish"), option)
 			out.append(content.text("wish_reply_" + option, {"name": g.shops.first_name(_answerer())}))
 			prize()
 		"fest:winner":
-			done[_key(active, "winner")] = option
+			_mark(_key(active, "winner"), option)
 			g.town.befriend(option, "festival", tuning.integer("festivals.bigfoot_points"))
 			out.append(content.text("fest_bigfoot_win", {"name": g.shops.first_name(option)}))
 			prize()
 		"fest:gave":
-			done[_key(active, "gave")] = option
+			_mark(_key(active, "gave"), option)
 			if option == "_word":
 				out.append(content.text("fest_bonfire_gave_word"))
 			else:
@@ -442,10 +455,10 @@ func choose(kind: String, option: String) -> String:
 ## Whose kind line answers the wish: the friend the ranger knows best.
 func _answerer() -> String:
 	var g := s()
-	var best := "agnes"
+	var best := ""
 	var most := -1
 	for id: String in content.ids("townsfolk"):
-		if id == "pip":
+		if g.town.marked(id, "child"):
 			continue
 		if g.town.points(id) > most:
 			most = g.town.points(id)
@@ -463,17 +476,17 @@ func story_id() -> String:
 
 func prize() -> void:
 	var item := str(row(active).get("prize_item", ""))
-	if item != "" and not done.has(_key(active, "prize")):
-		done[_key(active, "prize")] = item
+	if item != "" and not _done(_key(active, "prize")):
+		_mark(_key(active, "prize"), item)
 		s().life.give_keepsake(item)
 
 
 ## The supper table: full energy and warmth, once.
 func supper() -> String:
 	var g := s()
-	if done.has(_key(active, "supper")):
+	if _done(_key(active, "supper")):
 		return content.text("fest_supper_done")
-	done[_key(active, "supper")] = true
+	_mark(_key(active, "supper"), true)
 	g.needs.add_energy(g.needs.max_energy())
 	g.needs.add_warmth(g.needs.max_warmth())
 	return content.text("fest_supper")
@@ -482,7 +495,7 @@ func supper() -> String:
 # --- saving -------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"active": active, "attended": attended.keys(), "done": done.duplicate(), "joined": joined.keys()}
+	return {"active": active, "attended": attended.keys(), "joined": joined.keys()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -492,9 +505,9 @@ func from_dict(d: Dictionary) -> void:
 	joined = {}
 	for k: Variant in d.get("joined", []):
 		joined[str(k)] = true
-	done = {}
+	# O4c c3: what was done at a festival is a fact; an older save's come in.
 	for k: String in d.get("done", {}):
-		done[k] = d["done"][k]
+		_mark(k, d["done"][k])
 	active = str(d.get("active", ""))
 
 

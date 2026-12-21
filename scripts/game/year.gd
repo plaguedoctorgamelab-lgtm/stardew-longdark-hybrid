@@ -950,7 +950,7 @@ func last_stall() -> void:
 ## Someone in town has something to say about the far bank, once.
 func on_talk(person: String) -> void:
 	var g := s()
-	if person == "nell" and g.creatures.settled("raccoons") and not s().facts.has("library_card"):
+	if g.town.marked(person, "far_bank_news") and g.creatures.settled("raccoons") and not s().facts.has("library_card"):
 		s().facts.put("library_card", true)
 		g.show_note(_t("yr_library_card"))
 

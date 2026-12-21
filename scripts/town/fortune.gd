@@ -38,7 +38,7 @@ func line(id: String, args: Dictionary = {}) -> String:
 ## Whether Esme reads now: her caravan open, and Esme there.
 func open_now() -> bool:
 	var g := s()
-	return g.town.is_open("caravan") and g.town.routine_place("esme") == "caravan"
+	return g.town.is_open("caravan") and g.town.routine_place(g.town.who("fortune_teller")) == "caravan"
 
 
 func read_today() -> bool:
@@ -164,7 +164,7 @@ func _draw_heart(rng: RandomNumberGenerator) -> String:
 	var people: Array[String] = []
 	for r: Dictionary in content.rows("townsfolk"):
 		var id := str(r["id"])
-		if g.town.met.has(id) and id != "esme":
+		if g.town.met.has(id) and not g.town.marked(id, "fortune_teller"):
 			people.append(id)
 	if people.is_empty():
 		return ""
@@ -217,7 +217,7 @@ func reading(force: bool = false) -> Dictionary:
 	if price > 0:
 		g.park.money.spend(g.clock.absolute_day(), "shops", price)
 	read_day = g.clock.absolute_day()
-	g.town.mark_met("esme")
+	g.town.mark_met(g.town.who("fortune_teller"))
 	# Phase 5b: the day before an aurora, the Sky is the aurora card; and
 	# the magic deer's clue comes on the Path.
 	var sky := {"card": "sky", "text": sky_text()}

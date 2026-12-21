@@ -1070,7 +1070,7 @@ func _show_dialog(kind: String, text: String) -> void:
 		var id := kind.substr(6)
 		_face(str(session.content.row("town_favors", id)["from"]) if session.content.has("town_favors", id) else "", "happy")
 	elif kind == "fortune":
-		_face("esme", "happy")
+		_face(session.town.who("fortune_teller"), "happy")
 	elif kind != "talk" and kind != "scene":
 		dialog_face.texture = null
 	dialog_face.visible = dialog_face.texture != null

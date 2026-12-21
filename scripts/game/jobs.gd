@@ -2076,7 +2076,7 @@ func candidates(tid: String) -> Array:
 						break
 		"parcel":
 			for id: String in _met_people():
-				if id != "lyle":
+				if not g.town.marked(id, "mayor"):
 					out.append(_person_blanks(id, {}))
 		"lost_thing":
 			var things := ["lost_mitten", "lost_keys", "lost_locket", "lost_glasses"]

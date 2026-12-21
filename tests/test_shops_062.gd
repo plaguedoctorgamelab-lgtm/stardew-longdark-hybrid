@@ -214,7 +214,7 @@ func test_library_books(t: TestCase) -> void:
 	# Ten on the shelves, and the town archive Agnes opens in 4b.
 	t.equal(s.content.rows("books").filter(func(b: Dictionary) -> bool: return not b.has("needs")).size(), 10, "ten books")
 	t.equal(s.shops.book_options().size(), 10, "the archive stays shut until Agnes opens it")
-	s.life.flags["archive"] = true
+	s.life.set_flag("archive")
 	t.equal(s.shops.book_options().size(), 11, "then it's on the shelf")
 	_into(s, "library", 10 * 60)
 	var teaches := ""

@@ -102,7 +102,7 @@ func collect_parcel(cubby: bool) -> bool:
 
 ## Dot's cubby key, given at the first meeting.
 func _cubby_key_from(person: String) -> String:
-	if person != "dot" or g.favors.cubby_key:
+	if not g.town.marked(person, "postmaster") or g.favors.cubby_key:
 		return ""
 	g.favors.give_cubby_key()
 	return content.text("po_cubby_key")

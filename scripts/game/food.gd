@@ -299,7 +299,7 @@ func bakes_left(item: String) -> int:
 
 func wren_saves(item: String) -> bool:
 	_new_day()
-	return not saved.has(item) and s().town.hearts("wren") >= int(t("saved_hearts"))
+	return not saved.has(item) and s().town.hearts(s().town.who("saves_food")) >= int(t("saved_hearts"))
 
 
 ## Whether a shop line is on sale now (the rest of the rules are the
@@ -345,7 +345,7 @@ func on_bought(_place: String, it: Dictionary) -> void:
 
 ## The plate as served: Rosa's special is bigger at 4 hearts.
 func plate(place: String, item: String, food: Dictionary) -> Dictionary:
-	if place != "casa_luna" or str(food.get("daily", "")) != "rosa" or s().town.hearts("rosa") < int(t("rosa_hearts")):
+	if place != "casa_luna" or not s().town.marked(str(food.get("daily", "")), "daily_cook") or s().town.hearts(str(food["daily"])) < int(t("rosa_hearts")):
 		return food
 	var f := food.duplicate()
 	f["energy"] = float(f["energy"]) * (1.0 + t("rosa_bigger"))

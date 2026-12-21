@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.47 (21 December 2026): O4c piece c3: no character names in code (M1)
+
+Nothing changes in play: everyone does what they did. What changed is how the code knows who does what.
+
+- **The people table says what is special about someone.** Each townsfolk row may carry `flags`: the mayor, the child, who keeps the post office counter, who reads fortunes, who knows the ranger's name at a first meeting, and so on (17 flags; the table's note lists them). The code asks `Town.who(flag)` and `Town.marked(person, flag)` and never writes a person's id. The old `child` field became a flag.
+- **A new rule scan, names in code** (`check_rules.py`), reads every script outside `scripts/debug` for a townsperson's id in a string. It was 71 lines and is 0, held at zero like D1 and D2.
+- **The town's three flag stores are facts.** `talking.flags`, the heart events' flags and `festivals.done` now live in `session.facts` as `talk:`, `heart:` and `fest:` facts. An older save's lists are brought in when it loads, every flag kept.
+- One text id was renamed (`tt_errand_agnes` to `tt_errand_returned`); the Midsummer bonfire's list asks whether a thing can be given at all, as before, without naming whose taste it reads.
+- Tests: `tests/test_o4_c3.gd` (5: the scan reads 0, every flag asked about is held, the flags stand for the old names, the stores are facts, an old save's flags load). Five older tests now read the flags through their owners.
+
 ### 0.11.46 (21 December 2026): O4c piece c2: odd things witnessed (M1)
 
 Odd things follow D11. Three things change in play:

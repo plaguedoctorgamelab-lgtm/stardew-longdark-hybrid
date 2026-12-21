@@ -25,7 +25,7 @@ var content: ContentDB
 var tuning: Tuning
 var seen: Dictionary = {}        # event id -> absolute day it played
 var dating: Dictionary = {}      # person -> true
-var flags: Dictionary = {}       # what events opened: "archive"
+const FLAG := "heart:"   # what events opened ("archive"), in Facts (O4c c3)
 var mail_gifts: Array = []       # [person, item] waiting in the mailbox
 var playing: String = ""         # the event on screen now, or ""
 var cast: Dictionary = {}        # person -> true while their scene plays
@@ -47,7 +47,7 @@ func s() -> GameSession:
 func register_conditions(c: Conditions) -> void:
 	c.register("dating", "life", func(a: String) -> bool: return dating.has(a))
 	c.register("romancing", "life", func(a: String) -> bool: return s().quill.is_romancing() or dating.has(a))
-	c.register("heart_flag", "life", func(a: String) -> bool: return flags.has(a))
+	c.register("heart_flag", "life", func(a: String) -> bool: return has_flag(a))
 
 
 func row(id: String) -> Dictionary:
@@ -177,7 +177,7 @@ func apply_step(id: String, step: Array) -> void:
 		"note":
 			g.park.add_note(str(step[1]), "heart")
 		"flag":
-			flags[str(step[1])] = true
+			set_flag(str(step[1]))
 
 
 ## A keepsake from an event: clothes to the spare rail, anything else to the
@@ -209,7 +209,7 @@ func finish(id: String) -> void:
 	if id == "":
 		return
 	seen[id] = s().clock.absolute_day()
-	if str(row(id).get("person", "")) == "hester":
+	if s().town.marked(str(row(id).get("person", "")), "bookseller"):
 		s().quill.on_beat(id)
 	s().town.met[str(row(id)["person"])] = true
 	if playing == id:
@@ -301,7 +301,7 @@ func take_mail_gifts() -> PackedStringArray:
 # --- saving -------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"seen": seen.duplicate(), "dating": dating.keys(), "flags": flags.keys(), "mail": mail_gifts.duplicate(true)}
+	return {"seen": seen.duplicate(), "dating": dating.keys(), "mail": mail_gifts.duplicate(true)}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -311,9 +311,9 @@ func from_dict(d: Dictionary) -> void:
 	dating = {}
 	for k: Variant in d.get("dating", []):
 		dating[str(k)] = true
-	flags = {}
+	# O4c c3: an older save's flags come into Facts.
 	for k: Variant in d.get("flags", []):
-		flags[str(k)] = true
+		set_flag(str(k))
 	mail_gifts = []
 	for e: Variant in d.get("mail", []):
 		mail_gifts.append([str((e as Array)[0]), str((e as Array)[1])])
@@ -327,6 +327,10 @@ func new_game() -> void:
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
 
-## What an event opened.
+## What an event opened, kept as a fact (O4c c3).
 func set_flag(key: String) -> void:
-	flags[key] = true
+	s().facts.put(FLAG + key, true)
+
+
+func has_flag(key: String) -> bool:
+	return s().facts.has(FLAG + key)

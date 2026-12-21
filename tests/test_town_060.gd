@@ -209,7 +209,7 @@ func test_pip_is_never_part_of_romance(t: TestCase) -> void:
 	var s := _session()
 	var row := s.content.row("townsfolk", "pip")
 	t.check(not bool(row["romance"]), "Pip is not a romance candidate")
-	t.check(bool(row.get("child", false)), "Pip is marked a child")
+	t.check((row.get("flags", []) as Array).has("child"), "Pip is marked a child")
 	var words := ["love you", "date", "kiss", "romance", "darling", "sweetheart", "bouquet"]
 	var lines: Array[String] = []
 	for table in ["dialogue", "spoiler_dialogue"]:

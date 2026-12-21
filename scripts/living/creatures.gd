@@ -847,13 +847,13 @@ func talk_gord() -> void:
 ## open late.
 func on_talk(person: String) -> void:
 	var g := s()
-	if person != "wren":
+	if not g.town.marked(person, "gord_words"):
 		return
 	if current("gord") == "gord_words":
 		_step_done("gord", "gord_words")
 		g.show_note(_t("crs_wren_words"))
 	elif current("gord") == "wren_late":
-		if g.town.hearts("wren") >= tuning.integer("creatures.wren_hearts"):
+		if g.town.hearts(person) >= tuning.integer("creatures.wren_hearts"):
 			_step_done("gord", "wren_late")
 			g.show_note(_t("crs_wren_late_yes", {"day": next_full_moon_day()}))
 		else:
@@ -1165,7 +1165,7 @@ func _hear_events() -> void:
 func on_reading() -> void:
 	var g := s()
 	for r: Dictionary in content.rows("calendar_events"):
-		if str(r.get("heard", "")) != "esme" or heard.has(str(r["id"])) or not r.has("season"):
+		if not g.town.marked(str(r.get("heard", "")), "fortune_teller") or heard.has(str(r["id"])) or not r.has("season"):
 			continue
 		var d := int(r["season"]) * g.clock.days_per_season() + int(r["day"]) - 1
 		var now := g.clock.season * g.clock.days_per_season() + g.clock.day - 1

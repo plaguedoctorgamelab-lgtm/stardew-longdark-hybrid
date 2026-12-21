@@ -1,6 +1,7 @@
 {
  "counts": {
   "foreign_emit": {},
+  "names_in_code": {},
   "numbers_in_code": {
    "scripts/audio/music.gd": 6,
    "scripts/core/art.gd": 1,
@@ -41,7 +42,7 @@
    "scripts/town/favors.gd": 5,
    "scripts/town/festivals.gd": 8,
    "scripts/town/fortune.gd": 4,
-   "scripts/town/ledger.gd": 22,
+   "scripts/town/ledger.gd": 21,
    "scripts/town/moose_beaver.gd": 5,
    "scripts/town/shops.gd": 5,
    "scripts/town/talking.gd": 4,

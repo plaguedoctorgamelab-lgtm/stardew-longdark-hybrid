@@ -90,9 +90,9 @@ func row(p: String) -> Array:
 	# Closing time: Shop leaves the row once the shop is shut.
 	if counter != "" and g.shops.keeper(counter) == p and g.town.is_open(counter):
 		out.append({"id": "shop", "label": _t("ts_shop")})
-	elif p == "agnes":
+	elif g.town.marked(p, "archivist"):
 		out.append({"id": "research", "label": _t("ts_research")})
-	elif p == "esme" and g.fortune.open_now() and not g.in_town_room() and not g.fortune.read_today():
+	elif g.town.marked(p, "fortune_teller") and g.fortune.open_now() and not g.in_town_room() and not g.fortune.read_today():
 		out.append({"id": "reading", "label": _t("tt_reading")})
 	if not g.talking.gift_options(p).is_empty():
 		out.append({"id": "give", "label": _t("ts_give")})
@@ -160,7 +160,7 @@ func favor_action(p: String) -> Dictionary:
 		return {"id": str(o["id"]), "label": str(o["label"]), "favor": true}
 	# Hester's story errands: the book handed over.
 	if g.quill.errand_due(p):
-		return {"id": "errand", "label": _t("tt_errand_" + ("agnes" if p == "agnes" else "friend"), {"name": _first(p)}), "favor": true}
+		return {"id": "errand", "label": _t("tt_errand_" + ("returned" if g.town.marked(p, "archivist") else "friend"), {"name": _first(p)}), "favor": true}
 	return {}
 
 

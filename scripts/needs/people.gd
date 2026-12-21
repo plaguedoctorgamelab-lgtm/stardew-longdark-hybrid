@@ -289,7 +289,7 @@ func on_talk(person: String) -> Array[String]:
 		left_gifts.erase(person)
 		if l != "":
 			out.append(l)
-	if person == "wren" and not rare.has("lr_bench") and g.town.hearts(person) >= tuning.integer("people.bench_hearts") and int(g.pastimes.tries.get("sat_water", 0)) > 0:
+	if g.town.marked(person, "last_ranger_bench") and not rare.has("lr_bench") and g.town.hearts(person) >= tuning.integer("people.bench_hearts") and int(g.pastimes.tries.get("sat_water", 0)) > 0:
 		rare["lr_bench"] = g.clock.year
 		out.append(g.wellbeing.pick("last_ranger", "bench"))
 	return out
@@ -375,7 +375,7 @@ func friend_to_host() -> String:
 		if (g.wellbeing.today["contacts"] as Dictionary).has(p):
 			continue
 		# Town Talk Spec: Pip visits only before dusk.
-		if p == "pip" and Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute):
+		if g.town.marked(p, "child") and Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute):
 			continue
 		if g.town.hearts(p) > hi:
 			hi = g.town.hearts(p)

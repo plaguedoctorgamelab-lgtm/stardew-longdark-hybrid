@@ -4437,9 +4437,9 @@
     "string"
    ]
   },
-  "child": {
+  "flags": {
    "kinds": [
-    "bool"
+    "list"
    ]
   },
   "home": {

@@ -169,7 +169,7 @@ func why_not(person: String, activity: String, day: int, ignore: Dictionary = {}
 		var st_row: Dictionary = g.content.row("spend_time", person) if g.content.has("spend_time", person) else {}
 		if (st_row.get("busy_days", []) as Array).has(wd):
 			return "busy"
-		if person == "pip" and day == _day() and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - 60:
+		if g.town.marked(person, "child") and day == _day() and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - g.tuning.integer("slow.pip_trip_margin"):
 			return "past"
 		return ""
 	if day == _day() and g.clock.minute > at:

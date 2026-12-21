@@ -18,7 +18,12 @@ ratchet only ever tightens.
                        in data/tuning (0, 1, 2, -1, 0.5 and their floats aside;
                        drawing-only views aside)
 
-  (D2 is a fixed zero since O3c piece c3, and D1 since c4: not ratchets.)
+  O4c names_in_code  a townsperson's id written in a script ("wren"): what is
+                     special about someone is a flag in the people table
+                     (townsfolk.flags), read through Town.who / Town.marked
+
+  (D2 is a fixed zero since O3c piece c3, D1 since c4, and names_in_code since
+  O4c piece c3: not ratchets.)
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
 
@@ -36,8 +41,17 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "tests", "rule_baseline.json")
-RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code")
-RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6"}
+RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code", "names_in_code")
+RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6", "names_in_code": "O4c"}
+
+
+def townsfolk():
+    """The people table's ids: a script may not name one (O4c piece c3)."""
+    with open(os.path.join(ROOT, "data", "content", "townsfolk.json"), encoding="utf-8") as f:
+        return {str(r["id"]) for r in json.load(f)["rows"]}
+
+
+NAMES = townsfolk()
 
 HANDLES = r"(?:s\(\)|g|gs|session|_s|game)"
 SMALL = {"0", "1", "2", "-1", "0.0", "1.0", "2.0", "0.5", "-1.0", "0.25", "0.75"}
@@ -103,6 +117,8 @@ def scan_file(path, sysnames):
         if not s:
             continue
         where = "%s:%d" % (rel, no)
+        if any(t in NAMES for t in strings):
+            found["names_in_code"].append(where)
         if write_re.search(code) or mutate_re.search(code):
             found["owner_writes"].append(where)
         for m in emit_re.finditer(code):
@@ -149,6 +165,8 @@ func f() -> void:
 	changed.emit()
 	print("Some words for the lab")
 	var n := 1
+	if person == "wren":
+		pass
 """
 
 
@@ -199,7 +217,7 @@ def self_test():
         f.write(PLANTED)
     _, found = scan_file(path, ["park", "jobs"])
     lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
-    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6]}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
         return False
@@ -257,6 +275,11 @@ def main():
     writes = where["owner_writes"]
     if writes:
         print("rule scans FAILED: D1 is at zero since O3c c4, and a system writes another system's field (call a function of the field's owner):\n  " + "\n  ".join(writes[:10]))
+        return 1
+    # Names in code reached zero in O4c piece c3: a fixed limit too.
+    named = where["names_in_code"]
+    if named:
+        print("rule scans FAILED: a script names a townsperson (names in code is at zero since O4c c3; give them a flag in the people table and ask Town.who or Town.marked):\n  " + "\n  ".join(named[:10]))
         return 1
     size = session_size()
     if size:

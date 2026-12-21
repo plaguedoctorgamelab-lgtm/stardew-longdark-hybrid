@@ -250,7 +250,7 @@ static func person_node(session: GameSession, r: Dictionary) -> Node2D:
 		var c: Array = l[1]
 		spr.modulate = Color8(int(c[0]), int(c[1]), int(c[2]))
 		node.add_child(spr)
-	if bool(r.get("child", false)):
+	if (r.get("flags", []) as Array).has("child"):
 		node.scale = Vector2(0.85, 0.85)
 	return node
 

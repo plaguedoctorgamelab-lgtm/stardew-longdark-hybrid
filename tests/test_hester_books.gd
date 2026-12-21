@@ -418,7 +418,7 @@ func test_beats_wait_for_their_season(t: TestCase) -> void:
 	t.check(s.quill.errand_line("agnes").contains("Folder 9"), "Agnes files the note")
 	s.debug.skip_season()
 	_hearts(s, "hester", 6)
-	s.life.flags["hester_invited"] = true
+	s.life.set_flag("hester_invited")
 	s.quill.romancing = 1
 	t.check(s.life.ready("he_hester_6r") and not s.life.ready("he_hester_6"), "romancing: the romance ending of the evening")
 	s.life.play_through("he_hester_6r")

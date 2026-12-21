@@ -422,7 +422,7 @@ func test_tip_once(t: TestCase) -> void:
 	s.message.connect(func(m: String) -> void:
 		if m == s.content.text("tt_tip"):
 			shown[0] += 1)
-	s.talking.flags.erase("tip_tt")
+	s.facts.erase(Talking.FLAG + "tip_tt")
 	s.convo.end()
 	s.talking.sign_seen()
 	s.talking.sign_seen()

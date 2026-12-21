@@ -35,7 +35,7 @@ func enter_town() -> void:
 	g.talking.on_enter_town()
 	# Talking and Favors: the first time, the mayor is waiting by the sign.
 	if g.talking.maybe_welcome():
-		g.talking._chat("lyle")
+		g.talking._chat(g.town.who("mayor"))
 
 
 ## X at the park gate: through to town, or the road-closed sign before the
@@ -137,7 +137,7 @@ func _interact_town() -> void:
 	if door == Bookshop.PLACE and not g.town.is_open(door):
 		if g.quill.after_hours_ok():
 			enter_town_room(door)
-			if g.life.flags.has("hester_key"):
+			if g.life.has_flag("hester_key"):
 				g.tell(content.text("hq_key_late"))
 			return
 		if g.town.can_visit(Bookshop.FLAT):
@@ -172,7 +172,7 @@ func enter_town_room(place: String) -> void:
 	if place == Bookshop.PLACE:
 		g.quill.on_enter_shop()
 	# A parcel waiting on Dot's shelf: she calls out.
-	if place == GameSession.POST_OFFICE and not g.boards.parcels_waiting().is_empty() and g.shops.people_in(place).has("dot"):
+	if place == GameSession.POST_OFFICE and not g.boards.parcels_waiting().is_empty() and g.shops.people_in(place).has(g.town.who("postmaster")):
 		g.tell(content.text("po_one_for_you"))
 
 
@@ -380,7 +380,7 @@ func _ls_shop(q: Dictionary, o: String) -> String:
 			g.mb.tip()
 			return ""
 		"skillbooks":
-			g.talking._say("hester", g.quill.skill_pointer())
+			g.talking._say(g.quill.keeper(), g.quill.skill_pointer())
 			return "close"
 	return ""
 

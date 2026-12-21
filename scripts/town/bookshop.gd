@@ -69,6 +69,11 @@ func _week() -> int:
 	return _day() / 7
 
 
+## Who keeps the bookshop: the people table's bookseller (O4c c3).
+func keeper() -> String:
+	return s().town.who("bookseller")
+
+
 func tune(k: String) -> Variant:
 	return s().tuning.value("hester." + k)
 
@@ -320,7 +325,7 @@ func hester_extras() -> Array[String]:
 ## Asking someone about a book: Hester names every reader; a reader says
 ## how they felt; anyone else hasn't read it.
 func ask_book(person: String, book: String) -> String:
-	if person == "hester":
+	if s().town.marked(person, "bookseller"):
 		var parts := PackedStringArray([_t("hb_hester_names_rest", {"book": title(book)})])
 		for r: Dictionary in readers(book):
 			_name(book, str(r["person"]))
@@ -339,13 +344,13 @@ func ask_book(person: String, book: String) -> String:
 ## Returns {"text", "replies"}.
 func tell_book(person: String, book: String) -> Dictionary:
 	var g := s()
-	if person == "hester":
+	if g.town.marked(person, "bookseller"):
 		var last := {}
 		for r: Dictionary in readers(book):
 			if chats.has(book + ":" + str(r["person"])):
 				last = r
 		if last.is_empty():
-			return {"text": ask_book("hester", book)}
+			return {"text": ask_book(person, book)}
 		return {"text": _t("hb_after_" + str(last["feeling"]), {"name": g.shops.first_name(str(last["person"]))})}
 	var r := reader(book, person)
 	if r.is_empty():
@@ -381,7 +386,7 @@ func _maybe_lend(person: String, book: String) -> String:
 		var id := str(r["id"])
 		if id == book or str(r["genre"]) != gn or owned(id) or str(r.get("skill", "")) != "":
 			continue
-		if bool(r.get("for_children", false)) != (person == "pip"):
+		if bool(r.get("for_children", false)) != g.town.marked(person, "child"):
 			continue
 		pool.append(id)
 	if pool.is_empty():
@@ -475,20 +480,20 @@ func give_skill_book(person: String, book: String) -> String:
 
 ## A chat reply that says which way it's going.
 func on_reply_set(person: String, what: String) -> void:
-	if person != "hester":
+	if not s().town.marked(person, "bookseller"):
 		return
 	romancing = 1 if what == "romancing" else -1
 
 
 func is_romancing() -> bool:
-	return romancing > 0 or s().life.dating.has("hester")
+	return romancing > 0 or s().life.dating.has(keeper())
 
 
 ## Once the patter has slipped (romancing at six hearts, or dating), her
 ## "darling" lines are set aside with the ranger, only.
 func patter_off() -> bool:
 	var g := s()
-	return g.life.dating.has("hester") or (romancing > 0 and g.town.hearts("hester") >= 6)
+	return g.life.dating.has(keeper()) or (romancing > 0 and g.town.hearts(keeper()) >= 6)
 
 
 # --- hints that come true (spoilers) --------------------------------------------------------
@@ -504,9 +509,10 @@ func _possible(effect: String) -> bool:
 		"fog":
 			return true
 		"rosa_favor":
-			return g.town.met.has("rosa") and g.favors.ask_offer("rosa") != ""
+			var who := g.town.who("hint_favor")
+			return g.town.met.has(who) and g.favors.ask_offer(who) != ""
 		"teo_sings":
-			return g.town.met.has("teo")
+			return g.town.met.has(g.town.who("hint_sings"))
 		"still_lake":
 			return g.map.is_landmark_mapped("skull_lake")
 		"letter", "speech", "found_near_water":
@@ -518,7 +524,7 @@ func _possible(effect: String) -> bool:
 
 func _hint_ok_now() -> bool:
 	# Not before she knows the ranger a little.
-	if hint_week == _week() or s().town.hearts("hester") < 2:
+	if hint_week == _week() or s().town.hearts(keeper()) < 2:
 		return false
 	for id: String in hints:
 		if not bool(hints[id].get("done", false)):
@@ -602,7 +608,7 @@ func morning() -> Array[String]:
 	if h != "" and posmod(_day(), 7) == 3:
 		g.weather.set_today(["clear", "clear", "clear"] as Array[String])
 	# The Night of Unread Books: a paper crow brings the invitation.
-	if g.clock.season_name() == "autumn" and g.town.hearts("hester") >= 6 and g.life.seen.has("he_hester_4") and not g.life.flags.has("hester_invited"):
+	if g.clock.season_name() == "autumn" and g.town.hearts(keeper()) >= 6 and g.life.seen.has("he_hester_4") and not g.life.has_flag("hester_invited"):
 		g.life.set_flag("hester_invited")
 		g.park.add_morning_line(_t("hq_beat3_invite"))
 	return out
@@ -619,8 +625,9 @@ func update(delta: float) -> void:
 		return
 	if g.in_town and not g.in_town_room():
 		var h := _due("teo_sings")
-		if h != "" and g.town.people.has("teo") and g.town.shown("teo"):
-			var tp: Vector2 = g.town.people["teo"]["pos"]
+		var singer := g.town.who("hint_sings")
+		if h != "" and g.town.people.has(singer) and g.town.shown(singer):
+			var tp: Vector2 = g.town.people[singer]["pos"]
 			if g.town_pos.distance_to(tp) <= 6.0:
 				g.tell(_t("hq_hint_h4_sings"))
 				_done(h)
@@ -651,7 +658,7 @@ func update(delta: float) -> void:
 
 ## Rosa's favor comes true by itself: when she asks, the hint is done.
 func on_favor_offered(person: String) -> void:
-	if person == "rosa":
+	if s().town.marked(person, "hint_favor"):
 		var h := _due("rosa_favor")
 		if h == "":
 			for r: Dictionary in _hint_rows():
@@ -666,7 +673,7 @@ func on_favor_offered(person: String) -> void:
 ## favor step in their row).
 func errand_due(person: String) -> bool:
 	var g := s()
-	return (person == "agnes" and g.backpack.count("returned_book") > 0) or (g.backpack.count("unread_book") > 0 and person == best_friend())
+	return (g.town.marked(person, "archivist") and g.backpack.count("returned_book") > 0) or (g.backpack.count("unread_book") > 0 and person == best_friend())
 
 
 ## Talking to someone with one of Hester's errands in the pack: the returned
@@ -680,9 +687,9 @@ func register_actions(a: Actions) -> void:
 
 func errand_line(person: String) -> String:
 	var g := s()
-	if person == "agnes" and g.backpack.count("returned_book") > 0:
+	if g.town.marked(person, "archivist") and g.backpack.count("returned_book") > 0:
 		g.backpack.remove("returned_book", 1)
-		g.actions.do({"kind": "friendship", "person": "hester", "n": int(tune("returned_points"))}, {})
+		g.actions.do({"kind": "friendship", "person": keeper(), "n": int(tune("returned_points"))}, {})
 		g.life.set_flag("hester_returned")
 		return _t("hq_returned_agnes")
 	if g.backpack.count("unread_book") > 0 and person == best_friend():
@@ -703,7 +710,7 @@ func best_friend() -> String:
 	var last := -1
 	for r: Dictionary in g.content.rows("townsfolk"):
 		var p := str(r["id"])
-		if p == "hester" or not g.town.met.has(p):
+		if p == keeper() or not g.town.met.has(p):
 			continue
 		var h := g.town.points(p)
 		var t := int(g.town.talked_day.get(p, -1))
@@ -724,10 +731,10 @@ func on_beat(id: String) -> void:
 ## her evenings due.
 func after_hours_ok() -> bool:
 	var g := s()
-	if g.life.flags.has("hester_key"):
+	if g.life.has_flag("hester_key"):
 		return true
 	for r: Dictionary in g.content.rows("spoiler_heart_events"):
-		if str(r["person"]) == "hester" and bool(r.get("after_hours", false)) and g.life.ready(str(r["id"])) and g.life.time_ok(r, g.clock.minute):
+		if str(r["person"]) == keeper() and bool(r.get("after_hours", false)) and g.life.ready(str(r["id"])) and g.life.time_ok(r, g.clock.minute):
 			return true
 	return false
 

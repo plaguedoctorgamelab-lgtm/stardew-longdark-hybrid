@@ -89,7 +89,7 @@ func first_name(person: String) -> String:
 		return session().mb.staff_name(person)
 	if person == GROCER:
 		return content.text("grocer_name")
-	return str(content.row("townsfolk", person)["name"]).get_slice(" ", 0) if person != "lyle" else str(content.row("townsfolk", person)["name"])
+	return str(content.row("townsfolk", person)["name"]).get_slice(" ", 0) if not session().town.marked(person, "full_name") else str(content.row("townsfolk", person)["name"])
 
 
 # --- who is in a room ---------------------------------------------------------
@@ -429,7 +429,7 @@ func book_options() -> Array:
 	var out := []
 	for b: Dictionary in content.rows("books"):
 		# The town archive opens with Agnes's trust.
-		if b.has("needs") and not session().life.flags.has(str(b["needs"])):
+		if b.has("needs") and not session().life.has_flag(str(b["needs"])):
 			continue
 		out.append({"id": str(b["id"]), "label": content.text("book_line_read" if books_read.has(b["id"]) else "book_line", {"title": b["title"]})})
 	return out

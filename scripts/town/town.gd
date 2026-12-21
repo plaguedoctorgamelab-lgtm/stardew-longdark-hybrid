@@ -240,6 +240,31 @@ static func day_stops(c: ContentDB, person: String, day: String, wet: bool) -> A
 	return r["days"][day]
 
 
+## The people table's flags (O4c c3): what is special about someone (the
+## mayor, a child, who keeps the post office) is data, never a name in code.
+## Static, so Town check reads the same.
+static func flagged(c: ContentDB, person: String, flag: String) -> bool:
+	return c.has("townsfolk", person) and (c.row("townsfolk", person).get("flags", []) as Array).has(flag)
+
+
+## Who in the people table has a flag, or "".
+static func flag_holder(c: ContentDB, flag: String) -> String:
+	for r: Dictionary in c.rows("townsfolk"):
+		if (r.get("flags", []) as Array).has(flag):
+			return str(r["id"])
+	return ""
+
+
+## Whether a person has a flag in the people table.
+func marked(person: String, flag: String) -> bool:
+	return flagged(content, person, flag)
+
+
+## Who has a flag in the people table, or "".
+func who(flag: String) -> String:
+	return flag_holder(content, flag)
+
+
 static func stop_in(c: ContentDB, person: String, day: String, minute: int, wet: bool) -> Array:
 	var stops := day_stops(c, person, day, wet)
 	# After midnight (the day runs past 24:00) the day's last stop holds.
@@ -309,7 +334,7 @@ func _answer(person: String, minute: int) -> Dictionary:
 	if s.talking != null and not s.talking.trip.is_empty() and str(s.talking.trip.get("person", "")) == person:
 		return {"place": "park", "activity": "trip", "rule": "plan"}
 	# Phase 5b: Wren keeps the Percolator open late on full moons.
-	if person == "wren" and s.creatures != null and s.creatures.percolator_late(minute):
+	if s.creatures != null and s.shops.keepers_of("percolator").has(person) and s.creatures.percolator_late(minute):
 		return {"place": "percolator", "activity": "work", "rule": "plan"}
 	# 2. A wait: waved to (Town Talk Spec); they stay where they stand.
 	if s.ledger != null and minute == s.clock.minute and s.ledger.holding(person):
@@ -362,12 +387,12 @@ func _mood_answer(person: String, minute: int, st: Array) -> Dictionary:
 ## building they don't live or work in; Pip never out after dusk.
 func may_be(person: String, place: String, minute: int, activity: String = "") -> bool:
 	if place == "festival" or place == "park":
-		return person != "pip" or place != "park"
+		return not marked(person, "child") or place != "park"
 	if not content.has("places", place):
 		return false
 	var r := content.row("places", place)
 	var kind := str(r.get("kind", "outdoor"))
-	if person == "pip" and kind != "home" and minute >= 720 and Daylight.is_night(tuning, session().clock.season_name(), minute):
+	if marked(person, "child") and kind != "home" and minute >= 720 and Daylight.is_night(tuning, session().clock.season_name(), minute):
 		return false
 	if kind == "outdoor" or kind == "sight":
 		return true
@@ -988,7 +1013,7 @@ func line_fits(person: String, r: Dictionary) -> bool:
 		return false
 	if bool(r.get("not_dating", false)) and s.life.dating.has(person):
 		return false
-	if bool(r.get("patter", false)) and person == "hester" and s.quill.patter_off():
+	if bool(r.get("patter", false)) and marked(person, "bookseller") and s.quill.patter_off():
 		return false
 	if r.has("partner") and not s.life.dating.has(str(r["partner"])):
 		return false

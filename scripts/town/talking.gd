@@ -15,6 +15,7 @@ extends RefCounted
 ##   The Humdrum Gazette: a weekly page on Sundays.
 ##   Park visitors: a wave, and a ranger question or two.
 
+const FLAG := "talk:"   # the town talk's flags in Facts (O4c c3)
 var _s: WeakRef
 var topics: Dictionary = {}        # topic id -> day it joined the notebook
 var stories: Dictionary = {}       # story id -> day earned
@@ -28,7 +29,6 @@ var visitors_week: Dictionary = {"waves": 0, "good": 0}
 var party_q: Dictionary = {}       # party id -> question id, or "" once asked
 var _q_told: Dictionary = {}       # party id -> true once they've said they have a question
 var _q_wait: float = 0.0
-var flags: Dictionary = {}         # what the ranger has done that makes a story: lost_found, friend, book
 var first_snow: Dictionary = {}    # year -> the day of that winter's first snow
 var rng := RandomNumberGenerator.new()
 
@@ -87,7 +87,7 @@ func topic_name(id: String) -> String:
 
 ## The condition heads talk owns (D3: read by session.conditions).
 func register_conditions(c: Conditions) -> void:
-	c.register("talk", "talking", func(a: String) -> bool: return flags.has(a))
+	c.register("talk", "talking", func(a: String) -> bool: return has_flag(a))
 	c.register("topic", "talking", func(a: String) -> bool: return topics.has(a))
 	# A topic only ever given by someone, never by itself.
 	c.register("given", "talking", func(_a: String) -> bool: return false)
@@ -204,7 +204,7 @@ func add_circle(topic: String, person: String) -> void:
 	rng.seed = hash([g.seed_value, topic, person])
 	# Pip is often in the wrong place, and now and then exactly right.
 	var off := Vector2.from_angle(rng.randf() * TAU) * rad * rng.randf_range(0.3, 0.75)
-	if person == "pip" and rng.randf() < 0.5:
+	if g.town.marked(person, "wanders") and rng.randf() < 0.5:
 		off = Vector2.from_angle(rng.randf() * TAU) * rad * 1.6
 	var c := {"who": person, "x": at.x + off.x, "y": at.y + off.y, "r": rad}
 	list.append(c)
@@ -412,9 +412,9 @@ func morning() -> void:
 		first_snow[str(g.clock.year)] = _day()
 	for p: String in g.town.met:
 		if g.town.hearts(p) >= g.tuning.integer("people.friend_hearts"):
-			flags["friend"] = true
+			set_flag("friend")
 	if not g.pastimes.finished_books.is_empty():
-		flags["book"] = true
+		set_flag("book")
 	update_topics()
 	update_stories()
 	if g.clock.weekday() != g.tuning.integer("talk.gazette_weekday") or not g.town_open:
@@ -435,8 +435,8 @@ func morning() -> void:
 				items.append(line)
 	# Hester and Books: a special item the week it comes (the library renamed).
 	for r: Dictionary in g.content.rows("gazette"):
-		if str(r["kind"]) == "special" and not flags.has("gz:" + str(r["id"])):
-			flags["gz:" + str(r["id"])] = true
+		if str(r["kind"]) == "special" and not has_flag("gz:" + str(r["id"])):
+			set_flag("gz:" + str(r["id"]))
 			if head != "":
 				items.insert(0, head)
 			head = str(r["text"])
@@ -591,7 +591,7 @@ func to_dict() -> Dictionary:
 	return {"topics": topics.duplicate(), "stories": stories.duplicate(),
 		"news": news.duplicate(true), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
-		"flags": flags.keys(), "first_snow": first_snow.duplicate()}
+		"first_snow": first_snow.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -611,9 +611,9 @@ func from_dict(d: Dictionary) -> void:
 	var vw: Dictionary = d.get("visitors_week", {})
 	visitors_week = {"waves": int(vw.get("waves", 0)), "good": int(vw.get("good", 0))}
 	party_q = {}
-	flags = {}
+	# O4c c3: the town's flags are facts ("talk:" ones); an older save's come in.
 	for k: Variant in d.get("flags", []):
-		flags[str(k)] = true
+		set_flag(str(k))
 	first_snow = {}
 	for k: String in d.get("first_snow", {}):
 		first_snow[k] = int(d["first_snow"][k])
@@ -636,9 +636,13 @@ func take_gazette() -> bool:
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
 
-## Something the ranger did that makes a story.
+## Something the ranger did that makes a story, kept as a fact (O4c c3).
 func set_flag(key: String) -> void:
-	flags[key] = true
+	s().facts.put(FLAG + key, true)
+
+
+func has_flag(key: String) -> bool:
+	return s().facts.has(FLAG + key)
 
 
 # === Meeting people (O4b b3: folded in from meeting.gd) ====================
@@ -803,18 +807,19 @@ func maybe_welcome() -> bool:
 	if welcomed or not g.town_open:
 		return false
 	welcomed = true
-	if not g.town.people.has("lyle"):
+	var mayor := g.town.who("mayor")
+	if not g.town.people.has(mayor):
 		g.town.place_everyone()
-	g.town.stand("lyle", g.town_pos + Vector2(1.2, -0.4))
-	g.ledger.wait_until("lyle", now() + g.tuning.integer("meet.wave_wait_minutes"))
-	_face_ranger("lyle")
+	g.town.stand(mayor, g.town_pos + Vector2(1.2, -0.4))
+	g.ledger.wait_until(mayor, now() + g.tuning.integer("meet.wave_wait_minutes"))
+	_face_ranger(mayor)
 	return true
 
 
 ## The text of someone's introduction, if this is the first meeting.
 func intro_line(p: String) -> String:
 	var g := s()
-	if p == "lyle" and not g.town.met.has("lyle"):
+	if g.town.marked(p, "mayor") and not g.town.met.has(p):
 		return _t("meet_welcome_lyle")
 	return ""
 
@@ -837,10 +842,10 @@ func next_intro() -> Dictionary:
 	var r := g.content.row("introductions", p)
 	if str(intro["step"]) == "name":
 		intro["step"] = "token"
-		if g.ranger_name != "" and p != "esme":
+		if g.ranger_name != "" and not g.town.marked(p, "knows_name"):
 			return {"kind": "intro_name:" + p, "title": _t(str(r.get("ask_name", "meet_ask_name")), {"name": _first(p)}),
 				"options": [{"id": "first", "label": _t("meet_name_first", {"first": g.ranger_name})}, {"id": "ranger", "label": _t("meet_name_ranger")}]}
-		call_name[p] = "first" if p == "esme" and g.ranger_name != "" else "ranger"
+		call_name[p] = "first" if g.town.marked(p, "knows_name") and g.ranger_name != "" else "ranger"
 	intro = {}
 	welcome_due = p
 	return {}
@@ -869,7 +874,7 @@ func finish_meeting(p: String) -> String:
 		if str(tk.get("flag", "")) == "cubby_key":
 			g.favors.give_cubby_key()
 	g.town.befriend(p, "introduction")
-	if p == "lyle" and not whos_who:
+	if g.town.marked(p, "mayor") and not whos_who:
 		whos_who = true
 		parts.append(_t("meet_whos_who_given"))
 	return "\n\n".join(parts)
@@ -1161,7 +1166,7 @@ func on_enter_park() -> String:
 		var company := str(pl["activity"]).begins_with("favor:") and str(pl.get("site", "")) != ""
 		if (str(pl["activity"]) == "park_trip" or company) and int(pl["day"]) == _day() and str(pl["state"]) == "booked":
 			var p := str(pl["person"])
-			if p == "pip" and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - g.tuning.integer("slow.pip_trip_margin"):
+			if g.town.marked(p, "child") and g.clock.minute >= g.tuning.integer("slow.pip_home_by") - g.tuning.integer("slow.pip_trip_margin"):
 				continue
 			g.ledger.drop(pl)
 			trip = {"person": p, "site": str(pl["site"]), "crumbs": [], "day": _day()}
@@ -1183,9 +1188,9 @@ func update_trip() -> String:
 		crumbs.append(here)
 		while crumbs.size() > g.tuning.integer("slow.crumbs_kept"):
 			crumbs.pop_front()
-	if g.current_weather() in ["storm", "blizzard"] or (p == "pip" and g.clock.minute >= g.tuning.integer("slow.pip_home_by")):
+	if g.current_weather() in ["storm", "blizzard"] or (g.town.marked(p, "child") and g.clock.minute >= g.tuning.integer("slow.pip_home_by")):
 		trip = {}
-		return _t("trip_weather" if p != "pip" else "trip_pip_home", {"name": _first(p)})
+		return _t("trip_pip_home" if g.town.marked(p, "child") else "trip_weather", {"name": _first(p)})
 	if not scene.is_empty():
 		return ""
 	var at := target_pos()
@@ -1323,7 +1328,7 @@ func call_in(story: String) -> String:
 ## Saturday: Wren mentions the best bits of a missed Hour.
 func missed_hour_line(person: String) -> String:
 	var g := s()
-	if person != "wren" or g.clock.weekday() != g.tuning.integer("slow.hour_weekday") + 1:
+	if not g.town.marked(person, "hour_host") or g.clock.weekday() != g.tuning.integer("slow.hour_weekday") + 1:
 		return ""
 	if hour_heard == week() or said_missed_hour == week():
 		return ""
@@ -1416,7 +1421,7 @@ func _talk_to(person: String, _talk_only: bool = false) -> void:
 		g.convo.end()
 	# Town Talk Spec: Dot's introduction and the cubby key happen only at
 	# her own counter; met anywhere else, she says where to find her.
-	if person == "dot" and not g.town.met.has(person) and g.town_inside != GameSession.POST_OFFICE:
+	if g.town.marked(person, "postmaster") and not g.town.met.has(person) and g.town_inside != GameSession.POST_OFFICE:
 		_say(person, g.content.text("tt_dot_at_counter"), "happy")
 		return
 	if not g.content.has("townsfolk", person) or not g.town.met.has(person) or MooseBeaver.is_staff(person) or person == "gord":
@@ -1490,7 +1495,7 @@ func _talk_today(person: String) -> void:
 			# Book talk is Hester's chat: who else read it, one more a day.
 			# M0 fix 2: typed both ways (an untyped [] here stopped the talk).
 			var book: Array[String] = []
-			if person == "hester":
+			if g.town.marked(person, "bookseller"):
 				book = g.quill.hester_extras()
 			if not book.is_empty():
 				talk["text"] = book[0]
@@ -1902,7 +1907,7 @@ func after_talk() -> void:
 ## tip, once per save.
 func sign_seen() -> void:
 	var g := s()
-	if flags.has("tip_tt") or g.convo.active() or ui_busy:
+	if has_flag("tip_tt") or g.convo.active() or ui_busy:
 		return
 	set_flag("tip_tt")
 	g.tell(g.content.text("tt_tip"))
@@ -2042,7 +2047,7 @@ func _give_bouquet(person: String) -> void:
 	var g := s()
 	var key := g.life.give_bouquet(person)
 	# Hester and Books: after the longest night, Hester doesn't deflect.
-	if key == "romance_accept" and person == "hester" and g.life.flags.has("hester_ready"):
+	if key == "romance_accept" and g.town.marked(person, "bookseller") and g.life.has_flag("hester_ready"):
 		key = "hq_bouquet_ready"
 	if key != "":
 		g.tell(g.content.text(key, {"name": g.shops.first_name(person)}))
@@ -2109,7 +2114,7 @@ func _ch_research(_q: Dictionary, o: String) -> void:
 	if o == "" and g.convo.active():
 		cancel_talk()
 	if o != "":
-		_say("agnes", g.archive.ask(o))
+		_say(g.town.who("archivist"), g.archive.ask(o))
 
 
 func _ch_gift(q: Dictionary, o: String) -> void:
