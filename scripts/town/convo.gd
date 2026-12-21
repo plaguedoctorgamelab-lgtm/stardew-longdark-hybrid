@@ -1,20 +1,15 @@
 class_name Convo
 extends RefCounted
-## Dialog Rework Spec (0.10.27): how a conversation plays. Everything the
-## Talking and Favors Spec built stays underneath (topics, favors, hearts,
-## Spend time, the grapevine); this decides what shows, and when.
+## Dialog Rework Spec (0.10.27), the parts Town Talk keeps (D9): what a
+## conversation shows, and when.
 ##   They speak first: a right-click never opens a menu.
-##   The row: at most three choices. A favor or job action first and
-##     highlighted; Ask about…; one situational choice (Tell, Got a minute?,
-##     Invite…) or Bye. Answers come back to the row.
-##   Ask about: three lines, never more: the best topic, "Seen anything odd
-##     lately?" and "Something else…" (the notebook's Topics page).
+##   The row: Town Talk's four at most, a favor or job action first and
+##     highlighted. Answers come back to the row.
 ##   Replies: two answers, the light one first and highlighted.
 ##   One real chat a day; later talks get a short "again" line.
-##   Balloons: wave answers, passing hellos, calls and overheard chatter
-##     float over heads, out in the world, and never need a press.
+##   Balloons: wave answers float over heads, out in the world, and never
+##     need a press.
 
-const MAX_CHOICES := 3   # a list in the talk box: three at most
 const ROW_SLOTS := 4     # Town Talk Spec: the row never grows past four
 
 var _s: WeakRef
@@ -22,7 +17,7 @@ var person: String = ""            # who the ranger is talking to, or ""
 var used: Dictionary = {}          # this conversation's used-up choices
 var last_line: String = ""         # what they last said, shown over the row
 var counter: String = ""           # 0.10.36: the shop whose counter this talk is at, or ""
-var balloons: Array = []           # [{who, text, born, life, call}] (born: seconds of play)
+var balloons: Array = []           # [{who, text, born, life}] (born: seconds of play)
 var _clock: float = 0.0            # seconds of play, for balloons
 var rng := RandomNumberGenerator.new()
 
@@ -105,19 +100,6 @@ func row(p: String) -> Array:
 		out.append({"id": "give", "label": _t("ts_give")})
 	out.append({"id": "bye", "label": _t("dr_bye"), "default": fav.is_empty()})
 	return out.slice(0, ROW_SLOTS)
-
-
-## Exactly one highlighted: the one marked, else the first.
-static func _one_default(opts: Array, cap: int = MAX_CHOICES) -> Array:
-	var found := false
-	for o: Dictionary in opts:
-		if bool(o.get("default", false)) and not found:
-			found = true
-		else:
-			o.erase("default")
-	if not found and not opts.is_empty():
-		(opts[0] as Dictionary)["default"] = true
-	return opts.slice(0, cap)
 
 
 ## The one thing that moves a favor or job on with this person, or {}.
@@ -255,7 +237,7 @@ func spend_options(p: String, beat: int) -> Array:
 # --- balloons ---------------------------------------------------------------------------------
 
 ## A quick line floats over someone's head and fades. Cut to the length.
-func balloon(who: String, text: String, call: bool = false) -> void:
+func balloon(who: String, text: String) -> void:
 	if who == "" or text == "":
 		return
 	text = text.strip_edges()
@@ -264,7 +246,7 @@ func balloon(who: String, text: String, call: bool = false) -> void:
 		text = text.substr(0, most - 1).strip_edges() + "…"
 	balloons = balloons.filter(func(b: Dictionary) -> bool: return str(b["who"]) != who)
 	var life := float(tune("balloon_seconds")) + float(tune("balloon_per_word")) * float(text.split(" ").size())
-	balloons.append({"who": who, "text": text, "born": _clock, "life": life, "call": call})
+	balloons.append({"who": who, "text": text, "born": _clock, "life": life})
 
 
 ## A line from balloon_lines (kind: wave, hello, call, later, busy).
@@ -281,11 +263,11 @@ func balloon_line(p: String, kind: String) -> String:
 	return _fill(str(fit[rng.randi() % fit.size()]["text"]), p)
 
 
-## Balloons showing now: [{who, text, call, age}].
+## Balloons showing now: [{who, text, age, life}].
 func shown_balloons() -> Array:
 	var out := []
 	for b: Dictionary in balloons:
-		out.append({"who": b["who"], "text": b["text"], "call": b["call"], "age": _clock - float(b["born"]), "life": b["life"]})
+		out.append({"who": b["who"], "text": b["text"], "age": _clock - float(b["born"]), "life": b["life"]})
 	return out
 
 

@@ -90,14 +90,12 @@ func test_a_closed_day_is_never_offered(t: TestCase) -> void:
 	s.clock.minute = 360
 	var day := s.clock.absolute_day()
 	t.equal(s.ledger.why_not("wren", "supper", day), "closed", "supper on Casa Luna's closed day doesn't work")
-	var said := s.slow.invite("wren", "supper", 0)
-	t.equal(int(s.ledger.plans[0]["day"]), day + 1, "Wren suggests the next day that does")
-	t.check(said.contains("Tuesday") or said.contains("tomorrow") or said.contains("shut"), "in her own voice: %s" % said)
-	var opts := s.visit.invite_days("wren", "supper")
-	t.check(not opts.any(func(o: Dictionary) -> bool: return str(o["id"]) == "0"), "today isn't on the menu")
+	t.equal(s.ledger.next_good_day("wren", "supper", day), day + 1, "the next day that works is the next one")
 
 
-func test_a_storm_moves_a_plan_to_the_rangers_face(t: TestCase) -> void:
+## O4a a1, T6: a plan that can't happen moves itself, with a note (Town
+## Talk Spec), as a company favor's does; it no longer waits for an answer.
+func test_a_storm_moves_a_plan_with_a_note(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.clock.day = 2
 	s.clock.minute = 360
@@ -106,14 +104,16 @@ func test_a_storm_moves_a_plan_to_the_rangers_face(t: TestCase) -> void:
 	s.ledger.book("wren", "supper", day, "casa_luna", 1110)
 	s.weather.today = ["storm", "storm", "storm"] as Array[String]
 	s.town.changed()
-	s.ledger.recheck(true)
-	var mv := s.ledger.moving("wren")
-	t.check(not mv.is_empty(), "the storm moves Wren's supper")
-	t.check(int(mv["offer_day"]) > day, "to another day")
-	t.check(s.ledger.move_line(mv).contains("storm"), "and she says why: %s" % s.ledger.move_line(mv))
+	var said := []
+	s.message.connect(func(m: String) -> void: said.append(m))
+	var letters := s.park.letters.size()
 	var before := s.town.points("wren")
-	t.check(s.ledger.answer_move("wren", true) != "", "the ranger takes the new day")
-	t.equal(str(s.ledger.plans.filter(func(p: Dictionary) -> bool: return str(p["person"]) == "wren")[0]["state"]), "booked", "booked again")
+	s.ledger.recheck(true)
+	var mv: Array = s.ledger.plans.filter(func(p: Dictionary) -> bool: return str(p["person"]) == "wren")
+	t.equal(mv.size(), 1, "Wren's supper is still a plan")
+	t.check(int(mv[0]["day"]) > day and str(mv[0]["state"]) == "booked", "moved to another day, booked")
+	t.check(said.any(func(m: String) -> bool: return m.contains("storm")), "a short line says why: %s" % [said])
+	t.equal(s.park.letters.size(), letters + 1, "and she leaves a note")
 	t.equal(s.town.points("wren"), before, "no friendship lost")
 
 
@@ -276,7 +276,7 @@ func test_marks_saves_convert_and_play_cleanly(t: TestCase) -> void:
 		TownCheck._check_moment(s, errs)
 		t.equal(errs.size(), 0, "%s: everyone at their answer (%s)" % [f, errs.slice(0, 2)])
 		s.slow.morning()
-		t.check(s.ledger.plans.all(func(p: Dictionary) -> bool: return str(p["state"]) in ["booked", "moving"]), "%s: its plans re-checked" % f)
+		t.check(s.ledger.plans.all(func(p: Dictionary) -> bool: return str(p["state"]) == "booked"), "%s: its plans re-checked" % f)
 		var round := TestCase.new_session()
 		round.from_dict(s.to_dict())
 		t.equal(round.ledger.plans.size(), s.ledger.plans.size(), "%s: and saved again" % f)

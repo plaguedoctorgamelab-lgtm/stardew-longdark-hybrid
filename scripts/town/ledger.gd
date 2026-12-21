@@ -196,8 +196,7 @@ func next_good_day(person: String, activity: String, from: int, ignore: Dictiona
 
 
 ## Each morning and an hour before: plans that can no longer happen are
-## moved. The person comes to say so (a heart sign), or, with the ranger in
-## the park, leaves a note at the station.
+## moved, and the person leaves a note (Town Talk Spec).
 func recheck(force: bool = false) -> void:
 	var g := s()
 	var before := g.tuning.integer("town_engine.recheck_before")
@@ -213,16 +212,25 @@ func recheck(force: bool = false) -> void:
 	_last_check = _day()
 
 
+## A plan that can't happen moves to the next good day, as a company
+## favor's does (O4a a1, T6: it used to wait for an answer nothing could
+## give). With no good day it is let go. Either way the person leaves a
+## note, and a short line says so; no sign is raised.
 func _move(pl: Dictionary, why: String) -> void:
 	var g := s()
 	var nd := next_good_day(str(pl["person"]), str(pl["activity"]), _day() + 1, pl)
-	pl["state"] = "moving"
 	pl["why"] = why
 	pl["offer_day"] = nd
-	g.town.changed()
-	if not g.in_town:
-		var p := str(pl["person"])
-		g.people._post(_t("te_plan_note", {"name": _first(p), "line": move_line(pl)}), "te_note_sign")
+	var line := _t("te_plan_note", {"name": _first(str(pl["person"])), "line": move_line(pl)})
+	pl.erase("why")
+	pl.erase("offer_day")
+	if nd >= 0:
+		pl["day"] = nd
+		g.town.changed()
+	else:
+		drop(pl)
+	g.tell(line)
+	g.people._post(line, "te_note_sign")
 
 
 ## What they say about a plan that has to move, in their own voice.
@@ -255,31 +263,6 @@ func day_name(day: int) -> String:
 	if day == _day() + 1:
 		return _t("te_tomorrow")
 	return _t("day_" + Town.DAYS[posmod(day, 7)])
-
-
-## A plan of theirs waiting to be moved, or {}.
-func moving(person: String) -> Dictionary:
-	for pl: Dictionary in plans:
-		if str(pl["person"]) == person and str(pl["state"]) == "moving":
-			return pl
-	return {}
-
-
-## The ranger's answer to a moved plan: take the new day, or let it go.
-## No friendship is lost either way.
-func answer_move(person: String, yes: bool) -> String:
-	var pl := moving(person)
-	if pl.is_empty():
-		return ""
-	var nd := int(pl.get("offer_day", -1))
-	if yes and nd >= 0:
-		pl["day"] = nd
-		pl["state"] = "booked"
-		pl.erase("why")
-		s().town.changed()
-		return _t("te_move_yes", {"name": _first(person), "day": day_name(nd)})
-	drop(pl)
-	return _t("te_move_no", {"name": _first(person)})
 
 
 # --- what each person knows -------------------------------------------------------------
@@ -353,12 +336,6 @@ func fresh_days(event_kind: String) -> int:
 
 # --- each person's list (Town Talk Spec) ---------------------------------------------------
 
-## What someone has to tell the ranger, worked out fresh whenever asked, in
-## the spec's fixed order: a favor ask, thanks, a favor reminder, big news,
-## ordinary chat. Only the top item is ever delivered, one a day. The "!"
-## sign is read from this list too, so the sign and the first line can never
-## disagree.
-const LIST_ORDER := ["favor_ask", "thanks", "reminder", "news", "chat"]
 var thanks_due: Dictionary = {}   # person -> true: a favor of theirs finished away from them
 
 

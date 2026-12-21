@@ -91,7 +91,7 @@ func open(choice_kind: String, title: String, options: Array, stay_open: bool = 
 	kind = choice_kind
 	_stay_open = stay_open
 	person = person_of(choice_kind)
-	_rows_wanted = maxi(3, options.size()) if choice_kind.begins_with("row:") or choice_kind.begins_with("spendm:") or choice_kind.begins_with("askl:") else 3
+	_rows_wanted = maxi(3, options.size()) if choice_kind.begins_with("row:") else 3
 	_layout(person != "")
 	title_label.text = title
 	hint_label.text = session.content.text("ui_craft_hint" if stay_open else "ui_close_hint")
@@ -109,11 +109,10 @@ func person_of(choice_kind: String) -> String:
 	return p if session.content.has("townsfolk", p) or p == Shops.GROCER else ""
 
 
-const TALK_KINDS := ["grocer", "talk", "ask", "tell", "gift", "invite", "invday", "reply", "intro_name", "intro_q", "spend",
-	"row", "askl", "favask", "spendlater", "invl", "invok", "move", "spendm"]
+const TALK_KINDS := ["grocer", "talk", "gift", "reply", "intro_name", "spend", "row", "favask"]
 
 
-var _rows_wanted: int = 3   # 0.10.36: the talk row can hold up to five
+var _rows_wanted: int = 3   # the talk row grows to Town Talk's four
 
 
 func _layout(talk: bool) -> void:

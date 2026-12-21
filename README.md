@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.39 (20 December 2026): O4a piece a1: the old talk rules' leftovers retired (D9) (M1)
+
+Talk plays as before, with one change: a plan that can't happen (a storm, a closed day) now moves itself to the next good day and leaves a note, instead of waiting for an answer nothing could give (T6). Only plans from older saves can still hit it.
+
+- Deleted, as D9 asks (retired code is not kept for tests): the six-choice talk menu and the long Ask list (T1), Tell about (T3), asking from the notebook's Topics page (T4), "Got a minute?" and invitations from talk (T5), the stuck moved-plan answer (T6), the introduction's personal question and the taste it seeded for Hester (T10), the four "walking over" tuning values (T11), the news sign's day (T12), memory lines (T16), call balloons (T21), the three-choice cap and the retired talk kinds in the choice screen (T22), and the old queue order (T24).
+- Four tables nothing read are gone (`ranger_memory`, `overheard_chatter`, `invite_first`, `row_choices`: 113 tables to 109), and eight tuning values nothing read.
+- D9's check: `tests/test_o4_retired_talk.gd` lists every retired function, field, table, tuning value and talk kind, and finds none left (it failed first). The old tests of retired rules were changed or deleted, not kept; three old support scripts for retired screens deleted.
+- Kept, because Town Talk uses them: a favor's question in the talk row, Spend time scenes and park trips (company favors), stories (the Humdrum Hour). Rule scans: numbers in code 702 to 692.
+
 ### 0.11.38 (20 December 2026): a held site job's notice says it waits (#199) (M1)
 
 - **#199** (Mark said yes, 20 Dec): when the first week's cap holds a site's job, the site's notice post says so: "Your clipboard is full this first week. This job comes once one of yours is done, or on day 8." Once it arrives, the line goes.

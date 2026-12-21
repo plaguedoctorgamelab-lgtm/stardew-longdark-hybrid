@@ -152,11 +152,6 @@ func _ready() -> void:
 		dialog_name.text = str(talk["name"])
 		_show_dialog("talk", str(talk["text"]))
 		dialog_hearts.visible = with_hearts)
-	session.topics_for_asking.connect(func(person: String) -> void:
-		social_screen.open_asking(person))
-	social_screen.topic_picked.connect(func(person: String, topic: String) -> void:
-		social_screen.close()
-		session.visit.ask_from_notebook(person, topic))
 	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.waved.connect(func() -> void: ranger.wave())
 	session.pickup_toast.connect(func(item: String, n: int) -> void:

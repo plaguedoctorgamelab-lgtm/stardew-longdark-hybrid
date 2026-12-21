@@ -10,7 +10,7 @@ extends Control
 const PAD := Vector2(4, 2)
 const FONT_SIZE := 7
 
-var _shown: Array = []   # [{who, text, call, age, life, at}] this frame
+var _shown: Array = []   # [{who, text, age, life, at}] this frame
 
 
 func _init() -> void:
@@ -49,11 +49,7 @@ func _draw() -> void:
 		var at: Vector2 = b["at"]
 		var age := float(b["age"])
 		var life := float(b["life"])
-		# A call bounces for its first moments.
-		var lift := 0.0
-		if bool(b["call"]) and age < 1.2:
-			lift = absf(sin(age * 9.0)) * 3.0 * (1.2 - age)
-		var r := Rect2(Vector2(roundf(at.x - w / 2.0), roundf(at.y - h - 4.0 - lift)), Vector2(w, h))
+		var r := Rect2(Vector2(roundf(at.x - w / 2.0), roundf(at.y - h - 4.0)), Vector2(w, h))
 		r.position.x = clampf(r.position.x, 2.0, size.x - w - 2.0)
 		var lifted := false
 		var moved := true

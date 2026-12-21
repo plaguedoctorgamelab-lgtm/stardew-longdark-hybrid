@@ -28,7 +28,6 @@ signal tool_landed(tool: String, tile: Vector2i, kind: String)
 signal town_changed(in_town: bool)
 ## A townsperson spoke: {"person", "name", "text", "hearts"}.
 signal townsperson_spoke(talk: Dictionary)
-signal topics_for_asking(person: String)   # Dialog Rework: "Something else…" opens the notebook's Topics page to ask from
 ## What the ranger wears changed: the views redraw the ranger.
 signal clothes_changed
 ## Phase 4b: a heart event starts (ScenePlayer plays it), and Esme's cards.

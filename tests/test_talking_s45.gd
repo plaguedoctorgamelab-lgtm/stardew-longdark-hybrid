@@ -25,13 +25,12 @@ func _hearts(s: GameSession, p: String, h: int) -> void:
 # --- Spend time with -------------------------------------------------------------------
 
 
-func test_deeper_at_their_best_setting_and_busy_people_name_a_time(t: TestCase) -> void:
+## O4a a1: "Got a minute?" from talk is retired (T5); a Spend time scene
+## (a company favor's) still goes deeper at their best setting.
+func test_deeper_at_their_best_setting(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	_weekday(s, 1, 700)
-	var said := s.slow.ask_time("rosa")
-	t.check(said != "", "Rosa in the lunch rush names a time instead: %s" % said)
-	t.equal(s.slow.plans.size(), 1, "and it goes on the calendar")
 	s.clock.minute = 1290
 	s.visit.enter_town_room("casa_luna")
 	t.check(s.slow.at_best("rosa"), "after the dinner rush at Casa Luna is her best setting")
@@ -49,10 +48,10 @@ func test_park_trips(t: TestCase) -> void:
 	_town(s)
 	_hearts(s, "pip", 6)
 	_hearts(s, "marge", 6)
-	t.equal(s.slow.trip_sites("pip"), ["forest_edge"], "Pip goes no further than the forest edge")
-	t.check(s.slow.invite_options("marge").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("park_trip:")), "from 6 hearts, a park trip")
 	_weekday(s, 0, 600)
-	s.slow.invite("pip", "park_trip:forest_edge", 0)
+	# O4a a1: trips are no longer offered from talk (T5); a booked trip
+	# (a company favor's, or one from an older save) still plays.
+	s.ledger.book("pip", "park_trip", s.clock.absolute_day(), "", 600, "forest_edge")
 	s.visit.leave_town()
 	t.equal(str(s.slow.trip.get("person", "")), "pip", "the trip starts at the gate")
 	s.clock.minute = s.tuning.integer("slow.pip_home_by")

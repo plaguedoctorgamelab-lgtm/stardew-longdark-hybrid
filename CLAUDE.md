@@ -21,6 +21,7 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 - All tests (data, bake, wiki, Godot headless; about 15 min): `python tools/run_tests.py`. One file: `python tools/run_tests.py <filter>`.
 - Data check only: `python -I tools/check_data.py`
 - Rule scans (D1, D2, D6 as a ratchet: counts may only go down): `python -I tools/check_rules.py`; `--list <rule>` shows where; `--update` once a count has gone down.
+- If `run_tests.py` hangs, a script probably fails to parse: run `C:\Godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . -s tests/run_tests.gd -- <filter>` with a timeout to see the first Parse Error (O4a a1, 20 Dec).
 - Year-one simulation: `python tools/run_tests.py test_year_one` (in the full run; every M1 overhaul must pass it).
 - Commits are checked by `.githooks/pre-commit` (`git config core.hooksPath .githooks`): fast checks always; a commit that changes the game needs a full run that passed on exactly those files. Never `--no-verify`.
 - Wiki: `python tools/gen_wiki.py`, checked by `tools/check_wiki.py`

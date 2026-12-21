@@ -170,15 +170,11 @@ func _shuffle(a: Array) -> void:
 		a[j] = t
 
 
-## How much the ranger likes each genre: the introduction answer, then each
-## book finished.
+## How much the ranger likes each genre: each book finished. (The
+## introduction's question that seeded it is retired: O4a a1, T10.)
 func taste() -> Dictionary:
 	var g := s()
 	var w := {}
-	var ans := str(g.meet.answers.get("hester", ""))
-	var seeds: Dictionary = g.content.row("hester_stock_rules", "intro_taste")["answers"]
-	if seeds.has(ans):
-		w[str(seeds[ans])] = float(tune("taste_intro_weight"))
 	for b: String in g.pastimes.finished_books:
 		var gn := str(row(b).get("genre", ""))
 		if gn != "":

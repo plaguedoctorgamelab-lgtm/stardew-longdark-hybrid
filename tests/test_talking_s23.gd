@@ -106,24 +106,15 @@ func test_weather_moods(t: TestCase) -> void:
 
 # --- stage 3: talking ----------------------------------------------------------------------
 
-func test_the_talk_menu(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	var ids := s.talking.menu("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
-	t.check(ids.has("chat") and ids.has("ask"), "Chat and Ask about are always there: %s" % [ids])
-	var asks := s.talking.ask_options("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
-	for q: String in ["q_how", "q_good", "q_odd"]:
-		t.check(asks.has(q), "%s is always there" % q)
-
-
 func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	s.jobs.add("wren_rumor_run", "board")
 	s.visit._chat("bev")
 	t.check(not bool(s.jobs.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
-	var asks := s.talking.ask_options("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
-	t.check(asks.size() > 0 and asks[0] == "old_bridge", "the favor's question comes first")
+	# O4a a1: the favor's question is in the talk row (the Ask list is retired).
+	var asks: Array = s.talking.favor_menu_lines("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
+	t.check(asks.size() > 0 and asks[0] == "fask:old_bridge", "the favor's question is in the row: %s" % [asks])
 	var notes: Array[String] = []
 	s.message.connect(func(m: String) -> void: notes.append(m))
 	var said := s.talking.ask("bev", "old_bridge")
@@ -178,20 +169,6 @@ func test_rumors_narrow(t: TestCase) -> void:
 	t.check(not s.talking.map_circles().is_empty(), "the circles are on the map")
 
 
-func test_tell_about_and_the_right_person(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	s.talking.stories["st_pond"] = 0
-	var opts := s.talking.tell_options("sol").map(func(o: Dictionary) -> String: return str(o["id"]))
-	t.check(opts.has("st_pond"), "a story to tell")
-	var before := s.town.points("sol")
-	var said := s.talking.tell("sol", "st_pond")
-	t.check(said.contains("grey"), "Sol reacts their own way: %s" % said)
-	t.equal(s.town.points("sol") - before, s.tuning.integer("talk.story_points"), "the right person: a little friendship")
-	t.check(not s.talking.tell_options("sol").any(func(o: Dictionary) -> bool: return str(o["id"]) == "st_pond"), "once per story")
-	t.check(s.talking.tell("gus", "st_pond") != "", "anyone else reacts in their own way too")
-
-
 func test_the_grapevine_spreads_and_remembers(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
@@ -204,9 +181,6 @@ func test_the_grapevine_spreads_and_remembers(t: TestCase) -> void:
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
 	t.check(s.talking.has_news("gus"), "a day or two later, everyone's heard")
-	s.meet.answers["marge"] = "hill"
-	t.check(s.talking.memory_line("marge").contains("Big hill"), "Marge remembers what the ranger told her")
-	t.equal(s.talking.memory_line("marge"), "", "and says it once")
 
 
 func test_the_gazette(t: TestCase) -> void:

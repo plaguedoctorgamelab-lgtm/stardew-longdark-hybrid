@@ -310,13 +310,14 @@ static func check_invitations(s: GameSession) -> Array[String]:
 					out.append("%s: %s's %s plan, but they're at %s" % [_when(s), p, act, a["place"]])
 				if c.has("places", place) and str(c.row("places", place).get("kind", "")) in ["shop", "caravan"] and not s.town.is_open(place):
 					out.append("%s: %s's %s plan at %s, which is shut" % [_when(s), p, act, place])
-				# A storm that day: moved to the ranger's face, never dropped.
+				# A storm that day: moved to another day with a note, never left
+				# standing (O4a a1, T6).
 				if c.has("places", place) and str(c.row("places", place).get("kind", "")) == "shop":
 					s.weather.today = ["storm", "storm", "storm"] as Array[String]
 					s.clock.minute = 360
 					s.town.changed()
 					s.ledger.recheck(true)
-					if str(pl["state"]) == "booked" and s.ledger.why_not(p, act, s.clock.absolute_day(), pl) != "":
+					if s.ledger.plans.has(pl) and int(pl["day"]) == s.clock.absolute_day() and s.ledger.why_not(p, act, s.clock.absolute_day(), pl) != "":
 						out.append("%s: %s's %s plan can't happen in a storm and wasn't moved" % [_when(s), p, act])
 					s.weather.today = ["clear", "clear", "clear"] as Array[String]
 				s.ledger.plans.erase(pl)

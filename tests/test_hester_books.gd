@@ -127,8 +127,6 @@ func test_pick_follows_taste(t: TestCase) -> void:
 	for b: String in poems.slice(0, 3):
 		_finish(s, b)
 	t.check(s.quill.pick_share("poetry", left) > before, "poetry's share rose (%.2f to %.2f)" % [before, s.quill.pick_share("poetry", left)])
-	s.meet.answers["hester"] = "spooky"
-	t.check(s.quill.taste().has("ghost_story"), "her introduction question seeds it too")
 
 
 ## Buying the Pick, and selling a finished book back at a quarter.

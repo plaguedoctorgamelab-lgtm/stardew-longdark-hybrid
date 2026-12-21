@@ -11,7 +11,6 @@ extends RefCounted
 
 var _s: WeakRef
 var call_name: Dictionary = {}     # person -> "first" or "ranger", chosen at the introduction
-var answers: Dictionary = {}       # person -> an introduction answer from an older save, remembered
 var tokens: Dictionary = {}        # person -> true: their welcome token was given
 var welcomed: bool = false         # the mayor's welcome has happened
 var whos_who: bool = false         # the Who's Who is in the notebook
@@ -262,7 +261,7 @@ func whos_who_rows() -> Array:
 # --- saving -------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"call_name": call_name.duplicate(), "answers": answers.duplicate(), "tokens": tokens.keys(), "welcomed": welcomed, "whos_who": whos_who}
+	return {"call_name": call_name.duplicate(), "tokens": tokens.keys(), "welcomed": welcomed, "whos_who": whos_who}
 
 
 ## Loads. Older saves' coming-over, wave and question state is dropped; a
@@ -272,7 +271,6 @@ var legacy_thanks: Array = []
 
 func from_dict(d: Dictionary) -> void:
 	call_name = (d.get("call_name", {}) as Dictionary).duplicate()
-	answers = (d.get("answers", {}) as Dictionary).duplicate()
 	tokens = {}
 	for k: Variant in d.get("tokens", []):
 		tokens[str(k)] = true

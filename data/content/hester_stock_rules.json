@@ -43,15 +43,6 @@
     }
    },
    "_hb": "0.10.19"
-  },
-  {
-   "id": "intro_taste",
-   "answers": {
-    "mysteries": "mystery",
-    "spooky": "ghost_story",
-    "lie_there": "poetry"
-   },
-   "_hb": "0.10.19"
   }
  ]
 }

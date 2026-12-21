@@ -36,7 +36,7 @@ func test_the_game_loads_every_table_on_disk(t: TestCase) -> void:
 	var loaded: Array = c.tables.keys()
 	loaded.sort()
 	t.equal(loaded, on_disk, "the game loads exactly the tables in data/content/")
-	t.check(on_disk.size() >= 111, "all %d tables found" % on_disk.size())
+	t.check(on_disk.size() >= 109, "all %d tables found (O4a a1 retired four of 113)" % on_disk.size())
 
 
 ## Acceptance 5: a content mistake is named by table and row, and stops a debug boot.

@@ -10,32 +10,16 @@ func _load_report(n: int) -> GameSession:
 	return s
 
 
-## #112, #127: Bev's favor question is in the talk menu itself, and asking
+## #112, #127: Bev's favor question is in the talk row itself, and asking
 ## it ticks the step.
 func test_a_favors_question_is_in_the_talk_menu(t: TestCase) -> void:
 	var s := _load_report(112)
-	var menu := s.talking.menu("bev")
-	var line := menu.filter(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane")
+	var line := s.convo.row("bev").filter(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane")
 	t.equal(line.size(), 1, "Bev's menu asks about the weathervane straight away")
 	s.visit.answer_talk("bev", "fask:weathervane")
 	s.jobs.update(true)
 	t.check(bool(s.jobs.check("lyle_weathervane", 0)["done"]), "and the step ticks")
-	t.check(s.talking.menu("pip").any(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane"), "next, Pip's menu asks it")
-
-
-## #117: the Ask list is short; places, people and odd things wait behind
-## a row each.
-func test_the_ask_list_is_short(t: TestCase) -> void:
-	var s := _load_report(112)
-	var opts := s.talking.ask_options("bev")
-	t.check(opts.size() <= 12, "a short list (%d rows; it was 40)" % opts.size())
-	t.equal(str(opts[0]["id"]), "weathervane", "the favor's question first")
-	var more := opts.filter(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("more:"))
-	t.check(more.size() >= 2, "rows for places, people, odd things")
-	var all := 0
-	for o: Dictionary in more:
-		all += s.talking.ask_options("bev", str(o["id"]).substr(5)).size() - 1
-	t.check(all >= 25, "every topic is still there behind them (%d)" % all)
+	t.check(s.convo.row("pip").any(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane"), "next, Pip's menu asks it")
 
 
 ## #122: talking opens the low box with the person's picture.
@@ -43,7 +27,7 @@ func test_the_talk_box_is_small_with_a_face(t: TestCase) -> void:
 	var s := _load_report(112)
 	var c := ChoiceScreen.new()
 	c.setup(s)
-	c.open("talk:bev", "Bev", s.talking.menu("bev"))
+	c.open("talk:bev", "Bev", s.convo.row("bev"))
 	t.check(c.size.y <= 100.0 and c.size.x * c.size.y < 360.0 * 230.0 / 2.0, "about a third the size it was")
 	t.check(c.face.visible and c.face.texture != null, "Bev's picture on the left")
 	c.open("workbench", "Workbench", [{"id": "a", "label": "A"}])

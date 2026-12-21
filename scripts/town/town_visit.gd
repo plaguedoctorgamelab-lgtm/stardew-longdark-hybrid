@@ -450,39 +450,10 @@ func answer_row(p: String, option_id: String) -> void:
 	answer_talk(p, option_id)
 
 
-## A topic picked on the notebook's Topics page ("Something else…"); none
-## picked, back to the row.
-func ask_from_notebook(p: String, topic: String) -> void:
-	if g.convo.person != p:
-		return
-	if topic == "":
-		show_row()
-		return
-	_say(p, g.talking.ask(p, topic))
-
-
 ## Their thanks for a favor's thing handed over.
 func _handed_line(p: String) -> String:
 	var k := "dr_handed_" + p
 	return content.fill(content.text(k if content.has("text", k) else "dr_handed_any", {"name": g.shops.first_name(p)}).replace("{ranger}", g.meet._call(p)))
-
-
-## Town Engine: the invite's day menu offers only days the plan can happen
-## (the place open, the person free, no festival); if none of the next
-## three work, the first day that does.
-func invite_days(person: String, activity: String) -> Array:
-	var act := activity.get_slice(":", 0) if activity.begins_with("park_trip:") else activity
-	var ids := ["inv_today", "inv_tomorrow", "inv_day_after"]
-	var out := []
-	for i in 3:
-		if g.ledger.why_not(person, act, g.clock.absolute_day() + i) == "":
-			out.append({"id": str(i), "label": content.text(ids[i])})
-	if out.is_empty():
-		var nd := g.ledger.next_good_day(person, act, g.clock.absolute_day() + 3)
-		if nd >= 0:
-			out.append({"id": str(nd - g.clock.absolute_day()), "label": content.text("day_" + Town.DAYS[posmod(nd, 7)])})
-	out.append({"id": "", "label": content.text("talk_bye")})
-	return out
 
 
 ## The talk menu's own lines for favor things in the pack (stage 1).

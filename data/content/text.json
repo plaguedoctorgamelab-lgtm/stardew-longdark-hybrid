@@ -22122,7 +22122,7 @@
   },
   {
    "id": "te_move_offer",
-   "text": "\"Could we do {day} instead?\"",
+   "text": "\"Let's do {day} instead.\"",
    "_te": "0.10.22"
   },
   {
@@ -22131,33 +22131,8 @@
    "_te": "0.10.22"
   },
   {
-   "id": "te_move_take",
-   "text": "{day} works",
-   "_te": "0.10.22"
-  },
-  {
-   "id": "te_move_take_any",
-   "text": "That works",
-   "_te": "0.10.22"
-  },
-  {
-   "id": "te_move_let_go",
-   "text": "Let's leave it for now",
-   "_te": "0.10.22"
-  },
-  {
-   "id": "te_move_yes",
-   "text": "\"Wonderful. {day} it is, then.\"",
-   "_te": "0.10.22"
-  },
-  {
-   "id": "te_move_no",
-   "text": "\"Another time, then. No harm done.\"",
-   "_te": "0.10.22"
-  },
-  {
    "id": "te_plan_note",
-   "text": "A note from {name}:\n\n{line}\n\nCome and find me in town to say which.",
+   "text": "A note from {name}:\n\n{line}",
    "_te": "0.10.22"
   },
   {

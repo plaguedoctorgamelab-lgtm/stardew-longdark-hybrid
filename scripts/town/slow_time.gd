@@ -1,17 +1,13 @@
 class_name SlowTime
 extends RefCounted
-## Talking and Favors spec, stage 4: slow time. Quick asks get quick
-## answers; time, place and friendship get the real story.
-##   Spend time with: a longer talk in beats. They say something, the
-##     ranger listens, asks more, shares or lightens it; each person warms
-##     to some more than others, and a good talk goes a step deeper. Their
-##     best setting, a day off and the first snow go deeper still. Once a
-##     person a day.
-##   Invitations (from 2 hearts): an activity, a place and a day; kept, it
-##     plays as Spend time there with a bit extra; missed, they understand.
-##   Park trips (from 6 hearts): a friend walks with the ranger on trail to
-##     an open site, and the talk there goes a step deeper. Pip goes no
-##     further than the forest edge and is home before dusk.
+## Talking and Favors spec, stage 4: slow time, as much of it as Town Talk
+## keeps (O4a a1, D9: "Got a minute?" and invitations from talk are retired).
+##   Spend time with: a company favor's scene, a longer talk in beats. They
+##     say something, the ranger listens, asks more, shares or lightens it;
+##     a good talk goes a step deeper, and their best setting deeper still.
+##   Park trips: a friend walks with the ranger on trail to an open site
+##     (a company favor's trip, or one booked in an older save). Pip is home
+##     before dusk.
 ##   Postcards: each site and festival gives one; sent through Dot, it
 ##     arrives next morning and is pinned where they live or work.
 ##   The Humdrum Hour: Wren's radio show, Fridays 19:00 to 20:00, on any
@@ -74,40 +70,6 @@ func _cur_person() -> String:
 
 
 # --- Spend time with ------------------------------------------------------------------
-
-## Asked "Got a minute?": they're free now, or name a time and place.
-## Returns a line when it doesn't start now, else "" and the talk begins.
-func ask_time(person: String) -> String:
-	var g := s()
-	if int(spent.get(person, -1)) == _day():
-		return _t("st_already", {"name": _first(person)})
-	if busy(person) and not g.wellbeing.is_day_off():
-		book_later(person)
-		return later_line(person)
-	start(person, "spend")
-	return ""
-
-
-## Busy: they name a time and place, in their own voice (Dialog Rework:
-## the ranger says "See you then" before it goes on the calendar).
-func later_line(person: String) -> String:
-	return _fill_for(person, str(_row(person).get("later", _t("st_later_any"))))
-
-
-## "See you then": the later talk goes on the calendar.
-func book_later(person: String) -> void:
-	var g := s()
-	g.ledger.book(person, "later", _day(), str(_row(person).get("place", "")), g.clock.minute)
-
-
-func _fill_for(person: String, text: String) -> String:
-	return s().content.fill(text.replace("{ranger}", s().meet._call(person)))
-
-
-## Whether someone is working and can't stop: behind their own counter.
-func busy(person: String) -> bool:
-	return str(s().town.answer(person)["activity"]) == "work"
-
 
 ## Whether the ranger and this person are at their best setting now.
 func at_best(person: String) -> bool:
@@ -236,65 +198,8 @@ func skip() -> String:
 
 # --- invitations ----------------------------------------------------------------------
 
-## The activities this person can be invited to now: [{id, label}].
-func invite_options(person: String) -> Array:
-	var g := s()
-	var out := []
-	var h := g.town.hearts(person)
-	for a: Dictionary in g.content.rows("invitations"):
-		if h < int(a.get("hearts", g.tuning.integer("slow.invite_hearts"))):
-			continue
-		if str(a["id"]) == "park_trip":
-			for site: String in trip_sites(person):
-				out.append({"id": "park_trip:" + site, "label": _t("inv_trip_to", {"site": _site_name(site)})})
-			continue
-		out.append({"id": str(a["id"]), "label": _t(str(a["name"]))})
-	return out
-
-
-## The open sites a friend would walk to: on their list and joined by trail.
-## Pip: only the forest edge.
-func trip_sites(person: String) -> Array:
-	var g := s()
-	var out := []
-	for site: String in _row(person).get("trips", []):
-		if site == "forest_edge" or g.sites.sites_open.has(site):
-			out.append(site)
-	return out
-
-
 func _site_name(site: String) -> String:
 	return _t("inv_forest_edge") if site == "forest_edge" else s().park.place_name(site)
-
-
-## An invitation for a day: they say yes, or suggest a better one.
-func invite(person: String, activity: String, day_offset: int) -> String:
-	var g := s()
-	var site := ""
-	if activity.begins_with("park_trip:"):
-		site = activity.substr(10)
-		activity = "park_trip"
-	var a := g.content.row("invitations", activity)
-	var day := _day() + day_offset
-	var suggested := false
-	# Town Engine: only a day the plan can happen; otherwise they suggest
-	# the next one that works, in their own voice.
-	var why := g.ledger.why_not(person, activity, day)
-	if why == "taken":
-		return _t("inv_already", {"name": _first(person)})
-	var why_key := ""
-	if why != "":
-		var nd := g.ledger.next_good_day(person, activity, day + 1)
-		if nd < 0:
-			return _fill(_t("te_no_day", {"name": _first(person)}))
-		day = nd
-		suggested = true
-		why_key = "te_suggest_" + why
-	g.ledger.book(person, activity, day, str(a.get("place", "")), int(a.get("at", 1080)), site)
-	var when := g.content.text("day_" + Town.DAYS[posmod(day, 7)])
-	if suggested:
-		return _fill(_t(why_key if g.content.has("text", why_key) else "inv_suggest", {"name": _first(person), "day": when}))
-	return _fill(_t("inv_yes", {"name": _first(person), "what": _t(str(a["name"])).to_lower(), "day": when, "time": GameClock.time_of(int(a.get("at", 1080)))}))
 
 
 ## Each morning: yesterday's missed plans are let go kindly; today's are
@@ -329,37 +234,6 @@ func missed_line(person: String) -> String:
 	missed.erase(person)
 	var r := _row(person)
 	return _fill(str(r.get("missed", _t("inv_missed_any"))))
-
-
-## A plan for here and now: the ranger is at its place within its hours.
-## Returns the plan, or {}.
-func plan_here(person: String) -> Dictionary:
-	var g := s()
-	for pl: Dictionary in plans:
-		if str(pl["person"]) != person or int(pl["day"]) != _day() or str(pl["state"]) != "booked":
-			continue
-		if str(pl["activity"]) == "later":
-			if at_best(person) or not busy(person):
-				return pl
-			continue
-		if str(pl["activity"]) == "park_trip":
-			continue
-		var a := g.content.row("invitations", str(pl["activity"]))
-		var m := g.clock.minute
-		if m >= int(a.get("at", 0)) - g.tuning.integer("slow.plan_early") and m <= int(a.get("at", 0)) + g.tuning.integer("slow.plan_late"):
-			return pl
-	return {}
-
-
-## Keeps a plan: plays it as Spend time there, with its extra.
-func keep(pl: Dictionary) -> void:
-	var g := s()
-	g.ledger.drop(pl)
-	var a := g.content.row("invitations", str(pl["activity"])) if str(pl["activity"]) != "later" else {}
-	var extra := {"place": str(pl.get("place", "")), "meal": bool(a.get("meal", false)), "food": str(a.get("food", ""))}
-	start(str(pl["person"]), "invite" if not a.is_empty() else "spend", extra)
-	if not a.is_empty():
-		scene["depth"] = mini(int(scene["depth"]) + 1, 4)
 
 
 # --- park trips ----------------------------------------------------------------------------

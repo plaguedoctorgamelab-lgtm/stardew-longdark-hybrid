@@ -1,14 +1,12 @@
 class_name Talking
 extends RefCounted
-## Talking and Favors spec, stage 3: talking. Talking to someone opens a
-## small choice, never a dialogue tree: Chat, Ask about…, Tell about…,
-## Give…. Everything is in the person's own voice, and no answer is wrong.
+## Talking and Favors spec, stage 3: talking, as much of it as Town Talk
+## keeps (O4a a1, D9: the six-choice menu, Ask about's lists and Tell about
+## are retired). Everything is in the person's own voice.
 ##   Topics: places, people, odd things and things mentioned, collected in
 ##     the notebook as the ranger plays.
-##   Ask about: anyone can be asked about any topic, each their own take; a
-##     favor's talk steps are asked about, and the step ticks.
-##   Tell about: park stories and the ranger's own life, told proudly; the
-##     right person gives something back.
+##   A favor's talk step is asked in the talk row, and the step ticks.
+##   Stories: what the ranger has done, told on the Humdrum Hour.
 ##   The grapevine: what happens in public spreads over a day or two, from
 ##     the Percolator, and Bev gets it slightly wrong. People remember what
 ##     they're told. Nothing private is spilled.
@@ -25,8 +23,6 @@ var stories: Dictionary = {}       # story id -> day earned
 var told: Dictionary = {}          # "story:person" -> day told
 var news: Array = []               # [{id, event, day, args}]: public happenings spreading
 var heard: Dictionary = {}         # "news id:person" -> true: they've brought it up
-var news_day: Dictionary = {}      # 0.10.33 (#147): person -> the day they last told you news; the "..." comes down till tomorrow
-var memory_said: Dictionary = {}   # memory line id -> true
 var circles: Dictionary = {}       # topic -> [{who, x, y, r}]: rumor circles on the map
 var narrowed: Dictionary = {}      # topic -> {x, y, r}: the overlap of its circles
 var gazettes: Array = []           # [{week, items: [text]}]
@@ -66,26 +62,6 @@ func _fill(text: String) -> String:
 	if text.contains("{season}"):
 		text = text.replace("{season}", s().clock.season_name())
 	return s().content.fill(text)
-
-
-# --- the menu ------------------------------------------------------------------------
-
-## What can be said to someone now: favor things first, then Chat, Ask
-## about…, Tell about… (with a story to tell) and Give… (with a gift held).
-func menu(person: String) -> Array:
-	var g := s()
-	var out := []
-	if not g.content.has("townsfolk", person):
-		return [{"id": "chat"}]
-	out.append_array(g.visit.favor_lines(person))
-	out.append_array(favor_menu_lines(person))
-	out.append({"id": "chat", "label": _t("talk_chat")})
-	out.append({"id": "ask", "label": _t("talk_ask")})
-	if not tell_options(person).is_empty():
-		out.append({"id": "tell", "label": _t("talk_tell")})
-	if not g.visit.gift_options(person).is_empty():
-		out.append({"id": "give", "label": _t("talk_give_menu")})
-	return out
 
 
 # --- topics ----------------------------------------------------------------------------
@@ -132,48 +108,6 @@ func known_topics(kind: String = "") -> Array[String]:
 
 
 # --- asking ----------------------------------------------------------------------------
-
-## The things this person can be asked about: a favor's question first
-## (marked), the three that are always there, then every topic held.
-##
-## 0.10.17 (tracker #117): the list was every topic at once, forty and more,
-## and a favor's question was easy to miss among look-alikes (tracker #112).
-## Now: the favor's questions, the three always there, things someone has
-## mentioned, then a row each for places, people and odd things, which open
-## their own short lists (kind given).
-func ask_options(person: String, kind: String = "") -> Array:
-	var g := s()
-	var out := []
-	var seen := {}
-	if kind == "":
-		for e: Dictionary in _favor_asks(person):
-			out.append({"id": str(e["topic"]), "label": _t("ask_favor_line", {"name": topic_name(str(e["topic"])), "favor": str(g.jobs.def(str(e["key"]))["name"])}), "favor": true})
-			seen[str(e["topic"])] = true
-		for q: String in ["q_how", "q_good", "q_odd"]:
-			out.append({"id": q, "label": topic_name(q)})
-	var counts := {}
-	for id: String in known_topics():
-		if seen.has(id) or id in ["q_how", "q_good", "q_odd"] or id == "p_" + person:
-			continue
-		var k := str(g.content.row("topics", id).get("kind", "mentioned"))
-		if k == "always":
-			k = "mentioned"
-		if kind == "" and k in ASK_GROUPS:
-			counts[k] = int(counts.get(k, 0)) + 1
-			continue
-		if kind != "" and k != kind:
-			continue
-		out.append({"id": id, "label": topic_name(id)})
-	for k: String in ASK_GROUPS:
-		if counts.has(k):
-			out.append({"id": "more:" + k, "label": _t("ask_more_" + k, {"n": counts[k]})})
-	out.append({"id": "", "label": _t("talk_bye")})
-	return out
-
-
-## The kinds of topic that wait behind their own row in the Ask list.
-const ASK_GROUPS := ["place", "person", "odd", "book"]
-
 
 ## A favor's questions for this person, for the talk menu itself:
 ## "Ask about the missing weathervane".
@@ -382,20 +316,6 @@ func map_circles() -> Array:
 	return out
 
 
-## Who was right about a found place: their circle held it.
-func right_about(topic: String) -> Array[String]:
-	var g := s()
-	var out: Array[String] = []
-	var lm := str(g.content.row("topics", topic).get("landmark", ""))
-	if lm == "":
-		return out
-	var at: Vector2 = g.world.landmark_pos(lm)
-	for c: Dictionary in circles.get(topic, []):
-		if Vector2(float(c["x"]), float(c["y"])).distance_to(at) <= float(c["r"]):
-			out.append(str(c["who"]))
-	return out
-
-
 # --- telling --------------------------------------------------------------------------
 
 ## Earns every story whose condition holds now.
@@ -404,39 +324,6 @@ func update_stories() -> void:
 		var id := str(r["id"])
 		if not stories.has(id) and s().conditions.test(str(r["cond"])):
 			stories[id] = _day()
-
-
-func tell_options(person: String) -> Array:
-	var out := []
-	for r: Dictionary in s().content.rows("stories"):
-		var id := str(r["id"])
-		if stories.has(id) and not told.has(id + ":" + person):
-			out.append({"id": id, "label": _t(str(r["name"]))})
-	return out
-
-
-## Tells someone a story: they react their own way. The right person gives
-## something back (friendship once per story, a topic, a hint).
-func tell(person: String, story: String) -> String:
-	var g := s()
-	var r := g.content.row("stories", story)
-	told[story + ":" + person] = _day()
-	var reacts: Dictionary = r.get("reacts", {})
-	var line := str(reacts[person]) if reacts.has(person) else _t("tell_react_" + person, {"story": _t(str(r["name"])).to_lower()})
-	var parts := PackedStringArray([_fill(line)])
-	if (r.get("cares", []) as Array).has(person):
-		g.town.add_points(person, g.tuning.integer("talk.story_points"))
-		var gives: Dictionary = r.get("gives", {})
-		if gives.has(person):
-			add_topic(str(gives[person]))
-	# Told the people who were right about a place: "Told you!"
-	var topic := str(r.get("topic", ""))
-	if topic != "" and right_about(topic).has(person):
-		parts.append(_t("tell_told_you", {"name": _first(person)}))
-	# What's told is remembered, and what's public spreads.
-	if bool(r.get("public", true)):
-		heard["story:%s:%s" % [story, person]] = true
-	return "\n\n".join(parts)
 
 
 # --- the grapevine and memory --------------------------------------------------------------
@@ -516,11 +403,6 @@ func has_news(person: String, big_only: bool = false) -> bool:
 	return false
 
 
-## 0.10.33 (#147): told you a piece of news today already.
-func told_news_today(person: String) -> bool:
-	return int(news_day.get(person, -1)) == _day()
-
-
 func _grape_row(event: String) -> Dictionary:
 	var g := s()
 	var kind := event.get_slice(":", 0)
@@ -535,7 +417,6 @@ func news_line(person: String, big_only: bool = false, mark: bool = true) -> Str
 		return ""
 	if mark:
 		heard[str(n["id"]) + ":" + person] = true
-		news_day[person] = _day()
 	var r := _grape_row(str(n["event"]))
 	var lines: Dictionary = r.get("lines", {})
 	var subject := str(n["event"]).get_slice(":", 1)
@@ -560,25 +441,6 @@ func _args(n: Dictionary) -> Dictionary:
 	if a.has("site"):
 		a["site"] = g.park.place_name(str(a["site"]))
 	return a
-
-
-## A line drawing on what they remember of the ranger, said once.
-func memory_line(person: String) -> String:
-	var g := s()
-	for r: Dictionary in g.content.rows("ranger_memory"):
-		var id := str(r["id"])
-		if str(r["person"]) != person or memory_said.has(id):
-			continue
-		var needs := str(r["needs"])
-		var ok := false
-		if needs.begins_with("answer:"):
-			ok = str(g.meet.answers.get(person, "")) == needs.substr(7)
-		elif needs.begins_with("told:"):
-			ok = told.has(needs.substr(5) + ":" + person)
-		if ok and _day() > int(g.town.talked_day.get(person, -1)) - 1:
-			memory_said[id] = true
-			return _fill(str(r["text"]))
-	return ""
 
 
 ## Fog brings the odd things out: someone with something strange to say.
@@ -822,9 +684,9 @@ func chief_line() -> String:
 
 func to_dict() -> Dictionary:
 	return {"topics": topics.duplicate(), "asked": asked.duplicate(), "said": said.duplicate(), "stories": stories.duplicate(), "told": told.duplicate(),
-		"news": news.duplicate(true), "heard": heard.keys(), "memory_said": memory_said.keys(), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
+		"news": news.duplicate(true), "heard": heard.keys(), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
-		"flags": flags.keys(), "first_snow": first_snow.duplicate(), "news_day": news_day.duplicate()}
+		"flags": flags.keys(), "first_snow": first_snow.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -839,9 +701,6 @@ func from_dict(d: Dictionary) -> void:
 	heard = {}
 	for k: Variant in d.get("heard", []):
 		heard[str(k)] = true
-	memory_said = {}
-	for k: Variant in d.get("memory_said", []):
-		memory_said[str(k)] = true
 	circles = (d.get("circles", {}) as Dictionary).duplicate(true)
 	narrowed = (d.get("narrowed", {}) as Dictionary).duplicate(true)
 	gazettes = (d.get("gazettes", []) as Array).duplicate(true)
@@ -856,9 +715,6 @@ func from_dict(d: Dictionary) -> void:
 	first_snow = {}
 	for k: String in d.get("first_snow", {}):
 		first_snow[k] = int(d["first_snow"][k])
-	news_day = {}
-	for k: String in d.get("news_day", {}):
-		news_day[k] = int(d["news_day"][k])
 
 
 func new_game() -> void:
