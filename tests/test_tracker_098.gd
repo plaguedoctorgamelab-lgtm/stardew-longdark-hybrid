@@ -81,7 +81,7 @@ func test_parcel_favor_pays(t: TestCase) -> void:
 	s.jobs.event("collect", {"place": "town_hall"})
 	s.backpack.add("parcel", 1)
 	var before := s.town.points("teo")
-	s.visit._hand_over("teo", "parcel", s.jobs.wants("teo", "parcel"))
+	s.talking._hand_over("teo", "parcel", s.jobs.wants("teo", "parcel"))
 	t.check(s.jobs.is_done(key), "delivered")
 	t.check(s.town.points("teo") > before, "and Teo's friendship paid")
 

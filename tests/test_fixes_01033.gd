@@ -10,12 +10,12 @@ func test_news_bubble_comes_down(t: TestCase) -> void:
 	s.debug.set_time(16 * 60 + 40)
 	s.visit.enter_town()
 	t.check(s.talking.has_news("pip"), "Pip has news")
-	s.visit._talk_to("pip")
-	s.visit.cancel_talk()
-	t.check(s.meet.sign_of("pip") != "bubble", "heard her news: the ... comes down")
+	s.talking._talk_to("pip")
+	s.talking.cancel_talk()
+	t.check(s.talking.sign_of("pip") != "bubble", "heard her news: the ... comes down")
 	var back := TestCase.new_session()
 	back.from_dict(s.to_dict())
-	t.check(back.meet.sign_of("pip") != "bubble", "still down after a save and load")
+	t.check(back.talking.sign_of("pip") != "bubble", "still down after a save and load")
 
 
 ## The first sign you walk up to, a tip says what they all mean; once.

@@ -38,7 +38,7 @@ func _run() -> void:
 	s.debug.set_time(int(hour * 60))
 	print("plans: ", s.ledger.plans, "  ask: ", s.favors.ask_offer(person))
 	s.note_read.connect(func(t: String) -> void: print("NOTE ", t.left(300)))
-	print("sign_of: ", s.meet.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person))
+	print("sign_of: ", s.talking.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person))
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k, " | ", t, " | ", o))
 	s.townsperson_spoke.connect(func(t: Dictionary) -> void: print("SAYS ", t.get("text", "")))
 	s.confirm_requested.connect(func(k: String, t: String) -> void: print("CONFIRM ", k, " | ", t))
@@ -51,7 +51,7 @@ func _run() -> void:
 		else:
 			s.visit.enter_town()
 		await _frames(5)
-		s.visit._talk_to(person)
+		s.talking._talk_to(person)
 		await _frames(5)
 		var guard := 0
 		while main.menu_open() and guard < 30:
@@ -77,7 +77,7 @@ func _run() -> void:
 					main.choice_screen._pick(pick)
 			await _frames(3)
 		print("jobs now: ", s.jobs.order.filter(func(k: String) -> bool: return s.jobs.is_active(k)))
-		print("sign_of after: ", s.meet.sign_of(person))
+		print("sign_of after: ", s.talking.sign_of(person))
 		print("plans ", s.ledger.plans, " min ", s.clock.minute, " inside ", s.town_inside, " room? ", s.in_town_room())
 		print("meet_now ", s.ledger.meet_now("hester_delivery"), " open_favor_of ", s.favors.open_favor_of(person), " action ", s.convo.favor_action(person))
 	quit(0)

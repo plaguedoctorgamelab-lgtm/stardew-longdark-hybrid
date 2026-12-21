@@ -267,7 +267,7 @@ func open_site(site_id: String) -> bool:
 		return false
 	sites_open[site_id] = true
 	g.talking.on_event("site_open:" + site_id, {"site": site_id})
-	g.slow.give_card(site_id)
+	g.talking.give_card(site_id)
 	g.pastimes.moment("site_opened", {"place": content.text(str(content.row("sites", site_id)["name"]))})
 	g.map.mark_landmark(content.row("sites", site_id)["landmark"])
 	g.jobs.update()

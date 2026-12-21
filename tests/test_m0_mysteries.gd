@@ -11,7 +11,7 @@ func _s() -> GameSession:
 	var s := TestCase.new_session()
 	s.debug.sites_open_start(7272)
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.visit.enter_town()
@@ -64,12 +64,12 @@ func _favor_step(t: TestCase, id: String) -> void:
 		if str(st["kind"]) != "talk_to" or str(st["person"]) == p:
 			break
 		s.convo.begin(str(st["person"]))
-		s.visit.answer_row(str(st["person"]), str(s.convo.favor_action(str(st["person"])).get("id", "")))
-		s.visit.cancel_talk()
+		s.talking.answer_row(str(st["person"]), str(s.convo.favor_action(str(st["person"])).get("id", "")))
+		s.talking.cancel_talk()
 	s.convo.begin(p)
 	var step := s.convo.favor_action(p)
 	t.equal(str(step.get("id", "")), "fask:" + str(src["topic"]), "%s: the step is offered in the row" % id)
-	s.visit.answer_row(p, str(step.get("id", "")))
+	s.talking.answer_row(p, str(step.get("id", "")))
 	t.check(s.weird.pieces.has(id), "%s: held after the talk" % id)
 
 
@@ -80,7 +80,7 @@ func _opener(t: TestCase, id: String) -> void:
 	var src: Dictionary = r["source"]
 	var p := str(src.get("person", ""))
 	t.equal(str(src.get("kind", "")), "opener", "%s: said as an opening line" % id)
-	t.equal(s.meet.sign_of(p), "", "%s: no sign before the mystery begins" % id)
+	t.equal(s.talking.sign_of(p), "", "%s: no sign before the mystery begins" % id)
 	_begin(s, str(r["mystery"]))
 	t.check(s.weird.started.has(str(r["mystery"])), "%s: its mystery has begun" % id)
 	if src.has("hearts"):
@@ -88,29 +88,29 @@ func _opener(t: TestCase, id: String) -> void:
 		t.check(s.weird.opener_for(p).is_empty(), "%s: not yet, a heart short" % id)
 		_hearts(s, p, int(src["hearts"]))
 	if bool(src.get("after_talk", false)):
-		t.equal(s.meet.sign_of(p), "", "%s: not before being asked" % id)
-		s.visit._talk_to(p)
-		s.visit.cancel_talk()
+		t.equal(s.talking.sign_of(p), "", "%s: not before being asked" % id)
+		s.talking._talk_to(p)
+		s.talking.cancel_talk()
 		_days(s, s.tuning.integer("weird.gus_days") - 1)
-		t.equal(s.meet.sign_of(p), "", "%s: not the day before" % id)
+		t.equal(s.talking.sign_of(p), "", "%s: not the day before" % id)
 		_days(s, 1)
 	# A favor they're asking for comes first under "!": answered as a player
 	# would (taken), then the piece is next.
 	var fid := s.ledger.ask_id(p)
 	if fid != "":
-		s.visit._talk_to(p)
+		s.talking._talk_to(p)
 		s.answer_choice("favask:%s:%s" % [p, fid], "yes")
-		s.visit.cancel_talk()
+		s.talking.cancel_talk()
 		t.equal(s.ledger.ask_id(p), "", "%s: their favor answered first" % id)
-	t.equal(s.meet.sign_of(p), "need", "%s: the \"!\" sign is up" % id)
-	t.equal(s.meet.sign_reason(p), "piece", "%s: for the piece" % id)
+	t.equal(s.talking.sign_of(p), "need", "%s: the \"!\" sign is up" % id)
+	t.equal(s.talking.sign_reason(p), "piece", "%s: for the piece" % id)
 	var spoke := []
 	s.townsperson_spoke.connect(func(talk: Dictionary) -> void: spoke.append(talk))
-	s.visit._talk_to(p)
+	s.talking._talk_to(p)
 	t.check(not spoke.is_empty() and str(spoke[-1].get("text", "")) != "", "%s: the talk opens with the line" % id)
 	t.check(s.weird.pieces.has(id), "%s: held once said" % id)
-	s.visit.cancel_talk()
-	t.equal(s.meet.sign_of(p), "", "%s: the sign comes down" % id)
+	s.talking.cancel_talk()
+	t.equal(s.talking.sign_of(p), "", "%s: the sign comes down" % id)
 
 
 ## Agnes looks it up: asked, a few days, collected.

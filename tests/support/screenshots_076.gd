@@ -62,8 +62,8 @@ func _run() -> void:
 	s.hands.interact()
 	await _shot("3_board")
 	main._close_dialog(true)
-	s.visit.favor_offer = "teo_notebook"
-	s.visit.offer_favor()
+	s.talking.favor_offer = "teo_notebook"
+	s.talking.offer_favor()
 	await _shot("4_asked")
 	main._close_dialog(true)
 	main.clipboard.open("wren_rumor_run")

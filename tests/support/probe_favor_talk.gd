@@ -36,7 +36,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	s.from_dict(rep["save"])
 	s.debug.set_time(hour * 60)
-	print("sign_of: ", s.meet.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person), "'  queue: ", s.ledger.queue.get(person, []))
+	print("sign_of: ", s.talking.sign_of(person), "  ask_offer: '", s.favors.ask_offer(person), "'  queue: ", s.ledger.queue.get(person, []))
 	print("chatted today: ", s.convo.chatted_today(person))
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k, " | ", t, " | ", o))
 	s.townsperson_spoke.connect(func(t: Dictionary) -> void: print("SAYS ", t.get("text", "")))
@@ -49,7 +49,7 @@ func _run() -> void:
 		else:
 			s.visit.enter_town()
 		await _frames(5)
-		s.visit._talk_to(person)
+		s.talking._talk_to(person)
 		await _frames(5)
 		var guard := 0
 		while main.menu_open() and guard < 30:
@@ -75,5 +75,5 @@ func _run() -> void:
 					main.choice_screen._pick(pick)
 			await _frames(3)
 		print("jobs now: ", s.jobs.order.filter(func(k: String) -> bool: return s.jobs.is_active(k)))
-		print("sign_of after: ", s.meet.sign_of(person))
+		print("sign_of after: ", s.talking.sign_of(person))
 	quit(0)

@@ -101,6 +101,6 @@ func test_words_come_from_tables(t: TestCase) -> void:
 	t.equal(ContentDB.lab("lab_row_duplicate_id") % ["fortune", 23, "intro"], "table fortune row 23 has duplicate id intro", "a lab line reads as it did")
 	t.equal(ContentDB.lab("lab_no_far_site"), "No far site.", "a debug reply reads as it did")
 	var g := GameSession.new()
-	t.equal(g.visit.town_called("lyle"), "Mayor Pruitt", "the mayor is called by his row's name")
-	t.equal(g.visit.town_called("bev"), str(g.content.row("townsfolk", "bev")["name"]).get_slice(" ", 0), "others by their first name")
+	t.equal(g.talking.town_called("lyle"), "Mayor Pruitt", "the mayor is called by his row's name")
+	t.equal(g.talking.town_called("bev"), str(g.content.row("townsfolk", "bev")["name"]).get_slice(" ", 0), "others by their first name")
 	g.release()

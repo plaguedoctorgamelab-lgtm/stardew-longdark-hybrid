@@ -42,7 +42,7 @@ func test_favors_work_fully_on_a_day_off(t: TestCase) -> void:
 	s.favors.answer("teo_notebook", true)
 	t.check(s.favors.pick_lost("teo_notebook"), "the notebook is found")
 	var before := s.town.points("teo")
-	s.visit.answer_talk("teo", "give:song_notebook")
+	s.talking.answer_talk("teo", "give:song_notebook")
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("teo_notebook"), "handed over on a day off: the favor finishes (tracker #103)")
 	t.check(s.town.points("teo") > before, "and pays its friendship")
@@ -55,9 +55,9 @@ func test_nothing_is_taken_for_nothing(t: TestCase) -> void:
 	s.jobs.add("lyle_parcel", "mail")
 	s.backpack.add("parcel", 1)
 	# A step that can't count yet: the parcel hasn't been collected.
-	s.visit._hand_over("agnes", "parcel", {"key": "lyle_parcel", "i": 1, "left": 1, "keep": false})
+	s.talking._hand_over("agnes", "parcel", {"key": "lyle_parcel", "i": 1, "left": 1, "keep": false})
 	t.equal(s.backpack.count("parcel"), 1, "the step didn't count, so the parcel stays in the pack")
-	t.check(not s.visit.talk_options("bev").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("give:")), "Bev isn't offered Agnes's parcel")
+	t.check(not s.talking.talk_options("bev").any(func(o: Dictionary) -> bool: return str(o["id"]).begins_with("give:")), "Bev isn't offered Agnes's parcel")
 	t.check(not s.shops.sell_options("gifts").any(func(o: Dictionary) -> bool: return str(o["id"]) == "sell:parcel"), "a favor thing is never sold")
 	t.check(s.favors.item_label("parcel").contains("Agnes"), "the pack names it: %s" % s.favors.item_label("parcel"))
 
@@ -74,7 +74,7 @@ func test_one_way_to_talk_counts_at_the_counter(t: TestCase) -> void:
 	s.convo.begin("bev")
 	var step := s.convo.favor_action("bev")
 	t.check(str(step.get("id", "")).begins_with("fask:"), "the step tops Bev's row: " + str(step.get("id", "")))
-	s.visit.answer_row("bev", str(step.get("id", "")))
+	s.talking.answer_row("bev", str(step.get("id", "")))
 	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "talking to Bev through the counter's Talk stamp ticks the step (tracker #104)")
 
 
@@ -181,8 +181,8 @@ func test_found_before_the_favor(t: TestCase) -> void:
 	t.check(s.favors.pick_lost(key), "found on the trail")
 	t.check(s.favors.item_label(item).begins_with("Someone's"), "named %s" % s.favors.item_label(item))
 	var owner := s.favors._offer_person_by_key(key)
-	t.check(s.visit.talk_options(owner).any(func(o: Dictionary) -> bool: return str(o["id"]) == "claim:" + item), "talking to %s offers to give it back" % owner)
-	s.visit.answer_talk(owner, "claim:" + item)
+	t.check(s.talking.talk_options(owner).any(func(o: Dictionary) -> bool: return str(o["id"]) == "claim:" + item), "talking to %s offers to give it back" % owner)
+	s.talking.answer_talk(owner, "claim:" + item)
 	s.jobs.update(true)
 	t.check(s.jobs.is_done(key), "the favor joins already part-done, and finishes")
 

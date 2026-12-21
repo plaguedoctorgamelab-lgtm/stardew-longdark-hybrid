@@ -5,7 +5,7 @@ extends RefCounted
 
 func _town(s: GameSession) -> void:
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.visit.enter_town()
@@ -33,10 +33,10 @@ func test_deeper_at_their_best_setting(t: TestCase) -> void:
 	_weekday(s, 1, 700)
 	s.clock.minute = 1290
 	s.visit.enter_town_room("casa_luna")
-	t.check(s.slow.at_best("rosa"), "after the dinner rush at Casa Luna is her best setting")
-	s.slow.start("rosa", "spend")
+	t.check(s.talking.at_best("rosa"), "after the dinner rush at Casa Luna is her best setting")
+	s.talking.start("rosa", "spend")
 	var plain := 1 + (1 if s.town.hearts("rosa") >= 3 else 0)
-	t.equal(int(s.slow.scene["depth"]), plain + 1, "a step deeper there")
+	t.equal(int(s.talking.scene["depth"]), plain + 1, "a step deeper there")
 
 
 # --- invitations and park trips ----------------------------------------------------------
@@ -53,11 +53,11 @@ func test_park_trips(t: TestCase) -> void:
 	# (a company favor's, or one from an older save) still plays.
 	s.ledger.book("pip", "park_trip", s.clock.absolute_day(), "", 600, "forest_edge")
 	s.visit.leave_town()
-	t.equal(str(s.slow.trip.get("person", "")), "pip", "the trip starts at the gate")
+	t.equal(str(s.talking.trip.get("person", "")), "pip", "the trip starts at the gate")
 	s.clock.minute = s.tuning.integer("slow.pip_home_by")
-	var said := s.slow.update_trip()
+	var said := s.talking.update_trip()
 	t.check(said.contains("Grandma"), "Pip is home before dusk: %s" % said)
-	t.check(s.slow.trip.is_empty(), "the trip ends")
+	t.check(s.talking.trip.is_empty(), "the trip ends")
 
 
 # --- postcards and the Hour ----------------------------------------------------------------
@@ -65,34 +65,34 @@ func test_park_trips(t: TestCase) -> void:
 func test_postcards(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	s.slow.give_card("kettle_pond")
+	s.talking.give_card("kettle_pond")
 	t.equal(s.backpack.count("pc_kettle_pond"), 1, "a site gives its postcard")
 	var before := s.town.points("sol")
-	t.check(s.slow.post("pc_kettle_pond", "sol") != "", "posted through Dot")
+	t.check(s.talking.post("pc_kettle_pond", "sol") != "", "posted through Dot")
 	s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.slow.morning()
-	t.equal(s.slow.pinned["sol"], ["pc_kettle_pond"], "pinned up next morning")
+	s.talking.plans_morning()
+	t.equal(s.talking.pinned["sol"], ["pc_kettle_pond"], "pinned up next morning")
 	t.equal(s.town.points("sol") - before, s.tuning.integer("slow.card_loved"), "loved: Sol longs for the pond")
-	t.check(s.slow.card_line("sol") != "", "and Sol mentions it")
+	t.check(s.talking.card_line("sol") != "", "and Sol mentions it")
 	for i in 10:
-		s.slow._deliver("gus", "pc_outlook")
-	t.equal((s.slow.pinned["gus"] as Array).size(), s.tuning.integer("slow.cards_pinned"), "at most eight pinned")
-	t.equal(int(s.slow.in_drawer["gus"]), 2, "the oldest go in a drawer")
+		s.talking._deliver("gus", "pc_outlook")
+	t.equal((s.talking.pinned["gus"] as Array).size(), s.tuning.integer("slow.cards_pinned"), "at most eight pinned")
+	t.equal(int(s.talking.in_drawer["gus"]), 2, "the oldest go in a drawer")
 
 
 func test_the_humdrum_hour(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	_weekday(s, s.tuning.integer("slow.hour_weekday"), 1150)
-	t.check(s.slow.hour_on(), "Friday at seven: the Hour is on")
-	var lines := s.slow.hour_lines()
+	t.check(s.talking.hour_on(), "Friday at seven: the Hour is on")
+	var lines := s.talking.hour_lines()
 	t.check(lines[0].contains("Hour"), "Wren opens the show")
 	t.check(lines[lines.size() - 1].contains("Night, Humdrum"), "and signs off")
 	s.talking.stories["st_pond"] = 0
-	s.slow.call_in("st_pond")
+	s.talking.call_in("st_pond")
 	t.check(s.talking.has_news("gus"), "a call-in: the whole town hears at once")
 	s.clock.minute = 1210
-	t.check(not s.slow.hour_on(), "eight o'clock: it's over")
+	t.check(not s.talking.hour_on(), "eight o'clock: it's over")
 
 
 # --- the 26 favors -----------------------------------------------------------------------------
@@ -107,7 +107,7 @@ func _play(s: GameSession, key: String) -> void:
 				s.backpack.add(str(stp["item"]), int(stp.get("n", 1)))
 				var want := s.jobs.wants(str(stp["person"]), str(stp["item"]))
 				if not want.is_empty():
-					s.visit._hand_over(str(stp["person"]), str(stp["item"]), want)
+					s.talking._hand_over(str(stp["person"]), str(stp["item"]), want)
 			"talk_to":
 				s.talking.favor_talk(str(stp["person"]), str(stp.get("topic", "q_how")))
 			"find_thing":
@@ -224,7 +224,7 @@ func _play_vane(s: GameSession) -> void:
 		s.favors.pick_lost("lyle_weathervane")
 	s.jobs.update(true)
 	var want := s.jobs.wants("lyle", "weathervane")
-	s.visit._hand_over("lyle", "weathervane", want)
+	s.talking._hand_over("lyle", "weathervane", want)
 	s.jobs.update(true)
 
 

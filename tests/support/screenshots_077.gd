@@ -40,15 +40,15 @@ func _run() -> void:
 	main._on_location_changed(s.location)
 	s.debug.set_time(11 * 60)
 	await _frames(5)
-	s.visit._talk_to("gus")
+	s.talking._talk_to("gus")
 	await _shot("1_gus")
 	main._close_dialog(true)
 	main._close_dialog(false)
 	s.pending_confirm = ""
-	s.visit.favor_offer = "teo_notebook"
-	s.visit.offer_favor()
+	s.talking.favor_offer = "teo_notebook"
+	s.talking.offer_favor()
 	await _shot("2_teo_asks")
 	main._close_dialog(false)
-	s.visit._talk_to("wren")
+	s.talking._talk_to("wren")
 	await _shot("3_wren")
 	quit(0)

@@ -26,7 +26,7 @@ func _at_hester(t: TestCase) -> GameSession:
 		if s.backpack.item_at(i) == "moonflower":
 			s.selected_slot = i
 	t.equal(s.selected_item(), "moonflower", "holding the moonflower")
-	t.equal(s.meet.sign_of("hester"), "need", "her \"!\" is up")
+	t.equal(s.talking.sign_of("hester"), "need", "her \"!\" is up")
 	return s
 
 
@@ -43,9 +43,9 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	s.hands.interact()
 	t.check(not lists.has("shop:" + Bookshop.PLACE), "X at the counter talks; no shop list first")
 	t.equal(s.crafting.have("moonflower"), 1, "the moonflower isn't given")
-	t.equal(s.visit.favor_offer, "hester_delivery", "she has her favor ready to ask")
+	t.equal(s.talking.favor_offer, "hester_delivery", "she has her favor ready to ask")
 	t.check(said[0].begins_with(s.content.text("te_favor_lead")), "her favor first: " + said[0])
-	s.visit.after_talk()
+	s.talking.after_talk()
 	t.check(s.convo.last_line.contains("for Hester"), "the favor card shows over I'll do it / Not now: " + s.convo.last_line)
 	if s.content.has("text", "fvs_hester_delivery_0"):
 		t.check(s.convo.last_line.contains(s.content.text("fvs_hester_delivery_0")), "with its steps")
@@ -54,7 +54,7 @@ func test_favor_before_gift_x(t: TestCase) -> void:
 	t.check(s.jobs.is_active("hester_delivery"), "yes: on the clipboard")
 	var row_ids: Array = s.convo.row("hester").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(row_ids.has("shop") and row_ids.has("give"), "the row has Shop and Give… (%s)" % [row_ids])
-	s.visit.answer_row("hester", "shop")
+	s.talking.answer_row("hester", "shop")
 	t.check(lists.has("shop:" + Bookshop.PLACE), "Shop opens her counter's list")
 
 
@@ -63,10 +63,10 @@ func test_no_sign_gift_at_once(t: TestCase) -> void:
 	var s := _at_hester(t)
 	var rows: Array = []
 	s.choice_requested.connect(func(k: String, _ti: String, o: Array) -> void: rows.append([k, o]))
-	s.visit._talk_to("hester")
-	s.visit.cancel_talk()
-	s.visit._talk_to("hester")
-	s.visit.answer_row("hester", "give")
+	s.talking._talk_to("hester")
+	s.talking.cancel_talk()
+	s.talking._talk_to("hester")
+	s.talking.answer_row("hester", "give")
 	var gift: Array = rows.filter(func(r: Array) -> bool: return str(r[0]).begins_with("gift:"))
 	t.check(not gift.is_empty(), "Give… opens the pack")
 	s.answer_choice("gift:hester", "moonflower")

@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.meet.welcomed = false
+	s.talking.welcomed = false
 	s.weather.today.assign(["clear", "clear", "clear"])
 	while s.clock.weekday() != 1:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
@@ -54,12 +54,12 @@ func _run() -> void:
 	s.visit.enter_town()
 	await _shot("1_welcome")
 	_clear()
-	s.visit.after_talk()
+	s.talking.after_talk()
 	await _shot("2_introduction")
 	_clear()
-	s.meet.answer_name("lyle", "first")
-	s.meet.intro = {"person": "lyle", "step": "answer"}
-	s.meet.answer_question("lyle", "mostly")
+	s.talking.answer_name("lyle", "first")
+	s.talking.intro = {"person": "lyle", "step": "answer"}
+	s.talking.answer_question("lyle", "mostly")
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.town.place_everyone()
@@ -83,7 +83,7 @@ func _run() -> void:
 	s.visit.enter_town_room("gifts")
 	s.town.place_everyone()
 	s.interior_pos = Vector2(5.5, 5.5)
-	s.visit._talk_to("bev")
+	s.talking._talk_to("bev")
 	await _shot("5_talk_menu")
 	_clear()
 	s.answer_choice("talk:bev", "ask")

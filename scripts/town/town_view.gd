@@ -397,16 +397,16 @@ static func sign_picture(kind: String) -> String:
 
 func _update_sign(id: String, node: Node2D) -> void:
 	var spr := node.get_node_or_null("Sign") as Sprite2D
-	var kind := session.meet.sign_of(id) if session.meet != null else ""
+	var kind := session.talking.sign_of(id) if session.talking != null else ""
 	# Just waved to: a wave back for a moment (Art Request 37).
-	if session.meet != null and Time.get_ticks_msec() - int(session.meet.waved_back.get(id, -99999)) < 1800:
+	if session.talking != null and Time.get_ticks_msec() - int(session.talking.waved_back.get(id, -99999)) < 1800:
 		kind = "wave"
 	# Town Talk Spec: one thing over a head at a time; a balloon hides the
 	# sign until it fades.
 	if kind == "need" and session.convo != null and session.convo.balloons.any(func(b: Dictionary) -> bool: return str(b["who"]) == id):
 		kind = ""
 	if kind == "need":
-		session.visit.sign_seen()
+		session.talking.sign_seen()
 	if kind == "" or not Art.has_picture(sign_picture(kind)):
 		if spr != null:
 			spr.visible = false

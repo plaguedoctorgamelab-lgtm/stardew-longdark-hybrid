@@ -139,7 +139,7 @@ func _run() -> void:
 	_log("STEP", "D: into the bookshop; chat with Hester, 4 s a box/row")
 	s.visit.enter_town_room(Bookshop.PLACE)
 	await _frames(1.0)
-	s.visit._chat("hester")
+	s.talking._chat("hester")
 	await _frames(1.0)
 	guard = 0
 	while main.menu_open() and guard < 120:

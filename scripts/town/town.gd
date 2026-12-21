@@ -304,7 +304,7 @@ func _answer(person: String, minute: int) -> Dictionary:
 			# ranger in.
 			var work := keeps.has(person) and not pl.has("favor")
 			return {"place": held, "activity": "work" if work else "plan", "rule": "plan", "plan": str(pl["id"])}
-	if s.slow != null and not s.slow.trip.is_empty() and str(s.slow.trip.get("person", "")) == person:
+	if s.talking != null and not s.talking.trip.is_empty() and str(s.talking.trip.get("person", "")) == person:
 		return {"place": "park", "activity": "trip", "rule": "plan"}
 	# Phase 5b: Wren keeps the Percolator open late on full moons.
 	if person == "wren" and s.creatures != null and s.creatures.percolator_late(minute):

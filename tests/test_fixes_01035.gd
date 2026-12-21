@@ -17,12 +17,12 @@ func test_favor_first(t: TestCase) -> void:
 	var s := _session()
 	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
 	t.check(s.favors.ask_offer("gus") != "", "Gus has a favor to ask at 2 hearts")
-	t.equal(s.meet.sign_of("gus"), "need", "the \"!\" shows")
+	t.equal(s.talking.sign_of("gus"), "need", "the \"!\" shows")
 	var said := [""]
 	s.townsperson_spoke.connect(func(d: Dictionary) -> void: said[0] = str(d.get("text", "")))
-	s.visit._talk_to("gus")
+	s.talking._talk_to("gus")
 	var lead := s.content.text("te_favor_lead")
 	var at: int = said[0].find(lead)
 	t.check(at >= 0, "the favor is asked")
 	t.check(said[0].find("Old Cabin") < 0 or said[0].find("Old Cabin") > at, "before any news")
-	t.check(s.visit.favor_offer != "", "the favor's choice follows")
+	t.check(s.talking.favor_offer != "", "the favor's choice follows")

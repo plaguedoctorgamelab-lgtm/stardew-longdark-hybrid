@@ -14,7 +14,7 @@ func _fill(s: GameSession, item: String, n: int) -> void:
 
 func _hand(s: GameSession, person: String, item: String) -> void:
 	var want := s.jobs.wants(person, item)
-	s.visit._hand_over(person, item, want)
+	s.talking._hand_over(person, item, want)
 
 
 func test_each_favor_is_well_made(t: TestCase) -> void:

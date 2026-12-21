@@ -107,7 +107,7 @@ func refresh() -> void:
 ## with where they usually are at this hour.
 func _fill_whos_who() -> void:
 	var c := session.content
-	if not session.meet.whos_who:
+	if not session.talking.whos_who:
 		detail.add_child(text(c.text("meet_whos_who_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return
 	detail.add_child(text(c.text("meet_whos_who_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
@@ -121,7 +121,7 @@ func _fill_whos_who() -> void:
 		map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		map.custom_minimum_size = Vector2(DETAIL_W - 10, (DETAIL_W - 10) * 155.0 / 240.0)
 		detail.add_child(map)
-	for r: Dictionary in session.meet.whos_who_rows():
+	for r: Dictionary in session.talking.whos_who_rows():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
 		var f := TextureRect.new()

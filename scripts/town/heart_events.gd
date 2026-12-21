@@ -134,7 +134,7 @@ func due() -> String:
 			continue
 		# Tracker #153: not straight after an evening spent with them (a
 		# company favor); it waits for another day.
-		if g.slow != null and int(g.slow.spent.get(str(r["person"]), -1)) == g.clock.absolute_day():
+		if g.talking != null and int(g.talking.spent.get(str(r["person"]), -1)) == g.clock.absolute_day():
 			continue
 		return id
 	return ""

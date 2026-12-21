@@ -1718,8 +1718,19 @@
     "line_rest_days": 7
   },
   "slow": {
-    "_note": "Talking and Favors spec, stage 4 (scripts/town/slow_time.gd). beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
+    "_note": "Talking and Favors spec, stage 4 (scripts/town/talking.gd since O4b b3). depth_hearts: hearts at which a Spend time starts a step deeper; depth_most: the deepest it goes. pip_trip_margin: minutes before Pip's home time that a trip no longer starts. crumb_tiles: how far the ranger walks before a friend on a trip takes the next step; crumbs_kept: steps remembered; friend_behind: how many steps back the friend walks. hour_news_days, hour_news_most: the Humdrum Hour reads news this fresh, this many items. beats: choices in a Spend time; spend_points, trip_points: friendship for one; minutes_spend, minutes_trip: game minutes it takes; setting_reach_tiles: how near a best setting counts; trip_arrive_tiles: how near the site a trip's talk begins; pip_home_by: Pip home before this minute; cards_pinned: postcards a person pins up; card_liked, card_loved: a postcard's friendship; hour_weekday (4 = Friday), hour_from, hour_to: the Humdrum Hour.",
     "beats": 2,
+    "depth_hearts": [
+      3,
+      6
+    ],
+    "depth_most": 4,
+    "pip_trip_margin": 60,
+    "crumb_tiles": 0.6,
+    "crumbs_kept": 40,
+    "friend_behind": 4,
+    "hour_news_days": 7,
+    "hour_news_most": 2,
     "spend_points": 40,
     "trip_points": 60,
     "minutes_spend": 45,

@@ -146,7 +146,7 @@ func choose_list(option_id: String) -> String:
 ## A talk's row: pick a choice.
 func talk(person: String, option_id: String) -> void:
 	_count("answer_talk")
-	s.visit.answer_talk(person, option_id)
+	s.talking.answer_talk(person, option_id)
 
 
 func talk_row(person: String) -> Array:
@@ -158,12 +158,12 @@ func talk_row(person: String) -> Array:
 func read_line() -> void:
 	said.clear()
 	_count("after_talk")
-	s.visit.after_talk()
+	s.talking.after_talk()
 
 
 func bye() -> void:
 	_count("cancel_talk")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 
 
 ## Close whatever box is up (Escape).

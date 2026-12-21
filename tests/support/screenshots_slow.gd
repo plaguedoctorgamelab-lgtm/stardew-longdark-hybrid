@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.town.friendship["teo"] = 500
@@ -57,7 +57,7 @@ func _run() -> void:
 	s.town.place_everyone()
 	# 1. Spend time with Teo on the footbridge, late.
 	s.town_pos = Vector2(s.town.places["creek_bridge"]) + Vector2(0.5, 1.5)
-	s.visit.answer_talk("teo", "spend")
+	s.talking.answer_talk("teo", "spend")
 	await _shot("1_spend_time")
 	_clear()
 	s.answer_choice("spend:teo", "share")
@@ -68,12 +68,12 @@ func _run() -> void:
 	_clear()
 	# 4. Inviting Wren.
 	s.town.friendship["wren"] = 300
-	s.visit.answer_talk("wren", "invite")
+	s.talking.answer_talk("wren", "invite")
 	await _shot("4_invite")
 	_clear()
 	# 5. A postcard pinned in Sol's house.
-	s.slow._deliver("rosa", "pc_kettle_pond")
-	s.slow._deliver("rosa", "pc_outlook")
+	s.talking._deliver("rosa", "pc_kettle_pond")
+	s.talking._deliver("rosa", "pc_outlook")
 	s.debug.set_time(11 * 60)
 	s.town.place_everyone()
 	s.visit.enter_town_room("casa_luna")

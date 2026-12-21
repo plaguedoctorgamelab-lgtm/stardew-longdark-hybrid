@@ -114,6 +114,60 @@
   "stoves": {
    "needs": [],
    "what": "jobs, a hidden extra's effect: the open buildings' stoves lit"
+  },
+  "talk_bye": {
+   "needs": [],
+   "what": "talking: the talk row's Bye (the talk ends)"
+  },
+  "talk_reading": {
+   "needs": [],
+   "what": "talking: Esme's reading offered from her row"
+  },
+  "talk_meet": {
+   "needs": [
+    "favor"
+   ],
+   "what": "talking: a company favor's appointment kept, its scene"
+  },
+  "talk_report": {
+   "needs": [],
+   "what": "talking: an asking-around favor reported back"
+  },
+  "talk_hand": {
+   "needs": [
+    "item"
+   ],
+   "what": "talking: a favor's thing handed over (claim: off the board first; thank: their thanks)"
+  },
+  "talk_give": {
+   "needs": [],
+   "what": "talking: Give…, the one way to give a gift"
+  },
+  "talk_ask": {
+   "needs": [
+    "topic"
+   ],
+   "what": "talking: a favor's question asked from the row"
+  },
+  "talk_research": {
+   "needs": [],
+   "what": "talking: research with Agnes"
+  },
+  "talk_shop": {
+   "needs": [
+    "place"
+   ],
+   "what": "visit: the row's Shop (the talk ends, the counter's list opens)"
+  },
+  "talk_errand": {
+   "needs": [],
+   "what": "quill: Hester's story errand, its line"
+  },
+  "talk_skillbook": {
+   "needs": [
+    "book"
+   ],
+   "what": "quill: a skill book handed to Hester"
   }
  }
 }

@@ -78,7 +78,7 @@ func test_a_plain_chat_at_the_counter_opens(t: TestCase) -> void:
 	t.equal(s.shops.keeper("gifts"), "bev", "Bev keeps the gift shop")
 	s.answer_list("shop:gifts", "talk")
 	t.equal(spoke.size(), 1, "Bev's talk opens")
-	t.check(s.visit.talked_today("bev"), "and counts as today's chat")
+	t.check(s.talking.talked_today("bev"), "and counts as today's chat")
 
 
 ## The save swap (step 5 blocker, Mark's answer 2 of 17 Dec): the new save is

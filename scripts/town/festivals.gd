@@ -179,7 +179,7 @@ func end() -> void:
 	var id := active
 	active = ""
 	attended[_key(id)] = true
-	g.slow.give_card(id)
+	g.talking.give_card(id)
 	g.dressed()
 	g.town.clear_people()
 	g.tell(content.text("fest_end", {"name": name_of(id), "time": g.clock.time_text()}))

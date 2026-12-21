@@ -90,7 +90,7 @@ func collapse() -> void:
 	# through the gate: out of town first, so the bed is the park's nearest
 	# and the screen isn't left drawing a town room around a park bed.
 	if g.in_town:
-		g.visit.cancel_talk()
+		g.talking.cancel_talk()
 		g.in_town = false
 		g.town_inside = ""
 		g.outdoor_pos = g.visit.gate_front()

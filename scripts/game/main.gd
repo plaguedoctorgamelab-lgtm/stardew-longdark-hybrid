@@ -1010,10 +1010,10 @@ var _backdrop_name: String = ""
 ## two of them at that person's spot) and while the Humdrum Hour plays.
 func _update_backdrop() -> void:
 	var want := ""
-	if session.slow != null and not session.slow.scene.is_empty():
-		var p := str(session.slow.scene["person"])
-		want = "vig_st_trip" if str(session.slow.scene["kind"]) == "trip" else "vig_st_" + p
-	elif _dialog_kind == "radio" and session.slow != null and session.slow.hour_on():
+	if session.talking != null and not session.talking.scene.is_empty():
+		var p := str(session.talking.scene["person"])
+		want = "vig_st_trip" if str(session.talking.scene["kind"]) == "trip" else "vig_st_" + p
+	elif _dialog_kind == "radio" and session.talking != null and session.talking.hour_on():
 		want = "vig_humdrum_hour"
 	# Hollowpine Woods: the boil and the finished star chart, as pictures.
 	elif _dialog_kind == "notice" and session.regions != null and session.regions.scene_pic != "":
@@ -1243,9 +1243,9 @@ func _close_dialog(yes: bool) -> void:
 	# a favor they'd like to ask, Esme's reading.
 	if kind == "talk" and not dialog.visible:
 		if yes:
-			session.visit.after_talk()
+			session.talking.after_talk()
 		else:
-			session.visit.cancel_talk()
+			session.talking.cancel_talk()
 	# After reading the suggestion box: pin a card that asks for something.
 	if not dialog.visible and session.park_work.box_offer:
 		session.park_work.offer_pins()
@@ -1452,7 +1452,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("use_item"):
 		session.hands.use_item()
 	elif event.is_action_pressed("wave"):
-		session.visit.wave()
+		session.talking.wave_and_show()
 	# Number keys and the wheel reach the item bar's slots.
 	for i in session.crafting.bar_slots():
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):
@@ -1538,7 +1538,7 @@ func _process(delta: float) -> void:
 	var sheet_up := menu_open() and not dialog.visible and not choice_screen.visible
 	balloons.show_for(session, town_view if session.in_town and not session.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
-	session.meet.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
+	session.talking.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
 	var talking := talk_up()

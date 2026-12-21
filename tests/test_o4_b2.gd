@@ -25,14 +25,14 @@ func test_list_built_once_per_talk(t: TestCase) -> void:
 		s.town.met[p] = true
 		s.town.talked_day.erase(p)
 		var before := s.ledger.lists_built
-		s.visit._talk_to(p)
-		s.visit.show_row()
+		s.talking._talk_to(p)
+		s.talking.show_row()
 		t.equal(s.ledger.lists_built - before, 1, "%s: one talk, one list" % p)
-		s.visit.cancel_talk()
+		s.talking.cancel_talk()
 		var after := s.ledger.lists_built
-		s.visit._talk_to(p)
+		s.talking._talk_to(p)
 		t.equal(s.ledger.lists_built - after, 1, "%s: the next talk builds a fresh one" % p)
-		s.visit.cancel_talk()
+		s.talking.cancel_talk()
 
 
 ## The list's order is data (tuning talk.list_order), chat always last.
@@ -87,8 +87,8 @@ func test_one_memory_store(t: TestCase) -> void:
 	var s := _session()
 	s.town.met["bev"] = true
 	s.town.talked_day.erase("bev")
-	s.visit._talk_to("bev")
-	s.visit.cancel_talk()
+	s.talking._talk_to("bev")
+	s.talking.cancel_talk()
 	var line := s.town.line_row("bev")
 	t.check(not line.is_empty() and s.ledger.was_said("line:" + str(line["id"])), "Bev's line is remembered: %s" % line.get("id", ""))
 

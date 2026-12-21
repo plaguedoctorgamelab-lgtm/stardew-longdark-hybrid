@@ -108,7 +108,7 @@ func test_lorraine_by_day_desmond_by_night(t: TestCase) -> void:
 	t.equal(s.shops.keeper(P), MooseBeaver.NIGHT, "Desmond at 3 am")
 	var spoke := []
 	s.townsperson_spoke.connect(func(talk: Dictionary) -> void: spoke.append(talk))
-	s.visit._talk_to(MooseBeaver.NIGHT)
+	s.talking._talk_to(MooseBeaver.NIGHT)
 	t.equal(spoke.size(), 1, "he says something")
 	t.check(bool(spoke[0]["no_hearts"]), "no hearts: not a townsperson")
 	t.check(not s.content.has("townsfolk", MooseBeaver.NIGHT), "and not in the cast")
@@ -120,12 +120,12 @@ func test_the_usual_after_three_late_visits(t: TestCase) -> void:
 	s.choice_requested.connect(func(k: String, _ti: String, _o: Array) -> void: asked.append(k))
 	for n in 3:
 		_inside(s, 23 * 60)
-		s.visit._talk_to(MooseBeaver.NIGHT)
+		s.talking._talk_to(MooseBeaver.NIGHT)
 		t.check(not asked.has("mb_usual"), "not before visit %d" % (n + 1))
 		s.shops.buy(P, "here", "poutine")
 		s.clock.start_next_day()
 	_inside(s, 23 * 60)
-	s.visit._talk_to(MooseBeaver.NIGHT)
+	s.talking._talk_to(MooseBeaver.NIGHT)
 	t.check(asked.has("mb_usual"), "\"The usual?\" after three late visits")
 	t.equal(s.mb.usual(), "poutine", "and it's the poutine")
 	var before := s.park.money.wallet
@@ -133,7 +133,7 @@ func test_the_usual_after_three_late_visits(t: TestCase) -> void:
 	t.equal(before - s.park.money.wallet, s.mb.price_of("poutine"), "yes buys it")
 	_inside(s, 13 * 60)
 	asked.clear()
-	s.visit._talk_to(MooseBeaver.DAY)
+	s.talking._talk_to(MooseBeaver.DAY)
 	t.check(not asked.has("mb_usual"), "Lorraine doesn't ask: it's the night cook's")
 
 

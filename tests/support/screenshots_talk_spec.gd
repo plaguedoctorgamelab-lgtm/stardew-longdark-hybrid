@@ -59,38 +59,38 @@ func _run() -> void:
 	await _shot("street")
 	# Marge, doing her favor (Settle It): its step tops the row.
 	s.town_pos = (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)
-	s.visit._talk_to("marge")
+	s.talking._talk_to("marge")
 	await _shot("marge_says")
 	await _read_all()
 	await _shot("marge_row")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 	main.choice_screen.visible = false
 	# Gus: the favor card.
 	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(0, 1.2)
-	s.visit._talk_to("gus")
+	s.talking._talk_to("gus")
 	await _shot("gus_card")
 	await _read_all()
 	await _shot("gus_yes_no")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# Give…: "Never mind" first and highlighted.
 	s.backpack.add("berries", 2)
 	s.town_pos = (s.town.people["rosa"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s.convo.begin("rosa")
-	s.visit.answer_row("rosa", "give")
+	s.talking.answer_row("rosa", "give")
 	await _shot("give")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# A company favor's card names its time and place.
 	s.town.friendship["teo"] = s.tuning.integer("friendship.points_per_heart") * 4
 	s.town_pos = (s.town.people["teo"]["pos"] as Vector2) + Vector2(0, 1.2)
 	s.convo.begin("teo")
-	s.visit.favor_offer = "teo_first_listener"
-	s.visit.offer_favor()
+	s.talking.favor_offer = "teo_first_listener"
+	s.talking.offer_favor()
 	await _shot("teo_card")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 	main.choice_screen.visible = false
 	main.dialog.visible = false
 	# The grocery's own clerk, back behind her counter.
@@ -98,7 +98,7 @@ func _run() -> void:
 	s.visit.enter_town_room("grocery")
 	for i in 30:
 		await process_frame
-	s.visit._talk_to(Shops.GROCER)
+	s.talking._talk_to(Shops.GROCER)
 	await _shot("grocer")
 	main.choice_screen.visible = false
 	s.visit.leave_town_room()

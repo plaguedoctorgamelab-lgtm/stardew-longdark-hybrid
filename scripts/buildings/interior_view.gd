@@ -198,9 +198,9 @@ func _pin_cards() -> void:
 		add_child(_cards_node)
 	for c: Node in _cards_node.get_children():
 		c.queue_free()
-	if session.slow == null or not session.in_town_room():
+	if session.talking == null or not session.in_town_room():
 		return
-	var cards: Array = session.slow.cards_in(current)
+	var cards: Array = session.talking.cards_in(current)
 	for k in cards.size():
 		var g := Sprite2D.new()
 		g.texture = Art.texture(str(session.content.row("items", str(cards[k]))["icon"]))

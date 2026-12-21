@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.weather.today.assign(["clear", "clear", "clear"])
@@ -56,7 +56,7 @@ func _run() -> void:
 	s.town.place_everyone()
 	# 1. The post office: Dot behind the counter, parcels waiting, the new furniture.
 	s.jobs.add("lyle_bunting", "board")
-	s.slow.give_card("kettle_pond")
+	s.talking.give_card("kettle_pond")
 	s.visit.enter_town_room("town_hall")
 	s.town.place_everyone()
 	s.interior_pos = Vector2(4.5, 6.5)
@@ -82,17 +82,17 @@ func _run() -> void:
 	s.town.friendship["wren"] = 300
 	s.debug.set_time(18 * 60 + 30)
 	s.town.place_everyone()
-	s.visit.answer_talk("wren", "spend")
+	s.talking.answer_talk("wren", "spend")
 	await _shot("5_spend_time_wren")
 	_clear()
-	s.slow.scene = {}
+	s.talking.scene = {}
 	# 6. The Humdrum Hour.
 	s.debug.set_time(19 * 60 + 10)
 	s.hands.use_radio()
 	await _shot("6_the_hour")
 	_clear()
 	# 7. The Who's Who.
-	s.meet.whos_who = true
+	s.talking.whos_who = true
 	main.social_screen.visible = true
 	main.social_screen.page = "whos_who"
 	main.social_screen.refresh()

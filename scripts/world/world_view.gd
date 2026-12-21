@@ -807,8 +807,8 @@ var _friend_id: String = ""
 
 func _process(delta: float) -> void:
 	# Talking and Favors: a friend on a park trip walks a few steps behind.
-	var fp: Vector2 = session.slow.friend_pos() if session.slow != null else Vector2.INF
-	var fid := str(session.slow.trip.get("person", "")) if session.slow != null else ""
+	var fp: Vector2 = session.talking.friend_pos() if session.talking != null else Vector2.INF
+	var fid := str(session.talking.trip.get("person", "")) if session.talking != null else ""
 	if fid != _friend_id:
 		if _friend != null:
 			_friend.queue_free()

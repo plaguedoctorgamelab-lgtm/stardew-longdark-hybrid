@@ -117,7 +117,7 @@ func _run() -> void:
 	# 8-10. Town.
 	s.location = ""
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.park.money.wallet = 300

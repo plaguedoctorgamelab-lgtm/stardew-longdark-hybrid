@@ -247,7 +247,7 @@ func test_every_person_has_fallbacks(t: TestCase) -> void:
 func test_the_why_view_and_flag(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var spoke := _talker(s)
-	s.visit._chat("wren")
+	s.talking._chat("wren")
 	t.equal(str(s.town.last_why["person"]), "wren", "the last line is remembered with who said it")
 	t.check(str(s.town.last_why["at"]) != "", "and where they were")
 	var st := ReportBox.state_of(s, "test")
@@ -275,7 +275,7 @@ func test_marks_saves_convert_and_play_cleanly(t: TestCase) -> void:
 		var errs: Array[String] = []
 		TownCheck._check_moment(s, errs)
 		t.equal(errs.size(), 0, "%s: everyone at their answer (%s)" % [f, errs.slice(0, 2)])
-		s.slow.morning()
+		s.talking.plans_morning()
 		t.check(s.ledger.plans.all(func(p: Dictionary) -> bool: return str(p["state"]) == "booked"), "%s: its plans re-checked" % f)
 		var round := TestCase.new_session()
 		round.from_dict(s.to_dict())

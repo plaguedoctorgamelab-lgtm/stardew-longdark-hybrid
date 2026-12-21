@@ -117,11 +117,9 @@ var guide: Guide                     # what X and C do here, the "?" marks
 var jobs: Jobs                       # the jobs module: every job, its steps and rewards
 var first: FirstDays                 # the First Days opening: the day-1 chain, the park's name, the first week
 var favors: Favors                   # where Townsfolk Favors come from: the board, asking, the mailbox
-var meet: Meeting                    # Talking and Favors, stage 2: waves, signs, the welcome, introductions
 var talking: Talking                 # Talking and Favors, stage 3: topics, asking, telling, the grapevine, the Gazette
 var convo: Convo                     # Dialog Rework (0.10.27): how a conversation plays; balloons and overheard chatter
 var ledger: TownLedger               # Town Engine Spec: plans, what people know, the guard report
-var slow: SlowTime                   # Talking and Favors, stage 4: Spend time, invitations, park trips, postcards, the Hour
 var weird: Weird                     # Talking and Favors, stage 5: oddities, strange sides, mysteries (spoilers)
 var food: Food                       # More Food spec: the pantry, deliveries, the shops' daily food, campfire and stove recipes
 var gate_camp: GateCamp              # Gate Campground spec: the campground in the clearing's north-west corner
@@ -274,11 +272,9 @@ func _make_park_and_jobs() -> void:
 	first = FirstDays.new(self)
 	jobs = Jobs.new(self)
 	favors = Favors.new(self)
-	meet = Meeting.new(self)
 	talking = Talking.new(self)
 	convo = Convo.new(self)
 	ledger = TownLedger.new(self)
-	slow = SlowTime.new(self)
 	weird = Weird.new(self)
 	quill = Bookshop.new(self)
 	archive = Archive.new(self)
@@ -345,12 +341,14 @@ func _make_life_and_wire() -> void:
 	set_ranger_name("")
 	jobs.job_done.connect(func(key: String) -> void: creatures.on_job_done(key))
 	jobs.job_done.connect(home_life._on_job_done_7b)
-	jobs.job_done.connect(visit._on_favor_done)
+	jobs.job_done.connect(talking._on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 	_register_conditions()
 	jobs.register_actions(actions)
+	for o: Object in [talking, visit, quill]:
+		o.call("register_actions", actions)
 	hands._register_interacts()
-	for o: Object in [boards, home_life, park_work, hands, rest, sites, signs, visit, creatures, far, regions, year]:
+	for o: Object in [boards, home_life, park_work, hands, rest, sites, signs, visit, talking, creatures, far, regions, year]:
 		o.call("register_answers")
 	debug = DebugTools.new(self)
 	_wire_events()
@@ -442,7 +440,7 @@ func new_game(new_seed: int = -1) -> void:
 	travel.visits_from_dict({})
 	ground.piles_from_list([])
 	weather.check_change(clock.minute)
-	_start(["first", "jobs", "favors", "meet", "talking", "convo", "ledger", "slow", "weird", "quill",
+	_start(["first", "jobs", "favors", "talking", "convo", "ledger", "weird", "quill",
 		"archive", "town", "shops", "mb", "wardrobe"])
 	dressed()
 	town_inside = ""
@@ -516,8 +514,8 @@ func _refresh_spot_rooms() -> void:
 const SAVED_PARTS := {
 	"clock": "clock", "weather": "weather", "town": "town", "shops": "shops", "moose_beaver": "mb",
 	"wardrobe": "wardrobe", "needs": "needs", "structures": "structures", "map": "map", "park": "park",
-	"facts": "facts", "jobs2": "jobs", "first_days": "first", "favors": "favors", "meet": "meet",
-	"talking": "talking", "convo": "convo", "slow": "slow", "ledger": "ledger", "weird": "weird",
+	"facts": "facts", "jobs2": "jobs", "first_days": "first", "favors": "favors",
+	"talking": "talking", "convo": "convo", "ledger": "ledger", "weird": "weird",
 	"quill": "quill", "gate_camp": "gate_camp", "food": "food", "archive": "archive", "life": "life",
 	"fortune": "fortune", "festivals": "festivals", "home": "home", "garden": "garden",
 	"wildlife": "wildlife", "pet": "pet", "creatures": "creatures", "vehicles": "vehicles", "far": "far",
@@ -548,6 +546,10 @@ func to_dict() -> Dictionary:
 	}
 	for key: String in SAVED_PARTS:
 		d[key] = (get(SAVED_PARTS[key]) as Object).call("to_dict")
+	# Version 2's layout (until O5): the Talk owner's meeting people and slow
+	# time keep their own blocks (O4b b3 folded their files into it).
+	d["meet"] = talking.meet_to_dict()
+	d["slow"] = talking.slow_to_dict()
 	return d
 
 
@@ -675,6 +677,16 @@ func _land_from_dict(d: Dictionary) -> void:
 	finds._apply_seasons()
 
 
+## The Talk owner's part of a save, with its meeting people ("meet") and slow
+## time ("slow"), which version 2's layout keeps in blocks of their own.
+static func _talk_part(d: Dictionary) -> Dictionary:
+	var t: Dictionary = (d.get("talking", {}) as Dictionary).duplicate()
+	for part: String in ["meet", "slow"]:
+		if not t.has(part):
+			t[part] = d.get(part, {})
+	return t
+
+
 ## The jobs and the townsfolk. Saves from before the jobs rebuild have no
 ## jobs: they are worked out from the world, and those already done are
 ## finished and paid.
@@ -682,13 +694,15 @@ func _people_from_dict(d: Dictionary) -> void:
 	first.from_dict(d.get("first_days", {}))
 	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
 	park_work._hand_back_unasked()
-	_load(d, ["favors", "meet", "talking", "convo"])
-	ledger.from_dict(d.get("ledger", {}), (d.get("slow", {}) as Dictionary).get("plans", []), d)
-	for p: String in meet.legacy_thanks:
+	_load(d, ["favors", "convo"])
+	var talk := _talk_part(d)
+	ledger.from_dict(d.get("ledger", {}), (talk["slow"] as Dictionary).get("plans", []), d)
+	talking.from_dict(talk)
+	for p: String in talking.legacy_thanks:
 		ledger.owe_thanks(p)
 	# Hester and Books: a save from before has her at 0 hearts and no research.
 	# Phase 4b: a save from before has none of it.
-	_load(d, ["slow", "weird", "quill", "archive", "life", "fortune", "festivals"])
+	_load(d, ["weird", "quill", "archive", "life", "fortune", "festivals"])
 	if festivals.active != "" and not (in_town and festivals.on_now()):
 		festivals.end_active()
 	home.from_dict(d.get("home", {}))
@@ -1020,9 +1034,9 @@ func process(real_delta: float) -> void:
 		weird.update(real_delta)
 	else:
 		talking.update(real_delta)
-		var tr := slow.update_trip()
+		var tr := talking.update_trip()
 		if tr == "TRIP_SCENE":
-			visit._spend_beat(str(slow.scene["person"]))
+			talking._spend_beat(str(talking.scene["person"]))
 		elif tr != "":
 			message.emit(tr)
 	# 0.10.17 (tracker #113): time runs on at a festival too.
@@ -1137,7 +1151,7 @@ func _walk_outdoors(dir: Vector2, motion: Vector2, box: Vector2) -> void:
 	_walked_this_step += moved
 	# 0.10.17 (tracker #119): once the ranger has been to town, walking
 	# into the park gate goes through it; no X needed.
-	if dir.x < -0.5 and town_open and meet.welcomed and visit._at_gate():
+	if dir.x < -0.5 and town_open and talking.welcomed and visit._at_gate():
 		visit.enter_town()
 		return
 	var tuned_rough: Array = tuning.value("energy.rough_grounds")
@@ -1259,7 +1273,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	jobs.morning(clock.day == 1)
 	favors.morning()
 	talking.morning()
-	for l: String in slow.morning():
+	for l: String in talking.plans_morning():
 		message.emit(l)
 	for l: String in quill.morning():
 		wellbeing.add_morning_line(l)

@@ -59,7 +59,7 @@ func _fill(t: String) -> String:
 func update(delta: float) -> void:
 	var g := s()
 	_wait -= delta
-	if _wait > 0.0 or g.meet.ui_busy or g.pending_confirm != "":
+	if _wait > 0.0 or g.talking.ui_busy or g.pending_confirm != "":
 		return
 	_wait = 1.0
 	for r: Dictionary in _rows("oddity"):
@@ -104,7 +104,7 @@ func _needs(n: String) -> bool:
 	if n.begins_with("mystery:"):
 		return started.has(n.substr(8)) and not solved.has(n.substr(8))
 	if n.begins_with("cards:"):
-		return g.slow.cards_sent >= int(n.substr(6))
+		return g.talking.cards_sent >= int(n.substr(6))
 	if n.begins_with("hester:"):
 		return g.quill.needs(n.substr(7))
 	if n == "kindness":
@@ -167,7 +167,7 @@ func on_mailbox() -> void:
 
 
 func on_enter_room(place: String) -> void:
-	if not s().slow.cards_in(place).is_empty():
+	if not s().talking.cards_in(place).is_empty():
 		_try_special("home_cards")
 
 

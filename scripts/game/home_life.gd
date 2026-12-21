@@ -94,9 +94,9 @@ func use_in_garden(item: String) -> void:
 
 ## After Esme's line at her open caravan: a reading, as a yes or no.
 func offer_reading() -> bool:
-	if not g.visit._reading_offer:
+	if not g.talking._reading_offer:
 		return false
-	g.visit.drop_reading_offer()
+	g.talking.drop_reading_offer()
 	if g.fortune.read_today():
 		g.tell(g.fortune.line("already"))
 		return false

@@ -615,7 +615,7 @@ func update(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	_wait = 1.0
-	if g.meet != null and g.meet.ui_busy:
+	if g.talking != null and g.talking.ui_busy:
 		return
 	if g.in_town and not g.in_town_room():
 		var h := _due("teo_sings")
@@ -671,6 +671,13 @@ func errand_due(person: String) -> bool:
 
 ## Talking to someone with one of Hester's errands in the pack: the returned
 ## book for Agnes, the book for a friend. Returns the line, or "".
+## The talk row's Hester choices (O4b b3): a story errand's line, a skill
+## book handed over; each says its line.
+func register_actions(a: Actions) -> void:
+	a.register("talk_errand", "quill", [], func(_r: Dictionary, ctx: Dictionary) -> String: return errand_line(str(ctx["person"])))
+	a.register("talk_skillbook", "quill", ["book"], func(r: Dictionary, ctx: Dictionary) -> String: return give_skill_book(str(ctx["person"]), str(r["book"])))
+
+
 func errand_line(person: String) -> String:
 	var g := s()
 	if person == "agnes" and g.backpack.count("returned_book") > 0:

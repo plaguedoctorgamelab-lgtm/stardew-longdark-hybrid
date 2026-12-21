@@ -47,7 +47,7 @@ func test_every_romance_goes_from_the_bouquet_to_dating(t: TestCase) -> void:
 		s.visit.leave_town_room()
 		# Given at eight hearts, through Give….
 		s.debug.set_hearts(p, 8)
-		t.check(_ids(s.visit.gift_options(p)).has("bouquet"), "%s: the bouquet shows under Give…" % p)
+		t.check(_ids(s.talking.gift_options(p)).has("bouquet"), "%s: the bouquet shows under Give…" % p)
 		s.answer_choice("gift:" + p, "bouquet")
 		t.check(s.life.dating.has(p), "%s: dating" % p)
 		t.equal(s.backpack.count("bouquet"), 0, "%s: the bouquet is given" % p)

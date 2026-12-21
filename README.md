@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.44 (21 December 2026): O4b piece b3: what is shown and what it changes (M1)
+
+No change to play: the talk is moved and rebuilt, and says and does the same. All of O4b is built.
+
+- Talk runs through three files: the Talk owner (`talking.gd`), the Ledger (who and when) and Convo (what is shown). `meeting.gd` and `slow_time.gd` are folded into the Talk owner (`session.meet` and `session.slow` are now `session.talking`), and TownVisit's talk part moved in too (TownVisit keeps the gate, rooms, doors and shop lists). The save keeps version 2's layout: meeting people and slow time keep their own blocks, now written and read by the Talk owner.
+- Each choice in the row is an action in O3a's language (`convo.do_of`), carried out by its owner through the one Actions reader: eleven `talk_*` verbs (the Talk owner's eight, TownVisit's Shop, the Bookshop's errand and skill book), listed in `tools/action_verbs.json`.
+- The gift flow is written once, through Give…: the held-item path keeps only Gord's food and a job's thing for someone who isn't a townsperson, and no person is named in it. The ranger's name is swapped for "Ranger" in one place.
+- D6: the talk's own numbers moved to tuning (`slow.depth_hearts`, `depth_most`, `pip_trip_margin`, `crumb_tiles`, `crumbs_kept`, `friend_behind`, `hour_news_days`, `hour_news_most`); numbers in code 674 to 652.
+- Tests: `tests/test_o4_b3.gd` (7). The talk tests now call `session.talking` where they called `meet`, `slow` and `visit`; what they check is unchanged.
+
 ### 0.11.43 (21 December 2026): O4b piece b2: what can be offered (M1)
 
 One thing changes in play: when someone has already talked with the ranger today, their short "again" lines come round in turn and don't repeat until every other one that fits has been said. Before, the same line could come back on the next talk. Wave balloons follow the same rule.

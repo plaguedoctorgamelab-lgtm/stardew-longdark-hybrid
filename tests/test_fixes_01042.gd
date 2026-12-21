@@ -36,7 +36,7 @@ func test_meeting_does_not_open_the_shop(t: TestCase) -> void:
 func test_spend_favor_no_thanks_later(t: TestCase) -> void:
 	var s := _load(152)
 	s.ledger.thanks_due.erase("hester")
-	s.visit._on_favor_done("hester_delivery")
+	s.talking._on_favor_done("hester_delivery")
 	t.check(not s.ledger.thanks_due.has("hester"), "no thanks due after an evening together")
 
 
@@ -44,13 +44,13 @@ func test_spend_favor_no_thanks_later(t: TestCase) -> void:
 ## evening spent with her.
 func test_heart_scene_waits_after_spend(t: TestCase) -> void:
 	var s := _load(153)
-	s.slow.spent.erase("hester")
+	s.talking.spent.erase("hester")
 	s.ledger.plans.clear()
 	s.visit.enter_town()
 	var p: Vector2i = s.town.places["quill_cobweb"]
 	s.town_pos = Vector2(p) + Vector2(0.5, 0.5)
 	var before := s.life.due()
-	s.slow.spent["hester"] = s.clock.absolute_day()
+	s.talking.spent["hester"] = s.clock.absolute_day()
 	var after := s.life.due()
 	t.check(not after.begins_with("he_hester"), "no Hester scene the evening you spent with her (before: %s, after: %s)" % [before, after])
 

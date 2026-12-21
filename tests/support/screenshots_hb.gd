@@ -43,7 +43,7 @@ func _run() -> void:
 	main._begin()
 	_hide_all()
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.clock.minute = 700
@@ -72,8 +72,8 @@ func _run() -> void:
 	await _shot("4_shelves")
 	_hide_all()
 	s.pastimes.finished_books["the_lantern_house"] = s.clock.absolute_day()
-	s.visit._talk_to("hester")
-	s.visit.answer_talk("hester", "chat")
+	s.talking._talk_to("hester")
+	s.talking.answer_talk("hester", "chat")
 	await _shot("5_hester_talks")
 	_hide_all()
 	# The flat, in the evening.
@@ -99,7 +99,7 @@ func _run() -> void:
 	main.book_screen.open("research")
 	await _shot("8_research")
 	_hide_all()
-	s.meet.whos_who = true
+	s.talking.whos_who = true
 	main.social_screen.open("whos_who")
 	await _shot("9_whos_who")
 	quit(0)

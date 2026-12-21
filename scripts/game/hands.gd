@@ -496,10 +496,10 @@ func tower_radio_listen(where: String) -> void:
 func use_radio() -> PackedStringArray:
 	radio_day = g.clock.absolute_day()
 	# Fridays at seven: the Humdrum Hour.
-	if g.slow.hour_on():
-		var hl := g.slow.hour_lines()
+	if g.talking.hour_on():
+		var hl := g.talking.hour_lines()
 		g.hear_radio(hl)
-		if g.location == "static_tower" and g.slow.hour_called != g.slow.week():
+		if g.location == "static_tower" and g.talking.hour_called != g.talking.week():
 			var opts := []
 			for r: Dictionary in content.rows("stories"):
 				if g.talking.stories.has(str(r["id"])):

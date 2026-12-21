@@ -53,12 +53,12 @@ func test_delivery_can_be_done(t: TestCase) -> void:
 	t.check(s.ledger.meet_now("hester_delivery"), "the meeting is now and here")
 	var a := s.convo.favor_action("hester")
 	t.equal(str(a.get("id", "")), "meet:hester_delivery", "her row offers the favor's step")
-	t.check(s.slow.at_best("hester"), "at her best setting, so the scene goes deeper")
+	t.check(s.talking.at_best("hester"), "at her best setting, so the scene goes deeper")
 	s.convo.begin("hester")
-	s.visit.answer_row("hester", "meet:hester_delivery")
+	s.talking.answer_row("hester", "meet:hester_delivery")
 	var guard := 0
-	while not s.slow.scene.is_empty() and guard < 20:
-		s.slow.skip()
+	while not s.talking.scene.is_empty() and guard < 20:
+		s.talking.skip()
 		guard += 1
 	t.check(s.jobs.is_done("hester_delivery") or bool(s.jobs.check("hester_delivery", 0)["done"]), "the favor's step is done")
 

@@ -19,21 +19,21 @@ const RETIRED := [
 	["scripts/game/game_session.gd", "topics_for_asking"],
 	["scripts/town/town_visit.gd", "ask_from_notebook"],
 	# T5, Spend time and invitations from talk
-	["scripts/town/slow_time.gd", "ask_time"],
-	["scripts/town/slow_time.gd", "later_line"],
-	["scripts/town/slow_time.gd", "book_later"],
-	["scripts/town/slow_time.gd", "busy"],
-	["scripts/town/slow_time.gd", "invite_options"],
-	["scripts/town/slow_time.gd", "trip_sites"],
-	["scripts/town/slow_time.gd", "invite"],
-	["scripts/town/slow_time.gd", "plan_here"],
-	["scripts/town/slow_time.gd", "keep"],
+	["scripts/town/talking.gd", "ask_time"],
+	["scripts/town/talking.gd", "later_line"],
+	["scripts/town/talking.gd", "book_later"],
+	["scripts/town/talking.gd", "busy"],
+	["scripts/town/talking.gd", "invite_options"],
+	["scripts/town/talking.gd", "trip_sites"],
+	["scripts/town/talking.gd", "invite"],
+	["scripts/town/talking.gd", "plan_here"],
+	["scripts/town/talking.gd", "keep"],
 	["scripts/town/town_visit.gd", "invite_days"],
 	# T6, the moved-plan path that gets stuck
 	["scripts/town/ledger.gd", "moving"],
 	["scripts/town/ledger.gd", "answer_move"],
 	# T10, the personal question at introductions
-	["scripts/town/meeting.gd", "answers"],
+	["scripts/town/talking.gd", "answers"],
 	# T12, the old signs
 	["scripts/town/talking.gd", "told_news_today"],
 	["scripts/town/talking.gd", "news_day"],
@@ -58,8 +58,8 @@ const RETIRED := [
 ]
 
 ## The owner's name in the session, for "<owner>.<name>" calls.
-const OWNERS := {"scripts/town/talking.gd": "talking", "scripts/town/slow_time.gd": "slow", "scripts/town/ledger.gd": "ledger",
-	"scripts/town/meeting.gd": "meet", "scripts/town/town_visit.gd": "visit", "scripts/town/convo.gd": "convo", "scripts/game/game_session.gd": "session",
+const OWNERS := {"scripts/town/talking.gd": "talking", "scripts/town/ledger.gd": "ledger",
+	"scripts/town/town_visit.gd": "visit", "scripts/town/convo.gd": "convo", "scripts/game/game_session.gd": "session",
 	"scripts/town/weird.gd": "weird"}
 
 ## T16, T21: tables loaded at every start and never read.

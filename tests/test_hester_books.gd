@@ -6,7 +6,7 @@ extends RefCounted
 
 func _town(s: GameSession) -> void:
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.visit.enter_town()

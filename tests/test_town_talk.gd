@@ -41,7 +41,7 @@ func test_sign_is_the_first_line(t: TestCase) -> void:
 	for rep in [146, 147]:
 		var s := _session(rep)
 		for p: String in s.town.people:
-			var sign := s.meet.sign_of(p)
+			var sign := s.talking.sign_of(p)
 			t.check(sign in ["", "need"], "%s: %s's sign is \"!\" or nothing (%s)" % [rep, p, sign])
 			var top := str(s.ledger.top_item(p).get("kind", ""))
 			t.equal(sign == "need", top == "favor_ask", "%d: %s's \"!\" matches the top of the list (%s)" % [rep, p, top])
@@ -51,11 +51,11 @@ func test_sign_is_the_first_line(t: TestCase) -> void:
 func test_bev_and_the_cat(t: TestCase) -> void:
 	var s := _session(147)
 	var said := _listen(s)
-	s.visit._talk_to("bev")
+	s.talking._talk_to("bev")
 	t.check(said[0] != "", "Bev says something")
 	t.check(not said[0].to_lower().contains("cat"), "no cat nobody mentioned: " + said[0])
 	t.check(not said[0].contains("{"), "no raw placeholders")
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 
 
 ## A favor ask is the first thing said, its "!" shows, and its card follows.
@@ -63,12 +63,12 @@ func test_favor_ask_first(t: TestCase) -> void:
 	var s := _session()
 	s.town.friendship["gus"] = _heart(s) * 2
 	t.check(s.ledger.has_ask("gus"), "Gus has a favor to ask")
-	t.equal(s.meet.sign_of("gus"), "need", "his \"!\" shows")
+	t.equal(s.talking.sign_of("gus"), "need", "his \"!\" shows")
 	var said := _listen(s)
-	s.visit._talk_to("gus")
+	s.talking._talk_to("gus")
 	t.equal(said[0], s.content.text("te_favor_lead"), "the favor is what he says first")
-	t.check(s.visit.favor_offer != "", "the card follows")
-	s.visit.cancel_talk()
+	t.check(s.talking.favor_offer != "", "the card follows")
+	s.talking.cancel_talk()
 
 
 ## One real chat a day: 20 friendship once; again, a short line for nothing.
@@ -76,13 +76,13 @@ func test_one_chat_a_day(t: TestCase) -> void:
 	var s := _session()
 	s.town.talked_day.erase("bev")
 	var before := int(s.town.friendship.get("bev", 0))
-	s.visit._talk_to("bev")
-	s.visit.cancel_talk()
+	s.talking._talk_to("bev")
+	s.talking.cancel_talk()
 	var after_one := int(s.town.friendship.get("bev", 0))
 	t.equal(after_one - before, s.tuning.integer("friendship.talk_points"), "the day's chat gives its 20")
 	var said := _listen(s)
-	s.visit._talk_to("bev")
-	s.visit.cancel_talk()
+	s.talking._talk_to("bev")
+	s.talking.cancel_talk()
 	t.equal(int(s.town.friendship.get("bev", 0)), after_one, "a second talk gives nothing")
 	t.check(said[0] != "", "and is a short again line")
 
@@ -91,8 +91,8 @@ func test_one_chat_a_day(t: TestCase) -> void:
 func test_nothing_twice(t: TestCase) -> void:
 	var s := _session()
 	var first := s.ledger.top_item("marge")
-	s.visit._talk_to("marge")
-	s.visit.cancel_talk()
+	s.talking._talk_to("marge")
+	s.talking.cancel_talk()
 	var k := str(first.get("key", ""))
 	if k != "":
 		t.check(s.ledger.told("marge", k), "the item is marked told")
@@ -141,7 +141,7 @@ func test_give_guards(t: TestCase) -> void:
 	var got := [{}]
 	s.choice_requested.connect(func(kind: String, title: String, opts: Array) -> void: got[0] = {"kind": kind, "title": title, "opts": opts})
 	s.convo.begin("rosa")
-	s.visit.answer_row("rosa", "give")
+	s.talking.answer_row("rosa", "give")
 	var c: Dictionary = got[0]
 	t.equal(str(c.get("title", "")), s.content.text("tt_give_title", {"name": "Rosa"}), "the list says Give Rosa…")
 	var opts: Array = c.get("opts", [])
@@ -150,7 +150,7 @@ func test_give_guards(t: TestCase) -> void:
 	for o: Dictionary in opts:
 		if str(o["id"]) != "":
 			t.check(str(s.content.row("items", str(o["id"])).get("kind", "")) not in ["favor", "tool", "job"], "no favor, tool or job items: " + str(o["id"]))
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 
 
 ## Give… leaves the row once the week's gifts are given.
@@ -169,7 +169,7 @@ func test_give_leaves_at_limit(t: TestCase) -> void:
 func test_wave_waits(t: TestCase) -> void:
 	var s := _session()
 	t.check(not (s.tuning.value("meet") as Dictionary).has("wave_points"), "a wave gives no friendship")
-	t.check(not s.meet.has_method("goal_tile"), "nobody walks over")
+	t.check(not s.talking.has_method("goal_tile"), "nobody walks over")
 	var p := "bev"
 	s.ledger.waits[p] = s.clock.absolute_day() * 1440 + s.clock.minute + s.tuning.integer("meet.wave_wait_minutes")
 	s.town.changed()
@@ -189,8 +189,8 @@ func test_first_meeting_cut_short(t: TestCase) -> void:
 	if who == "":
 		s.town.met.erase("teo")
 		who = "teo"
-	s.visit._talk_to(who)
-	s.visit.cancel_talk()
+	s.talking._talk_to(who)
+	s.talking.cancel_talk()
 	t.check(s.town.met.has(who), who + " counts as met")
 
 
@@ -217,7 +217,7 @@ func test_grocer_talk(t: TestCase) -> void:
 	var s := _session(148, 500)
 	var got := [{}]
 	s.choice_requested.connect(func(kind: String, title: String, opts: Array) -> void: got[0] = {"kind": kind, "title": title, "opts": opts})
-	s.visit._talk_to(Shops.GROCER)
+	s.talking._talk_to(Shops.GROCER)
 	t.equal(str(got[0].get("kind", "")), "grocer:grocer", "she answers in the talk box")
 	var ids: Array = (got[0].get("opts", []) as Array).map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.equal(ids, ["shop", ""], "Shop and Bye")
@@ -230,13 +230,13 @@ func test_cubby_key_at_counter_149(t: TestCase) -> void:
 	var s := _session(149, 600)
 	s.town.met.erase("dot")
 	s.favors.cubby_key = false
-	s.visit._talk_to("dot")
-	s.visit.cancel_talk()
+	s.talking._talk_to("dot")
+	s.talking.cancel_talk()
 	t.check(not s.town.met.has("dot"), "not introduced on the street")
 	t.check(not s.favors.cubby_key, "no cubby key on the street")
 	s.visit.enter_town_room(GameSession.POST_OFFICE)
-	s.visit._talk_to("dot")
-	s.visit.cancel_talk()
+	s.talking._talk_to("dot")
+	s.talking.cancel_talk()
 	t.check(s.town.met.has("dot"), "introduced at her counter")
 	t.check(s.favors.cubby_key, "the cubby key at her counter")
 
@@ -260,10 +260,10 @@ func test_closing_time(t: TestCase) -> void:
 	t.check(not s.convo.row(k).any(func(o: Dictionary) -> bool: return o["id"] == "shop"), "no Shop at a shut counter")
 	s.convo.end()
 	var said := _listen(s)
-	s.visit._counter_next = place
-	s.visit._talk_to(k)
+	s.talking._counter_next = place
+	s.talking._talk_to(k)
 	t.check(said[0].contains("Find me at"), "the keeper says when and where: " + said[0])
-	s.visit.cancel_talk()
+	s.talking.cancel_talk()
 
 
 # --- stage 4: company favors and the station invite -----------------------------------
@@ -307,10 +307,10 @@ func _keep(s: GameSession, fav: String) -> void:
 	s.debug.set_time(int(pl["at"]))
 	var who := str(pl["person"])
 	if str(pl.get("site", "")) != "":
-		var said := s.slow.on_enter_park()
+		var said := s.talking.on_enter_park()
 		if said != "":
-			s.slow.start(who, "trip", {"place": "site:" + str(s.slow.trip["site"])})
-			s.slow.skip()
+			s.talking.start(who, "trip", {"place": "site:" + str(s.talking.trip["site"])})
+			s.talking.skip()
 		return
 	var place := str(pl["place"])
 	s.visit.enter_town()
@@ -321,8 +321,8 @@ func _keep(s: GameSession, fav: String) -> void:
 	s.convo.begin(who)
 	var a := s.convo.favor_action(who)
 	if str(a.get("id", "")) == "meet:" + fav:
-		s.visit.answer_row(who, str(a["id"]))
-		s.slow.skip()
+		s.talking.answer_row(who, str(a["id"]))
+		s.talking.skip()
 	s.convo.end()
 
 
@@ -352,7 +352,7 @@ func test_company_favors(t: TestCase) -> void:
 		t.check(not pl.is_empty() and int(pl["day"]) > day, fav + ": the storm moves it")
 		t.equal(s.park.letters.size(), letters + 1, fav + ": and leaves a note")
 		# (M0 fix 6: a mystery piece as their opening line is a sign of its own.)
-		t.check(s.meet.sign_of(str(pl["person"])) != "need" or s.ledger.has_ask(str(pl["person"])) or not s.weird.opener_for(str(pl["person"])).is_empty(), fav + ": no sign for a moved plan")
+		t.check(s.talking.sign_of(str(pl["person"])) != "need" or s.ledger.has_ask(str(pl["person"])) or not s.weird.opener_for(str(pl["person"])).is_empty(), fav + ": no sign for a moved plan")
 		s.weather.today = ["clear", "clear", "clear"] as Array[String]
 		# Missed: let go, and the next talk offers a new time.
 		while s.clock.absolute_day() <= int(pl["day"]):
@@ -382,8 +382,8 @@ func test_hester_150(t: TestCase) -> void:
 	t.check(s.jobs.known.has(fav), "the save has Hester's favor open")
 	if not s.jobs.known.has(fav):
 		return
-	s.visit._talk_to("hester")
-	s.visit.cancel_talk()
+	s.talking._talk_to("hester")
+	s.talking.cancel_talk()
 	if s.ledger.appointment(fav).is_empty():
 		s.ledger.book_meet(fav)
 	t.check(not s.ledger.appointment(fav).is_empty(), "talking to her books a time")
@@ -424,8 +424,8 @@ func test_tip_once(t: TestCase) -> void:
 			shown[0] += 1)
 	s.talking.flags.erase("tip_tt")
 	s.convo.end()
-	s.visit.sign_seen()
-	s.visit.sign_seen()
+	s.talking.sign_seen()
+	s.talking.sign_seen()
 	t.equal(shown[0], 1, "shown once")
 
 
@@ -461,7 +461,7 @@ func test_bouquet_through_give(t: TestCase) -> void:
 	s.town_open = true
 	s.backpack.add("bouquet", 1)
 	s.debug.set_hearts("teo", 7)
-	var ids := (s.visit.gift_options("teo") as Array).map(func(o: Dictionary) -> String: return str(o["id"]))
+	var ids := (s.talking.gift_options("teo") as Array).map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(ids.has("bouquet"), "the bouquet shows under Give… for Teo")
 	var said := [""]
 	s.message.connect(func(m: String) -> void: said[0] = m)

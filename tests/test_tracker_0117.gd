@@ -16,7 +16,7 @@ func test_a_favors_question_is_in_the_talk_menu(t: TestCase) -> void:
 	var s := _load_report(112)
 	var line := s.convo.row("bev").filter(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane")
 	t.equal(line.size(), 1, "Bev's menu asks about the weathervane straight away")
-	s.visit.answer_talk("bev", "fask:weathervane")
+	s.talking.answer_talk("bev", "fask:weathervane")
 	s.jobs.update(true)
 	t.check(bool(s.jobs.check("lyle_weathervane", 0)["done"]), "and the step ticks")
 	t.check(s.convo.row("pip").any(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane"), "next, Pip's menu asks it")
@@ -104,7 +104,7 @@ func test_walking_into_the_gate(t: TestCase) -> void:
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
 	t.check(not s.in_town, "the first time, X at the gate (the mayor's welcome)")
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	s.outdoor_pos = s.visit.gate_front()
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)

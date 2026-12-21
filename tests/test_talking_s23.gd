@@ -4,7 +4,7 @@ extends RefCounted
 
 func _town(s: GameSession, meet_all: bool = true) -> void:
 	s.town_open = true
-	s.meet.welcomed = true
+	s.talking.welcomed = true
 	if meet_all:
 		for r: Dictionary in s.content.rows("townsfolk"):
 			s.town.met[str(r["id"])] = true
@@ -31,22 +31,22 @@ func test_the_mayors_welcome_and_the_whos_who(t: TestCase) -> void:
 	var spoke := []
 	s.townsperson_spoke.connect(func(talk: Dictionary) -> void: spoke.append(talk))
 	s.visit.enter_town()
-	t.check(s.meet.welcomed, "the mayor's welcome happens on the first walk in")
+	t.check(s.talking.welcomed, "the mayor's welcome happens on the first walk in")
 	t.check(not spoke.is_empty() and str(spoke[0]["person"]) == "lyle", "Mayor Pruitt is waiting, and speaks first")
 	t.check(str(spoke[0]["text"]).contains("ordinary town"), "the most ordinary town you'll ever have the pleasure of")
-	var step := s.meet.next_intro()
+	var step := s.talking.next_intro()
 	if s.ranger_name != "":
 		t.check(str(step["kind"]).begins_with("intro_name:"), "he asks the ranger's name")
-		s.meet.answer_name("lyle", "ranger")
-		step = s.meet.next_intro()
+		s.talking.answer_name("lyle", "ranger")
+		step = s.talking.next_intro()
 	# Townsfolk Talk Spec (0.10.36): the meeting ends at the name, with the
 	# welcome; his small question waits for a later talk.
 	t.check(step.is_empty(), "the meeting ends at the name")
-	var reply := s.meet.finish_meeting("lyle")
+	var reply := s.talking.finish_meeting("lyle")
 	# M0 fix 2: the small question at introductions is off (Town Talk Spec).
-	t.check(s.meet.whos_who, "and the Who's Who joins the notebook")
+	t.check(s.talking.whos_who, "and the Who's Who joins the notebook")
 	t.check(reply.contains("Who's Who"), "said so: %s" % reply)
-	var rows := s.meet.whos_who_rows()
+	var rows := s.talking.whos_who_rows()
 	t.equal(rows.size(), s.content.rows("townsfolk").size(), "a frame for each resident")
 	t.check(rows.any(func(r: Dictionary) -> bool: return str(r["id"]) == "lyle" and bool(r["met"]) and str(r["where"]) != ""), "the mayor's frame is filled in, with where he is now")
 	t.check(rows.any(func(r: Dictionary) -> bool: return not bool(r["met"]) and str(r["name"]) == ""), "the others are blank")
@@ -56,21 +56,21 @@ func test_introductions_give_tokens(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s, false)
 	s.favors.cubby_key = false
-	s.visit._chat("dot")
-	t.equal(str(s.meet.intro.get("person", "")), "dot", "meeting Dot is an introduction")
-	var step := s.meet.next_intro()
+	s.talking._chat("dot")
+	t.equal(str(s.talking.intro.get("person", "")), "dot", "meeting Dot is an introduction")
+	var step := s.talking.next_intro()
 	if str(step.get("kind", "")).begins_with("intro_name:"):
-		s.meet.answer_name("dot", "first")
-		step = s.meet.next_intro()
-	s.meet.finish_meeting("dot")
+		s.talking.answer_name("dot", "first")
+		step = s.talking.next_intro()
+	s.talking.finish_meeting("dot")
 	t.check(s.favors.cubby_key, "Dot's welcome token is the cubby key")
 	for p: String in ["wren", "rosa"]:
-		s.visit._chat(p)
-		s.meet.next_intro()
-		s.meet.intro = {"person": p, "step": "answer"}
+		s.talking._chat(p)
+		s.talking.next_intro()
+		s.talking.intro = {"person": p, "step": "answer"}
 		var item := str(s.content.row("introductions", p)["token"]["item"])
 		var had := s.backpack.count(item)
-		s.meet.finish_meeting(p)
+		s.talking.finish_meeting(p)
 		t.equal(s.backpack.count(item), had + 1, "%s gives a %s" % [p, item])
 
 
@@ -78,10 +78,10 @@ func test_the_name_chosen_sticks_until_close_friends(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	s.set_ranger_name("Agatha")
-	s.meet.answer_name("gus", "ranger")
-	t.check(not s.meet.uses_first_name("gus"), "Gus calls the ranger Ranger, as chosen")
+	s.talking.answer_name("gus", "ranger")
+	t.check(not s.talking.uses_first_name("gus"), "Gus calls the ranger Ranger, as chosen")
 	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * s.tuning.integer("meet.close_friend_hearts")
-	t.check(s.meet.uses_first_name("gus"), "close friends always use the first name")
+	t.check(s.talking.uses_first_name("gus"), "close friends always use the first name")
 
 
 # test_signs_and_coming_over was removed in M0 (fix 2, decision D9): it tested
@@ -110,7 +110,7 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	s.jobs.add("wren_rumor_run", "board")
-	s.visit._chat("bev")
+	s.talking._chat("bev")
 	t.check(not bool(s.jobs.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
 	# O4a a1: the favor's question is in the talk row (the Ask list is retired).
 	var asks: Array = s.talking.favor_menu_lines("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
@@ -200,7 +200,7 @@ func test_park_visitors_a_hi_and_a_question(t: TestCase) -> void:
 	t.check(not p.is_empty(), "a party at the gate")
 	s.outdoor_pos = p["pos"]
 	var mood := int(p["mood"])
-	var said := s.meet.wave()   # O4b b1: the one wave
+	var said := s.talking.wave()   # O4b b1: the one wave
 	t.check(said != s.content.text("meet_wave_nobody"), "they wave back: %s" % said)
 	t.check(int(p["mood"]) > mood, "and their visit is a little better")
 	var a := s.talking.answer_visitor(p, "vq_swim")

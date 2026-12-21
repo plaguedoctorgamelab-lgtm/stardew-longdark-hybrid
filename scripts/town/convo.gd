@@ -17,6 +17,7 @@ var person: String = ""            # who the ranger is talking to, or ""
 var used: Dictionary = {}          # this conversation's used-up choices
 var last_line: String = ""         # what they last said, shown over the row
 var counter: String = ""           # 0.10.36: the shop whose counter this talk is at, or ""
+var shown: Array = []             # the row last shown, each choice with what it does (not saved)
 var balloons: Array = []           # [{who, text, born, life}] (born: seconds of play)
 var _clock: float = 0.0            # seconds of play, for balloons
 
@@ -43,7 +44,7 @@ func _day() -> int:
 
 func _fill(text: String, p: String = "") -> String:
 	var g := s()
-	return g.content.fill(text.replace("{ranger}", g.meet._call(p if p != "" else person)))
+	return g.content.fill(text.replace("{ranger}", g.talking._call(p if p != "" else person)))
 
 
 func tune(key: String) -> Variant:
@@ -62,6 +63,7 @@ func end() -> void:
 	person = ""
 	counter = ""
 	used = {}
+	shown = []
 	s().ledger.end_talk()
 
 
@@ -92,10 +94,48 @@ func row(p: String) -> Array:
 		out.append({"id": "research", "label": _t("ts_research")})
 	elif p == "esme" and g.fortune.open_now() and not g.in_town_room() and not g.fortune.read_today():
 		out.append({"id": "reading", "label": _t("tt_reading")})
-	if not g.visit.gift_options(p).is_empty():
+	if not g.talking.gift_options(p).is_empty():
 		out.append({"id": "give", "label": _t("ts_give")})
 	out.append({"id": "bye", "label": _t("dr_bye"), "default": fav.is_empty()})
-	return out.slice(0, ROW_SLOTS)
+	out = out.slice(0, ROW_SLOTS)
+	# O4b b3: each choice is an action its owner carries out.
+	for c: Dictionary in out:
+		c["do"] = [do_of(str(c["id"]))]
+	shown = out
+	return out
+
+
+## A choice in the row last shown, or {}.
+func shown_choice(id: String) -> Dictionary:
+	for c: Dictionary in shown:
+		if str(c["id"]) == id:
+			return c
+	return {}
+
+
+## What a choice does, as an action (O3a's language, O4b b3): the one
+## place a choice's id becomes what its owner carries out. {} for none.
+func do_of(id: String) -> Dictionary:
+	var head := id.get_slice(":", 0)
+	var arg := id.substr(head.length() + 1)
+	match head:
+		"", "bye":
+			return {"kind": "talk_bye"}
+		"shop":
+			return {"kind": "talk_shop", "place": counter}
+		"give":
+			return {"kind": "talk_give"} if arg == "" else {"kind": "talk_hand", "item": arg, "thank": true}
+		"claim":
+			return {"kind": "talk_hand", "item": arg, "claim": true, "thank": true}
+		"meet":
+			return {"kind": "talk_meet", "favor": arg}
+		"fask":
+			return {"kind": "talk_ask", "topic": arg}
+		"skillbook":
+			return {"kind": "talk_skillbook", "book": arg}
+		"research", "reading", "errand", "report":
+			return {"kind": "talk_" + head}
+	return {}
 
 
 ## The one thing that moves a favor or job on with this person, or {}.
@@ -104,7 +144,7 @@ func favor_action(p: String) -> Dictionary:
 	var g := s()
 	if not g.content.has("townsfolk", p):
 		return {}
-	for o: Dictionary in g.visit.favor_lines(p):
+	for o: Dictionary in g.talking.favor_lines(p):
 		return {"id": str(o["id"]), "label": str(o["label"]), "favor": true}
 	for o: Dictionary in g.talking.favor_menu_lines(p):
 		return {"id": str(o["id"]), "label": str(o["label"]), "favor": true}
@@ -221,7 +261,7 @@ func spend_options(p: String, beat: int) -> Array:
 		pair = beats[beat % beats.size()]
 	if pair.size() < 2:
 		var likes: Array = r.get("likes", ["listen"])
-		var other := SlowTime.RESPONSES.filter(func(x: String) -> bool: return not likes.has(x))
+		var other := Talking.RESPONSES.filter(func(x: String) -> bool: return not likes.has(x))
 		pair = [likes[0] if not likes.is_empty() else "listen", other[beat % other.size()] if not other.is_empty() else "ask"]
 	return [{"id": str(pair[0]), "label": _t("st_resp_" + str(pair[0])), "default": true}, {"id": str(pair[1]), "label": _t("st_resp_" + str(pair[1]))}]
 

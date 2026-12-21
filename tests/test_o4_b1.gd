@@ -102,7 +102,9 @@ func test_one_finder(t: TestCase) -> void:
 	t.equal(s.visit.town_person_in_reach(), "hester", "in the room, the finder finds Hester")
 
 
-## One wave: the park visitors' wave is the wave's owner's, not Talking's.
+## One wave: the park visitors' wave is the wave's own (in the Talk owner
+## since O4b b3 folded meeting people in), and there is no second one.
 func test_one_wave(t: TestCase) -> void:
-	t.check(not FileAccess.get_file_as_string("res://scripts/town/talking.gd").contains("func wave_visitors("), "Talking has no wave")
-	t.check(FileAccess.get_file_as_string("res://scripts/town/meeting.gd").contains("func _wave_visitors("), "the wave's owner waves to visitors")
+	var src := FileAccess.get_file_as_string("res://scripts/town/talking.gd")
+	t.check(not src.contains("func wave_visitors("), "no second wave")
+	t.equal(src.count("func _wave_visitors("), 1, "the wave waves to visitors")

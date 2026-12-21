@@ -74,10 +74,10 @@ func _run() -> void:
 	for n in 3:
 		s.mb.late_nights[100 + n] = true
 	s.mb.late_orders["poutine"] = 3
-	s.visit._talk_to(MooseBeaver.NIGHT)
+	s.talking._talk_to(MooseBeaver.NIGHT)
 	await _shot("7_the_usual")
 	main.choice_screen.visible = false
-	s.visit._talk_to(MooseBeaver.DAY)
+	s.talking._talk_to(MooseBeaver.DAY)
 	await _shot("8_lorraine")
 	main.dialog.visible = false
 	# The booth at night.
