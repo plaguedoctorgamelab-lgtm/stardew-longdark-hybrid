@@ -533,6 +533,17 @@ func meet_now(fav: String) -> bool:
 	return false
 
 
+## The company favor of theirs whose town meeting is here and now, or "".
+## Asked of the meetings, not of their first open favor: someone can have
+## two favors open (O4a a3, #200).
+func meeting_now_with(person: String) -> String:
+	for pl: Dictionary in plans:
+		var fav := str(pl.get("favor", ""))
+		if fav != "" and str(pl["person"]) == person and str(pl.get("site", "")) == "" and s().jobs.is_active(fav) and meet_now(fav):
+			return fav
+	return ""
+
+
 ## Each check: an appointment the storm shuts is moved to the next good day,
 ## with a note and a short pop-up line in their voice (no sign). One whose
 ## time has gone by is let go: the favor reminder offers a new time.

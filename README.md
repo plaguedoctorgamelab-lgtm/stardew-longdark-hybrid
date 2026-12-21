@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.41 (21 December 2026): O4a piece a3: the talk bugs Mark has seen (M1)
+
+Three bugs from Mark's play tests, each with a test that failed first.
+
+- #200: Hester's delivery favor can be done. At her meeting time she wasn't in the room: a keeper a meeting holds in their own shut shop was left out of it (`shops.people_in`), so the ranger found an empty shop until the meeting ran out. She is there now. Her row also finds the meeting by asking the ledger which of the person's meetings is here and now (`ledger.meeting_now_with`), not by looking at only their first open favor.
+- #177: her after-closing evening is in her flat, over the shop, at 7:30 pm, like her other evenings (it was in the shut shop at 7:00). X at the shop's door at that time takes the ranger up the stair. Old saves with the meeting already booked in the shop still work.
+- #181: Agnes no longer talks about the library (it's the Historical Society): her two lines, the card she gives on meeting (now a reading room card) and Teo's line about it.
+
 ### 0.11.40 (20 December 2026): O4a piece a2: the half-overridden talk rules, fixed (M1)
 
 Talk plays as before, with two small changes. A name that starts with "The" no longer doubles it ("You map the Hum Stones.", Mark's question 1). Again lines now turn to evening at 6 pm, like every other line (they used 5:30).

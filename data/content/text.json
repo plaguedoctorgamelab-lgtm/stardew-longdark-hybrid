@@ -16997,12 +16997,12 @@
   },
   {
    "id": "intro_tk_agnes",
-   "text": "A library card",
+   "text": "A reading room card",
    "_tf": "0.10.11"
   },
   {
    "id": "intro_tkt_agnes",
-   "text": "Agnes stamps a small card and hands it over. \"Your library card. Two weeks a book, and mind the corners.\"",
+   "text": "Agnes stamps a small card and hands it over. \"Your reading room card. Read all you like, here, and mind the corners.\"",
    "_tf": "0.10.11"
   },
   {
@@ -22061,8 +22061,8 @@
    "_tt": "0.10.39"
   },
   {
-   "id": "tt_where_quill",
-   "text": "Quill & Cobweb",
+   "id": "tt_where_hester_flat",
+   "text": "Hester's flat, over the shop",
    "_tt": "0.10.39"
   },
   {

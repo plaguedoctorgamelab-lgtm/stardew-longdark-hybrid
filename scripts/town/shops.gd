@@ -119,10 +119,13 @@ func people_in(place: String) -> Dictionary:
 		# Town Engine: someone with a spot of their own here stands at it (the
 		# mayor at his desk); the keeper, or staff at work, behind the counter.
 		var own: Dictionary = inside.get("spots", {})
-		var at_counter := id == k or str(town.answer(id)["activity"]) == "work"
+		var act := str(town.answer(id)["activity"])
+		var at_counter := id == k or act == "work"
+		# O4a a3 (#200): a keeper a favor's meeting holds in their own shut
+		# shop is there to meet the ranger, at the counter.
 		if own.has(id):
 			out[id] = Vector2(float(own[id][0]) + 0.5, float(own[id][1]) + 0.5)
-		elif at_counter and town.is_open(place) and not out.values().has(_counter(inside)):
+		elif at_counter and (town.is_open(place) or act == "plan") and not out.values().has(_counter(inside)):
 			out[id] = _counter(inside)
 		elif id == k:
 			pass

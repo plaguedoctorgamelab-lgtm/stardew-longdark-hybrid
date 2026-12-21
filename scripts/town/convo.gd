@@ -115,8 +115,8 @@ func favor_action(p: String) -> Dictionary:
 	if not report_step(p).is_empty():
 		return {"id": "report", "label": _t("dr_report"), "favor": true}
 	# A company favor's appointment, here and now: the scene.
-	var fav := g.favors.open_favor_of(p)
-	if fav != "" and not g.ledger.meet_of(fav).has("site") and g.ledger.meet_now(fav):
+	var fav := g.ledger.meeting_now_with(p)
+	if fav != "":
 		for i in (g.jobs.def(fav)["steps"] as Array).size():
 			if str(g.jobs.def(fav)["steps"][i]["kind"]) == "spend":
 				return {"id": "meet:" + fav, "label": g.jobs.step_label(fav, i).get_slice(" (", 0), "favor": true}
