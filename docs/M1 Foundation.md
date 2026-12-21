@@ -31,7 +31,7 @@ The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab
 | O2 One Place | when needed | set before it starts | | |
 | O5 Save discipline | when needed | set before it starts | | |
 | O4 One conversation pipeline | must | **12 lab days in three parts:** O4a one rule set (D9) 3.5, O4b one pipeline 5, O4c friendship (D12), odd things (D11), no names in code 3.5; each part stops and asks at half again over or past a week, with a check build and one thing Mark will feel (`docs/O4 One Conversation Pipeline Spec.md`) | | **approved by Mark 20 Dec**, with O4 before O2: the order is now O1, O3, O4, O2, O5, O6 |
-| O6 Screen stack and input | when needed (may move to M2) | set before it starts | | |
+| O6 Screen stack and input | **moved to M2** (Mark, 21 Dec 2026: "O6 moves to M2.") | set before it starts | | |
 
 ## The parked specs (Mark, 18 Dec)
 

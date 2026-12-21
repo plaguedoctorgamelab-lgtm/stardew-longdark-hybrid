@@ -96,6 +96,12 @@ The combined estimate is **9 lab days**, which is more than a week. So, like O3 
 4. **When friends start long games.** *Suggested:* once you've played the O5 check build and said it works. From that build on, no build will ask them for a new game.
 5. **`docs/M1 Foundation.md` still lists O6 in M1.** *Suggested:* the lab notes there that O6 moved to M2 on your word of 21 Dec, and changes nothing else in it.
 
+## Mark's answers (21 Dec)
+
+"O2 and O5 approved, with your suggested answers to all five questions. Start O2."
+
+So: two parts, O2 then O5; version 2 saves don't open at version 3 (the fresh start); after O2 he feels #186, the friends list sorted by friendship; friends start long games once he says the O5 check build works; O6's move to M2 is noted in `docs/M1 Foundation.md`.
+
 ## Next
 
 Once Mark has read this: O2, piece p1, building on the suggested answers unless he changes any. The estimate goes on the status page.
