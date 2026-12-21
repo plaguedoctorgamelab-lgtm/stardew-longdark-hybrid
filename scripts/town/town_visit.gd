@@ -239,7 +239,7 @@ func _interact_town_room() -> void:
 		mo.append({"id": "", "label": content.text("talk_bye")})
 		g.ask_choice("oldmaps", content.text("books_title_hs"), mo)
 		return
-	var person := g.shops.person_near(g.town_inside, g.interior_pos, tuning.num("town.room_talk_reach_tiles"))
+	var person := g.town.person_near(g.interior_pos, tuning.num("town.room_talk_reach_tiles"), g.town_inside)
 	if person != "":
 		_talk_to(person)
 
@@ -878,7 +878,7 @@ func place_line(place: String) -> String:
 ## The name over the person X would talk to in town, or "".
 func town_person_in_reach() -> String:
 	if g.in_town_room():
-		return g.shops.person_near(g.town_inside, g.interior_pos, tuning.num("town.room_talk_reach_tiles"))
+		return g.town.person_near(g.interior_pos, tuning.num("town.room_talk_reach_tiles"), g.town_inside)
 	if not g.in_town:
 		return ""
 	return g.town.person_near(g.town_pos, tuning.num("town.talk_reach_tiles"))

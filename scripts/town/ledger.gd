@@ -93,19 +93,27 @@ func drop(pl: Dictionary) -> void:
 	s().town.changed()
 
 
-## A booked plan holding this person now: they are at its place from a
-## little before it starts until it ends. The place's keeper is held too.
-func plan_holding(person: String, minute: int) -> Dictionary:
-	var g := s()
-	var early := g.tuning.integer("town_engine.plan_early")
+## The one "plan here now" check (O4b b1): today's booked plan in town
+## that holds at a minute, from a little before it starts until it ends,
+## for a person (theirs, or one at a place they keep) and/or a place; {}
+## when none. Where people are, the shut door a meeting opens and whether
+## the ranger is at a meeting all read it.
+func plan_at(minute: int, person: String = "", place: String = "") -> Dictionary:
 	for pl: Dictionary in plans:
 		if str(pl["state"]) != "booked" or int(pl["day"]) != _day() or str(pl["place"]) == "" or str(pl["activity"]) in ["park_trip", "later"]:
 			continue
-		if minute < int(pl["at"]) - early or minute >= int(pl["end"]):
+		if not _held_at(minute, int(pl["at"]), int(pl["end"])):
 			continue
-		if str(pl["person"]) == person or _keeps(person, str(pl["place"])):
+		if place != "" and str(pl["place"]) != place:
+			continue
+		if person == "" or str(pl["person"]) == person or _keeps(person, str(pl["place"])):
 			return pl
 	return {}
+
+
+## A plan's one window: from plan_early minutes before it starts until it ends.
+func _held_at(minute: int, at: int, end: int) -> bool:
+	return minute >= at - s().tuning.integer("town_engine.plan_early") and minute < end
 
 
 func _keeps(person: String, place: String) -> bool:
@@ -153,16 +161,10 @@ func why_not(person: String, activity: String, day: int, ignore: Dictionary = {}
 	if place != "" and g.content.has("places", place):
 		var r := g.content.row("places", place)
 		if str(r.get("kind", "")) not in ["outdoor", "sight"] and not bool(r.get("always", false)):
-			var open := false
-			for k: String in r.get("keepers", []):
-				var ok := true
-				for m in range(at, end, 30):
-					var st := g.town.routine_stop(k, m, wd, false)
-					if str(st[1]) != place or str(st[2]) != "work":
-						ok = false
-				open = open or ok
-			if not open:
-				return "closed"
+			# Open the whole time, by its keepers' days (Town reads them).
+			for m in range(at, end, 30):
+				if not Town.open_in(g.content, place, wd, m, false):
+					return "closed"
 		# Today's weather: a storm shuts the shops early.
 		if day == _day() and str(r.get("kind", "")) == "shop":
 			for m: Dictionary in g.town.weather_moods():
@@ -520,10 +522,7 @@ func meet_words(fav: String, pl: Dictionary = {}) -> String:
 func meet_now(fav: String) -> bool:
 	var g := s()
 	var pl := appointment(fav)
-	if pl.is_empty() or int(pl["day"]) != _day():
-		return false
-	var m := g.clock.minute
-	if m < int(pl["at"]) - g.tuning.integer("town_engine.plan_early") or m >= int(pl["end"]):
+	if pl.is_empty() or str(plan_at(g.clock.minute, str(pl["person"]), str(pl["place"])).get("id", "")) != str(pl["id"]):
 		return false
 	var place := str(pl["place"])
 	if g.in_town_room():
@@ -577,7 +576,8 @@ func _meet_reminder(person: String) -> Dictionary:
 	var day := next_meet_day(fav)
 	var m := meet_of(fav)
 	# Here at its time already: no "we missed each other", just begin.
-	var now := day == _day() and not m.has("site") and g.clock.minute >= int(m.get("at", 0)) - g.tuning.integer("town_engine.plan_early") \
+	var at := int(m.get("at", 0))
+	var now := day == _day() and not m.has("site") and _held_at(g.clock.minute, at, at + g.tuning.integer("town_engine.plan_minutes")) \
 			and (not g.in_town_room() or g.town_inside == str(m.get("place", "")))
 	return {"kind": "reminder", "key": "meet:%s:%d" % [fav, day], "book": fav,
 		"text": _t("tt_meet_now" if now else "tt_meet_again", {"name": _first(person), "when": meet_words(fav, {"day": day})})}

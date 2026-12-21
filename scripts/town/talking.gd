@@ -478,25 +478,9 @@ func gazette_text(i: int = -1) -> String:
 
 # --- park visitors -----------------------------------------------------------------------
 
-## F in the park: the nearest party waves back, and their visit is a little
-## better. Kids wave harder.
-func wave_visitors() -> String:
-	var g := s()
-	var best := {}
-	var best_d := g.tuning.num("meet.wave_reach_tiles")
-	for p: Dictionary in g.park.parties:
-		var d := (p["pos"] as Vector2).distance_to(g.outdoor_pos)
-		if d < best_d and str(p.get("state", "")) != "gone":
-			best = p
-			best_d = d
-	if best.is_empty():
-		return _t("meet_wave_nobody")
-	if not bool(best.get("waved", false)):
-		best["waved"] = true
-		best["mood"] = int(best["mood"]) + g.tuning.integer("talk.wave_mood")
-		visitors_week["waves"] = int(visitors_week["waves"]) + 1
-	var kids := str(best["kind"]) in ["family", "scouts"]
-	return _t("vis_wave_kids" if kids else "vis_wave", {"party": g.park.party_name(best)})
+## A park party waved back (the wave is Meeting's): counted for the week.
+func note_visitor_wave() -> void:
+	visitors_week["waves"] = int(visitors_week["waves"]) + 1
 
 
 ## Each moment in the park: a party with a question comes over, once.

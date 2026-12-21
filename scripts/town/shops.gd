@@ -147,19 +147,6 @@ func _counter(inside: Dictionary) -> Vector2:
 	return Vector2(float(ka[0]) + 0.5, float(ka[1]) + 0.5)
 
 
-## The person within reach in the room, or "".
-func person_near(place: String, pos: Vector2, reach: float) -> String:
-	var best := ""
-	var best_d := reach
-	var here := people_in(place)
-	for id: String in here:
-		var d := (here[id] as Vector2).distance_to(pos)
-		if d <= best_d:
-			best_d = d
-			best = id
-	return best
-
-
 # --- the counter's menu -------------------------------------------------------
 
 ## The menu at a shop's counter: [{id, label, enabled}].

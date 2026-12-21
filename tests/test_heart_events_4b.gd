@@ -141,7 +141,7 @@ func test_no_event_can_be_missed_for_good(t: TestCase) -> void:
 					# Town Engine: a shop is open when its keeper's day has them at work in it.
 					var shop := s.content.has("places", place) and not (s.content.row("places", place).get("keepers", []) as Array).is_empty()
 					if shop:
-						if TownCheck.open_at(s.content, place, day, m, wet):
+						if Town.open_in(s.content, place, day, m, wet):
 							ok = true
 					else:
 						for who in s.town.residents(place):

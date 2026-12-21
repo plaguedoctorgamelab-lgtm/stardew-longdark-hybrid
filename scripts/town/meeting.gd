@@ -65,8 +65,29 @@ func wave() -> String:
 		_face_ranger(p)
 		return g.convo.balloon_line(p, "wave") if g.convo.balloon_line(p, "wave") != "" else _wave_line(p)
 	if not g.is_indoors():
-		return g.talking.wave_visitors() if g.talking != null else _t("meet_wave_nobody")
+		return _wave_visitors()
 	return ""
+
+
+## F in the park: the nearest party waves back, and their visit is a little
+## better. Kids wave harder. (O4b b1: the one wave, from Talking.)
+func _wave_visitors() -> String:
+	var g := s()
+	var best := {}
+	var best_d := g.tuning.num("meet.wave_reach_tiles")
+	for p: Dictionary in g.park.parties:
+		var d := (p["pos"] as Vector2).distance_to(g.outdoor_pos)
+		if d < best_d and str(p.get("state", "")) != "gone":
+			best = p
+			best_d = d
+	if best.is_empty():
+		return _t("meet_wave_nobody")
+	if not bool(best.get("waved", false)):
+		best["waved"] = true
+		best["mood"] = int(best["mood"]) + g.tuning.integer("talk.wave_mood")
+		g.talking.note_visitor_wave()
+	var kids := str(best["kind"]) in ["family", "scouts"]
+	return _t("vis_wave_kids" if kids else "vis_wave", {"party": g.park.party_name(best)})
 
 
 ## The place they keep, if they're due to open it within `minutes`; "".
@@ -80,23 +101,11 @@ func _due_at_work(p: String, minutes: int) -> String:
 	return ""
 
 
-## The townsperson the ranger faces, nearest first, within reach, outdoors.
+## The townsperson the ranger faces, nearest first, within reach, outdoors
+## (Town's one finder, facing).
 func facing_person(reach: float) -> String:
 	var g := s()
-	var dir := Vector2(g.facing_vector())
-	var best := ""
-	var best_d := reach
-	for p: String in g.town.people:
-		if not g.town.shown(p) or g.life.cast.has(p):
-			continue
-		var d: Vector2 = (g.town.people[p]["pos"] as Vector2) - g.town_pos
-		if d.length() > best_d or d.length() < 0.01:
-			continue
-		if d.normalized().dot(dir) < 0.3:
-			continue
-		best = p
-		best_d = d.length()
-	return best
+	return g.town.person_near(g.town_pos, reach, "", Vector2(g.facing_vector()))
 
 
 func _wave_line(p: String) -> String:

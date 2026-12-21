@@ -40,5 +40,5 @@ func _run() -> void:
 			await process_frame
 		var here := s.shops.people_in(room)
 		var bev: Dictionary = s.town.people.get("bev", {})
-		print(s.clock.time_text(), " people_in: ", here, "  near: '", s.shops.person_near(room, s.interior_pos, s.tuning.num("town.room_talk_reach_tiles")), "'  bev goal=", bev.get("goal", ""), " path=", (bev.get("path", []) as Array).size())
+		print(s.clock.time_text(), " people_in: ", here, "  near: '", s.town.person_near(s.interior_pos, s.tuning.num("town.room_talk_reach_tiles"), room), "'  bev goal=", bev.get("goal", ""), " path=", (bev.get("path", []) as Array).size())
 	quit(0)

@@ -45,7 +45,7 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 				out.append("routine: %s has no %s" % [id, d])
 				continue
 			for wet: bool in [false, true]:
-				for e: Array in _stops(r, d, wet):
+				for e: Array in Town.day_stops(c, id, d, wet):
 					if not places.has(str(e[1])):
 						out.append("routine: %s %s goes to %s, which isn't a place" % [id, d, e[1]])
 		if not places.has(str(folk[id]["home"])):
@@ -68,7 +68,7 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 		var hours := 0
 		for d: String in Town.DAYS:
 			for m in range(0, 1440, 10):
-				if open_at(c, pid, d, m, false):
+				if Town.open_in(c, pid, d, m, false):
 					hours += 10
 		if hours == 0:
 			out.append("shop: %s is never open (no keeper's day puts them at work there)" % pid)
@@ -81,10 +81,10 @@ static func content_errors(c: ContentDB, t: Tuning) -> Array[String]:
 				if wet and not r.has("rain"):
 					continue
 				for m in range(0, 1440, 10):
-					var st := stop_at(c, id, d, m, wet)
+					var st := Town.stop_in(c, id, d, m, wet)
 					var pid := str(st[1])
 					var p: Dictionary = places[pid]
-					if str(p.get("kind", "")) in BUILDINGS and not bool(p.get("always", false)) and not belongs(p, id) and not open_at(c, pid, d, m, wet):
+					if str(p.get("kind", "")) in BUILDINGS and not bool(p.get("always", false)) and not belongs(p, id) and not Town.open_in(c, pid, d, m, wet):
 						out.append("routine: %s is in %s on %s at %s (%s), when it's shut" % [id, pid, d, GameClock.time_of(m), "rain" if wet else "dry"])
 						break
 					if id == "pip" and str(p.get("kind", "")) != "home" and m >= 720:
@@ -171,36 +171,9 @@ static func _matches(pattern: String, text: String) -> bool:
 	return re.search(text) != null
 
 
-static func _stops(r: Dictionary, day: String, wet: bool) -> Array:
-	if wet and r.has("rain"):
-		return r["rain"][day]
-	return r["days"][day]
-
-
-static func stop_at(c: ContentDB, person: String, day: String, minute: int, wet: bool) -> Array:
-	var stops := _stops(c.row("routines", person), day, wet)
-	var at: Array = stops[0]
-	for e: Array in stops:
-		if int(e[0]) <= minute:
-			at = e
-	return at
-
-
 static func belongs(p: Dictionary, person: String) -> bool:
 	for k: String in ["keepers", "staff", "residents"]:
 		if (p.get(k, []) as Array).has(person):
-			return true
-	return false
-
-
-## Whether a place is open on a weekday at a minute, from its keepers' days.
-static func open_at(c: ContentDB, place: String, day: String, minute: int, wet: bool) -> bool:
-	var p := c.row("places", place)
-	if bool(p.get("always", false)):
-		return true
-	for k: String in p.get("keepers", []):
-		var st := stop_at(c, k, day, minute, wet)
-		if str(st[1]) == place and str(st[2]) == "work":
 			return true
 	return false
 

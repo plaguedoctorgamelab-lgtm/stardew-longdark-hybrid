@@ -759,7 +759,9 @@
     }
   },
   "town": {
-    "note": "Phase 4, Humdrum (4a first pass). afternoon_minute, evening_minute: when the day's afternoon and evening start, the one answer for every line and again line (O4a a2, T23).",
+    "note": "Phase 4, Humdrum (4a first pass). afternoon_minute, evening_minute: when the day's afternoon and evening start, the one answer for every line and again line (O4a a2, T23). hours_step: how finely a shop's hours are read from the one answer, in minutes; day_minutes: the day's length for that walk (O4b b1).",
+    "hours_step": 10,
+    "day_minutes": 1440,
     "afternoon_minute": 720,
     "evening_minute": 1080,
     "walk_tiles_per_second": 2.2,
@@ -1663,8 +1665,9 @@
     "glint_tiles": 3.0
   },
   "meet": {
-    "_note": "Town Talk Spec (scripts/town/meeting.gd). wave_reach_tiles: how far a wave carries (about half a screen). wave_wait_minutes: how long someone waved to waits where they are; someone due at work within it waves back and keeps walking. A wave gives no friendship. close_friend_hearts: close friends use the ranger's first name. intro_points: friendship for an introduction.",
+    "_note": "Town Talk Spec (scripts/town/meeting.gd). wave_reach_tiles: how far a wave carries (about half a screen). wave_facing: how squarely the ranger must face someone to wave to them (1 straight ahead, 0 side on). wave_wait_minutes: how long someone waved to waits where they are; someone due at work within it waves back and keeps walking. A wave gives no friendship. close_friend_hearts: close friends use the ranger's first name. intro_points: friendship for an introduction.",
     "wave_reach_tiles": 15.0,
+    "wave_facing": 0.3,
     "wave_wait_minutes": 20,
     "close_friend_hearts": 6,
     "intro_points": 20

@@ -157,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.42 (21 December 2026): O4b piece b1: who is here (M1)
+
+One thing changes in play: a shop's hours on its door are today's real hours. On a stormy day the door says the shop closes early, as it does; before, it showed the usual hours while the shop stood shut (a test found 384 such half-hours in a stormy week). Also, as Mark asked (21 Dec), the last places that still called the Historical Society a library say so now: the town map's label, some scene narration, the mayor's parcel note, a hint and one Gazette headline. Old things keep the word (1958 paper stock, a book written long ago).
+
+- One reader of a person's day: `Town.stop_in` and `Town.open_in` (static, so the content checker reads the same). TownCheck's `stop_at`, `_stops` and `open_at`, and the Ledger's own keeper loop in `why_not`, are gone.
+- Today's hours shown come from the one answer, the same reader as "is it open" (`Town.hours`); `Town.out_for_now` tells a short gap (a keeper out for a while) from closing.
+- One "plan here now" check: `ledger.plan_at` with one window (`_held_at`). `plan_holding` is gone; `town.plan_here`, `ledger.meet_now` and where people are all read it.
+- One nearest-person finder: `Town.person_near` outdoors, in a room or facing (the wave). `Shops.person_near` and the wave's own list walk are gone; tuning `meet.wave_facing`.
+- One wave: the park visitors' wave moves from Talking to the wave's owner (`meeting`).
+- Tests: `tests/test_o4_b1.gd` (6, each failing first), and a library-wording test in `test_o4_a3.gd`.
+
 ### 0.11.41 (21 December 2026): O4a piece a3: the talk bugs Mark has seen (M1)
 
 Three bugs from Mark's play tests, each with a test that failed first.

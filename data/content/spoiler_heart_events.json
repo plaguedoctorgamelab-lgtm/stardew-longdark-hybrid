@@ -511,7 +511,7 @@
    "steps": [
     [
      "do",
-     "Teo is at the library desk, leaning in to Agnes as if asking for something illegal."
+     "Teo is at the reading room desk, leaning in to Agnes as if asking for something illegal."
     ],
     [
      "say",
@@ -1762,7 +1762,7 @@
     ],
     [
      "do",
-     "The archive is open to you now, on the library's shelves."
+     "The archive is open to you now, on the reading room's shelves."
     ]
    ],
    "cast": [
@@ -2708,7 +2708,7 @@
    "steps": [
     [
      "do",
-     "At the library's big table, Agnes is helping Pip with a book of animal tracks. Pip holds up a drawing."
+     "At the reading room's big table, Agnes is helping Pip with a book of animal tracks. Pip holds up a drawing."
     ],
     [
      "say",

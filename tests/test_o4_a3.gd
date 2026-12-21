@@ -90,3 +90,22 @@ func test_nobody_says_library(t: TestCase) -> void:
 		if s.content.text(id).to_lower().contains("library"):
 			bad.append(id)
 	t.check(bad.is_empty(), "no spoken line says library: %s" % [bad])
+
+
+## #181, Mark 21 Dec: the lab rewords the rest too: the town map's label,
+## heart-scene narration and the present-day notes and hints. Old things
+## (1958 paper stock, a book written years ago) keep the word.
+func test_the_rest_says_historical_society(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	t.equal(s.content.text("map_library"), "Historical Society", "the town map's label")
+	var bad: Array[String] = []
+	for r: Dictionary in s.content.rows("spoiler_heart_events"):
+		if JSON.stringify(r.get("steps", [])).to_lower().contains("library"):
+			bad.append(str(r["id"]))
+	for id in ["fvnote_lyle_parcel"]:
+		if s.content.text(id).to_lower().contains("library"):
+			bad.append(id)
+	for r: Dictionary in s.content.rows("spoiler_talk"):
+		if str(r.get("hint", "")).to_lower().contains("library"):
+			bad.append(str(r["id"]))
+	t.check(bad.is_empty(), "no scene, note or hint says library: %s" % [bad])

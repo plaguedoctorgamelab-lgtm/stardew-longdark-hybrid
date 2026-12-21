@@ -200,7 +200,7 @@ func test_park_visitors_a_hi_and_a_question(t: TestCase) -> void:
 	t.check(not p.is_empty(), "a party at the gate")
 	s.outdoor_pos = p["pos"]
 	var mood := int(p["mood"])
-	var said := s.talking.wave_visitors()
+	var said := s.meet.wave()   # O4b b1: the one wave
 	t.check(said != s.content.text("meet_wave_nobody"), "they wave back: %s" % said)
 	t.check(int(p["mood"]) > mood, "and their visit is a little better")
 	var a := s.talking.answer_visitor(p, "vq_swim")

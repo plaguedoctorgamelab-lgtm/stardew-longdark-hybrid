@@ -93,7 +93,7 @@ func test_the_mayor_across_his_desk(t: TestCase) -> void:
 	s.town.place_everyone()
 	var room: InteriorLayout = s.shops.rooms["town_hall"]
 	t.check(not room.is_solid(Vector2i(10, 5)), "the floor in front of his desk")
-	t.equal(s.shops.person_near("town_hall", Vector2(10.5, 5.5), s.tuning.num("town.room_talk_reach_tiles")), "lyle", "the mayor is in reach from there")
+	t.equal(s.town.person_near(Vector2(10.5, 5.5), s.tuning.num("town.room_talk_reach_tiles"), "town_hall"), "lyle", "the mayor is in reach from there")
 
 
 ## #119: after the first visit, walking into the gate goes to town.

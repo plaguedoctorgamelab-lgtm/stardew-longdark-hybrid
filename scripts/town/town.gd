@@ -170,23 +170,38 @@ func plan_here(place: String, minute: int = -1) -> bool:
 		return false
 	if minute < 0:
 		minute = session().clock.minute
-	for pl: Dictionary in ledger.plans:
-		if pl.has("favor") and str(pl["place"]) == place and not ledger.plan_holding(str(pl["person"]), minute).is_empty() and str(ledger.plan_holding(str(pl["person"]), minute)["id"]) == str(pl["id"]):
-			return true
-	return false
+	return ledger.plan_at(minute, "", place).has("favor")
 
 
-## A shop's usual hours on a weekday, read from its keepers' days (there
-## is no hours table): [open, close], or [] on a day it doesn't open.
+## A shop's hours on a weekday: [open, close], or [] on a day it doesn't
+## open. There is no hours table. Today's come from the one answer, the same
+## reader as "is it open", so a storm or a plan shows in them (O4b b1);
+## another weekday's from its keepers' days.
 func hours(place: String, day: String) -> Array:
+	var today := day == weekday()
+	var step := tuning.integer("town.hours_step")
 	var first := -1
 	var last := -1
-	for m in range(0, 1440, 10):
-		if TownCheck.open_at(content, place, day, m, false):
+	for m in range(0, tuning.integer("town.day_minutes"), step):
+		if is_open(place, m) if today else Town.open_in(content, place, day, m, false):
 			if first < 0:
 				first = m
-			last = m + 10
+			last = m + step
 	return [] if first < 0 else [first, last]
+
+
+## Whether a shop shut now is only shut for a while: today it opens again
+## later (its keeper is out, as Wren at the creek at 3 pm).
+func out_for_now(place: String, minute: int = -1) -> bool:
+	if minute < 0:
+		minute = session().clock.minute
+	if is_open(place, minute):
+		return false
+	var step := tuning.integer("town.hours_step")
+	for m in range(minute + step, tuning.integer("town.day_minutes"), step):
+		if is_open(place, m):
+			return true
+	return false
 
 
 ## The weekdays a shop doesn't open at all.
@@ -212,17 +227,39 @@ func routine_stop(person: String, minute: int = -1, day: String = "", rainy: Var
 		minute = session().clock.minute
 	if day == "":
 		day = weekday()
-	var wet: bool = _rainy() if rainy == null else bool(rainy)
-	var r := content.row("routines", person)
-	var stops: Array = r["days"][day]
+	return Town.stop_in(content, person, day, minute, _rainy() if rainy == null else bool(rainy))
+
+
+## The one copy of reading a person's day (O4b b1): their stop on a weekday
+## at a minute, dry or wet. Static, so the content checker reads the same.
+static func day_stops(c: ContentDB, person: String, day: String, wet: bool) -> Array:
+	var r := c.row("routines", person)
 	if wet and r.has("rain"):
-		stops = r["rain"][day]
+		return r["rain"][day]
+	return r["days"][day]
+
+
+static func stop_in(c: ContentDB, person: String, day: String, minute: int, wet: bool) -> Array:
+	var stops := day_stops(c, person, day, wet)
 	# After midnight (the day runs past 24:00) the day's last stop holds.
 	var at: Array = stops[0]
 	for e: Array in stops:
 		if int(e[0]) <= minute:
 			at = e
 	return at
+
+
+## Whether a place is open on a weekday at a minute by its keepers' days
+## alone (no plans, waits or weather): for days other than today.
+static func open_in(c: ContentDB, place: String, day: String, minute: int, wet: bool) -> bool:
+	var p := c.row("places", place)
+	if bool(p.get("always", false)):
+		return true
+	for k: String in p.get("keepers", []):
+		var st := stop_in(c, k, day, minute, wet)
+		if str(st[1]) == place and str(st[2]) == "work":
+			return true
+	return false
 
 
 ## Where a person is: the first rule that applies wins (Town Engine Spec):
@@ -258,7 +295,7 @@ func _answer(person: String, minute: int) -> Dictionary:
 	if s.festivals != null and s.festivals.on_now(minute) and content.has("townsfolk", person):
 		return {"place": "festival", "activity": "festival", "rule": "plan"}
 	if s.ledger != null:
-		var pl := s.ledger.plan_holding(person, minute)
+		var pl := s.ledger.plan_at(minute, person)
 		if not pl.is_empty():
 			var held := str(pl["place"])
 			var keeps: Array = content.row("places", held).get("keepers", []) if content.has("places", held) else []
@@ -739,17 +776,28 @@ func is_birthday(person: String) -> bool:
 
 # --- talking ------------------------------------------------------------------
 
-## The person within reach of pos, nearest first, or "".
-func person_near(pos: Vector2, reach: float) -> String:
+## The one nearest-person finder (O4b b1): the person within reach of pos,
+## nearest first, or "". Outdoors it looks at everyone shown; in a room
+## (`room`), at who is in it. With `facing` (the wave), only someone ahead
+## of the ranger, and not someone in a scene.
+func person_near(pos: Vector2, reach: float, room: String = "", facing: Vector2 = Vector2.ZERO) -> String:
+	var at := {}
+	if room != "":
+		at = session().shops.people_in(room)
+	else:
+		for id: String in people:
+			if shown(id):
+				at[id] = people[id]["pos"]
 	var best := ""
 	var best_d := reach
-	for id: String in people:
-		if not shown(id):
+	for id: String in at:
+		var d: Vector2 = (at[id] as Vector2) - pos
+		if d.length() > best_d:
 			continue
-		var d := (people[id]["pos"] as Vector2).distance_to(pos)
-		if d <= best_d:
-			best_d = d
-			best = id
+		if facing != Vector2.ZERO and (d.length() < 0.01 or d.normalized().dot(facing) < tuning.num("meet.wave_facing") or session().life.cast.has(id)):
+			continue
+		best_d = d.length()
+		best = id
 	return best
 
 
