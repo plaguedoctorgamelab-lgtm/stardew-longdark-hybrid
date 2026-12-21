@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.48 (21 December 2026): O2 piece p1: the Place and the map registry (M1)
+
+O2 begins (D4: one Place owns where the ranger is). Nothing changes in play.
+
+- **A new owner, `session.place`** (`scripts/core/place.gd`). It answers where the ranger is: `here()` ({map, pos, facing, riding}), `outdoors()`, `in_town()`, `room()` and `tile()`. These are right in town too: `tile()` in town is the town tile, not the park gate's.
+- **The map registry** lists every map from the tables that hold them: the park, the 8 buildings (structures), the town, and the 19 town rooms (town_interiors). Each map has its kind, its view, its spawn and its doors, and no list is kept by hand.
+- **One move, `travel(to, via)`.** It goes from anywhere to anywhere: out of the room or the town the ranger is in, then in. A spot that can't be stood on becomes the map's spawn, and a shut building refuses. Every move is announced once, as `place_changed(from, to, via)`.
+- Piece p1 reads the old position fields and moves through the old move functions. In p2 every move comes through `travel`; in p3 the fields go.
+- Tests: `tests/test_o2_p1.gd` (7: the registry lists every map, the maps name their doors, Place answers in all four kinds of place, travel announces once over a nine-leg route, a move on the same map, the spawn check, refusals).
+
 ### 0.11.47 (21 December 2026): O4c piece c3: no character names in code (M1)
 
 Nothing changes in play: everyone does what they did. What changed is how the code knows who does what.

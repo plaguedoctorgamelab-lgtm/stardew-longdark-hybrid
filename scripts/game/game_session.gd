@@ -109,6 +109,7 @@ var hands: Hands                     # O3c c1: X and the item in hand (scripts/g
 var park_work: ParkWork              # O3c c1: the ranger's work on the park (scripts/park/park_work.gd)
 var home_life: HomeLife              # O3c c1: Phase 4b's life there (scripts/game/home_life.gd)
 var rest: Rest                       # O3c c2: collapse, rescue and sleep (scripts/needs/rest.gd)
+var place: Place                     # O2 (D4): where the ranger is, the map registry, travel (scripts/core/place.gd)
 var pending_wake: Array = []         # [skill id, level]: level-ups told on waking
 var wake_offer: bool = false         # a specialty is to be offered once the wake-up note closes
 var _loading: bool = false
@@ -294,6 +295,7 @@ func _make_park_and_jobs() -> void:
 func _make_town_and_world() -> void:
 	town = Town.new(self)
 	shops = Shops.new(self)
+	place = Place.new(self)   # its map registry reads the world, the buildings and the town's rooms
 	mb = MooseBeaver.new(self)
 	wardrobe = Wardrobe.new(content)
 	clock.day_started.connect(func(_d: int, _s: int, _y: int) -> void: town.clear_people())
