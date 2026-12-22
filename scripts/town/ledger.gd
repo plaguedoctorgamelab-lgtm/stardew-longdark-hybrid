@@ -682,10 +682,10 @@ func meet_now(fav: String) -> bool:
 	if pl.is_empty() or str(plan_at(g.clock.minute, str(pl["person"]), str(pl["place"])).get("id", "")) != str(pl["id"]):
 		return false
 	var place := str(pl["place"])
-	if g.in_town_room():
-		return g.town_inside == place
-	if g.in_town and g.town.places.has(place):
-		return g.town_pos.distance_to(Vector2(g.town.places[place]) + Vector2(0.5, 0.5)) <= g.tuning.num("slow.setting_reach_tiles") + 2.0
+	if g.place.in_town_room():
+		return g.place.town_room() == place
+	if g.place.in_town() and g.town.places.has(place):
+		return g.place.street_pos().distance_to(Vector2(g.town.places[place]) + Vector2(0.5, 0.5)) <= g.tuning.num("slow.setting_reach_tiles") + 2.0
 	return false
 
 
@@ -735,7 +735,7 @@ func _meet_reminder(person: String) -> Dictionary:
 	# Here at its time already: no "we missed each other", just begin.
 	var at := int(m.get("at", 0))
 	var now := day == _day() and not m.has("site") and _held_at(g.clock.minute, at, at + g.tuning.integer("town_engine.plan_minutes")) \
-			and (not g.in_town_room() or g.town_inside == str(m.get("place", "")))
+			and (not g.place.in_town_room() or g.place.town_room() == str(m.get("place", "")))
 	return {"kind": "reminder", "key": "meet:%s:%d" % [fav, day], "book": fav,
 		"text": _t("tt_meet_now" if now else "tt_meet_again", {"name": _first(person), "when": meet_words(fav, {"day": day})})}
 

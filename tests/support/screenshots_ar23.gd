@@ -43,37 +43,37 @@ func _run() -> void:
 	# The judge's sash, facing down at the Big Foot Supper.
 	s.debug.start_festival("big_foot_supper")
 	var c: Array = s.festivals.row("big_foot_supper")["center"]
-	s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)
-	s.facing = GameSession.FACING_DOWN
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)})
+	s.place.turn(GameSession.FACING_DOWN)
+	main.show_place()
 	await _shot("1_sash")
 	s.festivals.end()
 	# Scaffolding while Gus's crew works.
 	s.visit.leave_town()
 	s.debug.set_time(11 * 60)
 	s.home.building = "shipshape"
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 2.5))
+	main.show_place()
 	s.structures.changed.emit("ranger_station")
 	await _shot("2_scaffold")
 	s.home.building = ""
 	s.structures.changed.emit("ranger_station")
 	# The keepsakes on the station's walls and floor.
 	s.enter_building("ranger_station")
-	main._on_location_changed(s.location)
+	main.show_place()
 	for it: Array in [["pip_bigfoot_drawing", 2], ["ranger_painting", 2], ["gus_shelf", 2], ["carved_figure", 1]]:
 		s.backpack.add(it[0], 1)
-		s.facing = int(it[1])
+		s.place.turn(int(it[1]))
 		var placed := false
 		for y in ([3.5] if int(it[1]) == 2 else [5.5, 6.5, 8.5, 9.5]):
 			for x in range(1, 12):
 				if placed:
 					break
-				s.interior_pos = Vector2(x + 0.5, y)
+				TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(x + 0.5, y)})
 				placed = s.home.place_held(it[0]) == ""
 		print(it[0], ": ", "placed" if placed else "no room")
-	s.interior_pos = Vector2(8.5, 6.5)
-	s.facing = GameSession.FACING_DOWN
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(8.5, 6.5)})
+	s.place.turn(GameSession.FACING_DOWN)
 	s.structures.changed.emit("ranger_station")
 	await _shot("3_station_walls")
 	# The keepsakes in the backpack.

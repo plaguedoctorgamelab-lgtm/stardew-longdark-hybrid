@@ -29,13 +29,13 @@ func test_days_are_named_through_a_year(t: TestCase) -> void:
 func test_the_gate_leads_to_town_and_back(t: TestCase) -> void:
 	var s := _session()
 	s.visit.enter_town()
-	t.check(s.in_town, "through the gate into Humdrum")
-	t.check(not s.is_indoors(), "the town is outdoors")
-	t.equal(s.ranger_pos(), s.town.entry, "the ranger stands at the park road's end")
+	t.check(s.place.in_town(), "through the gate into Humdrum")
+	t.check(not s.place.in_building(), "the town is outdoors")
+	t.equal(s.place.pos(), s.town.entry, "the ranger stands at the park road's end")
 	for i in 30:
 		s.move(Vector2(1, 0), 0.2)
-	t.check(not s.in_town, "walking east along the road leads back out")
-	t.check(not s.world.is_solid(Vector2i(s.outdoor_pos)), "back on the park side of the gate, on open ground")
+	t.check(not s.place.in_town(), "walking east along the road leads back out")
+	t.check(not s.world.is_solid(Vector2i(s.place.park_pos())), "back on the park side of the gate, on open ground")
 
 
 func test_everyone_is_somewhere_valid_all_year(t: TestCase) -> void:
@@ -62,14 +62,14 @@ func test_people_walk_their_routines_along_paths(t: TestCase) -> void:
 	s.debug.set_time(16 * 60 + 20)
 	s.town.place_everyone()
 	var start: Vector2 = s.town.people["pip"]["pos"]
-	s.town_pos = start
+	TestCase.put(s, {"map": Place.TOWN, "pos": start})
 	s.debug.set_time(16 * 60 + 30)
 	var home: Vector2i = s.town.places["house_abernathy"]
 	for i in 600:
 		s.town.update(0.1)
 		var p: Vector2 = s.town.people["pip"]["pos"]
 		t.check(not s.town.is_solid(Vector2i(p)) or Vector2i(p) == home, "never through a wall")
-		s.town_pos = p
+		TestCase.put(s, {"map": Place.TOWN, "pos": p})
 	t.check((s.town.people["pip"]["pos"] as Vector2).distance_to(Vector2(home) + Vector2(0.5, 0.5)) < 0.1, "Pip walked home from the green at 16:30")
 	t.check(start != s.town.people["pip"]["pos"], "she moved")
 
@@ -156,8 +156,7 @@ func test_no_line_repeats_within_a_week(t: TestCase) -> void:
 		var repeats := 0
 		var s2 := _session()
 		# 0.10.7: talked to where they work, so their shop lines count too.
-		s2.in_town = true
-		s2.town_inside = "somewhere"
+		TestCase.put(s2, {"map": "percolator"})
 		for i in 7:
 			var a: String = s2.town.talk(person)["text"]
 			t.equal(s2.town.talk(person)["text"], a, "%s keeps to one line a day" % person)
@@ -189,12 +188,12 @@ func test_town_saves_and_loads(t: TestCase) -> void:
 	s.town.add_points("teo", 320)
 	s.town.talk("sol")
 	s.visit.enter_town()
-	s.town_pos = Vector2(40.5, 30.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(40.5, 30.5)})
 	var d := s.to_dict()
 	var s2 := _session()
 	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(s2.in_town, "still in town")
-	t.equal(s2.town_pos, Vector2(40.5, 30.5), "at the same spot")
+	t.check(s2.place.in_town(), "still in town")
+	t.equal(s2.place.street_pos(), Vector2(40.5, 30.5), "at the same spot")
 	t.equal(s2.town.points("teo"), 320, "friendship kept")
 	t.check(s2.town.met.has("sol"), "who you've met kept")
 	var old := s.to_dict()
@@ -202,7 +201,7 @@ func test_town_saves_and_loads(t: TestCase) -> void:
 	(old["ranger"] as Dictionary).erase("in_town")
 	var s3 := _session()
 	s3.from_dict(JSON.parse_string(JSON.stringify(old)))
-	t.check(not s3.in_town and s3.town.friendship.is_empty(), "a save from before the town loads, outside town")
+	t.check(not s3.place.in_town() and s3.town.friendship.is_empty(), "a save from before the town loads, outside town")
 
 
 func test_pip_is_never_part_of_romance(t: TestCase) -> void:

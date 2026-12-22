@@ -18,14 +18,14 @@ func _into(s: GameSession, place: String, minute: int) -> void:
 	s.debug.set_time(minute)
 	s.visit.enter_town()
 	var b := s.town.building(place)
-	s.town_pos = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.0)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.0)})
 	s.hands.interact()
 
 
 ## Walks the ranger up to the counter, in front of it.
 func _at_counter(s: GameSession) -> void:
-	var c := (s.shops.rooms[s.town_inside] as InteriorLayout).find("counter")
-	s.interior_pos = Vector2(float(c["pos"][0]) + 1.5, float(c["pos"][1]) + 1.5)
+	var c := (s.shops.rooms[s.place.town_room()] as InteriorLayout).find("counter")
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(float(c["pos"][0]) + 1.5, float(c["pos"][1]) + 1.5)})
 
 
 func test_every_shop_room_is_laid_out_well(t: TestCase) -> void:
@@ -76,31 +76,31 @@ func test_every_shop_room_is_laid_out_well(t: TestCase) -> void:
 func test_shops_open_and_close_on_time(t: TestCase) -> void:
 	var s := _session()
 	_into(s, "percolator", 4 * 60)
-	t.equal(s.town_inside, "", "The Percolator is shut before 5:00: the door doesn't open")
+	t.equal(s.place.town_room(), "", "The Percolator is shut before 5:00: the door doesn't open")
 	_into(s, "percolator", 9 * 60)
-	t.equal(s.town_inside, "percolator", "open at 9:00: in through the door")
-	t.check(s.in_town_room() and not s.is_indoors(), "inside a town shop, not a park building")
+	t.equal(s.place.town_room(), "percolator", "open at 9:00: in through the door")
+	t.check(s.place.in_town_room() and not s.place.in_building(), "inside a town shop, not a park building")
 	t.check(s.needs_context()["indoors"], "under a roof, out of the weather")
 	s.visit.leave_town_room()
 	_into(s, "casa_luna", 12 * 60)
-	t.equal(s.town_inside, "", "Casa Luna is closed on Mondays")
+	t.equal(s.place.town_room(), "", "Casa Luna is closed on Mondays")
 	# Closing time sees the ranger out onto the street.
 	_into(s, "gifts", 17 * 60 + 50)
-	t.equal(s.town_inside, "gifts", "in Gifts & Notions before 18:00")
+	t.equal(s.place.town_room(), "gifts", "in Gifts & Notions before 18:00")
 	s.debug.set_time(18 * 60)
 	s.process(0.0)
-	t.equal(s.town_inside, "", "at 18:00 Bev sees the ranger out")
-	t.check(s.in_town and not s.town.is_solid(Vector2i(s.town_pos)), "back on the street, on open ground")
+	t.equal(s.place.town_room(), "", "at 18:00 Bev sees the ranger out")
+	t.check(s.place.in_town() and not s.town.is_solid(Vector2i(s.place.street_pos())), "back on the street, on open ground")
 
 
 func test_walking_out_of_the_door(t: TestCase) -> void:
 	var s := _session()
 	_into(s, "carpentry", 10 * 60)
-	t.equal(s.town_inside, "carpentry", "in the carpentry")
+	t.equal(s.place.town_room(), "carpentry", "in the carpentry")
 	for i in 40:
 		s.move(Vector2(0, 1), 0.1)
-	t.equal(s.town_inside, "", "walking down through the door leads out")
-	t.check(s.in_town, "still in town")
+	t.equal(s.place.town_room(), "", "walking down through the door leads out")
+	t.check(s.place.in_town(), "still in town")
 
 
 func test_the_keeper_is_behind_the_counter(t: TestCase) -> void:
@@ -151,7 +151,7 @@ func test_eating_here_and_taking_away(t: TestCase) -> void:
 	var s := _session()
 	s.clock.start_next_day()   # Tuesday: Casa Luna is open
 	_into(s, "casa_luna", 12 * 60)
-	t.equal(s.town_inside, "casa_luna", "Casa Luna is open on a Tuesday")
+	t.equal(s.place.town_room(), "casa_luna", "Casa Luna is open on a Tuesday")
 	s.needs.set_values(10, 10)
 	var w := s.park.money.wallet
 	var m := s.clock.minute
@@ -203,7 +203,7 @@ func test_honour_jar_while_the_keeper_is_out(t: TestCase) -> void:
 	# at work in it, so the Percolator is never open with Wren away.
 	var s := _session()
 	_into(s, "percolator", 16 * 60)
-	t.equal(s.town_inside, "percolator", "open at 16:00")
+	t.equal(s.place.town_room(), "percolator", "open at 16:00")
 	s.town.place_everyone()
 	t.check(s.shops.people_in("percolator").has("wren"), "because Wren is behind the counter")
 	t.check(s.shops.menu_options("percolator").any(func(o: Dictionary) -> bool: return o["id"] == "talk"), "to talk to")
@@ -244,7 +244,7 @@ func test_shops_save_and_load(t: TestCase) -> void:
 	var d := s.to_dict()
 	var s2 := TestCase.new_session()
 	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s2.town_inside, "percolator", "still inside the Percolator")
+	t.equal(s2.place.town_room(), "percolator", "still inside the Percolator")
 	t.equal(s2.shops.boost_until, s.shops.boost_until, "the coffee keeps its time")
 	t.check(s2.shops.books_read.has("birds_of_the_valley"), "books read are kept")
 	# A save from before the shops has none of it.
@@ -252,5 +252,5 @@ func test_shops_save_and_load(t: TestCase) -> void:
 	(d["ranger"] as Dictionary).erase("town_inside")
 	var s3 := TestCase.new_session()
 	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s3.town_inside, "", "an older save is outdoors in town")
+	t.equal(s3.place.town_room(), "", "an older save is outdoors in town")
 	t.equal(s3.shops.boost_until, -1, "with no coffee")

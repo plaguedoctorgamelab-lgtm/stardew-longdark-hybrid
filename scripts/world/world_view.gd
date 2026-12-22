@@ -785,7 +785,7 @@ func _draw_garden_mark() -> void:
 	for t: Vector2i in g.tiles:
 		if g.watered_today(t):
 			_garden_mark.draw_rect(Rect2(Vector2(t) * TILE + Vector2(1, 1), Vector2(TILE - 2, TILE - 2)), Color(0.18, 0.12, 0.08, 0.28))
-	if session.is_indoors() or session.in_town:
+	if session.place.in_building() or session.place.in_town():
 		return
 	var item := session.selected_item()
 	if item == "":
@@ -818,7 +818,7 @@ func _process(delta: float) -> void:
 			_friend = TownView.person_node(session, session.content.row("townsfolk", fid))
 			sort_root.add_child(_friend)
 	if _friend != null:
-		_friend.visible = fp != Vector2.INF and not session.is_indoors()
+		_friend.visible = fp != Vector2.INF and not session.place.in_building()
 		if fp != Vector2.INF:
 			_friend.position = (fp * TILE).round()
 	# Lost things glint when the ranger is within a few tiles.
@@ -826,7 +826,7 @@ func _process(delta: float) -> void:
 	for e: Array in _glints:
 		var g: Sprite2D = e[0]
 		if is_instance_valid(g):
-			g.visible = session.outdoor_pos.distance_to(e[1]) <= near and fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
+			g.visible = session.place.park_pos().distance_to(e[1]) <= near and fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
 	if _closed_sign != null:
 		_closed_sign.visible = session.wellbeing.park_closed()
 	# Phase 7c: something left on the porch, by the station's door.
@@ -861,7 +861,7 @@ func _process(delta: float) -> void:
 	if _forage_wait <= 0.0:
 		_forage_wait = 0.25
 		refresh_forage()
-		_marks = session.jobs.clear_marks() if not session.is_indoors() else []
+		_marks = session.jobs.clear_marks() if not session.place.in_building() else []
 	_job_marks.queue_redraw()
 	for key: String in forage_sprites:
 		if key.begins_with("s"):
@@ -945,7 +945,7 @@ func _forage_changed() -> void:
 ## sparkles. Sprites are made and freed as they come and go.
 func refresh_forage() -> void:
 	var want := {}
-	if session != null and not session.is_indoors():
+	if session != null and not session.place.in_building():
 		var w := session.world
 		var today := session.clock.absolute_day()
 		if today != _forage_day:
@@ -985,10 +985,10 @@ func wanted_chunks() -> Dictionary:
 	var cs := w.chunk_size
 	var vp := Vector2(480, 270) / TILE
 	# Through the binoculars the view reaches further (Phase 5a).
-	if session.wildlife.looking and not session.is_indoors():
+	if session.wildlife.looking and not session.place.in_building():
 		vp /= session.tuning.num("wildlife.binocular_zoom")
 	var margin := session.tuning.num("world.load_margin_tiles")
-	var c := session.outdoor_pos
+	var c := session.place.park_pos()
 	var x0 := floori((c.x - vp.x / 2.0 - margin) / cs)
 	var x1 := floori((c.x + vp.x / 2.0 + margin) / cs)
 	var y0 := floori((c.y - vp.y / 2.0 - margin) / cs)
@@ -1007,7 +1007,7 @@ func wanted_chunks() -> Dictionary:
 ## job is finished now (after a teleport).
 func update_chunks(all: bool) -> void:
 	var want := wanted_chunks()
-	var center := session.world.chunk_of(session.ranger_tile())
+	var center := session.world.chunk_of(session.place.park_tile())
 	# Cancel or queue removals.
 	for c: Vector2i in loaded.keys():
 		if not want.has(c) and not _queued.has(c):
@@ -1121,5 +1121,5 @@ func _draw_borders() -> void:
 	var cs := session.world.chunk_size * TILE
 	for c: Vector2i in loaded:
 		_border_lines.draw_rect(Rect2(Vector2(c * cs), Vector2(cs, cs)), Color(1, 0, 0, 0.8), false, 1.0)
-	var t := session.ranger_tile()
+	var t := session.place.park_tile()
 	_border_lines.draw_rect(Rect2(Vector2(t * TILE), Vector2(TILE, TILE)), Color(1, 1, 0, 0.9), false, 1.0)

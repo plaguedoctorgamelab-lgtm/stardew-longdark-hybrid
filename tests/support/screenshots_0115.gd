@@ -36,7 +36,7 @@ func _run() -> void:
 	s.from_dict(d["save"])
 	s.debug.set_time(12 * 60)
 	s.visit.enter_town()
-	main._on_location_changed(s.location)
+	main.show_place()
 	s.backpack.add("bouquet", 1)
 	s.debug.set_hearts("teo", 8)
 	# 1. Give… for Teo, with the bouquet in the list.

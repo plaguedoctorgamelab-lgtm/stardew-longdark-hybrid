@@ -9,11 +9,10 @@ extends RefCounted
 ## rightly in town too, and moves the ranger with one travel(place, via) that
 ## checks the spot can be stood on and announces the move once.
 ##
-## Since O2 piece p2 no other script writes where the ranger is
-## (tools/check_rules.py, place_writes): doors, the gate, trails, vehicles,
-## the lift, the wisps, camp and rescues call travel; walking calls step.
-## What follows from a move listens to place_changed. The position fields
-## themselves still sit in the session until p3.
+## Doors, the gate, trails, vehicles, the lift, the wisps, camp and rescues
+## call travel; walking calls step. What follows from a move listens to
+## place_changed. Nothing else holds where the ranger is or writes it (O2
+## piece p3; tools/check_rules.py, place_fields).
 
 ## Every move, once: where from, where to, and how ("walk", "door", "gate",
 ## "trail", "rescue", ...). Each place is {map, pos, facing, riding}.
@@ -33,6 +32,19 @@ var g: GameSession:
 	get:
 		return null if _s == null else _s.get_ref()
 var maps: Dictionary = {}   # map id -> {kind, view, spawn, doors}
+
+# The place itself. Spots are in tiles, on the ranger's own map; the point is
+# the middle of the feet.
+var _map: String = PARK
+var _kind: String = "park"
+var _pos: Vector2 = Vector2.ZERO
+var facing: int = GameSession.FACING_DOWN
+var riding: String = ""   # "", "canoe", "cart" or "railcar"
+var at: String = ""       # the trail's place the ranger has come to (TrailTravel counts the visits)
+# Off the park, where the park has the ranger (a building's door, the gate);
+# off the street, where the street has them. Set with the map.
+var _park: Vector2 = Vector2.ZERO
+var _street: Vector2 = Vector2.ZERO
 
 
 func _init(session: GameSession) -> void:
@@ -71,47 +83,80 @@ func layout(map_id: String) -> InteriorLayout:
 
 ## The ranger's map id: the park, a park building, the town, or a town room.
 func map_id() -> String:
-	if g.in_town:
-		return g.town_inside if g.town_inside != "" else TOWN
-	return g.location if g.location != "" else PARK
+	return _map
 
 
 ## Where the ranger stands on their own map.
 func pos() -> Vector2:
-	match kind():
-		"town":
-			return g.town_pos
-		"room", "town_room":
-			return g.interior_pos
-	return g.outdoor_pos
+	return _pos
 
 
 func kind() -> String:
-	return str(maps.get(map_id(), {}).get("kind", "park"))
+	return _kind
 
 
 func here() -> Dictionary:
-	return {"map": map_id(), "pos": pos(), "facing": g.facing, "riding": g.vehicles.riding}
+	return {"map": _map, "pos": _pos, "facing": facing, "riding": riding}
+
+
+## What draws the ranger's map: "world", "town" or "room".
+func view() -> String:
+	return str(maps[_map]["view"])
 
 
 ## Out of doors: the park or the town's street.
 func outdoors() -> bool:
-	return kind() in ["park", "town"]
+	return _kind == "park" or _kind == "town"
 
 
 func in_town() -> bool:
-	return kind() in ["town", "town_room"]
+	return _kind == "town" or _kind == "town_room"
 
 
 ## The room the ranger is in (a park building or a town room), or "".
 func room() -> String:
-	return map_id() if not outdoors() else ""
+	return "" if outdoors() else _map
+
+
+## The park building the ranger is in, or "".
+func building() -> String:
+	return _map if _kind == "room" else ""
+
+
+func in_building() -> bool:
+	return _kind == "room"
+
+
+## The town room the ranger is in, or "".
+func town_room() -> String:
+	return _map if _kind == "town_room" else ""
+
+
+func in_town_room() -> bool:
+	return _kind == "town_room"
+
+
+## Where the park has the ranger: their spot, or the door of the building
+## they're in, or the gate while they're in town. So the park's own rules
+## (what is near, who comes by) carry on whatever map the ranger is on.
+func park_pos() -> Vector2:
+	return _pos if _kind == "park" else _park
+
+
+func park_tile() -> Vector2i:
+	var p := park_pos()
+	return Vector2i(floori(p.x), floori(p.y))
+
+
+## Where the town's street has the ranger: their spot, or the front of the
+## town room they're in.
+func street_pos() -> Vector2:
+	return _pos if _kind == "town" else _street
 
 
 ## The tile the ranger stands on, on their own map.
 func tile() -> Vector2i:
-	var p := pos()
-	return Vector2i(floori(p.x), floori(p.y))
+	return Vector2i(floori(_pos.x), floori(_pos.y))
 
 
 ## Whether a spot on a map can be stood on.
@@ -145,117 +190,104 @@ func travel(to: Dictionary, via: String) -> bool:
 		return false
 	var from := here()
 	var door := str(to.get("door", "main"))
-	if map != map_id():
-		_leave_for(map, door)
-		_enter(map, door)
+	if map != _map:
+		var side := _kind == "room" and map == PARK and door == "side" and g.side_door_tile(_map).x >= 0
+		var out := g.side_door_front(_map) if side else park_pos()
+		var street := street_pos()
+		var was := _kind
+		if was == "park":
+			ride("")
+		_go(map)
+		_arrive(was, door, out, street)
 	elif to.has("door"):
-		_enter(map, door)
+		_arrive(_kind, door, _pos, _pos)
 	if to.has("riding"):
-		g.vehicles.ride(str(to["riding"]))
+		ride(str(to["riding"]))
 	if to.has("pos"):
 		_put(map, to["pos"])
 	if to.has("facing"):
-		g.facing = int(to["facing"])
+		facing = int(to["facing"])
 	place_changed.emit(from, here(), via)
 	return true
 
 
-## Out of wherever the ranger is, as far as the way to `map` needs: to the
-## front of the door, and out of town to the park side of the gate.
-func _leave_for(map: String, door: String) -> void:
-	var was := map_id()
-	match kind():
+## On another map, with where the park and the street have the ranger now.
+func _go(map: String) -> void:
+	_map = map
+	_kind = str(maps[map]["kind"])
+	if _kind != "park":
+		_park = g.door_front(map) if _kind == "room" else g.visit.gate_front()
+	if _kind != "town":
+		_street = g.visit.door_spot(map) if _kind == "town_room" else g.town.entry
+
+
+## In at a door, out in front of one (`out` in the park, `street` in town),
+## or through the gate.
+func _arrive(was: String, door: String, out: Vector2, street: Vector2) -> void:
+	match _kind:
 		"park":
-			g.vehicles.ride("")
-		"room":
-			var side := map == PARK and door == "side" and g.side_door_tile(was).x >= 0
-			g.outdoor_pos = g.side_door_front(was) if side else g.door_front(was)
-			g.facing = GameSession.FACING_DOWN
-		"town_room":
-			g.town_pos = g.visit.door_spot(was)
-			g.town_inside = ""
-			g.facing = GameSession.FACING_DOWN
-	g.location = ""
-	if g.in_town and not str(maps[map]["kind"]) in ["town", "town_room"]:
-		g.in_town = false
-		g.outdoor_pos = g.visit.gate_front()
-		g.facing = GameSession.FACING_RIGHT
-
-
-## In at a door, or through the gate into town.
-func _enter(map: String, door: String) -> void:
-	var to := str(maps[map]["kind"])
-	if to in ["town", "town_room"] and not g.in_town:
-		g.in_town = true
-		g.town_pos = g.town.entry
-		g.facing = GameSession.FACING_LEFT
-	if to in ["room", "town_room"]:
-		var lay := layout(map)
-		if to == "room":
-			g.location = map
-		else:
-			g.town_inside = map
-		g.interior_pos = lay.entries.get(door, lay.entry)
-		g.facing = GameSession.FACING_UP
+			_pos = out
+			facing = GameSession.FACING_DOWN if was == "room" else GameSession.FACING_RIGHT
+		"town":
+			_pos = street if was == "town_room" else g.town.entry
+			facing = GameSession.FACING_DOWN if was == "town_room" else GameSession.FACING_LEFT
+		_:
+			var lay := layout(_map)
+			_pos = lay.entries.get(door, lay.entry)
+			facing = GameSession.FACING_UP
 
 
 ## Puts the ranger at a spot on the map they're now on, or at its spawn when
 ## the spot can't be stood on. A vehicle comes along where it can go, and is
 ## left behind where it can't.
 func _put(map: String, p: Vector2) -> void:
-	if g.vehicles.riding != "":
+	if riding != "":
 		if not g.vehicles.blocks(Vector2i(floori(p.x), floori(p.y))):
-			_stand(p)
+			_pos = p
 			return
-		g.vehicles.ride("")
-	_stand(p if walkable(map, p) else maps[map]["spawn"])
-
-
-## Writes the spot on the ranger's own map.
-func _stand(p: Vector2) -> void:
-	match kind():
-		"park":
-			g.outdoor_pos = p
-		"town":
-			g.town_pos = p
-		_:
-			g.interior_pos = p
+		ride("")
+	_pos = p if walkable(map, p) else maps[map]["spawn"]
 
 
 # --- walking ----------------------------------------------------------------------
 
 ## One step on the ranger's own map, announced as a step, not a move.
 func step(p: Vector2) -> void:
-	if p == pos():
+	if p == _pos:
 		return
-	_stand(p)
+	_pos = p
 	stepped.emit(p)
 
 
 func turn(way: int) -> void:
-	g.facing = way
+	facing = way
+
+
+## What the ranger rides from here on ("" on foot).
+func ride(kind_of: String) -> void:
+	riding = kind_of
+
+
+## The trail's place the ranger has come to, or "" once well away from it.
+func come_to(id: String) -> void:
+	at = id
 
 
 # --- asking, not moving -----------------------------------------------------------
 
 ## What `ask` answers as if the ranger stood at `at` ({map, and optionally
 ## pos}). Nobody is moved and nothing is announced.
-func as_if(at: Dictionary, ask: Callable) -> Variant:
-	var keep := [g.location, g.in_town, g.town_inside, g.outdoor_pos, g.town_pos, g.interior_pos]
-	var map := str(at["map"])
-	var to := str(maps[map]["kind"])
-	g.location = map if to == "room" else ""
-	g.in_town = to in ["town", "town_room"]
-	g.town_inside = map if to == "town_room" else ""
-	if at.has("pos"):
-		_stand(at["pos"])
+func as_if(where: Dictionary, ask: Callable) -> Variant:
+	var keep := [_map, _kind, _pos, _park, _street]
+	var park := park_pos()
+	_go(str(where["map"]))
+	_pos = where.get("pos", park if _kind == "park" else maps[_map]["spawn"])
 	var said: Variant = ask.call()
-	g.location = keep[0]
-	g.in_town = keep[1]
-	g.town_inside = keep[2]
-	g.outdoor_pos = keep[3]
-	g.town_pos = keep[4]
-	g.interior_pos = keep[5]
+	_map = keep[0]
+	_kind = keep[1]
+	_pos = keep[2]
+	_park = keep[3]
+	_street = keep[4]
 	return said
 
 
@@ -263,54 +295,68 @@ func as_if(at: Dictionary, ask: Callable) -> Variant:
 
 ## Not a move: a new game's ranger, outside the station door.
 func new_game() -> void:
-	g.location = ""
-	g.in_town = false
-	g.town_inside = ""
-	g.town_pos = g.town.entry
-	g.facing = GameSession.FACING_DOWN
+	facing = GameSession.FACING_DOWN
+	riding = ""
+	at = ""
 	back_to_station()
 
 
 ## Not a move: a loaded ranger who can't stay where they were left.
 func back_to_station() -> void:
-	g.outdoor_pos = g.world.spawn("station")
+	_go(PARK)
+	_pos = g.world.spawn("station")
 
 
-## The ranger's place from a save's "ranger" block.
+## Version 2's "ranger" block (until O5): a spot for each kind of map.
+func to_dict() -> Dictionary:
+	var park := park_pos()
+	var street := street_pos()
+	var inside := _pos if room() != "" else Vector2.ZERO
+	return {
+		"outdoor_pos": [park.x, park.y],
+		"interior_pos": [inside.x, inside.y],
+		"location": building(),
+		"facing": facing,
+		"in_town": in_town(),
+		"town_pos": [street.x, street.y],
+		"town_inside": town_room(),
+	}
+
+
+## The ranger's place from that block. 0.10.29 (tracker #142): a save from
+## passing out in town had the ranger both in town and in a park bed; the bed
+## wins.
 func from_dict(r: Dictionary) -> void:
-	g.outdoor_pos = _vec(r["outdoor_pos"])
-	g.interior_pos = _vec(r["interior_pos"])
-	g.location = r["location"]
-	g.facing = int(r["facing"])
-	g.in_town = bool(r.get("in_town", false))
-	g.town_inside = str(r.get("town_inside", ""))
-	g.town_pos = _vec(r.get("town_pos", [g.town.entry.x, g.town.entry.y]))
-	# 0.10.29 (tracker #142): a save from passing out in town had the ranger
-	# both in town and in a park bed; the bed wins.
-	if g.location != "":
-		g.in_town = false
-	if not g.in_town:
-		g.town_inside = ""
-	# A room's layout can change between versions: never load into a wall.
-	if g.interiors.has(g.location):
-		var lay: InteriorLayout = g.interiors[g.location]
-		g.interior_pos = clear_spot(lay, g.interior_pos if walkable(g.location, g.interior_pos) else lay.entry)
+	facing = int(r["facing"])
+	var inside := _vec(r["interior_pos"])
+	var in_room := str(r["location"])
+	var shop := str(r.get("town_inside", ""))
+	if in_room != "":
+		_go(in_room)
+		var lay := layout(in_room)
+		# A room's layout can change between versions: never load into a wall.
+		_pos = clear_spot(lay, inside if walkable(in_room, inside) else lay.entry)
+	elif not bool(r.get("in_town", false)):
+		_go(PARK)
+		_pos = _vec(r["outdoor_pos"])
+	elif g.shops.has_room(shop):
+		_go(shop)
+		_pos = inside
+	else:
+		_go(TOWN)
+		_pos = _vec(r["town_pos"]) if r.has("town_pos") else g.town.entry
 
 
 ## Once the town and its rooms are loaded: never in a wall there either.
 func check_town() -> void:
-	if g.in_town and not walkable(TOWN, g.town_pos):
-		g.town_pos = g.town.entry
-	if not g.shops.has_room(g.town_inside):
-		g.town_inside = ""
-	elif not walkable(g.town_inside, g.interior_pos):
-		g.interior_pos = layout(g.town_inside).entry
+	if in_town() and not walkable(_map, _pos):
+		_pos = g.town.entry if _kind == "town" else layout(_map).entry
 
 
 ## Once the station is furnished as saved: clear of what stands in it.
 func check_station() -> void:
-	if g.location == Home.STATION and not walkable(Home.STATION, g.interior_pos):
-		g.interior_pos = clear_spot(layout(Home.STATION), layout(Home.STATION).entry)
+	if _map == Home.STATION and not walkable(_map, _pos):
+		_pos = clear_spot(layout(_map), layout(_map).entry)
 
 
 func _vec(a: Array) -> Vector2:

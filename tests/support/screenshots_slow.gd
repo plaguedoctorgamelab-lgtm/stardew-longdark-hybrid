@@ -56,7 +56,7 @@ func _run() -> void:
 	s.visit.enter_town()
 	s.town.place_everyone()
 	# 1. Spend time with Teo on the footbridge, late.
-	s.town_pos = Vector2(s.town.places["creek_bridge"]) + Vector2(0.5, 1.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places["creek_bridge"]) + Vector2(0.5, 1.5)})
 	s.talking.answer_talk("teo", "spend")
 	await _shot("1_spend_time")
 	_clear()
@@ -77,8 +77,8 @@ func _run() -> void:
 	s.debug.set_time(11 * 60)
 	s.town.place_everyone()
 	s.visit.enter_town_room("casa_luna")
-	s.interior_pos = Vector2(6.5, 6.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(6.5, 6.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("5_postcards_pinned")
 	s.visit.leave_town_room()
 	# 6. The Humdrum Hour, Friday evening.

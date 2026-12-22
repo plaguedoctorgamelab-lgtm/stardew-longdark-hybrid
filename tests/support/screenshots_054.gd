@@ -32,10 +32,10 @@ func _shot(name: String) -> void:
 
 
 func _out(s: GameSession, at: Vector2) -> void:
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
-		main._on_location_changed(s.location)
-	s.outdoor_pos = at
+		main.show_place()
+	TestCase.put(s, at)
 	main.world_view.update_chunks(true)
 
 
@@ -54,12 +54,12 @@ func _run() -> void:
 	s.debug.repair_all("test_cabin", true)
 	_out(s, s.door_front("test_cabin"))
 	s.enter_building("test_cabin")
-	main._on_location_changed(s.location)
+	main.show_place()
 	main.dialog.visible = false
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var r := layout.furniture_rect(layout.find("stove"))
-	s.interior_pos = Vector2(r.get_center().x, r.end.y + 0.6)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.get_center().x, r.end.y + 0.6)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("1_cabin_day")
 	s.debug.set_time(22 * 60)
 	s.backpack.add("firewood", 3)

@@ -12,14 +12,12 @@ func _full() -> GameSession:
 
 
 func _home(s: GameSession) -> void:
-	s.location = Home.STATION
-	s.interior_pos = s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
+	TestCase.put(s, {"map": Home.STATION, "pos": s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)})
 
 
 ## Outdoors beside water: a dry tile next to the lake or pond.
 func _by_water(s: GameSession) -> bool:
-	s.location = ""
-	s.in_town = false
+	TestCase.put(s, {"map": Place.PARK})
 	var c := Vector2i(s.world.spawn("pond"))
 	for r in range(1, 40):
 		for dy in range(-r, r + 1):
@@ -29,7 +27,7 @@ func _by_water(s: GameSession) -> bool:
 					continue
 				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 					if s.world.ground_at(t + d) in Pastimes.WATER:
-						s.outdoor_pos = Vector2(t) + Vector2(0.5, 0.5)
+						TestCase.put(s, Vector2(t) + Vector2(0.5, 0.5))
 						return true
 	return false
 

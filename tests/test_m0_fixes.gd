@@ -21,7 +21,7 @@ func test_town_drop_stays_out_of_the_park(t: TestCase) -> void:
 	for k in s.backpack.size():
 		if s.backpack.item_at(k) == "firewood":
 			i = k
-	var gate := s.ranger_tile()
+	var gate := s.place.park_tile()
 	var piles_before := s.ground.piles.size()
 	t.check(not s.ground.drop_slot(s.backpack, i), "on the street: not dropped")
 	t.equal(s.backpack.count("firewood"), 3, "on the street: still in the backpack")

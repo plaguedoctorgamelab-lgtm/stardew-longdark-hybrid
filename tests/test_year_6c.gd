@@ -20,7 +20,7 @@ func _hold(s: GameSession, item: String) -> void:
 
 func _inside(s: GameSession, room: String) -> void:
 	s.debug.repair_all(room, true)
-	s.location = room
+	TestCase.put(s, {"map": room})
 	s._refresh_spot_rooms()
 
 
@@ -62,8 +62,8 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 					s.sites.sites_found[site] = true
 					s.debug.open_site(site)
 				t.check(s.year.page_shown(n), "page %d shows once %s is open" % [n, site])
-				s.outdoor_pos = s.year.page_pos(n)
-				t.check(s.year.interact(s.outdoor_pos, 1.5), "X takes page %d" % n)
+				TestCase.put(s, s.year.page_pos(n))
+				t.check(s.year.interact(s.place.park_pos(), 1.5), "X takes page %d" % n)
 			"raccoon":
 				s.debug.settle("raccoons")
 				s.backpack.add("bottle_cap", 1)
@@ -84,16 +84,16 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 func test_the_steps_open_after_eight_pages(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.far_bank("bridge")
-	s.outdoor_pos = s.far.spot("nose_island") + Vector2(0, 1)
+	TestCase.put(s, s.far.spot("nose_island") + Vector2(0, 1))
 	s.year.cave()
-	t.equal(s.location, "", "not yet with no pages")
+	t.equal(s.place.building(), "", "not yet with no pages")
 	s.debug.year("pages")
 	s.year.cave()
-	t.equal(s.location, Year.LANDING, "down the steps to the landing")
+	t.equal(s.place.building(), Year.LANDING, "down the steps to the landing")
 	var f := (s.interiors[Year.LANDING] as InteriorLayout).find("page")
 	t.check(not (s.interiors[Year.LANDING] as InteriorLayout).hidden.has(str(f["id"])), "page nine is on the chair")
 	s.leave_building()
-	t.check(s.outdoor_pos.distance_to(s.far.spot("nose_island")) < 4.0, "back out at the cave's mouth")
+	t.check(s.place.park_pos().distance_to(s.far.spot("nose_island")) < 4.0, "back out at the cave's mouth")
 
 
 func test_the_thermos_ends_the_last_ranger(t: TestCase) -> void:
@@ -101,7 +101,7 @@ func test_the_thermos_ends_the_last_ranger(t: TestCase) -> void:
 	s.debug.year("pages")
 	s.year.take_page(9)
 	_night(s, 3, 10)
-	s.location = Year.LANDING
+	TestCase.put(s, {"map": Year.LANDING})
 	s.backpack.add("thermos_coffee", 1)
 	_hold(s, "thermos_coffee")
 	var step := (s.interiors[Year.LANDING] as InteriorLayout).find("top_step")
@@ -119,8 +119,8 @@ func test_the_light_is_answered(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.backpack.add("signal_lamp", 1)
 	_hold(s, "signal_lamp")
-	s.outdoor_pos = s.year.lamp_pos() + Vector2(0, 1)
-	t.check(s.year.interact(s.outdoor_pos, 1.5), "the lamp goes up")
+	TestCase.put(s, s.year.lamp_pos() + Vector2(0, 1))
+	t.check(s.year.interact(s.place.park_pos(), 1.5), "the lamp goes up")
 	t.check(s.year.lamp_placed, "the lamp is up")
 	_night(s, 2, 5)
 	s.selected_slot = 0
@@ -149,7 +149,7 @@ func test_the_logbook_grows_in_winter(t: TestCase) -> void:
 
 func _signs(s: GameSession, n: int) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	var base := s.ranger_tile() + Vector2i(4, 4)
+	var base := s.place.park_tile() + Vector2i(4, 4)
 	for i in n:
 		var tt := base + Vector2i(i * 3, 0)
 		s.signs.placed[tt] = {"item": "trail_sign", "place": "ranger_station"}
@@ -183,7 +183,7 @@ func test_the_elves_own_up_and_stamp_a_sign(t: TestCase) -> void:
 	for i in range(1, 5):
 		s.year.clue("signs", "clue_%d" % i)
 	t.check(not s.year.ask_elves(), "not before the badgers are asked")
-	s.outdoor_pos = s.creatures.stone()
+	TestCase.put(s, s.creatures.stone())
 	t.check(s.year.ask_badgers(), "the badgers are asked at their stone")
 	t.check(s.year.ask_elves(), "the elves own up")
 	t.check(s.year.done.has("signs"), "the mystery is done")
@@ -205,8 +205,8 @@ func test_a_shelter_is_furnished_on_its_own(t: TestCase) -> void:
 	var item := "postcard_map"
 	s.backpack.add(item, 1)
 	_hold(s, item)
-	s.interior_pos = Vector2(4.5, 3.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.5, 3.5)})
+	s.place.turn(GameSession.FACING_UP)
 	s.home_life.decorate(item)
 	var hg: Home = s.shelter_homes["hollow_giant"]
 	t.equal(hg.placed.size(), 1, "the postcard hangs in the Hollow Giant")
@@ -230,7 +230,7 @@ func test_the_wisp_road(t: TestCase) -> void:
 	s.debug.settle("wisps")
 	for sh: String in ["test_cabin", "static_tower"]:
 		s.debug.repair_all(sh, true)
-		s.outdoor_pos = s.door_front(sh) + Vector2(0, -0.5)
+		TestCase.put(s, s.door_front(sh) + Vector2(0, -0.5))
 		s.backpack.add("wisp_lantern", 1)
 		_hold(s, "wisp_lantern")
 		t.check(s.year.hang_lantern(), "a lantern hangs by %s" % sh)
@@ -239,7 +239,7 @@ func test_the_wisp_road(t: TestCase) -> void:
 	s.wildlife.refresh_creatures()
 	t.check(s.year.wisp_road_open(), "the road is open at dusk")
 	s.year.travel("static_tower")
-	t.check(s.outdoor_pos.distance_to(s.door_front("static_tower")) < 2.0, "the wisps carry you there")
+	t.check(s.place.park_pos().distance_to(s.door_front("static_tower")) < 2.0, "the wisps carry you there")
 
 
 # --- status and the review ------------------------------------------------------------------
@@ -267,7 +267,7 @@ func test_the_review_comes_each_winter_and_keeps_the_best(t: TestCase) -> void:
 	s.clock.day = 28
 	s.clock.set_minute(s.tuning.integer("year.review_minute") + 5)
 	t.check(s.year.review_due(), "due on winter 28's evening")
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.year.update(0.1)
 	t.check(s.year.reviews.has("1"), "the review is written at the station")
 	t.equal((s.year.reviews["1"] as Dictionary).size(), 5, "five stamps")
@@ -298,7 +298,7 @@ func test_the_floorboard_after_the_midwinter_shadow(t: TestCase) -> void:
 	t.check(lay.hidden.has(str(f["id"])), "hidden before the shadow")
 	s.debug.year("solstice")
 	t.check(not lay.hidden.has(str(f["id"])), "loose once the shadow is read")
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.year.interact_inside(f)
 	t.check(s.backpack.has("old_tin") or (s.structures.chests[Home.STATION] as Inventory).has("old_tin"), "the tin is found")
 

@@ -157,6 +157,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.50 (21 December 2026): O2 piece p3: everything asks Place (M1)
+
+Where the ranger is now has one owner and one copy (D4). No change to play is meant.
+
+- **The nine old fields are gone** (`location`, `outdoor_pos`, `interior_pos`, `town_pos`, `in_town`, `town_inside`, `_near_place`, `door_in`, `vehicles.riding`). `session.place` holds the ranger's map, spot, facing and what they ride, and every script asks it.
+- **Clear questions:** `building()`, `town_room()`, `in_town()`, `pos()`. `park_pos()` is where the park has the ranger: at a building's door while they're inside, at the gate while they're in town. Before, that was whatever spot was last written.
+- **What is on screen comes from the map registry:** `main.gd`'s hand-written branch is now `show_place()`, which shows the view the registry names.
+- **The door you go in by** is worked out from where the ranger stands, not remembered from the last look.
+- **Saves are still version 2** and saves from earlier builds still open.
+- **The rule scan** is now `place_fields`: no script may name an old field. A fixed zero.
+- **The tests move the ranger through Place too,** with one helper, `TestCase.put`.
+- GameSession is down to 1,396 lines.
+- Tests: `tests/test_o2_p3.gd` (5: the old fields are gone, Place's questions in all four kinds of place, a save from each, an old muddled save, the side door).
+
 ### 0.11.49 (21 December 2026): O2 piece p2: every move goes through Place (M1)
 
 One owner moves the ranger, and every move is announced once (D4). Play is meant to feel the same; the small differences are listed below.

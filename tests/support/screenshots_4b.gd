@@ -51,8 +51,8 @@ func _run() -> void:
 	for id: String in ["lantern_night", "midsummer", "samhain", "big_foot_supper"]:
 		s.debug.start_festival(id)
 		var c: Array = s.festivals.row(id)["center"]
-		s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)
-		main._on_location_changed(s.location)
+		TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(c[0]) + 0.5, float(c[1]) + 3.5)})
+		main.show_place()
 		await _shot("1_fest_" + id)
 		s.festivals.end()
 	# Esme's reading.
@@ -79,28 +79,28 @@ func _run() -> void:
 				s.garden.tiles[t]["grown"] = (x + y) % 9
 			if (x + y) % 2 == 0:
 				s.garden.water(t)
-	s.outdoor_pos = Vector2(s.garden.origin) + Vector2(3.5, 7.2)
-	main._on_location_changed(s.location)
+	TestCase.put(s, Vector2(s.garden.origin) + Vector2(3.5, 7.2))
+	main.show_place()
 	await _shot("3_garden")
 	s.debug.finish_upgrade()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 2.5))
+	main.show_place()
 	await _shot("4_shipshape")
 	s.debug.finish_upgrade()
 	s.debug.finish_upgrade()
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("5_two_rooms")
 	# Inside, decorated, with a piece held over the floor.
 	s.enter_building("ranger_station")
-	main._on_location_changed(s.location)
+	main.show_place()
 	for it: Array in [["deco_loveseat", [14.5, 6.5], 1], ["deco_monstera", [18.5, 6.5], 1], ["interior_rug_round", [15.5, 7.5], 0], ["deco_floor_lamp", [11.5, 5.5], 1], ["deco_bookshelf_low", [13.5, 3.5], 2]]:
 		s.backpack.add(it[0], 1)
-		s.interior_pos = Vector2(float(it[1][0]), float(it[1][1]))
-		s.facing = int(it[2])
+		TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(float(it[1][0]), float(it[1][1]))})
+		s.place.turn(int(it[2]))
 		s.home.place_held(it[0])
 	s.backpack.add("deco_park_map", 1)
-	s.interior_pos = Vector2(12.5, 3.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(12.5, 3.5)})
+	s.place.turn(GameSession.FACING_UP)
 	s.home.place_held("deco_park_map")
 	s.backpack.add("wallpaper_pines", 1)
 	s.home.place_held("wallpaper_pines")
@@ -115,8 +115,8 @@ func _run() -> void:
 		s.backpack.swap(0, k)
 		k = 0
 	s.selected_slot = maxi(0, k)
-	s.interior_pos = Vector2(7.5, 6.5)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(7.5, 6.5)})
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.structures.changed.emit("ranger_station")
 	await _shot("6_decorated")
 	# A heart event under way (lab only: a spoiler).
@@ -126,7 +126,7 @@ func _run() -> void:
 	s.debug.set_weekday("mon")
 	s.visit.enter_town()
 	s.visit.enter_town_room("carpentry")
-	main._on_location_changed(s.location)
+	main.show_place()
 	s.debug.play_event("he_gus_2")
 	await _shot("9_event_spoiler")
 	quit(0)

@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 	if session == null or not is_visible_in_tree():
 		return
 	_time += delta
-	var outside := not session.is_indoors() and not session.in_town
+	var outside := not session.place.in_building() and not session.place.in_town()
 	_draw_animals(outside)
 	_draw_pet(outside)
 	_draw_night(outside)
@@ -64,7 +64,7 @@ func _draw_animals(outside: bool) -> void:
 	if outside:
 		var near := session.tuning.num("wildlife.spawn_near_tiles") * 0.6
 		for a: Dictionary in session.wildlife.visible_animals():
-			if Vector2(a["pos"]).distance_to(session.outdoor_pos) > near:
+			if Vector2(a["pos"]).distance_to(session.place.park_pos()) > near:
 				continue
 			var key := int(a["key"])
 			used[key] = true
@@ -192,14 +192,14 @@ func _put(art: String, t: Vector2i) -> Sprite2D:
 
 ## Fireflies drift over water near the ranger on summer nights.
 func _draw_flies() -> void:
-	if session.is_indoors() or session.in_town or not session.wildlife.is_night() or session.clock.season_name() != "summer":
+	if session.place.in_building() or session.place.in_town() or not session.wildlife.is_night() or session.clock.season_name() != "summer":
 		return
 	var n := session.tuning.integer("wildlife.firefly_count")
 	# Phase 5b: midsummer night, fireflies over every pond (three times as many).
 	if session.clock.day == 14:
 		n *= 3
 	var near := session.tuning.integer("wildlife.firefly_near_tiles")
-	var c := session.ranger_tile()
+	var c := session.place.park_tile()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(c / 8)
 	var drawn := 0

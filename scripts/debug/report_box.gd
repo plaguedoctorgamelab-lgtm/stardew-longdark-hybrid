@@ -133,12 +133,12 @@ static func address() -> String:
 ## What the game is doing right now, for the report.
 static func state_of(g: GameSession, version: String) -> Dictionary:
 	var where := ""
-	var pos := g.outdoor_pos
-	if g.in_town:
-		where = "town" + (", in " + g.town_inside if g.town_inside != "" else ", outdoors")
-	elif g.is_indoors():
-		where = "inside " + g.location
-		pos = g.interior_pos
+	var pos := g.place.park_pos()
+	if g.place.in_town():
+		where = "town" + (", in " + g.place.town_room() if g.place.town_room() != "" else ", outdoors")
+	elif g.place.in_building():
+		where = "inside " + g.place.building()
+		pos = g.place.pos()
 	else:
 		where = (g.areas.name_of(g.areas.current) if g.areas.current != "" else "the park") + ", outdoors"
 	var jobs: Array = []
@@ -154,10 +154,10 @@ static func state_of(g: GameSession, version: String) -> Dictionary:
 		"where": where,
 		"tile": "%d, %d" % [floori(pos.x), floori(pos.y)],
 		"pos": [pos.x, pos.y],
-		"location": g.location,
-		"in_town": g.in_town,
-		"town_inside": g.town_inside,
-		"facing": g.facing,
+		"location": g.place.building(),
+		"in_town": g.place.in_town(),
+		"town_inside": g.place.town_room(),
+		"facing": g.place.facing,
 		"jobs": jobs,
 		"fps": Engine.get_frames_per_second(),
 		# Town Engine, the flag key: the last line and why it won, and the

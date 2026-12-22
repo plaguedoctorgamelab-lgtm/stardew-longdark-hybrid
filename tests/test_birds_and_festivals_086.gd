@@ -62,7 +62,7 @@ func test_birds_fly_off_and_drop_feathers(t: TestCase) -> void:
 	t.check(not a.is_empty(), "a crow out")
 	t.check(not s.wildlife.in_air(a) or str(a["state"]) == "walk", "on the ground unless moving")
 	s.tuning.data["wildlife"]["feather_chance"] = 1.0
-	s.outdoor_pos = Vector2(a["pos"]) + Vector2(1.0, 0)
+	TestCase.put(s, Vector2(a["pos"]) + Vector2(1.0, 0))
 	s.wildlife._move(a, 0.1)
 	t.equal(str(a["state"]), "flee", "too close: it flies off")
 	t.check(s.wildlife.in_air(a), "in the air")

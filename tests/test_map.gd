@@ -13,12 +13,12 @@ func test_trace_while_walking(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.force_weather("clear")
 	s.debug.set_time(9 * 60)
-	s.map.reveal_circle(s.outdoor_pos, 30)
-	var start := s.outdoor_pos
+	s.map.reveal_circle(s.place.park_pos(), 30)
+	var start := s.place.park_pos()
 	for i in 20:
 		s.move(Vector2.RIGHT, 0.1)
 	var traced := 0
-	for x in range(floori(start.x), floori(s.outdoor_pos.x) + 1):
+	for x in range(floori(start.x), floori(s.place.park_pos().x) + 1):
 		if s.map.is_traced(Vector2i(x, floori(start.y))):
 			traced += 1
 	t.check(traced >= 8, "walking leaves a trace (%d tiles)" % traced)
@@ -40,8 +40,8 @@ func test_survey_reveals_its_radius(t: TestCase) -> void:
 	s.clock.advance_step()
 	var r := s.tuning.num("map.survey_radius")
 	t.near(float(s.map.revealed_count), _area(r), _area(r) * 0.08, "survey reveals radius %d" % r)
-	t.check(s.map.is_revealed(Vector2i(s.outdoor_pos + Vector2(r - 1, 0))), "edge of the survey revealed")
-	t.check(not s.map.is_revealed(Vector2i(s.outdoor_pos + Vector2(r + 2, 0))), "beyond the survey not revealed")
+	t.check(s.map.is_revealed(Vector2i(s.place.park_pos() + Vector2(r - 1, 0))), "edge of the survey revealed")
+	t.check(not s.map.is_revealed(Vector2i(s.place.park_pos() + Vector2(r + 2, 0))), "beyond the survey not revealed")
 
 
 func test_moving_cancels_a_survey(t: TestCase) -> void:
@@ -111,7 +111,7 @@ func test_outlook_survey_reveals_its_radius(t: TestCase) -> void:
 	s.pass_minutes(30)
 	var r := s.tuning.num("map.outlook_radius")
 	# Near the north edge some of the circle falls off the map.
-	var c := s.outdoor_pos
+	var c := s.place.park_pos()
 	var inside := 0
 	for y in range(floori(c.y - r), ceili(c.y + r) + 1):
 		for x in range(floori(c.x - r), ceili(c.x + r) + 1):
@@ -127,9 +127,9 @@ func test_marker_three_conditions(t: TestCase) -> void:
 	s.debug.teleport("fork")
 	s.debug.wipe_map()   # the trail strip the teleport mapped
 	t.check(not s.marker_visible(), "hidden on unrevealed ground")
-	s.map.record_trace(s.ranger_tile(), true)
+	s.map.record_trace(s.place.park_tile(), true)
 	t.check(not s.marker_visible(), "a trace alone does not count")
-	s.map.reveal_circle(s.outdoor_pos, 15)
+	s.map.reveal_circle(s.place.park_pos(), 15)
 	t.check(s.marker_visible(), "shown on revealed ground by day")
 	for w in ["fog", "storm", "blizzard"]:
 		s.debug.force_weather(w)
@@ -144,11 +144,11 @@ func test_marker_three_conditions(t: TestCase) -> void:
 	var off := Vector2(-1, -1)
 	for dy in range(-6, 7):
 		for dx in range(-6, 7):
-			var tt := s.ranger_tile() + Vector2i(dx, dy)
+			var tt := s.place.park_tile() + Vector2i(dx, dy)
 			if s.world.ground_at(tt) == "forest_floor" and not s.world.is_solid(tt):
 				off = Vector2(tt.x + 0.5, tt.y + 0.5)
 	t.check(off.x > 0, "found forest floor near the fork")
-	s.outdoor_pos = off
+	TestCase.put(s, off)
 	t.check(not s.marker_visible(), "hidden at night off the trail")
 	s.debug.set_time(12 * 60)
 	t.check(s.marker_visible(), "shown by day off the trail")
@@ -158,13 +158,13 @@ func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.set_time(12 * 60)
 	s.debug.teleport("fork")
-	s.map.reveal_circle(s.outdoor_pos, 6)
+	s.map.reveal_circle(s.place.park_pos(), 6)
 	s.debug.force_weather("fog")
 	# Walk east out of the revealed patch in fog: trace held back.
 	var path_tiles: Array[Vector2i] = []
 	for i in 40:
 		s.move(Vector2.RIGHT, 0.1)
-		path_tiles.append(s.ranger_tile())
+		path_tiles.append(s.place.park_tile())
 	var lost_tile := path_tiles[path_tiles.size() - 1]
 	t.check(s.map.is_pending(lost_tile), "trace walked while lost is held back")
 	t.check(not s.map.is_traced(lost_tile), "and not drawn")
@@ -172,7 +172,7 @@ func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 	var px := img.get_pixelv(lost_tile)
 	t.check(absf(px.r - MapScreen.PAPER.r) < 0.01 and absf(px.g - MapScreen.PAPER.g) < 0.01 and absf(px.b - MapScreen.PAPER.b) < 0.01, "the map picture does not show it")
 	s.debug.force_weather("clear")
-	s.map.reveal_circle(s.outdoor_pos, 3)
+	s.map.reveal_circle(s.place.park_pos(), 3)
 	s.move(Vector2.LEFT, 0.05)
 	t.check(s.map.is_traced(lost_tile), "trace appears once the marker returns")
 	t.check(not s.map.has_pending(), "nothing left held back")
@@ -191,7 +191,7 @@ func test_map_share_and_debug(t: TestCase) -> void:
 func test_home_area_starts_mapped(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var r := s.tuning.num("map.home_reveal_radius")
-	t.check(s.map.is_revealed(s.ranger_tile()), "the station door is on mapped ground")
+	t.check(s.map.is_revealed(s.place.park_tile()), "the station door is on mapped ground")
 	# The station sits by the park's west edge: count only the circle on the map.
 	var c := s.door_front("ranger_station")
 	var inside := 0
@@ -211,20 +211,20 @@ func test_walking_a_trail_maps_a_strip(t: TestCase) -> void:
 	s.debug.teleport("fork")
 	t.check(s.on_trail(), "on the trail")
 	var r := s.tuning.num("map.trail_reveal_radius")
-	t.check(s.map.is_revealed(Vector2i(s.outdoor_pos + Vector2(0, r - 1))), "the ground beside the trail is mapped")
+	t.check(s.map.is_revealed(Vector2i(s.place.park_pos() + Vector2(0, r - 1))), "the ground beside the trail is mapped")
 	# Off the trail, only the trace.
 	s.debug.wipe_map()
 	var off := Vector2(-1, -1)
 	for dy in range(-8, 9):
 		for dx in range(-8, 9):
-			var tt := s.ranger_tile() + Vector2i(dx, dy)
+			var tt := s.place.park_tile() + Vector2i(dx, dy)
 			if s.world.ground_at(tt) == "forest_floor" and not s.world.is_solid(tt):
 				off = Vector2(tt.x + 0.5, tt.y + 0.5)
-	s.outdoor_pos = off
+	TestCase.put(s, off)
 	s._last_tile = Vector2i(-9999, -9999)
 	s._update_trace()
 	t.equal(s.map.revealed_count, 0, "off the trail nothing is mapped")
-	t.check(s.map.is_traced(s.ranger_tile()) or s.map.is_pending(s.ranger_tile()), "but the trace is kept")
+	t.check(s.map.is_traced(s.place.park_tile()) or s.map.is_pending(s.place.park_tile()), "but the trace is kept")
 
 
 func test_a_lookout_survey_reaches_further(t: TestCase) -> void:

@@ -46,8 +46,8 @@ func _run() -> void:
 		s.visit.leave_town_room()
 		s.visit.enter_town_room(place)
 		var c := (s.shops.rooms[place] as InteriorLayout).find("counter")
-		s.interior_pos = Vector2(float(c["pos"][0]) + 1.5, float(c["pos"][1]) + 1.5)
-		s.facing = GameSession.FACING_UP
+		TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(float(c["pos"][0]) + 1.5, float(c["pos"][1]) + 1.5)})
+		s.place.turn(GameSession.FACING_UP)
 		await _shot("inside_" + place)
 	s.visit.leave_town_room()
 	s.clock.start_next_day()

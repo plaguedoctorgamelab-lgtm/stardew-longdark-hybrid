@@ -49,6 +49,20 @@ static func new_session(seed_value: int = 12345) -> GameSession:
 	return s
 
 
+## Puts the ranger somewhere, through Place's one move (O2 p3): `where` is a
+## spot in the park, or {map, and optionally pos, door, facing}. A test may
+## stand the ranger where a player couldn't walk (in the bushes, by a wall):
+## the last step is exact. A building still shut is opened as if for debug.
+static func put(s: GameSession, where: Variant) -> void:
+	var to: Dictionary = where if where is Dictionary else {"map": Place.PARK, "pos": where}
+	var map := str(to["map"])
+	if str(s.place.maps[map]["kind"]) == "room" and not s.structures.is_open(map):
+		s.debug.repair_all(map, true)
+	s.place.travel(to, "test")
+	if to.has("pos"):
+		s.place.step(to["pos"])
+
+
 ## A new game with the First Days opening (0.10.25): the day-1 chain.
 static func new_first_days_session(seed_value: int = 12345) -> GameSession:
 	var s := GameSession.new()

@@ -44,7 +44,7 @@ func _run() -> void:
 	s.weather.today.assign(["clear", "clear", "clear"])
 	s.weather.check_change(s.clock.minute)
 	s.debug.set_time(10 * 60)
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 2))
 	s.debug.add_item("planks", 12)
 	s.debug.add_item("berries", 20)
 	main.world_view.reset_chunks()

@@ -38,12 +38,12 @@ func _survey_total_steps() -> int:
 
 ## True inside a repaired fire tower, where the cab looks out over the forest.
 func in_tower() -> bool:
-	return g.is_indoors() and content.row("structures", g.location)["kind"] == "tower"
+	return g.place.in_building() and content.row("structures", g.place.building())["kind"] == "tower"
 
 
 ## Returns "" if surveying is possible now, or the text id saying why not.
 func _survey_conditions_ok() -> String:
-	if g.is_indoors() and not in_tower():
+	if g.place.in_building() and not in_tower():
 		return "msg_survey_weather"
 	if not (g.backpack.has("map") and g.backpack.find_family("compass") >= 0):
 		return "msg_survey_need_tools"
@@ -92,13 +92,13 @@ func survey_radius_here() -> float:
 ## True at one of the lesser lookouts (the bridge, the pond beach): a site
 ## with a long view, where a survey reaches further than in the woods.
 func on_lookout() -> bool:
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		return false
 	var spawns: Dictionary = world.meta.get("spawns", {})
 	for id: String in tuning.value("map.lookouts"):
 		if spawns.has(id):
 			var p: Array = spawns[id]
-			if g.outdoor_pos.distance_to(Vector2(float(p[0]), float(p[1]))) <= tuning.num("map.lookout_reach_tiles"):
+			if g.place.park_pos().distance_to(Vector2(float(p[0]), float(p[1]))) <= tuning.num("map.lookout_reach_tiles"):
 				return true
 	return false
 
@@ -107,7 +107,7 @@ func _finish_survey() -> void:
 	var outlook := g.on_outlook()
 	var lookout := not outlook and on_lookout()
 	var tower := in_tower()
-	var at := g.door_front(g.location) if tower else g.outdoor_pos
+	var at := g.door_front(g.place.building()) if tower else g.place.park_pos()
 	g.map.reveal_circle(at, survey_radius_here())
 	var action := "high_survey" if tower or outlook or lookout else "survey"
 	g.needs.spend(tuning.num("energy.survey") * g.skills.energy_for(action))

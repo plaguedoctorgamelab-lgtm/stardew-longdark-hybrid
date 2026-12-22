@@ -255,7 +255,7 @@ func singing_tonight() -> bool:
 ## X near the camp. True when it was about the camp.
 func interact() -> bool:
 	var g := s()
-	var p := g.outdoor_pos
+	var p := g.place.park_pos()
 	if not has_pad():
 		return false
 	if not built():
@@ -329,7 +329,7 @@ func fire_menu() -> void:
 	var g := s()
 	var c := g.content
 	var opts := []
-	if can_sit(g.outdoor_pos) or (fire_lit() and evening() and not at_camp().is_empty()):
+	if can_sit(g.place.park_pos()) or (fire_lit() and evening() and not at_camp().is_empty()):
 		opts.append({"id": "sit", "label": c.text("gc_sit")})
 	if fire_lit():
 		opts.append({"id": "cook", "label": c.text("gc_cook")})

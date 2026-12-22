@@ -45,18 +45,18 @@ func _run() -> void:
 	s.finds._apply_seasons()
 	# Outside: the living wing on the left, the kiosk east of the mailbox.
 	s.leave_building()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(2, 2.5)
-	s.facing = GameSession.FACING_UP
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(2, 2.5))
+	s.place.turn(GameSession.FACING_UP)
+	main.show_place()
 	await _shot("1_outside")
 	# Inside, both halves.
 	s.enter_building("ranger_station", "main")
-	s.interior_pos = Vector2(9.5, 7.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(9.5, 7.5)})
+	main.show_place()
 	await _shot("2_inside")
 	# Night: the nightstand's lamp.
 	s.debug.set_time(21 * 60)
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("3_night")
 	s.debug.set_time(11 * 60)
 	# The kitchen and the bigger office.
@@ -68,11 +68,11 @@ func _run() -> void:
 		if not s.home.has(u):
 			s.home.order(u)
 			s.debug.finish_upgrade()
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("4_upgraded")
 	s.leave_building()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(2, 2.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(2, 2.5))
+	main.show_place()
 	main.world_view.refresh_buildings()
 	await _shot("5_outside_upgraded")
 	quit(0)

@@ -483,7 +483,7 @@ func note_visitor_wave() -> void:
 ## Each moment in the park: a party with a question comes over, once.
 func update(delta: float) -> void:
 	var g := s()
-	if g.in_town or g.is_indoors() or g.talking.ui_busy or g.pending_confirm != "":
+	if g.place.in_town() or g.place.in_building() or g.talking.ui_busy or g.pending_confirm != "":
 		return
 	_q_wait -= delta
 	if _q_wait > 0.0:
@@ -500,7 +500,7 @@ func update(delta: float) -> void:
 			continue
 		# 0.10.17 (tracker #124): they come over and say they have a
 		# question; X near them hears it, in the talk box, not a passing line.
-		if not _q_told.has(pid) and (p["pos"] as Vector2).distance_to(g.outdoor_pos) <= g.tuning.num("talk.visitor_ask_tiles"):
+		if not _q_told.has(pid) and (p["pos"] as Vector2).distance_to(g.place.park_pos()) <= g.tuning.num("talk.visitor_ask_tiles"):
 			_q_told[pid] = true
 			g.tell(_t("vis_has_question", {"party": g.park.party_name(p)}))
 			return
@@ -677,9 +677,9 @@ func now() -> int:
 ## day's chat is still to come.
 func wave() -> String:
 	var g := s()
-	if g.in_town_room():
+	if g.place.in_town_room():
 		return _t("meet_wave_nobody")
-	if g.in_town:
+	if g.place.in_town():
 		var p := facing_person(g.tuning.num("meet.wave_reach_tiles"))
 		if p == "":
 			return _t("meet_wave_nobody")
@@ -694,7 +694,7 @@ func wave() -> String:
 		_face_ranger(p)
 		var line := g.convo.balloon_line(p, "wave")
 		return line if line != "" else _wave_line(p)
-	if not g.is_indoors():
+	if not g.place.in_building():
 		return _wave_visitors()
 	return ""
 
@@ -706,7 +706,7 @@ func _wave_visitors() -> String:
 	var best := {}
 	var best_d := g.tuning.num("meet.wave_reach_tiles")
 	for p: Dictionary in g.park.parties:
-		var d := (p["pos"] as Vector2).distance_to(g.outdoor_pos)
+		var d := (p["pos"] as Vector2).distance_to(g.place.park_pos())
 		if d < best_d and str(p.get("state", "")) != "gone":
 			best = p
 			best_d = d
@@ -736,7 +736,7 @@ func _due_at_work(p: String, minutes: int) -> String:
 ## (Town's one finder, facing).
 func facing_person(reach: float) -> String:
 	var g := s()
-	return g.town.person_near(g.town_pos, reach, "", Vector2(g.facing_vector()))
+	return g.town.person_near(g.place.street_pos(), reach, "", Vector2(g.facing_vector()))
 
 
 func _wave_line(p: String) -> String:
@@ -749,13 +749,13 @@ func _wave_line(p: String) -> String:
 
 func _face_ranger(p: String) -> void:
 	var g := s()
-	var d: Vector2 = g.town_pos - (g.town.people[p]["pos"] as Vector2)
+	var d: Vector2 = g.place.street_pos() - (g.town.people[p]["pos"] as Vector2)
 	g.town.face(p, Town._facing_of(d))
 
 
 func _near(p: String, tiles: float) -> bool:
 	var g := s()
-	return g.town.people.has(p) and (g.town.people[p]["pos"] as Vector2).distance_to(g.town_pos) <= tiles
+	return g.town.people.has(p) and (g.town.people[p]["pos"] as Vector2).distance_to(g.place.street_pos()) <= tiles
 
 
 # --- signs, and people coming to you -----------------------------------------------
@@ -806,7 +806,7 @@ func maybe_welcome() -> bool:
 	var mayor := g.town.who("mayor")
 	if not g.town.people.has(mayor):
 		g.town.place_everyone()
-	g.town.stand(mayor, g.town_pos + Vector2(1.2, -0.4))
+	g.town.stand(mayor, g.place.street_pos() + Vector2(1.2, -0.4))
 	g.ledger.wait_until(mayor, now() + g.tuning.integer("meet.wave_wait_minutes"))
 	_face_ranger(mayor)
 	return true
@@ -1001,13 +1001,13 @@ func at_best(person: String) -> bool:
 	if m < int(r.get("after", 0)) or m >= int(r.get("before", g.tuning.integer("town.day_minutes"))):
 		return false
 	if place == "walking":
-		return not g.is_indoors() or g.in_town
+		return not g.place.in_building() or g.place.in_town()
 	if place.begins_with("site:"):
 		return not trip.is_empty()
-	if g.in_town_room():
-		return g.town_inside == place
-	if g.in_town and g.town.places.has(place):
-		return g.town_pos.distance_to(Vector2(g.town.places[place]) + Vector2(0.5, 0.5)) <= g.tuning.num("slow.setting_reach_tiles")
+	if g.place.in_town_room():
+		return g.place.town_room() == place
+	if g.place.in_town() and g.town.places.has(place):
+		return g.place.street_pos().distance_to(Vector2(g.town.places[place]) + Vector2(0.5, 0.5)) <= g.tuning.num("slow.setting_reach_tiles")
 	return false
 
 
@@ -1174,11 +1174,11 @@ func on_enter_park() -> String:
 ## comments, and the talk starts at the site. Weather or dusk ends it.
 func update_trip() -> String:
 	var g := s()
-	if trip.is_empty() or g.in_town or g.is_indoors():
+	if trip.is_empty() or g.place.in_town() or g.place.in_building():
 		return ""
 	var p := str(trip["person"])
 	var crumbs: Array = trip["crumbs"]
-	var here := g.outdoor_pos
+	var here := g.place.park_pos()
 	# Trail only: the friend keeps to the trail and waits where it ends.
 	if g.on_trail() and (crumbs.is_empty() or (crumbs[-1] as Vector2).distance_to(here) > g.tuning.num("slow.crumb_tiles")):
 		crumbs.append(here)
@@ -1417,7 +1417,7 @@ func _talk_to(person: String, _talk_only: bool = false) -> void:
 		g.convo.end()
 	# Town Talk Spec: Dot's introduction and the cubby key happen only at
 	# her own counter; met anywhere else, she says where to find her.
-	if g.town.marked(person, "postmaster") and not g.town.met.has(person) and g.town_inside != GameSession.POST_OFFICE:
+	if g.town.marked(person, "postmaster") and not g.town.met.has(person) and g.place.town_room() != GameSession.POST_OFFICE:
 		_say(person, g.content.text("tt_dot_at_counter"), "happy")
 		return
 	if not g.content.has("townsfolk", person) or not g.town.met.has(person) or MooseBeaver.is_staff(person) or person == "gord":

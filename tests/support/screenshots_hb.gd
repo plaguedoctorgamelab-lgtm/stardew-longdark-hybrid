@@ -49,22 +49,22 @@ func _run() -> void:
 	s.clock.minute = 700
 	s.visit.enter_town()
 	var b := s.town.building("quill_cobweb")
-	s.town_pos = Vector2(float(b["front"][0]) + 2.5, float(b["front"][1]) + 1.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(b["front"][0]) + 2.5, float(b["front"][1]) + 1.5)})
 	s.town.place_everyone()
-	main._on_location_changed(s.location)
+	main.show_place()
 	_hide_all()
 	await _shot("1_main_street")
 	s.clock.minute = 1290
 	s.town.place_everyone()
-	main._on_location_changed(s.location)
+	main.show_place()
 	_hide_all()
 	await _shot("2_main_street_night")
 	# Inside, in the afternoon.
 	s.clock.minute = 840
 	s.town.place_everyone()
 	s.visit.enter_town_room("quill_cobweb")
-	s.interior_pos = Vector2(6.5, 6.6)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(6.5, 6.6)})
+	main.show_place()
 	_hide_all()
 	await _shot("3_shop")
 	s.park.money.wallet = 300
@@ -81,8 +81,8 @@ func _run() -> void:
 	s.clock.minute = 1200
 	s.town.place_everyone()
 	s.visit.enter_town_room("hester_flat")
-	s.interior_pos = Vector2(4.5, 5.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.5, 5.5)})
+	main.show_place()
 	_hide_all()
 	await _shot("6_flat")
 	s.visit.leave_town_room()
@@ -90,8 +90,8 @@ func _run() -> void:
 	s.clock.minute = 700
 	s.town.place_everyone()
 	s.visit.enter_town_room("library")
-	s.interior_pos = Vector2(7.5, 7.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(7.5, 7.5)})
+	main.show_place()
 	_hide_all()
 	await _shot("7_society")
 	s.archive.folders["f_bandstand"] = s.clock.absolute_day()

@@ -35,15 +35,15 @@ func test_knocking_lets_the_ranger_in_when_someone_is_home(t: TestCase) -> void:
 	s.town.place_everyone()
 	t.check(s.town.can_visit(place), "his door can be knocked at")
 	var b := s.town.building(place)
-	s.town_pos = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.2)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 1.2)})
+	s.place.turn(GameSession.FACING_UP)
 	s.hands.interact()
-	t.equal(s.town_inside, place, "Gus lets the ranger in")
+	t.equal(s.place.town_room(), place, "Gus lets the ranger in")
 	t.check(s.shops.people_in(place).has("gus"), "and is there inside")
 	# Late in the evening he sees the ranger out.
 	s.debug.set_time(s.tuning.integer("town.visit_until") + 10)
 	s.process(0.01)
-	t.equal(s.town_inside, "", "late in the evening he sees the ranger to the door")
+	t.equal(s.place.town_room(), "", "late in the evening he sees the ranger to the door")
 
 
 func test_nobody_home_keeps_the_door_shut(t: TestCase) -> void:

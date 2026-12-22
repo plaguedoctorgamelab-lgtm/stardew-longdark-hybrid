@@ -117,19 +117,19 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 			i = from[i]
 	for id: String in land:
 		var r := s.content.row("sites", id)
-		s.outdoor_pos = _free_near(s, s.sites.site_door(id))
+		TestCase.put(s, _free_near(s, s.sites.site_door(id)))
 		s.sites._look_for_sites()
 		t.check(s.sites.sites_found.has(id), "%s: found at its door" % id)
 		s.clock.set_minute(12 * 60)
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
 			s.hands.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
-			s.outdoor_pos = _free_near(s, s.sites.site_pos(id))
+			TestCase.put(s, _free_near(s, s.sites.site_pos(id)))
 			s.hands.interact()
 		if not s.map.is_landmark_mapped(str(r["landmark"])):
 			var post := _post_of(s, str(r["landmark"]), s.sites.site_door(id))
 			if post != Vector2.INF:
-				s.outdoor_pos = _free_near(s, post + Vector2(0, 1))
+				TestCase.put(s, _free_near(s, post + Vector2(0, 1)))
 				s.hands.interact()
 		t.check(s.sites.site_step_done(id, "map"), "%s: mapped with X" % id)
 		t.check(s.sites.site_step_done(id, "reach"), "%s: joined to the station by trail" % id)
@@ -163,7 +163,7 @@ func test_every_island_is_found_over_the_ice(t: TestCase) -> void:
 		n += 1
 		var near := _reached_near(from, Vector2i(s.sites.site_door(id)))
 		t.check(near.x >= 0, "%s: walked to over the ice" % id)
-		s.outdoor_pos = Vector2(near) + Vector2(0.5, 0.5)
+		TestCase.put(s, Vector2(near) + Vector2(0.5, 0.5))
 		s.sites._look_for_sites()
 		t.check(s.sites.sites_found.has(id), "%s: found" % id)
 		t.check(s.sites.site_step_done(id, "reach"), "%s: an island counts as reached once found" % id)

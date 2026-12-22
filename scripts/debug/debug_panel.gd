@@ -122,7 +122,7 @@ func setup(s: GameSession) -> void:
 			on_teleport.call())
 	# Phase 4: Humdrum, and friendship to try the heart lines.
 	_btn(r, "Town", func() -> void:
-		if session.is_indoors():
+		if session.place.in_building():
 			session.leave_building()
 		session.visit.enter_town())
 	_btn(r, "+1 heart all", func() -> void:
@@ -131,11 +131,11 @@ func setup(s: GameSession) -> void:
 		session.message.emit("Everyone in town: +1 heart."))
 
 	r = _row()
-	_btn(r, "Clear in front", func() -> void: session.debug.clear_obstacle(session.ranger_tile() + session.facing_vector()))
-	_btn(r, "Restore", func() -> void: session.debug.clear_obstacle(session.ranger_tile() + session.facing_vector(), false))
-	_btn(r, "Dig in front", func() -> void: session.debug.dig(session.ranger_tile() + session.facing_vector()))
-	_btn(r, "Undig", func() -> void: session.debug.dig(session.ranger_tile() + session.facing_vector(), false))
-	_btn(r, "Sign in front", func() -> void: session.debug.put_up(session.ranger_tile() + session.facing_vector(), "trail_sign", "ranger_station"))
+	_btn(r, "Clear in front", func() -> void: session.debug.clear_obstacle(session.place.park_tile() + session.facing_vector()))
+	_btn(r, "Restore", func() -> void: session.debug.clear_obstacle(session.place.park_tile() + session.facing_vector(), false))
+	_btn(r, "Dig in front", func() -> void: session.debug.dig(session.place.park_tile() + session.facing_vector()))
+	_btn(r, "Undig", func() -> void: session.debug.dig(session.place.park_tile() + session.facing_vector(), false))
+	_btn(r, "Sign in front", func() -> void: session.debug.put_up(session.place.park_tile() + session.facing_vector(), "trail_sign", "ranger_station"))
 
 	r = _row()
 	for step: String in GameSession.SITE_STEPS:
@@ -170,7 +170,7 @@ func setup(s: GameSession) -> void:
 	r = _row()
 	_forage_pick = _pick(r, session.content.ids("forage"))
 	_btn(r, "Forage in front", func() -> void:
-		session.debug.spawn_forage(session.ranger_tile() + session.facing_vector(), _forage_pick.get_item_text(_forage_pick.selected)))
+		session.debug.spawn_forage(session.place.park_tile() + session.facing_vector(), _forage_pick.get_item_text(_forage_pick.selected)))
 	_btn(r, "Regrow forage", session.debug.regrow_forage)
 	_btn(r, "Unlock recipes", session.debug.unlock_recipes)
 
@@ -256,7 +256,7 @@ func setup(s: GameSession) -> void:
 	_btn(r, "Set clean", func() -> void: session.debug.set_clean(_pad_pick.get_item_text(_pad_pick.selected), _clean.value))
 	r = _row()
 	_can = _spin(r, 0, 20, 20)
-	_btn(r, "Can in front", func() -> void: session.debug.set_can(session.ranger_tile() + session.facing_vector(), int(_can.value)))
+	_btn(r, "Can in front", func() -> void: session.debug.set_can(session.place.park_tile() + session.facing_vector(), int(_can.value)))
 	_place_pick = OptionButton.new()
 	_place_pick.focus_mode = Control.FOCUS_NONE
 	r.add_child(_place_pick)

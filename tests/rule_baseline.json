@@ -17,7 +17,7 @@
    "scripts/game/home.gd": 9,
    "scripts/game/home_life.gd": 1,
    "scripts/game/jobs.gd": 16,
-   "scripts/game/main.gd": 42,
+   "scripts/game/main.gd": 34,
    "scripts/game/regions.gd": 27,
    "scripts/game/travel.gd": 1,
    "scripts/game/vehicles.gd": 11,
@@ -58,6 +58,7 @@
    "scripts/world/world_data.gd": 1
   },
   "owner_writes": {},
+  "place_fields": {},
   "words_in_code": {}
  },
  "note": "The rule scans' ratchet (tools/check_rules.py): counts per rule per file. A count may only go down; --update writes it back once it has."

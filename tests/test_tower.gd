@@ -11,10 +11,10 @@ func _repair_tower(s: GameSession) -> void:
 
 
 func _stand_at(s: GameSession, kind: String) -> void:
-	var layout: InteriorLayout = s.interiors[s.location]
+	var layout: InteriorLayout = s.interiors[s.place.building()]
 	var r := layout.furniture_rect(layout.find(kind))
-	s.interior_pos = Vector2(r.position.x + 0.5, r.end.y + 0.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.position.x + 0.5, r.end.y + 0.5)})
+	s.place.turn(GameSession.FACING_UP)
 
 
 func test_tower_is_a_shelter(t: TestCase) -> void:
@@ -48,7 +48,7 @@ func test_tower_is_a_shelter(t: TestCase) -> void:
 	var saves := s.save_count
 	s.answer_confirm(true)
 	t.equal(s.save_count, saves + 1, "sleeping there saves")
-	t.equal(s.location, TOWER, "and the ranger wakes in the tower")
+	t.equal(s.place.building(), TOWER, "and the ranger wakes in the tower")
 
 
 func test_tower_survey(t: TestCase) -> void:
@@ -74,21 +74,21 @@ func test_collapse_wakes_in_the_nearest_shelter(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("tower")
 	s.rest.collapse()
-	t.check(s.location != TOWER, "a run-down tower is no shelter")
+	t.check(s.place.building() != TOWER, "a run-down tower is no shelter")
 	_repair_tower(s)
 	s.leave_building()
 	s.debug.teleport("tower")
 	var texts := []
 	s.rest.collapsed.connect(func(text: String) -> void: texts.append(text))
 	s.rest.collapse()
-	t.equal(s.location, TOWER, "near a repaired tower, the ranger wakes there")
+	t.equal(s.place.building(), TOWER, "near a repaired tower, the ranger wakes there")
 	# Since 0.4.7 the note opens with why the ranger passed out (tracker #6).
 	t.check(texts[0].contains(s.content.text("msg_rescue_tower")), "and the note says so")
 	s.camping.camp = {"bed": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 0), "fire": Vector2i(s.door_front("ranger_station")) + Vector2i(30, 1), "fire_minutes": 0}
 	s.leave_building()
-	s.outdoor_pos = Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5))
 	s.rest.collapse()
-	t.equal(s.location, "ranger_station", "a camp is never where you wake")
+	t.equal(s.place.building(), "ranger_station", "a camp is never where you wake")
 
 
 ## Jobs rebuild: rumors now come with jobs (finishing one, or a job

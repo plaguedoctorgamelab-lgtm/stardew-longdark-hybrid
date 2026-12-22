@@ -49,15 +49,15 @@ func _kept_trees() -> Dictionary:
 ## The tree the axe would hit: the one in front if any, else the nearest in reach.
 func tree_in_reach() -> Vector2i:
 	var reach := tuning.num("axe.reach_tiles")
-	var front := g.ranger_tile() + g.facing_vector()
-	if _is_choppable(front) and g.outdoor_pos.distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
+	var front := g.place.park_tile() + g.facing_vector()
+	if _is_choppable(front) and g.place.park_pos().distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
 		return front
 	var best := Vector2i(-1, -1)
 	var best_d := reach
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
-			var t := g.ranger_tile() + Vector2i(dx, dy)
-			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			var t := g.place.park_tile() + Vector2i(dx, dy)
+			var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 			if d <= best_d and _is_choppable(t):
 				best_d = d
 				best = t
@@ -75,7 +75,7 @@ func _set_chopped(t: Vector2i, day: int) -> void:
 
 
 func chop() -> Dictionary:
-	if g.is_indoors():
+	if g.place.in_building():
 		return {"ok": false}
 	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
@@ -112,8 +112,8 @@ func _regrow_trees() -> void:
 		if dug.has(t) or boardwalk.has(t):
 			continue
 		# Never grow a tree where the ranger stands or the camp is.
-		var here := Rect2(g.outdoor_pos - size / 2.0, size)
-		if not g.is_indoors() and here.intersects(Rect2(Vector2(t), Vector2.ONE)):
+		var here := Rect2(g.place.park_pos() - size / 2.0, size)
+		if not g.place.in_building() and here.intersects(Rect2(Vector2(t), Vector2.ONE)):
 			continue
 		if not g.camping.camp.is_empty() and (g.camping.camp["bed"] == t or g.camping.camp["fire"] == t):
 			continue
@@ -190,21 +190,21 @@ func obstacle_at(t: Vector2i) -> Dictionary:
 ## The obstacle a tool would work on: the one in front, else the nearest in
 ## reach. With a tool given, only obstacles that tool clears.
 func obstacle_in_reach(tool: String = "") -> Dictionary:
-	if g.is_indoors():
+	if g.place.in_building():
 		return {}
 	var reach := tuning.num("clearing.reach_tiles")
-	var front := g.ranger_tile() + g.facing_vector()
+	var front := g.place.park_tile() + g.facing_vector()
 	var best := {}
 	var best_d := INF
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
-			var t := g.ranger_tile() + Vector2i(dx, dy)
+			var t := g.place.park_tile() + Vector2i(dx, dy)
 			var ob := obstacle_at(t)
 			if ob.is_empty():
 				continue
 			if tool != "" and content.row("obstacles", ob["id"])["tool"] != tool:
 				continue
-			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 			if d > reach + 0.5:
 				continue
 			if t == front:
@@ -305,7 +305,7 @@ func _set_dug(t: Vector2i, on: bool) -> void:
 
 ## Digs the faced tile (and more, if tuned) into trail.
 func dig() -> Dictionary:
-	if g.is_indoors():
+	if g.place.in_building():
 		return {"ok": false}
 	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
@@ -313,7 +313,7 @@ func dig() -> Dictionary:
 		g.tell(content.text("msg_dig_need_shovel"))
 		return {"ok": false, "reason": "no_tool"}
 	var made: Array[Vector2i] = []
-	var t := g.ranger_tile() + g.facing_vector()
+	var t := g.place.park_tile() + g.facing_vector()
 	if g.park.diggings.has(t):
 		g.park.fill_digging(t)
 		g.tell(content.text("msg_badger_dig_filled"))
@@ -354,9 +354,9 @@ func dig() -> Dictionary:
 ## Lays a stretch of boardwalk on the faced tile, on boggy ground or shallows.
 ## It counts as trail.
 func lay_boardwalk() -> bool:
-	if g.is_indoors() or g.home_life._day_off_refuses():
+	if g.place.in_building() or g.home_life._day_off_refuses():
 		return false
-	var t := g.ranger_tile() + g.facing_vector()
+	var t := g.place.park_tile() + g.facing_vector()
 	var on: Array = tuning.value("trail.boardwalk_on")
 	if not world.in_bounds(t) or world.is_solid(t) or boardwalk.has(t) or not on.has(world.ground_at(t)) or g.forage.magic_at(t) != "":
 		g.tell(content.text("msg_boardwalk_bad_spot"))

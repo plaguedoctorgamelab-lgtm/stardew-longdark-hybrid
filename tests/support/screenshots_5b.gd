@@ -46,14 +46,14 @@ func _run() -> void:
 	c.morning()
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
-	s.outdoor_pos = c.gord_meadow() + Vector2(-4, 1.5)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, c.gord_meadow() + Vector2(-4, 1.5))
+	s.place.turn(GameSession.FACING_RIGHT)
 	await _shot("1_moose_by_day")
 	# The full moon: Gord the man, the moon in the sky.
 	s.wildlife.record("gord_moose", "sketch")
 	s.jobs.update(true)
 	s.debug.next_full_moon()
-	s.outdoor_pos = c.gord_meadow() + Vector2(-2.5, 1.0)
+	TestCase.put(s, c.gord_meadow() + Vector2(-2.5, 1.0))
 	await _shot("2_gord_full_moon")
 	c.talk_gord()
 	await _shot("3_gord_meets")
@@ -63,7 +63,7 @@ func _run() -> void:
 	s.debug.set_time(23 * 60)
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 4)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 4))
 	await _shot("4_aurora")
 	c.forced_aurora = -1
 	# The badgers' stone and the calendar.
@@ -72,7 +72,7 @@ func _run() -> void:
 	s.jobs.update(true)
 	s.debug.set_time(13 * 60)
 	if c.stone() != Vector2.INF:
-		s.outdoor_pos = c.stone() + Vector2(-2, 1)
+		TestCase.put(s, c.stone() + Vector2(-2, 1))
 		await _shot("5_badger_stone")
 	c.heard["deer_outlook"] = true
 	main.social_screen.open("calendar")

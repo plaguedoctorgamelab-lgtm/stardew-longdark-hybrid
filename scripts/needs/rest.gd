@@ -51,11 +51,11 @@ func _check_collapse() -> void:
 ## Which bed the ranger is carried to: the station, or the repaired cabin if
 ## that is nearer.
 func nearest_bed() -> String:
-	var here := g.outdoor_pos
-	if g.in_town:
+	var here := g.place.park_pos()
+	if g.place.in_town():
 		here = g.visit.gate_front()
-	elif g.is_indoors():
-		var dt := g.door_tile_of(g.location)
+	elif g.place.in_building():
+		var dt := g.door_tile_of(g.place.building())
 		here = Vector2(float(dt.x) + 0.5, float(dt.y) + 1.0)
 	var best := ""
 	var best_d := INF
@@ -91,7 +91,7 @@ func collapse() -> void:
 	# 0.10.29 (tracker #142): passing out in town, the ranger is carried home
 	# through the gate, to the park's nearest bed. The bed comes before the
 	# night passes, as it does for a ranger who goes to bed.
-	if g.in_town:
+	if g.place.in_town():
 		g.talking.cancel_talk()
 	var bed := nearest_bed()
 	_put_in_bed(bed)
@@ -148,9 +148,9 @@ func _cf_sleep(q: Dictionary, yes: bool) -> void:
 
 
 func sleep() -> void:
-	g.log_event("sleep", g.location)
-	g.year.on_sleep(g.location)
-	g.wellbeing.on_sleep(g.wellbeing.place_of_bed(g.location))
+	g.log_event("sleep", g.place.building())
+	g.year.on_sleep(g.place.building())
+	g.wellbeing.on_sleep(g.wellbeing.place_of_bed(g.place.building()))
 	g.clock.start_next_day(tuning.integer("time.day_start_minute"))
 	g.needs.refill()
 	var woke := wake_lines()

@@ -30,8 +30,8 @@ func _shot(name: String) -> void:
 func _go_to(s: GameSession, id: String, off: Vector2) -> Dictionary:
 	for a: Dictionary in s.wildlife.animals:
 		if str(a["id"]) == id:
-			s.outdoor_pos = Vector2(a["pos"]) + off
-			s.facing = Wildlife._facing_of(-off)
+			TestCase.put(s, Vector2(a["pos"]) + off)
+			s.place.turn(Wildlife._facing_of(-off))
 			for b: Dictionary in s.wildlife.animals:
 				if Vector2(b["home"]) == Vector2(a["home"]):
 					b["state"] = "eat"
@@ -56,7 +56,7 @@ func _run() -> void:
 	s.wildlife.update(0.01)
 	_go_to(s, "deer", Vector2(-4, 1))
 	s.pet.along = true
-	s.pet.pos = s.outdoor_pos + Vector2(-1.4, 0.4)
+	s.pet.pos = s.place.park_pos() + Vector2(-1.4, 0.4)
 	await _shot("1_deer_at_dusk")
 	var r := _go_to(s, "rabbit", Vector2(-3, 0.5))
 	await _shot("2_rabbits")
@@ -79,16 +79,16 @@ func _run() -> void:
 	s.debug.set_time(23 * 60)
 	if not s.wildlife.paths.is_empty():
 		var p: Dictionary = s.wildlife.paths[0]
-		s.outdoor_pos = Vector2(p["spot"]) + Vector2(-3, 1.5)
+		TestCase.put(s, Vector2(p["spot"]) + Vector2(-3, 1.5))
 		await _shot("6_night_path")
 	if not s.wildlife.flowers.is_empty():
-		s.outdoor_pos = Vector2(s.wildlife.flowers[0]) + Vector2(-2, 1)
+		TestCase.put(s, Vector2(s.wildlife.flowers[0]) + Vector2(-2, 1))
 		await _shot("7_moonflower")
 	# The pet at home by the station door, and the letter that offers it.
 	s.debug.set_time(9 * 60)
 	s.pet.along = false
 	s.pet.pos = s.pet.home_spot()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 2.5)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 2.5))
 	await _shot("8_pet_at_home")
 	main.choice_screen.open("pet", s.content.text("pet_offer_title"), s.pet.offer_options())
 	await _shot("9_pet_letter")

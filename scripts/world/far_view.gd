@@ -95,7 +95,7 @@ func _process(delta: float) -> void:
 	if session == null:
 		return
 	_t += delta
-	var outside := not session.is_indoors() and not session.in_town
+	var outside := not session.place.in_building() and not session.place.in_town()
 	visible = outside
 	var key := "%s:%s:%s:%d:%d:%d" % [session.current_weather(), session.wildlife.phase(), session.clock.season_name(), session.clock.absolute_day(), 1 if session.creatures.aurora_now() else 0, session.clock.minute / 30]
 	if key != _key:

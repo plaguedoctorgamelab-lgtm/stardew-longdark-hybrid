@@ -119,7 +119,7 @@ func test_a_storm_moves_a_plan_with_a_note(t: TestCase) -> void:
 
 func test_a_moved_plan_leaves_a_note_in_the_park(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.in_town = false
+	TestCase.put(s, {"map": Place.PARK})
 	s.clock.day = 2
 	s.clock.minute = 360
 	var letters := s.park.letters.size()
@@ -132,17 +132,16 @@ func test_a_moved_plan_leaves_a_note_in_the_park(t: TestCase) -> void:
 
 func test_off_screen_people_snap_and_stuck_ones_are_moved(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.in_town = true
-	s.town_inside = ""
+	TestCase.put(s, {"map": Place.TOWN})
 	s.town.place_everyone()
-	s.town_pos = Vector2(-100, -100)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(-100, -100)})
 	var p: Dictionary = s.town.people["wren"]
 	p["goal"] = "nowhere_yet"
 	s.town.update(0.01)
 	var want := s.town.routine_place("wren")
 	t.check((p["pos"] as Vector2).distance_to(Vector2(s.town.places[want]) + Vector2(0.5, 0.5)) < 0.01, "off screen, Wren is simply there")
 	# On screen and blocked: one retry, then moved, and reported.
-	s.town_pos = p["pos"]
+	TestCase.put(s, {"map": Place.TOWN, "pos": p["pos"]})
 	p["goal"] = "library"
 	p["path"] = [Vector2i(p["pos"]) + Vector2i(1, 0)]
 	for i in 40:

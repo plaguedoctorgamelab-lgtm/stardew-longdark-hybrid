@@ -27,7 +27,7 @@ func _shot(name: String) -> void:
 
 
 func _go(s: GameSession, at: Vector2) -> void:
-	s.outdoor_pos = at
+	TestCase.put(s, at)
 	main.world_view.reset_chunks()
 	for i in 20:
 		await process_frame
@@ -94,7 +94,7 @@ func _run() -> void:
 	s.debug.force_weather("clear")
 	# The vehicle choice and the notice post.
 	await _go(s, s.regions.notice_pos("hum_stones") + Vector2(0, 1))
-	s.regions.interact(s.outdoor_pos, 1.2)
+	s.regions.interact(s.place.park_pos(), 1.2)
 	await _shot("notice")
 	main.dialog.visible = false
 	# The map, all of it, with its six areas.

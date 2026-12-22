@@ -54,7 +54,7 @@ func test_an_hour_in_town_shows_one(t: TestCase) -> void:
 	s.debug.set_time(9 * 60)
 	var seen := 0
 	for p: String in s.town.places:
-		s.town_pos = Vector2(s.town.places[p]) + Vector2(0.5, 0.5)
+		TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places[p]) + Vector2(0.5, 0.5)})
 		s.weird.update(1.1)
 	for id: String in s.weird.seen_on:
 		seen += 1 if int(s.weird.seen_on[id]) == s.clock.absolute_day() else 0
@@ -66,11 +66,11 @@ func test_seen_by_the_ranger_where_it_is(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	var hall := Vector2(s.town.places["town_hall"]) + Vector2(0.5, 0.5)
-	s.town_pos = hall + Vector2(40, 40)
+	TestCase.put(s, {"map": Place.TOWN, "pos": hall + Vector2(40, 40)})
 	for i in 3:
 		s.weird.update(1.1)
 	t.check(not s.weird.seen.has("clock"), "not from across town")
-	s.town_pos = hall
+	TestCase.put(s, {"map": Place.TOWN, "pos": hall})
 	s.weird.update(1.1)
 	t.check(s.weird.seen.has("clock") or s.weird.seen_on.size() == 1, "seen standing there")
 	var s2 := TestCase.new_session()

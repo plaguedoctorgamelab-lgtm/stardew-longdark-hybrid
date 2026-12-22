@@ -33,15 +33,15 @@ func _magic_place(s: GameSession, id: String) -> Vector2i:
 
 ## Stands the ranger on open ground beside t, facing it.
 func _stand_by(s: GameSession, t: Vector2i) -> bool:
-	if s.is_indoors():
-		s.location = ""
+	if s.place.in_building():
+		TestCase.put(s, {"map": Place.PARK})
 	var dirs: Array[Vector2i] = [Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]
 	var faces: Array[int] = [GameSession.FACING_UP, GameSession.FACING_RIGHT, GameSession.FACING_LEFT, GameSession.FACING_DOWN]
 	for i in dirs.size():
 		var p := t + dirs[i]
 		if not s.world.is_solid(p):
-			s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5)
-			s.facing = faces[i]
+			TestCase.put(s, Vector2(p) + Vector2(0.5, 0.5))
+			s.place.turn(faces[i])
 			return true
 	return false
 
@@ -65,8 +65,8 @@ func _at_workbench(s: GameSession) -> void:
 
 func _at_fire(s: GameSession) -> bool:
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 	if not s.backpack.has("bedroll"):
 		s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 1)
@@ -368,12 +368,11 @@ func test_compass_trembles_only_in_range(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var p := _magic_place(s, "lodestone_sliver")
 	var r := s.tuning.num("magic.compass_tremble_tiles")
-	s.location = ""
-	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0)
+	TestCase.put(s, Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0))
 	t.check(s.forage.compass_trembling(), "the compass trembles within %d tiles" % int(r))
-	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r + 3.0, 0)
+	TestCase.put(s, Vector2(p) + Vector2(0.5, 0.5) + Vector2(r + 3.0, 0))
 	t.check(not s.forage.compass_trembling(), "but not further away")
-	s.outdoor_pos = Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0)
+	TestCase.put(s, Vector2(p) + Vector2(0.5, 0.5) + Vector2(r - 1.0, 0))
 	s.backpack.remove("compass", 1)
 	t.check(not s.forage.compass_trembling(), "only when the compass is carried")
 
@@ -382,9 +381,9 @@ func test_first_find_is_logged_with_an_idea(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var notes := []
 	s.note_read.connect(func(text: String) -> void: notes.append(text))
-	s.debug.spawn_forage(Vector2i(s.ranger_tile() + Vector2i(1, 0)), "glowcap")
+	s.debug.spawn_forage(Vector2i(s.place.park_tile() + Vector2i(1, 0)), "glowcap")
 	s.debug.set_time(23 * 60)
-	t.check(s.forage.pick_forage(s.ranger_tile() + Vector2i(1, 0)).get("ok", false), "a glowcap picked")
+	t.check(s.forage.pick_forage(s.place.park_tile() + Vector2i(1, 0)).get("ok", false), "a glowcap picked")
 	t.check(s.finds.finds_found.has("glowcap"), "logged in the notebook as a find")
 	t.equal(notes.size(), 1, "with its note")
 	t.check(s.crafting.ideas_had.has("glowcap"), "and it gives an idea")
@@ -535,8 +534,7 @@ func test_glowcap_lantern(t: TestCase) -> void:
 	var finds: Dictionary = s.world.meta["finds"]
 	var id: String = finds.keys()[0]
 	var at := Vector2i(int(finds[id][0]), int(finds[id][1]))
-	s.location = ""
-	s.outdoor_pos = Vector2(at) + Vector2(3.5, 0.5)
+	TestCase.put(s, Vector2(at) + Vector2(3.5, 0.5))
 	s.selected_slot = s.backpack.find_family("lantern")
 	t.near(s.lantern_radius(), s.tuning.num("light.lantern_radius_tiles"), 0.01, "the plain lantern lights its radius")
 	t.check(s.forage.sparkle_tiles().is_empty(), "and shows no sparkles")
@@ -546,15 +544,15 @@ func test_glowcap_lantern(t: TestCase) -> void:
 	s.finds.finds_found[id] = true
 	t.check(not s.forage.sparkle_tiles().has(at), "a logged one does not")
 	s.finds.finds_found.erase(id)
-	s.outdoor_pos = Vector2(at) + Vector2(s.tuning.num("refits.glowcap_lantern_radius") + 3.0, 0.5)
+	TestCase.put(s, Vector2(at) + Vector2(s.tuning.num("refits.glowcap_lantern_radius") + 3.0, 0.5))
 	t.check(not s.forage.sparkle_tiles().has(at), "nor one outside the light")
 
 
 func test_ember_bedroll(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.debug.add_item("ember_bedroll")
 	t.equal(s.backpack.count("firewood"), 0, "no firewood")
 	t.check(s.camping.make_camp(), "camp made without firewood")
@@ -571,14 +569,14 @@ func test_true_compass(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.force_weather("clear")
 	s.debug.teleport("fork")
-	s.map.reveal_circle(s.outdoor_pos, 15)
+	s.map.reveal_circle(s.place.park_pos(), 15)
 	var off := Vector2(-1, -1)
 	for dy in range(-6, 7):
 		for dx in range(-6, 7):
-			var tt := s.ranger_tile() + Vector2i(dx, dy)
+			var tt := s.place.park_tile() + Vector2i(dx, dy)
 			if s.world.ground_at(tt) == "forest_floor" and not s.world.is_solid(tt):
 				off = Vector2(tt.x + 0.5, tt.y + 0.5)
-	s.outdoor_pos = off
+	TestCase.put(s, off)
 	s.debug.set_time(23 * 60)
 	t.check(not s.marker_visible(), "the plain compass loses the marker at night off the trail")
 	s.backpack.replace_at(s.backpack.find_family("compass"), "true_compass")
@@ -599,10 +597,10 @@ func test_cairns_show_on_the_map_only_on_revealed_ground(t: TestCase) -> void:
 	t.check(s.crafting.craft("cairn"), "a cairn made anywhere")
 	s.debug.teleport("fork")
 	s.map.wipe()
-	var front := s.ranger_tile() + s.facing_vector()
+	var front := s.place.park_tile() + s.facing_vector()
 	if s.signs.place_problem(front, "cairn") != "":
-		s.facing = GameSession.FACING_UP
-		front = s.ranger_tile() + s.facing_vector()
+		s.place.turn(GameSession.FACING_UP)
+		front = s.place.park_tile() + s.facing_vector()
 	s.selected_slot = s.backpack.find_family("cairn")
 	t.check(s.signs.begin_place(), "set on the ground, no tool needed")
 	t.check(s.signs.placed.has(front), "it stands there")
@@ -621,7 +619,7 @@ func test_boardwalk_counts_as_trail(t: TestCase) -> void:
 	t.check(s.land.lay_boardwalk(), "boardwalk laid")
 	t.equal(s.world.ground_at(wet), "boards", "the ground is boards")
 	t.check((s.tuning.value("sites.reach_grounds") as Array).has("boards"), "which a site's trail step counts")
-	s.outdoor_pos = Vector2(wet) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(wet) + Vector2(0.5, 0.5))
 	t.check(s.on_trail(), "and the ranger is on trail there")
 	var grass := _ground_near_station(s, ["grass"])
 	_stand_by(s, grass)
@@ -785,7 +783,7 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	s = TestCase.new_session()
 	s.debug.force_weather("clear")
 	var grass := _ground_near_station(s, ["grass"])
-	s.outdoor_pos = Vector2(grass) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(grass) + Vector2(0.5, 0.5))
 	var plain := s.speed_tiles_per_second()
 	s.debug.choose_specialty("wayfinder")
 	t.near(s.speed_tiles_per_second(), plain * 1.15, 0.001, "Wayfinder: 15% faster off the trail")
@@ -810,12 +808,9 @@ func test_specialties_do_what_their_rows_say(t: TestCase) -> void:
 	s = TestCase.new_session()
 	s.debug.choose_specialty("seeker")
 	var p := _magic_place(s, "glowcap")
-	s.location = ""
-	s.outdoor_pos = Vector2(p) + Vector2(8.5, 0.5)
 	var said := []
 	s.message.connect(func(text: String) -> void: said.append(text))
-	s._last_tile = Vector2i(-9999, -9999)
-	s._update_trace()
+	TestCase.put(s, Vector2(p) + Vector2(8.5, 0.5))
 	t.check(said.has(s.content.text("msg_sense_magic")), "Seeker: senses a magical ingredient within 10 tiles")
 	t.near(s.forage.magic_regrow_mult(), 0.5, 0.001, "and they come back twice as fast")
 
@@ -965,7 +960,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	var id: String = finds.keys()[0]
 	var at := Vector2i(int(finds[id][0]), int(finds[id][1]))
 	s.leave_building()
-	s.outdoor_pos = Vector2(at) + Vector2(4.5, 0.5)
+	TestCase.put(s, Vector2(at) + Vector2(4.5, 0.5))
 	s.selected_slot = s.backpack.find_family("lantern")
 	s.debug.set_time(23 * 60)
 	t.check(s.forage.sparkle_tiles().has(at), "the next night it shows a find that was walked past")

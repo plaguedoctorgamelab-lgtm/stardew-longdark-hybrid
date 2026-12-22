@@ -78,7 +78,7 @@ func _run() -> void:
 	# Added after the first play: note board, job list, map hint, camp, stumps.
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var board := layout.furniture_rect(layout.find("note_board"))
-	s.interior_pos = Vector2(board.position.x + 0.5, board.end.y + 0.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(board.position.x + 0.5, board.end.y + 0.5)})
 	s.hands.interact()
 	await _shot("12_note_board")
 	main._close_dialog(false)
@@ -96,13 +96,13 @@ func _run() -> void:
 	s.debug.add_item("axe")
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 3)
-	s.outdoor_pos += Vector2(3, 3)
+	TestCase.put(s, s.place.park_pos() + Vector2(3, 3))
 	for i in 3:
-		s.facing = i % 4
+		s.place.turn(i % 4)
 		s.land.chop()
-	s.facing = GameSession.FACING_RIGHT
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.camping.make_camp()
-	s.outdoor_pos += Vector2(0, 1.2)
+	TestCase.put(s, s.place.park_pos() + Vector2(0, 1.2))
 	s.debug.set_time(22 * 60)
 	s.debug.force_weather("clear")
 	s.selected_slot = 0
@@ -125,11 +125,11 @@ func _run() -> void:
 	s.leave_building()
 	s.debug.teleport("fork")
 	main.world_view.reset_chunks()
-	var front := s.ranger_tile() + Vector2i(0, -2)
+	var front := s.place.park_tile() + Vector2i(0, -2)
 	s.debug.put_up(front, "trail_marker")
 	s.debug.add_item("shovel")
-	s.outdoor_pos += Vector2(4, 4)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 4))
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.land.dig()
 	s.land.dig()
 	await _shot("2a_marker_and_dug_trail")
@@ -157,12 +157,12 @@ func _run() -> void:
 		s.debug.add_item(it, 1)
 	s.leave_building()
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
 	s.debug.set_time(11 * 60)
 	s.debug.force_weather("clear")
 	s.clock.season = 0
 	main.world_view.reset_chunks()
-	var here := s.ranger_tile()
+	var here := s.place.park_tile()
 	var kinds := ["sticks", "stones", "reeds", "wild_onion", "fiddleheads", "wildflowers", "hazelnuts", "mushrooms"]
 	for i in kinds.size():
 		s.debug.spawn_forage(here + Vector2i(i * 2 - 7, -2), kinds[i])
@@ -173,7 +173,7 @@ func _run() -> void:
 	main.choice_screen.open_station("anywhere")
 	await _shot("2b_crafting")
 	main.choice_screen.close()
-	s.facing = GameSession.FACING_RIGHT
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.debug.add_item("firewood", 2)
 	s.camping.make_camp()
 	main.choice_screen.open_station("fire")

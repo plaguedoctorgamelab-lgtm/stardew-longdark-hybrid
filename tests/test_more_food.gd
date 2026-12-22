@@ -19,8 +19,8 @@ func _station(s: GameSession) -> void:
 
 func _camp(s: GameSession) -> bool:
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 1)
 	return s.camping.make_camp()

@@ -93,7 +93,7 @@ func magic_text(spoilers: bool) -> String:
 func go_to_magic(id: String) -> bool:
 	var best := Vector2i(-1, -1)
 	for t: Vector2i in g.forage.magic_used:
-		if g.forage.magic_at(t) == id and (best.x < 0 or g.outdoor_pos.distance_to(Vector2(t)) < g.outdoor_pos.distance_to(Vector2(best))):
+		if g.forage.magic_at(t) == id and (best.x < 0 or g.place.park_pos().distance_to(Vector2(t)) < g.place.park_pos().distance_to(Vector2(best))):
 			best = t
 	if best.x < 0:
 		return false
@@ -401,11 +401,11 @@ func far_bank(what: String) -> String:
 			return ContentDB.lab("lab_bridge_mended")
 		"canoe", "cart":
 			g.jobs.unlocks[what] = true
-			g.vehicles.riding = ""
+			g.place.riding = ""
 			g.vehicles.place_new()
-			if g.in_town:
+			if g.place.in_town():
 				g.visit.leave_town()
-			if g.is_indoors():
+			if g.place.in_building():
 				g.leave_building()
 			if what == "canoe" and g.clock.season == 3:
 				g.clock.season = 2
@@ -494,9 +494,9 @@ func settle(c: String) -> String:
 func far_site(site: String, what: String) -> String:
 	match what:
 		"go":
-			if g.in_town:
+			if g.place.in_town():
 				g.visit.leave_town()
-			if g.is_indoors():
+			if g.place.in_building():
 				g.leave_building()
 			g.jobs.spots_done["bridge_mend"] = true
 			g.vehicles.update()
@@ -528,9 +528,9 @@ func start_festival(id: String) -> void:
 	g.clock.day = int(r["day"])
 	g.clock.set_minute(int(r["start"]))
 	g.town_open = true
-	if not g.in_town:
+	if not g.place.in_town():
 		g.visit.enter_town()
-	if g.town_inside != "":
+	if g.place.town_room() != "":
 		g.visit.leave_town_room()
 	g.festivals.attended.erase("%s:%d" % [id, g.clock.year])
 	g.festivals.joined.erase("%s:%d" % [id, g.clock.year])

@@ -33,10 +33,10 @@ func _camp_spot_ok(t: Vector2i) -> bool:
 ## Lays out the bedroll where the ranger stands and lights a small fire in
 ## front, using one firewood. One camp at a time: making a new one moves it.
 func make_camp() -> bool:
-	if g.is_indoors():
+	if g.place.in_building():
 		g.tell(content.text("msg_camp_bad_spot"))
 		return false
-	var bed := g.ranger_tile()
+	var bed := g.place.park_tile()
 	var fire := bed + g.facing_vector()
 	if not _camp_spot_ok(bed) or not _camp_spot_ok(fire):
 		g.tell(content.text("msg_camp_bad_spot"))
@@ -55,10 +55,10 @@ func make_camp() -> bool:
 
 ## Whether the camp's bedroll or fire is within reach.
 func camp_in_reach() -> bool:
-	if camp.is_empty() or g.is_indoors():
+	if camp.is_empty() or g.place.in_building():
 		return false
 	var reach := tuning.num("world.interact_reach_tiles")
-	return g.outdoor_pos.distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= reach or g.outdoor_pos.distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= reach
+	return g.place.park_pos().distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= reach or g.place.park_pos().distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= reach
 
 
 ## Packs up the camp: the bedroll is kept, the fire put out, the spot left
@@ -84,10 +84,10 @@ func fire_burn_mult() -> float:
 
 ## Beside a camp made with the ember bedroll, which stays warm with no fire.
 func near_warm_camp() -> bool:
-	if g.is_indoors() or camp.is_empty() or not bool(camp.get("ember", false)):
+	if g.place.in_building() or camp.is_empty() or not bool(camp.get("ember", false)):
 		return false
 	var r := tuning.num("camp.fire_radius_tiles")
-	return g.outdoor_pos.distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= r or g.outdoor_pos.distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= r
+	return g.place.park_pos().distance_to(Vector2(camp["bed"]) + Vector2(0.5, 0.5)) <= r or g.place.park_pos().distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= r
 
 
 func campfire_lit() -> bool:
@@ -95,15 +95,15 @@ func campfire_lit() -> bool:
 
 
 func near_lit_fire() -> bool:
-	if g.is_indoors():
+	if g.place.in_building():
 		return false
-	if g.park.fire_ring_lit_near(g.outdoor_pos, tuning.num("camp.fire_radius_tiles")):
+	if g.park.fire_ring_lit_near(g.place.park_pos(), tuning.num("camp.fire_radius_tiles")):
 		return true
-	if g.gate_camp.near_lit_fire(g.outdoor_pos, tuning.num("camp.fire_radius_tiles")):
+	if g.gate_camp.near_lit_fire(g.place.park_pos(), tuning.num("camp.fire_radius_tiles")):
 		return true
 	if not campfire_lit():
 		return false
-	return g.outdoor_pos.distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= tuning.num("camp.fire_radius_tiles")
+	return g.place.park_pos().distance_to(Vector2(camp["fire"]) + Vector2(0.5, 0.5)) <= tuning.num("camp.fire_radius_tiles")
 
 
 ## Feeds the camp fire with one firewood.

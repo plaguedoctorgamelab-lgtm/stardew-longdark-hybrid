@@ -46,24 +46,24 @@ func _run() -> void:
 	s.debug.set_time(11 * 60)
 	# Town: the grocery on Main Street.
 	s.visit.enter_town()
-	s.town_pos = Vector2(81.5, 30.5)
-	s.facing = GameSession.FACING_UP
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(81.5, 30.5)})
+	s.place.turn(GameSession.FACING_UP)
+	main.show_place()
 	await _shot("1_grocery")
 	# Inside, Dot at the counter.
 	s.visit.enter_town_room("grocery")
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("2_inside")
 	s.visit.leave_town_room()
 	# The wood shop on the town hall's street.
-	s.town_pos = Vector2(66.5, 47.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(66.5, 47.5)})
+	main.show_place()
 	await _shot("3_wood_shop")
 	s.visit.leave_town()
 	# The big summer campground at the gate.
 	s.debug.build("gate_campground_big")
-	s.outdoor_pos = s.park.pad_center("gate_campground_big") + Vector2(0, 5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.park.pad_center("gate_campground_big") + Vector2(0, 5))
+	main.show_place()
 	main.world_view.park_view.refresh()
 	await _shot("4_campground")
 	s.clock.season = 3

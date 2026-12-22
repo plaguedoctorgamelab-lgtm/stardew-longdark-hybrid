@@ -18,7 +18,6 @@ extends RefCounted
 var _s: WeakRef
 var content: ContentDB
 var tuning: Tuning
-var riding: String = ""              # "", "canoe", "cart" or "railcar"
 var canoe_pos: Vector2 = Vector2.INF # where the canoe waits, on the water
 var cart_pos: Vector2 = Vector2.INF  # where the cart is parked
 var railcar_pos: Vector2 = Vector2.INF  # Site Jobs Rework: where the railcar stands on the rails
@@ -136,15 +135,15 @@ func pay_toll() -> String:
 ## Crossing without paying: a badger clears its throat, once a day.
 func _check_toll() -> void:
 	var g := s()
-	if not bridge_mended() or g.in_town or g.is_indoors():
+	if not bridge_mended() or g.place.in_town() or g.place.in_building():
 		return
 	var day := g.clock.absolute_day()
 	if toll_day == day or grumbled_day == day:
 		return
 	var box: Array = g.world.meta.get("far_bank_box", [])
-	if box.is_empty() or g.outdoor_pos.x < float(box[0]) + 24.0:
+	if box.is_empty() or g.place.park_pos().x < float(box[0]) + 24.0:
 		return
-	if g.outdoor_pos.distance_to(_point("toll_box")) < 12.0:
+	if g.place.park_pos().distance_to(_point("toll_box")) < 12.0:
 		grumbled_day = day
 		g.tell(content.text("fb_toll_grumble"))
 
@@ -189,7 +188,7 @@ func canoe_season() -> bool:
 
 ## The vehicle within reach, "canoe" or "cart", or "".
 func in_reach(pos: Vector2, reach: float) -> String:
-	if riding != "":
+	if s().place.riding != "":
 		return ""
 	if has_canoe() and canoe_pos != Vector2.INF and pos.distance_to(canoe_pos) <= reach + 0.8:
 		return "canoe"
@@ -198,11 +197,6 @@ func in_reach(pos: Vector2, reach: float) -> String:
 	if has_railcar() and railcar_pos != Vector2.INF and pos.distance_to(railcar_pos) <= reach + 0.8:
 		return "railcar"
 	return ""
-
-
-## Place's: what the ranger rides from here on.
-func ride(kind: String) -> void:
-	riding = kind
 
 
 func board(kind: String) -> String:
@@ -225,8 +219,8 @@ func board(kind: String) -> String:
 ## stays where it is.
 func leave() -> String:
 	var g := s()
-	var here := g.outdoor_pos
-	var t := g.ranger_tile()
+	var here := g.place.park_pos()
+	var t := g.place.park_tile()
 	var best := Vector2.INF
 	var order: Array[Vector2i] = [g.facing_vector()]
 	for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
@@ -241,7 +235,7 @@ func leave() -> String:
 			break
 	if best == Vector2.INF:
 		return content.text("fb_no_room_out")
-	var was := riding
+	var was := g.place.riding
 	if was == "canoe":
 		canoe_pos = here
 	elif was == "railcar":
@@ -255,11 +249,11 @@ func leave() -> String:
 ## What the vehicle can't go through.
 func blocks(t: Vector2i) -> bool:
 	var g := s()
-	if riding == "canoe":
+	if g.place.riding == "canoe":
 		return not is_water(t)
-	if riding == "cart":
+	if g.place.riding == "cart":
 		return g.world.is_solid(t) or not is_cart_trail(t)
-	if riding == "railcar":
+	if g.place.riding == "railcar":
 		return g.world.is_solid(t) or not is_rail(t)
 	return g.world.is_solid(t)
 
@@ -282,10 +276,10 @@ func flow_at(pos: Vector2) -> Vector2:
 func speed(dir: Vector2) -> float:
 	var g := s()
 	var walk := tuning.num("movement.trail_speed_tiles")
-	if riding == "cart" or riding == "railcar":
+	if g.place.riding == "cart" or g.place.riding == "railcar":
 		return walk * tuning.num("far_bank.cart_speed")
 	var sp := walk * tuning.num("far_bank.canoe_speed")
-	var f := flow_at(g.outdoor_pos)
+	var f := flow_at(g.place.park_pos())
 	if f == Vector2.ZERO:
 		return sp
 	var along := dir.normalized().dot(f)
@@ -315,17 +309,17 @@ func update() -> void:
 	var g := s()
 	# Indoors, in town, asleep elsewhere or carried home by a rescue: the
 	# vehicle stays where it was left.
-	if riding != "" and (g.is_indoors() or g.in_town or blocks(g.ranger_tile())):
-		riding = ""
+	if g.place.riding != "" and (g.place.in_building() or g.place.in_town() or blocks(g.place.park_tile())):
+		g.place.ride("")
 	# The vehicle goes where the ranger drives it.
-	if riding == "canoe":
-		canoe_pos = g.outdoor_pos
-	elif riding == "cart":
-		cart_pos = g.outdoor_pos
-	elif riding == "railcar":
-		railcar_pos = g.outdoor_pos
+	if g.place.riding == "canoe":
+		canoe_pos = g.place.park_pos()
+	elif g.place.riding == "cart":
+		cart_pos = g.place.park_pos()
+	elif g.place.riding == "railcar":
+		railcar_pos = g.place.park_pos()
 	# The canoe is put away for winter: off the water with you.
-	if riding == "canoe" and not canoe_season():
+	if g.place.riding == "canoe" and not canoe_season():
 		g.tell(leave())
 
 
@@ -336,7 +330,7 @@ func to_dict() -> Dictionary:
 	for t: Vector2i in widened:
 		w.append([t.x, t.y])
 	return {
-		"riding": riding,
+		"riding": s().place.riding,
 		"canoe": [canoe_pos.x, canoe_pos.y] if canoe_pos != Vector2.INF else [],
 		"cart": [cart_pos.x, cart_pos.y] if cart_pos != Vector2.INF else [],
 		"railcar": [railcar_pos.x, railcar_pos.y] if railcar_pos != Vector2.INF else [],
@@ -345,7 +339,7 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	riding = str(d.get("riding", ""))
+	s().place.ride(str(d.get("riding", "")))
 	var c: Array = d.get("canoe", [])
 	canoe_pos = Vector2(float(c[0]), float(c[1])) if c.size() == 2 else Vector2.INF
 	var k: Array = d.get("cart", [])

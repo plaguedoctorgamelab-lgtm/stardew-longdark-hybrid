@@ -28,25 +28,25 @@ func _run() -> void:
 	main._begin()
 	s.debug.repair_all("static_tower", true)
 	s.debug.repair_all("test_cabin", false)
-	s.outdoor_pos = s.door_front("static_tower")
+	TestCase.put(s, s.door_front("static_tower"))
 	s.enter_building("static_tower")
 	await _frames(5)
 	s.needs.set_values(0.0, s.needs.warmth)
 	s.rest._check_collapse()
 	await _frames(5)
-	print("woke in ", s.location, " at ", s.interior_pos, "; dialog open ", main.dialog.visible, "; menu open ", main.menu_open(), "; pending ", s.pending_confirm)
+	print("woke in ", s.place.building(), " at ", s.place.pos(), "; dialog open ", main.dialog.visible, "; menu open ", main.menu_open(), "; pending ", s.pending_confirm)
 	main._close_dialog(true)
 	await _frames(5)
 	print("after closing: menu open ", main.menu_open(), "; pending ", s.pending_confirm, "; dialog ", main.dialog.visible)
 	var moved := 0
 	for act in ["move_right", "move_down", "move_left", "move_up"]:
-		var before: Vector2 = s.interior_pos
+		var before: Vector2 = s.place.pos()
 		Input.action_press(act)
 		await create_timer(0.4).timeout
 		Input.action_release(act)
 		await _frames(3)
-		var d := before.distance_to(s.interior_pos)
-		print(act, " moved ", d, " to ", s.interior_pos, " location ", s.location)
+		var d := before.distance_to(s.place.pos())
+		print(act, " moved ", d, " to ", s.place.pos(), " location ", s.place.building())
 		if d > 0.05:
 			moved += 1
 	print("TOWER REVIVE: ", "ok" if moved > 0 else "STUCK")

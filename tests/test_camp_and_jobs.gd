@@ -6,8 +6,8 @@ extends RefCounted
 
 func _outdoors_on_grass(s: GameSession) -> void:
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 
 
 func test_cabin_hint_on_map(t: TestCase) -> void:
@@ -60,7 +60,7 @@ func test_make_camp_needs_bedroll_firewood_and_open_ground(t: TestCase) -> void:
 		if s.world.ground_at(Vector2i(p)) == "shallows":
 			ford = Vector2i(p)
 			break
-	s.outdoor_pos = Vector2(ford) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(ford) + Vector2(0.5, 0.5))
 	t.check(not s.camping.make_camp(), "no camp in the ford")
 
 
@@ -89,9 +89,9 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 	var with_fire := s.needs.warmth_delta(ctx)
 	ctx["campfire"] = false
 	t.equal(with_fire - s.needs.warmth_delta(ctx), s.tuning.num("camp.fire_warmth"), "the fire adds its tuned warmth")
-	s.outdoor_pos += Vector2(6, 0)
+	TestCase.put(s, s.place.park_pos() + Vector2(6, 0))
 	t.check(not s.needs_context()["campfire"], "no warmth away from the fire")
-	s.outdoor_pos -= Vector2(6, 0)
+	TestCase.put(s, s.place.park_pos() - Vector2(6, 0))
 	s.debug.set_time(8 * 60)
 	s.pass_minutes(s.tuning.integer("camp.fire_minutes_per_firewood"))
 	t.check(not s.camping.campfire_lit(), "the fire burns out")
@@ -102,8 +102,8 @@ func test_campfire_warms_and_burns_down(t: TestCase) -> void:
 func test_sleep_at_camp(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("cabin")
-	s.outdoor_pos += Vector2(-3, 1)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(-3, 1))
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 2)
 	t.check(s.camping.make_camp(), "camp beside the run-down cabin")
@@ -119,8 +119,8 @@ func test_sleep_at_camp(t: TestCase) -> void:
 	t.equal(s.clock.minute, 360, "wakes at 6:00")
 	t.equal(s.needs.energy, 270.0 * 0.75, "75% energy")
 	t.equal(s.needs.warmth, 75.0, "75% warmth")
-	t.equal(s.location, "", "wakes outdoors at camp")
-	t.check(s.outdoor_pos.distance_to(Vector2(bed) + Vector2(0.5, 0.5)) < 0.01, "where the bedroll was")
+	t.equal(s.place.building(), "", "wakes outdoors at camp")
+	t.check(s.place.park_pos().distance_to(Vector2(bed) + Vector2(0.5, 0.5)) < 0.01, "where the bedroll was")
 	t.check(s.save_count > saves, "the game saved")
 	t.check(s.camping.camp.is_empty(), "the bedroll is packed up and the fire put out")
 	t.check(not s.camping.campfire_lit(), "no fire is left burning")
@@ -138,8 +138,8 @@ func _near_tree(s: GameSession) -> Vector2i:
 		for x in range(120, 200):
 			var tile := w.r1(x, y)
 			if w.object_at(tile) in ["tree_pine", "tree_fir", "tree_oak"] and not w.is_solid(tile + Vector2i(-1, 0)):
-				s.outdoor_pos = Vector2(tile.x - 0.5, tile.y + 0.5)
-				s.facing = GameSession.FACING_RIGHT
+				TestCase.put(s, Vector2(tile.x - 0.5, tile.y + 0.5))
+				s.place.turn(GameSession.FACING_RIGHT)
 				return tile
 	return Vector2i(-1, -1)
 
@@ -168,8 +168,8 @@ func test_dead_landmark_tree_is_not_choppable(t: TestCase) -> void:
 	s.debug.add_item("axe")
 	var dead := s.world.r1(243, 96)
 	t.equal(s.world.object_at(dead), "tree_dead", "the dead tree at the fork")
-	s.outdoor_pos = Vector2(dead) + Vector2(-0.5, 0.5)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, Vector2(dead) + Vector2(-0.5, 0.5))
+	s.place.turn(GameSession.FACING_RIGHT)
 	var res := s.land.chop()
 	t.check(not res.get("ok", false) or res["tile"] != dead, "the dead tree is a landmark and stays")
 

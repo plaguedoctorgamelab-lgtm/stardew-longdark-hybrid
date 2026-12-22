@@ -57,13 +57,13 @@ func test_come_too_close_and_it_moves_off(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_out(s, 13 * 60)
 	var a := _first(s, "rabbit")
-	s.outdoor_pos = Vector2(a["home"]) + Vector2(30, 0)
+	TestCase.put(s, Vector2(a["home"]) + Vector2(30, 0))
 	a["pos"] = a["home"]
 	var shy := s.wildlife.shy_distance("rabbit")
 	s.walking_slow = true
 	t.near(s.wildlife.shy_distance("rabbit"), shy * 0.5, 0.01, "walking slowly halves it")
 	s.walking_slow = false
-	s.outdoor_pos = Vector2(a["pos"]) + Vector2(shy - 0.5, 0)
+	TestCase.put(s, Vector2(a["pos"]) + Vector2(shy - 0.5, 0))
 	s.wildlife._move(a, 0.1)
 	t.equal(str(a["state"]), "flee", "too close: it moves off")
 	t.equal(s.wildlife.shy_distance("bear"), 0.0, "a bear doesn't")
@@ -74,7 +74,7 @@ func test_binoculars_sketch_and_the_camera_photographs(t: TestCase) -> void:
 	_out(s, 13 * 60)
 	var a := _first(s, "rabbit")
 	s.wildlife.animals = [a]
-	s.outdoor_pos = Vector2(a["pos"]) + Vector2(-9, 0)
+	TestCase.put(s, Vector2(a["pos"]) + Vector2(-9, 0))
 	s.moving = false
 	t.check(s.wildlife.toggle_binoculars(), "up go the binoculars")
 	s.wildlife._look(0.6)
@@ -84,8 +84,8 @@ func test_binoculars_sketch_and_the_camera_photographs(t: TestCase) -> void:
 	t.check(s.skills.xp["lore"] > 0, "Lore grows")
 	# Now the camera, in range and facing it.
 	s.wildlife.looking = false
-	s.outdoor_pos = Vector2(a["pos"]) + Vector2(-3, 0)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, Vector2(a["pos"]) + Vector2(-3, 0))
+	s.place.turn(GameSession.FACING_RIGHT)
 	a["state"] = "eat"
 	var r := s.wildlife.take_photo()
 	t.equal(str(r.get("kind", "")), "rabbit", "the photo is of the rabbit")
@@ -97,7 +97,7 @@ func test_a_place_in_special_light(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_out(s, 23 * 60)
 	s.wildlife.animals = []
-	s.outdoor_pos = s.world.landmark_pos("scenic_outlook") + Vector2(3, 3)
+	TestCase.put(s, s.world.landmark_pos("scenic_outlook") + Vector2(3, 3))
 	var r := s.wildlife.take_photo()
 	t.equal(str(r.get("kind", "")), "place_night", "a site at night")
 
@@ -154,7 +154,7 @@ func test_the_pet(t: TestCase) -> void:
 	t.equal(s.pet.offer_options().size(), 2, "a dog or a cat")
 	s.answer_choice("pet", "cat")
 	t.equal(s.pet.kind, "cat", "the cat")
-	s.outdoor_pos = s.pet.pos
+	TestCase.put(s, s.pet.pos)
 	t.equal(s.pet.touch(), "petted", "first a pat")
 	t.check(s.pet.points > 0, "friendship")
 	t.equal(s.pet.touch(), "along", "then it comes along")
@@ -218,8 +218,8 @@ func test_the_pet_never_keeps_you_out(t: TestCase) -> void:
 	t.check(not s.world.is_solid(Vector2i(s.pet.home_spot())) and not s.world.is_solid(Vector2i(s.pet.bowl_spot())), "on open ground")
 	# Even with the pet along, sitting right by the door, X goes in.
 	s.pet.along = true
-	s.outdoor_pos = door
+	TestCase.put(s, door)
 	s.pet.pos = door + Vector2(0.4, 0.2)
-	s.facing = GameSession.FACING_UP
+	s.place.turn(GameSession.FACING_UP)
 	s.hands.interact()
-	t.check(s.is_indoors(), "X at the door goes in")
+	t.check(s.place.in_building(), "X at the door goes in")

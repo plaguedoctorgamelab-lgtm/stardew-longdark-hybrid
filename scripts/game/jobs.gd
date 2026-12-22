@@ -665,8 +665,8 @@ func work_spot(id: String) -> String:
 		return ""
 	# A gate bolted on one side (the Station Road gate opens from the woods,
 	# to its west): from_side is the way to stand from it.
-	if r.has("from_side") and not g.is_indoors() \
-			and (g.outdoor_pos - spot_pos(id)).dot(Vector2(float(r["from_side"][0]), float(r["from_side"][1]))) <= 0.0:
+	if r.has("from_side") and not g.place.in_building() \
+			and (g.place.park_pos() - spot_pos(id)).dot(Vector2(float(r["from_side"][0]), float(r["from_side"][1]))) <= 0.0:
 		g.tell(_t("hw_gate_other_side"))
 		return ""
 	var needs: Dictionary = r.get("needs", {})
@@ -1007,14 +1007,14 @@ func _check_go_to(key: String, i: int, stp: Dictionary) -> Dictionary:
 		for b in bs:
 			if int(st["counts"].get(str(i) + ":" + b, 0)) > 0:
 				n += 1
-			elif g.location == b or (not g.is_indoors() and g.outdoor_pos.distance_to(g.door_front(b)) <= float(stp["r"])):
+			elif g.place.building() == b or (not g.place.in_building() and g.place.park_pos().distance_to(g.door_front(b)) <= float(stp["r"])):
 				st["counts"][str(i) + ":" + b] = 1
 				n += 1
 		return {"done": n >= bs.size() and not bs.is_empty(), "n": n, "total": bs.size() if bs.size() > 1 else 0}
-	if g.is_indoors():
+	if g.place.in_building():
 		return {"done": false, "n": 0, "total": 0}
 	var at := _where(key, str(stp["at"]))
-	if at == Vector2.INF or g.outdoor_pos.distance_to(at) > float(stp["r"]):
+	if at == Vector2.INF or g.place.park_pos().distance_to(at) > float(stp["r"]):
 		return {"done": false, "n": 0, "total": 0}
 	if stp.has("window"):
 		var w: Array = stp["window"]
@@ -1339,11 +1339,11 @@ func update(_force: bool = false) -> void:
 
 func _watch_landmarks() -> void:
 	var g := s()
-	if g.is_indoors():
+	if g.place.in_building():
 		return
 	var r := g.tuning.num("sites.find_radius_tiles")
 	for lm: String in ["broken_bridge"]:
-		if not seen_landmarks.has(lm) and g.outdoor_pos.distance_to(g.world.landmark_pos(lm)) <= r:
+		if not seen_landmarks.has(lm) and g.place.park_pos().distance_to(g.world.landmark_pos(lm)) <= r:
 			seen_landmarks[lm] = true
 
 
@@ -1477,7 +1477,7 @@ func note_down(id: String) -> bool:
 
 func _notice() -> void:
 	var g := s()
-	if g.is_indoors():
+	if g.place.in_building():
 		return
 	if g.is_night() and not g.lantern_lit():
 		return
@@ -1490,7 +1490,7 @@ func _notice() -> void:
 			pos = spot_pos(str(n["spot"]))
 		else:
 			pos = Vector2(float(n["pos"][0]) + 0.5, float(n["pos"][1]) + 0.5)
-		if pos == Vector2.INF or g.outdoor_pos.distance_to(pos) > float(n.get("radius", g.tuning.num("jobs.notice_radius_tiles"))):
+		if pos == Vector2.INF or g.place.park_pos().distance_to(pos) > float(n.get("radius", g.tuning.num("jobs.notice_radius_tiles"))):
 			continue
 		if not s().conditions.test(str(n.get("condition", ""))):
 			continue

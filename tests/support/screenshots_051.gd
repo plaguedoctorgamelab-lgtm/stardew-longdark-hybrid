@@ -33,15 +33,15 @@ func _shot(name: String) -> void:
 
 func _enter(s: GameSession, id: String, at: Vector2) -> void:
 	s.enter_building(id)
-	main._on_location_changed(s.location)
-	s.interior_pos = at
+	main.show_place()
+	TestCase.put(s, {"map": s.place.map_id(), "pos": at})
 
 
 func _out(s: GameSession, at: Vector2) -> void:
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
-		main._on_location_changed(s.location)
-	s.outdoor_pos = at
+		main.show_place()
+	TestCase.put(s, at)
 	main.world_view.update_chunks(true)
 
 

@@ -56,37 +56,37 @@ func _run() -> void:
 	s.debug.far_bank("bridge")
 	s.jobs.spots_done["landing_boathouse"] = true
 	s.jobs.spots_changed.emit()
-	s.outdoor_pos = _pt(s, "toll_box") + Vector2(-3, 2)
-	main._on_location_changed(s.location)
+	TestCase.put(s, _pt(s, "toll_box") + Vector2(-3, 2))
+	main.show_place()
 	await _shot("1_bridge")
 	# The landing and the canoe on the river.
 	s.debug.far_bank("canoe")
-	s.facing = GameSession.FACING_RIGHT
-	s.outdoor_pos += Vector2(4, 0)
+	s.place.turn(GameSession.FACING_RIGHT)
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 0))
 	await _shot("2_canoe")
-	s.vehicles.riding = ""
+	s.place.riding = ""
 	# Skull Lake in summer, from the west shore.
 	var lake := s.world.landmark_pos("skull_lake")
 	var p := lake + Vector2(-150, 0)
 	while s.world.is_solid(Vector2i(p)):
 		p.x -= 1
-	s.outdoor_pos = p
+	TestCase.put(s, p)
 	await _shot("3_lake_summer")
 	# Frozen, out on the ice by the eye island.
 	_season(s, 3, 18)
-	s.outdoor_pos = s.world.landmark_pos("left_eye_island") + Vector2(0, 16)
+	TestCase.put(s, s.world.landmark_pos("left_eye_island") + Vector2(0, 16))
 	await _shot("4_lake_frozen")
 	_season(s, 1, 5)
 	# The logging camp and the cart.
 	s.jobs.spots_done["sawmill"] = true
 	s.jobs.spots_changed.emit()
 	s.debug.far_bank("cart")
-	s.facing = GameSession.FACING_RIGHT
+	s.place.turn(GameSession.FACING_RIGHT)
 	await _shot("5_cart")
 	s.vehicles.leave()
 	# The map, with the skull showing.
 	s.debug.reveal_map()
 	main.map_screen.open()
-	s.outdoor_pos = lake
+	TestCase.put(s, lake)
 	await _shot("6_map")
 	quit(0)

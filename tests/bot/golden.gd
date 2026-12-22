@@ -182,7 +182,7 @@ func _warm_up() -> void:
 	for id: String in s.structures.ids():
 		if not s.structures.is_open(id) or not s.interiors.has(id):
 			continue
-		var dd := s.outdoor_pos.distance_to(s.door_front(id))
+		var dd := s.place.park_pos().distance_to(s.door_front(id))
 		if dd < best_d:
 			best_d = dd
 			best = id
@@ -298,7 +298,7 @@ func _go_to_bed() -> void:
 	if s.clock.absolute_day() == day and s.clock.minute >= 5 * 60:
 		bot.fail("the bed wouldn't let me sleep (%s)" % bot._last_message())
 		return
-	nights.append({"day": day, "where": s.location if s.location != "" else "park"})
+	nights.append({"day": day, "where": s.place.building() if s.place.building() != "" else "park"})
 
 
 func _bed_spot(building: String) -> Vector2:

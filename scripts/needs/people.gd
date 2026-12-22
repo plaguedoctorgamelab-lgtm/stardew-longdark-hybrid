@@ -235,7 +235,7 @@ func take_porch() -> String:
 
 func porch_in_reach() -> bool:
 	var g := s()
-	return not porch.is_empty() and not g.is_indoors() and not g.in_town and g.outdoor_pos.distance_to(g.door_front(Home.STATION)) <= w("porch_reach")
+	return not porch.is_empty() and not g.place.in_building() and not g.place.in_town() and g.place.park_pos().distance_to(g.door_front(Home.STATION)) <= w("porch_reach")
 
 
 # --- kindness from the ranger ---------------------------------------------------------------
@@ -814,7 +814,7 @@ func staff_line() -> String:
 	var g := s()
 	if not g.wellbeing.is_full() or g.park.staff.is_empty() or staff_day == g.clock.absolute_day():
 		return ""
-	if not g.wellbeing.face in ["tired", "low"] or g.is_indoors() or g.in_town:
+	if not g.wellbeing.face in ["tired", "low"] or g.place.in_building() or g.place.in_town():
 		return ""
 	staff_day = g.clock.absolute_day()
 	var st: Dictionary = g.park.staff[0]

@@ -30,7 +30,7 @@ func _outside(seed_v: int) -> Array:
 		if chest != null and chest.count("shovel") > 0 and not s.backpack.has("shovel"):
 			chest.remove("shovel", 1)
 			s.backpack.add("shovel", 1)
-	if s.is_indoors():
+	if s.place.in_building():
 		b.go("park", s.door_front("ranger_station"), 1.0, "outside")
 	return [s, b]
 
@@ -58,15 +58,15 @@ func _take(s: GameSession, id: String, p: Vector2i) -> bool:
 		s.debug.set_time(23 * 60)
 		return bool(s.forage.pick_forage(p).get("ok", false))
 	for f: int in [GameSession.FACING_UP, GameSession.FACING_DOWN, GameSession.FACING_LEFT, GameSession.FACING_RIGHT]:
-		s.facing = f
-		if s.ranger_tile() + s.facing_vector() == p:
+		s.place.turn(f)
+		if s.place.park_tile() + s.facing_vector() == p:
 			return bool(s.land.dig().get("dug_up", false))
 	# Not beside it in a straight line: step onto the tile next to it.
 	for dv: Vector2i in [Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0)]:
-		if not s.world.is_solid(p + dv) and s.ranger_pos().distance_to(Vector2(p + dv) + Vector2(0.5, 0.5)) <= 2.5:
-			s.outdoor_pos = Vector2(p + dv) + Vector2(0.5, 0.5)
-			s.facing = {Vector2i(0, 1): GameSession.FACING_UP, Vector2i(0, -1): GameSession.FACING_DOWN,
-				Vector2i(1, 0): GameSession.FACING_LEFT, Vector2i(-1, 0): GameSession.FACING_RIGHT}[dv]
+		if not s.world.is_solid(p + dv) and s.place.pos().distance_to(Vector2(p + dv) + Vector2(0.5, 0.5)) <= 2.5:
+			TestCase.put(s, Vector2(p + dv) + Vector2(0.5, 0.5))
+			s.place.turn({Vector2i(0, 1): GameSession.FACING_UP, Vector2i(0, -1): GameSession.FACING_DOWN,
+				Vector2i(1, 0): GameSession.FACING_LEFT, Vector2i(-1, 0): GameSession.FACING_RIGHT}[dv])
 			return bool(s.land.dig().get("dug_up", false))
 	return false
 

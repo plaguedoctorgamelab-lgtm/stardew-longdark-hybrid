@@ -302,9 +302,9 @@ func _bob_notes() -> void:
 func _draw_people() -> void:
 	var used := {}
 	_spread_parties()
-	if not session.is_indoors():
+	if not session.place.in_building():
 		var near := session.tuning.num("visitors.near_tiles")
-		var r := session.outdoor_pos
+		var r := session.place.park_pos()
 		for p: Dictionary in session.park.parties:
 			var pos: Vector2 = p["pos"]
 			if not show_all and pos.distance_to(r) > near:

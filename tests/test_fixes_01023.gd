@@ -14,7 +14,7 @@ func _ready_to_build(s: GameSession) -> void:
 	# The pond already mapped and open, so its cairn doesn't take the X.
 	s.map.mark_landmark(str(s.content.row("sites", "kettle_pond")["landmark"]))
 	s.sites.sites_open["kettle_pond"] = true
-	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(0, 1)
+	TestCase.put(s, s.jobs.spot_pos("pond_dock") + Vector2(0, 1))
 	s.backpack.add("hammer", 1)
 	s.backpack.add("planks", 6)
 	s.backpack.add("nails", 6)
@@ -27,7 +27,7 @@ func test_piece_waits_for_its_job(t: TestCase) -> void:
 	t.check(not s.jobs.is_new_piece("bridge_mend"), "a mend isn't")
 	t.check(not s.jobs.spot_shown("pond_dock"), "no dock marker before its job")
 	_ready_to_build(s)
-	t.equal(s.jobs.spot_in_reach("hammer", s.outdoor_pos, 3.0), "", "so the hammer finds nothing there")
+	t.equal(s.jobs.spot_in_reach("hammer", s.place.park_pos(), 3.0), "", "so the hammer finds nothing there")
 	s.hands.interact()
 	t.check(not s.jobs.spots_done.has("pond_dock"), "and X builds nothing")
 	t.equal(s.crafting.have("planks"), 6, "nothing used")
@@ -59,7 +59,7 @@ func test_short_says_so(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("piece_pond_dock", "test")
 	s.leave_building()
-	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(0, 1)
+	TestCase.put(s, s.jobs.spot_pos("pond_dock") + Vector2(0, 1))
 	s.backpack.add("hammer", 1)
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
@@ -73,7 +73,7 @@ func test_litter_first(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("piece_pond_dock", "test")
 	_ready_to_build(s)
-	var lt := s.ranger_tile()
+	var lt := s.place.park_tile()
 	s.park.litter[lt] = 1
 	s.hands.interact()
 	t.check(not s.park.litter.has(lt), "the litter is picked up")

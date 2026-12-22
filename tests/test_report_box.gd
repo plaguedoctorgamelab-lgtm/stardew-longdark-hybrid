@@ -11,7 +11,7 @@ func test_state_says_when_and_where(t: TestCase) -> void:
 	t.check(str(st["when"]).ends_with("3:00 pm"), "the time")
 	t.check(str(st["weather"]) != "", "the weather")
 	t.check(str(st["where"]) != "", "where: %s" % st["where"])
-	t.equal(st["tile"], "%d, %d" % [floori(s.outdoor_pos.x), floori(s.outdoor_pos.y)], "the tile")
+	t.equal(st["tile"], "%d, %d" % [floori(s.place.park_pos().x), floori(s.place.park_pos().y)], "the tile")
 	t.check(st["jobs"] is Array, "the jobs")
 	var save: Dictionary = st["save"]
 	for k: String in SaveSystem.REQUIRED_KEYS:

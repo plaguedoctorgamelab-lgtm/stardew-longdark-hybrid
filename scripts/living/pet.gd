@@ -118,14 +118,14 @@ func update(dt: float) -> void:
 	if pos == Vector2.INF:
 		pos = home_spot()
 	moving = false
-	if not along or g.is_indoors() or g.in_town:
+	if not along or g.place.in_building() or g.place.in_town():
 		if not along:
 			pos = home_spot()
 		return
-	var to := g.outdoor_pos - pos
+	var to := g.place.park_pos() - pos
 	var keep := tuning.num("pet.follow_tiles")
 	if to.length() > 12.0:
-		pos = g.outdoor_pos - to.normalized() * keep
+		pos = g.place.park_pos() - to.normalized() * keep
 	elif to.length() > keep:
 		var step := minf(to.length() - keep, tuning.num("pet.speed") * dt)
 		pos += to.normalized() * step
@@ -147,14 +147,14 @@ func _help() -> void:
 			if g.finds.finds_found.has(fid):
 				continue
 			var key := fid
-			if g.outdoor_pos.distance_to(Vector2(t)) <= r and int(_sniffed.get(key, -1)) != g.clock.absolute_day():
+			if g.place.park_pos().distance_to(Vector2(t)) <= r and int(_sniffed.get(key, -1)) != g.clock.absolute_day():
 				_sniffed[key] = g.clock.absolute_day()
 				g.tell(g.content.text("pet_dog_sniff", {"name": name}))
 				return
 		var lp: Dictionary = g.park.lost_party()
 		if not lp.is_empty() and int(_sniffed.get("lost", -1)) != g.clock.absolute_day():
 			_sniffed["lost"] = g.clock.absolute_day()
-			var v: Vector2 = (g.park.lost["center"] as Vector2) - g.outdoor_pos
+			var v: Vector2 = (g.park.lost["center"] as Vector2) - g.place.park_pos()
 			var dir: String = ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"][posmod(int(round(v.angle() / (PI / 4.0))), 8)]
 			g.tell(g.content.text("pet_dog_lost", {"name": name, "dir": g.content.text(dir)}))
 	else:
@@ -162,7 +162,7 @@ func _help() -> void:
 		for a: Dictionary in g.wildlife.visible_animals():
 			if str(a["id"]) == str(a["kind"]):
 				continue
-			if Vector2(a["pos"]).distance_to(g.outdoor_pos) <= r and not _stared.has(int(a["seed"])):
+			if Vector2(a["pos"]).distance_to(g.place.park_pos()) <= r and not _stared.has(int(a["seed"])):
 				_stared[int(a["seed"])] = true
 				g.tell(g.content.text("pet_cat_stare", {"name": name}))
 				return

@@ -19,20 +19,20 @@ func test_chunks_load_and_unload(t: TestCase) -> void:
 	view.update_chunks(true)
 	var first := view.loaded.keys().duplicate()
 	t.check(first.size() > 0 and first.size() <= 9, "a few chunks loaded at the station (%d)" % first.size())
-	t.check(view.loaded.has(s.world.chunk_of(s.ranger_tile())), "the ranger's chunk is loaded")
+	t.check(view.loaded.has(s.world.chunk_of(s.place.park_tile())), "the ranger's chunk is loaded")
 	s.debug.teleport("cabin")
 	view.update_chunks(true)
 	var second := view.loaded.keys()
 	t.check(second.size() <= 9, "still only a few chunks loaded (%d)" % second.size())
 	for c: Vector2i in first:
 		t.check(not view.loaded.has(c), "chunk %s near the station was unloaded" % c)
-	t.check(view.loaded.has(s.world.chunk_of(s.ranger_tile())), "the cabin's chunk is loaded")
-	t.check(view.ground_layer.get_cell_source_id(s.ranger_tile()) >= 0, "ground drawn under the ranger")
+	t.check(view.loaded.has(s.world.chunk_of(s.place.park_tile())), "the cabin's chunk is loaded")
+	t.check(view.ground_layer.get_cell_source_id(s.place.park_tile()) >= 0, "ground drawn under the ranger")
 	t.check(view.ground_layer.get_cell_source_id(s.world.r1(5, 230)) < 0, "ground near the station no longer drawn")
 	# Gradual loading while walking: work is spread over frames.
 	s.debug.teleport("station")
 	view.update_chunks(true)
-	s.outdoor_pos += Vector2(40, 0)
+	TestCase.put(s, s.place.park_pos() + Vector2(40, 0))
 	view.update_chunks(false)
 	t.check(view.is_busy(), "new chunks are placed over several frames")
 	var frames := 1
@@ -40,7 +40,7 @@ func test_chunks_load_and_unload(t: TestCase) -> void:
 		view.update_chunks(false)
 		frames += 1
 	t.check(frames > 1 and not view.is_busy(), "all placed after %d frames" % frames)
-	t.check(view.loaded.has(s.world.chunk_of(s.ranger_tile())), "the new chunk is in place")
+	t.check(view.loaded.has(s.world.chunk_of(s.place.park_tile())), "the new chunk is in place")
 	view.queue_free()
 
 
@@ -58,14 +58,14 @@ func test_data_cache_is_trimmed(t: TestCase) -> void:
 ## weather, and returns the game minutes it takes.
 func _walk_route(s: GameSession, route_name: String) -> float:
 	var pts := s.world.route(route_name)
-	s.outdoor_pos = pts[0]
+	TestCase.put(s, pts[0])
 	var dt := 1.0 / 60.0
 	var seconds := 0.0
 	var i := 1
 	var guard := 0
 	while i < pts.size() and guard < 200000:
 		guard += 1
-		var to := pts[i] - s.outdoor_pos
+		var to := pts[i] - s.place.park_pos()
 		if to.length() < 0.15:
 			i += 1
 			continue
@@ -73,7 +73,7 @@ func _walk_route(s: GameSession, route_name: String) -> float:
 		if step >= to.length():
 			# Arrive exactly, counting only the fraction of the frame used.
 			seconds += dt * to.length() / step
-			s.outdoor_pos = pts[i]
+			TestCase.put(s, pts[i])
 			i += 1
 			continue
 		s.move(to, dt)

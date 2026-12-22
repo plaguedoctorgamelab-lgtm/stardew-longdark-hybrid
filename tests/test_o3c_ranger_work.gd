@@ -48,13 +48,13 @@ func test_a_save_comes_back_through_the_owners(t: TestCase) -> void:
 	s.new_game()
 	s.sites.sites_found["old_cabin"] = true
 	s.finds.mark_found("old_coin")
-	s.ground.add_to_pile(s.ranger_tile(), "firewood", 2)
+	s.ground.add_to_pile(s.place.park_tile(), "firewood", 2)
 	var d := s.to_dict()
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
 	t.check(s2.sites.sites_found.has("old_cabin"), "the site found is kept")
 	t.check(s2.finds.finds_found.has("old_coin"), "the find is kept")
-	t.equal((s2.ground.piles[s.ranger_tile()] as Inventory).count("firewood"), 2, "the pile is kept")
+	t.equal((s2.ground.piles[s.place.park_tile()] as Inventory).count("firewood"), 2, "the pile is kept")
 
 
 ## O3c c2: starting and loading hand each system its own part, and the save

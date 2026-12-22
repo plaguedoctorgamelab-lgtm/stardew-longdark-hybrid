@@ -50,9 +50,8 @@ func _run() -> void:
 	s.backpack.add("book_the_lighthouse_ledger", 1)
 	s.backpack.add("sketchbook", 1)
 	# 1. T at home: what can be done here.
-	s.location = Home.STATION
-	s.interior_pos = s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Home.STATION, "pos": s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)})
+	main.show_place()
 	s.debug.set_time(19 * 60)
 	_close_all()
 	s.home_life.request_pastime()
@@ -69,12 +68,12 @@ func _run() -> void:
 	main.vignette.visible = false
 	main.vignette.set_process(true)
 	# 3. Stargazing at the outlook on a clear night.
-	s.location = ""
+	TestCase.put(s, {"map": Place.PARK})
 	var oc: Array = s.world.meta["outlook_center"]
-	s.outdoor_pos = Vector2(float(oc[0]), float(oc[1]))
+	TestCase.put(s, Vector2(float(oc[0]), float(oc[1])))
 	s.weather.today = ["clear", "clear", "clear"]
 	s.debug.set_time(23 * 60)
-	main._on_location_changed(s.location)
+	main.show_place()
 	_close_all()
 	if s.pastimes.begin("stargaze", 60):
 		main.vignette.open()

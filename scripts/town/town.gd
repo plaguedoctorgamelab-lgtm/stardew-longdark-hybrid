@@ -620,9 +620,9 @@ func _send(id: String, p: Dictionary, want: String) -> void:
 ## distance. In a room, nobody outdoors is seen.
 func _in_view(pos: Vector2) -> bool:
 	var s := session()
-	if not s.in_town or s.town_inside != "":
+	if not s.place.in_town() or s.place.town_room() != "":
 		return false
-	return pos.distance_to(s.town_pos) <= tuning.num("town_engine.view_tiles")
+	return pos.distance_to(s.place.street_pos()) <= tuning.num("town_engine.view_tiles")
 
 
 ## A walker making no progress for a few seconds tries once more, then is
@@ -940,7 +940,7 @@ func choose_line(person: String, first: bool) -> Dictionary:
 		# A first line about their shop ("Sit, sit") only in it; out in the
 		# street, the one that asks the ranger round (tracker #107, #108).
 		for r: Dictionary in all:
-			if bool(r.get("intro", false)) and not (bool(r.get("at_work", false)) and not s.in_town_room()):
+			if bool(r.get("intro", false)) and not (bool(r.get("at_work", false)) and not s.place.in_town_room()):
 				return r
 	var fit: Array = []
 	for r: Dictionary in all:
@@ -1018,7 +1018,7 @@ func line_fits(person: String, r: Dictionary) -> bool:
 	if r.has("partner") and not s.life.dating.has(str(r["partner"])):
 		return false
 	# 0.10.7 (tracker #95): a line about the shop is only said in it.
-	if bool(r.get("at_work", false)) and not s.in_town_room():
+	if bool(r.get("at_work", false)) and not s.place.in_town_room():
 		return false
 	if r.has("season") and str(r["season"]) != s.clock.season_name():
 		return false

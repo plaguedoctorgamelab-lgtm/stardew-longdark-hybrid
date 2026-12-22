@@ -78,6 +78,6 @@ func _run() -> void:
 			await _frames(3)
 		print("jobs now: ", s.jobs.order.filter(func(k: String) -> bool: return s.jobs.is_active(k)))
 		print("sign_of after: ", s.talking.sign_of(person))
-		print("plans ", s.ledger.plans, " min ", s.clock.minute, " inside ", s.town_inside, " room? ", s.in_town_room())
+		print("plans ", s.ledger.plans, " min ", s.clock.minute, " inside ", s.place.town_room(), " room? ", s.place.in_town_room())
 		print("meet_now ", s.ledger.meet_now("hester_delivery"), " open_favor_of ", s.favors.open_favor_of(person), " action ", s.convo.favor_action(person))
 	quit(0)

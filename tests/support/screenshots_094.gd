@@ -47,10 +47,10 @@ func _run() -> void:
 	s.debug.set_time(11 * 60)
 	# Walking into the Hollowpine Woods: its banner.
 	s.leave_building()
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	s.areas.update()
-	s.outdoor_pos = s.world.landmark_pos("static_tower") + Vector2(-3, 4)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.world.landmark_pos("static_tower") + Vector2(-3, 4))
+	main.show_place()
 	for i in 3:
 		await process_frame
 	await create_timer(1.0).timeout

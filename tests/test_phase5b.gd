@@ -172,7 +172,7 @@ func test_the_jackalopes_coaxed(t: TestCase) -> void:
 		c._lay("fiddleheads")
 	s.jobs.update(true)
 	t.equal(c.current("jackalopes"), "jack_waited", "trail laid")
-	s.outdoor_pos = c.jack_meadow()
+	TestCase.put(s, c.jack_meadow())
 	_at(s, 0, 9, _dusk(s) - 15)
 	c.update(0.1)
 	s.jobs.update(true)
@@ -248,8 +248,7 @@ func test_gord(t: TestCase) -> void:
 	t.check(s.town.is_open("percolator", 20 * 60), "the Percolator open late on the full moon")
 	c.talk_gord()
 	t.check(c.gord_along, "he walks with you")
-	s.in_town = true
-	s.town_inside = ""
+	TestCase.put(s, {"map": Place.TOWN})
 	c.on_enter_room("percolator")
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("cj_gord"), "a coffee, black")

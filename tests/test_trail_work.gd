@@ -16,21 +16,21 @@ func _stand_by(s: GameSession, t: Vector2i) -> bool:
 	for d: Array in dirs:
 		var at: Vector2i = t + (d[0] as Vector2i)
 		if not s.world.is_solid(at):
-			s.outdoor_pos = Vector2(at) + Vector2(0.5, 0.5)
-			s.facing = int(d[1])
+			TestCase.put(s, Vector2(at) + Vector2(0.5, 0.5))
+			s.place.turn(int(d[1]))
 			return true
 	return false
 
 
 func _open_grass(s: GameSession) -> Vector2i:
 	s.debug.teleport("station")
-	var start := s.ranger_tile()
+	var start := s.place.park_tile()
 	for dy in range(-12, 12):
 		for dx in range(3, 20):
 			var t := start + Vector2i(dx, dy)
 			if s.world.ground_at(t) == "grass" and not s.world.is_solid(t) and not s.world.is_solid(t + Vector2i(-1, 0)):
-				s.outdoor_pos = Vector2(t) + Vector2(-0.5, 0.5)
-				s.facing = GameSession.FACING_RIGHT
+				TestCase.put(s, Vector2(t) + Vector2(-0.5, 0.5))
+				s.place.turn(GameSession.FACING_RIGHT)
 				return t
 	return Vector2i(-1, -1)
 
@@ -107,12 +107,12 @@ func test_digging_trail(t: TestCase) -> void:
 	t.equal((res["tiles"] as Array).size(), mini(s.tuning.integer("trail.tiles_per_action"), 2 if s.land.can_dig(g + Vector2i(1, 0)) or s.world.ground_at(g + Vector2i(1, 0)) == "trail" else 1), "digs %d tiles a go" % s.tuning.integer("trail.tiles_per_action"))
 	t.equal(s.needs.energy, 200.0 - s.tuning.num("trail.energy"), "digging costs energy")
 	t.equal(s.clock.minute, m0 + s.tuning.integer("trail.minutes"), "and time")
-	s.outdoor_pos = Vector2(g) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(g) + Vector2(0.5, 0.5))
 	s.debug.force_weather("clear")
 	t.near(s.speed_tiles_per_second(), s.tuning.num("movement.trail_speed_tiles"), 0.001, "dug trail walks at trail speed")
 	t.check(s.on_trail(), "and counts as trail")
 	s.debug.set_time(23 * 60)
-	s.map.reveal_circle(s.outdoor_pos, 3)
+	s.map.reveal_circle(s.place.park_pos(), 3)
 	t.check(s.marker_visible(), "so the marker shows at night there")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)
@@ -121,7 +121,13 @@ func test_digging_trail(t: TestCase) -> void:
 	t.equal(s2.world.ground_at(g), "trail", "dug trail is kept in the save")
 	var img := MapScreen.render(s2, Rect2i(g - Vector2i(2, 2), Vector2i(5, 5)))
 	var want: Color = MapScreen.GROUND_COLORS["trail"]
-	var got := img.get_pixelv(g)
+	# A dug tile the ranger hasn't stood on: their dotted trace is drawn over it.
+	var bare := Vector2i(-1, -1)
+	for d: Vector2i in res["tiles"]:
+		if not s2.map.is_traced(d):
+			bare = d
+	t.check(bare.x >= 0, "a dug tile not walked on yet")
+	var got := img.get_pixelv(bare)
 	t.check(absf(got.r - want.r) < 0.01 and absf(got.g - want.g) < 0.01 and absf(got.b - want.b) < 0.01, "the map shows it as trail")
 
 

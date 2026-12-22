@@ -43,19 +43,19 @@ func _make(art: String) -> Sprite2D:
 func _process(_delta: float) -> void:
 	if session == null:
 		return
-	var outside := not session.is_indoors() and not session.in_town
+	var outside := not session.place.in_building() and not session.place.in_town()
 	var v := session.vehicles
-	_canoe.visible = outside and v.has_canoe() and v.riding != "canoe" and v.canoe_pos != Vector2.INF
+	_canoe.visible = outside and v.has_canoe() and session.place.riding != "canoe" and v.canoe_pos != Vector2.INF
 	if _canoe.visible:
 		_canoe.position = (v.canoe_pos * TILE).round()
-	_cart.visible = outside and v.has_cart() and v.riding != "cart" and v.cart_pos != Vector2.INF
+	_cart.visible = outside and v.has_cart() and session.place.riding != "cart" and v.cart_pos != Vector2.INF
 	if _cart.visible:
 		_cart.position = (v.cart_pos * TILE).round()
 	_railcar.visible = outside and v.has_railcar() and v.railcar_pos != Vector2.INF
 	if _railcar.visible:
 		# The ranger rides on its deck: drawn under them as they pump.
 		_railcar.position = (v.railcar_pos * TILE).round()
-		_railcar.z_index = -1 if v.riding == "railcar" else 0
+		_railcar.z_index = -1 if session.place.riding == "railcar" else 0
 	_update_crates(outside)
 	var tb := v.toll_box_pos()
 	_toll.visible = outside and tb != Vector2.INF

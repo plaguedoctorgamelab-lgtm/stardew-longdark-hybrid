@@ -120,17 +120,17 @@ func update() -> void:
 	if active != "":
 		if not on_now():
 			end()
-		elif not g.in_town or g.in_town_room():
+		elif not g.place.in_town() or g.place.in_town_room():
 			leave()
-		elif not in_area(active, g.town_pos) and g.pending_confirm == "":
+		elif not in_area(active, g.place.street_pos()) and g.pending_confirm == "":
 			# A step out of the square asks first (tracker #79).
 			g.pending_confirm = "fest_leave"
 			g.ask_confirm("fest_leave", content.text("fest_leave_confirm", {"name": name_of(active), "time": GameClock.time_of(int(row(active)["end"]))}))
 		return
-	if not g.in_town or g.in_town_room() or not on_now():
+	if not g.place.in_town() or g.place.in_town_room() or not on_now():
 		return
 	var r := today()
-	if been_this_year(str(r["id"])) or not in_area(str(r["id"]), g.town_pos):
+	if been_this_year(str(r["id"])) or not in_area(str(r["id"]), g.place.street_pos()):
 		return
 	start(str(r["id"]))
 
@@ -181,7 +181,7 @@ func stay() -> void:
 	if active == "":
 		return
 	var c: Array = row(active)["center"]
-	g.place.step(g.town_pos.move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5))
+	g.place.step(g.place.street_pos().move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5))
 
 
 ## The festival's hour has come: it's over for the year.

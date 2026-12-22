@@ -97,7 +97,7 @@ func test_a_festival_starts_runs_and_ends(t: TestCase) -> void:
 	t.check(s.clock.minute > m, "time runs on at the festival (0.10.17, tracker #113)")
 	for id: String in s.content.ids("townsfolk"):
 		t.check(s.town.shown(id), "%s is there" % id)
-	s.town_pos = Vector2(80.5, 30.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(80.5, 30.5)})
 	s.process(0.1)
 	t.equal(s.pending_confirm, "fest_leave", "walking out asks first (tracker #79)")
 	var before := s.clock.minute
@@ -105,7 +105,7 @@ func test_a_festival_starts_runs_and_ends(t: TestCase) -> void:
 	t.equal(s.festivals.active, "", "and leaving leaves it")
 	t.check(s.clock.minute - before <= 1, "the clock doesn't jump")
 	t.check(not s.festivals.been_this_year("samhain"), "it isn't over")
-	s.town_pos = Vector2(35.5, 35.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(35.5, 35.5)})
 	s.process(0.1)
 	t.equal(s.festivals.active, "samhain", "walking back in joins it again")
 	s.clock.set_minute(int(s.festivals.row("samhain")["end"]))
@@ -268,7 +268,7 @@ func test_upgrades_go_in_order_and_take_three_days(t: TestCase) -> void:
 	var w0 := 50.0
 	s.needs.set_values(100, w0)
 	s.visit.leave_town()
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	s.enter_building("ranger_station")
 	s._on_step(s.clock.minute)
 	t.check(s.needs.warmth > w0, "and warmer inside")
@@ -294,18 +294,18 @@ func test_the_range_cooks_without_a_fire(t: TestCase) -> void:
 	var s := _session()
 	s.debug.finish_upgrade()
 	s.debug.finish_upgrade()
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	s.enter_building("ranger_station")
 	var r := s.home.layout().find("range")
-	s.interior_pos = Vector2(float(r["pos"][0]) + 0.5, float(r["pos"][1]) + 1.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(float(r["pos"][0]) + 0.5, float(r["pos"][1]) + 1.5)})
 	t.check(s.crafting.can_cook_here(), "at the range: cooking, no fire lit")
-	s.interior_pos = s.home.layout().entry
+	TestCase.put(s, {"map": s.place.map_id(), "pos": s.home.layout().entry})
 	t.check(not s.crafting.can_cook_here(), "not across the room")
 
 
 func _in_station(s: GameSession) -> void:
 	s.visit.leave_town()
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	s.enter_building("ranger_station")
 
 
@@ -313,24 +313,24 @@ func test_placing_and_picking_up_furniture(t: TestCase) -> void:
 	var s := _session()
 	_in_station(s)
 	s.backpack.add("deco_fern", 1)
-	s.interior_pos = Vector2(13.5, 7.5)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(13.5, 7.5)})
+	s.place.turn(GameSession.FACING_RIGHT)
 	t.equal(s.home.place_held("deco_fern"), "", "the fern goes down")
 	t.equal(s.backpack.count("deco_fern"), 0, "out of the backpack")
 	t.check(s.home.layout().is_solid(Vector2i(14, 7)), "it stands there")
 	t.equal(s.home.use_empty_hand(), "picked", "and comes back up")
 	t.equal(s.backpack.count("deco_fern"), 1, "into the backpack")
 	# The doorway is never blocked.
-	s.interior_pos = Vector2(15.5, 8.5)
-	s.facing = GameSession.FACING_DOWN
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(15.5, 8.5)})
+	s.place.turn(GameSession.FACING_DOWN)
 	t.check(s.home.place_held("deco_fern") != "", "not on the doorway")
 	# Wall pieces hang on the wall.
 	s.backpack.add("deco_clock", 1)
-	s.interior_pos = Vector2(4.5, 3.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.5, 3.5)})
+	s.place.turn(GameSession.FACING_UP)
 	t.equal(s.home.place_held("deco_clock"), "home_cant_place", "not over a window")
-	s.interior_pos = Vector2(10.5, 3.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(10.5, 3.5)})
+	s.place.turn(GameSession.FACING_UP)
 	t.equal(s.home.place_held("deco_clock"), "", "the clock hangs on the back wall")
 	var hung := false
 	for d: Dictionary in s.home.inside_row()["decor"]:
@@ -360,8 +360,8 @@ func test_furniture_never_blocks_the_bed_chest_or_door(t: TestCase) -> void:
 	for i in 400:
 		var item: String = ["deco_trunk", "deco_loveseat", "deco_fern", "deco_writing_desk", "int_bookcase", "deco_stool"][rng.randi_range(0, 5)]
 		s.backpack.add(item, 1)
-		s.interior_pos = Vector2(rng.randi_range(1, lay.size.x - 2) + 0.5, rng.randi_range(lay.wall_height, lay.size.y - 2) + 0.5)
-		s.facing = rng.randi_range(0, 3)
+		TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(rng.randi_range(1, lay.size.x - 2) + 0.5, rng.randi_range(lay.wall_height, lay.size.y - 2) + 0.5)})
+		s.place.turn(rng.randi_range(0, 3))
 		if s.home.place_held(item) == "":
 			placed += 1
 		if not s.home.way_ok():
@@ -374,15 +374,15 @@ func test_the_bed_moves_but_stays(t: TestCase) -> void:
 	var s := _session()
 	_in_station(s)
 	var bed := s.home.layout().find("bed")
-	s.interior_pos = Vector2(3.5, 4.5)
-	s.facing = GameSession.FACING_LEFT
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(3.5, 4.5)})
+	s.place.turn(GameSession.FACING_LEFT)
 	t.equal(s.home.use_empty_hand(), "lifted", "the bed is lifted")
 	t.check(s.home.layout().find("bed").is_empty(), "off its spot")
 	s.leave_building()
 	t.check(not s.home.layout().find("bed").is_empty(), "leaving puts it back: never removed")
 	_in_station(s)
-	s.interior_pos = Vector2(3.5, 4.5)
-	s.facing = GameSession.FACING_LEFT
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(3.5, 4.5)})
+	s.place.turn(GameSession.FACING_LEFT)
 	s.home.use_empty_hand()
 	# Somewhere free (the station's stove, tracker #64, took the old spot).
 	var down := "x"
@@ -393,8 +393,8 @@ func test_the_bed_moves_but_stays(t: TestCase) -> void:
 			for f: int in [GameSession.FACING_RIGHT, GameSession.FACING_LEFT, GameSession.FACING_UP, GameSession.FACING_DOWN]:
 				spots.append([Vector2(x + 0.5, y + 0.5), f])
 	for at: Array in spots:
-		s.interior_pos = at[0]
-		s.facing = at[1]
+		TestCase.put(s, {"map": s.place.map_id(), "pos": at[0]})
+		s.place.turn(at[1])
 		down = s.home.use_empty_hand()
 		if down == "" and int(s.home.layout().find("bed")["pos"][0]) != int(bed["pos"][0]):
 			break
@@ -412,8 +412,8 @@ func test_the_bed_moves_but_stays(t: TestCase) -> void:
 func _garden(s: GameSession) -> Vector2i:
 	s.visit.leave_town()
 	var t := s.garden.origin + Vector2i(2, 2)
-	s.outdoor_pos = Vector2(t) + Vector2(0.5, -0.5)
-	s.facing = GameSession.FACING_DOWN
+	TestCase.put(s, Vector2(t) + Vector2(0.5, -0.5))
+	s.place.turn(GameSession.FACING_DOWN)
 	return t
 
 
@@ -535,8 +535,8 @@ func test_everything_saves_and_loads_exactly(t: TestCase) -> void:
 	s.debug.finish_upgrade()
 	_in_station(s)
 	s.backpack.add("deco_fern", 1)
-	s.interior_pos = Vector2(13.5, 7.5)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(13.5, 7.5)})
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.home.place_held("deco_fern")
 	s.home.pantry.add("tomato", 3)
 	var tile := _garden(s)

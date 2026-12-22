@@ -24,22 +24,22 @@ func _put(s: GameSession, where: String) -> void:
 			s.visit.enter_town()
 			s.visit.leave_town_room()
 			var p: Vector2i = s.town.places[id]
-			s.town_pos = Vector2(p) + Vector2(0.5, 0.5)
+			TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(p) + Vector2(0.5, 0.5)})
 		"park":
 			s.visit.leave_town()
 			match id:
 				"station":
-					s.outdoor_pos = s.door_front("ranger_station")
+					TestCase.put(s, s.door_front("ranger_station"))
 					s.enter_building("ranger_station")
 				"porch":
-					s.outdoor_pos = s.door_front("ranger_station")
+					TestCase.put(s, s.door_front("ranger_station"))
 				"gate":
-					s.outdoor_pos = s.visit.gate_front()
+					TestCase.put(s, s.visit.gate_front())
 				"outlook", "tower_or_outlook":
-					s.outdoor_pos = s.sites.site_pos("outlook")
+					TestCase.put(s, s.sites.site_pos("outlook"))
 				"tower":
 					s.sites.sites_open["static_tower"] = true
-					s.outdoor_pos = s.door_front("static_tower")
+					TestCase.put(s, s.door_front("static_tower"))
 					s.enter_building("static_tower")
 
 

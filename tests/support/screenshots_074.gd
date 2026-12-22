@@ -44,7 +44,7 @@ func _run() -> void:
 	await _shot("1_playtest_map")
 	main.map_screen.close()
 	s.visit.enter_town()
-	main._on_location_changed(s.location)
+	main.show_place()
 	# Everyone lined up on the square for the picture, facing each way.
 	s.debug.set_time(12 * 60 + 30)
 	s.town.place_everyone()
@@ -57,14 +57,14 @@ func _run() -> void:
 		p["goal"] = "square_green"
 		p["facing"] = [GameSession.FACING_DOWN, GameSession.FACING_RIGHT, GameSession.FACING_LEFT, GameSession.FACING_UP][k % 4] if k >= 6 else GameSession.FACING_DOWN
 		k += 1
-	s.town_pos = at + Vector2(0, 4.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": at + Vector2(0, 4.5)})
 	await _frames(10)
 	await _shot("2_town_people")
 	# The outfitters' list, then the ranger in a wool coat and toque.
 	s.debug.set_time(10 * 60)
-	s.town_pos = s.town_pos
+	TestCase.put(s, {"map": Place.TOWN, "pos": s.place.street_pos()})
 	s.visit.enter_town_room("outfitters")
-	main._on_location_changed(s.location)
+	main.show_place()
 	s.list_requested.emit("buy:outfitters", s.list_title("buy:outfitters"), s.list_options("buy:outfitters"))
 	await _shot("3_outfitters")
 	main.choice_screen.visible = false
@@ -72,7 +72,7 @@ func _run() -> void:
 		s.backpack.add(id, 1)
 		s.hands.put_on(id)
 	s.visit.leave_town_room()
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _frames(10)
 	await _shot("4_wearing_out")
 	main.inventory_screen.open(null, "")

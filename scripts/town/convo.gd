@@ -92,7 +92,7 @@ func row(p: String) -> Array:
 		out.append({"id": "shop", "label": _t("ts_shop")})
 	elif g.town.marked(p, "archivist"):
 		out.append({"id": "research", "label": _t("ts_research")})
-	elif g.town.marked(p, "fortune_teller") and g.fortune.open_now() and not g.in_town_room() and not g.fortune.read_today():
+	elif g.town.marked(p, "fortune_teller") and g.fortune.open_now() and not g.place.in_town_room() and not g.fortune.read_today():
 		out.append({"id": "reading", "label": _t("tt_reading")})
 	if not g.talking.gift_options(p).is_empty():
 		out.append({"id": "give", "label": _t("ts_give")})
@@ -217,7 +217,7 @@ func _fits(r: Dictionary) -> bool:
 	if r.has("season") and g.clock.season_name().to_lower() != str(r["season"]):
 		return false
 	if r.has("where"):
-		var inside := g.in_town_room()
+		var inside := g.place.in_town_room()
 		if (str(r["where"]) == "indoors") != inside:
 			return false
 	return true

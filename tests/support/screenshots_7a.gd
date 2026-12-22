@@ -74,10 +74,9 @@ func _run() -> void:
 		_live(s, 1, 25, [], 1500)
 	s.wellbeing.weekly_due = false
 	# 2. The face beside the clock, outdoors by the station.
-	s.location = ""
-	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(2, 2)
+	TestCase.put(s, s.door_front(Home.STATION) + Vector2(2, 2))
 	s.debug.set_time(9 * 60)
-	main._on_location_changed(s.location)
+	main.show_place()
 	_close_all()
 	await _shot("2_face_by_the_clock")
 	# 3. How I'm doing.
@@ -96,18 +95,18 @@ func _run() -> void:
 	await _shot("5_day_off_clipboard")
 	main.clipboard.close()
 	# 6. The Closed today sign by the gate, and turning back at home's edge.
-	s.outdoor_pos = s.visit.gate_front() + Vector2(2, -1)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.visit.gate_front() + Vector2(2, -1))
+	main.show_place()
 	_close_all()
 	await _shot("6_closed_today")
-	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(s.wellbeing.w("home_radius_tiles") - 0.3, 0)
+	TestCase.put(s, s.door_front(Home.STATION) + Vector2(s.wellbeing.w("home_radius_tiles") - 0.3, 0))
 	s.move(Vector2.RIGHT, 0.5)
 	await _shot("7_turned_back")
 	# 8. A low face, for the five expressions.
 	for th: String in ["body", "mind", "heart"]:
 		s.wellbeing.debug_set_thread(th, -0.6)
 	s.wellbeing.debug_day_off_today(false)
-	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(2, 2)
+	TestCase.put(s, s.door_front(Home.STATION) + Vector2(2, 2))
 	_close_all()
 	main.journal.open_checkin()
 	await _shot("8_check_in_low")

@@ -18,7 +18,7 @@ func test_a_sign_by_the_ford_counts_at_the_edge(t: TestCase) -> void:
 	var at := s.jobs.spot_pos("ford_sign")
 	s.backpack.add("trail_sign", 1)
 	s.backpack.add("hammer", 1)
-	s.outdoor_pos = at + Vector2(0, 1)
+	TestCase.put(s, at + Vector2(0, 1))
 	t.check(s.jobs.work_spot("ford_sign") != "", "the old sign is fished out of the ford")
 	t.equal(s.backpack.count("trail_sign"), 2, "with a sign already in the pack, there are two")
 	# A sign on the trail, near the edge of the step's circle (tracker #29).
@@ -77,8 +77,8 @@ func test_burnt_trees_can_be_chopped(t: TestCase) -> void:
 	t.equal(s.world.object_at(tree), "tree_dead", "a burnt tree in the burn")
 	for off: Vector2i in [Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]:
 		if not s.world.is_solid(tree + off):
-			s.outdoor_pos = Vector2(tree + off) + Vector2(0.5, 0.5)
-			s.facing = {Vector2i(0, 1): GameSession.FACING_UP, Vector2i(-1, 0): GameSession.FACING_RIGHT, Vector2i(1, 0): GameSession.FACING_LEFT, Vector2i(0, -1): GameSession.FACING_DOWN}[off]
+			TestCase.put(s, Vector2(tree + off) + Vector2(0.5, 0.5))
+			s.place.turn({Vector2i(0, 1): GameSession.FACING_UP, Vector2i(-1, 0): GameSession.FACING_RIGHT, Vector2i(1, 0): GameSession.FACING_LEFT, Vector2i(0, -1): GameSession.FACING_DOWN}[off])
 			break
 	s.backpack.add("axe", 1)
 	var before := s.backpack.count("firewood")

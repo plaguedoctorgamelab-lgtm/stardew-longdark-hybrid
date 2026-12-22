@@ -35,7 +35,7 @@ func _initialize() -> void:
 	for p: Vector2 in [Vector2(float(t[0]) + 0.5, float(t[1]) + 0.5), c + Vector2(0, 1), c + Vector2(2, 0), c + Vector2(0, -1)]:
 		said.clear()
 		s.pending_confirm = ""
-		s.outdoor_pos = p
+		TestCase.put(s, p)
 		var b := s.hands.bare_site_in_reach(reach)
 		s.hands.interact()
 		print("X at ", p, " bare=", b, ": ", said)

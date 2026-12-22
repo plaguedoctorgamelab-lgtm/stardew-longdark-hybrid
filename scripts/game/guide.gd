@@ -27,10 +27,10 @@ func x_hint() -> String:
 	var s: GameSession = _s.get_ref()
 	if s.pending_confirm != "":
 		return ""
-	if s.is_indoors():
+	if s.place.in_building():
 		return _x_inside(s)
 	var reach := s.tuning.num("world.interact_reach_tiles")
-	var sid := s.structure_at_door(s.outdoor_pos)
+	var sid := s.structure_at_door(s.place.park_pos())
 	if sid != "":
 		var lm := s.hands._landmark_for_structure(sid)
 		if lm != "" and not s.map.is_landmark_mapped(lm):
@@ -40,44 +40,44 @@ func x_hint() -> String:
 			return _t("hint_x_open_site")
 		return _t("hint_x_go_in") if s.structures.is_open(sid) else _t("hint_x_locked")
 	if not s.camping.camp.is_empty():
-		if s.outdoor_pos.distance_to(Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5)) <= reach:
+		if s.place.park_pos().distance_to(Vector2(s.camping.camp["bed"]) + Vector2(0.5, 0.5)) <= reach:
 			return _t("hint_x_camp_sleep")
-		if s.outdoor_pos.distance_to(Vector2(s.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
+		if s.place.park_pos().distance_to(Vector2(s.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
 			return _t("hint_x_cook") if s.camping.campfire_lit() else _t("hint_x_feed_fire")
 	# The pet, its bowl, and what's only there after dark (Phase 5a).
-	if s.pet.in_reach(s.outdoor_pos, reach):
+	if s.pet.in_reach(s.place.park_pos(), reach):
 		return _t("hint_x_pet" if s.pet.petted_day != s.clock.absolute_day() else ("hint_x_pet_stay" if s.pet.along else "hint_x_pet_along"), {"name": s.pet.name})
-	if s.pet.bowl_in_reach(s.outdoor_pos, reach):
+	if s.pet.bowl_in_reach(s.place.park_pos(), reach):
 		return _t("hint_x_pet_bowl")
-	var nf := s.wildlife.night_find_in_reach(s.outdoor_pos, reach)
+	var nf := s.wildlife.night_find_in_reach(s.place.park_pos(), reach)
 	if nf != "":
 		return _t("hint_x_" + nf.get_slice(":", 0))
-	if s.wildlife.feather_in_reach(s.outdoor_pos, reach) >= 0:
+	if s.wildlife.feather_in_reach(s.place.park_pos(), reach) >= 0:
 		return _t("hint_x_feather")
-	if s.regions.notice_for_x(s.outdoor_pos, reach) != "":
+	if s.regions.notice_for_x(s.place.park_pos(), reach) != "":
 		return _t("hint_x_read_notice")
-	if s.regions.hum_stone_for_x(s.outdoor_pos, reach) >= 0:
+	if s.regions.hum_stone_for_x(s.place.park_pos(), reach) >= 0:
 		return _t("hint_x_hum_stone")
 	var bare := s.hands.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")
 	# The badgers' stone, as X does: an idle stone gives way to litter,
 	# piles and forage (#160).
-	var cr := s.creatures.in_reach(s.outdoor_pos, reach)
+	var cr := s.creatures.in_reach(s.place.park_pos(), reach)
 	if str(cr.get("what", "")) == "stone" and not (s.creatures._stone_idle() and s.park_work.pickup_in_reach()):
 		return _t("hint_x_badger_stone" if s.creatures._stone_idle() else "hint_x_badger_offer")
-	var js := s.jobs.spot_in_reach("x", s.outdoor_pos, reach)
+	var js := s.jobs.spot_in_reach("x", s.place.park_pos(), reach)
 	if js != "":
 		return _t(str(s.jobs.spot_row(js)["verb"]))
 	# A landmark to map or declare open comes first, as it does for X.
-	var lm0 := s.world.interactive_near(s.outdoor_pos, reach + 0.5)
+	var lm0 := s.world.interactive_near(s.place.park_pos(), reach + 0.5)
 	var lm_first := false
 	if not lm0.is_empty() and str(lm0["interact"]).begins_with("landmark:"):
 		var lid0 := str(lm0["interact"]).substr(9)
 		var site0 := s.hands.site_for_landmark(lid0)
 		lm_first = not s.map.is_landmark_mapped(lid0) or (site0 != "" and not s.sites.sites_open.has(site0) and s.sites.site_ready(site0))
 	for tool: String in ([] if lm_first else ["hammer", "axe"]):
-		var ts := s.jobs.spot_in_reach(tool, s.outdoor_pos, reach)
+		var ts := s.jobs.spot_in_reach(tool, s.place.park_pos(), reach)
 		if ts != "":
 			var verb := _t(str(s.jobs.spot_row(ts)["verb"]))
 			var nd: Dictionary = s.jobs.spot_row(ts).get("needs", {})
@@ -98,7 +98,7 @@ func x_hint() -> String:
 		return _t("hint_x_pick")
 	if s.signs.placed_in_reach().x >= 0:
 		return _t("hint_x_read_sign")
-	var obj := s.world.interactive_near(s.outdoor_pos, reach + 0.5)
+	var obj := s.world.interactive_near(s.place.park_pos(), reach + 0.5)
 	if obj.is_empty():
 		return ""
 	if s.finds.seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or s.finds._hidden_near(obj["pos"]):
@@ -123,9 +123,9 @@ func x_hint_at(p: Vector2) -> String:
 	var s: GameSession = _s.get_ref()
 	if s.pending_confirm != "":
 		return ""
-	if s.is_indoors():
-		return s.place.as_if({"map": s.location, "pos": p}, _x_inside.bind(s))
-	if s.in_town:
+	if s.place.in_building():
+		return s.place.as_if({"map": s.place.building(), "pos": p}, _x_inside.bind(s))
+	if s.place.in_town():
 		return ""
 	for st: Dictionary in s.world.meta["structures"]:
 		var r := Rect2(float(st["pos"][0]), float(st["pos"][1]), float(st["size"][0]), float(st["size"][1]))
@@ -136,15 +136,15 @@ func x_hint_at(p: Vector2) -> String:
 
 
 func _x_inside(s: GameSession) -> String:
-	var layout: InteriorLayout = s.interiors[s.location]
-	var f := layout.furniture_near(s.interior_pos, s.tuning.num("world.interact_reach_tiles"))
+	var layout: InteriorLayout = s.interiors[s.place.building()]
+	var f := layout.furniture_near(s.place.pos(), s.tuning.num("world.interact_reach_tiles"))
 	if f.is_empty():
 		return ""
 	var kind := str(f["kind"])
 	if kind == "job_spot":
 		return _t(str(s.jobs.spot_row(str(f["id"]))["verb"]))
 	if kind == "stove":
-		return _t("hint_x_cook") if s.structures.stove_lit(s.location) else _t("hint_x_light_stove")
+		return _t("hint_x_cook") if s.structures.stove_lit(s.place.building()) else _t("hint_x_light_stove")
 	if kind == "pantry":
 		return s.content.text("hint_x_pantry", {"n": s.food.ready_meals()})
 	return _t("hint_x_" + kind) if s.content.has("text", "hint_x_" + kind) else ""
@@ -152,13 +152,13 @@ func _x_inside(s: GameSession) -> String:
 
 func _x_park(s: GameSession, reach: float) -> String:
 	var lp := s.park.lost_party()
-	if not lp.is_empty() and s.outdoor_pos.distance_to(lp["pos"]) <= s.tuning.num("visitors.lost_find_reach_tiles"):
+	if not lp.is_empty() and s.place.park_pos().distance_to(lp["pos"]) <= s.tuning.num("visitors.lost_find_reach_tiles"):
 		return _t("hint_x_lost")
-	if s.park.badger_near(s.outdoor_pos, s.tuning.num("badgers.reach_tiles")) >= 0:
+	if s.park.badger_near(s.place.park_pos(), s.tuning.num("badgers.reach_tiles")) >= 0:
 		return _t("hint_x_badger")
 	if s.park_work.litter_in_reach().x >= 0:
 		return _t("hint_x_litter")
-	var gc := s.gate_camp.hint(s.outdoor_pos)
+	var gc := s.gate_camp.hint(s.place.park_pos())
 	if gc != "":
 		return gc
 	var th := s.park_work.thing_in_reach()
@@ -169,7 +169,7 @@ func _x_park(s: GameSession, reach: float) -> String:
 			"fire_ring":
 				return _t("hint_x_fire_ring") if int(s.park.things[th]["lit"]) <= 0 else ""
 		return ""
-	if s.structures.is_open("test_cabin") and s.outdoor_pos.distance_to(Vector2(s.park_work.rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
+	if s.structures.is_open("test_cabin") and s.place.park_pos().distance_to(Vector2(s.park_work.rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
 		return _t("hint_x_rent_sign")
 	var pad := s.park_work.pad_in_reach(reach)
 	if pad == "":
@@ -198,36 +198,36 @@ func use_hint(item: String = "") -> String:
 		return ""
 	var row := s.content.row("items", item)
 	var kind := str(row["kind"])
-	var front := s.ranger_tile() + s.facing_vector()
+	var front := s.place.park_tile() + s.facing_vector()
 	if kind == "food":
 		return _t("hint_c_drink" if Hands.is_drink(item) else "hint_c_eat")
 	if kind == "park_thing":
-		if s.is_indoors():
+		if s.place.in_building():
 			return _t("hint_c_outdoors")
 		var why := s.park.place_problem(front)
 		return _t("hint_c_put", {"item": s.content.item_name(item).to_lower()}) if why == "" else _t("hint_c_cant", {"why": _t(why)})
 	if kind == "placeable" and row.has("lays"):
 		return _t("hint_c_boardwalk") if boardwalk_ok(front) else _t("hint_c_boardwalk_where")
 	if kind == "placeable":
-		if s.is_indoors():
+		if s.place.in_building():
 			return _t("hint_c_outdoors")
 		var why := s.signs.place_problem(front, item)
 		return _t("hint_c_put", {"item": s.content.item_name(item).to_lower()}) if why == "" else _t("hint_c_cant", {"why": _t(why)})
 	if kind == "kit":
-		return _t("hint_c_kit") if s.is_indoors() else _t("hint_c_kit_where")
-	if item in ["axe", "hammer"] and not s.is_indoors():
-		var js := s.jobs.spot_in_reach(item, s.outdoor_pos, s.tuning.num("clearing.reach_tiles"))
+		return _t("hint_c_kit") if s.place.in_building() else _t("hint_c_kit_where")
+	if item in ["axe", "hammer"] and not s.place.in_building():
+		var js := s.jobs.spot_in_reach(item, s.place.park_pos(), s.tuning.num("clearing.reach_tiles"))
 		if js != "":
 			return _t(str(s.jobs.spot_row(js)["verb"]))
 	match item:
 		"hammer":
-			if not s.is_indoors() and s.regions.hum_stone_in_reach(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles")) >= 0:
+			if not s.place.in_building() and s.regions.hum_stone_in_reach(s.place.park_pos(), s.tuning.num("world.interact_reach_tiles")) >= 0:
 				return _t("hint_x_hum_stone")
 			return _hammer_hint(s, front)
 		"binoculars":
-			return "" if s.is_indoors() or s.in_town else _t("hint_c_binoculars_off" if s.wildlife.looking else "hint_c_binoculars")
+			return "" if s.place.in_building() or s.place.in_town() else _t("hint_c_binoculars_off" if s.wildlife.looking else "hint_c_binoculars")
 		"camera":
-			return "" if s.is_indoors() or s.in_town else _t("hint_c_camera")
+			return "" if s.place.in_building() or s.place.in_town() else _t("hint_c_camera")
 		"map":
 			var why := s.surveys._survey_conditions_ok()
 			return _t("hint_c_survey") if why == "" else _t("hint_c_cant", {"why": _t(why)})
@@ -242,16 +242,16 @@ func use_hint(item: String = "") -> String:
 		"firewood":
 			if s.park_work.fire_ring_in_reach().x >= 0:
 				return _t("hint_x_fire_ring")
-			if s.is_indoors() and not (s.interiors[s.location] as InteriorLayout).find("stove").is_empty():
+			if s.place.in_building() and not (s.interiors[s.place.building()] as InteriorLayout).find("stove").is_empty():
 				return _t("hint_x_light_stove")
 			return ""
 	if s.family_of(item) == "bedroll":
-		return _t("hint_c_camp") if not s.is_indoors() else _t("hint_c_outdoors")
+		return _t("hint_c_camp") if not s.place.in_building() else _t("hint_c_outdoors")
 	return ""
 
 
 func _hammer_hint(s: GameSession, front: Vector2i) -> String:
-	if not s.is_indoors():
+	if not s.place.in_building():
 		if s.signs.placed.has(front):
 			return _t("hint_c_take_down")
 		if s.camping.camp_in_reach():
@@ -269,7 +269,7 @@ func _hammer_hint(s: GameSession, front: Vector2i) -> String:
 
 func boardwalk_ok(t: Vector2i) -> bool:
 	var s: GameSession = _s.get_ref()
-	if s.is_indoors():
+	if s.place.in_building():
 		return false
 	var on: Array = s.tuning.value("trail.boardwalk_on")
 	return s.world.in_bounds(t) and not s.world.is_solid(t) and not s.land.boardwalk.has(t) and on.has(s.world.ground_at(t)) and s.forage.magic_at(t) == ""
@@ -279,13 +279,13 @@ func boardwalk_ok(t: Vector2i) -> bool:
 ## when the held item is not put anywhere.
 func aim() -> Dictionary:
 	var s: GameSession = _s.get_ref()
-	if s.is_indoors():
+	if s.place.in_building():
 		return {}
 	var item := s.selected_item()
 	if item == "":
 		return {}
 	var row := s.content.row("items", item)
-	var t := s.ranger_tile() + s.facing_vector()
+	var t := s.place.park_tile() + s.facing_vector()
 	match str(row["kind"]):
 		"placeable":
 			return {"tile": t, "ok": boardwalk_ok(t) if row.has("lays") else s.signs.place_problem(t, item) == ""}
@@ -306,10 +306,10 @@ func aim() -> Dictionary:
 func markers() -> Array[Vector2]:
 	var s: GameSession = _s.get_ref()
 	var out: Array[Vector2] = []
-	if s.is_indoors():
-		var layout: InteriorLayout = s.interiors[s.location]
+	if s.place.in_building():
+		var layout: InteriorLayout = s.interiors[s.place.building()]
 		for f: Dictionary in layout.furniture:
-			if _furniture_new(s, s.location, str(f["kind"])):
+			if _furniture_new(s, s.place.building(), str(f["kind"])):
 				var r := layout.furniture_rect(f)
 				out.append(Vector2(r.position.x + r.size.x / 2.0, r.position.y - 0.6))
 		return out

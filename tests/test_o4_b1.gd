@@ -93,12 +93,12 @@ func test_one_finder(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json")))
 	s.debug.set_time(15 * 60)
-	if not s.in_town:
+	if not s.place.in_town():
 		s.visit.enter_town()
 	s.visit.enter_town_room(Bookshop.PLACE)
 	s.town.place_everyone()
 	var at: Vector2 = s.shops.people_in(Bookshop.PLACE)["hester"]
-	s.interior_pos = at + Vector2(0, 1)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": at + Vector2(0, 1)})
 	t.equal(s.visit.town_person_in_reach(), "hester", "in the room, the finder finds Hester")
 
 

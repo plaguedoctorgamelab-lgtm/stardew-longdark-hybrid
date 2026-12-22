@@ -35,15 +35,15 @@ func sign_places() -> Array:
 	var rest := []
 	for r: Dictionary in content.rows("landmarks"):
 		if g.map.is_landmark_mapped(r["id"]) or found.has(r["id"]):
-			rest.append({"id": r["id"], "label": content.text(r["name"]), "d": g.outdoor_pos.distance_to(world.landmark_pos(r["id"]))})
+			rest.append({"id": r["id"], "label": content.text(r["name"]), "d": g.place.park_pos().distance_to(world.landmark_pos(r["id"]))})
 	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["d"]) < float(b["d"]))
 	for e: Dictionary in rest:
 		out.append({"id": e["id"], "label": e["label"]})
 	# #180: a place a sign standing nearby already names is not offered again.
-	var signed := _signed_near(g.ranger_tile())
+	var signed := _signed_near(g.place.park_tile())
 	out = out.filter(func(e: Dictionary) -> bool: return not signed.has(str(e["id"])))
 	# Each with the way it lies from here (tracker #54).
-	var t := g.ranger_tile()
+	var t := g.place.park_tile()
 	for e: Dictionary in out:
 		e["label"] = content.text("ui_sign_option", {"place": e["label"], "dir": content.text(sign_direction(t, str(e["id"])))})
 	return out
@@ -67,7 +67,7 @@ func sign_where_title() -> String:
 	for pl: String in ["ranger_station"] + Array(content.ids("landmarks")):
 		if pl != "ranger_station" and not g.map.is_landmark_mapped(pl):
 			continue
-		var d := g.outdoor_pos.distance_to(place_pos(pl))
+		var d := g.place.park_pos().distance_to(place_pos(pl))
 		if d < best:
 			best = d
 			here = station if pl == "ranger_station" else place_name(pl)
@@ -124,7 +124,7 @@ func place_problem(t: Vector2i, item: String) -> String:
 func place_tiles() -> Array[Vector2i]:
 	var f := g.facing_vector()
 	var side := Vector2i(f.y, f.x)
-	var me := g.ranger_tile()
+	var me := g.place.park_tile()
 	return [me + f, me + f + side, me + f - side, me + side, me - side]
 
 
@@ -144,7 +144,7 @@ func _place_tile(item: String) -> Dictionary:
 ## Starts putting up the held sign or marker on the faced tile (or one
 ## beside it). A sign asks which place it should name first.
 func begin_place() -> bool:
-	if g.is_indoors() or g.home_life._day_off_refuses():
+	if g.place.in_building() or g.home_life._day_off_refuses():
 		return false
 	var item := g.selected_item()
 	var pick := _place_tile(item)
@@ -207,15 +207,15 @@ func put_up(t: Vector2i, item: String, place_id: String) -> bool:
 
 ## A sign or marker in reach: the one in front, else the nearest.
 func placed_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
-	var front := g.ranger_tile() + g.facing_vector()
+	var front := g.place.park_tile() + g.facing_vector()
 	if placed.has(front):
 		return front
 	var best := Vector2i(-1, -1)
 	var best_d := tuning.num("signs.reach_tiles") + 0.5
 	for t: Vector2i in placed:
-		var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+		var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 		if d <= best_d:
 			best_d = d
 			best = t
@@ -269,11 +269,11 @@ func map_shows_placed(t: Vector2i) -> bool:
 
 ## A trail marker within reach counts as trail for the map marker at night.
 func near_marker() -> bool:
-	if g.is_indoors():
+	if g.place.in_building():
 		return false
 	var r := tuning.num("signs.marker_radius_tiles")
 	for t: Vector2i in placed:
-		if placed[t]["item"] == "trail_marker" and g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
+		if placed[t]["item"] == "trail_marker" and g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
 			return true
 	return false
 

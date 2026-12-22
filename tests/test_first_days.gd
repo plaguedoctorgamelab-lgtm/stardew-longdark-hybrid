@@ -69,8 +69,7 @@ func _chain(s: GameSession) -> void:
 
 
 func _survey_at(s: GameSession, p: Vector2) -> void:
-	s.location = ""
-	s.outdoor_pos = p
+	TestCase.put(s, p)
 	s.debug.set_time(12 * 60)
 	s.surveys.start_survey()
 	for i in 60:
@@ -228,7 +227,7 @@ func test_the_first_night_plays_once_and_waits_for_a_sleep(t: TestCase) -> void:
 	s.rest.collapse()
 	t.equal(plays[0], 0, "a collapse on night one doesn't play it")
 	t.check(not s.first.night_seen, "it waits")
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.rest.sleep()
 	t.equal(plays[0], 1, "the next sleep plays it")
 	t.check(s.first.night_seen, "seen")
@@ -250,7 +249,7 @@ func test_the_trace_is_on_the_sign(t: TestCase) -> void:
 	_sign(s)
 	t.equal(s.first.sign_sprite(), "obj_park_sign", "before the night")
 	s.first.night_due.connect(func() -> void: s.first.after_night())
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.rest.sleep()
 	t.equal(s.first.sign_sprite(), "obj_park_sign_moss", "the morning after")
 
@@ -260,7 +259,7 @@ func test_survey_the_gate_area(t: TestCase) -> void:
 	_chain(s)
 	t.check(not s.jobs.known.has("fd_survey"), "not on day 1")
 	s.first.night_due.connect(func() -> void: s.first.after_night())
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.rest.sleep()
 	s.jobs.morning(false)
 	t.check(s.jobs.is_active("fd_survey") and s.jobs.pinned == "fd_survey", "day 2 gives Survey the Gate Area, pinned")
@@ -319,15 +318,14 @@ func test_the_first_week_cap_holds_jobs_back(t: TestCase) -> void:
 func test_quitting_saves_exactly(t: TestCase) -> void:
 	var s := _fd()
 	_firewood(s)
-	s.location = ""
-	s.outdoor_pos = Vector2(40.3, 1441.7)
+	TestCase.put(s, Vector2(40.3, 1441.7))
 	s.debug.set_time(21 * 60 + 40)
 	s.selected_slot = 2
 	s.save_game()   # what quitting (pause menu or window) does
 	var s2 := TestCase.new_first_days_session()
 	s2.save_path = s.save_path
 	t.equal(s2.load_game(), "", "loads")
-	t.check(s2.outdoor_pos.distance_to(Vector2(40.3, 1441.7)) < 0.01, "the same spot, mid-walk")
+	t.check(s2.place.park_pos().distance_to(Vector2(40.3, 1441.7)) < 0.01, "the same spot, mid-walk")
 	t.equal(s2.clock.minute, s.clock.minute, "the same time (9:40 pm)")
 	t.equal(s2.current_weather(), s.current_weather(), "the same weather")
 	t.equal(s2.backpack.to_array(), s.backpack.to_array(), "the same pack")
@@ -357,13 +355,13 @@ func test_sleeping_saves_in_every_bed(t: TestCase) -> void:
 	var saves := [0]
 	s.saved.connect(func(_ok: bool) -> void: saves[0] += 1)
 	s.first.night_due.connect(func() -> void: s.first.after_night())
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.rest.sleep()
 	t.equal(saves[0], 1, "the station bed saves")
-	s.location = "test_cabin"
+	TestCase.put(s, {"map": "test_cabin"})
 	s.rest.sleep()
 	t.equal(saves[0], 2, "a cabin bed saves")
-	s.location = ""
+	TestCase.put(s, {"map": Place.PARK})
 	s.camping.camp = {"bed": Vector2i(30, 1444), "fire": Vector2i(31, 1444), "fire_minutes": 0}
 	s.camping.camp_sleep()
 	t.equal(saves[0], 3, "a bedroll camp saves")
@@ -399,12 +397,12 @@ func test_a_held_sites_notice_says_it_waits(t: TestCase) -> void:
 	var said := []
 	s.note_read.connect(func(x: String) -> void: said.append(x))
 	s.visit.leave_town()
-	s.outdoor_pos = s.regions.notice_pos("trout_pool") + Vector2(0, 1)
-	s.regions.interact(s.outdoor_pos, 1.2)
+	TestCase.put(s, s.regions.notice_pos("trout_pool") + Vector2(0, 1))
+	s.regions.interact(s.place.park_pos(), 1.2)
 	t.check(said.size() == 1 and str(said[0]).contains(s.content.text("rg_notice_held")), "the notice says the job waits for room")
 	s.jobs.debug_finish("open_cabin")
 	s.jobs.debug_finish("open_outlook")
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("open_trout_pool"), "slots free: the job arrives, after the one held before it")
-	s.regions.interact(s.outdoor_pos, 1.2)
+	s.regions.interact(s.place.park_pos(), 1.2)
 	t.check(said.size() == 2 and not str(said[1]).contains(s.content.text("rg_notice_held")), "and the notice no longer says it waits")

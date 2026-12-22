@@ -43,21 +43,21 @@ func _run() -> void:
 	s.debug.set_time(9 * 60)
 	s.favors.morning()
 	main.park_view.refresh() if "park_view" in main else null
-	s.outdoor_pos = s.visit.mailbox_pos() + Vector2(-1.0, 1.2)
+	TestCase.put(s, s.visit.mailbox_pos() + Vector2(-1.0, 1.2))
 	await _frames(10)
 	await _shot("1_mailbox")
-	s.outdoor_pos = s.visit.mailbox_pos() + Vector2(0, 0.6)
+	TestCase.put(s, s.visit.mailbox_pos() + Vector2(0, 0.6))
 	s.hands.interact()
 	await _shot("2_letter")
 	main._close_dialog(true)
 	s.visit.enter_town()
-	main._on_location_changed(s.location)
+	main.show_place()
 	var board := Vector2.ZERO
 	for o: Dictionary in s.town.objects:
 		if str(o.get("sprite", "")) == "town_notice_board":
 			board = Vector2(float(o["pos"][0]), float(o["pos"][1]))
-	s.town_pos = board + Vector2(0.5, 1.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": Place.TOWN, "pos": board + Vector2(0.5, 1.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _frames(6)
 	s.hands.interact()
 	await _shot("3_board")

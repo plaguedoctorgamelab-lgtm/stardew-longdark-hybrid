@@ -47,11 +47,11 @@ func _run() -> void:
 		for k: String in spots:
 			if t[1] == "night" and k not in ["main_street", "square", "houses"]:
 				continue
-			s.town_pos = spots[k]
+			TestCase.put(s, {"map": Place.TOWN, "pos": spots[k]})
 			await _shot("%s_%s" % [k, t[1]])
 	for se in [[1, "summer", 12 * 60], [2, "autumn", 12 * 60], [3, "winter", 21 * 60]]:
 		s.clock.season = se[0]
 		s.debug.set_time(se[2])
-		s.town_pos = Vector2(62, 31)
+		TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(62, 31)})
 		await _shot("main_street_%s" % se[1])
 	quit(0)

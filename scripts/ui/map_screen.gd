@@ -364,8 +364,8 @@ func zoom() -> float:
 
 
 func open() -> void:
-	_show_town(session.in_town)
-	if session.in_town:
+	_show_town(session.place.in_town())
+	if session.place.in_town():
 		title.text = session.content.text("map_town_title")
 		visible = true
 		town_plan.queue_redraw()
@@ -431,9 +431,9 @@ func _change_pos(ch: Dictionary) -> Vector2:
 
 
 func _ranger_map_pos() -> Vector2:
-	if session.is_indoors():
-		return session.door_front(session.location)
-	return session.outdoor_pos
+	if session.place.in_building():
+		return session.door_front(session.place.building())
+	return session.place.park_pos()
 
 
 ## Places the picture, labels and marker for the current pan and zoom.
@@ -795,9 +795,9 @@ func _draw_town_plan() -> void:
 		town_plan.draw_string_outline(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, 2, PAPER)
 		town_plan.draw_string(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, INK)
 	# The ranger: in a shop, at its door.
-	var p := session.town_pos
-	if session.in_town_room():
-		var b := t.building(session.town_inside)
+	var p := session.place.street_pos()
+	if session.place.in_town_room():
+		var b := t.building(session.place.town_room())
 		if not b.is_empty():
 			p = Vector2(float(b["door"][0]) + 0.5, float(b["door"][1]) + 0.5)
 	var rp := o + p * TOWN_PX

@@ -92,10 +92,10 @@ func test_a_site_opens_itself_when_found(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("open_trout_pool"), "found: its job is on the clipboard, from its notice")
 	s.visit.leave_town()
-	s.outdoor_pos = s.regions.notice_pos("trout_pool") + Vector2(0, 1)
+	TestCase.put(s, s.regions.notice_pos("trout_pool") + Vector2(0, 1))
 	var said := []
 	s.note_read.connect(func(x: String) -> void: said.append(x))
-	t.check(s.regions.interact(s.outdoor_pos, 1.2), "X at the notice post reads it")
+	t.check(s.regions.interact(s.place.park_pos(), 1.2), "X at the notice post reads it")
 	t.check(said.size() == 1 and str(said[0]).contains("TROUT POOL"), "the notice is the job's note")
 
 
@@ -115,15 +115,15 @@ func test_the_bird_log(t: TestCase) -> void:
 	s.visit.leave_town()
 	s.clock.minute = 600
 	var at := s.jobs.spot_pos("bird_blind_hide")
-	s.outdoor_pos = at + Vector2(0, 1)
-	t.check(not s.regions.interact(s.outdoor_pos, 1.2), "nothing to sit in before the hide is rebuilt")
+	TestCase.put(s, at + Vector2(0, 1))
+	t.check(not s.regions.interact(s.place.park_pos(), 1.2), "nothing to sit in before the hide is rebuilt")
 	s.jobs.spots_done["bird_blind_hide"] = true
 	s.sites.sites_found["bird_blind"] = true
 	s.map.mark_landmark("bird_blind")
 	for d in 5:
 		s.regions.hide_day = -1
 		s.clock.minute = 600
-		s.regions.interact(s.outdoor_pos, 1.2)
+		s.regions.interact(s.place.park_pos(), 1.2)
 	t.equal(s.far.fact("bird_log"), 5, "five days in the log")
 	t.check(s.far.site_settled("bird_blind"), "the log full: the site's settled")
 
@@ -281,7 +281,7 @@ func test_a_save_shut_in_an_area_wakes_at_the_station(t: TestCase) -> void:
 	d["ranger"]["outdoor_pos"] = [220.5, 900.5]
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
-	t.check(s2.outdoor_pos.distance_to(s2.world.spawn("station")) < 1.0, "the Hollowpine Woods aren't open: home")
+	t.check(s2.place.park_pos().distance_to(s2.world.spawn("station")) < 1.0, "the Hollowpine Woods aren't open: home")
 	t.check(s2.regions.walled_off(Vector2(220.5, 900.5)), "they're walled off")
 	t.check(not s2.regions.walled_off(Vector2(1200.5, 700.5)), "the far bank isn't: a visit, no jobs")
 	t.check(not s2.regions.walled_off(Vector2(754.5, 850.5)), "the logging camp is the meadows' now")
@@ -318,7 +318,7 @@ func test_x_on_the_map_marker_maps_each_new_site(t: TestCase) -> void:
 			for k in steps.size():
 				if str(steps[k]["kind"]) == "map":
 					i = k
-			s.outdoor_pos = s.jobs.step_pos(job, i)
+			TestCase.put(s, s.jobs.step_pos(job, i))
 			s.hands.interact()
 			var lm := str(s.content.row("sites", id)["landmark"])
 			t.check(s.map.is_landmark_mapped(lm), "%s (%s): X on the map marker maps it" % [id, "rainy night" if night else "day"])
@@ -342,17 +342,17 @@ func test_the_stones_dont_take_the_map_press(t: TestCase) -> void:
 	var wrong := 0
 	for dy in range(-3, 4):
 		for dx in range(-3, 4):
-			s.outdoor_pos = c + Vector2(dx, dy) * 0.5
-			if s.hands.bare_site_in_reach(reach) != "hum_stones" or s.regions.hum_stone_in_reach(s.outdoor_pos, reach) < 0:
+			TestCase.put(s, c + Vector2(dx, dy) * 0.5)
+			if s.hands.bare_site_in_reach(reach) != "hum_stones" or s.regions.hum_stone_in_reach(s.place.park_pos(), reach) < 0:
 				continue
 			tried += 1
 			if s.guide.x_hint() not in [s.content.text("hint_x_map"), s.content.text("hint_x_read_notice")]:
 				wrong += 1
 	t.check(tried > 5, "places with a stone and the site both in reach: %d" % tried)
 	t.equal(wrong, 0, "the prompt says map it at every one")
-	s.outdoor_pos = Vector2(94.1, 1412.9)   # Mark's place in #197: the post is nearer than the site
+	TestCase.put(s, Vector2(94.1, 1412.9))   # Mark's place in #197: the post is nearer than the site
 	t.check(s.guide.x_hint() == s.content.text("hint_x_read_notice"), "nearer the post: the prompt says read it")
-	s.outdoor_pos = Vector2(98.0, 1411.6)   # inside the ring, stone 3 in reach
+	TestCase.put(s, Vector2(98.0, 1411.6))   # inside the ring, stone 3 in reach
 	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("hum_stones"), "X there maps the stones")
 	t.equal(s.regions.hum_next, 0, "and strikes none")

@@ -82,7 +82,7 @@ func _run() -> void:
 	s.town.friendship["bev"] = 300
 	s.visit.enter_town_room("gifts")
 	s.town.place_everyone()
-	s.interior_pos = Vector2(5.5, 5.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(5.5, 5.5)})
 	s.talking._talk_to("bev")
 	await _shot("5_talk_menu")
 	_clear()
@@ -97,8 +97,8 @@ func _run() -> void:
 	s.jobs.add("lyle_parcel", "mail")
 	s.visit.enter_town_room("town_hall")
 	s.town.place_everyone()
-	s.interior_pos = Vector2(3.5, 6.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(3.5, 6.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("8_dots_counter")
 	_clear()
 	s.visit.leave_town_room()

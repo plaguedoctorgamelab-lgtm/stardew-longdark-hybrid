@@ -46,6 +46,6 @@ func _run() -> void:
 		for k: String in spots:
 			if t[1] == "night" and k not in ["main_street", "square"]:
 				continue
-			s.town_pos = spots[k]
+			TestCase.put(s, {"map": Place.TOWN, "pos": spots[k]})
 			await _shot("%s_%s" % [k, t[1]])
 	quit(0)

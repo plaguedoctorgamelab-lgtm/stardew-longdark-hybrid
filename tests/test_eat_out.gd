@@ -10,7 +10,7 @@ func _in(t: TestCase, place: String, minute: int) -> GameSession:
 	s.debug.set_time(minute)
 	s.visit.enter_town()
 	s.visit.enter_town_room(place)
-	t.equal(s.town_inside, place, "in " + place)
+	t.equal(s.place.town_room(), place, "in " + place)
 	return s
 
 

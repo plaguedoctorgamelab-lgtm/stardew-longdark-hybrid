@@ -30,7 +30,7 @@ func test_the_ford_sign_gives_no_second_sign(t: TestCase) -> void:
 func test_x_at_the_old_bench_uses_the_hammer(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var said := _said(s)
-	s.outdoor_pos = s.jobs.spot_pos("old_bench") + Vector2(0, 1)
+	TestCase.put(s, s.jobs.spot_pos("old_bench") + Vector2(0, 1))
 	s.backpack.remove("hammer", s.backpack.count("hammer"))
 	t.check(s.guide.x_hint().contains(s.content.item_name("hammer").to_lower()), "#48: the hint names the hammer: %s" % s.guide.x_hint())
 	s.hands.interact()
@@ -46,9 +46,9 @@ func test_the_hammer_takes_down_a_cairn_beside_it(t: TestCase) -> void:
 	s.backpack.add("hammer", 1)
 	s.backpack.add("cairn", 1)
 	s.debug.teleport("fork")
-	var front := s.ranger_tile() + s.facing_vector()
+	var front := s.place.park_tile() + s.facing_vector()
 	# A cairn beside the ranger, not in front (tracker #56).
-	var side := s.ranger_tile() + Vector2i(1, 0) if front != s.ranger_tile() + Vector2i(1, 0) else s.ranger_tile() + Vector2i(-1, 0)
+	var side := s.place.park_tile() + Vector2i(1, 0) if front != s.place.park_tile() + Vector2i(1, 0) else s.place.park_tile() + Vector2i(-1, 0)
 	t.check(s.debug.put_up(side, "cairn"), "a cairn goes up beside the ranger")
 	var before := s.backpack.count("cairn")
 	t.check(bool(s.hands.hammer().get("ok", false)), "#56: the hammer takes it down")
@@ -62,11 +62,11 @@ func test_the_booked_cabin_chest_opens(t: TestCase) -> void:
 	s.park.booked_by = "the Testers"
 	s.park.booked_day = s.park.today()
 	t.check(s.park_work.bed_taken("test_cabin"), "the cabin is booked")
-	s.location = "test_cabin"
+	TestCase.put(s, {"map": "test_cabin"})
 	var lay: InteriorLayout = s.interiors["test_cabin"]
 	for f: Dictionary in lay.furniture:
 		if str(f["kind"]) == "chest":
-			s.interior_pos = Vector2(f["pos"][0], f["pos"][1]) + Vector2(0.5, 1.5)
+			TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(f["pos"][0], f["pos"][1]) + Vector2(0.5, 1.5)})
 	s.hands._interact_inside()
 	t.check(not opened.is_empty(), "#57: the chest opens while guests have the cabin")
 

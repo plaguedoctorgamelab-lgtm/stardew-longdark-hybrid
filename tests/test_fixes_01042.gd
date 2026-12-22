@@ -48,7 +48,7 @@ func test_heart_scene_waits_after_spend(t: TestCase) -> void:
 	s.ledger.plans.clear()
 	s.visit.enter_town()
 	var p: Vector2i = s.town.places["quill_cobweb"]
-	s.town_pos = Vector2(p) + Vector2(0.5, 0.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(p) + Vector2(0.5, 0.5)})
 	var before := s.life.due()
 	s.talking.spent["hester"] = s.clock.absolute_day()
 	var after := s.life.due()

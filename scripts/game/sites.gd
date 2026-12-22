@@ -45,7 +45,7 @@ func site_door(site_id: String) -> Vector2:
 
 
 func _look_for_sites() -> void:
-	if g.is_indoors():
+	if g.place.in_building():
 		return
 	var r := tuning.num("sites.find_radius_tiles")
 	for row: Dictionary in content.rows("sites"):
@@ -54,7 +54,7 @@ func _look_for_sites() -> void:
 		# of reach from any shore (tracker #26).
 		if sites_found.has(id):
 			continue
-		if g.outdoor_pos.distance_to(site_pos(id)) <= r or g.outdoor_pos.distance_to(site_door(id)) <= r:
+		if g.place.park_pos().distance_to(site_pos(id)) <= r or g.place.park_pos().distance_to(site_door(id)) <= r:
 			sites_found[id] = true
 			g.jobs.mark_dirty()
 
@@ -312,7 +312,7 @@ func _auto_open_sites() -> void:
 ## A supply crate in reach hands the ranger what a building's next repair
 ## step needs, when the pack alone falls short.
 func _crate_to_pack_for(sid: String) -> void:
-	var near := g.park.crates_near(g.outdoor_pos, tuning.num("site_jobs.crate_reach_tiles"))
+	var near := g.park.crates_near(g.place.park_pos(), tuning.num("site_jobs.crate_reach_tiles"))
 	if near.is_empty() or g.structures.choose_step(sid, g.backpack) != "":
 		return
 	for st: Dictionary in g.structures.row(sid)["repair_steps"]:
@@ -345,7 +345,7 @@ func _crate_to_pack_for(sid: String) -> void:
 ## #172: the station always; every place in the area the ranger is in; and in
 ## each other area only the place nearest the station.
 func _travel_short_list(opts: Array, places: Dictionary) -> Array:
-	var here := g.regions.area_at(g.outdoor_pos)
+	var here := g.regions.area_at(g.place.park_pos())
 	var home: Vector2 = places.get("ranger_station", g.door_front("ranger_station"))
 	var best := {}   # area -> option
 	var out := []

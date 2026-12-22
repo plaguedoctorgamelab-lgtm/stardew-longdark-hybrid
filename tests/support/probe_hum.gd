@@ -33,9 +33,9 @@ func _run() -> void:
 	s.message.connect(func(t: String) -> void: print("MSG  ", t))
 	s.note_read.connect(func(t: String) -> void: print("NOTE ", t.left(200)))
 	print("weather ", s.current_weather(), " phase ", s.wildlife.phase(), " humming ", s.regions.humming())
-	print("pos ", s.outdoor_pos, " reach ", s.tuning.num("world.interact_reach_tiles"))
+	print("pos ", s.place.park_pos(), " reach ", s.tuning.num("world.interact_reach_tiles"))
 	for k in 5:
-		print("stone ", k, " at ", s.regions._hum_pos("hum_stones", k), " d=", s.outdoor_pos.distance_to(s.regions._hum_pos("hum_stones", k)))
+		print("stone ", k, " at ", s.regions._hum_pos("hum_stones", k), " d=", s.place.park_pos().distance_to(s.regions._hum_pos("hum_stones", k)))
 	print("hint: ", main.has_method("x_hint"))
 	print("--- X at report pos")
 	s.hands.interact()
@@ -43,12 +43,12 @@ func _run() -> void:
 	print("--- X beside each stone")
 	for k in 5:
 		var hp: Vector2 = s.regions._hum_pos("hum_stones", k)
-		s.outdoor_pos = hp + Vector2(0, 1.0)
-		print("stone ", k, " at ", s.outdoor_pos)
+		TestCase.put(s, hp + Vector2(0, 1.0))
+		print("stone ", k, " at ", s.place.park_pos())
 		s.hands.interact()
 		await _frames(2)
 	print("--- hammer beside stone 1 (by the post)")
-	s.outdoor_pos = s.regions._hum_pos("hum_stones", 1) + Vector2(0, 1.0)
+	TestCase.put(s, s.regions._hum_pos("hum_stones", 1) + Vector2(0, 1.0))
 	print("x hint: ", s.guide.x_hint())
 	var slot := -1
 	for i in s.backpack.size():

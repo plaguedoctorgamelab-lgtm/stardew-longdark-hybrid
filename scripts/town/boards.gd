@@ -125,7 +125,7 @@ func _not_for_you(person: String, item: String) -> String:
 ## notes from the last ranger pinned up here. A note can add rumors: rough
 ## circles on the map around places not yet found.
 func read_note_board() -> String:
-	var here := g.location if g.is_indoors() else "ranger_station"
+	var here := g.place.building() if g.place.in_building() else "ranger_station"
 	var texts: PackedStringArray = []
 	var heard := false
 	for n: Dictionary in content.rows("notes"):

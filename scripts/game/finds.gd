@@ -50,7 +50,7 @@ func discover(find_id: String) -> bool:
 
 ## Hidden things noticed by being in the right place at the right time.
 func _watch_for_finds() -> void:
-	if g.is_indoors():
+	if g.place.in_building():
 		return
 	for row: Dictionary in content.rows("spoiler_finds"):
 		if not row.has("when") or finds_found.has(row["id"]):
@@ -60,7 +60,7 @@ func _watch_for_finds() -> void:
 			continue
 		if g.current_weather() != str(w["weather"]):
 			continue
-		if g.outdoor_pos.distance_to(world.landmark_pos(w["landmark"])) <= float(w["within"]):
+		if g.place.park_pos().distance_to(world.landmark_pos(w["landmark"])) <= float(w["within"]):
 			discover(row["id"])
 
 

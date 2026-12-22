@@ -30,15 +30,15 @@ func _run() -> void:
 	s.message.connect(func(t: String) -> void: print("MSG  ", t))
 	s.townsperson_spoke.connect(func(t: Dictionary) -> void: print("SAYS ", t.get("person", ""), ": ", t.get("text", "")))
 	s.choice_requested.connect(func(k: String, t: String, o: Array) -> void: print("ROW  ", k))
-	print("clock ", s.clock.time_text(), " in_town ", s.in_town, " inside ", s.town_inside)
-	if not s.in_town:
+	print("clock ", s.clock.time_text(), " in_town ", s.place.in_town(), " inside ", s.place.town_room())
+	if not s.place.in_town():
 		s.visit.enter_town()
 	s.visit.enter_town_room(room)
-	s.interior_pos = Vector2(rep["pos"][0], rep["pos"][1])
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(rep["pos"][0], rep["pos"][1])})
 	for step in 12:
 		for i in 60:
 			await process_frame
 		var here := s.shops.people_in(room)
 		var bev: Dictionary = s.town.people.get("bev", {})
-		print(s.clock.time_text(), " people_in: ", here, "  near: '", s.town.person_near(s.interior_pos, s.tuning.num("town.room_talk_reach_tiles"), room), "'  bev goal=", bev.get("goal", ""), " path=", (bev.get("path", []) as Array).size())
+		print(s.clock.time_text(), " people_in: ", here, "  near: '", s.town.person_near(s.place.pos(), s.tuning.num("town.room_talk_reach_tiles"), room), "'  bev goal=", bev.get("goal", ""), " path=", (bev.get("path", []) as Array).size())
 	quit(0)

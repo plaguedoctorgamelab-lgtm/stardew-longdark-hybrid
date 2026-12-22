@@ -20,7 +20,7 @@ func test_a_place_signed_here_is_not_offered_again(t: TestCase) -> void:
 	s.new_game()
 	var signs := _signs(s)
 	t.check(_ids(signs.call("sign_places")).has("ranger_station"), "the station is offered at first")
-	var here := s.ranger_tile()
+	var here := s.place.park_tile()
 	s.backpack.add("trail_sign", 1)
 	var tile := Vector2i(-1, -1)
 	for c: Vector2i in signs.call("place_tiles"):
@@ -38,6 +38,6 @@ func test_a_sign_far_away_does_not_count(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.new_game()
 	var signs := _signs(s)
-	var far := s.ranger_tile() + Vector2i(s.tuning.integer("signs.same_place_tiles") + 10, 0)
+	var far := s.place.park_tile() + Vector2i(s.tuning.integer("signs.same_place_tiles") + 10, 0)
 	(signs.get("placed") as Dictionary)[far] = {"item": "trail_sign", "place": "ranger_station"}
 	t.check(_ids(signs.call("sign_places")).has("ranger_station"), "a sign elsewhere leaves the station offered")

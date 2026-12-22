@@ -31,10 +31,10 @@ func _shot(name: String) -> void:
 
 
 func _out(s: GameSession, at: Vector2) -> void:
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
-		main._on_location_changed(s.location)
-	s.outdoor_pos = at
+		main.show_place()
+	TestCase.put(s, at)
 	main.world_view.update_chunks(true)
 
 
@@ -51,8 +51,8 @@ func _run() -> void:
 	for id in ["station_papers", "station_shelf", "station_boots"]:
 		s.jobs.work_spot(id)
 	s.enter_building("ranger_station")
-	main._on_location_changed(s.location)
-	s.interior_pos = Vector2(6.5, 7.5)
+	main.show_place()
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(6.5, 7.5)})
 	main.dialog.visible = false
 	await _shot("1_station_day")
 	s.debug.set_time(22 * 60)

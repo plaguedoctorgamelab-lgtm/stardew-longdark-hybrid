@@ -26,7 +26,7 @@ func _shot(name: String) -> void:
 
 
 func _go(s: GameSession, at: Vector2) -> void:
-	s.outdoor_pos = at
+	TestCase.put(s, at)
 	main.world_view.reset_chunks()
 	for i in 20:
 		await process_frame
@@ -69,12 +69,12 @@ func _run() -> void:
 	await _shot("halt_railcar_built")
 	await _go(s, s.park.crate_pos("hollowpine_halt") + Vector2(0, 1))
 	await _shot("supply_crate")
-	s.outdoor_pos = s.vehicles.railcar_pos
+	TestCase.put(s, s.vehicles.railcar_pos)
 	s.vehicles.board("railcar")
-	s.outdoor_pos = car + Vector2(40, 0)
-	while not s.vehicles.is_rail(s.ranger_tile()):
-		s.outdoor_pos += Vector2(0, 1)
+	TestCase.put(s, car + Vector2(40, 0))
+	while not s.vehicles.is_rail(s.place.park_tile()):
+		TestCase.put(s, s.place.park_pos() + Vector2(0, 1))
 	s.vehicles.update()
-	await _go(s, s.outdoor_pos)
+	await _go(s, s.place.park_pos())
 	await _shot("railcar_on_the_line")
 	quit(0)

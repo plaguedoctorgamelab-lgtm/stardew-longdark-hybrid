@@ -21,7 +21,7 @@ func _stand_next_to(s: GameSession, t: Vector2i) -> bool:
 				best = p
 	if best.x < 0:
 		return false
-	s.outdoor_pos = best
+	TestCase.put(s, best)
 	return true
 
 
@@ -60,7 +60,7 @@ func test_stakes(t: TestCase) -> void:
 						if stake.x < 0 and str(o[2]) == "survey_stake":
 							stake = Vector2i(cx, cy) * s.world.chunk_size + Vector2i(int(o[0]), int(o[1]))
 	t.check(stake.x >= 0, "a survey stake near the pond")
-	s.outdoor_pos = Vector2(stake) + Vector2(0.5, 1.5)
+	TestCase.put(s, Vector2(stake) + Vector2(0.5, 1.5))
 	s.hands.interact()
 	t.check(s.finds.finds_found.has("survey_stakes"), "the first stake touched is noticed")
 
@@ -86,11 +86,13 @@ func test_cache_tin_gives_once(t: TestCase) -> void:
 func test_dawn_moment(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var w: Dictionary = s.content.row("spoiler_finds", "dawn_ripple")["when"]
-	s.outdoor_pos = s.world.landmark_pos(w["landmark"]) + Vector2(0, float(w["within"]) - 2.0)
-	while s.world.is_solid(Vector2i(s.outdoor_pos)):
-		s.outdoor_pos.y += 1.0
+	# The fog first: arriving looks for the moment at once.
 	s.debug.force_weather("fog")
 	s.debug.set_time(int(w["from"]))
+	var by: Vector2 = s.world.landmark_pos(w["landmark"]) + Vector2(0, float(w["within"]) - 2.0)
+	while s.world.is_solid(Vector2i(by)):
+		by.y += 1.0
+	TestCase.put(s, by)
 	s.clock.advance_step()
 	t.check(not s.finds.finds_found.has("dawn_ripple"), "not in fog")
 	s.debug.set_time(12 * 60)
@@ -128,8 +130,8 @@ func test_tower_things(t: TestCase) -> void:
 	s.enter_building("static_tower")
 	var layout: InteriorLayout = s.interiors["static_tower"]
 	var r := layout.furniture_rect(layout.find("find"))
-	s.interior_pos = Vector2(r.position.x + 0.5, r.position.y - 0.5)
-	s.facing = GameSession.FACING_DOWN
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.position.x + 0.5, r.position.y - 0.5)})
+	s.place.turn(GameSession.FACING_DOWN)
 	s.hands.interact()
 	t.check(s.finds.finds_found.has("lookout_log"), "the log on the desk")
 	var chest: Inventory = s.structures.chests["static_tower"]

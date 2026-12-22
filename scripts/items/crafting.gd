@@ -44,16 +44,16 @@ func recipes_at(station: String) -> Array:
 
 ## In a building with a workbench (the station's, or one set up from a kit).
 func at_workbench() -> bool:
-	return g.is_indoors() and not (g.interiors[g.location] as InteriorLayout).find("workbench").is_empty()
+	return g.place.in_building() and not (g.interiors[g.place.building()] as InteriorLayout).find("workbench").is_empty()
 
 
 ## The building's chest, when its things count for making: at a workbench or a
 ## lit stove inside that building. Otherwise null.
 func craft_chest() -> Inventory:
-	if not g.is_indoors() or not g.structures.chests.has(g.location):
+	if not g.place.in_building() or not g.structures.chests.has(g.place.building()):
 		return null
 	if at_workbench() or can_cook_here():
-		return g.structures.chests[g.location]
+		return g.structures.chests[g.place.building()]
 	return null
 
 
@@ -63,9 +63,9 @@ func craft_chest() -> Inventory:
 func bench_box() -> Inventory:
 	if not at_workbench():
 		return null
-	if not bench_boxes.has(g.location):
-		bench_boxes[g.location] = Inventory.new(content, tuning.integer("storage.bench_slots"))
-	return bench_boxes[g.location]
+	if not bench_boxes.has(g.place.building()):
+		bench_boxes[g.place.building()] = Inventory.new(content, tuning.integer("storage.bench_slots"))
+	return bench_boxes[g.place.building()]
 
 
 ## Every container in reach while inside a building (Talking and Favors
@@ -73,26 +73,26 @@ func bench_box() -> Inventory:
 ## the ranger stands in the room. Outdoors, none.
 func stores_in_reach() -> Array[Inventory]:
 	var out: Array[Inventory] = []
-	if g.in_town:
+	if g.place.in_town():
 		return out
 	# Site Jobs Rework: outdoors, a site's supply crate nearby is at hand.
-	if not g.is_indoors():
-		for inv: Inventory in g.park.crates_near(g.outdoor_pos, tuning.num("site_jobs.crate_reach_tiles")).values():
+	if not g.place.in_building():
+		for inv: Inventory in g.park.crates_near(g.place.park_pos(), tuning.num("site_jobs.crate_reach_tiles")).values():
 			out.append(inv)
 		return out
-	if g.structures.chests.has(g.location):
-		out.append(g.structures.chests[g.location])
-	var layout: InteriorLayout = g.interiors.get(g.location, null)
+	if g.structures.chests.has(g.place.building()):
+		out.append(g.structures.chests[g.place.building()])
+	var layout: InteriorLayout = g.interiors.get(g.place.building(), null)
 	if layout != null:
 		for f: Dictionary in layout.furniture:
 			if f.has("store") and g.structures.chests.has(str(f["store"])) and not out.has(g.structures.chests[str(f["store"])]):
 				out.append(g.structures.chests[str(f["store"])])
-	if bench_boxes.has(g.location):
-		out.append(bench_boxes[g.location])
-	if g.structures.shelves.has(g.location):
-		out.append(g.structures.shelves[g.location])
+	if bench_boxes.has(g.place.building()):
+		out.append(bench_boxes[g.place.building()])
+	if g.structures.shelves.has(g.place.building()):
+		out.append(g.structures.shelves[g.place.building()])
 	# More Food: the station's pantry, wherever the ranger stands inside.
-	if g.location == Home.STATION:
+	if g.place.building() == Home.STATION:
 		out.append(g.home.pantry)
 	return out
 
@@ -137,7 +137,7 @@ func _take(item: String, n: int) -> void:
 	var left := n
 	var from: Array = [g.backpack, bench_box()]
 	# More Food: cooking in the station uses the pantry first.
-	if g.location == Home.STATION:
+	if g.place.building() == Home.STATION:
 		from.push_front(g.home.pantry)
 	from.append_array(stores_in_reach())
 	for inv: Inventory in from:
@@ -406,25 +406,25 @@ func choose_recipe(option_id: String) -> bool:
 	if option_id.begins_with("#") and option_id != "#firewood":
 		return false
 	if option_id == "#firewood":
-		return g.hands.feed_stove() if g.is_indoors() else g.camping.feed_campfire()
+		return g.hands.feed_stove() if g.place.in_building() else g.camping.feed_campfire()
 	return craft(option_id)
 
 
 ## Sets up a workbench kit inside a repaired cabin or tower that has none.
 func set_up_kit() -> bool:
-	var ok := g.is_indoors() and g.structures.is_open(g.location) and ["cabin", "tower"].has(str(content.row("structures", g.location)["kind"]))
+	var ok := g.place.in_building() and g.structures.is_open(g.place.building()) and ["cabin", "tower"].has(str(content.row("structures", g.place.building())["kind"]))
 	if ok:
-		var layout: InteriorLayout = g.interiors[g.location]
+		var layout: InteriorLayout = g.interiors[g.place.building()]
 		ok = g.backpack.has("workbench_kit") and layout.set_up_workbench()
 		if ok:
 			var spot := layout.furniture_rect(layout.find("workbench"))
-			if spot.has_point(Vector2i(floori(g.interior_pos.x), floori(g.interior_pos.y))):
-				g.place.travel({"map": g.location, "door": "main"}, "kit")
+			if spot.has_point(Vector2i(floori(g.place.pos().x), floori(g.place.pos().y))):
+				g.place.travel({"map": g.place.building(), "door": "main"}, "kit")
 	if not ok:
 		g.tell(content.text("msg_kit_bad_place"))
 		return false
 	g.backpack.remove("workbench_kit", 1)
-	kits_set[g.location] = true
+	kits_set[g.place.building()] = true
 	g.room_changed()
 	g.tell(content.text("msg_kit_set_up"))
 	return true
@@ -442,16 +442,16 @@ func _set_kits(kits: Dictionary) -> void:
 ## Cooking needs a lit stove indoors or a lit camp fire outdoors.
 func can_cook_here() -> bool:
 	# The kitchen's range cooks without a fire (Phase 4b).
-	if g.location == Home.STATION and g.home.has("kitchen"):
-		var lay: InteriorLayout = g.interiors[g.location]
+	if g.place.building() == Home.STATION and g.home.has("kitchen"):
+		var lay: InteriorLayout = g.interiors[g.place.building()]
 		var r := lay.find("range")
 		if not r.is_empty():
 			var rr := lay.furniture_rect(r)
-			var c := Vector2(clampf(g.interior_pos.x, rr.position.x, rr.end.x), clampf(g.interior_pos.y, rr.position.y, rr.end.y))
-			if c.distance_to(g.interior_pos) <= tuning.num("world.interact_reach_tiles") + 0.5:
+			var c := Vector2(clampf(g.place.pos().x, rr.position.x, rr.end.x), clampf(g.place.pos().y, rr.position.y, rr.end.y))
+			if c.distance_to(g.place.pos()) <= tuning.num("world.interact_reach_tiles") + 0.5:
 				return true
-	if g.is_indoors():
-		return g.structures.stove_minutes.has(g.location) and g.structures.stove_lit(g.location)
+	if g.place.in_building():
+		return g.structures.stove_minutes.has(g.place.building()) and g.structures.stove_lit(g.place.building())
 	return g.camping.near_lit_fire()
 
 

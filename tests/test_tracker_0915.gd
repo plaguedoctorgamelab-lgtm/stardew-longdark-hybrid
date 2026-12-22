@@ -29,7 +29,7 @@ func test_bare_sites_map_at_spot_or_landmark(t: TestCase) -> void:
 			if s.map.is_landmark_mapped(str(r["landmark"])):
 				continue
 			var at := s.sites.site_door(id) if where == "spot" else s.sites.site_pos(id)
-			s.outdoor_pos = _free_near(s, at)
+			TestCase.put(s, _free_near(s, at))
 			s.sites.sites_found[id] = true
 			s.hands.interact()
 			t.check(s.map.is_landmark_mapped(str(r["landmark"])), "%s maps with X by its %s" % [id, where])
@@ -41,7 +41,7 @@ func test_the_landing_is_declared_open_by_its_clearing(t: TestCase) -> void:
 	for step in GameSession.SITE_STEPS:
 		s.debug.site_step("river_landing", step, true)
 	s.sites.sites_found["river_landing"] = true
-	s.outdoor_pos = _free_near(s, s.sites.site_pos("river_landing"))
+	TestCase.put(s, _free_near(s, s.sites.site_pos("river_landing")))
 	var asked: Array = []
 	s.confirm_requested.connect(func(k: String, _m: String) -> void: asked.append(k))
 	s.hands.interact()
@@ -63,8 +63,8 @@ func test_lantern_night_starts_in_the_square(t: TestCase) -> void:
 	s.message.connect(func(m: String) -> void: said.append(m))
 	# Walk from the gate to the square's middle.
 	var to := Vector2(35.5, 35.5)
-	while s.town_pos.distance_to(to) > 0.5:
-		s.town_pos = s.town_pos.move_toward(to, 0.5)
+	while s.place.street_pos().distance_to(to) > 0.5:
+		TestCase.put(s, {"map": Place.TOWN, "pos": s.place.street_pos().move_toward(to, 0.5)})
 		s.process(0.1)
 	for i in 400:
 		s.process(1.0)
@@ -72,12 +72,12 @@ func test_lantern_night_starts_in_the_square(t: TestCase) -> void:
 			break
 	t.equal(s.festivals.active, "lantern_night", "it starts at seven in the square")
 	# #79: a step out of the square asks, and staying keeps it on.
-	s.town_pos = Vector2(47.5, 35.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(47.5, 35.5)})
 	s.process(0.1)
 	t.equal(s.pending_confirm, "fest_leave", "a step out asks first")
 	s.answer_confirm(false)
 	t.equal(s.festivals.active, "lantern_night", "staying keeps it on")
-	t.check(s.festivals.in_area("lantern_night", s.town_pos), "back in the square")
+	t.check(s.festivals.in_area("lantern_night", s.place.street_pos()), "back in the square")
 
 
 ## #80: the broken cart has an arrow over it while its job wants it fixed.
@@ -109,8 +109,8 @@ func test_firewood_with_a_full_pack_lands_on_the_ground(t: TestCase) -> void:
 		for x in range(120, 200):
 			var tile := w.r1(x, y)
 			if tree.x < 0 and w.object_at(tile) in ["tree_pine", "tree_fir", "tree_oak"] and not w.is_solid(tile + Vector2i(-1, 0)):
-				s.outdoor_pos = Vector2(tile.x - 0.5, tile.y + 0.5)
-				s.facing = GameSession.FACING_RIGHT
+				TestCase.put(s, Vector2(tile.x - 0.5, tile.y + 0.5))
+				s.place.turn(GameSession.FACING_RIGHT)
 				tree = tile
 	s.debug.add_item("axe")
 	for id: String in s.content.ids("items"):
@@ -118,8 +118,8 @@ func test_firewood_with_a_full_pack_lands_on_the_ground(t: TestCase) -> void:
 	t.equal(s.backpack.add("firewood", 1), 1, "the pack is full")
 	var res := s.land.chop()
 	t.check(res.get("ok", false), "the tree is felled")
-	t.check(s.ground.piles.has(s.ranger_tile()), "a pile at your feet")
-	t.check((s.ground.piles[s.ranger_tile()] as Inventory).count("firewood") > 0, "of firewood")
+	t.check(s.ground.piles.has(s.place.park_tile()), "a pile at your feet")
+	t.check((s.ground.piles[s.place.park_tile()] as Inventory).count("firewood") > 0, "of firewood")
 
 
 ## #78: litter never lands by a door, where X opens the door instead.

@@ -17,8 +17,7 @@ func _full() -> GameSession:
 
 func _inside(s: GameSession, minute: int) -> void:
 	s.clock.minute = minute
-	s.in_town = true
-	s.town_inside = P
+	TestCase.put(s, {"map": P})
 	s.park.money.wallet = 5000
 
 

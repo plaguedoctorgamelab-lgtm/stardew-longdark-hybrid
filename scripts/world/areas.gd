@@ -80,9 +80,9 @@ func name_of(area: String) -> String:
 ## Returns the area to announce, or "".
 func update() -> String:
 	var g := s()
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		return ""
-	var a := area_at(g.outdoor_pos)
+	var a := area_at(g.place.park_pos())
 	if a == current:
 		return ""
 	var was := current

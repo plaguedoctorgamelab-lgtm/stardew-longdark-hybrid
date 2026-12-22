@@ -177,10 +177,10 @@ func test_party_record_unchanged_by_being_drawn(t: TestCase) -> void:
 	var root := Node2D.new()
 	var view := ParkView.new()
 	view.setup(s, root)
-	s.outdoor_pos = p["pos"]
+	TestCase.put(s, p["pos"])
 	view._draw_people()
 	t.check(view._people.size() > 0, "drawn as characters near the ranger")
-	s.outdoor_pos = Vector2(p["pos"]) + Vector2(200, 0)
+	TestCase.put(s, Vector2(p["pos"]) + Vector2(200, 0))
 	view._draw_people()
 	t.equal(view._people.size(), 0, "a record again when the ranger is far")
 	t.equal(JSON.stringify(s.park.to_dict()["parties"]), before, "position, plans, trash and mood kept")

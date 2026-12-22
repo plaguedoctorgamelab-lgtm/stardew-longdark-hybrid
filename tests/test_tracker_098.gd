@@ -20,7 +20,7 @@ func test_animal_nudge(t: TestCase) -> void:
 	s.wildlife.update(0.1)
 	t.check(not s.wildlife.animals.is_empty(), "animals out")
 	var a: Dictionary = s.wildlife.animals[0]
-	s.outdoor_pos = Vector2(a["pos"]) + Vector2(3, 0)
+	TestCase.put(s, Vector2(a["pos"]) + Vector2(3, 0))
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s.wildlife._nudge()
@@ -34,7 +34,7 @@ func test_bare_site_opens_at_its_spot(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.leave_building()
 	s.sites.sites_found["logging_camp"] = true
-	s.outdoor_pos = s.sites.site_door("logging_camp")
+	TestCase.put(s, s.sites.site_door("logging_camp"))
 	var reach := s.tuning.num("world.interact_reach_tiles")
 	t.equal(s.hands.bare_site_in_reach(reach), "logging_camp", "still to map: X maps it")
 	s.map.mark_landmark("logging_camp")
@@ -53,8 +53,8 @@ func test_bridge_in_reach_and_repairs_say_what(t: TestCase) -> void:
 	var p := s.jobs.spot_pos("bridge_mend")
 	t.check(not s.world.is_solid(Vector2i(p)), "the spot stands on the bank")
 	s.leave_building()
-	s.outdoor_pos = p
-	t.equal(s.jobs.spot_in_reach("hammer", s.outdoor_pos, s.tuning.num("clearing.reach_tiles")), "bridge_mend", "hammer reaches it")
+	TestCase.put(s, p)
+	t.equal(s.jobs.spot_in_reach("hammer", s.place.park_pos(), s.tuning.num("clearing.reach_tiles")), "bridge_mend", "hammer reaches it")
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s.backpack.add("hammer", 1)

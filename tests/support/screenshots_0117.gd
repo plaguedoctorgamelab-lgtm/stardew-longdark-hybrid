@@ -29,7 +29,7 @@ func _load(n: int) -> GameSession:
 	var s: GameSession = main.session
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n))
 	s.from_dict(d)
-	main._on_location_changed(s.location)
+	main.show_place()
 	main.dialog.visible = false
 	return s
 

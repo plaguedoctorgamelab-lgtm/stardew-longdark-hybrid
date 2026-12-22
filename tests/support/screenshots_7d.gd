@@ -47,16 +47,16 @@ func _run() -> void:
 	# Outside, by day and at night.
 	s.debug.set_time(12 * 60)
 	s.visit.enter_town()
-	s.town_pos = Vector2(80.5, 47.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(80.5, 47.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("1_outside_day")
 	s.debug.set_time(22 * 60 + 30)
 	await _shot("2_outside_night")
 	# Inside by day: Lorraine at the counter, Gus and others by the window.
 	s.debug.set_time(12 * 60)
 	s.visit.enter_town_room("moose_beaver")
-	s.interior_pos = Vector2(10.5, 5.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(10.5, 5.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("3_inside_day")
 	main.shop_sheet.open("moose_beaver")
 	await _shot("4_menu")
@@ -69,7 +69,7 @@ func _run() -> void:
 	s.structures.changed.emit("moose_beaver")
 	s.visit.leave_town_room()
 	s.visit.enter_town_room("moose_beaver")
-	s.interior_pos = Vector2(10.5, 5.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(10.5, 5.5)})
 	await _shot("6_inside_winter_night")
 	for n in 3:
 		s.mb.late_nights[100 + n] = true
@@ -96,18 +96,18 @@ func _run() -> void:
 	s.enter_building(Home.STATION)
 	s.backpack.add("gift_shelf", 1)
 	s.backpack.add("mb_mug", 1)
-	s.facing = GameSession.FACING_UP
+	s.place.turn(GameSession.FACING_UP)
 	for it: String in ["gift_shelf", "mb_mug"]:
 		var done := false
 		for y in range(4, 9):
 			for x in range(2, 20):
 				if done:
 					break
-				s.interior_pos = Vector2(x + 0.5, y + 0.5)
+				TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(x + 0.5, y + 0.5)})
 				if s.home.place_held(it) == "":
 					done = true
 					print("placed ", it, " at ", x, ",", y)
-	s.interior_pos = Vector2(5.5, 7.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(5.5, 7.5)})
 	s.structures.changed.emit("ranger_station")
 	main.dialog.visible = false
 	await _shot("10_gift_shelf")

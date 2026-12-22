@@ -56,8 +56,7 @@ func test_the_porch_gift_is_taken_with_its_note(t: TestCase) -> void:
 	var r := s.content.row("people_kindness", "bev_2")
 	s.people.give(r)
 	t.check(not s.people.porch.is_empty(), "left on the porch")
-	s.location = ""
-	s.outdoor_pos = s.door_front(Home.STATION)
+	TestCase.put(s, s.door_front(Home.STATION))
 	t.check(s.people.porch_in_reach(), "by the station door")
 	var note := s.people.take_porch()
 	t.check(note.contains("Bev"), "the note says who: " + note)
@@ -209,7 +208,7 @@ func test_letters_from_home_about_the_real_year(t: TestCase) -> void:
 	t.check(not s.people.replied, "waiting for a reply")
 	t.check(str(s.park.letters[-1]["text"]).contains("Robin"), "to the ranger by name")
 	t.check(s.content.has("text", "pt_write_home"), "")
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.clock.set_minute(1100)
 	t.equal(s.pastimes.problem("write_home"), "", "writing home at the desk")
 	s.pastimes.begin("write_home", 30)
@@ -248,7 +247,7 @@ func test_parcels_can_come(t: TestCase) -> void:
 
 func test_the_pet_plays_and_the_cat_has_its_pictures(t: TestCase) -> void:
 	var s := _full()
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	s.clock.set_minute(700)
 	t.equal(s.pastimes.problem("pet_play"), "pt_why_pet", "no pet yet")
 	s.pet.choose("cat")

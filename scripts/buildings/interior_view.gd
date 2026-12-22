@@ -198,7 +198,7 @@ func _pin_cards() -> void:
 		add_child(_cards_node)
 	for c: Node in _cards_node.get_children():
 		c.queue_free()
-	if session.talking == null or not session.in_town_room():
+	if session.talking == null or not session.place.in_town_room():
 		return
 	var cards: Array = session.talking.cards_in(current)
 	for k in cards.size():
@@ -327,7 +327,7 @@ func _draw_room() -> void:
 ## fits and red if not; a lifted station piece the same way.
 func _draw_ghost() -> void:
 	var h := session.home_life.home_here()
-	if session.location != h.room_id or current != h.room_id:
+	if session.place.building() != h.room_id or current != h.room_id:
 		return
 	var item := session.selected_item()
 	var p := {}
@@ -335,7 +335,7 @@ func _draw_ghost() -> void:
 	if not h.carrying.is_empty():
 		var c: Dictionary = h.carrying
 		var sz := Vector2i(int(c["size"][0]), int(c["size"][1]))
-		var rect := h.target_rect(session.interior_pos, session.facing, sz, "floor")
+		var rect := h.target_rect(session.place.pos(), session.place.facing, sz, "floor")
 		p = {"rect": rect, "why": h.floor_problem(rect, str(c["id"])), "place": "floor"}
 		art = str(c["sprite"])
 	elif item != "" and session.content.has("furniture", item):

@@ -55,11 +55,7 @@ var interiors: Dictionary = {}   # structure id -> InteriorLayout
 var seed_value: int = 0
 var save_path: String = SaveSystem.slot_path(1)
 
-# Ranger state. Positions are in tiles; the point is the middle of the feet.
-var outdoor_pos: Vector2 = Vector2.ZERO
-var interior_pos: Vector2 = Vector2.ZERO
-var location: String = ""        # "" outdoors, or the structure id when inside
-var facing: int = FACING_DOWN
+# The ranger: where they are is Place's (session.place).
 var selected_slot: int = 0
 var moving: bool = false
 
@@ -129,10 +125,8 @@ var ranger_name: String = ""            # signed on the sign-in sheet (0.9.4)
 var areas: Areas                        # the park's three named areas (0.9.4)
 signal area_entered(area: String)
 # Phase 4: Humdrum, outside the gate. While in town the park still has the
-# ranger at its gate (outdoor_pos), so the park's rules carry on unchanged.
+# ranger at its gate (Place.park_pos), so the park's rules carry on unchanged.
 var town: Town
-var in_town: bool = false
-var town_pos: Vector2 = Vector2.ZERO
 # 0.6.7: the road to town opens once the ranger has found their feet in the
 # park (tuning town.opens_when), with a letter from the chief.
 var town_open: bool = false
@@ -144,12 +138,10 @@ var confirms: Choices = Choices.new(false)   # the yes/no questions (a stray yes
 var debug: DebugTools   # O3b b3: the lab's debug tools (the tests and F1), scripts/debug/debug_tools.gd
 var interacts: Interacts = Interacts.new()   # what X does outdoors, in order; GameSession registers the handlers (O3b b1)
 var actions: Actions = Actions.new()            # D3: the one action language; each owner registers its verbs (O3a a3)
-# Phase 4, step 5: the shops, and the one the ranger is inside ("" outdoors
-# in town). Inside a shop the ranger stands at interior_pos in its room.
+# Phase 4, step 5: the shops.
 var shops: Shops
 var mb: MooseBeaver          # Phase 7d: Moose & Beaver's own parts
 var wardrobe: Wardrobe
-var town_inside: String = ""
 # Phase 4b, a life there: heart events and romance, Esme's readings, the
 # festivals, the station as a home, and the garden.
 var life: HeartEvents
@@ -539,19 +531,12 @@ func to_dict() -> Dictionary:
 	return d
 
 
-## Where the ranger is: GameSession's own part of the save.
+## Where the ranger is (Place's), with the session's own part of the block.
 func _ranger_to_dict() -> Dictionary:
-	return {
-		"outdoor_pos": [outdoor_pos.x, outdoor_pos.y],
-		"interior_pos": [interior_pos.x, interior_pos.y],
-		"location": location,
-		"facing": facing,
-		"selected_slot": selected_slot,
-		"in_town": in_town,
-		"town_open": town_open,
-		"town_pos": [town_pos.x, town_pos.y],
-		"town_inside": town_inside,
-	}
+	var r := place.to_dict()
+	r["selected_slot"] = selected_slot
+	r["town_open"] = town_open
+	return r
 
 
 ## The save's "living" block: foraging, skills, crafting and the wake list.
@@ -598,7 +583,7 @@ func _ranger_from_dict(d: Dictionary) -> void:
 	# Phase 4: a save from before the town has none of it.
 	town.from_dict(d.get("town", {}))
 	# A save from before 0.6.7 found the road already open.
-	town_open = bool(r.get("town_open", true)) or in_town
+	town_open = bool(r.get("town_open", true)) or place.in_town()
 	_load(d, ["shops", "moose_beaver", "wardrobe"])
 	dressed()
 	place.check_town()
@@ -666,7 +651,7 @@ func _people_from_dict(d: Dictionary) -> void:
 	# Hester and Books: a save from before has her at 0 hearts and no research.
 	# Phase 4b: a save from before has none of it.
 	_load(d, ["weird", "quill", "archive", "life", "fortune", "festivals"])
-	if festivals.active != "" and not (in_town and festivals.on_now()):
+	if festivals.active != "" and not (place.in_town() and festivals.on_now()):
 		festivals.end_active()
 	home.from_dict(d.get("home", {}))
 	var shd: Dictionary = d.get("shelter_homes", {})
@@ -683,7 +668,7 @@ func _world_from_dict(d: Dictionary) -> void:
 	jobs.sync_blocks()
 	# 0.10.54 (#167): areas are walled off; a save left standing in one not
 	# yet reached wakes at the station instead of shut in.
-	if location == "" and regions.walled_off(outdoor_pos):
+	if place.building() == "" and regions.walled_off(place.park_pos()):
 		place.back_to_station()
 		message.emit.call_deferred(content.text("rg_walled_back"))
 	_refresh_spot_rooms()
@@ -718,17 +703,13 @@ func load_game() -> String:
 
 # --- facts about the moment -------------------------------------------------
 
-func is_indoors() -> bool:
-	return location != ""
-
-
 ## Where a line on screen belongs (0.10.28): a waiting line is let go once
 ## the ranger is somewhere else. The town's street, a town room, a park
 ## room, or the park outdoors.
 func message_place() -> String:
-	if in_town:
-		return "town:" + (town_inside if town_inside != "" else "street")
-	return location if location != "" else "park"
+	if place.in_town():
+		return "town:" + (place.town_room() if place.town_room() != "" else "street")
+	return place.map_id()
 
 
 ## A line for the message feed. The systems that moved out of the session
@@ -833,11 +814,6 @@ func message_minute() -> int:
 	return clock.absolute_day() * 1440 + clock.minute
 
 
-## Inside one of Humdrum's shops (Phase 4, step 5).
-func in_town_room() -> bool:
-	return in_town and town_inside != ""
-
-
 ## A room's layout, park or town, or null.
 func room_layout(id: String) -> InteriorLayout:
 	if shops.has_room(id):
@@ -854,17 +830,6 @@ func room_inside(id: String) -> Dictionary:
 	if shelter_homes.has(id):
 		return (shelter_homes[id] as Home).inside_row()
 	return content.row("structures", id)["interior"]
-
-
-func ranger_pos() -> Vector2:
-	if in_town:
-		return interior_pos if town_inside != "" else town_pos
-	return interior_pos if is_indoors() else outdoor_pos
-
-
-func ranger_tile() -> Vector2i:
-	var p := outdoor_pos
-	return Vector2i(floori(p.x), floori(p.y))
 
 
 func current_weather() -> String:
@@ -888,21 +853,21 @@ func is_night() -> bool:
 
 
 func ground_here() -> String:
-	if is_indoors():
+	if place.in_building():
 		return "indoors"
-	return world.ground_at(ranger_tile())
+	return world.ground_at(place.park_tile())
 
 
 ## On trail, or on boardwalk the ranger laid (which counts as trail).
 func on_trail() -> bool:
-	return not is_indoors() and (world.ground_at(ranger_tile()) == "trail" or land.boardwalk.has(ranger_tile()))
+	return not place.in_building() and (world.ground_at(place.park_tile()) == "trail" or land.boardwalk.has(place.park_tile()))
 
 
 func on_outlook() -> bool:
-	if is_indoors():
+	if place.in_building():
 		return false
 	var c: Array = world.meta["outlook_center"]
-	return outdoor_pos.distance_to(Vector2(float(c[0]), float(c[1]))) <= tuning.num("map.outlook_reach_tiles")
+	return place.park_pos().distance_to(Vector2(float(c[0]), float(c[1]))) <= tuning.num("map.outlook_reach_tiles")
 
 
 func selected_item() -> String:
@@ -945,9 +910,9 @@ func lantern_radius() -> float:
 ## daytime or on a trail. The true compass keeps the marker at night and in
 ## fog, off the trail too; only the weathers tuned for it hide it.
 func marker_visible() -> bool:
-	if is_indoors():
-		return map.is_revealed(door_tile_of(location))
-	if not map.is_revealed(ranger_tile()):
+	if place.in_building():
+		return map.is_revealed(door_tile_of(place.building()))
+	if not map.is_revealed(place.park_tile()):
 		return false
 	if refit_of(tool_in_pack("compass")) == "lodestone_sliver":
 		return not (tuning.value("refits.true_compass_hidden_by") as Array).has(current_weather())
@@ -958,7 +923,7 @@ func marker_visible() -> bool:
 
 func speed_tiles_per_second() -> float:
 	var s := tuning.num("movement.trail_speed_tiles") * (1.0 + shops.speed_boost())
-	if is_indoors() or in_town_room():
+	if place.in_building() or place.in_town_room():
 		s *= float(tuning.value("movement.ground_speed.grass"))
 	else:
 		var g := ground_here()
@@ -987,7 +952,7 @@ func process(real_delta: float) -> void:
 	quill.update(real_delta)
 	food.update()
 	convo.update(real_delta)
-	if in_town:
+	if place.in_town():
 		weird.update(real_delta)
 	else:
 		talking.update(real_delta)
@@ -1001,13 +966,13 @@ func process(real_delta: float) -> void:
 	park.advance_to(park_minute())
 	jobs.process(real_delta)
 	shops.process()
-	if in_town:
+	if place.in_town():
 		town.update(real_delta)
 		# Closing time: the keeper sees the ranger out. In a house, when it
 		# gets late or nobody is home any more.
-		if town_inside != "" and not town.is_open(town_inside) and not town.can_visit(town_inside) and not town.plan_here(town_inside) and not (town_inside == Bookshop.PLACE and quill.after_hours_ok()):
-			var home := str(content.row("town_places", town_inside)["kind"]) == "home"
-			var k := town.residents(town_inside)[0] if home else shops.keeper(town_inside)
+		if place.town_room() != "" and not town.is_open(place.town_room()) and not town.can_visit(place.town_room()) and not town.plan_here(place.town_room()) and not (place.town_room() == Bookshop.PLACE and quill.after_hours_ok()):
+			var home := str(content.row("town_places", place.town_room())["kind"]) == "home"
+			var k := town.residents(place.town_room())[0] if home else shops.keeper(place.town_room())
 			visit.leave_town_room()
 			message.emit(content.text("town_home_late" if home else "town_closing", {"keeper": shops.first_name(k)}))
 		festivals.update()
@@ -1018,8 +983,8 @@ func process(real_delta: float) -> void:
 	far.update(real_delta)
 	year.update(real_delta)
 	vehicles.update()
-	if not is_indoors() and not in_town:
-		var seen := park.spot_oddballs(outdoor_pos, tuning.num("visitors.oddball_seen_reach"))
+	if not place.in_building() and not place.in_town():
+		var seen := park.spot_oddballs(place.park_pos(), tuning.num("visitors.oddball_seen_reach"))
 		if seen != "":
 			message.emit(content.text("msg_oddball_seen", {"name": content.text("oddball_name_" + seen).to_lower(), "n": park.oddballs_seen.size(), "of": content.rows("oddballs").size()}))
 	var walked_into := areas.update()
@@ -1054,9 +1019,9 @@ func move(direction: Vector2, real_delta: float) -> void:
 	if _move_off_the_park(motion, box):
 		return
 	# Phase 6a: in the canoe or the cart, the vehicle's speed and ground.
-	if vehicles.riding != "":
+	if place.riding != "":
 		var vm := dir * vehicles.speed(dir) * real_delta
-		if _step_outdoors(Mover.move(outdoor_pos, vm, box, vehicles.blocks)) >= 0.0:
+		if _step_outdoors(Mover.move(place.park_pos(), vm, box, vehicles.blocks)) >= 0.0:
 			_update_trace()
 		return
 	_walk_outdoors(dir, motion, box)
@@ -1065,22 +1030,22 @@ func move(direction: Vector2, real_delta: float) -> void:
 ## Walking in a town room, the town street or a park building. True when
 ## the ranger is in one of them (the step is taken there).
 func _move_off_the_park(motion: Vector2, box: Vector2) -> bool:
-	if in_town_room():
-		var room: InteriorLayout = shops.rooms[town_inside]
-		place.step(Mover.move(interior_pos, motion, box, room.is_solid))
+	if place.in_town_room():
+		var room: InteriorLayout = shops.rooms[place.town_room()]
+		place.step(Mover.move(place.pos(), motion, box, room.is_solid))
 		if place.tile() == room.door_tile:
 			visit.leave_town_room()
 		return true
-	if in_town:
-		place.step(Mover.move(town_pos, motion, box, town.is_solid))
+	if place.in_town():
+		place.step(Mover.move(place.street_pos(), motion, box, town.is_solid))
 		_walked_this_step += motion.length()
 		# The park road's end, east: back through the gate.
-		if town_pos.x >= town.exit_x:
+		if place.street_pos().x >= town.exit_x:
 			visit.leave_town()
 		return true
-	if is_indoors():
-		var layout: InteriorLayout = interiors[location]
-		place.step(Mover.move(interior_pos, motion, box, layout.is_solid))
+	if place.in_building():
+		var layout: InteriorLayout = interiors[place.building()]
+		place.step(Mover.move(place.pos(), motion, box, layout.is_solid))
 		var way_out := layout.door_at(place.tile())
 		if way_out != "":
 			leave_building(way_out)
@@ -1091,8 +1056,8 @@ func _move_off_the_park(motion: Vector2, box: Vector2) -> bool:
 ## A step outdoors to `to`: how far it went, or -1 when it is turned back.
 ## Phase 7: on a day off the park beyond home is closed to the ranger.
 func _step_outdoors(to: Vector2) -> float:
-	var moved := outdoor_pos.distance_to(to)
-	if wellbeing.turns_back(outdoor_pos, to):
+	var moved := place.park_pos().distance_to(to)
+	if wellbeing.turns_back(place.park_pos(), to):
 		home_life._say_turn_back()
 		return -1.0
 	place.step(to)
@@ -1102,7 +1067,7 @@ func _step_outdoors(to: Vector2) -> float:
 
 ## Walking outdoors on foot.
 func _walk_outdoors(dir: Vector2, motion: Vector2, box: Vector2) -> void:
-	var moved := _step_outdoors(Mover.move(outdoor_pos, motion, box, world.is_solid))
+	var moved := _step_outdoors(Mover.move(place.park_pos(), motion, box, world.is_solid))
 	if moved < 0.0:
 		return
 	# 0.10.17 (tracker #119): once the ranger has been to town, walking
@@ -1140,21 +1105,21 @@ func _on_place_changed(from: Dictionary, to: Dictionary, via: String) -> void:
 		return
 	home_life.on_left(str(from["map"]))
 	visit.on_arrived(from, to)
-	var l := people.on_location(location)
+	var l := people.on_location(place.building())
 	if l != "":
 		message.emit.call_deferred(l)
 
 
 func _update_trace() -> void:
-	var t := ranger_tile()
+	var t := place.park_tile()
 	var visible := marker_visible()
 	if t != _last_tile:
 		_last_tile = t
 		map.record_trace(t, visible)
 		# Walking a trail maps a strip either side of it; off the trail the
 		# ranger leaves only the trace (Game Bible, Mapping).
-		if not is_indoors() and not in_town and on_trail() and not bool(weather_row().get("hides_marker", false)):
-			map.reveal_circle(outdoor_pos, tuning.num("map.trail_reveal_radius"))
+		if not place.in_building() and not place.in_town() and on_trail() and not bool(weather_row().get("hides_marker", false)):
+			map.reveal_circle(place.park_pos(), tuning.num("map.trail_reveal_radius"))
 		sites._look_for_sites()
 		finds._watch_for_finds()
 		forage._watch_magic()
@@ -1166,8 +1131,8 @@ func _update_trace() -> void:
 
 func needs_context() -> Dictionary:
 	return {
-		"indoors": is_indoors() or in_town_room(),
-		"stove_lit": is_indoors() and structures.stove_lit(location),
+		"indoors": place.in_building() or place.in_town_room(),
+		"stove_lit": place.in_building() and structures.stove_lit(place.building()),
 		"weather": weather_row(),
 		"season": clock.season_name(),
 		"night": is_night(),
@@ -1190,17 +1155,17 @@ func _on_step(_minute: int) -> void:
 	needs.set_walk_mult(wellbeing.walk_mult())
 	needs.step(ctx)
 	wellbeing.on_step(bool(ctx["walked"]), not bool(ctx["indoors"]), needs.is_chilled())
-	if location == Home.STATION and home.warmth_bonus() > 0.0:
+	if place.building() == Home.STATION and home.warmth_bonus() > 0.0:
 		needs.add_warmth(home.warmth_bonus())
-	if in_town_room() and town.is_open(town_inside):
-		jobs.event("help", {"place": town_inside, "n": step_minutes})
+	if place.in_town_room() and town.is_open(place.town_room()):
+		jobs.event("help", {"place": place.town_room(), "n": step_minutes})
 	_walked_this_step = 0.0
 	_rough_this_step = false
 	structures.burn(step_minutes)
 	camping.burn(step_minutes)
 	weather.check_change(clock.minute)
 	surveys.step()
-	if not is_indoors():
+	if not place.in_building():
 		_update_trace()
 		finds._watch_for_finds()
 		travel._watch_visits()
@@ -1334,32 +1299,30 @@ func side_door_front(structure_id: String) -> Vector2:
 	return Vector2(float(t.x) + 0.5, float(t.y) + 1.5)
 
 
-## The building whose door is in reach, or "". door_in says which door:
-## "main" or "side".
-var door_in: String = "main"
-
-
+## The building whose door, front or side, is in reach of a park spot, or "".
 func structure_at_door(pos: Vector2) -> String:
-	var reach := tuning.num("world.interact_reach_tiles")
 	for s: Dictionary in world.meta["structures"]:
-		var door := Vector2(float(s["door"][0]) + 0.5, float(s["door"][1]) + 1.0)
-		if pos.distance_to(door) <= reach:
-			door_in = "main"
-			return s["id"]
-		var side := side_door_tile(str(s["id"]))
-		if side.x >= 0 and pos.distance_to(Vector2(float(side.x) + 0.5, float(side.y) + 1.0)) <= reach:
-			door_in = "side"
+		if door_at(str(s["id"]), pos) != "":
 			return s["id"]
 	return ""
 
 
+## Which door of a building a park spot is at: "main", "side" or "".
+func door_at(structure_id: String, pos: Vector2) -> String:
+	var reach := tuning.num("world.interact_reach_tiles")
+	if pos.distance_to(door_front(structure_id) - Vector2(0, 0.5)) <= reach:
+		return "main"
+	var has_side := side_door_tile(structure_id).x >= 0
+	return "side" if has_side and pos.distance_to(side_door_front(structure_id) - Vector2(0, 0.5)) <= reach else ""
+
+
 func near_structure(structure_id: String, reach: float) -> bool:
-	if is_indoors():
+	if place.in_building():
 		return false
 	var p: Dictionary = world.structure_placement(structure_id)
 	var r := Rect2(float(p["pos"][0]), float(p["pos"][1]), float(p["size"][0]), float(p["size"][1]))
-	var closest := Vector2(clampf(outdoor_pos.x, r.position.x, r.end.x), clampf(outdoor_pos.y, r.position.y, r.end.y))
-	return closest.distance_to(outdoor_pos) <= reach
+	var closest := Vector2(clampf(place.park_pos().x, r.position.x, r.end.x), clampf(place.park_pos().y, r.position.y, r.end.y))
+	return closest.distance_to(place.park_pos()) <= reach
 
 
 func enter_building(structure_id: String, door: String = "") -> bool:
@@ -1372,8 +1335,7 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 	if park_work.bed_taken(structure_id):
 		message.emit(content.text("msg_cabin_booked_note", {"party": park.booked_by}))
 	if door == "":
-		door = door_in
-	door_in = "main"
+		door = "side" if place.map_id() == Place.PARK and door_at(structure_id, place.pos()) == "side" else "main"
 	place.travel({"map": structure_id, "door": door}, "door")
 	creatures.on_enter(structure_id)
 	# 0.10.7 (tracker #83): the first evening home, a word about T.
@@ -1384,7 +1346,7 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 
 
 func leave_building(door: String = "main") -> void:
-	if is_indoors():
+	if place.in_building():
 		place.travel({"map": Place.PARK, "door": door}, "door")
 
 
@@ -1400,7 +1362,7 @@ const DRINKS := ["coffee", "hot_chocolate", "tea", "rose_hip_tea", "milk"]
 
 func facing_vector() -> Vector2i:
 	var dirs: Array[Vector2i] = [Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)]
-	return dirs[facing]
+	return dirs[place.facing]
 
 
 ## The answer to a choice, sent to its owner (O3b b2; each owner registers its own in `register_answers`, O3c c2).

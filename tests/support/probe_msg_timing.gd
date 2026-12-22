@@ -22,9 +22,9 @@ func _initialize() -> void:
 
 
 func _where() -> String:
-	if s.in_town:
-		return "town:" + (s.town_inside if s.town_inside != "" else "street")
-	return s.location if s.location != "" else "park"
+	if s.place.in_town():
+		return "town:" + (s.place.town_room() if s.place.town_room() != "" else "street")
+	return s.place.building() if s.place.building() != "" else "park"
 
 
 func _game() -> String:
@@ -120,7 +120,7 @@ func _run() -> void:
 		s.message.emit(line)
 	await _frames(3.0)
 	_log("STEP", "   ...the player walks out of the station 3 s later")
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
 	await _frames(25.0, 3.0)
 

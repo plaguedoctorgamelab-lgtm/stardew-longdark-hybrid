@@ -114,23 +114,23 @@ func _needs(n: String) -> bool:
 ## Whether the ranger is where an oddity can be seen.
 func _here(where: String) -> bool:
 	var g := s()
-	if not g.in_town:
+	if not g.place.in_town():
 		# Hester and Books: the station porch.
 		if where == "porch":
-			return g.location == "" and g.outdoor_pos.distance_to(g.door_front("ranger_station")) <= 3.0
+			return g.place.building() == "" and g.place.park_pos().distance_to(g.door_front("ranger_station")) <= 3.0
 		return where == "park_storm" and g.current_weather() == "storm"
 	if where.begins_with("room:"):
-		return g.town_inside == where.substr(5)
+		return g.place.town_room() == where.substr(5)
 	if where.begins_with("cat"):
 		var shops: Array = g.tuning.value("weird.cat_shops")
-		return g.in_town_room() and g.town_inside == str(shops[g.clock.weekday() % shops.size()])
-	if g.in_town_room():
+		return g.place.in_town_room() and g.place.town_room() == str(shops[g.clock.weekday() % shops.size()])
+	if g.place.in_town_room():
 		return false
 	if where == "town":
 		return true
 	if where.begins_with("near:"):
 		var p := where.substr(5)
-		return g.town.places.has(p) and g.town_pos.distance_to(Vector2(g.town.places[p]) + Vector2(0.5, 0.5)) <= g.tuning.num("weird.near_tiles")
+		return g.town.places.has(p) and g.place.street_pos().distance_to(Vector2(g.town.places[p]) + Vector2(0.5, 0.5)) <= g.tuning.num("weird.near_tiles")
 	return false
 
 
@@ -376,7 +376,7 @@ func _long_night() -> void:
 	var g := s()
 	if g.clock.season_name() != "winter" or g.clock.day != g.tuning.integer("weird.long_night_day") or long_night == g.clock.year:
 		return
-	if g.clock.minute < g.tuning.integer("weird.long_night_from") or g.in_town_room() or not _here("near:square_green"):
+	if g.clock.minute < g.tuning.integer("weird.long_night_from") or g.place.in_town_room() or not _here("near:square_green"):
 		return
 	long_night = g.clock.year
 	var m := str(g.tuning.value("weird.long_night_mystery"))
@@ -439,7 +439,7 @@ func odd_call(week: int) -> String:
 	var r: Dictionary = pool[rng.randi() % pool.size()]
 	calls[str(r["id"])] = week
 	var text := str(r["text"])
-	if r.has("at_tower") and g.location == "static_tower":
+	if r.has("at_tower") and g.place.building() == "static_tower":
 		text = str(r["at_tower"])
 	_piece_from("hour", {"call": str(r["id"])})
 	return _fill(text)

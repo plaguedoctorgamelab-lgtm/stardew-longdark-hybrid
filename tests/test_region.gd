@@ -73,9 +73,9 @@ func _as_v1(s: GameSession) -> Dictionary:
 func test_phase_one_saves_upgrade(t: TestCase) -> void:
 	var s := TestCase.new_session(77)
 	s.debug.teleport("fork")
-	s.map.reveal_circle(s.outdoor_pos, 6)
+	s.map.reveal_circle(s.place.park_pos(), 6)
 	s.map.mark_landmark("scenic_outlook")
-	var pos := s.outdoor_pos
+	var pos := s.place.park_pos()
 	var revealed := s.map.revealed_count
 	var path := "user://test_saves/v1_upgrade.json"
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
@@ -85,7 +85,7 @@ func test_phase_one_saves_upgrade(t: TestCase) -> void:
 	var s2 := TestCase.new_session(1)
 	s2.save_path = path
 	t.equal(s2.load_game(), "", "a version 1 save loads")
-	t.check(s2.outdoor_pos.distance_to(pos) < 0.01, "the ranger is where they were")
+	t.check(s2.place.park_pos().distance_to(pos) < 0.01, "the ranger is where they were")
 	t.equal(s2.map.revealed_count, revealed, "the map holds what it held")
 	t.check(s2.map.is_revealed(Vector2i(pos)), "revealed ground is in the right place")
 	t.check(s2.map.is_landmark_mapped("scenic_outlook"), "mapped landmarks kept")

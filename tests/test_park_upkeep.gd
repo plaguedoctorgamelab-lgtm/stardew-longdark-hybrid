@@ -139,8 +139,8 @@ func test_badger_mischief(t: TestCase) -> void:
 	var hole: Vector2i = s.park.diggings.keys()[0]
 	t.equal(s.world.ground_at(hole), "dug_earth", "the trail is dug up")
 	t.check(not s.park.net.has(hole), "and off the network")
-	s.outdoor_pos = Vector2(hole) + Vector2(0.5, 1.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, Vector2(hole) + Vector2(0.5, 1.5))
+	s.place.turn(GameSession.FACING_UP)
 	s.debug.add_item("shovel")
 	s.land.dig()
 	t.equal(s.world.ground_at(hole), "trail", "the shovel fills it in")
@@ -161,7 +161,7 @@ func test_lost_and_found(t: TestCase) -> void:
 	var p2 := s.park.spawn("day_hiker", 1)
 	p2["state"] = "walk"
 	t.check(not s.park.lose(p2, s.park.gate_node()), "only one lost at a time")
-	s.outdoor_pos = p["pos"]
+	TestCase.put(s, p["pos"])
 	var w := s.park.money.wallet
 	var xp := s.skills.progress("surveying")
 	s.hands.interact()

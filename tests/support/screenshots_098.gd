@@ -35,15 +35,15 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.debug.set_time(11 * 60)
-	if not s.is_indoors():
+	if not s.place.in_building():
 		s.enter_building("ranger_station")
-	s.interior_pos = Vector2(9.5, 7.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(9.5, 7.5)})
+	main.show_place()
 	await _shot("1_doorway")
 	s.leave_building()
 	s.town_open = true
 	s.visit.enter_town()
-	s.town_pos = Vector2(30.5, 23.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(30.5, 23.5)})
+	main.show_place()
 	await _shot("2_square")
 	quit(0)

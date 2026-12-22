@@ -14,7 +14,7 @@ func _clear_route_obstacles(s: GameSession) -> void:
 
 func _walk(s: GameSession, route_name: String) -> float:
 	var pts := s.world.route(route_name)
-	s.outdoor_pos = pts[0]
+	TestCase.put(s, pts[0])
 	var dt := 1.0 / 60.0
 	var seconds := 0.0
 	var i := 1
@@ -22,20 +22,20 @@ func _walk(s: GameSession, route_name: String) -> float:
 	var stuck := 0
 	while i < pts.size() and guard < 400000:
 		guard += 1
-		var to := pts[i] - s.outdoor_pos
+		var to := pts[i] - s.place.park_pos()
 		if to.length() < 0.15:
 			i += 1
 			continue
 		var step := s.speed_tiles_per_second() * dt
 		if step >= to.length():
 			seconds += dt * to.length() / step
-			s.outdoor_pos = pts[i]
+			TestCase.put(s, pts[i])
 			i += 1
 			continue
-		var before := s.outdoor_pos
+		var before := s.place.park_pos()
 		s.move(to, dt)
 		seconds += dt
-		if s.outdoor_pos.distance_to(before) < step * 0.2:
+		if s.place.park_pos().distance_to(before) < step * 0.2:
 			stuck += 1
 			if stuck > 120:
 				return -1.0
@@ -75,11 +75,11 @@ func test_ring_two_landmarks_can_be_mapped(t: TestCase) -> void:
 	s.debug.set_needs(270, 100)
 	for spot in ["pond", "bridge"]:
 		s.debug.teleport(spot)
-		var near := s.world.interactive_near(s.outdoor_pos, s.tuning.num("world.interact_reach_tiles") + 2.0)
+		var near := s.world.interactive_near(s.place.park_pos(), s.tuning.num("world.interact_reach_tiles") + 2.0)
 		t.check(not near.is_empty(), "something to map near the %s" % spot)
 		if near.is_empty():
 			continue
-		s.outdoor_pos = near["pos"] + Vector2(0, 1.2)
+		TestCase.put(s, near["pos"] + Vector2(0, 1.2))
 		s.hands.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "the pond can be mapped")
 	t.check(s.map.is_landmark_mapped("broken_bridge"), "the bridge can be mapped")
@@ -91,11 +91,11 @@ func test_ring_two_landmarks_can_be_mapped(t: TestCase) -> void:
 func test_river_cannot_be_crossed(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.teleport("bridge")
-	var start := s.outdoor_pos
+	var start := s.place.park_pos()
 	for i in 200:
 		s.move(Vector2.RIGHT, 0.1)
-	t.check(s.outdoor_pos.x < start.x + 20, "the broken bridge ends over deep water (walked %.1f tiles)" % (s.outdoor_pos.x - start.x))
-	t.check(s.world.ground_at(s.ranger_tile() + Vector2i(2, 0)) == "deep_water", "deep water ahead")
+	t.check(s.place.park_pos().x < start.x + 20, "the broken bridge ends over deep water (walked %.1f tiles)" % (s.place.park_pos().x - start.x))
+	t.check(s.world.ground_at(s.place.park_tile() + Vector2i(2, 0)) == "deep_water", "deep water ahead")
 
 
 func test_new_grounds(t: TestCase) -> void:

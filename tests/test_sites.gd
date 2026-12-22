@@ -137,7 +137,7 @@ func test_open_the_site(t: TestCase) -> void:
 	s.debug.teleport("tower")
 	t.check(s.sites.site_lines()[1].contains(s.content.text("site_open", {"name": s.content.text("landmark_static_tower")})), "and the Sites page says so")
 	s.hands.interact()
-	t.check(s.is_indoors(), "after that the door just opens")
+	t.check(s.place.in_building(), "after that the door just opens")
 	t.check(s.save_game(), "saved")
 	var s2 := TestCase.new_session(1)
 	s2.save_path = s.save_path

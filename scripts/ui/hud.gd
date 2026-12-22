@@ -431,7 +431,7 @@ func _process(delta: float) -> void:
 	weather_icon.texture = Art.texture(session.weather_icon())
 	# Phase 5b: the moon's phase beside the clock at night.
 	var night := Daylight.is_night(session.tuning, c.season_name(), c.minute)
-	moon_icon.visible = night and Art.has_picture("hud_moon") and not session.is_indoors()
+	moon_icon.visible = night and Art.has_picture("hud_moon") and not session.place.in_building()
 	if moon_icon.visible:
 		var at := AtlasTexture.new()
 		at.atlas = Art.texture("hud_moon")
@@ -469,7 +469,7 @@ func _process(delta: float) -> void:
 	_update_messages(delta)
 	debug_label.visible = session.debug_overlay
 	if session.debug_overlay:
-		var t := session.ranger_tile()
+		var t := session.place.park_tile()
 		var ch := session.world.chunk_of(t)
 		debug_label.text = "tile %d,%d  chunk %d,%d  %s  %s  fps %d" % [t.x, t.y, ch.x, ch.y, session.ground_here(), session.current_weather(), Engine.get_frames_per_second()]
 

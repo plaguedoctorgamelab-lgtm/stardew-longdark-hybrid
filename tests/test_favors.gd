@@ -149,8 +149,8 @@ func test_a_stuck_bunting_waits_again(t: TestCase) -> void:
 	s.town.place_everyone()
 	s.visit.enter_town_room("town_hall")
 	t.equal(s.boards.parcels_waiting(), ["bunting"] as Array[String], "it waits on the counter again")
-	s.interior_pos = Vector2(3.5, 5.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(3.5, 5.5)})
+	s.place.turn(GameSession.FACING_UP)
 	s.hands.interact()
 	t.equal(s.backpack.count("bunting"), 1, "X at Dot's counter hands it over")
 	t.equal(s.boards.parcels_waiting().size(), 0, "and nothing more waits")

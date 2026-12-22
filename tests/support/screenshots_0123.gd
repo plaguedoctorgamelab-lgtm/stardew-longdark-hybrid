@@ -29,7 +29,7 @@ func _load(n: int) -> GameSession:
 	var s: GameSession = main.session
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n))
 	s.from_dict(d)
-	main._on_location_changed(s.location)
+	main.show_place()
 	main.dialog.visible = false
 	return s
 
@@ -53,7 +53,7 @@ func _run() -> void:
 		p2["id"] = 900 + k
 		p2["look"] = 77 + k
 		s.park.parties.append(p2)
-	s.outdoor_pos = Vector2(8.5, 1443.5)
+	TestCase.put(s, Vector2(8.5, 1443.5))
 	await _shot("1_gate")
 	# 2. Mark's pond: the dock that went up by mistake is gone.
 	s = _load(131)
@@ -63,8 +63,8 @@ func _run() -> void:
 	s.backpack.add("planks", 6)
 	if not s.backpack.has("hammer"):
 		s.backpack.add("hammer", 1)
-	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(0, 1)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.jobs.spot_pos("pond_dock") + Vector2(0, 1))
+	main.show_place()
 	s.hands.interact()
 	await _shot("3_build_question")
 	s.answer_confirm(false)

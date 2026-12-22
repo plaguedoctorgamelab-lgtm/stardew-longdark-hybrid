@@ -34,7 +34,7 @@ func test_outlook_and_pond_open_at_their_post(t: TestCase) -> void:
 					if not o.is_empty() and o["interact"] == "landmark:" + lm:
 						at = p
 		t.check(at != Vector2.ZERO, "%s: a spot by its post" % site)
-		s.outdoor_pos = at
+		TestCase.put(s, at)
 		s.hands.interact()
 		t.check(s.map.is_landmark_mapped(lm), "%s: X at the post maps it" % site)
 		for step in ["find", "reach", "sign"]:

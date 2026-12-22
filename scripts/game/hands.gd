@@ -34,13 +34,13 @@ func item_label(item: String) -> String:
 func interact() -> void:
 	if g.pending_confirm != "":
 		return
-	if g.in_town:
+	if g.place.in_town():
 		g.visit._interact_town()
 		return
-	if g.is_indoors():
+	if g.place.in_building():
 		_interact_inside()
 		return
-	g.interacts.run({"pos": g.outdoor_pos, "reach": tuning.num("world.interact_reach_tiles"), "at_door": g.structure_at_door(g.outdoor_pos) != ""})
+	g.interacts.run({"pos": g.place.park_pos(), "reach": tuning.num("world.interact_reach_tiles"), "at_door": g.structure_at_door(g.place.park_pos()) != ""})
 
 
 ## What X reaches outdoors, in the order it is asked (O3b b1). The systems
@@ -84,7 +84,7 @@ func _ix_porch(_p: Dictionary) -> bool:
 
 
 func _ix_vehicle(p: Dictionary) -> bool:
-	if g.vehicles.riding != "":
+	if g.place.riding != "":
 		g.tell(g.vehicles.leave())
 		return true
 	var vk := g.vehicles.in_reach(p["pos"], p["reach"])
@@ -366,7 +366,7 @@ func bare_site_in_reach(reach: float) -> String:
 			continue
 		if _landmark_has_post(str(r["landmark"])):
 			continue
-		if g.outdoor_pos.distance_to(g.sites.site_door(id)) > reach + 1.0 and g.outdoor_pos.distance_to(g.sites.site_pos(id)) > reach + 1.5:
+		if g.place.park_pos().distance_to(g.sites.site_door(id)) > reach + 1.0 and g.place.park_pos().distance_to(g.sites.site_pos(id)) > reach + 1.5:
 			continue
 		if not g.map.is_landmark_mapped(str(r["landmark"])) or g.sites.site_ready(id):
 			return id
@@ -395,12 +395,12 @@ func _landmark_for_structure(structure_id: String) -> String:
 
 ## The piece of furniture X would use now, or {} (outdoors, or none near).
 func furniture_in_reach() -> Dictionary:
-	if g.in_town_room():
-		return (g.shops.rooms[g.town_inside] as InteriorLayout).furniture_near(g.interior_pos, tuning.num("shops.counter_reach_tiles"))
-	if not g.is_indoors():
+	if g.place.in_town_room():
+		return (g.shops.rooms[g.place.town_room()] as InteriorLayout).furniture_near(g.place.pos(), tuning.num("shops.counter_reach_tiles"))
+	if not g.place.in_building():
 		return {}
-	var layout: InteriorLayout = g.interiors[g.location]
-	return layout.furniture_near(g.interior_pos, tuning.num("world.interact_reach_tiles"))
+	var layout: InteriorLayout = g.interiors[g.place.building()]
+	return layout.furniture_near(g.place.pos(), tuning.num("world.interact_reach_tiles"))
 
 
 ## The name shown over the piece X would use (Interior Art Guide: "what am I
@@ -412,15 +412,15 @@ func furniture_label(f: Dictionary) -> String:
 
 
 func _interact_inside() -> void:
-	var layout: InteriorLayout = g.interiors[g.location]
-	var f := layout.furniture_near(g.interior_pos, tuning.num("world.interact_reach_tiles"))
+	var layout: InteriorLayout = g.interiors[g.place.building()]
+	var f := layout.furniture_near(g.place.pos(), tuning.num("world.interact_reach_tiles"))
 	if f.is_empty():
 		return
 	if g.year.interact_inside(f):
 		return
 	match str(f["kind"]):
 		"bed":
-			if g.park_work.bed_taken(g.location):
+			if g.park_work.bed_taken(g.place.building()):
 				g.tell(content.text("msg_cabin_booked_note", {"party": g.park.booked_by}))
 				return
 			g.rest.request_sleep()
@@ -431,24 +431,24 @@ func _interact_inside() -> void:
 		"radio":
 			# Hollowpine Woods: Cedar Knob's radio needs its aerial; once it
 			# works, any tower's radio can report in (regions.radio).
-			if g.regions.radio(g.location):
+			if g.regions.radio(g.place.building()):
 				return
-			tower_radio_listen(g.location)
+			tower_radio_listen(g.place.building())
 		"radio_lake":
-			if g.regions.radio(g.location):
+			if g.regions.radio(g.place.building()):
 				return
 			g.far.lake_forecast()
 		"job_spot":
 			work_job_spot(str(f["id"]))
 		"shelf":
-			shelf_seen[g.location] = str((g.structures.shelves[g.location] as Inventory).to_array())
-			g.open_storage(content.text("ui_shelf"), g.structures.shelves[g.location])
+			shelf_seen[g.place.building()] = str((g.structures.shelves[g.place.building()] as Inventory).to_array())
+			g.open_storage(content.text("ui_shelf"), g.structures.shelves[g.place.building()])
 		"chest":
 			# The chest stays the ranger's while guests have the bed, so it can
 			# be stocked for them (tracker #57).
-			g.open_storage(content.text("ui_chest"), g.structures.chests[str(f.get("store", g.location))])
+			g.open_storage(content.text("ui_chest"), g.structures.chests[str(f.get("store", g.place.building()))])
 		"stove":
-			if g.structures.stove_lit(g.location):
+			if g.structures.stove_lit(g.place.building()):
 				g.open_cooking()
 			else:
 				feed_stove()
@@ -499,7 +499,7 @@ func use_radio() -> PackedStringArray:
 	if g.talking.hour_on():
 		var hl := g.talking.hour_lines()
 		g.hear_radio(hl)
-		if g.location == "static_tower" and g.talking.hour_called != g.talking.week():
+		if g.place.building() == "static_tower" and g.talking.hour_called != g.talking.week():
 			var opts := []
 			for r: Dictionary in content.rows("stories"):
 				if g.talking.stories.has(str(r["id"])):
@@ -532,17 +532,17 @@ func use_radio() -> PackedStringArray:
 
 
 func feed_stove() -> bool:
-	if not g.is_indoors() or not g.structures.stove_minutes.has(g.location):
+	if not g.place.in_building() or not g.structures.stove_minutes.has(g.place.building()):
 		return false
-	var was_lit := g.structures.stove_lit(g.location)
+	var was_lit := g.structures.stove_lit(g.place.building())
 	var mult := g.camping.fire_burn_mult()
-	if g.location == "test_cabin" and g.jobs.unlocks.has("cabin_chimney"):
+	if g.place.building() == "test_cabin" and g.jobs.unlocks.has("cabin_chimney"):
 		mult *= tuning.num("jobs.chimney_burn_mult")
-	if not g.structures.feed_stove(g.location, g.backpack, mult):
+	if not g.structures.feed_stove(g.place.building(), g.backpack, mult):
 		g.tell(content.text("msg_stove_no_wood"))
 		return false
 	g.tell(content.text("msg_stove_fed" if was_lit else "msg_stove_lit"))
-	g.jobs.event("light", {"structure": g.location})
+	g.jobs.event("light", {"structure": g.place.building()})
 	return true
 
 
@@ -607,7 +607,7 @@ func hang_up(inv: Inventory, i: int) -> bool:
 func use_item() -> void:
 	if g.pending_confirm != "":
 		return
-	if g.in_town:
+	if g.place.in_town():
 		g.visit._use_in_town()
 		return
 	var item := g.selected_item()
@@ -620,17 +620,17 @@ func use_item() -> void:
 		g.home_life.read_book_item(item)
 		return
 	# Decorating the station (Phase 4b): set down, pick up, move.
-	if (g.location == Home.STATION or g.shelter_homes.has(g.location)) and (item == "" or content.has("furniture", item) or not g.home_life.home_here().carrying.is_empty()):
+	if (g.place.building() == Home.STATION or g.shelter_homes.has(g.place.building())) and (item == "" or content.has("furniture", item) or not g.home_life.home_here().carrying.is_empty()):
 		g.home_life.decorate(item)
 		return
 	if item == "":
 		return
 	var row := content.row("items", item)
-	if content.has("furniture", item) and not g.is_indoors():
+	if content.has("furniture", item) and not g.place.in_building():
 		g.tell(content.text("home_only_station"))
 		return
 	# The garden: seeds, the watering can, the shovel on the plot.
-	if not g.is_indoors() and g.garden.faced().x >= 0 and (row["kind"] == "seed" or item == "watering_can" or item == "shovel"):
+	if not g.place.in_building() and g.garden.faced().x >= 0 and (row["kind"] == "seed" or item == "watering_can" or item == "shovel"):
 		g.home_life.use_in_garden(item)
 		return
 	if row["kind"] == "clothing":
@@ -647,21 +647,21 @@ func use_item() -> void:
 		g.crafting.set_up_kit()
 	elif row["kind"] == "page":
 		g.finds.discover(str(row["find"]))
-	elif item in ["hammer", "axe"] and not g.is_indoors() and g.jobs.spot_in_reach(item, g.outdoor_pos, tuning.num("clearing.reach_tiles")) != "":
-		work_job_spot(g.jobs.spot_in_reach(item, g.outdoor_pos, tuning.num("clearing.reach_tiles")))
-	elif item == "hammer" and not g.is_indoors() and g.regions.hum_stone_in_reach(g.outdoor_pos, tuning.num("world.interact_reach_tiles")) >= 0:
+	elif item in ["hammer", "axe"] and not g.place.in_building() and g.jobs.spot_in_reach(item, g.place.park_pos(), tuning.num("clearing.reach_tiles")) != "":
+		work_job_spot(g.jobs.spot_in_reach(item, g.place.park_pos(), tuning.num("clearing.reach_tiles")))
+	elif item == "hammer" and not g.place.in_building() and g.regions.hum_stone_in_reach(g.place.park_pos(), tuning.num("world.interact_reach_tiles")) >= 0:
 		# The Hum Stones: the hammer strikes one, as X does (tracker #156).
-		g.regions.strike(g.regions.hum_stone_in_reach(g.outdoor_pos, tuning.num("world.interact_reach_tiles")))
+		g.regions.strike(g.regions.hum_stone_in_reach(g.place.park_pos(), tuning.num("world.interact_reach_tiles")))
 	elif item == "hammer":
 		if bool(hammer().get("ok", false)):
-			g.tool_hit(item, g.ranger_tile() + g.facing_vector(), "hammer")
+			g.tool_hit(item, g.place.park_tile() + g.facing_vector(), "hammer")
 	elif item == "map":
 		g.surveys.start_survey()
-	elif item == "binoculars" and not g.is_indoors() and not g.in_town:
+	elif item == "binoculars" and not g.place.in_building() and not g.place.in_town():
 		var on := g.wildlife.toggle_binoculars()
 		g.binoculars(on)
 		g.tell(content.text("guide_binoculars_on" if on else "guide_binoculars_off"))
-	elif item == "camera" and not g.is_indoors() and not g.in_town:
+	elif item == "camera" and not g.place.in_building() and not g.place.in_town():
 		g.photo(g.wildlife.take_photo())
 	elif item == "axe":
 		if not g.land.obstacle_in_reach("axe").is_empty():
@@ -673,7 +673,7 @@ func use_item() -> void:
 	elif item == "saw":
 		_landed(item, g.land.clear_obstacle())
 	elif item == "shovel":
-		var t := g.ranger_tile() + g.facing_vector()
+		var t := g.place.park_tile() + g.facing_vector()
 		if bool(g.land.dig().get("ok", false)):
 			g.tool_hit(item, t, "dirt")
 	elif g.family_of(item) == "bedroll":
@@ -681,9 +681,9 @@ func use_item() -> void:
 	elif item == "firewood" and g.park_work.fire_ring_in_reach().x >= 0:
 		g.park_work.light_fire_ring(g.park_work.fire_ring_in_reach())
 	elif item == "firewood":
-		if g.is_indoors() and (g.interiors[g.location] as InteriorLayout).find("stove").size() > 0:
+		if g.place.in_building() and (g.interiors[g.place.building()] as InteriorLayout).find("stove").size() > 0:
 			feed_stove()
-		elif not g.camping.camp.is_empty() and g.outdoor_pos.distance_to(Vector2(g.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= tuning.num("world.interact_reach_tiles"):
+		elif not g.camping.camp.is_empty() and g.place.park_pos().distance_to(Vector2(g.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= tuning.num("world.interact_reach_tiles"):
 			g.camping.feed_campfire()
 
 
@@ -743,11 +743,11 @@ func meal_eaten(item: String, food: Dictionary) -> String:
 	if near != "" and content.has("townsfolk", near) and g.town.hearts(near) >= tuning.integer("wellbeing.friend_hearts") - 1:
 		with_person = near
 	var where := "indoors"
-	if g.in_town or g.in_town_room():
+	if g.place.in_town() or g.place.in_town_room():
 		where = "town"
-	elif g.location == Home.STATION:
+	elif g.place.building() == Home.STATION:
 		where = "home"
-	elif not g.is_indoors():
+	elif not g.place.in_building():
 		where = "outdoors"
 	if with_person != "" and bool(food.get("meal", false)):
 		g.pastimes.moment("friend_meal", {"friend": g.shops.first_name(with_person)})
@@ -757,7 +757,7 @@ func meal_eaten(item: String, food: Dictionary) -> String:
 func hammer() -> Dictionary:
 	if g.home_life._day_off_refuses():
 		return {"ok": false, "reason": "day_off"}
-	if not g.is_indoors():
+	if not g.place.in_building():
 		# A sign or cairn in reach, not only the tile in front (tracker #56).
 		var pt := g.signs.placed_in_reach()
 		if pt.x >= 0:

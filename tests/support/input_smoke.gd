@@ -50,11 +50,11 @@ func _run() -> void:
 	await _frames(5)
 	s.debug.force_weather("clear")
 	_check(main.started and not main.title_screen.visible, "new game starts from the title screen")
-	var p0 := s.outdoor_pos
+	var p0 := s.place.park_pos()
 	Input.action_press("move_right")
 	await _frames(30)
 	Input.action_release("move_right")
-	_check(s.outdoor_pos.x > p0.x + 1.0, "D walks right (%.2f tiles)" % (s.outdoor_pos.x - p0.x))
+	_check(s.place.park_pos().x > p0.x + 1.0, "D walks right (%.2f tiles)" % (s.place.park_pos().x - p0.x))
 	Input.action_press("move_left")
 	await _frames(30)
 	Input.action_release("move_left")
@@ -98,15 +98,15 @@ func _run() -> void:
 	_check(main.debug_panel.visible, "F1 opens the debug panel")
 	await _tap("debug_panel")
 	# Walk back to the door and go in.
-	s.outdoor_pos = s.world.spawn("station")
+	TestCase.put(s, s.world.spawn("station"))
 	await _tap("interact")
-	_check(s.location == "ranger_station", "X at the door enters the station")
+	_check(s.place.building() == "ranger_station", "X at the door enters the station")
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	# The catalog comes with Get the Station Shipshape's reward.
 	s.jobs.unlocks["catalog"] = true
 	var desk := layout.furniture_rect(layout.find("catalog"))
-	s.interior_pos = Vector2(desk.position.x + 1.0, desk.end.y + 0.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(desk.position.x + 1.0, desk.end.y + 0.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _tap("interact")
 	_check(main.choice_screen.visible and main.choice_screen.kind == "catalog", "X at the desk opens the catalog")
 	main.choice_screen.chosen.emit("catalog", "nails")
@@ -115,7 +115,7 @@ func _run() -> void:
 	await _tap("pause")
 	_check(not main.choice_screen.visible, "Escape closes the catalog")
 	var bed := layout.furniture_rect(layout.find("bed"))
-	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(bed.end.x + 0.5, bed.position.y + 1.0)})
 	await _tap("interact")
 	_check(main.dialog.visible and s.pending_confirm == "sleep", "X at the bed asks to sleep")
 	var day := s.clock.day
@@ -125,10 +125,10 @@ func _run() -> void:
 	# The wake-up note (the nails arrived) closes with Y.
 	if main.dialog.visible:
 		await _tap("confirm")
-	s.interior_pos = layout.entry
+	TestCase.put(s, {"map": s.place.map_id(), "pos": layout.entry})
 	Input.action_press("move_down")
 	await _frames(40)
 	Input.action_release("move_down")
-	_check(s.location == "", "walking out through the door leaves the station")
+	_check(s.place.building() == "", "walking out through the door leaves the station")
 	print("input smoke: %d failed" % fails.size())
 	quit(0 if fails.is_empty() else 1)

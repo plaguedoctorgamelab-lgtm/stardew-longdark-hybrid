@@ -47,7 +47,7 @@ func _run() -> void:
 		s.park._replan_path(p)
 		far += 2
 	print("visitors in the park: ", s.park.visitors_in_park())
-	s.outdoor_pos = Vector2(s.park.gate_node()) + Vector2(10, 0)
+	TestCase.put(s, Vector2(s.park.gate_node()) + Vector2(10, 0))
 	main.world_view.reset_chunks()
 	for i in 30:
 		await process_frame

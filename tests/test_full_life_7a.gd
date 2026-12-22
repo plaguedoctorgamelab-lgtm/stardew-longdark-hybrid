@@ -356,13 +356,13 @@ func test_the_day_off_sets_work_aside_but_not_the_park(t: TestCase) -> void:
 	var wb := s.wellbeing
 	while s.clock.weekday() != 6:
 		s.clock.start_next_day()
-	s.location = ""
+	TestCase.put(s, {"map": Place.PARK})
 	var home := s.door_front(Home.STATION)
 	var far := home + Vector2(80, 0)
 	t.check(not wb.turns_back(far, far + Vector2(1, 0)), "the ranger can walk anywhere")
-	s.outdoor_pos = far
+	TestCase.put(s, far)
 	t.check(wb.work_refusal() != "", "but work out there waits")
-	s.outdoor_pos = home
+	TestCase.put(s, home)
 	t.equal(wb.work_refusal(), "", "pottering at home is fine")
 
 

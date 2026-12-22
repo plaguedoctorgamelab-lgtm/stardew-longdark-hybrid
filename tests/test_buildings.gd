@@ -221,7 +221,7 @@ func test_sleep_advances_and_saves(t: TestCase) -> void:
 	var day := s.clock.day
 	var saves := s.save_count
 	var bed := (s.interiors["ranger_station"] as InteriorLayout).furniture_rect((s.interiors["ranger_station"] as InteriorLayout).find("bed"))
-	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(bed.end.x + 0.5, bed.position.y + 1.0)})
 	s.hands.interact()
 	t.equal(s.pending_confirm, "sleep", "the bed asks for confirmation")
 	s.answer_confirm(false)
@@ -242,8 +242,8 @@ func test_save_and_load_restores_everything(t: TestCase) -> void:
 	s.clock.day = 17
 	s.weather.today = ["fog", "rain", "storm"]
 	s.weather.tomorrow = ["clear", "overcast", "fog"]
-	s.outdoor_pos = Vector2(123.25, 77.75)
-	s.facing = GameSession.FACING_LEFT
+	TestCase.put(s, Vector2(123.25, 77.75))
+	s.place.turn(GameSession.FACING_LEFT)
 	s.selected_slot = 3
 	s.needs.set_values(123.5, 42.0)
 	s.debug.add_item("nails", 17)
@@ -302,10 +302,9 @@ func test_rooms_have_a_back_wall(t: TestCase) -> void:
 
 func test_loading_into_a_wall_moves_to_the_entry(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.location = "ranger_station"
-	s.interior_pos = Vector2(5.5, 0.5)
+	TestCase.put(s, {"map": "ranger_station", "pos": Vector2(5.5, 0.5)})
 	var d := s.to_dict()
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
 	var layout: InteriorLayout = s2.interiors["ranger_station"]
-	t.equal(s2.interior_pos, layout.entry, "moved off the back wall to the entry")
+	t.equal(s2.place.pos(), layout.entry, "moved off the back wall to the entry")

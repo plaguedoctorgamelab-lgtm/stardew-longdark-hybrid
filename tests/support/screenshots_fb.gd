@@ -52,8 +52,8 @@ func _run() -> void:
 	s.weather.check_change(s.clock.minute)
 	s.debug.set_time(9 * 60)
 	# Outside the station: the "?" over the door, and the hint line.
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 0.2)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 0.2))
+	s.place.turn(GameSession.FACING_UP)
 	s.selected_slot = s.backpack.find_family("map")
 	main.world_view.reset_chunks()
 	await _frames(4)
@@ -77,8 +77,8 @@ func _run() -> void:
 	# Holding boardwalk off the bog: the red square.
 	s.debug.add_item("boardwalk", 3)
 	s.selected_slot = s.backpack.find_family("boardwalk")
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(3, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(3, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 	await _shot("fb_2_boardwalk_aim")
 	# A pile on the ground and the backpack with Drop and Trash.
 	s.debug.add_item("stones", 12)
@@ -101,7 +101,7 @@ func _run() -> void:
 	# The map with trail travel on offer.
 	ParkHelpers.open_route(s, "cabin")
 	s.travel.visits["old_cabin"] = 2
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	main.map_screen.open()
 	await _shot("fb_6_map_travel")
 	main.map_screen.close()

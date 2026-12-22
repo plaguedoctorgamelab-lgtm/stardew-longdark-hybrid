@@ -76,7 +76,7 @@ func test_x_at_the_station_door_goes_in(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for st: Dictionary in s.world.meta["structures"]:
 		if str(st["id"]) == "ranger_station":
-			s.outdoor_pos = Vector2(float(st["door"][0]) + 0.5, float(st["door"][1]) + 1.0)
-	t.equal(s.structure_at_door(s.outdoor_pos), "ranger_station", "the ranger stands at the station door")
+			TestCase.put(s, Vector2(float(st["door"][0]) + 0.5, float(st["door"][1]) + 1.0))
+	t.equal(s.structure_at_door(s.place.park_pos()), "ranger_station", "the ranger stands at the station door")
 	s.hands.interact()
-	t.check(s.is_indoors(), "X went in")
+	t.check(s.place.in_building(), "X went in")

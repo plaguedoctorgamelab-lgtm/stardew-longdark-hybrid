@@ -37,7 +37,7 @@ func _run() -> void:
 	s.debug.sites_open_start(4242)
 	main._start_playtest() if false else main._begin()
 	s.visit.enter_town()
-	main._on_location_changed(s.location)
+	main.show_place()
 	s.debug.set_time(11 * 60)
 	await _frames(5)
 	s.talking._talk_to("gus")

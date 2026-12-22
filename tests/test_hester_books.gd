@@ -393,11 +393,11 @@ func test_the_shop_door_and_the_flat(t: TestCase) -> void:
 	s.town.place_everyone()
 	t.equal(s.town.routine_place("hester"), "hester_flat", "Hester's up in the flat")
 	t.check(s.town.can_visit("hester_flat"), "the ranger may knock")
-	s.town_pos = Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)})
 	s.hands.interact()
-	t.equal(s.town_inside, "hester_flat", "up the stair")
+	t.equal(s.place.town_room(), "hester_flat", "up the stair")
 	s.visit.leave_town_room()
-	t.check(s.town_pos.distance_to(Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)) < 0.1, "out through the shop's door")
+	t.check(s.place.street_pos().distance_to(Vector2(b["front"][0] + 0.5, b["front"][1] + 0.5)) < 0.1, "out through the shop's door")
 	t.check(s.town.lit("quill_cobweb"), "the window lit till midnight")
 
 

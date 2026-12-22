@@ -346,7 +346,7 @@ func magic_regrow_mult() -> float:
 ## picked, or a magical ingredient there under its own conditions. Buried
 ## things never show.
 func forage_showing(t: Vector2i) -> bool:
-	if g.is_indoors():
+	if g.place.in_building():
 		return false
 	var today := g.clock.absolute_day()
 	var id := magic_at(t)
@@ -359,20 +359,20 @@ func forage_showing(t: Vector2i) -> bool:
 
 ## The showing spot in reach: the one in front, else the nearest; (-1, -1) if none.
 func forage_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
 	var reach := tuning.num("forage.reach_tiles")
-	var front := g.ranger_tile() + g.facing_vector()
-	if forage_showing(front) and g.outdoor_pos.distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
+	var front := g.place.park_tile() + g.facing_vector()
+	if forage_showing(front) and g.place.park_pos().distance_to(Vector2(front) + Vector2(0.5, 0.5)) <= reach + 0.5:
 		return front
 	var best := Vector2i(-1, -1)
 	var best_d := reach
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
-			var t := g.ranger_tile() + Vector2i(dx, dy)
+			var t := g.place.park_tile() + Vector2i(dx, dy)
 			if not spots.has(t) and magic_at(t) == "":
 				continue
-			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 			if d <= best_d and forage_showing(t):
 				best_d = d
 				best = t
@@ -385,10 +385,10 @@ func forage_in_reach() -> Vector2i:
 ## a ground spot or a bush with fruit, within the gathering radius of the
 ## ranger. (-1, -1) when there is none, or it is too far (tracker #8).
 func forage_at(p: Vector2) -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
 	var t := Vector2i(floori(p.x), floori(p.y))
-	if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) > tuning.num("forage.pick_radius_tiles"):
+	if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) > tuning.num("forage.pick_radius_tiles"):
 		return Vector2i(-1, -1)
 	if (spots.has(t) or magic_at(t) != "") and forage_showing(t):
 		return t
@@ -415,15 +415,15 @@ func pick_forage_around(first: Vector2i) -> Dictionary:
 	var reach := ceili(r)
 	for dy in range(-reach, reach + 1):
 		for dx in range(-reach, reach + 1):
-			var t := g.ranger_tile() + Vector2i(dx, dy)
+			var t := g.place.park_tile() + Vector2i(dx, dy)
 			if t == first or (not spots.has(t) and magic_at(t) == ""):
 				continue
-			if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage_showing(t):
+			if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and forage_showing(t):
 				tiles.append(t)
 	tiles.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		if a == first or b == first:
 			return a == first and b != first
-		return g.outdoor_pos.distance_squared_to(Vector2(a)) < g.outdoor_pos.distance_squared_to(Vector2(b)))
+		return g.place.park_pos().distance_squared_to(Vector2(a)) < g.place.park_pos().distance_squared_to(Vector2(b)))
 	if tiles.size() == 1:
 		return pick_forage(first)
 	var got := {}
@@ -526,18 +526,18 @@ func object_forage_ready(t: Vector2i) -> Dictionary:
 ## A bush or pine in reach with something to give: the one in front, else the
 ## nearest; (-1, -1) if none.
 func object_forage_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
 	var reach := tuning.num("forage.reach_tiles") + 0.5
-	var front := g.ranger_tile() + g.facing_vector()
+	var front := g.place.park_tile() + g.facing_vector()
 	if not object_forage_ready(front).is_empty():
 		return front
 	var best := Vector2i(-1, -1)
 	var best_d := reach
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
-			var t := g.ranger_tile() + Vector2i(dx, dy)
-			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			var t := g.place.park_tile() + Vector2i(dx, dy)
+			var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 			if d <= best_d and not object_forage_ready(t).is_empty():
 				best_d = d
 				best = t
@@ -601,21 +601,21 @@ func _magic_within(r: float, only: String = "") -> bool:
 	for t: Vector2i in magic_used:
 		if only != "" and magic_at(t) != only:
 			continue
-		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
+		if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
 			return true
 	return false
 
 
 ## True while the ranger carries the compass near a buried lodestone sliver.
 func compass_trembling() -> bool:
-	if g.is_indoors() or g.backpack.find_family("compass") < 0:
+	if g.place.in_building() or g.backpack.find_family("compass") < 0:
 		return false
 	return _magic_within(tuning.num("magic.compass_tremble_tiles"), "lodestone_sliver")
 
 
 ## The compass trembling, and the Seeker's sense, each said once on coming near.
 func _watch_magic() -> void:
-	if g.is_indoors():
+	if g.place.in_building():
 		return
 	var tremble := compass_trembling()
 	if tremble and not _trembling:
@@ -632,7 +632,7 @@ func _watch_magic() -> void:
 ## its light.
 func sparkle_tiles() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	if g.is_indoors() or g.refit_of(g.selected_item()) != "glowcap":
+	if g.place.in_building() or g.refit_of(g.selected_item()) != "glowcap":
 		return out
 	var r := g.lantern_radius()
 	var finds: Dictionary = world.meta.get("finds", {})
@@ -642,13 +642,13 @@ func sparkle_tiles() -> Array[Vector2i]:
 		var t := Vector2i(int(finds[id][0]), int(finds[id][1]))
 		if g.finds.seasonal_hidden.has(t):
 			continue
-		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
+		if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r:
 			out.append(t)
 	var today := g.clock.absolute_day()
 	for t: Vector2i in magic_used:
 		if g.finds.finds_found.has(magic_at(t)):
 			continue
-		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
+		if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= r and magic_waiting(t, today, magic_regrow_mult()):
 			out.append(t)
 	return out
 

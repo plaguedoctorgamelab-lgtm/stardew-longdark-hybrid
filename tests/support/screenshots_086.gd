@@ -30,9 +30,9 @@ func _shot(name: String) -> void:
 func _fest(s: GameSession, id: String, dy: float) -> void:
 	s.debug.start_festival(id)
 	var c: Array = s.festivals.row(id)["center"]
-	s.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + dy)
-	s.facing = GameSession.FACING_UP
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(float(c[0]) + 0.5, float(c[1]) + dy)})
+	s.place.turn(GameSession.FACING_UP)
+	main.show_place()
 	main._dress_ranger()
 	main.dialog.visible = false
 
@@ -85,12 +85,12 @@ func _run() -> void:
 			crow = a
 			break
 	if not crow.is_empty():
-		s.outdoor_pos = Vector2(crow["home"]) + Vector2(-3, 1)
+		TestCase.put(s, Vector2(crow["home"]) + Vector2(-3, 1))
 		for a: Dictionary in s.wildlife.animals:
 			if str(a["kind"]) == "crow" or str(a["id"]) == "blue_jay" or str(a["id"]) == "cardinal":
 				a["pos"] = Vector2(crow["home"]) + Vector2(randf_range(-2, 2), randf_range(-1.5, 1.5))
 		crow["state"] = "walk"
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("6_birds_day")
 	# An owl, and a three-eyed one, at night.
 	s.content.row("animals", "magic_owl")["chance"] = 1.0
@@ -102,7 +102,7 @@ func _run() -> void:
 		if str(a["id"]) == "magic_owl":
 			owl = a
 	if not owl.is_empty():
-		s.outdoor_pos = Vector2(owl["pos"]) + Vector2(-2.5, 1)
+		TestCase.put(s, Vector2(owl["pos"]) + Vector2(-2.5, 1))
 	await _shot("7_owls_night")
 	# The guide's Birds page.
 	for id: String in ["crow", "owl", "blue_jay", "cardinal", "magic_crow"]:

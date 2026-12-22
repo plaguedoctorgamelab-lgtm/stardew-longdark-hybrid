@@ -50,8 +50,8 @@ func _active(s: GameSession) -> Array:
 
 ## Stands the ranger beside t, facing it, and uses the held item.
 func _place_as_player(s: GameSession, t: Vector2i, item: String) -> bool:
-	s.outdoor_pos = Vector2(t) + Vector2(0.5, 1.5)
-	s.facing = 2
+	TestCase.put(s, Vector2(t) + Vector2(0.5, 1.5))
+	s.place.turn(2)
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == item:
 			s.selected_slot = i

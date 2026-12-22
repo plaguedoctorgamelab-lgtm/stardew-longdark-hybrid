@@ -21,7 +21,7 @@ func test_the_road_is_closed_at_first(t: TestCase) -> void:
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))
 	_try_gate(s)
-	t.check(not s.in_town, "the gate does not lead to town yet")
+	t.check(not s.place.in_town(), "the gate does not lead to town yet")
 	t.check(said.has(s.content.text("msg_town_road_closed")), "the gate says the road is closed")
 
 
@@ -34,7 +34,7 @@ func test_the_first_job_opens_it_next_morning(t: TestCase) -> void:
 	var texts := s.park.letters.map(func(l: Dictionary) -> String: return str(l["text"]))
 	t.check(texts.has(s.content.text("letter_town_opens")), "with a letter from the chief")
 	_try_gate(s)
-	t.check(s.in_town, "and the gate leads to town")
+	t.check(s.place.in_town(), "and the gate leads to town")
 
 
 func test_day_four_opens_it_anyway(t: TestCase) -> void:
@@ -65,4 +65,4 @@ func test_saves_keep_it_and_old_saves_are_open(t: TestCase) -> void:
 func test_debug_can_still_go_to_town(t: TestCase) -> void:
 	var s := _session()
 	s.visit.enter_town()
-	t.check(s.in_town, "enter_town (the debug panel's way in) is not gated")
+	t.check(s.place.in_town(), "enter_town (the debug panel's way in) is not gated")

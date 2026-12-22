@@ -20,8 +20,8 @@ func test_a_felled_tree_tells_the_views(t: TestCase) -> void:
 		for x in range(20, 120):
 			var tile := Vector2i(x, y)
 			if s.world.object_at(tile).begins_with("tree_") and not s.world.is_solid(tile + Vector2i(0, 1)):
-				s.outdoor_pos = Vector2(tile) + Vector2(0.5, 1.5)
-				s.facing = GameSession.FACING_UP
+				TestCase.put(s, Vector2(tile) + Vector2(0.5, 1.5))
+				s.place.turn(GameSession.FACING_UP)
 				found = true
 				break
 		if found:
@@ -122,5 +122,5 @@ func test_the_faced_piece_has_a_name(t: TestCase) -> void:
 	s.enter_building("test_cabin")
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var r := layout.furniture_rect(layout.find("stove"))
-	s.interior_pos = Vector2(r.get_center().x, r.end.y + 0.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.get_center().x, r.end.y + 0.5)})
 	t.equal(s.hands.furniture_label(s.hands.furniture_in_reach()), "Wood stove", "the stove is named")

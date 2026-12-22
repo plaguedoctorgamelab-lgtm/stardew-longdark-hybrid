@@ -36,15 +36,15 @@ func _hide_all() -> void:
 
 
 func _outside(s: GameSession, at: Vector2, minute: int) -> void:
-	if s.in_town:
+	if s.place.in_town():
 		s.visit.leave_town()
-	if s.is_indoors():
-		s.location = ""
+	if s.place.in_building():
+		TestCase.put(s, {"map": Place.PARK})
 		s.room_changed()
 	s.clock.minute = minute
 	s.park.sim_minute = float(minute)
-	s.outdoor_pos = at
-	main._on_location_changed(s.location)
+	TestCase.put(s, at)
+	main.show_place()
 	s.park.changed.emit()
 	_hide_all()
 
@@ -93,7 +93,7 @@ func _run() -> void:
 	_outside(s, c + Vector2(0.5, 3.0), 1265)
 	await _shot("3_campground_night")
 	# 4. Sitting at the fire.
-	s.outdoor_pos = c + Vector2(0, 1.2)
+	TestCase.put(s, c + Vector2(0, 1.2))
 	s.pastimes.begin("sit_gate_fire", 60)
 	await _shot("4_sitting_at_the_fire")
 	s.pastimes.end(false)
@@ -105,17 +105,17 @@ func _run() -> void:
 	# 6. The station pantry.
 	s.clock.minute = 480
 	s.enter_building("ranger_station")
-	s.interior_pos = Vector2(4.0, 7.6)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.0, 7.6)})
 	for it: String in ["ham_cheese_sandwich", "prep_lasagna", "rice", "potato", "onion", "eggs", "flour", "soup_tomato"]:
 		s.home.pantry.add(it, 2)
-	main._on_location_changed(s.location)
+	main.show_place()
 	_hide_all()
 	await _shot("6_station_pantry")
 	s.storage_opened.emit(s.content.text("ui_pantry"), s.home.pantry)
 	await _shot("7_pantry_open")
 	_hide_all()
 	# 8-10. Town.
-	s.location = ""
+	TestCase.put(s, {"map": Place.PARK})
 	s.town_open = true
 	s.talking.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
@@ -125,8 +125,8 @@ func _run() -> void:
 	s.visit.enter_town()
 	s.town.place_everyone()
 	s.visit.enter_town_room("grocery")
-	s.interior_pos = Vector2(6.5, 6.6)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(6.5, 6.6)})
+	main.show_place()
 	_hide_all()
 	await _shot("8_grocery")
 	main.shop_sheet.open("grocery")
@@ -136,8 +136,8 @@ func _run() -> void:
 	s.clock.minute = 420
 	s.town.place_everyone()
 	s.visit.enter_town_room("percolator")
-	s.interior_pos = Vector2(6.5, 6.6)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(6.5, 6.6)})
+	main.show_place()
 	_hide_all()
 	await _shot("10_bakery")
 	main.shop_sheet.open("percolator")
@@ -148,8 +148,8 @@ func _run() -> void:
 	s.clock.day += 1   # Casa Luna is shut on Mondays
 	s.town.place_everyone()
 	s.visit.enter_town_room("casa_luna")
-	s.interior_pos = Vector2(7.5, 6.6)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(7.5, 6.6)})
+	main.show_place()
 	_hide_all()
 	await _shot("12_casa_luna")
 	main.shop_sheet.open("casa_luna")
@@ -159,15 +159,15 @@ func _run() -> void:
 	s.visit.leave_town()
 	# 14. A campfire's recipes.
 	s.debug.teleport("station")
-	s.outdoor_pos += Vector2(4, 3)
-	s.facing = GameSession.FACING_RIGHT
+	TestCase.put(s, s.place.park_pos() + Vector2(4, 3))
+	s.place.turn(GameSession.FACING_RIGHT)
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood", 2)
 	s.camping.make_camp()
 	for it: String in ["ramen_packet", "potato", "potato", "onion", "butter", "smores_kit", "turkey_club"]:
 		s.backpack.add(it, 1)
 	s.clock.minute = 1140
-	main._on_location_changed(s.location)
+	main.show_place()
 	_hide_all()
 	main.make_sheet.open("fire")
 	await _shot("14_campfire_recipes")

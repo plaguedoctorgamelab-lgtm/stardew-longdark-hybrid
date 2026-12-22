@@ -29,11 +29,11 @@ func _measure_speed(s: GameSession, ground: String) -> float:
 		var p := _find_ground(s, ground, dir)
 		if p.x < 0:
 			continue
-		s.outdoor_pos = p
-		var start := s.outdoor_pos
+		TestCase.put(s, p)
+		var start := s.place.park_pos()
 		for i in 10:
 			s.move(Vector2(dir), 0.1)
-		return start.distance_to(s.outdoor_pos)
+		return start.distance_to(s.place.park_pos())
 	return -1.0
 
 
@@ -88,11 +88,11 @@ func test_objects_block(t: TestCase) -> void:
 				var west := tile + Vector2i(-2, 0)
 				if w.is_solid(west) or w.is_solid(tile + Vector2i(-1, 0)):
 					continue
-				s.outdoor_pos = Vector2(west.x + 0.5, west.y + 0.5)
+				TestCase.put(s, Vector2(west.x + 0.5, west.y + 0.5))
 				for i in 30:
 					s.move(Vector2.RIGHT, 0.1)
-				t.check(s.outdoor_pos.x < tile.x, "tree at %s stops the ranger (stopped at %.2f)" % [tile, s.outdoor_pos.x])
-				t.check(s.outdoor_pos.x > tile.x - 0.4, "ranger reaches the tree")
+				t.check(s.place.park_pos().x < tile.x, "tree at %s stops the ranger (stopped at %.2f)" % [tile, s.place.park_pos().x])
+				t.check(s.place.park_pos().x > tile.x - 0.4, "ranger reaches the tree")
 				return
 	t.check(false, "found a tree to test against")
 
@@ -100,19 +100,19 @@ func test_objects_block(t: TestCase) -> void:
 func test_buildings_block(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var p := s.world.structure_placement("ranger_station")
-	s.outdoor_pos = Vector2(float(p["pos"][0]) + 1.5, float(p["pos"][1]) + float(p["size"][1]) + 1.5)
+	TestCase.put(s, Vector2(float(p["pos"][0]) + 1.5, float(p["pos"][1]) + float(p["size"][1]) + 1.5))
 	for i in 30:
 		s.move(Vector2.UP, 0.1)
-	t.check(s.outdoor_pos.y >= float(p["pos"][1]) + float(p["size"][1]), "station wall stops the ranger")
+	t.check(s.place.park_pos().y >= float(p["pos"][1]) + float(p["size"][1]), "station wall stops the ranger")
 
 
 func test_water_and_edges_block(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	# Map edge: walk west from near the west edge.
-	s.outdoor_pos = Vector2(s.world.r1(5, 100)) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(s.world.r1(5, 100)) + Vector2(0.5, 0.5))
 	for i in 60:
 		s.move(Vector2.LEFT, 0.1)
-	t.check(s.outdoor_pos.x >= 3.0, "the edge of the map blocks (x=%.2f)" % s.outdoor_pos.x)
+	t.check(s.place.park_pos().x >= 3.0, "the edge of the map blocks (x=%.2f)" % s.place.park_pos().x)
 	# Deep water blocks.
 	var w := s.world
 	var found := false
@@ -120,10 +120,10 @@ func test_water_and_edges_block(t: TestCase) -> void:
 	for y in range(20 + o.y, 200 + o.y):
 		for x in range(200 + o.x, 240 + o.x):
 			if w.ground_at(Vector2i(x, y)) == "deep_water" and not w.is_solid(Vector2i(x - 4, y)) and w.ground_at(Vector2i(x - 1, y)) != "deep_water":
-				s.outdoor_pos = Vector2(x - 3.5, y + 0.5)
+				TestCase.put(s, Vector2(x - 3.5, y + 0.5))
 				for i in 30:
 					s.move(Vector2.RIGHT, 0.1)
-				t.check(s.outdoor_pos.x < x, "deep water blocks")
+				t.check(s.place.park_pos().x < x, "deep water blocks")
 				found = true
 				break
 		if found:
@@ -133,12 +133,12 @@ func test_water_and_edges_block(t: TestCase) -> void:
 
 func test_eight_directions_four_facings(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.outdoor_pos = s.world.spawn("station") + Vector2(6, 0)
-	var start := s.outdoor_pos
+	TestCase.put(s, s.world.spawn("station") + Vector2(6, 0))
+	var start := s.place.park_pos()
 	s.move(Vector2(1, -1), 0.2)
-	t.check(s.outdoor_pos.x > start.x and s.outdoor_pos.y < start.y, "diagonal move")
-	t.check(s.facing in [GameSession.FACING_RIGHT, GameSession.FACING_UP], "faces one of four")
+	t.check(s.place.park_pos().x > start.x and s.place.park_pos().y < start.y, "diagonal move")
+	t.check(s.place.facing in [GameSession.FACING_RIGHT, GameSession.FACING_UP], "faces one of four")
 	s.move(Vector2.LEFT, 0.05)
-	t.equal(s.facing, GameSession.FACING_LEFT, "faces left")
+	t.equal(s.place.facing, GameSession.FACING_LEFT, "faces left")
 	s.move(Vector2.DOWN, 0.05)
-	t.equal(s.facing, GameSession.FACING_DOWN, "faces down")
+	t.equal(s.place.facing, GameSession.FACING_DOWN, "faces down")

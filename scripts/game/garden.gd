@@ -75,11 +75,11 @@ func crop_for_seed(item: String) -> String:
 ## The tile the ranger faces, if it's in the plot (or under them).
 func faced() -> Vector2i:
 	var g := s()
-	var t := g.ranger_tile() + g.facing_vector()
+	var t := g.place.park_tile() + g.facing_vector()
 	if in_plot(t):
 		return t
-	if in_plot(g.ranger_tile()):
-		return g.ranger_tile()
+	if in_plot(g.place.park_tile()):
+		return g.place.park_tile()
 	return Vector2i(-1, -1)
 
 

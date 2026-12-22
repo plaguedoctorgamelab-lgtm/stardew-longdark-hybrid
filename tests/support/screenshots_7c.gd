@@ -64,10 +64,9 @@ func _run() -> void:
 	_close_all()
 	# 1. Something on the porch.
 	s.people.porch.append({"person": "wren", "item": "muffin", "count": 1, "note": ""})
-	s.location = ""
-	s.outdoor_pos = s.door_front(Home.STATION) + Vector2(1, 2)
+	TestCase.put(s, s.door_front(Home.STATION) + Vector2(1, 2))
 	s.debug.set_time(8 * 60)
-	main._on_location_changed(s.location)
+	main.show_place()
 	_close_all()
 	await _shot("1_something_on_the_porch")
 	s.people.porch.clear()
@@ -76,7 +75,7 @@ func _run() -> void:
 	s.town_open = true
 	s.visit.enter_town()
 	s.debug.set_time(18 * 60)
-	main._on_location_changed(s.location)
+	main.show_place()
 	_close_all()
 	s.home_life.request_pastime()
 	await _shot("2_an_invitation")

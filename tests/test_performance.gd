@@ -22,7 +22,7 @@ func test_walk_whole_map_frame_budget(t: TestCase) -> void:
 	var slow := 0
 	var i := 1
 	while i < route.size():
-		var to := route[i] - s.outdoor_pos
+		var to := route[i] - s.place.park_pos()
 		if to.length() < 0.3:
 			i += 1
 			continue

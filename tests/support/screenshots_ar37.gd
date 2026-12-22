@@ -59,8 +59,8 @@ func _run() -> void:
 	s.talking.give_card("kettle_pond")
 	s.visit.enter_town_room("town_hall")
 	s.town.place_everyone()
-	s.interior_pos = Vector2(4.5, 6.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.5, 6.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("1_post_office")
 	_clear()
 	s.visit.leave_town_room()
@@ -68,14 +68,14 @@ func _run() -> void:
 	s.favors.auto_take = false
 	for i in 3:
 		s.favors._stock_board(1)
-	s.town_pos = Vector2(s.town.places["notice_board"]) + Vector2(0.5, 2.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places["notice_board"]) + Vector2(0.5, 2.5)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("2_town_board")
 	var b := s.town.building("town_hall")
-	s.town_pos = Vector2(b["front"][0], b["front"][1]) + Vector2(0.5, 2.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(b["front"][0], b["front"][1]) + Vector2(0.5, 2.5)})
 	await _shot("3_post_box_and_cubby")
 	# 4. Signs over heads, and a wave.
-	s.town_pos = Vector2(s.town.places["square_green"]) + Vector2(0.5, 1.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places["square_green"]) + Vector2(0.5, 1.5)})
 	main.ranger.wave(3.0)
 	await _shot("4_signs_and_wave")
 	# 5. A Spend time picture.

@@ -246,7 +246,7 @@ func update(real_delta: float) -> void:
 	var g := s()
 	if _day != g.clock.absolute_day():
 		morning()
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		return
 	var ph := phase()
 	if ph != _phase:
@@ -254,7 +254,7 @@ func update(real_delta: float) -> void:
 		_turn_out(ph)
 	var near := tuning.num("wildlife.spawn_near_tiles")
 	for a: Dictionary in animals:
-		if Vector2(a["home"]).distance_to(g.outdoor_pos) > near:
+		if Vector2(a["home"]).distance_to(g.place.park_pos()) > near:
 			continue
 		_move(a, real_delta)
 	if looking:
@@ -274,7 +274,7 @@ func _nudge() -> void:
 		var id := str(a["id"])
 		if level_of(id) != "" or int(_nudged.get(id, -1)) == _day:
 			continue
-		if Vector2(a["pos"]).distance_to(g.outdoor_pos) > near:
+		if Vector2(a["pos"]).distance_to(g.place.park_pos()) > near:
 			continue
 		_nudged[id] = _day
 		var nm := content.text(str(row(id)["name"]))
@@ -383,7 +383,7 @@ func _move(a: Dictionary, dt: float) -> void:
 		a["state"] = "eat"
 	var id := str(a["id"])
 	var r := row(id)
-	var to_ranger := g.outdoor_pos - Vector2(a["pos"])
+	var to_ranger := g.place.park_pos() - Vector2(a["pos"])
 	var shy := shy_distance(id)
 	if str(a["state"]) == "flee":
 		a["t"] = float(a["t"]) - dt
@@ -524,7 +524,7 @@ func _place_here() -> String:
 	var best := ""
 	var bd := 30.0
 	for lm: String in content.ids("landmarks"):
-		var d := g.outdoor_pos.distance_to(g.world.landmark_pos(lm))
+		var d := g.place.park_pos().distance_to(g.world.landmark_pos(lm))
 		if d < bd:
 			bd = d
 			best = lm
@@ -577,7 +577,7 @@ func _maybe_letter() -> void:
 func _see_badgers() -> void:
 	# The park's troll badgers count once seen up close.
 	var g := s()
-	var i := g.park.badger_near(g.outdoor_pos, 6.0)
+	var i := g.park.badger_near(g.place.park_pos(), 6.0)
 	if i >= 0 and not guide.has("troll_badger") and not _seen_badger.has(_day):
 		_seen_badger[_day] = true
 		if record("troll_badger", "sketch"):
@@ -602,10 +602,10 @@ func _look(dt: float) -> void:
 		return
 	var reach := tuning.num("wildlife.binocular_range")
 	# A park badger caught at it, through the binoculars (Phase 5b).
-	if g.park.badger_near(g.outdoor_pos, reach) >= 0:
+	if g.park.badger_near(g.place.park_pos(), reach) >= 0:
 		g.creatures.watched("troll_badger")
 	for a: Dictionary in visible_animals():
-		if Vector2(a["pos"]).distance_to(g.outdoor_pos) > reach:
+		if Vector2(a["pos"]).distance_to(g.place.park_pos()) > reach:
 			continue
 		a["look"] = float(a["look"]) + dt
 		var id := str(a["id"])
@@ -629,7 +629,7 @@ func in_frame() -> Dictionary:
 	var best := {}
 	var bd := reach + 0.01
 	for a: Dictionary in visible_animals():
-		var v := Vector2(a["pos"]) - g.outdoor_pos
+		var v := Vector2(a["pos"]) - g.place.park_pos()
 		var d := v.length()
 		if d > reach or d < 0.01:
 			continue
@@ -661,7 +661,7 @@ func take_photo() -> Dictionary:
 	# Nothing in frame: a place, if the light is special and a site is near.
 	var cond := place_condition()
 	var near := _place_here()
-	if cond != "" and near != "" and g.outdoor_pos.distance_to(g.world.landmark_pos(near)) <= tuning.num("wildlife.place_photo_tiles"):
+	if cond != "" and near != "" and g.place.park_pos().distance_to(g.world.landmark_pos(near)) <= tuning.num("wildlife.place_photo_tiles"):
 		var pid := "place_" + cond
 		var new := record(pid, "photo", true)
 		if new:

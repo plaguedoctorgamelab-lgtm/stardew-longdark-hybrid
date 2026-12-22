@@ -148,7 +148,7 @@ func test_the_beavers_go_in_the_guide(t: TestCase) -> void:
 	s.clock.set_minute(600)
 	var b: Array = s.far.beavers_out()
 	t.equal(b.size(), 2, "two beavers by day")
-	s.outdoor_pos = Vector2(b[0]["pos"])
+	TestCase.put(s, Vector2(b[0]["pos"]))
 	s.far.update(0.1)
 	t.check(s.wildlife.level_of("beaver") != "", "sketched once seen close")
 
@@ -241,7 +241,7 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("cj_bears"), "the bears' job is up once the island's found")
 	s.clock.day = 5
-	s.outdoor_pos = s.far.spot("left_eye_island") + Vector2(0, 3)
+	TestCase.put(s, s.far.spot("left_eye_island") + Vector2(0, 3))
 	_set_phase(s, "dawn")
 	s.far.update(0.1)
 	_set_phase(s, "day")
@@ -270,17 +270,17 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 func test_the_upfalls_lift_after_dark(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := s.far.spot("upfalls")
-	s.outdoor_pos = c
+	TestCase.put(s, c)
 	_set_phase(s, "day")
 	s.far._lift()
-	t.check(s.outdoor_pos.distance_to(c) < 1.0, "by day it's just a waterfall")
+	t.check(s.place.park_pos().distance_to(c) < 1.0, "by day it's just a waterfall")
 	_set_phase(s, "night")
 	s.far._lift()
-	t.check(s.outdoor_pos.distance_to(s.far.ledge_pos()) < 1.0, "after dark it lifts you to the ledge")
+	t.check(s.place.park_pos().distance_to(s.far.ledge_pos()) < 1.0, "after dark it lifts you to the ledge")
 	t.check(s.backpack.has("heron_feather"), "a feather from the nest")
 	t.check(s.far.site_settled("upfalls"), "the ledge settles the site")
 	s.far._lift()
-	t.check(s.outdoor_pos.distance_to(c) < 1.5, "and floats you back down")
+	t.check(s.place.park_pos().distance_to(c) < 1.5, "and floats you back down")
 
 
 func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
@@ -290,8 +290,8 @@ func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
 	s.far.debug_lose()
 	t.check(not s.far.lost.is_empty(), "a visitor is lost")
 	var before := s.park.money.wallet
-	s.outdoor_pos = s.far._v(s.far.lost["pos"])
-	t.check(s.far.interact(s.outdoor_pos, 1.0), "X at them")
+	TestCase.put(s, s.far._v(s.far.lost["pos"]))
+	t.check(s.far.interact(s.place.park_pos(), 1.0), "X at them")
 	t.check(s.far.lost.is_empty(), "found")
 	t.check(s.park.money.wallet > before, "they leave a tip")
 	# The wisps' lanterns.
@@ -307,7 +307,7 @@ func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.equal(s.creatures.fact("wisp_lanterns"), 3, "a lantern on each pool")
 	s.creatures.points["wisps"] = 250
-	s.outdoor_pos = s.far.spot("wisp_fen")
+	TestCase.put(s, s.far.spot("wisp_fen"))
 	_set_phase(s, "dusk")
 	s.far.update(0.1)
 	s.jobs.update(true)
@@ -435,11 +435,11 @@ func test_the_ring_of_nine_shadows(t: TestCase) -> void:
 	t.equal(stones, 9, "nine stones")
 	s.clock.season = 0
 	s.debug.far_site("", "turning")
-	s.outdoor_pos = s.far.spot("ring_of_nine")
+	TestCase.put(s, s.far.spot("ring_of_nine"))
 	s.far._shadow_tick()
 	t.check(s.far.shadow_target.has("pos"), "dawn on the equinox: the shadow points somewhere")
-	s.outdoor_pos = s.far._v(s.far.shadow_target["pos"])
-	t.check(s.far.interact(s.outdoor_pos, 1.0), "X where it points")
+	TestCase.put(s, s.far._v(s.far.shadow_target["pos"]))
+	t.check(s.far.interact(s.place.park_pos(), 1.0), "X where it points")
 	t.equal(s.creatures.fact("shadow:spring_equinox"), 1, "found")
 	t.check(s.backpack.has("lost_button"), "a ranger's old button")
 	var r := s.far.row("ring_of_nine")
@@ -491,8 +491,8 @@ func test_right_eye_and_its_lighthouse(t: TestCase) -> void:
 			lit = true
 	t.check(lit, "the light turns every night")
 	t.check(not s.far.site_settled("right_eye_island"), "the logbook not read yet")
-	s.outdoor_pos = s.far.spot("right_eye_island") + Vector2(0, 2)
-	t.check(s.far.interact(s.outdoor_pos, 1.0), "X at the lighthouse")
+	TestCase.put(s, s.far.spot("right_eye_island") + Vector2(0, 2))
+	t.check(s.far.interact(s.place.park_pos(), 1.0), "X at the lighthouse")
 	t.check(s.backpack.has("lighthouse_logbook"), "the logbook")
 	t.check(s.far.site_settled("right_eye_island"), "read: the site is settled")
 	_open(s, "right_eye_island")
@@ -509,8 +509,8 @@ func test_nose_island_says_not_yet(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var said: Array[String] = []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	s.outdoor_pos = s.far.spot("nose_island") + Vector2(0, 0.5)
-	t.check(s.far.interact(s.outdoor_pos, 1.0), "X at the cave")
+	TestCase.put(s, s.far.spot("nose_island") + Vector2(0, 0.5))
+	t.check(s.far.interact(s.place.park_pos(), 1.0), "X at the cave")
 	t.check(said.has(s.content.text("far_cave_not_yet")), "the steps go down further than the lantern reaches")
 
 

@@ -32,23 +32,23 @@ func test_each_door_leads_into_its_half(t: TestCase) -> void:
 	var s := _session()
 	var side := s.side_door_tile("ranger_station")
 	t.check(side.x >= 0, "the station has a side door outside")
-	s.outdoor_pos = s.side_door_front("ranger_station") + Vector2(0, -0.5)
-	t.equal(s.structure_at_door(s.outdoor_pos), "ranger_station", "the side door is a way in")
+	TestCase.put(s, s.side_door_front("ranger_station") + Vector2(0, -0.5))
+	t.equal(s.structure_at_door(s.place.park_pos()), "ranger_station", "the side door is a way in")
 	s.enter_building("ranger_station")
-	t.check(s.interior_pos.x < 8.0, "in through the side door: the living half")
+	t.check(s.place.pos().x < 8.0, "in through the side door: the living half")
 	# Out through the living half's door.
-	s.interior_pos = Vector2(4.5, 9.6)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(4.5, 9.6)})
 	for i in 30:
 		s.move(Vector2.DOWN, 0.05)
-		if not s.is_indoors():
+		if not s.place.in_building():
 			break
-	t.check(not s.is_indoors(), "out through the living half's door")
-	t.check(s.outdoor_pos.distance_to(s.side_door_front("ranger_station")) < 0.6, "and standing in front of it")
+	t.check(not s.place.in_building(), "out through the living half's door")
+	t.check(s.place.park_pos().distance_to(s.side_door_front("ranger_station")) < 0.6, "and standing in front of it")
 	# The front door, as always.
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, -0.5)
-	t.equal(s.structure_at_door(s.outdoor_pos), "ranger_station", "the front door")
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, -0.5))
+	t.equal(s.structure_at_door(s.place.park_pos()), "ranger_station", "the front door")
 	s.enter_building("ranger_station")
-	t.check(s.interior_pos.x > 8.0, "in through the front: the station half")
+	t.check(s.place.pos().x > 8.0, "in through the front: the station half")
 
 
 func test_two_chests(t: TestCase) -> void:

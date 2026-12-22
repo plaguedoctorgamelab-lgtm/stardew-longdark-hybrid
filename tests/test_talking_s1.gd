@@ -205,14 +205,14 @@ func test_the_station_board_and_the_radio(t: TestCase) -> void:
 
 func test_the_station_is_in_reach(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.location = Home.STATION
+	TestCase.put(s, {"map": Home.STATION})
 	var chest: Inventory = s.structures.chests[Home.STATION]
 	var before := s.crafting.have("planks")
 	chest.add("planks", 3)
 	t.equal(s.crafting.have("planks"), before + 3, "the chest's planks count anywhere in the station, not only at the workbench")
 	s.crafting._take("planks", before + 3)
 	t.equal(s.crafting.have("planks"), 0, "and are used from where they sit")
-	s.location = ""
+	TestCase.put(s, {"map": Place.PARK})
 	t.equal(s.crafting.have("planks"), s.backpack.count("planks"), "outdoors only the pack counts")
 
 

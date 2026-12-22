@@ -31,10 +31,10 @@ func _shot(name: String) -> void:
 
 
 func _out(s: GameSession, at: Vector2) -> void:
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
-		main._on_location_changed(s.location)
-	s.outdoor_pos = at
+		main.show_place()
+	TestCase.put(s, at)
 	main.world_view.update_chunks(true)
 
 
@@ -55,18 +55,18 @@ func _run() -> void:
 	s.debug.set_time(10 * 60)
 	s.town.place_everyone()
 	await _shot("1_arrive")
-	s.town_pos = Vector2(50.5, 30.0)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(50.5, 30.0)})
+	s.place.turn(GameSession.FACING_UP)
 	await _shot("2_percolator")
 	s.town.talk("wren")
 	s.hands.interact()
 	await _shot("3_talk_wren")
 	main._close_dialog(false)
-	s.town_pos = Vector2(36.5, 34.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(36.5, 34.5)})
 	await _shot("4_square")
-	s.town_pos = Vector2(30.5, 46.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(30.5, 46.5)})
 	await _shot("5_creek")
 	s.debug.set_time(21 * 60)
-	s.town_pos = Vector2(60.5, 31.0)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(60.5, 31.0)})
 	await _shot("6_main_street_night")
 	quit(0)

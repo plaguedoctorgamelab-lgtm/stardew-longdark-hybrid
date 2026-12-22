@@ -317,7 +317,7 @@ func _keep(s: GameSession, fav: String) -> void:
 	if s.shops.has_room(place):
 		s.visit.enter_town_room(place)
 	else:
-		s.town_pos = Vector2(s.town.places[place]) + Vector2(0.5, 0.5)
+		TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places[place]) + Vector2(0.5, 0.5)})
 	s.convo.begin(who)
 	var a := s.convo.favor_action(who)
 	if str(a.get("id", "")) == "meet:" + fav:

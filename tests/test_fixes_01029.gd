@@ -14,13 +14,13 @@ func _load(n: int) -> GameSession:
 func _at_hester(t: TestCase) -> GameSession:
 	var s := _load(143)
 	s.debug.set_time(15 * 60)
-	if not s.in_town:
+	if not s.place.in_town():
 		s.visit.enter_town()
 	s.visit.enter_town_room(Bookshop.PLACE)
 	s.town.place_everyone()
 	var here := s.shops.people_in(Bookshop.PLACE)
 	t.check(here.has("hester"), "Hester is in her shop")
-	s.interior_pos = (here["hester"] as Vector2) + Vector2(0, 1)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": (here["hester"] as Vector2) + Vector2(0, 1)})
 	s.backpack.add("moonflower", 1)
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == "moonflower":
@@ -80,16 +80,16 @@ func test_pass_out_in_town(t: TestCase) -> void:
 	s.visit.enter_town()
 	s.visit.enter_town_room(Bookshop.PLACE)
 	s.rest.collapse()
-	t.check(not s.in_town, "out of town")
-	t.equal(s.town_inside, "", "and out of the shop")
-	t.check(s.location != "", "in a park bed (%s)" % s.location)
+	t.check(not s.place.in_town(), "out of town")
+	t.equal(s.place.town_room(), "", "and out of the shop")
+	t.check(s.place.building() != "", "in a park bed (%s)" % s.place.building())
 
 
 ## #142: a save made in that state loads in the bed, not in town.
 func test_stuck_save_loads_in_bed(t: TestCase) -> void:
 	var s := _load(142)
-	t.check(not s.in_town, "not in town")
-	t.equal(s.location, "ranger_station", "in the station")
+	t.check(not s.place.in_town(), "not in town")
+	t.equal(s.place.building(), "ranger_station", "in the station")
 
 
 ## #145: the campground's bathroom waits for the campground, and says so.

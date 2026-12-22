@@ -97,20 +97,20 @@ func new_game() -> void:
 func places_here() -> Array[String]:
 	var g := s()
 	var out: Array[String] = []
-	if g.in_town:
-		if not g.in_town_room():
+	if g.place.in_town():
+		if not g.place.in_town_room():
 			out.append("town")
-		elif g.town_inside == MooseBeaver.PLACE:
+		elif g.place.town_room() == MooseBeaver.PLACE:
 			out.append(MooseBeaver.PLACE)
 		return out
-	if g.is_indoors():
-		if g.location == Home.STATION:
+	if g.place.in_building():
+		if g.place.building() == Home.STATION:
 			out.append("home")
-		elif bool(content.row("structures", g.location).get("has_bed", false)):
+		elif bool(content.row("structures", g.place.building()).get("has_bed", false)):
 			out.append("shelter")
 		return out
-	var p := g.outdoor_pos
-	var t := g.ranger_tile()
+	var p := g.place.park_pos()
+	var t := g.place.park_tile()
 	out.append("outdoors")
 	if p.distance_to(g.door_front(Home.STATION)) <= w("porch_tiles"):
 		out.append("porch")
@@ -283,7 +283,7 @@ func begin(id: String, minutes: int) -> bool:
 	var vigs: Dictionary = r["vignettes"]
 	var vig := str(vigs.get(place, vigs.get("any", "porch")))
 	var night := Daylight.is_night(tuning, g.clock.season_name(), g.clock.minute)
-	if id == "read" and night and not g.is_indoors() and place != "town":
+	if id == "read" and night and not g.place.in_building() and place != "town":
 		vig = "campfire"
 	var extra := {}
 	# Phase 7c: whose invitation, which friend, the cat's own pictures, the

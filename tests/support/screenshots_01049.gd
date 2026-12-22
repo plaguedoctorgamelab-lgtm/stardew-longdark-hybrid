@@ -36,7 +36,7 @@ func _run() -> void:
 	s.from_dict(rep["save"])
 	s.debug.set_time(14 * 60)
 	s.debug.force_weather("clear")
-	s.outdoor_pos = s.jobs.spot_pos("terrace_walls") + Vector2(-1.0, 2.0)
+	TestCase.put(s, s.jobs.spot_pos("terrace_walls") + Vector2(-1.0, 2.0))
 	main.world_view.reset_chunks()
 	main.world_view.refresh_job_spots()
 	await _shot("terrace_flags")

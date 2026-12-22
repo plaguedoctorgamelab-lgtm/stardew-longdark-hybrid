@@ -36,9 +36,8 @@ func _quiet() -> void:
 
 
 func _outdoors(s: GameSession, at: Vector2) -> void:
-	s.location = ""
-	s.outdoor_pos = at
-	main._on_location_changed("")
+	TestCase.put(s, at)
+	main.show_place()
 
 
 func _run() -> void:
@@ -81,9 +80,8 @@ func _run() -> void:
 	(s.structures.chests[FirstDays.WOOD_STORE] as Inventory).add("firewood", n)
 	s.jobs.update(true)
 	_quiet()
-	s.location = Home.STATION
-	s.interior_pos = Vector2(4.5, 9.6)
-	main._on_location_changed(Home.STATION)
+	TestCase.put(s, {"map": Home.STATION, "pos": Vector2(4.5, 9.6)})
+	main.show_place()
 	await _shot("5_wood_box")
 	# 6. The carving card.
 	_quiet()
@@ -94,7 +92,7 @@ func _run() -> void:
 	_quiet()
 	# 7. The sign up beside the station path.
 	_outdoors(s, s.jobs.spot_pos(FirstDays.SIGN_SPOT) + Vector2(0, 1.2))
-	s.facing = GameSession.FACING_UP
+	s.place.turn(GameSession.FACING_UP)
 	s.selected_slot = s.backpack.to_array().map(func(e: Dictionary) -> String: return str(e.get("item", ""))).find("park_sign")
 	s.signs.begin_place()
 	s.jobs.update(true)

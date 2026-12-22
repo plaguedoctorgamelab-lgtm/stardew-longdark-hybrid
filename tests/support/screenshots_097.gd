@@ -42,9 +42,9 @@ func _run() -> void:
 	s.clock.season = 1
 	s.debug.set_time(11 * 60)
 	s.leave_building()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(8, 3)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(8, 3))
 	# Parties at the gate, standing about.
-	var at := s.outdoor_pos
+	var at := s.place.park_pos()
 	var offs := [Vector2(-6, 2), Vector2(-1, 3), Vector2(4, 2), Vector2(9, 3), Vector2(2, -1)]
 	var k := 0
 	for kind: String in ["family", "scout_troop", "tour_group", "day_hiker", "oddball"]:
@@ -55,7 +55,7 @@ func _run() -> void:
 		p["state"] = "rest"
 		p["path"] = PackedVector2Array()
 		k += 1
-	main._on_location_changed(s.location)
+	main.show_place()
 	main.world_view.park_view.refresh()
 	await _shot("1_patrons")
 	# The Log's badges page, some oddballs seen.

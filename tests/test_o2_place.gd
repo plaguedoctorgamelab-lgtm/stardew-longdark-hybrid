@@ -35,13 +35,13 @@ func test_doors_and_the_gate(t: TestCase) -> void:
 	s.talking.welcomed = true
 	_one(t, s, "in at a door", "door", Home.STATION, func() -> void: s.enter_building(Home.STATION))
 	_one(t, s, "out at a door", "door", Place.PARK, func() -> void: s.leave_building())
-	t.equal(s.outdoor_pos, s.door_front(Home.STATION), "in front of the door")
+	t.equal(s.place.park_pos(), s.door_front(Home.STATION), "in front of the door")
 	_one(t, s, "through the gate", "gate", Place.TOWN, func() -> void: s.visit.enter_town())
 	t.check(not s.town.people.is_empty(), "everyone is in their place on arrival")
 	_one(t, s, "into a town room", "door", "percolator", func() -> void: s.visit.enter_town_room("percolator"))
 	_one(t, s, "out of a town room", "door", Place.TOWN, func() -> void: s.visit.leave_town_room())
 	_one(t, s, "back through the gate", "gate", Place.PARK, func() -> void: s.visit.leave_town())
-	t.equal(s.outdoor_pos, s.visit.gate_front(), "at the park side of the gate")
+	t.equal(s.place.park_pos(), s.visit.gate_front(), "at the park side of the gate")
 
 
 ## Walking: each step is announced once, on every kind of map, and is not an
@@ -65,7 +65,7 @@ func test_walking(t: TestCase) -> void:
 	_heard = []
 	s.move(Vector2.UP, 0.05)
 	t.equal([_steps.size(), _heard.size()], [1, 0], "a step in a town room")
-	t.equal(_steps[0], s.interior_pos, "to where the ranger now stands")
+	t.equal(_steps[0], s.place.pos(), "to where the ranger now stands")
 
 
 func test_carried_to_bed(t: TestCase) -> void:
@@ -74,15 +74,15 @@ func test_carried_to_bed(t: TestCase) -> void:
 	s.leave_building()
 	s.visit.enter_town()
 	_one(t, s, "passing out in town", "rescue", Home.STATION, func() -> void: s.rest.collapse())
-	t.check(not s.in_town and s.town_inside == "", "out of town")
+	t.check(not s.place.in_town() and s.place.town_room() == "", "out of town")
 
 
 func test_waking_at_camp(t: TestCase) -> void:
 	var s := _session()
-	var bed := s.ranger_tile() + Vector2i(1, 1)
+	var bed := s.place.park_tile() + Vector2i(1, 1)
 	s.camping.camp_from_dict({"bed": [bed.x, bed.y], "fire": [bed.x + 1, bed.y], "fire_minutes": 0})
 	_one(t, s, "waking at camp", "camp", Place.PARK, func() -> void: s.camping.camp_sleep())
-	t.equal(s.outdoor_pos, Vector2(bed) + Vector2(0.5, 0.5), "by the bedroll")
+	t.equal(s.place.park_pos(), Vector2(bed) + Vector2(0.5, 0.5), "by the bedroll")
 
 
 func test_trail_travel(t: TestCase) -> void:
@@ -90,9 +90,9 @@ func test_trail_travel(t: TestCase) -> void:
 	ParkHelpers.open_route(s, "cabin")
 	s.sites.sites_found["old_cabin"] = true
 	s.jobs.travel_open["old_cabin"] = true
-	s.outdoor_pos = s.door_front(Home.STATION)
+	TestCase.put(s, s.door_front(Home.STATION))
 	_one(t, s, "trail travel", "trail", Place.PARK, func() -> void: s.travel.travel_to("old_cabin"))
-	t.equal(s.outdoor_pos, s.sites.site_door("old_cabin"), "at the cabin")
+	t.equal(s.place.park_pos(), s.sites.site_door("old_cabin"), "at the cabin")
 
 
 ## Travel somewhere the canoe can't go: on foot, to the place asked for, with
@@ -106,7 +106,7 @@ func test_trail_travel_from_the_canoe(t: TestCase) -> void:
 	var to := s.door_front(Home.STATION)
 	_one(t, s, "out of the canoe", "trail", Place.PARK, func() -> void: s.place.travel({"map": Place.PARK, "pos": to}, "trail"))
 	s.vehicles.update()
-	t.equal([s.outdoor_pos, s.vehicles.riding, s.vehicles.canoe_pos], [to, "", left], "there on foot, the canoe where it was")
+	t.equal([s.place.park_pos(), s.place.riding, s.vehicles.canoe_pos], [to, "", left], "there on foot, the canoe where it was")
 
 
 ## Every place the trails, the wisps and the doors lead to can be stood on,
@@ -134,10 +134,10 @@ func test_vehicles(t: TestCase) -> void:
 			s.vehicles.set(kind + "_pos", s.vehicles._point(kind))
 			at = s.vehicles.get(kind + "_pos")
 		_one(t, s, "boarding the " + kind, kind, Place.PARK, func() -> void: s.vehicles.board(kind))
-		t.equal(s.outdoor_pos, at, "in the %s where it lies" % kind)
+		t.equal(s.place.park_pos(), at, "in the %s where it lies" % kind)
 		t.equal([(_heard[0][0] as Dictionary)["riding"], (_heard[0][1] as Dictionary)["riding"]], ["", kind], "the announcement says what is ridden")
 		s.vehicles.leave()
-		if s.vehicles.riding == "":
+		if s.place.riding == "":
 			t.equal(_heard.size(), 2, "stepping out of the %s: one more" % kind)
 			t.equal((_heard[-1][1] as Dictionary)["riding"], "", "on foot again")
 
@@ -146,13 +146,13 @@ func test_lift_and_wisps(t: TestCase) -> void:
 	var s := _session()
 	s.clock.set_minute(1380)
 	s.wildlife.refresh_creatures()
-	s.outdoor_pos = s.far.spot("upfalls")
+	TestCase.put(s, s.far.spot("upfalls"))
 	_one(t, s, "the lift up", "lift", Place.PARK, func() -> void: s.far._lift())
-	t.equal(s.outdoor_pos, s.far.ledge_pos() + Vector2(0, 0.4), "on the ledge")
+	t.equal(s.place.park_pos(), s.far.ledge_pos() + Vector2(0, 0.4), "on the ledge")
 	_one(t, s, "the lift down", "lift", Place.PARK, func() -> void: s.far._lift())
 	s.year.wisp_lanterns[Home.STATION] = true
 	_one(t, s, "the wisp road", "wisp", Place.PARK, func() -> void: s.year.travel(Home.STATION))
-	t.equal(s.outdoor_pos, s.year.wisp_spot(Home.STATION), "by the station's lantern")
+	t.equal(s.place.park_pos(), s.year.wisp_spot(Home.STATION), "by the station's lantern")
 
 
 ## Back a step into the square: a step, not an arrival.
@@ -169,12 +169,12 @@ func test_staying_at_a_festival(t: TestCase) -> void:
 ## starts again, the events log has it.
 func test_followups_hear_every_move(t: TestCase) -> void:
 	var s := _session()
-	s.outdoor_pos = s.door_front(Home.STATION)
+	TestCase.put(s, s.door_front(Home.STATION))
 	s.year.wisp_lanterns[Home.STATION] = true
 	s.surveys.survey_steps_left = 3
 	s.year.travel(Home.STATION)
 	t.equal(s.surveys.survey_steps_left, 0, "a survey stops when the wisps carry the ranger off")
-	t.equal(s._last_tile, s.ranger_tile(), "the trail tracker knows the new tile")
+	t.equal(s._last_tile, s.place.park_tile(), "the trail tracker knows the new tile")
 	t.equal(str(s.events[-1]["kind"]), "travel", "the events log has it")
 
 
@@ -187,7 +187,7 @@ func test_as_if(t: TestCase) -> void:
 	var seen: Dictionary = s.place.as_if({"map": Place.TOWN, "pos": Vector2(9, 9)}, func() -> Dictionary: return s.place.here())
 	t.equal([seen["map"], seen["pos"]], [Place.TOWN, Vector2(9, 9)], "asked as if in town")
 	t.equal(s.place.here(), was, "and back where they were")
-	s.guide.x_hint_at(s.interior_pos)
+	s.guide.x_hint_at(s.place.pos())
 	t.equal([_heard.size(), _steps.size()], [0, 0], "nothing announced")
 
 

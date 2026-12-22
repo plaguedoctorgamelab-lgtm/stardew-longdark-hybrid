@@ -70,9 +70,9 @@ func _hour_near(s: GameSession, c: String, ph: String) -> bool:
 	# Go to where it lives (out_at gives the near creatures' homes).
 	for o: Dictionary in s.creatures.out_at(ph):
 		if str(o["creature"]) == c:
-			s.outdoor_pos = Vector2(o["home"]) + Vector2(0, 4)
+			TestCase.put(s, Vector2(o["home"]) + Vector2(0, 4))
 	if s.far.creature_ids().has(c):
-		s.outdoor_pos = s.far.spot(str(s.far.creature_row(c)["site"])) + Vector2(0, 3)
+		TestCase.put(s, s.far.spot(str(s.far.creature_row(c)["site"])) + Vector2(0, 3))
 	s.wildlife.update(0.01)
 	s.creatures.update(0.01)
 	s.far.update(0.01)
@@ -83,7 +83,7 @@ func _hour_near(s: GameSession, c: String, ph: String) -> bool:
 			var an := str(s.creatures.row(c).get("animal", ""))
 			var keep := maxf(1.5, s.wildlife.shy_distance(an) + 0.6) if s.content.has("animals", an) else 1.5
 			keep = minf(keep, s.tuning.num("creatures.near_tiles") - 0.3)
-			s.outdoor_pos = p + Vector2(keep, 0)
+			TestCase.put(s, p + Vector2(keep, 0))
 		s.clock.set_minute(m0 + (step + 1) * 10)
 		for k in 5:
 			s.wildlife.update(0.2)
@@ -177,7 +177,7 @@ func test_jackalopes(t: TestCase) -> void:
 		_next_day(s)
 	s.jobs.update(true)
 	t.equal(c.current("jackalopes"), "jack_waited", "jackalopes: the trail laid, a spot a day")
-	s.outdoor_pos = c.jack_meadow()
+	TestCase.put(s, c.jack_meadow())
 	s.clock.set_minute(_minute_of(s, "dusk"))
 	s.wildlife._phase = ""
 	s.wildlife.update(0.01)
@@ -261,8 +261,7 @@ func test_gord(t: TestCase) -> void:
 	s.clock.set_minute(20 * 60)
 	c.talk_gord()
 	t.check(c.gord_along, "Gord: he walks with you")
-	s.in_town = true
-	s.town_inside = ""
+	TestCase.put(s, {"map": Place.TOWN})
 	c.on_enter_room("percolator")
 	_settled(t, s, "gord")
 
@@ -298,7 +297,7 @@ func test_bears(t: TestCase) -> void:
 			_hour_near(s, "bears", "day")
 		_next_day(s)
 	s.jobs.update(true)
-	s.outdoor_pos = s.far.spot("left_eye_island") + Vector2(0, 3)
+	TestCase.put(s, s.far.spot("left_eye_island") + Vector2(0, 3))
 	s.far._spring("")
 	s.jobs.update(true)
 	s.backpack.add("planks", 2)
@@ -350,7 +349,7 @@ func test_raccoons(t: TestCase) -> void:
 	_found(s, "raccoon_camp")
 	t.check(s.jobs.is_active("cj_raccoons"), "raccoons: met (the camp found)")
 	_t2(s, 1, 3, _minute_of(s, "dusk"))
-	s.outdoor_pos = s.far.spot("raccoon_camp") + Vector2(0, 3)
+	TestCase.put(s, s.far.spot("raccoon_camp") + Vector2(0, 3))
 	s.far._mayor("")
 	t.equal(s.creatures.fact("raccoons_met"), 1, "raccoons: met the mayor")
 	t.check(_near_days(s, "raccoons", 2, "dusk") >= 0, "raccoons: two hours near, earned")
@@ -379,7 +378,7 @@ func test_elves(t: TestCase) -> void:
 	t.check(_near_days(s, "elves", 3, "dusk") >= 0, "elves: three hours near, earned")
 	s.jobs.update(true)
 	s.backpack.add("nails", 1)
-	s.outdoor_pos = s.far.spot("elf_post") + Vector2(0, 3)
+	TestCase.put(s, s.far.spot("elf_post") + Vector2(0, 3))
 	s.far._elf_doors("")
 	s.jobs.update(true)
 	t.check(_hearts(s, "elves", s.tuning.integer("creatures.last_step_hearts"), "dusk") >= 0, "elves: two paw hearts, earned")

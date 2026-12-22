@@ -13,7 +13,7 @@ func test_reload_changes_behavior(t: TestCase) -> void:
 	var s := GameSession.new(TMP)
 	s.new_game(1)
 	s.debug.force_weather("clear")
-	s.outdoor_pos = s.world.spawn("station") + Vector2(6, 0)
+	TestCase.put(s, s.world.spawn("station") + Vector2(6, 0))
 	var before := s.speed_tiles_per_second()
 	var data: Dictionary = JSON.parse_string(src)
 	data["movement"]["trail_speed_tiles"] = 9.0
@@ -57,7 +57,7 @@ func test_debug_actions(t: TestCase) -> void:
 	t.equal(s.needs.warmth, 34.0, "drain off")
 	for spot in ["station", "fork", "outlook", "cabin"]:
 		s.debug.teleport(spot)
-		t.equal(s.outdoor_pos, s.world.spawn(spot), "teleport to %s" % spot)
+		t.equal(s.place.park_pos(), s.world.spawn(spot), "teleport to %s" % spot)
 	s.debug.add_item("roofing", 3)
 	t.equal(s.backpack.count("roofing"), 3, "add item")
 	s.debug.cabin_step("roof", true)

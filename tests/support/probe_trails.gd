@@ -121,9 +121,9 @@ func _initialize() -> void:
 		var p0: Vector2 = lmo["pos"]
 		for off: Vector2 in [Vector2(0, 1.2), Vector2(1.2, 0), Vector2(-1.2, 0), Vector2(0, -1.2)]:
 			if not s.world.is_solid(Vector2i(p0 + off)):
-				s.outdoor_pos = p0 + off
+				TestCase.put(s, p0 + off)
 				break
-		s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
+		s.debug.spawn_forage(Vector2i(s.place.park_pos()) + Vector2i(1, 0), "reeds")
 		s.hands.interact()
 		print("pond mapped after X: ", s.map.is_landmark_mapped("kettle_pond"), " pending ", s.pending_confirm)
 	# A sign naming the pond, put up as a player would: face a tile beside
@@ -138,8 +138,8 @@ func _initialize() -> void:
 				break
 			var t := Vector2i(target) + Vector2i(dx, r)
 			if s.signs.place_problem(t, "trail_sign") == "":
-				s.outdoor_pos = Vector2(t) + Vector2(0.5, 1.5)
-				s.facing = 2
+				TestCase.put(s, Vector2(t) + Vector2(0.5, 1.5))
+				s.place.turn(2)
 				for i in s.backpack.size():
 					if s.backpack.item_at(i) == "trail_sign":
 						s.selected_slot = i

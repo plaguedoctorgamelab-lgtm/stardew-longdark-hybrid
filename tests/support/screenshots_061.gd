@@ -31,10 +31,10 @@ func _shot(name: String) -> void:
 
 
 func _out(s: GameSession, at: Vector2) -> void:
-	if s.is_indoors():
+	if s.place.in_building():
 		s.leave_building()
-		main._on_location_changed(s.location)
-	s.outdoor_pos = at
+		main.show_place()
+	TestCase.put(s, at)
 	main.world_view.update_chunks(true)
 
 
@@ -64,6 +64,6 @@ func _run() -> void:
 			s.structures.debug_complete_step(b, st)
 		_out(s, s.door_front(b))
 		if s.enter_building(b):
-			main._on_location_changed(s.location)
+			main.show_place()
 			await _shot("inside_" + b)
 	quit(0)

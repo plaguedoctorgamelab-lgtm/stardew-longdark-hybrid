@@ -31,14 +31,14 @@ func _run() -> void:
 	for o: Array in s.world.meta.get("obstacles_on_routes", []):
 		s.debug.clear_obstacle(Vector2i(int(o[0]), int(o[1])))
 	var route := s.world.route("bridge")
-	s.outdoor_pos = route[0]
+	TestCase.put(s, route[0])
 	main.world_view.reset_chunks()
 	for i in 30:
 		await process_frame
 	var i := 1
 	var last := Time.get_ticks_usec()
 	while i < route.size():
-		var to := route[i] - s.outdoor_pos
+		var to := route[i] - s.place.park_pos()
 		if to.length() < 0.6:
 			i += 1
 			continue

@@ -109,7 +109,7 @@ func test_walking_drains_in_play(t: TestCase) -> void:
 	s.debug.force_weather("overcast")
 	s.debug.set_time(12 * 60)
 	s.debug.set_needs(200, 100)
-	s.outdoor_pos = s.world.spawn("station") + Vector2(8, 0)
+	TestCase.put(s, s.world.spawn("station") + Vector2(8, 0))
 	for i in 72:
 		s.move(Vector2.RIGHT if i % 20 < 10 else Vector2.LEFT, 0.1)
 		s.process(0.1)
@@ -179,7 +179,7 @@ func _collapse_case(t: TestCase, how: String) -> void:
 	match how:
 		"energy":
 			s.needs.set_values(0.5, 100)
-			s.outdoor_pos += Vector2(0, 0)
+			TestCase.put(s, s.place.park_pos() + Vector2(0, 0))
 			s.debug.add_item("planks", 0)
 			s.needs.spend(1.0)
 			s.clock.advance_step()
@@ -195,7 +195,7 @@ func _collapse_case(t: TestCase, how: String) -> void:
 	t.equal(s.clock.minute, 600, "%s: wakes at 10:00" % how)
 	t.equal(s.needs.energy, 135.0, "%s: half energy" % how)
 	t.equal(s.needs.warmth, 100.0, "%s: full warmth" % how)
-	t.equal(s.location, "ranger_station", "%s: wakes in the station bed" % how)
+	t.equal(s.place.building(), "ranger_station", "%s: wakes in the station bed" % how)
 	t.check(s.save_count > saves, "%s: the game saves" % how)
 
 
@@ -219,7 +219,7 @@ func test_collapse_wakes_in_nearer_bed(t: TestCase) -> void:
 		s.debug.cabin_step(st, true)
 	t.equal(s.rest.nearest_bed(), "test_cabin", "the repaired cabin is nearer")
 	s.debug.teleport("fork")
-	var fork := s.outdoor_pos
+	var fork := s.place.park_pos()
 	var to_station := fork.distance_to(s.door_front("ranger_station"))
 	var to_cabin := fork.distance_to(s.door_front("test_cabin"))
 	t.equal(s.rest.nearest_bed(), "test_cabin" if to_cabin < to_station else "ranger_station", "nearer bed from the fork")
@@ -227,6 +227,6 @@ func test_collapse_wakes_in_nearer_bed(t: TestCase) -> void:
 	var texts := []
 	s.rest.collapsed.connect(func(text: String) -> void: texts.append(text))
 	s.rest.collapse()
-	t.equal(s.location, "test_cabin", "woke in the cabin")
+	t.equal(s.place.building(), "test_cabin", "woke in the cabin")
 	t.equal(texts.size(), 1, "a message says who found the ranger")
 	t.check(str(texts[0]).length() > 10, "rescue message has text")

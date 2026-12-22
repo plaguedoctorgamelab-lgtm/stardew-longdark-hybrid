@@ -34,10 +34,10 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.debug.set_time(16 * 60)
-	if not s.is_indoors():
+	if not s.place.in_building():
 		s.enter_building("ranger_station")
-	s.interior_pos = Vector2(9.5, 7.5)
-	main._on_location_changed(s.location)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(9.5, 7.5)})
+	main.show_place()
 	for i in 10:
 		await process_frame
 	await RenderingServer.frame_post_draw

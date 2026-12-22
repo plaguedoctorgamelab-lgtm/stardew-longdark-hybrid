@@ -206,7 +206,7 @@ func aurora_now() -> bool:
 ## How strongly the aurora shows now, 0 to 1 (for the sky and the tint).
 func aurora_amount() -> float:
 	var g := s()
-	if not aurora_on(today()) or g.is_indoors() or g.in_town:
+	if not aurora_on(today()) or g.place.in_building() or g.place.in_town():
 		return 0.0
 	return Daylight.night_amount(tuning, g.clock.season_name(), g.clock.minute)
 
@@ -414,7 +414,7 @@ func deer_visits_tonight() -> bool:
 ## nights only.
 func gord_man_out() -> bool:
 	var g := s()
-	return full_moon_out() and not g.in_town and g.clock.minute < tuning.integer("creatures.gord_until") and g.jobs.known.has(str(row("gord").get("job", "")))
+	return full_moon_out() and not g.place.in_town() and g.clock.minute < tuning.integer("creatures.gord_until") and g.jobs.known.has(str(row("gord").get("job", "")))
 
 
 func gord_spot() -> Vector2:
@@ -542,7 +542,7 @@ func update(_dt: float) -> void:
 	if _last_minute >= 0 and m > _last_minute and m - _last_minute < 60:
 		dm = m - _last_minute
 	_last_minute = m
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		return
 	var near := tuning.num("creatures.near_tiles")
 	var seen := {}
@@ -555,9 +555,9 @@ func update(_dt: float) -> void:
 				bolted_day[c] = today()
 				g.tell(_t("cr_bolted"))
 			continue
-		if Vector2(a["pos"]).distance_to(g.outdoor_pos) <= near:
+		if Vector2(a["pos"]).distance_to(g.place.park_pos()) <= near:
 			seen[c] = true
-	if gord_man_out() and gord_spot().distance_to(g.outdoor_pos) <= near:
+	if gord_man_out() and gord_spot().distance_to(g.place.park_pos()) <= near:
 		seen["gord"] = true
 	for c: String in seen:
 		_near(c, dm)
@@ -585,11 +585,11 @@ func _near(c: String, dm: int) -> void:
 func _waits(seen: Dictionary) -> void:
 	var g := s()
 	var ph := g.wildlife.phase()
-	if current("jackalopes") == "jack_waited" and ph == "dusk" and g.outdoor_pos.distance_to(jack_meadow()) <= 5.0:
+	if current("jackalopes") == "jack_waited" and ph == "dusk" and g.place.park_pos().distance_to(jack_meadow()) <= 5.0:
 		_step_done("jackalopes", "jack_waited")
-	if current("magic_deer") == "deer_seen_yard" and seen.has("magic_deer") and g.outdoor_pos.distance_to(yard()) <= 8.0:
+	if current("magic_deer") == "deer_seen_yard" and seen.has("magic_deer") and g.place.park_pos().distance_to(yard()) <= 8.0:
 		_step_done("magic_deer", "deer_seen_yard")
-	if current("magic_deer") == "deer_rang" and bell_hung and seen.has("magic_deer") and g.outdoor_pos.distance_to(yard()) <= 8.0:
+	if current("magic_deer") == "deer_rang" and bell_hung and seen.has("magic_deer") and g.place.park_pos().distance_to(yard()) <= 8.0:
 		if _gate("magic_deer"):
 			_step_done("magic_deer", "deer_rang")
 			g.show_note(_t("crs_deer_rings"))
@@ -613,14 +613,14 @@ func _follow(dt: float) -> void:
 	var g := s()
 	if not gord_along:
 		return
-	if not gord_man_out() and not g.in_town:
+	if not gord_man_out() and not g.place.in_town():
 		gord_along = false
 		return
 	if gord_pos == Vector2.INF:
 		gord_pos = gord_spot()
-	var to := g.outdoor_pos - gord_pos
+	var to := g.place.park_pos() - gord_pos
 	if to.length() > 14.0:
-		gord_pos = g.outdoor_pos - to.normalized() * 1.5
+		gord_pos = g.place.park_pos() - to.normalized() * 1.5
 	elif to.length() > 1.6:
 		gord_pos += to.normalized() * minf(to.length() - 1.5, 5.0 * dt)
 

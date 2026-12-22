@@ -23,7 +23,7 @@ func _init(session: GameSession) -> void:
 ## Through the park gate into Humdrum (Phase 4): like walking into a
 ## building, but outdoors.
 func enter_town() -> void:
-	if g.in_town:
+	if g.place.in_town():
 		return
 	g.place.travel({"map": Place.TOWN}, "gate")
 	g.tell(content.text("msg_town_enter"))
@@ -35,7 +35,7 @@ func enter_town() -> void:
 ## The ranger is on another map: into town, everyone is where their day has
 ## them; into a room, its cases show what is left.
 func on_arrived(from: Dictionary, to: Dictionary) -> void:
-	if not g.in_town:
+	if not g.place.in_town():
 		return
 	if not str(g.place.maps[from["map"]]["kind"]) in ["town", "town_room"]:
 		g.town.place_everyone()
@@ -72,7 +72,7 @@ func open_town() -> void:
 
 ## Back out of town to the park side of the gate.
 func leave_town() -> void:
-	if not g.in_town:
+	if not g.place.in_town():
 		return
 	g.place.travel({"map": Place.PARK}, "gate")
 	var trip_line := g.talking.on_enter_park()
@@ -84,7 +84,7 @@ func leave_town() -> void:
 func _at_gate() -> bool:
 	var gnd: Array = world.meta.get("gate", [2, 1442])
 	var front := gate_front()
-	return g.outdoor_pos.x < front.x - 0.4 and absf(g.outdoor_pos.y - front.y) <= 1.2 and g.outdoor_pos.distance_to(Vector2(float(gnd[0]) + 0.5, float(gnd[1]) + 0.5)) <= 3.5
+	return g.place.park_pos().x < front.x - 0.4 and absf(g.place.park_pos().y - front.y) <= 1.2 and g.place.park_pos().distance_to(Vector2(float(gnd[0]) + 0.5, float(gnd[1]) + 0.5)) <= 3.5
 
 
 ## The park side of the gate, where the ranger comes back from town.
@@ -99,27 +99,27 @@ func gate_front() -> Vector2:
 ## X in town: talk to the person in reach; read the notice board; or a
 ## building's door, with its name and hours.
 func _interact_town() -> void:
-	if g.town_inside != "":
+	if g.place.town_room() != "":
 		_interact_town_room()
 		return
 	# At a festival its stall, activity and supper table come first.
 	if g.festivals.active != "" and g.home_life._interact_festival():
 		return
-	var person := g.town.person_near(g.town_pos, tuning.num("town.talk_reach_tiles"))
+	var person := g.town.person_near(g.place.street_pos(), tuning.num("town.talk_reach_tiles"))
 	if person != "":
 		g.talking._talk_to(person)
 		return
 	# Phase 6c: the postcard rack, the Saturday stall, the B&B and Ottoline.
-	if g.year.town_interact(g.town_pos):
+	if g.year.town_interact(g.place.street_pos()):
 		return
 	# The caravan's door, while Esme reads: a reading.
-	if g.town.door_at(g.town_pos, tuning.num("town.door_reach_tiles")) == "caravan" and g.fortune.open_now():
+	if g.town.door_at(g.place.street_pos(), tuning.num("town.door_reach_tiles")) == "caravan" and g.fortune.open_now():
 		g.talking.offer_reading()
 		return
-	if g.town.notice_board_near(g.town_pos, tuning.num("town.door_reach_tiles")):
+	if g.town.notice_board_near(g.place.street_pos(), tuning.num("town.door_reach_tiles")):
 		g.boards.open_town_board()
 		return
-	var door := g.town.door_at(g.town_pos, tuning.num("town.door_reach_tiles"))
+	var door := g.town.door_at(g.place.street_pos(), tuning.num("town.door_reach_tiles"))
 	# The post office's parcel cubby, by its door, outside hours.
 	if door == GameSession.POST_OFFICE and not g.town.is_open(door) and not g.boards.parcels_waiting().is_empty():
 		g.boards.collect_parcel(true)
@@ -153,7 +153,7 @@ func _interact_town() -> void:
 
 ## Through a shop's door into its room (Phase 4, step 5).
 func enter_town_room(place: String) -> void:
-	if not g.in_town or not g.shops.has_room(place):
+	if not g.place.in_town() or not g.shops.has_room(place):
 		return
 	g.place.travel({"map": place, "door": "main"}, "door")
 	g.tell(place_line(place))
@@ -170,7 +170,7 @@ func enter_town_room(place: String) -> void:
 
 ## Out of a shop onto the street, in front of its door.
 func leave_town_room() -> void:
-	if g.town_inside != "":
+	if g.place.town_room() != "":
 		g.place.travel({"map": Place.TOWN}, "door")
 
 
@@ -179,32 +179,32 @@ func door_spot(place: String) -> Vector2:
 	# Hester's flat is up the shop's stair: out through the shop's door.
 	var b := g.town.building(Bookshop.PLACE if place == Bookshop.FLAT else place)
 	if b.is_empty():
-		return g.town_pos
+		return g.place.street_pos()
 	var f: Array = b.get("front", [b["door"][0], int(b["door"][1]) + 1])
 	return Vector2(float(f[0]) + 0.5, float(f[1]) + 0.5)
 
 
 ## X inside a shop: the counter's menu, a bookshelf, or someone to talk to.
 func _interact_town_room() -> void:
-	var room: InteriorLayout = g.shops.rooms[g.town_inside]
-	var f := room.furniture_near(g.interior_pos, tuning.num("shops.counter_reach_tiles"))
+	var room: InteriorLayout = g.shops.rooms[g.place.town_room()]
+	var f := room.furniture_near(g.place.pos(), tuning.num("shops.counter_reach_tiles"))
 	var kind := str(f.get("kind", ""))
-	if kind == "counter" and g.town_inside == GameSession.POST_OFFICE and not g.boards.parcels_waiting().is_empty():
+	if kind == "counter" and g.place.town_room() == GameSession.POST_OFFICE and not g.boards.parcels_waiting().is_empty():
 		g.boards.collect_parcel(false)
 		return
 	if kind == "counter":
-		var k := g.shops.keeper(g.town_inside)
-		if k != "" and not g.shops.people_in(g.town_inside).has(k):
-			if (g.shops.shop(g.town_inside).get("sells", []) as Array).is_empty():
+		var k := g.shops.keeper(g.place.town_room())
+		if k != "" and not g.shops.people_in(g.place.town_room()).has(k):
+			if (g.shops.shop(g.place.town_room()).get("sells", []) as Array).is_empty():
 				g.tell(content.text("shop_away", {"name": g.shops.first_name(k)}))
 				return
 			g.tell(content.text("shop_honour_jar", {"name": g.shops.first_name(k)}))
 		# Townsfolk Talk Spec (0.10.36): X at the counter talks to the keeper
 		# like anywhere else; Shop is the first button in the row.
 		elif k != "" and ((content.has("townsfolk", k) and not MooseBeaver.is_staff(k)) or k == Shops.GROCER):
-			g.talking.talk_at_counter(k, g.town_inside)
+			g.talking.talk_at_counter(k, g.place.town_room())
 			return
-		open_shop_list(g.town_inside)
+		open_shop_list(g.place.town_room())
 		return
 	if kind == "bookshelf":
 		g.ask_list("books", content.text("books_title"), g.shops.book_options())
@@ -222,7 +222,7 @@ func _interact_town_room() -> void:
 		mo.append({"id": "", "label": content.text("talk_bye")})
 		g.ask_choice("oldmaps", content.text("books_title_hs"), mo)
 		return
-	var person := g.town.person_near(g.interior_pos, tuning.num("town.room_talk_reach_tiles"), g.town_inside)
+	var person := g.town.person_near(g.place.pos(), tuning.num("town.room_talk_reach_tiles"), g.place.town_room())
 	if person != "":
 		g.talking._talk_to(person)
 
@@ -250,7 +250,7 @@ func pick_lost_near() -> bool:
 	var reach := tuning.num("world.interact_reach_tiles") + 0.5
 	for e: Dictionary in g.favors.lying():
 		var t: Vector2i = e["tile"]
-		if g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
+		if g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5)) <= reach:
 			var key := g.favors.lost_at(t)
 			if g.favors.pick_lost(key):
 				g.pickup_shown(str(e["item"]), 1)
@@ -302,11 +302,11 @@ func place_line(place: String) -> String:
 
 ## The name over the person X would talk to in town, or "".
 func town_person_in_reach() -> String:
-	if g.in_town_room():
-		return g.town.person_near(g.interior_pos, tuning.num("town.room_talk_reach_tiles"), g.town_inside)
-	if not g.in_town:
+	if g.place.in_town_room():
+		return g.town.person_near(g.place.pos(), tuning.num("town.room_talk_reach_tiles"), g.place.town_room())
+	if not g.place.in_town():
 		return ""
-	return g.town.person_near(g.town_pos, tuning.num("town.talk_reach_tiles"))
+	return g.town.person_near(g.place.street_pos(), tuning.num("town.talk_reach_tiles"))
 
 
 ## C in town with something held: give it to the person in reach.
@@ -321,8 +321,8 @@ func _use_in_town() -> void:
 		g.hands.eat(item)
 		return
 	# Phase 7c: something left on a friend's step.
-	if item != "" and person == "" and not g.in_town_room():
-		var door := g.town.door_at(g.town_pos, tuning.num("town.talk_reach_tiles") + 0.5)
+	if item != "" and person == "" and not g.place.in_town_room():
+		var door := g.town.door_at(g.place.street_pos(), tuning.num("town.talk_reach_tiles") + 0.5)
 		if door != "":
 			var left := g.people.leave_gift(door, item)
 			if left != "":
@@ -400,7 +400,7 @@ func _ls_books(_q: Dictionary, o: String) -> String:
 	if text != "":
 		g.show_note(text)
 		# Hester and Books: the reading room rests a little.
-		if g.town_inside == Archive.PLACE:
+		if g.place.town_room() == Archive.PLACE:
 			g.archive.on_read()
 	return "close"
 

@@ -14,7 +14,7 @@ func _taken(t: TestCase) -> GameSession:
 		s.debug.skip_day()
 	s.weather.today = ["clear", "clear", "clear"] as Array[String]
 	s.debug.set_time(10 * 60)
-	if not s.in_town:
+	if not s.place.in_town():
 		s.visit.enter_town()
 	s.favors.answer("hester_delivery", true)
 	t.check(s.jobs.is_active("hester_delivery"), "the favor is on the clipboard")
@@ -26,10 +26,10 @@ func _taken(t: TestCase) -> GameSession:
 func _at_the_door(s: GameSession) -> void:
 	var pl := s.ledger.appointment("hester_delivery")
 	s.debug.set_time(int(pl["at"]))
-	if s.in_town_room():
+	if s.place.in_town_room():
 		s.visit.leave_town_room()
 	s.town.place_everyone()
-	s.town_pos = Vector2(s.town.places[Bookshop.PLACE]) + Vector2(0.5, 0.5)
+	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places[Bookshop.PLACE]) + Vector2(0.5, 0.5)})
 	s.hands.interact()
 
 
@@ -48,8 +48,8 @@ func test_delivery_meets_in_her_flat(t: TestCase) -> void:
 func test_delivery_can_be_done(t: TestCase) -> void:
 	var s := _taken(t)
 	_at_the_door(s)
-	t.equal(s.town_inside, Bookshop.FLAT, "X at the door at the meeting's time: up to the flat")
-	t.check(s.shops.people_in(s.town_inside).has("hester"), "Hester is in the room (%s)" % [s.shops.people_in(s.town_inside).keys()])
+	t.equal(s.place.town_room(), Bookshop.FLAT, "X at the door at the meeting's time: up to the flat")
+	t.check(s.shops.people_in(s.place.town_room()).has("hester"), "Hester is in the room (%s)" % [s.shops.people_in(s.place.town_room()).keys()])
 	t.check(s.ledger.meet_now("hester_delivery"), "the meeting is now and here")
 	var a := s.convo.favor_action("hester")
 	t.equal(str(a.get("id", "")), "meet:hester_delivery", "her row offers the favor's step")

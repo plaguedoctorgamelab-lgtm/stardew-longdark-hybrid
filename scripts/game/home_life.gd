@@ -39,7 +39,7 @@ func _after_home() -> void:
 
 ## The Home of the room the ranger is in: the station's, or a shelter's (6c).
 func home_here() -> Home:
-	return g.shelter_homes.get(g.location, g.home)
+	return g.shelter_homes.get(g.place.building(), g.home)
 
 
 ## The ranger left a building: what they were carrying round a home of theirs
@@ -134,7 +134,7 @@ func ask_just_friends(person: String) -> void:
 
 ## X at the festival's spots: the activity, the stall or the supper table.
 func _interact_festival() -> bool:
-	var spot := g.festivals.spot_here(g.town_pos)
+	var spot := g.festivals.spot_here(g.place.street_pos())
 	match spot:
 		"activity":
 			var a := g.festivals.activity()

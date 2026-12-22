@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	if session == null or not is_visible_in_tree():
 		return
 	_time += delta
-	var outside := not session.is_indoors() and not session.in_town
+	var outside := not session.place.in_building() and not session.place.in_town()
 	_draw_things(outside)
 	_draw_gord(outside)
 	_draw_spare(outside)
@@ -108,7 +108,7 @@ func _draw_gord(outside: bool) -> void:
 	var row := 0
 	var col := 0
 	if c.gord_along:
-		var to := session.outdoor_pos - p
+		var to := session.place.park_pos() - p
 		row = [0, 1, 2, 3][Wildlife._facing_of(to)] if to.length() > 0.1 else 0
 		col = int(_time * 6.0) % 4 if to.length() > 1.7 else 0
 	_gord.frame_coords = Vector2i(col, row)

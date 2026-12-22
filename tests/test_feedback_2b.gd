@@ -80,7 +80,7 @@ func test_gathering_takes_everything_close_by(t: TestCase) -> void:
 	for o: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 1)]:
 		s.debug.spawn_forage(c + o, "stones")
 		tiles.append(c + o)
-	s.outdoor_pos = Vector2(c) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(c) + Vector2(0.5, 0.5))
 	var before := s.backpack.count("stones")
 	var res := s.forage.pick_forage_around(s.forage.forage_in_reach())
 	t.check(res["ok"], "gathered")
@@ -123,9 +123,9 @@ func test_drop_and_pick_up_again(t: TestCase) -> void:
 	var i := s.backpack.find_family("stones")
 	t.check(s.ground.drop_slot(s.backpack, i), "dropped")
 	t.equal(s.backpack.count("stones"), 0, "out of the backpack")
-	t.check(s.ground.piles.has(s.ranger_tile()), "a pile where the ranger stands")
-	t.equal(s.ground.pile_in_reach(), s.ranger_tile(), "and in reach")
-	var pile: Inventory = s.ground.piles[s.ranger_tile()]
+	t.check(s.ground.piles.has(s.place.park_tile()), "a pile where the ranger stands")
+	t.equal(s.ground.pile_in_reach(), s.place.park_tile(), "and in reach")
+	var pile: Inventory = s.ground.piles[s.place.park_tile()]
 	pile.move_slot_to(0, s.backpack)
 	s.ground.tidy_piles()
 	t.equal(s.backpack.count("stones"), 7, "picked up again")
@@ -155,7 +155,7 @@ func test_hints_say_what_x_and_c_do(t: TestCase) -> void:
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var f := layout.find("note_board")
 	var r := layout.furniture_rect(f)
-	s.interior_pos = Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5)})
 	t.equal(s.guide.x_hint(), s.content.text("hint_x_note_board"), "X at the note board")
 	s.leave_building()
 	s.selected_slot = s.backpack.find_family("map")
@@ -174,7 +174,7 @@ func test_question_marks(t: TestCase) -> void:
 	s.boards.read_note_board()
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var r := layout.furniture_rect(layout.find("shelf"))
-	s.interior_pos = Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5)})
 	s.hands._interact_inside()
 	t.equal(s.guide.markers().size(), 0, "reading the board and looking at the shelf clear their ?")
 	s.leave_building()
@@ -196,7 +196,7 @@ func test_trail_travel(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	ParkHelpers.open_route(s, "cabin")
 	s.sites.sites_found["old_cabin"] = true
-	s.outdoor_pos = s.door_front("ranger_station")
+	TestCase.put(s, s.door_front("ranger_station"))
 	t.equal(s.travel.travel_options().size(), 0, "not before it is given (jobs rebuild: a reward)")
 	var door := s.sites.site_door("old_cabin")
 	s.jobs.travel_open["old_cabin"] = true
@@ -205,7 +205,7 @@ func test_trail_travel(t: TestCase) -> void:
 	var m0 := s.clock.absolute_day() * 10000 + s.clock.minute
 	var e0 := s.needs.energy
 	t.check(s.travel.travel_to("old_cabin"), "walked there")
-	t.check(s.outdoor_pos.distance_to(door) < 1.0, "the ranger is at the cabin")
+	t.check(s.place.park_pos().distance_to(door) < 1.0, "the ranger is at the cabin")
 	t.check(s.clock.absolute_day() * 10000 + s.clock.minute > m0, "time passed")
 	t.check(s.needs.energy < e0, "and it was tiring")
 	s.enter_building("ranger_station")
@@ -236,12 +236,12 @@ func test_trail_search_is_kept_until_the_land_changes(t: TestCase) -> void:
 ## does there, wherever the ranger stands.
 func test_hover_hint_names_the_thing_pointed_at(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(12, 8)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(12, 8))
 	var st: Dictionary = s.world.structure_placement("ranger_station")
 	var roof := Vector2(float(st["pos"][0]) + float(st["size"][0]) / 2.0, float(st["pos"][1]) + 0.5)
 	t.equal(s.guide.x_hint_at(roof), s.content.text("hint_x_go_in"), "pointing at the station: go in")
-	t.equal(s.guide.x_hint_at(s.outdoor_pos + Vector2(40, 40)), "", "pointing at empty ground: nothing")
-	t.check(s.outdoor_pos.distance_to(s.door_front("ranger_station") + Vector2(12, 8)) < 0.01, "the ranger has not moved")
+	t.equal(s.guide.x_hint_at(s.place.park_pos() + Vector2(40, 40)), "", "pointing at empty ground: nothing")
+	t.check(s.place.park_pos().distance_to(s.door_front("ranger_station") + Vector2(12, 8)) < 0.01, "the ranger has not moved")
 	s.enter_building("ranger_station")
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var r := layout.furniture_rect(layout.find("note_board"))

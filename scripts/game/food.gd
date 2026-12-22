@@ -174,7 +174,7 @@ func on_cooked(r: Dictionary) -> void:
 	var g := s()
 	var res: Dictionary = r.get("result", {})
 	var it := str(res.get("item", ""))
-	if it == "" or not is_meal(it) or g.location != Home.STATION:
+	if it == "" or not is_meal(it) or g.place.building() != Home.STATION:
 		return
 	var extra := int(t("leftover_portions")) - 1
 	if extra <= 0:
@@ -252,7 +252,7 @@ func before_eat(item: String) -> bool:
 
 func hot_water() -> bool:
 	var g := s()
-	return g.crafting.can_cook_here() or g.location == Home.STATION or g.backpack.has("thermos") or g.backpack.has("thermos_coffee")
+	return g.crafting.can_cook_here() or g.place.building() == Home.STATION or g.backpack.has("thermos") or g.backpack.has("thermos_coffee")
 
 
 # --- the shops' daily things ------------------------------------------------------------------
@@ -381,7 +381,7 @@ func on_enter_room(place: String) -> void:
 
 ## At a real stove: a lit woodstove or the kitchen's range, indoors.
 func at_stove() -> bool:
-	return s().is_indoors() and s().crafting.can_cook_here()
+	return s().place.in_building() and s().crafting.can_cook_here()
 
 
 ## The stove's own recipes are hidden at a campfire.

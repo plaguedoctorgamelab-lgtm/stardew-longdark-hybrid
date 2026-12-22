@@ -31,7 +31,7 @@ func _run() -> void:
 	if room != "":
 		s.visit.enter_town_room(room)
 	s.debug.set_time(s.tuning.integer("time.day_end_minute") - 2)
-	print("before: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "'")
+	print("before: in_town=", s.place.in_town(), " inside='", s.place.town_room(), "' location='", s.place.building(), "'")
 	s.rest.collapsed.connect(func(_t: String) -> void: print("COLLAPSED"))
 	if main.choice_screen.visible:
 		main.choice_screen.close()
@@ -41,11 +41,11 @@ func _run() -> void:
 		await process_frame
 		if main.dialog.visible:
 			main._close_dialog(true)
-		if s.location != "" and i % 60 == 0:
-			print("after: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "' clock ", s.clock.time_text())
+		if s.place.building() != "" and i % 60 == 0:
+			print("after: in_town=", s.place.in_town(), " inside='", s.place.town_room(), "' location='", s.place.building(), "' clock ", s.clock.time_text())
 	# Walk about: out of the station.
 	s.leave_building()
 	for i in 120:
 		await process_frame
-	print("walked out: in_town=", s.in_town, " inside='", s.town_inside, "' location='", s.location, "' outdoor ", s.outdoor_pos, " town_pos ", s.town_pos)
+	print("walked out: in_town=", s.place.in_town(), " inside='", s.place.town_room(), "' location='", s.place.building(), "' outdoor ", s.place.park_pos(), " town_pos ", s.place.street_pos())
 	quit(0)

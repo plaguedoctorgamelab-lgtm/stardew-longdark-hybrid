@@ -28,9 +28,9 @@ func _init(session: GameSession) -> void:
 ## stands, as a pile to pick up later (tracker #74). Returns what didn't fit
 ## even there.
 func to_ground(item: String, n: int) -> int:
-	if n <= 0 or g.is_indoors():
+	if n <= 0 or g.place.in_building():
 		return n
-	var t := g.ranger_tile()
+	var t := g.place.park_tile()
 	if not piles.has(t):
 		piles[t] = Inventory.new(content, tuning.integer("storage.pile_slots"))
 	var left := (piles[t] as Inventory).add(item, n)
@@ -52,11 +52,11 @@ func drop_slot(inv: Inventory, i: int) -> bool:
 	# M0 fix 4 (P1): the town has nowhere to put things down. Its street and
 	# rooms aren't "indoors", and the park position is the gate, so a drop
 	# here used to make a pile at the park gate.
-	if g.in_town:
+	if g.place.in_town():
 		g.tell(content.text("msg_drop_full"))
 		return false
 	# A favor thing is never dropped by accident outdoors.
-	if not g.is_indoors() and str(content.row("items", str(s["item"])).get("kind", "")) == "favor":
+	if not g.place.in_building() and str(content.row("items", str(s["item"])).get("kind", "")) == "favor":
 		g.tell(content.text("msg_favor_no_drop"))
 		return false
 	# A job's own thing (the good board) stays with the ranger.
@@ -64,13 +64,13 @@ func drop_slot(inv: Inventory, i: int) -> bool:
 		g.tell(content.text("fd_job_item_keep"))
 		return false
 	var into: Inventory = null
-	if g.is_indoors():
-		into = g.structures.chests.get(g.location, null)
+	if g.place.in_building():
+		into = g.structures.chests.get(g.place.building(), null)
 		if into == null or into == inv:
 			g.tell(content.text("msg_drop_indoors"))
 			return false
 	else:
-		var t := g.ranger_tile()
+		var t := g.place.park_tile()
 		if not piles.has(t):
 			piles[t] = Inventory.new(content, tuning.integer("storage.pile_slots"))
 		into = piles[t]
@@ -86,7 +86,7 @@ func drop_slot(inv: Inventory, i: int) -> bool:
 		g.tell(content.text("msg_drop_full"))
 		tidy_piles()
 		return false
-	g.tell(content.text("msg_dropped_chest" if g.is_indoors() else "msg_dropped", {"n": n - left, "item": content.item_name(item).to_lower()}))
+	g.tell(content.text("msg_dropped_chest" if g.place.in_building() else "msg_dropped", {"n": n - left, "item": content.item_name(item).to_lower()}))
 	piles_changed.emit()
 	return true
 
@@ -110,12 +110,12 @@ func trash_slot(inv: Inventory, i: int) -> bool:
 
 ## A pile of dropped things in reach, or (-1, -1).
 func pile_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
 	var best := Vector2i(-1, -1)
 	var best_d := tuning.num("world.interact_reach_tiles") + 0.5
 	for t: Vector2i in piles:
-		var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+		var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 		if d <= best_d and not (piles[t] as Inventory).is_empty():
 			best_d = d
 			best = t

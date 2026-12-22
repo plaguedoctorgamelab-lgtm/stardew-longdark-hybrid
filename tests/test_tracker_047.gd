@@ -16,12 +16,12 @@ func test_waking_in_any_bed_leaves_room_to_walk(t: TestCase) -> void:
 		var id: String = r["id"]
 		s.debug.repair_all(id, true)   # a rescue only ever picks an open bed
 		s.rest._put_in_bed(id)
-		t.equal(s.location, id, "%s: in its bed" % id)
+		t.equal(s.place.building(), id, "%s: in its bed" % id)
 		var layout: InteriorLayout = s.interiors[id]
-		t.check(not Mover.box_hits(s.interior_pos, half, layout.is_solid), "%s: the ranger wakes clear of furniture" % id)
+		t.check(not Mover.box_hits(s.place.pos(), half, layout.is_solid), "%s: the ranger wakes clear of furniture" % id)
 		var moved := 0
 		for d: Vector2 in [Vector2(0.05, 0), Vector2(-0.05, 0), Vector2(0, 0.05), Vector2(0, -0.05)]:
-			if Mover.move(s.interior_pos, d, Vector2(float(box_arr[0]), float(box_arr[1])), layout.is_solid) != s.interior_pos:
+			if Mover.move(s.place.pos(), d, Vector2(float(box_arr[0]), float(box_arr[1])), layout.is_solid) != s.place.pos():
 				moved += 1
 		t.check(moved >= 1, "%s: a small step moves the ranger (%d ways)" % [id, moved])
 
@@ -120,12 +120,12 @@ func test_clicking_forage_in_reach_picks_it(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var c := Vector2i(s.world.spawn("station")) + Vector2i(0, 6)
 	s.debug.spawn_forage(c, "stones")
-	s.outdoor_pos = Vector2(c) + Vector2(1.5, 0.5)
+	TestCase.put(s, Vector2(c) + Vector2(1.5, 0.5))
 	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 0.5)), c, "the forage under the mouse is in reach")
 	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 9.5)), Vector2i(-1, -1), "empty ground is not")
 	var before := s.backpack.count("stones")
 	t.check(s.forage.pick_at(c).get("ok", false), "a click picks it")
 	t.equal(s.backpack.count("stones"), before + 1, "into the backpack")
 	s.debug.spawn_forage(c, "stones")
-	s.outdoor_pos = Vector2(c) + Vector2(8.5, 0.5)
+	TestCase.put(s, Vector2(c) + Vector2(8.5, 0.5))
 	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 0.5)), Vector2i(-1, -1), "too far away to reach")

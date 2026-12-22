@@ -13,8 +13,8 @@ func _park() -> GameSession:
 
 func _stand_by_pad(s: GameSession, pad: String) -> void:
 	var rc := s.park.pad_rect(pad)
-	s.outdoor_pos = Vector2(rc.position.x + rc.size.x / 2.0, rc.end.y + 0.6)
-	s.location = ""
+	TestCase.put(s, Vector2(rc.position.x + rc.size.x / 2.0, rc.end.y + 0.6))
+	TestCase.put(s, {"map": Place.PARK})
 
 
 func test_pads_show_when_their_site_is_ready(t: TestCase) -> void:
@@ -85,8 +85,8 @@ func test_placing_small_things(t: TestCase) -> void:
 		t.equal(s.park.place_problem(far), "msg_place_thing_far", "not far from a trail")
 	s.debug.add_item("bench", 1)
 	s.selected_slot = s.backpack.find_family("bench")
-	s.outdoor_pos = Vector2(near) + Vector2(0.5, 1.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, Vector2(near) + Vector2(0.5, 1.5))
+	s.place.turn(GameSession.FACING_UP)
 	t.check(s.park_work.place_park_thing(), "a bench put down")
 	t.equal(s.park.things[near]["id"], "bench", "it is there")
 	t.check(s.world.is_solid(near), "and solid")
@@ -173,7 +173,7 @@ func test_cabin_for_rent(t: TestCase) -> void:
 	s.enter_building("test_cabin")
 	var layout: InteriorLayout = s.interiors["test_cabin"]
 	var bed := layout.furniture_rect(layout.find("bed"))
-	s.interior_pos = Vector2(bed.end.x + 0.5, bed.position.y + 1.0)
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(bed.end.x + 0.5, bed.position.y + 1.0)})
 	s.hands.interact()
 	t.equal(s.pending_confirm, "", "no sleeping in a booked bed")
 	t.equal(s.rest.nearest_bed(), "ranger_station", "a rescue goes elsewhere tonight")

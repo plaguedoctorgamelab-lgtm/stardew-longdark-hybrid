@@ -26,7 +26,7 @@ func _shot(name: String) -> void:
 
 
 func _go(s: GameSession, at: Vector2) -> void:
-	s.outdoor_pos = at
+	TestCase.put(s, at)
 	main.world_view.reset_chunks()
 	for i in 20:
 		await process_frame

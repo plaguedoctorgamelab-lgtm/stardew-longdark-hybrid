@@ -76,8 +76,8 @@ func test_cans_and_a_bench_count_for_a_site_job(t: TestCase) -> void:
 		if n >= 3:
 			break
 		_hold(s, "trash_can" if n < 2 else "bench")
-		s.outdoor_pos = Vector2(spot + off) + Vector2(0.5, 1.5)
-		s.facing = 2
+		TestCase.put(s, Vector2(spot + off) + Vector2(0.5, 1.5))
+		s.place.turn(2)
 		var before := s.park.things.size()
 		s.hands.use_item()
 		if s.park.things.size() > before:
@@ -132,20 +132,20 @@ func test_x_at_the_pond_cairn_maps_it_among_reeds(t: TestCase) -> void:
 	var p0: Vector2 = lm["pos"]
 	for off: Vector2 in [Vector2(0, 1.2), Vector2(1.2, 0), Vector2(-1.2, 0), Vector2(0, -1.2)]:
 		if not s.world.is_solid(Vector2i(p0 + off)):
-			s.outdoor_pos = p0 + off
+			TestCase.put(s, p0 + off)
 			break
-	s.debug.spawn_forage(Vector2i(s.outdoor_pos) + Vector2i(1, 0), "reeds")
+	s.debug.spawn_forage(Vector2i(s.place.park_pos()) + Vector2i(1, 0), "reeds")
 	s.hands.interact()
 	t.check(s.map.is_landmark_mapped("kettle_pond"), "X maps the cairn, not the reeds (tracker #25)")
 
 
 func test_walking_out_of_something_put_down_on_you(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var p := s.outdoor_pos
+	var p := s.place.park_pos()
 	var t0 := Vector2i(p)
 	s.world._blocked[t0] = true
 	s.move(Vector2(1, 0), 0.5)
-	t.check(s.outdoor_pos.x > p.x, "a step walks out of a solid tile (tracker #12, #14)")
+	t.check(s.place.park_pos().x > p.x, "a step walks out of a solid tile (tracker #12, #14)")
 	s.world._blocked.erase(t0)
 
 
@@ -164,7 +164,7 @@ func test_placing_tries_the_tiles_beside_the_faced_one(t: TestCase) -> void:
 	s.debug.reveal_map()
 	var tiles := s.signs.place_tiles()
 	t.equal(tiles.size(), 5, "the faced tile and four beside")
-	t.equal(tiles[0], s.ranger_tile() + s.facing_vector(), "the faced tile first")
+	t.equal(tiles[0], s.place.park_tile() + s.facing_vector(), "the faced tile first")
 
 
 func test_show_on_map_has_somewhere_for_a_place_not_found(t: TestCase) -> void:

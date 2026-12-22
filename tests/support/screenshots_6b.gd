@@ -35,10 +35,10 @@ func _season(s: GameSession, season: int, day: int) -> void:
 
 func _at(s: GameSession, site: String, off: Vector2, minute: int) -> void:
 	s.debug.far_site(site, "go")
-	s.outdoor_pos = s.sites.site_door(site) + off
+	TestCase.put(s, s.sites.site_door(site) + off)
 	s.debug.set_time(minute)
 	s.far.changed.emit()
-	main._on_location_changed(s.location)
+	main.show_place()
 
 
 func _run() -> void:
@@ -73,10 +73,10 @@ func _run() -> void:
 	_at(s, "hollow_giant", Vector2(0, 3), 11 * 60)
 	await _shot("1_hollow_giant")
 	s.enter_building("hollow_giant")
-	main._on_location_changed(s.location)
+	main.show_place()
 	await _shot("2_hollow_giant_inside")
 	s.leave_building()
-	main._on_location_changed(s.location)
+	main.show_place()
 	# The Beaver Ponds, with their boardwalk and beavers.
 	s.jobs.spots_done["beaver_boardwalk"] = true
 	s.jobs.spots_changed.emit()
@@ -86,12 +86,12 @@ func _run() -> void:
 	s.jobs.spots_done["pond_dock"] = true
 	s.jobs.unlocks["pond_dock"] = true
 	s.jobs.spots_changed.emit()
-	s.outdoor_pos = s.jobs.spot_pos("pond_dock") + Vector2(-2, 2)
-	main._on_location_changed(s.location)
+	TestCase.put(s, s.jobs.spot_pos("pond_dock") + Vector2(-2, 2))
+	main.show_place()
 	await _shot("4_pond_dock")
 	s.jobs.spots_done["outlook_telescope"] = true
 	s.jobs.spots_changed.emit()
-	s.outdoor_pos = s.jobs.spot_pos("outlook_telescope") + Vector2(-2, 1)
+	TestCase.put(s, s.jobs.spot_pos("outlook_telescope") + Vector2(-2, 1))
 	await _shot("5_telescope")
 	quit(0)
 

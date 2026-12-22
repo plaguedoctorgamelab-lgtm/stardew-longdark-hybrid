@@ -14,7 +14,6 @@ var content: ContentDB
 var tuning: Tuning
 var world: WorldData
 var visits: Dictionary = {}          # travel place id -> times the ranger has arrived there
-var _near_place: String = ""         # the travel place the ranger is at now, if any
 var _traveling: bool = false
 
 
@@ -51,11 +50,11 @@ func travel_name(id: String) -> String:
 ## away from it.
 func _watch_visits() -> void:
 	var places := travel_places()
-	if _near_place != "" and places.has(_near_place) and g.outdoor_pos.distance_to(places[_near_place]) > tuning.num("travel.leave_radius_tiles"):
-		_near_place = ""
+	if g.place.at != "" and places.has(g.place.at) and g.place.park_pos().distance_to(places[g.place.at]) > tuning.num("travel.leave_radius_tiles"):
+		g.place.come_to("")
 	for id: String in places:
-		if id != _near_place and g.outdoor_pos.distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
-			_near_place = id
+		if id != g.place.at and g.place.park_pos().distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
+			g.place.come_to(id)
 			visits[id] = int(visits.get(id, 0)) + 1
 			break
 
@@ -103,7 +102,7 @@ func _trail_steps_from(a: Vector2i) -> Dictionary:
 ## The trail tile under or right beside the ranger, or (-1, -1).
 func _trail_start() -> Vector2i:
 	var grounds: Array = tuning.value("sites.reach_grounds")
-	var here := g.ranger_tile()
+	var here := g.place.park_tile()
 	for d: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 		if grounds.has(world.ground_at(here + d)) and not world.is_solid(here + d):
 			return here + d
@@ -120,7 +119,7 @@ func travel_minutes_per_tile() -> float:
 ## often enough and joined to here by trail. Empty when none.
 func travel_options() -> Array:
 	var out := []
-	if g.is_indoors() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
+	if g.place.in_building() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
 		return out
 	var start := _trail_start()
 	if start.x < 0:
@@ -128,7 +127,7 @@ func travel_options() -> Array:
 	var steps := _trail_steps_from(start)
 	var places := travel_places()
 	for id: String in places:
-		if g.outdoor_pos.distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
+		if g.place.park_pos().distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
 			continue
 		# Trail travel reaches a place when trail comes within a few tiles of
 		# its door, as a site counts as joined (tracker #15).
@@ -159,10 +158,10 @@ func travel_to(id: String) -> bool:
 	if opt.is_empty():
 		g.tell(content.text("msg_travel_cant"))
 		return false
-	if g.wellbeing.turns_back(g.outdoor_pos, travel_places()[id]):
+	if g.wellbeing.turns_back(g.place.park_pos(), travel_places()[id]):
 		g.tell(g.wellbeing.pick("day_off", "turn_back"))
 		return false
-	_near_place = id
+	g.place.come_to(id)
 	g.place.travel({"map": Place.PARK, "pos": travel_places()[id], "facing": GameSession.FACING_DOWN}, "trail")
 	_traveling = true
 	g.pass_minutes(int(opt["minutes"]))
@@ -178,7 +177,7 @@ func visits_from_dict(d: Dictionary) -> void:
 	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
 	for k: String in d:
 		visits[k] = maxi(int(visits.get(k, 0)), int(d[k]))
-	_near_place = ""
+	g.place.come_to("")
 
 
 ## The places visited, for a save.

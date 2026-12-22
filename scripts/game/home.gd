@@ -314,8 +314,8 @@ func floor_problem(r: Rect2i, ignore: String = "") -> String:
 					return "home_blocks"
 	if lay.inner_x >= 0 and r.position.x <= lay.inner_x and r.end.x > lay.inner_x:
 		return "home_cant_place"
-	var t := s().interior_pos
-	if s().location == room_id and r.has_point(Vector2i(floori(t.x), floori(t.y))):
+	var t := s().place.pos()
+	if s().place.building() == room_id and r.has_point(Vector2i(floori(t.x), floori(t.y))):
 		return "home_cant_place"
 	for f: Dictionary in lay.furniture:
 		if str(f["kind"]) == "exit" or str(f["id"]) == ignore:
@@ -397,15 +397,15 @@ func rug_problem(r: Rect2i) -> String:
 ## Where the held piece would go now and whether it fits, for the ghost.
 func preview(item: String) -> Dictionary:
 	var g := s()
-	if g.location != room_id or not content.has("furniture", item):
+	if g.place.building() != room_id or not content.has("furniture", item):
 		return {}
 	var r := content.row("furniture", item)
 	if bool(r.get("surface", false)):
 		return {}
 	var place := str(r["place"])
-	if place == "wall" and (g.facing != GameSession.FACING_UP or floori(g.interior_pos.y) != layout().wall_height):
+	if place == "wall" and (g.place.facing != GameSession.FACING_UP or floori(g.place.pos().y) != layout().wall_height):
 		return {"why": "home_wall_only"}
-	var rect := target_rect(g.interior_pos, g.facing, Vector2i(int(r["size"][0]), int(r["size"][1])), place)
+	var rect := target_rect(g.place.pos(), g.place.facing, Vector2i(int(r["size"][0]), int(r["size"][1])), place)
 	var why := wall_problem(rect) if place == "wall" else (rug_problem(rect) if place == "rug" else floor_problem(rect))
 	return {"rect": rect, "why": why, "sprite": sprite_of(item), "place": place}
 
@@ -414,7 +414,7 @@ func preview(item: String) -> Dictionary:
 ## the text id of why not.
 func place_held(item: String) -> String:
 	var g := s()
-	if g.location != room_id:
+	if g.place.building() != room_id:
 		return "home_only_station"
 	var r := content.row("furniture", item)
 	if bool(r.get("surface", false)):
@@ -453,8 +453,8 @@ func put_up_surface(item: String) -> String:
 ## above when facing the back wall: its placed row, or {}.
 func placed_faced() -> Dictionary:
 	var g := s()
-	var t := Vector2i(floori(g.interior_pos.x), floori(g.interior_pos.y))
-	var f := t + Vector2i([Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)][g.facing])
+	var t := Vector2i(floori(g.place.pos().x), floori(g.place.pos().y))
+	var f := t + Vector2i([Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)][g.place.facing])
 	var lay := layout()
 	var by_kind := {"floor": [], "rug": [], "wall": []}
 	for p: Dictionary in placed:
@@ -463,7 +463,7 @@ func placed_faced() -> Dictionary:
 		var r := content.row("furniture", str(p["item"]))
 		if Rect2i(Vector2i(int(p["pos"][0]), int(p["pos"][1])), Vector2i(int(r["size"][0]), int(r["size"][1]))).has_point(f):
 			return p
-	if g.facing == GameSession.FACING_UP and t.y == lay.wall_height:
+	if g.place.facing == GameSession.FACING_UP and t.y == lay.wall_height:
 		for p: Dictionary in by_kind["wall"]:
 			var r := content.row("furniture", str(p["item"]))
 			if t.x >= int(p["pos"][0]) and t.x < int(p["pos"][0]) + int(r["size"][0]):
@@ -479,8 +479,8 @@ func placed_faced() -> Dictionary:
 ## The station piece (bed, chest...) the ranger faces, if it can be moved.
 func fixed_faced() -> Dictionary:
 	var g := s()
-	var t := Vector2i(floori(g.interior_pos.x), floori(g.interior_pos.y))
-	var f := t + Vector2i([Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)][g.facing])
+	var t := Vector2i(floori(g.place.pos().x), floori(g.place.pos().y))
+	var f := t + Vector2i([Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)][g.place.facing])
 	var lay := layout()
 	for fr: Dictionary in lay.furniture:
 		if FIXED_KINDS.has(str(fr["kind"])) and lay.furniture_rect(fr).has_point(f):
@@ -524,7 +524,7 @@ func furniture_name(f: Dictionary) -> String:
 func set_down() -> String:
 	var g := s()
 	var size := Vector2i(int(carrying["size"][0]), int(carrying["size"][1]))
-	var rect := target_rect(g.interior_pos, g.facing, size, "floor")
+	var rect := target_rect(g.place.pos(), g.place.facing, size, "floor")
 	var why := floor_problem(rect, str(carrying["id"]))
 	if why != "":
 		return why

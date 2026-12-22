@@ -289,7 +289,7 @@ func place_lamp() -> bool:
 	var g := s()
 	if lamp_placed or g.selected_item() != "signal_lamp":
 		return false
-	if g.outdoor_pos.distance_to(lamp_pos()) > 3.5:
+	if g.place.park_pos().distance_to(lamp_pos()) > 3.5:
 		return false
 	g.backpack.remove("signal_lamp", 1)
 	lamp_placed = true
@@ -405,7 +405,7 @@ func ask_badgers() -> bool:
 	var g := s()
 	if sign_clues() < 1 or has_clue("signs", "badgers") or done.has("signs"):
 		return false
-	if g.outdoor_pos.distance_to(g.creatures.stone()) > tuning.num("world.interact_reach_tiles") + 1.0:
+	if g.place.park_pos().distance_to(g.creatures.stone()) > tuning.num("world.interact_reach_tiles") + 1.0:
 		return false
 	clue("signs", "badgers")
 	g.show_note(_t("yr_badgers_asked"))
@@ -549,7 +549,7 @@ func hang_lantern() -> bool:
 	var g := s()
 	if g.selected_item() != "wisp_lantern" or not g.creatures.settled("wisps"):
 		return false
-	var sh := g.structure_at_door(g.outdoor_pos)
+	var sh := g.structure_at_door(g.place.park_pos())
 	if sh == "" or not (sh in SHELTERS or sh == "ranger_station") or wisp_lanterns.has(sh):
 		return false
 	g.backpack.remove("wisp_lantern", 1)
@@ -990,20 +990,20 @@ func floorboard_shown() -> bool:
 ## Things noticed by being there: called a few times a minute.
 func update(_dt: float) -> void:
 	var g := s()
-	if g.vehicles.riding != "":
-		s().facts.put("first_" + g.vehicles.riding, true)
+	if g.place.riding != "":
+		s().facts.put("first_" + g.place.riding, true)
 	# The review: the letter waits on the station's desk on winter 28's evening.
-	if review_due() and g.location == Home.STATION:
+	if review_due() and g.place.building() == Home.STATION:
 		deliver_review()
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		return
-	if g.vehicles.land_state().get("frozen", false) and g.outdoor_pos.distance_to(g.far.spot("nose_island")) <= 8.0:
+	if g.vehicles.land_state().get("frozen", false) and g.place.park_pos().distance_to(g.far.spot("nose_island")) <= 8.0:
 		s().facts.put("nose_ice", true)
-	if g.far.has_site("sprite_market") and g.outdoor_pos.distance_to(g.far.spot("sprite_market")) <= 10.0:
+	if g.far.has_site("sprite_market") and g.place.park_pos().distance_to(g.far.spot("sprite_market")) <= 10.0:
 		var m := g.clock.minute
 		if m >= 23 * 60 + 30 or m < 120:
 			s().facts.put("sprite_night", true)
-	if bigfoot_now() and not s().facts.has("bigfoot") and g.outdoor_pos.distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
+	if bigfoot_now() and not s().facts.has("bigfoot") and g.place.park_pos().distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
 		s().facts.put("bigfoot", today())
 		g.park.add_note(_t("yr_bigfoot_note"), "strange")
 		g.tell(_t("yr_bigfoot"))

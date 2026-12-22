@@ -301,7 +301,7 @@ func bears_day() -> bool:
 
 func update(_dt: float) -> void:
 	var g := s()
-	if g.is_indoors() or g.in_town:
+	if g.place.in_building() or g.place.in_town():
 		_last_minute = -1
 		return
 	var m := g.clock.minute
@@ -316,7 +316,7 @@ func update(_dt: float) -> void:
 	var near := tuning.num("creatures.near_tiles")
 	var seen := {}
 	for o: Dictionary in creatures_out():
-		if Vector2(o["pos"]).distance_to(g.outdoor_pos) <= near:
+		if Vector2(o["pos"]).distance_to(g.place.park_pos()) <= near:
 			seen[str(o["creature"])] = true
 	for c: String in seen:
 		if not seen_far.has(c):
@@ -326,7 +326,7 @@ func update(_dt: float) -> void:
 				g.wildlife.record(an, "sketch", true)
 		g.creatures._near(c, dm)
 	for o: Dictionary in beavers_out():
-		if Vector2(o["pos"]).distance_to(g.outdoor_pos) <= near and g.wildlife.level_of("beaver") == "":
+		if Vector2(o["pos"]).distance_to(g.place.park_pos()) <= near and g.wildlife.level_of("beaver") == "":
 			g.wildlife.record("beaver", "sketch", true)
 	_waits(seen)
 	_lost_tick()
@@ -362,7 +362,7 @@ func _waits(seen: Dictionary) -> void:
 		if want == "x":
 			continue
 		var site := str(creature_row(c)["site"])
-		if g.outdoor_pos.distance_to(spot(site)) > 8.0:
+		if g.place.park_pos().distance_to(spot(site)) > 8.0:
 			continue
 		var f := str(st["fact"])
 		if want == "distinct":
@@ -538,7 +538,7 @@ func _lift() -> void:
 		g.tell(_t("far_lift_day"))
 		return
 	var c := spot("upfalls")
-	if g.outdoor_pos.distance_to(ledge_pos()) < g.outdoor_pos.distance_to(c):
+	if g.place.park_pos().distance_to(ledge_pos()) < g.place.park_pos().distance_to(c):
 		g.place.travel({"map": Place.PARK, "pos": c + Vector2(0, 0.6)}, "lift")
 		g.tell(_t("far_lift_down"))
 		return
@@ -932,7 +932,7 @@ func _shadow_tick() -> void:
 	var tid := turning_today()
 	if tid == "" or shadows_read.has(tid) or not g.sites.sites_open.has("ring_of_nine"):
 		return
-	if g.wildlife.phase() != "dawn" or g.outdoor_pos.distance_to(spot("ring_of_nine")) > 6.0:
+	if g.wildlife.phase() != "dawn" or g.place.park_pos().distance_to(spot("ring_of_nine")) > 6.0:
 		return
 	var targets: Dictionary = tuning.value("far_sites.shadows")
 	if not targets.has(tid):

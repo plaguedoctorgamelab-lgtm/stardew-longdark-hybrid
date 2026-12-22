@@ -36,7 +36,7 @@ func _on_tool_landed(tool: String, t: Vector2i, kind: String) -> void:
 	var cs: Array = colors.get(kind, colors["dirt"])
 	var n := int(_look("chips"))
 	var from := Vector2(t) * TILE + Vector2(TILE / 2.0, TILE * 0.6)
-	var away := (Vector2(t) + Vector2(0.5, 0.5) - session.outdoor_pos).normalized()
+	var away := (Vector2(t) + Vector2(0.5, 0.5) - session.place.park_pos()).normalized()
 	for i in n:
 		var a := randf_range(-PI * 0.9, -PI * 0.1)
 		var sp := randf_range(30.0, 70.0)
@@ -136,7 +136,7 @@ func _draw() -> void:
 ## Fog and snow: a tiled texture of soft pale patches, two layers drifting at
 ## different speeds, lightly over the world. Drawn at game pixels, so sharp.
 func _draw_overlay() -> void:
-	if not Settings.flag("weather_effects") or session.is_indoors():
+	if not Settings.flag("weather_effects") or session.place.in_building():
 		return
 	var all: Dictionary = session.tuning.value("look.weather_overlay")
 	var w := session.current_weather()

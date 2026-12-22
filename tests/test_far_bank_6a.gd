@@ -116,7 +116,7 @@ func test_the_canoe(t: TestCase) -> void:
 	s.debug.far_bank("bridge")
 	s.debug.far_bank("canoe")
 	var v := s.vehicles
-	t.equal(v.riding, "canoe", "in the canoe")
+	t.equal(s.place.riding, "canoe", "in the canoe")
 	t.check(v.blocks(Vector2i(s.world.spawn("landing"))), "it doesn't go on land")
 	# Out onto the river and test the current.
 	var water := Vector2i(-1, -1)
@@ -124,17 +124,17 @@ func test_the_canoe(t: TestCase) -> void:
 		var q := Vector2i(int(p[0]), int(p[1]))
 		if s.world.ground_at(q) == "deep_water":
 			water = q
-	s.outdoor_pos = Vector2(water) + Vector2(0.5, 0.5)
-	var f := v.flow_at(s.outdoor_pos)
+	TestCase.put(s, Vector2(water) + Vector2(0.5, 0.5))
+	var f := v.flow_at(s.place.park_pos())
 	t.check(f != Vector2.ZERO, "the river has a current")
 	t.check(v.speed(f) > v.speed(-f), "faster downstream than up")
 	s.clock.year = 2
 	_season(s, 0, 2)
 	t.equal(v.speed(-f), 0.0, "no paddling upstream in the melt")
 	_season(s, 1, 5)
-	s.outdoor_pos = v.canoe_pos
+	TestCase.put(s, v.canoe_pos)
 	var said := v.leave()
-	t.equal(v.riding, "", "stepped ashore")
+	t.equal(s.place.riding, "", "stepped ashore")
 	t.check(said != "", "and said so")
 	_season(s, 3, 2)
 	t.equal(v.board("canoe"), s.content.text("fb_canoe_winter"), "put away for the winter")
@@ -144,7 +144,7 @@ func test_the_cart_and_cart_trail(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.far_bank("cart")
 	var v := s.vehicles
-	t.equal(v.riding, "cart", "in the cart")
+	t.equal(s.place.riding, "cart", "in the cart")
 	t.check(v.is_cart_trail(Vector2i(v.cart_pos)), "parked on cart trail: the old logging road")
 	t.near(v.speed(Vector2.RIGHT), s.tuning.num("movement.trail_speed_tiles") * 3.0, 0.01, "three times walking speed")
 	# Off the cart trail it can't go.
@@ -165,8 +165,8 @@ func test_the_cart_and_cart_trail(t: TestCase) -> void:
 	t.check(tr.x >= 0, "a plain trail near the pond")
 	t.check(not v.is_cart_trail(tr), "not cart trail yet")
 	s.backpack.add("shovel", 1)
-	s.outdoor_pos = Vector2(tr) + Vector2(0.5, 1.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, Vector2(tr) + Vector2(0.5, 1.5))
+	s.place.turn(GameSession.FACING_UP)
 	var r := s.land.dig()
 	t.check(bool(r.get("ok", false)), "the shovel widens it")
 	t.check(v.is_cart_trail(tr), "cart trail now")

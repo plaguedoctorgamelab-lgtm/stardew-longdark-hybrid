@@ -18,7 +18,7 @@ func test_the_playtest_start_opens_the_first_sites(t: TestCase) -> void:
 		t.check(s.jobs.is_done(k), "%s is done" % k)
 	t.check(s.jobs.travel_open.has("static_tower"), "trail travel reaches the tower")
 	t.check(s.town_open, "the road to town is open")
-	t.equal(s.location, "", "the ranger is outside")
+	t.equal(s.place.building(), "", "the ranger is outside")
 	t.check(s.clock.day >= 2, "on a fresh morning")
 	t.equal(s.jobs.take_card_to_show(), {}, "no old \"done\" cards wait to pop up")
 	for id: String in DebugTools.PLAYTEST_SITES:

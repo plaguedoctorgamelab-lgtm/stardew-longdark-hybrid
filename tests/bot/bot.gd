@@ -113,13 +113,13 @@ func fail(reason: String) -> bool:
 
 ## "park", "inside:<id>", "town", "room:<id>"
 func space() -> String:
-	if s.in_town:
-		return "room:" + s.town_inside if s.town_inside != "" else "town"
-	return "inside:" + s.location if s.is_indoors() else "park"
+	if s.place.in_town():
+		return "room:" + s.place.town_room() if s.place.town_room() != "" else "town"
+	return "inside:" + s.place.building() if s.place.in_building() else "park"
 
 
 func pos() -> Vector2:
-	return s.ranger_pos()
+	return s.place.pos()
 
 
 func tile() -> Vector2i:
@@ -128,12 +128,12 @@ func tile() -> Vector2i:
 
 
 func _solid_fn() -> Callable:
-	if s.in_town_room():
-		return (s.shops.rooms[s.town_inside] as InteriorLayout).is_solid
-	if s.in_town:
+	if s.place.in_town_room():
+		return (s.shops.rooms[s.place.town_room()] as InteriorLayout).is_solid
+	if s.place.in_town():
 		return s.town.is_solid
-	if s.is_indoors():
-		return (s.interiors[s.location] as InteriorLayout).is_solid
+	if s.place.in_building():
+		return (s.interiors[s.place.building()] as InteriorLayout).is_solid
 	return s.world.is_solid
 
 
@@ -437,7 +437,7 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 				return fail("stuck at %s for 3 game minutes walking to %s" % [tile(), target])
 		if spent > budget:
 			return fail("walk to %s took over 3 times the estimate (%.0f s)" % [target, spent])
-		if s.rest.collapse_count > 0 and s.location != "" and here_space == "park":
+		if s.rest.collapse_count > 0 and s.place.building() != "" and here_space == "park":
 			return true
 	return true
 
@@ -453,12 +453,12 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 		if cur == place:
 			return walk_to(target, reach, why)
 		if cur.begins_with("inside:"):
-			var lay: InteriorLayout = s.interiors[s.location]
-			if not _walk_onto(Vector2(lay.door_tile) + Vector2(0.5, 0.5), "out of " + s.location):
+			var lay: InteriorLayout = s.interiors[s.place.building()]
+			if not _walk_onto(Vector2(lay.door_tile) + Vector2(0.5, 0.5), "out of " + s.place.building()):
 				return false
 		elif cur.begins_with("room:"):
-			var room: InteriorLayout = s.shops.rooms[s.town_inside]
-			if not _walk_onto(Vector2(room.door_tile) + Vector2(0.5, 0.5), "out of " + s.town_inside):
+			var room: InteriorLayout = s.shops.rooms[s.place.town_room()]
+			if not _walk_onto(Vector2(room.door_tile) + Vector2(0.5, 0.5), "out of " + s.place.town_room()):
 				return false
 		elif cur == "town":
 			if place.begins_with("room:"):
@@ -472,7 +472,7 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 			else:
 				# East along the street, out through the park road's end.
 				var guard := 0
-				while ok() and s.in_town and guard < 60 * 120:
+				while ok() and s.place.in_town() and guard < 60 * 120:
 					var to := Vector2(s.town.exit_x + 1.0, s.town.entry.y) - pos()
 					if pos().distance_to(Vector2(s.town.exit_x - 1.0, s.town.entry.y)) > 1.5 and guard == 0:
 						if not walk_to(Vector2(s.town.exit_x - 1.0, s.town.entry.y), 1.0, "to the park road"):
@@ -481,14 +481,14 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 					frames += 1
 					guard += 1
 					after_frame()
-				if s.in_town:
+				if s.place.in_town():
 					return fail("couldn't walk out of town")
 		elif cur == "park":
 			if place == "town" or place.begins_with("room:"):
 				if not walk_to(s.visit.gate_front(), 0.8, "to the town gate"):
 					return false
 				var guard := 0
-				while ok() and not s.in_town and guard < 240:
+				while ok() and not s.place.in_town() and guard < 240:
 					d.step(Vector2(-1, 0))
 					frames += 1
 					guard += 1
@@ -496,17 +496,17 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 				# X by the gate may pick up stones lying there first: press
 				# again, as a player would, then walk on through.
 				for tryn in 6:
-					if s.in_town or not ok():
+					if s.place.in_town() or not ok():
 						break
 					for n in 30:
-						if s.in_town:
+						if s.place.in_town():
 							break
 						d.step(Vector2(-1, 0))
 						frames += 1
 						after_frame()
-					if not s.in_town:
+					if not s.place.in_town():
 						x("the town gate")
-				if not s.in_town:
+				if not s.place.in_town():
 					return fail("the town gate didn't let me through (%s)" % _last_message())
 			elif place.begins_with("inside:"):
 				var id := place.substr(7)
@@ -528,10 +528,10 @@ func go(place: String, target: Vector2, reach: float = 1.0, why: String = "") ->
 ## answers each beat with its first (highlighted) choice, then picks `pick`
 ## from the row if it's there, else Bye. Returns false if they can't be found.
 func talk_with(person: String, pick: String = "") -> bool:
-	if not s.in_town:
+	if not s.place.in_town():
 		if not go("town", s.town.entry, 1.0, "to town for " + person):
 			return false
-	var where := s.town_inside
+	var where := s.place.town_room()
 	var p: Variant = null
 	if where != "":
 		var inroom: Dictionary = s.shops.people_in(where)

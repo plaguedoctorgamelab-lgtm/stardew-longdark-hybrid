@@ -160,7 +160,7 @@ func test_opening_a_joined_site_gives_trail_travel(t: TestCase) -> void:
 	s.sites.open_site("old_cabin")
 	t.check(s.jobs.is_done("open_cabin"), "opening it finishes its job")
 	t.check(s.jobs.travel_open.has("old_cabin"), "and gives trail travel to it (tracker #15)")
-	s.outdoor_pos = s.door_front("ranger_station") + Vector2(0, 1)
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 1))
 	var ids := s.travel.travel_options().map(func(o: Dictionary) -> String: return o["id"])
 	t.check(ids.has("old_cabin"), "the map offers the walk from the station, first time")
 	t.check(s.jobs.is_active("reopen_pond_trail"), "it leads on to Reopen the Pond Trail")

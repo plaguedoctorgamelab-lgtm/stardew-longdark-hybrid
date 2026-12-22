@@ -100,17 +100,17 @@ func test_the_mayor_across_his_desk(t: TestCase) -> void:
 func test_walking_into_the_gate(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town_open = true
-	s.outdoor_pos = s.visit.gate_front()
+	TestCase.put(s, s.visit.gate_front())
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
-	t.check(not s.in_town, "the first time, X at the gate (the mayor's welcome)")
+	t.check(not s.place.in_town(), "the first time, X at the gate (the mayor's welcome)")
 	s.talking.welcomed = true
-	s.outdoor_pos = s.visit.gate_front()
+	TestCase.put(s, s.visit.gate_front())
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
-		if s.in_town:
+		if s.place.in_town():
 			break
-	t.check(s.in_town, "after that, walking in is enough")
+	t.check(s.place.in_town(), "after that, walking in is enough")
 
 
 ## #107, #108, #110: a first line about their shop is said in it; out in
@@ -132,7 +132,7 @@ func test_a_visitors_question(t: TestCase) -> void:
 	var p := s.park.spawn("day_hiker", 2)
 	t.check(not p.is_empty(), "a party at the gate")
 	s.talking.party_q[str(p["id"])] = s.content.ids("visitor_questions")[0]
-	s.outdoor_pos = p["pos"]
+	TestCase.put(s, p["pos"])
 	var notes: Array = []
 	s.note_read.connect(func(n: String) -> void: notes.append(n))
 	s.hands.interact()

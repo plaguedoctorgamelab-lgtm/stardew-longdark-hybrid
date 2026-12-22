@@ -72,27 +72,27 @@ func at(where: String) -> bool:
 	var id := where.get_slice(":", 1)
 	match kind:
 		"room":
-			return g.in_town_room() and g.town_inside == id
+			return g.place.in_town_room() and g.place.town_room() == id
 		"town":
-			if not g.in_town or g.in_town_room() or not g.town.places.has(id):
+			if not g.place.in_town() or g.place.in_town_room() or not g.town.places.has(id):
 				return false
 			var p: Vector2i = g.town.places[id]
-			return g.town_pos.distance_to(Vector2(p) + Vector2(0.5, 0.5)) <= tuning.num("heart_events.place_reach_tiles")
+			return g.place.street_pos().distance_to(Vector2(p) + Vector2(0.5, 0.5)) <= tuning.num("heart_events.place_reach_tiles")
 		"park":
-			if g.in_town:
+			if g.place.in_town():
 				return false
 			var reach := tuning.num("heart_events.park_reach_tiles")
 			match id:
 				"station":
-					return g.location == "ranger_station"
+					return g.place.building() == "ranger_station"
 				"porch":
-					return g.location == "" and g.outdoor_pos.distance_to(g.door_front("ranger_station")) <= reach
+					return g.place.building() == "" and g.place.park_pos().distance_to(g.door_front("ranger_station")) <= reach
 				"gate":
-					return g.location == "" and g.outdoor_pos.distance_to(g.visit.gate_front()) <= reach
+					return g.place.building() == "" and g.place.park_pos().distance_to(g.visit.gate_front()) <= reach
 				"outlook":
-					return g.location == "" and g.outdoor_pos.distance_to(g.sites.site_pos("outlook")) <= tuning.num("heart_events.outlook_reach_tiles")
+					return g.place.building() == "" and g.place.park_pos().distance_to(g.sites.site_pos("outlook")) <= tuning.num("heart_events.outlook_reach_tiles")
 				"tower":
-					return g.location == "static_tower" and g.sites.sites_open.has("static_tower")
+					return g.place.building() == "static_tower" and g.sites.sites_open.has("static_tower")
 				"tower_or_outlook":
 					return at("park:tower") if g.sites.sites_open.has("static_tower") else at("park:outlook")
 	return false

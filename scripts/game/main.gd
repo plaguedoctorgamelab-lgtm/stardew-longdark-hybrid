@@ -3,6 +3,7 @@ extends Node
 ## input map by action name, and keeps the camera on the ranger.
 
 const TILE := 16
+const OPEN_BOUNDS := Rect2i(-6000, -6000, 12000, 12000)   # tiles: no camera limit
 const VIEW := Vector2i(480, 270)
 
 var world: SubViewport
@@ -130,8 +131,8 @@ func _ready() -> void:
 
 	session.place.place_changed.connect(func(from: Dictionary, to: Dictionary, via: String) -> void:
 		if from["map"] != to["map"] or via in Place.CARRIED:
-			_on_location_changed(session.location))
-	session.room_redrawn.connect(func() -> void: _on_location_changed(session.location))
+			show_place())
+	session.room_redrawn.connect(show_place)
 	session.clothes_changed.connect(_dress_ranger)
 	_dress_ranger()
 	session.townsperson_spoke.connect(func(talk: Dictionary) -> void:
@@ -164,7 +165,7 @@ func _ready() -> void:
 	session.structures.changed.connect(func(id: String) -> void:
 		if interior_view.visible:
 			# Decorating changes the station's furniture: build the room again.
-			if interior_view.current == id and session.location == id and (id == "ranger_station" or session.shelter_homes.has(id)):
+			if interior_view.current == id and session.place.building() == id and (id == "ranger_station" or session.shelter_homes.has(id)):
 				interior_view.show_room(id, ranger)
 			else:
 				interior_view.refresh())
@@ -410,7 +411,7 @@ func _build_menus() -> void:
 	root.add_child(debug_panel)
 	debug_panel.setup(session)
 	debug_panel.on_teleport = func() -> void:
-		_on_location_changed(session.location)
+		show_place()
 		world_view.reset_chunks()
 	report_box = ReportBox.new()
 	root.add_child(report_box)
@@ -583,18 +584,18 @@ func _night_glows() -> Array[Vector4]:
 	if not Daylight.is_night(t, session.clock.season_name(), session.clock.minute):
 		return out
 	var xf := world_view.get_canvas_transform()
-	if session.in_town and not session.in_town_room():
+	if session.place.in_town() and not session.place.in_town_room():
 		for at: Vector2 in town_view.lamps:
 			var sp := xf * at
 			if sp.x < -80 or sp.y < -80 or sp.x > VIEW.x + 80 or sp.y > VIEW.y + 80:
 				continue
 			out.append(Vector4(sp.x, sp.y, t.num("town_look.lamp_glow_tiles") * TILE, t.num("town_look.lamp_glow_strength")))
 		return out
-	if session.is_indoors() or session.in_town_room():
-		var layout: InteriorLayout = session.room_layout(session.town_inside if session.in_town_room() else session.location)
+	if session.place.in_building() or session.place.in_town_room():
+		var layout: InteriorLayout = session.room_layout(session.place.room())
 		for f: Dictionary in layout.furniture:
 			var lamp := str(f["sprite"]).begins_with("furniture_oil_lamp")
-			var stove := str(f["kind"]) == "stove" and session.structures.stove_lit(session.location)
+			var stove := str(f["kind"]) == "stove" and session.structures.stove_lit(session.place.building())
 			if lamp or stove:
 				var r := Rect2(Vector2(f["pos"][0], f["pos"][1]), Vector2(f["size"][0], f["size"][1]))
 				var at := xf * (interior_view.position + r.get_center() * TILE)
@@ -624,11 +625,11 @@ func _update_music(delta: float) -> void:
 	var night := false if on_title else Daylight.is_night(session.tuning, season, session.clock.minute)
 	var place := ""
 	if not on_title:
-		if session.in_town:
+		if session.place.in_town():
 			place = "town"
 		elif session.regions != null:
-			place = session.regions.area_at(session.outdoor_pos)
-	music.update(delta, on_title, season, night, not on_title and (session.is_indoors() or session.in_town_room()), place)
+			place = session.regions.area_at(session.place.park_pos())
+	music.update(delta, on_title, season, night, not on_title and (session.place.in_building() or session.place.in_town_room()), place)
 
 
 ## An on/off setting on the Options screen.
@@ -835,51 +836,34 @@ func _show_resume_card() -> void:
 func _begin() -> void:
 	title_screen.visible = false
 	started = true
-	_on_location_changed(session.location)
+	show_place()
 	world_view.reset_chunks()
 
 
-func _on_location_changed(loc: String) -> void:
+## Shows the ranger's map in the view the registry names for it, with the
+## camera held to that view's bounds.
+func show_place() -> void:
 	_fade_up()
 	inventory_screen.close()
-	town_view.visible = false
-	if session.in_town_room():
-		world_view.visible = false
-		interior_view.visible = true
-		interior_view.show_room(session.town_inside, ranger)
-		camera.limit_left = -100000
-		camera.limit_top = -100000
-		camera.limit_right = 100000
-		camera.limit_bottom = 100000
-		return
-	if session.in_town:
-		world_view.visible = false
-		interior_view.visible = false
-		town_view.visible = true
-		ranger.reparent(town_view.sort_root)
-		camera.limit_left = 0
-		camera.limit_top = 0
-		camera.limit_right = session.town.size.x * TILE
-		camera.limit_bottom = session.town.size.y * TILE
-		return
-	if loc == "":
-		interior_view.visible = false
-		world_view.visible = true
-		ranger.reparent(world_view.sort_root)
-		var b := session.world.baked_bounds()
-		camera.limit_left = b.position.x * TILE
-		camera.limit_top = b.position.y * TILE
-		camera.limit_right = b.end.x * TILE
-		camera.limit_bottom = b.end.y * TILE
-		world_view.reset_chunks()
-	else:
-		world_view.visible = false
-		interior_view.visible = true
-		interior_view.show_room(loc, ranger)
-		camera.limit_left = -100000
-		camera.limit_top = -100000
-		camera.limit_right = 100000
-		camera.limit_bottom = 100000
+	var view := session.place.view()
+	world_view.visible = view == "world"
+	town_view.visible = view == "town"
+	interior_view.visible = view == "room"
+	var bounds := OPEN_BOUNDS   # a room sits in the middle of the screen
+	match view:
+		"world":
+			ranger.reparent(world_view.sort_root)
+			bounds = session.world.baked_bounds()
+			world_view.reset_chunks()
+		"town":
+			ranger.reparent(town_view.sort_root)
+			bounds = Rect2i(Vector2i.ZERO, session.town.size)
+		"room":
+			interior_view.show_room(session.place.map_id(), ranger)
+	camera.limit_left = bounds.position.x * TILE
+	camera.limit_top = bounds.position.y * TILE
+	camera.limit_right = bounds.end.x * TILE
+	camera.limit_bottom = bounds.end.y * TILE
 
 
 ## The name over what the ranger faces and can use: a piece of furniture
@@ -888,16 +872,16 @@ func _update_look() -> void:
 	hud.look_text = ""
 	if menu_open():
 		return
-	if session.in_town:
+	if session.place.in_town():
 		var who := session.visit.town_person_in_reach()
 		if who != "":
 			hud.look_text = str(session.content.row("townsfolk", who)["name"]) if session.content.has("townsfolk", who) else session.content.text("cr_name_gord_man")
-			var head := interior_view.head_of(who) if session.in_town_room() else town_view.head_of(who)
+			var head := interior_view.head_of(who) if session.place.in_town_room() else town_view.head_of(who)
 			hud.look_at = world_view.get_canvas_transform() * head
 			return
-		if not session.in_town_room():
+		if not session.place.in_town_room():
 			return
-	elif not session.is_indoors():
+	elif not session.place.in_building():
 		return
 	var f := session.hands.furniture_in_reach()
 	var label := session.hands.furniture_label(f)
@@ -1469,15 +1453,14 @@ func _unhandled_input(event: InputEvent) -> void:
 ## view the ranger is in.
 func _start_scene(id: String) -> void:
 	var parent: Node2D = world_view.sort_root
-	var at := session.outdoor_pos
-	if session.in_town_room() or session.is_indoors():
-		parent = interior_view.sort_root
-		at = session.interior_pos
-	elif session.in_town:
-		parent = town_view.sort_root
-		at = session.town_pos
+	var at := session.place.pos()
+	match session.place.view():
+		"room":
+			parent = interior_view.sort_root
+		"town":
+			parent = town_view.sort_root
 	session.moving = false
-	scene_player.start(id, parent, at * TILE, session.facing)
+	scene_player.start(id, parent, at * TILE, session.place.facing)
 
 
 func _process(delta: float) -> void:
@@ -1522,7 +1505,7 @@ func _process(delta: float) -> void:
 			_map_changes = []
 			_map_lines = PackedStringArray()
 	# The Chief's letter offering a dog or a cat (Phase 5a), once play is on.
-	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.is_indoors() and session.pet.offer_due():
+	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.place.in_building() and session.pet.offer_due():
 		session.pet.mark_offered()
 		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
 	_update_backdrop()
@@ -1535,7 +1518,7 @@ func _process(delta: float) -> void:
 		else:
 			dialog_label.visible_characters = int(_typing)
 	var sheet_up := menu_open() and not dialog.visible and not choice_screen.visible
-	balloons.show_for(session, town_view if session.in_town and not session.in_town_room() and not sheet_up else null)
+	balloons.show_for(session, town_view if session.place.in_town() and not session.place.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
 	session.talking.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
@@ -1551,17 +1534,17 @@ func _process(delta: float) -> void:
 		session.process(delta)
 	else:
 		session.moving = false
-	var px := session.ranger_pos() * TILE
+	var px := session.place.pos() * TILE
 	ranger.motion = Settings.flag("motion")
-	ranger.set_vehicle(session.vehicles.riding)
-	ranger.show_state(px, session.facing, session.moving, delta)
+	ranger.set_vehicle(session.place.riding)
+	ranger.show_state(px, session.place.facing, session.moving, delta)
 	_update_look()
-	if session.is_indoors() or session.in_town_room():
+	if session.place.in_building() or session.place.in_town_room():
 		camera.position = interior_view.room_center_px()
 	else:
 		camera.position = px.round()
 	# Through the binoculars the view reaches twice as far.
-	var z := session.tuning.num("wildlife.binocular_zoom") if session.wildlife.looking and not session.is_indoors() else 1.0
+	var z := session.tuning.num("wildlife.binocular_zoom") if session.wildlife.looking and not session.place.in_building() else 1.0
 	camera.zoom = Vector2(z, z) if camera.zoom.x != z else camera.zoom
 	camera.force_update_scroll()
 	_update_world_hint(delta)

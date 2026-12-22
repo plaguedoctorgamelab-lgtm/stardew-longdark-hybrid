@@ -29,13 +29,13 @@ func bed_taken(structure_id: String) -> bool:
 
 func _dist_to_rect(r: Rect2i) -> float:
 	var rf := Rect2(Vector2(r.position), Vector2(r.size))
-	var closest := Vector2(clampf(g.outdoor_pos.x, rf.position.x, rf.end.x), clampf(g.outdoor_pos.y, rf.position.y, rf.end.y))
-	return closest.distance_to(g.outdoor_pos)
+	var closest := Vector2(clampf(g.place.park_pos().x, rf.position.x, rf.end.x), clampf(g.place.park_pos().y, rf.position.y, rf.end.y))
+	return closest.distance_to(g.place.park_pos())
 
 
 ## The pad in reach that the ranger can see: a stake, a kit or a facility.
 func pad_in_reach(reach: float) -> String:
-	if g.is_indoors():
+	if g.place.in_building():
 		return ""
 	var best := ""
 	var best_d := reach
@@ -45,7 +45,7 @@ func pad_in_reach(reach: float) -> String:
 			continue
 		var d := _dist_to_rect(g.park.pad_rect(id))
 		if r["facility"] == "tower_lookout":
-			d = g.outdoor_pos.distance_to(g.door_front(r["site"] if not content.has("sites", r["site"]) else content.row("sites", r["site"])["structure"]))
+			d = g.place.park_pos().distance_to(g.door_front(r["site"] if not content.has("sites", r["site"]) else content.row("sites", r["site"])["structure"]))
 		if d <= best_d:
 			best_d = d
 			best = id
@@ -53,15 +53,15 @@ func pad_in_reach(reach: float) -> String:
 
 
 func thing_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
-	var front := g.ranger_tile() + g.facing_vector()
+	var front := g.place.park_tile() + g.facing_vector()
 	if g.park.things.has(front):
 		return front
 	var best := Vector2i(-1, -1)
 	var best_d := tuning.num("world.interact_reach_tiles")
 	for t: Vector2i in g.park.things:
-		var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+		var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 		if d <= best_d:
 			best_d = d
 			best = t
@@ -75,17 +75,17 @@ func pickup_in_reach() -> bool:
 
 
 func litter_in_reach() -> Vector2i:
-	if g.is_indoors():
+	if g.place.in_building():
 		return Vector2i(-1, -1)
 	var best := Vector2i(-1, -1)
 	var best_d := tuning.num("upkeep.litter_reach_tiles")
-	var c := g.ranger_tile()
+	var c := g.place.park_tile()
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
 			var t := c + Vector2i(dx, dy)
 			if not g.park.litter.has(t):
 				continue
-			var d := g.outdoor_pos.distance_to(Vector2(t) + Vector2(0.5, 0.5))
+			var d := g.place.park_pos().distance_to(Vector2(t) + Vector2(0.5, 0.5))
 			if d <= best_d:
 				best_d = d
 				best = t
@@ -109,7 +109,7 @@ func _park_interact() -> bool:
 	var reach := tuning.num("world.interact_reach_tiles")
 	# A lost party first: they are what matters most.
 	var lp := g.park.lost_party()
-	if not lp.is_empty() and g.outdoor_pos.distance_to(lp["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
+	if not lp.is_empty() and g.place.park_pos().distance_to(lp["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
 		g.jobs.event("talk", {"party": "lost"})
 		var tip := g.park.find_lost()
 		g.skills.act("find_lost_party")
@@ -117,14 +117,14 @@ func _park_interact() -> bool:
 		g.talking.set_flag("lost_found")
 		g.tell(content.text("msg_found_party", {"n": tip}))
 		return true
-	var bi := g.park.badger_near(g.outdoor_pos, tuning.num("badgers.reach_tiles"))
+	var bi := g.park.badger_near(g.place.park_pos(), tuning.num("badgers.reach_tiles"))
 	if bi >= 0:
 		shoo_badger(bi)
 		return true
 	# The scouts' troop leader, for their litter badge.
 	if g.jobs.is_active("scouts_badge"):
 		for p: Dictionary in g.park.parties:
-			if str(p["kind"]) == "scout_troop" and g.outdoor_pos.distance_to(p["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
+			if str(p["kind"]) == "scout_troop" and g.place.park_pos().distance_to(p["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
 				g.jobs.event("talk", {"party": "scout_troop"})
 				g.tell(content.text("jt_talk_scouts"))
 				return true
@@ -148,7 +148,7 @@ func _park_interact() -> bool:
 		elif id == "free_library":
 			g.tell(g.pastimes.use_library())
 		return true
-	if g.structures.is_open("test_cabin") and g.outdoor_pos.distance_to(Vector2(rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
+	if g.structures.is_open("test_cabin") and g.place.park_pos().distance_to(Vector2(rent_sign_tile()) + Vector2(0.5, 0.5)) <= reach:
 		g.pending_confirm = "rent_sign"
 		g.ask_confirm("rent_sign", content.text("msg_rent_sign", {"mode": content.text("rent_for_rent" if g.park.rent_mode == "rent" else "rent_ranger_only")}))
 		return true
@@ -288,7 +288,7 @@ func light_fire_ring(t: Vector2i) -> bool:
 
 ## Puts down the held bench, trash can, picnic table or fire ring in front.
 func place_park_thing() -> bool:
-	if g.is_indoors():
+	if g.place.in_building():
 		return false
 	var item := g.selected_item()
 	var id := g.park.thing_for_item(item)
@@ -367,7 +367,7 @@ func _hand_back_unasked() -> void:
 		for it: String in needs:
 			var left := g.backpack.add(it, int(needs[it]))
 			if left > 0:
-				g.ground.add_to_pile(Vector2i(floori(g.outdoor_pos.x), floori(g.outdoor_pos.y)), it, left)
+				g.ground.add_to_pile(Vector2i(floori(g.place.park_pos().x), floori(g.place.park_pos().y)), it, left)
 		var said := content.text("fx_piece_returned", {"what": g.jobs.piece_name(id), "needs": g.jobs.needs_text(needs)})
 		g.tell(said.left(1).to_upper() + said.substr(1))
 

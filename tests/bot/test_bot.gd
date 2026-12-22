@@ -9,7 +9,7 @@ func _outside(seed_v: int) -> Array:
 	var s := TestCase.new_first_days_session(seed_v)
 	var b := Bot.new(s, seed_v, "bot_test_%d" % seed_v)
 	b.start()
-	if s.is_indoors():
+	if s.place.in_building():
 		b.go("park", s.door_front("ranger_station"), 1.0, "outside")
 	return [s, b]
 
@@ -18,7 +18,7 @@ func test_walk_to_ends_on_a_standable_tile_in_reach(t: TestCase) -> void:
 	var sb := _outside(5101)
 	var s: GameSession = sb[0]
 	var b: Bot = sb[1]
-	var target := s.outdoor_pos + Vector2(14, -9)
+	var target := s.place.park_pos() + Vector2(14, -9)
 	t.check(b.walk_to(target, 1.5, "test walk"), "the walk arrives (%s)" % b.failed)
 	t.check(b.pos().distance_to(target) <= 1.5 + 0.5, "it ends within reach")
 	t.check(b.standable(b.tile()), "it ends on a standable tile")
@@ -29,7 +29,7 @@ func test_a_planted_wall_trips_the_stuck_detector(t: TestCase) -> void:
 	var sb := _outside(5102)
 	var s: GameSession = sb[0]
 	var b: Bot = sb[1]
-	b.plan(s.outdoor_pos + Vector2(3, 0), 1.0)   # builds the park grid
+	b.plan(s.place.park_pos() + Vector2(3, 0), 1.0)   # builds the park grid
 	# A solid tile beside the ranger, told to the planner as open ground.
 	var wall := Vector2i(-1, -1)
 	var here := b.tile()
@@ -74,7 +74,7 @@ func test_turbo_matches_real_speed(t: TestCase) -> void:
 		var b: Bot = sb[1]
 		b.turbo = turbo
 		var r0 := b.d.real_seconds
-		b.walk_to(s.outdoor_pos + Vector2(18, -6), 1.0, "turbo test")
+		b.walk_to(s.place.park_pos() + Vector2(18, -6), 1.0, "turbo test")
 		times.append(b.d.real_seconds - r0)
 		ends.append(b.tile())
 	t.check(times[0] > 1.0, "the walk takes time (%.2f s)" % times[0])

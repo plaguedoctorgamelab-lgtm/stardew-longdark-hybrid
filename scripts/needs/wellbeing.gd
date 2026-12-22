@@ -252,7 +252,7 @@ func on_step(walked: bool, outdoors: bool, chilled: bool) -> void:
 	var g := s()
 	if walked:
 		today["steps"] = int(today["steps"]) + 1
-		if g.in_town:
+		if g.place.in_town():
 			today["town_steps"] = int(today["town_steps"]) + 1
 	if chilled:
 		today["chilled"] = int(today["chilled"]) + 1
@@ -261,8 +261,8 @@ func on_step(walked: bool, outdoors: bool, chilled: bool) -> void:
 		if is_day_off() or g.walking_slow:
 			mins = w("nature_full_minutes_step")
 		today["nature"] = float(today["nature"]) + mins
-		if mins >= w("nature_full_minutes_step") and not g.in_town:
-			today["nature_place"] = g.areas.name_of(g.areas.area_at(g.outdoor_pos)) if g.areas != null else ""
+		if mins >= w("nature_full_minutes_step") and not g.place.in_town():
+			today["nature_place"] = g.areas.name_of(g.areas.area_at(g.place.park_pos())) if g.areas != null else ""
 
 
 ## Phase 7b: a quiet activity's time. Pleasures only lift: their share
@@ -274,8 +274,8 @@ func on_pastime(id: String, minutes: int, nature: bool, exercise: bool) -> void:
 	p[id] = int(p.get(id, 0)) + minutes
 	if nature:
 		today["nature"] = float(today["nature"]) + minutes
-		if not s().in_town and not s().is_indoors():
-			today["nature_place"] = s().areas.name_of(s().areas.area_at(s().outdoor_pos))
+		if not s().place.in_town() and not s().place.in_building():
+			today["nature_place"] = s().areas.name_of(s().areas.area_at(s().place.park_pos()))
 	if exercise:
 		today["exercise"] = int(today["exercise"]) + minutes
 
@@ -414,7 +414,7 @@ func morning() -> void:
 	_slow_spell(d)
 	if is_day_off():
 		morning_lines.append(pick("day_off", "staff_note" if covered() else "closed_note"))
-		if not g.is_indoors() and not g.in_town:
+		if not g.place.in_building() and not g.place.in_town():
 			morning_lines.append(pick("day_off", "wake_away"))
 	face_changed.emit(face, FACES.find(face) < FACES.find(before))
 
@@ -868,7 +868,7 @@ func turns_back(a: Vector2, b: Vector2) -> bool:
 	if not is_day_off():
 		return false
 	var g := s()
-	if g.in_town or g.is_indoors():
+	if g.place.in_town() or g.place.in_building():
 		return false
 	var home := g.door_front(Home.STATION)
 	var r := w("home_radius_tiles")
@@ -884,7 +884,7 @@ func work_refusal() -> String:
 	if not is_day_off():
 		return ""
 	var g := s()
-	if g.in_town or g.is_indoors() or near_home(g.outdoor_pos):
+	if g.place.in_town() or g.place.in_building() or near_home(g.place.park_pos()):
 		return ""
 	return refusal_line()
 

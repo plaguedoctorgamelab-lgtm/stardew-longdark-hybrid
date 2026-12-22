@@ -5,15 +5,15 @@ extends RefCounted
 
 func _trail_spot(s: GameSession) -> Vector2i:
 	s.debug.teleport("fork")
-	var start := s.ranger_tile()
+	var start := s.place.park_tile()
 	for r in range(1, 12):
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := start + Vector2i(dx, dy)
 				var below := t + Vector2i(0, 1)
 				if s.world.ground_at(t) == "trail" and s.world.object_at(t) == "" and not s.world.is_solid(below) and s.world.object_at(below) == "":
-					s.outdoor_pos = Vector2(below) + Vector2(0.5, 0.5)
-					s.facing = GameSession.FACING_UP
+					TestCase.put(s, Vector2(below) + Vector2(0.5, 0.5))
+					s.place.turn(GameSession.FACING_UP)
 					return t
 	return Vector2i(-1, -1)
 
@@ -26,8 +26,8 @@ func test_workbench_in_the_station(t: TestCase) -> void:
 	s.workbench_opened.connect(func() -> void: opened[0] += 1)
 	s.enter_building("ranger_station")
 	var r := layout.furniture_rect(layout.find("workbench"))
-	s.interior_pos = Vector2(r.position.x + 1.0, r.end.y + 0.5)
-	s.facing = GameSession.FACING_UP
+	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(r.position.x + 1.0, r.end.y + 0.5)})
+	s.place.turn(GameSession.FACING_UP)
 	s.hands.interact()
 	t.equal(opened[0], 1, "using it opens the workbench")
 	var n := s.content.rows("recipes").filter(func(r: Dictionary) -> bool: return r["station"] == "workbench" or r["station"] == "anywhere").size()
@@ -116,7 +116,7 @@ func test_signs_only_on_trail(t: TestCase) -> void:
 	s.backpack.add("trail_sign", 1)
 	var grass := Vector2i(-1, -1)
 	for dx in range(3, 20):
-		var c := s.ranger_tile() + Vector2i(dx, -6)
+		var c := s.place.park_tile() + Vector2i(dx, -6)
 		if s.world.ground_at(c) == "grass" and not s.world.is_solid(c) and s.world.object_at(c) == "":
 			grass = c
 			break
@@ -129,11 +129,11 @@ func test_marker_counts_as_trail_at_night(t: TestCase) -> void:
 	s.debug.teleport("station")
 	var g := Vector2i(-1, -1)
 	for dx in range(3, 20):
-		var c := s.ranger_tile() + Vector2i(dx, -6)
+		var c := s.place.park_tile() + Vector2i(dx, -6)
 		if s.world.ground_at(c) == "grass" and not s.world.is_solid(c) and s.world.object_at(c) == "":
 			g = c
 			break
-	s.outdoor_pos = Vector2(g) + Vector2(0.5, 0.5)
+	TestCase.put(s, Vector2(g) + Vector2(0.5, 0.5))
 	s.debug.force_weather("clear")
 	s.debug.set_time(23 * 60)
 	t.check(not s.on_trail(), "standing off the trail")

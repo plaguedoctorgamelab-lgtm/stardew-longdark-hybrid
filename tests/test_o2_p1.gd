@@ -47,12 +47,12 @@ func test_place_answers_where_the_ranger_is(t: TestCase) -> void:
 	var p := s.place
 	t.check(p.outdoors() and not p.in_town() and p.room() == "", "in the park")
 	t.equal(str(p.here()["map"]), Place.PARK, "the park map")
-	t.equal(p.tile(), Vector2i(floori(s.outdoor_pos.x), floori(s.outdoor_pos.y)), "the park tile")
+	t.equal(p.tile(), Vector2i(floori(s.place.park_pos().x), floori(s.place.park_pos().y)), "the park tile")
 	t.check(p.travel({"map": Home.STATION}, "door"), "into the station")
 	t.check(not p.outdoors() and p.room() == Home.STATION and not p.in_town(), "in a park room")
 	t.check(p.travel({"map": Place.TOWN}, "gate"), "out and into town")
 	t.check(p.outdoors() and p.in_town() and p.room() == "", "on the town street")
-	t.equal(p.tile(), Vector2i(floori(s.town_pos.x), floori(s.town_pos.y)), "the town tile, not the park gate's")
+	t.equal(p.tile(), Vector2i(floori(s.place.street_pos().x), floori(s.place.street_pos().y)), "the town tile, not the park gate's")
 	t.check(p.travel({"map": "percolator"}, "door"), "into the Percolator")
 	t.check(not p.outdoors() and p.in_town() and p.room() == "percolator", "in a town room")
 	t.equal(str(p.here()["map"]), "percolator", "its map")
@@ -80,8 +80,8 @@ func test_travel_on_the_same_map(t: TestCase) -> void:
 	var heard := _moves(s)
 	var to := s.world.spawn("station") + Vector2(2, 0)
 	t.check(s.place.travel({"map": Place.PARK, "pos": to, "facing": GameSession.FACING_LEFT}, "warp"), "a warp in the park")
-	t.equal(s.outdoor_pos, to, "moved there")
-	t.equal(s.facing, GameSession.FACING_LEFT, "facing as asked")
+	t.equal(s.place.park_pos(), to, "moved there")
+	t.equal(s.place.facing, GameSession.FACING_LEFT, "facing as asked")
 	t.equal(heard.size(), 1, "announced once")
 
 
@@ -89,8 +89,8 @@ func test_travel_on_the_same_map(t: TestCase) -> void:
 func test_spawn_check(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(s.place.travel({"map": Home.STATION, "pos": Vector2(0.5, 0.5)}, "warp"), "into the station's corner wall")
-	t.equal(s.interior_pos, s.place.maps[Home.STATION]["spawn"], "at the room's spawn instead")
-	t.check(s.place.walkable(Home.STATION, s.interior_pos), "which can be stood on")
+	t.equal(s.place.pos(), s.place.maps[Home.STATION]["spawn"], "at the room's spawn instead")
+	t.check(s.place.walkable(Home.STATION, s.place.pos()), "which can be stood on")
 
 
 ## A map that doesn't exist, or a locked building: no move, no announcement.

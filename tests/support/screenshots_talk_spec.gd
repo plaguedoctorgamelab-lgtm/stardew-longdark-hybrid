@@ -46,19 +46,19 @@ func _run() -> void:
 	main._begin()
 	main.dialog.visible = false
 	s.debug.set_time(12 * 60)
-	if s.in_town:
+	if s.place.in_town():
 		s.room_changed()
 	else:
 		s.visit.enter_town()
 	s.town.place_everyone()
 	# Gus at 2 hearts has a favor to ask: his "!" on the street.
 	s.town.friendship["gus"] = s.tuning.integer("friendship.points_per_heart") * 2
-	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(2, 1.2)
+	TestCase.put(s, {"map": Place.TOWN, "pos": (s.town.people["gus"]["pos"] as Vector2) + Vector2(2, 1.2)})
 	for i in 30:
 		await process_frame
 	await _shot("street")
 	# Marge, doing her favor (Settle It): its step tops the row.
-	s.town_pos = (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)
+	TestCase.put(s, {"map": Place.TOWN, "pos": (s.town.people["marge"]["pos"] as Vector2) + Vector2(0, 1.2)})
 	s.talking._talk_to("marge")
 	await _shot("marge_says")
 	await _read_all()
@@ -66,7 +66,7 @@ func _run() -> void:
 	s.talking.cancel_talk()
 	main.choice_screen.visible = false
 	# Gus: the favor card.
-	s.town_pos = (s.town.people["gus"]["pos"] as Vector2) + Vector2(0, 1.2)
+	TestCase.put(s, {"map": Place.TOWN, "pos": (s.town.people["gus"]["pos"] as Vector2) + Vector2(0, 1.2)})
 	s.talking._talk_to("gus")
 	await _shot("gus_card")
 	await _read_all()
@@ -76,7 +76,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	# Give…: "Never mind" first and highlighted.
 	s.backpack.add("berries", 2)
-	s.town_pos = (s.town.people["rosa"]["pos"] as Vector2) + Vector2(0, 1.2)
+	TestCase.put(s, {"map": Place.TOWN, "pos": (s.town.people["rosa"]["pos"] as Vector2) + Vector2(0, 1.2)})
 	s.convo.begin("rosa")
 	s.talking.answer_row("rosa", "give")
 	await _shot("give")
@@ -85,7 +85,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	# A company favor's card names its time and place.
 	s.town.friendship["teo"] = s.tuning.integer("friendship.points_per_heart") * 4
-	s.town_pos = (s.town.people["teo"]["pos"] as Vector2) + Vector2(0, 1.2)
+	TestCase.put(s, {"map": Place.TOWN, "pos": (s.town.people["teo"]["pos"] as Vector2) + Vector2(0, 1.2)})
 	s.convo.begin("teo")
 	s.talking.favor_offer = "teo_first_listener"
 	s.talking.offer_favor()
