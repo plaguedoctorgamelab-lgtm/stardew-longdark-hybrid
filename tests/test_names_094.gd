@@ -15,9 +15,9 @@ func test_the_ranger_signs_in(t: TestCase) -> void:
 	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
 	t.equal(s2.ranger_name, "Robin", "the name is saved")
 	var s3 := TestCase.new_session()
-	d.erase("ranger_name")
+	d["session"]["ranger_name"] = ""
 	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s3.content.text("chief_dear"), "Dear Ranger,", "a save from before has no name, and reads as before")
+	t.equal(s3.content.text("chief_dear"), "Dear Ranger,", "a ranger who gave no name is just Ranger")
 
 
 func test_the_three_areas(t: TestCase) -> void:

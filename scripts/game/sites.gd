@@ -440,7 +440,7 @@ func owned_anywhere(item: String) -> int:
 
 
 ## The sites found and opened, from a save's sites block ({} for a new game).
-func sites_from_dict(sd: Dictionary) -> void:
+func from_dict(sd: Dictionary) -> void:
 	sites_found = {}
 	sites_open = {}
 	site_overrides = {}
@@ -466,7 +466,7 @@ func _cf_open_site(_q: Dictionary, yes: bool) -> void:
 
 
 ## The sites found and opened, for a save.
-func sites_to_dict() -> Dictionary:
+func to_dict() -> Dictionary:
 	return {"found": sites_found.keys(), "open": sites_open.keys()}
 
 

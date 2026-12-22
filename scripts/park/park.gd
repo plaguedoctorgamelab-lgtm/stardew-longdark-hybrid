@@ -382,11 +382,17 @@ func from_dict(d: Dictionary) -> void:
 	gift_shelf.from_array(d.get("gift_shelf", []))
 	morning_lines = []
 	_apply_footprints()
+	_seed_rng()
+
+
+## Once a save is all in and the land is settled: the visitors' ways are
+## worked out again.
+func after_load() -> void:
 	_gate_ground()
 	net.mark_dirty()
-	_seed_rng()
 	for p: Dictionary in parties:
 		_replan_path(p)
+	money.mark_changed()
 	changed.emit()
 
 

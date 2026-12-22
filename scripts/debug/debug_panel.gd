@@ -489,7 +489,7 @@ static func load_test_failure(g: GameSession) -> String:
 	var p := newest_failure()
 	if p == "":
 		return "No test failure saved."
-	var res := SaveSystem.read(p, {"size": Vector2i(g.world.width, g.world.height), "ring_one_offset": g.world.ring_one_offset()})
+	var res := SaveSystem.read(p)
 	if not res["ok"]:
 		return "Couldn't load %s: %s" % [p, res["error"]]
 	g.from_dict(res["data"])

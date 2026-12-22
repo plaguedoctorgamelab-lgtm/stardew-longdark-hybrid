@@ -249,8 +249,6 @@ func test_shops_save_and_load(t: TestCase) -> void:
 	t.check(s2.shops.books_read.has("birds_of_the_valley"), "books read are kept")
 	# A save from before the shops has none of it.
 	d.erase("shops")
-	(d["ranger"] as Dictionary).erase("town_inside")
 	var s3 := TestCase.new_session()
 	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s3.place.town_room(), "", "an older save is outdoors in town")
 	t.equal(s3.shops.boost_until, -1, "with no coffee")

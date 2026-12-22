@@ -281,7 +281,7 @@ func test_bad_saves_fail_clearly(t: TestCase) -> void:
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"version": 0}))
 	f.close()
-	t.equal(SaveSystem.read(path)["error"], "msg_save_broken", "an incomplete old save is refused")
+	t.equal(SaveSystem.read(path)["error"], "msg_save_old", "a save from before version 3 is refused")
 	var s := TestCase.new_session()
 	s.save_path = path
 	t.check(s.load_game() != "", "the session reports the problem")

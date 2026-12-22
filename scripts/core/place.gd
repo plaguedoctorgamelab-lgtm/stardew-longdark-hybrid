@@ -309,56 +309,28 @@ func back_to_station() -> void:
 	_pos = g.world.spawn("station")
 
 
-## Version 2's "ranger" block (until O5): a spot for each kind of map.
+## The place's own block of the save.
 func to_dict() -> Dictionary:
-	var park := park_pos()
-	var street := street_pos()
-	var inside := _pos if room() != "" else Vector2.ZERO
-	return {
-		"outdoor_pos": [park.x, park.y],
-		"interior_pos": [inside.x, inside.y],
-		"location": building(),
-		"facing": facing,
-		"in_town": in_town(),
-		"town_pos": [street.x, street.y],
-		"town_inside": town_room(),
-	}
+	return {"map": _map, "pos": [_pos.x, _pos.y], "facing": facing, "riding": riding}
 
 
-## The ranger's place from that block. 0.10.29 (tracker #142): a save from
-## passing out in town had the ranger both in town and in a park bed; the bed
-## wins.
-func from_dict(r: Dictionary) -> void:
-	facing = int(r["facing"])
-	var inside := _vec(r["interior_pos"])
-	var in_room := str(r["location"])
-	var shop := str(r.get("town_inside", ""))
-	if in_room != "":
-		_go(in_room)
-		var lay := layout(in_room)
-		# A room's layout can change between versions: never load into a wall.
-		_pos = clear_spot(lay, inside if walkable(in_room, inside) else lay.entry)
-	elif not bool(r.get("in_town", false)):
-		_go(PARK)
-		_pos = _vec(r["outdoor_pos"])
-	elif g.shops.has_room(shop):
-		_go(shop)
-		_pos = inside
-	else:
-		_go(TOWN)
-		_pos = _vec(r["town_pos"]) if r.has("town_pos") else g.town.entry
+func from_dict(d: Dictionary) -> void:
+	facing = int(d["facing"])
+	riding = str(d["riding"])
+	at = ""
+	if not maps.has(str(d["map"])):
+		back_to_station()
+		return
+	_go(str(d["map"]))
+	_pos = _vec(d["pos"])
 
 
-## Once the town and its rooms are loaded: never in a wall there either.
-func check_town() -> void:
-	if in_town() and not walkable(_map, _pos):
-		_pos = g.town.entry if _kind == "town" else layout(_map).entry
-
-
-## Once the station is furnished as saved: clear of what stands in it.
-func check_station() -> void:
-	if _map == Home.STATION and not walkable(_map, _pos):
-		_pos = clear_spot(layout(_map), layout(_map).entry)
+## Once every block is in and the rooms are furnished as saved: never in a
+## wall. A room or the town can change between versions.
+func settle() -> void:
+	if _kind == "park" or walkable(_map, _pos):
+		return
+	_pos = g.town.entry if _kind == "town" else clear_spot(layout(_map), layout(_map).entry)
 
 
 func _vec(a: Array) -> Vector2:

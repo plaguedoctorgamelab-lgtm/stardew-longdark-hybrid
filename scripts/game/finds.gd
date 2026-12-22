@@ -117,9 +117,9 @@ func berry_spot() -> Vector2i:
 
 
 ## The finds noticed, from a save ([] for a new game).
-func finds_from_list(list: Array) -> void:
+func from_dict(d: Dictionary) -> void:
 	finds_found = {}
-	for id: Variant in list:
+	for id: Variant in d.get("found", []):
 		finds_found[str(id)] = true
 
 
@@ -129,5 +129,5 @@ func mark_found(id: String) -> void:
 
 
 ## The finds noticed, for a save.
-func finds_to_list() -> Array:
-	return finds_found.keys()
+func to_dict() -> Dictionary:
+	return {"found": finds_found.keys()}

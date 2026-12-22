@@ -33,14 +33,11 @@ func test_the_questions(t: TestCase) -> void:
 	t.equal([p.park_pos(), p.street_pos()], [s.visit.gate_front(), s.visit.door_spot("percolator")], "at the gate, and at the shop's door")
 
 
-## A version 2 save, in each kind of place: the ranger is where they were.
+## A save, in each kind of place: the ranger is where they were.
 func test_a_save_keeps_the_place(t: TestCase) -> void:
 	for at: String in [Place.PARK, Home.STATION, Place.TOWN, "percolator"]:
 		var s := TestCase.new_session()
 		TestCase.put(s, {"map": at, "facing": GameSession.FACING_LEFT})
-		var r: Dictionary = s.to_dict()["ranger"]
-		for k: String in OLD.slice(0, 7):
-			t.check(r.has(k), "the version 2 block still has %s" % k)
 		var s2 := TestCase.new_session()
 		s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
 		var a := s.place.here()
@@ -48,17 +45,6 @@ func test_a_save_keeps_the_place(t: TestCase) -> void:
 		t.equal([b["map"], b["facing"]], [a["map"], a["facing"]], "%s: the same map, facing the same way" % at)
 		t.check((a["pos"] as Vector2).distance_to(b["pos"]) < 0.01, "%s: the same spot" % at)
 		t.check(s.place.park_pos().distance_to(s2.place.park_pos()) < 0.01, "%s: the same park spot" % at)
-
-
-## 0.10.29 (tracker #142): both in town and in a park bed; the bed wins.
-func test_an_old_muddled_save(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	TestCase.put(s, {"map": Home.STATION})
-	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
-	d["ranger"]["in_town"] = true
-	d["ranger"]["town_inside"] = "percolator"
-	s.from_dict(d)
-	t.equal(s.place.map_id(), Home.STATION, "in the bed's building")
 
 
 ## In at the side door when that is the one in reach.

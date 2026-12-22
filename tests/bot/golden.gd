@@ -318,7 +318,7 @@ func _checkpoint(goal: String) -> void:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var before := s.to_dict()
 	SaveSystem.write(path, before.duplicate(true))
-	var res := SaveSystem.read(path, {"size": Vector2i(s.world.width, s.world.height), "ring_one_offset": s.world.ring_one_offset()})
+	var res := SaveSystem.read(path)
 	var same := false
 	if res["ok"]:
 		var g2 := GameSession.new()

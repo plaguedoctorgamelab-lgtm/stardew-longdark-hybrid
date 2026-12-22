@@ -278,7 +278,7 @@ func test_the_gate_shuts_the_hollowpine_woods(t: TestCase) -> void:
 func test_a_save_shut_in_an_area_wakes_at_the_station(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
-	d["ranger"]["outdoor_pos"] = [220.5, 900.5]
+	d["place"]["pos"] = [220.5, 900.5]
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
 	t.check(s2.place.park_pos().distance_to(s2.world.spawn("station")) < 1.0, "the Hollowpine Woods aren't open: home")

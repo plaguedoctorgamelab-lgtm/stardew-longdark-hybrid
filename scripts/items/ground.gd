@@ -124,21 +124,24 @@ func pile_in_reach() -> Vector2i:
 
 ## Forgets piles that are empty now, and has the rest drawn afresh.
 func tidy_piles() -> void:
+	_drop_empty()
+	piles_changed.emit()
+
+
+func _drop_empty() -> void:
 	for t: Vector2i in piles.keys():
 		if (piles[t] as Inventory).is_empty():
 			piles.erase(t)
-	piles_changed.emit()
 
 
-## The piles from a save ([] for a new game).
-func piles_from_list(list: Array) -> void:
+## The piles from a save ({} for a new game).
+func from_dict(d: Dictionary) -> void:
 	piles = {}
-	for e: Array in list:
+	for e: Array in d.get("piles", []):
 		var inv := Inventory.new(content, tuning.integer("storage.pile_slots"))
 		inv.from_array(e[2])
 		piles[Vector2i(int(e[0]), int(e[1]))] = inv
-	tidy_piles()
-	piles_changed.emit()
+	_drop_empty()
 
 
 ## Adds to the pile on tile t, starting one if there is none.
@@ -150,8 +153,8 @@ func add_to_pile(t: Vector2i, item: String, n: int) -> void:
 
 
 ## The piles, for a save: [x, y, items].
-func piles_to_list() -> Array:
-	return piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()])
+func to_dict() -> Dictionary:
+	return {"piles": piles.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, (piles[t] as Inventory).to_array()])}
 
 
 ## The piles changed (things put on them from elsewhere): the view redraws.

@@ -337,6 +337,21 @@ func swap(a: int, b: int) -> void:
 	changed.emit()
 
 
+## The slots alone, n of them and all empty (a load: nothing is announced).
+func empty_to(n: int) -> void:
+	slots = []
+	for i in n:
+		slots.append({})
+
+
+func to_dict() -> Dictionary:
+	return {"slots": to_array()}
+
+
+func from_dict(d: Dictionary) -> void:
+	from_array(d.get("slots", []))
+
+
 func to_array() -> Array:
 	var out := []
 	for s: Dictionary in slots:
@@ -344,14 +359,14 @@ func to_array() -> Array:
 	return out
 
 
+## The slots from a save. Nothing is announced: whoever loads it says so.
 func from_array(arr: Array) -> void:
-	if arr.size() > slots.size():
-		resize(arr.size())
+	while slots.size() < arr.size():
+		slots.append({})
 	for i in slots.size():
 		slots[i] = (arr[i] as Dictionary).duplicate() if i < arr.size() else {}
 		if not (slots[i] as Dictionary).is_empty():
 			slots[i]["count"] = int(slots[i]["count"])
-	changed.emit()
 
 
 ## The slots changed from outside (a swap with another inventory).

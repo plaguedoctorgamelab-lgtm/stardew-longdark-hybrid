@@ -49,11 +49,17 @@ func on_left(map: String) -> void:
 		(g.shelter_homes.get(map, g.home) as Home).drop_carrying()
 
 
-func _shelter_homes_dict() -> Dictionary:
+func to_dict() -> Dictionary:
 	var out := {}
 	for sh: String in g.shelter_homes:
 		out[sh] = (g.shelter_homes[sh] as Home).to_dict()
-	return out
+	return {"shelters": out}
+
+
+func from_dict(d: Dictionary) -> void:
+	var saved: Dictionary = d.get("shelters", {})
+	for sh: String in g.shelter_homes:
+		(g.shelter_homes[sh] as Home).from_dict(saved.get(sh, {}))
 
 
 ## C in the station (or a shelter, 6c) with furniture held, or an empty hand.

@@ -1,12 +1,13 @@
 class_name SaveSystem
 extends RefCounted
 ## Save files. Each slot is one JSON file in the player's data folder with a
-## version number. Older versions are upgraded step by step; anything that
-## cannot be read fails with a clear message and is never overwritten.
+## version number. Version 3 (O5) is the one fresh start (D5): a save from
+## before it is refused in plain words. Anything that cannot be read fails
+## with a clear message and is never overwritten.
 
-const VERSION := 2
+const VERSION := 3
 const DEFAULT_DIR := "user://saves/"
-const REQUIRED_KEYS: Array[String] = ["clock", "weather", "ranger", "needs", "backpack", "structures", "map", "seed"]
+const REQUIRED_KEYS: Array[String] = ["session", "facts", "clock", "weather", "place", "needs", "backpack", "structures", "map"]
 
 
 static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
@@ -93,9 +94,7 @@ static func _whole(path: String) -> bool:
 
 
 ## Returns {"ok": bool, "data": Dictionary, "error": text id}.
-## `world` tells the upgrade steps about the current world: its size and
-## where ring one sits in it ({"size": Vector2i, "ring_one_offset": Vector2i}).
-static func read(path: String, world: Dictionary = {}) -> Dictionary:
+static func read(path: String) -> Dictionary:
 	_recover(path)
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "data": {}, "error": "msg_save_broken"}
@@ -106,7 +105,8 @@ static func read(path: String, world: Dictionary = {}) -> Dictionary:
 	var v := int(data["version"])
 	if v > VERSION:
 		return {"ok": false, "data": {}, "error": "msg_save_too_new"}
-	data = migrate(data, world)
+	if v < VERSION:
+		return {"ok": false, "data": {}, "error": "msg_save_old"}
 	for key in REQUIRED_KEYS:
 		if not data.has(key):
 			return {"ok": false, "data": {}, "error": "msg_save_broken"}
@@ -120,67 +120,3 @@ static func _parse(path: String) -> Variant:
 	if j.parse(FileAccess.get_file_as_string(path)) != OK:
 		return null
 	return j.data
-
-
-## Upgrades an older save one version at a time; each version adds one step.
-static func migrate(data: Dictionary, world: Dictionary = {}) -> Dictionary:
-	var v := int(data["version"])
-	while v < VERSION:
-		if v == 1:
-			data = _v1_to_v2(data, world)
-		v += 1
-	data["version"] = VERSION
-	_stores_to_facts(data)
-	return data
-
-
-## O3a a2 (D3, inside version 2): the three private flag stores of a save
-## from before 0.11.24 (jobs2.flags, year.flags, creatures.facts) move into
-## the one "facts" block, keys unchanged. Version 3 (O5) folds it in.
-static func _stores_to_facts(data: Dictionary) -> void:
-	if data.has("facts"):
-		return
-	var out := {}
-	for pair: Array in [["jobs2", "flags"], ["year", "flags"], ["creatures", "facts"]]:
-		var block: Variant = data.get(pair[0], null)
-		if not block is Dictionary or not (block as Dictionary).has(pair[1]):
-			continue
-		var store: Dictionary = (block as Dictionary)[pair[1]]
-		for k: Variant in store:
-			if out.has(k):
-				push_error("SaveSystem: fact %s was in two stores; %s.%s kept" % [k, pair[0], pair[1]])
-			out[k] = store[k]
-		(block as Dictionary).erase(pair[1])
-	data["facts"] = out
-
-
-## Version 2: the world grew from the phase one test area to the whole
-## forest region, with the test area (ring one) placed inside it. Every saved
-## position moves by ring one's offset, and the map sheet is placed into the
-## larger sheet. Changes to the land gain their own record.
-static func _v1_to_v2(data: Dictionary, world: Dictionary) -> Dictionary:
-	var off: Vector2i = world.get("ring_one_offset", Vector2i.ZERO)
-	var size: Vector2i = world.get("size", Vector2i.ZERO)
-	if data.has("ranger"):
-		var r: Dictionary = data["ranger"]
-		r["outdoor_pos"] = [float(r["outdoor_pos"][0]) + off.x, float(r["outdoor_pos"][1]) + off.y]
-	var c: Dictionary = data.get("camp", {})
-	if not c.is_empty():
-		c["bed"] = [int(c["bed"][0]) + off.x, int(c["bed"][1]) + off.y]
-		c["fire"] = [int(c["fire"][0]) + off.x, int(c["fire"][1]) + off.y]
-	var moved := []
-	for e: Array in data.get("chopped", []):
-		moved.append([int(e[0]) + off.x, int(e[1]) + off.y, int(e[2])])
-	data["chopped"] = moved
-	if data.has("map") and size != Vector2i.ZERO:
-		var m: Dictionary = data["map"]
-		var ow := int(m["width"])
-		var oh := int(m["height"])
-		if ow != size.x or oh != size.y:
-			for key in ["revealed", "traced", "pending"]:
-				m[key] = MapState.embed(m[key], ow, oh, size.x, size.y, off)
-			m["width"] = size.x
-			m["height"] = size.y
-	if not data.has("land"):
-		data["land"] = {}
-	return data

@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.53 (22 December 2026): O5 piece s1, the version 3 save (M1)
+
+- **Saves are version 3, the fresh start** (D5). A save from before is not opened: Continue says "This save is from an older test build. Start a new game?", and the old file is left alone.
+- Each system saves its own block under its own name, `place` and `facts` among them, and meeting people and slow time are inside the talk's block. `GameSession.LOAD_ORDER` is the one list of what loads and in which order.
+- While a save loads, nothing is announced and nothing outside a system changes. The world is made to match once, afterwards, in a fixed order (`_after_load`).
+- What only mended old saves on load is gone: the year's catch-up, the stuck favors, the dock put up by mistake, the jobs worked out for a save without any, and the old memory stores.
+- **Fixed:** the "First canoe trip" and "First drive on cart trail" badges were only ever given by loading a save. The first trip gives them now. The key at the Halt was put in its room again on every load (not seen in play).
+- All 35 sample saves held the same state after loading as they did in 0.11.52.
+- Tests: `tests/test_o5_load.gd` (eight new). Nine tests that only covered old saves went with it.
+
 ### 0.11.52 (22 December 2026): the friends list, closest first; the O2 check build (M1)
 
 - **The People page is sorted by friendship** (tracker #186): the closest friend is at the top, and the order moves as friendships do. Friends who are level stay in the order they had before.

@@ -18,6 +18,7 @@ signal saved(ok: bool)
 signal day_began
 signal note_read(text: String)
 signal land_changed(tile: Vector2i)
+signal land_replaced                       # a game was loaded or begun: all the land is another
 signal workbench_opened
 signal choice_requested(kind: String, title: String, options: Array)
 signal cooking_opened
@@ -403,10 +404,7 @@ func new_game(new_seed: int = -1) -> void:
 	clock.set_minute(tuning.integer("time.day_start_minute"))
 	weather.new_game(seed_value, clock.absolute_day())
 	needs.refill()
-	_loading = true
-	crafting.pack_from_dict({})
-	backpack.clear()
-	_loading = false
+	crafting.from_dict({})
 	# Mapping needs only the map and compass (tracker #76: no pencil).
 	for item in ["hammer", "lantern", "map", "compass"]:
 		backpack.add(item)
@@ -420,8 +418,8 @@ func new_game(new_seed: int = -1) -> void:
 	_new_ranger()
 	_new_land()
 	_start(["gate_camp", "food", "park"])
-	travel.visits_from_dict({})
-	ground.piles_from_list([])
+	travel.from_dict({})
+	ground.from_dict({})
 	weather.check_change(clock.minute)
 	_start(["first", "jobs", "favors", "talking", "convo", "ledger", "weird", "quill",
 		"archive", "town", "shops", "mb", "wardrobe"])
@@ -432,6 +430,7 @@ func new_game(new_seed: int = -1) -> void:
 		(shelter_homes[sh] as Home).new_game()
 	_start(["garden", "wellbeing", "pastimes", "people"])
 	home_life._after_home()
+	_announce()
 
 
 ## Each named system starts a new game, in the order given.
@@ -454,22 +453,20 @@ func _new_ranger() -> void:
 ## A new game's land and the ranger's outdoor things: nothing felled, found,
 ## known or set down yet.
 func _new_land() -> void:
-	camping.camp_from_dict({})
-	land.chopped_from_list([])
+	camping.from_dict({})
 	rumors = {}
 	notes_read = {}
-	sites.sites_from_dict({})
-	finds.finds_from_list([])
+	sites.from_dict({})
+	finds.from_dict({})
 	forage.start(seed_value)
 	skills.reset()
-	crafting.recipes_from_dict({})
 	pending_wake = []
 	wake_offer = false
 	forage.calm_sensing()
-	land._reset_land()
+	land.from_dict({})
+	signs.from_dict({})
 	finds._apply_seasons()
 	sites.reach_changed()
-	crafting.boxes_from_list([])
 
 
 ## Rooms hide the small job things once they are done and gone.
@@ -486,201 +483,108 @@ func _refresh_spot_rooms() -> void:
 				layout.hidden[str(f["id"])] = true
 
 
-## The systems that save and load themselves whole, as save key -> field.
-## The rest of the save is in to_dict below; the order things load in is
-## from_dict's.
-const SAVED_PARTS := {
-	"clock": "clock", "weather": "weather", "town": "town", "shops": "shops", "moose_beaver": "mb",
-	"wardrobe": "wardrobe", "needs": "needs", "structures": "structures", "map": "map", "park": "park",
-	"facts": "facts", "jobs2": "jobs", "first_days": "first", "favors": "favors",
-	"talking": "talking", "convo": "convo", "ledger": "ledger", "weird": "weird",
-	"quill": "quill", "gate_camp": "gate_camp", "food": "food", "archive": "archive", "life": "life",
-	"fortune": "fortune", "festivals": "festivals", "home": "home", "garden": "garden",
-	"wildlife": "wildlife", "pet": "pet", "creatures": "creatures", "vehicles": "vehicles", "far": "far",
-	"year": "year", "regions": "regions", "wellbeing": "wellbeing", "pastimes": "pastimes",
-	"people": "people", "areas": "areas",
+## The save (version 3): the session's own block, then one for each owner,
+## as block -> field. They load in this order: Facts first, which the others
+## read; the pack's size before what is in it; the land before the park's
+## buildings on it.
+const LOAD_ORDER := {
+	"facts": "facts", "clock": "clock", "weather": "weather", "place": "place",
+	"town": "town", "shops": "shops", "moose_beaver": "mb", "wardrobe": "wardrobe", "needs": "needs",
+	"crafting": "crafting", "backpack": "backpack", "structures": "structures", "map": "map",
+	"camping": "camping", "land": "land", "signs": "signs", "sites": "sites", "finds": "finds",
+	"forage": "forage", "skills": "skills", "gate_camp": "gate_camp", "food": "food", "park": "park",
+	"travel": "travel", "ground": "ground",
+	"first_days": "first", "jobs": "jobs", "favors": "favors", "convo": "convo", "ledger": "ledger",
+	"talking": "talking", "weird": "weird", "quill": "quill", "archive": "archive", "life": "life",
+	"fortune": "fortune", "festivals": "festivals", "home": "home", "home_life": "home_life",
+	"garden": "garden", "wildlife": "wildlife", "pet": "pet", "creatures": "creatures",
+	"vehicles": "vehicles", "far": "far", "year": "year", "regions": "regions", "areas": "areas",
+	"wellbeing": "wellbeing", "pastimes": "pastimes", "people": "people",
 }
 
 
-## The save (version 2's layout): each system's own part under its key.
 func to_dict() -> Dictionary:
-	var d := {
-		"seed": seed_value,
-		"ranger": _ranger_to_dict(),
-		"backpack": backpack.to_array(),
-		"camp": camping.camp_to_dict(),
-		"chopped": land.chopped_to_list(),
-		"rumors": rumors.keys(),
-		"notes_read": notes_read.keys(),
-		"sites": sites.sites_to_dict(),
-		"finds": finds.finds_to_list(),
-		"land": land.land_to_dict(),
-		"living": _living_to_dict(),
-		"visits": travel.visits_to_dict(),
-		"shelter_homes": home_life._shelter_homes_dict(),
-		"ranger_name": ranger_name,
-		"bench_boxes": crafting.boxes_to_list(),
-		"piles": ground.piles_to_list(),
-	}
-	for key: String in SAVED_PARTS:
-		d[key] = (get(SAVED_PARTS[key]) as Object).call("to_dict")
-	# Version 2's layout (until O5): the Talk owner's meeting people and slow
-	# time keep their own blocks (O4b b3 folded their files into it).
-	d["meet"] = talking.meet_to_dict()
-	d["slow"] = talking.slow_to_dict()
+	var d := {"session": _own_to_dict()}
+	for block: String in LOAD_ORDER:
+		d[block] = (get(LOAD_ORDER[block]) as Object).call("to_dict")
 	return d
 
 
-## Where the ranger is (Place's), with the session's own part of the block.
-func _ranger_to_dict() -> Dictionary:
-	var r := place.to_dict()
-	r["selected_slot"] = selected_slot
-	r["town_open"] = town_open
-	return r
+## What the session itself keeps.
+func _own_to_dict() -> Dictionary:
+	return {
+		"seed": seed_value, "ranger_name": ranger_name, "selected_slot": selected_slot, "town_open": town_open,
+		"rumors": rumors.keys(), "notes_read": notes_read.keys(), "wake": pending_wake.duplicate(true),
+	}
 
 
-## The save's "living" block: foraging, skills, crafting and the wake list.
-func _living_to_dict() -> Dictionary:
-	var lv := {"forage": forage.to_dict(), "skills": skills.to_dict(), "wake": pending_wake.duplicate(true)}
-	lv.merge(crafting.living_to_dict())
-	return lv
-
-
-## Loads a save, each system its own part, in the order they need.
-func from_dict(d: Dictionary) -> void:
+func _own_from_dict(d: Dictionary) -> void:
 	seed_value = int(d["seed"])
-	facts.from_dict(d.get("facts", {}))   # first: the systems' loads read it
-	clock.from_dict(d["clock"])
-	weather.from_dict(d["weather"])
-	_ranger_from_dict(d)
-	needs.from_dict(d["needs"])
-	_land_from_dict(d)
-	# Gate Campground: a save from before has a full woodpile and the pad ready to build.
-	# More Food: a save from before has nothing on its way.
-	_load(d, ["gate_camp", "food", "park"])
-	sites.reach_changed()
-	travel.visits_from_dict(d.get("visits", {}))
-	crafting.boxes_from_list(d.get("bench_boxes", []))
-	ground.piles_from_list(d.get("piles", []))
-	surveys.stop()
-	_last_tile = Vector2i(-9999, -9999)
-	weather.check_change(clock.minute)
-	_people_from_dict(d)
-	_world_from_dict(d)
-
-
-## Each named part loads from the save ({} when an older save has none).
-func _load(d: Dictionary, keys: Array) -> void:
-	for key: String in keys:
-		(get(SAVED_PARTS[key]) as Object).call("from_dict", d.get(key, {}))
-
-
-## Where the ranger is, and the town the ranger may be in.
-func _ranger_from_dict(d: Dictionary) -> void:
-	var r: Dictionary = d["ranger"]
-	place.from_dict(r)
-	selected_slot = int(r["selected_slot"])
-	# Phase 4: a save from before the town has none of it.
-	town.from_dict(d.get("town", {}))
-	# A save from before 0.6.7 found the road already open.
-	town_open = bool(r.get("town_open", true)) or place.in_town()
-	_load(d, ["shops", "moose_beaver", "wardrobe"])
-	dressed()
-	place.check_town()
-
-
-## The pack, the buildings, the map and the land, with what the ranger
-## knows and has found. Phase 2b state: a phase 2a save has none, and starts
-## at level 0 with the starting recipes and no ideas.
-func _land_from_dict(d: Dictionary) -> void:
-	var lv: Dictionary = d.get("living", {})
-	_loading = true
-	crafting.pack_from_dict(lv)
-	backpack.from_array(d["backpack"])
-	# The pencil is gone (tracker #76): an old save's frees its slot.
-	backpack.remove("pencil", backpack.count("pencil"))
-	_loading = false
-	structures.from_dict(d["structures"])
-	map.from_dict(d["map"])
-	# Added after the first phase one saves; older saves simply have none.
-	camping.camp_from_dict(d.get("camp", {}))
-	land.chopped_from_list(d.get("chopped", []))
+	set_ranger_name(str(d["ranger_name"]))
+	selected_slot = int(d["selected_slot"])
+	town_open = bool(d["town_open"])
 	rumors = {}
-	for id: String in d.get("rumors", []):
+	for id: String in d["rumors"]:
 		rumors[id] = true
 	notes_read = {}
-	for id: String in d.get("notes_read", []):
+	for id: String in d["notes_read"]:
 		notes_read[id] = true
-	land.land_from_dict(d.get("land", {}))
-	sites.sites_from_dict(d.get("sites", {}))
-	finds.finds_from_list(d.get("finds", []))
-	forage.from_dict(lv.get("forage", {}), seed_value)
-	skills.from_dict(lv.get("skills", {}))
-	crafting.recipes_from_dict(lv)
 	pending_wake = []
-	for e: Variant in lv.get("wake", []):
+	for e: Array in d["wake"]:
 		pending_wake.append([str(e[0]), int(e[1])])
 	wake_offer = false
-	forage.calm_sensing()
+
+
+## Loads a save: each owner its own block and nothing else, with nothing
+## announced. What needs every block in comes after, in _after_load.
+func from_dict(d: Dictionary) -> void:
+	_loading = true
+	_own_from_dict(d["session"])
+	for block: String in LOAD_ORDER:
+		(get(LOAD_ORDER[block]) as Object).call("from_dict", d.get(block, {}))
+	_loading = false
+	_after_load()
+
+
+## Once after a load, in this order: the world is made to match what was
+## loaded, then the ranger's spot is checked against it, then it is all told.
+func _after_load() -> void:
+	_last_tile = Vector2i(-9999, -9999)
+	surveys.stop()
 	finds._apply_seasons()
-
-
-## The Talk owner's part of a save, with its meeting people ("meet") and slow
-## time ("slow"), which version 2's layout keeps in blocks of their own.
-static func _talk_part(d: Dictionary) -> Dictionary:
-	var t: Dictionary = (d.get("talking", {}) as Dictionary).duplicate()
-	for part: String in ["meet", "slow"]:
-		if not t.has(part):
-			t[part] = d.get(part, {})
-	return t
-
-
-## The jobs and the townsfolk. Saves from before the jobs rebuild have no
-## jobs: they are worked out from the world, and those already done are
-## finished and paid.
-func _people_from_dict(d: Dictionary) -> void:
-	first.from_dict(d.get("first_days", {}))
-	jobs.from_dict(d.get("jobs2", {}), not d.has("jobs2"))
-	park_work._hand_back_unasked()
-	_load(d, ["favors", "convo"])
-	var talk := _talk_part(d)
-	ledger.from_dict(d.get("ledger", {}), (talk["slow"] as Dictionary).get("plans", []), d)
-	talking.from_dict(talk)
-	for p: String in talking.legacy_thanks:
-		ledger.owe_thanks(p)
-	# Hester and Books: a save from before has her at 0 hearts and no research.
-	# Phase 4b: a save from before has none of it.
-	_load(d, ["weird", "quill", "archive", "life", "fortune", "festivals"])
+	home_life._after_home()
+	jobs.mark_spots()
+	skills.mark_changed()
+	wellbeing.apply_cap()
+	park.after_load()
+	sites.reach_changed()
+	jobs.mark_dirty()
 	if festivals.active != "" and not (place.in_town() and festivals.on_now()):
 		festivals.end_active()
-	home.from_dict(d.get("home", {}))
-	var shd: Dictionary = d.get("shelter_homes", {})
-	for sh: String in shelter_homes:
-		(shelter_homes[sh] as Home).from_dict(shd.get(sh, {}))
-
-
-## The living park, the far bank, the year and the regions; then the
-## checks that need everything loaded.
-func _world_from_dict(d: Dictionary) -> void:
-	_load(d, ["garden", "wildlife", "pet", "creatures", "vehicles", "far", "year"])
-	year.catch_up()
-	_load(d, ["regions"])
-	jobs.sync_blocks()
 	# 0.10.54 (#167): areas are walled off; a save left standing in one not
 	# yet reached wakes at the station instead of shut in.
-	if place.building() == "" and regions.walled_off(place.park_pos()):
+	if not place.in_town() and not place.in_building() and regions.walled_off(place.park_pos()):
 		place.back_to_station()
 		message.emit.call_deferred(content.text("rg_walled_back"))
-	_refresh_spot_rooms()
-	# Phase 7: a save from before has none of it, and plays Just the job.
-	_load(d, ["areas", "wellbeing", "pastimes", "people"])
-	set_ranger_name(str(d.get("ranger_name", "")))
-	home_life._after_home()
-	place.check_station()
+	place.settle()
 	if home.rearranged:
 		message.emit.call_deferred(content.text("home_rearranged"))
-	# Talking and Favors, stage 1: an older save's stuck favors are mended.
-	favors.repair()
+	weather.check_change(clock.minute)
+	_announce()
+
+
+## A game loaded or begun: each part the screen shows is told once.
+func _announce() -> void:
+	crafting.hold_ideas(true)   # nothing in the pack is new
+	crafting.mark_pack()
+	backpack.mark_changed()
+	crafting.hold_ideas(false)
+	map.mark_changed()
+	camping.mark_changed()
+	ground.mark_changed()
+	forage.mark_changed()
+	dressed()
+	land_replaced.emit()
 
 
 func save_game() -> bool:
@@ -694,7 +598,7 @@ func save_game() -> bool:
 
 ## Loads the save. Returns "" on success or the text id of the problem.
 func load_game() -> String:
-	var res := SaveSystem.read(save_path, {"size": Vector2i(world.width, world.height), "ring_one_offset": world.ring_one_offset()})
+	var res := SaveSystem.read(save_path)
 	if not res["ok"]:
 		return res["error"]
 	from_dict(res["data"])
@@ -721,7 +625,8 @@ func tell(text: String) -> void:
 ## The land changed at a tile: the views, the trail network and the jobs
 ## look again (for the systems that moved out, as tell is).
 func land_changed_at(tile: Vector2i) -> void:
-	land_changed.emit(tile)
+	if not _loading:
+		land_changed.emit(tile)
 
 
 ## Asks the ranger to pick one: the choice screen opens.
@@ -946,9 +851,6 @@ func speed_tiles_per_second() -> float:
 # --- each frame ---------------------------------------------------------------
 
 func process(real_delta: float) -> void:
-	var mended := favors.take_repair_note()
-	if mended != "":
-		message.emit(mended)
 	quill.update(real_delta)
 	food.update()
 	convo.update(real_delta)

@@ -50,9 +50,9 @@ func test_the_work_runs_through_its_owner(t: TestCase) -> void:
 	t.check((crafting.get("recipes_known") as Dictionary).has(rid), "and known to Crafting")
 	t.check(not (s.skills.call("skill_lines") as PackedStringArray).is_empty(), "the Skills page has lines")
 	land.get("cleared")[Vector2i(3, 4)] = "fallen_log"
-	var d: Dictionary = land.call("land_to_dict")
+	var d: Dictionary = land.call("to_dict")
 	land.set("cleared", {})
-	land.call("land_from_dict", d)
+	land.call("from_dict", d)
 	t.equal((land.get("cleared") as Dictionary).size(), 1, "the land's save comes back")
 	t.check(not (s.get("travel").call("travel_places") as Dictionary).is_empty(), "trail travel knows the station")
 

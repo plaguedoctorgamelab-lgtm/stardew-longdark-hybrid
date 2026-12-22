@@ -215,6 +215,10 @@ func from_dict(d: Dictionary) -> void:
 		mapped_landmarks[id] = true
 	revealed_count = _count_explorable_revealed()
 	_mark_all()
+
+
+## The map was loaded: the sheet is drawn again.
+func mark_changed() -> void:
 	changed.emit()
 
 

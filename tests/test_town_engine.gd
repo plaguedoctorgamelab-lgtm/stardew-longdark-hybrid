@@ -169,18 +169,6 @@ func test_a_guard_report_is_written(t: TestCase) -> void:
 	t.check(FileAccess.file_exists("user://guard_report.json"), "written for the lab")
 
 
-func test_old_saves_keep_their_plans(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d.erase("ledger")
-	d["slow"]["plans"] = [{"person": "wren", "activity": "coffee", "day": s.clock.absolute_day() + 1, "site": "", "place": "percolator"}]
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.equal(s2.ledger.plans.size(), 1, "the old plan is in the ledger")
-	t.equal(int(s2.ledger.plans[0]["at"]), 540, "at coffee time")
-	t.equal(str(s2.ledger.plans[0]["state"]), "booked", "and booked")
-
-
 # --- what people say (stage 3) -------------------------------------------------------------
 
 func _talker(s: GameSession) -> Array:

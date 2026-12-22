@@ -17,7 +17,6 @@ extends RefCounted
 ## shelf at the post office until collected.
 
 const LOST_THINGS := ["song_notebook", "lost_mitten", "lost_keys", "lost_locket", "lost_glasses", "wild_mint", "cedar_bough", "weathervane"]
-const VERSION := 2
 
 var _s: WeakRef
 var board: Array = []            # notes pinned up: {"id"} or {"tpl", "blanks"}, with "up": the day pinned
@@ -29,9 +28,7 @@ var taken_down: Dictionary = {}  # person -> {"id", "day", "season"}: a note the
 var down_day: Dictionary = {}    # offer key -> day its note came down: it stays down a while
 var cubby_key: bool = false      # Dot's parcel cubby key
 var auto_take: bool = false      # tests: notes and letters are taken as they come, as before
-var repair_note: String = ""     # said once after an older save is mended
 var rng := RandomNumberGenerator.new()
-var _older: bool = false
 
 
 func _init(session: GameSession) -> void:
@@ -729,74 +726,13 @@ func _lost_tile(key: String) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-# --- mending older saves ---------------------------------------------------------
-
-## A save from before 0.10.11: favor things taken on a day off without the
-## favor moving go back in the station chest, lost things left in piles
-## glint instead, and every stuck favor can be finished again.
-func repair() -> void:
-	if not _older:
-		return
-	_older = false
-	var g := s()
-	var chest: Inventory = g.structures.chests["ranger_station"]
-	var mended := false
-	# Lost things put out in piles the old way.
-	for t: Vector2i in g.ground.piles.keys():
-		var inv: Inventory = g.ground.piles[t]
-		for item: String in LOST_THINGS:
-			if inv.count(item) <= 0:
-				continue
-			for k: String in g.jobs.order:
-				if g.jobs.is_active(k) and not lost.has(k) and _wants_found(k, item):
-					inv.remove(item, 1)
-					lost[k] = {"item": item, "x": t.x, "y": t.y, "cx": float(t.x) + 0.5, "cy": float(t.y) + 0.5, "found": false}
-	g.ground.tidy_piles()
-	for k: String in g.jobs.order:
-		if not g.jobs.is_active(k) or str(g.jobs.def(k)["type"]) != "townsfolk":
-			continue
-		var steps: Array = g.jobs.def(k)["steps"]
-		for i in steps.size():
-			var stp: Dictionary = steps[i]
-			if bool(g.jobs.check(k, i)["done"]):
-				continue
-			if str(stp["kind"]) == "find_thing":
-				var item := str(stp["item"])
-				var out := lost.has(k) and not bool(lost[k]["found"])
-				if not out and not _held_anywhere(item):
-					chest.add(item, 1)
-					mended = true
-				if not out:
-					(g.jobs.known[k]["counts"] as Dictionary)[str(i)] = 1
-			break
-	if mended:
-		repair_note = g.content.text("fv_repaired")
-
-
-func _wants_found(k: String, item: String) -> bool:
-	for stp: Dictionary in s().jobs.def(k)["steps"]:
-		if str(stp["kind"]) == "find_thing" and str(stp["item"]) == item:
-			return true
-	return false
-
-
-func _held_anywhere(item: String) -> bool:
-	var g := s()
-	if g.backpack.has(item):
-		return true
-	for id: String in g.structures.chests:
-		if (g.structures.chests[id] as Inventory).has(item):
-			return true
-	return false
-
-
 # --- saving ----------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
 	var l := {}
 	for k: String in lost:
 		l[k] = (lost[k] as Dictionary).duplicate()
-	return {"v": VERSION, "board": board.duplicate(true), "declined": declined.duplicate(), "mailbox": mailbox.duplicate(), "mailed": mailed.keys(),
+	return {"board": board.duplicate(true), "declined": declined.duplicate(), "mailbox": mailbox.duplicate(), "mailed": mailed.keys(),
 		"lost": l, "taken_down": taken_down.duplicate(true), "cubby_key": cubby_key, "down_day": down_day.duplicate()}
 
 
@@ -820,7 +756,6 @@ func from_dict(d: Dictionary) -> void:
 	down_day = {}
 	for k: String in d.get("down_day", {}):
 		down_day[k] = int(d["down_day"][k])
-	_older = not d.is_empty() and int(d.get("v", 1)) < VERSION
 	# An older save's board had no days: its notes count from today.
 	for o: Dictionary in board:
 		if not o.has("up") and s() != null and s().clock != null:
@@ -836,10 +771,3 @@ func new_game() -> void:
 ## Dot hands over the parcel cubby key.
 func give_cubby_key() -> void:
 	cubby_key = true
-
-
-## The line said once after an older save is mended, taken.
-func take_repair_note() -> String:
-	var n := repair_note
-	repair_note = ""
-	return n

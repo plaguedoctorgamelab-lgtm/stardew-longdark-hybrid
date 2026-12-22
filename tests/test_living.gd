@@ -854,8 +854,8 @@ func test_a_specialty_is_offered_once(t: TestCase) -> void:
 func test_a_phase_2a_save_loads(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var d := s.to_dict()
-	d.erase("living")
-	(d["camp"] as Dictionary).erase("ember")
+	for part: String in ["forage", "skills", "crafting"]:
+		d.erase(part)
 	(d["land"] as Dictionary).erase("boardwalk")
 	var s2 := TestCase.new_session(99)
 	s2.debug.set_skill("foraging", 3)

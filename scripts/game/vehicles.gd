@@ -205,9 +205,11 @@ func board(kind: String) -> String:
 		if not canoe_season():
 			return content.text("fb_canoe_winter")
 		g.place.travel({"map": Place.PARK, "pos": canoe_pos, "riding": kind}, kind)
+		g.facts.put("first_canoe", true)
 		return content.text("fb_canoe_in")
 	if kind == "cart":
 		g.place.travel({"map": Place.PARK, "pos": cart_pos, "riding": kind}, kind)
+		g.facts.put("first_cart", true)
 		return content.text("fb_cart_in")
 	if kind == "railcar":
 		g.place.travel({"map": Place.PARK, "pos": railcar_pos, "riding": kind}, kind)
@@ -330,7 +332,6 @@ func to_dict() -> Dictionary:
 	for t: Vector2i in widened:
 		w.append([t.x, t.y])
 	return {
-		"riding": s().place.riding,
 		"canoe": [canoe_pos.x, canoe_pos.y] if canoe_pos != Vector2.INF else [],
 		"cart": [cart_pos.x, cart_pos.y] if cart_pos != Vector2.INF else [],
 		"railcar": [railcar_pos.x, railcar_pos.y] if railcar_pos != Vector2.INF else [],
@@ -339,7 +340,6 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	s().place.ride(str(d.get("riding", "")))
 	var c: Array = d.get("canoe", [])
 	canoe_pos = Vector2(float(c[0]), float(c[1])) if c.size() == 2 else Vector2.INF
 	var k: Array = d.get("cart", [])

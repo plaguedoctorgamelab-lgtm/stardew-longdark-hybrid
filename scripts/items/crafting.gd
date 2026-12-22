@@ -312,11 +312,15 @@ func buy_pack(kind: String) -> void:
 	_set_pack_frame(true)
 
 
+func _pack_slots() -> int:
+	if not pack_frame:
+		return tuning.integer("storage.backpack_slots")
+	return tuning.integer("storage.expedition_pack_slots" if expedition_pack else "crafting.pack_frame_slots")
+
+
 func _set_pack_frame(on: bool) -> void:
 	pack_frame = on
-	var n := tuning.integer("crafting.pack_frame_slots") if on else tuning.integer("storage.backpack_slots")
-	if on and expedition_pack:
-		n = tuning.integer("storage.expedition_pack_slots")
+	var n := _pack_slots()
 	if g.backpack.size() != n:
 		if n < g.backpack.size():
 			g.backpack.clear()
@@ -497,38 +501,37 @@ func _check_ideas() -> void:
 		g.tell(content.text(r["text"]))
 
 
-## The pack's part of a save's living block (a new game passes {}): ideas
-## had, the expedition pack and the pack frame.
-func pack_from_dict(lv: Dictionary) -> void:
+## The ideas had, the pack's size, the recipes known, the kits set up and
+## each workbench's box, from a save (a new game passes {}: the starting
+## recipes and the plain pack). The backpack's things load after this: the
+## slots are made here.
+func from_dict(d: Dictionary) -> void:
 	ideas_had = {}
-	for id: Variant in lv.get("ideas", []):
+	for id: Variant in d.get("ideas", []):
 		if content.has("ideas", str(id)):
 			ideas_had[str(id)] = true
-	expedition_pack = bool(lv.get("expedition_pack", false))
-	_set_pack_frame(bool(lv.get("pack_frame", false)))
-
-
-## The recipes known and the kits set up, from a save's living block (a new
-## game passes {}: the starting recipes, no kits).
-func recipes_from_dict(lv: Dictionary) -> void:
+	expedition_pack = bool(d.get("expedition_pack", false))
+	pack_frame = bool(d.get("pack_frame", false))
+	g.backpack.empty_to(_pack_slots())
 	_reset_recipes()
-	for id: Variant in lv.get("recipes", []):
+	for id: Variant in d.get("recipes", []):
 		if content.has("recipes", str(id)):
 			recipes_known[str(id)] = true
 	var kits := {}
-	for id: Variant in lv.get("kits", []):
+	for id: Variant in d.get("kits", []):
 		kits[str(id)] = true
 	_set_kits(kits)
-
-
-## Each workbench's box, from a save ([] for a new game).
-func boxes_from_list(list: Array) -> void:
 	bench_boxes = {}
-	for e: Array in list:
+	for e: Array in d.get("boxes", []):
 		var inv := Inventory.new(content, tuning.integer("storage.bench_slots"))
 		inv.from_array(e[1])
 		bench_boxes[str(e[0])] = inv
 	recipes_new.clear()
+
+
+## The backpack may have another number of slots now (a load, a new game).
+func mark_pack() -> void:
+	backpack_grew.emit()
 
 
 ## An idea had for good, with its recipes (the gift shelf's, when it is first
@@ -545,18 +548,12 @@ func hold_ideas(on: bool) -> void:
 	_hold_ideas = on
 
 
-## Crafting's part of a save's "living" block (the rest is Forage's, Skills'
-## and the wake list).
-func living_to_dict() -> Dictionary:
+func to_dict() -> Dictionary:
 	return {
 		"recipes": recipes_known.keys(),
 		"ideas": ideas_had.keys(),
 		"pack_frame": pack_frame,
 		"expedition_pack": expedition_pack,
 		"kits": kits_set.keys(),
+		"boxes": bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()]),
 	}
-
-
-## The bench's boxes, for a save: [id, items].
-func boxes_to_list() -> Array:
-	return bench_boxes.keys().map(func(k: String) -> Array: return [k, (bench_boxes[k] as Inventory).to_array()])

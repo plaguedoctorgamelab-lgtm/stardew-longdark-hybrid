@@ -101,30 +101,6 @@ func test_knowing_is_in_the_store(t: TestCase) -> void:
 	t.check(s.ledger.knows("pip", "told:secret") and not s.ledger.knows("wren", "told:secret"), "Pip knows, Wren doesn't")
 
 
-## A save from before b2: the old stores and friends' invitations move in.
-func test_old_save_moves_in(t: TestCase) -> void:
-	var s := _session()
-	var d := s.to_dict()
-	var day := s.clock.absolute_day()
-	d["ledger"].erase("said")
-	d["ledger"]["told_items"] = {"bev:thanks:3": 3}
-	d["ledger"]["knowledge"] = {"pip": {"told:secret": {"how": "told", "day": 2, "private": true}}}
-	d["town"]["heard"] = {"bev_01": 4}
-	d["talking"]["heard"] = ["n7:gus"]
-	d["talking"]["asked"] = {"gus:weather": 5}
-	d["people"]["invites"] = [{"person": "wren", "kind": "walk", "day": day, "done": false}, {"person": "bev", "kind": "cards", "day": day, "done": true}]
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.check(s2.ledger.told("bev", "thanks:3"), "told items moved")
-	t.check(s2.ledger.knows("pip", "told:secret"), "knowledge moved")
-	t.equal(s2.ledger.said_at("line:bev_01"), 4 * 1440, "heard lines moved, at the start of their day")
-	t.check(s2.ledger.was_said("news:n7:gus"), "news brought up moved")
-	t.check(s2.ledger.was_said("asked:gus:weather"), "topics asked moved")
-	var inv := s2.ledger.invites()
-	t.equal(inv.size(), 1, "the open invitation moved, the done one didn't")
-	t.equal(str(inv[0]["person"]) if not inv.is_empty() else "", "wren", "Wren's walk")
-
-
 ## The acceptance line: one invitation system. A friend's invitation is a
 ## plan in the ledger; it holds nobody in town; taken up, it is gone; missed,
 ## it's mentioned kindly the next morning.

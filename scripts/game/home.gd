@@ -199,8 +199,10 @@ func apply() -> void:
 	var lay := layout()
 	var w := int(_base["size"][0]) + (int(upgrade("second_room").get("extra_width", 8)) if has("second_room") else 0)
 	lay.size = Vector2i(w, int(_base["size"][1]))
-	# The small things jobs put in the room, and a kit's workbench, stay.
-	var furn: Array = lay.furniture.filter(func(f: Dictionary) -> bool: return str(f["kind"]) in ["job_spot", "page", "floorboard"] or bool(f.get("from_kit", false)))
+	# The small things jobs put in the room, and a kit's workbench, stay. One
+	# that is in the room's own row (the Halt's key) comes from there.
+	var own := (_base["furniture"] as Array).map(func(f: Dictionary) -> String: return str(f["id"]))
+	var furn: Array = lay.furniture.filter(func(f: Dictionary) -> bool: return not own.has(str(f["id"])) and (str(f["kind"]) in ["job_spot", "page", "floorboard"] or bool(f.get("from_kit", false))))
 	var k: Dictionary = _base.get("kitchen", {})
 	for f: Dictionary in _base["furniture"]:
 		# The woodstove stands where the kitchen's range goes, until then

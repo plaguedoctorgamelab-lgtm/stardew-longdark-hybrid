@@ -40,8 +40,6 @@ var _piece_jobs: Dictionary = {}    # new piece's spot id -> [job ids that build
 var _defs: Dictionary = {}          # key -> filled definition, cached
 var _dirty: bool = true
 var _since: float = 0.0
-var _away: Array = []               # jobs finished while converting an older save
-var _quiet: bool = false
 var rng := RandomNumberGenerator.new()
 # Talking and Favors spec: what the Chief asks is a choice. His upkeep and
 # trail jobs, and the template ones, are pinned on the station note board,
@@ -123,20 +121,6 @@ func piece_name(id: String) -> String:
 	return _t(str(_rows[str(_piece_jobs[id][0])]["name"]))
 
 
-## Takes down new pieces that went up before any job asked for them (old
-## saves, tracker #131). Returns {spot id: its needs} for what came down.
-func take_down_unasked() -> Dictionary:
-	var out := {}
-	for id: String in spots_done.keys():
-		if _piece_jobs.has(id) and not piece_asked(id):
-			spots_done.erase(id)
-			out[id] = (_spots[id].get("needs", {}) as Dictionary).duplicate()
-	if not out.is_empty():
-		_dirty = true
-		spots_changed.emit()
-	return out
-
-
 func s() -> GameSession:
 	return _s.get_ref()
 
@@ -161,7 +145,6 @@ func new_game() -> void:
 	cards = []
 	draws_today = {}
 	_defs = {}
-	_away = []
 	_dirty = true
 	update(true)
 	spots_changed.emit()
@@ -176,10 +159,7 @@ func to_dict() -> Dictionary:
 		"pinned": pinned, "working": working, "draws": draws_today.duplicate(), "offers": offers.duplicate(true), "lost_offer": lost_offer}
 
 
-## Loads the jobs; an older save has none, and is converted: every job is
-## worked out from the world, those already done are finished and paid, and
-## one "While you were away..." card lists them.
-func from_dict(d: Dictionary, older: bool) -> void:
+func from_dict(d: Dictionary) -> void:
 	known = {}
 	order = []
 	_defs = {}
@@ -213,10 +193,11 @@ func from_dict(d: Dictionary, older: bool) -> void:
 	offers = (d.get("offers", []) as Array).duplicate(true)
 	lost_offer = int(d.get("lost_offer", -1))
 	cards = []
-	_away = []
 	_dirty = true
-	if older:
-		_convert_older()
+
+
+## The spots were loaded: the solid ones, the rooms and the views follow.
+func mark_spots() -> void:
 	spots_changed.emit()
 
 
@@ -231,29 +212,6 @@ func _resolvable(st: Dictionary) -> bool:
 	if bool(st.get("tpl", false)):
 		return _tpl.has(str(st["id"]))
 	return _rows.has(str(st["id"]))
-
-
-func _convert_older() -> void:
-	var g := s()
-	# The designer's park already has its catalog in use.
-	unlocks["catalog"] = true
-	for site: Dictionary in g.content.rows("sites"):
-		for lm in [str(site["landmark"])]:
-			if g.map.is_landmark_mapped(lm):
-				seen_landmarks[lm] = true
-	_quiet = true
-	# A save from before First Days keeps the old opening job.
-	if not g.first.on and not known.has("station_shipshape"):
-		add("station_shipshape", "given")
-	update(true)
-	_quiet = false
-	# A site opened and joined in the older save gets its trail travel.
-	for site: Dictionary in g.content.rows("sites"):
-		if g.sites.sites_open.has(site["id"]) and g.sites.site_reached(site["id"]):
-			travel_open[site["id"]] = true
-	if not _away.is_empty():
-		cards.append({"kind": "away", "jobs": _away.duplicate()})
-	_away = []
 
 
 # --- definitions -------------------------------------------------------------------
@@ -391,13 +349,12 @@ func _put(st: Dictionary) -> void:
 	_defs.erase(k)
 	_take_base(k)
 	_dirty = true
-	if not _quiet:
-		var d := def(k)
-		if bool(st["noticed"]):
-			toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_noted", {"name": d["name"]}), "pencil")
-			noticed_now.emit(k)
-		else:
-			toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_new_job", {"name": d["name"]}), "paper")
+	var d := def(k)
+	if bool(st["noticed"]):
+		toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_noted", {"name": d["name"]}), "pencil")
+		noticed_now.emit(k)
+	else:
+		toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_new_job", {"name": d["name"]}), "paper")
 	job_added.emit(k, str(st["source"]))
 	s().first.on_job_added(k)
 	spots_changed.emit()
@@ -1381,8 +1338,7 @@ func _offer(o: Dictionary) -> void:
 			return
 	o["day"] = s().clock.absolute_day()
 	offers.append(o)
-	if not _quiet:
-		toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _name_words(_offer_def(o))}), "paper")
+	toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _name_words(_offer_def(o))}), "paper")
 
 
 func _offer_key(o: Dictionary) -> String:
@@ -1553,8 +1509,7 @@ func _update_job(k: String) -> void:
 			if q > lastq and q < 4:
 				st["q"][str(i)] = q
 				working = k
-				if not _quiet:
-					toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_count_toast", {"step": step_label(k, i), "done": c["n"], "total": c["total"]}), "")
+				toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_count_toast", {"step": step_label(k, i), "done": c["n"], "total": c["total"]}), "")
 		if not st.has("live"):
 			st["live"] = {}
 		var live: Dictionary = st["live"]
@@ -1565,7 +1520,7 @@ func _update_job(k: String) -> void:
 				if stays:
 					st["steps_done"][str(i)] = true
 				working = k
-				if not _quiet and n_steps > 1:
+				if n_steps > 1:
 					toast.emit("mark_tick", type_color(d["type"]), _t("jt_step_done", {"step": step_label(k, i)}), "chime")
 				step_done.emit(k, i)
 			elif stays:
@@ -1575,8 +1530,7 @@ func _update_job(k: String) -> void:
 			if live.has(str(i)) and not stays:
 				live.erase(str(i))
 				st["broken"][str(i)] = true
-				if not _quiet:
-					toast.emit("mark_undone", Color(0.85, 0.5, 0.15), _t("jt_step_undone", {"step": step_label(k, i)}), "low")
+				toast.emit("mark_undone", Color(0.85, 0.5, 0.15), _t("jt_step_undone", {"step": step_label(k, i)}), "low")
 				step_undone.emit(k, i)
 	if all:
 		_finish(k)
@@ -1616,8 +1570,7 @@ func _finish_half(k: String) -> void:
 		g.park.money.earn(g.park.today(), "jobs", n)
 	var line := _t("jt_template_retired_half", {"who": _t("jt_staff"), "n": n})
 	st["given"] = [{"icon": "reward_money", "text": line}]
-	if not _quiet:
-		toast.emit(type_row(k)["icon"], type_color(def(k)["type"]), def(k)["name"] + ": " + line, "")
+	toast.emit(type_row(k)["icon"], type_color(def(k)["type"]), def(k)["name"] + ": " + line, "")
 	if pinned == k:
 		pinned = ""
 	job_done.emit(k)
@@ -1674,10 +1627,7 @@ func _finish(k: String) -> void:
 		st["more_text"] = card["more"]
 		if str(d.get("done_note", "")) != "":
 			card["note"] = _t(d["done_note"])
-	if _quiet:
-		_away.append({"name": def(k)["name"], "lines": card["lines"]})
-	else:
-		cards.append(card)
+	cards.append(card)
 	spots_changed.emit()
 	job_done.emit(k)
 

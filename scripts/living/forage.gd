@@ -305,9 +305,8 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Loads a save's forage. Saves from before this version simply start fresh.
-func from_dict(d: Dictionary, save_seed: int) -> void:
-	seed_value = save_seed
+func from_dict(d: Dictionary) -> void:
+	seed_value = g.seed_value
 	picked.clear()
 	obj_picked.clear()
 	dug.clear()
@@ -325,6 +324,11 @@ func from_dict(d: Dictionary, save_seed: int) -> void:
 		dug[Vector2i(int(e[0]), int(e[1]))] = true
 	for v: Variant in d.get("wet", []):
 		wet_days[int(v)] = true
+	calm_sensing()
+
+
+## The forage was loaded: the view redraws it.
+func mark_changed() -> void:
 	changed.emit()
 
 

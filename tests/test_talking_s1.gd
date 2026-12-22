@@ -231,37 +231,3 @@ func test_hearts_read_the_same_everywhere(t: TestCase) -> void:
 		t.equal(s.town.cap("nell") / per, 8, "eight before dating, slots 9 and 10 locked")
 	row.free()
 	t.check(not s.favors.reward_words([{"kind": "friendship", "person": "teo", "n": 120}], "teo").contains("120"), "a favor's reward has no numbers")
-
-
-func test_marks_saves_are_mended(t: TestCase) -> void:
-	for n in [102, 103, 104, 105]:
-		var s := _load_report(n)
-		s.favors.auto_take = true
-		for k: String in s.jobs.order.duplicate():
-			if not s.jobs.is_active(k) or str(s.jobs.def(k)["type"]) != "townsfolk":
-				continue
-			# Every step must still be reachable: lost things out or held,
-			# parcels waiting, people to hand things to.
-			var steps: Array = s.jobs.def(k)["steps"]
-			for i in steps.size():
-				var stp: Dictionary = steps[i]
-				if bool(s.jobs.check(k, i)["done"]):
-					continue
-				match str(stp["kind"]):
-					"find_thing":
-						var out := s.favors.lost.has(k) and not bool(s.favors.lost[k]["found"])
-						t.check(out or s.crafting.have(str(stp["item"])) > 0 or s.favors._held_anywhere(str(stp["item"])), "#%d %s: the %s can still be found" % [n, k, stp["item"]])
-					"give_to":
-						var item := str(stp["item"])
-						if str(s.content.row("items", item).get("kind", "")) == "favor":
-							t.check(s.favors._held_anywhere(item) or s.favors.lost.has(k) or not bool(s.jobs._earlier_done(k, i)), "#%d %s: the %s for %s is somewhere" % [n, k, item, stp["person"]])
-				break
-	# #103: Teo's notebook and keys were taken on a day off without the
-	# favors moving; now each is somewhere the ranger can get it.
-	var m := _load_report(103)
-	for item: String in ["song_notebook", "lost_keys"]:
-		var somewhere := m.favors._held_anywhere(item)
-		for k: String in m.favors.lost:
-			if str(m.favors.lost[k]["item"]) == item:
-				somewhere = true
-		t.check(somewhere, "#103: the %s is back where it can be handed over" % item)

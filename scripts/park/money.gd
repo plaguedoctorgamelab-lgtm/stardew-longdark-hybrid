@@ -115,4 +115,8 @@ func from_dict(d: Dictionary) -> void:
 		for src: String in d["days"][k]:
 			row[src] = int(d["days"][k][src])
 		days[int(k)] = row
+
+
+## The money was loaded.
+func mark_changed() -> void:
 	changed.emit()

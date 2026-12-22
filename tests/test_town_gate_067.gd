@@ -50,16 +50,13 @@ func test_day_four_opens_it_anyway(t: TestCase) -> void:
 	t.equal(again.size(), letters.size(), "the letter comes once")
 
 
-func test_saves_keep_it_and_old_saves_are_open(t: TestCase) -> void:
+func test_saves_keep_it(t: TestCase) -> void:
 	var s := _session()
 	var d := s.to_dict()
-	t.equal(d["ranger"]["town_open"], false, "a save remembers the road closed")
+	t.equal(d["session"]["town_open"], false, "a save remembers the road closed")
 	var s2 := _session()
 	s2.from_dict(d)
 	t.check(not s2.town_open, "and loads it closed")
-	(d["ranger"] as Dictionary).erase("town_open")
-	s2.from_dict(d)
-	t.check(s2.town_open, "a save from before 0.6.7 has the road open")
 
 
 func test_debug_can_still_go_to_town(t: TestCase) -> void:

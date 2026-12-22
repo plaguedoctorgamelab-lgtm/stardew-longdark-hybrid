@@ -124,16 +124,16 @@ func test_one_name_swap(t: TestCase) -> void:
 	t.equal(n, 1, "one swap")
 
 
-## Version 2's layout is kept: meeting people and slow time keep their own
-## blocks in the save, and load into the Talk owner.
-func test_old_save_parts_come_in(t: TestCase) -> void:
+## Meeting people and slow time are saved in the Talk owner's own block
+## (O5: version 2 kept them apart), and come back into it.
+func test_its_parts_are_saved_with_it(t: TestCase) -> void:
 	var s := _session()
 	s.talking.welcomed = true
 	s.talking.tokens["bev"] = true
 	s.talking.spent["rosa"] = 3
 	s.talking.cards_sent = 2
 	var d := s.to_dict()
-	t.check(d.has("meet") and d.has("slow") and not (d["talking"] as Dictionary).has("meet"), "saved in their own blocks")
+	t.check(not d.has("meet") and not d.has("slow") and (d["talking"] as Dictionary).has("meet"), "saved in the talk's block")
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
 	t.check(s2.talking.welcomed and s2.talking.tokens.has("bev"), "meeting people came in")

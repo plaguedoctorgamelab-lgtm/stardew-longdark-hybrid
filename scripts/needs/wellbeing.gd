@@ -1446,7 +1446,11 @@ func from_dict(d: Dictionary) -> void:
 	days_off_taken = int(d.get("days_off_taken", 0))
 	days_off_year = int(d.get("days_off_year", 0))
 	_year_of_days = int(d.get("year_of_days", 1))
-	g.needs.set_cap_mult(energy_mult())
+
+
+## The energy limit Body gives, told to Needs (once a save is all in).
+func apply_cap() -> void:
+	s().needs.set_cap_mult(energy_mult())
 
 
 func _int_keys(e: Dictionary) -> Dictionary:

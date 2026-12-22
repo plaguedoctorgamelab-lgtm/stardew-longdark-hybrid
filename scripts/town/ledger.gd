@@ -487,34 +487,6 @@ func pick_line(rows: Array, score: Callable = Callable()) -> Dictionary:
 	return pool[0]
 
 
-## A save from before O4b b2: its memory stores and friends' invitations
-## come into the ledger. Days become stamps at the start of that day.
-func _old_memory(d: Dictionary, old: Dictionary) -> void:
-	var day := _day_len()
-	for k: String in d.get("told_items", {}):
-		said["item:" + k] = int(d["told_items"][k]) * day
-	for p: String in d.get("knowledge", {}):
-		for f: String in d["knowledge"][p]:
-			said["know:%s:%s" % [p, f]] = int(d["knowledge"][p][f]["day"]) * day
-	var town_old: Dictionary = old.get("town", {})
-	for k: String in town_old.get("heard", {}):
-		said["line:" + k] = int(town_old["heard"][k]) * day
-	var talk_old: Dictionary = old.get("talking", {})
-	for k: Variant in talk_old.get("heard", []):
-		said["news:" + str(k)] = 0
-	for k: String in talk_old.get("asked", {}):
-		said["asked:" + k] = int(talk_old["asked"][k]) * day
-	for k: String in talk_old.get("told", {}):
-		said["told:" + k] = int(talk_old["told"][k]) * day
-	var people_old: Dictionary = old.get("people", {})
-	for inv: Dictionary in people_old.get("invites", []):
-		if bool(inv.get("done", false)):
-			continue
-		plans.append({"id": "pl%d" % next_plan, "person": str(inv["person"]), "activity": INVITE + str(inv["kind"]), "place": "",
-			"day": int(inv["day"]), "at": 0, "end": 0, "site": "", "state": "booked", "offer_day": -1})
-		next_plan += 1
-
-
 # --- friends' invitations (O4b b2: one invitation system, here) --------------------------------
 
 ## A friend's invitation is a plan "invite:<kind>" with no town place: it
@@ -759,20 +731,9 @@ func to_dict() -> Dictionary:
 		"said": said.duplicate(), "guard": guard_log.duplicate(true), "thanks_due": thanks_due.keys()}
 
 
-## Loads; `legacy_plans` are Slow Time's plans from a save made before the
-## ledger (Town Engine save repair, stage 4). `old` is the rest of the save,
-## for a save from before O4b b2: the memory stores (town.heard, talking.heard,
-## ledger.told_items) and the friends' invitations (people.invites) move in.
-func from_dict(d: Dictionary, legacy_plans: Array = [], old: Dictionary = {}) -> void:
+func from_dict(d: Dictionary) -> void:
 	plans = (d.get("plans", []) as Array).duplicate(true)
 	next_plan = int(d.get("next_plan", 1))
-	if not d.has("plans"):
-		for pl: Dictionary in legacy_plans:
-			var a := invitation(str(pl.get("activity", "")))
-			var at := int(a.get("at", s().clock.minute))
-			plans.append({"id": "pl%d" % next_plan, "person": str(pl["person"]), "activity": str(pl["activity"]), "place": str(pl.get("place", "")),
-				"day": int(pl["day"]), "at": at, "end": at + s().tuning.integer("town_engine.plan_minutes"), "site": str(pl.get("site", "")), "state": "booked"})
-			next_plan += 1
 	for pl: Dictionary in plans:
 		pl["day"] = int(pl["day"])
 		pl["at"] = int(pl.get("at", 1080))
@@ -782,8 +743,6 @@ func from_dict(d: Dictionary, legacy_plans: Array = [], old: Dictionary = {}) ->
 	said = {}
 	for k: String in d.get("said", {}):
 		said[k] = int(d["said"][k])
-	if not d.has("said"):
-		_old_memory(d, old)
 	guard_log = (d.get("guard", []) as Array).duplicate(true)
 	thanks_due = {}
 	for p: Variant in d.get("thanks_due", []):

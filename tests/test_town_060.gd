@@ -198,7 +198,7 @@ func test_town_saves_and_loads(t: TestCase) -> void:
 	t.check(s2.town.met.has("sol"), "who you've met kept")
 	var old := s.to_dict()
 	old.erase("town")
-	(old["ranger"] as Dictionary).erase("in_town")
+	old["place"] = _session().to_dict()["place"]
 	var s3 := _session()
 	s3.from_dict(JSON.parse_string(JSON.stringify(old)))
 	t.check(not s3.place.in_town() and s3.town.friendship.is_empty(), "a save from before the town loads, outside town")

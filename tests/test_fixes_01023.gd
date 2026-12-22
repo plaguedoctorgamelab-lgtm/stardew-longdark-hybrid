@@ -80,24 +80,6 @@ func test_litter_first(t: TestCase) -> void:
 	t.equal(s.pending_confirm, "", "and no build question")
 
 
-## #131: Mark's save: the dock that went up by mistake comes down, and its
-## planks and nails come back.
-func test_marks_dock_comes_down(t: TestCase) -> void:
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_131.json"))
-	t.check((d["jobs2"]["spots"] as Array).has("pond_dock"), "built in the save")
-	var said: Array[String] = []
-	var s := TestCase.new_session()
-	s.message.connect(func(m: String) -> void: said.append(m))
-	s.from_dict(d)
-	t.check(not s.jobs.spots_done.has("pond_dock"), "taken down")
-	t.equal(s.crafting.have("planks"), 10, "6 planks back (4 + 6)")
-	t.equal(s.crafting.have("nails"), 38, "6 nails back (32 + 6)")
-	t.check(said.any(func(m: String) -> bool: return m.contains("Kettle Pond") and m.contains("back in your pack")), "and says so (%s)" % [said])
-	var again := TestCase.new_session()
-	again.from_dict(s.to_dict())
-	t.equal(again.crafting.have("planks"), 10, "only once")
-
-
 ## #134: parties standing at the same place each get their own patch, and
 ## parties walking together walk one behind the other.
 func test_parties_spread_out(t: TestCase) -> void:

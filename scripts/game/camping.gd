@@ -144,13 +144,18 @@ func camp_sleep() -> void:
 
 
 ## The camp from a save ({} for none, as in a new game).
-func camp_from_dict(c: Dictionary) -> void:
+func from_dict(d: Dictionary) -> void:
+	var c: Dictionary = d.get("camp", {})
 	camp = {} if c.is_empty() else {
 		"bed": Vector2i(int(c["bed"][0]), int(c["bed"][1])),
 		"fire": Vector2i(int(c["fire"][0]), int(c["fire"][1])),
 		"fire_minutes": int(c["fire_minutes"]),
 		"ember": bool(c.get("ember", false)),
 	}
+
+
+## The camp was loaded or begun again: the view redraws.
+func mark_changed() -> void:
 	camp_changed.emit()
 
 
@@ -170,10 +175,10 @@ func put_out() -> void:
 
 
 ## The camp for a save ({} for none).
-func camp_to_dict() -> Dictionary:
-	return {} if camp.is_empty() else {
+func to_dict() -> Dictionary:
+	return {"camp": {} if camp.is_empty() else {
 		"bed": [camp["bed"].x, camp["bed"].y],
 		"fire": [camp["fire"].x, camp["fire"].y],
 		"fire_minutes": camp["fire_minutes"],
 		"ember": bool(camp.get("ember", false)),
-	}
+	}}

@@ -3,18 +3,13 @@ extends RefCounted
 ## "a save-load-compare test proves nothing is lost"). The year-one
 ## simulation also round-trips the save at each season's end.
 ##
-## The old-save fixture tests/fixtures/saves/v2.json is made by the Player
-## Bot (tests/support/make_save_fixture.gd): a new game played to the end of
-## First Days. It guards saves made today through the M1 overhauls before O5.
-## At O5 the save becomes version 3, once only (D5): v3.json replaces it, and
-## from then on every version keeps its fixture.
+## The save fixture tests/fixtures/saves/v3.json is made by the Player Bot
+## (tests/support/make_save_fixture.gd): a new game played to the end of
+## First Days. Version 3 (O5) is the one fresh start (D5): from it on, every
+## version keeps its fixture.
 
 const DIR := "user://test_saves/round_trip/"
 const FIXTURE := "res://tests/fixtures/saves/v%d.json"
-
-
-func _world(s: GameSession) -> Dictionary:
-	return {"size": Vector2i(s.world.width, s.world.height), "ring_one_offset": s.world.ring_one_offset()}
 
 
 func _fresh_dir() -> void:
@@ -29,7 +24,7 @@ func _through_a_file(s: GameSession, path: String) -> String:
 	var before: Variant = JSON.parse_string(JSON.stringify(s.to_dict()))
 	if not SaveSystem.write(path, s.to_dict()):
 		return "the save could not be written"
-	var res := SaveSystem.read(path, _world(s))
+	var res := SaveSystem.read(path)
 	if not res["ok"]:
 		return "the save could not be read: %s" % res["error"]
 	var back := GameSession.new()
@@ -80,7 +75,7 @@ func test_continuing_from_a_save_plays_the_same_day(t: TestCase) -> void:
 	a.run(10)
 	var path := DIR + "fork.json"
 	t.check(SaveSystem.write(path, a.s.to_dict()), "saved at the fork")
-	var res := SaveSystem.read(path, _world(a.s))
+	var res := SaveSystem.read(path)
 	var b := YearSim.new(41, "full")
 	b.s.save_path = YearSim.SAVE
 	b.s.from_dict(res["data"])
@@ -101,17 +96,17 @@ func test_the_old_save_fixture_loads_and_plays_on(t: TestCase) -> void:
 	if not FileAccess.file_exists(path):
 		return
 	var probe := TestCase.new_session()
-	var res := SaveSystem.read(path, _world(probe))
+	var res := SaveSystem.read(path)
 	t.check(res["ok"], "it reads: %s" % res["error"])
 	if not res["ok"]:
 		return
 	var sim := YearSim.new(2026, "job")
 	sim.s.from_dict(res["data"])
 	# Where that build left the ranger, read from its own file.
-	var left: Dictionary = res["data"]["ranger"]
+	var left: Dictionary = res["data"]["place"]
 	t.equal(sim.s.place.map_id(), Place.PARK, "in the park, as it was saved")
-	t.near(sim.s.place.pos().x, float(left["outdoor_pos"][0]), 0.01, "where it was saved, across")
-	t.near(sim.s.place.pos().y, float(left["outdoor_pos"][1]), 0.01, "and down")
+	t.near(sim.s.place.pos().x, float(left["pos"][0]), 0.01, "where it was saved, across")
+	t.near(sim.s.place.pos().y, float(left["pos"][1]), 0.01, "and down")
 	t.equal(sim.s.place.facing, int(left["facing"]), "and facing")
 	sim.s.save_path = YearSim.SAVE
 	t.equal(YearSim.round_trip_difference(sim.s), "", "it comes back the same")
@@ -130,7 +125,7 @@ func test_bad_saves_fail_clearly(t: TestCase) -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(s.to_dict()).left(500))
 	f.close()
-	var res := SaveSystem.read(path, _world(s))
+	var res := SaveSystem.read(path)
 	t.check(not res["ok"] and res["error"] == "msg_save_broken", "a cut-off save says it's broken: %s" % res["error"])
 	t.equal(FileAccess.get_file_as_string(path).length(), 500, "and is left as it was")
 	# From a newer game.
@@ -139,7 +134,7 @@ func test_bad_saves_fail_clearly(t: TestCase) -> void:
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
-	res = SaveSystem.read(path, _world(s))
+	res = SaveSystem.read(path)
 	t.equal(str(res["error"]), "msg_save_too_new", "a save from a newer game says so")
 	t.check(s.content.text("msg_save_too_new") != "msg_save_too_new" and s.content.text("msg_save_broken") != "msg_save_broken", "both messages have words")
 	# Missing a part every save has.
@@ -149,7 +144,7 @@ func test_bad_saves_fail_clearly(t: TestCase) -> void:
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
-	t.equal(str(SaveSystem.read(path, _world(s))["error"]), "msg_save_broken", "a save missing its clock is broken")
+	t.equal(str(SaveSystem.read(path)["error"]), "msg_save_broken", "a save missing its clock is broken")
 
 
 ## One file per park: the newest is the one Continue loads, and its park's

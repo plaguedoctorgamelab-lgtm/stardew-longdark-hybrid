@@ -591,7 +591,7 @@ func to_dict() -> Dictionary:
 	return {"topics": topics.duplicate(), "stories": stories.duplicate(),
 		"news": news.duplicate(true), "circles": circles.duplicate(true), "narrowed": narrowed.duplicate(true),
 		"gazettes": gazettes.duplicate(true), "gazette_unread": gazette_unread, "week_deeds": week_deeds.duplicate(true), "visitors_week": visitors_week.duplicate(),
-		"first_snow": first_snow.duplicate()}
+		"first_snow": first_snow.duplicate(), "meet": meet_to_dict(), "slow": slow_to_dict()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -617,8 +617,6 @@ func from_dict(d: Dictionary) -> void:
 	first_snow = {}
 	for k: String in d.get("first_snow", {}):
 		first_snow[k] = int(d["first_snow"][k])
-	# O4b b3: meeting people and slow time are this owner's; the save keeps
-	# them in their own blocks (version 2's layout), handed in with this one.
 	meet_from_dict(d.get("meet", {}))
 	slow_from_dict(d.get("slow", {}))
 
@@ -901,21 +899,11 @@ func meet_to_dict() -> Dictionary:
 	return {"call_name": call_name.duplicate(), "tokens": tokens.keys(), "welcomed": welcomed, "whos_who": whos_who}
 
 
-## Loads. Older saves' coming-over, wave and question state is dropped; a
-## thank-you still due moves to the ledger's list (legacy_thanks).
-var legacy_thanks: Array = []
-
-
 func meet_from_dict(d: Dictionary) -> void:
 	call_name = (d.get("call_name", {}) as Dictionary).duplicate()
 	tokens = {}
 	for k: Variant in d.get("tokens", []):
 		tokens[str(k)] = true
-	legacy_thanks = []
-	var last: Dictionary = d.get("last_talk", {})
-	for k: String in d.get("thanks", {}):
-		if int(d["thanks"][k]) > int(last.get(k, -1)):
-			legacy_thanks.append(k)
 	# A save from before the welcome: the ranger has been to town already.
 	welcomed = bool(d.get("welcomed", not d.is_empty()))
 	whos_who = bool(d.get("whos_who", not d.is_empty()))

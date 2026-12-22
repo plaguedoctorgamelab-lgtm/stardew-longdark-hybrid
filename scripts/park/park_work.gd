@@ -358,20 +358,6 @@ func _lower_first(t: String) -> String:
 	return t.left(1).to_lower() + t.substr(1)
 
 
-## Old saves: a new piece built before any job asked for it comes down,
-## and what it took goes back in the pack (tracker #131).
-func _hand_back_unasked() -> void:
-	var down := g.jobs.take_down_unasked()
-	for id: String in down:
-		var needs: Dictionary = down[id]
-		for it: String in needs:
-			var left := g.backpack.add(it, int(needs[it]))
-			if left > 0:
-				g.ground.add_to_pile(Vector2i(floori(g.place.park_pos().x), floori(g.place.park_pos().y)), it, left)
-		var said := content.text("fx_piece_returned", {"what": g.jobs.piece_name(id), "needs": g.jobs.needs_text(needs)})
-		g.tell(said.left(1).to_upper() + said.substr(1))
-
-
 func _take_down_facility(pad: String) -> void:
 	var name := content.text(g.park.fac_row(pad)["name"]).to_lower()
 	var n := g.park.take_down(pad)

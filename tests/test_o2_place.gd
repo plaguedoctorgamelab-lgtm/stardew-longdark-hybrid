@@ -80,7 +80,7 @@ func test_carried_to_bed(t: TestCase) -> void:
 func test_waking_at_camp(t: TestCase) -> void:
 	var s := _session()
 	var bed := s.place.park_tile() + Vector2i(1, 1)
-	s.camping.camp_from_dict({"bed": [bed.x, bed.y], "fire": [bed.x + 1, bed.y], "fire_minutes": 0})
+	s.camping.from_dict({"camp": {"bed": [bed.x, bed.y], "fire": [bed.x + 1, bed.y], "fire_minutes": 0}})
 	_one(t, s, "waking at camp", "camp", Place.PARK, func() -> void: s.camping.camp_sleep())
 	t.equal(s.place.park_pos(), Vector2(bed) + Vector2(0.5, 0.5), "by the bedroll")
 

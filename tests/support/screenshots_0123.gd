@@ -70,6 +70,6 @@ func _run() -> void:
 	s.answer_confirm(false)
 	main.dialog.visible = false
 	# 4. A long message, all on its plate.
-	main.hud._put_message(s.content.text("fx_piece_returned", {"what": "A dock for Kettle Pond", "needs": "6 planks and 6 nails"}))
+	main.hud._put_message("A dock for Kettle Pond went up before any job asked for it, so it's been taken down. Your 6 planks and 6 nails are back in your pack.")
 	await _shot("4_long_message")
 	quit(0)

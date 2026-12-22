@@ -166,28 +166,6 @@ func test_opening_a_joined_site_gives_trail_travel(t: TestCase) -> void:
 	t.check(s.jobs.is_active("reopen_pond_trail"), "it leads on to Reopen the Pond Trail")
 
 
-func test_an_older_save_is_converted_and_paid(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	# The outlook opened the long way, in the world itself.
-	ParkHelpers.open_route(s, "outlook")
-	s.sites.sites_found["outlook"] = true
-	s.map.mark_landmark("scenic_outlook")
-	_sign_near(s, s.sites.site_door("outlook"), "scenic_outlook")
-	t.check(s.sites.site_ready("outlook"), "the outlook is ready to open")
-	s.sites.open_site("outlook")
-	var d := s.to_dict()
-	d.erase("jobs2")
-	var s2 := TestCase.new_session()
-	var wallet := s2.park.money.wallet
-	s2.from_dict(d)
-	t.check(s2.jobs.is_done("open_outlook"), "a site already open: its job finished on load")
-	t.check(s2.jobs.unlocks.has("catalog_bench"), "and its rewards given")
-	t.check(s2.park.money.wallet > wallet - 1, "paid")
-	t.check(s2.jobs.is_active("station_shipshape"), "the first job is offered as normal")
-	var card := s2.jobs.take_card_to_show()
-	t.equal(str(card.get("kind", "")), "away", "one \"While you were away...\" card")
-
-
 func test_templates_fit_the_park(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.check(s.jobs.candidates("a_seat").is_empty(), "no open site: no bench job")

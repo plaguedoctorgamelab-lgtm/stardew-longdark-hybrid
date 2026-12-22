@@ -33,13 +33,22 @@ func _init(c: ContentDB, t: Tuning, session: GameSession = null) -> void:
 
 
 func reset() -> void:
+	_blank()
+	specs_changed.emit()
+
+
+## The skills were loaded: what they give is worked out again.
+func mark_changed() -> void:
+	specs_changed.emit()
+
+
+func _blank() -> void:
 	xp = {}
 	chosen = {}
 	offered = {}
 	for id: String in content.ids("skills"):
 		xp[id] = 0
 		chosen[id] = ""
-	specs_changed.emit()
 
 
 func thresholds() -> Array:
@@ -211,7 +220,7 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	reset()
+	_blank()
 	var x: Dictionary = d.get("xp", {})
 	for id: String in x:
 		if xp.has(id):
@@ -223,7 +232,6 @@ func from_dict(d: Dictionary) -> void:
 		chosen[id] = s if s != "" and content.has("specialties", s) else ""
 	for id: Variant in d.get("offered", []):
 		offered[str(id)] = true
-	specs_changed.emit()
 
 
 # --- the ranger's side (O3b piece b4, from GameSession) ---------------------

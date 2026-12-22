@@ -71,7 +71,8 @@ func _set_chopped(t: Vector2i, day: int) -> void:
 	else:
 		chopped[t] = day
 		world.set_cleared(t, true)
-	tree_changed.emit(t)
+	if not g._loading:
+		tree_changed.emit(t)
 
 
 func chop() -> Dictionary:
@@ -131,25 +132,30 @@ func _reset_land() -> void:
 	clearing_progress = {}
 
 
-func land_to_dict() -> Dictionary:
+func to_dict() -> Dictionary:
 	return {
 		"cleared": cleared.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, cleared[t]]),
 		"progress": clearing_progress.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, clearing_progress[t]]),
 		"dug": dug.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
-		"placed": g.signs.placed.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, g.signs.placed[t]["item"], g.signs.placed[t]["place"]]),
+		"chopped": chopped.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, chopped[t]]),
 		"boardwalk": boardwalk.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
 	}
 
 
-func land_from_dict(d: Dictionary) -> void:
+## Every felled tree stands again and the land is as it was, then the
+## save's changes are made ({} for a new game).
+func from_dict(d: Dictionary) -> void:
 	_reset_land()
+	for t: Vector2i in chopped.keys():
+		_set_chopped(t, -1)
+	for e: Array in d.get("chopped", []):
+		_set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))
 	for e: Array in d.get("cleared", []):
 		_set_cleared(Vector2i(int(e[0]), int(e[1])), str(e[2]), true)
 	for e: Array in d.get("progress", []):
 		clearing_progress[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
 	for e: Array in d.get("dug", []):
 		_set_dug(Vector2i(int(e[0]), int(e[1])), true)
-	g.signs.placed_from_list(d.get("placed", []))
 	for e: Array in d.get("boardwalk", []):
 		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
 	_clear_trees_off_trail()
@@ -381,16 +387,3 @@ func _set_boardwalk(t: Vector2i, on: bool) -> void:
 		world.set_ground(t, "")
 	g.map.touch(t)
 	g.land_changed_at(t)
-
-
-## The trees felled, for a save: [x, y, days left].
-func chopped_to_list() -> Array:
-	return chopped.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, chopped[t]])
-
-
-## Every felled tree stands again, then the save's are felled ([] for a new game).
-func chopped_from_list(list: Array) -> void:
-	for t: Vector2i in chopped.keys():
-		_set_chopped(t, -1)
-	for e: Array in list:
-		_set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))

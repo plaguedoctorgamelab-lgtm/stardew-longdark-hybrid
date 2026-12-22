@@ -363,6 +363,11 @@
    "placeholder": true
   },
   {
+   "id": "msg_save_old",
+   "text": "This save is from an older test build. Start a new game?",
+   "placeholder": true
+  },
+  {
    "id": "msg_save_broken",
    "text": "This save file could not be read.",
    "placeholder": true
@@ -16506,11 +16511,6 @@
    "_tf": "0.10.11"
   },
   {
-   "id": "fv_repaired",
-   "text": "Some things you meant to hand over turned up in the chest.",
-   "_tf": "0.10.11"
-  },
-  {
    "id": "msg_no_room",
    "text": "No room in your pack.",
    "_tf": "0.10.11"
@@ -22228,11 +22228,6 @@
   {
    "id": "jt_r_unlock_gord_loop",
    "text": "The loop trail at Gord's Meadow",
-   "_fx23": "0.10.23"
-  },
-  {
-   "id": "fx_piece_returned",
-   "text": "{what} went up before any job asked for it, so it's been taken down. Your {needs} are back in your pack.",
    "_fx23": "0.10.23"
   },
   {

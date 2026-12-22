@@ -1125,23 +1125,6 @@ func from_dict(dd: Dictionary) -> void:
 	_last_mood = float(dd.get("last_mood", -2.0))
 
 
-## An older save: what was already done before 6c counts (Phase 6c Spec, 5).
-func catch_up() -> void:
-	var g := s()
-	if g.vehicles.has_canoe():
-		s().facts.put("first_canoe", true)
-	if g.vehicles.has_cart():
-		s().facts.put("first_cart", true)
-	if g.sites.sites_found.has("nose_island"):
-		s().facts.put("nose_ice", true)
-	if g.far.fact("logbook_read") > 0:
-		clues["lighthouse:logbook"] = clues.get("lighthouse:logbook", today())
-	if g.far.fact("teeth_tune") > 0:
-		clues["lighthouse:tune"] = clues.get("lighthouse:tune", today())
-	if g.far.fact("dial_heard") > 0:
-		clues["lighthouse:radio"] = clues.get("lighthouse:radio", today())
-
-
 ## The answers this owner gives to what the game asks (O3c piece c2: each
 ## owner registers its own; GameSession only asks each to).
 func register_answers() -> void:

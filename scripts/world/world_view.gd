@@ -107,6 +107,7 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	session.camping.camp_changed.connect(refresh_camp)
 	session.land.tree_changed.connect(_on_tree_changed)
 	session.land_changed.connect(_on_land_changed)
+	session.land_replaced.connect(_on_land_replaced)
 	refresh_camp()
 	_berry = Sprite2D.new()
 	_berry.centered = false
@@ -1105,6 +1106,16 @@ func _unload_rows(c: Vector2i, row0: int, count: int) -> void:
 
 func reset_chunks() -> void:
 	update_chunks(true)
+
+
+## A game was loaded or begun: what is drawn is another land's. It all comes
+## off, and the next update draws what is wanted.
+func _on_land_replaced() -> void:
+	for c: Vector2i in loaded.keys() + _queued.keys():
+		_unload_rows(c, 0, session.world.chunk_size)
+	loaded.clear()
+	_queued.clear()
+	_order.clear()
 
 
 ## Phase 6a: the season changed the land; every loaded tile's ground is

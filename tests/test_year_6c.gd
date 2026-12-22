@@ -303,7 +303,7 @@ func test_the_floorboard_after_the_midwinter_shadow(t: TestCase) -> void:
 	t.check(s.backpack.has("old_tin") or (s.structures.chests[Home.STATION] as Inventory).has("old_tin"), "the tin is found")
 
 
-func test_the_year_is_saved_and_old_saves_catch_up(t: TestCase) -> void:
+func test_the_year_is_saved(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.year.take_page(1)
 	s.year.status = 2
@@ -312,14 +312,6 @@ func test_the_year_is_saved_and_old_saves_catch_up(t: TestCase) -> void:
 	t.check(s2.year.has_page(1), "pages kept")
 	t.equal(s2.year.status, 2, "status kept")
 	t.equal(s2.year.sign_clues(), 1, "clues kept")
-	var d := s.to_dict()
-	d.erase("year")
-	s.debug.far_bank("canoe")
-	d = s.to_dict()
-	d.erase("year")
-	var s3 := GameSession.new()
-	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(s3.facts.has("first_canoe"), "a canoe built before 6c counts")
 
 
 # --- Humdrum grows ---------------------------------------------------------------------------
