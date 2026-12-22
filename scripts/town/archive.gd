@@ -189,13 +189,13 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	var rq: Dictionary = d.get("request", {})
+	var rq: Dictionary = d["request"]
 	if not rq.is_empty():
 		request = {"topic": str(rq["topic"]), "day": int(rq["day"])}
-	folders = Bookshop._ints(d.get("folders", {}))
-	for t: Variant in d.get("asked", []):
+	folders = (d["folders"] as Dictionary).duplicate()
+	for t: Variant in d["asked"]:
 		asked[str(t)] = true
-	studied = Bookshop._ints(d.get("studied", {}))
+	studied = (d["studied"] as Dictionary).duplicate()
 
 
 func new_game() -> void:

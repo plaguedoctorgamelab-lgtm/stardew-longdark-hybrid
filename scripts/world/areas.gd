@@ -100,6 +100,12 @@ func to_dict() -> Dictionary:
 	return {"current": current}
 
 
+## No area entered yet.
+func new_game() -> void:
+	current = ""
+	_banner_at = {}
+
+
 func from_dict(d: Dictionary) -> void:
-	current = str(d.get("current", ""))
+	current = str(d["current"])
 	_banner_at = {}

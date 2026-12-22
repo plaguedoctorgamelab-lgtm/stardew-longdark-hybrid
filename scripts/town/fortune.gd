@@ -241,12 +241,14 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	read_day = int(d.get("read_day", -1))
+	read_day = int(d["read_day"])
 	paths = []
-	for p: Variant in d.get("paths", []):
+	for p: Variant in d["paths"]:
 		paths.append((p as Dictionary).duplicate(true))
 	last = {}
 
 
 func new_game() -> void:
-	from_dict({})
+	read_day = -1
+	paths = []
+	last = {}

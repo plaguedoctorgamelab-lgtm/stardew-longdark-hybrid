@@ -776,32 +776,32 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for k: String in d.get("chapters", {}):
+	for k: String in d["chapters"]:
 		chapters[k] = float(d["chapters"][k])
-	for k: String in d.get("finished", {}):
+	for k: String in d["finished"]:
 		finished_books[k] = int(d["finished"][k])
-	for e: Dictionary in d.get("lent", []):
+	for e: Dictionary in d["lent"]:
 		lent.append({"person": str(e["person"]), "book": str(e["book"]), "back": int(e["back"])})
-	for k: String in d.get("verdicts", {}):
+	for k: String in d["verdicts"]:
 		verdicts[k] = [str(d["verdicts"][k][0]), bool(d["verdicts"][k][1])]
-	for k: Variant in d.get("tastes", []):
+	for k: Variant in d["tastes"]:
 		tastes_known[str(k)] = true
-	for k: Variant in d.get("library", []):
+	for k: Variant in d["library"]:
 		library_stock.append(str(k))
-	library_week = int(d.get("library_week", -1))
-	for k: String in d.get("tries", {}):
+	library_week = int(d["library_week"])
+	for k: String in d["tries"]:
 		tries[k] = int(d["tries"][k])
-	for k: String in d.get("hobbies", {}):
+	for k: String in d["hobbies"]:
 		hobbies[k] = int(d["hobbies"][k])
-	for k: String in d.get("practised", {}):
+	for k: String in d["practised"]:
 		practised[k] = int(d["practised"][k])
-	moments = (d.get("moments", []) as Array).duplicate(true)
-	intro_told = bool(d.get("intro_told", false))
-	prefer_book = str(d.get("prefer_book", ""))
-	for e: Dictionary in d.get("entries", []):
+	moments = (d["moments"] as Array).duplicate(true)
+	intro_told = bool(d["intro_told"])
+	prefer_book = str(d["prefer_book"])
+	for e: Dictionary in d["entries"]:
 		entries.append({"day": int(e["day"]), "lines": (e["lines"] as Array).duplicate()})
-	written_day = int(d.get("written_day", -1))
-	for k: Variant in d.get("taught", []):
+	written_day = int(d["written_day"])
+	for k: Variant in d["taught"]:
 		taught[str(k)] = true
 
 

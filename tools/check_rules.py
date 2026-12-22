@@ -27,7 +27,15 @@ ratchet only ever tightens.
                      script, or a write of what Place holds (riding, facing,
                      at): ask session.place, and move with travel (D4)
 
-  (place_fields is a fixed zero since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
+  O5   load_fallbacks  a load that asks whether a save has a key, or gives a value
+                       in case it hasn't: d.get("day", 0) or d.has("day") in a
+                       from_dict. The save system has already refused a save
+                       without its parts, so loading reads d["day"] (D5). Asking
+                       the content or the owner's own fields is no fallback.
+                       A new game never loads an empty save (from_dict({})), and
+                       only the save system makes a save's numbers whole.
+
+  (load_fallbacks is a fixed zero since O5 piece s3, place_fields since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
   O4c piece c3: not ratchets.)
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
@@ -46,8 +54,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "tests", "rule_baseline.json")
-RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code", "names_in_code", "place_fields")
-RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6", "names_in_code": "O4c", "place_fields": "D4"}
+RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code", "names_in_code", "place_fields", "load_fallbacks")
+RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6", "names_in_code": "O4c", "place_fields": "D4", "load_fallbacks": "D5"}
 
 
 def townsfolk():
@@ -120,6 +128,7 @@ def scan_file(path, sysnames):
                           r"|(?<!place)\.riding\b|(?<!\w)(?:outdoor_pos|interior_pos|town_pos|town_inside|door_in|_near_place)\b"
                           r"|(?<!\w)place\.(?:riding|facing|at|maps|_\w+)\s*(?:=(?!=)|\+=|-=)" % HANDLES)
     found = {r: [] for r in RULES}
+    found["load_fallbacks"] = ["%s:%d" % (rel, no) for no in load_fallbacks(open(path, encoding="utf-8").read())]
     for no, raw in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
         code, strings = split_line(raw)
         s = code.strip()
@@ -148,6 +157,32 @@ def scan_file(path, sysnames):
                     found["numbers_in_code"].append(where)
                     break
     return rel, found
+
+
+LOADER = re.compile(r"^func \w*from_(?:dict|array)\w*\((\w+)")
+# What a loader may ask .has( of: the content's tables, or the owner's own fields.
+OWN_HAS = re.compile(r"(?<![\w.])(\w+)\.has\(")
+
+
+def load_fallbacks(text):
+    """The line numbers of save fallbacks: .get( in a loader, .has( on anything
+    in it that came from the save, or an empty save loaded as a new game."""
+    lines = text.split("\n")
+    fields = {m.group(1) for m in re.finditer(r"^(?:static )?var (\w+)", text, re.M)} | {"content"}
+    out, inside, holds = [], False, set()
+    for no, raw in enumerate(lines, 1):
+        code, _ = split_line(raw)
+        if re.search(r"from_dict\(\{\s*\}\)|\"from_dict\", \{\s*\}", raw) and not raw.strip().startswith("#"):
+            out.append(no)
+        if raw and raw[0] not in "\t #":
+            inside = LOADER.match(raw) is not None
+        if not inside:
+            continue
+        if ".get(" in code and not re.search(r"\(get\(|(?<!\.)\bget\(", code):
+            out.append(no)
+        elif ".has(" in code and any(n not in fields for n in OWN_HAS.findall(code) or ["?"]):
+            out.append(no)
+    return out
 
 
 def scan():
@@ -182,6 +217,20 @@ func f() -> void:
 	var still := g.place.in_town()
 	session().place.riding = "cart"
 	var on := g.place.riding == "cart"
+func new_game() -> void:
+	from_dict({})
+var known := {}
+func from_dict(d: Dictionary) -> void:
+	day = int(d.get("day", 0))
+	if d.has("week"):
+		week = d["week"]
+	if known.has("a") and content.has("jobs", "a"):
+		day = int(d["day"])
+	for e: Dictionary in d["rows"]:
+		if e.has("n"):
+			pass
+func other(d: Dictionary) -> void:
+	day = int(d.get("day", 0))
 """
 
 
@@ -232,7 +281,7 @@ def self_test():
         f.write(PLANTED)
     _, found = scan_file(path, ["park", "jobs"])
     lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
-    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16]}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16], "load_fallbacks": [19, 22, 23, 28]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
         return False
@@ -300,6 +349,11 @@ def main():
     named = where["place_fields"]
     if named:
         print("rule scans FAILED: a script names an old position field, or writes what Place holds (D4: ask session.place, and move the ranger with its travel):\n  " + "\n  ".join(named[:10]))
+        return 1
+    # Loading reads plainly since O5 piece s3 (D5): a fixed zero.
+    named = where["load_fallbacks"]
+    if named:
+        print("rule scans FAILED: a load falls back when a save has no such key (D5: read d[\"key\"]; the save system refuses a save without it, and new_game sets its own values):\n  " + "\n  ".join(named[:10]))
         return 1
     size = session_size()
     if size:

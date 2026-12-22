@@ -144,7 +144,7 @@ func test_bad_saves_fail_clearly(t: TestCase) -> void:
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
-	t.equal(str(SaveSystem.read(path)["error"]), "msg_save_broken", "a save missing its clock is broken")
+	t.equal(str(SaveSystem.read(path, s.to_dict())["missing"]), "clock", "a save missing its clock is refused, and named")
 
 
 ## One file per park: the newest is the one Continue loads, and its park's

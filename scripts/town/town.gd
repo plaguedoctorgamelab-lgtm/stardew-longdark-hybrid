@@ -1250,36 +1250,44 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	friendship = {}
-	for k: String in d.get("friendship", {}):
+	for k: String in d["friendship"]:
 		friendship[k] = int(d["friendship"][k])
 	met = {}
-	for k: Variant in d.get("met", []):
+	for k: Variant in d["met"]:
 		met[str(k)] = true
 	talked_day = {}
-	for k: String in d.get("talked_day", {}):
+	for k: String in d["talked_day"]:
 		talked_day[k] = int(d["talked_day"][k])
 	introduced = {}
-	for k: String in d.get("introduced", {}):
+	for k: String in d["introduced"]:
 		introduced[k] = int(d["introduced"][k])
 	gifts_week = {}
-	for k: String in d.get("gifts_week", {}):
+	for k: String in d["gifts_week"]:
 		gifts_week[k] = [int(d["gifts_week"][k][0]), int(d["gifts_week"][k][1])]
 	birthday_gift_year = {}
-	for k: String in d.get("birthday_gift_year", {}):
+	for k: String in d["birthday_gift_year"]:
 		birthday_gift_year[k] = int(d["birthday_gift_year"][k])
 	gifts_known = {}
-	for k: String in d.get("gifts_known", {}):
+	for k: String in d["gifts_known"]:
 		gifts_known[k] = {}
 		for it: String in d["gifts_known"][k]:
 			gifts_known[k][it] = str(d["gifts_known"][k][it])
 	today_line = {}
-	for k: String in d.get("today_line", {}):
+	for k: String in d["today_line"]:
 		today_line[k] = [int(d["today_line"][k][0]), str(d["today_line"][k][1])]
 	people = {}
 
 
 func new_game() -> void:
-	from_dict({})
+	friendship = {}
+	met = {}
+	talked_day = {}
+	introduced = {}
+	gifts_week = {}
+	birthday_gift_year = {}
+	gifts_known = {}
+	today_line = {}
+	people = {}
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

@@ -501,28 +501,39 @@ func _check_ideas() -> void:
 		g.tell(content.text(r["text"]))
 
 
+## The starting recipes, the plain pack (emptied), and no kits.
+func new_game() -> void:
+	ideas_had = {}
+	expedition_pack = false
+	pack_frame = false
+	g.backpack.empty_to(_pack_slots())
+	_reset_recipes()
+	_set_kits({})
+	bench_boxes = {}
+	recipes_new.clear()
+
+
 ## The ideas had, the pack's size, the recipes known, the kits set up and
-## each workbench's box, from a save (a new game passes {}: the starting
-## recipes and the plain pack). The backpack's things load after this: the
+## each workbench's box, from a save. The backpack's things load after this: the
 ## slots are made here.
 func from_dict(d: Dictionary) -> void:
 	ideas_had = {}
-	for id: Variant in d.get("ideas", []):
+	for id: Variant in d["ideas"]:
 		if content.has("ideas", str(id)):
 			ideas_had[str(id)] = true
-	expedition_pack = bool(d.get("expedition_pack", false))
-	pack_frame = bool(d.get("pack_frame", false))
+	expedition_pack = bool(d["expedition_pack"])
+	pack_frame = bool(d["pack_frame"])
 	g.backpack.empty_to(_pack_slots())
 	_reset_recipes()
-	for id: Variant in d.get("recipes", []):
+	for id: Variant in d["recipes"]:
 		if content.has("recipes", str(id)):
 			recipes_known[str(id)] = true
 	var kits := {}
-	for id: Variant in d.get("kits", []):
+	for id: Variant in d["kits"]:
 		kits[str(id)] = true
 	_set_kits(kits)
 	bench_boxes = {}
-	for e: Array in d.get("boxes", []):
+	for e: Array in d["boxes"]:
 		var inv := Inventory.new(content, tuning.integer("storage.bench_slots"))
 		inv.from_array(e[1])
 		bench_boxes[str(e[0])] = inv

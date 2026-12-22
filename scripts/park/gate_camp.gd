@@ -69,17 +69,17 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	wood = int(d.get("wood", wood))
-	ash = bool(d.get("ash", false))
-	ash_load = int(d.get("ash_load", 0))
-	sing_day = int(d.get("sing_day", -1))
-	sing_week = int(d.get("sing_week", -1))
-	lit_day = int(d.get("lit_day", -1))
-	lit_until = int(d.get("lit_until", 0))
-	for k: String in d.get("heard", {}):
+	wood = int(d["wood"])
+	ash = bool(d["ash"])
+	ash_load = int(d["ash_load"])
+	sing_day = int(d["sing_day"])
+	sing_week = int(d["sing_week"])
+	lit_day = int(d["lit_day"])
+	lit_until = int(d["lit_until"])
+	for k: String in d["heard"]:
 		heard[k] = int(d["heard"][k])
-	first_night = int(d.get("first_night", -1))
-	reported = bool(d.get("reported", false))
+	first_night = int(d["first_night"])
+	reported = bool(d["reported"])
 
 
 # --- the place ---------------------------------------------------------------------------

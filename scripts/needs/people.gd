@@ -833,31 +833,29 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for e: Dictionary in d.get("porch", []):
+	for e: Dictionary in d["porch"]:
 		porch.append({"person": str(e["person"]), "item": str(e["item"]), "count": int(e["count"]), "note": str(e["note"])})
-	for k: String in d.get("given", {}):
+	for k: String in d["given"]:
 		given[k] = int(d["given"][k])
-	for k: String in d.get("left", {}):
+	for k: String in d["left"]:
 		left_gifts[k] = str(d["left"][k])
-	for k: String in d.get("missed", {}):
+	for k: String in d["missed"]:
 		missed[k] = str(d["missed"][k])
-	for k: Variant in d.get("sent", []):
+	for k: Variant in d["sent"]:
 		sent[str(k)] = true
-	family_letters = int(d.get("family_letters", 0))
-	replied = bool(d.get("replied", true))
-	for e: Dictionary in d.get("memories", []):
+	family_letters = int(d["family_letters"])
+	replied = bool(d["replied"])
+	for e: Dictionary in d["memories"]:
 		memories.append({"what": str(e["what"]), "friend": str(e["friend"])})
-	season_aim = (d.get("aim", {}) as Dictionary).duplicate()
-	for k: String in d.get("season_minutes", {}):
+	season_aim = (d["aim"] as Dictionary).duplicate()
+	for k: String in d["season_minutes"]:
 		season_minutes[k] = int(d["season_minutes"][k])
-	var sm: Dictionary = d.get("summary", {})
-	if not sm.is_empty():
-		season_summary = {"best": str(sm.get("best", "")), "season": int(sm.get("season", 0)), "days_off": int(sm.get("days_off", 0)), "aim": str(sm.get("aim", "")), "aim_did": bool(sm.get("aim_did", false))}
-	season_due = bool(d.get("season_due", false))
-	year_page_due = bool(d.get("year_page_due", false))
-	for k: String in d.get("rare", {}):
+	season_summary = (d["summary"] as Dictionary).duplicate()
+	season_due = bool(d["season_due"])
+	year_page_due = bool(d["year_page_due"])
+	for k: String in d["rare"]:
 		rare[k] = int(d["rare"][k])
-	good_weeks = int(d.get("good_weeks", 0))
+	good_weeks = int(d["good_weeks"])
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

@@ -775,41 +775,30 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for b: Variant in d.get("stock", []):
+	for b: Variant in d["stock"]:
 		stock.append(str(b))
-	stock_week = int(d.get("stock_week", -1))
-	pick = str(d.get("pick", ""))
-	held = str(d.get("held", ""))
-	penny_seen = _ints(d.get("penny_seen", {}))
-	for b: Variant in d.get("sold_back", []):
+	stock_week = int(d["stock_week"])
+	pick = str(d["pick"])
+	held = str(d["held"])
+	penny_seen = (d["penny_seen"] as Dictionary).duplicate()
+	for b: Variant in d["sold_back"]:
 		sold_back.append(str(b))
-	named = (d.get("named", {}) as Dictionary).duplicate(true)
-	for b: Variant in d.get("gossiped", []):
+	named = (d["named"] as Dictionary).duplicate(true)
+	for b: Variant in d["gossiped"]:
 		gossiped[str(b)] = true
-	chats = _ints(d.get("chats", {}))
-	chat_count = int(d.get("chat_count", 0))
-	club_nudged = bool(d.get("club_nudged", false))
-	borrowed = (d.get("borrowed", {}) as Dictionary).duplicate()
-	for b: Variant in d.get("pointed", []):
+	chats = (d["chats"] as Dictionary).duplicate()
+	chat_count = int(d["chat_count"])
+	club_nudged = bool(d["club_nudged"])
+	borrowed = (d["borrowed"] as Dictionary).duplicate()
+	for b: Variant in d["pointed"]:
 		pointed[str(b)] = true
-	for b: Variant in d.get("given", []):
+	for b: Variant in d["given"]:
 		given[str(b)] = true
-	romancing = int(d.get("romancing", 0))
-	hints = {}
-	for k: Variant in (d.get("hints", {}) as Dictionary):
-		var h: Dictionary = d["hints"][k]
-		hints[str(k)] = {"given": int(h.get("given", 0)), "due": int(h.get("due", 0)), "done": bool(h.get("done", false))}
-	hint_week = int(d.get("hint_week", -1))
-	first_visit = int(d.get("first_visit", -1))
-	unread_friend = str(d.get("unread_friend", ""))
-
-
-## A saved {id: day} with its days as whole numbers again (JSON reads floats).
-static func _ints(d: Variant) -> Dictionary:
-	var out := {}
-	for k: Variant in (d as Dictionary):
-		out[str(k)] = int(d[k])
-	return out
+	romancing = int(d["romancing"])
+	hints = (d["hints"] as Dictionary).duplicate(true)
+	hint_week = int(d["hint_week"])
+	first_visit = int(d["first_visit"])
+	unread_friend = str(d["unread_friend"])
 
 
 func new_game() -> void:

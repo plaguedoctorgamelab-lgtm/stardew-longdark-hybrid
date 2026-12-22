@@ -142,21 +142,25 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Every felled tree stands again and the land is as it was, then the
-## save's changes are made ({} for a new game).
-func from_dict(d: Dictionary) -> void:
+## Every felled tree stands again and the land is as it was.
+func new_game() -> void:
 	_reset_land()
 	for t: Vector2i in chopped.keys():
 		_set_chopped(t, -1)
-	for e: Array in d.get("chopped", []):
+
+
+## The land as it was, then the save's changes to it.
+func from_dict(d: Dictionary) -> void:
+	new_game()
+	for e: Array in d["chopped"]:
 		_set_chopped(Vector2i(int(e[0]), int(e[1])), int(e[2]))
-	for e: Array in d.get("cleared", []):
+	for e: Array in d["cleared"]:
 		_set_cleared(Vector2i(int(e[0]), int(e[1])), str(e[2]), true)
-	for e: Array in d.get("progress", []):
+	for e: Array in d["progress"]:
 		clearing_progress[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
-	for e: Array in d.get("dug", []):
+	for e: Array in d["dug"]:
 		_set_dug(Vector2i(int(e[0]), int(e[1])), true)
-	for e: Array in d.get("boardwalk", []):
+	for e: Array in d["boardwalk"]:
 		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
 
 

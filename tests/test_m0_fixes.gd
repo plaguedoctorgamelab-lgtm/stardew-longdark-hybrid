@@ -95,10 +95,7 @@ func _swap_dir() -> String:
 
 
 func _save_data(day: int) -> Dictionary:
-	var d := {"version": SaveSystem.VERSION, "day": day}
-	for k in SaveSystem.REQUIRED_KEYS:
-		d[k] = {}
-	return d
+	return {"version": SaveSystem.VERSION, "day": day}
 
 
 func _put(path: String, text: String) -> void:

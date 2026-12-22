@@ -734,11 +734,21 @@ func to_dict() -> Dictionary:
 	return {"guide": guide.duplicate(true), "letters": letters_sent, "picked": picked.duplicate(), "binoculars": binoculars_given}
 
 
+## An empty field guide.
+func new_game() -> void:
+	guide = {}
+	letters_sent = 0
+	picked = {}
+	binoculars_given = false
+	_day = -1
+	animals = []
+
+
 func from_dict(d: Dictionary) -> void:
-	guide = (d.get("guide", {}) as Dictionary).duplicate(true)
-	letters_sent = int(d.get("letters", 0))
-	picked = (d.get("picked", {}) as Dictionary).duplicate()
-	binoculars_given = bool(d.get("binoculars", false))
+	guide = (d["guide"] as Dictionary).duplicate(true)
+	letters_sent = int(d["letters"])
+	picked = (d["picked"] as Dictionary).duplicate()
+	binoculars_given = bool(d["binoculars"])
 	_day = -1
 	animals = []
 

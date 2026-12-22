@@ -51,10 +51,5 @@ func to_dict() -> Dictionary:
 	return _facts.duplicate(true)
 
 
-## Saved numbers come back as floats: whole ones are kept whole.
 func from_dict(d: Dictionary) -> void:
 	_facts = d.duplicate(true)
-	for k: Variant in _facts.keys():
-		var v: Variant = _facts[k]
-		if v is float and is_equal_approx(v, roundf(v)):
-			_facts[k] = int(v)

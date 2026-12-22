@@ -340,19 +340,25 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	var c: Array = d.get("canoe", [])
+	var c: Array = d["canoe"]
 	canoe_pos = Vector2(float(c[0]), float(c[1])) if c.size() == 2 else Vector2.INF
-	var k: Array = d.get("cart", [])
+	var k: Array = d["cart"]
 	cart_pos = Vector2(float(k[0]), float(k[1])) if k.size() == 2 else Vector2.INF
-	var rc: Array = d.get("railcar", [])
+	var rc: Array = d["railcar"]
 	railcar_pos = Vector2(float(rc[0]), float(rc[1])) if rc.size() == 2 else Vector2.INF
 	widened = {}
-	for v: Array in d.get("widened", []):
+	for v: Array in d["widened"]:
 		widened[Vector2i(int(v[0]), int(v[1]))] = true
-	toll_day = int(d.get("toll_day", -1))
+	toll_day = int(d["toll_day"])
 	grumbled_day = -1
 	mended_applied = false
 
 
 func new_game() -> void:
-	from_dict({})
+	canoe_pos = Vector2.INF
+	cart_pos = Vector2.INF
+	railcar_pos = Vector2.INF
+	widened = {}
+	toll_day = -1
+	grumbled_day = -1
+	mended_applied = false

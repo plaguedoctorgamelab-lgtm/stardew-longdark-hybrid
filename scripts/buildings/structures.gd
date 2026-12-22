@@ -139,6 +139,19 @@ func debug_undo_step(id: String, step: String) -> void:
 	changed.emit(id)
 
 
+## A new game's buildings: nothing repaired, every stove out, and in the
+## chests and on the shelves only what is found there.
+func new_game(seed_value: int) -> void:
+	for id: String in progress:
+		for step: String in progress[id]:
+			progress[id][step] = 0
+	for id: String in chests:
+		(chests[id] as Inventory).clear()
+	stoves_out()
+	place_found_supplies(seed_value)
+	restock_shelves()
+
+
 func restock_shelves() -> void:
 	for id: String in shelves:
 		var shelf: Inventory = shelves[id]

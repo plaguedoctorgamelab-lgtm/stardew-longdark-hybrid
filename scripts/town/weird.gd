@@ -456,14 +456,23 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	for f in ["seen", "seen_on", "pieces", "started", "solved", "gazette_odd", "calls"]:
 		var m := {}
-		for k: String in d.get(f, {}):
+		for k: String in d[f]:
 			m[k] = int(d[f][k])
 		set(f, m)
-	var ts: Array = d.get("town_seen", [-1, 0])
+	var ts: Array = d["town_seen"]
 	town_seen = [int(ts[0]), int(ts[1])]
-	long_night = int(d.get("long_night", -1))
-	vane_day = int(d.get("vane_day", -1))
+	long_night = int(d["long_night"])
+	vane_day = int(d["vane_day"])
 
 
 func new_game() -> void:
-	from_dict({})
+	seen = {}
+	seen_on = {}
+	pieces = {}
+	started = {}
+	solved = {}
+	gazette_odd = {}
+	calls = {}
+	town_seen = [-1, 0]
+	long_night = -1
+	vane_day = -1

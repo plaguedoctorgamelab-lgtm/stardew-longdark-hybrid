@@ -221,15 +221,15 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	_blank()
-	var x: Dictionary = d.get("xp", {})
+	var x: Dictionary = d["xp"]
 	for id: String in x:
 		if xp.has(id):
 			xp[id] = int(x[id])
-	var c: Dictionary = d.get("chosen", {})
-	for id: String in xp:
-		var s := str(c.get(id, ""))
-		chosen[id] = s if s != "" and content.has("specialties", s) else ""
-	for id: Variant in d.get("offered", []):
+	for id: String in d["chosen"]:
+		var s := str(d["chosen"][id])
+		if chosen.has(id) and content.has("specialties", s):
+			chosen[id] = s
+	for id: Variant in d["offered"]:
 		offered[str(id)] = true
 
 

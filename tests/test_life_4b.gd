@@ -559,16 +559,3 @@ func test_everything_saves_and_loads_exactly(t: TestCase) -> void:
 	t.equal(str(s2.garden.tiles[tile]["crop"]), "radish", "the garden")
 	t.equal(int(s2.garden.tiles[tile]["watered"]), int(s.garden.tiles[tile]["watered"]), "watered today")
 	t.equal(s2.home.layout().furniture.size(), s.home.layout().furniture.size(), "the station's room")
-
-
-func test_a_save_from_before_4b_loads(t: TestCase) -> void:
-	var s := _session()
-	var d := s.to_dict()
-	for k: String in ["life", "fortune", "festivals", "home", "garden"]:
-		d.erase(k)
-	var s2 := TestCase.new_session()
-	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s2.home.level, 0, "no upgrades")
-	t.equal(s2.life.seen.size(), 0, "no events seen")
-	t.equal(s2.garden.tiles.size(), 0, "an empty garden")
-	t.equal(s2.home.layout().size, Vector2i(22, 11), "the station as it is now")

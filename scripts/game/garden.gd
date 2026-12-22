@@ -255,13 +255,14 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	tiles = {}
-	for e: Variant in d.get("tiles", []):
+	for e: Variant in d["tiles"]:
 		var a: Array = e
 		tiles[Vector2i(int(a[0]), int(a[1]))] = {"crop": str(a[2]), "grown": int(a[3]), "watered": int(a[4]), "ripe_at": int(a[5]), "withered": bool(a[6]), "regrowing": bool(a[7])}
 	picked_ever = {}
-	for k: Variant in d.get("picked", []):
+	for k: Variant in d["picked"]:
 		picked_ever[str(k)] = true
 
 
 func new_game() -> void:
-	from_dict({})
+	tiles = {}
+	picked_ever = {}

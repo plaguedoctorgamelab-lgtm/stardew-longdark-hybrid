@@ -144,6 +144,8 @@ func new_game() -> void:
 	working = ""
 	cards = []
 	draws_today = {}
+	offers = []
+	lost_offer = -1
 	_defs = {}
 	_dirty = true
 	update(true)
@@ -163,35 +165,24 @@ func from_dict(d: Dictionary) -> void:
 	known = {}
 	order = []
 	_defs = {}
-	for e: Variant in d.get("jobs", []):
+	for e: Variant in d["jobs"]:
 		var st: Dictionary = (e as Dictionary).duplicate(true)
 		var k := str(st["key"])
 		if not _resolvable(st):
 			continue
-		for f in ["steps_done", "broken", "counts", "q", "base", "live"]:
-			if not st.has(f):
-				st[f] = {}
-		# JSON gives every number back as a float.
-		for f in ["day", "season", "year", "fin_day", "fin_season"]:
-			st[f] = int(st.get(f, -1))
-		for f in ["counts", "q", "base"]:
-			for kk: Variant in (st[f] as Dictionary).keys():
-				st[f][kk] = int(st[f][kk])
-		st["paid"] = bool(st.get("paid", false))
-		st["finished"] = bool(st.get("finished", false))
 		known[k] = st
 		order.append(k)
-	spots_done = _set_of(d.get("spots", []))
-	unlocks = _set_of(d.get("unlocks", []))
-	travel_open = _set_of(d.get("travel", []))
-	seen_landmarks = _set_of(d.get("seen", []))
-	noticed_seen = _set_of(d.get("noticed", []))
-	more_given = _set_of(d.get("more", []))
-	pinned = str(d.get("pinned", ""))
-	working = str(d.get("working", ""))
-	draws_today = (d.get("draws", {}) as Dictionary).duplicate()
-	offers = (d.get("offers", []) as Array).duplicate(true)
-	lost_offer = int(d.get("lost_offer", -1))
+	spots_done = _set_of(d["spots"])
+	unlocks = _set_of(d["unlocks"])
+	travel_open = _set_of(d["travel"])
+	seen_landmarks = _set_of(d["seen"])
+	noticed_seen = _set_of(d["noticed"])
+	more_given = _set_of(d["more"])
+	pinned = str(d["pinned"])
+	working = str(d["working"])
+	draws_today = (d["draws"] as Dictionary).duplicate()
+	offers = (d["offers"] as Array).duplicate(true)
+	lost_offer = int(d["lost_offer"])
 	cards = []
 	_dirty = true
 

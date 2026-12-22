@@ -821,7 +821,7 @@ func _continue() -> void:
 	session.save_path = last if last != "" else SaveSystem.slot_path(1)
 	var err := session.load_game()
 	if err != "":
-		title_note.text = session.content.text(err)
+		title_note.text = session.content.text(err, {"part": session.load_missing})
 		return
 	_begin()
 	_show_resume_card()

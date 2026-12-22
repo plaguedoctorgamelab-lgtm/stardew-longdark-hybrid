@@ -98,7 +98,26 @@ func spot(id: String) -> Vector2:
 
 
 func new_game() -> void:
-	from_dict({})
+	watched_phases = {}
+	wait_day = {}
+	laid = {}
+	deal = ""
+	deal_week = {}
+	traded = {}
+	lost = {}
+	lost_week = -1
+	post = {}
+	ledge_done = false
+	shadows_read = {}
+	shadow_target = {}
+	tune_pos = 0
+	tune_night = -1
+	tune_half = 0
+	seen_far = {}
+	paid_day = -1
+	_phase = ""
+	_last_minute = -1
+	_water = {}
 
 
 # --- conditions: the "far:" atoms ------------------------------------------------------------
@@ -1195,25 +1214,25 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	watched_phases = d.get("watched", {})
-	wait_day = d.get("wait_day", {})
-	laid = d.get("laid", {})
-	deal = str(d.get("deal", ""))
+	watched_phases = d["watched"]
+	wait_day = d["wait_day"]
+	laid = d["laid"]
+	deal = str(d["deal"])
 	deal_week = {}
-	for w: Variant in d.get("deal_week", []):
+	for w: Variant in d["deal_week"]:
 		deal_week[int(w)] = true
-	traded = d.get("traded", {})
-	lost = d.get("lost", {})
-	lost_week = int(d.get("lost_week", -1))
-	post = d.get("post", {})
-	ledge_done = bool(d.get("ledge", false))
-	shadows_read = d.get("shadows", {})
-	shadow_target = d.get("shadow_target", {})
-	tune_pos = int(d.get("tune_pos", 0))
-	tune_night = int(d.get("tune_night", -1))
-	tune_half = int(d.get("tune_half", 0))
-	seen_far = d.get("seen", {})
-	paid_day = int(d.get("paid_day", -1))
+	traded = d["traded"]
+	lost = d["lost"]
+	lost_week = int(d["lost_week"])
+	post = d["post"]
+	ledge_done = bool(d["ledge"])
+	shadows_read = d["shadows"]
+	shadow_target = d["shadow_target"]
+	tune_pos = int(d["tune_pos"])
+	tune_night = int(d["tune_night"])
+	tune_half = int(d["tune_half"])
+	seen_far = d["seen"]
+	paid_day = int(d["paid_day"])
 	_phase = ""
 	_last_minute = -1
 	_water = {}

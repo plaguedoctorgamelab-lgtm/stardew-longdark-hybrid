@@ -262,14 +262,27 @@ func to_dict() -> Dictionary:
 	return {"kind": kind, "name": name, "points": points, "petted": petted_day, "bowl": bowl_day, "offered": offered, "spare": spare}
 
 
+## No pet yet.
+func new_game() -> void:
+	kind = ""
+	name = ""
+	points = 0
+	petted_day = -1
+	bowl_day = -1
+	offered = false
+	spare = {}
+	along = false
+	pos = Vector2.INF
+
+
 func from_dict(d: Dictionary) -> void:
-	kind = str(d.get("kind", ""))
-	name = str(d.get("name", ""))
-	points = int(d.get("points", 0))
-	petted_day = int(d.get("petted", -1))
-	bowl_day = int(d.get("bowl", -1))
-	offered = bool(d.get("offered", false))
-	spare = d.get("spare", {})
+	kind = str(d["kind"])
+	name = str(d["name"])
+	points = int(d["points"])
+	petted_day = int(d["petted"])
+	bowl_day = int(d["bowl"])
+	offered = bool(d["offered"])
+	spare = d["spare"]
 	along = false
 	pos = Vector2.INF
 

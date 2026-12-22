@@ -266,29 +266,30 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	_clear_footprints()
 	_undo_diggings()
-	money.from_dict(d.get("money", {}))
+	money.from_dict(d["money"])
 	pads = {}
 	offered = {}
-	for id: Variant in d.get("offered", []):
+	for id: Variant in d["offered"]:
 		offered[str(id)] = true
 	oddballs_seen = {}
-	for k: String in d.get("oddballs_seen", {}):
+	for k: String in d["oddballs_seen"]:
 		oddballs_seen[k] = int(d["oddballs_seen"][k])
-	oddball_week = int(d.get("oddball_week", -1))
-	for id: String in d.get("pads", {}):
+	oddball_week = int(d["oddball_week"])
+	for id: String in d["pads"]:
 		var p: Dictionary = d["pads"][id]
-		pads[id] = {"state": str(p["state"]), "done": int(p.get("done", 0)), "clean": float(p.get("clean", 100.0))}
+		pads[id] = {"state": str(p["state"]), "done": int(p["done"]), "clean": float(p["clean"])}
 	things = {}
-	for k: String in d.get("things", {}):
+	for k: String in d["things"]:
 		var th: Dictionary = d["things"][k]
-		things[_tparse(k)] = {"id": str(th["id"]), "trash": int(th.get("trash", 0)), "lit": int(th.get("lit", 0)), "tipped": bool(th.get("tipped", false))}
+		things[_tparse(k)] = {"id": str(th["id"]), "trash": int(th["trash"]), "lit": int(th["lit"]), "tipped": bool(th["tipped"])}
 	litter = {}
-	for k: String in d.get("litter", {}):
+	for k: String in d["litter"]:
 		litter[_tparse(k)] = int(d["litter"][k])
 	parties = []
-	for c: Dictionary in d.get("parties", []):
+	for c: Dictionary in d["parties"]:
 		var p := c.duplicate(true)
 		p["pos"] = _v2(c["pos"])
+		p["wait"] = float(c["wait"])
 		var legs := []
 		for l: Dictionary in c["legs"]:
 			var lc := l.duplicate()
@@ -296,85 +297,69 @@ func from_dict(d: Dictionary) -> void:
 			legs.append(lc)
 		p["legs"] = legs
 		var rested := {}
-		for k: Variant in c.get("rested", []):
+		for k: Variant in c["rested"]:
 			rested[str(k)] = true
 		p["rested"] = rested
 		var seen := {}
-		for k: Variant in c.get("seen", []):
+		for k: Variant in c["seen"]:
 			seen[str(k)] = true
 		p["seen"] = seen
-		for k: String in ["id", "size", "leg", "mood", "trash", "nights", "guide", "picked"]:
-			p[k] = int(p.get(k, 0))
-		p["wait"] = float(p.get("wait", 0.0))
 		p["path"] = PackedVector2Array()
 		p["pi"] = 0
 		parties.append(p)
-	schedule = _ints(d.get("schedule", []), ["minute", "size", "nights"])
-	carry = _ints(d.get("carry", []), ["minute", "size", "nights"])
-	orders = (d.get("orders", []) as Array).duplicate(true)
+	schedule = (d["schedule"] as Array).duplicate(true)
+	carry = (d["carry"] as Array).duplicate(true)
+	orders = (d["orders"] as Array).duplicate(true)
 	shelf_waiting = []
-	for w: Array in d.get("shelf_waiting", []):
+	for w: Array in d["shelf_waiting"]:
 		shelf_waiting.append([str(w[0]), int(w[1])])
 	crates = {}
-	for site: String in d.get("crates", {}):
+	for site: String in d["crates"]:
 		crate(site).from_array(d["crates"][site])
-	deliver_to = str(d.get("deliver_to", ""))
-	rent_mode = str(d.get("rent_mode", "ranger"))
-	booked_day = int(d.get("booked_day", -1))
-	booked_by = str(d.get("booked_by", ""))
+	deliver_to = str(d["deliver_to"])
+	rent_mode = str(d["rent_mode"])
+	booked_day = int(d["booked_day"])
+	booked_by = str(d["booked_by"])
 	badgers = []
-	for c: Dictionary in d.get("badgers", []):
+	for c: Dictionary in d["badgers"]:
 		var b := c.duplicate()
 		b["tile"] = _v2i(c["tile"])
-		b["away_until"] = int(c.get("away_until", -1))
 		badgers.append(b)
 	mess_nights = {}
-	for k: String in d.get("mess_nights", {}):
+	for k: String in d["mess_nights"]:
 		mess_nights[k] = int(d["mess_nights"][k])
 	diggings = {}
-	for k: String in d.get("diggings", {}):
+	for k: String in d["diggings"]:
 		var t := _tparse(k)
 		diggings[t] = str(d["diggings"][k])
 		world.set_ground(t, "dug_earth")
-	staff = _ints(d.get("staff", []), ["from"])
-	board = (d.get("board", []) as Array).duplicate()
-	cards = _ints(d.get("cards", []), ["day"])
-	letters = _ints(d.get("letters", []), ["day"])
-	notes = _ints(d.get("notes", []), ["day"])
-	events = _ints(d.get("events", []), ["n"])
-	_reset_week()
-	var w: Dictionary = d.get("week", {})
-	for k: String in w:
-		week[k] = w[k]
-	for k: String in ["visitors", "mood_n", "badger_nights", "dirty_days", "bath_days"]:
-		week[k] = int(week[k])
+	staff = (d["staff"] as Array).duplicate(true)
+	board = (d["board"] as Array).duplicate()
+	cards = (d["cards"] as Array).duplicate(true)
+	letters = (d["letters"] as Array).duplicate(true)
+	notes = (d["notes"] as Array).duplicate(true)
+	events = (d["events"] as Array).duplicate(true)
+	week = (d["week"] as Dictionary).duplicate(true)
 	week["mood_sum"] = float(week["mood_sum"])
-	var fl := {}
-	for k: String in week["filthy"]:
-		fl[k] = int(week["filthy"][k])
-	week["filthy"] = fl
-	last_week_mood = float(d.get("last_week_mood", -1.0))
+	last_week_mood = float(d["last_week_mood"])
 	milestones = {}
-	for k: Variant in d.get("milestones", []):
+	for k: Variant in d["milestones"]:
 		milestones[str(k)] = true
 	lost = {}
-	var lo: Dictionary = d.get("lost", {})
+	var lo: Dictionary = d["lost"]
 	if not lo.is_empty():
 		lost = lo.duplicate()
 		lost["center"] = _v2(lo["center"])
 		lost["party"] = int(lo["party"])
-	sim_day = int(d.get("sim_day", today()))
-	sim_minute = float(d.get("sim_minute", clock.minute))
-	next_id = int(d.get("next_id", 1))
-	met_badger = bool(d.get("met_badger", false))
-	hints_used = (d.get("hints_used", []) as Array).duplicate()
-	for p: Dictionary in parties:
-		p["arrived"] = int(p.get("arrived", 0))
-		p["look"] = int(p.get("look", 0))
+	sim_day = int(d["sim_day"])
+	sim_minute = float(d["sim_minute"])
+	next_id = int(d["next_id"])
+	met_badger = bool(d["met_badger"])
+	hints_used = (d["hints_used"] as Array).duplicate()
 	raid_today = {}
-	for k: Variant in d.get("raid_today", []):
+	for k: Variant in d["raid_today"]:
 		raid_today[str(k)] = true
-	gift_shelf.from_array(d.get("gift_shelf", []))
+	gift_shelf.from_array(d["gift_shelf"])
 	morning_lines = []
 	_apply_footprints()
 	_seed_rng()
@@ -389,19 +374,6 @@ func after_load() -> void:
 		_replan_path(p)
 	money.mark_changed()
 	changed.emit()
-
-
-## A copy of a list of records with the named fields made whole numbers again
-## (a save file stores every number the same way).
-static func _ints(rows: Variant, keys: Array) -> Array:
-	var out := []
-	for r: Dictionary in rows:
-		var c := r.duplicate(true)
-		for k: String in keys:
-			if c.has(k):
-				c[k] = int(c[k])
-		out.append(c)
-	return out
 
 
 # --- places: the gate and the sites ----------------------------------------------

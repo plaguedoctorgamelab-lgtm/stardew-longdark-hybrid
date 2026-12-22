@@ -134,11 +134,11 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for slot: String in (d.get("worn", {}) as Dictionary):
+	for slot: String in (d["worn"] as Dictionary):
 		var id := str(d["worn"][slot])
 		if is_clothing(id) and str(row(id)["slot"]) == slot:
 			worn[slot] = id
-	for id: Variant in (d.get("spare", []) as Array):
+	for id: Variant in (d["spare"] as Array):
 		if is_clothing(str(id)):
 			spare.append(str(id))
-	coat_before = str(d.get("coat_before", ""))
+	coat_before = str(d["coat_before"])

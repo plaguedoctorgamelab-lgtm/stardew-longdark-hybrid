@@ -1388,86 +1388,58 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	var g := s()
 	_rng.seed = g.seed_value + 7 + g.clock.absolute_day()
-	mode = str(d.get("mode", "job"))
-	if not mode in MODES:
-		mode = "job"
-	pending_mode = str(d.get("pending_mode", ""))
-	usual_day_off = int(d.get("usual_day_off", tuning.integer("wellbeing.default_day_off")))
-	week_choice = int(d.get("week_choice", -1))
-	favorite_season = int(d.get("favorite_season", -1))
-	off_day = int(d.get("off_day", -1))
-	week_start = int(d.get("week_start", g.clock.absolute_day() - g.clock.weekday()))
-	started_day = int(d.get("started_day", 0))
-	switched_on = bool(d.get("switched_on", false))
+	mode = str(d["mode"])
+	pending_mode = str(d["pending_mode"])
+	usual_day_off = int(d["usual_day_off"])
+	week_choice = int(d["week_choice"])
+	favorite_season = int(d["favorite_season"])
+	off_day = int(d["off_day"])
+	week_start = int(d["week_start"])
+	started_day = int(d["started_day"])
+	switched_on = bool(d["switched_on"])
 	switched_off = false
-	intention = str(d.get("intention", ""))
-	weekly_due = bool(d.get("weekly_due", false))
+	intention = str(d["intention"])
+	weekly_due = bool(d["weekly_due"])
 	weeks_shown = {}
-	for k: Variant in d.get("weeks_shown", []):
+	for k: Variant in d["weeks_shown"]:
 		weeks_shown[int(k)] = true
-	days = []
-	for e: Dictionary in d.get("days", []):
-		days.append(_int_keys(e))
-	today = _fresh_today()
-	today.merge(d.get("today", {}), true)
-	for k: String in ["steps", "chilled", "town_steps", "exercise"]:
-		today[k] = int(today[k])
-	today["pleasures"] = _int_values(today["pleasures"])
-	today["contacts"] = _int_values(today["contacts"])
-	today["meals"] = (today["meals"] as Dictionary).duplicate()
+	days = (d["days"] as Array).duplicate(true)
+	today = (d["today"] as Dictionary).duplicate(true)
+	for day: Dictionary in [today] + days.map(func(e: Dictionary) -> Dictionary: return e["f"]):
+		day["worked"] = float(day["worked"])
+		day["nature"] = float(day["nature"])
 	values = {}
 	for th: String in THREADS:
-		values[th] = float((d.get("values", {}) as Dictionary).get(th, tuning.num("wellbeing.start_level")))
-	face = str(d.get("face", face_for(_mean())))
+		values[th] = float(d["values"][th])
+	face = str(d["face"])
 	mean_history = []
-	for e: Array in d.get("mean_history", []):
+	for e: Array in d["mean_history"]:
 		mean_history.append([int(e[0]), float(e[1])])
-	pending_sleep = (d.get("pending_sleep", {}) as Dictionary).duplicate()
+	pending_sleep = (d["pending_sleep"] as Dictionary).duplicate()
 	bedtimes = []
-	for b: Variant in d.get("bedtimes", []):
+	for b: Variant in d["bedtimes"]:
 		bedtimes.append(int(b))
-	fresh_left = float(d.get("fresh_left", 0.0))
-	work_carry = float(d.get("work_carry", 0.0))
+	fresh_left = float(d["fresh_left"])
+	work_carry = float(d["work_carry"])
 	lines_used = {}
-	for k: String in d.get("lines_used", {}):
+	for k: String in d["lines_used"]:
 		lines_used[k] = int(d["lines_used"][k])
 	quotes_used = {}
-	for k: String in d.get("quotes_used", {}):
+	for k: String in d["quotes_used"]:
 		quotes_used[k] = int(d["quotes_used"][k])
-	fed_until = int(d.get("fed_until", -1))
-	low_streak = int(d.get("low_streak", 0))
-	warned = int(d.get("warned", 0))
-	slow_day = int(d.get("slow_day", -99))
-	extra_off = int(d.get("extra_off", -1))
-	days_off_taken = int(d.get("days_off_taken", 0))
-	days_off_year = int(d.get("days_off_year", 0))
-	_year_of_days = int(d.get("year_of_days", 1))
+	fed_until = int(d["fed_until"])
+	low_streak = int(d["low_streak"])
+	warned = int(d["warned"])
+	slow_day = int(d["slow_day"])
+	extra_off = int(d["extra_off"])
+	days_off_taken = int(d["days_off_taken"])
+	days_off_year = int(d["days_off_year"])
+	_year_of_days = int(d["year_of_days"])
 
 
 ## The energy limit Body gives, told to Needs (once a save is all in).
 func apply_cap() -> void:
 	s().needs.set_cap_mult(energy_mult())
-
-
-func _int_keys(e: Dictionary) -> Dictionary:
-	var out := e.duplicate(true)
-	out["abs"] = int(out["abs"])
-	var f: Dictionary = out.get("f", {})
-	for k: String in ["steps", "chilled", "town_steps", "meal_n", "exercise"]:
-		if f.has(k):
-			f[k] = int(f[k])
-	if f.has("pleasures"):
-		f["pleasures"] = _int_values(f["pleasures"])
-	if f.has("contacts"):
-		f["contacts"] = _int_values(f["contacts"])
-	return out
-
-
-func _int_values(d: Dictionary) -> Dictionary:
-	var out := {}
-	for k: String in d:
-		out[k] = int(d[k])
-	return out
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

@@ -59,12 +59,12 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	on = bool(d.get("on", false))
-	park_name = str(d.get("park_name", ""))
-	night_seen = bool(d.get("night_seen", false))
-	held = (d.get("held", []) as Array).duplicate()
+	on = bool(d["on"])
+	park_name = str(d["park_name"])
+	night_seen = bool(d["night_seen"])
+	held = (d["held"] as Array).duplicate()
 	hints = {}
-	for h: Variant in d.get("hints", []):
+	for h: Variant in d["hints"]:
 		hints[str(h)] = true
 	apply_name()
 

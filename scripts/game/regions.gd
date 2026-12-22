@@ -81,7 +81,19 @@ func today() -> int:
 
 
 func new_game() -> void:
-	from_dict({})
+	reached = {}
+	cart_bed.clear()
+	canoe_bag.clear()
+	railcar_bed.clear()
+	supply_week = -1
+	hide_day = -1
+	hum_order = []
+	hum_next = 0
+	tarn_night = -1
+	sap_days = {}
+	boil_day = -1
+	report_day = -1
+	reported = {}
 
 
 # --- the areas --------------------------------------------------------------------------------
@@ -739,23 +751,23 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	reached = (d.get("reached", {}) as Dictionary).duplicate()
+	reached = (d["reached"] as Dictionary).duplicate()
 	cart_bed.clear()
 	canoe_bag.clear()
-	cart_bed.from_array(d.get("cart", []))
-	canoe_bag.from_array(d.get("canoe", []))
+	cart_bed.from_array(d["cart"])
+	canoe_bag.from_array(d["canoe"])
 	railcar_bed.clear()
-	railcar_bed.from_array(d.get("railcar", []))
-	supply_week = int(d.get("supply_week", -1))
-	hide_day = int(d.get("hide_day", -1))
-	hum_order = (d.get("hum_order", []) as Array).duplicate()
-	hum_next = int(d.get("hum_next", 0))
-	tarn_night = int(d.get("tarn_night", -1))
-	sap_days = (d.get("sap_days", {}) as Dictionary).duplicate()
-	boil_day = int(d.get("boil_day", -1))
-	report_day = int(d.get("report_day", -1))
+	railcar_bed.from_array(d["railcar"])
+	supply_week = int(d["supply_week"])
+	hide_day = int(d["hide_day"])
+	hum_order = (d["hum_order"] as Array).duplicate()
+	hum_next = int(d["hum_next"])
+	tarn_night = int(d["tarn_night"])
+	sap_days = (d["sap_days"] as Dictionary).duplicate()
+	boil_day = int(d["boil_day"])
+	report_day = int(d["report_day"])
 	reported = {}
-	for k: Variant in d.get("reported", []):
+	for k: Variant in d["reported"]:
 		reported[str(k)] = true
 
 

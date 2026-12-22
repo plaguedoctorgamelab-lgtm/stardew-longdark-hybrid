@@ -327,7 +327,8 @@ func from_dict(_d: Dictionary) -> void:
 
 
 func new_game() -> void:
-	from_dict({})
+	end()
+	balloons = []
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

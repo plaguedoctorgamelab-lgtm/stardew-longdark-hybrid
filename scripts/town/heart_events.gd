@@ -306,20 +306,24 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	seen = {}
-	for k: String in d.get("seen", {}):
+	for k: String in d["seen"]:
 		seen[k] = int(d["seen"][k])
 	dating = {}
-	for k: Variant in d.get("dating", []):
+	for k: Variant in d["dating"]:
 		dating[str(k)] = true
 	mail_gifts = []
-	for e: Variant in d.get("mail", []):
+	for e: Variant in d["mail"]:
 		mail_gifts.append([str((e as Array)[0]), str((e as Array)[1])])
 	playing = ""
 	cast = {}
 
 
 func new_game() -> void:
-	from_dict({})
+	seen = {}
+	dating = {}
+	mail_gifts = []
+	playing = ""
+	cast = {}
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

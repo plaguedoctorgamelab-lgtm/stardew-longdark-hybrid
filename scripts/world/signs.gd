@@ -289,10 +289,15 @@ func to_dict() -> Dictionary:
 	return {"placed": placed.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, placed[t]["item"], placed[t]["place"]])}
 
 
+## No signs up.
+func new_game() -> void:
+	clear_all()
+
+
 ## The signs and markers from a save, in place of any standing now.
 func from_dict(d: Dictionary) -> void:
 	clear_all()
-	for e: Array in d.get("placed", []):
+	for e: Array in d["placed"]:
 		var t := Vector2i(int(e[0]), int(e[1]))
 		placed[t] = {"item": str(e[2]), "place": str(e[3])}
 		g.land_changed_at(t)

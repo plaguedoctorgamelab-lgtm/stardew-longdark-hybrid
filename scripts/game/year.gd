@@ -61,7 +61,25 @@ func today() -> int:
 
 
 func new_game() -> void:
-	from_dict({})
+	pages = {}
+	clues = {}
+	done = {}
+	thermos_day = -1
+	lamp_placed = false
+	answered_day = -1
+	wandered = {}
+	wander_week = -1
+	sign_clue_n = 0
+	nights = []
+	wisp_lanterns = {}
+	status = 0
+	status_day = {}
+	best = {}
+	reviews = {}
+	moods = []
+	litter_days = []
+	camp_nights = []
+	_last_mood = -2.0
 
 
 # --- the last ranger: journal pages ------------------------------------------------------
@@ -1082,47 +1100,28 @@ func to_dict() -> Dictionary:
 		"reviews": reviews, "moods": moods, "litter_days": litter_days, "camp_nights": camp_nights, "last_mood": _last_mood}
 
 
-## Numbers come back from a save's JSON as floats: whole ones are ints again.
-static func _whole(v: Variant) -> Variant:
-	if v is float and is_equal_approx(v, roundf(v)):
-		return int(v)
-	if v is Dictionary:
-		var out := {}
-		for k: Variant in v:
-			out[k] = _whole(v[k])
-		return out
-	if v is Array:
-		var out: Array = []
-		for x: Variant in v:
-			out.append(_whole(x))
-		return out
-	return v
-
-
-func from_dict(dd: Dictionary) -> void:
-	var moods_in: Array = dd.get("moods", [])
-	var d: Dictionary = _whole(dd)
-	pages = d.get("pages", {})
-	clues = d.get("clues", {})
-	done = d.get("done", {})
-	thermos_day = int(d.get("thermos_day", -1))
-	lamp_placed = bool(d.get("lamp", false))
-	answered_day = int(d.get("answered_day", -1))
-	wandered = d.get("wandered", {})
-	wander_week = int(d.get("wander_week", -1))
-	sign_clue_n = int(d.get("sign_clue_n", 0))
-	nights = d.get("nights", [])
-	wisp_lanterns = d.get("wisp_lanterns", {})
-	status = int(d.get("status", 0))
-	status_day = d.get("status_day", {})
-	best = d.get("best", {})
-	reviews = d.get("reviews", {})
+func from_dict(d: Dictionary) -> void:
+	pages = d["pages"]
+	clues = d["clues"]
+	done = d["done"]
+	thermos_day = int(d["thermos_day"])
+	lamp_placed = bool(d["lamp"])
+	answered_day = int(d["answered_day"])
+	wandered = d["wandered"]
+	wander_week = int(d["wander_week"])
+	sign_clue_n = int(d["sign_clue_n"])
+	nights = d["nights"]
+	wisp_lanterns = d["wisp_lanterns"]
+	status = int(d["status"])
+	status_day = d["status_day"]
+	best = d["best"]
+	reviews = d["reviews"]
 	moods = []
-	for m: Variant in moods_in:
+	for m: Variant in d["moods"]:
 		moods.append(float(m))
-	litter_days = d.get("litter_days", [])
-	camp_nights = d.get("camp_nights", [])
-	_last_mood = float(dd.get("last_mood", -2.0))
+	litter_days = d["litter_days"]
+	camp_nights = d["camp_nights"]
+	_last_mood = float(d["last_mood"])
 
 
 ## The answers this owner gives to what the game asks (O3c piece c2: each

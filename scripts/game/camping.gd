@@ -143,14 +143,19 @@ func camp_sleep() -> void:
 		g.rest._tell_morning(woke)
 
 
-## The camp from a save ({} for none, as in a new game).
+## No camp.
+func new_game() -> void:
+	camp = {}
+
+
+## The camp from a save ({} for none).
 func from_dict(d: Dictionary) -> void:
-	var c: Dictionary = d.get("camp", {})
+	var c: Dictionary = d["camp"]
 	camp = {} if c.is_empty() else {
 		"bed": Vector2i(int(c["bed"][0]), int(c["bed"][1])),
 		"fire": Vector2i(int(c["fire"][0]), int(c["fire"][1])),
 		"fire_minutes": int(c["fire_minutes"]),
-		"ember": bool(c.get("ember", false)),
+		"ember": bool(c["ember"]),
 	}
 
 

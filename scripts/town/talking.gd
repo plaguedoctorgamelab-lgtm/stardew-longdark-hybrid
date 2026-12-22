@@ -597,29 +597,38 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	for f in ["topics", "stories"]:
 		var m := {}
-		for k: String in d.get(f, {}):
+		for k: String in d[f]:
 			m[k] = int(d[f][k])
 		set(f, m)
-	news = (d.get("news", []) as Array).duplicate(true)
-	for n: Dictionary in news:
-		n["day"] = int(n["day"])
-	circles = (d.get("circles", {}) as Dictionary).duplicate(true)
-	narrowed = (d.get("narrowed", {}) as Dictionary).duplicate(true)
-	gazettes = (d.get("gazettes", []) as Array).duplicate(true)
-	gazette_unread = bool(d.get("gazette_unread", false))
-	week_deeds = (d.get("week_deeds", []) as Array).duplicate(true)
-	var vw: Dictionary = d.get("visitors_week", {})
-	visitors_week = {"waves": int(vw.get("waves", 0)), "good": int(vw.get("good", 0))}
+	news = (d["news"] as Array).duplicate(true)
+	circles = (d["circles"] as Dictionary).duplicate(true)
+	narrowed = (d["narrowed"] as Dictionary).duplicate(true)
+	gazettes = (d["gazettes"] as Array).duplicate(true)
+	gazette_unread = bool(d["gazette_unread"])
+	week_deeds = (d["week_deeds"] as Array).duplicate(true)
+	visitors_week = (d["visitors_week"] as Dictionary).duplicate()
 	party_q = {}
 	first_snow = {}
-	for k: String in d.get("first_snow", {}):
+	for k: String in d["first_snow"]:
 		first_snow[k] = int(d["first_snow"][k])
-	meet_from_dict(d.get("meet", {}))
-	slow_from_dict(d.get("slow", {}))
+	meet_from_dict(d["meet"])
+	slow_from_dict(d["slow"])
 
 
 func new_game() -> void:
-	from_dict({})
+	topics = {}
+	stories = {}
+	news = []
+	circles = {}
+	narrowed = {}
+	gazettes = []
+	gazette_unread = false
+	week_deeds = []
+	visitors_week = {"waves": 0, "good": 0}
+	party_q = {}
+	first_snow = {}
+	_new_meetings()
+	_new_slow_time()
 
 
 ## The Gazette in the mailbox is taken: true if there was an unread one.
@@ -896,13 +905,23 @@ func meet_to_dict() -> Dictionary:
 	return {"call_name": call_name.duplicate(), "tokens": tokens.keys(), "welcomed": welcomed, "whos_who": whos_who}
 
 
-func meet_from_dict(d: Dictionary) -> void:
-	call_name = (d.get("call_name", {}) as Dictionary).duplicate()
+## Nobody met yet, and the welcome still to come.
+func _new_meetings() -> void:
+	call_name = {}
 	tokens = {}
-	for k: Variant in d.get("tokens", []):
+	welcomed = false
+	whos_who = false
+	intro = {}
+	welcome_due = ""
+
+
+func meet_from_dict(d: Dictionary) -> void:
+	call_name = (d["call_name"] as Dictionary).duplicate()
+	tokens = {}
+	for k: Variant in d["tokens"]:
 		tokens[str(k)] = true
-	welcomed = bool(d.get("welcomed", false))
-	whos_who = bool(d.get("whos_who", false))
+	welcomed = bool(d["welcomed"])
+	whos_who = bool(d["whos_who"])
 	intro = {}
 	welcome_due = ""
 
@@ -1321,27 +1340,39 @@ func slow_to_dict() -> Dictionary:
 		"hour_called": hour_called, "said_missed_hour": said_missed_hour, "thanked": thanked.keys()}
 
 
+## No plans, trips, cards or radio calls yet.
+func _new_slow_time() -> void:
+	spent = {}
+	missed = {}
+	trip = {}
+	pinned = {}
+	in_drawer = {}
+	cards_sent = 0
+	hour_heard = -1
+	hour_called = -1
+	said_missed_hour = -1
+	thanked = {}
+	scene = {}
+
+
 func slow_from_dict(d: Dictionary) -> void:
 	spent = {}
-	for k: String in d.get("spent", {}):
+	for k: String in d["spent"]:
 		spent[k] = int(d["spent"][k])
 	missed = {}
-	for k: Variant in d.get("missed", []):
+	for k: Variant in d["missed"]:
 		missed[str(k)] = true
-	trip = (d.get("trip", {}) as Dictionary).duplicate(true)
-	if not trip.is_empty():
-		trip["crumbs"] = []
-		trip["day"] = int(trip.get("day", -1))
-	pinned = (d.get("pinned", {}) as Dictionary).duplicate(true)
+	trip = (d["trip"] as Dictionary).duplicate(true)
+	pinned = (d["pinned"] as Dictionary).duplicate(true)
 	in_drawer = {}
-	for k: String in d.get("in_drawer", {}):
+	for k: String in d["in_drawer"]:
 		in_drawer[k] = int(d["in_drawer"][k])
-	cards_sent = int(d.get("cards_sent", 0))
-	hour_heard = int(d.get("hour_heard", -1))
-	hour_called = int(d.get("hour_called", -1))
-	said_missed_hour = int(d.get("said_missed_hour", -1))
+	cards_sent = int(d["cards_sent"])
+	hour_heard = int(d["hour_heard"])
+	hour_called = int(d["hour_called"])
+	said_missed_hour = int(d["said_missed_hour"])
 	thanked = {}
-	for k: Variant in d.get("thanked", []):
+	for k: Variant in d["thanked"]:
 		thanked[str(k)] = true
 	scene = {}
 

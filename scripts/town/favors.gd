@@ -721,29 +721,36 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	board = (d.get("board", []) as Array).duplicate(true)
+	board = (d["board"] as Array).duplicate(true)
 	declined = {}
-	for k: String in d.get("declined", {}):
+	for k: String in d["declined"]:
 		declined[k] = int(d["declined"][k])
 	mailbox = []
-	for id: Variant in d.get("mailbox", []):
+	for id: Variant in d["mailbox"]:
 		mailbox.append(str(id))
 	mailed = {}
-	for id: Variant in d.get("mailed", []):
+	for id: Variant in d["mailed"]:
 		mailed[str(id)] = true
 	lost = {}
-	for k: String in d.get("lost", {}):
+	for k: String in d["lost"]:
 		var e: Dictionary = d["lost"][k]
 		lost[k] = {"item": str(e["item"]), "x": int(e["x"]), "y": int(e["y"]), "cx": float(e["cx"]), "cy": float(e["cy"]), "found": bool(e["found"])}
-	taken_down = (d.get("taken_down", {}) as Dictionary).duplicate(true)
-	cubby_key = bool(d.get("cubby_key", false))
+	taken_down = (d["taken_down"] as Dictionary).duplicate(true)
+	cubby_key = bool(d["cubby_key"])
 	down_day = {}
-	for k: String in d.get("down_day", {}):
+	for k: String in d["down_day"]:
 		down_day[k] = int(d["down_day"][k])
 
 
 func new_game() -> void:
-	from_dict({})
+	board = []
+	declined = {}
+	mailbox = []
+	mailed = {}
+	lost = {}
+	taken_down = {}
+	cubby_key = false
+	down_day = {}
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

@@ -554,25 +554,34 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	level = int(d.get("level", 0))
-	building = str(d.get("building", ""))
-	done_day = int(d.get("done_day", -1))
+	level = int(d["level"])
+	building = str(d["building"])
+	done_day = int(d["done_day"])
 	placed = []
-	for p: Variant in d.get("placed", []):
+	for p: Variant in d["placed"]:
 		var pd: Dictionary = p
 		if content.has("furniture", str(pd["item"])):
 			placed.append({"id": str(pd["id"]), "item": str(pd["item"]), "pos": [int(pd["pos"][0]), int(pd["pos"][1])]})
 	moved = {}
-	for k: String in d.get("moved", {}):
+	for k: String in d["moved"]:
 		moved[k] = [int(d["moved"][k][0]), int(d["moved"][k][1])]
-	wall = str(d.get("wall", ""))
-	floor_item = str(d.get("floor", ""))
-	pantry.from_array(d.get("pantry", []))
-	_next_id = int(d.get("next_id", placed.size() + 1))
+	wall = str(d["wall"])
+	floor_item = str(d["floor"])
+	pantry.from_array(d["pantry"])
+	_next_id = int(d["next_id"])
 	carrying = {}
 	apply()
 
 
 func new_game() -> void:
 	pantry.clear()
-	from_dict({})
+	level = 0
+	building = ""
+	done_day = -1
+	placed = []
+	moved = {}
+	wall = ""
+	floor_item = ""
+	_next_id = 1
+	carrying = {}
+	apply()

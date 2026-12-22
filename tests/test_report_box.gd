@@ -14,7 +14,7 @@ func test_state_says_when_and_where(t: TestCase) -> void:
 	t.equal(st["tile"], "%d, %d" % [floori(s.place.park_pos().x), floori(s.place.park_pos().y)], "the tile")
 	t.check(st["jobs"] is Array, "the jobs")
 	var save: Dictionary = st["save"]
-	for k: String in SaveSystem.REQUIRED_KEYS:
+	for k: String in s.to_dict():
 		t.check(save.has(k), "the save has " + k)
 	t.check(JSON.stringify(st) != "", "it goes as JSON")
 

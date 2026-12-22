@@ -404,22 +404,16 @@ func new_game(new_seed: int = -1) -> void:
 	clock.set_minute(tuning.integer("time.day_start_minute"))
 	weather.new_game(seed_value, clock.absolute_day())
 	needs.refill()
-	crafting.from_dict({})
+	crafting.new_game()
 	# Mapping needs only the map and compass (tracker #76: no pencil).
 	for item in ["hammer", "lantern", "map", "compass"]:
 		backpack.add(item)
-	structures.place_found_supplies(seed_value)
-	structures.restock_shelves()
-	for n: String in ["wildlife", "pet", "creatures"]:
-		(get(n) as Object).call("from_dict", {})
-	_start(["vehicles", "far", "year", "regions"])
-	areas.from_dict({})
+	structures.new_game(seed_value)
+	_start(["wildlife", "pet", "creatures", "vehicles", "far", "year", "regions", "areas"])
 	set_ranger_name("")
 	_new_ranger()
 	_new_land()
-	_start(["gate_camp", "food", "park"])
-	travel.from_dict({})
-	ground.from_dict({})
+	_start(["gate_camp", "food", "park", "travel", "ground"])
 	weather.check_change(clock.minute)
 	_start(["first", "jobs", "favors", "talking", "convo", "ledger", "weird", "quill",
 		"archive", "town", "shops", "mb", "wardrobe"])
@@ -453,18 +447,18 @@ func _new_ranger() -> void:
 ## A new game's land and the ranger's outdoor things: nothing felled, found,
 ## known or set down yet.
 func _new_land() -> void:
-	camping.from_dict({})
+	camping.new_game()
 	rumors = {}
 	notes_read = {}
-	sites.from_dict({})
-	finds.from_dict({})
+	sites.new_game()
+	finds.new_game()
 	forage.start(seed_value)
 	skills.reset()
 	pending_wake = []
 	wake_offer = false
 	forage.calm_sensing()
-	land.from_dict({})
-	signs.from_dict({})
+	land.new_game()
+	signs.new_game()
 	finds._apply_seasons()
 	sites.reach_changed()
 
@@ -537,11 +531,12 @@ func _own_from_dict(d: Dictionary) -> void:
 
 ## Loads a save: each owner its own block and nothing else, with nothing
 ## announced. What needs every block in comes after, in _after_load.
-func from_dict(d: Dictionary) -> void:
+func from_dict(save: Dictionary) -> void:
+	var d: Dictionary = SaveSystem.whole(save)
 	_loading = true
 	_own_from_dict(d["session"])
 	for block: String in LOAD_ORDER:
-		(get(LOAD_ORDER[block]) as Object).call("from_dict", d.get(block, {}))
+		(get(LOAD_ORDER[block]) as Object).call("from_dict", d[block])
 	_loading = false
 	_after_load()
 
@@ -589,9 +584,13 @@ func save_game() -> bool:
 	return ok
 
 
+var load_missing: String = ""    # the part the last save read did not have ("clock.day")
+
+
 ## Loads the save. Returns "" on success or the text id of the problem.
 func load_game() -> String:
-	var res := SaveSystem.read(save_path)
+	var res := SaveSystem.read(save_path, to_dict())
+	load_missing = str(res["missing"])
 	if not res["ok"]:
 		return res["error"]
 	from_dict(res["data"])

@@ -106,11 +106,11 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	wallet = int(d.get("wallet", 0))
-	opening = int(d.get("opening", wallet))
-	earned = int(d.get("earned", 0))
+	wallet = int(d["wallet"])
+	opening = int(d["opening"])
+	earned = int(d["earned"])
 	days = {}
-	for k: String in d.get("days", {}):
+	for k: String in d["days"]:
 		var row := {}
 		for src: String in d["days"][k]:
 			row[src] = int(d["days"][k][src])

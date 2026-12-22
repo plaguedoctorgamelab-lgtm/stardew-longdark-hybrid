@@ -439,14 +439,21 @@ func owned_anywhere(item: String) -> int:
 	return n
 
 
-## The sites found and opened, from a save's sites block ({} for a new game).
+## No site found.
+func new_game() -> void:
+	sites_found = {}
+	sites_open = {}
+	site_overrides = {}
+
+
+## The sites found and opened, from a save's sites block.
 func from_dict(sd: Dictionary) -> void:
 	sites_found = {}
 	sites_open = {}
 	site_overrides = {}
-	for id: String in sd.get("found", []):
+	for id: String in sd["found"]:
 		sites_found[id] = true
-	for id: String in sd.get("open", []):
+	for id: String in sd["open"]:
 		sites_open[id] = true
 
 

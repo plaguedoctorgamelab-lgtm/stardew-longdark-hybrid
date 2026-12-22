@@ -134,10 +134,15 @@ func _drop_empty() -> void:
 			piles.erase(t)
 
 
-## The piles from a save ({} for a new game).
+## Nothing lies on the ground.
+func new_game() -> void:
+	piles = {}
+
+
+## The piles from a save.
 func from_dict(d: Dictionary) -> void:
 	piles = {}
-	for e: Array in d.get("piles", []):
+	for e: Array in d["piles"]:
 		var inv := Inventory.new(content, tuning.integer("storage.pile_slots"))
 		inv.from_array(e[2])
 		piles[Vector2i(int(e[0]), int(e[1]))] = inv

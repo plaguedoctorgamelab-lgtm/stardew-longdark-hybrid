@@ -455,9 +455,9 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	boost_until = int(d.get("boost_until", -1))
+	boost_until = int(d["boost_until"])
 	books_read = {}
-	for id: Variant in d.get("books_read", []):
+	for id: Variant in d["books_read"]:
 		books_read[str(id)] = true
 
 

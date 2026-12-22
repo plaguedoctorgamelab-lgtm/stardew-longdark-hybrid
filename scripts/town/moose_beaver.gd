@@ -262,18 +262,18 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for k: String in d.get("late_orders", {}):
+	for k: String in d["late_orders"]:
 		late_orders[k] = int(d["late_orders"][k])
-	for k: Variant in d.get("late_nights", []):
+	for k: Variant in d["late_nights"]:
 		late_nights[int(k)] = true
-	for k: String in d.get("gifts", {}):
+	for k: String in d["gifts"]:
 		gifts[k] = int(d["gifts"][k])
-	gift_day = int(d.get("gift_day", -1))
-	for k: Variant in d.get("sets_said", []):
+	gift_day = int(d["gift_day"])
+	for k: Variant in d["sets_said"]:
 		sets_said[str(k)] = true
-	shelf_given = bool(d.get("shelf_given", false))
-	tips = int(d.get("tips", 0))
-	talks = int(d.get("talks", 0))
+	shelf_given = bool(d["shelf_given"])
+	tips = int(d["tips"])
+	talks = int(d["talks"])
 
 
 func new_game() -> void:

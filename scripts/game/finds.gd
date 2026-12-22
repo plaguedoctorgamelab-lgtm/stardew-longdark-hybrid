@@ -116,10 +116,15 @@ func berry_spot() -> Vector2i:
 	return Vector2i(int(p[0]), int(p[1]))
 
 
-## The finds noticed, from a save ([] for a new game).
+## Nothing noticed.
+func new_game() -> void:
+	finds_found = {}
+
+
+## The finds noticed, from a save.
 func from_dict(d: Dictionary) -> void:
 	finds_found = {}
-	for id: Variant in d.get("found", []):
+	for id: Variant in d["found"]:
 		finds_found[str(id)] = true
 
 

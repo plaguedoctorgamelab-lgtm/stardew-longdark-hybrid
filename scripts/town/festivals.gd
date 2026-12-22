@@ -500,16 +500,18 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	attended = {}
-	for k: Variant in d.get("attended", []):
+	for k: Variant in d["attended"]:
 		attended[str(k)] = true
 	joined = {}
-	for k: Variant in d.get("joined", []):
+	for k: Variant in d["joined"]:
 		joined[str(k)] = true
-	active = str(d.get("active", ""))
+	active = str(d["active"])
 
 
 func new_game() -> void:
-	from_dict({})
+	attended = {}
+	joined = {}
+	active = ""
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

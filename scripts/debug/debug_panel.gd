@@ -489,7 +489,7 @@ static func load_test_failure(g: GameSession) -> String:
 	var p := newest_failure()
 	if p == "":
 		return "No test failure saved."
-	var res := SaveSystem.read(p)
+	var res := SaveSystem.read(p, g.to_dict())
 	if not res["ok"]:
 		return "Couldn't load %s: %s" % [p, res["error"]]
 	g.from_dict(res["data"])

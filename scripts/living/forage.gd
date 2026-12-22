@@ -313,16 +313,16 @@ func from_dict(d: Dictionary) -> void:
 	wet_days.clear()
 	forced.clear()
 	_choose_magic()
-	for e: Array in d.get("picked", []):
+	for e: Array in d["picked"]:
 		picked[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
-	for e: Array in d.get("objects", []):
+	for e: Array in d["objects"]:
 		var t := Vector2i(int(e[0]), int(e[1]))
 		if not obj_picked.has(t):
 			obj_picked[t] = {}
 		obj_picked[t][str(e[2])] = int(e[3])
-	for e: Array in d.get("dug", []):
+	for e: Array in d["dug"]:
 		dug[Vector2i(int(e[0]), int(e[1]))] = true
-	for v: Variant in d.get("wet", []):
+	for v: Variant in d["wet"]:
 		wet_days[int(v)] = true
 	calm_sensing()
 

@@ -1212,43 +1212,68 @@ func to_dict() -> Dictionary:
 		"heard": heard, "bell": bell_hung, "five": five_seen, "gift_week": gift_week, "spare_waiting": spare_waiting}
 
 
-func from_dict(d: Dictionary) -> void:
-	points = d.get("points", {})
-	fed_day = d.get("fed", {})
-	near_day = d.get("near", {})
-	bolted_day = d.get("bolted", {})
-	tastes = d.get("tastes", {})
-	choice = d.get("choice", {})
-	choice_turn = d.get("choice_turn", {})
-	mischief = d.get("mischief", {})
-	peace = d.get("peace", {})
-	deal_place = str(d.get("deal_place", ""))
-	terms = str(d.get("terms", ""))
+## No creature has met the ranger yet.
+func new_game() -> void:
+	points = {}
+	fed_day = {}
+	near_day = {}
+	bolted_day = {}
+	tastes = {}
+	choice = {}
+	choice_turn = {}
+	mischief = {}
+	peace = {}
+	deal_place = ""
+	terms = ""
 	offered_week = {}
-	for w: Variant in d.get("offered", []):
-		offered_week[int(w)] = true
 	burrows = []
-	for p: Array in d.get("burrows", []):
-		burrows.append(Vector2i(int(p[0]), int(p[1])))
 	filled = {}
-	for p: Array in d.get("filled", []):
-		filled[Vector2i(int(p[0]), int(p[1]))] = true
-	trail_laid = int(d.get("trail", 0))
-	trail_day = int(d.get("trail_day", -1))
-	heard = d.get("heard", {})
-	bell_hung = bool(d.get("bell", false))
-	five_seen = d.get("five", {})
-	gift_week = d.get("gift_week", {})
-	spare_waiting = bool(d.get("spare_waiting", false))
+	trail_laid = 0
+	trail_day = -1
+	heard = {}
+	bell_hung = false
+	five_seen = {}
+	gift_week = {}
+	spare_waiting = false
 	gord_along = false
 	gord_pos = Vector2.INF
 	_day = -1
 	_last_minute = -1
-	# Saved numbers come back as floats: keep counts whole.
-	for k: String in points.keys():
-		points[k] = int(points[k])
-	for k: String in mischief.keys():
-		mischief[k] = int(mischief[k])
+	_said = {}
+
+
+func from_dict(d: Dictionary) -> void:
+	points = d["points"]
+	fed_day = d["fed"]
+	near_day = d["near"]
+	bolted_day = d["bolted"]
+	tastes = d["tastes"]
+	choice = d["choice"]
+	choice_turn = d["choice_turn"]
+	mischief = d["mischief"]
+	peace = d["peace"]
+	deal_place = str(d["deal_place"])
+	terms = str(d["terms"])
+	offered_week = {}
+	for w: Variant in d["offered"]:
+		offered_week[int(w)] = true
+	burrows = []
+	for p: Array in d["burrows"]:
+		burrows.append(Vector2i(int(p[0]), int(p[1])))
+	filled = {}
+	for p: Array in d["filled"]:
+		filled[Vector2i(int(p[0]), int(p[1]))] = true
+	trail_laid = int(d["trail"])
+	trail_day = int(d["trail_day"])
+	heard = d["heard"]
+	bell_hung = bool(d["bell"])
+	five_seen = d["five"]
+	gift_week = d["gift_week"]
+	spare_waiting = bool(d["spare_waiting"])
+	gord_along = false
+	gord_pos = Vector2.INF
+	_day = -1
+	_last_minute = -1
 	_said = {}
 
 

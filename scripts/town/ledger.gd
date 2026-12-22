@@ -714,26 +714,27 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	plans = (d.get("plans", []) as Array).duplicate(true)
-	next_plan = int(d.get("next_plan", 1))
-	for pl: Dictionary in plans:
-		pl["day"] = int(pl["day"])
-		pl["at"] = int(pl.get("at", 1080))
-		pl["end"] = int(pl.get("end", int(pl["at"]) + 90))
-		pl["offer_day"] = int(pl.get("offer_day", -1))
-	events = (d.get("events", {}) as Dictionary).duplicate(true)
+	plans = (d["plans"] as Array).duplicate(true)
+	next_plan = int(d["next_plan"])
+	events = (d["events"] as Dictionary).duplicate(true)
 	said = {}
-	for k: String in d.get("said", {}):
+	for k: String in d["said"]:
 		said[k] = int(d["said"][k])
-	guard_log = (d.get("guard", []) as Array).duplicate(true)
+	guard_log = (d["guard"] as Array).duplicate(true)
 	thanks_due = {}
-	for p: Variant in d.get("thanks_due", []):
+	for p: Variant in d["thanks_due"]:
 		thanks_due[str(p)] = true
 	_last_check = -1
 
 
 func new_game() -> void:
-	from_dict({"plans": [], "events": {}})
+	plans = []
+	next_plan = 1
+	events = {}
+	said = {}
+	guard_log = []
+	thanks_due = {}
+	_last_check = -1
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

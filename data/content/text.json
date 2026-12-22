@@ -373,6 +373,11 @@
    "placeholder": true
   },
   {
+   "id": "msg_save_missing",
+   "text": "This save is missing a part: {part}",
+   "placeholder": true
+  },
+  {
    "id": "msg_gate_closed",
    "text": "Beyond the gate, the road isn't open yet.",
    "placeholder": true

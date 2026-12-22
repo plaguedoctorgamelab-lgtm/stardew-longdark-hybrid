@@ -349,7 +349,7 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	from_array(d.get("slots", []))
+	from_array(d["slots"])
 
 
 func to_array() -> Array:

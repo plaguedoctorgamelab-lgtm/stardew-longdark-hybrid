@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.55 (22 December 2026): O5 piece s3, loading reads plainly (M1)
+
+- Loading a save reads each part it must have, with no made-up value when one is missing (about 400 of those are gone). A save missing a part is refused before anything changes, and the title names the part: "This save is missing a part: clock.day"
+- Each system sets its own starting values for a new game, instead of loading an empty save.
+- **Fixed:** F1's fresh start over a game under way kept the old game's chests, repairs and stove fires. The buildings now start anew too.
+- A save file stores 3 as 3.0. Making whole numbers whole again is done in one place now, the save system, instead of six.
+- A new rule scan, load_fallbacks, is held at zero. Numbers in code: 638 to 634.
+- A save made in 0.11.53 or 0.11.54 opens as before: every system's variables were compared with 0.11.54's after a new game and after loading each sample save.
+
 ### 0.11.54 (22 December 2026): O5 piece s2, the old saves let go (M1)
 
 - The rest of the code that only patched saves from older builds is deleted, with its four lines of text: the split station's rearranging, the walled-off check, regrown trees over dug trail, the town ledger's repair, stuck parcels and stale lost things, the old flag stores, the postcard queue and the "While you were away" card.

@@ -171,13 +171,14 @@ func travel_to(id: String) -> bool:
 	return true
 
 
-## The places visited, from a save ({} for a new game): the station always
-## counts as visited enough.
-func from_dict(d: Dictionary) -> void:
+## The station always counts as visited enough.
+func new_game() -> void:
 	visits = {"ranger_station": tuning.integer("travel.visits_needed")}
-	var saved: Dictionary = d.get("visits", {})
-	for k: String in saved:
-		visits[k] = maxi(int(visits.get(k, 0)), int(saved[k]))
+
+
+## The places visited, from a save.
+func from_dict(d: Dictionary) -> void:
+	visits = (d["visits"] as Dictionary).duplicate()
 
 
 ## The places visited, for a save.

@@ -60,15 +60,15 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	for e: Variant in d.get("deliveries", []):
+	for e: Variant in d["deliveries"]:
 		deliveries.append([str(e[0]), int(e[1])])
-	sent_day = int(d.get("sent_day", -1))
-	bake_day = int(d.get("bake_day", -1))
-	for k: String in d.get("bought", {}):
+	sent_day = int(d["sent_day"])
+	bake_day = int(d["bake_day"])
+	for k: String in d["bought"]:
 		bought[k] = int(d["bought"][k])
-	for k: Variant in d.get("saved", []):
+	for k: Variant in d["saved"]:
 		saved[str(k)] = true
-	share_day = int(d.get("share_day", -1))
+	share_day = int(d["share_day"])
 
 
 func day() -> int:
