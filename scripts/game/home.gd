@@ -43,9 +43,6 @@ var carrying: Dictionary = {}    # a piece lifted to move: its furniture row
 var pantry: Inventory
 var _next_id: int = 1
 var _base: Dictionary = {}       # the station's interior row, as built
-## The station's room plan: 2 is the split station (0.9.3).
-const LAYOUT := 2
-var rearranged: bool = false     # an old save was moved to the split station
 ## Phase 6c: the shelters are furnished the same way, each with a Home of its
 ## own (no upgrades, no pantry): the room it furnishes.
 var room_id: String = STATION
@@ -553,7 +550,7 @@ func way_ok() -> bool:
 # --- saving ---------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id, "layout": LAYOUT}
+	return {"level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -573,57 +570,7 @@ func from_dict(d: Dictionary) -> void:
 	pantry.from_array(d.get("pantry", []))
 	_next_id = int(d.get("next_id", placed.size() + 1))
 	carrying = {}
-	rearranged = false
-	if not d.is_empty() and int(d.get("layout", 1)) < LAYOUT:
-		# A save from before the split station: the station's own pieces go
-		# to their new places, and placed furniture keeps its spot if it fits.
-		moved = {}
-		rearranged = true
 	apply()
-	if rearranged:
-		_settle_placed()
-
-
-## After the split station: a placed piece that no longer fits moves to the
-## nearest clear spot, or into the station chest if there's none.
-func _settle_placed() -> void:
-	var g := s()
-	var lay := layout()
-	for p: Dictionary in placed.duplicate():
-		var r := content.row("furniture", str(p["item"]))
-		var sz := Vector2i(int(r["size"][0]), int(r["size"][1]))
-		var place := str(r["place"])
-		var at := Rect2i(Vector2i(int(p["pos"][0]), int(p["pos"][1])), sz)
-		var why := ""
-		match place:
-			"wall":
-				why = wall_problem(at)
-			"rug":
-				why = rug_problem(at)
-			_:
-				why = floor_problem(at, str(p["id"]))
-		if why == "":
-			continue
-		placed.erase(p)
-		apply()
-		var best := Vector2i(-1, -1)
-		var best_d := INF
-		var y0 := 0 if place == "wall" else lay.wall_height
-		var y1 := lay.wall_height - sz.y + 1 if place == "wall" else lay.size.y - 1
-		for y in range(y0, y1):
-			for x in range(1, lay.size.x - 1):
-				var rr := Rect2i(Vector2i(x, y), sz)
-				var w2 := wall_problem(rr) if place == "wall" else (rug_problem(rr) if place == "rug" else floor_problem(rr))
-				var dd := Vector2(at.position).distance_to(Vector2(x, y))
-				if w2 == "" and dd < best_d:
-					best_d = dd
-					best = Vector2i(x, y)
-		if best.x >= 0:
-			p["pos"] = [best.x, best.y]
-			placed.append(p)
-		else:
-			(g.structures.chests[room_id] as Inventory).add(str(p["item"]), 1)
-		apply()
 
 
 func new_game() -> void:

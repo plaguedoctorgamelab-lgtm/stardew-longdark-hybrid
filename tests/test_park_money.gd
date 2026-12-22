@@ -70,15 +70,6 @@ func test_ledger_matches_wallet(t: TestCase) -> void:
 	t.check(s.park.ledger_lines().size() > 4, "the ledger page has lines")
 
 
-func test_old_save_starts_with_500(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d.erase("park")
-	s.debug.money(1000)
-	s.from_dict(d)
-	t.equal(s.park.money.wallet, 500, "a phase 2b save loads with $500")
-
-
 func test_wallet_on_screen(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal(s.content.text("hud_money", {"n": s.park.money.wallet}), "500 gold", "the wallet reads 500 gold")

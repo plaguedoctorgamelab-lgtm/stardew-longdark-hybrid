@@ -5,8 +5,8 @@ extends RefCounted
 ## park (which names the save file), the first-week clipboard cap with jobs
 ## held back, the first night's picture, and day 2's gate survey.
 ##
-## A save from before this has none of it ("on" is false) and plays as it
-## always did, with Get the Station Shipshape.
+## A game always has it on. The older tests turn it off (TestCase.old_opening)
+## to start with none of it.
 
 signal night_due           # the first night's picture is to be shown; the game calls after_night()
 signal naming_requested    # the carving card is to be opened
@@ -69,14 +69,9 @@ func from_dict(d: Dictionary) -> void:
 	apply_name()
 
 
-## Plays the old opening (Get the Station Shipshape) instead: the playtest
-## start, and the older tests.
-func legacy_start() -> void:
-	var g := s()
-	on = false
-	g.jobs.forget(CHAIN)
-	g.jobs.add("station_shipshape", "given")
-	g.jobs.mark_dirty()
+## The first night's picture is not to come up (the playtest start).
+func skip_night() -> void:
+	night_seen = true
 
 
 # --- the park's name -----------------------------------------------------------------
@@ -365,7 +360,7 @@ func after_night() -> void:
 	s().rest._tell_morning(w)
 
 
-# --- old saves and debugging -----------------------------------------------------------
+# --- debugging -------------------------------------------------------------------------
 
 func debug_lines() -> PackedStringArray:
 	var out := PackedStringArray()

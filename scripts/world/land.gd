@@ -158,16 +158,6 @@ func from_dict(d: Dictionary) -> void:
 		_set_dug(Vector2i(int(e[0]), int(e[1])), true)
 	for e: Array in d.get("boardwalk", []):
 		_set_boardwalk(Vector2i(int(e[0]), int(e[1])), true)
-	_clear_trees_off_trail()
-
-
-## Saves from before 0.11.11, where a stump regrew over dug trail: the tree
-## comes off the trail again (a stump, as the ranger left it).
-func _clear_trees_off_trail() -> void:
-	var trees: Array = tuning.value("axe.trees")
-	for t: Vector2i in dug.keys() + boardwalk.keys():
-		if trees.has(world.object_at(t)) and not chopped.has(t) and not _kept_trees().has(t):
-			_set_chopped(t, g.clock.absolute_day())
 
 
 func _obstacle_row_for(kind: String) -> Dictionary:

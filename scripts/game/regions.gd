@@ -167,16 +167,6 @@ func _on_spots() -> void:
 		report_day = today()
 
 
-## Whether a point is in a walled area not yet reached (tracker #167): the
-## ranger can't have walked there, so a save found there is moved home.
-func walled_off(pos: Vector2) -> bool:
-	var id := area_strict(pos)
-	for a: Dictionary in _areas:
-		if str(a["id"]) == id:
-			return bool(a.get("walled", false)) and not is_reached(id)
-	return false
-
-
 ## The area a tile is in, or "" outside every shape (no fallback).
 func area_strict(pos: Vector2) -> String:
 	for a: Dictionary in _areas:

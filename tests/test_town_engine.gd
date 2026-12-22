@@ -194,16 +194,6 @@ func test_nobody_knows_a_thing_before_it_happens(t: TestCase) -> void:
 	t.check(not s.ledger.knows("wren", "told:secret"), "and it never spreads")
 
 
-func test_old_saves_have_heard_everything_that_happened(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	s.park.met_badger = true
-	var d := s.to_dict()
-	d.erase("ledger")
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.check(s2.ledger.knows("gus", "event:badger"), "an old save: everyone has heard what already happened")
-
-
 
 
 # test_everything_in_one_talk was removed in M0 (fix 2, decision D9): it fed the old talk queue, which the Town Talk Spec replaced (tests/test_town_talk.gd replays #146 to #150); an error stopped it on its first line, so nothing in it ever ran.

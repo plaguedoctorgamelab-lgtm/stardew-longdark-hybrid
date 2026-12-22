@@ -167,16 +167,6 @@ func test_far_bank_saves_and_loads(t: TestCase) -> void:
 	t.equal(str(s2.far.lost["place"]), "beaver_ponds", "a lost visitor still waiting")
 
 
-func test_an_old_save_loads_with_the_sites_unfound(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d.erase("far")
-	var s2 := TestCase.new_session()
-	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(not s2.sites.sites_found.has("hollow_giant"), "the new sites are there, unfound")
-	t.check(s2.far.lost.is_empty(), "nothing odd carried over")
-
-
 # --- wave 2 (0.9.11) ----------------------------------------------------------------------------
 
 func _set_phase(s: GameSession, ph: String) -> void:

@@ -45,8 +45,18 @@ static func new_session(seed_value: int = 12345) -> GameSession:
 	s.favors.auto_take = true
 	s.jobs.auto_take = true
 	# Older tests start with Get the Station Shipshape, as before First Days.
-	s.first.legacy_start()
+	old_opening(s)
 	return s
+
+
+## Turns the First Days opening off and gives the first job it replaced
+## (Get the Station Shipshape): the start the older tests are written for.
+## Only tests do this; every real game plays First Days.
+static func old_opening(s: GameSession) -> void:
+	s.first.on = false
+	s.jobs.forget(FirstDays.CHAIN)
+	s.jobs.add("station_shipshape", "given")
+	s.jobs.mark_dirty()
 
 
 ## Puts the ranger somewhere, through Place's one move (O2 p3): `where` is a

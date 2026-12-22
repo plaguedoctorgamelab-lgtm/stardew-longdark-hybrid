@@ -454,7 +454,6 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	# O4c c2: an older save's "sides" and "gus_later" are let go (D11, T15).
 	for f in ["seen", "seen_on", "pieces", "started", "solved", "gazette_odd", "calls"]:
 		var m := {}
 		for k: String in d.get(f, {}):

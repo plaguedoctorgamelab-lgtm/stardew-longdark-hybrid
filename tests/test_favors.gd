@@ -131,35 +131,6 @@ func test_two_parcels_at_the_post_office_are_each_handed_over(t: TestCase) -> vo
 	t.check(s.jobs.is_done("lyle_bunting"), "the bunting favor finishes")
 
 
-## A save from before the fix: the bunting's collect step is ticked but the
-## bunting is nowhere. It waits on Dot's counter again, and X there hands it
-## over (not the mayor's talk).
-func test_a_stuck_bunting_waits_again(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	_town(s)
-	s.jobs.add("lyle_bunting", "board")
-	s.jobs.known["lyle_bunting"]["counts"]["0"] = 1
-	s.jobs.update(true)
-	t.check(bool(s.jobs.check("lyle_bunting", 0)["done"]), "the old save: collected, on paper")
-	t.equal(s.sites.owned_anywhere("bunting"), 0, "but no bunting anywhere")
-	while s.clock.weekday() != 2:
-		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
-	s.clock.minute = 600
-	s.visit.enter_town()
-	s.town.place_everyone()
-	s.visit.enter_town_room("town_hall")
-	t.equal(s.boards.parcels_waiting(), ["bunting"] as Array[String], "it waits on the counter again")
-	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(3.5, 5.5)})
-	s.place.turn(GameSession.FACING_UP)
-	s.hands.interact()
-	t.equal(s.backpack.count("bunting"), 1, "X at Dot's counter hands it over")
-	t.equal(s.boards.parcels_waiting().size(), 0, "and nothing more waits")
-	s.visit.leave_town_room()
-	_hand(s, "lyle", "bunting")
-	s.jobs.update(true)
-	t.check(s.jobs.is_done("lyle_bunting"), "and the favor finishes")
-
-
 func test_helping_at_a_shop(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
@@ -202,24 +173,33 @@ func _report(n: int) -> GameSession:
 	return s
 
 
-func test_found_keys_go_to_wren_not_marge(t: TestCase) -> void:
-	for n: int in [168, 169]:
-		var s := _report(n)
-		t.equal(s.backpack.count("lost_keys"), 1, "#%d: one set of keys in the pack" % n)
-		var o := s.favors.owner_of("lost_keys")
-		t.equal(str(o.get("owner", "")), "wren", "#%d: they're Wren's keys" % n)
-		t.equal(s.favors.claim("marge", "lost_keys"), "", "#%d: Marge doesn't claim them" % n)
-		var key := s.favors.claim("wren", "lost_keys")
-		t.check(key != "", "#%d: Wren does" % n)
-		var want := s.jobs.wants("wren", "lost_keys")
-		t.check(not want.is_empty(), "#%d: and her favor wants them handed over" % n)
-
-
-func test_finished_favor_forgets_its_found_thing(t: TestCase) -> void:
-	var s := _report(168)
-	s.favors.morning()
-	t.check(not s.favors.lost.has("tpl:fv_lost_thing:marge"), "the next morning, Marge's old keys are forgotten")
-	t.check(not s.favors.thing_out("lost_keys", "tpl:fv_lost_thing:wren"), "so only Wren's keys are out")
+## Marge's favor is played through; then Wren loses keys too, and the ranger
+## finds them before taking the favor.
+func test_a_finished_favors_found_thing_is_forgotten(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	_town(s)
+	var offers := {}
+	for who: String in ["marge", "wren"]:
+		for b: Dictionary in s.jobs.candidates("fv_lost_thing"):
+			if str(b["person"]) == who and str(b["item"]) == "lost_keys":
+				offers[who] = b
+	t.equal(offers.keys(), ["marge", "wren"], "both can lose their keys")
+	var hers := s.jobs.draw("fv_lost_thing", offers["marge"])
+	s.favors.put_out_lost(hers)
+	t.check(s.favors.thing_out("lost_keys"), "Marge's keys are out")
+	t.check(s.favors.pick_lost(hers), "and are found")
+	_hand(s, "marge", "lost_keys")
+	s.jobs.update(true)
+	t.check(s.jobs.is_done(hers), "she has them back: done")
+	t.check(not s.favors.lost.has(hers) and not s.favors.thing_out("lost_keys"), "and they are forgotten at once")
+	var note := {"tpl": "fv_lost_thing", "blanks": offers["wren"], "up": s.clock.absolute_day()}
+	s.favors.board.append(note)
+	s.favors._put_out_for(note)
+	t.check(s.favors.pick_lost(s.favors.offer_key(note)), "Wren's keys are found")
+	t.equal(str(s.favors.owner_of("lost_keys").get("owner", "")), "wren", "they're Wren's keys")
+	t.equal(s.favors.claim("marge", "lost_keys"), "", "Marge doesn't claim them")
+	t.check(s.favors.claim("wren", "lost_keys") != "", "Wren does")
+	t.check(not s.jobs.wants("wren", "lost_keys").is_empty(), "and her favor wants them handed over")
 
 
 func test_two_people_never_lose_the_same_thing(t: TestCase) -> void:

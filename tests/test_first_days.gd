@@ -213,7 +213,7 @@ func test_the_station_is_tidy_and_the_can_is_in_the_closet(t: TestCase) -> void:
 	_sign(s)
 	_storm(s)
 	t.check(s.jobs.is_done("fd_storm"), "the storm mess is done with the closet's can")
-	# An older save still on Get the Station Shipshape keeps its pieces.
+	# The older tests' opening keeps its pieces.
 	var old := TestCase.new_session()
 	t.check(old.jobs.spot_shown("station_papers") and old.jobs.spot_shown("station_can"), "the old opening keeps them")
 
@@ -365,18 +365,6 @@ func test_sleeping_saves_in_every_bed(t: TestCase) -> void:
 	s.camping.camp = {"bed": Vector2i(30, 1444), "fire": Vector2i(31, 1444), "fire_minutes": 0}
 	s.camping.camp_sleep()
 	t.equal(saves[0], 3, "a bedroll camp saves")
-
-
-func test_an_older_save_keeps_the_old_opening(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	t.check(not s.first.on, "the old opening")
-	var d := s.to_dict()
-	d.erase("first_days")
-	var s2 := TestCase.new_first_days_session()
-	s2.from_dict(d)
-	t.check(not s2.first.on, "an older save plays as it did")
-	t.equal(s2.content.text("title_park"), "Dusk River Park", "and its park is Dusk River Park")
-	t.check(not s2.first.cap_on(), "no cap")
 
 
 ## Tracker #199 (Mark, 20 Dec): a site's job held by the first-week cap is

@@ -851,20 +851,6 @@ func test_a_specialty_is_offered_once(t: TestCase) -> void:
 
 # --- saves and secrecy ---------------------------------------------------------------
 
-func test_a_phase_2a_save_loads(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	for part: String in ["forage", "skills", "crafting"]:
-		d.erase(part)
-	(d["land"] as Dictionary).erase("boardwalk")
-	var s2 := TestCase.new_session(99)
-	s2.debug.set_skill("foraging", 3)
-	s2.from_dict(d)
-	t.equal(s2.skills.level("foraging"), 0, "everyone starts at level 0")
-	t.equal(s2.backpack.size(), s2.tuning.integer("storage.backpack_slots"), "with the plain backpack")
-	t.check(s2.crafting.recipes_known.has("cairn") and not s2.crafting.recipes_known.has("rope"), "and the starting recipes")
-	t.check(s2.crafting.ideas_had.is_empty(), "and no ideas")
-
 
 func test_new_state_saves_and_loads_exactly(t: TestCase) -> void:
 	var s := TestCase.new_session()

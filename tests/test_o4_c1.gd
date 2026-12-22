@@ -112,7 +112,7 @@ func test_an_invitation_pays_thirty(t: TestCase) -> void:
 
 
 ## Postcards are switched off and parked: Dot's counter has no postcards,
-## and a card already on its way pays nothing.
+## and a card pinned up pays nothing.
 func test_postcards_are_parked(t: TestCase) -> void:
 	var s := _full()
 	t.check(not FileAccess.get_file_as_string("res://scripts/town/shops.gd").contains("\"postcard\""), "no postcards at the post office counter")
@@ -121,10 +121,8 @@ func test_postcards_are_parked(t: TestCase) -> void:
 	t.check(not s.talking.has_method("send_postcard"), "nothing sends one")
 	s.town.met["sol"] = true
 	var p0 := s.town.points("sol")
-	s.talking.outgoing.append({"person": "sol", "card": "pc_kettle_pond", "day": s.clock.absolute_day()})
-	s.clock.start_next_day()
-	s.talking.plans_morning()
-	t.equal(s.town.points("sol"), p0, "an old save's card arrives and pays nothing")
+	s.talking._deliver("sol", "pc_kettle_pond")
+	t.equal(s.town.points("sol"), p0, "a card pinned up pays nothing")
 
 
 ## Lent books and doorstep gifts (both off the list) give none.
@@ -148,16 +146,3 @@ func test_hesters_errand_pays_through_the_favor_path(t: TestCase) -> void:
 	s.backpack.add("returned_book", 1)
 	t.check(s.quill.errand_line("agnes") != "", "Agnes takes the book")
 	t.equal(s.town.points("hester") - p0, int(s.quill.tune("returned_points")), "Hester's thanks, its own amount")
-
-
-## An old save: everyone already met counts as introduced.
-func test_old_save_counts_the_met_as_introduced(t: TestCase) -> void:
-	var s := _full()
-	s.town.met["bev"] = true
-	var d := s.to_dict()
-	(d["town"] as Dictionary).erase("introduced")
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	var p0 := s2.town.points("bev")
-	t.equal(s2.town.befriend("bev", "introduction"), 0, "no introduction pay for someone met before")
-	t.equal(s2.town.points("bev"), p0, "unchanged")

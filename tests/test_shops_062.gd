@@ -247,8 +247,3 @@ func test_shops_save_and_load(t: TestCase) -> void:
 	t.equal(s2.place.town_room(), "percolator", "still inside the Percolator")
 	t.equal(s2.shops.boost_until, s.shops.boost_until, "the coffee keeps its time")
 	t.check(s2.shops.books_read.has("birds_of_the_valley"), "books read are kept")
-	# A save from before the shops has none of it.
-	d.erase("shops")
-	var s3 := TestCase.new_session()
-	s3.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s3.shops.boost_until, -1, "with no coffee")

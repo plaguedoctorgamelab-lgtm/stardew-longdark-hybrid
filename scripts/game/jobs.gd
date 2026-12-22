@@ -406,7 +406,7 @@ func register_conditions(c: Conditions) -> void:
 	c.register("rain_recent", "jobs", func(_a: String) -> bool: return int(s().facts.value("rain_day", -99)) >= s().clock.absolute_day() - 1)
 	c.register("scouts_camped", "jobs", func(_a: String) -> bool: return not _scout_party().is_empty())
 	c.register("site_open_any_building", "jobs", func(_a: String) -> bool: return not _open_buildings().is_empty())
-	# The opening is over (Get the Station Shipshape in an older save, the gate survey now).
+	# The opening is over: the gate survey (or the tests' old first job).
 	c.register("start_done", "jobs", func(_a: String) -> bool: return is_done("station_shipshape") or is_done("fd_survey"))
 
 
@@ -2096,10 +2096,7 @@ func collect_here(place: String) -> Array[String]:
 	return out
 
 
-## The same, with each thing's favor: [{key, item}]. M0 blocker (Mark's play
-## test, 18 Dec): a thing whose collect step was ticked but which never
-## reached the ranger (an old save, from when one pickup ticked every favor
-## waiting there) waits again, so its favor can still finish.
+## The same, with each thing's favor: [{key, item}].
 func collect_waiting(place: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for k: String in order:
@@ -2110,21 +2107,9 @@ func collect_waiting(place: String) -> Array[Dictionary]:
 			var stp: Dictionary = d["steps"][i]
 			if str(stp["kind"]) != "collect" or str(stp["place"]) != place or not _earlier_done(k, i):
 				continue
-			if not bool(check(k, i)["done"]) or _collected_but_lost(k, i):
+			if not bool(check(k, i)["done"]):
 				out.append({"key": k, "item": str(stp["item"])})
 	return out
-
-
-## A collect step ticked whose thing is still wanted by a later give-to step
-## of the same favor, but which the ranger has nowhere.
-func _collected_but_lost(key: String, i: int) -> bool:
-	var d := def(key)
-	var item := str(d["steps"][i]["item"])
-	for j in range(i + 1, (d["steps"] as Array).size()):
-		var later: Dictionary = d["steps"][j]
-		if str(later["kind"]) == "give_to" and str(later["item"]) == item and not bool(check(key, j)["done"]):
-			return s() != null and s().sites.owned_anywhere(item) == 0
-	return false
 
 
 ## The give-to step of an active favor that wants this item from the ranger

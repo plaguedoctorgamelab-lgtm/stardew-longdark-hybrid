@@ -214,24 +214,6 @@ func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
 	t.check(s.land.chopped.has(tree), "the stump stays a stump under the trail")
 
 
-## A save from before the fix, where the tree already grew back over the
-## trail: on load the trail is clear again.
-func test_dug_trail_under_a_regrown_tree_is_cleared_on_load(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	s.debug.add_item("axe")
-	var tree := _near_tree(s)
-	s.land.chop()
-	s.debug.dig(tree)
-	s.land._set_chopped(tree, -1)   # the old regrow, as it happened before the fix
-	t.check(s.world.is_solid(tree), "the old save: a tree over the trail")
-	s.save_game()
-	var again := GameSession.new()
-	again.save_path = s.save_path
-	t.equal(again.load_game(), "", "loaded")
-	t.check(again.land.dug.has(tree), "the dug trail is in the save")
-	t.check(not again.world.is_solid(tree), "and is clear again after loading")
-
-
 ## Jobs rebuild: the cabin's job counts what the repair still needs, as
 ## materials for parts not begun, and finishes when the cabin opens.
 func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:

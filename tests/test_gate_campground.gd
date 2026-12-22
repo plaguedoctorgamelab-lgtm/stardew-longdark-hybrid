@@ -224,22 +224,6 @@ func test_empty_woodpile(t: TestCase) -> void:
 	t.equal(s.gate_camp.wood, 16, "a busy night burns 4")
 
 
-## Old saves: a save from before loads with the pad ready to build.
-func test_old_saves(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d.erase("gate_camp")
-	(d["park"]["pads"] as Dictionary).erase(PAD)
-	var s2 := GameSession.new()
-	s2.save_path = "user://test_saves/slot_test.json"
-	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s2.park.pad_state(PAD), "", "ready to build")
-	t.check(s2.park.pad_shown(PAD), "shown")
-	t.equal(s2.gate_camp.wood, s2.tuning.integer("gate_camp.wood_start"), "a full woodpile")
-	var r := s2.content.row("pads", PAD)
-	t.equal(s2.world.ground_at(Vector2i(int(r["spur"][0][0]), int(r["spur"][0][1]))), "trail", "the spur is there")
-
-
 ## Saving keeps the camp's state.
 func test_save_round_trip(t: TestCase) -> void:
 	var s := _park()

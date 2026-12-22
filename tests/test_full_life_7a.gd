@@ -68,16 +68,6 @@ func test_existing_tuning_is_unchanged(t: TestCase) -> void:
 	t.equal(s.tuning.num("energy.walk_per_step"), 1.0, "walk cost")
 
 
-func test_an_old_save_loads_in_just_the_job(t: TestCase) -> void:
-	var s := _full()
-	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
-	d.erase("wellbeing")
-	var s2 := GameSession.new()
-	s2.from_dict(d)
-	t.equal(s2.wellbeing.mode, "job", "a save from before Phase 7 plays Just the job")
-	t.equal(s2.needs.cap_mult, 1.0, "with today's energy")
-
-
 func test_a_full_life_survives_saving(t: TestCase) -> void:
 	var s := _full()
 	_well(s)

@@ -114,7 +114,6 @@ func morning() -> void:
 	if not g.town_open:
 		return
 	rng.seed = hash([g.seed_value, g.clock.absolute_day(), "favors"])
-	_prune_lost()
 	_take_down_old()
 	_stock_board(g.tuning.integer("favors.notes_per_day") + (g.tuning.integer("favors.rain_extra_notes") if g.current_weather() in ["rain", "storm"] else 0))
 	for r: Dictionary in _rows("mail"):
@@ -140,7 +139,7 @@ func _take_down_old() -> void:
 	var g := s()
 	var days := g.tuning.integer("favors.note_days")
 	for o: Dictionary in board.duplicate():
-		var age := g.clock.absolute_day() - int(o.get("up", g.clock.absolute_day()))
+		var age := g.clock.absolute_day() - int(o["up"])
 		var gone_season := o.has("season") and str(o["season"]) != g.clock.season_name()
 		var key := offer_key(o)
 		if lost.has(key) and not gone_season:
@@ -501,8 +500,6 @@ func _on_taken(key: String) -> void:
 func _put_out_for(o: Dictionary) -> void:
 	var g := s()
 	var key := offer_key(o)
-	if lost.has(key) and bool(lost[key]["found"]) and _lost_stale(key):
-		lost.erase(key)
 	if lost.has(key):
 		return
 	for stp: Dictionary in _offer_def(o)["steps"]:
@@ -604,7 +601,7 @@ func owner_of(item: String) -> Dictionary:
 	# Marge's old keys can't claim the keys found for Wren.
 	for key: String in lost:
 		var e: Dictionary = lost[key]
-		if str(e["item"]) == item and bool(e["found"]) and not _lost_stale(key):
+		if str(e["item"]) == item and bool(e["found"]):
 			return {"person": "", "key": key, "taken": false, "owner": _offer_person_by_key(key)}
 	return {"person": "", "key": "", "taken": false}
 
@@ -612,15 +609,9 @@ func owner_of(item: String) -> Dictionary:
 ## Is this kind of thing already lost or held for someone else's favor?
 func thing_out(item: String, except_key: String = "") -> bool:
 	for key: String in lost:
-		if key != except_key and str(lost[key]["item"]) == item and not _lost_stale(key):
+		if key != except_key and str(lost[key]["item"]) == item:
 			return true
 	return false
-
-
-## A lost thing whose favor is already finished (kept by older builds).
-func _lost_stale(key: String) -> bool:
-	var g := s()
-	return g.jobs.known.has(key) and bool(g.jobs.known[key].get("finished", false))
 
 
 ## A favor is done: its found thing is forgotten, so the same person can
@@ -628,13 +619,6 @@ func _lost_stale(key: String) -> bool:
 func forget_lost(key: String) -> void:
 	if lost.has(key) and bool(lost[key]["found"]):
 		lost.erase(key)
-
-
-## Older saves kept finished favors' lost things: drop them.
-func _prune_lost() -> void:
-	for key: String in lost.keys():
-		if bool(lost[key]["found"]) and _lost_stale(key):
-			lost.erase(key)
 
 
 func _offer_person_by_key(key: String) -> String:
@@ -756,10 +740,6 @@ func from_dict(d: Dictionary) -> void:
 	down_day = {}
 	for k: String in d.get("down_day", {}):
 		down_day[k] = int(d["down_day"][k])
-	# An older save's board had no days: its notes count from today.
-	for o: Dictionary in board:
-		if not o.has("up") and s() != null and s().clock != null:
-			o["up"] = s().clock.absolute_day()
 
 
 func new_game() -> void:

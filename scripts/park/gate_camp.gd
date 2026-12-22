@@ -7,7 +7,7 @@ extends RefCounted
 ##   actions) with a layout of its own in data/content/pads.json: six tent
 ##   spots, the fire ring with three log benches, a pump, a woodpile, a
 ##   notice board, lanterns and room for a little free library. A spur of
-##   trail joins it to the station trail from the start (and in old saves).
+##   trail joins it to the station trail from the start.
 ## - Campers arrive 15:00-18:00, pitch at a tent spot, spend the evening
 ##   round the fire, and leave 07:00-10:00 (1 in 4 stay a second night).
 ##   Park handles them; this keeps the camp's own things.
@@ -69,8 +69,6 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
-	if d.is_empty():
-		return
 	wood = int(d.get("wood", wood))
 	ash = bool(d.get("ash", false))
 	ash_load = int(d.get("ash_load", 0))
@@ -124,7 +122,7 @@ func piece_pos(key: String) -> Vector2:
 
 ## The spur of trail and the clear corner: the pad's tiles and the spur
 ## lose their bushes and stones, and the spur is trail. Done for a new game
-## and every load (old saves get it too).
+## and every load: a save keeps only the ranger's own changes to the land.
 func apply_ground() -> void:
 	if not has_pad():
 		return

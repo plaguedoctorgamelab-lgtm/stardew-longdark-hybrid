@@ -39,7 +39,7 @@ func _run() -> void:
 	var s: GameSession = main.session
 	s.save_path = "user://screenshots/save_0113.json"
 	s.set_ranger_name("Robin")
-	s.first.legacy_start()
+	TestCase.old_opening(s)
 	main._begin()
 	main.dialog.visible = false
 	s.visit.leave_town()

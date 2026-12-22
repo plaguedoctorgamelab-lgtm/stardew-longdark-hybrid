@@ -294,16 +294,11 @@ func day_name(day: int) -> String:
 
 # --- what each person knows -------------------------------------------------------------
 
-var _repair_pending: bool = false
-
-
 ## Whether a person knows a fact. Park events: they hear of them over the
 ## grapevine's spread days (someone told directly knows at once); news: the
 ## grapevine's own spread. Nobody knows a thing before it happens.
 func knows(person: String, fact: String) -> bool:
 	var g := s()
-	if _repair_pending:
-		_repair_knowledge()
 	if was_said("know:%s:%s" % [person, fact]):
 		return true
 	if fact.begins_with("event:"):
@@ -333,23 +328,10 @@ func learn(person: String, fact: String) -> void:
 ## so the grapevine carries them from today.
 func learn_events() -> void:
 	var g := s()
-	if _repair_pending:
-		_repair_knowledge()
 	for f: Dictionary in g.content.rows("facts"):
 		var id := str(f["id"])
 		if id.begins_with("event:") and not events.has(id.substr(6)) and g.town.park_event(id.substr(6)):
 			events[id.substr(6)] = {"day": _day(), "minute": g.clock.minute}
-
-
-## Save repair (stage 4): a save from before the ledger. Everything that
-## had already happened is treated as heard by everyone.
-func _repair_knowledge() -> void:
-	_repair_pending = false
-	var g := s()
-	for f: Dictionary in g.content.rows("facts"):
-		var id := str(f["id"])
-		if id.begins_with("event:") and g.town.park_event(id.substr(6)):
-			events[id.substr(6)] = {"day": -9999, "minute": 0}
 
 
 ## Who comes first in the town's news: a big moment stays fresh a season.
@@ -748,7 +730,6 @@ func from_dict(d: Dictionary) -> void:
 	for p: Variant in d.get("thanks_due", []):
 		thanks_due[str(p)] = true
 	_last_check = -1
-	_repair_pending = not d.has("events")
 
 
 func new_game() -> void:

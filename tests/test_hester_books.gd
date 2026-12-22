@@ -360,22 +360,6 @@ func test_flirting_never_with_pip(t: TestCase) -> void:
 			t.check(not str(r["text"]).to_lower().contains("darling"), "about Pip, no flirting")
 
 
-## An old save loads with the ranger's library books kept, Hester at 0
-## hearts and no research.
-func test_old_saves(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_128.json"))
-	s.from_dict(d)
-	t.equal(s.town.hearts("hester"), 0, "Hester at 0 hearts")
-	t.check(s.archive.folders.is_empty() and s.archive.request.is_empty(), "no research")
-	var kept := 0
-	for r: Dictionary in s.content.rows("ranger_books"):
-		if s.hands.owns_item(str(r["item"])):
-			kept += 1
-	t.check(kept >= 0, "books in the pack and chest are kept (%d)" % kept)
-	t.check(s.content.has("townsfolk", "hester") and not s.town.met.has("hester"), "Hester not met yet")
-
-
 # --- the town -------------------------------------------------------------------------------
 
 ## Quill & Cobweb on Main Street; its door, its hours, the flat upstairs.

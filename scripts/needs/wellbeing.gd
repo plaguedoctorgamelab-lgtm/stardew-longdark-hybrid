@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Two ways to play: "full" (A full life) and "job" (Just the job, today's
 ## game plus meal buffs). Every rule here asks is_full() first, so Just the
-## job never changes. A save from before Phase 7 loads in Just the job.
+## job never changes.
 ##
 ## How it works underneath (never shown to the player):
 ## - Each day closes on waking with a score per thread, -1 to 1, from what
@@ -1385,13 +1385,9 @@ func to_dict() -> Dictionary:
 	}
 
 
-## A save from before Phase 7 has none of it: Just the job, as it played.
 func from_dict(d: Dictionary) -> void:
 	var g := s()
 	_rng.seed = g.seed_value + 7 + g.clock.absolute_day()
-	if d.is_empty():
-		new_game("job")
-		return
 	mode = str(d.get("mode", "job"))
 	if not mode in MODES:
 		mode = "job"

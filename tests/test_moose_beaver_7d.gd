@@ -3,7 +3,7 @@ extends RefCounted
 ## Open every hour of every day; cheaper than the Percolator and Casa Luna;
 ## proper meals count as meals and treats don't; take-away is a packed
 ## lunch; the "well fed" buff only in Just the job; the night cook's usual;
-## old saves; the seasonal gifts; a full set unlocks nothing.
+## saving; the seasonal gifts; a full set unlocks nothing.
 
 const P := "moose_beaver"
 
@@ -191,13 +191,8 @@ func test_a_full_set_unlocks_nothing(t: TestCase) -> void:
 		t.check(flags.has(k) or k == "rain_day", "no new flag %s" % k)
 
 
-func test_old_saves_load_with_the_restaurant(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d.erase("moose_beaver")
+func test_the_restaurant_saves_and_loads(t: TestCase) -> void:
 	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.equal(s2.mb.gifts.size(), 0, "an old save: nothing collected")
 	_inside(s2, 12 * 60)
 	t.equal(s2.shops.buy(P, "here", "poutine"), "", "and the restaurant works")
 	s2.mb.late_orders["poutine"] = 2

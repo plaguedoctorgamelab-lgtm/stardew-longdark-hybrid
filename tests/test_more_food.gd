@@ -376,8 +376,3 @@ func test_save_round_trip(t: TestCase) -> void:
 	s2.from_dict(d)
 	t.equal(s2.food.deliveries.size(), 1, "the delivery")
 	t.equal(s2.home.pantry.count("flour"), 3, "the pantry")
-	d.erase("food")
-	var s3 := GameSession.new()
-	s3.save_path = "user://test_saves/slot_test.json"
-	s3.from_dict(d)
-	t.equal(s3.food.deliveries.size(), 0, "an old save: nothing on its way")

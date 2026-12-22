@@ -84,7 +84,3 @@ func test_clothes_are_sold_and_saved(t: TestCase) -> void:
 	var s2 := TestCase.new_session()
 	s2.from_dict(s.to_dict())
 	t.equal(s2.wardrobe.worn["boots"], "insulated_boots", "what is worn is saved")
-	var old := s.to_dict()
-	old.erase("wardrobe")
-	s2.from_dict(old)
-	t.equal(s2.wardrobe.worn["boots"], "work_boots", "a save from before clothing starts in the starting clothes")

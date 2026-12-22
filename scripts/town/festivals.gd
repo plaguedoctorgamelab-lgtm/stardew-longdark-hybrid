@@ -505,9 +505,6 @@ func from_dict(d: Dictionary) -> void:
 	joined = {}
 	for k: Variant in d.get("joined", []):
 		joined[str(k)] = true
-	# O4c c3: what was done at a festival is a fact; an older save's come in.
-	for k: String in d.get("done", {}):
-		_mark(k, d["done"][k])
 	active = str(d.get("active", ""))
 
 

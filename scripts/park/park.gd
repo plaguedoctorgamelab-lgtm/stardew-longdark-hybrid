@@ -153,7 +153,7 @@ func new_game() -> void:
 	changed.emit()
 
 
-## Gate Campground spec: the corner's spur of trail, in new games and old saves.
+## Gate Campground spec: the corner's spur of trail, in new games and on every load.
 func _gate_ground() -> void:
 	if s().gate_camp != null:
 		s().gate_camp.apply_ground()
@@ -262,12 +262,8 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Loads the park. A save from before phase 3 has none: it starts with the
-## starting money and an empty park, on the day it was saved.
+## Loads the park.
 func from_dict(d: Dictionary) -> void:
-	if d.is_empty():
-		new_game()
-		return
 	_clear_footprints()
 	_undo_diggings()
 	money.from_dict(d.get("money", {}))
@@ -288,8 +284,7 @@ func from_dict(d: Dictionary) -> void:
 		things[_tparse(k)] = {"id": str(th["id"]), "trash": int(th.get("trash", 0)), "lit": int(th.get("lit", 0)), "tipped": bool(th.get("tipped", false))}
 	litter = {}
 	for k: String in d.get("litter", {}):
-		if not near_door(_tparse(k)):
-			litter[_tparse(k)] = int(d["litter"][k])
+		litter[_tparse(k)] = int(d["litter"][k])
 	parties = []
 	for c: Dictionary in d.get("parties", []):
 		var p := c.duplicate(true)

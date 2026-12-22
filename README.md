@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.54 (22 December 2026): O5 piece s2, the old saves let go (M1)
+
+- The rest of the code that only patched saves from older builds is deleted, with its four lines of text: the split station's rearranging, the walled-off check, regrown trees over dug trail, the town ledger's repair, stuck parcels and stale lost things, the old flag stores, the postcard queue and the "While you were away" card.
+- **Fixed:** Playtest start on the title stopped on an error before the sign-in sheet. It opens again.
+- The playtest start plays First Days through (the pine, the sign, the storm mess, the mayor, the gate survey) instead of the opening from before it, so it is a game like a player's. The first-week limit on the clipboard applies there too.
+- The opening from before First Days is now only in the tests (`TestCase.old_opening`).
+- A save made in 0.11.53 opens as before.
+- Tests: `tests/test_o5_saves.gd` finds no old-save code, comment or text left. A test presses the title's Playtest start. Tests that only loaded old saves are gone; #168 and #169 are now tested by playing the favors.
+
 ### 0.11.53 (22 December 2026): O5 piece s1, the version 3 save (M1)
 
 - **Saves are version 3, the fresh start** (D5). A save from before is not opened: Continue says "This save is from an older test build. Start a new game?", and the old file is left alone.

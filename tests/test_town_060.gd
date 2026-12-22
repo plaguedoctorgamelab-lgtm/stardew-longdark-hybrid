@@ -196,12 +196,6 @@ func test_town_saves_and_loads(t: TestCase) -> void:
 	t.equal(s2.place.street_pos(), Vector2(40.5, 30.5), "at the same spot")
 	t.equal(s2.town.points("teo"), 320, "friendship kept")
 	t.check(s2.town.met.has("sol"), "who you've met kept")
-	var old := s.to_dict()
-	old.erase("town")
-	old["place"] = _session().to_dict()["place"]
-	var s3 := _session()
-	s3.from_dict(JSON.parse_string(JSON.stringify(old)))
-	t.check(not s3.place.in_town() and s3.town.friendship.is_empty(), "a save from before the town loads, outside town")
 
 
 func test_pip_is_never_part_of_romance(t: TestCase) -> void:

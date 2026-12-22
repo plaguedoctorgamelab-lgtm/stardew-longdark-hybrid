@@ -611,9 +611,6 @@ func from_dict(d: Dictionary) -> void:
 	var vw: Dictionary = d.get("visitors_week", {})
 	visitors_week = {"waves": int(vw.get("waves", 0)), "good": int(vw.get("good", 0))}
 	party_q = {}
-	# O4c c3: the town's flags are facts ("talk:" ones); an older save's come in.
-	for k: Variant in d.get("flags", []):
-		set_flag(str(k))
 	first_snow = {}
 	for k: String in d.get("first_snow", {}):
 		first_snow[k] = int(d["first_snow"][k])
@@ -904,9 +901,8 @@ func meet_from_dict(d: Dictionary) -> void:
 	tokens = {}
 	for k: Variant in d.get("tokens", []):
 		tokens[str(k)] = true
-	# A save from before the welcome: the ranger has been to town already.
-	welcomed = bool(d.get("welcomed", not d.is_empty()))
-	whos_who = bool(d.get("whos_who", not d.is_empty()))
+	welcomed = bool(d.get("welcomed", false))
+	whos_who = bool(d.get("whos_who", false))
 	intro = {}
 	welcome_due = ""
 
@@ -935,7 +931,7 @@ func set_ui_busy(busy: bool) -> void:
 ##     say something, the ranger listens, asks more, shares or lightens it;
 ##     a good talk goes a step deeper, and their best setting deeper still.
 ##   Park trips: a friend walks with the ranger on trail to an open site
-##     (a company favor's trip, or one booked in an older save). Pip is home
+##     (a company favor's trip). Pip is home
 ##     before dusk.
 ##   Postcards: each site and festival gives one; sent through Dot, it
 ##     arrives next morning and is pinned where they live or work.
@@ -953,7 +949,6 @@ var plans: Array:
 		return s().ledger.plans
 var missed: Dictionary = {}       # person -> true: a plan they'll mention kindly
 var trip: Dictionary = {}         # a park trip under way: {person, site, crumbs, day}
-var outgoing: Array = []          # postcards posted, arriving tomorrow: [{person, card, day}]
 var pinned: Dictionary = {}       # person -> [postcard ids], oldest first, at most 8
 var in_drawer: Dictionary = {}    # person -> how many went in the drawer
 var cards_sent: int = 0
@@ -1122,11 +1117,6 @@ func plans_morning() -> Array[String]:
 		if int(pl["day"]) == _day() and str(pl["activity"]) != "later" and not str(pl["activity"]).begins_with("favor:") and not TownLedger.is_invite(pl) and str(pl["state"]) == "booked":
 			var a := g.content.row("invitations", str(pl["activity"]))
 			out.append(_t("inv_reminder", {"name": _first(str(pl["person"])), "what": _t(str(a["name"])).to_lower(), "time": GameClock.time_of(int(a["at"]))}))
-	# Postcards posted yesterday arrive.
-	for c: Dictionary in outgoing.duplicate():
-		if int(c["day"]) < _day():
-			outgoing.erase(c)
-			_deliver(str(c["person"]), str(c["card"]))
 	return out
 
 
@@ -1220,8 +1210,8 @@ func give_card(id: String) -> void:
 
 
 ## Sending postcards is switched off and parked (D12, O4c c1): a site still
-## gives its card, to keep. A card an older save had already posted arrives:
-## pinned up where they live or work, for no friendship.
+## gives its card, to keep. This pins one up where they live or work, for no
+## friendship; nothing calls it until sending comes back.
 func _deliver(person: String, card: String) -> void:
 	var g := s()
 	var list: Array = pinned.get(person, [])
@@ -1326,7 +1316,7 @@ func slow_to_dict() -> Dictionary:
 	var t := trip.duplicate(true)
 	if t.has("crumbs"):
 		t["crumbs"] = []
-	return {"spent": spent.duplicate(), "missed": missed.keys(), "trip": t, "outgoing": outgoing.duplicate(true),
+	return {"spent": spent.duplicate(), "missed": missed.keys(), "trip": t,
 		"pinned": pinned.duplicate(true), "in_drawer": in_drawer.duplicate(), "cards_sent": cards_sent, "hour_heard": hour_heard,
 		"hour_called": hour_called, "said_missed_hour": said_missed_hour, "thanked": thanked.keys()}
 
@@ -1342,9 +1332,6 @@ func slow_from_dict(d: Dictionary) -> void:
 	if not trip.is_empty():
 		trip["crumbs"] = []
 		trip["day"] = int(trip.get("day", -1))
-	outgoing = (d.get("outgoing", []) as Array).duplicate(true)
-	for c: Dictionary in outgoing:
-		c["day"] = int(c["day"])
 	pinned = (d.get("pinned", {}) as Dictionary).duplicate(true)
 	in_drawer = {}
 	for k: String in d.get("in_drawer", {}):

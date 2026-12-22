@@ -14,8 +14,7 @@ static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
 	return dir + "slot_%d.json" % slot
 
 
-## The save written most recently in the folder (one file per park since
-## First Days, and an older slot_1), or "" if there are none.
+## The save written most recently in the folder (one file per park), or "" if there are none.
 static func latest(dir: String = DEFAULT_DIR) -> String:
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".json.bak") or f.ends_with(".json.tmp"):

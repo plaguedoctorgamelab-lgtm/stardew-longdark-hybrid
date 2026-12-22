@@ -5514,16 +5514,6 @@
    "placeholder": true
   },
   {
-   "id": "jt_away_title",
-   "text": "While you were away...",
-   "placeholder": true
-  },
-  {
-   "id": "jt_away_line",
-   "text": "{name}: done",
-   "placeholder": true
-  },
-  {
    "id": "jt_season_title",
    "text": "{season}",
    "placeholder": true
@@ -8567,10 +8557,6 @@
    "id": "home_busy",
    "text": "Gus's crew is still on the last one.",
    "_4b": "4b"
-  },
-  {
-   "id": "home_rearranged",
-   "text": "The station's been rearranged: the living half is through the left door."
   },
   {
    "id": "home_finished",
@@ -23761,11 +23747,6 @@
   {
    "id": "area_sub_skull_lake_south",
    "text": "{park}, south of the lake",
-   "_rg": "0.10.48"
-  },
-  {
-   "id": "rg_walled_back",
-   "text": "You wake at the station. The woods past the rocks are shut to you for now.",
    "_rg": "0.10.48"
   },
   {

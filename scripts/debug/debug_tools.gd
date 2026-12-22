@@ -204,7 +204,7 @@ func sign_near(at: Vector2, place: String) -> bool:
 	return false
 
 
-## A playtest start: a new game in which Get the Station Shipshape is done,
+## A playtest start: a new game in which the First Days opening is done,
 ## and the old cabin, the scenic outlook, Kettle Pond and the static tower
 ## are found, mapped, joined by trail, repaired, signed and open. All of it
 ## is done in the world as a ranger would, so the park is as a player who
@@ -212,23 +212,7 @@ func sign_near(at: Vector2, place: String) -> bool:
 ## open. Offered on the title screen of playtest (debug) builds.
 func sites_open_start(new_seed: int = -1) -> void:
 	g.new_game(new_seed)
-	# The playtest start skips the First Days opening: the old first job,
-	# done, and the sites open.
-	g.first.legacy_start()
-	# Get the Station Shipshape.
-	for id in ["station_papers", "station_shelf", "station_boots"]:
-		g.jobs.work_spot(id)
-	if g.backpack.count("axe") == 0:
-		g.backpack.add("axe")
-		g.structures.chests["ranger_station"].remove("axe", 1)
-	g.jobs.work_spot("station_branch")
-	g.jobs.work_spot("station_can")
-	var m := Vector2i(g.jobs.spot_pos("gate_marker"))
-	for t: Vector2i in [m, m + Vector2i(1, 0), m + Vector2i(-1, 0), m + Vector2i(0, -1)]:
-		if g.park.place_problem(t) == "" and g.park.put_thing(t, "trash_can"):
-			g.backpack.remove("trash_can", 1)
-			break
-	g.jobs.update(true)
+	_first_days_done()
 	# The trail out to each site, and the map of what was seen walking it.
 	for r: String in PLAYTEST_ROUTES:
 		open_route(r)
@@ -256,6 +240,36 @@ func sites_open_start(new_seed: int = -1) -> void:
 	# Their "done" cards were for the ranger who did the work, not for the
 	# player starting here.
 	g.jobs.cards.clear()
+
+
+## The First Days opening, done in the world: the pine cut, the park's sign
+## up, the storm's mess cleared, the first can out. The park keeps the name
+## it has before the sign is carved.
+func _first_days_done() -> void:
+	if g.backpack.count("axe") == 0:
+		g.backpack.add("axe")
+		g.structures.chests["ranger_station"].remove("axe", 1)
+	for i in g.tuning.integer("first_days.cuts"):
+		g.jobs.work_spot(FirstDays.PINE)
+	for id in ["fd_branch_1", "fd_branch_2", "fd_branch_3", "fd_leaves_1", "fd_leaves_2", "station_branch"]:
+		g.jobs.work_spot(id)
+	var beside: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i.ZERO]
+	for off in beside:
+		var t := Vector2i(g.jobs.spot_pos(FirstDays.SIGN_SPOT)) + off
+		if g.signs.place_problem(t, "park_sign") == "":
+			g.signs.put_up(t, "park_sign", "")
+			break
+	for off in beside:
+		var t := Vector2i(g.jobs.spot_pos("gate_marker")) + off
+		if g.park.place_problem(t) == "" and g.park.put_thing(t, "trash_can"):
+			(g.structures.shelves["ranger_station"] as Inventory).remove("trash_can", 1)
+			break
+	for k: String in FirstDays.CHAIN:
+		if not g.jobs.known.has(k):
+			g.jobs.add(k, "playtest")
+		g.jobs.debug_finish(k)
+	g.first.skip_night()
+	g.jobs.update(true)
 
 
 func repair_all(structure_id: String, complete: bool) -> void:

@@ -6,8 +6,7 @@ extends RefCounted
 ## (D1): the system that writes it. This store only keeps them.
 ##
 ## It replaced three private stores: jobs.flags, year.flags and
-## creatures.facts (the town's stores join in O4). An older save's stores
-## are moved in by SaveSystem's upgrade step, keys unchanged.
+## creatures.facts (the town's stores joined in O4).
 
 var _facts: Dictionary = {}   # name -> value
 

@@ -233,16 +233,3 @@ func _count_explorable_revealed() -> int:
 		n += explorable[i]
 		i = revealed.find(1, i + 1)
 	return n
-
-
-## Places an old, smaller sheet into this one at an offset (save upgrades).
-static func embed(packed: String, old_w: int, old_h: int, new_w: int, new_h: int, offset: Vector2i) -> String:
-	var src := unpack(packed, old_w * old_h)
-	var dst := PackedByteArray()
-	dst.resize(new_w * new_h)
-	for y in old_h:
-		var row := src.slice(y * old_w, (y + 1) * old_w)
-		var at := (y + offset.y) * new_w + offset.x
-		for x in old_w:
-			dst[at + x] = row[x]
-	return pack(dst)

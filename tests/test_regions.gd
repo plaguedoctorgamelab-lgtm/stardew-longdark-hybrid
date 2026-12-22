@@ -275,18 +275,6 @@ func test_the_gate_shuts_the_hollowpine_woods(t: TestCase) -> void:
 	t.check(s3.world.is_solid(g), "shut after a load")
 
 
-func test_a_save_shut_in_an_area_wakes_at_the_station(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
-	d["place"]["pos"] = [220.5, 900.5]
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.check(s2.place.park_pos().distance_to(s2.world.spawn("station")) < 1.0, "the Hollowpine Woods aren't open: home")
-	t.check(s2.regions.walled_off(Vector2(220.5, 900.5)), "they're walled off")
-	t.check(not s2.regions.walled_off(Vector2(1200.5, 700.5)), "the far bank isn't: a visit, no jobs")
-	t.check(not s2.regions.walled_off(Vector2(754.5, 850.5)), "the logging camp is the meadows' now")
-
-
 ## 0.10.54, tracker #165: an old trail runs to the bird blind and the trout
 ## pool, with two gaps each left to dig.
 func test_old_trails_run_to_the_blind_and_the_pool(t: TestCase) -> void:

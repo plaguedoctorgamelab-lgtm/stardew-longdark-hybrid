@@ -225,10 +225,9 @@ func from_dict(d: Dictionary) -> void:
 	for id: String in x:
 		if xp.has(id):
 			xp[id] = int(x[id])
-	var c: Variant = d.get("chosen", {})
+	var c: Dictionary = d.get("chosen", {})
 	for id: String in xp:
-		var v: Variant = (c as Dictionary).get(id, "") if typeof(c) == TYPE_DICTIONARY else ""
-		var s := str(v) if typeof(v) == TYPE_STRING else ""
+		var s := str(c.get(id, ""))
 		chosen[id] = s if s != "" and content.has("specialties", s) else ""
 	for id: Variant in d.get("offered", []):
 		offered[str(id)] = true

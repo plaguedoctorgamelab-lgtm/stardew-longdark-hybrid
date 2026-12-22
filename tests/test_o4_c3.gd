@@ -67,20 +67,3 @@ func test_town_flags_are_facts(t: TestCase) -> void:
 	t.check(s.conditions.test("heart_flag:archive"), "and the condition reads it")
 	var d := s.to_dict()
 	t.check(not (d["talking"] as Dictionary).has("flags") and not (d["life"] as Dictionary).has("flags") and not (d["festivals"] as Dictionary).has("done"), "saved with the facts, not in their blocks")
-
-
-## An older save's three stores come into Facts, every flag kept.
-func test_old_town_stores_load(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d["talking"]["flags"] = ["tip_tt", "gz:renamed"]
-	d["life"]["flags"] = ["archive", "hester_key"]
-	d["festivals"]["done"] = {"midsummer:1:gave": "berries", "samhain:1:sweets0": true}
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	for k: String in ["tip_tt", "gz:renamed"]:
-		t.check(s2.talking.has_flag(k), "talk flag %s kept" % k)
-	for k: String in ["archive", "hester_key"]:
-		t.check(s2.life.has_flag(k), "heart flag %s kept" % k)
-	t.equal(s2.facts.value(Festivals.DONE + "midsummer:1:gave"), "berries", "a festival's choice kept")
-	t.check(s2.facts.has(Festivals.DONE + "samhain:1:sweets0"), "and what was done")

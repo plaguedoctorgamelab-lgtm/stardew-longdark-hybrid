@@ -1258,13 +1258,9 @@ func from_dict(d: Dictionary) -> void:
 	talked_day = {}
 	for k: String in d.get("talked_day", {}):
 		talked_day[k] = int(d["talked_day"][k])
-	# O4c c1: a save from before keeps no introductions; everyone met was.
 	introduced = {}
 	for k: String in d.get("introduced", {}):
 		introduced[k] = int(d["introduced"][k])
-	if not d.has("introduced"):
-		for k: String in met:
-			introduced[k] = -1
 	gifts_week = {}
 	for k: String in d.get("gifts_week", {}):
 		gifts_week[k] = [int(d["gifts_week"][k][0]), int(d["gifts_week"][k][1])]

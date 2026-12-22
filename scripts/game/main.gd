@@ -798,20 +798,25 @@ func _show_area_banner(area: String) -> void:
 	tw.tween_callback(func() -> void: area_banner.visible = false)
 
 
-## Playtest builds: a new game with the station shipshape and the cabin,
+## Playtest builds: a new game with First Days done and the cabin,
 ## outlook, pond and tower open (GameSession.debug.sites_open_start).
 func _start_playtest() -> void:
 	session.debug.sites_open_start()
 	session.save_path = SaveSystem.DEFAULT_DIR + "park_playtest.json"
 	# Nothing from the work done for the player waits to pop up.
-	job_note._waiting.clear()
+	job_note.feed.clear()
+	_dialog_pages.clear()
+	_dialog_kind = ""
+	dialog.visible = false
 	_map_changes = []
 	_map_lines = PackedStringArray()
-	_sign_in_then(_begin)
+	_sign_in_then(func() -> void:
+		hud.feed.clear()   # the First Days hints, for steps already done
+		_begin())
 
 
 func _continue() -> void:
-	# The park played last (one save per park; an older slot_1 too).
+	# The park played last (one save per park).
 	var last := SaveSystem.latest()
 	session.save_path = last if last != "" else SaveSystem.slot_path(1)
 	var err := session.load_game()

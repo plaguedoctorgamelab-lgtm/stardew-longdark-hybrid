@@ -1,7 +1,7 @@
 extends RefCounted
 ## The jobs rebuild (jobs spec, 19 November 2026): the engine, steps that stay
 ## done, finishing and rewards, the opening, gaps of one screen, trail travel
-## as a reward, older saves, templates, the season's turn and the pinned note.
+## as a reward, templates, the season's turn and the pinned note.
 
 
 func _tidy_station(s: GameSession) -> void:

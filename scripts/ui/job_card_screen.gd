@@ -5,8 +5,7 @@ extends Control
 ## stamp that thumps on; the rewards land one by one, each saying where it
 ## went; Something more comes last, and any jobs it unlocked are listed at
 ## the foot. It cannot be closed before the stamp lands. Also shows the
-## season's card on the first morning of a season, and "While you were
-## away..." for an older save.
+## season's card on the first morning of a season.
 
 signal finished(card: Dictionary)
 
@@ -166,13 +165,6 @@ func open(c: Dictionary) -> void:
 			else:
 				_all_lines.append(["mark_leaf", cs.text("jt_season_retired", {"n": c["retired"]})])
 				_all_lines.append(["job_kind_note", cs.text("jt_season_new", {"n": c["new"]})])
-		"away":
-			_icon.texture = Art.texture("job_kind_note")
-			_title.text = cs.text("jt_away_title")
-			for j: Dictionary in c["jobs"]:
-				_all_lines.append(["mark_tick", cs.text("jt_away_line", {"name": j["name"]})])
-				for e: Dictionary in j["lines"]:
-					_all_lines.append([str(e["icon"]), "   " + str(e["text"])])
 	_layout_season()
 
 

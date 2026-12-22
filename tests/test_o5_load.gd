@@ -98,28 +98,6 @@ func test_loading_twice_gives_the_same_state(t: TestCase) -> void:
 	t.equal(YearSim.first_difference(d, once["save"]), "", "which is what the file says")
 
 
-## What only mended old saves is gone from the load, not moved.
-func test_nothing_mends_old_saves_on_load(t: TestCase) -> void:
-	var gone := {"scripts/game/year.gd": "func catch_up", "scripts/town/favors.gd": "func repair", "scripts/game/jobs.gd": "func take_down_unasked"}
-	for path: String in gone:
-		t.check(not FileAccess.get_file_as_string("res://" + path).contains(str(gone[path])), "%s has no %s" % [path, gone[path]])
-
-
-## A save from before version 3 is refused in plain words, and left alone.
-func test_an_older_save_is_refused_clearly(t: TestCase) -> void:
-	var path := "user://test_saves/o5_old.json"
-	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var was := FileAccess.get_file_as_string("res://tests/fixtures/saves/v2.json")
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	f.store_string(was)
-	f.close()
-	var s := TestCase.new_session()
-	s.save_path = path
-	t.equal(s.load_game(), "msg_save_old", "refused")
-	t.check(s.content.text("msg_save_old").contains("Start a new game"), "and it says what to do: %s" % s.content.text("msg_save_old"))
-	t.equal(FileAccess.get_file_as_string(path), was, "the old file is untouched")
-
-
 ## Found while moving year.catch_up: "First canoe trip" and "First drive on
 ## cart trail" were only ever given by loading a save. Now by the trip.
 func test_the_first_trip_earns_its_badge(t: TestCase) -> void:

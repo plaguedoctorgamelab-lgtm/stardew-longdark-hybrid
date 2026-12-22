@@ -105,15 +105,3 @@ func test_gus_piece_is_not_held(t: TestCase) -> void:
 	s.weird.start("a")
 	t.check(not s.weird.opener_for("gus").is_empty(), "once the mystery begins, Gus has his piece at once")
 	t.check(not (s.tuning.value("weird") as Dictionary).has("gus_days"), "no waiting days in tuning")
-
-
-## An older save's held Gus topics and strange sides load, and are let go.
-func test_old_save_loads(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var d := s.to_dict()
-	d["weird"]["gus_later"] = {"weathervane": 3}
-	d["weird"]["sides"] = {"gus": 2}
-	var s2 := TestCase.new_session()
-	s2.from_dict(d)
-	t.check(not (s2.to_dict()["weird"] as Dictionary).has("gus_later"), "the hold-back is let go")
-	t.check(not (s2.to_dict()["weird"] as Dictionary).has("sides"), "and the sides")

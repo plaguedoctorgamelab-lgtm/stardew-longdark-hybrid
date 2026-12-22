@@ -561,14 +561,7 @@ func _after_load() -> void:
 	jobs.mark_dirty()
 	if festivals.active != "" and not (place.in_town() and festivals.on_now()):
 		festivals.end_active()
-	# 0.10.54 (#167): areas are walled off; a save left standing in one not
-	# yet reached wakes at the station instead of shut in.
-	if not place.in_town() and not place.in_building() and regions.walled_off(place.park_pos()):
-		place.back_to_station()
-		message.emit.call_deferred(content.text("rg_walled_back"))
 	place.settle()
-	if home.rearranged:
-		message.emit.call_deferred(content.text("home_rearranged"))
 	weather.check_change(clock.minute)
 	_announce()
 
@@ -1163,7 +1156,7 @@ func _say_if(said: String) -> void:
 
 # --- buildings ----------------------------------------------------------------
 
-## The ranger's name, as signed (0.9.4); "" for a save from before.
+## The ranger's name, as signed (0.9.4); "" until then.
 func set_ranger_name(n: String) -> void:
 	ranger_name = n
 	content.globals["ranger"] = n if n != "" else "Ranger"

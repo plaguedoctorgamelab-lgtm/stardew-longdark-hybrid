@@ -2,7 +2,7 @@ extends RefCounted
 ## 0.9.3: the split station (docs/Split Station Spec.md). A living half on
 ## the left with its own door and chest, an inside wall with a doorway, and
 ## the station half on the right; the kitchen's range in the woodstove's
-## place; the bigger office; the kiosk moved east; old saves rearranged.
+## place; the bigger office; the kiosk moved east.
 
 
 func _session() -> GameSession:
@@ -98,20 +98,3 @@ func test_outside(t: TestCase) -> void:
 	var kiosk := s.park.pad_center("gate_kiosk")
 	t.check(kiosk.x > float(p["pos"][0]) + float(p["size"][0]) + 4.0, "the kiosk is east of the station, past the office")
 	t.check(not s.world.is_solid(Vector2i(s.side_door_front("ranger_station"))), "the side door's front is clear")
-
-
-func test_an_old_save_is_rearranged(t: TestCase) -> void:
-	var s := _session()
-	var d := s.to_dict()
-	var h: Dictionary = d["home"]
-	h.erase("layout")
-	h["moved"] = {"bed": [9, 5]}
-	h["placed"] = [{"id": "placed_1", "item": "deco_stool", "pos": [8, 5]}]
-	var s2 := TestCase.new_session()
-	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.check(s2.home.rearranged, "an old save is moved to the split station")
-	var bed := s2.home.layout().find("bed")
-	t.equal(Vector2i(int(bed["pos"][0]), int(bed["pos"][1])), Vector2i(1, 3), "the bed is back in its corner")
-	t.equal(s2.home.placed.size(), 1, "the stool is kept")
-	t.check(int(s2.home.placed[0]["pos"][0]) != 8, "but moved off the inside wall")
-	t.check(s2.home.way_ok(), "and nothing is blocked")

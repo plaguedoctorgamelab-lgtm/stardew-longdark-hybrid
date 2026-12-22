@@ -311,9 +311,6 @@ func from_dict(d: Dictionary) -> void:
 	dating = {}
 	for k: Variant in d.get("dating", []):
 		dating[str(k)] = true
-	# O4c c3: an older save's flags come into Facts.
-	for k: Variant in d.get("flags", []):
-		set_flag(str(k))
 	mail_gifts = []
 	for e: Variant in d.get("mail", []):
 		mail_gifts.append([str((e as Array)[0]), str((e as Array)[1])])
