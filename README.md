@@ -157,6 +157,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.51 (22 December 2026): O2 piece p4: the world sweep (M1)
+
+The last piece of O2, One Place (D4). Only tests changed; the game plays the same.
+
+- **A test now goes through every map and door** in Place's registry: in, out and in again. Wherever the ranger lands, their whole body is clear, they can take a step, and the door they came by is in reach.
+- **Every bed** can be reached from where the ranger wakes and from every door, and so can every way out.
+- **Swept twice:** as a new game, and with the station fully built and a workbench in every room that takes one.
+- **A new building or room is swept by itself,** because the test reads the registry and not a list.
+- It found no faults: 29 maps, 30 ways in. It is shown to catch a walled-off bed, a blocked doorway and a room with no door on the street.
+- Tests: `tests/test_o2_world_sweep.gd` (4).
+
 ### 0.11.50 (21 December 2026): O2 piece p3: everything asks Place (M1)
 
 Where the ranger is now has one owner and one copy (D4). No change to play is meant.
