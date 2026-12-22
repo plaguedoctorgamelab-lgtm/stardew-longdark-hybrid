@@ -2,6 +2,8 @@
 
 The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab's order proposal (17 Dec, `docs/M1_order_proposal.md` until 18 Dec) and now also holds the six overhauls from the retired `ROADMAP.md`. The milestone was renamed from "Skeleton" to **Foundation** by Mark.
 
+**Done 22 Dec 2026** (Mark: "Mark M1 done, and let's plan M2."). The file splits and the numbers list below moved to M2, "done as each area gets touched"; O6 moved on 21 Dec. What comes next: `docs/M2 Vertical Season.md`.
+
 ## When M1 is done (Mark, 18 Dec)
 
 - Every overhaul that is needed is finished.
@@ -28,9 +30,9 @@ The plan for M1, decided by Mark at M0 step 7 (18 Dec 2026). It began as the lab
 |---|---|---|---|---|
 | O1 One content pipeline (with the system map test) | when needed | **5 lab days**; stop and ask at 7.5 or one week (`docs/O1 One Content Pipeline Spec.md`) | 18 Dec | done 18 Dec in 4.5 lab days (0.11.15 to 0.11.21) |
 | O3 Split GameSession (D3 first) | must | **17 lab days in three parts:** O3a D3 4.5, O3b routers 6, O3c the rest and D1/D2 6.5; each part stops and asks at half again over or past a week, and ends with a check build and one thing Mark will feel (`docs/O3 Split GameSession Spec.md`) | 19 Dec | **done 20 Dec in 9.5 lab days** (0.11.23 to 0.11.36); the last check build played by Mark 20 Dec: all five checks passed |
-| O2 One Place | when needed | set before it starts | | |
-| O5 Save discipline | when needed | set before it starts | | |
-| O4 One conversation pipeline | must | **12 lab days in three parts:** O4a one rule set (D9) 3.5, O4b one pipeline 5, O4c friendship (D12), odd things (D11), no names in code 3.5; each part stops and asks at half again over or past a week, with a check build and one thing Mark will feel (`docs/O4 One Conversation Pipeline Spec.md`) | | **approved by Mark 20 Dec**, with O4 before O2: the order is now O1, O3, O4, O2, O5, O6 |
+| O2 One Place | when needed | **4 lab days** (`docs/O2 and O5 One Place and Save v3 Spec.md`) | 21 Dec | **done 22 Dec in 3.5 lab days** (0.11.48 to 0.11.52); check build: works |
+| O5 Save discipline | when needed | **5 lab days** (the same spec) | 22 Dec | **done 22 Dec in 3 lab days** (0.11.53 to 0.11.57); Mark: "0.11.57 works." |
+| O4 One conversation pipeline | must | **12 lab days in three parts:** O4a one rule set (D9) 3.5, O4b one pipeline 5, O4c friendship (D12), odd things (D11), no names in code 3.5; each part stops and asks at half again over or past a week, with a check build and one thing Mark will feel (`docs/O4 One Conversation Pipeline Spec.md`) | 20 Dec | **done 21 Dec in 8.5 lab days**; Mark: "0.11.47: works". Approved 20 Dec with O4 before O2 |
 | O6 Screen stack and input | **moved to M2** (Mark, 21 Dec 2026: "O6 moves to M2.") | set before it starts | | |
 
 ## The parked specs (Mark, 18 Dec)

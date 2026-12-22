@@ -5,7 +5,8 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 ## Where things stand
 
 - **[STATUS.md](STATUS.md)** is the single source of truth: milestone, gate, what waits on Mark, queues, health. Read it at the start of every session and rewrite it at the end. The read-only status page (`tools/status/server.py`, port 8090) shows it.
-- **Milestone M1, Foundation (from 18 Dec 2026; M0 signed off).** The plan is `docs/M1 Foundation.md`: overhauls O1, O3, O2, O5, O4, O6, each estimated on the status page before it starts (stop and ask Mark at half again over or past a week), each followed by a check build and one thing Mark will feel. Blockers any time; other features only when Mark asks. Ideas go to the Ideas queue in STATUS.md.
+- **Milestone M2, Vertical Season: being planned (from 22 Dec 2026; M0 and M1 done).** The proposal is `docs/M2 Vertical Season.md`; build nothing from it until Mark approves it. Each piece is estimated on the status page before it starts (stop and ask Mark at half again over or past a week) and ends with a check build. A piece that touches `park.gd`, `jobs.gd`, `talking.gd` or `main.gd` splits what it touches, and moves the numbers in the code it touches into tuning (Mark, 22 Dec). Blockers any time; other features only when Mark asks. Ideas go to the Ideas queue in STATUS.md.
+- **Friends hold long games from 0.11.57 on (Mark, 22 Dec): every build must open them.** A change to what is saved needs a numbered step and a sample save (D5).
 - STATUS.md must keep drawing the status page: `python -I tools/status/server.py --check` (the commit hook and the Stop hook run it).
 - The design is `docs/Game Bible.md`. Specs live in Mark's Design Documents; `docs/` holds copies (D10).
 
@@ -22,7 +23,7 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 - Data check only: `python -I tools/check_data.py`
 - Rule scans (D1, D2, D6 as a ratchet: counts may only go down): `python -I tools/check_rules.py`; `--list <rule>` shows where; `--update` once a count has gone down.
 - If `run_tests.py` hangs, a script probably fails to parse: run `C:\Godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . -s tests/run_tests.gd -- <filter>` with a timeout to see the first Parse Error (O4a a1, 20 Dec).
-- Year-one simulation: `python tools/run_tests.py test_year_one` (in the full run; every M1 overhaul must pass it).
+- Year-one simulation: `python tools/run_tests.py test_year_one` (in the full run; every overhaul must pass it).
 - Commits are checked by `.githooks/pre-commit` (`git config core.hooksPath .githooks`): fast checks always; a commit that changes the game needs a full run that passed on exactly those files. Never `--no-verify`.
 - Wiki: `python tools/gen_wiki.py`, checked by `tools/check_wiki.py`
 - Play-test exe: `--export-debug "Windows Desktop" export/StrangeRanger.exe`, zip to `export/StrangeRanger.zip`, write `export/build_info.json`. Never upload the zip.

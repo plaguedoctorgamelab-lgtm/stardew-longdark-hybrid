@@ -20,8 +20,8 @@ Never patch an old save inside a system's load function; add an upgrade step. Ne
 
 ## Today
 
-Version 2, repaired on load in many places (P6, P9). See `docs/M0_problems_found.md`.
+Version 3, since 0.11.53 (O5, 22 Dec 2026). The fresh start has been used: saves from before it are refused in plain words, and every save from 0.11.53 on must open. Each system saves its own block, `GameSession.LOAD_ORDER` fixes the order, and a save missing a part is refused with the part named. An id the game no longer has is dropped and logged. Mark cleared long games from 0.11.57 (22 Dec).
 
 ## How it's checked
 
-`tests/test_m0_fixes.gd` proves the save swap. `tests/test_save_round_trip.gd` (0.11.10) is the save-load-compare test, with the bot-made fixture `tests/fixtures/saves/v2.json`; the year-one simulation round-trips the save at each season's end. The upgrade steps and the version 3 fixture are built in M1 (ROADMAP O5).
+`tests/test_m0_fixes.gd` proves the save swap. `tests/test_save_round_trip.gd` (0.11.10) is the save-load-compare test, with the sample save `tests/fixtures/saves/v3.json`; the year-one simulation round-trips the save at each season's end. `tests/test_o5_saves.gd` holds the rest: refused saves, dropped ids, the numbered-step pattern, and that every version since the fresh start has its sample save and its step. The load_fallbacks scan (`tools/check_rules.py`) stays at zero. The numbered steps live in `SaveSystem.steps()`.
