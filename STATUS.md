@@ -41,7 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-**His review of the M2 proposal** (`docs/M2 Vertical Season.md`), six questions with suggested answers: spring; Wren, Marge, Bev and Sol; the gate; the order (first fixes, then O6); the Northern Line, later regions and tool belt to M3; new features only when he asks. **Resume here:** send him the proposal if it has not gone, then his answers. **Mark, 22 Dec:** "0.11.57 works. Yes, friends can start long games. Don't write a plan for the leftover items: move the four file splits and the numbers list into M2, done as each area gets touched. Yes, update D5. Mark M1 done, and let's plan M2."
+**His review of the M2 proposal** (`docs/M2 Vertical Season.md`), six questions with suggested answers: spring; Wren, Marge, Bev and Sol; the gate; the order (first fixes, then O6); the Northern Line, later regions and tool belt to M3; new features only when he asks. Emailed 22 Dec. **Resume here:** his answers. **Mark, 22 Dec:** "0.11.57 works. Yes, friends can start long games. Don't write a plan for the leftover items: move the four file splits and the numbers list into M2, done as each area gets touched. Yes, update D5. Mark M1 done, and let's plan M2."
 
 ## O3 plan
 
