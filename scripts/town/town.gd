@@ -1137,13 +1137,21 @@ func give(person: String, item: String) -> Dictionary:
 
 # --- the Social page and the calendar ------------------------------------------
 
-## Everyone met, in the cast's order, for the Social page: their hearts and
-## cap, birthday, whether talked to today and gifts given this week.
+## Everyone met, the closest friend first (tracker #186; those level stay in
+## the cast's order), for the Social page: their hearts and cap, birthday,
+## whether talked to today and gifts given this week.
 func social_rows() -> Array:
 	var s := session()
 	var per := tuning.integer("friendship.points_per_heart")
 	var out := []
-	for r: Dictionary in content.rows("townsfolk"):
+	var cast: Array = content.rows("townsfolk")
+	var order := range(cast.size())
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var pa := points(str(cast[a]["id"]))
+		var pb := points(str(cast[b]["id"]))
+		return pa > pb if pa != pb else a < b)
+	for i: int in order:
+		var r: Dictionary = cast[i]
 		var id := str(r["id"])
 		if not met.has(id):
 			continue

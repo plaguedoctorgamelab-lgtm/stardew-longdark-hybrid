@@ -157,6 +157,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.52 (22 December 2026): the friends list, closest first; the O2 check build (M1)
+
+- **The People page is sorted by friendship** (tracker #186): the closest friend is at the top, and the order moves as friendships do. Friends who are level stay in the order they had before.
+- This is the check build for O2, One Place: everything since 0.11.47.
+- From the review of O2: getting into a cart, canoe or railcar whose ground has since closed (a flooded ford) puts the ranger in it where it lies, not at the station; the rule scan also catches a script writing what Place holds; and the old-save test checks the ranger is where the save left them.
+- Tests: one new in `tests/test_social_calendar.gd`, one in `tests/test_o2_place.gd`.
+
 ### 0.11.51 (22 December 2026): O2 piece p4: the world sweep (M1)
 
 The last piece of O2, One Place (D4). Only tests changed; the game plays the same.

@@ -203,7 +203,9 @@ func travel(to: Dictionary, via: String) -> bool:
 		_arrive(_kind, door, _pos, _pos)
 	if to.has("riding"):
 		ride(str(to["riding"]))
-	if to.has("pos"):
+	if riding != "" and to.has("riding") and to.has("pos"):
+		_pos = to["pos"]   # getting in, where the vehicle lies, whatever is there now
+	elif to.has("pos"):
 		_put(map, to["pos"])
 	if to.has("facing"):
 		facing = int(to["facing"])

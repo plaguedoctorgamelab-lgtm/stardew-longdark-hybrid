@@ -107,6 +107,12 @@ func test_the_old_save_fixture_loads_and_plays_on(t: TestCase) -> void:
 		return
 	var sim := YearSim.new(2026, "job")
 	sim.s.from_dict(res["data"])
+	# Where that build left the ranger, read from its own file.
+	var left: Dictionary = res["data"]["ranger"]
+	t.equal(sim.s.place.map_id(), Place.PARK, "in the park, as it was saved")
+	t.near(sim.s.place.pos().x, float(left["outdoor_pos"][0]), 0.01, "where it was saved, across")
+	t.near(sim.s.place.pos().y, float(left["outdoor_pos"][1]), 0.01, "and down")
+	t.equal(sim.s.place.facing, int(left["facing"]), "and facing")
 	sim.s.save_path = YearSim.SAVE
 	t.equal(YearSim.round_trip_difference(sim.s), "", "it comes back the same")
 	t.check(sim.s.jobs.is_done("fd_survey"), "First Days is done in it")

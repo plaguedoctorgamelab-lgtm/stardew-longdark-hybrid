@@ -24,7 +24,8 @@ ratchet only ever tightens.
 
   O2  place_fields   one of the nine fields that held where the ranger is
                      before Place did (outdoor_pos, in_town...), named in a
-                     script: ask session.place, and move with travel (D4)
+                     script, or a write of what Place holds (riding, facing,
+                     at): ask session.place, and move with travel (D4)
 
   (place_fields is a fixed zero since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
   O4c piece c3: not ratchets.)
@@ -116,7 +117,8 @@ def scan_file(path, sysnames):
     words_re = re.compile(r"[A-Za-z][a-z']+[ ,.!?;:]+[A-Za-z][a-z']*")
     # The session's own names for them, and those that were nobody else's.
     place_re = re.compile(r"(?<![\w.])(?:%s|session\(\)|_s\.get_ref\(\))\.(?:location|in_town|facing|is_indoors|ranger_tile|ranger_pos)\b"
-                          r"|(?<!place)\.riding\b|(?<!\w)(?:outdoor_pos|interior_pos|town_pos|town_inside|door_in|_near_place)\b" % HANDLES)
+                          r"|(?<!place)\.riding\b|(?<!\w)(?:outdoor_pos|interior_pos|town_pos|town_inside|door_in|_near_place)\b"
+                          r"|(?<!\w)place\.(?:riding|facing|at|maps|_\w+)\s*(?:=(?!=)|\+=|-=)" % HANDLES)
     found = {r: [] for r in RULES}
     for no, raw in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
         code, strings = split_line(raw)
@@ -178,6 +180,8 @@ func f() -> void:
 		pass
 	g.place.travel({"map": g.outdoor_pos}, "door")
 	var still := g.place.in_town()
+	session().place.riding = "cart"
+	var on := g.place.riding == "cart"
 """
 
 
@@ -228,7 +232,7 @@ def self_test():
         f.write(PLANTED)
     _, found = scan_file(path, ["park", "jobs"])
     lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
-    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14]}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
         return False
@@ -295,7 +299,7 @@ def main():
     # Where the ranger is, one owner since O2 piece p3 (D4): a fixed zero.
     named = where["place_fields"]
     if named:
-        print("rule scans FAILED: a script names an old position field (D4: ask session.place, and move the ranger with its travel):\n  " + "\n  ".join(named[:10]))
+        print("rule scans FAILED: a script names an old position field, or writes what Place holds (D4: ask session.place, and move the ranger with its travel):\n  " + "\n  ".join(named[:10]))
         return 1
     size = session_size()
     if size:

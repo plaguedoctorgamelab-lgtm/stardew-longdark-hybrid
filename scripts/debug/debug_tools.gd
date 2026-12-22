@@ -401,7 +401,7 @@ func far_bank(what: String) -> String:
 			return ContentDB.lab("lab_bridge_mended")
 		"canoe", "cart":
 			g.jobs.unlocks[what] = true
-			g.place.riding = ""
+			g.place.ride("")
 			g.vehicles.place_new()
 			if g.place.in_town():
 				g.visit.leave_town()

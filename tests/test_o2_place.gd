@@ -2,7 +2,7 @@ extends RefCounted
 ## O2 piece p2 (D4): every way to move the ranger goes through Place, and
 ## each move is announced exactly once (place_changed; a walking step,
 ## stepped). No other script writes where the ranger is (check_rules.py,
-## place_writes), and the follow-up jobs listen instead of being called.
+## place_fields), and the follow-up jobs listen instead of being called.
 
 var _heard: Array = []
 var _steps: Array = []
@@ -137,9 +137,21 @@ func test_vehicles(t: TestCase) -> void:
 		t.equal(s.place.park_pos(), at, "in the %s where it lies" % kind)
 		t.equal([(_heard[0][0] as Dictionary)["riding"], (_heard[0][1] as Dictionary)["riding"]], ["", kind], "the announcement says what is ridden")
 		s.vehicles.leave()
-		if s.place.riding == "":
-			t.equal(_heard.size(), 2, "stepping out of the %s: one more" % kind)
-			t.equal((_heard[-1][1] as Dictionary)["riding"], "", "on foot again")
+		t.equal(s.place.riding, "", "out of the %s" % kind)
+		t.equal(_heard.size(), 2, "stepping out of the %s: one more" % kind)
+		t.equal((_heard[-1][1] as Dictionary)["riding"], "", "on foot again")
+
+
+## A cart left where the ground has since closed (a ford the melt floods) is
+## got into where it lies, not from the station.
+func test_a_vehicle_on_closed_ground(t: TestCase) -> void:
+	var s := _session()
+	s.jobs.unlocks["cart"] = true
+	s.vehicles.place_new()
+	var at: Vector2 = s.vehicles.cart_pos
+	s.world.set_blocked(Vector2i(at), true)
+	s.vehicles.board("cart")
+	t.equal([s.place.park_pos(), s.place.riding], [at, "cart"], "in the cart where it lies")
 
 
 func test_lift_and_wisps(t: TestCase) -> void:
