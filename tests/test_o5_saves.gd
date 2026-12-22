@@ -157,3 +157,119 @@ func test_a_new_game_over_a_played_one_starts_clean(t: TestCase) -> void:
 	used.structures.light_stove("test_cabin", 60)
 	used.new_game(6)
 	t.equal(YearSim.first_difference(JSON.parse_string(JSON.stringify(fresh.to_dict())), JSON.parse_string(JSON.stringify(used.to_dict()))), "", "nothing of the played game is left")
+
+
+# --- s4: ids checked, and the numbered steps ----------------------------------------
+
+## The sample saves: the kept version 3 one, and those sent with reports.
+func _samples() -> Dictionary:
+	var out := {"v3": _fixture()}
+	for f in DirAccess.get_files_at("res://tests/fixtures/"):
+		if f.ends_with(".json"):
+			var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/" + f))
+			var d: Dictionary = raw.get("save", raw)
+			if d.has("session"):
+				out[f] = d
+	return out
+
+
+func _dropped(s: GameSession) -> Array:
+	return s.events.filter(func(e: Dictionary) -> bool: return e["kind"] == "dropped").map(func(e: Dictionary) -> String: return e["detail"])
+
+
+## Things the content no longer has are gone after the load, the rest is
+## kept, the log names each, and the game runs on.
+func test_ids_the_game_no_longer_has_are_dropped_and_logged(t: TestCase) -> void:
+	var a := TestCase.new_session()
+	a.town_open = true
+	a.jobs.add("clear_old_road", "test")
+	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
+	var slots: Array = d["backpack"]["slots"]
+	var kept: Variant = slots[0]
+	slots[1] = {"item": "gone_item", "count": 4}
+	d["structures"]["chests"]["ranger_station"][2] = {"item": "gone_item", "count": 1}
+	d["structures"]["chests"]["gone_hut"] = []
+	d["structures"]["progress"]["gone_hut"] = {"roof": 1}
+	var job: Dictionary = (d["jobs"]["jobs"][-1] as Dictionary).duplicate(true)
+	job["id"] = "gone_job"
+	job["key"] = "gone_job"
+	d["jobs"]["jobs"].append(job)
+	d["jobs"]["pinned"] = "gone_job"
+	d["town"]["friendship"]["gone_person"] = 40
+	d["town"]["met"].append("gone_person")
+	d["wardrobe"]["worn"]["hat"] = "gone_hat"
+	d["quill"]["stock"].append("gone_book")
+	var s := TestCase.new_session()
+	s.from_dict(d)
+	t.equal(s.backpack.slots[1], {}, "the item is gone, its slot empty")
+	t.equal(str(s.backpack.slots[0]["item"]), str(kept["item"]), "what lay beside it is where it was")
+	t.check(not s.jobs.known.has("gone_job") and s.jobs.known.has("clear_old_road"), "the job is gone, the others stay")
+	t.equal(s.jobs.pinned, "", "and it isn't pinned")
+	t.check(not s.structures.progress.has("gone_hut") and not s.structures.chests.has("gone_hut"), "the building is gone")
+	t.check(not s.town.friendship.has("gone_person") and not s.town.met.has("gone_person"), "the person is gone")
+	t.check(not s.wardrobe.worn.values().has("gone_hat"), "the hat is gone")
+	t.check(not s.quill.stock.has("gone_book"), "the book is gone")
+	var log := "\n".join(PackedStringArray(_dropped(s)))
+	for id: String in ["gone_item", "gone_job", "gone_hut", "gone_person", "gone_hat", "gone_book"]:
+		t.check(log.contains(id), "the log names %s" % id)
+	for i in 30:
+		s.process(1.0)
+	s.jobs.update(true)
+	s.debug.skip_day()
+	t.equal(YearSim.round_trip_difference(s), "", "the game runs on and saves")
+
+
+## The check may never take what the game still has.
+func test_nothing_known_is_dropped(t: TestCase) -> void:
+	var c := TestCase.new_session().content
+	var n := 0
+	for f: String in _samples():
+		n += 1
+		t.equal(SaveSystem.drop_unknown(SaveSystem.whole(_samples()[f]), c), [], "%s keeps everything" % f)
+	t.check(n > 30, "%d saves read" % n)
+
+
+## Every place in the table is a place a save has.
+func test_the_id_table_names_real_places(t: TestCase) -> void:
+	var d := TestCase.new_session().to_dict()
+	for r: Array in SaveSystem.ID_PLACES:
+		var bits := str(r[1]).split(".")
+		t.check(SaveSystem.ID_KINDS.has(r[0]), "%s is a kind" % r[0])
+		t.check(d.has(bits[0]) and (d[bits[0]] as Dictionary).has(bits[1]), "%s is in a save" % r[1])
+	for kind: String in SaveSystem.ID_KINDS:
+		for table: String in SaveSystem.ID_KINDS[kind]:
+			t.check(not TestCase.new_session().content.rows(table).is_empty(), "%s is a table" % table)
+
+
+## The pattern for the next change to the save (D5). Here a made-up version
+## 4 renames the clock's minute; a real one adds its step to SaveSystem.steps
+## the same way and keeps this version's fixture.
+func test_a_numbered_step_upgrades_the_fixture(t: TestCase) -> void:
+	var step := func(d: Dictionary) -> void:
+		d["clock"]["minutes"] = d["clock"]["minute"]
+		d["clock"].erase("minute")
+	var was := _fixture()
+	var d := _fixture()
+	t.check(SaveSystem.upgrade(d, 4, {3: step}), "version 3 goes through the step")
+	t.equal(int(d["version"]), 4, "and is version 4")
+	t.equal(d["clock"]["minutes"], was["clock"]["minute"], "with the minute under its new name")
+	t.check(not d["clock"].has("minute"), "and not the old")
+	d["clock"]["minute"] = d["clock"]["minutes"]
+	d["clock"].erase("minutes")
+	d["version"] = was["version"]
+	t.equal(YearSim.first_difference(was, d), "", "and nothing else changed")
+	var five := _fixture()
+	var seen: Array[int] = []
+	t.check(SaveSystem.upgrade(five, 5, {4: func(_d: Dictionary) -> void: seen.append(4), 3: func(_d: Dictionary) -> void: seen.append(3)}), "two steps")
+	t.equal(seen, [3, 4] as Array[int], "each in turn")
+	t.check(not SaveSystem.upgrade(_fixture(), 5, {3: step}), "a missing step is refused, not skipped")
+
+
+## Every version since the fresh start still opens: it has its step up and a
+## sample save, which loads.
+func test_every_version_since_the_fresh_start_opens(t: TestCase) -> void:
+	for v in range(SaveSystem.FIRST_VERSION, SaveSystem.VERSION + 1):
+		t.check(v == SaveSystem.VERSION or SaveSystem.steps().has(v), "a step from version %d" % v)
+		var path := "res://tests/fixtures/saves/v%d.json" % v
+		var like := TestCase.new_session().to_dict()
+		t.equal(str(SaveSystem.read(path, like)["error"]), "", "the version %d sample opens" % v)

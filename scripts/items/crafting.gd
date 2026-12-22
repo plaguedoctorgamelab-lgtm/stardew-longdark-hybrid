@@ -519,15 +519,13 @@ func new_game() -> void:
 func from_dict(d: Dictionary) -> void:
 	ideas_had = {}
 	for id: Variant in d["ideas"]:
-		if content.has("ideas", str(id)):
-			ideas_had[str(id)] = true
+		ideas_had[str(id)] = true
 	expedition_pack = bool(d["expedition_pack"])
 	pack_frame = bool(d["pack_frame"])
 	g.backpack.empty_to(_pack_slots())
 	_reset_recipes()
 	for id: Variant in d["recipes"]:
-		if content.has("recipes", str(id)):
-			recipes_known[str(id)] = true
+		recipes_known[str(id)] = true
 	var kits := {}
 	for id: Variant in d["kits"]:
 		kits[str(id)] = true

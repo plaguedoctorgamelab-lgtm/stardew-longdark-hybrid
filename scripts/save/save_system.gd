@@ -6,11 +6,144 @@ extends RefCounted
 ## with a clear message and is never overwritten.
 
 const VERSION := 3
+const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
 const OPEN_BLOCKS: Array[String] = ["facts"]
 ## Parts inside a block that have fixed keys of their own.
 const FIXED_PARTS: Array[String] = ["park.money", "park.week", "talking.meet", "talking.slow", "talking.visitors_week", "wellbeing.today", "wellbeing.values"]
+## What an id in a save may be, and the content tables that hold it.
+const ID_KINDS: Dictionary = {
+	"item": ["items"],
+	"clothing": ["clothing"],
+	"furniture": ["furniture"],
+	"recipe": ["recipes"],
+	"idea": ["ideas"],
+	"crop": ["crops"],
+	"book": ["ranger_books"],
+	"skill": ["skills"],
+	"specialty": ["specialties"],
+	"job": ["jobs", "spoiler_jobs", "town_favors", "creature_jobs", "job_templates"],
+	"structure": ["structures"],
+	"person": ["townsfolk", "creatures", "staff_people", "visitor_types", "routines"],
+	"site": ["sites", "region_sites", "far_sites", "landmarks", "structures"],
+	"pad": ["pads", "spoiler_pads"],
+	"catalog": ["catalog", "items"],
+}
+## Places in the park that are in no table.
+const PARK_PLACES: Array[String] = ["gate", "bridge"]
+## Where a save holds ids: [kind, the thing that goes when its id is gone,
+## where the id is on it]. In a path * is each one of a list or dictionary; a
+## path ending in a name is one field, emptied instead. The id is the thing
+## itself (""), its key ("key"), or a field of it ("item", "blanks.person",
+## "0"; "key_of" is a field that is called key). A new list of ids in a save gets its line here (O5 s4).
+const ID_PLACES: Array[Array] = [
+	["item", "backpack.slots.*", "item"],
+	["item", "structures.chests.*.*", "item"],
+	["item", "structures.shelves.*.*", "item"],
+	["item", "home.pantry.*", "item"],
+	["item", "home_life.shelters.*.pantry.*", "item"],
+	["item", "home.wall", ""],
+	["item", "home.floor", ""],
+	["item", "park.crates.*.*", "item"],
+	["item", "park.gift_shelf.*", "item"],
+	["item", "park.shelf_waiting.*", "0"],
+	["item", "park.things.*", "id"],
+	["item", "regions.cart.*", "item"],
+	["item", "regions.canoe.*", "item"],
+	["item", "regions.railcar.*", "item"],
+	["item", "crafting.boxes.*.1.*", "item"],
+	["item", "ground.piles.*.2.*", "item"],
+	["item", "signs.placed.*", "2"],
+	["item", "food.deliveries.*", "0"],
+	["item", "food.bought.*", "key"],
+	["item", "people.porch.*", "item"],
+	["item", "people.left.*", ""],
+	["item", "life.mail.*", "1"],
+	["item", "favors.lost.*", "item"],
+	["item", "town.gifts_known.*.*", "key"],
+	["item", "moose_beaver.late_orders.*", "key"],
+	["item", "jobs.jobs.*", "blanks.item"],
+	["item", "jobs.offers.*", "blanks.item"],
+	["item", "favors.board.*", "blanks.item"],
+	["catalog", "park.orders.*", "cat"],
+	["clothing", "wardrobe.worn.*", ""],
+	["clothing", "wardrobe.spare.*", ""],
+	["furniture", "home.placed.*", "item"],
+	["furniture", "home_life.shelters.*.placed.*", "item"],
+	["recipe", "crafting.recipes.*", ""],
+	["idea", "crafting.ideas.*", ""],
+	["crop", "garden.tiles.*", "2"],
+	["book", "pastimes.chapters.*", "key"],
+	["book", "pastimes.finished.*", "key"],
+	["book", "pastimes.lent.*", "book"],
+	["book", "quill.stock.*", ""],
+	["book", "quill.sold_back.*", ""],
+	["book", "quill.pick", ""],
+	["book", "quill.held", ""],
+	["skill", "skills.xp.*", "key"],
+	["skill", "skills.chosen.*", "key"],
+	["specialty", "skills.chosen.*", ""],
+	["skill", "skills.offered.*", ""],
+	["job", "jobs.jobs.*", "id"],
+	["job", "jobs.offers.*", "id"],
+	["job", "jobs.offers.*", "tpl"],
+	["job", "jobs.pinned", ""],
+	["job", "jobs.working", ""],
+	["job", "favors.board.*", "id"],
+	["job", "favors.board.*", "tpl"],
+	["job", "favors.declined.*", "key"],
+	["job", "favors.mailbox.*", ""],
+	["job", "favors.mailed.*", ""],
+	["job", "favors.lost.*", "key"],
+	["job", "favors.taken_down.*", "key_of"],
+	["job", "favors.down_day.*", "key"],
+	["job", "ledger.plans.*", "favor"],
+	["structure", "structures.progress.*", "key"],
+	["structure", "structures.chests.*", "key"],
+	["structure", "structures.shelves.*", "key"],
+	["structure", "structures.stoves.*", "key"],
+	["structure", "home_life.shelters.*", "key"],
+	["structure", "crafting.boxes.*", "0"],
+	["structure", "jobs.jobs.*", "blanks.structure"],
+	["structure", "jobs.offers.*", "blanks.structure"],
+	["person", "town.friendship.*", "key"],
+	["person", "town.met.*", ""],
+	["person", "town.talked_day.*", "key"],
+	["person", "town.introduced.*", "key"],
+	["person", "town.gifts_week.*", "key"],
+	["person", "town.birthday_gift_year.*", "key"],
+	["person", "town.gifts_known.*", "key"],
+	["person", "town.today_line.*", "key"],
+	["person", "jobs.jobs.*", "blanks.person"],
+	["person", "jobs.offers.*", "blanks.person"],
+	["person", "favors.board.*", "blanks.person"],
+	["person", "favors.taken_down.*", "key"],
+	["person", "ledger.plans.*", "person"],
+	["person", "ledger.thanks_due.*", ""],
+	["person", "life.dating.*", ""],
+	["person", "life.mail.*", "0"],
+	["person", "people.porch.*", "person"],
+	["person", "people.left.*", "key"],
+	["person", "people.missed.*", "key"],
+	["person", "pastimes.lent.*", "person"],
+	["person", "pastimes.tastes.*", ""],
+	["person", "talking.meet.call_name.*", "key"],
+	["person", "talking.meet.tokens.*", ""],
+	["person", "talking.slow.spent.*", "key"],
+	["person", "talking.slow.trip", "person"],
+	["person", "talking.circles.*.*", "who"],
+	["site", "sites.found.*", ""],
+	["site", "sites.open.*", ""],
+	["site", "travel.visits.*", "key"],
+	["site", "map.landmarks.*", ""],
+	["site", "session.rumors.*", ""],
+	["site", "jobs.jobs.*", "blanks.site_id"],
+	["site", "jobs.offers.*", "blanks.site_id"],
+	["pad", "park.pads.*", "key"],
+	["pad", "park.orders.*", "pad"],
+	["pad", "park.offered.*", ""],
+]
 
 
 static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
@@ -110,12 +243,102 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 	var v := int(data["version"])
 	if v > VERSION:
 		return {"ok": false, "data": {}, "error": "msg_save_too_new", "missing": ""}
-	if v < VERSION:
+	if v < FIRST_VERSION:
 		return {"ok": false, "data": {}, "error": "msg_save_old", "missing": ""}
+	if not upgrade(data):
+		return {"ok": false, "data": {}, "error": "msg_save_broken", "missing": ""}
 	var part := missing_part(data, like)
 	if part != "":
 		return {"ok": false, "data": {}, "error": "msg_save_missing", "missing": part}
 	return {"ok": true, "data": data, "error": "", "missing": ""}
+
+
+## The upgrade steps (D5): the version a save is at -> what makes it the
+## next one, changing the save's dictionary in place. To change what a save
+## holds: raise VERSION, add `3: _v3_to_v4` here, keep the sample save
+## (tests/fixtures/saves/v3.json) and add one for the new version. Steps never
+## change once a build with them has gone out, and never use the game's
+## classes: they must do the same in ten versions' time.
+static func steps() -> Dictionary:
+	return {}
+
+
+## Takes a save up to version `to`, one step at a time. False if a step is
+## missing (a test keeps that from happening).
+static func upgrade(data: Dictionary, to: int = VERSION, by: Dictionary = steps()) -> bool:
+	var v := int(data["version"])
+	while v < to:
+		if not by.has(v):
+			return false
+		(by[v] as Callable).call(data)
+		v += 1
+		data["version"] = v
+	return true
+
+
+## Takes out of a save (in place) every id the content no longer has, with
+## what it was on. Returns a line for each, for the events log: the kind, the
+## id and where it was.
+static func drop_unknown(data: Dictionary, content: ContentDB) -> Array[String]:
+	var out: Array[String] = []
+	var known := {}
+	for kind: String in ID_KINDS:
+		known[kind] = {}
+		for table: String in ID_KINDS[kind]:
+			known[kind].merge(content.index[table])
+	for id in PARK_PLACES:
+		known["site"][id] = true
+	# A building's second chest is kept under a name of its own.
+	for r: Dictionary in content.rows("structures"):
+		for f: Dictionary in (r.get("interior", {}) as Dictionary).get("furniture", []):
+			if f.has("store"):
+				known["structure"][str(f["store"])] = true
+	for place: Array in ID_PLACES:
+		_drop_at(data, str(place[1]).split("."), 0, str(place[2]), known[place[0]],
+			func(id: String) -> void: out.append("%s %s (%s)" % [place[0], id, place[1]]))
+	return out
+
+
+static func _drop_at(at: Variant, path: PackedStringArray, i: int, field: String, known: Dictionary, drop: Callable) -> void:
+	var last := i == path.size() - 1
+	var keys: Array = [path[i]]
+	if path[i] == "*":
+		keys = (at as Dictionary).keys() if at is Dictionary else range((at as Array).size())
+		keys.reverse()   # a list is shortened from its end
+	for key: Variant in keys:
+		if at is Array:
+			key = int(key)
+		if not last:
+			_drop_at(at[key], path, i + 1, field, known, drop)
+			continue
+		var id := _id_on(at[key], key, field)
+		if id == "" or known.has(id):
+			continue
+		drop.call(id)
+		if path[i] != "*":
+			at[key] = {} if at[key] is Dictionary else ""
+		elif at is Dictionary:
+			(at as Dictionary).erase(key)
+		elif at[key] is Dictionary and (at[key] as Dictionary).keys() in [["item", "count"], ["count", "item"]]:
+			at[key] = {}   # a slot: what is beside it stays where it was
+		else:
+			(at as Array).remove_at(key)
+
+
+## The id on a thing in a save, or "" if it has none there. A job made from a
+## template is named "tpl:<template>:<who or where>".
+static func _id_on(thing: Variant, key: Variant, field: String) -> String:
+	var v: Variant = key if field == "key" else thing
+	if field not in ["", "key"]:
+		for f in field.trim_suffix("_of").split("."):
+			if v is Array:
+				v = v[int(f)]
+			elif v is Dictionary and (v as Dictionary).has(f):
+				v = v[f]
+			else:
+				return ""
+	var id := str(v)
+	return id.get_slice(":", 1) if id.begins_with("tpl:") else id
 
 
 ## The first part of `like` that a save lacks ("clock", "clock.day",

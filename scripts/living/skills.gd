@@ -226,9 +226,7 @@ func from_dict(d: Dictionary) -> void:
 		if xp.has(id):
 			xp[id] = int(x[id])
 	for id: String in d["chosen"]:
-		var s := str(d["chosen"][id])
-		if chosen.has(id) and content.has("specialties", s):
-			chosen[id] = s
+		chosen[id] = str(d["chosen"][id])
 	for id: Variant in d["offered"]:
 		offered[str(id)] = true
 

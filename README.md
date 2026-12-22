@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.56 (22 December 2026): O5 piece s4, ids checked and the pattern for later (M1)
+
+- On loading, an item, job, building, person, book, piece of clothing or place the game no longer has is left out, and the events log (F9) names it. The rest of the save loads. An item's slot is left empty, so nothing beside it moves.
+- Where a save holds ids is one table in the save system (`ID_PLACES`), used once before anything loads. The checks four systems made for themselves, without a word in the log, are gone.
+- The next change to the save has its pattern: a numbered step in `SaveSystem.steps`. A test takes the version 3 save through a made-up version 4, and another fails if a version has no step or no sample save.
+- The year-one simulation fails if a load ever lets go of something the game still has.
+- O5 is built; next its review and check build.
+
 ### 0.11.55 (22 December 2026): O5 piece s3, loading reads plainly (M1)
 
 - Loading a save reads each part it must have, with no made-up value when one is missing (about 400 of those are gone). A save missing a part is refused before anything changes, and the title names the part: "This save is missing a part: clock.day"

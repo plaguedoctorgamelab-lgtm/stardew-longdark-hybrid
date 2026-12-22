@@ -168,8 +168,6 @@ func from_dict(d: Dictionary) -> void:
 	for e: Variant in d["jobs"]:
 		var st: Dictionary = (e as Dictionary).duplicate(true)
 		var k := str(st["key"])
-		if not _resolvable(st):
-			continue
 		known[k] = st
 		order.append(k)
 	spots_done = _set_of(d["spots"])
@@ -178,8 +176,9 @@ func from_dict(d: Dictionary) -> void:
 	seen_landmarks = _set_of(d["seen"])
 	noticed_seen = _set_of(d["noticed"])
 	more_given = _set_of(d["more"])
-	pinned = str(d["pinned"])
-	working = str(d["working"])
+	# A job let go on loading (SaveSystem.drop_unknown) is let go here too.
+	pinned = str(d["pinned"]) if known.has(str(d["pinned"])) else ""
+	working = str(d["working"]) if known.has(str(d["working"])) else ""
 	draws_today = (d["draws"] as Dictionary).duplicate()
 	offers = (d["offers"] as Array).duplicate(true)
 	lost_offer = int(d["lost_offer"])
@@ -197,12 +196,6 @@ func _set_of(a: Variant) -> Dictionary:
 	for v: Variant in a:
 		out[str(v)] = true
 	return out
-
-
-func _resolvable(st: Dictionary) -> bool:
-	if bool(st.get("tpl", false)):
-		return _tpl.has(str(st["id"]))
-	return _rows.has(str(st["id"]))
 
 
 # --- definitions -------------------------------------------------------------------

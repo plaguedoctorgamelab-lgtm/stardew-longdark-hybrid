@@ -560,8 +560,7 @@ func from_dict(d: Dictionary) -> void:
 	placed = []
 	for p: Variant in d["placed"]:
 		var pd: Dictionary = p
-		if content.has("furniture", str(pd["item"])):
-			placed.append({"id": str(pd["id"]), "item": str(pd["item"]), "pos": [int(pd["pos"][0]), int(pd["pos"][1])]})
+		placed.append({"id": str(pd["id"]), "item": str(pd["item"]), "pos": [int(pd["pos"][0]), int(pd["pos"][1])]})
 	moved = {}
 	for k: String in d["moved"]:
 		moved[k] = [int(d["moved"][k][0]), int(d["moved"][k][1])]

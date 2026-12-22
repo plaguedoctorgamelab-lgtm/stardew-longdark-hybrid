@@ -166,6 +166,9 @@ static func round_trip_difference(g: GameSession) -> String:
 	var again := GameSession.new()
 	again.save_path = g.save_path
 	again.from_dict(one)
+	for e: Dictionary in again.events:
+		if e["kind"] == "dropped":
+			return "loading let go of " + str(e["detail"])
 	var two: Variant = JSON.parse_string(JSON.stringify(again.to_dict()))
 	return first_difference(one, two)
 

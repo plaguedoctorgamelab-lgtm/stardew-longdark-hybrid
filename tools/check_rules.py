@@ -146,7 +146,7 @@ def scan_file(path, sysnames):
                 found["foreign_emit"].append(where)
         if strings and not lab_words and not QUIET_CALLS.search(code) and not s.startswith(("const ", "@")):
             for t in strings:
-                if words_re.search(t) and not re.fullmatch(r"[\w./:%-]+", t) and not t.startswith(("res://", "user://")):
+                if words_re.search(t) and not re.fullmatch(r"[\w./:%*-]+", t) and not t.startswith(("res://", "user://")):
                     found["words_in_code"].append(where)
                     break
         if not is_screen and not s.startswith(("const ", "@", "enum ", "class_name", "extends")) and not QUIET_CALLS.search(code):
