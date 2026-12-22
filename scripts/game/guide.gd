@@ -124,21 +124,15 @@ func x_hint_at(p: Vector2) -> String:
 	if s.pending_confirm != "":
 		return ""
 	if s.is_indoors():
-		var keep_in := s.interior_pos
-		s.interior_pos = p
-		var hi := _x_inside(s)
-		s.interior_pos = keep_in
-		return hi
+		return s.place.as_if({"map": s.location, "pos": p}, _x_inside.bind(s))
+	if s.in_town:
+		return ""
 	for st: Dictionary in s.world.meta["structures"]:
 		var r := Rect2(float(st["pos"][0]), float(st["pos"][1]), float(st["size"][0]), float(st["size"][1]))
 		r = r.grow_side(SIDE_TOP, r.size.y)
 		if r.has_point(p):
 			p = Vector2(float(st["door"][0]) + 0.5, float(st["door"][1]) + 1.0)
-	var keep := s.outdoor_pos
-	s.outdoor_pos = p
-	var h := x_hint()
-	s.outdoor_pos = keep
-	return h
+	return s.place.as_if({"map": Place.PARK, "pos": p}, x_hint)
 
 
 func _x_inside(s: GameSession) -> String:

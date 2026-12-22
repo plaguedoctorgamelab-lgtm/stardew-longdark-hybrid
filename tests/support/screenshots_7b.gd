@@ -51,7 +51,7 @@ func _run() -> void:
 	s.backpack.add("sketchbook", 1)
 	# 1. T at home: what can be done here.
 	s.location = Home.STATION
-	s.interior_pos = s.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
+	s.interior_pos = s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
 	main._on_location_changed(s.location)
 	s.debug.set_time(19 * 60)
 	_close_all()

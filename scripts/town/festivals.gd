@@ -181,7 +181,7 @@ func stay() -> void:
 	if active == "":
 		return
 	var c: Array = row(active)["center"]
-	g.town_pos = g.town_pos.move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5)
+	g.place.step(g.town_pos.move_toward(Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5), 1.5))
 
 
 ## The festival's hour has come: it's over for the year.

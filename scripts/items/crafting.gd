@@ -419,7 +419,7 @@ func set_up_kit() -> bool:
 		if ok:
 			var spot := layout.furniture_rect(layout.find("workbench"))
 			if spot.has_point(Vector2i(floori(g.interior_pos.x), floori(g.interior_pos.y))):
-				g.interior_pos = layout.entry
+				g.place.travel({"map": g.location, "door": "main"}, "kit")
 	if not ok:
 		g.tell(content.text("msg_kit_bad_place"))
 		return false

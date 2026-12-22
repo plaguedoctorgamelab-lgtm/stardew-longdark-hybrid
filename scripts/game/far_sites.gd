@@ -539,10 +539,10 @@ func _lift() -> void:
 		return
 	var c := spot("upfalls")
 	if g.outdoor_pos.distance_to(ledge_pos()) < g.outdoor_pos.distance_to(c):
-		g.outdoor_pos = c + Vector2(0, 0.6)
+		g.place.travel({"map": Place.PARK, "pos": c + Vector2(0, 0.6)}, "lift")
 		g.tell(_t("far_lift_down"))
 		return
-	g.outdoor_pos = ledge_pos() + Vector2(0, 0.4)
+	g.place.travel({"map": Place.PARK, "pos": ledge_pos() + Vector2(0, 0.4)}, "lift")
 	g.tell(_t("far_lift_up"))
 	if not ledge_done:
 		ledge_done = true

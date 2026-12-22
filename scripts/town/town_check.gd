@@ -190,9 +190,11 @@ static func simulate(s: GameSession, days: int = -1, step: int = -1, weathers: A
 		step = s.tuning.integer("town_engine.sim_step")
 	if weathers.is_empty():
 		weathers = ["clear", "rain", "storm", "fog", "snow"]
+	return s.place.as_if({"map": Place.PARK}, _simulate.bind(s, days, step, weathers))
+
+
+static func _simulate(s: GameSession, days: int, step: int, weathers: Array) -> Array[String]:
 	var out: Array[String] = []
-	var was_in_town := s.in_town
-	s.in_town = false
 	for season in 4:
 		for w: String in weathers:
 			if w == "snow" and season != 3:
@@ -206,9 +208,7 @@ static func simulate(s: GameSession, days: int = -1, step: int = -1, weathers: A
 					s.clock.minute = m
 					_check_moment(s, out)
 					if out.size() > 60:
-						s.in_town = was_in_town
 						return out
-	s.in_town = was_in_town
 	return out
 
 

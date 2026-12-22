@@ -14,7 +14,9 @@ func test_waking_in_any_bed_leaves_room_to_walk(t: TestCase) -> void:
 		if not r.get("has_bed", false):
 			continue
 		var id: String = r["id"]
+		s.debug.repair_all(id, true)   # a rescue only ever picks an open bed
 		s.rest._put_in_bed(id)
+		t.equal(s.location, id, "%s: in its bed" % id)
 		var layout: InteriorLayout = s.interiors[id]
 		t.check(not Mover.box_hits(s.interior_pos, half, layout.is_solid), "%s: the ranger wakes clear of furniture" % id)
 		var moved := 0

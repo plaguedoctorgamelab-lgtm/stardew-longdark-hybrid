@@ -580,6 +580,11 @@ func wisp_road(from: String) -> void:
 	g.ask_choice("yr_wisp", _t("yr_wisp_title"), opts)
 
 
+## Where the wisps set the ranger down: beside the door, by the lantern.
+func wisp_spot(id: String) -> Vector2:
+	return s().door_front(id) + Vector2(1.0, 0.0)
+
+
 func travel(to: String) -> void:
 	var g := s()
 	if to.begins_with("inside:"):
@@ -587,11 +592,9 @@ func travel(to: String) -> void:
 		return
 	if not wisp_lanterns.has(to):
 		return
-	g.outdoor_pos = g.door_front(to) + Vector2(1.0, 0.0)
+	g.place.travel({"map": Place.PARK, "pos": wisp_spot(to)}, "wisp")
 	g.needs.spend(tuning.num("year.wisp_energy"))
 	g.pass_minutes(tuning.integer("year.wisp_minutes"))
-	g.travel.mark_traveled()
-	g.room_changed()
 	g.tell(_t("yr_wisp_arrived", {"place": g.signs.place_name(to) if to != "ranger_station" else _t("ui_place_station")}))
 
 

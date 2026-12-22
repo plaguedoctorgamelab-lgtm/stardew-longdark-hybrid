@@ -133,9 +133,7 @@ func camp_sleep() -> void:
 	g.needs.set_values(
 		maxf(g.needs.energy, minf(g.needs.max_energy(), g.needs.max_energy() * ef + extra)),
 		maxf(g.needs.warmth, minf(g.needs.max_warmth(), g.needs.max_warmth() * wf + extra)))
-	g.location = ""
-	g.outdoor_pos = Vector2(camp["bed"]) + Vector2(0.5, 0.5)
-	g.facing = GameSession.FACING_DOWN
+	g.place.travel({"map": Place.PARK, "pos": Vector2(camp["bed"]) + Vector2(0.5, 0.5), "facing": GameSession.FACING_DOWN}, "camp")
 	camp = {}
 	camp_changed.emit()
 	var woke := g.rest.wake_lines()

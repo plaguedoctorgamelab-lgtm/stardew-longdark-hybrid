@@ -4,7 +4,6 @@ extends RefCounted
 ## in one go, between the station and the places the ranger has been.
 
 ## The ranger walked the trail somewhere in one go.
-signal traveled
 
 var _s: WeakRef
 ## The game, held weakly as Park and Vehicles hold it, so it can be freed.
@@ -163,14 +162,11 @@ func travel_to(id: String) -> bool:
 	if g.wellbeing.turns_back(g.outdoor_pos, travel_places()[id]):
 		g.tell(g.wellbeing.pick("day_off", "turn_back"))
 		return false
-	g.outdoor_pos = travel_places()[id]
-	g.facing = GameSession.FACING_DOWN
 	_near_place = id
+	g.place.travel({"map": Place.PARK, "pos": travel_places()[id], "facing": GameSession.FACING_DOWN}, "trail")
 	_traveling = true
 	g.pass_minutes(int(opt["minutes"]))
 	_traveling = false
-	g._update_trace()
-	traveled.emit()
 	g.tell(content.text("msg_traveled", {"name": travel_name(id)}))
 	g.rest._check_collapse()
 	return true
@@ -188,8 +184,3 @@ func visits_from_dict(d: Dictionary) -> void:
 ## The places visited, for a save.
 func visits_to_dict() -> Dictionary:
 	return visits.duplicate()
-
-
-## The ranger went somewhere along the trail (or by a wisp lantern).
-func mark_traveled() -> void:
-	traveled.emit()

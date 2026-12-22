@@ -13,7 +13,7 @@ func _full() -> GameSession:
 
 func _home(s: GameSession) -> void:
 	s.location = Home.STATION
-	s.interior_pos = s.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
+	s.interior_pos = s.place.clear_spot(s.interiors[Home.STATION], (s.interiors[Home.STATION] as InteriorLayout).entry)
 
 
 ## Outdoors beside water: a dry tile next to the lake or pond.

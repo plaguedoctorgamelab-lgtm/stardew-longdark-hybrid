@@ -239,10 +239,6 @@ func on_job_done(key: String) -> void:
 
 ## Into the station after the chain. (Desk's a mess went with the station's
 ## mess in 0.10.26, tracker #135.)
-func on_location(_loc: String) -> void:
-	pass
-
-
 ## Called as the jobs update: prompts that wait on something in the pack.
 func watch() -> void:
 	var g := s()

@@ -128,8 +128,10 @@ func _ready() -> void:
 		if not menu_open():
 			clipboard.open(key))
 
-	session.location_changed.connect(_on_location_changed)
-	session.town_changed.connect(func(_in: bool) -> void: _on_location_changed(session.location))
+	session.place.place_changed.connect(func(from: Dictionary, to: Dictionary, via: String) -> void:
+		if from["map"] != to["map"] or via in Place.CARRIED:
+			_on_location_changed(session.location))
+	session.room_redrawn.connect(func() -> void: _on_location_changed(session.location))
 	session.clothes_changed.connect(_dress_ranger)
 	_dress_ranger()
 	session.townsperson_spoke.connect(func(talk: Dictionary) -> void:
@@ -217,9 +219,6 @@ func _ready() -> void:
 		choice_screen.refresh()
 		make_sheet.refresh()
 		shop_sheet.refresh())
-	session.travel.traveled.connect(func() -> void:
-		_on_location_changed(session.location)
-		world_view.reset_chunks())
 	session.surveys.survey_finished.connect(func() -> void:
 		if not menu_open():
 			map_screen.open())

@@ -106,8 +106,7 @@ func _run() -> void:
 	s.jobs.toast.connect(func(_i: String, _c: Color, text: String, _snd: String) -> void:
 		said.append({"t": t, "where": _where(), "kind": "toast", "text": text})
 		_log("said tst", text))
-	s.location_changed.connect(func(l: String) -> void: _log("moved", "location -> " + (l if l != "" else "park")))
-	s.town_changed.connect(func(_b: bool) -> void: _log("moved", "town -> " + _where()))
+	s.place.place_changed.connect(func(_f: Dictionary, to: Dictionary, via: String) -> void: _log("moved", "%s by %s" % [to["map"], via]))
 	s.set_ranger_name("Robin")
 	main._begin()
 

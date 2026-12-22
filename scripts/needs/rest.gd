@@ -52,7 +52,9 @@ func _check_collapse() -> void:
 ## that is nearer.
 func nearest_bed() -> String:
 	var here := g.outdoor_pos
-	if g.is_indoors():
+	if g.in_town:
+		here = g.visit.gate_front()
+	elif g.is_indoors():
 		var dt := g.door_tile_of(g.location)
 		here = Vector2(float(dt.x) + 0.5, float(dt.y) + 1.0)
 	var best := ""
@@ -87,20 +89,15 @@ func collapse() -> void:
 	g.surveys.stop()
 	g.pending_confirm = ""
 	# 0.10.29 (tracker #142): passing out in town, the ranger is carried home
-	# through the gate: out of town first, so the bed is the park's nearest
-	# and the screen isn't left drawing a town room around a park bed.
+	# through the gate, to the park's nearest bed. The bed comes before the
+	# night passes, as it does for a ranger who goes to bed.
 	if g.in_town:
 		g.talking.cancel_talk()
-		g.in_town = false
-		g.town_inside = ""
-		g.outdoor_pos = g.visit.gate_front()
-		g._last_tile = Vector2i(-9999, -9999)
-		g.town_moved(false)
 	var bed := nearest_bed()
+	_put_in_bed(bed)
 	g.wellbeing.on_sleep(g.wellbeing.place_of_bed(bed), true)
 	g.clock.start_next_day(tuning.integer("collapse.wake_minute"))
 	g.needs.set_values(g.needs.max_energy() * tuning.num("energy.collapse_wake_fraction"), g.needs.max_warmth())
-	_put_in_bed(bed)
 	_collapsing = false
 	var kind: String = content.row("structures", bed)["kind"]
 	var text := content.text({"cabin": "msg_rescue_cabin", "tower": "msg_rescue_tower"}.get(kind, "msg_rescue_station"))
@@ -125,13 +122,11 @@ func rescue_fee() -> int:
 
 
 func _put_in_bed(structure_id: String) -> void:
-	g.location = structure_id
 	var layout: InteriorLayout = g.interiors[structure_id]
 	var bed := layout.find("bed")
 	var r := layout.furniture_rect(bed)
-	g.interior_pos = g.clear_spot(layout, Vector2(r.end.x + 0.5, r.position.y + 1.0))
-	g.facing = GameSession.FACING_DOWN
-	g.room_changed()
+	var beside := g.place.clear_spot(layout, Vector2(r.end.x + 0.5, r.position.y + 1.0))
+	g.place.travel({"map": structure_id, "pos": beside, "facing": GameSession.FACING_DOWN}, "rescue")
 
 
 func request_sleep() -> void:

@@ -97,18 +97,12 @@ func go_to_magic(id: String) -> bool:
 			best = t
 	if best.x < 0:
 		return false
-	if g.is_indoors():
-		g.location = ""
-		g.location_changed.emit(g.location)
 	var dirs: Array[Vector2i] = [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]
 	var faces: Array[int] = [GameSession.FACING_UP, GameSession.FACING_LEFT, GameSession.FACING_RIGHT, GameSession.FACING_DOWN]
 	for i in dirs.size():
 		if not g.world.is_solid(best + dirs[i]):
-			g.outdoor_pos = Vector2(best + dirs[i]) + Vector2(0.5, 0.5)
-			g.facing = faces[i]
+			g.place.travel({"map": Place.PARK, "pos": Vector2(best + dirs[i]) + Vector2(0.5, 0.5), "facing": faces[i]}, "debug")
 			break
-	g._last_tile = Vector2i(-9999, -9999)
-	g._update_trace()
 	return true
 
 
@@ -159,12 +153,7 @@ func drain(energy_on: bool, warmth_on: bool) -> void:
 
 
 func teleport(spawn_name: String) -> void:
-	if g.is_indoors():
-		g.location = ""
-		g.location_changed.emit(g.location)
-	g.outdoor_pos = g.world.spawn(spawn_name)
-	g._last_tile = Vector2i(-9999, -9999)
-	g._update_trace()
+	g.place.travel({"map": Place.PARK, "pos": g.world.spawn(spawn_name)}, "debug")
 
 
 func add_item(item: String, n: int = 1) -> int:
@@ -262,8 +251,7 @@ func sites_open_start(new_seed: int = -1) -> void:
 				g.jobs.add(k, "playtest")
 			g.jobs.debug_finish(k)
 	g.jobs.update(true)
-	g.location = ""
-	g.outdoor_pos = g.door_front("ranger_station") + Vector2(0, 1)
+	g.place.travel({"map": Place.PARK, "pos": g.door_front("ranger_station") + Vector2(0, 1)}, "debug")
 	skip_day()
 	# Their "done" cards were for the ranger who did the work, not for the
 	# player starting here.
@@ -422,7 +410,6 @@ func far_bank(what: String) -> String:
 			if what == "canoe" and g.clock.season == 3:
 				g.clock.season = 2
 				g.finds._apply_seasons()
-			g.outdoor_pos = (g.vehicles.canoe_pos if what == "canoe" else g.vehicles.cart_pos)
 			g.vehicles.board(what)
 			return ContentDB.lab("lab_in_the") % what
 		"melt", "summer", "freeze":
@@ -480,7 +467,7 @@ func year(what: String, arg: int = 0) -> String:
 			g.clock.set_minute(1320)
 			g.finds._apply_seasons()
 			g.facts.erase("bigfoot")
-			g.outdoor_pos = g.year.bigfoot_pos() + Vector2(0, 8)
+			g.place.travel({"map": Place.PARK, "pos": g.year.bigfoot_pos() + Vector2(0, 8)}, "debug")
 			g.far.changed.emit()
 			return ContentDB.lab("lab_deep_winter")
 		"solstice":
@@ -513,7 +500,7 @@ func far_site(site: String, what: String) -> String:
 				g.leave_building()
 			g.jobs.spots_done["bridge_mend"] = true
 			g.vehicles.update()
-			g.outdoor_pos = g.sites.site_door(site) + Vector2(0, 1.5)
+			g.place.travel({"map": Place.PARK, "pos": g.sites.site_door(site) + Vector2(0, 1.5)}, "debug")
 			g.sites.sites_found[site] = true
 			g.jobs.mark_dirty()
 			return "At %s." % site
@@ -548,7 +535,7 @@ func start_festival(id: String) -> void:
 	g.festivals.attended.erase("%s:%d" % [id, g.clock.year])
 	g.festivals.joined.erase("%s:%d" % [id, g.clock.year])
 	var c: Array = r["center"]
-	g.town_pos = Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5)
+	g.place.travel({"map": Place.TOWN, "pos": Vector2(float(c[0]) + 0.5, float(c[1]) + 0.5)}, "debug")
 	g.festivals.update()
 
 

@@ -200,21 +200,23 @@ func in_reach(pos: Vector2, reach: float) -> String:
 	return ""
 
 
+## Place's: what the ranger rides from here on.
+func ride(kind: String) -> void:
+	riding = kind
+
+
 func board(kind: String) -> String:
 	var g := s()
 	if kind == "canoe":
 		if not canoe_season():
 			return content.text("fb_canoe_winter")
-		riding = "canoe"
-		g.outdoor_pos = canoe_pos
+		g.place.travel({"map": Place.PARK, "pos": canoe_pos, "riding": kind}, kind)
 		return content.text("fb_canoe_in")
 	if kind == "cart":
-		riding = "cart"
-		g.outdoor_pos = cart_pos
+		g.place.travel({"map": Place.PARK, "pos": cart_pos, "riding": kind}, kind)
 		return content.text("fb_cart_in")
 	if kind == "railcar":
-		riding = "railcar"
-		g.outdoor_pos = railcar_pos
+		g.place.travel({"map": Place.PARK, "pos": railcar_pos, "riding": kind}, kind)
 		return content.text("fb_railcar_in")
 	return ""
 
@@ -240,14 +242,13 @@ func leave() -> String:
 	if best == Vector2.INF:
 		return content.text("fb_no_room_out")
 	var was := riding
-	riding = ""
 	if was == "canoe":
 		canoe_pos = here
 	elif was == "railcar":
 		railcar_pos = here
 	else:
 		cart_pos = here
-	g.outdoor_pos = best
+	g.place.travel({"map": Place.PARK, "pos": best, "riding": ""}, was)
 	return content.text("fb_" + was + "_out")
 
 

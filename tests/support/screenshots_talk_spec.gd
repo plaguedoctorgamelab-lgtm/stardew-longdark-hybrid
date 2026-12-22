@@ -47,7 +47,7 @@ func _run() -> void:
 	main.dialog.visible = false
 	s.debug.set_time(12 * 60)
 	if s.in_town:
-		s.town_changed.emit(true)
+		s.room_changed()
 	else:
 		s.visit.enter_town()
 	s.town.place_everyone()

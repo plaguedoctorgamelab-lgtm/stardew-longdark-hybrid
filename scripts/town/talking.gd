@@ -794,10 +794,6 @@ func uses_first_name(p: String) -> bool:
 	return g.people.uses_first_name(p)
 
 
-func on_enter_town() -> void:
-	pass
-
-
 # --- the welcome and introductions ---------------------------------------------------
 
 ## The first walk into Humdrum: the mayor is waiting by the town sign.

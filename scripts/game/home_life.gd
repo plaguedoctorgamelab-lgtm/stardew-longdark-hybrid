@@ -42,6 +42,13 @@ func home_here() -> Home:
 	return g.shelter_homes.get(g.location, g.home)
 
 
+## The ranger left a building: what they were carrying round a home of theirs
+## is put down where it was.
+func on_left(map: String) -> void:
+	if map == Home.STATION or g.shelter_homes.has(map):
+		(g.shelter_homes.get(map, g.home) as Home).drop_carrying()
+
+
 func _shelter_homes_dict() -> Dictionary:
 	var out := {}
 	for sh: String in g.shelter_homes:

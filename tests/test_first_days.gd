@@ -199,7 +199,7 @@ func test_storm_mess_kindling_then_mayor(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("fd_mayor"), "meeting the mayor finishes it")
 	t.equal(_active(s).size(), 0, "then the clipboard is empty")
-	s.location_changed.emit(Home.STATION)
+	s.enter_building(Home.STATION)
 	t.check(not s.jobs.known.has("fd_desk"), "no Desk's a mess (tracker #135)")
 
 

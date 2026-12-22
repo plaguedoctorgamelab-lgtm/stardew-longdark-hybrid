@@ -40,7 +40,7 @@ func _outside(s: GameSession, at: Vector2, minute: int) -> void:
 		s.visit.leave_town()
 	if s.is_indoors():
 		s.location = ""
-		s.location_changed.emit("")
+		s.room_changed()
 	s.clock.minute = minute
 	s.park.sim_minute = float(minute)
 	s.outdoor_pos = at

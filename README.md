@@ -157,6 +157,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.49 (21 December 2026): O2 piece p2: every move goes through Place (M1)
+
+One owner moves the ranger, and every move is announced once (D4). Play is meant to feel the same; the small differences are listed below.
+
+- **Every way to move calls `session.place.travel`:** doors, the park gate, town rooms, trail travel, the wisps, the lift, the canoe, cart and railcar, waking at camp, a rescue, and the debug panel. Walking and riding call `step`. The five systems that wrote the position themselves no longer do.
+- **What follows from a move listens for it** (`place_changed`): a survey stops, the trail tracker starts again, the jobs check again, the events log has it, the pet notices. `location_changed`, `town_changed` and `traveled` are gone. Before, trail travel, camp, vehicles and the lift told nobody.
+- **"What if the ranger stood here"** is a question Place answers (`as_if`); the hover hints and the town check used to move the ranger and put them back.
+- **A new rule scan, `place_writes`,** fails if any script but Place writes where the ranger is. It is a fixed zero, like D1 and D2.
+- **Small differences:** a survey stops when the ranger travels or boards a vehicle; a rescue puts the ranger in bed before the night passes, and from town it is one move; park hints no longer show under the mouse in town; leaving town or a building by any way puts down what was being carried round the station.
+- GameSession is down to 1,434 lines.
+- Tests: `tests/test_o2_place.gd` (13: the ranger is moved every way, and each way is announced exactly once).
+
 ### 0.11.48 (21 December 2026): O2 piece p1: the Place and the map registry (M1)
 
 O2 begins (D4: one Place owns where the ranger is). Nothing changes in play.

@@ -22,7 +22,11 @@ ratchet only ever tightens.
                      special about someone is a flag in the people table
                      (townsfolk.flags), read through Town.who / Town.marked
 
-  (D2 is a fixed zero since O3c piece c3, D1 since c4, and names_in_code since
+  O2  place_writes   a write of where the ranger is (the map, the spot, the
+                     facing) outside scripts/core/place.gd: moves go through
+                     Place.travel, walking through Place.step (D4)
+
+  (place_writes is a fixed zero since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
   O4c piece c3: not ratchets.)
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
@@ -41,8 +45,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "tests", "rule_baseline.json")
-RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code", "names_in_code")
-RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6", "names_in_code": "O4c"}
+RULES = ("owner_writes", "foreign_emit", "words_in_code", "numbers_in_code", "names_in_code", "place_writes")
+RECORD = {"owner_writes": "D1", "foreign_emit": "D2", "words_in_code": "D6", "numbers_in_code": "D6", "names_in_code": "O4c", "place_writes": "D4"}
 
 
 def townsfolk():
@@ -110,6 +114,9 @@ def scan_file(path, sysnames):
     emit_re = re.compile(r"(?<![\w])([A-Za-z_][\w]*(?:\(\))?(?:\.[A-Za-z_]\w*(?:\(\))?)*)\.(\w+)\.emit(?:\.call_deferred)?\(")
     num_re = re.compile(r"(?<![\w.\]])(-?\d+\.\d+|-?\d+)(?![\w.])")
     words_re = re.compile(r"[A-Za-z][a-z']+[ ,.!?;:]+[A-Za-z][a-z']*")
+    place_re = re.compile(r"(?<![\w.])%s(?:location|in_town|town_inside|town_pos|interior_pos|outdoor_pos|facing)(?:\.[xy])?\s*(?:=(?!=)|\+=|-=|\*=|/=)"
+                          % (r"(?:(?:%s|session\(\)|_s\.get_ref\(\))\.)" % HANDLES + ("?" if is_session else "")))
+    is_place = rel == "scripts/core/place.gd"
     found = {r: [] for r in RULES}
     for no, raw in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
         code, strings = split_line(raw)
@@ -121,6 +128,8 @@ def scan_file(path, sysnames):
             found["names_in_code"].append(where)
         if write_re.search(code) or mutate_re.search(code):
             found["owner_writes"].append(where)
+        if not is_place and place_re.search(code):
+            found["place_writes"].append(where)
         for m in emit_re.finditer(code):
             if m.group(1) != "self":
                 found["foreign_emit"].append(where)
@@ -167,6 +176,8 @@ func f() -> void:
 	var n := 1
 	if person == "wren":
 		pass
+	g.outdoor_pos = Vector2.ZERO
+	var still := g.outdoor_pos == Vector2.ZERO
 """
 
 
@@ -217,7 +228,7 @@ def self_test():
         f.write(PLANTED)
     _, found = scan_file(path, ["park", "jobs"])
     lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
-    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12]}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_writes": [14]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
         return False
@@ -280,6 +291,11 @@ def main():
     named = where["names_in_code"]
     if named:
         print("rule scans FAILED: a script names a townsperson (names in code is at zero since O4c c3; give them a flag in the people table and ask Town.who or Town.marked):\n  " + "\n  ".join(named[:10]))
+        return 1
+    # Where the ranger is, in O2 piece p2 (D4): a fixed zero from the start.
+    moved = where["place_writes"]
+    if moved:
+        print("rule scans FAILED: only Place writes where the ranger is (D4: call session.place.travel, or step for a walking step):\n  " + "\n  ".join(moved[:10]))
         return 1
     size = session_size()
     if size:

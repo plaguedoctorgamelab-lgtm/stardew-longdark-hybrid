@@ -25,17 +25,21 @@ func _init(session: GameSession) -> void:
 func enter_town() -> void:
 	if g.in_town:
 		return
-	g.surveys._cancel_survey()
-	g.in_town = true
-	g.town_pos = g.town.entry
-	g.facing = GameSession.FACING_LEFT
-	g.town.place_everyone()
-	g.town_moved(true)
+	g.place.travel({"map": Place.TOWN}, "gate")
 	g.tell(content.text("msg_town_enter"))
-	g.talking.on_enter_town()
 	# Talking and Favors: the first time, the mayor is waiting by the sign.
 	if g.talking.maybe_welcome():
 		g.talking._chat(g.town.who("mayor"))
+
+
+## The ranger is on another map: into town, everyone is where their day has
+## them; into a room, its cases show what is left.
+func on_arrived(from: Dictionary, to: Dictionary) -> void:
+	if not g.in_town:
+		return
+	if not str(g.place.maps[from["map"]]["kind"]) in ["town", "town_room"]:
+		g.town.place_everyone()
+	g.food.on_enter_room(str(to["map"]))
 
 
 ## X at the park gate: through to town, or the road-closed sign before the
@@ -70,15 +74,10 @@ func open_town() -> void:
 func leave_town() -> void:
 	if not g.in_town:
 		return
-	g.in_town = false
-	g.town_inside = ""
-	g.outdoor_pos = gate_front()
+	g.place.travel({"map": Place.PARK}, "gate")
 	var trip_line := g.talking.on_enter_park()
 	if trip_line != "":
 		g.tell.call_deferred(trip_line)
-	g.facing = GameSession.FACING_RIGHT
-	g._last_tile = Vector2i(-9999, -9999)
-	g.town_moved(false)
 
 
 ## Whether the ranger is up against the park gate, walking into it.
@@ -128,10 +127,7 @@ func _interact_town() -> void:
 	# Tracker #152: shut, but someone is inside waiting for the ranger (a
 	# booked meeting): in, with a line that says so, not the hours.
 	if door != "" and g.shops.has_room(door) and not g.town.is_open(door) and g.town.plan_here(door):
-		g.town_inside = door
-		g.interior_pos = (g.shops.rooms[door] as InteriorLayout).entry
-		g.facing = GameSession.FACING_UP
-		g.town_moved(true)
+		g.place.travel({"map": door, "door": "main"}, "door")
 		g.tell(content.text("town_meet_in", {"name": content.row("town_places", door)["name"]}))
 		return
 	if door == Bookshop.PLACE and not g.town.is_open(door):
@@ -159,11 +155,7 @@ func _interact_town() -> void:
 func enter_town_room(place: String) -> void:
 	if not g.in_town or not g.shops.has_room(place):
 		return
-	g.town_inside = place
-	g.interior_pos = (g.shops.rooms[place] as InteriorLayout).entry
-	g.facing = GameSession.FACING_UP
-	g.food.on_enter_room(place)
-	g.town_moved(true)
+	g.place.travel({"map": place, "door": "main"}, "door")
 	g.tell(place_line(place))
 	if place == MooseBeaver.PLACE:
 		g.mb.on_enter()
@@ -178,16 +170,18 @@ func enter_town_room(place: String) -> void:
 
 ## Out of a shop onto the street, in front of its door.
 func leave_town_room() -> void:
-	if g.town_inside == "":
-		return
+	if g.town_inside != "":
+		g.place.travel({"map": Place.TOWN}, "door")
+
+
+## The street in front of a town room's door.
+func door_spot(place: String) -> Vector2:
 	# Hester's flat is up the shop's stair: out through the shop's door.
-	var b := g.town.building(Bookshop.PLACE if g.town_inside == Bookshop.FLAT else g.town_inside)
-	g.town_inside = ""
-	if not b.is_empty():
-		var f: Array = b.get("front", [b["door"][0], int(b["door"][1]) + 1])
-		g.town_pos = Vector2(float(f[0]) + 0.5, float(f[1]) + 0.5)
-	g.facing = GameSession.FACING_DOWN
-	g.town_moved(true)
+	var b := g.town.building(Bookshop.PLACE if place == Bookshop.FLAT else place)
+	if b.is_empty():
+		return g.town_pos
+	var f: Array = b.get("front", [b["door"][0], int(b["door"][1]) + 1])
+	return Vector2(float(f[0]) + 0.5, float(f[1]) + 0.5)
 
 
 ## X inside a shop: the counter's menu, a bookshelf, or someone to talk to.
