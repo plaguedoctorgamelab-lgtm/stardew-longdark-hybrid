@@ -11,7 +11,7 @@ const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
 const OPEN_BLOCKS: Array[String] = ["facts"]
 ## Parts inside a block that have fixed keys of their own.
-const FIXED_PARTS: Array[String] = ["park.money", "park.week", "talking.meet", "talking.slow", "talking.visitors_week", "wellbeing.today", "wellbeing.values"]
+const FIXED_PARTS: Array[String] = ["park.money", "park.week", "talking.meet", "talking.slow", "talking.visitors_week", "wellbeing.today", "wellbeing.values", "home_life.shelters"]
 ## What an id in a save may be, and the content tables that hold it.
 const ID_KINDS: Dictionary = {
 	"item": ["items"],
@@ -26,12 +26,18 @@ const ID_KINDS: Dictionary = {
 	"job": ["jobs", "spoiler_jobs", "town_favors", "creature_jobs", "job_templates"],
 	"structure": ["structures"],
 	"person": ["townsfolk", "creatures", "staff_people", "visitor_types", "routines"],
+	"staff": ["staff_people"],
+	"role": ["staff_roles"],
+	"visitor": ["visitor_types"],
+	"oddball": ["oddballs"],
+	"forage": ["forage"],
 	"site": ["sites", "region_sites", "far_sites", "landmarks", "structures"],
 	"pad": ["pads", "spoiler_pads"],
 	"catalog": ["catalog", "items"],
 }
-## Places in the park that are in no table.
-const PARK_PLACES: Array[String] = ["gate", "bridge"]
+## Known ids that are in no table: places by the park, and the cabin guests'
+## home among the campers' pads.
+const NO_TABLE: Dictionary = {"site": ["gate", "bridge", "forest_edge"], "pad": ["cabin"]}
 ## Where a save holds ids: [kind, the thing that goes when its id is gone,
 ## where the id is on it]. In a path * is each one of a list or dictionary; a
 ## path ending in a name is one field, emptied instead. The id is the thing
@@ -140,6 +146,25 @@ const ID_PLACES: Array[Array] = [
 	["site", "session.rumors.*", ""],
 	["site", "jobs.jobs.*", "blanks.site_id"],
 	["site", "jobs.offers.*", "blanks.site_id"],
+	["site", "signs.placed.*", "3"],
+	["site", "ledger.plans.*", "site"],
+	["site", "park.badgers.*", "place"],
+	["site", "park.mess_nights.*", "key"],
+	["site", "park.parties.*", "dest"],
+	["site", "park.lost", "place"],
+	["site", "far.lost", "place"],
+	["staff", "park.staff.*", "person"],
+	["role", "park.staff.*", "role"],
+	["staff", "park.board.*", ""],
+	["visitor", "park.parties.*", "kind"],
+	["visitor", "park.schedule.*", "kind"],
+	["visitor", "park.carry.*", "kind"],
+	["oddball", "park.parties.*", "oddball"],
+	["oddball", "park.oddballs_seen.*", "key"],
+	["forage", "forage.objects.*", "2"],
+	["pad", "park.parties.*", "home"],
+	["pad", "park.schedule.*", "home"],
+	["pad", "park.carry.*", "home"],
 	["pad", "park.pads.*", "key"],
 	["pad", "park.orders.*", "pad"],
 	["pad", "park.offered.*", ""],
@@ -286,8 +311,9 @@ static func drop_unknown(data: Dictionary, content: ContentDB) -> Array[String]:
 		known[kind] = {}
 		for table: String in ID_KINDS[kind]:
 			known[kind].merge(content.index[table])
-	for id in PARK_PLACES:
-		known["site"][id] = true
+	for kind: String in NO_TABLE:
+		for id: String in NO_TABLE[kind]:
+			known[kind][id] = true
 	# A building's second chest is kept under a name of its own.
 	for r: Dictionary in content.rows("structures"):
 		for f: Dictionary in (r.get("interior", {}) as Dictionary).get("furniture", []):

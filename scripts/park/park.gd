@@ -79,6 +79,7 @@ func _init(session: GameSession) -> void:
 	for r: Dictionary in content.rows("items"):
 		if r.get("kind", "") == "gift" or r.has("sell"):
 			gift_shelf.only[r["id"]] = true
+	_reset_week()
 
 
 func s() -> GameSession:
@@ -351,6 +352,8 @@ func from_dict(d: Dictionary) -> void:
 		lost = lo.duplicate()
 		lost["center"] = _v2(lo["center"])
 		lost["party"] = int(lo["party"])
+		if party(lost["party"]).is_empty():
+			lost = {}   # they were let go on loading (SaveSystem.drop_unknown)
 	sim_day = int(d["sim_day"])
 	sim_minute = float(d["sim_minute"])
 	next_id = int(d["next_id"])

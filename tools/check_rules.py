@@ -28,7 +28,7 @@ ratchet only ever tightens.
                      at): ask session.place, and move with travel (D4)
 
   O5   load_fallbacks  a load that asks whether a save has a key, or gives a value
-                       in case it hasn't: d.get("day", 0) or d.has("day") in a
+                       in case it hasn't: d.get("day", 0) or d.has("day") (or "day" in d["x"]) in a
                        from_dict. The save system has already refused a save
                        without its parts, so loading reads d["day"] (D5). Asking
                        the content or the owner's own fields is no fallback.
@@ -180,6 +180,8 @@ def load_fallbacks(text):
             continue
         if ".get(" in code and not re.search(r"\(get\(|(?<!\.)\bget\(", code):
             out.append(no)
+        elif re.search(r"\b(?:if|elif|and|or|not|else)\b.*\bin \w+\[", code):
+            out.append(no)
         elif ".has(" in code and any(n not in fields for n in OWN_HAS.findall(code) or ["?"]):
             out.append(no)
     return out
@@ -228,6 +230,8 @@ func from_dict(d: Dictionary) -> void:
 		day = int(d["day"])
 	for e: Dictionary in d["rows"]:
 		if e.has("n"):
+			pass
+		if "n" in d["rows"]:
 			pass
 func other(d: Dictionary) -> void:
 	day = int(d.get("day", 0))
@@ -281,7 +285,7 @@ def self_test():
         f.write(PLANTED)
     _, found = scan_file(path, ["park", "jobs"])
     lines = {r: [int(w.rsplit(":", 1)[1]) for w in found[r]] for r in RULES}
-    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16], "load_fallbacks": [19, 22, 23, 28]}
+    want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16], "load_fallbacks": [19, 22, 23, 28, 30]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
         return False

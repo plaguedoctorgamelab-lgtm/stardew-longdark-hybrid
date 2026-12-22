@@ -105,8 +105,10 @@ func test_a_save_missing_a_part_is_refused_and_named(t: TestCase) -> void:
 		if block != "facts":
 			for key: String in whole[block]:
 				parts.append(block + "." + key)
-	parts.append_array(["park.money.wallet", "talking.meet.welcomed", "talking.slow.trip", "wellbeing.today.steps", "park.week.visitors"])
+	parts.append_array(["park.money.wallet", "talking.meet.welcomed", "talking.slow.trip", "wellbeing.today.steps", "park.week.visitors", "park.week.mood_sum", "home_life.shelters.test_cabin"])
 	t.check(parts.size() > 250, "%d parts tried" % parts.size())
+	# Continue asks a session that has had no new game: it must miss as much.
+	var unbegun := GameSession.new().to_dict()
 	var like := s.to_dict()
 	for part: String in parts:
 		var d := whole.duplicate(true)
@@ -116,6 +118,7 @@ func test_a_save_missing_a_part_is_refused_and_named(t: TestCase) -> void:
 			at = at[bits[i]]
 		at.erase(bits[-1])
 		t.equal(SaveSystem.missing_part(d, like), part, "%s is missed" % part)
+		t.equal(SaveSystem.missing_part(d, unbegun), part, "%s is missed by Continue" % part)
 	for part: String in ["clock", "park.money.wallet"]:
 		var d := whole.duplicate(true)
 		var at: Dictionary = d["park"]["money"] if part != "clock" else d
@@ -219,6 +222,37 @@ func test_ids_the_game_no_longer_has_are_dropped_and_logged(t: TestCase) -> void
 	t.equal(YearSim.round_trip_difference(s), "", "the game runs on and saves")
 
 
+## The people the park hires and those who visit are checked too: one gone
+## from the tables is let go, and the park's day runs without them (review
+## of O5).
+func test_staff_and_visitors_the_game_no_longer_has(t: TestCase) -> void:
+	var a := TestCase.new_session()
+	a.park.spawn("day_hiker", 2)
+	a.park.spawn("day_hiker", 3)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
+	t.equal((d["park"]["parties"] as Array).size(), 2, "two parties in the park")
+	d["park"]["parties"][0]["kind"] = "gone_visitor"
+	d["park"]["lost"] = {"party": d["park"]["parties"][0]["id"], "center": [30.0, 1440.0], "place": "gate", "since": 0}
+	d["park"]["schedule"].append({"minute": 700, "kind": "gone_visitor", "size": 2, "home": "", "nights": 0})
+	var real := str(a.content.rows("staff_people")[0]["id"])
+	var role := str(a.content.rows("staff_people")[0]["suits"])
+	d["park"]["staff"] = [{"person": "gone_helper", "role": role, "assigned": [], "off": false, "from": 0},
+		{"person": real, "role": role, "assigned": [], "off": false, "from": 0}]
+	d["park"]["board"] = ["gone_helper"]
+	d["park"]["mess_nights"]["gone_site"] = 2
+	var s := TestCase.new_session()
+	s.from_dict(d)
+	t.equal(s.park.parties.size(), 1, "the party is gone, the other stays")
+	t.check(s.park.lost.is_empty(), "nobody looks for a party that is gone")
+	t.equal(s.park.staff.map(func(st: Dictionary) -> String: return str(st["person"])), [real], "the helper is gone, the other stays")
+	t.equal(s.park.board, [], "and off the board")
+	var log := "\n".join(PackedStringArray(_dropped(s)))
+	for id: String in ["gone_visitor", "gone_helper", "gone_site"]:
+		t.check(log.contains(id), "the log names %s" % id)
+	s.debug.skip_day()
+	t.equal(YearSim.round_trip_difference(s), "", "the park runs on and saves")
+
+
 ## The check may never take what the game still has.
 func test_nothing_known_is_dropped(t: TestCase) -> void:
 	var c := TestCase.new_session().content
@@ -227,6 +261,12 @@ func test_nothing_known_is_dropped(t: TestCase) -> void:
 		n += 1
 		t.equal(SaveSystem.drop_unknown(SaveSystem.whole(_samples()[f]), c), [], "%s keeps everything" % f)
 	t.check(n > 30, "%d saves read" % n)
+	# Names that are in no table but are the game's own.
+	var s := TestCase.new_session()
+	s.ledger.book("bev", "walk", 3, "", 600, "forest_edge")
+	s.park.spawn("campers", 2, "cabin", 1)
+	s.travel.visits["bridge"] = 1
+	t.equal(SaveSystem.drop_unknown(SaveSystem.whole(JSON.parse_string(JSON.stringify(s.to_dict()))), c), [], "nor a plan at the forest's edge, the cabin's guests or the bridge")
 
 
 ## Every place in the table is a place a save has.

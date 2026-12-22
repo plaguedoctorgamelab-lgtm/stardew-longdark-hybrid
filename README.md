@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.57 (22 December 2026): the review of O5 (M1)
+
+- A separate read-only review of all of O5 (0.11.53 to 0.11.56) found four things, fixed here with a test for each that could go wrong in play.
+- **Fixed:** hired staff and visitor types were not checked on loading, so taking one out of the game would have caused errors in a save that had them. Staff, their role, job applicants, visitors, their oddballs, and the places parties, badgers, signs and plans name are checked now. A search for a lost party that was let go ends.
+- **Fixed:** Continue missed some missing parts of a damaged save (this week's park numbers and today's wellbeing), since the title's game has not begun. It names them now.
+- A cabin's rooms are a part a save must have, not one filled in without a word. The load_fallbacks scan also catches that way of writing it.
+- Every sample save loads as in 0.11.56.
+
 ### 0.11.56 (22 December 2026): O5 piece s4, ids checked and the pattern for later (M1)
 
 - On loading, an item, job, building, person, book, piece of clothing or place the game no longer has is left out, and the events log (F9) names it. The rest of the save loads. An item's slot is left empty, so nothing beside it moves.

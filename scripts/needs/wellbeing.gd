@@ -77,6 +77,7 @@ func _init(session: GameSession) -> void:
 	tuning = session.tuning
 	content = session.content
 	_reset_values()
+	today = _fresh_today()
 
 
 func s() -> GameSession:

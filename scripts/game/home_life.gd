@@ -58,10 +58,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	for sh: String in g.shelter_homes:
-		if sh in d["shelters"]:
-			(g.shelter_homes[sh] as Home).from_dict(d["shelters"][sh])
-		else:
-			(g.shelter_homes[sh] as Home).new_game()   # a shelter added since
+		(g.shelter_homes[sh] as Home).from_dict(d["shelters"][sh])
 
 
 ## C in the station (or a shelter, 6c) with furniture held, or an empty hand.
