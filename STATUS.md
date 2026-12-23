@@ -41,13 +41,13 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Play 0.11.65** (exported 23 Dec, not emailed yet): the park in spring, both parts, and the four townsfolk; say whether each is done.
+- **Play 0.11.65** (emailed 23 Dec): the park in spring, both parts, and the four townsfolk; say whether each is done.
 - **Read** the pace of a first spring (`docs/First Spring Pace.md`): should the middle be quicker?
 - **Art Request 47** (`docs/art/art_request_47_spring_park.md`): two small sheets, and one question about the red and gold trees in spring.
 
 ## Last check build
 
-- **0.11.65**, 23 Dec: the park in spring, part two. It holds part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
+- **0.11.65**, 23 Dec: the park in spring, part two. Emailed to Mark 23 Dec, with three questions. It holds part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
 - **What to play in it:** write in the journal every evening for a week or two of spring; no line should come back. The park should feel just as before: visitors, litter, staff and the Chief's letters.
 - **Still to sign off from 0.11.64:** a new game through Lantern Meadows, following where each site points, the shut borders, the map and the fast travel list; then an older game, with everything it had open still open.
 - **Still to sign off from 0.11.62:** talk to Wren, Marge, Bev and Sol every day for a week or more of spring; they shouldn't repeat themselves. Do Marge's rope favor (she asks from 1 heart). Play a heart scene and answer with X.
