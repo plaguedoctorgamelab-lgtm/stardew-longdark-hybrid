@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.58 (22 December 2026): M2's first fixes (#196, #198)
+
+- **#196:** a campground built in any season brings its creature the next morning. It used to come only in spring, and only once a jackalope had been sketched, so a campground built after spring waited for year two. The big summer campground counts too. What the creature loves can now be had all year, so its job can be finished in any season. A game already past spring gets it the morning after loading.
+- **#198:** opening the Scenic Outlook marks the Trout Pool, the Picnic Terraces and the Hum Stones roughly on the map. Opening the Old Cabin marks Kettle Pond and the Bird Blind. They are rumor circles: the places are still to be found.
+- Nothing about the save changed.
+
 ### 0.11.57 (22 December 2026): the review of O5 (M1)
 
 - A separate read-only review of all of O5 (0.11.53 to 0.11.56) found four things, fixed here with a test for each that could go wrong in play.

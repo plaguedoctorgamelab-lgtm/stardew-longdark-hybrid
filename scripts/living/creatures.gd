@@ -311,9 +311,10 @@ func hook_spot() -> Vector2:
 	return s().door_front("ranger_station") + Vector2(-2.5, 0.0)
 
 
-## The campground the jackalopes dig in, or Vector2.INF.
+## The campground the jackalopes dig in (the big summer one if there is no
+## other), or Vector2.INF.
 func campground() -> Vector2:
-	var pads: Array = s().park.built_pads("campground")
+	var pads: Array = s().park.built_pads("campground") + s().park.built_pads("campground_big")
 	if pads.is_empty():
 		return Vector2.INF
 	return s().park.pad_center(str(pads[0]))
@@ -466,15 +467,14 @@ func morning() -> void:
 	changed.emit()
 
 
-## Spring: once the campground is open and a jackalope sketched, they dig in.
+## The morning after a campground is built, in any season, they dig in (#196:
+## whoever builds one in year one meets them in year one).
 func _jack_trouble() -> void:
 	var g := s()
 	if not burrows.is_empty() or settled("jackalopes"):
 		return
-	if g.clock.season != 0:
-		return
 	var c := campground()
-	if c == Vector2.INF or g.wildlife.level_of("jackalope") == "":
+	if c == Vector2.INF:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%d:burrows" % g.seed_value)

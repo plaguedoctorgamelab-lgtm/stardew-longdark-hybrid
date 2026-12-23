@@ -36,12 +36,12 @@
   {
    "id": "jackalopes",
    "loves": [
-    "fiddleheads"
+    "fiddleheads",
+    "apple"
    ],
    "likes": [
     "wild_onion",
-    "garden_salad",
-    "apple"
+    "garden_salad"
    ],
    "wont": [
     "hot_soup",

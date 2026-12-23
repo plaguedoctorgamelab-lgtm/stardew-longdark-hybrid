@@ -42,6 +42,14 @@
     },
     {
      "kind": "rumor",
+     "landmark": "kettle_pond"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "bird_blind"
+    },
+    {
+     "kind": "rumor",
      "landmark": "static_tower",
      "job": "open_tower"
     },
@@ -104,6 +112,18 @@
      "landmark": "scenic_outlook",
      "radius_key": "map.outlook_radius",
      "label": "jr_sketch_outlook"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "trout_pool"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "picnic_terraces"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "hum_stones"
     },
     {
      "kind": "unlock",
