@@ -11,7 +11,7 @@ func _s() -> GameSession:
 	var s := TestCase.new_session()
 	s.debug.sites_open_start(7272)
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.visit.enter_town()

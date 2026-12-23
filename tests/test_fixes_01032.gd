@@ -16,7 +16,7 @@ func _session() -> GameSession:
 func test_no_news_about_themselves(t: TestCase) -> void:
 	var s := _session()
 	for i in 6:
-		var line := s.talking.news_line("bev")
+		var line := s.talking.town_news.news_line("bev")
 		t.check(not line.contains("did Bev"), "Bev never hears about her own favor (%s)" % line)
 
 

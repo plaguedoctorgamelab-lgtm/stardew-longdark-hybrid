@@ -113,7 +113,7 @@ func _park_interact() -> bool:
 		g.jobs.event("talk", {"party": "lost"})
 		var tip := g.park.find_lost()
 		g.skills.act("find_lost_party")
-		g.talking.on_event("lost_found")
+		g.talking.town_news.on_event("lost_found")
 		g.talking.set_flag("lost_found")
 		g.tell(content.text("msg_found_party", {"n": tip}))
 		return true

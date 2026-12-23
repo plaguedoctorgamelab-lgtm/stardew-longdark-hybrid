@@ -859,7 +859,7 @@ func person_near(pos: Vector2, reach: float, room: String = "", facing: Vector2 
 
 ## What a person says now, with the friendship for talking once a day. Returns
 ## {"name", "text", "hearts"}.
-func talk(person: String) -> Dictionary:
+func talk(person: String, chat: bool = true) -> Dictionary:
 	var s := session()
 	var day := s.clock.absolute_day()
 	var first := not met.has(person)
@@ -867,6 +867,10 @@ func talk(person: String) -> Dictionary:
 	if int(talked_day.get(person, -1)) != day:
 		talked_day[person] = day
 		befriend(person, "chat")
+	# Something else is said instead (thanks, news, a favor): no line of
+	# theirs is picked, so none is used up unheard.
+	if not chat:
+		return {"name": str(content.row("townsfolk", person)["name"]), "text": "", "hearts": hearts(person), "mood": mood_of({}, first)}
 	# Like Stardew: once spoken to today, a person keeps to today's line.
 	var line := {}
 	var kept: Array = today_line.get(person, [-1, ""])
@@ -940,7 +944,7 @@ func choose_line(person: String, first: bool) -> Dictionary:
 		# A first line about their shop ("Sit, sit") only in it; out in the
 		# street, the one that asks the ranger round (tracker #107, #108).
 		for r: Dictionary in all:
-			if bool(r.get("intro", false)) and not (bool(r.get("at_work", false)) and not s.place.in_town_room()):
+			if bool(r.get("intro", false)) and not (bool(r.get("at_work", false)) and not at_own_work(person)):
 				return r
 	var fit: Array = []
 	for r: Dictionary in all:
@@ -1002,6 +1006,17 @@ func _line_by_id(id: String) -> Dictionary:
 	return {}
 
 
+## Whether the ranger is with someone in the shop or office they keep or
+## work in (Dot's counter is in the town hall).
+func at_own_work(person: String) -> bool:
+	var s := session()
+	if not s.place.in_town_room():
+		return false
+	var room := s.place.town_room()
+	var staff: Array = content.row("places", room).get("staff", []) if content.has("places", room) else []
+	return s.shops.keepers_of(room).has(person) or staff.has(person)
+
+
 func line_fits(person: String, r: Dictionary) -> bool:
 	var s := session()
 	if r.has("min_hearts") and hearts(person) < int(r["min_hearts"]):
@@ -1018,8 +1033,9 @@ func line_fits(person: String, r: Dictionary) -> bool:
 		return false
 	if r.has("partner") and not s.life.dating.has(str(r["partner"])):
 		return false
-	# 0.10.7 (tracker #95): a line about the shop is only said in it.
-	if bool(r.get("at_work", false)) and not s.place.in_town_room():
+	# 0.10.7 (tracker #95): a line about the shop is only said in it, not
+	# in a room they are only visiting.
+	if bool(r.get("at_work", false)) and not at_own_work(person):
 		return false
 	if r.has("season") and str(r["season"]) != s.clock.season_name():
 		return false

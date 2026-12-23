@@ -1679,13 +1679,18 @@
     "close_friend_hearts": 6
   },
   "talk": {
-    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec). list_order: a person's list, top first (O4b b2; chat always last). line_rest_days: a line said rests this long before it comes round again, unless nothing else fits (the one \"don't repeat\" rule).",
+    "_note": "Talking and Favors spec, stage 3 (scripts/town/talking.gd and its parts). rumor_radius: rumor circle radius in tiles by how reliable the teller is; rumor_min_radius: overlaps never narrow below this. rumor_off_least, rumor_off_most: how far from the place a circle's middle sits, as shares of its radius; wanders_wrong_chance, wanders_off: how often someone who wanders (Pip) has it wrong, and by how much; narrowed_least: tiles a circle must shrink by to count as narrowed. spread_days: days before each person hears public news (others: 1); news_fresh_days: how long news is worth bringing up; news_kept: how many happenings are remembered. close_pairs: who hears first about kindness to the other. gazette_weekday: the day the Gazette comes (6 = Sunday); gazette_ordinary: ordinary items an issue. wave_mood, answer_mood: a party's visit gets this much better from a wave, a good answer. visitor_question_chance: share of parties with a question; visitor_ask_tiles: how near they come to ask. chief_notice: waves and good answers in a week for the Chief's line. favor_hearts: no \"!\" (favor ask) before this many hearts (Town Talk Spec). list_order: a person's list, top first (O4b b2; chat always last). line_rest_days: a line said rests this long before it comes round again, unless nothing else fits, and a line never heard comes before one heard, except on a festival or a birthday (the one \"don't repeat\" rule).",
     "rumor_radius": {
       "small": 8.0,
       "medium": 16.0,
       "large": 30.0
     },
     "rumor_min_radius": 6.0,
+    "rumor_off_least": 0.3,
+    "rumor_off_most": 0.75,
+    "wanders_wrong_chance": 0.5,
+    "wanders_off": 1.6,
+    "narrowed_least": 0.01,
     "spread_days": {
       "wren": 0,
       "bev": 0,

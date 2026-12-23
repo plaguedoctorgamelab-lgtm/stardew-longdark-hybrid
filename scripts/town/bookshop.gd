@@ -365,7 +365,7 @@ func tell_book(person: String, book: String) -> Dictionary:
 		_name(book, person)
 		g.wellbeing.on_contact(person)
 		# It spreads, as news does (Bev gets the ending wrong).
-		g.talking.on_event("book_chat:" + person, {"book": title(book)})
+		g.talking.town_news.on_event("book_chat:" + person, {"book": title(book)})
 		var lent := _maybe_lend(person, book)
 		if lent != "":
 			out["text"] = str(out["text"]) + "\n\n" + lent

@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.town.friendship["teo"] = 500

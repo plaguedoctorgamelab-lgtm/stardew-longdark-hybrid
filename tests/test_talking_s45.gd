@@ -5,7 +5,7 @@ extends RefCounted
 
 func _town(s: GameSession) -> void:
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.visit.enter_town()
@@ -83,15 +83,15 @@ func test_the_humdrum_hour(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
 	_weekday(s, s.tuning.integer("slow.hour_weekday"), 1150)
-	t.check(s.talking.hour_on(), "Friday at seven: the Hour is on")
-	var lines := s.talking.hour_lines()
+	t.check(s.talking.hour.hour_on(), "Friday at seven: the Hour is on")
+	var lines := s.talking.hour.hour_lines()
 	t.check(lines[0].contains("Hour"), "Wren opens the show")
 	t.check(lines[lines.size() - 1].contains("Night, Humdrum"), "and signs off")
 	s.talking.stories["st_pond"] = 0
-	s.talking.call_in("st_pond")
-	t.check(s.talking.has_news("gus"), "a call-in: the whole town hears at once")
+	s.talking.hour.call_in("st_pond")
+	t.check(s.talking.town_news.has_news("gus"), "a call-in: the whole town hears at once")
 	s.clock.minute = 1210
-	t.check(not s.talking.hour_on(), "eight o'clock: it's over")
+	t.check(not s.talking.hour.hour_on(), "eight o'clock: it's over")
 
 
 # --- the 26 favors -----------------------------------------------------------------------------

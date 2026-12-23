@@ -104,7 +104,7 @@ func test_walking_into_the_gate(t: TestCase) -> void:
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
 	t.check(not s.place.in_town(), "the first time, X at the gate (the mayor's welcome)")
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	TestCase.put(s, s.visit.gate_front())
 	for i in 40:
 		s.move(Vector2.LEFT, 0.1)
@@ -131,13 +131,13 @@ func test_a_visitors_question(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var p := s.park.spawn("day_hiker", 2)
 	t.check(not p.is_empty(), "a party at the gate")
-	s.talking.party_q[str(p["id"])] = s.content.ids("visitor_questions")[0]
+	s.talking.visitors.party_q[str(p["id"])] = s.content.ids("visitor_questions")[0]
 	TestCase.put(s, p["pos"])
 	var notes: Array = []
 	s.note_read.connect(func(n: String) -> void: notes.append(n))
 	s.hands.interact()
 	t.equal(notes.size(), 1, "X hears their question, in the talk box")
-	t.check(not s.talking.asking(str(p["id"])), "and it's answered")
+	t.check(not s.talking.visitors.asking(str(p["id"])), "and it's answered")
 
 
 ## #125: the thirsty garden says how to water, and where to get a can.

@@ -321,7 +321,7 @@ func _draw_people() -> void:
 				# Talking and Favors: a party with a ranger question shows a "?".
 				if i == 0:
 					var q := node.get_node_or_null("Ask") as Sprite2D
-					var asks := session.talking != null and session.talking.asking(str(p["id"])) and Art.has_picture("emote_question")
+					var asks := session.talking != null and session.talking.visitors.asking(str(p["id"])) and Art.has_picture("emote_question")
 					if asks and q == null:
 						q = Sprite2D.new()
 						q.name = "Ask"

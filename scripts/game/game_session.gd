@@ -852,7 +852,7 @@ func process(real_delta: float) -> void:
 	if place.in_town():
 		weird.update(real_delta)
 	else:
-		talking.update(real_delta)
+		talking.visitors.update(real_delta)
 		var tr := talking.update_trip()
 		if tr == "TRIP_SCENE":
 			talking._spend_beat(str(talking.scene["person"]))
@@ -969,7 +969,7 @@ func _walk_outdoors(dir: Vector2, motion: Vector2, box: Vector2) -> void:
 		return
 	# 0.10.17 (tracker #119): once the ranger has been to town, walking
 	# into the park gate goes through it; no X needed.
-	if dir.x < -0.5 and town_open and talking.welcomed and visit._at_gate():
+	if dir.x < -0.5 and town_open and talking.welcome.welcomed and visit._at_gate():
 		visit.enter_town()
 		return
 	var tuned_rough: Array = tuning.value("energy.rough_grounds")

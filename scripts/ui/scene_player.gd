@@ -23,6 +23,7 @@ var waiting: String = ""        # "line", "choice", "pause", "walk" or ""
 var _queue: Array = []
 var _choice: Array = []         # the options of the choice on screen
 var _said: String = ""          # the last line shown, over the choice
+var _said_by: String = ""      # who said it, or "" for a line of telling
 var _actors: Dictionary = {}    # person -> {node, pos (px), to (px), facing}
 var _parent: Node2D
 var _timer: float = 0.0
@@ -88,11 +89,13 @@ func _next() -> void:
 			"say":
 				waiting = "line"
 				_said = str(st[2])
+				_said_by = str(st[1])
 				line.emit(str(st[1]), str(st[3]) if st.size() > 3 else "neutral", str(st[2]))
 				return
 			"do":
 				waiting = "line"
 				_said = str(st[1])
+				_said_by = ""
 				line.emit("", "", _said)
 				return
 			"emote":
@@ -145,9 +148,10 @@ func advance() -> void:
 		_next()
 
 
-## Whose talk box a choice is asked in: the scene's own person.
+## Whose talk box a choice is asked in: whoever spoke last, or the scene's
+## own person after a line of telling.
 func choice_kind() -> String:
-	return "scene:" + str(session.life.row(id)["person"])
+	return "scene:" + (_said_by if _said_by != "" else str(session.life.row(id)["person"]))
 
 
 ## Puts the choice up, under the last line; again if it was closed unanswered.
@@ -156,7 +160,8 @@ func ask() -> void:
 	var opts := []
 	for i in _choice.size():
 		opts.append({"id": str(i), "label": str((_choice[i] as Array)[0])})
-	choose.emit(session.shops.first_name(str(session.life.row(id)["person"])), opts)
+	# A line of telling is nobody's words: no name over it.
+	choose.emit(session.shops.first_name(_said_by) if _said_by != "" else "", opts)
 
 
 ## The answer from the choice list: "" (it was closed) answers nothing.

@@ -43,7 +43,7 @@ func _run() -> void:
 	main._begin()
 	_hide_all()
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.clock.minute = 700
@@ -99,7 +99,7 @@ func _run() -> void:
 	main.book_screen.open("research")
 	await _shot("8_research")
 	_hide_all()
-	s.talking.whos_who = true
+	s.talking.welcome.whos_who = true
 	main.social_screen.open("whos_who")
 	await _shot("9_whos_who")
 	quit(0)

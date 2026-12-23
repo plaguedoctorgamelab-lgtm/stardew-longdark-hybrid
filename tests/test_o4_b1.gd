@@ -89,7 +89,7 @@ func test_one_plan_check(t: TestCase) -> void:
 ## the wave uses it; Shops keeps no finder of its own.
 func test_one_finder(t: TestCase) -> void:
 	t.check(not FileAccess.get_file_as_string("res://scripts/town/shops.gd").contains("func person_near("), "Shops has no finder")
-	t.check(not FileAccess.get_file_as_string("res://scripts/town/meeting.gd").contains("for p: String in g.town.people"), "the wave walks no list of its own")
+	t.check(not FileAccess.get_file_as_string("res://scripts/town/welcome.gd").contains("for p: String in g.town.people"), "the wave walks no list of its own")
 	var s := TestCase.new_session()
 	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json")))
 	s.debug.set_time(15 * 60)
@@ -105,6 +105,9 @@ func test_one_finder(t: TestCase) -> void:
 ## One wave: the park visitors' wave is the wave's own (in the Talk owner
 ## since O4b b3 folded meeting people in), and there is no second one.
 func test_one_wave(t: TestCase) -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/town/talking.gd")
+	var src := ""
+	for f: String in ["talking", "welcome", "visitor_talk"]:
+		src += FileAccess.get_file_as_string("res://scripts/town/%s.gd" % f)
 	t.check(not src.contains("func wave_visitors("), "no second wave")
-	t.equal(src.count("func _wave_visitors("), 1, "the wave waves to visitors")
+	t.equal(src.count("func wave()"), 1, "one wave")
+	t.equal(src.count("func wave_back("), 1, "the wave waves to visitors")

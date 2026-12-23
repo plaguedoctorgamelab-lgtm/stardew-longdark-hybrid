@@ -87,7 +87,8 @@ func test_townsfolk_never_say_them(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for f: String in ["strange_side", "spend_piece", "has_odd", "gus_line", "on_talk"]:
 		t.check(not s.weird.has_method(f), "the Oddities owner has no " + f)
-	for path: String in ["res://scripts/town/talking.gd", "res://scripts/town/ledger.gd", "res://scripts/town/convo.gd", "res://scripts/town/town.gd"]:
+	for path: String in ["res://scripts/town/talking.gd", "res://scripts/town/ledger.gd", "res://scripts/town/convo.gd", "res://scripts/town/town.gd",
+			"res://scripts/town/town_news.gd", "res://scripts/town/visitor_talk.gd", "res://scripts/town/welcome.gd", "res://scripts/town/humdrum_hour.gd"]:
 		var src := FileAccess.get_file_as_string(path)
 		for f: String in ["strange_side", "spend_piece", "has_odd", "gus_line", "weird.on_talk", "weird.witness"]:
 			t.check(not src.contains(f), "%s doesn't ask for %s" % [path.get_file(), f])

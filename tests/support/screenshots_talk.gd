@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.talking.welcomed = false
+	s.talking.welcome.welcomed = false
 	s.weather.today.assign(["clear", "clear", "clear"])
 	while s.clock.weekday() != 1:
 		s.clock.start_next_day(s.tuning.integer("time.day_start_minute"))
@@ -57,8 +57,8 @@ func _run() -> void:
 	s.talking.after_talk()
 	await _shot("2_introduction")
 	_clear()
-	s.talking.answer_name("lyle", "first")
-	s.talking.intro = {"person": "lyle", "step": "answer"}
+	s.talking.welcome.answer_name("lyle", "first")
+	s.talking.welcome.intro = {"person": "lyle", "step": "answer"}
 	s.talking.answer_question("lyle", "mostly")
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
@@ -103,7 +103,7 @@ func _run() -> void:
 	_clear()
 	s.visit.leave_town_room()
 	# 9. The map with rumor circles.
-	s.talking.add_circle("old_bridge", "agnes")
+	s.talking.town_news.add_circle("old_bridge", "agnes")
 	s.visit.leave_town()
 	main.map_screen.visible = true
 	main.map_screen.refresh() if main.map_screen.has_method("refresh") else null

@@ -46,7 +46,6 @@
    "scripts/town/ledger.gd": 17,
    "scripts/town/moose_beaver.gd": 5,
    "scripts/town/shops.gd": 5,
-   "scripts/town/talking.gd": 4,
    "scripts/town/town.gd": 23,
    "scripts/town/town_check.gd": 15,
    "scripts/town/town_visit.gd": 5,

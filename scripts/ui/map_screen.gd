@@ -313,7 +313,7 @@ static func hints(s: GameSession) -> Array:
 		out.append({"id": str(r["id"]), "center": s.world.landmark_pos(r["id"]) + off, "radius": float(hint["radius"]), "text": s.content.text(hint["text"])})
 	# Talking and Favors: what people told the ranger about places.
 	if s.talking != null:
-		out.append_array(s.talking.map_circles())
+		out.append_array(s.talking.town_news.map_circles())
 	# A lost party: a rough circle around where they were last seen.
 	var lost := s.park_work.lost_hint()
 	if not lost.is_empty():

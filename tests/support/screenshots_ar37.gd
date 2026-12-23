@@ -45,7 +45,7 @@ func _run() -> void:
 	s.park.letters.clear()
 	_clear()
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.weather.today.assign(["clear", "clear", "clear"])
@@ -92,7 +92,7 @@ func _run() -> void:
 	await _shot("6_the_hour")
 	_clear()
 	# 7. The Who's Who.
-	s.talking.whos_who = true
+	s.talking.welcome.whos_who = true
 	main.social_screen.visible = true
 	main.social_screen.page = "whos_who"
 	main.social_screen.refresh()

@@ -157,6 +157,21 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.62 (23 December 2026): the review's fixes, and the talk code split (M2 piece 4, t4 and t5)
+
+From the review of 0.11.61:
+
+- When someone thanks you, passes on news or asks a favor in place of their daily line, that line is kept for another day. It used to count as heard.
+- A line about someone's shop is said only in their own shop, not in one they're visiting.
+- In a heart scene, the box you answer in shows whoever spoke last. A line of description has no name over it.
+- The tests now finish every spring favor of the four and check its pay, and start each scene in its real place and hour.
+
+The split:
+
+- No change to play. `talking.gd` goes from 2,170 lines to 1,373, with no function over 60; the rule scans hold it there. The town's news and Gazette, the park visitors' talk, the welcome and first meetings, and the Humdrum Hour have files of their own. Its last bare numbers are in tuning.
+- The save keeps its shape.
+- Every face, sprite and scene picture of the four was looked at in play. Wren's four faces are asked for in Art Request 46.
+
 ### 0.11.61 (23 December 2026): something new to say all spring (M2 piece 4, t1 to t3)
 
 - **New before old.** Anyone in town says a line you've never heard before one you have, unless it's a festival or someone's birthday. A spring of daily talks with Wren, Marge, Bev or Sol repeats nothing (tested in five games; lines used to come round again from day 9).

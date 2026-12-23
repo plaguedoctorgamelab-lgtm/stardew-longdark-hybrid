@@ -28,7 +28,7 @@ func enter_town() -> void:
 	g.place.travel({"map": Place.TOWN}, "gate")
 	g.tell(content.text("msg_town_enter"))
 	# Talking and Favors: the first time, the mayor is waiting by the sign.
-	if g.talking.maybe_welcome():
+	if g.talking.welcome.maybe_welcome():
 		g.talking._chat(g.town.who("mayor"))
 
 

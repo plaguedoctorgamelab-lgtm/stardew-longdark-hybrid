@@ -27,7 +27,7 @@ func open_town_board() -> void:
 		g.show_note(content.text("fv_board_title") + "\n\n" + g.favors.read_board())
 		return
 	var opts := g.favors.board_options()
-	if not g.talking.gazettes.is_empty():
+	if not g.talking.town_news.gazettes.is_empty():
 		opts.insert(opts.size() - 1, {"id": "gazette", "label": content.text("gz_board_line")})
 	if opts.size() <= 1:
 		g.show_note(content.text("fv_board_title") + "\n\n" + content.text("fv_board_empty"))
@@ -180,7 +180,7 @@ func _cf_letter(q: Dictionary, yes: bool) -> void:
 
 func _ch_town_board(_q: Dictionary, o: String) -> void:
 	if o == "gazette":
-		g.show_note(g.talking.gazette_text())
+		g.show_note(g.talking.town_news.gazette_text())
 	elif o != "":
 		g.boards.read_town_note(int(o))
 

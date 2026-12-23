@@ -107,7 +107,7 @@ func refresh() -> void:
 ## with where they usually are at this hour.
 func _fill_whos_who() -> void:
 	var c := session.content
-	if not session.talking.whos_who:
+	if not session.talking.welcome.whos_who:
 		detail.add_child(text(c.text("meet_whos_who_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return
 	detail.add_child(text(c.text("meet_whos_who_title"), 9, KitStyle.TEXT_DARK, DETAIL_W - 10))
@@ -121,7 +121,7 @@ func _fill_whos_who() -> void:
 		map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		map.custom_minimum_size = Vector2(DETAIL_W - 10, (DETAIL_W - 10) * 155.0 / 240.0)
 		detail.add_child(map)
-	for r: Dictionary in session.talking.whos_who_rows():
+	for r: Dictionary in session.talking.welcome.whos_who_rows():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
 		var f := TextureRect.new()
@@ -207,11 +207,11 @@ func _fill_gazette() -> void:
 		gp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		gp.custom_minimum_size = Vector2(DETAIL_W - 10, 60)
 		detail.add_child(gp)
-	if tk.gazettes.is_empty():
+	if tk.town_news.gazettes.is_empty():
 		detail.add_child(text(c.text("gz_none"), 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 		return
-	for i in range(tk.gazettes.size() - 1, -1, -1):
-		detail.add_child(text(tk.gazette_text(i), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
+	for i in range(tk.town_news.gazettes.size() - 1, -1, -1):
+		detail.add_child(text(tk.town_news.gazette_text(i), 6, KitStyle.TEXT_DARK, DETAIL_W - 10))
 
 
 ## A face: the top of the person's standing frame.

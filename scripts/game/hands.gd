@@ -111,8 +111,8 @@ func _ix_mailbox(p: Dictionary) -> bool:
 		return false
 	g.weird.on_mailbox()
 	var gifts := g.life.take_mail_gifts()
-	if g.talking.take_gazette():
-		gifts.append(content.text("gz_in_mail") + "\n\n" + g.talking.gazette_text())
+	if g.talking.town_news.take_gazette():
+		gifts.append(content.text("gz_in_mail") + "\n\n" + g.talking.town_news.gazette_text())
 	# Talking and Favors spec: a favor's letter is Take it or Leave it.
 	if g.favors.next_letter() != "" and not g.favors.auto_take:
 		if not gifts.is_empty():
@@ -274,10 +274,10 @@ func _ix_tool_spot(p: Dictionary) -> bool:
 
 ## A visitor with a question (the "?" over them): X hears it (tracker #124).
 func _ix_visitor(p: Dictionary) -> bool:
-	var asker := g.talking.party_asking_near(p["pos"], tuning.num("talk.visitor_ask_tiles"))
+	var asker := g.talking.visitors.party_asking_near(p["pos"], tuning.num("talk.visitor_ask_tiles"))
 	if asker.is_empty():
 		return false
-	g.show_note(g.talking.hear_question(asker))
+	g.show_note(g.talking.visitors.hear_question(asker))
 	return true
 
 
@@ -496,10 +496,10 @@ func tower_radio_listen(where: String) -> void:
 func use_radio() -> PackedStringArray:
 	radio_day = g.clock.absolute_day()
 	# Fridays at seven: the Humdrum Hour.
-	if g.talking.hour_on():
-		var hl := g.talking.hour_lines()
+	if g.talking.hour.hour_on():
+		var hl := g.talking.hour.hour_lines()
 		g.hear_radio(hl)
-		if g.place.building() == "static_tower" and g.talking.hour_called != g.talking.week():
+		if g.place.building() == "static_tower" and g.talking.hour.hour_called != g.talking.hour.week():
 			var opts := []
 			for r: Dictionary in content.rows("stories"):
 				if g.talking.stories.has(str(r["id"])):

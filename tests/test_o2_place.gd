@@ -32,7 +32,7 @@ func _one(t: TestCase, s: GameSession, what: String, via: String, map: String, g
 func test_doors_and_the_gate(t: TestCase) -> void:
 	var s := _session()
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	_one(t, s, "in at a door", "door", Home.STATION, func() -> void: s.enter_building(Home.STATION))
 	_one(t, s, "out at a door", "door", Place.PARK, func() -> void: s.leave_building())
 	t.equal(s.place.park_pos(), s.door_front(Home.STATION), "in front of the door")

@@ -95,41 +95,76 @@ func test_a_line_naming_its_day_must_say_so(t: TestCase) -> void:
 	t.check(TownCheck.moment_errors({"id": "x", "text": "Lantern Night soon.", "season": "spring", "days": [15, 19]}, {}).is_empty(), "and passes with its days")
 
 
-## The four's favors a new ranger can be asked in spring, each asked the way
-## play asks it (the board or a talk), done, and paid once.
+## The four's favors a new ranger can be asked in spring, each taken, done
+## step by step, and paid once in full.
 func test_their_spring_favors_finish(t: TestCase) -> void:
+	var done := {}
+	for r: Dictionary in TestCase.new_session(11).content.rows("town_favors"):
+		var who := str(r["from"])
+		var needs := str(r["appears"])
+		if bool(r.get("retired", false)) or not (who in FOUR) or needs.contains("season:") and not needs.contains("season:spring"):
+			continue
+		if needs.contains("site_open") or needs.contains("hearts:%s:6" % who):
+			continue   # Sol's sketch waits for the pond, the walks for 6 hearts
+		_finish_favor(t, r)
+		done[who] = int(done.get(who, 0)) + 1
+	for who: String in ["wren", "marge", "bev"]:
+		t.check(done.has(who), "%s has a favor a new ranger can reach" % who)
+
+
+func _finish_favor(t: TestCase, r: Dictionary) -> void:
 	var s := TestCase.new_session(11)
 	s.town_open = true
-	var asked := {}
-	for r: Dictionary in s.content.rows("town_favors"):
-		if bool(r.get("retired", false)) or not (str(r["from"]) in FOUR) or str(r["appears"]).contains("season:") and not str(r["appears"]).contains("season:spring"):
-			continue
-		var who := str(r["from"])
-		s.town.met[who] = true
-		s.debug.set_hearts(who, 2)
-		if str(r["appears"]).contains("site_open") or str(r["appears"]).contains("hearts:%s:6" % who):
-			continue   # Sol's sketch waits for the pond, the walks for 6 hearts
-		t.check(s.conditions.test(str(r["appears"])), "%s can come up in spring" % r["id"])
-		asked[who] = int(asked.get(who, 0)) + 1
-	for who: String in ["wren", "marge", "bev"]:
-		t.check(asked.has(who), "%s has a favor a new ranger can reach" % who)
-	t.check(s.jobs.add("marge_bank_rope", "board"), "Marge's rope is taken")
-	s.backpack.add("rope", 2)
-	var before := s.town.points("marge")
-	var want := s.jobs.wants("marge", "rope")
-	t.check(not want.is_empty(), "she'll take the rope")
-	s.talking._hand_over("marge", "rope", want)
+	var id := str(r["id"])
+	var who := str(r["from"])
+	for f: Dictionary in s.content.rows("townsfolk"):
+		s.town.met[str(f["id"])] = true
+	s.debug.set_hearts(who, 2)
+	t.check(s.conditions.test(str(r["appears"])), "%s can come up in spring" % id)
+	t.check(s.jobs.add(id, "board"), "%s is taken" % id)
+	var before := s.town.points(who)
+	var money := s.park.money.wallet
+	# In order, then again: some steps wait for the others.
+	for turn in 2:
+		for i in (r["steps"] as Array).size():
+			var st: Dictionary = r["steps"][i]
+			var p := str(st["person"])
+			if s.jobs.is_done(id) or bool(s.jobs.check(id, i)["done"]):
+				continue
+			if str(st["kind"]) == "give_to":
+				s.backpack.add(str(st["item"]), int(st["n"]))
+				s.talking._hand_over(p, str(st["item"]), s.jobs.wants(p, str(st["item"])))
+				t.equal(s.backpack.count(str(st["item"])), 0, "%s: all handed over" % id)
+			else:
+				s.talking.favor_talk(p, str(st["topic"]))
+			s.jobs.update(true)
+	t.check(s.jobs.is_done(id), "%s is done" % id)
+	var pay := 0
+	for w: Dictionary in r["rewards"]:
+		pay += int(w["n"]) if str(w["kind"]) == "money" else 0
+	t.equal(s.park.money.wallet - money, pay, "%s pays %d coins" % [id, pay])
+	t.check(s.town.points(who) > before, "%s: and %s is glad" % [id, who])
 	s.jobs.update(true)
-	t.check(s.jobs.is_done("marge_bank_rope"), "done")
-	t.equal(s.backpack.count("rope"), 0, "both coils handed over")
-	t.check(s.town.points("marge") > before, "and Marge is glad")
+	t.equal(s.park.money.wallet - money, pay, "%s: once" % id)
+
+
+## Walks the ranger to a scene's place.
+func _go(s: GameSession, where: String) -> void:
+	var id := where.get_slice(":", 1)
+	match where.get_slice(":", 0):
+		"room":
+			TestCase.put(s, {"map": id})
+		"town":
+			TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(s.town.places[id]) + Vector2(0.5, 1.5)})
+		_:
+			TestCase.put(s, s.visit.gate_front())
 
 
 ## Every scene up to 6 hearts, on the real player: it starts in its place and
 ## hours, runs to its end by every choice, and isn't offered again.
 func test_their_scenes_play_to_the_end(t: TestCase) -> void:
 	for who in FOUR:
-		for pick in 2:
+		for pick in 3:
 			var s := TestCase.new_session(11)
 			s.town_open = true
 			s.debug.set_hearts(who, 6)
@@ -142,7 +177,11 @@ func test_their_scenes_play_to_the_end(t: TestCase) -> void:
 				if int(r["hearts"]) > 6:
 					continue
 				var id := str(r["id"])
-				t.check(s.life.ready(id), "%s is next" % id)
+				_go(s, str(r["where"]))
+				s.clock.minute = int(r["from"]) - 1
+				t.check(s.life.due() != id, "%s waits for its hour" % id)
+				s.clock.minute = int(r["from"])
+				t.equal(s.life.due(), id, "%s starts in its place and hour" % id)
 				s.life.start(id)
 				said.clear()
 				player.start(id, stage, Vector2(100, 100), GameSession.FACING_DOWN)
@@ -153,7 +192,7 @@ func test_their_scenes_play_to_the_end(t: TestCase) -> void:
 						"line":
 							player.advance()
 						"choice":
-							player.pick(pick)
+							player.pick(mini(pick, player._choice.size() - 1))
 						_:
 							player._process(0.1)
 				t.check(not player.active(), "%s ends (choice %d)" % [id, pick + 1])
@@ -189,3 +228,63 @@ func test_a_scenes_choice_is_asked_in_the_talk_box(t: TestCase) -> void:
 	t.check(player.waiting != "choice", "picking goes on")
 	for n: Node in [player, stage, screen]:
 		n.free()
+
+
+## A line set aside for something else (a thank-you, news, a favor) was not
+## heard: it is still theirs to say (the review of 0.11.61).
+func test_a_line_not_shown_is_not_heard(t: TestCase) -> void:
+	var s := TestCase.new_session(11)
+	s.town_open = true
+	s.town.met["bev"] = true
+	s.clock.minute = 660
+	s.clock.day = int(s.content.row("townsfolk", "bev")["birthday"]["day"])
+	s.town.changed()
+	_visit(s, "bev")
+	var spoken := [""]
+	s.townsperson_spoke.connect(func(d: Dictionary) -> void: spoken[0] = str(d["text"]))
+	s.ledger.owe_thanks("bev")
+	s.talking._talk_to("bev")
+	t.check(spoken[0] != "", "she says thank you")
+	t.check(s.town.talked_day.has("bev") and s.town.points("bev") > 0, "the talk still counts")
+	var heard := s.ledger.said.keys().filter(func(k: String) -> bool: return k.begins_with("line:"))
+	t.equal(heard, [], "and no line of hers is used up")
+
+
+## A line about their shop is said in their shop, not in someone else's.
+func test_shop_lines_are_said_in_their_own_shop(t: TestCase) -> void:
+	var s := TestCase.new_session(11)
+	for table: String in ["dialogue", "spoiler_dialogue"]:
+		for r: Dictionary in s.content.rows(table):
+			if not bool(r.get("at_work", false)):
+				continue
+			var who := str(r["speaker"])
+			var own := 0
+			for room: String in s.content.ids("town_interiors"):
+				TestCase.put(s, {"map": room})
+				if s.town.at_own_work(who):
+					own += 1
+			t.check(own >= 1 and own < s.content.ids("town_interiors").size(), "%s: %s has a shop to say it in" % [r["id"], who])
+	TestCase.put(s, {"map": "casa_luna"})
+	t.check(not s.town.line_fits("bev", s.content.row("dialogue", "sp_bev_13")), "Bev's shelf isn't at Casa Luna")
+
+
+## A scene's choice sits by the words before it, under whoever said them; a
+## line of telling is nobody's words.
+func test_a_scenes_choice_shows_who_spoke(t: TestCase) -> void:
+	for want: Array in [["he_pip_4", "agnes", true], ["he_wren_2", "wren", false], ["he_bev_2", "bev", true]]:
+		var s := TestCase.new_session(11)
+		var stage := Node2D.new()
+		var player := ScenePlayer.new()
+		player.setup(s)
+		var title := ["-"]
+		player.choose.connect(func(n: String, _o: Array) -> void: title[0] = n)
+		player.start(str(want[0]), stage, Vector2(100, 100), GameSession.FACING_DOWN)
+		while player.waiting != "choice":
+			if player.waiting == "line":
+				player.advance()
+			else:
+				player._process(0.1)
+		t.equal(player.choice_kind(), "scene:" + str(want[1]), "%s: whose box" % want[0])
+		t.equal(title[0], s.shops.first_name(str(want[1])) if want[2] else "", "%s: the name over it" % want[0])
+		player.free()
+		stage.free()

@@ -7,6 +7,9 @@ extends RefCounted
 
 
 const TALK_FILES := ["res://scripts/town/talking.gd", "res://scripts/town/ledger.gd", "res://scripts/town/convo.gd"]
+## The Talk owner's parts, reached only through it (M2 four townsfolk, t4).
+const TALK_PARTS := ["res://scripts/town/town_news.gd", "res://scripts/town/visitor_talk.gd",
+	"res://scripts/town/welcome.gd", "res://scripts/town/humdrum_hour.gd"]
 ## The talk's own functions: whoever declares one runs talk. (Names shared
 ## with other things are left out: a sprite's wave, a table's row, Hester's
 ## Pick line, the Moose & Beaver staff's own gift, out of O4's scope.)
@@ -49,8 +52,12 @@ func test_talk_runs_through_three_files(t: TestCase) -> void:
 				where[path] = true
 	var files := where.keys()
 	files.sort()
-	var others := files.filter(func(p: String) -> bool: return not TALK_FILES.has(p))
-	t.equal(others, [], "only the three talk files declare talk: %s" % [files])
+	var others := files.filter(func(p: String) -> bool: return not TALK_FILES.has(p) and not TALK_PARTS.has(p))
+	t.equal(others, [], "only the three talk files and the Talk owner's parts declare talk: %s" % [files])
+	for path: String in _scripts("res://scripts", []):
+		if path != TALK_FILES[0]:
+			for c: String in ["TownNews.new(", "VisitorTalk.new(", "Welcome.new(", "HumdrumHour.new("]:
+				t.check(not _src(path).contains(c), "%s makes no part of the talk" % path)
 
 
 ## Every choice the row shows says what it does, as a well-formed action
@@ -128,14 +135,14 @@ func test_one_name_swap(t: TestCase) -> void:
 ## (O5: version 2 kept them apart), and come back into it.
 func test_its_parts_are_saved_with_it(t: TestCase) -> void:
 	var s := _session()
-	s.talking.welcomed = true
-	s.talking.tokens["bev"] = true
+	s.talking.welcome.welcomed = true
+	s.talking.welcome.tokens["bev"] = true
 	s.talking.spent["rosa"] = 3
 	s.talking.cards_sent = 2
 	var d := s.to_dict()
 	t.check(not d.has("meet") and not d.has("slow") and (d["talking"] as Dictionary).has("meet"), "saved in the talk's block")
 	var s2 := TestCase.new_session()
 	s2.from_dict(d)
-	t.check(s2.talking.welcomed and s2.talking.tokens.has("bev"), "meeting people came in")
+	t.check(s2.talking.welcome.welcomed and s2.talking.welcome.tokens.has("bev"), "meeting people came in")
 	t.equal(int(s2.talking.spent.get("rosa", -1)), 3, "slow time came in")
 	t.equal(s2.talking.cards_sent, 2, "postcards too")

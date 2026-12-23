@@ -311,8 +311,8 @@ func knows(person: String, fact: String) -> bool:
 		return _day() - int(events[key]["day"]) >= delay
 	if fact.begins_with("news:"):
 		var kind := fact.substr(5)
-		for n: Dictionary in g.talking.news:
-			if str(n["event"]).get_slice(":", 0) == kind and g.talking.knows(person, n):
+		for n: Dictionary in g.talking.town_news.news:
+			if str(n["event"]).get_slice(":", 0) == kind and g.talking.town_news.knows(person, n):
 				return true
 	return false
 
@@ -392,8 +392,8 @@ func _list_item(person: String, kind: String) -> Dictionary:
 				if not told(person, str(r["key"])):
 					return r
 		"news":
-			if g.talking.has_news(person, true):
-				var line := g.talking.news_line(person, true, false)
+			if g.talking.town_news.has_news(person, true):
+				var line := g.talking.town_news.news_line(person, true, false)
 				if line != "":
 					return {"kind": "news", "key": "", "text": line}
 		"chat":
@@ -566,7 +566,7 @@ func mark_told(person: String, item: Dictionary) -> void:
 		"thanks":
 			thanks_due.erase(person)
 		"news":
-			s().talking.news_line(person, true)   # heard now, never told twice
+			s().talking.town_news.news_line(person, true)   # heard now, never told twice
 
 
 # --- company favors (Town Talk Spec, stage 4) -----------------------------------------------

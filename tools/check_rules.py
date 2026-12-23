@@ -41,8 +41,9 @@ ratchet only ever tightens.
                        in the words of any content table or in a script: a
                        fixed zero since O6a. A row says "{n_coins}" and the
                        text function writes "40 coins"
-  O3   session_size     game_session.gd stays under 1,500 lines with no function
-                       over 60 (O3c piece c2): not a ratchet, a fixed limit
+  O3   session_size     game_session.gd, and talking.gd since M2's four townsfolk,
+                       stay under 1,500 lines with no function over 60 (O3c
+                       piece c2): not a ratchet, a fixed limit
 
 Not scanned: scripts/debug/ (the F1 panel and the report box are the lab's
 tools and reach into systems on purpose), and TownCheck's reports (words for
@@ -243,6 +244,7 @@ func other(d: Dictionary) -> void:
 
 
 SESSION = os.path.join(ROOT, "scripts", "game", "game_session.gd")
+TALKING = os.path.join(ROOT, "scripts", "town", "talking.gd")
 SESSION_MAX_LINES = 1500
 SESSION_MAX_FUNC = 60
 
@@ -302,16 +304,18 @@ def money_words():
 
 
 def session_size(path=SESSION):
-    """What breaks O3c's limits on GameSession: too many lines, or a long function."""
+    """What breaks the limits on a split file (GameSession since O3c, the Talk
+    owner since M2's four townsfolk): too many lines, or a long function."""
+    name = os.path.basename(path)
     with open(path, encoding="utf-8") as f:
         text = f.read()
     problems = []
     n = text.count("\n") + (0 if text.endswith("\n") else 1)
     if n >= SESSION_MAX_LINES:
-        problems.append("game_session.gd is %d lines (under %d)" % (n, SESSION_MAX_LINES))
-    for name, at, size in func_lengths(text):
+        problems.append("%s is %d lines (under %d)" % (name, n, SESSION_MAX_LINES))
+    for fn, at, size in func_lengths(text):
         if size > SESSION_MAX_FUNC:
-            problems.append("%s() at game_session.gd:%d is %d lines (at most %d)" % (name, at, size, SESSION_MAX_FUNC))
+            problems.append("%s() at %s:%d is %d lines (at most %d)" % (fn, name, at, size, SESSION_MAX_FUNC))
     return problems
 
 
@@ -406,9 +410,9 @@ def main():
     if named:
         print("rule scans FAILED: a load falls back when a save has no such key (D5: read d[\"key\"]; the save system refuses a save without it, and new_game sets its own values):\n  " + "\n  ".join(named[:10]))
         return 1
-    size = session_size()
+    size = session_size() + session_size(TALKING)
     if size:
-        print("rule scans FAILED: GameSession is over O3c's limits:\n  " + "\n  ".join(size))
+        print("rule scans FAILED: a split file is over its limits:\n  " + "\n  ".join(size))
         return 1
     if worse:
         print("rule scans FAILED: a rule is broken in more places than before (see docs/decisions/):\n  " + "\n  ".join(worse))

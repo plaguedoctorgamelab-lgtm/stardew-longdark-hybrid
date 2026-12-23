@@ -117,7 +117,7 @@ func _run() -> void:
 	# 8-10. Town.
 	TestCase.put(s, {"map": Place.PARK})
 	s.town_open = true
-	s.talking.welcomed = true
+	s.talking.welcome.welcomed = true
 	for r: Dictionary in s.content.rows("townsfolk"):
 		s.town.met[str(r["id"])] = true
 	s.park.money.wallet = 300

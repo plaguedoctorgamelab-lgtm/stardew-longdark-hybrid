@@ -399,7 +399,7 @@ func _update_sign(id: String, node: Node2D) -> void:
 	var spr := node.get_node_or_null("Sign") as Sprite2D
 	var kind := session.talking.sign_of(id) if session.talking != null else ""
 	# Just waved to: a wave back for a moment (Art Request 37).
-	if session.talking != null and Time.get_ticks_msec() - int(session.talking.waved_back.get(id, -99999)) < 1800:
+	if session.talking != null and Time.get_ticks_msec() - int(session.talking.welcome.waved_back.get(id, -99999)) < 1800:
 		kind = "wave"
 	# Town Talk Spec: one thing over a head at a time; a balloon hides the
 	# sign until it fades.
