@@ -157,6 +157,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.63 (23 December 2026): birthdays come first, and Wren's new faces
+
+- On their birthday, Bev and Sol say so before anything else, once. A favor, thanks or news that was waiting comes after it, the same day (Mark, 23 Dec).
+- Wren's four faces are Mark's new ones (Art Request 46): dark curls, a leaf in her hair and the yellow apron she wears in town, on the same cream as the others. `tools/cut_ar46.py` cuts them.
+- Specced, not built: the park in spring (`docs/Park in Spring Spec.md`), with Mark's region rules.
+
 ### 0.11.62 (23 December 2026): the review's fixes, and the talk code split (M2 piece 4, t4 and t5)
 
 From the review of 0.11.61:

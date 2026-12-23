@@ -914,6 +914,13 @@ func line_row(person: String) -> Dictionary:
 	return _line_by_id(str(kept[1]))
 
 
+## Whether today is their birthday and they've yet to talk today, with a line
+## about it to say.
+func birthday_to_say(person: String) -> bool:
+	return is_birthday(person) and int(talked_day.get(person, -1)) != session().clock.absolute_day() \
+			and content.rows("dialogue").any(func(r: Dictionary) -> bool: return str(r["speaker"]) == person and bool(r.get("birthday", false)) and line_fits(person, r))
+
+
 ## Where someone is now, in words: "Teo, at Casa Luna until 10 pm", or
 ## "Teo, walking to Casa Luna".
 func where_until(person: String) -> String:

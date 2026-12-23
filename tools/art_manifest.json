@@ -12901,7 +12901,7 @@
   {
    "file": "raw_portraits_wren_provisional.png",
    "label": "Portraits: a provisional ranger drawn for Wren",
-   "reference": "not Wren's look (her sprite has dark curly hair and an apron): waiting for a redraw"
+   "reference": "not Wren's look (her sprite has dark curly hair and an apron): redrawn in Art Request 46, cut by tools/cut_ar46.py"
   },
   {
    "file": "raw_portraits_rosa.png",

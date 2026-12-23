@@ -357,7 +357,8 @@ func holding(person: String) -> bool:
 
 
 ## Their list, top first: [{kind, key, id?, text?}], in the order the
-## tuning gives (talk.list_order; "chat" last). Built from data, here only.
+## tuning gives (talk.list_order; "chat" last, but first on their birthday).
+## Built from data, here only.
 func talk_list(person: String) -> Array:
 	var g := s()
 	var out: Array = []
@@ -368,6 +369,9 @@ func talk_list(person: String) -> Array:
 		var it := _list_item(person, kind)
 		if not it.is_empty():
 			out.append(it)
+	# On their birthday they say so before anything else, once (Mark, 23 Dec).
+	if g.town.birthday_to_say(person):
+		out.push_front(out.pop_back())
 	return out
 
 

@@ -237,7 +237,7 @@ func test_a_line_not_shown_is_not_heard(t: TestCase) -> void:
 	s.town_open = true
 	s.town.met["bev"] = true
 	s.clock.minute = 660
-	s.clock.day = int(s.content.row("townsfolk", "bev")["birthday"]["day"])
+	s.clock.day = int(s.content.row("townsfolk", "bev")["birthday"]["day"]) + 1
 	s.town.changed()
 	_visit(s, "bev")
 	var spoken := [""]
@@ -288,3 +288,28 @@ func test_a_scenes_choice_shows_who_spoke(t: TestCase) -> void:
 		t.equal(title[0], s.shops.first_name(str(want[1])) if want[2] else "", "%s: the name over it" % want[0])
 		player.free()
 		stage.free()
+
+
+## On their birthday, that line comes before a favor, thanks or news, once;
+## what waited comes after it (Mark, 23 Dec).
+func test_the_birthday_line_comes_first_on_the_day(t: TestCase) -> void:
+	for on_the_day: bool in [true, false]:
+		var s := TestCase.new_session(11)
+		s.town_open = true
+		s.town.met["bev"] = true
+		s.debug.set_hearts("bev", 2)
+		s.clock.minute = 660
+		s.clock.day = int(s.content.row("townsfolk", "bev")["birthday"]["day"]) + (0 if on_the_day else 1)
+		s.town.changed()
+		_visit(s, "bev")
+		s.ledger.owe_thanks("bev")
+		t.equal(s.ledger.top_item("bev")["kind"], "chat" if on_the_day else "favor_ask", "what she says first")
+		if not on_the_day:
+			continue
+		var spoken := [""]
+		s.townsperson_spoke.connect(func(d: Dictionary) -> void: spoken[0] = str(d["text"]))
+		s.talking._talk_to("bev")
+		t.equal(spoken[0], s.content.fill(str(s.content.row("dialogue", "sp_bev_01")["text"])), "she says it's her birthday")
+		s.talking.cancel_talk()
+		t.equal(s.ledger.top_item("bev")["kind"], "favor_ask", "then the favor that waited, the same day")
+		t.check(s.ledger.thanks_due.has("bev"), "and her thanks are still to come")
