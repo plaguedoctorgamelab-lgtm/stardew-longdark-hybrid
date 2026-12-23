@@ -41,11 +41,12 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-Nothing right now.
+- **Play 0.11.62**, the four townsfolk (emailed 23 Dec), and one question: should Bev's and Sol's birthday line come first on their birthday? Suggested: yes, on that day only.
+- **Art Request 46:** Wren's four faces (emailed 23 Dec).
 
 ## Last check build
 
-- **0.11.62**, 23 Dec: the four townsfolk. Made and tested; not sent to Mark yet.
+- **0.11.62**, 23 Dec: the four townsfolk. Emailed to Mark 23 Dec.
 - **What to play in it:** talk to Wren, Marge, Bev and Sol every day for a week or more of spring; they shouldn't repeat themselves. Do Marge's rope favor (she asks from 1 heart). Play a heart scene and answer with X.
 
 ## M2 pieces
