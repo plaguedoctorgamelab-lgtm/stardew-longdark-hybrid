@@ -428,7 +428,7 @@ func _open_buildings() -> Array[String]:
 
 
 func _scout_party() -> Dictionary:
-	for p: Dictionary in s().park.parties:
+	for p: Dictionary in s().park.visitors.parties:
 		if str(p["kind"]) == "scout_troop" and str(p.get("home", "")) != "" and not bool(p.get("gone", false)):
 			return p
 	return {}
@@ -461,13 +461,13 @@ func _where(key: String, at: String) -> Vector2:
 		var p := _scout_party()
 		if p.is_empty():
 			return Vector2.INF
-		var home := g.park.place_spot(g.park._home_place(p))
+		var home := g.park.place_spot(g.park.visitors._home_place(p))
 		if known.has(key):
 			known[key]["blanks"]["camp_x"] = home.x
 			known[key]["blanks"]["camp_y"] = home.y
 		return home
 	if at == "lost":
-		var lost: Dictionary = g.park.lost
+		var lost: Dictionary = g.park.visitors.lost
 		if lost.is_empty():
 			return Vector2.INF
 		return lost["center"] as Vector2
@@ -1362,8 +1362,8 @@ func offer_options() -> Array:
 	var out := []
 	for i in offers.size():
 		out.append({"id": str(i), "label": _t("jt_offer_line", {"name": _name_words(_offer_def(offers[i]))})})
-	if lost_offer >= 0 and not s().park.lost.is_empty():
-		out.append({"id": "lost", "label": _t("jt_offer_lost", {"party": s().park.party_name(s().park.lost_party())})})
+	if lost_offer >= 0 and not s().park.visitors.lost.is_empty():
+		out.append({"id": "lost", "label": _t("jt_offer_lost", {"party": s().park.visitors.party_name(s().park.visitors.lost_party())})})
 	out.append({"id": "", "label": _t("ui_leave_it")})
 	return out
 
@@ -1408,13 +1408,13 @@ func answer_offer(i: int, yes: bool) -> String:
 
 ## The lost party on the radio: Take it adds the search.
 func answer_lost_offer(yes: bool) -> String:
-	if not yes or s().park.lost.is_empty():
+	if not yes or s().park.visitors.lost.is_empty():
 		return _t("jt_lost_left") if not yes else ""
-	var p := s().park.lost_party()
-	var key := "tpl:find_lost:%d" % int(s().park.lost["party"])
+	var p := s().park.visitors.lost_party()
+	var key := "tpl:find_lost:%d" % int(s().park.visitors.lost["party"])
 	if known.has(key):
 		return ""
-	var st := _new_state("find_lost", true, {"party": s().park.party_name(p), "place": s().park.lost_place_name(), "_note": 0}, "given")
+	var st := _new_state("find_lost", true, {"party": s().park.visitors.party_name(p), "place": s().park.visitors.lost_place_name(), "_note": 0}, "given")
 	st["key"] = key
 	_put(st)
 	return ""
@@ -1462,7 +1462,7 @@ func _notice() -> void:
 ## lost, and is retired (not failed) when they turn up at the gate.
 func _lost_party() -> void:
 	var g := s()
-	var lost: Dictionary = g.park.lost
+	var lost: Dictionary = g.park.visitors.lost
 	var active := ""
 	for k: String in order:
 		if is_active(k) and bool(known[k]["tpl"]) and str(known[k]["id"]) == "find_lost":
@@ -1472,11 +1472,11 @@ func _lost_party() -> void:
 	if not lost.is_empty() and active == "" and not auto_take:
 		lost_offer = int(lost["party"])
 	elif not lost.is_empty() and active == "":
-		var p := g.park.lost_party()
+		var p := g.park.visitors.lost_party()
 		var key := "tpl:find_lost:%d" % int(lost["party"])
 		if known.has(key):
 			return
-		var st := _new_state("find_lost", true, {"party": g.park.party_name(p), "place": g.park.lost_place_name(), "_note": 0}, "given")
+		var st := _new_state("find_lost", true, {"party": g.park.visitors.party_name(p), "place": g.park.visitors.lost_place_name(), "_note": 0}, "given")
 		st["key"] = key
 		_put(st)
 	elif lost.is_empty() and active != "":
@@ -1826,7 +1826,7 @@ func candidates(tid: String) -> Array:
 				for t: Vector2i in g.park.things:
 					if str(g.park.things[t]["id"]) == "trash_can" and g.park.place_of(Vector2(t)) == pl:
 						cans += 1
-				if cans < 2 and g.park.visits_week(pl) > 0:
+				if cans < 2 and g.park.visitors.visits_week(pl) > 0:
 					out.append(_blanks(pl, {"count": 2 - cans}))
 		"no_bench":
 			for pl: String in open_places:

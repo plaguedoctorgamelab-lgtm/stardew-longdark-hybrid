@@ -49,7 +49,7 @@ Each piece is specced and estimated before it starts, as in M1: the lab stops an
 
 "Move the four file splits and the numbers list into M2, done as each area gets touched." So there is no separate plan or piece for them:
 
-- **Four files over 1,500 lines** (22 Dec): `scripts/park/park.gd` 2,819, `scripts/game/jobs.gd` 2,482 (what a job gives split out in 0.11.64), `scripts/town/talking.gd` 2,170, `scripts/game/main.gd` 1,561. A piece that changes one of them splits what it touches. `main.gd` goes with O6b, `talking.gd` with the townsfolk, `park.gd` with the park in spring; `jobs.gd` goes with whichever piece changes it first.
+- **Four files over 1,500 lines** (22 Dec): `scripts/park/park.gd` 2,819 (split in 0.11.65: three files, each under 1,500), `scripts/game/jobs.gd` 2,482 (what a job gives split out in 0.11.64), `scripts/town/talking.gd` 2,170, `scripts/game/main.gd` 1,561. A piece that changes one of them splits what it touches. `main.gd` goes with O6b, `talking.gd` with the townsfolk, `park.gd` with the park in spring; `jobs.gd` goes with whichever piece changes it first.
 - **Numbers in code** (634 on 22 Dec): each piece moves the numbers in the code it touches into tuning. The scan already stops the count going up. What is left at the end is the short list Mark approves.
 
 ## Saves

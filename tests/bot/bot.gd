@@ -83,6 +83,22 @@ var bed_at := 23 * 60
 var _home_checked := -1000
 
 
+## The nearest open building with a bed: the station, or a cabin out in the
+## park, as a player far out at dusk would choose.
+func home() -> String:
+	var best := "ranger_station"
+	if space().begins_with("inside:"):
+		return space().trim_prefix("inside:") if _has_bed(space().trim_prefix("inside:")) else best
+	for id: String in s.structures.ids():
+		if s.structures.is_open(id) and _has_bed(id) and s.place.park_pos().distance_to(s.door_front(id)) < s.place.park_pos().distance_to(s.door_front(best)):
+			best = id
+	return best
+
+
+func _has_bed(id: String) -> bool:
+	return s.interiors.has(id) and not (s.interiors[id] as InteriorLayout).find("bed").is_empty()
+
+
 func bed_late() -> bool:
 	var m := s.clock.minute
 	if m < 5 * 60:
@@ -94,7 +110,7 @@ func bed_late() -> bool:
 		_home_checked = now
 		home_by = bed_at
 		if space() == "park":
-			var path := plan(s.door_front("ranger_station"), 1.0)
+			var path := plan(s.door_front(home()), 1.0)
 			home_by = bed_at - int(estimate(path) * game_minutes_per_second() * 1.5) - 30
 	return m >= home_by
 
@@ -705,6 +721,9 @@ func after_frame() -> void:
 	# A yes/no left up blocks X (interact does nothing while one waits):
 	# the open-a-site and sleep ones are answered where they're asked;
 	# anything else gets "no", as a player closing it would.
+	if s.pending_confirm.begins_with("build_spot:"):
+		act("yes to " + s.pending_confirm)
+		d.confirm(true)
 	if s.pending_confirm != "" and (s.pending_confirm != "sleep" or space() == "park") and not s.pending_confirm in ["open_site", "sign_place"]:
 		act("no to " + s.pending_confirm)
 		d.confirm(false)

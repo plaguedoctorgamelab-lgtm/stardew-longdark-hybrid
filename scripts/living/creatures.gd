@@ -990,7 +990,7 @@ func set_choice(c: String, ch: String) -> void:
 	choice_turn[c] = season_number()
 	g.tell(_t("cr_choice_made_" + ch, {"name": name_of(c)}))
 	# The Chief's letter: pleased with the money, curious about what's kept.
-	g.park.add_letter(_t("cr_chief_" + ch, {"name": name_of(c)}), false)
+	g.park.office.add_letter(_t("cr_chief_" + ch, {"name": name_of(c)}), false)
 	changed.emit()
 
 

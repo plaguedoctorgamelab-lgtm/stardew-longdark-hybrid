@@ -67,7 +67,7 @@ func open_town() -> void:
 	if g.town_open:
 		return
 	g.town_open = true
-	g.park.add_letter(content.text("letter_town_opens"), false)
+	g.park.office.add_letter(content.text("letter_town_opens"), false)
 
 
 ## Back out of town to the park side of the gate.

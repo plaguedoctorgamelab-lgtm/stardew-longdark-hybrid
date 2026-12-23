@@ -11,7 +11,7 @@ extends RefCounted
 
 const KINDS := ["find_thing", "find", "clear", "deliver", "named", "place", "clean", "meet", "survey",
 		"go_to", "repair", "dig", "join_trail", "map", "open", "sign", "pick_up", "read", "pack",
-		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo"]
+		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle"]
 
 var bot: Bot
 var s: GameSession
@@ -51,10 +51,17 @@ func work(k: String, i: int) -> bool:
 		"sign":
 			return _sign(k, i, stp)
 		"find_thing", "pick_up", "read":
+			# The clipboard says where in words ("by the woodpile"): the spot
+			# that gives it.
+			for r: Dictionary in s.content.rows("job_spots"):
+				if (r.get("gives", {}) as Dictionary).has(str(stp.get("item", "-"))) and s.jobs.spot_shown(str(r["id"])):
+					return _x_at(k, i, s.jobs.spot_pos(str(r["id"])))
 			return _go_x(k, i, stp)
 		"repair":
 			if stp.has("structure") and not stp.has("spot"):
 				return _repair_structure(k, i, str(stp["structure"]))
+			if str(s.jobs.spot_row(str(stp.get("spot", ""))).get("action", "")) == "x" if stp.has("spot") else false:
+				return _x_at(k, i, s.jobs.spot_pos(str(stp["spot"])))
 			return _tool_at(k, i, stp, str(stp.get("tool", "hammer")))
 		"clear":
 			return _tool_at(k, i, stp, str(stp.get("tool", "axe")))
@@ -78,7 +85,51 @@ func work(k: String, i: int) -> bool:
 			return _pack(k)
 		"light":
 			return _light(k, i, stp)
+		"settle":
+			return _settle(k, i, stp)
 	return bot.fail("no solver for step kind '%s'" % kind)
+
+
+var not_today := {}   # job -> day it can't go further
+
+
+## A site's last step, which takes days: the bird log (a sit in the hide a
+## day) and the Hum Stones (a rainy evening, lowest note to highest).
+func _settle(k: String, i: int, stp: Dictionary) -> bool:
+	var site := str(stp["site"])
+	var today := s.clock.absolute_day()
+	tries.erase("%s#%d" % [k, i])
+	match site:
+		"bird_blind":
+			var before := s.far.fact("bird_log")
+			if not bot.go_near("park", s.jobs.spot_pos("bird_blind_hide"), k):
+				return false
+			face(s.jobs.spot_pos("bird_blind_hide"))
+			bot.x("sit in the hide (%d days in the log)" % before)
+			bot.d.close_all()
+			if s.far.fact("bird_log") > before:
+				dug += 1
+			not_today[k] = today
+		"hum_stones":
+			if not s.weather.today[2] in ["rain", "storm"] or s.regions.humming() and bot.late():
+				not_today[k] = today
+			elif not s.regions.humming():
+				bot.go_near("park", s.sites.site_door(site), k)
+				bot.wait_until(mini(s.clock.minute + 30, 23 * 60))
+				if bot.late():
+					not_today[k] = today
+			else:
+				for p in 5:
+					var at: Vector2 = s.regions._hum_pos(site, s.regions.stone_with_pitch(p))
+					if not bot.go("park", at, 0.9, k):
+						return false
+					face(at)
+					bot.x("stone %d" % p)
+				if not _done(k, i):
+					not_today[k] = today
+		_:
+			return bot.fail("no way known to settle %s" % site)
+	return true
 
 
 func _done(k: String, i: int) -> bool:
@@ -127,20 +178,51 @@ func _find(k: String, i: int, stp: Dictionary) -> bool:
 		center = _where(k, i)
 	if center == Vector2.INF:
 		return bot.fail("%s step %d: nothing on the map says where %s is" % [k, i, lm])
+	return _search(center, radius, k, func() -> bool: return _done(k, i))
+
+
+## Walks to the middle of a circle on the map, then round it, until `found`.
+func _search(center: Vector2, radius: float, why: String, found: Callable) -> bool:
 	var pts: Array[Vector2] = [center]
 	for n in 8:
 		pts.append(center + Vector2.from_angle(TAU * n / 8.0) * radius * 0.6)
 	for p: Vector2 in pts:
 		if bot.late():
 			return true
-		if not bot.try_go_near("park", p, k):
+		if not bot.try_go_near("park", p, why):
 			if not bot.ok():
 				return false
 			continue
 		bot.idle(0.5)
-		if _done(k, i):
+		if found.call():
 			return true
 	return true
+
+
+var dug := 0   # trail tiles dug, for the stall check
+var _sought := {}   # landmark -> day last looked for
+
+
+## Sites lead to sites (0.11.64): walks to a place the map hints at that isn't
+## found yet, as a player does with nothing left on the clipboard. Each is
+## looked for once a day. False when the map shows nothing new.
+func follow_map() -> bool:
+	var today := s.clock.absolute_day()
+	var shown: Array = []
+	for lm: String in s.map.sighted:
+		shown.append({"id": lm, "center": s.world.landmark_pos(lm), "radius": 4.0})
+	shown.append_array(MapScreen.hints(s))
+	for h: Dictionary in shown:
+		var lm := str(h.get("id", ""))
+		for r: Dictionary in s.content.rows("sites"):
+			var id := str(r["id"])
+			if str(r["landmark"]) != lm or s.sites.sites_found.has(id) or int(_sought.get(lm, -1)) == today:
+				continue
+			_sought[lm] = today
+			bot.act("the map hints at %s" % lm)
+			_search(h["center"], float(h.get("radius", 4.0)), lm, func() -> bool: return s.sites.sites_found.has(id))
+			return true
+	return false
 
 
 ## A site's map and opening: X at its building's door, or at its marker
@@ -200,11 +282,35 @@ func _sign(k: String, i: int, stp: Dictionary) -> bool:
 	if not bot.go("park", center, r, k) and not bot.ok():
 		return false
 	bot.hold("trail_sign")
-	bot.c("put up the sign")
-	if str(bot.d.pending_choice.get("kind", "")) == "sign_place":
-		bot.act("it names " + lm)
-		bot.d.choose(lm)
-	bot.d.close_all()
+	# It didn't take there last time: nearer the site, on each side in turn.
+	var ways: Array[Vector2i] = [Vector2i.ZERO]
+	if int(tries.get("%s#%d" % [k, i], 0)) > 1:
+		bot.go_near("park", s.sites.site_door(str(stp["site"])), k)
+		ways = [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]
+	for w: Vector2i in ways:
+		if w != Vector2i.ZERO:
+			bot.d.step(Vector2(w), 0.0001)
+		bot.c("put up the sign")
+		if str(bot.d.pending_choice.get("kind", "")) == "sign_place":
+			bot.act("it names " + lm)
+			bot.d.choose(lm)
+		bot.d.close_all()
+		if _done(k, i) or not s.backpack.has("trail_sign"):
+			break
+	return true
+
+
+## Walk to a spot and press X on it until the step is done.
+func _x_at(k: String, i: int, p: Vector2) -> bool:
+	if not bot.go_near("park", p, k):
+		return false
+	bot.hold_nothing()
+	for n in 4:
+		face(p)
+		bot.x("the spot for %s" % k)
+		bot.d.close_all()
+		if _done(k, i):
+			break
 	return true
 
 
@@ -229,11 +335,23 @@ func _go_x(k: String, i: int, stp: Dictionary) -> bool:
 func _tool_at(k: String, i: int, stp: Dictionary, tool: String) -> bool:
 	if not s.backpack.has(tool):
 		return bot.fail("%s step %d needs the %s, which isn't in the pack" % [k, i, tool])
+	# Building a piece: short of something, it waits for the morning's crate.
+	if stp.has("spot"):
+		var needs: Dictionary = s.jobs.spot_row(str(stp["spot"])).get("needs", {})
+		for it: String in needs:
+			for n in 3:
+				if s.crafting.have(it) >= int(needs[it]) or not _fetch(it, int(needs[it]) - s.backpack.count(it)):
+					break
+			if s.crafting.have(it) < int(needs[it]):
+				bot.act("%d of %d %s for %s" % [s.crafting.have(it), needs[it], it, stp["spot"]])
+				not_today[k] = s.clock.absolute_day()
+		if int(not_today.get(k, -1)) == s.clock.absolute_day():
+			return bot.ok()
 	for target_round in 12:
 		var p := _where(k, i)
 		if p == Vector2.INF:
 			return true
-		if not bot.go("park", p, 1.2, k):
+		if not bot.go_near("park", p, k):
 			return false
 		# The obstacle there says which tool cuts it (trunks want the saw).
 		var use := tool
@@ -260,12 +378,23 @@ func _tool_at(k: String, i: int, stp: Dictionary, tool: String) -> bool:
 ## the door until it's open.
 func _repair_structure(k: String, i: int, id: String) -> bool:
 	var st := s.structures
+	# Everything the repair still needs, together: what's short is ordered, and
+	# if not one step can be done with what's in hand, it waits for the crate.
+	var need := {}
 	for step: String in st.steps_remaining(id):
 		var mats: Dictionary = st.step_materials(id, step)
 		for it: String in mats:
-			var want := int(mats[it])
-			if s.backpack.count(it) < want and not _fetch(it, want - s.backpack.count(it)):
-				bot.act("no %s for the %s's %s" % [it, id, step])
+			need[it] = int(need.get(it, 0)) + int(mats[it])
+	for it: String in need:
+		for n in 3:
+			var short := int(need[it]) - s.backpack.count(it)
+			if short <= 0 or not _fetch(it, short):
+				break
+		if s.backpack.count(it) < int(need[it]):
+			bot.act("%d of %d %s for the %s" % [s.backpack.count(it), need[it], it, id])
+	if st.choose_step(id, s.backpack) == "":
+		not_today[k] = s.clock.absolute_day()
+		return bot.ok()
 	var door := s.door_front(id)
 	if not bot.go("park", door, 1.0, "repair " + id):
 		return false
@@ -293,6 +422,13 @@ func _dig(k: String, i: int, stp: Dictionary) -> bool:
 		var gp := {}
 		if str(stp["kind"]) == "join_trail" and stp.has("site"):
 			gp = s.sites.trail_gap(str(stp["site"]))
+			# An old trail leads there: dig its gaps, as a player following it.
+			for og: Variant in (s.world.meta.get("site_trails", {}).get(str(stp["site"]), {}) as Dictionary).get("gaps", []):
+				var oa := Vector2i(int(og[0][0]), int(og[0][1]))
+				var ob := Vector2i(int(og[1][0]), int(og[1][1]))
+				if not s.sites.trail_joins(oa, ob, 12):
+					gp = {"a": oa, "b": ob}
+					break
 		elif stp.has("gap"):
 			gp = s.jobs.gap(str(stp["gap"]))
 		if gp.is_empty():
@@ -317,36 +453,55 @@ func _dig_line(a: Vector2i, b: Vector2i, k: String) -> bool:
 	if not bot.go("park", Vector2(cur) + Vector2(0.5, 0.5), 0.6, "the trail's end"):
 		return false
 	bot.hold("shovel")
-	var guard := 0
-	while cur != b and guard < 200 and bot.ok() and not bot.late():
-		guard += 1
-		var dv := b - cur
-		var steps_try: Array[Vector2i] = []
-		if absi(dv.x) >= absi(dv.y):
-			steps_try = [Vector2i(signi(dv.x), 0), Vector2i(0, signi(dv.y))]
-		else:
-			steps_try = [Vector2i(0, signi(dv.y)), Vector2i(signi(dv.x), 0)]
-		var moved := false
-		for st: Vector2i in steps_try:
-			if st == Vector2i.ZERO:
-				continue
-			var nxt := cur + st
-			if s.world.is_solid(nxt) and not _is_trail(nxt):
-				continue
-			if not _is_trail(nxt):
-				bot.go("park", Vector2(cur) + Vector2(0.5, 0.5), 0.3, "stand to dig")
-				bot.d.step(Vector2(st), 0.0001)
-				bot.c("dig %s" % nxt)
-			if _is_trail(nxt) and not s.world.is_solid(nxt):
-				cur = nxt
-				if not bot.go("park", Vector2(cur) + Vector2(0.5, 0.5), 0.6, "step on"):
-					return false
-				moved = true
-				break
-		if not moved:
-			bot.act("can't dig on from %s toward %s: %s" % [cur, b, bot._last_message()])
+	# Round trees and rocks, as a player digs: the way there, square by square.
+	var way: Array[Vector2i] = []
+	var last := cur
+	for t: Vector2i in bot.plan(Vector2(b) + Vector2(0.5, 0.5), 1.0) + ([b] as Array[Vector2i]):
+		if t.x != last.x and t.y != last.y:
+			way.append(Vector2i(t.x, last.y))
+		if t != last:
+			way.append(t)
+		last = t
+	for nxt: Vector2i in way:
+		if not bot.ok() or bot.late():
 			return true
+		if not _is_trail(nxt):
+			if s.world.is_solid(nxt):
+				bot.act("can't dig on from %s toward %s" % [cur, b])
+				return true
+			bot.go("park", Vector2(cur) + Vector2(0.5, 0.5), 0.3, "stand to dig")
+			bot.d.step(Vector2(nxt - cur), 0.0001)
+			bot.c("dig %s" % nxt)
+			dug += 1
+			if not _is_trail(nxt):
+				bot.act("%s won't dig: %s" % [nxt, bot._last_message()])
+				return true
+		if not bot.go("park", Vector2(nxt) + Vector2(0.5, 0.5), 0.6, "step on"):
+			return false
+		cur = nxt
 	return true
+
+
+## Loose things on the ground (stones): the nearest ones, picked with X.
+func _gather(item: String, n: int) -> bool:
+	if bot.space() != "park" and not bot.go("park", bot.s.place.park_pos(), 2.0, "out to gather"):
+		return false
+	var today := s.clock.absolute_day()
+	var at: Array[Vector2i] = []
+	for t: Vector2i in s.forage.spots:
+		if str(s.content.row("forage", s.forage.spots[t]).get("item", "")) == item and s.forage.has_ground(t, today):
+			at.append(t)
+	var from := Vector2i(bot.pos().floor())
+	at.sort_custom(func(a: Vector2i, c: Vector2i) -> bool: return from.distance_squared_to(a) < from.distance_squared_to(c))
+	var want := s.backpack.count(item) + n
+	for t: Vector2i in at.slice(0, 25):
+		if s.backpack.count(item) >= want or bot.late() or not bot.ok():
+			break
+		if s.forage.has_ground(t, today) and bot.try_go_near("park", Vector2(t) + Vector2(0.5, 0.5), item):
+			bot.hold_nothing()
+			face(Vector2(t) + Vector2(0.5, 0.5))
+			bot.x("pick up " + item)
+	return s.backpack.count(item) >= want
 
 
 ## Gather what the step asks and put it in the chest it names.
@@ -405,8 +560,22 @@ func _to_furniture(building: String, f: Dictionary) -> bool:
 	bot.hold_nothing()
 	var near := lay.furniture_near(bot.pos(), s.tuning.num("world.interact_reach_tiles"))
 	if str(near.get("id", "")) != str(f["id"]):
+		# Something else is nearer here: try the other tiles beside it.
+		for t: Vector2i in _tiles_round(lay.furniture_rect(f)):
+			var at := Vector2(t) + Vector2(0.5, 0.5)
+			if bot.standable(t) and str(lay.furniture_near(at, s.tuning.num("world.interact_reach_tiles")).get("id", "")) == str(f["id"]) and not bot.plan(at, 0.2).is_empty():
+				return bot.go("inside:" + building, at, 0.2, str(f["id"]))
 		bot.act("X would reach %s, not %s" % [near.get("id", "nothing"), f["id"]])
 	return true
+
+
+func _tiles_round(r: Rect2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in range(r.position.y - 1, r.end.y + 1):
+		for x in range(r.position.x - 1, r.end.x + 1):
+			if not r.has_point(Vector2i(x, y)):
+				out.append(Vector2i(x, y))
+	return out
 
 
 ## The Make sheet: the carving recipe; the card asks the name.
@@ -422,7 +591,11 @@ func _named() -> bool:
 func _place(k: String, i: int, stp: Dictionary) -> bool:
 	var thing := str(stp["thing"])
 	if not s.backpack.has(thing) and not _fetch(thing, 1):
-		return bot.fail("%s step %d places a %s, and there's none in the pack" % [k, i, thing])
+		# It comes from the catalog, which the bot can't order from: the job is
+		# set aside (golden.gd skips a step with six tries).
+		bot.act("%s step %d places a %s, and there's none to get" % [k, i, thing])
+		tries["%s#%d" % [k, i]] = 6
+		return false
 	var p := _where(k, i)
 	if p == Vector2.INF:
 		return bot.fail("%s step %d has no place" % [k, i])
@@ -513,6 +686,8 @@ func _fetch(item: String, n: int) -> bool:
 		return true
 	if _make(item, n):
 		return true
+	if not s.content.has("catalog", item) and s.content.has("forage", item):
+		return _gather(item, n)
 	_order(item, n)
 	return false
 

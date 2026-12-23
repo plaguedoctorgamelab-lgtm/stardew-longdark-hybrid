@@ -96,7 +96,7 @@ func collect() -> String:
 		g.weird._piece_from("research", {"folder": f})
 	elif adds.begins_with("pointer:"):
 		var text: PackedStringArray = r["text"]
-		g.park.add_note(_t("hs_pointer_note", {"title": str(r["title"]), "line": str(text[text.size() - 1])}), "story")
+		g.park.office.add_note(_t("hs_pointer_note", {"title": str(r["title"]), "line": str(text[text.size() - 1])}), "story")
 	return line
 
 

@@ -568,7 +568,7 @@ func on_talk(person: String) -> Array[String]:
 		var words: Array[String] = []
 		for gnr: String in tr["loves"]:
 			words.append(content.text("wb_genre_" + gnr))
-		g.park.add_note(content.text("pt_taste_note", {"name": g.shops.first_name(person), "kinds": " and ".join(words)}), "heart")
+		g.park.office.add_note(content.text("pt_taste_note", {"name": g.shops.first_name(person), "kinds": " and ".join(words)}), "heart")
 	# One recipe a talk, each at its own hearts (More Food: Wren's baked
 	# apples come later than her cinnamon rolls).
 	for r: Dictionary in content.rows("recipes"):
@@ -664,7 +664,9 @@ func on_seen(id: String, level: String) -> void:
 	var r: Dictionary = g.wildlife.row(id)
 	if r.is_empty():
 		return
-	moment("birds", {"creature": content.text(str(r["name"])).to_lower()})
+	# A view, or more than one of something, doesn't read as "Saw a ...".
+	if str(r["kind"]) != "place" and bool(r.get("journal", true)):
+		moment("birds", {"creature": content.text(str(r["name"])).to_lower()})
 	if level == "photo":
 		var h := try_hobby("photography")
 		if h != "":
@@ -691,16 +693,35 @@ func moment(cat: String, args: Dictionary = {}) -> void:
 
 
 ## Up to three lines for tonight, from different parts of the day. The same
-## while the page is open.
+## while the page is open. No line comes back within a season (#184): a moment
+## with nothing new to say gives way to the next, and the page may be shorter.
 func evening_lines() -> Array:
 	if not _offer.is_empty():
 		return _offer
 	var g := s()
-	for wid: String in g.weather.today:
+	for wid: String in g.weather.today.slice(0, g.weather.block_index(g.clock.minute) + 1):
 		if wid in ["rain", "storm"]:
 			moment("rain")
 		elif wid in ["snow", "blizzard"]:
 			moment("snow")
+	var out: Array = []
+	var missed := _missed_meals_line()
+	if missed != "":
+		out.append(missed)
+	for m: Dictionary in _moments_in_order():
+		if out.size() >= tuning.integer("pastimes.journal_lines"):
+			break
+		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"])
+		if l != "":
+			out.append(l)
+	if out.is_empty():
+		out.append(_quiet_line())
+	_offer = out
+	return out
+
+
+## Today's moments, best first: one from each part of the day, then the rest.
+func _moments_in_order() -> Array:
 	var by_group := {}
 	for m: Dictionary in moments:
 		for grp: String in JOURNAL_GROUPS:
@@ -708,38 +729,36 @@ func evening_lines() -> Array:
 				if not by_group.has(grp):
 					by_group[grp] = []
 				by_group[grp].append(m)
-	var picks: Array = []
-	for grp: String in ["people", "nature", "small", "work"]:
-		if by_group.has(grp) and picks.size() < 3:
-			picks.append(by_group[grp].pop_back())
-	for grp: String in ["nature", "people", "small", "work"]:
-		while by_group.has(grp) and not (by_group[grp] as Array).is_empty() and picks.size() < 3:
-			picks.append(by_group[grp].pop_back())
 	var out: Array = []
-	# 0.10.6: a day without proper meals is noticed here, gently, first
-	# (A full life; the voice guide's "Didn't stop for lunch today").
-	var meals: Dictionary = g.wellbeing.today["meals"]
-	var missed_slot := ""
-	if meals.is_empty():
-		missed_slot = "meals_none"
-	elif not meals.has("lunch") and meals.size() <= 1:
-		missed_slot = "meals_missed"
-	if g.wellbeing.is_full() and missed_slot != "":
-		var ml := g.wellbeing.pick("journal", missed_slot, {}, true)
-		if ml != "":
-			out.append(ml)
-			if picks.size() > 2:
-				picks.pop_back()
-	for m: Dictionary in picks:
-		var l := g.wellbeing.pick("journal", str(m["cat"]), m["args"], true)
-		if l != "" and not out.has(l):
-			out.append(l)
-	if out.is_empty():
-		var l := g.wellbeing.pick("journal", "hard", {}, true)
-		if l != "":
-			out.append(l)
-	_offer = out
+	for grp: String in ["people", "nature", "small", "work"]:
+		if by_group.has(grp):
+			out.append(by_group[grp].pop_back())
+	for grp: String in ["nature", "people", "small", "work"]:
+		while by_group.has(grp) and not (by_group[grp] as Array).is_empty():
+			out.append(by_group[grp].pop_back())
 	return out
+
+
+## 0.10.6: a day without proper meals is noticed first, gently (A full life;
+## the voice guide's "Didn't stop for lunch today").
+func _missed_meals_line() -> String:
+	var g := s()
+	var meals: Dictionary = g.wellbeing.today["meals"]
+	if not g.wellbeing.is_full() or meals.size() > 1 or meals.has("lunch"):
+		return ""
+	return g.wellbeing.pick("journal", "meals_none" if meals.is_empty() else "meals_missed")
+
+
+## A day with nothing new to say about it: a line about the season, or about
+## a quiet day. Never empty (#100): when every one was read lately, the one
+## read longest ago comes back.
+func _quiet_line() -> String:
+	var g := s()
+	for slot: String in [g.clock.season_name(), "hard"]:
+		var l := g.wellbeing.pick("journal", slot)
+		if l != "":
+			return l
+	return g.wellbeing.pick("journal", "hard", {}, true)
 
 
 ## Writes the chosen lines (one or more); none writes nothing.

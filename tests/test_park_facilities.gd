@@ -100,9 +100,9 @@ func test_placing_small_things(t: TestCase) -> void:
 
 func test_income_sources(t: TestCase) -> void:
 	var s := _park()
-	s.park.sim_minute = 480.0
+	s.park.visitors.sim_minute = 480.0
 	var day := s.clock.absolute_day()
-	s.park.spawn("day_hiker", 2)
+	s.park.visitors.spawn("day_hiker", 2)
 	t.equal(int(s.park.money.totals(day, day)["entrance"]), 10, "$5 entrance each")
 	t.check(not s.park.money.totals(day, day).has("park_map"), "no maps for sale before three sites are mapped")
 	for lm: String in ["test_cabin", "scenic_outlook", "kettle_pond"]:
@@ -110,11 +110,11 @@ func test_income_sources(t: TestCase) -> void:
 	s.tuning.set_value("visitors.map_buy_share", 1.0)
 	s.tuning.set_value("visitors.gear_rent_share", 1.0)
 	var gear0 := int(s.park.money.totals(day, day).get("gear", 0))
-	s.park.spawn("day_hiker", 2)
+	s.park.visitors.spawn("day_hiker", 2)
 	var tot := s.park.money.totals(day, day)
 	t.equal(int(tot["park_map"]), 16, "$8 maps once three sites are mapped")
 	t.equal(int(tot["gear"]) - gear0, 10, "$5 gear rental")
-	s.park.spawn("tour_group", 6)
+	s.park.visitors.spawn("tour_group", 6)
 	t.equal(int(s.park.money.totals(day, day)["tour"]), 72, "$12 a person for a tour")
 
 
@@ -125,14 +125,14 @@ func test_fishing_permits(t: TestCase) -> void:
 		ParkHelpers.open_route(s, r)
 	ParkHelpers.ready_site(s, "kettle_pond")
 	s.debug.build("pond_dock")
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("anglers", 2)
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("anglers", 2)
 	var day := s.clock.absolute_day()
 	# Walk them straight to the dock.
-	p["legs"] = [s.park._leg(s.park.pad_node("pond_dock"), "fish", "pond_dock"), s.park._leg(s.park.gate_node(), "home")]
+	p["legs"] = [s.park.visitors._leg(s.park.pad_node("pond_dock"), "fish", "pond_dock"), s.park.visitors._leg(s.park.gate_node(), "home")]
 	p["leg"] = 0
-	s.park._start_leg(p)
-	s.park.advance_to(1500.0)
+	s.park.visitors._start_leg(p)
+	s.park.visitors.advance_to(1500.0)
 	t.equal(int(s.park.money.totals(day, day).get("fishing", 0)), 12, "$6 for each angler who fished")
 
 
@@ -140,13 +140,13 @@ func test_gift_shelf_sells_only_what_is_stocked(t: TestCase) -> void:
 	var s := _park()
 	s.tuning.set_value("visitors.shelf_buy_share", 1.0)
 	var day := s.clock.absolute_day()
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("day_hiker", 2)
-	s.park._leave(p)
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("day_hiker", 2)
+	s.park.visitors._leave(p)
 	t.check(not s.park.money.totals(day, day).has("gift_shelf"), "nothing sold from an empty shelf")
 	t.equal(s.park.gift_shelf.add("planks", 1), 1, "planks can't go on the gift shelf")
 	s.park.gift_shelf.add("painted_stone", 1)
-	s.park._leave(p)
+	s.park.visitors._leave(p)
 	t.equal(int(s.park.money.totals(day, day)["gift_shelf"]), 8, "a painted stone sold for $8")
 	t.equal(s.park.gift_shelf.count("painted_stone"), 0, "and it's gone")
 
@@ -165,9 +165,9 @@ func test_cabin_for_rent(t: TestCase) -> void:
 	s.park.rent_mode = "rent"
 	s.tuning.set_value("visitors.cabin_book_chance", 1.0)
 	s.rest.sleep()
-	t.check(s.park.cabin_booked(), "booked for tonight")
+	t.check(s.park.visitors.cabin_booked(), "booked for tonight")
 	var lines := "\n".join(s.rest.wake_lines())
-	t.check(s.boards.read_note_board().contains(s.content.text("msg_cabin_booked", {"party": s.park.booked_by})), "the station's board says so")
+	t.check(s.boards.read_note_board().contains(s.content.text("msg_cabin_booked", {"party": s.park.visitors.booked_by})), "the station's board says so")
 	t.equal(int(s.park.money.totals(s.clock.absolute_day(), s.clock.absolute_day()).get("cabin_rent", 0)), 40, "$40 a night")
 	t.check(s.park_work.bed_taken("test_cabin"), "the bed is the renters'")
 	s.enter_building("test_cabin")

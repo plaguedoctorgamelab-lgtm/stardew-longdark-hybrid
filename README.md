@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.65 (23 December 2026): a journal that doesn't repeat, and the park code split (M2 piece 5, part 5b)
+
+- The evening journal takes a line you haven't read before one you have, and in spring none comes back within 28 days (#184). In the other seasons a long run of quiet days can still bring one back: they have no quiet lines of their own yet. A moment with nothing new to say gives way to another. 78 new draft lines, most for what happens every day in spring, and some for a quiet day.
+- The journal no longer writes "Saw a a site at dawn today": only a creature you can say "a" before is a sighting. Nor does it write about rain that hasn't fallen yet.
+- `park.gd` is split, with no change to play: the visitors are `park_visitors.gd` (`park.visitors`) and the staff, cards, letters and weekly report are `park_office.gd` (`park.office`). Its numbers moved to tuning. The save keeps its shape. `check_rules.py` holds all three under 1,500 lines.
+- Art Request 47 (`docs/art/art_request_47_spring_park.md`): the cart trail, the faint path and the high water.
+- The Player Bot finishes Lantern Meadows for the first time: it follows the map's hints, digs round trees, sleeps in the nearest bed, orders what a repair needs and can do the Bird Blind and the Hum Stones. What it found about a first spring: `docs/First Spring Pace.md`.
+
 ### 0.11.64 (23 December 2026): regions that open, sites that lead to sites (M2 piece 5, part 5a)
 
 - The park is six regions, opened one after another: Lantern Meadows, the Hollowpine Woods, the Northern Line, then the last three in any order. The game says "region" everywhere, never "area" (Mark's region rules, 23 Dec).

@@ -60,7 +60,7 @@ func _run() -> void:
 	for p: String in ["rosa", "wren", "agnes", "sol"]:
 		s.town.met[p] = true
 		s.debug.set_hearts(p, 4)
-	s.park.letters.clear()
+	s.park.office.letters.clear()
 	_close_all()
 	# 1. Something on the porch.
 	s.people.porch.append({"person": "wren", "item": "muffin", "count": 1, "note": ""})

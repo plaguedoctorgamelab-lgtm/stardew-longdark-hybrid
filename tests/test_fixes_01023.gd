@@ -88,17 +88,17 @@ func test_parties_spread_out(t: TestCase) -> void:
 	pv.session = s
 	# Two more families stopping at the gate with the one already there.
 	var fam: Dictionary = {}
-	for p: Dictionary in s.park.parties:
+	for p: Dictionary in s.park.visitors.parties:
 		if str(p["state"]) == "dwell":
 			fam = p
 	t.check(not fam.is_empty(), "a party waiting at the gate")
 	for k in 2:
 		var p2 := fam.duplicate(true)
 		p2["id"] = 900 + k
-		s.park.parties.append(p2)
+		s.park.visitors.parties.append(p2)
 	pv._spread_parties()
 	var centers: Array[Vector2] = []
-	for p: Dictionary in s.park.parties:
+	for p: Dictionary in s.park.visitors.parties:
 		if str(p["state"]) == "dwell":
 			var c: Vector2 = Vector2(p["pos"]) + (pv._party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
 			t.check(not s.world.is_solid(Vector2i(floori(c.x), floori(c.y))), "on open ground")
@@ -108,7 +108,7 @@ func test_parties_spread_out(t: TestCase) -> void:
 	t.equal(centers.size(), 3, "three groups")
 	# The two day-hiker parties that set off together.
 	var lags: Array = []
-	for p: Dictionary in s.park.parties:
+	for p: Dictionary in s.park.visitors.parties:
 		if str(p["state"]) == "walk" and Vector2(p["pos"]).distance_to(Vector2(53.72, 1419.5)) < 0.1:
 			lags.append(float(pv._party_lag.get(int(p["id"]), 0.0)))
 	t.equal(lags.size(), 2, "the pair")

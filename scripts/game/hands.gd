@@ -430,7 +430,7 @@ func _interact_inside() -> void:
 	match str(f["kind"]):
 		"bed":
 			if g.park_work.bed_taken(g.place.building()):
-				g.tell(content.text("msg_cabin_booked_note", {"party": g.park.booked_by}))
+				g.tell(content.text("msg_cabin_booked_note", {"party": g.park.visitors.booked_by}))
 				return
 			g.rest.request_sleep()
 		"catalog":
@@ -528,9 +528,9 @@ func use_radio() -> PackedStringArray:
 		content.text("radio_block_evening", {"weather": names[2]}),
 		content.text("radio_tomorrow", {"weather": content.text(g.weather.row(fc["tomorrow"])["name"]).to_lower()}),
 	])
-	var lp := g.park.lost_party()
+	var lp := g.park.visitors.lost_party()
 	if not lp.is_empty():
-		lines.append(content.text("msg_lost_radio", {"party": g.park.party_name(lp), "place": g.park.lost_place_name()}))
+		lines.append(content.text("msg_lost_radio", {"party": g.park.visitors.party_name(lp), "place": g.park.visitors.lost_place_name()}))
 	# A lost party not yet searched for: Take it or Leave it (left, they
 	# still turn up at the gate by morning).
 	if not lp.is_empty() and g.jobs.lost_offer >= 0 and not g.boards._searching_lost():

@@ -24,7 +24,7 @@ func _init(session: GameSession) -> void:
 
 ## Whether a building's bed and chest are a renter's tonight.
 func bed_taken(structure_id: String) -> bool:
-	return structure_id == "test_cabin" and g.park.cabin_booked()
+	return structure_id == "test_cabin" and g.park.visitors.cabin_booked()
 
 
 func _dist_to_rect(r: Rect2i) -> float:
@@ -108,10 +108,10 @@ func rent_sign_tile() -> Vector2i:
 func _park_interact() -> bool:
 	var reach := tuning.num("world.interact_reach_tiles")
 	# A lost party first: they are what matters most.
-	var lp := g.park.lost_party()
+	var lp := g.park.visitors.lost_party()
 	if not lp.is_empty() and g.place.park_pos().distance_to(lp["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
 		g.jobs.event("talk", {"party": "lost"})
-		var tip := g.park.find_lost()
+		var tip := g.park.visitors.find_lost()
 		g.skills.act("find_lost_party")
 		g.talking.town_news.on_event("lost_found")
 		g.talking.set_flag("lost_found")
@@ -123,7 +123,7 @@ func _park_interact() -> bool:
 		return true
 	# The scouts' troop leader, for their litter badge.
 	if g.jobs.is_active("scouts_badge"):
-		for p: Dictionary in g.park.parties:
+		for p: Dictionary in g.park.visitors.parties:
 			if str(p["kind"]) == "scout_troop" and g.place.park_pos().distance_to(p["pos"]) <= tuning.num("visitors.lost_find_reach_tiles"):
 				g.jobs.event("talk", {"party": "scout_troop"})
 				g.tell(content.text("jt_talk_scouts"))
@@ -190,7 +190,7 @@ func open_gift_shelf() -> void:
 
 
 func read_box() -> String:
-	var got := g.park.read_cards()
+	var got := g.park.office.read_cards()
 	if got.is_empty():
 		g.tell(content.text("msg_box_empty") + " " + content.text("msg_box_how"))
 		return ""
@@ -208,8 +208,8 @@ func offer_pins() -> bool:
 	box_offer = false
 	var opts := []
 	var offered := 0
-	for i in range(g.park.cards.size() - 1, -1, -1):
-		var c: Dictionary = g.park.cards[i]
+	for i in range(g.park.office.cards.size() - 1, -1, -1):
+		var c: Dictionary = g.park.office.cards[i]
 		if bool(c["asks"]) and not bool(c.get("taken", false)) and bool(c["read"]) and not g.jobs.card_template(c).is_empty() and offered < tuning.integer("jobs.cards_offer_most"):
 			opts.append({"id": str(i), "label": content.text("ui_box_pin", {"text": c["text"]})})
 			offered += 1
@@ -265,7 +265,7 @@ func shoo_badger(i: int) -> void:
 	var b: Dictionary = g.park.badgers[i]
 	if not g.park.met_badger:
 		g.park.badger_met()
-		g.park.add_note(content.text("note_first_badger", {"place": g.park.place_name(b["place"])}), "badger")
+		g.park.office.add_note(content.text("note_first_badger", {"place": g.park.place_name(b["place"])}), "badger")
 		g.tell(content.text("msg_badger_first"))
 	g.park.shoo(i)
 	g.jobs.event("shoo", {"place": str(b["place"])})
@@ -373,13 +373,13 @@ func open_catalog() -> void:
 
 func staff_options() -> Array:
 	var out := []
-	for st: Dictionary in g.park.staff:
+	for st: Dictionary in g.park.office.staff:
 		var pr := content.row("staff_people", st["person"])
 		var role := content.text(content.row("staff_roles", st["role"])["name"])
 		out.append({"id": "go:" + str(st["person"]), "label": content.text("ui_staff_hired", {"name": content.text(pr["name"]), "role": role, "status": content.text("ui_staff_off" if bool(st["off"]) else "ui_staff_working")})})
 		if st["role"] == "custodian":
 			out.append({"id": "assign:" + str(st["person"]), "label": content.text("ui_staff_assign", {"name": content.text(pr["name"]), "n": (st["assigned"] as Array).size(), "most": int(content.row("staff_roles", "custodian")["jobs"])})})
-	for pid: String in g.park.board:
+	for pid: String in g.park.office.board:
 		var pr := content.row("staff_people", pid)
 		var role := content.row("staff_roles", pr["suits"])
 		out.append({"id": "hire:" + pid, "label": content.text("ui_staff_hire", {"name": content.text(pr["name"]), "role": content.text(role["name"]).to_lower(), "wage": int(role["wage"]), "line": content.text(pr["line"])})})
@@ -394,11 +394,11 @@ func open_staff_board() -> void:
 
 func assign_options(person: String) -> Array:
 	var st := {}
-	for o: Dictionary in g.park.staff:
+	for o: Dictionary in g.park.office.staff:
 		if o["person"] == person:
 			st = o
 	var out := []
-	for j: Dictionary in g.park.jobs_for_custodian():
+	for j: Dictionary in g.park.office.jobs_for_custodian():
 		var on := (st.get("assigned", []) as Array).has(j["key"])
 		out.append({"id": str(j["key"]), "label": content.text("ui_assign_line", {"mark": content.text("ui_assign_on" if on else "ui_assign_off"), "name": j["label"]})})
 	return out
@@ -406,9 +406,9 @@ func assign_options(person: String) -> Array:
 
 ## The rough circle on the map around a lost party, or {}.
 func lost_hint() -> Dictionary:
-	if g.park.lost.is_empty():
+	if g.park.visitors.lost.is_empty():
 		return {}
-	return {"center": g.park.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
+	return {"center": g.park.visitors.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
 
 
 # --- answers to what the game asks (O3c piece c2, from GameSession) --------
@@ -442,10 +442,10 @@ func _ls_catalog(_q: Dictionary, o: String) -> String:
 func _ls_staff(_q: Dictionary, o: String) -> String:
 	if o.begins_with("hire:"):
 		var pid := o.substr(5)
-		if g.park.hire(pid):
+		if g.park.office.hire(pid):
 			g.tell(content.text("msg_staff_hired", {"name": content.text(content.row("staff_people", pid)["name"])}))
 	elif o.begins_with("go:"):
-		var bye := g.park.let_go(o.substr(3))
+		var bye := g.park.office.let_go(o.substr(3))
 		if bye != "":
 			g.show_note(bye)
 	elif o.begins_with("assign:"):
@@ -454,7 +454,7 @@ func _ls_staff(_q: Dictionary, o: String) -> String:
 
 
 func _ls_assign(q: Dictionary, o: String) -> String:
-	g.park.toggle_assign(q["arg"], o)
+	g.park.office.toggle_assign(q["arg"], o)
 	return ""
 
 

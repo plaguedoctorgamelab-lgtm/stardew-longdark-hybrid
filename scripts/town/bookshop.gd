@@ -601,7 +601,7 @@ func morning() -> Array[String]:
 		_done(h)
 	h = _due("letter")
 	if h != "":
-		g.park.add_letter(_t("hq_hint_h6_letter"), false)
+		g.park.office.add_letter(_t("hq_hint_h6_letter"), false)
 		g.park.add_morning_line(_t("msg_letter"))
 		_done(h)
 	h = _due("still_lake")

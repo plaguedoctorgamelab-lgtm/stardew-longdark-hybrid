@@ -160,7 +160,7 @@ func apply_ground() -> void:
 
 ## The parties camped here now (pitched, at the camp or out for the day).
 func parties() -> Array:
-	return s().park.parties.filter(func(p: Dictionary) -> bool: return str(p["home"]) == PAD and p["state"] != "done")
+	return s().park.visitors.parties.filter(func(p: Dictionary) -> bool: return str(p["home"]) == PAD and p["state"] != "done")
 
 
 ## The parties at the camp itself, done with the day's walking.
@@ -177,7 +177,7 @@ func tents_up() -> Array:
 ## their way today.
 func has_room(extra: int = 0) -> bool:
 	var n := parties().size() + extra
-	for a: Dictionary in s().park.schedule:
+	for a: Dictionary in s().park.visitors.schedule:
 		if str(a.get("home", "")) == PAD:
 			n += 1
 	return n < int(row().get("tents", 6))
@@ -422,7 +422,7 @@ func ten_minutes(m: int) -> void:
 			sing_day = day
 			sing_week = week
 			g.park.add_event({"type": "singalong", "place": "gate"})
-			g.park.add_note(g.content.text("msg_gc_sing_tonight"))
+			g.park.office.add_note(g.content.text("msg_gc_sing_tonight"))
 
 
 ## Tonight's kind of evening at the fire: "sing", "story", "tune" or "chat"

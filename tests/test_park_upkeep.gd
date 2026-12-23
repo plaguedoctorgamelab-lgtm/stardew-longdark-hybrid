@@ -28,14 +28,14 @@ func test_bathrooms_get_dirty_and_clean(t: TestCase) -> void:
 	s.clock.season = 1   # summer: the first spring wears at half (tracker #190)
 	s.debug.build("gate_bathroom")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)
-	s.park.sim_minute = 480.0
-	s.park.spawn("day_hiker", 2)
+	s.park.visitors.sim_minute = 480.0
+	s.park.visitors.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 92.0, "two visits, 4 each")
 	s.debug.set_clean("gate_bathroom", 30)
 	t.equal(s.park.bath_state("gate_bathroom"), "grubby", "below 40 is grubby")
 	s.debug.set_clean("gate_bathroom", 10)
 	t.equal(s.park.bath_state("gate_bathroom"), "filthy", "below 15 is filthy")
-	s.park.spawn("day_hiker", 2)
+	s.park.visitors.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 10.0, "visitors avoid a filthy bathroom")
 	var m0 := s.clock.minute
 	var e0 := s.needs.energy
@@ -49,16 +49,16 @@ func test_trash_cans_and_litter(t: TestCase) -> void:
 	var s := _park()
 	var can := _can_near_gate(s)
 	t.check(can.x >= 0, "a can by the gate")
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("day_hiker", 2)
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("day_hiker", 2)
 	p["trash"] = 5
 	p["pos"] = Vector2(s.park.gate_node()) + Vector2(0.5, 0.5)
-	s.park._drop_trash(p, "gate")
+	s.park.visitors._drop_trash(p, "gate")
 	t.equal(int(s.park.things[can]["trash"]), 5, "trash in the can")
 	s.debug.set_can(can, 20)
 	p["trash"] = 40
 	s.tuning.set_value("upkeep.litter_chance", 1.0)
-	s.park._drop_trash(p, "gate")
+	s.park.visitors._drop_trash(p, "gate")
 	t.check(s.park.litter.size() > 0, "a full can: trash dropped as litter")
 	t.equal(int(s.park.things[can]["trash"]), 20, "a full can takes no more")
 	var m0 := s.clock.minute
@@ -81,7 +81,7 @@ func test_lost_belongings(t: TestCase) -> void:
 	s.park.litter[c] = 0
 	var found := s.park.pick_litter(c)
 	t.check(found != "", "a lost belonging")
-	t.equal(s.park.notes.size(), 1, "logged in the notebook")
+	t.equal(s.park.office.notes.size(), 1, "logged in the notebook")
 
 
 func test_mess_and_badgers(t: TestCase) -> void:
@@ -128,8 +128,8 @@ func test_badger_mischief(t: TestCase) -> void:
 	t.check(s.park.do_mischief(b, "nap_bathroom"), "a nap")
 	t.check(s.park._badger_napping("gate_bathroom"), "the bathroom is closed")
 	s.tuning.set_value("visitors.bathroom_use_share", 1.0)
-	s.park.sim_minute = 480.0
-	s.park.spawn("day_hiker", 2)
+	s.park.visitors.sim_minute = 480.0
+	s.park.visitors.spawn("day_hiker", 2)
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 100.0, "nobody can use it")
 	s.park_work.clean_bathroom("gate_bathroom")
 	t.check(not s.park._badger_napping("gate_bathroom"), "shooing it opens the bathroom")
@@ -149,23 +149,23 @@ func test_badger_mischief(t: TestCase) -> void:
 
 func test_lost_and_found(t: TestCase) -> void:
 	var s := _park()
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("day_hiker", 2)
-	s.park.advance_to(540.0)
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("day_hiker", 2)
+	s.park.visitors.advance_to(540.0)
 	var heard := []
 	s.park.note.connect(func(x: String) -> void: heard.append(x))
 	t.check(s.debug.lose_party(), "a party is lost")
 	t.check(not heard.is_empty(), "announced")
 	t.check(not s.park_work.lost_hint().is_empty(), "a circle on the map")
-	t.check(s.hands.use_radio()[-1].contains(s.park.party_name(p)), "on the radio")
-	var p2 := s.park.spawn("day_hiker", 1)
+	t.check(s.hands.use_radio()[-1].contains(s.park.visitors.party_name(p)), "on the radio")
+	var p2 := s.park.visitors.spawn("day_hiker", 1)
 	p2["state"] = "walk"
-	t.check(not s.park.lose(p2, s.park.gate_node()), "only one lost at a time")
+	t.check(not s.park.visitors.lose(p2, s.park.gate_node()), "only one lost at a time")
 	TestCase.put(s, p["pos"])
 	var w := s.park.money.wallet
 	var xp := s.skills.progress("surveying")
 	s.hands.interact()
-	t.check(s.park.lost.is_empty(), "found")
+	t.check(s.park.visitors.lost.is_empty(), "found")
 	t.check(s.park.money.wallet - w >= 20 and s.park.money.wallet - w <= 50, "a tip of $20 to $50")
 	t.check(s.skills.progress("surveying") != xp, "Surveying experience")
 	t.equal(p["state"], "walk", "they make their way back")
@@ -174,13 +174,13 @@ func test_lost_and_found(t: TestCase) -> void:
 
 func test_unfound_party_turns_up_at_6(t: TestCase) -> void:
 	var s := _park()
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("day_hiker", 2)
-	s.park.advance_to(540.0)
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("day_hiker", 2)
+	s.park.visitors.advance_to(540.0)
 	s.debug.lose_party()
 	s.rest.sleep()
-	t.check(s.park.party(int(p["id"])).is_empty(), "home safe by morning")
-	t.check(s.park.lost.is_empty(), "nobody lost")
+	t.check(s.park.visitors.party(int(p["id"])).is_empty(), "home safe by morning")
+	t.check(s.park.visitors.lost.is_empty(), "nobody lost")
 
 
 func test_staff(t: TestCase) -> void:
@@ -189,44 +189,44 @@ func test_staff(t: TestCase) -> void:
 	s.debug.set_clean("gate_bathroom", 20)
 	var cust := ""
 	var crew := ""
-	s.park.board = s.content.ids("staff_people")
-	for pid: String in s.park.board.duplicate():
+	s.park.office.board = s.content.ids("staff_people")
+	for pid: String in s.park.office.board.duplicate():
 		var role: String = s.content.row("staff_people", pid)["suits"]
 		if role == "custodian" and cust == "":
 			cust = pid
-			s.park.hire(pid)
+			s.park.office.hire(pid)
 		elif role == "trail_crew" and crew == "":
 			crew = pid
-			s.park.hire(pid)
-	t.equal(s.park.staff.size(), 2, "two hired")
-	t.check((s.park.staff[0]["assigned"] as Array).has("gate_bathroom"), "the custodian takes the bathroom")
+			s.park.office.hire(pid)
+	t.equal(s.park.office.staff.size(), 2, "two hired")
+	t.check((s.park.office.staff[0]["assigned"] as Array).has("gate_bathroom"), "the custodian takes the bathroom")
 	for i in 3:
 		s.park.litter[s.park.gate_node() + Vector2i(3 + i, 4)] = 0
 	s.debug.skip_day()
 	t.equal(float(s.park.pads["gate_bathroom"]["clean"]), 100.0, "the custodian cleaned it")
 	t.equal(s.park.litter.size(), 0, "the trail crew picked up the litter")
 	s.debug.money(-s.park.money.wallet)
-	s.park._pay_wages()
+	s.park.office._pay_wages()
 	t.equal(s.park.money.wallet, 0, "no debt")
-	t.check(bool(s.park.staff[0]["off"]) and bool(s.park.staff[1]["off"]), "unpaid staff take the week off")
+	t.check(bool(s.park.office.staff[0]["off"]) and bool(s.park.office.staff[1]["off"]), "unpaid staff take the week off")
 	s.debug.set_clean("gate_bathroom", 20)
 	s.debug.skip_day()
 	t.check(float(s.park.pads["gate_bathroom"]["clean"]) <= 20.0, "and do no work")
-	t.equal(s.park.staff.size(), 2, "but nobody quits")
+	t.equal(s.park.office.staff.size(), 2, "but nobody quits")
 	s.debug.money(1000)
-	s.park._pay_wages()
-	t.check(not bool(s.park.staff[0]["off"]) and not bool(s.park.staff[1]["off"]), "paid, they come back")
-	t.check(s.park.let_go(cust) != "", "let go with a kind word")
+	s.park.office._pay_wages()
+	t.check(not bool(s.park.office.staff[0]["off"]) and not bool(s.park.office.staff[1]["off"]), "paid, they come back")
+	t.check(s.park.office.let_go(cust) != "", "let go with a kind word")
 
 
 func test_cards_come_from_what_happened(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.skip_day()
-	t.equal(s.park.cards.size(), 0, "no visitors, no cards")
+	t.equal(s.park.office.cards.size(), 0, "no visitors, no cards")
 	s.park.events = [{"type": "bench", "place": "outlook"}, {"type": "want_picnic", "place": "old_cabin"}]
 	s.debug.skip_day()
-	t.equal(s.park.cards.size(), 2, "one card for each happening")
-	for c: Dictionary in s.park.cards:
+	t.equal(s.park.office.cards.size(), 2, "one card for each happening")
+	for c: Dictionary in s.park.office.cards:
 		var ok := false
 		for r: Dictionary in s.content.rows("suggestion_cards"):
 			if r["event"] in ["bench", "want_picnic"] and s.content.text(r["text"], {"site": s.park.place_name("old_cabin")}) == c["text"]:
@@ -234,22 +234,22 @@ func test_cards_come_from_what_happened(t: TestCase) -> void:
 			if r["event"] in ["bench", "want_picnic"] and s.content.text(r["text"], {"site": s.park.place_name("outlook")}) == c["text"]:
 				ok = true
 		t.check(ok, "card '%s' matches its event" % c["text"])
-	t.equal(s.park_work.read_box(), "\n\n".join(s.park.cards.map(func(c: Dictionary) -> String: return c["text"])), "the box reads them")
-	t.check(s.park.unread_cards().is_empty(), "read")
+	t.equal(s.park_work.read_box(), "\n\n".join(s.park.office.cards.map(func(c: Dictionary) -> String: return c["text"])), "the box reads them")
+	t.check(s.park.office.unread_cards().is_empty(), "read")
 
 
 func test_the_chief_writes(t: TestCase) -> void:
 	var s := _park()
 	s.debug.skip_to_week_end()
-	t.check(not s.park.letters.is_empty(), "a weekly report on the seventh morning")
-	t.check(s.park.letters.any(func(l: Dictionary) -> bool: return str(l["text"]).begins_with("WEEKLY REPORT")), "it is the report")
+	t.check(not s.park.office.letters.is_empty(), "a weekly report on the seventh morning")
+	t.check(s.park.office.letters.any(func(l: Dictionary) -> bool: return str(l["text"]).begins_with("WEEKLY REPORT")), "it is the report")
 	s.debug.build("gate_bathroom")
 	s.debug.set_clean("gate_bathroom", 0)
 	var grumbles := 0
 	for i in 14:
-		var n := s.park.letters.size()
+		var n := s.park.office.letters.size()
 		s.debug.skip_day()
-		for l: Dictionary in s.park.letters.slice(n):
+		for l: Dictionary in s.park.office.letters.slice(n):
 			if str(l["text"]).contains(s.park.place_name("gate")) and str(l["text"]).begins_with("Ranger, I've had a letter"):
 				grumbles += 1
 	t.check(grumbles >= 1, "a grumble about the filthy bathroom")
@@ -265,14 +265,14 @@ func test_full_park_saves_exactly(t: TestCase) -> void:
 	_can_near_gate(s)
 	s.debug.send_badger("gate")
 	s.debug.skip_day()
-	s.park.advance_to(700.0)
+	s.park.visitors.advance_to(700.0)
 	s.save_game()
 	var saved := JSON.stringify(s.to_dict())
 	var again := GameSession.new()
 	again.save_path = s.save_path
 	t.equal(again.load_game(), "", "loaded")
 	t.equal(JSON.stringify(again.to_dict()), saved, "every visitor, badger and thing as it was")
-	t.check(again.park.parties.size() > 0, "with visitors in it")
+	t.check(again.park.visitors.parties.size() > 0, "with visitors in it")
 
 
 func test_unattended_month(t: TestCase) -> void:
@@ -282,12 +282,12 @@ func test_unattended_month(t: TestCase) -> void:
 	_can_near_gate(s)
 	var low := s.park.money.wallet
 	for i in 28:
-		s.park.advance_to(1560.0)
+		s.park.visitors.advance_to(1560.0)
 		s.debug.skip_day()
 		low = mini(low, s.park.money.wallet)
-		t.check(s.park.visitors_in_park() <= 80, "day %d: under the cap" % i)
+		t.check(s.park.visitors.visitors_in_park() <= 80, "day %d: under the cap" % i)
 	t.check(low >= 0, "the wallet never below zero")
-	t.check(s.park.letters.size() >= 4, "four weekly reports")
+	t.check(s.park.office.letters.size() >= 4, "four weekly reports")
 	t.check(s.rest.collapse_count == 0, "nothing failed")
 
 

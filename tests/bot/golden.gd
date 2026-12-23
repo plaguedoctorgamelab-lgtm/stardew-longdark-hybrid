@@ -140,6 +140,9 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		if _packed_day != s.clock.absolute_day():
 			_pack_for_the_day()
 		var k := "" if planted_lock else _next_job()
+		if (k == "" or _optional(k)) and not planted_lock and bot.ok() and steps.follow_map():
+			s.jobs.update(true)
+			continue
 		if k == "":
 			# Nothing to do now: wait an hour where you are.
 			waits.append("%s nothing to do, waited an hour" % bot._when())
@@ -167,7 +170,14 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 				bot.act("set %s aside (step %d won't tick)" % [k, i])
 		else:
 			last_progress_day = s.clock.absolute_day()
+		# A trail that grew is progress too: a long one takes days.
+		if steps.dug > _dug_before:
+			_dug_before = steps.dug
+			last_progress_day = s.clock.absolute_day()
 	return reached
+
+var _dug_before := 0
+
 
 
 var _skip := {}   # job -> day set aside
@@ -207,7 +217,7 @@ func _pack_for_the_day() -> void:
 	for i in s.backpack.size():
 		if s.content.has("foods", s.backpack.item_at(i)):
 			food += s.backpack.count(s.backpack.item_at(i))
-	if food >= 3:
+	if food >= 3 or (food > 0 and s.place.building() != "ranger_station"):
 		return
 	var shelf: Inventory = s.structures.shelves["ranger_station"]
 	for it: String in ["sandwich", "tin_of_beans", "apple", "hot_soup"]:
@@ -248,7 +258,7 @@ func _next_job() -> String:
 	for k: String in cands:
 		if str(s.jobs.def(k).get("type", "")) == "townsfolk":
 			continue
-		if int(_skip.get(k, -1)) >= today:
+		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue
 		var i := s.jobs.next_step(k)
 		if i < 0:
@@ -272,7 +282,7 @@ func _optional(k: String) -> bool:
 			_optional_ids[str(r.get("job", ""))] = true
 		for r: Dictionary in s.content.rows("spoiler_jobs"):
 			_optional_ids[str(r["id"])] = true
-	return _optional_ids.has(k)
+	return _optional_ids.has(k) or k.begins_with("cj_")
 
 
 func _bedtime() -> bool:
@@ -285,7 +295,7 @@ var _walk_checked_at := -1
 
 func _go_to_bed() -> void:
 	var day := s.clock.absolute_day()
-	var where := "ranger_station"
+	var where := bot.home()
 	bot.act("bedtime")
 	var lay: InteriorLayout = s.interiors[where]
 	if not steps.to_furniture(where, lay.find("bed")):

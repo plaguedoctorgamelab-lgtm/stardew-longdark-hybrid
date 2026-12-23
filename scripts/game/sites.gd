@@ -375,7 +375,7 @@ func _note_litter_picked() -> void:
 	g.facts.put("litter_days", log)
 	if bool(g.facts.value("crew_nudged", false)) or n < tuning.integer("site_jobs.crew_nudge_litter"):
 		return
-	for st: Dictionary in g.park.staff:
+	for st: Dictionary in g.park.office.staff:
 		if str(st["role"]) == "trail_crew":
 			return
 	g.facts.put("crew_nudged", true)

@@ -1094,7 +1094,7 @@ func park_event(key: String) -> bool:
 	if key.begins_with("site:"):
 		return s.sites.sites_open.has(key.substr(5))
 	if key.begins_with("milestone:"):
-		return s.park.milestones.has(key.substr(10))
+		return s.park.office.milestones.has(key.substr(10))
 	if key == "badger":
 		return s.park.met_badger
 	if key.begins_with("jobs:"):

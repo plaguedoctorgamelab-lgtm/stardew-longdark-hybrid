@@ -832,7 +832,7 @@ func staff_off(st: Dictionary, weekday: int = -1) -> bool:
 		return false
 	if weekday < 0:
 		weekday = s().clock.weekday()
-	var i := s().park.staff.find(st)
+	var i := s().park.office.staff.find(st)
 	return weekday == (usual_day_off + 3 + maxi(0, i) * 2) % 7
 
 
@@ -847,7 +847,7 @@ func covered() -> bool:
 	# The Chief's extra day off: cover is arranged.
 	if g.clock.absolute_day() == extra_off:
 		return true
-	for st: Dictionary in g.park.staff:
+	for st: Dictionary in g.park.office.staff:
 		if not bool(st.get("off", false)) and int(st.get("from", 0)) <= g.park.today() and not staff_off(st):
 			return true
 	return false
@@ -950,9 +950,9 @@ func choose_day_off(weekday: int) -> bool:
 	week_choice = weekday
 	if was_today and not is_day_off():
 		g.jobs.release_held()
-		g.park.reopen_today()
+		g.park.visitors.reopen_today()
 	elif not was_today and is_day_off():
-		g.park.close_today()
+		g.park.visitors.close_today()
 	return true
 
 
@@ -1283,7 +1283,8 @@ func _day_name(abs_day: int) -> String:
 # --- the lines --------------------------------------------------------------------------------
 
 ## A line for a kind and slot, filled in, that hasn't shown for two game
-## weeks; "" when every one has (silence is allowed) or the slot has none.
+## weeks (a season for the journal, which also takes a line never read before
+## one that has been, #184); "" when every one has (silence is allowed) or the slot has none.
 ## Lines whose blanks can't be filled are passed over.
 func pick(kind: String, slot: String, args: Dictionary = {}, never_silent: bool = false) -> String:
 	var g := s()
@@ -1312,6 +1313,10 @@ func pick(kind: String, slot: String, args: Dictionary = {}, never_silent: bool 
 		fits = [spare[0]]
 	if fits.is_empty():
 		return ""
+	if kind == "journal":
+		var unread := fits.filter(func(f: Dictionary) -> bool: return not lines_used.has(str(f["id"])))
+		if not unread.is_empty():
+			fits = unread
 	var r: Dictionary = fits[_rng.randi_range(0, fits.size() - 1)]
 	lines_used[str(r["id"])] = d
 	return content.fill(str(r["text"]).format(args))
@@ -1366,9 +1371,9 @@ func debug_day_off_today(on: bool) -> void:
 	off_day = g.clock.absolute_day() if on else -1
 	if was and not is_day_off():
 		g.jobs.release_held()
-		g.park.reopen_today()
+		g.park.visitors.reopen_today()
 	elif not was and is_day_off():
-		g.park.close_today()
+		g.park.visitors.close_today()
 
 
 # --- saving ------------------------------------------------------------------------------------

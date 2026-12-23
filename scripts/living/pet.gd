@@ -151,10 +151,10 @@ func _help() -> void:
 				_sniffed[key] = g.clock.absolute_day()
 				g.tell(g.content.text("pet_dog_sniff", {"name": name}))
 				return
-		var lp: Dictionary = g.park.lost_party()
+		var lp: Dictionary = g.park.visitors.lost_party()
 		if not lp.is_empty() and int(_sniffed.get("lost", -1)) != g.clock.absolute_day():
 			_sniffed["lost"] = g.clock.absolute_day()
-			var v: Vector2 = (g.park.lost["center"] as Vector2) - g.place.park_pos()
+			var v: Vector2 = (g.park.visitors.lost["center"] as Vector2) - g.place.park_pos()
 			var dir: String = ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"][posmod(int(round(v.angle() / (PI / 4.0))), 8)]
 			g.tell(g.content.text("pet_dog_lost", {"name": name, "dir": g.content.text(dir)}))
 	else:

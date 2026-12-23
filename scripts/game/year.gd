@@ -388,7 +388,7 @@ func _wander() -> void:
 				break
 	g.signs.repoint(t, to)
 	wandered[_sign_key(t)] = was
-	g.park.add_note(_t("yr_sign_wandered_note"), "strange")
+	g.park.office.add_note(_t("yr_sign_wandered_note"), "strange")
 	g.tell(_t("yr_sign_wandered"))
 
 
@@ -466,7 +466,7 @@ func _finish(mystery: String) -> void:
 	if done.has(mystery):
 		return
 	done[mystery] = today()
-	s().park.add_note(_t("yr_done_note_" + mystery), "story")
+	s().park.office.add_note(_t("yr_done_note_" + mystery), "story")
 
 
 # --- outdoors: X ----------------------------------------------------------------------------
@@ -645,7 +645,7 @@ func check_status() -> void:
 	while status < status_rows().size() - 1 and _status_met(status + 1):
 		status += 1
 		status_day[str(status)] = today()
-		g.park._send_letter(_t("yr_status_letter_%d" % status, {"status": status_name(status)}))
+		g.park.office._send_letter(_t("yr_status_letter_%d" % status, {"status": status_name(status)}))
 		g.tell(_t("yr_status_up", {"status": status_name(status)}))
 
 
@@ -801,7 +801,7 @@ func measure(stamp: String) -> float:
 			return g.map.percent_revealed() / 100.0
 		"visitors":
 			if moods.is_empty():
-				return maxf(0.0, g.park.last_week_mood)
+				return maxf(0.0, g.park.office.last_week_mood)
 			var sum := 0.0
 			for m: Variant in moods:
 				sum += float(m)
@@ -893,7 +893,7 @@ func deliver_review(year: int = -1) -> void:
 	var gifts := _review_gifts(got)
 	if not gifts.is_empty():
 		text += "\n\n" + "\n".join(gifts)
-	g.park.add_letter(text, true)
+	g.park.office.add_letter(text, true)
 	# Phase 7c: the ranger's year gets its own page in the journal too.
 	if g.people != null and g.wellbeing.is_full():
 		g.people.set_year_page_due(true)
@@ -1023,7 +1023,7 @@ func update(_dt: float) -> void:
 			s().facts.put("sprite_night", true)
 	if bigfoot_now() and not s().facts.has("bigfoot") and g.place.park_pos().distance_to(bigfoot_pos()) <= tuning.num("year.bigfoot_seen_tiles"):
 		s().facts.put("bigfoot", today())
-		g.park.add_note(_t("yr_bigfoot_note"), "strange")
+		g.park.office.add_note(_t("yr_bigfoot_note"), "strange")
 		g.tell(_t("yr_bigfoot"))
 
 
@@ -1047,11 +1047,11 @@ func morning() -> void:
 	if g.clock.season == 0 and g.clock.day == 1 and g.clock.year > 1 and not reviews.has(str(g.clock.year - 1)):
 		deliver_review(g.clock.year - 1)
 	# The year's measures, kept for the review.
-	if g.park.last_week_mood >= 0.0 and g.park.last_week_mood != _last_mood:
-		_last_mood = g.park.last_week_mood
+	if g.park.office.last_week_mood >= 0.0 and g.park.office.last_week_mood != _last_mood:
+		_last_mood = g.park.office.last_week_mood
 		moods.append(_last_mood)
 	litter_days.append(g.park.litter.size())
-	camp_nights.append(g.park.parties.any(func(p: Dictionary) -> bool: return str(p.get("state", "")) == "camp"))
+	camp_nights.append(g.park.visitors.parties.any(func(p: Dictionary) -> bool: return str(p.get("state", "")) == "camp"))
 	while camp_nights.size() > 7:
 		camp_nights.pop_front()
 	if g.clock.season == 0 and g.clock.day == 1 and g.clock.year > 1:

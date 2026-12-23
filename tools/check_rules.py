@@ -41,7 +41,8 @@ ratchet only ever tightens.
                        in the words of any content table or in a script: a
                        fixed zero since O6a. A row says "{n_coins}" and the
                        text function writes "40 coins"
-  O3   session_size     game_session.gd, and talking.gd since M2's four townsfolk,
+  O3   session_size     game_session.gd, talking.gd (M2's four townsfolk) and the park's
+                       three files (M2's park in spring)
                        stay under 1,500 lines with no function over 60 (O3c
                        piece c2): not a ratchet, a fixed limit
 
@@ -245,6 +246,7 @@ func other(d: Dictionary) -> void:
 
 SESSION = os.path.join(ROOT, "scripts", "game", "game_session.gd")
 TALKING = os.path.join(ROOT, "scripts", "town", "talking.gd")
+PARK = [os.path.join(ROOT, "scripts", "park", f) for f in ("park.gd", "park_visitors.gd", "park_office.gd")]
 SESSION_MAX_LINES = 1500
 SESSION_MAX_FUNC = 60
 
@@ -410,7 +412,7 @@ def main():
     if named:
         print("rule scans FAILED: a load falls back when a save has no such key (D5: read d[\"key\"]; the save system refuses a save without it, and new_game sets its own values):\n  " + "\n  ".join(named[:10]))
         return 1
-    size = session_size() + session_size(TALKING)
+    size = [p for f in [SESSION, TALKING] + PARK for p in session_size(f)]
     if size:
         print("rule scans FAILED: a split file is over its limits:\n  " + "\n  ".join(size))
         return 1

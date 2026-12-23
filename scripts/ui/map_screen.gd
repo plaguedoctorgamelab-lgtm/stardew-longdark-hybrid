@@ -470,7 +470,7 @@ func _layout() -> void:
 		var nm := session.region_banner.name_of(a)
 		_add_label(nm, session.region_banner.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
 	if session.debug_show_visitors:
-		for p: Dictionary in session.park.parties:
+		for p: Dictionary in session.park.visitors.parties:
 			var vp := map_rect.position + (p["pos"] as Vector2) * z
 			overlay.draw_rect(Rect2(vp - Vector2(1.5, 1.5), Vector2(3, 3)), Color(0.9, 0.2, 0.6))
 		for bd: Dictionary in session.park.badgers:

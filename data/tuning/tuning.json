@@ -263,6 +263,7 @@
     "same_place_tiles": 8
   },
   "sites": {
+    "crate_reach_tiles": 4,
     "find_radius_tiles": 14,
     "sign_distance_tiles": 30,
     "reach_grounds": [
@@ -571,6 +572,7 @@
     "trail_distance_tiles": 6
   },
   "money": {
+    "gift_shelf_slots": 12,
     "start": 500,
     "weekly_budget": 250,
     "week_days": 7,
@@ -580,6 +582,20 @@
     "supply_shelf_slots": 18
   },
   "visitors": {
+    "_park_gd": "0.11.65, moved out of the code: door_reach_tiles to the trail from the gate or a door; gate_appeal_share of the gate facilities counts for every place; round_minutes between looks at benches, fires and storms; most_steps in one call; unseen_step_mult: how much longer a step is when nobody sees it; long_walk_minutes from the gate and a tired party wants a bench; words_from: how content visitors are for each word in the report; best_card_swap: how often a new card replaces the week's best.",
+    "door_reach_tiles": 4,
+    "home_reach_tiles": 6,
+    "gate_appeal_share": 0.25,
+    "least_appeal": 0.2,
+    "round_minutes": 10,
+    "most_steps": 4000,
+    "step_slack_minutes": 0.0001,
+    "unseen_step_mult": 5,
+    "lost_tries": 60,
+    "lost_back_tiles": 30,
+    "long_walk_minutes": 60,
+    "words_from": {"mood_great": 0.8, "mood_good": 0.6, "mood_ok": 0.45},
+    "best_card_swap": 0.3,
     "base_per_site": 6,
     "season": {
       "spring": 0.5,
@@ -668,6 +684,11 @@
     "oddball_seen_reach": 8
   },
   "upkeep": {
+    "clean_full": 100,
+    "spotless_from": 95,
+    "litter_tries": 12,
+    "litter_looks": 3,
+    "litter_drop_tiles": 2,
     "bathroom_per_visit": 4,
     "grubby_below": 40,
     "filthy_below": 15,
@@ -696,6 +717,9 @@
     "scout_litter_per_day": 6
   },
   "badgers": {
+    "roam_tiles": 6,
+    "spot_tries": 40,
+    "dig_tries": 30,
     "_note": "0.10.54 (tracker #166): chance 0.5 -> 0.375, a quarter fewer badger visits; a tipped can spills 4, not 6.",
     "mess_nights": 2,
     "chance": 0.375,
@@ -1592,7 +1616,7 @@
     "pleasure_most": 0.45,
     "completion_chance": 0.6,
     "heart_kindness": 0.1,
-    "journal_repeat_days": 3,
+    "journal_repeat_days": 28,
     "day_off_keeps_home": false
   },
   "pastimes": {
@@ -1613,6 +1637,7 @@
     "hobby_tries": 3,
     "hobby_deepen_every": 4,
     "journal_from": 1080,
+    "journal_lines": 3,
     "seconds_per_step": 0.6,
     "cook_minutes": 30,
     "cook_meal_minutes": 50

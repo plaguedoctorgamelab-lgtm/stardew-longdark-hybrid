@@ -20,17 +20,17 @@ func test_the_log_sits_on_the_clipboard(t: TestCase) -> void:
 
 func test_notes_know_their_kind_and_doodle(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.park.add_note("A badger has dug in by the gate.", "badger")
-	s.park.add_note("Behind a loose board: a chipped mug.", "strange")
-	s.park.add_note("An old note from before kinds.")
-	var n: Array = s.park.notes
+	s.park.office.add_note("A badger has dug in by the gate.", "badger")
+	s.park.office.add_note("Behind a loose board: a chipped mug.", "strange")
+	s.park.office.add_note("An old note from before kinds.")
+	var n: Array = s.park.office.notes
 	t.equal(BookScreen.doodle_for(n[n.size() - 3]), "doodle_paw", "a badger gets a paw")
 	t.equal(BookScreen.doodle_for(n[n.size() - 2]), "doodle_mug", "a strange mug gets a mug")
 	t.equal(str(n[n.size() - 1]["kind"]), "", "a note with no kind")
 	t.check(BookScreen.doodle_for(n[n.size() - 1]) != "", "still gets a doodle")
 	var s2 := TestCase.new_session()
 	s2.park.from_dict(s.park.to_dict())
-	t.equal(str(s2.park.notes[s2.park.notes.size() - 2]["kind"]), "strange", "the kind is saved")
+	t.equal(str(s2.park.office.notes[s2.park.office.notes.size() - 2]["kind"]), "strange", "the kind is saved")
 
 
 func test_buying_and_selling_on_the_shop_sheet(t: TestCase) -> void:

@@ -312,7 +312,7 @@ func test_the_day_off_closes_the_clipboard_and_the_park(t: TestCase) -> void:
 		s.clock.start_next_day()
 	t.check(wb.is_day_off(), "Sunday, the usual day off")
 	t.check(wb.park_closed(), "no staff: the park is closed")
-	t.check(s.park.schedule.is_empty(), "no visitors are coming")
+	t.check(s.park.visitors.schedule.is_empty(), "no visitors are coming")
 	var counts := {}
 	for k: String in s.jobs.order:
 		counts[k] = (s.jobs.known[k]["counts"] as Dictionary).duplicate()
@@ -327,7 +327,7 @@ func test_the_day_off_closes_the_clipboard_and_the_park(t: TestCase) -> void:
 func test_with_staff_the_park_stays_open(t: TestCase) -> void:
 	var s := _full()
 	var wb := s.wellbeing
-	s.park.staff.append({"person": "x", "role": "custodian", "assigned": [], "off": false, "from": 0})
+	s.park.office.staff.append({"person": "x", "role": "custodian", "assigned": [], "off": false, "from": 0})
 	while s.clock.weekday() != 6:
 		s.clock.start_next_day()
 	t.check(wb.is_day_off(), "the day off")

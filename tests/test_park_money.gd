@@ -67,7 +67,7 @@ func test_ledger_matches_wallet(t: TestCase) -> void:
 	s.rest.collapse()
 	var m := s.park.money
 	t.equal(m.opening + m.ledger_sum(), m.wallet, "the ledger adds up to the wallet")
-	t.check(s.park.ledger_lines().size() > 4, "the ledger page has lines")
+	t.check(s.park.office.ledger_lines().size() > 4, "the ledger page has lines")
 
 
 func test_wallet_on_screen(t: TestCase) -> void:

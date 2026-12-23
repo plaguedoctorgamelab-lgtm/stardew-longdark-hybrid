@@ -860,7 +860,7 @@ func process(real_delta: float) -> void:
 			message.emit(tr)
 	# 0.10.17 (tracker #113): time runs on at a festival too.
 	clock.process(real_delta)
-	park.advance_to(park_minute())
+	park.visitors.advance_to(park_minute())
 	jobs.process(real_delta)
 	shops.process()
 	if place.in_town():
@@ -881,9 +881,9 @@ func process(real_delta: float) -> void:
 	year.update(real_delta)
 	vehicles.update()
 	if not place.in_building() and not place.in_town():
-		var seen := park.spot_oddballs(place.park_pos(), tuning.num("visitors.oddball_seen_reach"))
+		var seen := park.office.spot_oddballs(place.park_pos(), tuning.num("visitors.oddball_seen_reach"))
 		if seen != "":
-			message.emit(content.text("msg_oddball_seen", {"name": content.text("oddball_name_" + seen).to_lower(), "n": park.oddballs_seen.size(), "of": content.rows("oddballs").size()}))
+			message.emit(content.text("msg_oddball_seen", {"name": content.text("oddball_name_" + seen).to_lower(), "n": park.office.oddballs_seen.size(), "of": content.rows("oddballs").size()}))
 	var walked_into := region_banner.update()
 	if walked_into != "":
 		region_entered.emit(walked_into)
@@ -1077,7 +1077,7 @@ func pass_minutes(minutes: int) -> void:
 		if clock.is_day_over() or rest._collapsing:
 			break
 		clock.advance_step()
-	park.advance_to(float(clock.minute))
+	park.visitors.advance_to(float(clock.minute))
 
 
 func _on_day_started(_day: int, _season: int, _year: int) -> void:
@@ -1230,7 +1230,7 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 		message.emit(content.text("msg_cabin_locked", {"steps": ", ".join(names)}))
 		return false
 	if park_work.bed_taken(structure_id):
-		message.emit(content.text("msg_cabin_booked_note", {"party": park.booked_by}))
+		message.emit(content.text("msg_cabin_booked_note", {"party": park.visitors.booked_by}))
 	if door == "":
 		door = "side" if place.map_id() == Place.PARK and door_at(structure_id, place.pos()) == "side" else "main"
 	place.travel({"map": structure_id, "door": door}, "door")

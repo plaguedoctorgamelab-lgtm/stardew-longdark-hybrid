@@ -3334,6 +3334,30 @@
    "draft": true
   },
   {
+   "id": "journal.water.4",
+   "kind": "journal",
+   "slot": "water",
+   "text": "Watched the rings a fish left until they were gone.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.water.5",
+   "kind": "journal",
+   "slot": "water",
+   "text": "The water was the same color as the sky today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.water.6",
+   "kind": "journal",
+   "slot": "water",
+   "text": "Sat by the water till my tea went cold.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.view.1",
    "kind": "journal",
    "slot": "view",
@@ -3346,6 +3370,22 @@
    "slot": "view",
    "text": "Watched the light change over the valley.",
    "draft": true
+  },
+  {
+   "id": "journal.view.3",
+   "kind": "journal",
+   "slot": "view",
+   "text": "You can see a long way when you stop walking.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.view.4",
+   "kind": "journal",
+   "slot": "view",
+   "text": "Sat up high for a while. Everything down there looked tidy.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.meadow.1",
@@ -3362,6 +3402,22 @@
    "draft": true
   },
   {
+   "id": "journal.meadow.3",
+   "kind": "journal",
+   "slot": "meadow",
+   "text": "Sat in the meadow until the birds forgot about me.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meadow.4",
+   "kind": "journal",
+   "slot": "meadow",
+   "text": "Sat in the meadow and got nothing done. That was the plan.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.birds.1",
    "kind": "journal",
    "slot": "birds",
@@ -3374,6 +3430,46 @@
    "slot": "birds",
    "text": "Watched a {creature} for longer than I meant to.",
    "draft": true
+  },
+  {
+   "id": "journal.birds.3",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "A {creature}, close enough that I held my breath.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.birds.4",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "Stood very still for a {creature}. It didn't stand still for me.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.birds.5",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "There was a {creature} by the trail. It saw me first.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.birds.6",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "A {creature} today. Best company I had all day.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.birds.7",
+   "kind": "journal",
+   "slot": "birds",
+   "text": "Got a good look at a {creature}. Still smiling about it.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.stars.1",
@@ -3390,6 +3486,22 @@
    "draft": true
   },
   {
+   "id": "journal.stars.3",
+   "kind": "journal",
+   "slot": "stars",
+   "text": "Lay back and counted stars. Lost my place twice.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.stars.4",
+   "kind": "journal",
+   "slot": "stars",
+   "text": "So many stars that the dark looked crowded.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.rain.1",
    "kind": "journal",
    "slot": "rain",
@@ -3402,6 +3514,46 @@
    "slot": "rain",
    "text": "Listened to the rain on the roof.",
    "draft": true
+  },
+  {
+   "id": "journal.rain.3",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "Rain today. The whole park smelled of wet bark.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.rain.4",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "My boots are by the stove, steaming a little.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.rain.5",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "The sound of rain on leaves. Didn't mind it at all.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.rain.6",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "The frogs were pleased with the rain. I was getting there.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.rain.7",
+   "kind": "journal",
+   "slot": "rain",
+   "text": "The rain found the one hole in my jacket.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.snow.1",
@@ -3432,6 +3584,22 @@
    "draft": true
   },
   {
+   "id": "journal.friend_meal.3",
+   "kind": "journal",
+   "slot": "friend_meal",
+   "text": "Shared a table with {friend}. The food was good too.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.friend_meal.4",
+   "kind": "journal",
+   "slot": "friend_meal",
+   "text": "A meal with {friend}. We were the last to get up.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.talk.1",
    "kind": "journal",
    "slot": "talk",
@@ -3446,6 +3614,70 @@
    "draft": true
   },
   {
+   "id": "journal.talk.3",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "Ran into {friend} and stayed longer than I'd planned.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.4",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "{friend} had a story today. I only believed half of it.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.5",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "Stopped to talk to {friend}. The work waited. It usually does.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.6",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "A few words with {friend}. Funny how far that goes.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.7",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "{friend} asked how the park was. I may have gone on a bit.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.8",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "Swapped news with {friend}. Mine was mostly about mud.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.9",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "{friend} waved me over today. Glad I went.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.talk.10",
+   "kind": "journal",
+   "slot": "talk",
+   "text": "Said hello to {friend}. It turned into a proper chat.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.gift.1",
    "kind": "journal",
    "slot": "gift",
@@ -3458,6 +3690,30 @@
    "slot": "gift",
    "text": "Made {friend}'s day, I think.",
    "draft": true
+  },
+  {
+   "id": "journal.gift.3",
+   "kind": "journal",
+   "slot": "gift",
+   "text": "Brought {friend} a little something. Worth the walk.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.gift.4",
+   "kind": "journal",
+   "slot": "gift",
+   "text": "{friend} didn't expect a present. That's the best kind.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.gift.5",
+   "kind": "journal",
+   "slot": "gift",
+   "text": "A present for {friend} today. Must remember what I gave.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.lent.1",
@@ -3502,6 +3758,38 @@
    "draft": true
   },
   {
+   "id": "journal.job.3",
+   "kind": "journal",
+   "slot": "job",
+   "text": "{job}. That one can come off the list.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.job.4",
+   "kind": "journal",
+   "slot": "job",
+   "text": "Did the last of it today. {job}: finished.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.job.5",
+   "kind": "journal",
+   "slot": "job",
+   "text": "{job} is behind me. My back knows it.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.job.6",
+   "kind": "journal",
+   "slot": "job",
+   "text": "Crossed off a job tonight, slowly, to enjoy it. {job}.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.book_done.1",
    "kind": "journal",
    "slot": "book_done",
@@ -3528,6 +3816,22 @@
    "slot": "wash",
    "text": "Washed the trail off. Bliss.",
    "draft": true
+  },
+  {
+   "id": "journal.wash.3",
+   "kind": "journal",
+   "slot": "wash",
+   "text": "Hot water. That's all. That's the entry.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.wash.4",
+   "kind": "journal",
+   "slot": "wash",
+   "text": "Got the mud out from under my nails. Most of it.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.swim.1",
@@ -3558,6 +3862,54 @@
    "draft": true
   },
   {
+   "id": "journal.meal_made.3",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "On today's menu: {meal}. My own cooking.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meal_made.4",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "Tried my hand at {meal} today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meal_made.5",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "Today's cooking: {meal}. Burned nothing. Writing it down as proof.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meal_made.6",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "There's something about cooking for yourself. Even {meal}.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meal_made.7",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "The pan and I are getting along. Today, {meal}.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meal_made.8",
+   "kind": "journal",
+   "slot": "meal_made",
+   "text": "I could get used to cooking. Today it was {meal}.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.hobby.1",
    "kind": "journal",
    "slot": "hobby",
@@ -3579,6 +3931,30 @@
    "draft": true
   },
   {
+   "id": "journal.garden.3",
+   "kind": "journal",
+   "slot": "garden",
+   "text": "Pulled weeds until my mind went quiet.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.garden.4",
+   "kind": "journal",
+   "slot": "garden",
+   "text": "Checked the garden twice today. Nothing had changed. Checked anyway.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.garden.5",
+   "kind": "journal",
+   "slot": "garden",
+   "text": "Soil under my nails, sun on my neck.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.hard.1",
    "kind": "journal",
    "slot": "hard",
@@ -3598,6 +3974,62 @@
    "slot": "hard",
    "text": "Not much to say about today. Tomorrow's new.",
    "draft": true
+  },
+  {
+   "id": "journal.hard.4",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Sat on the step a while. Didn't need a reason.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.5",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Nothing to report, and that's a report.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.6",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "A slow sort of day. The kettle did most of the work.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.7",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Sharpened two pencils. Wrote this. That's today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.8",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "A small day. I like those more than I used to.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.9",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "Left the list where it was today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.hard.10",
+   "kind": "journal",
+   "slot": "hard",
+   "text": "The clock and I kept each other company.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "journal.gift_received.1",
@@ -3663,6 +4095,30 @@
    "draft": true
   },
   {
+   "id": "journal.meals_missed.4",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Meant to have lunch. The day had other ideas.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meals_missed.5",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Lunchtime went by without me.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.meals_missed.6",
+   "kind": "journal",
+   "slot": "meals_missed",
+   "text": "Lunch was a good intention today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.meals_none.1",
    "kind": "journal",
    "slot": "meals_none",
@@ -3705,6 +4161,22 @@
    "draft": true
   },
   {
+   "id": "journal.mapped.4",
+   "kind": "journal",
+   "slot": "mapped",
+   "text": "New on the map tonight: {place}. In my best handwriting.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.mapped.5",
+   "kind": "journal",
+   "slot": "mapped",
+   "text": "{place}: found it, and now others can too.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
    "id": "journal.site_opened.1",
    "kind": "journal",
    "slot": "site_opened",
@@ -3724,6 +4196,14 @@
    "slot": "site_opened",
    "text": "Got {place} open. Good day's work.",
    "draft": true
+  },
+  {
+   "id": "journal.site_opened.4",
+   "kind": "journal",
+   "slot": "site_opened",
+   "text": "{place}, open at last. I stood there a bit after I'd finished.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "greet.day_off.1",
@@ -4538,6 +5018,150 @@
    "slot": "mb_meal",
    "text": "Lorraine knew my order before I'd sat down. A {meal}, as it happens.",
    "_7d": "0.10.9"
+  },
+  {
+   "id": "journal.spring.1",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "The mornings are getting lighter. I noticed today.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.2",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Everything's green all of a sudden. I must have blinked.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.3",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Mud on the floor again. It must be spring.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.4",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "The air smelled of wet earth and something sweet.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.5",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "There are buds on the tree by the station. I check them like mail.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.6",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Left the window open tonight. The frogs are at it.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.7",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Birds before the alarm again. I've stopped minding.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.8",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "The days are stretching. So am I.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.9",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Needed my coat this morning and carried it by noon.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.10",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "New leaves, that green that only lasts a week or two.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.11",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "The trail's soft underfoot. My boots have opinions.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.12",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Something's always singing out there now.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.13",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Heard the wind change today. Warmer.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.14",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Spring keeps going on without any help from me.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.15",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Shook the winter out of the blankets.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.16",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Picked a petal off my sleeve. No idea from where.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.17",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "Bees are up. So was I, just about.",
+   "draft": true,
+   "_ps": "0.11.65"
+  },
+  {
+   "id": "journal.spring.18",
+   "kind": "journal",
+   "slot": "spring",
+   "text": "The evenings have a bit of light left in them now.",
+   "draft": true,
+   "_ps": "0.11.65"
   },
   {
    "id": "drift.diner.1",

@@ -21,7 +21,7 @@ func _build(s: GameSession) -> void:
 
 ## A party camped at the gate, at camp now.
 func _camper(s: GameSession, nights: int = 1) -> Dictionary:
-	var p := s.park.spawn("campers", 2, PAD, nights)
+	var p := s.park.visitors.spawn("campers", 2, PAD, nights)
 	s.gate_camp.pitch(p)
 	p["state"] = "camp"
 	p["pos"] = Vector2(s.park.pad_node(PAD)) + Vector2(0.5, 0.5)
@@ -30,7 +30,7 @@ func _camper(s: GameSession, nights: int = 1) -> Dictionary:
 
 func _at(s: GameSession, minute: int) -> void:
 	s.clock.set_minute(minute)
-	s.park.sim_minute = float(minute)
+	s.park.visitors.sim_minute = float(minute)
 
 
 ## Ready from start: the pad can be built with no find, map or repair steps.
@@ -70,11 +70,11 @@ func test_reachable(t: TestCase) -> void:
 	var n := s.park.pad_node(PAD)
 	t.check(n.x >= 0, "the pad has a trail tile")
 	t.check(Vector2(n).distance_to(s.park.pad_center(PAD)) <= 6.0, "beside the pad (%s)" % n)
-	var go := s.park.travel(s.park.gate_node(), n)
+	var go := s.park.visitors.travel(s.park.gate_node(), n)
 	t.check(go != INF, "visitors walk to it from the gate")
 	t.check(go < 30.0, "a short walk (%.1f min)" % go)
 	var door := Vector2i(s.door_front("ranger_station"))
-	t.check(s.park.travel(s.park.net.nearest(Vector2(door), 3.0), n) != INF, "and from the station door")
+	t.check(s.park.visitors.travel(s.park.net.nearest(Vector2(door), 3.0), n) != INF, "and from the station door")
 
 
 ## Clear of the gate and station: nothing on the gate road or within 3 tiles
@@ -106,14 +106,14 @@ func test_campers_use_it(t: TestCase) -> void:
 	var s := _park()
 	_build(s)
 	s.clock.season = 1
-	t.check(s.park.camp_homes().has(PAD), "a camp home")
-	t.check(s.park.eligible_kinds().has("campers"), "campers can come")
-	t.check(s.park.eligible_kinds().has("scout_troop"), "scouts can come")
+	t.check(s.park.visitors.camp_homes().has(PAD), "a camp home")
+	t.check(s.park.visitors.eligible_kinds().has("campers"), "campers can come")
+	t.check(s.park.visitors.eligible_kinds().has("scout_troop"), "scouts can come")
 	var seen := 0
 	var second := 0
 	for d in 30:
 		s.debug.skip_day()
-		for a: Dictionary in s.park.schedule:
+		for a: Dictionary in s.park.visitors.schedule:
 			if str(a["home"]) == PAD:
 				seen += 1
 				t.check(int(a["minute"]) >= 900 and int(a["minute"]) <= 1080, "arrives 15:00-18:00 (%d)" % int(a["minute"]))
@@ -125,7 +125,7 @@ func test_campers_use_it(t: TestCase) -> void:
 	# A party pitches, and next morning leaves for a site in reach of the camp.
 	var s2 := _park()
 	_build(s2)
-	var p := s2.park.spawn("campers", 2, PAD, 2)
+	var p := s2.park.visitors.spawn("campers", 2, PAD, 2)
 	var legs: Array = p["legs"]
 	t.equal(str(legs[0]["act"]), "pitch", "pitches first")
 	t.equal(str(legs[1]["act"]), "camp", "then stays in")
@@ -133,13 +133,13 @@ func test_campers_use_it(t: TestCase) -> void:
 	t.check(p.has("tent"), "took a tent spot")
 	t.equal(str(p["state"]), "camp", "at camp")
 	p["nights"] = 1
-	s2.park._plan_camp_day(p)
-	var start := float(p["wait"]) + s2.park.sim_minute
+	s2.park.visitors._plan_camp_day(p)
+	var start := float(p["wait"]) + s2.park.visitors.sim_minute
 	t.check(start >= 420.0 - 0.01 and start <= 600.01, "up between 7:00 and 10:00 (%.0f)" % start)
 	var home := s2.park.pad_node(PAD)
 	for l: Dictionary in p["legs"]:
 		if str(l["act"]) == "visit":
-			t.check(s2.park.in_reach(home, str(l["ref"]), start), "the site is in reach of the camp")
+			t.check(s2.park.visitors.in_reach(home, str(l["ref"]), start), "the site is in reach of the camp")
 
 
 ## Six tent spots: a full camp takes nobody more.
@@ -152,7 +152,7 @@ func test_six_tents(t: TestCase) -> void:
 		tents[int(p["tent"])] = true
 	t.equal(tents.size(), 6, "six different spots")
 	t.check(not s.gate_camp.has_room(), "full")
-	t.check(not s.park.camp_homes().has(PAD), "no home for more")
+	t.check(not s.park.visitors.camp_homes().has(PAD), "no home for more")
 
 
 ## Quiet hours: no camper sound or new fire after 22:00.
@@ -214,7 +214,7 @@ func test_empty_woodpile(t: TestCase) -> void:
 	t.equal(int(b["mood"]), 0, "never below content")
 	var span := s.tuning.num("visitors.mood_span")
 	var m := (0.0 + span) / (span * 2.0)
-	t.equal(s.park.mood_word(m), s.content.text("mood_ok"), "a mood of 0 reads content")
+	t.equal(s.park.office.mood_word(m), s.content.text("mood_ok"), "a mood of 0 reads content")
 	# A stocked pile burns a party's worth each, four at most.
 	s.gate_camp.wood = 20
 	var many := []
@@ -298,7 +298,7 @@ func test_singalong(t: TestCase) -> void:
 	var weeks := {}
 	var nights := 0
 	for d in 28:
-		s2.park.parties = []
+		s2.park.visitors.parties = []
 		var p := _camper(s2)
 		s2.gate_camp.ten_minutes(1080)
 		if s2.gate_camp.singing_tonight():

@@ -247,7 +247,7 @@ func _draw_oddballs(y: float) -> float:
 	for o: Dictionary in c.rows("oddballs"):
 		var id := str(o["id"])
 		var r := Rect2(x, y, w, w)
-		if session.park.oddballs_seen.has(id) and Art.has_picture(str(o["photo"])):
+		if session.park.office.oddballs_seen.has(id) and Art.has_picture(str(o["photo"])):
 			draw_texture_rect(Art.texture(str(o["photo"])), r, false)
 			_spots.append([r.get_center(), c.text("oddball_name_" + id)])
 		else:
@@ -256,7 +256,7 @@ func _draw_oddballs(y: float) -> float:
 			_glyph("?", r.get_center(), WOOD_DARK)
 		x += w + 4
 	var at := Vector2(x + R + 4, y + w / 2.0)
-	var got := session.park.all_oddballs_seen()
+	var got := session.park.office.all_oddballs_seen()
 	if not _art("badge_nothing_surprises", at, got):
 		_patch(at, Color8(56, 142, 76), got)
 	_spots.append([at, c.text("badge_nothing_surprises") if got else c.text("badge_nothing_surprises") + "

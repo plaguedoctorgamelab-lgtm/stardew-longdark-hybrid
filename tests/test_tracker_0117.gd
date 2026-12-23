@@ -129,7 +129,7 @@ func test_first_lines_fit_where_they_are(t: TestCase) -> void:
 ## #124: a visitor with a question says so; X near them hears it.
 func test_a_visitors_question(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var p := s.park.spawn("day_hiker", 2)
+	var p := s.park.visitors.spawn("day_hiker", 2)
 	t.check(not p.is_empty(), "a party at the gate")
 	s.talking.visitors.party_q[str(p["id"])] = s.content.ids("visitor_questions")[0]
 	TestCase.put(s, p["pos"])

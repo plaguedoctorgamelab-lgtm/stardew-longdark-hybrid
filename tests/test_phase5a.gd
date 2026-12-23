@@ -104,10 +104,10 @@ func test_a_place_in_special_light(t: TestCase) -> void:
 
 func test_every_five_entries_the_chief_writes(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var letters := s.park.letters.size()
+	var letters := s.park.office.letters.size()
 	for id in ["rabbit", "squirrel", "hedgehog", "raccoon", "badger"]:
 		s.wildlife.record(id, "sketch")
-	t.equal(s.park.letters.size(), letters + 1, "five entries: a letter")
+	t.equal(s.park.office.letters.size(), letters + 1, "five entries: a letter")
 	t.equal(s.wildlife.letters_sent, 1, "counted")
 
 

@@ -102,9 +102,9 @@ func register(a: Actions) -> void:
 	a.register("story", "jobs", ["text", "label"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var text := _t(str(r["text"]))
 		if bool(r.get("letter", false)):
-			g.park.add_letter(text, false)
+			g.park.office.add_letter(text, false)
 		else:
-			g.park.add_note(text, "story")
+			g.park.office.add_note(text, "story")
 		return _t(str(r["label"])))
 	a.register("things", "jobs", ["items"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var items: Dictionary = r["items"]
@@ -121,7 +121,7 @@ func register(a: Actions) -> void:
 			return _t("jt_r_things_chest", {"list": list, "place": _t(g.content.row("structures", "ranger_station")["name"])})
 		return _t("jt_r_things_got", {"list": list}))
 	a.register("card", "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		g.park.add_card({"day": g.park.today(), "text": _t("jt_thank_you_card"), "asks": false, "read": false, "pinned": false})
+		g.park.office.add_card({"day": g.park.today(), "text": _t("jt_thank_you_card"), "asks": false, "read": false, "pinned": false})
 		return _t(str(r["label"])))
 	for verb: String in ["tip", "note"]:
 		a.register(verb, "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String: return _t(str(r["label"])))
@@ -146,7 +146,7 @@ func register(a: Actions) -> void:
 		return "")
 	# A hidden extra's effects (spoiler_more); ctx carries its text.
 	a.register("notebook", "jobs", [], func(_r: Dictionary, ctx: Dictionary) -> String:
-		g.park.add_note(str(ctx.get("text", "")), "strange")
+		g.park.office.add_note(str(ctx.get("text", "")), "strange")
 		return "")
 	a.register("chest", "jobs", ["structure", "items"], func(r: Dictionary, _ctx: Dictionary) -> String:
 		var sid := str(r["structure"])

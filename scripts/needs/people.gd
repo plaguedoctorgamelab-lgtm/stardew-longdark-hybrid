@@ -449,7 +449,7 @@ func _row_text(rows: Array, args: Dictionary = {}) -> String:
 ## A letter to the station: in the Log's letters, and said on waking.
 func _post(text: String, sign: String) -> void:
 	var g := s()
-	g.park.add_letter(text + "\n\n" + content.text(sign), false)
+	g.park.office.add_letter(text + "\n\n" + content.text(sign), false)
 
 
 ## Day one: the Chief's welcome.
@@ -530,7 +530,7 @@ func _family_letter(text: String) -> void:
 	var g := s()
 	family_letters += 1
 	replied = false
-	g.park.add_letter(text + "\n\n" + content.text("family_sign"), false)
+	g.park.office.add_letter(text + "\n\n" + content.text("family_sign"), false)
 	(g.structures.chests[Home.STATION] as Inventory).add("letter_home", 1)
 
 
@@ -812,12 +812,12 @@ func on_location(loc: String) -> String:
 ## Late in a hard day, a staff member sends the ranger home (A full life).
 func staff_line() -> String:
 	var g := s()
-	if not g.wellbeing.is_full() or g.park.staff.is_empty() or staff_day == g.clock.absolute_day():
+	if not g.wellbeing.is_full() or g.park.office.staff.is_empty() or staff_day == g.clock.absolute_day():
 		return ""
 	if not g.wellbeing.face in ["tired", "low"] or g.place.in_building() or g.place.in_town():
 		return ""
 	staff_day = g.clock.absolute_day()
-	var st: Dictionary = g.park.staff[0]
+	var st: Dictionary = g.park.office.staff[0]
 	var who := str(content.row("staff_people", str(st["person"])).get("name", "")) if content.has("staff_people", str(st["person"])) else ""
 	return g.wellbeing.pick("staff", "tired", {"name": who.get_slice(" ", 0) if who != "" else content.text("wb_staff")})
 

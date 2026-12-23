@@ -37,7 +37,7 @@ func _run() -> void:
 	s.wellbeing.sign_in("full", 6, 1)
 	main._begin()
 	s.pet.offered = true
-	s.park.letters.clear()
+	s.park.office.letters.clear()
 	main.dialog.visible = false
 	main.choice_screen.visible = false
 	s.pending_confirm = ""

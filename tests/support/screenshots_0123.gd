@@ -45,14 +45,14 @@ func _run() -> void:
 	# 1. The gate in Mark's save, with two more families stopping there.
 	s = _load(134)
 	var fam: Dictionary = {}
-	for p: Dictionary in s.park.parties:
+	for p: Dictionary in s.park.visitors.parties:
 		if str(p["state"]) == "dwell":
 			fam = p
 	for k in 2:
 		var p2 := fam.duplicate(true)
 		p2["id"] = 900 + k
 		p2["look"] = 77 + k
-		s.park.parties.append(p2)
+		s.park.visitors.parties.append(p2)
 	TestCase.put(s, Vector2(8.5, 1443.5))
 	await _shot("1_gate")
 	# 2. Mark's pond: the dock that went up by mistake is gone.

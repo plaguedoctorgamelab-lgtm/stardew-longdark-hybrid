@@ -305,7 +305,7 @@ func _draw_people() -> void:
 	if not session.place.in_building():
 		var near := session.tuning.num("visitors.near_tiles")
 		var r := session.place.park_pos()
-		for p: Dictionary in session.park.parties:
+		for p: Dictionary in session.park.visitors.parties:
 			var pos: Vector2 = p["pos"]
 			if not show_all and pos.distance_to(r) > near:
 				continue
@@ -456,7 +456,7 @@ func _spread_parties() -> void:
 	_party_shift.clear()
 	_party_lag.clear()
 	var placed: Array = []   # [center, walking]
-	var ps: Array = session.park.parties.duplicate()
+	var ps: Array = session.park.visitors.parties.duplicate()
 	ps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["id"]) < int(b["id"]))
 	for p: Dictionary in ps:
 		var st := str(p["state"])

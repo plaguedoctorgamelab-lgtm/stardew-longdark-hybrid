@@ -59,8 +59,8 @@ func test_the_booked_cabin_chest_opens(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var opened := []
 	s.storage_opened.connect(func(_title: String, _inv: Inventory) -> void: opened.append(true))
-	s.park.booked_by = "the Testers"
-	s.park.booked_day = s.park.today()
+	s.park.visitors.booked_by = "the Testers"
+	s.park.visitors.booked_day = s.park.today()
 	t.check(s.park_work.bed_taken("test_cabin"), "the cabin is booked")
 	TestCase.put(s, {"map": "test_cabin"})
 	var lay: InteriorLayout = s.interiors["test_cabin"]
@@ -171,7 +171,7 @@ func test_a_shelf_sale_is_told(t: TestCase) -> void:
 	s.park.gift_shelf.add(item, 5)
 	s.tuning.set_value("visitors.shelf_buy_share", 1.0)
 	for n in 20:
-		s.park._leave({"id": 900 + n, "size": 4, "mood": 0.0})
+		s.park.visitors._leave({"id": 900 + n, "size": 4, "mood": 0.0})
 		if s.park.gift_shelf.count(item) < 5:
 			break
 	if s.park.gift_shelf.count(item) < 5:

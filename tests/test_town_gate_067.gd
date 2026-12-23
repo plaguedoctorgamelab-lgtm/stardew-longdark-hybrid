@@ -31,7 +31,7 @@ func test_the_first_job_opens_it_next_morning(t: TestCase) -> void:
 	t.check(not s.town_open, "not the same day")
 	s.clock.start_next_day()
 	t.check(s.town_open, "open the morning after the first job")
-	var texts := s.park.letters.map(func(l: Dictionary) -> String: return str(l["text"]))
+	var texts := s.park.office.letters.map(func(l: Dictionary) -> String: return str(l["text"]))
 	t.check(texts.has(s.content.text("letter_town_opens")), "with a letter from the chief")
 	_try_gate(s)
 	t.check(s.place.in_town(), "and the gate leads to town")
@@ -44,9 +44,9 @@ func test_day_four_opens_it_anyway(t: TestCase) -> void:
 	t.check(not s.town_open, "still closed on day 3")
 	s.clock.start_next_day()
 	t.check(s.town_open, "open on day 4 without the job")
-	var letters := s.park.letters.filter(func(l: Dictionary) -> bool: return str(l["text"]) == s.content.text("letter_town_opens"))
+	var letters := s.park.office.letters.filter(func(l: Dictionary) -> bool: return str(l["text"]) == s.content.text("letter_town_opens"))
 	s.clock.start_next_day()
-	var again := s.park.letters.filter(func(l: Dictionary) -> bool: return str(l["text"]) == s.content.text("letter_town_opens"))
+	var again := s.park.office.letters.filter(func(l: Dictionary) -> bool: return str(l["text"]) == s.content.text("letter_town_opens"))
 	t.equal(again.size(), letters.size(), "the letter comes once")
 
 

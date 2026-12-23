@@ -105,6 +105,11 @@
    ],
    "required": true
   },
+  "journal": {
+   "kinds": [
+    "bool"
+   ]
+  },
   "kind": {
    "kinds": [
     "string"

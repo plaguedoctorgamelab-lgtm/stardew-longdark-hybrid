@@ -42,7 +42,7 @@ func _run() -> void:
 	s.wellbeing.new_game("job")
 	main._begin()
 	s.pet.offered = true
-	s.park.letters.clear()
+	s.park.office.letters.clear()
 	_clear()
 	s.town_open = true
 	s.talking.welcome.welcomed = false

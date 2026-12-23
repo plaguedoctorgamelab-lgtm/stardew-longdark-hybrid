@@ -63,15 +63,15 @@ func open(pg: String = "") -> void:
 func lines_for(pg: String) -> PackedStringArray:
 	match pg:
 		"park":
-			return session.park.park_lines()
+			return session.park.office.park_lines()
 		"ledger":
-			return session.park.ledger_lines()
+			return session.park.office.ledger_lines()
 		"cards":
-			return session.park.card_lines()
+			return session.park.office.card_lines()
 		"letters":
-			return session.park.letter_lines()
+			return session.park.office.letter_lines()
 		"notes":
-			return session.park.note_lines()
+			return session.park.office.note_lines()
 	return PackedStringArray()
 
 
@@ -187,19 +187,19 @@ func _park() -> void:
 	grid.add_theme_constant_override("h_separation", 3)
 	grid.add_theme_constant_override("v_separation", 3)
 	var coming := 0
-	for a: Dictionary in p.schedule:
+	for a: Dictionary in p.visitors.schedule:
 		coming += int(a["size"])
-	var sites := p.visitable_sites()
+	var sites := p.visitors.visitable_sites()
 	var staff_n := 0
-	for st: Dictionary in p.staff:
+	for st: Dictionary in p.office.staff:
 		staff_n += 1
-	grid.add_child(_stat(pick(["log_visitors"]), str(p.visitors_in_park()), c.text("log_visitors")))
-	grid.add_child(_stat(pick(["log_party"]), str(p.parties.size()), c.text("log_parties")))
+	grid.add_child(_stat(pick(["log_visitors"]), str(p.visitors.visitors_in_park()), c.text("log_visitors")))
+	grid.add_child(_stat(pick(["log_party"]), str(p.visitors.parties.size()), c.text("log_parties")))
 	grid.add_child(_stat(pick(["log_arriving"]), str(coming), c.text("log_arriving")))
 	grid.add_child(_stat(pick(["log_site"]), str(sites.size()), c.text("log_sites")))
 	grid.add_child(_stat(pick(["troll_badger", "log_litter"]), str(p.badgers.size()), c.text("log_badgers")))
 	grid.add_child(_stat(pick(["log_staff"]), str(staff_n), c.text("log_staff")))
-	grid.add_child(_stat(pick(["map_icon_test_cabin", "log_site"]), c.text("log_cabin_rent" if p.rent_mode == "rent" else "log_cabin_ranger"), c.text("log_cabin") + (" · " + c.text("park_cabin_booked") if p.cabin_booked() else "")))
+	grid.add_child(_stat(pick(["map_icon_test_cabin", "log_site"]), c.text("log_cabin_rent" if p.rent_mode == "rent" else "log_cabin_ranger"), c.text("log_cabin") + (" · " + c.text("park_cabin_booked") if p.visitors.cabin_booked() else "")))
 	grid.add_child(_stat(_sky_picture(), "", c.text("log_sky")))
 	row.add_child(grid)
 	_full_box.add_child(row)
@@ -376,7 +376,7 @@ func _day(d: int) -> String:
 
 func _cards() -> void:
 	var c := session.content
-	var read := session.park.cards.filter(func(x: Dictionary) -> bool: return bool(x["read"]))
+	var read := session.park.office.cards.filter(func(x: Dictionary) -> bool: return bool(x["read"]))
 	if read.is_empty():
 		empty_label.visible = true
 		empty_label.text = c.text("cards_none")
@@ -410,7 +410,7 @@ func _letters() -> void:
 func letters_to_reread() -> Array:
 	var c := session.content
 	var out := []
-	for x: Dictionary in session.park.letters:
+	for x: Dictionary in session.park.office.letters:
 		if bool(x["read"]):
 			out.append({"text": str(x["text"]), "when": _day(int(x["day"])), "ranger": false})
 	for n: Dictionary in c.rows("notes"):
@@ -440,7 +440,7 @@ static func doodle_for(note: Dictionary) -> String:
 
 func _notes() -> void:
 	var c := session.content
-	var notes: Array = session.park.notes
+	var notes: Array = session.park.office.notes
 	if notes.is_empty():
 		empty_label.visible = true
 		empty_label.text = c.text("notes_none")

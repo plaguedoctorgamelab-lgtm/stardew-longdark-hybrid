@@ -663,7 +663,8 @@
     1
    ],
    "homes": 0,
-   "eats": ""
+   "eats": "",
+   "journal": false
   },
   {
    "hours": [],
@@ -1045,7 +1046,8 @@
    ],
    "homes": 0,
    "eats": "",
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "journal": false
   },
   {
    "id": "sprite_folk",
@@ -1081,7 +1083,8 @@
    ],
    "homes": 0,
    "eats": "",
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "journal": false
   },
   {
    "id": "elf",
@@ -1118,7 +1121,8 @@
    ],
    "homes": 0,
    "eats": "",
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "journal": false
   },
   {
    "id": "beaver",

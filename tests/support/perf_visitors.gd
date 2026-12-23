@@ -30,23 +30,23 @@ func _run() -> void:
 		ParkHelpers.ready_site(s, id)
 	s.debug.build("gate_bathroom")
 	s.debug.build("gate_picnic")
-	s.park.sim_day = s.clock.absolute_day()
-	s.park.schedule = []
+	s.park.visitors.sim_day = s.clock.absolute_day()
+	s.park.visitors.schedule = []
 	s.debug.set_time(8 * 60)
-	s.park.sim_minute = 480.0
+	s.park.visitors.sim_minute = 480.0
 	# 30 visitors near the gate, 50 more out on the trails.
 	var near := 0
 	while near < 30:
-		s.park.spawn("tour_group", 10)
+		s.park.visitors.spawn("tour_group", 10)
 		near += 10
-	s.park.advance_to(482.0)
+	s.park.visitors.advance_to(482.0)
 	var far := 0
 	while far < 50:
-		var p := s.park.spawn("day_hiker", 2)
+		var p := s.park.visitors.spawn("day_hiker", 2)
 		p["pos"] = s.world.route("cabin")[100 + far * 4]
-		s.park._replan_path(p)
+		s.park.visitors._replan_path(p)
 		far += 2
-	print("visitors in the park: ", s.park.visitors_in_park())
+	print("visitors in the park: ", s.park.visitors.visitors_in_park())
 	TestCase.put(s, Vector2(s.park.gate_node()) + Vector2(10, 0))
 	main.world_view.reset_chunks()
 	for i in 30:

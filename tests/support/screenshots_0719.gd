@@ -38,16 +38,16 @@ func _run() -> void:
 		s.town.met[str(r["id"])] = true
 	s.park.money.earn(s.clock.absolute_day(), "jobs", 240)
 	s.park.money.earn(s.clock.absolute_day(), "entrance", 60)
-	s.park.add_note("Behind a loose board: a chipped mug, painted with a moose. It's still warm.", "strange")
-	s.park.add_note("A badger has dug in by the gate.", "badger")
-	s.park.letters.append({"day": 0, "text": "Ranger, welcome to Dusk River. The station is yours. Keep the trails open and the visitors happy. - The Chief", "read": true})
+	s.park.office.add_note("Behind a loose board: a chipped mug, painted with a moose. It's still warm.", "strange")
+	s.park.office.add_note("A badger has dug in by the gate.", "badger")
+	s.park.office.letters.append({"day": 0, "text": "Ranger, welcome to Dusk River. The station is yours. Keep the trails open and the visitors happy. - The Chief", "read": true})
 	s.crafting.recipes_new.clear()
 	main.open_tab("book")
 	await _shot("1_log_park")
 	main.book_screen.show_page("ledger")
 	await _shot("2_log_ledger")
 	main.book_screen.show_page("notes")
-	main.book_screen.selected = s.park.notes.size() - 2
+	main.book_screen.selected = s.park.office.notes.size() - 2
 	main.book_screen.refresh()
 	await _shot("3_log_notes")
 	main.book_screen.show_page("letters")

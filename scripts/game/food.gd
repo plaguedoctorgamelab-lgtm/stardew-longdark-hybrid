@@ -213,7 +213,7 @@ func update() -> void:
 			wait.append([e[0], left])
 	deliveries = wait
 	if not got.is_empty():
-		g.park.add_note(g.content.text("msg_pantry_delivered", {"items": ", ".join(got)}))
+		g.park.office.add_note(g.content.text("msg_pantry_delivered", {"items": ", ".join(got)}))
 
 
 # --- eating -----------------------------------------------------------------------------------

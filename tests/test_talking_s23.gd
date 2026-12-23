@@ -196,7 +196,7 @@ func test_the_gazette(t: TestCase) -> void:
 func test_park_visitors_a_hi_and_a_question(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.sites.sites_open["kettle_pond"] = true
-	var p := s.park.spawn("day_hiker", 2)
+	var p := s.park.visitors.spawn("day_hiker", 2)
 	t.check(not p.is_empty(), "a party at the gate")
 	TestCase.put(s, p["pos"])
 	var mood := int(p["mood"])

@@ -1,6 +1,6 @@
 # The Park in Spring (M2 piece 5)
 
-**Approved by Mark 23 Dec 2026, with the suggested answers to questions 1 to 5.** Part 5a is built (0.11.64); part 5b comes after its check build.
+**Approved by Mark 23 Dec 2026, with the suggested answers to questions 1 to 5.** Part 5a is built (0.11.64) and so is part 5b (0.11.65).
 
 - **Pillar:** A big park you open by exploring it.
 - **Milestone:** M2 Vertical Season, piece 5, with tracker #184.

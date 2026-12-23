@@ -175,7 +175,7 @@ func apply_step(id: String, step: Array) -> void:
 		"pts":
 			g.town.befriend(who, "heart_event", int(step[1]))
 		"note":
-			g.park.add_note(str(step[1]), "heart")
+			g.park.office.add_note(str(step[1]), "heart")
 		"flag":
 			set_flag(str(step[1]))
 

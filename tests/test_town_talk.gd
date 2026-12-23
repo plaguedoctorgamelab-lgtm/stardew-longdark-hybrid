@@ -345,12 +345,12 @@ func test_company_favors(t: TestCase) -> void:
 		while s.clock.absolute_day() < int(pl["day"]):
 			s.debug.skip_day()
 		s.weather.today = ["storm", "storm", "storm"] as Array[String]
-		var letters := s.park.letters.size()
+		var letters := s.park.office.letters.size()
 		var day := int(pl["day"])
 		s.ledger.check_meets()
 		pl = s.ledger.appointment(fav)
 		t.check(not pl.is_empty() and int(pl["day"]) > day, fav + ": the storm moves it")
-		t.equal(s.park.letters.size(), letters + 1, fav + ": and leaves a note")
+		t.equal(s.park.office.letters.size(), letters + 1, fav + ": and leaves a note")
 		# (M0 fix 6: a mystery piece as their opening line is a sign of its own.)
 		t.check(s.talking.sign_of(str(pl["person"])) != "need" or s.ledger.has_ask(str(pl["person"])) or not s.weird.opener_for(str(pl["person"])).is_empty(), fav + ": no sign for a moved plan")
 		s.weather.today = ["clear", "clear", "clear"] as Array[String]

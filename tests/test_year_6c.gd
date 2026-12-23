@@ -247,7 +247,7 @@ func test_the_wisp_road(t: TestCase) -> void:
 func test_status_rises_and_never_falls(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal(s.year.status, 0, "a forgotten backwater")
-	var base := s.park.expected_visitors()
+	var base := s.park.visitors.expected_visitors()
 	for id: String in ["static_tower", "test_cabin", "outlook", "kettle_pond"]:
 		s.sites.sites_open[id] = true
 	s.year.check_status()

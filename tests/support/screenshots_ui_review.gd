@@ -39,7 +39,7 @@ func _run() -> void:
 	for it: Array in [["hot_soup", 2], ["berries", 7], ["planks", 12], ["nails", 20], ["glowcap", 1], ["painted_stone", 1], ["wool_coat", 1]]:
 		s.backpack.add(it[0], it[1])
 	s.park.money.earn(s.clock.absolute_day(), "test", 1240)
-	s.park.notes.append({"day": 0, "text": "Strange tracks by the pond, too big for a bear."})
+	s.park.office.notes.append({"day": 0, "text": "Strange tracks by the pond, too big for a bear."})
 	await _shot("00_world")
 	main.open_tab("backpack")
 	await _shot("01_backpack")

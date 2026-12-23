@@ -460,7 +460,7 @@ func _copy_stars() -> void:
 		var left := g.backpack.add("tarn_chart", 1)
 		if left > 0:
 			g.ground.to_ground("tarn_chart", left)
-		g.park.add_note(_t("hw_tarn_full"), "strange")
+		g.park.office.add_note(_t("hw_tarn_full"), "strange")
 		scene_pic = "vig_star_tarn"
 		g.show_note(_t("hw_tarn_full"))
 	changed.emit()

@@ -232,7 +232,7 @@ func request_pastime() -> void:
 func _on_job_done_7b(key: String) -> void:
 	g.pastimes.moment("job", {"job": str(g.jobs.def(key).get("name", ""))})
 	var l := g.wellbeing.completion_line()
-	if l != "" and g.wellbeing.is_full() and g.park.visitors_in_park() > 0 and randf() < tuning.num("people.meaning_chance"):
+	if l != "" and g.wellbeing.is_full() and g.park.visitors.visitors_in_park() > 0 and randf() < tuning.num("people.meaning_chance"):
 		l = g.wellbeing.pick("completion_meaning", "any")
 	if l != "":
 		g.tell(l)

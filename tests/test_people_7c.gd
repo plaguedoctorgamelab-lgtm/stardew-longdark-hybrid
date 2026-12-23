@@ -164,13 +164,13 @@ func test_the_book_club_on_the_day_off(t: TestCase) -> void:
 
 func test_the_chiefs_welcome_and_seasons(t: TestCase) -> void:
 	var s := _full()
-	t.check(s.park.letters.any(func(l: Dictionary) -> bool: return str(l["text"]).contains("The last ranger forgot to")), "the welcome mentions the last ranger")
-	var n := s.park.letters.size()
+	t.check(s.park.office.letters.any(func(l: Dictionary) -> bool: return str(l["text"]).contains("The last ranger forgot to")), "the welcome mentions the last ranger")
+	var n := s.park.office.letters.size()
 	while s.clock.day != 1 or s.clock.absolute_day() == 0:
 		s.clock.start_next_day()
-	t.check(s.park.letters.size() > n, "a letter on the season's first day")
+	t.check(s.park.office.letters.size() > n, "a letter on the season's first day")
 	var signed := 0
-	for l: Dictionary in s.park.letters.slice(n):
+	for l: Dictionary in s.park.office.letters.slice(n):
 		if str(l["text"]).contains(s.content.text("chief_sign")):
 			signed += 1
 	t.check(signed >= 1, "signed the same way")
@@ -206,7 +206,7 @@ func test_letters_from_home_about_the_real_year(t: TestCase) -> void:
 		s.clock.start_next_day()
 	t.equal(s.people.family_letters, 1, "a letter from home")
 	t.check(not s.people.replied, "waiting for a reply")
-	t.check(str(s.park.letters[-1]["text"]).contains("Robin"), "to the ranger by name")
+	t.check(str(s.park.office.letters[-1]["text"]).contains("Robin"), "to the ranger by name")
 	t.check(s.content.has("text", "pt_write_home"), "")
 	TestCase.put(s, {"map": Home.STATION})
 	s.clock.set_minute(1100)
@@ -275,7 +275,7 @@ func test_the_pet_greets_the_ranger_home(t: TestCase) -> void:
 func test_staff_have_their_own_day_off(t: TestCase) -> void:
 	var s := _full()
 	var st := {"person": "x", "role": "custodian", "assigned": [], "off": false, "from": 0}
-	s.park.staff.append(st)
+	s.park.office.staff.append(st)
 	t.check(not s.wellbeing.staff_off(st, s.wellbeing.usual_day_off), "never the ranger's day off")
 	var off := 0
 	for d in 7:

@@ -106,14 +106,14 @@ func test_a_storm_moves_a_plan_with_a_note(t: TestCase) -> void:
 	s.town.changed()
 	var said := []
 	s.message.connect(func(m: String) -> void: said.append(m))
-	var letters := s.park.letters.size()
+	var letters := s.park.office.letters.size()
 	var before := s.town.points("wren")
 	s.ledger.recheck(true)
 	var mv: Array = s.ledger.plans.filter(func(p: Dictionary) -> bool: return str(p["person"]) == "wren")
 	t.equal(mv.size(), 1, "Wren's supper is still a plan")
 	t.check(int(mv[0]["day"]) > day and str(mv[0]["state"]) == "booked", "moved to another day, booked")
 	t.check(said.any(func(m: String) -> bool: return m.contains("storm")), "a short line says why: %s" % [said])
-	t.equal(s.park.letters.size(), letters + 1, "and she leaves a note")
+	t.equal(s.park.office.letters.size(), letters + 1, "and she leaves a note")
 	t.equal(s.town.points("wren"), before, "no friendship lost")
 
 
@@ -122,12 +122,12 @@ func test_a_moved_plan_leaves_a_note_in_the_park(t: TestCase) -> void:
 	TestCase.put(s, {"map": Place.PARK})
 	s.clock.day = 2
 	s.clock.minute = 360
-	var letters := s.park.letters.size()
+	var letters := s.park.office.letters.size()
 	s.ledger.book("wren", "supper", s.clock.absolute_day(), "casa_luna", 1110)
 	s.weather.today = ["storm", "storm", "storm"] as Array[String]
 	s.town.changed()
 	s.ledger.recheck(true)
-	t.equal(s.park.letters.size(), letters + 1, "a note at the station")
+	t.equal(s.park.office.letters.size(), letters + 1, "a note at the station")
 
 
 func test_off_screen_people_snap_and_stuck_ones_are_moved(t: TestCase) -> void:

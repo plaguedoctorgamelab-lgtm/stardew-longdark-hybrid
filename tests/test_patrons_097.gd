@@ -22,16 +22,16 @@ func test_each_party_has_its_people(t: TestCase) -> void:
 func test_an_oddball_now_and_then(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	t.equal(s.content.rows("oddballs").size(), 8, "eight oddballs")
-	var p := s.park.spawn("oddball", 1)
+	var p := s.park.visitors.spawn("oddball", 1)
 	t.check(not p.is_empty(), "an oddball comes to the park")
 	t.check(str(p.get("oddball", "")) != "", "as one of them")
-	t.equal(s.park.spot_oddballs(p["pos"] + Vector2(3, 0), 8.0), str(p["oddball"]), "seen when the ranger is close")
-	t.check(s.park.oddballs_seen.has(str(p["oddball"])), "and remembered for the Log")
-	t.equal(s.park.spot_oddballs(p["pos"], 8.0), "", "seen once")
+	t.equal(s.park.office.spot_oddballs(p["pos"] + Vector2(3, 0), 8.0), str(p["oddball"]), "seen when the ranger is close")
+	t.check(s.park.office.oddballs_seen.has(str(p["oddball"])), "and remembered for the Log")
+	t.equal(s.park.office.spot_oddballs(p["pos"], 8.0), "", "seen once")
 	for o: Dictionary in s.content.rows("oddballs"):
-		s.park.oddballs_seen[str(o["id"])] = 1
-	t.check(s.park.all_oddballs_seen(), "all of them: the badge")
+		s.park.office.oddballs_seen[str(o["id"])] = 1
+	t.check(s.park.office.all_oddballs_seen(), "all of them: the badge")
 	var d := s.to_dict()
 	var s2 := TestCase.new_session()
 	s2.from_dict(JSON.parse_string(JSON.stringify(d)))
-	t.equal(s2.park.oddballs_seen.size(), 8, "and saved")
+	t.equal(s2.park.office.oddballs_seen.size(), 8, "and saved")

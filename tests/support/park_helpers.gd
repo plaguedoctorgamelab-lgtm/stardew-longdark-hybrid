@@ -19,4 +19,4 @@ static func open_route(s: GameSession, route: String) -> void:
 
 ## Runs the park from now to a minute of today.
 static func run_to(s: GameSession, minute: int) -> void:
-	s.park.advance_to(float(minute))
+	s.park.visitors.advance_to(float(minute))

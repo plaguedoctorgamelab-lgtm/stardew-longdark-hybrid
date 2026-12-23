@@ -42,6 +42,6 @@ func test_the_big_campground_is_offered_in_summer(t: TestCase) -> void:
 func test_the_big_campground_closes_in_winter(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.build("gate_campground_big")
-	t.check(s.park.camp_homes().has("gate_campground_big"), "campers can stay there")
+	t.check(s.park.visitors.camp_homes().has("gate_campground_big"), "campers can stay there")
 	s.clock.season = 3
-	t.check(not s.park.camp_homes().has("gate_campground_big"), "but not in winter")
+	t.check(not s.park.visitors.camp_homes().has("gate_campground_big"), "but not in winter")

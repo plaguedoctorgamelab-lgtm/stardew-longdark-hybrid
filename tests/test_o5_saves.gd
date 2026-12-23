@@ -227,8 +227,8 @@ func test_ids_the_game_no_longer_has_are_dropped_and_logged(t: TestCase) -> void
 ## of O5).
 func test_staff_and_visitors_the_game_no_longer_has(t: TestCase) -> void:
 	var a := TestCase.new_session()
-	a.park.spawn("day_hiker", 2)
-	a.park.spawn("day_hiker", 3)
+	a.park.visitors.spawn("day_hiker", 2)
+	a.park.visitors.spawn("day_hiker", 3)
 	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
 	t.equal((d["park"]["parties"] as Array).size(), 2, "two parties in the park")
 	d["park"]["parties"][0]["kind"] = "gone_visitor"
@@ -242,10 +242,10 @@ func test_staff_and_visitors_the_game_no_longer_has(t: TestCase) -> void:
 	d["park"]["mess_nights"]["gone_site"] = 2
 	var s := TestCase.new_session()
 	s.from_dict(d)
-	t.equal(s.park.parties.size(), 1, "the party is gone, the other stays")
-	t.check(s.park.lost.is_empty(), "nobody looks for a party that is gone")
-	t.equal(s.park.staff.map(func(st: Dictionary) -> String: return str(st["person"])), [real], "the helper is gone, the other stays")
-	t.equal(s.park.board, [], "and off the board")
+	t.equal(s.park.visitors.parties.size(), 1, "the party is gone, the other stays")
+	t.check(s.park.visitors.lost.is_empty(), "nobody looks for a party that is gone")
+	t.equal(s.park.office.staff.map(func(st: Dictionary) -> String: return str(st["person"])), [real], "the helper is gone, the other stays")
+	t.equal(s.park.office.board, [], "and off the board")
 	var log := "\n".join(PackedStringArray(_dropped(s)))
 	for id: String in ["gone_visitor", "gone_helper", "gone_site"]:
 		t.check(log.contains(id), "the log names %s" % id)
@@ -264,7 +264,7 @@ func test_nothing_known_is_dropped(t: TestCase) -> void:
 	# Names that are in no table but are the game's own.
 	var s := TestCase.new_session()
 	s.ledger.book("bev", "walk", 3, "", 600, "forest_edge")
-	s.park.spawn("campers", 2, "cabin", 1)
+	s.park.visitors.spawn("campers", 2, "cabin", 1)
 	s.travel.visits["bridge"] = 1
 	t.equal(SaveSystem.drop_unknown(SaveSystem.whole(JSON.parse_string(JSON.stringify(s.to_dict()))), c), [], "nor a plan at the forest's edge, the cabin's guests or the bridge")
 

@@ -60,12 +60,12 @@ func _run() -> void:
 	_thing_near(s, g, "picnic_table", 28, 3)
 	_thing_near(s, g, "fire_ring", 34, 3)
 	s.debug.set_can(can, 20)
-	s.park.sim_day = s.clock.absolute_day()
-	s.park.sim_minute = 480.0
+	s.park.visitors.sim_day = s.clock.absolute_day()
+	s.park.visitors.sim_minute = 480.0
 	s.debug.set_time(8 * 60)
 	for k: String in ["family", "day_hiker", "tour_group", "day_hiker"]:
-		s.park.spawn(k, 4 if k == "family" else (8 if k == "tour_group" else 2))
-	s.park.advance_to(486.0)
+		s.park.visitors.spawn(k, 4 if k == "family" else (8 if k == "tour_group" else 2))
+	s.park.visitors.advance_to(486.0)
 	s.debug.set_time(8 * 60)
 	s.debug.teleport("station")
 	TestCase.put(s, Vector2(g) + Vector2(14, 1))
@@ -96,10 +96,10 @@ func _run() -> void:
 	await _shot("3_book_park")
 	main.book_screen.close()
 	s.leave_building()
-	s.park.sim_minute = 480.0
-	var p := s.park.spawn("day_hiker", 2)
-	s.park.advance_to(600.0)
-	s.park.lose(p, s.park._cur_tile(p))
+	s.park.visitors.sim_minute = 480.0
+	var p := s.park.visitors.spawn("day_hiker", 2)
+	s.park.visitors.advance_to(600.0)
+	s.park.visitors.lose(p, s.park.visitors._cur_tile(p))
 	main.map_screen.open()
 	await _shot("3_map_lost_party")
 	main.map_screen.close()

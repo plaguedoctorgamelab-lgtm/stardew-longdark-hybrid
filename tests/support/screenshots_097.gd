@@ -48,7 +48,7 @@ func _run() -> void:
 	var offs := [Vector2(-6, 2), Vector2(-1, 3), Vector2(4, 2), Vector2(9, 3), Vector2(2, -1)]
 	var k := 0
 	for kind: String in ["family", "scout_troop", "tour_group", "day_hiker", "oddball"]:
-		var p := s.park.spawn(kind, 4 if kind != "oddball" and kind != "day_hiker" else 1)
+		var p := s.park.visitors.spawn(kind, 4 if kind != "oddball" and kind != "day_hiker" else 1)
 		if p.is_empty():
 			continue
 		p["pos"] = at + offs[k]
@@ -60,7 +60,7 @@ func _run() -> void:
 	await _shot("1_patrons")
 	# The Log's badges page, some oddballs seen.
 	for o: String in ["banana", "wizard", "mime"]:
-		s.park.oddballs_seen[o] = 1
+		s.park.office.oddballs_seen[o] = 1
 	main.book_screen.open("badges")
 	for i in 4:
 		await process_frame

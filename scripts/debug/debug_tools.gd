@@ -337,11 +337,11 @@ func spawn_party(kind: String) -> Dictionary:
 	var nights := int(r["nights"][1])
 	var home := ""
 	if nights > 0:
-		var homes := g.park.camp_homes().keys()
+		var homes := g.park.visitors.camp_homes().keys()
 		if homes.is_empty():
 			return {}
 		home = homes[0]
-	return g.park.spawn(kind, size, home, nights)
+	return g.park.visitors.spawn(kind, size, home, nights)
 
 
 func set_clean(pad: String, v: float) -> void:
@@ -361,10 +361,10 @@ func send_badger(place: String) -> bool:
 
 
 func lose_party() -> bool:
-	for p: Dictionary in g.park.parties:
+	for p: Dictionary in g.park.visitors.parties:
 		if p["state"] == "walk":
-			var t := g.park._cur_tile(p)
-			if t.x >= 0 and g.park.lose(p, t):
+			var t := g.park.visitors._cur_tile(p)
+			if t.x >= 0 and g.park.visitors.lose(p, t):
 				return true
 	return false
 
@@ -383,12 +383,12 @@ func run_unattended(days: int) -> String:
 	var visitors := 0
 	var low := g.park.money.wallet
 	for i in days:
-		g.park.advance_to(float(g.tuning.integer("time.day_end_minute")))
+		g.park.visitors.advance_to(float(g.tuning.integer("time.day_end_minute")))
 		visitors += int(g.park.week["visitors"]) if g.park.week_day() == g.tuning.integer("money.week_days") - 0 else 0
 		g.clock.start_next_day()
 		low = mini(low, g.park.money.wallet)
 	g.park.morning_lines = []
-	return ContentDB.lab("lab_ran_days") % [days, start_wallet, g.park.money.wallet, low, g.park.parties.size(), g.park.badgers.size(), g.park.litter.size(), g.park.unread_cards().size(), g.park.letters.size()]
+	return ContentDB.lab("lab_ran_days") % [days, start_wallet, g.park.money.wallet, low, g.park.visitors.parties.size(), g.park.badgers.size(), g.park.litter.size(), g.park.office.unread_cards().size(), g.park.office.letters.size()]
 
 
 func set_hearts(person: String, hearts: int) -> void:

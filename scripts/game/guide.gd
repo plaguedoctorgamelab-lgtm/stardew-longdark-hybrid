@@ -153,7 +153,7 @@ func _x_inside(s: GameSession) -> String:
 
 
 func _x_park(s: GameSession, reach: float) -> String:
-	var lp := s.park.lost_party()
+	var lp := s.park.visitors.lost_party()
 	if not lp.is_empty() and s.place.park_pos().distance_to(lp["pos"]) <= s.tuning.num("visitors.lost_find_reach_tiles"):
 		return _t("hint_x_lost")
 	if s.park.badger_near(s.place.park_pos(), s.tuning.num("badgers.reach_tiles")) >= 0:
@@ -327,7 +327,7 @@ func markers() -> Array[Vector2]:
 	for pad: String in s.park.pads:
 		var st := s.park.pad_state(pad)
 		var fac := str(s.park.pad_row(pad)["facility"])
-		if st in ["kit", "building"] or (st == "built" and fac == "suggestion_box" and not s.park.unread_cards().is_empty()):
+		if st in ["kit", "building"] or (st == "built" and fac == "suggestion_box" and not s.park.office.unread_cards().is_empty()):
 			var pr := s.park.pad_row(pad)
 			out.append(Vector2(float(pr["pos"][0]) + float(pr["size"][0]) / 2.0, float(pr["pos"][1]) - 0.8))
 	return out
@@ -336,7 +336,7 @@ func markers() -> Array[Vector2]:
 func _furniture_new(s: GameSession, where: String, kind: String) -> bool:
 	match kind:
 		"note_board":
-			if where == "ranger_station" and not s.park.unread_letters().is_empty():
+			if where == "ranger_station" and not s.park.office.unread_letters().is_empty():
 				return true
 			for n: Dictionary in s.content.rows("notes"):
 				if n["at"] == where and s.structures.is_open(n["needs_open"]) and not s.notes_read.has(n["id"]):

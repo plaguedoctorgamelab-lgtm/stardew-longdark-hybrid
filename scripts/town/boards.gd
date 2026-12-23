@@ -45,10 +45,10 @@ func _searching_lost() -> bool:
 
 ## The lost party, offered: Take it or Leave it.
 func offer_lost_party(before: String) -> void:
-	var lp := g.park.lost_party()
+	var lp := g.park.visitors.lost_party()
 	if lp.is_empty():
 		return
-	var t := content.text("jt_lost_offer", {"party": g.park.party_name(lp), "place": g.park.lost_place_name()}) + "\n\n" + content.text("fv_take_or_leave")
+	var t := content.text("jt_lost_offer", {"party": g.park.visitors.party_name(lp), "place": g.park.visitors.lost_place_name()}) + "\n\n" + content.text("fv_take_or_leave")
 	g.pending_confirm = "lost_radio"
 	g.ask_confirm(g.pending_confirm, (before + "\n\n" if before != "" else "") + t)
 
@@ -140,14 +140,14 @@ func read_note_board() -> String:
 					heard = true
 	if here == "ranger_station":
 		texts.append_array(g.creatures.board_lines())
-		for l: Dictionary in g.park.unread_letters():
+		for l: Dictionary in g.park.office.unread_letters():
 			texts.append(str(l["text"]))
 			l["read"] = true
-		if g.park.cabin_booked():
-			texts.append(content.text("msg_cabin_booked", {"party": g.park.booked_by}))
-		var lp := g.park.lost_party()
+		if g.park.visitors.cabin_booked():
+			texts.append(content.text("msg_cabin_booked", {"party": g.park.visitors.booked_by}))
+		var lp := g.park.visitors.lost_party()
 		if not lp.is_empty():
-			texts.append(content.text("msg_lost_board", {"party": g.park.party_name(lp), "place": g.park.lost_place_name()}))
+			texts.append(content.text("msg_lost_board", {"party": g.park.visitors.party_name(lp), "place": g.park.visitors.lost_place_name()}))
 	if texts.is_empty():
 		texts.append(content.text("msg_note_board_empty"))
 	var text := "\n\n".join(texts)
@@ -195,7 +195,7 @@ func _ch_station_board(_q: Dictionary, o: String) -> void:
 func _ch_pin_card(_q: Dictionary, o: String) -> void:
 	if o == "":
 		return
-	g.park.pin_card(int(o))
+	g.park.office.pin_card(int(o))
 	g.tell(content.text("msg_box_pinned"))
 
 

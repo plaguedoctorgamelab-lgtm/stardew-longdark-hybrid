@@ -26,7 +26,7 @@ func _init(session: GameSession) -> void:
 func wave_back() -> String:
 	var best := {}
 	var best_d := g.tuning.num("meet.wave_reach_tiles")
-	for p: Dictionary in g.park.parties:
+	for p: Dictionary in g.park.visitors.parties:
 		var d := (p["pos"] as Vector2).distance_to(g.place.park_pos())
 		if d < best_d and str(p.get("state", "")) != "gone":
 			best = p
@@ -38,7 +38,7 @@ func wave_back() -> String:
 		best["mood"] = int(best["mood"]) + g.tuning.integer("talk.wave_mood")
 		note_visitor_wave()
 	var kids := str(best["kind"]) in ["family", "scouts"]
-	return g.content.text("vis_wave_kids" if kids else "vis_wave", {"party": g.park.party_name(best)})
+	return g.content.text("vis_wave_kids" if kids else "vis_wave", {"party": g.park.visitors.party_name(best)})
 
 
 ## A park party waved back: counted for the week.
@@ -54,7 +54,7 @@ func update(delta: float) -> void:
 	if _q_wait > 0.0:
 		return
 	_q_wait = 1.0
-	for p: Dictionary in g.park.parties:
+	for p: Dictionary in g.park.visitors.parties:
 		var pid := str(p["id"])
 		if party_q.has(pid) and str(party_q[pid]) == "":
 			continue
@@ -67,13 +67,13 @@ func update(delta: float) -> void:
 		# question; X near them hears it, in the talk box, not a passing line.
 		if not _q_told.has(pid) and (p["pos"] as Vector2).distance_to(g.place.park_pos()) <= g.tuning.num("talk.visitor_ask_tiles"):
 			_q_told[pid] = true
-			g.tell(g.content.text("vis_has_question", {"party": g.park.party_name(p)}))
+			g.tell(g.content.text("vis_has_question", {"party": g.park.visitors.party_name(p)}))
 			return
 
 
 ## A party with a question within reach of the ranger, or {}.
 func party_asking_near(pos: Vector2, reach: float) -> Dictionary:
-	for p: Dictionary in g.park.parties:
+	for p: Dictionary in g.park.visitors.parties:
 		if asking(str(p["id"])) and (p["pos"] as Vector2).distance_to(pos) <= reach:
 			return p
 	return {}
@@ -103,7 +103,7 @@ func asking(pid: String) -> bool:
 ## them off happy; without one, the ranger says so honestly.
 func answer_visitor(p: Dictionary, q: String) -> String:
 	var r := g.content.row("visitor_questions", q)
-	var args := {"party": g.park.party_name(p)}
+	var args := {"party": g.park.visitors.party_name(p)}
 	var good := _good_answer(str(r["needs"]), args)
 	var text := g.content.text(str(r["question"]), args) + "\n" + (g.content.text(str(r["good"]), args) if good else g.content.text("vis_not_sure"))
 	if good:

@@ -42,7 +42,7 @@ func _outside(s: GameSession, at: Vector2, minute: int) -> void:
 		TestCase.put(s, {"map": Place.PARK})
 		s.room_changed()
 	s.clock.minute = minute
-	s.park.sim_minute = float(minute)
+	s.park.visitors.sim_minute = float(minute)
 	TestCase.put(s, at)
 	main.show_place()
 	s.park.changed.emit()
@@ -50,7 +50,7 @@ func _outside(s: GameSession, at: Vector2, minute: int) -> void:
 
 
 func _camper(s: GameSession, kind: String, size: int) -> void:
-	var p := s.park.spawn(kind, size, GateCamp.PAD, 1)
+	var p := s.park.visitors.spawn(kind, size, GateCamp.PAD, 1)
 	s.gate_camp.pitch(p)
 	p["state"] = "camp"
 	p["legs"] = []
