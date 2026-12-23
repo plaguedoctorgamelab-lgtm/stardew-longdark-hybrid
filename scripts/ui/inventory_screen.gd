@@ -286,7 +286,7 @@ static func item_chips(s: GameSession, item: String, with_sell: bool = true) -> 
 			out.append(Sheet.chip(Sheet.pick(["icon_warmth"]), c.text("fx_warmth_worn", {"n": wr}), "good"))
 	var row := c.row("items", item)
 	if with_sell and int(row.get("sell", 0)) > 0:
-		out.append(Sheet.chip(Sheet.pick(["icon_coin"]), c.text("fx_sells", {"gold": int(row["sell"])})))
+		out.append(Sheet.money(int(row["sell"]), c.text("fx_sells")))
 	return out
 
 
@@ -325,8 +325,8 @@ func _idle_strip() -> void:
 	_strip_name.text = c.text("ui_pack_park")
 	_strip_kind.text = c.text("ui_pack_date", {"day": ck.day, "season": c.text("season_" + ck.season_name()), "year": ck.year}).to_upper()
 	_clear_chips()
-	_strip_chips.add_child(Sheet.chip(Sheet.pick(["icon_coin"]), c.text("ui_pack_wallet", {"gold": _thousands(session.park.money.wallet)})))
-	_strip_chips.add_child(Sheet.chip(Sheet.pick(["icon_coins_up"]), c.text("ui_pack_earned", {"gold": _thousands(session.park.money.earned)})))
+	_strip_chips.add_child(Sheet.money(session.park.money.wallet, c.text("ui_pack_wallet")))
+	_strip_chips.add_child(Sheet.money(session.park.money.earned, c.text("ui_pack_earned"), "", "icon_coins_up"))
 	_strip_line.text = c.text("ui_strip_point")
 	_place_strip()
 
@@ -563,15 +563,6 @@ func refresh() -> void:
 	if _strip_idle:
 		_idle_strip()
 	queue_redraw()
-
-
-static func _thousands(n: int) -> String:
-	var s := str(absi(n))
-	var out := ""
-	while s.length() > 3:
-		out = "," + s.substr(s.length() - 3) + out
-		s = s.substr(0, s.length() - 3)
-	return ("-" if n < 0 else "") + s + out
 
 
 func _fill(buttons: Array[Button], inv: Inventory, is_pack: bool) -> void:

@@ -128,10 +128,39 @@ func text(id: String, args: Dictionary = {}) -> String:
 	if not d.has(id):
 		push_error("Content: no text '%s'" % id)
 		return id
-	var s: String = d[id]["text"]
+	var s: String = _with_coins(str(d[id]["text"]), args)
 	if s.contains("{ranger") or s.contains("{park"):
 		return _one_the(s.format(globals.merged(args)))
 	return _one_the(s.format(args)) if not args.is_empty() else s
+
+
+## Money in words, the one way it is written (D13, O6a): "1 coin", "4,750 coins".
+func coins(n: int) -> String:
+	return text("coins_one" if absi(n) == 1 else "coins_many", {"n": thousands(n)})
+
+
+const GROUP := 3   # digits between commas
+
+
+## A number as money shows it: 4750 is "4,750".
+static func thousands(n: int) -> String:
+	var s := str(absi(n))
+	var out := ""
+	while s.length() > GROUP:
+		out = "," + s.substr(s.length() - GROUP) + out
+		s = s.substr(0, s.length() - GROUP)
+	return ("-" if n < 0 else "") + s + out
+
+
+## A row asks for money by its number's name and "_coins": "{price_coins}"
+## is the price in words.
+func _with_coins(s: String, args: Dictionary) -> String:
+	if s.contains("_coins}"):
+		for k: Variant in args:
+			var field := "{%s_coins}" % k
+			if s.contains(field):
+				s = s.replace(field, coins(int(args[k])))
+	return s
 
 
 ## "the {name}" with a name that brings its own "The" (The Hum Stones) says

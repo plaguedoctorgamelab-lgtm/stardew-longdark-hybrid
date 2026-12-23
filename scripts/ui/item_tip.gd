@@ -100,7 +100,7 @@ static func lines_for(s: GameSession, item: String) -> PackedStringArray:
 		out.append(c.text("tip_worn_as", {"slot": c.text("ui_ranger_slot_" + slot).to_lower()}))
 	var row := c.row("items", item)
 	if int(row.get("sell", 0)) > 0:
-		out.append(c.text("tip_sells_for", {"gold": int(row["sell"])}))
+		out.append(c.text("tip_sells_for", {"price": int(row["sell"])}))
 	return out
 
 

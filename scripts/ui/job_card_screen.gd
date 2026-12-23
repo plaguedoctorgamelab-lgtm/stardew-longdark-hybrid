@@ -82,8 +82,8 @@ func setup(s: GameSession) -> void:
 	_title = Label.new()
 	_title.position = TITLE_AT
 	_title.size = Vector2(TITLE_W, 12)
-	_title.clip_text = true
-	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.add_theme_constant_override("line_spacing", -2)
 	_title.add_theme_font_size_override("font_size", 8)
 	_panel.add_child(_title)
 	_stamp = Control.new()
@@ -184,10 +184,12 @@ func _layout_season() -> void:
 		for n: Control in [_lines, _title, _close_hint]:
 			if n.get_parent() != _panel:
 				n.reparent(_panel)
-		_lines.position = LINES_AT
+		# A long name takes a second line and the rewards start lower (O6a).
+		var more := (_title.get_line_count() - 1) * (_title.get_line_height() - 2)
+		_lines.position = LINES_AT + Vector2(0, more)
 		_lines.custom_minimum_size = Vector2(LINES_W, 0)
 		_title.position = TITLE_AT
-		_title.size = Vector2(TITLE_W, 12)
+		_title.size = Vector2(TITLE_W, 12 + more)
 		_close_hint.position = Vector2(LINES_AT.x, _panel.size.y + 2)
 		_close_hint.add_theme_color_override("font_color", KitStyle.TEXT_LIGHT)
 

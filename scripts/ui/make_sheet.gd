@@ -306,8 +306,7 @@ func handle(event: InputEvent) -> bool:
 		i = clampi(i + (1 if event.is_action_pressed("move_down") else -1), 0, ids.size() - 1)
 		selected = ids[i]
 		refresh()
-		if _cards.has(selected):
-			list_scroll.ensure_control_visible.call_deferred(_cards[selected])
+		Sheet.show_chosen(list_scroll, func() -> Variant: return _cards.get(selected))
 		return true
 	if event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
 		make(1)

@@ -98,7 +98,7 @@
   },
   {
    "id": "paid",
-   "text": "That's 10g, ranger. Pay on your way out."
+   "text": "That's 10 coins, ranger. Pay on your way out."
   },
   {
    "id": "already",
@@ -110,7 +110,7 @@
   },
   {
    "id": "offer",
-   "text": "\"A reading? 10g. Three cards: the sky, the path, the heart.\""
+   "text": "\"A reading? 10 coins. Three cards: the sky, the path, the heart.\""
   }
  ]
 }

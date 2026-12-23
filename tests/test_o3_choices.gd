@@ -129,7 +129,7 @@ func test_lists_reach_their_owners(t: TestCase) -> void:
 	t.equal(s.answer_list("buy:grocery", "back"), "shop:grocery", "Back from buying is the shop's menu")
 	t.equal(s.answer_list("home", "back"), "shop:carpentry", "Back from the home menu is the carpenter's")
 	t.equal(s.answer_list("catalog", ""), "", "no pick, nothing")
-	t.check(s.list_title("shop:grocery").contains("%dg" % s.park.money.wallet), "a shop's title shows the wallet")
+	t.check(s.list_title("shop:grocery").contains(s.content.coins(s.park.money.wallet)), "a shop's title shows the wallet")
 	t.check(not s.list_options("shop:grocery").is_empty(), "a shop's menu has options")
 	t.check(s.list_title("staff") != "", "the staff board has a title")
 

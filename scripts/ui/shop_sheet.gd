@@ -132,7 +132,7 @@ func _choose(item: String) -> void:
 
 
 func _price_chip(n: int, wallet_ok: bool) -> Control:
-	return Sheet.chip(pick(["icon_coin"]), str(n), "" if wallet_ok else "bad")
+	return Sheet.money(n, "{n}", "" if wallet_ok else "bad")
 
 
 func _buy() -> void:
@@ -171,7 +171,7 @@ func _buy() -> void:
 			break
 	if bool(chosen["late"]):
 		detail.add_child(Sheet.chip(pick(["icon_time"]), str(chosen["when"]) if str(chosen["when"]) != "" else c.text("shop_sold_out_today"), "bad"))
-	detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
+	detail.add_child(Sheet.money(wallet, c.text("shop_you_have")))
 	# 0.10.7 (tracker #85): say so here when the backpack can't take it.
 	var room := session.wardrobe.is_clothing(item) or session.backpack.room_for(item) >= int(chosen["count"])
 	# More Food: food with a full pack goes up to the station's pantry.
@@ -210,7 +210,7 @@ func _sell() -> void:
 		if item == selected:
 			chosen = g
 	var item := str(chosen["item"])
-	var chips: Array[Control] = [Sheet.chip(pick(["icon_coins_up", "icon_coin"]), c.text("shop_pays", {"n": int(chosen["price"])}), "good")]
+	var chips: Array[Control] = [Sheet.money(int(chosen["price"]), c.text("shop_pays"), "good", "icon_coins_up")]
 	chips.append(Sheet.chip(pick(["icon_carry"]), c.text("shop_in_pack", {"n": int(chosen["n"])})))
 	detail.add_child(header(_icon(item), c.item_name(item), chips))
 	if not here:
@@ -330,11 +330,11 @@ func _catalog() -> void:
 				chosen = g
 		var chips: Array[Control] = [_price_chip(int(chosen["price"]), bool(chosen["ok"])), Sheet.chip(pick(["icon_time"]), c.text("cat_here_at_six"))]
 		detail.add_child(header(str(chosen["icon"]), str(chosen["name"]) + (" ×%d" % int(chosen["count"]) if int(chosen["count"]) > 1 else ""), chips))
-		detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("shop_you_have", {"n": wallet})))
+		detail.add_child(Sheet.money(wallet, c.text("shop_you_have")))
 		var oid := str(chosen["id"])
 		var fee := send_fee(oid)
 		if fee > 0:
-			detail.add_child(Sheet.chip(pick(["icon_coin"]), c.text("cat_site_fee", {"n": fee})))
+			detail.add_child(Sheet.money(fee, c.text("cat_site_fee")))
 		var cost := int(chosen["price"]) + fee
 		add_stamp(pick(["verb_buy"]), c.text("cat_order_for", {"n": cost}), "X", bool(chosen["ok"]) and session.park.money.can_afford(cost), func() -> void: _do_order(oid))
 	# Mark, 17 Dec: where orders go, once a site is found (the station's

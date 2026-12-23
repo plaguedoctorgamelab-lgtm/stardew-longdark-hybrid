@@ -37,6 +37,10 @@ ratchet only ever tightens.
 
   (load_fallbacks is a fixed zero since O5 piece s3, place_fields since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
   O4c piece c3: not ratchets.)
+  D13  money_words     money called "gold" or "g" ("40 gold", "{n}g", "%dg", "$%d"),
+                       in the words of any content table or in a script: a
+                       fixed zero since O6a. A row says "{n_coins}" and the
+                       text function writes "40 coins"
   O3   session_size     game_session.gd stays under 1,500 lines with no function
                        over 60 (O3c piece c2): not a ratchet, a fixed limit
 
@@ -262,6 +266,41 @@ def func_lengths(text):
     return out
 
 
+# "gold" as a colour is fine: these are the rows that mean it (or a heart of gold).
+GOLD_COLOUR = {"item_feather_magic_owl", "item_desc_feather_magic_owl", "yr_wisp_arrived", "tf_summer_eve_sol", "ta_wren_p_bev_82", "hb_ta_hester_creek_0", "morning.content.10", "rare.sit_water.2"}
+MONEY_WORDS = re.compile(r"(?:\d|\}|%d) ?g\b|\$(?:\d|\{|%d)|(?:\d|\}|%d|\b[Tt]en) gold\b")
+ANY_GOLD = re.compile(r"\bgold\b", re.I)
+
+
+def money_words():
+    """Every line that calls money gold or g: [where: words]."""
+    out = []
+
+    def walk(v, where, row, key):
+        if isinstance(v, str):
+            if key != "note" and not key.startswith("_") and (MONEY_WORDS.search(v) or (row not in GOLD_COLOUR and " " in v and ANY_GOLD.search(v))):
+                out.append("%s %s: %s" % (where, row, v[:70].replace("\n", " ")))
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, where, str(v.get("id", row)), k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, where, row, key)
+
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "content", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            walk(json.load(f).get("rows", []), os.path.basename(path), "", "")
+    for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "**", "*.gd"), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        if rel.startswith("scripts/debug/"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            for no, raw in enumerate(f, 1):
+                if any(MONEY_WORDS.search(t) for t in split_line(raw)[1]):
+                    out.append("%s:%d" % (rel, no))
+    return out
+
+
 def session_size(path=SESSION):
     """What breaks O3c's limits on GameSession: too many lines, or a long function."""
     with open(path, encoding="utf-8") as f:
@@ -288,6 +327,9 @@ def self_test():
     want = {"owner_writes": [3], "foreign_emit": [4], "words_in_code": [5], "numbers_in_code": [6], "names_in_code": [12], "place_fields": [14, 16], "load_fallbacks": [19, 22, 23, 28, 30]}
     if lines != want:
         print("rule scans self-test FAILED: found %s, wanted %s" % (lines, want))
+        return False
+    if not all(MONEY_WORDS.search(x) for x in ("40 gold", "{n}g", "$%d", "%dg", "Ten gold")) or MONEY_WORDS.search("{n_coins} for 3 good logs"):
+        print("rule scans self-test FAILED: the money words check")
         return False
     long_body = "func a() -> void:\n" + "\tpass\n" * SESSION_MAX_FUNC + "\n\nfunc b() -> void:\n\tpass\n"
     big = os.path.join(d, "session.gd")
@@ -343,6 +385,11 @@ def main():
     writes = where["owner_writes"]
     if writes:
         print("rule scans FAILED: D1 is at zero since O3c c4, and a system writes another system's field (call a function of the field's owner):\n  " + "\n  ".join(writes[:10]))
+        return 1
+    # Money is coins (D13), one way of saying it since O6a: a fixed zero.
+    gold = money_words()
+    if gold:
+        print("rule scans FAILED: %d line(s) call money gold or g (D13: money is coins; write {n_coins} in the row):\n  " % len(gold) + "\n  ".join(gold[:80]))
         return 1
     # Names in code reached zero in O4c piece c3: a fixed limit too.
     named = where["names_in_code"]

@@ -72,7 +72,7 @@ func test_ledger_matches_wallet(t: TestCase) -> void:
 
 func test_wallet_on_screen(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.equal(s.content.text("hud_money", {"n": s.park.money.wallet}), "500 gold", "the wallet reads 500 gold")
+	t.equal(s.content.coins(s.park.money.wallet), "500 coins", "the wallet reads 500 coins")
 
 
 # --- the trail network -------------------------------------------------------------

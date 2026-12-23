@@ -149,7 +149,7 @@ func _interact_festival() -> bool:
 				g.ask_choice(str(a["kind"]), str(a["title"]), a["options"])
 			return true
 		"stall":
-			g.ask_list("fstall", content.text("fest_stall_title") + "  ·  %dg" % g.park.money.wallet, g.festivals.stall_options())
+			g.ask_list("fstall", content.text("fest_stall_title") + "  ·  " + g.content.coins(g.park.money.wallet), g.festivals.stall_options())
 			return true
 		"supper":
 			g.show_note(g.festivals.supper())
@@ -305,7 +305,7 @@ func register_answers() -> void:
 	var cf := g.confirms
 	var c := g.choices
 	var l := g.lists
-	var wallet := func() -> String: return "  ·  %dg" % g.park.money.wallet
+	var wallet := func() -> String: return "  ·  " + g.content.coins(g.park.money.wallet)
 	cf.add("yr_answer", "year", func(_q: Dictionary, yes: bool) -> void: g.year.answer_light(yes))
 	cf.add("fest_leave", "festivals", func(_q: Dictionary, yes: bool) -> void:
 		if yes:

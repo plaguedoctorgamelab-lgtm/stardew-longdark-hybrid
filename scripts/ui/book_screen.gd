@@ -174,8 +174,8 @@ func _park() -> void:
 	var lines := VBoxContainer.new()
 	lines.position = Vector2(0, 50)
 	lines.add_theme_constant_override("separation", 1)
-	lines.add_child(Sheet.chip(pick(["icon_coin"]), c.text("ui_pack_wallet", {"gold": InventoryScreen._thousands(p.money.wallet)})))
-	lines.add_child(Sheet.chip(pick(["icon_coins_up"]), c.text("ui_pack_earned", {"gold": InventoryScreen._thousands(p.money.earned)})))
+	lines.add_child(Sheet.money(p.money.wallet, c.text("ui_pack_wallet")))
+	lines.add_child(Sheet.money(p.money.earned, c.text("ui_pack_earned"), "", "icon_coins_up"))
 	card.add_child(lines)
 	var left := VBoxContainer.new()
 	left.add_child(card)
@@ -273,7 +273,7 @@ func _ledger() -> void:
 	var wd := p.week_day()
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
-	top.add_child(Sheet.chip(pick(["icon_coin"]), c.text("ledger_wallet", {"n": p.money.wallet})))
+	top.add_child(Sheet.money(p.money.wallet, c.text("ui_pack_wallet")))
 	# The week as stacks of coins: one for each day so far.
 	var bars := Control.new()
 	bars.custom_minimum_size = Vector2(110, 36)
@@ -311,11 +311,11 @@ func _ledger() -> void:
 			if v == 0:
 				continue
 			sum += v
-			fl.add_child(Sheet.chip(pick(["icon_coins_up"] if v > 0 else ["icon_coins_down"]), "%s %s%d" % [c.text(r["name"]), "+" if v > 0 else "-", absi(v)], "good" if v > 0 else "bad"))
+			fl.add_child(Sheet.money(absi(v), c.text(r["name"]) + (" +{n}" if v > 0 else " -{n}"), "good" if v > 0 else "bad", "icon_coins_up" if v > 0 else "icon_coins_down"))
 		if fl.get_child_count() == 0:
 			fl.add_child(text(c.text("ledger_none"), 7, Color(KitStyle.TEXT_DARK, 0.7), 200))
 		else:
-			fl.add_child(Sheet.chip(pick(["icon_coin"]), c.text("ledger_total", {"sign": "+" if sum >= 0 else "-", "n": absi(sum)})))
+			fl.add_child(Sheet.money(absi(sum), c.text("ledger_total_tag", {"sign": "+" if sum >= 0 else "-", "n": "{n}"})))
 		_full_box.add_child(fl)
 
 

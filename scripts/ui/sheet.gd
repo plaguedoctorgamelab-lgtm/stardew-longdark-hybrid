@@ -16,6 +16,8 @@ signal closed
 const FRAME := Rect2(12, 6, 456, 258)
 const PAPER := Rect2(42, 44, 396, 192)      # inside the frame's border
 const LIST_W := 112.0
+const CARD_WORDS_W := 74.0   # a card's words, right of its picture
+const CHIP_END := 14.0       # the sprig at each end of ui_chip
 const DETAIL_X := PAPER.position.x + LIST_W + 8.0
 const DETAIL_W := PAPER.end.x - DETAIL_X - 4.0
 const CLIP_AT := Vector2(232, 14)           # the clip's middle, for a sheet's picture
@@ -224,21 +226,51 @@ func card(picture: String, name: String, foot: Control, chosen: bool, on_choose:
 		if dim:
 			pic.modulate = Color(1, 1, 1, 0.5)
 		p.add_child(pic)
-	var l := Label.new()
-	l.text = name
-	l.position = Vector2(24, 0)
-	l.size = Vector2(LIST_W - 36, 12)
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.add_theme_font_size_override("font_size", 7)
-	l.add_theme_color_override("font_color", Color(KitStyle.TEXT_DARK, 0.6) if dim else KitStyle.TEXT_DARK)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_child(l)
+	var words := words_in(p, Vector2(24, 0), CARD_WORDS_W)
+	words.add_child(tile_words(name, 7, Color(KitStyle.TEXT_DARK, 0.6) if dim else KitStyle.TEXT_DARK, CARD_WORDS_W))
 	if foot != null:
-		foot.position = Vector2(24, 13)
-		_ignore_mouse(foot)
-		p.add_child(foot)
+		words.add_child(foot)
+	_ignore_mouse(words)
 	return p
+
+
+## The column of words in a tile, card or button. A long name goes on to a
+## second line and the tile grows to hold it (O6a): nothing runs past an edge.
+static func words_in(tile_: Control, at: Vector2, w: float) -> VBoxContainer:
+	var least := tile_.custom_minimum_size.y
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	v.position = at
+	v.custom_minimum_size = Vector2(w, 0)
+	v.minimum_size_changed.connect(func() -> void:
+		tile_.custom_minimum_size.y = maxf(least, at.y + v.get_combined_minimum_size().y + 2))
+	tile_.add_child(v)
+	return v
+
+
+## Scrolls a list to its chosen card, once the cards have grown to hold
+## their names (a frame or two after the list is built).
+static func show_chosen(scroll: ScrollContainer, card_of: Callable) -> void:
+	for i in 2:
+		await scroll.get_tree().process_frame
+		if not is_instance_valid(scroll) or not scroll.is_inside_tree():
+			return
+	var chosen: Variant = card_of.call()
+	if is_instance_valid(chosen):
+		scroll.ensure_control_visible(chosen as Control)
+
+
+## Words that wrap at `w`, for words_in.
+static func tile_words(t: String, sz: int, col: Color, w: float) -> Label:
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", sz)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_constant_override("line_spacing", -2)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(w, 0)
+	l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	l.text = t
+	return l
 
 
 ## A small dot and a word or two: green when ready, grey when not.
@@ -398,9 +430,13 @@ static func chip(icon: String, t: String, tone: String = "") -> Control:
 	pc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	pc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if Art.has_picture("ui_chip") and tone == "":
+		# The sprig at each end of his tag is kept whole, and the
+		# words stay off the one at the right (#183).
 		var cb := sb("ui_chip", 5, 0)
-		cb.content_margin_left = 9
-		cb.content_margin_right = 7
+		cb.texture_margin_left = CHIP_END
+		cb.texture_margin_right = CHIP_END
+		cb.content_margin_left = 8   # the picture may cover the left one
+		cb.content_margin_right = CHIP_END + 1
 		cb.content_margin_top = 2
 		cb.content_margin_bottom = 2
 		pc.add_theme_stylebox_override("panel", cb)
@@ -429,6 +465,12 @@ static func chip(icon: String, t: String, tone: String = "") -> Control:
 	h.add_child(l)
 	pc.add_child(h)
 	return pc
+
+
+## The money tag, the one way a sheet shows money (O6a, D13): a coin and the
+## number. `words` may put a word by it ("Funds: {n}").
+static func money(n: int, words: String = "{n}", tone: String = "", icon: String = "icon_coin") -> Control:
+	return chip(pick([icon, "icon_coin"]), words.format({"n": ContentDB.thousands(n)}), tone)
 
 
 # --- stamps and keys -----------------------------------------------------------------

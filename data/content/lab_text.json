@@ -68,7 +68,7 @@
   },
   {
    "id": "lab_ran_days",
-   "text": "Ran %d days: wallet %dg to %dg (lowest %dg), %d parties now in the park, %d badgers, %d litter, %d cards waiting, %d letters.",
+   "text": "Ran %d days: wallet %d to %d coins (lowest %d), %d parties now in the park, %d badgers, %d litter, %d cards waiting, %d letters.",
    "where": "game_session.gd"
   },
   {

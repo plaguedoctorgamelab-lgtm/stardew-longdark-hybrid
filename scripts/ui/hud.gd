@@ -135,7 +135,10 @@ func setup(s: GameSession, theme: Theme) -> void:
 	mbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mbox.add_theme_stylebox_override("panel", KitStyle.patch())
 	root.add_child(mbox)
-	money_label = _label(Vector2(404, 42 if art_sign else 37))
+	# The wallet, a coin and the number (O6a).
+	if Art.has_picture("icon_coin"):
+		root.add_child(Sheet._pic("icon_coin", Vector2(403, 44 if art_sign else 38), Vector2(10, 10)))
+	money_label = _label(Vector2(416, 42 if art_sign else 37))
 	money_label.add_theme_color_override("font_color", KitStyle.GOLD)
 	moon_icon = TextureRect.new()
 	moon_icon.position = Vector2(445, 20 if art_sign else 16)
@@ -427,7 +430,7 @@ func _process(delta: float) -> void:
 		var pic := "face_ranger_" + session.wellbeing.face
 		if Art.has_picture(pic):
 			face.texture_normal = Art.texture(pic)
-	money_label.text = session.content.text("hud_money", {"n": session.park.money.wallet})
+	money_label.text = ContentDB.thousands(session.park.money.wallet)
 	weather_icon.texture = Art.texture(session.weather_icon())
 	# Phase 5b: the moon's phase beside the clock at night.
 	var night := Daylight.is_night(session.tuning, c.season_name(), c.minute)

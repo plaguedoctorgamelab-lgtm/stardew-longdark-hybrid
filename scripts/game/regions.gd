@@ -649,10 +649,10 @@ func morning() -> void:
 		if amount <= 0:
 			continue
 		total += amount
-		parts.append("%s $%d" % [_t(str(r["name"])), amount])
+		parts.append("%s %s" % [_t(str(r["name"])), content.coins(amount)])
 		g.park.money.earn(g.park.today(), str((r["earn"] as Dictionary)["source"]), amount)
 	if total > 0:
-		g.tell(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
+		g.tell(_t("far_earned", {"money": total, "list": ", ".join(parts)}))
 	_supply_drop()
 
 

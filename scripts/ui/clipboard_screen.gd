@@ -287,32 +287,23 @@ func _card(k: String) -> Control:
 	icon.position = Vector2(3, 3)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(icon)
-	var name := Label.new()
-	name.text = d["name"]
-	name.position = Vector2(19, 1)
-	name.size = Vector2(LIST_W - 32 - 7 * _card_marks(k, st).size(), 14)
-	name.clip_text = true
-	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name.add_theme_font_size_override("font_size", 7)
-	# A long name gets a smaller hand and two lines, never cut off (0.7.19).
-	if name.get_theme_font("font").get_string_size(str(d["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x > name.size.x:
-		name.add_theme_font_size_override("font_size", 6)
-		name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		name.position.y = -1
-		name.size.y = 15
-	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_child(name)
+	# A long name goes on to a second line and the card grows (O6a).
+	var words := Sheet.words_in(p, Vector2(19, 1), LIST_W - 32)
+	words.add_child(Sheet.tile_words(str(d["name"]), 7, KitStyle.TEXT_DARK, LIST_W - 32 - 7 * _card_marks(k, st).size()))
+	var foot := Control.new()
+	foot.custom_minimum_size = Vector2(LIST_W - 32, 9)
+	words.add_child(foot)
 	var total := (d["steps"] as Array).size()
 	var done := jb.steps_done_count(k)
-	var bar := _bar(float(done) / float(maxi(1, total)), Vector2(19, 15), Vector2(LIST_W - 52, 5))
-	p.add_child(bar)
+	var bar := _bar(float(done) / float(maxi(1, total)), Vector2(0, 2), Vector2(LIST_W - 52, 5))
+	foot.add_child(bar)
 	var cnt := Label.new()
 	cnt.text = "%d/%d" % [done, total]
-	cnt.position = Vector2(LIST_W - 31, 10)
+	cnt.position = Vector2(LIST_W - 50, -2)
 	cnt.add_theme_font_size_override("font_size", 6)
 	cnt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_child(cnt)
+	foot.add_child(cnt)
+	Sheet._ignore_mouse(words)
 	var x := LIST_W - 19.0
 	for mark: String in _card_marks(k, st):
 		var m := TextureRect.new()
@@ -511,27 +502,14 @@ func _item_tile(k: String, item: String, n: int, handy: bool) -> Control:
 	icon.position = Vector2(2, 2)
 	icon.modulate = Color(1, 1, 1, 0.6) if handy else Color.WHITE
 	p.add_child(icon)
-	var l := Label.new()
+	var words := Sheet.words_in(p, Vector2(17, 0), 60)
 	var count := "" if handy else " " + session.content.text("jt_have_need", {"have": mini(have, n), "need": n})
-	l.text = session.content.item_name(item) + count
-	l.position = Vector2(17, 0)
-	l.size = Vector2(62, 10)
-	l.clip_text = true
-	l.add_theme_font_size_override("font_size", 6)
-	l.add_theme_color_override("font_color", Color(0.45, 0.45, 0.45) if handy else (KitStyle.LEAF if have >= n else KitStyle.TEXT_DARK))
-	p.add_child(l)
+	words.add_child(Sheet.tile_words(session.content.item_name(item) + count, 6, Color(0.45, 0.45, 0.45) if handy else (KitStyle.LEAF if have >= n else KitStyle.TEXT_DARK), 60))
 	var where := "" if have >= n else jb.where_to_get(k, item)
 	if handy:
 		where = session.content.text("jt_handy") + ("" if have > 0 else " " + session.guide.where_to_get(item))
-	var wl := Label.new()
-	wl.text = where
-	wl.position = Vector2(17, 8)
-	wl.size = Vector2(62, 18)
-	wl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	wl.add_theme_font_size_override("font_size", 5)
-	wl.add_theme_color_override("font_color", Color(0.4, 0.33, 0.28))
-	wl.clip_text = true
-	p.add_child(wl)
+	if where != "":
+		words.add_child(Sheet.tile_words(where, 5, Color(0.4, 0.33, 0.28), 60))
 	return p
 
 
@@ -651,14 +629,7 @@ func _reward_tile(icon_name: String, text: String) -> Control:
 		icon.size = Vector2(14, 14)
 		icon.position = Vector2(2, 4)
 		p.add_child(icon)
-	var l := Label.new()
-	l.text = text
-	l.position = Vector2(17, 1)
-	l.size = Vector2(62, 20)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.clip_text = true
-	l.add_theme_font_size_override("font_size", 6)
-	p.add_child(l)
+	Sheet.words_in(p, Vector2(17, 1), 60).add_child(Sheet.tile_words(text, 6, KitStyle.TEXT_DARK, 60))
 	return p
 
 
@@ -683,7 +654,7 @@ func handle(event: InputEvent) -> bool:
 		i = clampi(i + (1 if event.is_action_pressed("move_down") else -1), 0, keys.size() - 1)
 		selected = keys[i]
 		refresh()
-		_scroll_to_selected.call_deferred()
+		_scroll_to_selected()
 		return true
 	if event.is_action_pressed("pin_job"):
 		if selected != "" and session.jobs.is_active(selected):
@@ -705,8 +676,7 @@ func handle(event: InputEvent) -> bool:
 
 
 func _scroll_to_selected() -> void:
-	if _cards.has(selected):
-		_list_scroll.ensure_control_visible(_cards[selected])
+	Sheet.show_chosen(_list_scroll, func() -> Variant: return _cards.get(selected))
 
 
 func _show_on_map() -> void:

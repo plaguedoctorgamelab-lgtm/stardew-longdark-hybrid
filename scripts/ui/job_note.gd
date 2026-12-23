@@ -10,6 +10,7 @@ extends Control
 signal note_clicked(key: String)
 
 const NOTE_SIZE := Vector2(132, 26)
+const STEP_Y := 13.0
 const TOAST_ICON_X := 7.0      # past the toast flag's ragged left edge
 const TOAST_MOST_W := 230.0
 
@@ -58,6 +59,10 @@ func setup(s: GameSession) -> void:
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.add_child(_icon)
 	_name = _label(Vector2(19, 2), 7, KitStyle.TEXT_DARK)
+	_name.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_name.clip_text = false
+	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_name.add_theme_constant_override("line_spacing", -2)
 	var pin := TextureRect.new()
 	pin.texture = Art.texture("mark_pin")
 	pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -66,7 +71,7 @@ func setup(s: GameSession) -> void:
 	pin.position = Vector2(NOTE_SIZE.x - 11, -3)
 	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.add_child(pin)
-	_step = _label(Vector2(8, 13), 6, Color8(52, 60, 110))
+	_step = _label(Vector2(8, STEP_Y), 6, Color8(52, 60, 110))
 	_bubble = TextureRect.new()
 	_bubble.texture = Art.texture("mark_bubble")
 	_bubble.size = Vector2(12, 12)
@@ -89,13 +94,13 @@ func setup(s: GameSession) -> void:
 func _label(pos: Vector2, sz: int, col: Color) -> Label:
 	var l := Label.new()
 	l.position = pos
-	l.size = Vector2(NOTE_SIZE.x - pos.x - 12, 10)
 	l.clip_text = true
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.add_theme_font_size_override("font_size", sz)
 	l.add_theme_color_override("font_color", col)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.add_child(l)
+	l.size = Vector2(NOTE_SIZE.x - pos.x - 12, 10)   # last: sized by its small print
 	return l
 
 
@@ -119,7 +124,7 @@ func _process(delta: float) -> void:
 			if not live.has(id):
 				(_panels[id] as Panel).queue_free()
 				_panels.erase(id)
-	var y := (_note.position.y + NOTE_SIZE.y + 3) if _note.visible else 3.0
+	var y := (_note.position.y + _note.size.y + 3) if _note.visible else 3.0
 	for e: Dictionary in feed.shown:
 		var p: Panel = _panels.get(int(e["id"]))
 		if p == null:
@@ -178,6 +183,18 @@ func _make_toast(icon: String, _color: Color, text: String) -> Panel:
 	return p
 
 
+## The name on the note. A long one takes a second line, and the step and
+## the note's edge move down to make room (O6a).
+func _say_name(words: String) -> void:
+	if _name.text == words:
+		return
+	_name.text = words
+	var more := (_name.get_line_count() - 1) * (_name.get_line_height() - 2)
+	_name.size.y = 10 + more
+	_step.position.y = STEP_Y + more
+	_note.size.y = NOTE_SIZE.y + more
+
+
 ## The note follows the pinning rules: the pinned job, else the one last
 ## worked on, else how many are waiting; with none, "Nothing on the
 ## clipboard" for a moment each morning.
@@ -203,7 +220,7 @@ func _update_note(delta: float) -> void:
 		var d := jb.def(k)
 		_note.visible = true
 		_icon.texture = Art.texture(jb.type_row(k)["icon"])
-		_name.text = d["name"]
+		_say_name(str(d["name"]))
 		var i := jb.next_step(k)
 		var step := ""
 		if i >= 0:
@@ -217,13 +234,13 @@ func _update_note(delta: float) -> void:
 	_icon.texture = Art.texture("job_kind_note")
 	if n > 0:
 		_note.visible = true
-		_name.text = c.text("jt_waiting_one") if n == 1 else c.text("jt_waiting", {"n": n})
+		_say_name(c.text("jt_waiting_one") if n == 1 else c.text("jt_waiting", {"n": n}))
 		_step.text = ""
 		return
 	if _morning_time > 0.0:
 		_morning_time -= delta
 		_note.visible = true
-		_name.text = c.text("jt_nothing")
+		_say_name(c.text("jt_nothing"))
 		_step.text = ""
 		return
 	_note.visible = false

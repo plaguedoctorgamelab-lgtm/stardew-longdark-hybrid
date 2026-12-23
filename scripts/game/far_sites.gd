@@ -920,11 +920,11 @@ func _find_lost(by_wisps: bool) -> void:
 	var tip := tuning.integer("far_sites.lost_tip")
 	g.park.money.earn(g.park.today(), "tips", tip)
 	if by_wisps:
-		g.tell(_t("far_lost_wisps", {"place": _t(str(content.row("sites", str(lost["place"]))["name"])), "money": "$%d" % tip}))
+		g.tell(_t("far_lost_wisps", {"place": _t(str(content.row("sites", str(lost["place"]))["name"])), "money": tip}))
 	else:
 		g.show_note(_t("far_lost_here") + "
 
-" + _t("far_lost_found", {"money": "$%d" % tip}))
+" + _t("far_lost_found", {"money": tip}))
 	lost = {}
 	changed.emit()
 
@@ -1106,10 +1106,10 @@ func morning() -> void:
 		if amount <= 0:
 			continue
 		total += amount
-		parts.append("%s $%d" % [_t(str(r["name"])), amount])
+		parts.append("%s %s" % [_t(str(r["name"])), content.coins(amount)])
 		g.park.money.earn(g.park.today(), str((e as Dictionary)["source"]), amount)
 	if total > 0:
-		g.tell(_t("far_earned", {"money": "$%d" % total, "list": ", ".join(parts)}))
+		g.tell(_t("far_earned", {"money": total, "list": ", ".join(parts)}))
 
 
 ## What a site (or a new piece) earned on a day.

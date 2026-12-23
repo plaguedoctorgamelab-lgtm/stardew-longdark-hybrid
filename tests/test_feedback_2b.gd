@@ -7,7 +7,7 @@ extends RefCounted
 
 func test_money_reads_gold(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.equal(s.content.text("hud_money", {"n": 500}), "500 gold", "the wallet reads in gold")
+	t.equal(s.content.coins(500), "500 coins", "the wallet reads in coins")
 	for r: Dictionary in s.content.rows("text"):
 		t.check(not str(r["text"]).contains("$"), "no dollar sign in %s" % r["id"])
 

@@ -421,7 +421,7 @@ func register_actions(a: Actions) -> void:
 func register_answers() -> void:
 	var c := g.choices
 	var l := g.lists
-	var wallet := func() -> String: return "  ·  %dg" % g.park.money.wallet
+	var wallet := func() -> String: return "  ·  " + g.content.coins(g.park.money.wallet)
 	c.add("oldmaps", "archive", func(_q: Dictionary, o: String) -> void:
 		if o.begins_with("oldmap:"):
 			g.tell(g.archive.study(o.substr(7))))

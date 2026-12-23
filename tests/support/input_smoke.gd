@@ -91,7 +91,7 @@ func _run() -> void:
 	_check(main.book_screen.visible, "B opens the book")
 	await _tap("book")
 	_check(not main.book_screen.visible, "B closes the book")
-	_check(main.hud.money_label.text == "500 gold", "the wallet shows 500 gold")
+	_check(main.hud.money_label.text == "500", "the wallet shows a coin and 500")
 	await _tap("slot_2")
 	_check(s.selected_item() == "lantern", "2 holds the lantern")
 	await _tap("debug_panel")

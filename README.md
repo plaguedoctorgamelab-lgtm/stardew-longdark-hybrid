@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.60 (23 December 2026): coins you can read (M2 piece 3, O6a, #183)
+
+- Money is coins everywhere (D13). On screens it is a coin and a number, "4,750"; in sentences it is "1 coin" or "4,750 coins", the townsfolk's lines too. "Gold", "g" and "$" are gone. No price, wage or reward changed.
+- The tag round a number is wide enough that Mark's sprig no longer covers the last digit: the pack, shops, the catalog, the Ranger's Log.
+- Long names go on to a second line and the card or tile grows to hold them: shop goods, the crafting list, jobs on the clipboard, rewards, items needed, trail travel, the pinned job's note and the finished card.
+- Going down a long list with S or W keeps the chosen job or recipe in view.
+- The words had run past their tiles because each was sized before it got its small print. They are measured on the real screens now, by `tests/test_o6_coins.gd`.
+- A new rule scan fails if any line calls money gold or g.
+- A job finished before this build keeps the words saved with it ("40 gold") on the clipboard's Done page.
+
 ### 0.11.59 (22 December 2026): the magical firsts (M2 piece 2, #193)
 
 - The first time something truly strange happens, a short scene plays before the finishing card or the "new sketch" message: a few seconds, one line, any key to go on. There are seven in a first spring, among them the last stone and the first look at Gord. Each plays once in a game. One still waiting when you quit plays when you come back.

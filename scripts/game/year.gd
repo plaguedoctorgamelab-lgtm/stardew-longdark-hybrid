@@ -722,7 +722,7 @@ func town_interact(pos: Vector2) -> bool:
 				g.tell(_t("town_postcards"))
 			"saturday":
 				if saturday_stall_open():
-					g.ask_list("yr_stall", _t("town_saturday_title") + "  ·  %dg" % g.park.money.wallet, stall_options())
+					g.ask_list("yr_stall", _t("town_saturday_title") + "  ·  " + g.content.coins(g.park.money.wallet), stall_options())
 				else:
 					g.tell(_t("town_saturday_closed"))
 			"bnb_sign":

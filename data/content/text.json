@@ -2268,7 +2268,7 @@
   },
   {
    "id": "chief_report",
-   "text": "WEEKLY REPORT for {ranger_title}, from the Chief\n\nVisitors this week: {visitors}\nMoney in: {income} gold   Money out: {spending} gold\n{lines}\nVisitors' mood: {mood}\nBest card: {card}\n\n{line}",
+   "text": "WEEKLY REPORT for {ranger_title}, from the Chief\n\nVisitors this week: {visitors}\nMoney in: {income_coins}   Money out: {spending_coins}\n{lines}\nVisitors' mood: {mood}\nBest card: {card}\n\n{line}",
    "placeholder": true
   },
   {
@@ -2442,23 +2442,28 @@
    "placeholder": true
   },
   {
-   "id": "hud_money",
-   "text": "{n} gold",
+   "id": "coins_one",
+   "text": "{n} coin",
+   "placeholder": true
+  },
+  {
+   "id": "coins_many",
+   "text": "{n} coins",
    "placeholder": true
   },
   {
    "id": "ui_catalog",
-   "text": "Supply catalog  -  {wallet} gold in the wallet",
+   "text": "Supply catalog  -  {wallet_coins} in the wallet",
    "placeholder": true
   },
   {
    "id": "ui_catalog_line",
-   "text": "{name}  -  {price} gold",
+   "text": "{name}  -  {price_coins}",
    "placeholder": true
   },
   {
    "id": "ui_catalog_kit_line",
-   "text": "{name} for {place}  -  {price} gold",
+   "text": "{name} for {place}  -  {price_coins}",
    "placeholder": true
   },
   {
@@ -2483,12 +2488,12 @@
   },
   {
    "id": "msg_budget",
-   "text": "The Chief's weekly budget arrived: {n} gold.",
+   "text": "The Chief's weekly budget arrived: {n_coins}.",
    "placeholder": true
   },
   {
    "id": "msg_rescue_fee",
-   "text": "They left a note asking {n} gold for their trouble. Fair enough.",
+   "text": "They left a note asking {n_coins} for their trouble. Fair enough.",
    "placeholder": true
   },
   {
@@ -2503,7 +2508,7 @@
   },
   {
    "id": "ui_staff_hire",
-   "text": "Hire {name}, {role}, {wage} gold a week: {line}",
+   "text": "Hire {name}, {role}, {wage_coins} a week: {line}",
    "placeholder": true
   },
   {
@@ -2538,7 +2543,7 @@
   },
   {
    "id": "msg_staff_paid",
-   "text": "Wages paid: {n} gold.",
+   "text": "Wages paid: {n_coins}.",
    "placeholder": true
   },
   {
@@ -2598,12 +2603,12 @@
   },
   {
    "id": "msg_take_down_confirm",
-   "text": "Take down the {name}? You get {n} gold back.",
+   "text": "Take down the {name}? You get {n_coins} back.",
    "placeholder": true
   },
   {
    "id": "msg_taken_down_fac",
-   "text": "The {name} is taken down. {n} gold is back in the wallet.",
+   "text": "The {name} is taken down, with {n_coins} back in the wallet.",
    "placeholder": true
   },
   {
@@ -2778,7 +2783,7 @@
   },
   {
    "id": "msg_found_party",
-   "text": "\"Oh, thank goodness, a ranger!\" They follow you back to the trail and set off home. They leave {n} gold as a thank-you.",
+   "text": "\"Oh, thank goodness, a ranger!\" They follow you back to the trail and set off home. They leave {n_coins} as a thank-you.",
    "placeholder": true
   },
   {
@@ -2883,12 +2888,12 @@
   },
   {
    "id": "ledger_line",
-   "text": "  {name}: {sign}{n} gold",
+   "text": "  {name}: {sign}{n_coins}",
    "placeholder": true
   },
   {
    "id": "ledger_total",
-   "text": "  Total: {sign}{n} gold",
+   "text": "  Total: {sign}{n_coins}",
    "placeholder": true
   },
   {
@@ -2897,8 +2902,13 @@
    "placeholder": true
   },
   {
+   "id": "ledger_total_tag",
+   "text": "Total: {sign}{n}",
+   "placeholder": true
+  },
+  {
    "id": "ledger_wallet",
-   "text": "Wallet: {n} gold",
+   "text": "Wallet: {n_coins}",
    "placeholder": true
   },
   {
@@ -3302,7 +3312,7 @@
   },
   {
    "id": "hint_x_catalog",
-   "text": "X: order supplies with gold",
+   "text": "X: order supplies with coins",
    "placeholder": true
   },
   {
@@ -3581,7 +3591,7 @@
   },
   {
    "id": "msg_gift_shelf_how",
-   "text": "The gift shelf: put gift goods and berry preserve here. Visitors buy from it as they leave, and the gold goes in your wallet.",
+   "text": "The gift shelf: put gift goods and berry preserve here. Visitors buy from it as they leave, and the coins go in your wallet.",
    "placeholder": true
   },
   {
@@ -5330,7 +5340,7 @@
   },
   {
    "id": "jr_tip",
-   "text": "A tip of 20 to 50 gold",
+   "text": "A tip of 20 to 50 coins",
    "placeholder": true
   },
   {
@@ -5555,12 +5565,12 @@
   },
   {
    "id": "jt_r_money",
-   "text": "{n} gold",
+   "text": "{n_coins}",
    "placeholder": true
   },
   {
    "id": "jt_r_money_got",
-   "text": "{n} gold into your wallet",
+   "text": "{n_coins} into your wallet",
    "placeholder": true
   },
   {
@@ -5630,7 +5640,7 @@
   },
   {
    "id": "jt_r_dup",
-   "text": "You already had that: {n} gold instead",
+   "text": "You already had that: {n_coins} instead",
    "placeholder": true
   },
   {
@@ -5732,7 +5742,7 @@
   },
   {
    "id": "jt_template_retired_half",
-   "text": "{who} did it first: half pay, {n} gold.",
+   "text": "{who} did it first: half pay, {n_coins}.",
    "placeholder": true
   },
   {
@@ -6097,22 +6107,22 @@
   },
   {
    "id": "shop_buy_line",
-   "text": "{name}  ·  {what}  ·  {price}g",
+   "text": "{name}  ·  {what}  ·  {price_coins}",
    "placeholder": true
   },
   {
    "id": "shop_buy_here",
-   "text": "{name}, here  ·  {what}  ·  {price}g",
+   "text": "{name}, here  ·  {what}  ·  {price_coins}",
    "placeholder": true
   },
   {
    "id": "shop_buy_away",
-   "text": "{name}, to take away  ·  {price}g",
+   "text": "{name}, to take away  ·  {price_coins}",
    "placeholder": true
   },
   {
    "id": "shop_sell_line",
-   "text": "{name} (you have {n})  ·  {price}g each",
+   "text": "{name} (you have {n})  ·  {price_coins} each",
    "placeholder": true
   },
   {
@@ -6122,12 +6132,12 @@
   },
   {
    "id": "shop_bought",
-   "text": "Bought {item} for {price}g.",
+   "text": "Bought {item} for {price_coins}.",
    "placeholder": true
   },
   {
    "id": "shop_sold",
-   "text": "Sold {item} for {price}g.",
+   "text": "Sold {item} for {price_coins}.",
    "placeholder": true
   },
   {
@@ -6675,7 +6685,7 @@
   },
   {
    "id": "tip_sells_for",
-   "text": "Sells for {gold} gold"
+   "text": "Sells for {price_coins}"
   },
   {
    "id": "ui_pack_ranger",
@@ -6687,11 +6697,11 @@
   },
   {
    "id": "ui_pack_wallet",
-   "text": "Funds: {gold}g"
+   "text": "Funds: {n}"
   },
   {
    "id": "ui_pack_earned",
-   "text": "Earned: {gold}g"
+   "text": "Earned: {n}"
   },
   {
    "id": "ui_pack_date",
@@ -6751,7 +6761,7 @@
   },
   {
    "id": "shop_bought_clothes",
-   "text": "Bought: {item}, {price} gold. It's on the gear wall's spare pegs: open the pack (E) to put it on."
+   "text": "Bought: {item}, {price_coins}. It's on the gear wall's spare pegs: open the pack (E) to put it on."
   },
   {
    "id": "item_use_ranger_hat",
@@ -8525,7 +8535,7 @@
   },
   {
    "id": "home_order_line",
-   "text": "{name}: {desc}  ·  {price}g, {mats}",
+   "text": "{name}: {desc}  ·  {price_coins}, {mats}",
    "_4b": "4b"
   },
   {
@@ -8555,7 +8565,7 @@
   },
   {
    "id": "home_cant_afford",
-   "text": "That needs {price}g and {mats}. The planks can be in your backpack or the station chest.",
+   "text": "That needs {price_coins} and {mats}. The planks can be in your backpack or the station chest.",
    "_4b": "4b"
   },
   {
@@ -8738,7 +8748,7 @@
   },
   {
    "id": "fest_thaw_win",
-   "text": "Mayor Pruitt clears his throat. \"Most Admired Entry: the ranger's {item}!\" You win the ribbon and 100g.",
+   "text": "Mayor Pruitt clears his throat. \"Most Admired Entry: the ranger's {item}!\" You win the ribbon and 100 coins.",
    "_4b": "4b"
   },
   {
@@ -9083,12 +9093,12 @@
   },
   {
    "id": "fortune_offer",
-   "text": "A reading from Esme? 10g.",
+   "text": "A reading from Esme? 10 coins.",
    "_4b": "4b"
   },
   {
    "id": "fortune_cant_afford",
-   "text": "\"Ten gold, ranger. The cards don't do credit.\"",
+   "text": "\"Ten coins, ranger. The cards don't do credit.\"",
    "_4b": "4b"
   },
   {
@@ -9355,7 +9365,7 @@
   },
   {
    "id": "fx_sells",
-   "text": "sells {gold}"
+   "text": "sells {n}"
   },
   {
    "id": "ui_strip_point",
@@ -9499,15 +9509,15 @@
   },
   {
    "id": "shop_eat_here",
-   "text": "Eat here {n}"
+   "text": "Eat here for {n_coins}"
   },
   {
    "id": "shop_take_away",
-   "text": "Take away {n}"
+   "text": "Take away for {n_coins}"
   },
   {
    "id": "shop_buy_for",
-   "text": "Buy {n}"
+   "text": "Buy for {n_coins}"
   },
   {
    "id": "shop_pays",
@@ -9523,11 +9533,11 @@
   },
   {
    "id": "shop_sell_one",
-   "text": "Sell one {n}"
+   "text": "Sell one for {n_coins}"
   },
   {
    "id": "shop_sell_all",
-   "text": "Sell all {n}"
+   "text": "Sell all for {n_coins}"
   },
   {
    "id": "shop_stamp_talk",
@@ -9596,7 +9606,7 @@
   },
   {
    "id": "msg_shelf_sold",
-   "text": "Sold from the gift shelf: {item}, {n} gold."
+   "text": "Sold from the gift shelf: {item}, {n_coins}."
   },
   {
    "id": "key_split",
@@ -9632,7 +9642,7 @@
   },
   {
    "id": "cat_order_for",
-   "text": "Order for {n}"
+   "text": "Order for {n_coins}"
   },
   {
    "id": "cat_on_order",
@@ -9812,7 +9822,7 @@
   },
   {
    "id": "guide_chief_letter",
-   "text": "Ranger, I hear the field guide has {n} entries. Good work. Here's {money} gold for film you don't need. - The Chief"
+   "text": "Ranger, I hear the field guide has {n} entries. Good work. Here's {money_coins} for film you don't need. - The Chief"
   },
   {
    "id": "guide_binoculars_on",
@@ -10868,7 +10878,7 @@
   },
   {
    "id": "fest_carve_win",
-   "text": "The mayor clears his throat. \"Best Pumpkin: the ranger's, grown right here!\" You win the rosette and 100g.",
+   "text": "The mayor clears his throat. \"Best Pumpkin: the ranger's, grown right here!\" You win the rosette and 100 coins.",
    "_086": "0.8.6"
   },
   {
@@ -11680,15 +11690,15 @@
   },
   {
    "id": "chief_offer_campground_big",
-   "text": "Summer's here, {ranger_title}, and the board has money for a big campground on the meadow north of the station: the Gate Meadow Campground. Room for three camping parties, and a summer camp wants a week of it. 2,500 gold for the kit, from the catalog. Your call."
+   "text": "Summer's here, {ranger_title}, and the board has money for a big campground on the meadow north of the station: the Gate Meadow Campground. Room for three camping parties, and a summer camp wants a week of it. 2,500 coins for the kit, from the catalog. Your call."
   },
   {
    "id": "shop_learned_card",
-   "text": "You read the card through twice: {recipe}, learned. ({price} gold)"
+   "text": "You read the card through twice: {recipe}, learned. ({price_coins})"
   },
   {
    "id": "shop_bought_pack",
-   "text": "The {item} fits like it was made for you. The pack holds {slots} now. ({price} gold)"
+   "text": "The {item} fits like it was made for you. The pack holds {slots} now. ({price_coins})"
   },
   {
    "id": "item_use_pack_frame_kit",
@@ -13127,7 +13137,7 @@
   },
   {
    "id": "far_earned",
-   "text": "The far bank earned {money} today: {list}.",
+   "text": "The far bank earned {money_coins} today: {list}.",
    "_6b": "0.9.10"
   },
   {
@@ -13192,12 +13202,12 @@
   },
   {
    "id": "far_lost_found",
-   "text": "Found! They were sitting on a log, perfectly fine and very glad to see you. They leave a {money} tip at the box.",
+   "text": "Found! They were sitting on a log, perfectly fine and very glad to see you. They leave a tip of {money_coins} at the box.",
    "_6b": "0.9.10"
   },
   {
    "id": "far_lost_wisps",
-   "text": "The wisps led a lost visitor back to the trail near {place}. They left a {money} tip and a card about the \"nice lights\".",
+   "text": "The wisps led a lost visitor back to the trail near {place}. They left a tip of {money_coins} and a card about the \"nice lights\".",
    "_6b": "0.9.10"
   },
   {
@@ -16202,7 +16212,7 @@
   },
   {
    "id": "mb_usual_yes",
-   "text": "Yes, please ({price}g)",
+   "text": "Yes, please ({price_coins})",
    "_7d": "0.10.9"
   },
   {
@@ -16257,12 +16267,12 @@
   },
   {
    "id": "mb_tipped",
-   "text": "You drop {price}g in the tip jar. {name} rings the little bell.",
+   "text": "You drop {price_coins} in the tip jar. {name} rings the little bell.",
    "_7d": "0.10.9"
   },
   {
    "id": "shop_tip",
-   "text": "Leave a tip ({price}g)",
+   "text": "Leave a tip ({price_coins})",
    "_7d": "0.10.9"
   },
   {
@@ -16292,7 +16302,7 @@
   },
   {
    "id": "shop_stamp_tip",
-   "text": "Tip {price}g",
+   "text": "Tip {price_coins}",
    "_7d": "0.10.9"
   },
   {
@@ -16353,7 +16363,7 @@
   },
   {
    "id": "fv_rw_money",
-   "text": "{n}g",
+   "text": "{n_coins}",
    "_tf": "0.10.11"
   },
   {
@@ -19548,7 +19558,7 @@
   },
   {
    "id": "shop_hester_back",
-   "text": "\"For the shelf by the stairs.\" Hester takes {item} back for {price}g.",
+   "text": "\"For the shelf by the stairs.\" Hester takes {item} back for {price_coins}.",
    "_hb": "0.10.19"
   },
   {

@@ -36,7 +36,7 @@ Godot 4.7.2 game: a park-ranger life in a strange forest, built for Mark (the de
 2. **Build.** A failing test first for every fix, then the change, nothing else.
 3. **Review.** For a phase or area build, a fresh read-only reviewer (Sonnet) checks the diff against the acceptance lines and the decision records, runs the full suite, and reports pass/fail. It never edits. Small fixes: run the related tests and take one screenshot.
 4. **Commit.** Bump `config/version` in project.godot (0.11.x). README version-history entry, `docs/dev_plan.json`, `gen_wiki.py`, STATUS.md. Stage your own files by name, never `git add -u` or `-A`; if another session's edits are in the folder, don't export. Push to origin main. Never commit with failing tests.
-5. **Tell Mark.** Email typewritermark@gmail.com: STATUS.md's At a glance and Waiting on Mark first, then what was built, real test results, numbered questions with suggested answers, 3-5 "what to test" steps, next, and how to run. Screenshots inline; never the zip. Never describe spoilers.
+5. **Tell Mark.** Email typewritermark@gmail.com, **short** (Mark, 23 Dec): what changed, what to play, any question (numbered, with a suggested answer). One line of real test results. A screenshot inline when it helps; never the zip. The rest stays in STATUS.md. Never describe spoilers.
 
 ## Working rules
 
