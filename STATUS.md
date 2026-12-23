@@ -41,7 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-**His play of the check build 0.11.59** (emailed 22 Dec; it includes 0.11.58), and four questions with suggested answers: (1) the campground's creature no longer waits to be sketched, which his Phase 5b spec asked for: yes; (2) the five places #198 marks on the map are the right ones: yes. From `docs/Magical Firsts Spec.md`: (3) the seven scenes are built from his existing sprites, enlarged: play them first, and any that deserves a full picture joins the next art request: yes; (4) later firsts wait for their own season: yes. **Resume here:** the spec and estimate for O6; his answers do not block it. Earlier: **Mark, 22 Dec, on the M2 proposal:** "M2 approved, with your suggested answers to all six questions, and one change to the order: move the magical-first scenes (#193) up to piece 2, before O6 ... Start the first fixes." **Done:** the first fixes in 0.11.58.
+**His play of the check build 0.11.59** (emailed 22 Dec; it includes 0.11.58), and four questions with suggested answers: (1) the campground's creature no longer waits to be sketched, which his Phase 5b spec asked for: yes; (2) the five places #198 marks on the map are the right ones: yes. From `docs/Magical Firsts Spec.md`: (3) the seven scenes are built from his existing sprites, enlarged: play them first, and any that deserves a full picture joins the next art request: yes; (4) later firsts wait for their own season: yes. **O6's spec** (`docs/O6 Screens and Coins Spec.md`, 6 lab days in two parts, 4 questions with suggested answers): his approval before it is built. **Resume here:** O6a piece a1, once he approves. Earlier: **Mark, 22 Dec, on the M2 proposal:** "M2 approved, with your suggested answers to all six questions, and one change to the order: move the magical-first scenes (#193) up to piece 2, before O6 ... Start the first fixes." **Done:** the first fixes in 0.11.58.
 
 ## M2 pieces
 
@@ -51,6 +51,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 |---|---|---|---|
 | 1 | First fixes (#196, #198) | small fixes | **done** in 0.11.58, check build emailed 22 Dec |
 | 2 | Magical firsts (#193): `docs/Magical Firsts Spec.md` | 1.5 lab days (ask at 2.5) | **built** 22 Dec in 0.11.59 (1 lab day), check build emailed 22 Dec |
+| 3 | O6 Screens and coins (D7, D13, #183): `docs/O6 Screens and Coins Spec.md` | 6 lab days in two parts: O6a coins 2 (ask at 3), O6b one screen stack 4 (ask at 6) | **specced 22 Dec**, waiting for Mark's approval |
 
 ## O3 plan
 
@@ -99,7 +100,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 
 ## Now and next
 
-- **Now:** M2 piece 2, the magical firsts (#193), built in 0.11.59, check build emailed. Then O6: spec and estimate.
+- **Now:** M2 piece 2, the magical firsts (#193), built in 0.11.59, check build emailed. O6 is specced (6 lab days) and waits for Mark's approval.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
