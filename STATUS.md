@@ -41,11 +41,11 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Play 0.11.62**, the four townsfolk (emailed 23 Dec), and say whether they are done.
+- **Play 0.11.64** (emailed 23 Dec): the park in spring, part one, and the four townsfolk; say whether each is done.
 
 ## Last check build
 
-- **0.11.64**, 23 Dec: the park in spring, part one. Exported and zipped; not yet emailed to Mark. It holds 0.11.62's townsfolk too.
+- **0.11.64**, 23 Dec: the park in spring, part one. Emailed to Mark 23 Dec. It holds 0.11.62's townsfolk too.
 - **What to play in it:** a new game through Lantern Meadows. Follow where each site points, press X at the shut borders, look at the map and the fast travel list, then open the fire road. Then load an older game and check that everything it had open still is.
 - **Still to sign off from 0.11.62:** talk to Wren, Marge, Bev and Sol every day for a week or more of spring; they shouldn't repeat themselves. Do Marge's rope favor (she asks from 1 heart). Play a heart scene and answer with X.
 
