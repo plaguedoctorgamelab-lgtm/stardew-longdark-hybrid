@@ -6,7 +6,7 @@ extends RefCounted
 func test_news_bubble_comes_down(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_147.json"))
-	s.from_dict(rep["save"])
+	s.from_dict(TestCase.upgraded(rep["save"]))
 	s.debug.set_time(16 * 60 + 40)
 	s.visit.enter_town()
 	t.check(s.talking.town_news.has_news("pip"), "Pip has news")

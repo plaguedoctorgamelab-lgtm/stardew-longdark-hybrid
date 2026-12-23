@@ -342,25 +342,21 @@ func _crate_to_pack_for(sid: String) -> void:
 		return
 
 
-## #172: the station always; every place in the area the ranger is in; and in
-## each other area only the place nearest the station.
-func _travel_short_list(opts: Array, places: Dictionary) -> Array:
-	var here := g.regions.area_at(g.place.park_pos())
-	var home: Vector2 = places.get("ranger_station", g.door_front("ranger_station"))
-	var best := {}   # area -> option
-	var out := []
-	for o: Dictionary in opts:
+## The station always; every opened site in the region the ranger is in; and in
+## each other region the first site opened there (Mark's region rules).
+func _travel_short_list(opts: Array) -> Array:
+	var here := g.regions.region_at(g.place.park_pos())
+	var first := {}   # region -> the first site opened there
+	for id: String in sites_open:
+		var region := g.regions.region_at(site_door(id))
+		if not first.has(region):
+			first[region] = id
+	return opts.filter(func(o: Dictionary) -> bool:
 		var id := str(o["id"])
-		var at: Vector2 = places[id]
-		var area := g.regions.area_at(at)
-		if id == "ranger_station" or area == here:
-			out.append(o)
-			continue
-		if not best.has(area) or at.distance_to(home) < (places[str(best[area]["id"])] as Vector2).distance_to(home):
-			best[area] = o
-	for area: String in best:
-		out.append(best[area])
-	return out
+		if id == "ranger_station":
+			return true
+		var region := g.regions.region_at(site_door(id))
+		return region == here or first[region] == id)
 
 
 ## #173: picking up a lot of litter in a few days brings the Chief's note

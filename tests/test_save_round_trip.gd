@@ -3,7 +3,7 @@ extends RefCounted
 ## "a save-load-compare test proves nothing is lost"). The year-one
 ## simulation also round-trips the save at each season's end.
 ##
-## The save fixture tests/fixtures/saves/v3.json is made by the Player Bot
+## The save fixture tests/fixtures/saves/v4.json is made by the Player Bot
 ## (tests/support/make_save_fixture.gd): a new game played to the end of
 ## First Days. Version 3 (O5) is the one fresh start (D5): from it on, every
 ## version keeps its fixture.

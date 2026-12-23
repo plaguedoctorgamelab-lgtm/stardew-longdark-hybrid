@@ -3,8 +3,8 @@ extends RefCounted
 ## Region Development Spec (10 Dec 2026), phase one.
 ##
 ## Stage 0, the groundwork:
-## - the six areas in order (park_areas): an area's last job opens the next.
-##   Nothing is walled off; an area's new jobs simply wait until it's reached;
+## - the six regions in order (park_regions), each opened by the player when its
+##   own condition holds (Park in Spring Spec, Mark's region rules);
 ## - sites that open themselves: each new site has a notice post with its
 ##   first job, which joins the clipboard when the site is found;
 ## - a note board in every shelter (game_session.read_note_board);
@@ -37,7 +37,7 @@ const MAPLES := 4
 
 var _s: WeakRef
 var content: ContentDB
-var reached: Dictionary = {}        # area id -> the day it was reached
+var opened: Dictionary = {}         # region id -> the day the player opened it
 var cart_bed: Inventory
 var canoe_bag: Inventory
 var railcar_bed: Inventory   # Site Jobs Rework: the railcar's flatbed
@@ -52,15 +52,16 @@ var report_day: int = -1            # the day reporting in began (-1: not yet)
 var reported: Dictionary = {}       # finished job keys already reported in
 var scene_pic: String = ""          # a picture behind the next notice (main shows it)
 var _rows: Array = []
-var _areas: Array = []
+var _regions: Array = []
+var _land: Dictionary = {}         # region id -> its land as polygons (shapes overlap; the first wins)
 
 
 func _init(session: GameSession) -> void:
 	_s = weakref(session)
 	content = session.content
 	_rows = content.rows("region_sites")
-	_areas = content.rows("park_areas")
-	_areas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["order"]) < int(b["order"]))
+	_regions = content.rows("park_regions")
+	_regions.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["order"]) < int(b["order"]))
 	cart_bed = Inventory.new(content, CART_SLOTS)
 	canoe_bag = Inventory.new(content, CANOE_SLOTS)
 	railcar_bed = Inventory.new(content, RAILCAR_SLOTS)
@@ -81,7 +82,10 @@ func today() -> int:
 
 
 func new_game() -> void:
-	reached = {}
+	opened = {}
+	for r: Dictionary in _regions:
+		if str(r["opens_when"]) == "always":
+			opened[str(r["id"])] = today()
 	cart_bed.clear()
 	canoe_bag.clear()
 	railcar_bed.clear()
@@ -96,92 +100,142 @@ func new_game() -> void:
 	reported = {}
 
 
-# --- the areas --------------------------------------------------------------------------------
+# --- the regions --------------------------------------------------------------------------------
 
-func area_ids() -> Array[String]:
+func region_ids() -> Array[String]:
 	var out: Array[String] = []
-	for a: Dictionary in _areas:
+	for a: Dictionary in _regions:
 		out.append(str(a["id"]))
 	return out
 
 
-func area_row(id: String) -> Dictionary:
-	for a: Dictionary in _areas:
+func region_row(id: String) -> Dictionary:
+	for a: Dictionary in _regions:
 		if str(a["id"]) == id:
 			return a
 	return {}
 
 
-## The area a tile position is in: the first shape that holds it.
-func area_at(pos: Vector2) -> String:
-	for a: Dictionary in _areas:
+## The region a tile position is in: the first shape that holds it.
+func region_at(pos: Vector2) -> String:
+	for a: Dictionary in _regions:
 		var poly := PackedVector2Array()
 		for p: Array in a["shape"]:
 			poly.append(Vector2(float(p[0]), float(p[1])))
 		if Geometry2D.is_point_in_polygon(pos, poly):
 			return str(a["id"])
-	return "" if _areas.is_empty() else str(_areas[0]["id"])
+	return "" if _regions.is_empty() else str(_regions[0]["id"])
 
 
-func area_center(id: String) -> Vector2:
-	var a := area_row(id)
+func region_center(id: String) -> Vector2:
+	var a := region_row(id)
 	if a.is_empty():
 		return Vector2.INF
 	return Vector2(float(a["center"][0]), float(a["center"][1]))
 
 
-## Whether an area's new jobs are open: the first always is; each other once
-## the area before's last job is done.
-func is_reached(id: String) -> bool:
-	if reached.has(id):
-		return true
-	for i in _areas.size():
-		if str(_areas[i]["id"]) != id:
+## Whether the player has opened a region (Mark's region rules, 23 Dec).
+func is_open(id: String) -> bool:
+	return opened.has(id)
+
+
+## Opens every region whose own condition (opens_when) now holds, and says so.
+func open_due() -> void:
+	for r: Dictionary in _regions:
+		var id := str(r["id"])
+		if opened.has(id) or str(r["opens_when"]) == "always" or not s().conditions.test(str(r["opens_when"])):
 			continue
-		if i == 0:
+		opened[id] = today()
+		s().tell(_t(str(r["open_line"]), {"region": region_name(id)}))
+		s().jobs.refresh_spots()
+		if id == "northern_line":
+			s().tell(_t("rg_line_tree_gone"))
+			_irons_note()
+		# What it hints at beyond: one site in each region it leads to.
+		for lm: String in r["hints"]:
+			s().actions.do({"kind": "rumor", "landmark": lm}, {})
+		changed.emit()
+
+
+## The bridge gate, step 2: the kiln's irons bring Mend the bridge, once the
+## Northern Line is open too.
+func _irons_note() -> void:
+	var jb := s().jobs
+	if is_open("northern_line") and jb.is_done("open_charcoal_kiln") and jb.is_done("find_bridge") and not jb.is_done("mend_bridge"):
+		s().show_note(_t("hw_irons_bridge"))
+
+
+## A shut way in reach: what it says when tried (Mark's region rules), or "".
+func shut_line(pos: Vector2, reach: float) -> String:
+	var jb := s().jobs
+	for id: String in jb.spot_ids():
+		var r := jb.spot_row(id)
+		if r.has("shut") and str(r["action"]) == "" and jb.spot_shown(id) and pos.distance_to(_nearest_on(id, pos)) <= reach + jb.spot_slack():
+			return _t(str(r["shut"]))
+	return ""
+
+
+## The point of an outdoor spot nearest to pos (a barrier is several tiles long).
+func _nearest_on(id: String, pos: Vector2) -> Vector2:
+	var at := s().jobs.spot_pos(id)
+	var size: Array = s().jobs.spot_row(id)["size"]
+	return Vector2(clampf(pos.x, at.x - float(size[0]) / 2.0, at.x + float(size[0]) / 2.0), clampf(pos.y, at.y - 0.5, at.y - 0.5 + float(size[1])))
+
+
+## A region's own land: its shape less every region before it.
+func land(id: String) -> Array:
+	if _land.is_empty():
+		var before: Array[PackedVector2Array] = []
+		for r: Dictionary in _regions:
+			var shape := PackedVector2Array()
+			for p: Array in r["shape"]:
+				shape.append(Vector2(float(p[0]), float(p[1])))
+			var left: Array[PackedVector2Array] = [shape]
+			for b in before:
+				var next: Array[PackedVector2Array] = []
+				for piece in left:
+					next.append_array(Geometry2D.clip_polygons(piece, b))
+				left = next
+			_land[str(r["id"])] = left
+			before.append(shape)
+	return _land[id]
+
+
+## Whether the map may show a place: its region is open, it's a barrier the
+## ranger has been told of, or an open region hints at it (Mark's region rules).
+func may_show(landmark_id: String) -> bool:
+	var row := content.row("landmarks", landmark_id)
+	var until := str((row.get("hint", {}) as Dictionary).get("until", ""))
+	if until != "" and s().conditions.test(until):
+		return false          # what it points at is over with
+	if bool(row.get("barrier", false)) or is_open(region_at(s().world.landmark_pos(landmark_id))):
+		return true
+	for r: Dictionary in _regions:
+		if is_open(str(r["id"])) and (r["hints"] as Array).has(landmark_id):
 			return true
-		var lj := str(_areas[i - 1].get("last_job", ""))
-		return lj != "" and s().jobs.is_done(lj)
 	return false
 
 
 func _on_job_done(key: String) -> void:
-	for i in _areas.size() - 1:
-		if str(_areas[i].get("last_job", "")) != key:
-			continue
-		var nxt := str(_areas[i + 1]["id"])
-		if not reached.has(nxt):
-			reached[nxt] = today()
-			s().tell(_t("rg_area_reached", {"area": _t(str(_areas[i + 1]["name"]))}))
-		if key == "rg_fire_road":
-			# Mend the bridge waits for the road (0.10.52): say it's come in.
-			s().show_note(_t("rg_fire_road_done_bridge" if s().jobs.is_done("find_bridge") else "rg_fire_road_done"))
-		changed.emit()
-	# The bridge brings the far bank's jobs: say they hold nothing up, and
-	# what opens the way north (tracker #159).
-	if key == "mend_bridge" and not s().jobs.is_done("rg_fire_road"):
-		s().show_note(_t("rg_bridge_far_bank"))
-	# The bridge gate, step 2: the kiln's irons bring Mend the bridge.
-	if key == "open_charcoal_kiln" and s().jobs.is_done("find_bridge") and not s().jobs.is_done("mend_bridge"):
-		s().show_note(_t("hw_irons_bridge"))
+	open_due()
+	if key == "rg_fire_road":
+		# Mend the bridge waits for the road (0.10.52): say it's come in.
+		s().show_note(_t("rg_fire_road_done_bridge" if s().jobs.is_done("find_bridge") else "rg_fire_road_done"))
+	if key == "open_charcoal_kiln":
+		_irons_note()
 
 
-## The Rail Gate unlocked: the Northern Line is reached at once (its jobs
-## come in), before the Halt's own job is declared done. Cedar Knob's radio
+## A gate unlocked opens the region behind it at once. Cedar Knob's radio
 ## strung: reporting in starts from today.
 func _on_spots() -> void:
-	var g := s()
-	if g.jobs.spots_done.has("rail_gate") and not reached.has("northern_line") and not area_row("northern_line").is_empty():
-		reached["northern_line"] = today()
-		g.tell(_t("hw_nl_reached"))
-		changed.emit()
-	if g.jobs.spots_done.has("cedar_radio") and report_day < 0:
+	open_due()
+	if s().jobs.spots_done.has("cedar_radio") and report_day < 0:
 		report_day = today()
 
 
-## The area a tile is in, or "" outside every shape (no fallback).
-func area_strict(pos: Vector2) -> String:
-	for a: Dictionary in _areas:
+## The region a tile is in, or "" outside every shape (no fallback).
+func region_strict(pos: Vector2) -> String:
+	for a: Dictionary in _regions:
 		var poly := PackedVector2Array()
 		for p: Array in a["shape"]:
 			poly.append(Vector2(float(p[0]), float(p[1])))
@@ -190,29 +244,29 @@ func area_strict(pos: Vector2) -> String:
 	return ""
 
 
-## The area a park job's work is in, for its card (tracker #159): its own
-## "area", or where its first site or spot is. "" for town favors.
-func job_area(key: String) -> String:
+## The region a park job's work is in, for its card (tracker #159): its own
+## "region", or where its first site or spot is. "" for town favors.
+func job_region(key: String) -> String:
 	var g := s()
 	var d := g.jobs.def(key)
 	if d.is_empty() and content.has("jobs", key):
 		d = content.row("jobs", key)
 	if d.is_empty() or str(d.get("type", "")) == "townsfolk":
 		return ""
-	if str(d.get("area", "")) != "":
-		return str(d["area"])
+	if str(d.get("region", "")) != "":
+		return str(d["region"])
 	for stp: Dictionary in d.get("steps", []):
 		if stp.has("site") and content.has("sites", str(stp["site"])):
 			var sp: Variant = content.row("sites", str(stp["site"])).get("spot")
 			if sp is Array:
-				return area_strict(Vector2(float(sp[0]), float(sp[1])))
+				return region_strict(Vector2(float(sp[0]), float(sp[1])))
 		if stp.has("spot") and not g.jobs.spot_row(str(stp["spot"])).is_empty() and str(g.jobs.spot_row(str(stp["spot"]))["where"]) == "outdoor":
-			return area_strict(g.jobs.spot_pos(str(stp["spot"])))
+			return region_strict(g.jobs.spot_pos(str(stp["spot"])))
 	return ""
 
 
-func area_name(id: String) -> String:
-	var a := area_row(id)
+func region_name(id: String) -> String:
+	var a := region_row(id)
 	return "" if a.is_empty() else _t(str(a["name"]))
 
 
@@ -745,14 +799,14 @@ func on_choice(kind: String, option: String) -> void:
 # --- saving ------------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"reached": reached.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "railcar": railcar_bed.to_array(), "supply_week": supply_week,
+	return {"opened": opened.duplicate(), "cart": cart_bed.to_array(), "canoe": canoe_bag.to_array(), "railcar": railcar_bed.to_array(), "supply_week": supply_week,
 		"hide_day": hide_day, "hum_order": hum_order.duplicate(), "hum_next": hum_next,
 		"tarn_night": tarn_night, "sap_days": sap_days.duplicate(), "boil_day": boil_day, "report_day": report_day,
 		"reported": reported.keys()}
 
 
 func from_dict(d: Dictionary) -> void:
-	reached = (d["reached"] as Dictionary).duplicate()
+	opened = (d["opened"] as Dictionary).duplicate()
 	cart_bed.clear()
 	canoe_bag.clear()
 	cart_bed.from_array(d["cart"])
@@ -774,6 +828,10 @@ func from_dict(d: Dictionary) -> void:
 
 ## The answers this owner gives to what the game asks (O3c piece c2: each
 ## owner registers its own; GameSession only asks each to).
+func register_conditions(c: Conditions) -> void:
+	c.register("region_open", "regions", func(a: String) -> bool: return is_open(a))
+
+
 func register_answers() -> void:
 	var c := s().choices
 	for verb: String in ["rg_radio", "rg_vehicle"]:

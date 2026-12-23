@@ -91,7 +91,7 @@ func test_one_finder(t: TestCase) -> void:
 	t.check(not FileAccess.get_file_as_string("res://scripts/town/shops.gd").contains("func person_near("), "Shops has no finder")
 	t.check(not FileAccess.get_file_as_string("res://scripts/town/welcome.gd").contains("for p: String in g.town.people"), "the wave walks no list of its own")
 	var s := TestCase.new_session()
-	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json")))
+	s.from_dict(TestCase.upgraded(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json"))))
 	s.debug.set_time(15 * 60)
 	if not s.place.in_town():
 		s.visit.enter_town()

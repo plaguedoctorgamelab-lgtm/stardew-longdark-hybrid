@@ -134,6 +134,7 @@ func test_the_second_burn(t: TestCase) -> void:
 		t.check(not s.jobs.known.has("kiln_burn"), first + ": no burn while the iron isn't used")
 		if first == "bridge":
 			_done(s, "mend_bridge")
+			s.jobs.spots_done["bridge_mend"] = true
 		else:
 			s.jobs.spots_done["halt_railcar"] = true
 		s.jobs.update(true)
@@ -196,27 +197,6 @@ func test_platform_and_gravel(t: TestCase) -> void:
 			if s.world.ground_at(Vector2i(x, y)) == "gravel":
 				gravel += 1
 	t.check(gravel >= 200, "gravel along the line (%d tiles in its first stretch)" % gravel)
-
-
-## Acceptance 8 (#172): the station, the area's places, and one in each other area.
-func test_the_travel_list(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var places := {"ranger_station": s.door_front("ranger_station")}
-	for id: String in ["picnic_terraces", "bird_blind", "charcoal_kiln", "cedar_knob"]:
-		places[id] = s.sites.site_door(id)
-	var opts := []
-	for id: String in places:
-		opts.append({"id": id, "minutes": 10})
-	s.visit.leave_town()
-	TestCase.put(s, s.sites.site_door("star_tarn"))
-	var ids := s.sites._travel_short_list(opts, places).map(func(o: Dictionary) -> String: return str(o["id"]))
-	t.check(ids.has("ranger_station"), "the station, always")
-	t.check(ids.has("charcoal_kiln") and ids.has("cedar_knob"), "every place in the woods, where the ranger is")
-	var meadows := ids.filter(func(i: String) -> bool: return i in ["picnic_terraces", "bird_blind"])
-	t.equal(meadows.size(), 1, "one place in the meadows")
-	var home := s.door_front("ranger_station")
-	var nearest := "picnic_terraces" if s.sites.site_door("picnic_terraces").distance_to(home) < s.sites.site_door("bird_blind").distance_to(home) else "bird_blind"
-	t.equal(meadows[0] if meadows.size() == 1 else "", nearest, "the one nearest the station")
 
 
 ## Acceptance 9 (#173): a lot of litter in a few days brings the crew note, once.

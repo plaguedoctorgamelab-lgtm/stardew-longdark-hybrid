@@ -237,3 +237,27 @@ func test_a_lookout_survey_reaches_further(t: TestCase) -> void:
 	s.debug.teleport("fork")
 	t.check(not s.surveys.on_lookout(), "the fork is not")
 	t.near(s.surveys.survey_radius_here(), s.tuning.num("map.survey_radius"), 0.001, "an ordinary survey")
+
+
+## Park in Spring Spec, acceptance 8 and 9: closed regions are shaded whole,
+## opened ones have a name and a border, and their land shows.
+func test_closed_regions_are_shaded(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	t.equal(MapScreen.opened(s), ["lantern_meadows"], "a new map names one region")
+	var inside := func(id: String, p: Vector2) -> bool:
+		return s.regions.land(id).any(func(piece: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(p, piece))
+	var bad := []
+	for y in range(560, 1460, 37):
+		for x in range(12, 1460, 37):
+			var p := Vector2(x + 0.3, y + 0.3)
+			var own := s.regions.region_strict(p)
+			for id: String in s.regions.region_ids():
+				if inside.call(id, p) != (id == own):
+					bad.append([id, p])
+	t.equal(bad, [], "each region's land is its own, all of it")
+	s.map.reveal_circle(Vector2(27, 1214), 30)
+	t.check(s.map.is_revealed(Vector2i(27, 1200)), "a survey at the edge")
+	t.check(inside.call("hollowpine_woods", Vector2(27, 1200)), "draws land that the shade then covers")
+	s.jobs.spots_done["fire_road_gate"] = true
+	s.jobs.refresh_spots()
+	t.equal(MapScreen.opened(s), ["lantern_meadows", "hollowpine_woods"], "opened: named, bordered and unshaded")

@@ -21,6 +21,8 @@ const TRACE := Color8(93, 62, 48)
 const HINT := Color8(176, 40, 32)
 const STAR := Color8(232, 115, 95)
 const INK := Color8(26, 22, 32)
+const CLOSED := Color8(178, 160, 122)     # a region not yet opened: no land shows through
+const BORDER := Color8(93, 62, 48)
 const GROUND_COLORS := {
 	"trail": Color8(157, 102, 62),
 	"grass": Color8(250, 240, 210),
@@ -306,7 +308,7 @@ static func hints(s: GameSession) -> Array:
 	for r: Dictionary in s.content.rows("landmarks"):
 		if not r.has("hint") or s.map.is_landmark_mapped(r["id"]):
 			continue
-		if not s.surveys.hint_known(r["id"]):
+		if not s.surveys.hint_known(r["id"]) or s.map.sighted.has(r["id"]):
 			continue
 		var hint: Dictionary = r["hint"]
 		var off := Vector2(float(hint["offset"][0]), float(hint["offset"][1]))
@@ -414,6 +416,8 @@ func _change_pos(ch: Dictionary) -> Vector2:
 				if str(h.get("id", "")) == str(ch["landmark"]):
 					return h["center"]
 			return Vector2.INF
+		"sight":
+			return session.world.landmark_pos(str(ch["landmark"]))
 		"reveal":
 			return ch["pos"]
 		"travel":
@@ -453,14 +457,18 @@ func _layout() -> void:
 			if session.sites.sites_open.has(r["id"]):
 				label = session.content.text("map_site_open", {"name": label})
 			_add_label(label, session.world.landmark_pos(r["id"]), Vector2(3, -6), Color.WHITE, false)
+		elif session.map.sighted.has(r["id"]):
+			_add_label(session.content.text(r["name"]), session.world.landmark_pos(r["id"]), Vector2(5, -6), HINT, true)
 	# Hester and Books: old names from the Historical Society's maps, on
 	# ground already walked.
 	for l: Dictionary in session.archive.map_labels():
+		if not session.regions.is_open(session.regions.region_at(l["pos"])):
+			continue
 		_add_label(str(l["text"]), l["pos"], Vector2(-12, -4), HINT, true)
-	# The named areas (0.9.4; six since 0.10.48): their names under their emblems.
-	for a: String in session.areas.names():
-		var nm := session.areas.name_of(a)
-		_add_label(nm, session.areas.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
+	# The opened regions: their names under their emblems.
+	for a: String in opened(session):
+		var nm := session.region_banner.name_of(a)
+		_add_label(nm, session.region_banner.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
 	if session.debug_show_visitors:
 		for p: Dictionary in session.park.parties:
 			var vp := map_rect.position + (p["pos"] as Vector2) * z
@@ -494,12 +502,38 @@ func _add_label(text: String, at: Vector2, nudge: Vector2, color: Color, tinted:
 	landmark_labels.add_child(l)
 
 
+## The regions the map names, borders and draws: the opened ones, in order.
+static func opened(s: GameSession) -> Array[String]:
+	return s.regions.region_ids().filter(s.regions.is_open)
+
+
+## A closed region is one flat shade over whatever was surveyed there; an
+## opened one has its border drawn (Mark's region rules, 23 Dec).
+func _draw_regions(z: float) -> void:
+	var on_view := func(pts: PackedVector2Array) -> PackedVector2Array:
+		return Transform2D(0.0, Vector2(z, z), 0.0, map_rect.position) * pts
+	for id: String in session.regions.region_ids():
+		if not session.regions.is_open(id):
+			for piece: PackedVector2Array in session.regions.land(id):
+				overlay.draw_colored_polygon(on_view.call(piece), CLOSED)
+	for id: String in opened(session):
+		for piece: PackedVector2Array in session.regions.land(id):
+			var pts: PackedVector2Array = on_view.call(piece)
+			for i in pts.size():
+				overlay.draw_dashed_line(pts[i], pts[(i + 1) % pts.size()], BORDER, 1.0, 4.0)
+
+
 func _draw_overlay() -> void:
 	var z := zoom()
+	_draw_regions(z)
 	# A mapped landmark: its pictogram if Mark drew one, else a red star.
 	for r: Dictionary in session.content.rows("landmarks"):
 		if session.map.is_landmark_mapped(r["id"]):
 			_mark(overlay, map_rect.position + session.world.landmark_pos(r["id"]) * z, str(r["id"]))
+		elif session.map.sighted.has(r["id"]):
+			var at := map_rect.position + session.world.landmark_pos(r["id"]) * z
+			overlay.draw_circle(at, 2.5, INK)
+			overlay.draw_circle(at, 1.5, HINT)
 	# Where a trail still has to be dug: a flag at each end, dashes between
 	# (tracker #2).
 	for g: Dictionary in session.guide.trail_gaps():
@@ -541,12 +575,12 @@ func _draw_overlay() -> void:
 			var pc := map_rect.position + cp * z
 			var rr := 10.0 + 6.0 * sin(_flourish_age * 5.0)
 			overlay.draw_arc(pc, rr, 0.0, TAU * t, 32, HINT, 1.5)
-	# The park's three named areas (0.9.4): Mark's emblem for each.
-	for a: String in session.areas.names():
-		var pic := str(session.regions.area_row(a).get("emblem", "map_area_" + a))
+	# Mark's emblem for each opened region.
+	for a: String in opened(session):
+		var pic := str(session.regions.region_row(a).get("emblem", "map_area_" + a))
 		if Art.has_picture(pic):
 			var tex := Art.texture(pic)
-			var at := map_rect.position + session.areas.center(a) * z - Vector2(tex.get_width(), tex.get_height()) / 2.0
+			var at := map_rect.position + session.region_banner.center(a) * z - Vector2(tex.get_width(), tex.get_height()) / 2.0
 			overlay.draw_texture(tex, at.round())
 	# The station is always on the map, as home.
 	if Art.has_picture("map_icon_ranger_station"):

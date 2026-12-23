@@ -43,6 +43,8 @@ A site is a set of rows across these tables. The data check names any table the 
 | `job_spots` | each thing a repair step works on: `where`, `action`, `pos`, `size`, the sprites | `text` (`verb`, `done_text`) |
 | `sites` | the place on the map a "map" or "join trail" step names | |
 | `text` | the site's name, the job's name and note, every step's label, every spot's words | |
-| `park_areas` | only if the site is its area's last job (`last_job`) | `jobs` |
+| `landmarks` | the site's place on the map: its `hint` (a small circle, a vague `text`) | `text` |
+| `jobs` (another row) | the site before it: a `rumor` reward (a small circle) or, from a lookout, a `sight` reward (its real spot and name) | `landmarks` |
+| `park_regions` | only if the site opens a region: that region's `opens_when` (a condition), its `open_line` and the `hints` it gives | `text`, `landmarks` |
 
 The site's pictures must exist in `art/placeholder/` (`tests/test_data.gd` checks them). Then run the data check and the full tests.

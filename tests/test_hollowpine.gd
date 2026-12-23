@@ -34,10 +34,10 @@ func test_the_five_sites_are_in_the_woods(t: TestCase) -> void:
 		var p := Vector2i(s.sites.site_door(id))
 		t.check(s.world.in_bounds(p), "%s is on the map" % id)
 		t.check(not s.world.is_solid(p), "%s can be stood at" % id)
-		t.equal(s.regions.area_strict(Vector2(p) + Vector2(0.5, 0.5)), "hollowpine_woods", "%s is in the Hollowpine Woods" % id)
+		t.equal(s.regions.region_strict(Vector2(p) + Vector2(0.5, 0.5)), "hollowpine_woods", "%s is in the Hollowpine Woods" % id)
 		var np := s.regions.notice_pos(id)
 		t.check(not s.world.is_solid(Vector2i(floori(np.x), floori(np.y + 0.6))), "%s: the notice post can be read from below" % id)
-	t.equal(s.content.row("park_areas", "hollowpine_woods")["last_job"], "open_hollowpine_halt", "the Halt is the woods' last job")
+	t.equal(s.content.row("park_regions", "northern_line")["opens_when"], "spot_done:rail_gate", "the Halt's Rail Gate opens the next region")
 
 
 ## Acceptance 4: a found site's job joins from its notice post.
@@ -67,7 +67,11 @@ func test_the_kiln_gives_the_bridge_irons(t: TestCase) -> void:
 	s.jobs._finish("open_charcoal_kiln")
 	t.check(s.backpack.has("bridge_irons"), "the kiln's job gave the bridge irons")
 	s.jobs.update(true)
-	t.check(s.jobs.known.has("mend_bridge"), "the kiln done: Mend the bridge comes in")
+	t.check(not s.jobs.known.has("mend_bridge"), "the Northern Line closed: not yet")
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	s.jobs.update(true)
+	t.check(s.jobs.known.has("mend_bridge"), "the kiln done and the line open: Mend the bridge comes in")
 	t.equal(int((s.jobs.spot_row("bridge_mend")["needs"] as Dictionary).get("bridge_irons", 0)), 1, "and it takes the irons")
 
 
@@ -200,7 +204,7 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	# Site Jobs Rework (#170): the Halt's job comes as soon as it's found; its
 	# railcar step waits for the other four sites' pieces.
 	t.check(s.jobs.known.has("open_hollowpine_halt"), "found: the Halt's job")
-	t.check(not s.regions.is_reached("northern_line"), "the line not reached yet")
+	t.check(not s.regions.is_open("northern_line"), "the line not open yet")
 	var g := Vector2i(s.jobs.spot_tile("rail_gate"))
 	t.check(s.world.is_solid(g), "the Rail Gate shuts the railbed")
 	s.visit.leave_town()
@@ -211,7 +215,7 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	s.jobs.work_spot("rail_gate")
 	t.check(s.jobs.spots_done.has("rail_gate"), "unlocked")
 	t.check(not s.world.is_solid(g), "open")
-	t.check(s.regions.is_reached("northern_line"), "the Northern Line is reached")
+	t.check(s.regions.is_open("northern_line"), "the Northern Line is open")
 
 
 ## Acceptance 3: the Station Road gate opens only from the woods.

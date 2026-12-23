@@ -6,7 +6,7 @@ extends RefCounted
 func _session() -> GameSession:
 	var s := TestCase.new_session()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_146.json"))
-	s.from_dict(rep["save"])
+	s.from_dict(TestCase.upgraded(rep["save"]))
 	s.debug.set_time(10 * 60)
 	s.visit.enter_town()
 	return s

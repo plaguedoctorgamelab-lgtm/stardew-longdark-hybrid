@@ -1,6 +1,6 @@
 extends SceneTree
 ## 0.9.4, names: the sign-in sheet after New Game, an area's banner, and the
-## map with the three areas' emblems. Saved to user://screenshots/s094_*.
+## map with the three regions' emblems. Saved to user://screenshots/s094_*.
 ## Not part of the automated tests.
 ## Run: godot --path . -s tests/support/screenshots_094.gd
 
@@ -48,7 +48,7 @@ func _run() -> void:
 	# Walking into the Hollowpine Woods: its banner.
 	s.leave_building()
 	TestCase.put(s, s.door_front("ranger_station"))
-	s.areas.update()
+	s.region_banner.update()
 	TestCase.put(s, s.world.landmark_pos("static_tower") + Vector2(-3, 4))
 	main.show_place()
 	for i in 3:

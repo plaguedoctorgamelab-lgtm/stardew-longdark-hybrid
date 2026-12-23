@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.64 (23 December 2026): regions that open, sites that lead to sites (M2 piece 5, part 5a)
+
+- The park is six regions, opened one after another: Lantern Meadows, the Hollowpine Woods, the Northern Line, then the last three in any order. The game says "region" everywhere, never "area" (Mark's region rules, 23 Dec).
+- Each Lantern Meadows site shows where to go next. The two lookouts, the Scenic Outlook and the Static Tower, put places on the map at their real spot, by name; the others give one small circle with a vague name. The first survey shows two places, and Kettle Pond waits for the Old Cabin.
+- Every border of Lantern Meadows has a barrier that says why it's shut: the chained gate, a fallen tree, high water, the washed-out bridge. The fallen tree goes once the Northern Line is open. The bridge can't be mended before then either, in any game: mended early, it used up the irons the railcar needs.
+- The map shades closed regions and shows nothing in them; opened ones have their name and a dashed border.
+- Fast travel lists the station, every site you've opened in this region, and the first one you opened in each other region. The bridge's end is off the list.
+- Saves are version 4. A game from 0.11.57 on keeps every region and site it had open (two real 0.11.63 saves in the tests).
+- Changing the map no longer moves forage around the park: `region.json`'s `forage_draw` names the changed tiles, and every other spot stays where it was.
+
 ### 0.11.63 (23 December 2026): birthdays come first, and Wren's new faces
 
 - On their birthday, Bev and Sol say so before anything else, once. A favor, thanks or news that was waiting comes after it, the same day (Mark, 23 Dec).

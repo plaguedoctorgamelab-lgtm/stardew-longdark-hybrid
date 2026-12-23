@@ -19,6 +19,7 @@ var pending_trace: PackedByteArray
 var explorable: PackedByteArray
 var explorable_count: int = 0
 var mapped_landmarks: Dictionary = {}   # id -> true
+var sighted: Dictionary = {}            # landmark id -> true: seen from a lookout, not yet reached
 var revealed_count: int = 0
 var dirty: Dictionary = {}              # chunk -> true, changed since the picture was drawn
 var all_dirty: bool = true
@@ -50,6 +51,7 @@ func wipe() -> void:
 	pending_trace.resize(width * height)
 	_pending.clear()
 	mapped_landmarks.clear()
+	sighted.clear()
 	revealed_count = 0
 	_mark_all()
 	changed.emit()
@@ -177,6 +179,12 @@ func mark_landmark(id: String) -> void:
 	changed.emit()
 
 
+## A place seen from a lookout: on the map at its real spot, by name.
+func sight(id: String) -> void:
+	sighted[id] = true
+	changed.emit()
+
+
 func is_landmark_mapped(id: String) -> bool:
 	return mapped_landmarks.has(id)
 
@@ -197,6 +205,7 @@ func to_dict() -> Dictionary:
 		"traced": pack(traced),
 		"pending": pack(pending_trace),
 		"landmarks": mapped_landmarks.keys(),
+		"sighted": sighted.keys(),
 	}
 
 
@@ -213,6 +222,9 @@ func from_dict(d: Dictionary) -> void:
 	mapped_landmarks.clear()
 	for id: String in d["landmarks"]:
 		mapped_landmarks[id] = true
+	sighted.clear()
+	for id: String in d["sighted"]:
+		sighted[id] = true
 	revealed_count = _count_explorable_revealed()
 	_mark_all()
 

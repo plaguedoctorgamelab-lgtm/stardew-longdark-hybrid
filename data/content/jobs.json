@@ -37,21 +37,13 @@
      "site": "old_cabin"
     },
     {
+     "kind": "rumor",
+     "landmark": "kettle_pond",
+     "job": "open_pond"
+    },
+    {
      "kind": "job",
      "job": "reopen_pond_trail"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "kettle_pond"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "bird_blind"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "static_tower",
-     "job": "open_tower"
     },
     {
      "kind": "money",
@@ -114,16 +106,12 @@
      "label": "jr_sketch_outlook"
     },
     {
-     "kind": "rumor",
+     "kind": "sight",
      "landmark": "trout_pool"
     },
     {
-     "kind": "rumor",
+     "kind": "sight",
      "landmark": "picnic_terraces"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "hum_stones"
     },
     {
      "kind": "unlock",
@@ -155,7 +143,7 @@
    "name": "jn_open_pond",
    "note": "jnote_open_pond",
    "size": "medium",
-   "appears": "start_done or site_found:kettle_pond",
+   "appears": "rumor:kettle_pond or site_found:kettle_pond",
    "steps": [
     {
      "kind": "map",
@@ -181,8 +169,7 @@
     },
     {
      "kind": "rumor",
-     "landmark": "static_tower",
-     "job": "open_tower"
+     "landmark": "bird_blind"
     },
     {
      "kind": "money",
@@ -245,7 +232,11 @@
      "site": "static_tower"
     },
     {
-     "kind": "rumor",
+     "kind": "sight",
+     "landmark": "logging_camp"
+    },
+    {
+     "kind": "sight",
      "landmark": "broken_bridge",
      "job": "find_bridge"
     },
@@ -400,11 +391,6 @@
      "kind": "rumor",
      "landmark": "scenic_outlook",
      "job": "open_outlook"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "kettle_pond",
-     "job": "open_pond"
     },
     {
      "kind": "unlock",
@@ -926,11 +912,6 @@
    ],
    "rewards": [
     {
-     "kind": "travel",
-     "place": "bridge",
-     "label": "jr_travel_bridge"
-    },
-    {
      "kind": "money",
      "n": 50
     },
@@ -997,7 +978,7 @@
    "name": "jn_mend_bridge",
    "note": "jnote_mend_bridge",
    "size": "medium",
-   "appears": "job_done:find_bridge and job_done:open_charcoal_kiln",
+   "appears": "job_done:find_bridge and job_done:open_charcoal_kiln and region_open:northern_line",
    "steps": [
     {
      "kind": "pack",
@@ -2418,11 +2399,6 @@
      "job": "open_outlook"
     },
     {
-     "kind": "rumor",
-     "landmark": "kettle_pond",
-     "job": "open_pond"
-    },
-    {
      "kind": "xp",
      "skill": "surveying",
      "n": 60
@@ -2468,6 +2444,14 @@
    ],
    "rewards": [
     {
+     "kind": "travel",
+     "site": "picnic_terraces"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "fire_road_gate"
+    },
+    {
      "kind": "money",
      "n": 100
     },
@@ -2481,7 +2465,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "_rg": "0.10.48",
    "_sj_edit": "0.11.3"
   },
@@ -2517,6 +2501,14 @@
    ],
    "rewards": [
     {
+     "kind": "travel",
+     "site": "trout_pool"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "hum_stones"
+    },
+    {
      "kind": "money",
      "n": 100
     },
@@ -2530,7 +2522,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "_rg": "0.10.48",
    "_sj_edit": "0.11.3"
   },
@@ -2571,6 +2563,15 @@
    ],
    "rewards": [
     {
+     "kind": "travel",
+     "site": "bird_blind"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "static_tower",
+     "job": "open_tower"
+    },
+    {
      "kind": "money",
      "n": 100
     },
@@ -2584,7 +2585,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "_rg": "0.10.48",
    "_sj_edit": "0.11.3"
   },
@@ -2620,6 +2621,10 @@
    ],
    "rewards": [
     {
+     "kind": "travel",
+     "site": "hum_stones"
+    },
+    {
      "kind": "money",
      "n": 100
     },
@@ -2633,7 +2638,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "_rg": "0.10.48",
    "_sj_edit": "0.11.3"
   },
@@ -2678,8 +2683,8 @@
     "saw",
     "axe"
    ],
-   "area": "lantern_meadows",
-   "last_of_area": true,
+   "region": "lantern_meadows",
+   "last_of_region": true,
    "_rg": "0.10.48"
   },
   {
@@ -2743,7 +2748,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
   },
@@ -2807,7 +2812,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
   },
@@ -2872,7 +2877,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
   },
@@ -2927,7 +2932,7 @@
    "handy": [
     "hammer"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
   },
@@ -3000,8 +3005,8 @@
    "handy": [
     "hammer"
    ],
-   "area": "hollowpine_woods",
-   "last_of_area": true,
+   "region": "hollowpine_woods",
+   "last_of_region": true,
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
   },
@@ -3036,7 +3041,7 @@
     "saw",
     "axe"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0"
   },
   {
@@ -3070,7 +3075,7 @@
     "saw",
     "axe"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0"
   },
   {
@@ -3109,7 +3114,7 @@
     "saw",
     "axe"
    ],
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0"
   },
   {
@@ -3148,7 +3153,7 @@
     }
    ],
    "season": "spring",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_hw": "0.11.0"
   },
   {
@@ -3158,7 +3163,7 @@
    "name": "jn_kiln_burn",
    "note": "jnote_kiln_burn",
    "size": "small",
-   "appears": "job_done:open_charcoal_kiln and job_done:mend_bridge and not:spot_done:halt_railcar or job_done:open_charcoal_kiln and spot_done:halt_railcar and not:job_done:mend_bridge",
+   "appears": "job_done:open_charcoal_kiln and spot_done:bridge_mend and not:spot_done:halt_railcar or job_done:open_charcoal_kiln and spot_done:halt_railcar and not:spot_done:bridge_mend",
    "steps": [
     {
      "kind": "repair",
@@ -3179,7 +3184,7 @@
     }
    ],
    "season": "until_done",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "_sj": "0.11.3"
   }
  ]

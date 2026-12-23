@@ -8,7 +8,7 @@ extends RefCounted
 func _session(report: int = 147, minute: int = 12 * 60) -> GameSession:
 	var s := TestCase.new_session()
 	var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % report))
-	s.from_dict(rep["save"])
+	s.from_dict(TestCase.upgraded(rep["save"]))
 	s.debug.set_time(minute)
 	s.weather.today = ["clear", "clear", "clear"] as Array[String]
 	s.visit.enter_town()

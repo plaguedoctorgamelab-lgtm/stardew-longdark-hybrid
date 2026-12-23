@@ -145,6 +145,7 @@
     "first_day": "clear"
   },
   "map": {
+    "region_sign_minutes": 60,
     "survey_radius": 50,
     "survey_minutes": 20,
     "location_radius": 16,
@@ -181,7 +182,8 @@
     "chunk_size": 32,
     "tile_size": 16,
     "load_margin_tiles": 16,
-    "interact_reach_tiles": 1.6
+    "interact_reach_tiles": 1.6,
+    "spot_slack_tiles": 0.6
   },
   "collapse": {
     "wake_minute": 600
@@ -732,6 +734,7 @@
   },
   "jobs": {
     "notice_radius_tiles": 4,
+    "reveal_radius": 30,
     "template_money_spread": 0.2,
     "template_target_upkeep": 3,
     "template_target_trail": 2,

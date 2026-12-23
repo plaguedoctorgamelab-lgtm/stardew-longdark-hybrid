@@ -119,7 +119,13 @@ def _site_pieces():
     return out
 
 
-def bake(R, out_dir, seed, start):
+def bake(R, out_dir, seed, start, draw=None):
+    """draw: region.json's forage_draw. The draw walks the open tiles in order,
+    so one tile more or less would move every spot after it, in games already
+    under way; it names the tiles to leave out and the ones still to count."""
+    draw = draw or {}
+    skip = {tuple(t) for t in draw.get("skip", [])}
+    spend = {tuple(t) for t in draw.get("spend", [])}
     with open(FORAGE, encoding="utf-8") as f:
         forage = json.load(f)["rows"]
     with open(MAGIC, encoding="utf-8") as f:
@@ -127,7 +133,7 @@ def bake(R, out_dir, seed, start):
     with open(TUNING, encoding="utf-8") as f:
         places = int(json.load(f)["magic"]["places_per_ingredient"])
     reach = reachable(R, start)
-    tiles = _open_tiles(R, reach)
+    tiles = sorted((set(_open_tiles(R, reach)) - skip) | spend)
     # Structures' doors and their fronts stay clear.
     keep_clear = set()
     for s in R.structures:
@@ -180,16 +186,21 @@ def bake(R, out_dir, seed, start):
             if (x, y) in keep_clear:
                 continue
             roll = rng.random()
+            if (x, y) in spend:
+                continue
             if roll < (trail_share if (x, y) in near else share) and any(_fits(R, x, y, rule) for rule in row["where"]):
                 got.append([x, y])
         out["spots"][row["id"]] = got
     for row in magic:
         rng = _rng(seed, "magic:" + row["id"])
-        fits = [t for t in tiles if t not in keep_clear and _fits(R, t[0], t[1], row["rule"])]
+        was = {tuple(t) for t in draw.get("magic_was", {}).get(row["id"], [])}
+        fits = [t for t in tiles if t in was or (t not in keep_clear and t not in spend and _fits(R, t[0], t[1], row["rule"]))]
         rng.shuffle(fits)
         gap = float(row["min_spacing"])
         chosen = []
         for (x, y) in fits:
+            if (x, y) in was:
+                continue
             if all((x - a) ** 2 + (y - b) ** 2 >= gap * gap for a, b in chosen):
                 chosen.append((x, y))
                 if len(chosen) >= places:

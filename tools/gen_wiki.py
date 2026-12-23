@@ -983,6 +983,8 @@ def reward_html(ctx, r):
         return "Quick travel to " + sitelink(ctx, r.get("site"))
     if k == "rumor":
         return "A rumor of " + sitelink(ctx, next((s for s, v in SITES.items() if v.get("landmark") == r.get("landmark")), r.get("landmark")))
+    if k == "sight":
+        return "Seen from up here: " + sitelink(ctx, next((s for s, v in SITES.items() if v.get("landmark") == r.get("landmark")), r.get("landmark")))
     if k == "recipe":
         return "The recipe " + link(ctx, f"recipe/{r.get('recipe')}.html", icon=False)
     if k == "things":

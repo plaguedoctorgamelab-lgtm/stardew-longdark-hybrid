@@ -7,6 +7,11 @@
    "value": 10
   },
   {
+   "id": "sight",
+   "icon": "reward_rumor",
+   "value": 10
+  },
+  {
    "id": "travel",
    "icon": "reward_travel",
    "value": 30

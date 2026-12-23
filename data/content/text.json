@@ -993,12 +993,12 @@
   },
   {
    "id": "landmark_hint_kettle_pond",
-   "text": "Pond?",
+   "text": "Water?",
    "placeholder": true
   },
   {
    "id": "landmark_hint_static_tower",
-   "text": "Old tower?",
+   "text": "Something tall?",
    "placeholder": true
   },
   {
@@ -4924,11 +4924,6 @@
    "placeholder": true
   },
   {
-   "id": "jr_travel_bridge",
-   "text": "Trail travel to the bridge's end",
-   "placeholder": true
-  },
-  {
    "id": "jn_clear_old_road",
    "text": "Clear the Old Road",
    "placeholder": true
@@ -5803,11 +5798,6 @@
   {
    "id": "book_hint_b",
    "text": "B opens the book. J opens the clipboard.",
-   "placeholder": true
-  },
-  {
-   "id": "ui_place_bridge_end",
-   "text": "The bridge's end",
    "placeholder": true
   },
   {
@@ -11532,28 +11522,20 @@
    "text": "The park needs a name on the sheet. Type one, then Enter."
   },
   {
-   "id": "area_lantern_meadows",
+   "id": "region_lantern_meadows",
    "text": "Lantern Meadows"
   },
   {
-   "id": "area_hollowpine_woods",
+   "id": "region_hollowpine_woods",
    "text": "The Hollowpine Woods"
   },
   {
-   "id": "area_skull_lake_country",
-   "text": "Skull Lake Country"
-  },
-  {
-   "id": "area_sub_lantern_meadows",
+   "id": "region_sub_lantern_meadows",
    "text": "{park}, the entrance"
   },
   {
-   "id": "area_sub_hollowpine_woods",
+   "id": "region_sub_hollowpine_woods",
    "text": "{park}, the first forest"
-  },
-  {
-   "id": "area_sub_skull_lake_country",
-   "text": "{park}, the far bank"
   },
   {
    "id": "item_flour",
@@ -22333,7 +22315,7 @@
   },
   {
    "id": "jn_fd_survey",
-   "text": "Survey the Gate Area",
+   "text": "Survey the Land by the Gate",
    "_fd": "0.10.25"
   },
   {
@@ -23260,8 +23242,8 @@
    "_rg": "0.10.48"
   },
   {
-   "id": "rg_area_reached",
-   "text": "{area} is open to you now.",
+   "id": "rg_region_open",
+   "text": "{region} is open to you now.",
    "_rg": "0.10.48"
   },
   {
@@ -23395,22 +23377,22 @@
    "_rg": "0.10.48"
   },
   {
-   "id": "area_northern_line",
+   "id": "region_northern_line",
    "text": "The Northern Line",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_river_and_swamp",
+   "id": "region_river_and_swamp",
    "text": "River and Swamp",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_skull_lake_north",
+   "id": "region_skull_lake_north",
    "text": "Skull Lake North",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_skull_lake_south",
+   "id": "region_skull_lake_south",
    "text": "Skull Lake South",
    "_rg": "0.10.48"
   },
@@ -23566,7 +23548,7 @@
   },
   {
    "id": "landmark_hint_bird_blind",
-   "text": "Hide?",
+   "text": "Something in the reeds?",
    "_rg": "0.10.48"
   },
   {
@@ -23631,7 +23613,7 @@
   },
   {
    "id": "landmark_hint_hum_stones",
-   "text": "Stones?",
+   "text": "A ring of something?",
    "_rg": "0.10.48"
   },
   {
@@ -23755,22 +23737,22 @@
    "_rg": "0.10.48"
   },
   {
-   "id": "area_sub_northern_line",
+   "id": "region_sub_northern_line",
    "text": "{park}, the old railway",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_sub_river_and_swamp",
+   "id": "region_sub_river_and_swamp",
    "text": "{park}, the river and the swamp",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_sub_skull_lake_north",
+   "id": "region_sub_skull_lake_north",
    "text": "{park}, the far bank",
    "_rg": "0.10.48"
   },
   {
-   "id": "area_sub_skull_lake_south",
+   "id": "region_sub_skull_lake_south",
    "text": "{park}, south of the lake",
    "_rg": "0.10.48"
   },
@@ -23780,13 +23762,8 @@
    "_fx49": "0.10.49"
   },
   {
-   "id": "jt_area",
-   "text": "In: {area}",
-   "_fx49": "0.10.49"
-  },
-  {
-   "id": "rg_bridge_far_bank",
-   "text": "The Chief, on the radio: \"Bridge is open? Good work. The far bank's jobs are on your clipboard now: take them as you like, they don't hold anything up. Lantern Meadows is still the main road. Open its four new sites (the Picnic Terraces, the Trout Pool, the Bird Blind and the Hum Stones) and I'll tell you where the Old Fire Road key is.\"",
+   "id": "jt_region",
+   "text": "In: {region}",
    "_fx49": "0.10.49"
   },
   {
@@ -23972,7 +23949,7 @@
   },
   {
    "id": "hw_irons_bridge",
-   "text": "The Chief, on the radio: \"Bridge irons from the kiln? That's the Old Bridge sorted, then. I've put it on your clipboard.\"",
+   "text": "The Chief, on the radio: \"Northern Line's open? Then the Old Bridge is next. It wants irons like the ones from the kiln. I've put it on your clipboard.\"",
    "_hw": "0.11.0"
   },
   {
@@ -24657,6 +24634,51 @@
    "id": "pt_a_friend",
    "text": "a friend",
    "_o1": "0.11.19"
+  },
+  {
+   "id": "landmark_fire_road_gate",
+   "text": "The Old Fire Road's gate",
+   "placeholder": true
+  },
+  {
+   "id": "landmark_hint_fire_road_gate",
+   "text": "A chained gate?",
+   "placeholder": true
+  },
+  {
+   "id": "jt_r_sight",
+   "text": "Seen from up here: {name}",
+   "placeholder": true
+  },
+  {
+   "id": "jt_map_sights",
+   "text": "Places you can see from here, on your map.",
+   "placeholder": true
+  },
+  {
+   "id": "rg_shut_fire_road",
+   "text": "A gate, chained and padlocked. The Old Fire Road goes on north behind it, to the Hollowpine Woods. The Chief gives out that key once the meadows' four sites are open.",
+   "placeholder": true
+  },
+  {
+   "id": "rg_shut_line_tree",
+   "text": "A great old pine lies right across the way north. No axe of yours will shift that. A crew could, once the railway beyond it is running.",
+   "placeholder": true
+  },
+  {
+   "id": "rg_shut_high_water",
+   "text": "High water. The trail goes in here and doesn't come out anywhere you can see. It isn't dropping yet.",
+   "placeholder": true
+  },
+  {
+   "id": "rg_shut_bridge",
+   "text": "The middle of the bridge is gone, and the river's fast. The Chief won't have it touched until the railway's running, so the Northern Line has to open first.",
+   "placeholder": true
+  },
+  {
+   "id": "rg_line_tree_gone",
+   "text": "The big pine across the old way by the logging camp has been cut and hauled off.",
+   "placeholder": true
   }
  ]
 }

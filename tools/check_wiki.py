@@ -33,7 +33,7 @@ IGNORED = {
     "chief_letters", "dialogue", "facts", "fallback_lines", "fortune", "gazette", "gift_tastes", "givers",
     "grapevine", "hester_stock_rules", "hobbies", "humdrum_hour", "ideas", "income_sources",
     "introductions", "invitations", "friend_invites", "lab_text", "job_spots", "job_steps", "job_templates",
-    "magic_variants", "music", "park_areas", "region_sites", "night_finds", "notes", "noticeables", "obstacles", "oddballs", "old_maps",
+    "magic_variants", "music", "park_regions", "region_sites", "night_finds", "notes", "noticeables", "obstacles", "oddballs", "old_maps",
     "pads", "path_network", "people_kindness", "placeables", "ranger_letters",
     "reader_tastes", "research_folders", "research_topics", "rewards", "routines",
     "specialties", "spend_time", "spoiler_cards", "spoiler_dialogue", "spoiler_first_scenes", "spoiler_job_spots",

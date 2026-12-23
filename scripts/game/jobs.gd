@@ -25,6 +25,7 @@ var known: Dictionary = {}          # key -> job state, see _new_state
 var order: Array[String] = []       # keys, in the order they were added
 var spots_done: Dictionary = {}     # spot id -> true
 var unlocks: Dictionary = {}        # unlock id -> true: catalog, catalog_bench ...
+var rewards: JobRewards              # what finishing one gives
 var travel_open: Dictionary = {}    # travel place id -> true
 var seen_landmarks: Dictionary = {} # landmark id -> true: come within finding distance
 var noticed_seen: Dictionary = {}   # noticeable id -> true
@@ -52,6 +53,7 @@ var auto_take: bool = false         # tests: offers are taken as they come, as b
 
 func _init(session: GameSession) -> void:
 	_s = weakref(session)
+	rewards = JobRewards.new(session)
 	var c := session.content
 	for r: Dictionary in c.rows("jobs") + c.rows("spoiler_jobs") + c.rows("town_favors") + c.rows("creature_jobs"):
 		_rows[r["id"]] = r
@@ -84,7 +86,7 @@ func sync_blocks() -> void:
 		var r: Dictionary = _spots[id]
 		if not bool(r.get("blocks", false)) or str(r.get("where", "")) != "outdoor":
 			continue
-		var on := not spots_done.has(id)
+		var on := not spots_done.has(id) and g.conditions.test(str(r.get("shows", "")))
 		for y in int(r["size"][1]):
 			for x in int(r["size"][0]):
 				var t := Vector2i(int(r["pos"][0]) + x, int(r["pos"][1]) + y)
@@ -582,10 +584,21 @@ func spot_sprite(id: String) -> String:
 	return str(r.get("sprite", ""))
 
 
+## The land changed under the spots (a region opened): what blocks, and what
+## the world draws, are looked at again.
+func refresh_spots() -> void:
+	spots_changed.emit()
+
+
+## How far past the hand a spot still counts.
+func spot_slack() -> float:
+	return s().tuning.num("world.spot_slack_tiles")
+
+
 ## The outdoor spot in reach for an action ("x", "axe" or "hammer"), or "".
 func spot_in_reach(action: String, pos: Vector2, reach: float) -> String:
 	var best := ""
-	var best_d := reach + 0.6
+	var best_d := reach + spot_slack()
 	for id: String in _spots:
 		var r: Dictionary = _spots[id]
 		if str(r["where"]) != "outdoor" or str(r.get("action", "")) != action or not spot_open(id):
@@ -618,6 +631,9 @@ func work_spot(id: String) -> String:
 		if g.crafting.have(it) < int(needs[it]):
 			short[it] = int(needs[it]) - g.crafting.have(it)
 	if not short.is_empty():
+		if r.has("shut"):
+			g.tell(_t(str(r["shut"])))
+			return ""
 		g.tell(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
 		return ""
 	# First Days: some spots take several goes (the pine's four cuts),
@@ -1626,155 +1642,13 @@ func _give(k: String, r: Dictionary, card: Dictionary) -> String:
 	return s().actions.do(r, {"job": k, "card": card})
 
 
-## A reward kind's value in money, for a duplicate.
-func _value_of(kind: String) -> int:
-	var c := s().content
-	return int(c.row("rewards", kind).get("value", 0)) if c.has("rewards", kind) else 0
+## What the rewards write (job_rewards.gd, a part of this owner).
+func open_travel(place: String) -> void:
+	travel_open[place] = true
 
 
-## The action verbs the jobs own (D3): a job's or favor's rewards, which also
-## write the reward card, what a job sets going when it appears, and a hidden
-## extra's effects. A duplicate reward is swapped for its value in money.
-func register_actions(a: Actions) -> void:
-	a.register("money", "jobs", ["n"], func(r: Dictionary, ctx: Dictionary) -> String:
-		var g := s()
-		var k := str(ctx.get("job", ""))
-		var n := int(r["n"])
-		if known.has(k) and bool(known[k]["tpl"]):
-			n = roundi(n * rng.randf_range(1.0 - g.tuning.num("jobs.template_money_spread"), 1.0 + g.tuning.num("jobs.template_money_spread")))
-		g.park.money.earn(g.park.today(), "jobs", n)
-		return _t("jt_r_money_got", {"n": n}))
-	a.register("xp", "jobs", ["skill", "n"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		s().skills.add_xp(str(r["skill"]), int(r["n"]))
-		return _t("jt_r_xp", {"n": int(r["n"]), "skill": s().skills._skill_name(str(r["skill"]))}))
-	a.register("rumor", "jobs", ["landmark"], func(r: Dictionary, ctx: Dictionary) -> String:
-		var g := s()
-		var lm := str(r["landmark"])
-		var job := str(r.get("job", ""))
-		if g.rumors.has(lm) or g.map.is_landmark_mapped(lm) or (job != "" and known.has(job)):
-			if job != "" and not known.has(job) and not g.first.hold_back(job):
-				add(job, "unlocked")
-			return ""
-		g.rumors[lm] = true
-		_card_map(ctx, {"kind": "rumor", "landmark": lm})
-		if job != "" and not g.first.hold_back(job):
-			add(job, "unlocked")
-		return _t("jt_r_rumor_got", {"name": _t(g.content.row("landmarks", lm)["name"])}))
-	a.register("travel", "jobs", [], func(r: Dictionary, ctx: Dictionary) -> String:
-		var place := str(r.get("site", r.get("place", "")))
-		if travel_open.has(place):
-			return _dup(_value_of("travel"))
-		travel_open[place] = true
-		_card_map(ctx, {"kind": "travel", "place": place})
-		return _t(str(r["label"])) if r.has("label") else _t("jt_r_travel", {"name": s().travel.travel_name(place)}))
-	a.register("reveal", "jobs", ["label"], func(r: Dictionary, ctx: Dictionary) -> String:
-		var g := s()
-		var at := Vector2.INF
-		if r.has("landmark"):
-			at = g.world.landmark_pos(str(r["landmark"]))
-		elif r.has("point"):
-			at = _point(str(r["point"]), 0)
-		var rad := float(r.get("radius", 30))
-		if r.has("radius_key"):
-			rad = g.tuning.num(str(r["radius_key"]))
-		if at != Vector2.INF:
-			g.map.reveal_circle(at, rad)
-			_card_map(ctx, {"kind": "reveal", "pos": at})
-		return _t(str(r["label"])))
-	a.register("unlock", "jobs", ["what"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var what := str(r["what"])
-		if unlocks.has(what):
-			return _dup(_value_of("unlock"))
-		unlocks[what] = true
-		return _t("jt_r_unlock_" + what))
-	a.register("job", "jobs", ["job"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var id := str(r["job"])
-		if not known.has(id):
-			# The first week's cap: it joins later, and the card says so.
-			if s().first.hold_back(id):
-				return _t("fd_r_job_later", {"name": _name_of_row(id)})
-			add(id, "unlocked")
-		return _t("jt_r_job", {"name": def(id)["name"]}) if known.has(id) else "")
-	a.register("story", "jobs", ["text", "label"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var g := s()
-		var text := _t(str(r["text"]))
-		if bool(r.get("letter", false)):
-			g.park.add_letter(text, false)
-		else:
-			g.park.add_note(text, "story")
-		return _t(str(r["label"])))
-	a.register("things", "jobs", ["items"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var g := s()
-		var items: Dictionary = r["items"]
-		var parts: PackedStringArray = []
-		var left_any := false
-		for it: String in items:
-			parts.append("%s x%d" % [g.content.item_name(it), int(items[it])])
-			var left := g.backpack.add(it, int(items[it]))
-			if left > 0:
-				left_any = true
-				(g.structures.chests["ranger_station"] as Inventory).add(it, left)
-		var list := ", ".join(parts)
-		if left_any:
-			return _t("jt_r_things_chest", {"list": list, "place": _t(g.content.row("structures", "ranger_station")["name"])})
-		return _t("jt_r_things_got", {"list": list}))
-	a.register("card", "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var g := s()
-		g.park.add_card({"day": g.park.today(), "text": _t("jt_thank_you_card"), "asks": false, "read": false, "pinned": false})
-		return _t(str(r["label"])))
-	for verb: String in ["tip", "note"]:
-		a.register(verb, "jobs", ["label"], func(r: Dictionary, _ctx: Dictionary) -> String: return _t(str(r["label"])))
-	a.register("friendship", "jobs", ["person", "n"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var g := s()
-		var who := str(r["person"])
-		g.town.mark_met(who)
-		g.town.befriend(who, "favor", int(r["n"]))
-		return Hearts.gain_words(g, int(r["n"]), who))
-	a.register("recipe", "jobs", ["recipe"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var rid := str(r["recipe"])
-		s().crafting.learn_recipe(rid)
-		return _t("jt_r_recipe", {"name": _t(s().content.row("recipes", rid)["name"])}))
-	# What a job sets going when it appears (on_add).
-	a.register("mark_rumor", "jobs", ["landmark"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		s().rumors[str(r["landmark"])] = true
-		return "")
-	a.register("litter", "jobs", ["at", "n", "r"], func(r: Dictionary, ctx: Dictionary) -> String:
-		var g := s()
-		var key := str(ctx.get("job", ""))
-		var at := _where(key, str(r["at"]))
-		if at != Vector2.INF:
-			g.park.scatter_litter(at, int(r["n"]), float(r["r"]), hash([g.seed_value, key]))
-		return "")
-	# A hidden extra's effects (spoiler_more); ctx carries its text.
-	a.register("notebook", "jobs", [], func(_r: Dictionary, ctx: Dictionary) -> String:
-		s().park.add_note(str(ctx.get("text", "")), "strange")
-		return "")
-	a.register("chest", "jobs", ["structure", "items"], func(r: Dictionary, _ctx: Dictionary) -> String:
-		var g := s()
-		var sid := str(r["structure"])
-		if g.structures.chests.has(sid):
-			for it: String in r["items"]:
-				(g.structures.chests[sid] as Inventory).add(it, int(r["items"][it]))
-		return "")
-	a.register("stoves", "jobs", [], func(_r: Dictionary, _ctx: Dictionary) -> String:
-		for b in _open_buildings():
-			s().structures.light_stove(b, s().tuning.integer("warmth.stove_minutes_per_firewood"))
-		return "")
-
-
-## A reward's mark on the map, on the reward card (when there is one).
-func _card_map(ctx: Dictionary, mark: Dictionary) -> void:
-	var card: Variant = ctx.get("card", null)
-	if card is Dictionary and (card as Dictionary).has("map"):
-		((card as Dictionary)["map"] as Array).append(mark)
-
-
-func _dup(value: int) -> String:
-	if value <= 0:
-		return ""
-	var g := s()
-	g.park.money.earn(g.park.today(), "jobs", value)
-	return _t("jt_r_dup", {"n": value})
+func unlock(what: String) -> void:
+	unlocks[what] = true
 
 
 ## Takes a job off the clipboard at the season's turn (or a lost party found

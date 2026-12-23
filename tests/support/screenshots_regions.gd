@@ -2,7 +2,7 @@ extends SceneTree
 ## 0.10.48: the Region Development Spec's phase one, as it looks: the Old Fire
 ## Road and its gate, the railbed and the trestle's gap, the swamp's new
 ## edge and the tamaracks, the four Lantern Meadows sites, the Hum Stones
-## humming in the rain, and the map with its six areas.
+## humming in the rain, and the map with its six regions.
 ## Saved to user://screenshots/s_regions_*. Not part of the automated tests.
 ## Run: godot --path . -s tests/support/screenshots_regions.gd
 
@@ -97,7 +97,7 @@ func _run() -> void:
 	s.regions.interact(s.place.park_pos(), 1.2)
 	await _shot("notice")
 	main.dialog.visible = false
-	# The map, all of it, with its six areas.
+	# The map, all of it, with its six regions.
 	s.map.reveal_all()
 	for id: String in ["picnic_terraces", "trout_pool", "bird_blind", "hum_stones"]:
 		s.map.mark_landmark(id)

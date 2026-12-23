@@ -197,9 +197,9 @@ func test_trail_travel(t: TestCase) -> void:
 	ParkHelpers.open_route(s, "cabin")
 	s.sites.sites_found["old_cabin"] = true
 	TestCase.put(s, s.door_front("ranger_station"))
-	t.equal(s.travel.travel_options().size(), 0, "not before it is given (jobs rebuild: a reward)")
+	t.equal(s.travel.travel_options().size(), 0, "found is not enough: it must be opened")
 	var door := s.sites.site_door("old_cabin")
-	s.jobs.travel_open["old_cabin"] = true
+	s.sites.sites_open["old_cabin"] = true
 	var opts := s.travel.travel_options()
 	t.equal(opts.size(), 1, "the cabin is on offer")
 	var m0 := s.clock.absolute_day() * 10000 + s.clock.minute

@@ -2,8 +2,8 @@ class_name Music
 extends Node
 ## Plays Mark's music. Which piece plays comes from data/content/music.json:
 ## the first row whose "when" matches the moment (title, winter, night,
-## indoors, area, outdoors). An "area" row plays out of doors by day where
-## its "area" is: a park area id, or "town" for Humdrum's streets. A change of piece fades across; a piece that ends is
+## indoors, region, outdoors). A "region" row plays out of doors by day where
+## its "region" is: a park region id, or "town" for Humdrum's streets. A change of piece fades across; a piece that ends is
 ## played again after a little quiet. The volume is the player's own setting
 ## (Options: Music), kept in user://settings.json.
 
@@ -42,8 +42,8 @@ static func pick(rows: Array, on_title: bool, season: String, night: bool, indoo
 				ok = not on_title and night and not indoors
 			"indoors":
 				ok = not on_title and indoors
-			"area":
-				ok = not on_title and not night and not indoors and place != "" and place == str(r.get("area", ""))
+			"region":
+				ok = not on_title and not night and not indoors and place != "" and place == str(r.get("region", ""))
 			"outdoors":
 				ok = not on_title and not indoors
 		if ok:

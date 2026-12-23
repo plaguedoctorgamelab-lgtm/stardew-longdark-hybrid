@@ -69,8 +69,8 @@ def _lay_area_walls(R, C, road, protected, touched, ring_one):
     cfg = C.get("area_walls")
     if not cfg:
         return
-    # The six areas and their shapes, from their content table (O1).
-    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "content", "park_areas.json"), encoding="utf-8") as f:
+    # The six regions and their shapes, from their content table (O1).
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "content", "park_regions.json"), encoding="utf-8") as f:
         areas = json.load(f)["rows"]
     walled = set(cfg["areas"])
     # Borders with the far bank, walled too: they run down the river, so it is
@@ -287,6 +287,7 @@ def bake(R, G, otypes, r1_rect):
     pts_out["fire_road_rest"] = rest
     gate = min(pts, key=lambda p: abs(p[1] - fr["gate_y"]))
     pts_out["fire_road_gate"] = [int(gate[0]), int(gate[1])]
+    R.landmarks["fire_road_gate"] = [int(gate[0]) + 0.5, int(gate[1]) + 0.5]
     R.extra["fire_road"] = {"tiles": len(road), "north": [int(pts[-1][0]), int(pts[-1][1])]}
 
     # --- the new sites: a spot (a landmark) and a clearing each --------------------------------------

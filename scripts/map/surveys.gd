@@ -26,9 +26,12 @@ func _init(session: GameSession) -> void:
 
 
 ## Whether the map may show a landmark's rough hint: always, unless the hint
-## is a rumor the ranger has not yet heard.
+## is a rumor the ranger has not yet heard, its region is closed, or what it
+## hints at is over with (until).
 func hint_known(landmark_id: String) -> bool:
 	var h: Dictionary = content.row("landmarks", landmark_id).get("hint", {})
+	if not g.regions.may_show(landmark_id):
+		return false
 	return not bool(h.get("rumor", false)) or g.rumors.has(landmark_id)
 
 

@@ -89,7 +89,7 @@ func test_trail_travel(t: TestCase) -> void:
 	var s := _session()
 	ParkHelpers.open_route(s, "cabin")
 	s.sites.sites_found["old_cabin"] = true
-	s.jobs.travel_open["old_cabin"] = true
+	s.sites.sites_open["old_cabin"] = true
 	TestCase.put(s, s.door_front(Home.STATION))
 	_one(t, s, "trail travel", "trail", Place.PARK, func() -> void: s.travel.travel_to("old_cabin"))
 	t.equal(s.place.park_pos(), s.sites.site_door("old_cabin"), "at the cabin")
@@ -114,8 +114,7 @@ func test_trail_travel_from_the_canoe(t: TestCase) -> void:
 func test_known_spots_can_be_stood_on(t: TestCase) -> void:
 	var s := _session()
 	for r: Dictionary in s.content.rows("sites"):
-		s.jobs.travel_open[r["id"]] = true
-	s.jobs.travel_open["bridge"] = true
+		s.sites.sites_open[r["id"]] = true
 	var places := s.travel.travel_places()
 	for id: String in places:
 		t.check(s.place.walkable(Place.PARK, places[id]), "the trail's end at %s" % id)

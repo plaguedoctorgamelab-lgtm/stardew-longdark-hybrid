@@ -10,7 +10,7 @@ const MAX_LINES := 60
 const ORDER: Array[String] = [
 	"porch", "vehicle", "crate", "year", "mailbox", "pet", "regions",
 	"bare_site", "creatures", "far", "wildlife", "garden", "door", "camp",
-	"landmark_first", "job_spot", "park_sign", "tool_spot", "visitor", "park",
+	"landmark_first", "job_spot", "park_sign", "tool_spot", "shut", "visitor", "park",
 	"gate", "lost", "pile", "forage", "placed", "world_thing",
 ]
 

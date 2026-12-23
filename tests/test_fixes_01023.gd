@@ -5,7 +5,7 @@ extends RefCounted
 func _load(n: int) -> GameSession:
 	var s := TestCase.new_session()
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n))
-	s.from_dict(d)
+	s.from_dict(TestCase.upgraded(d))
 	return s
 
 

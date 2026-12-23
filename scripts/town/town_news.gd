@@ -59,6 +59,8 @@ func add_circle(topic: String, person: String) -> void:
 	list.append(c)
 	circles[topic] = list
 	_narrow(topic)
+	if not g.regions.may_show(lm):
+		return          # kept, and drawn once its region opens
 	g.tell(g.content.text("rumor_circle", {"name": g.shops.first_name(person), "topic": g.talking.topic_name(topic)}))
 
 
@@ -78,7 +80,8 @@ func _narrow(topic: String) -> void:
 			cur = o
 	if list.size() >= 2 and not cur.is_empty() and float(cur["r"]) < float(list[0]["r"]) - g.tuning.num("talk.narrowed_least"):
 		narrowed[topic] = cur
-		g.tell(g.content.text("rumor_narrowed", {"topic": g.talking.topic_name(topic)}))
+		if g.regions.may_show(str(g.content.row("topics", topic)["landmark"])):
+			g.tell(g.content.text("rumor_narrowed", {"topic": g.talking.topic_name(topic)}))
 	elif list.size() >= 2:
 		narrowed.erase(topic)
 
@@ -110,7 +113,7 @@ func map_circles() -> Array:
 	var out := []
 	for topic: String in circles:
 		var lm := str(g.content.row("topics", topic).get("landmark", ""))
-		if lm != "" and g.map.is_landmark_mapped(lm):
+		if lm != "" and (g.map.is_landmark_mapped(lm) or not g.regions.may_show(lm)):
 			continue
 		if narrowed.has(topic):
 			var n: Dictionary = narrowed[topic]

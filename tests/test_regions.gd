@@ -1,5 +1,5 @@
 extends RefCounted
-## 0.10.48, the Region Development Spec's phase one: Stage 0 (the six areas,
+## 0.10.48, the Region Development Spec's phase one: Stage 0 (the six regions,
 ## sites that open themselves, shelter boards, supply drops, vehicle storage,
 ## the park map rebuilt) and Stage 1 (Lantern Meadows' new sites and the Old
 ## Fire Road).
@@ -71,16 +71,16 @@ func test_the_new_sites_are_on_the_land(t: TestCase) -> void:
 		var p := Vector2i(s.sites.site_door(id))
 		t.check(s.world.in_bounds(p), "%s is on the map" % id)
 		t.check(not s.world.is_solid(p), "%s can be stood at" % id)
-		t.equal(s.areas.area_at(Vector2(p)), "lantern_meadows", "%s is in Lantern Meadows" % id)
+		t.equal(s.region_banner.region_at(Vector2(p)), "lantern_meadows", "%s is in Lantern Meadows" % id)
 		t.check(_walk(s, home, p, 220), "%s can be walked to from the station" % id)
 
 
-func test_six_areas_in_order(t: TestCase) -> void:
+func test_six_regions_in_order(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.equal(s.regions.area_ids(), ["lantern_meadows", "hollowpine_woods", "northern_line", "river_and_swamp", "skull_lake_north", "skull_lake_south"], "the six areas")
-	t.check(s.regions.is_reached("lantern_meadows"), "Lantern Meadows is reached from the start")
-	t.check(not s.regions.is_reached("hollowpine_woods"), "the Hollowpine Woods wait for the Old Fire Road")
-	t.equal(s.areas.area_at(s.world.landmark_pos("dusk_river_landing")), "skull_lake_north", "the landing is in Skull Lake North")
+	t.equal(s.regions.region_ids(), ["lantern_meadows", "hollowpine_woods", "northern_line", "skull_lake_north", "skull_lake_south", "river_and_swamp"], "the six regions")
+	t.check(s.regions.is_open("lantern_meadows"), "Lantern Meadows is open from the start")
+	t.check(not s.regions.is_open("hollowpine_woods"), "the Hollowpine Woods wait for the Old Fire Road")
+	t.equal(s.region_banner.region_at(s.world.landmark_pos("dusk_river_landing")), "skull_lake_north", "the landing is in Skull Lake North")
 
 
 func test_a_site_opens_itself_when_found(t: TestCase) -> void:
@@ -161,17 +161,19 @@ func test_the_old_fire_road_leads_on(t: TestCase) -> void:
 		s.debug.open_site(id)
 	s.jobs.update(true)
 	t.check(s.jobs.known.has("rg_fire_road"), "all four open: the Chief asks for the fire road")
+	t.check(not s.regions.is_open("hollowpine_woods"), "the four sites alone don't open Hollowpine")
 	t.check(s.jobs.spot_shown("fire_road_key"), "the flat stone by the woodpile")
 	s.jobs.work_spot("fire_road_key")
 	t.check(s.backpack.has("gate_key"), "the key was under it")
 	s.jobs.work_spot("fire_road_gate")
 	t.check(s.jobs.spots_done.has("fire_road_gate"), "the gate unlocked")
 	t.check(not s.backpack.has("gate_key"), "the key stays in the padlock")
+	t.check(s.regions.is_open("hollowpine_woods"), "the player opened it: Hollowpine is open at once")
 	for p: Array in s.world.meta["trail_job_points"]["fire_road_first"]:
 		s.land.cleared[Vector2i(int(p[0]), int(p[1]))] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("rg_fire_road"), "the first stretch cleared: done")
-	t.check(s.regions.is_reached("hollowpine_woods"), "and the Hollowpine Woods are reached")
+	t.check(s.regions.is_open("hollowpine_woods"), "and the Hollowpine Woods are open")
 
 
 func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
@@ -191,7 +193,12 @@ func test_the_bridge_waits_for_hollowpine(t: TestCase) -> void:
 	s.jobs.add("open_charcoal_kiln", "given")
 	s.jobs.known["open_charcoal_kiln"]["finished"] = true
 	s.jobs.update(true)
-	t.check(s.jobs.known.has("mend_bridge"), "the kiln done: the Chief sends the bridge job")
+	t.check(not s.jobs.known.has("mend_bridge"), "the kiln done: still not, the Northern Line is closed")
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	s.jobs.update(true)
+	t.check(s.regions.is_open("northern_line"), "the Rail Gate opened the Northern Line")
+	t.check(s.jobs.known.has("mend_bridge"), "and the Chief sends the bridge job")
 
 
 func test_a_badgers_digging_does_not_cut_the_trail(t: TestCase) -> void:
@@ -347,3 +354,191 @@ func test_the_stones_dont_take_the_map_press(t: TestCase) -> void:
 	s.hands.interact()
 	t.check(s.regions.hum_next == 1 or s.regions.hum_next == 0, "mapped: X strikes a stone again")
 	t.check(s.guide.x_hint() == s.content.text("hint_x_hum_stone"), "and the prompt says so")
+
+
+# --- Mark's region rules, 23 Dec 2026 (docs/Park in Spring Spec.md, part 5a) ---------------------
+
+## Acceptance 1: the player never reads "area" for a part of the park.
+func test_the_player_reads_region_never_area(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var re := RegEx.create_from_string("(?i)\\bareas?\\b")
+	var fine := RegEx.create_from_string("(?i)picnic areas?")
+	for r: Dictionary in s.content.rows("text"):
+		var line := fine.sub(str(r["text"]), "", true)
+		t.check(re.search(line) == null, "%s: %s" % [r["id"], r["text"]])
+
+
+## Acceptance 2: the first three open one after another; none of the last
+## three waits for another of them.
+func test_what_opens_each_region(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var last: Array[String] = ["skull_lake_north", "skull_lake_south", "river_and_swamp"]
+	for id in last:
+		for other in last:
+			t.check(not str(s.regions.region_row(id)["opens_when"]).contains(other), "%s doesn't need %s" % [id, other])
+	t.equal(s.regions.opened.keys(), ["lantern_meadows"], "a new game: only Lantern Meadows")
+	for step: Array in [["fire_road_gate", "hollowpine_woods"], ["rail_gate", "northern_line"]]:
+		s.jobs.spots_done[step[0]] = true
+		s.jobs.refresh_spots()
+		t.check(s.regions.is_open(step[1]), "%s opens %s" % step)
+	t.equal(s.regions.opened.size(), 3, "and nothing else")
+	t.check(s.surveys.hint_known("dusk_river_landing"), "the Northern Line hints at a site beyond it, in a region still closed")
+	s.jobs.add("mend_bridge", "given")
+	s.jobs.debug_finish("mend_bridge")
+	s.jobs.spots_done["bridge_mend"] = true
+	s.jobs.refresh_spots()
+	t.check(s.regions.is_open("skull_lake_north"), "the bridge mended: Skull Lake North")
+
+
+func _finish(s: GameSession, job: String) -> void:
+	if not s.jobs.known.has(job):
+		s.jobs.add(job, "given")
+	s.jobs.debug_finish(job)
+
+
+## What the map shows of places not yet mapped: [circles, real spots].
+func _shown(s: GameSession) -> Array:
+	var circles := MapScreen.hints(s).map(func(h: Dictionary) -> String: return str(h["id"]))
+	circles.sort()
+	var spots := s.map.sighted.keys()
+	spots.sort()
+	return [circles, spots]
+
+
+## Acceptance 3 and 4: each site shows what comes next, and nothing else.
+func test_each_site_leads_to_the_next(t: TestCase) -> void:
+	for row: Array in [
+			["fd_survey", ["scenic_outlook", "test_cabin"], [], []],
+			["open_outlook", [], ["picnic_terraces", "trout_pool"], []],
+			["open_cabin", ["kettle_pond"], [], ["Water?"]],
+			["open_pond", ["bird_blind"], [], ["Something in the reeds?"]],
+			["open_bird_blind", ["static_tower"], [], ["Something tall?"]],
+			["open_tower", [], ["broken_bridge", "logging_camp"], []],
+			["open_trout_pool", ["hum_stones"], [], ["A ring of something?"]],
+			["open_picnic_terraces", ["fire_road_gate"], [], ["A chained gate?"]]]:
+		var s := TestCase.new_session()
+		if not s.jobs.known.has(row[0]):
+			s.jobs.add(row[0], "given")
+		s.rumors.clear()
+		s.map.sighted.clear()
+		s.jobs.debug_finish(row[0])
+		t.equal(_shown(s), [row[1], row[2]], "%s shows" % row[0])
+		for h: Dictionary in MapScreen.hints(s):
+			if not (row[3] as Array).is_empty():
+				t.check((row[3] as Array).has(h["text"]), "%s: a vague name, not %s" % [row[0], h["text"]])
+			var at := s.world.landmark_pos(str(h["id"]))
+			t.check(float(h["radius"]) <= 16.0 and (h["center"] as Vector2).distance_to(at) < float(h["radius"]), "%s: a small circle that holds it" % h["id"])
+
+
+## Acceptance 5: a barrier says why it's shut, stands in the way, and goes.
+func test_a_closed_border_says_why(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.visit.leave_town()
+	var said := []
+	s.message.connect(func(m: String) -> void: said.append(m))
+	for row: Array in [["fire_road_gate", Vector2(0, 1.0)], ["line_tree", Vector2(0, 1.0)], ["high_water", Vector2(-1.2, 2.0)]]:
+		var id: String = row[0]
+		TestCase.put(s, s.jobs.spot_pos(id) + (row[1] as Vector2))
+		t.check(s.guide.x_hint() != "" and s.guide.x_hint() != s.content.text("hint_x_pick"), "the X tag is for %s: %s" % [id, s.guide.x_hint()])
+		t.check(s.world.is_solid(s.jobs.spot_tile(id)), "%s is solid" % id)
+		said.clear()
+		s.hands.interact()
+		t.check(said.has(s.content.text(str(s.jobs.spot_row(id)["shut"]))), "X at %s says why: %s" % [id, said])
+	var gap := s.jobs.spot_pos("washed_bridge")
+	t.equal(s.regions.shut_line(gap + Vector2(-1.2, 0), 1.2), s.content.text("rg_shut_bridge"), "and the washed-out bridge")
+	var north := Vector2i(740, 838)
+	t.check(s.world.is_solid(s.jobs.spot_tile("line_tree")), "the fallen tree is in the way")
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	t.check(not s.world.is_solid(s.jobs.spot_tile("line_tree")), "the Northern Line open: the tree is gone")
+	t.check(_walk(s, Vector2i(740, 847), north, 40), "and the old way is clear")
+	t.equal(s.regions.shut_line(gap + Vector2(-1.2, 0), 1.2), "", "the bridge has nothing more to say")
+	t.check(s.world.is_solid(s.jobs.spot_tile("high_water")), "the high water stays")
+	var s2 := TestCase.new_session()
+	s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	t.check(not s2.world.is_solid(s2.jobs.spot_tile("line_tree")), "still clear after a load")
+	var s3 := TestCase.new_session()
+	s3.from_dict(JSON.parse_string(JSON.stringify(TestCase.new_session().to_dict())))
+	t.check(s3.world.is_solid(s3.jobs.spot_tile("line_tree")), "and shut after a load where it was shut")
+
+
+## Acceptance 10: the station, this region's opened sites, and the first site
+## opened in each other opened region.
+func test_the_fast_travel_list(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.visit.leave_town()
+	s.sites.sites_open = {}
+	for id: String in ["trout_pool", "cedar_knob", "bird_blind", "charcoal_kiln"]:
+		s.sites.sites_open[id] = true
+	s.sites.sites_found["hum_stones"] = true
+	s.rumors["kettle_pond"] = true
+	s.jobs.travel_open["kettle_pond"] = true
+	var ids := func() -> Array:
+		var opts := s.travel.travel_places().keys().map(func(id: String) -> Dictionary: return {"id": id})
+		return s.sites._travel_short_list(opts).map(func(o: Dictionary) -> String: return str(o["id"]))
+	TestCase.put(s, s.door_front("ranger_station") + Vector2(0, 1))
+	t.equal(ids.call(), ["ranger_station", "trout_pool", "cedar_knob", "bird_blind"], "in the meadows: both of its sites, and the first one opened in Hollowpine")
+	TestCase.put(s, s.sites.site_door("star_tarn"))
+	t.equal(ids.call(), ["ranger_station", "trout_pool", "cedar_knob", "charcoal_kiln"], "in the woods: both of its sites, and the first one opened in the meadows")
+
+
+## Someone in town talks of a place in a closed region: nothing on the map
+## until it opens.
+func test_no_hint_in_a_closed_region(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.rumors["charcoal_kiln"] = true
+	t.check(not s.surveys.hint_known("charcoal_kiln"), "a rumor of the woods stays off the map")
+	s.jobs.spots_done["fire_road_gate"] = true
+	s.jobs.refresh_spots()
+	t.check(s.surveys.hint_known("charcoal_kiln"), "and shows once Hollowpine is open")
+
+
+## Acceptance 5 and 7: with a hammer and everything the bridge takes, X says
+## why it's shut and mends nothing while the Northern Line is closed. Mended
+## early, it would use the irons the railcar needs, and the line could never open.
+func test_the_bridge_cannot_be_mended_early(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.visit.leave_town()
+	s.debug.set_time(10 * 60)
+	for it: String in ["planks", "nails", "bridge_irons"]:
+		s.backpack.add(it, 12)
+	TestCase.put(s, s.world.spawn("bridge"))
+	var gap := s.jobs.spot_pos("bridge_mend")
+	for d: Vector2 in [Vector2(-1, 0), Vector2(-1.5, 0), Vector2(-2, 0)]:
+		if not s.world.is_solid(Vector2i(gap + d)):
+			TestCase.put(s, gap + d)
+			break
+	t.check(s.backpack.has("hammer"), "a hammer in the pack")
+	var said := []
+	s.message.connect(func(m: String) -> void: said.append(m))
+	s.hands.interact()
+	t.check(said.has(s.content.text("rg_shut_bridge")), "X says why: %s" % [said])
+	t.check(not s.jobs.spots_done.has("bridge_mend") and s.backpack.has("bridge_irons"), "nothing mended, the irons kept")
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	s.hands.interact()
+	t.check(s.jobs.spots_done.has("bridge_mend"), "the Northern Line open: X mends it")
+	t.check(s.regions.is_open("skull_lake_north"), "and Skull Lake North opens")
+
+
+## The irons can always be had again: whichever of the bridge and the railcar
+## took the first ones, the kiln burns more for the other.
+func test_there_are_irons_for_the_bridge_and_the_railcar(t: TestCase) -> void:
+	for first: String in ["bridge_mend", "halt_railcar"]:
+		var s := TestCase.new_session()
+		_start_done(s)
+		_finish(s, "open_charcoal_kiln")
+		s.jobs.spots_done[first] = true
+		s.jobs.update(true)
+		t.check(s.jobs.known.has("kiln_burn"), "%s took the irons: the kiln burns more" % first)
+
+
+## A picture asked for by name, with no fallback, is there (the region sign
+## lost its picture to a rename).
+func test_the_pictures_the_screens_name_exist(t: TestCase) -> void:
+	var re := RegEx.create_from_string("Art\\.texture\\(\"([a-z0-9_]+)\"\\)")
+	for path: String in ["res://scripts/game/main.gd", "res://scripts/ui/map_screen.gd"]:
+		var src := FileAccess.get_file_as_string(path)
+		for m in re.search_all(src):
+			var pic := m.get_string(1)
+			t.check(Art.has_picture(pic) or src.contains("has_picture(\"%s\")" % pic), "%s: %s" % [path.get_file(), pic])

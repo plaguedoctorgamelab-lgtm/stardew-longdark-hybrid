@@ -20,6 +20,12 @@
    ],
    "what": "jobs: a rumor on the map, with its job (job, optional)"
   },
+  "sight": {
+   "needs": [
+    "landmark"
+   ],
+   "what": "jobs: a place seen from a lookout, on the map at its real spot by name, with its job (job, optional)"
+  },
   "travel": {
    "needs": [],
    "what": "jobs: a place opened to travel (site or place, label optional)"

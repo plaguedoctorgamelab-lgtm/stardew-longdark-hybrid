@@ -24,23 +24,19 @@ func _init(session: GameSession) -> void:
 	world = session.world
 
 
-## The places trail travel can reach: the station and every site found.
+## The places trail travel can reach: the station and every site opened, in
+## the order they were opened.
 ## {id: door point}.
 func travel_places() -> Dictionary:
 	var out := {"ranger_station": g.door_front("ranger_station")}
-	for r: Dictionary in content.rows("sites"):
-		if g.jobs.travel_open.has(r["id"]):
-			out[r["id"]] = g.sites.site_door(r["id"])
-	if g.jobs.travel_open.has("bridge"):
-		out["bridge"] = world.spawn("bridge")
+	for id: String in g.sites.sites_open:
+		out[id] = g.sites.site_door(id)
 	return out
 
 
 func travel_name(id: String) -> String:
 	if id == "ranger_station":
 		return content.text("ui_place_station")
-	if id == "bridge":
-		return content.text("ui_place_bridge_end")
 	if not content.has("sites", id):
 		return id
 	return content.text(content.row("sites", id)["name"])
@@ -143,7 +139,7 @@ func travel_options() -> Array:
 			continue
 		var minutes := roundi(best * travel_minutes_per_tile())
 		out.append({"id": id, "label": content.text("ui_travel_to", {"name": travel_name(id), "time": content.text("ui_hours_minutes", {"h": minutes / 60, "m": minutes % 60})}), "minutes": minutes})
-	out = g.sites._travel_short_list(out, places)
+	out = g.sites._travel_short_list(out)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
 	return out
 

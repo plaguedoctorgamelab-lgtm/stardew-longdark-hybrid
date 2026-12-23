@@ -1,0 +1,1731 @@
+{
+ "archive": {
+  "asked": [],
+  "folders": {},
+  "request": {},
+  "studied": {}
+ },
+ "backpack": {
+  "slots": [
+   {
+    "count": 1,
+    "item": "hammer"
+   },
+   {
+    "count": 1,
+    "item": "lantern"
+   },
+   {
+    "count": 1,
+    "item": "map"
+   },
+   {
+    "count": 1,
+    "item": "compass"
+   },
+   {
+    "count": 3,
+    "item": "sandwich"
+   },
+   {
+    "count": 1,
+    "item": "axe"
+   },
+   {
+    "count": 6,
+    "item": "firewood"
+   },
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "camping": {
+  "camp": {}
+ },
+ "clock": {
+  "day": 2,
+  "minute": 430,
+  "season": 0,
+  "year": 1
+ },
+ "convo": {},
+ "crafting": {
+  "boxes": [],
+  "expedition_pack": false,
+  "ideas": [],
+  "kits": [],
+  "pack_frame": false,
+  "recipes": [
+   "cairn",
+   "trail_sign",
+   "planks",
+   "trail_marker",
+   "repair_kit",
+   "bench",
+   "picnic_table",
+   "fire_ring",
+   "wisp_lantern",
+   "signal_lamp",
+   "thermos_coffee",
+   "packed_lunch",
+   "free_library",
+   "ramen",
+   "beans_on_toast",
+   "foil_potatoes",
+   "eggs_bacon",
+   "toasted_sandwich",
+   "smores",
+   "carve_park_sign"
+  ]
+ },
+ "creatures": {
+  "bell": false,
+  "bolted": {},
+  "burrows": [],
+  "choice": {},
+  "choice_turn": {},
+  "deal_place": "",
+  "fed": {},
+  "filled": [],
+  "five": {},
+  "gift_week": {},
+  "heard": {},
+  "mischief": {},
+  "near": {},
+  "offered": [],
+  "peace": {},
+  "points": {},
+  "spare_waiting": false,
+  "tastes": {},
+  "terms": "",
+  "trail": 0,
+  "trail_day": -1
+ },
+ "facts": {
+  "day:fd_branch_1": 0,
+  "day:fd_branch_2": 0,
+  "day:fd_branch_3": 0,
+  "day:fd_leaves_1": 0,
+  "day:fd_leaves_2": 0,
+  "day:fd_pine": 0,
+  "day:station_branch": 0,
+  "hits:fd_pine": 4
+ },
+ "far": {
+  "deal": "",
+  "deal_week": [],
+  "laid": {},
+  "ledge": false,
+  "lost": {},
+  "lost_week": -1,
+  "paid_day": 1,
+  "post": {},
+  "seen": {},
+  "shadow_target": {},
+  "shadows": {},
+  "traded": {},
+  "tune_half": 0,
+  "tune_night": -1,
+  "tune_pos": 0,
+  "wait_day": {},
+  "watched": {}
+ },
+ "favors": {
+  "board": [
+   {
+    "id": "lyle_bunting",
+    "up": 1
+   }
+  ],
+  "cubby_key": false,
+  "declined": {},
+  "down_day": {},
+  "lost": {},
+  "mailbox": [],
+  "mailed": [],
+  "taken_down": {}
+ },
+ "festivals": {
+  "active": "",
+  "attended": [],
+  "joined": []
+ },
+ "finds": {
+  "found": []
+ },
+ "first_days": {
+  "held": [],
+  "hints": [
+   "fd_firewood",
+   "axe",
+   "carry",
+   "fd_sign",
+   "carve",
+   "place",
+   "fd_storm",
+   "fd_mayor",
+   "evening",
+   "fd_survey"
+  ],
+  "night_seen": true,
+  "on": true,
+  "park_name": "Bot Steady 2026"
+ },
+ "food": {
+  "bake_day": -1,
+  "bought": {},
+  "deliveries": [],
+  "saved": [],
+  "sent_day": -1,
+  "share_day": -1
+ },
+ "forage": {
+  "dug": [],
+  "objects": [],
+  "picked": [],
+  "wet": []
+ },
+ "fortune": {
+  "paths": [],
+  "read_day": -1
+ },
+ "garden": {
+  "picked": [],
+  "tiles": []
+ },
+ "gate_camp": {
+  "ash": false,
+  "ash_load": 0,
+  "first_night": -1,
+  "heard": {},
+  "lit_day": -1,
+  "lit_until": 0,
+  "reported": false,
+  "sing_day": -1,
+  "sing_week": -1,
+  "wood": 20
+ },
+ "ground": {
+  "piles": []
+ },
+ "home": {
+  "building": "",
+  "done_day": -1,
+  "floor": "",
+  "level": 0,
+  "moved": {},
+  "next_id": 1,
+  "pantry": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "placed": [],
+  "wall": ""
+ },
+ "home_life": {
+  "shelters": {
+   "cedar_knob": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hemlock_tower": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hollow_giant": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hollowpine_halt": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "static_tower": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "test_cabin": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   }
+  }
+ },
+ "jobs": {
+  "draws": {},
+  "jobs": [
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_unlock",
+      "text": "A recipe: The park sign"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "30 Woodcraft experience"
+     }
+    ],
+    "id": "fd_firewood",
+    "key": "fd_firewood",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_xp",
+      "text": "20 Trailcraft experience"
+     }
+    ],
+    "id": "fd_sign",
+    "key": "fd_sign",
+    "live": {
+     "0": true,
+     "1": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_unlock",
+      "text": "The supply catalog"
+     },
+     {
+      "icon": "reward_money",
+      "text": "50 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "40 Woodcraft experience"
+     }
+    ],
+    "id": "fd_storm",
+    "key": "fd_storm",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {
+     "0": 2,
+     "1": 2
+    },
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_xp",
+      "text": "10 Trailcraft experience"
+     }
+    ],
+    "id": "fd_mayor",
+    "key": "fd_mayor",
+    "live": {
+     "0": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    },
+    "day": 1,
+    "fin_day": 1,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Old Cabin?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Scenic Outlook?"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "60 Surveying experience"
+     }
+    ],
+    "id": "fd_survey",
+    "key": "fd_survey",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 1,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "open_cabin",
+    "key": "open_cabin",
+    "live": {
+     "2": true
+    },
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {},
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 1,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "open_outlook",
+    "key": "open_outlook",
+    "live": {
+     "1": true
+    },
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {},
+    "tpl": false,
+    "year": 1
+   }
+  ],
+  "lost_offer": -1,
+  "more": [],
+  "noticed": [],
+  "offers": [
+   {
+    "day": 1,
+    "id": "spruce_gate"
+   },
+   {
+    "day": 1,
+    "id": "point_fork"
+   }
+  ],
+  "pinned": "",
+  "seen": [],
+  "spots": [
+   "fd_pine",
+   "fd_branch_1",
+   "fd_branch_2",
+   "fd_branch_3",
+   "fd_leaves_1",
+   "fd_leaves_2",
+   "station_branch"
+  ],
+  "travel": [],
+  "unlocks": [
+   "catalog"
+  ],
+  "working": "open_outlook"
+ },
+ "land": {
+  "boardwalk": [],
+  "chopped": [],
+  "cleared": [],
+  "dug": [],
+  "progress": []
+ },
+ "ledger": {
+  "events": {
+   "jobs:3": {
+    "day": 1,
+    "minute": 360
+   }
+  },
+  "guard": [],
+  "next_plan": 1,
+  "plans": [],
+  "said": {
+   "line:lyle_01": 630
+  },
+  "thanks_due": []
+ },
+ "life": {
+  "dating": [],
+  "mail": [],
+  "seen": {}
+ },
+ "map": {
+  "height": 1472,
+  "landmarks": [],
+  "pending": "eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBiyZwAB",
+  "revealed": "eJzt1ddtQ0EQwEC5/6YN56D0eCfABnamAv7xdAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODF05m/LgKA/+/8nx4KAPdc/qeFAsAtV/9poQBw1a1/OigAXHb7nw4KAJfc+6eDAsC5+/90UAD47cg/DRQAfjr0TwMFgB+O/dNBAeC7o/80UAD4cvifBgoAn47/00AB4EP4p4ECwLvyTwMFgDfpnwYKAK/aPw0UAF7EfxooAJz6Pw0UAPwTAFbkfxooACz800ABwD8BoFv4p4ECMJ5/AkC38k8DBWA6/wSAbumfBgrAcP4JAN3aPw0UgNn8EwC6xX8aKACj+ScAdP4JAN3qPw0UgMn8EwA6/wSAzj8BoFv+p4ECMNj6Pw0UgLk2/mmgAIzlnwDQ7fzTQAGYauufBgrAUHv/NFAAZvJPAOg2/2mgAIzknwDQ7f7TQAGYyD8BoNv+p4ECMJB/AkC3/08DBWAe/wSAzj8BoHvAPw0UgHH8EwA6/wSA7hH/NFAApvFPAOj8EwA6/wSA7iH/NFAAhvFPAOj8EwA6/wSAzj8BoPNPAOj8EwA6/wSAzj8BoPNPAOj8EwA6/wSAzj8BoPNPAOj8EwA6/wSAzj8BoPNPAOj8EwA6+wSAzj8BoPNPAOj8EwA6+wSAzj8BoPNPAOieAWwMFBI=",
+  "sighted": [],
+  "traced": "eJzt3DEOwyAMQFF8/0tXSlVEUlRqDymV3htIxMT2ZQZaAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAn8esDAMAfCgEFgLQwgQJAmn4CQJ5+AkCefgJA3qmfcfn2/Xd3nQ8AdjTrZ8+oWgLA1GS0NGwCwGdHG8USAL42NrNn1ItEALAWw/r8008AWIm+vDb0EwBW1BIA8vQTAPL0EwDy9BMACgQUAAo8mQAAJRIKACUCCgAFAgoABe5wAaBCQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKh6AKQuAJA=",
+  "width": 1856
+ },
+ "moose_beaver": {
+  "gift_day": -1,
+  "gifts": {},
+  "late_nights": [],
+  "late_orders": {},
+  "sets_said": [],
+  "shelf_given": false,
+  "talks": 0,
+  "tips": 0
+ },
+ "needs": {
+  "energy": 254.0,
+  "warmth": 100.0
+ },
+ "park": {
+  "badgers": [],
+  "board": [
+   "rosa",
+   "dev",
+   "big_tom"
+  ],
+  "booked_by": "",
+  "booked_day": -1,
+  "cards": [],
+  "carry": [],
+  "crates": {},
+  "deliver_to": "",
+  "diggings": {},
+  "events": [],
+  "gift_shelf": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "hints_used": [],
+  "last_week_mood": -1.0,
+  "letters": [
+   {
+    "day": 0,
+    "read": false,
+    "text": "Ranger,\n\nThe county crew finished the town road yesterday, so the gate's open both ways now. Humdrum would like to meet its new ranger. Wren at the Percolator says the first coffee's on her.\n\nDon't let them talk you out of the woods.\n\nThe chief"
+   }
+  ],
+  "litter": {},
+  "lost": {},
+  "mess_nights": {},
+  "met_badger": false,
+  "milestones": [],
+  "money": {
+   "days": {
+    "0": {
+     "jobs": 50
+    }
+   },
+   "earned": 50,
+   "opening": 500,
+   "wallet": 550
+  },
+  "next_id": 1,
+  "notes": [],
+  "oddball_week": -1,
+  "oddballs_seen": {},
+  "offered": [],
+  "orders": [],
+  "pads": {},
+  "parties": [],
+  "raid_today": [],
+  "rent_mode": "ranger",
+  "schedule": [],
+  "shelf_waiting": [],
+  "sim_day": 1,
+  "sim_minute": 432.92849515502,
+  "staff": [],
+  "things": {
+   "7,1439": {
+    "id": "trash_can",
+    "lit": 0,
+    "tipped": false,
+    "trash": 0
+   }
+  },
+  "week": {
+   "badger_nights": 0,
+   "bath_days": 0,
+   "best_card": "",
+   "dirty_days": 0,
+   "filthy": {},
+   "grumbled": false,
+   "mood_n": 0,
+   "mood_sum": 0.0,
+   "visitors": 0
+  }
+ },
+ "pastimes": {
+  "chapters": {},
+  "entries": [],
+  "finished": {},
+  "hobbies": {},
+  "intro_told": true,
+  "lent": [],
+  "library": [],
+  "library_week": -1,
+  "moments": [
+   {
+    "args": {
+     "job": "Survey the Land by the Gate"
+    },
+    "cat": "job"
+   }
+  ],
+  "practised": {},
+  "prefer_book": "",
+  "tastes": [],
+  "taught": [],
+  "tries": {},
+  "verdicts": {},
+  "written_day": -1
+ },
+ "people": {
+  "aim": {},
+  "family_letters": 0,
+  "given": {},
+  "good_weeks": 0,
+  "left": {},
+  "memories": [],
+  "missed": {},
+  "porch": [],
+  "rare": {},
+  "replied": true,
+  "season_due": false,
+  "season_minutes": {},
+  "sent": [],
+  "summary": {},
+  "year_page_due": false
+ },
+ "pet": {
+  "bowl": -1,
+  "kind": "",
+  "name": "",
+  "offered": false,
+  "petted": -1,
+  "points": 0,
+  "spare": {}
+ },
+ "place": {
+  "facing": 1,
+  "map": "park",
+  "pos": [
+   20.4638214111328,
+   1455.46545410156
+  ],
+  "riding": ""
+ },
+ "quill": {
+  "borrowed": {},
+  "chat_count": 0,
+  "chats": {},
+  "club_nudged": false,
+  "first_visit": -1,
+  "given": [],
+  "gossiped": [],
+  "held": "pennywhistle_1",
+  "hint_week": -1,
+  "hints": {},
+  "named": {},
+  "penny_seen": {
+   "pennywhistle_1": 1
+  },
+  "pick": "the_last_fire_tower",
+  "pointed": [],
+  "romancing": 0,
+  "sold_back": [],
+  "stock": [
+   "a_candle_for_mrs_hollis",
+   "the_lighthouse_keepers_wife",
+   "the_lantern_house",
+   "rain_on_tin",
+   "the_map_thief",
+   "stories_told_on_the_porch",
+   "over_the_ice_ridge",
+   "moth_and_the_moon"
+  ],
+  "stock_week": 0,
+  "unread_friend": ""
+ },
+ "region_banner": {
+  "current": "lantern_meadows"
+ },
+ "regions": {
+  "boil_day": -1,
+  "canoe": [
+   {},
+   {}
+  ],
+  "cart": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "hide_day": -1,
+  "hum_next": 0,
+  "hum_order": [],
+  "opened": {
+   "lantern_meadows": 0
+  },
+  "railcar": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "report_day": -1,
+  "reported": [],
+  "sap_days": {},
+  "supply_week": -1,
+  "tarn_night": -1
+ },
+ "session": {
+  "notes_read": [],
+  "ranger_name": "",
+  "rumors": [
+   "test_cabin",
+   "scenic_outlook"
+  ],
+  "seed": 2026,
+  "selected_slot": 2,
+  "town_open": true,
+  "wake": [
+   [
+    "surveying",
+    1
+   ]
+  ]
+ },
+ "shops": {
+  "books_read": [],
+  "boost_until": -1
+ },
+ "signs": {
+  "placed": [
+   [
+    21,
+    1442,
+    "park_sign",
+    ""
+   ]
+  ]
+ },
+ "sites": {
+  "found": [],
+  "open": []
+ },
+ "skills": {
+  "chosen": {
+   "foraging": "",
+   "lore": "",
+   "surveying": "",
+   "trailcraft": "",
+   "woodcraft": ""
+  },
+  "offered": [],
+  "xp": {
+   "foraging": 0,
+   "lore": 0,
+   "surveying": 180,
+   "trailcraft": 30,
+   "woodcraft": 70
+  }
+ },
+ "structures": {
+  "chests": {
+   "cedar_knob": [
+    {
+     "count": 1,
+     "item": "aerial_wire"
+    },
+    {
+     "count": 1,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 3,
+     "item": "firewood"
+    },
+    {
+     "count": 1,
+     "item": "apple"
+    },
+    {
+     "count": 5,
+     "item": "nails"
+    },
+    {
+     "count": 1,
+     "item": "planks"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hemlock_tower": [
+    {
+     "count": 2,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 2,
+     "item": "firewood"
+    },
+    {
+     "count": 1,
+     "item": "apple"
+    },
+    {
+     "count": 5,
+     "item": "nails"
+    },
+    {
+     "count": 1,
+     "item": "planks"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hollow_giant": [
+    {
+     "count": 4,
+     "item": "firewood"
+    },
+    {
+     "count": 3,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hollowpine_halt": [
+    {
+     "count": 2,
+     "item": "firewood"
+    },
+    {
+     "count": 1,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "nose_landing": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station": [
+    {},
+    {
+     "count": 1,
+     "item": "bedroll"
+    },
+    {
+     "count": 1,
+     "item": "shovel"
+    },
+    {
+     "count": 1,
+     "item": "binoculars"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station_home": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station_wood": [
+    {
+     "count": 12,
+     "item": "firewood"
+    },
+    {
+     "count": 3,
+     "item": "kindling"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "static_tower": [
+    {
+     "count": 1,
+     "item": "journal_page_one"
+    },
+    {
+     "count": 3,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 4,
+     "item": "firewood"
+    },
+    {
+     "count": 3,
+     "item": "apple"
+    },
+    {
+     "count": 1,
+     "item": "planks"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "test_cabin": [
+    {
+     "count": 1,
+     "item": "saw"
+    },
+    {
+     "count": 2,
+     "item": "apple"
+    },
+    {
+     "count": 1,
+     "item": "firewood"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "progress": {
+   "cedar_knob": {
+    "ck_cab": 0,
+    "ck_stairs": 0,
+    "ck_windows": 0
+   },
+   "hemlock_tower": {
+    "ht_cab": 0,
+    "ht_stairs": 0,
+    "ht_windows": 0
+   },
+   "hollow_giant": {
+    "hg_door": 0,
+    "hg_sweep": 0,
+    "hg_window": 0
+   },
+   "hollowpine_halt": {
+    "halt_platform": 0,
+    "halt_roof": 0
+   },
+   "nose_landing": {},
+   "ranger_station": {},
+   "static_tower": {
+    "cab_floor": 0,
+    "stairs": 0,
+    "tower_roof": 0,
+    "windows": 0
+   },
+   "test_cabin": {
+    "door": 0,
+    "roof": 0,
+    "walls": 0,
+    "window": 0
+   }
+  },
+  "shelves": {
+   "ranger_station": [
+    {
+     "count": 5,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 5,
+     "item": "apple"
+    },
+    {
+     "count": 2,
+     "item": "sandwich"
+    },
+    {
+     "count": 3,
+     "item": "hot_soup"
+    },
+    {},
+    {
+     "count": 10,
+     "item": "planks"
+    },
+    {
+     "count": 30,
+     "item": "nails"
+    },
+    {
+     "count": 5,
+     "item": "roofing"
+    },
+    {
+     "count": 2,
+     "item": "window_glass"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "stoves": {
+   "cedar_knob": 0,
+   "hemlock_tower": 0,
+   "hollow_giant": 0,
+   "hollowpine_halt": 0,
+   "nose_landing": 0,
+   "ranger_station": 0,
+   "static_tower": 0,
+   "test_cabin": 0
+  }
+ },
+ "talking": {
+  "circles": {},
+  "first_snow": {},
+  "gazette_unread": false,
+  "gazettes": [],
+  "meet": {
+   "call_name": {
+    "lyle": "ranger"
+   },
+   "tokens": [],
+   "welcomed": true,
+   "whos_who": true
+  },
+  "narrowed": {},
+  "news": [],
+  "slow": {
+   "cards_sent": 0,
+   "hour_called": -1,
+   "hour_heard": -1,
+   "in_drawer": {},
+   "missed": [],
+   "pinned": {},
+   "said_missed_hour": -1,
+   "spent": {},
+   "thanked": [],
+   "trip": {}
+  },
+  "stories": {},
+  "topics": {
+   "creek": 1,
+   "p_lyle": 1,
+   "t_chief": 1,
+   "t_last_ranger": 1,
+   "t_park": 1,
+   "t_town": 1
+  },
+  "visitors_week": {
+   "good": 0,
+   "waves": 0
+  },
+  "week_deeds": []
+ },
+ "town": {
+  "birthday_gift_year": {},
+  "friendship": {
+   "lyle": 20
+  },
+  "gifts_known": {},
+  "gifts_week": {},
+  "introduced": {
+   "lyle": 0
+  },
+  "met": [
+   "lyle"
+  ],
+  "talked_day": {
+   "lyle": 0
+  },
+  "today_line": {
+   "lyle": [
+    0,
+    "lyle_01"
+   ]
+  }
+ },
+ "travel": {
+  "visits": {
+   "ranger_station": 3
+  }
+ },
+ "vehicles": {
+  "canoe": [],
+  "cart": [],
+  "railcar": [],
+  "toll_day": -1,
+  "widened": []
+ },
+ "version": 4,
+ "wardrobe": {
+  "coat_before": "",
+  "spare": [],
+  "worn": {
+   "boots": "work_boots",
+   "coat": "ranger_jacket",
+   "hat": "ranger_hat"
+  }
+ },
+ "weather": {
+  "seed": 2026,
+  "today": [
+   "clear",
+   "clear",
+   "clear"
+  ],
+  "tomorrow": [
+   "clear",
+   "overcast",
+   "overcast"
+  ]
+ },
+ "weird": {
+  "calls": {},
+  "gazette_odd": {},
+  "long_night": -1,
+  "pieces": {},
+  "seen": {},
+  "seen_on": {},
+  "solved": {},
+  "started": {},
+  "town_seen": [
+   -1,
+   0
+  ],
+  "vane_day": -1
+ },
+ "wellbeing": {
+  "bedtimes": [],
+  "days": [],
+  "days_off_taken": 0,
+  "days_off_year": 0,
+  "extra_off": -1,
+  "face": "content",
+  "favorite_season": -1,
+  "fed_until": -1,
+  "fresh_left": 0.0,
+  "intention": "",
+  "lines_used": {},
+  "low_streak": 0,
+  "mean_history": [],
+  "mode": "job",
+  "off_day": -1,
+  "pending_mode": "",
+  "pending_sleep": {},
+  "quotes_used": {},
+  "slow_day": -99,
+  "started_day": 0,
+  "switched_on": false,
+  "today": {
+   "chilled": 0,
+   "contacts": {},
+   "exercise": 0,
+   "festival": "",
+   "friend_meal": "",
+   "journal": false,
+   "kindness": false,
+   "late_lunch": false,
+   "meals": {},
+   "nature": 0.0,
+   "nature_place": "",
+   "pleasures": {},
+   "steps": 0,
+   "town_steps": 0,
+   "worked": 0.0
+  },
+  "usual_day_off": 6,
+  "values": {
+   "body": 0.2,
+   "heart": 0.2,
+   "mind": 0.2
+  },
+  "warned": 0,
+  "week_choice": -1,
+  "week_start": 0,
+  "weekly_due": false,
+  "weeks_shown": [],
+  "work_carry": 0.0,
+  "year_of_days": 1
+ },
+ "wildlife": {
+  "binoculars": true,
+  "guide": {},
+  "letters": 0,
+  "picked": {}
+ },
+ "year": {
+  "answered_day": -1,
+  "best": {},
+  "camp_nights": [
+   false
+  ],
+  "clues": {},
+  "done": {},
+  "lamp": false,
+  "last_mood": -2.0,
+  "litter_days": [
+   0
+  ],
+  "moods": [],
+  "nights": [
+   "ranger_station"
+  ],
+  "pages": {},
+  "reviews": {},
+  "sign_clue_n": 0,
+  "status": 0,
+  "status_day": {},
+  "thermos_day": -1,
+  "wander_week": -1,
+  "wandered": {},
+  "wisp_lanterns": {}
+ }
+}

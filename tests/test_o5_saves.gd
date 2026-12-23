@@ -87,7 +87,7 @@ func _write(d: Dictionary) -> void:
 
 
 func _fixture() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v3.json"))
+	return JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v%d.json" % SaveSystem.VERSION))
 
 
 ## A save without a part it must have is refused with that part named. The
@@ -164,15 +164,15 @@ func test_a_new_game_over_a_played_one_starts_clean(t: TestCase) -> void:
 
 # --- s4: ids checked, and the numbered steps ----------------------------------------
 
-## The sample saves: the kept version 3 one, and those sent with reports.
+## The sample saves: the kept one of this version, and those sent with reports.
 func _samples() -> Dictionary:
-	var out := {"v3": _fixture()}
+	var out := {"now": _fixture()}
 	for f in DirAccess.get_files_at("res://tests/fixtures/"):
 		if f.ends_with(".json"):
 			var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/" + f))
 			var d: Dictionary = raw.get("save", raw)
 			if d.has("session"):
-				out[f] = d
+				out[f] = TestCase.upgraded(d)
 	return out
 
 
@@ -281,17 +281,18 @@ func test_the_id_table_names_real_places(t: TestCase) -> void:
 			t.check(not TestCase.new_session().content.rows(table).is_empty(), "%s is a table" % table)
 
 
-## The pattern for the next change to the save (D5). Here a made-up version
-## 4 renames the clock's minute; a real one adds its step to SaveSystem.steps
+## The pattern for the next change to the save (D5). Here a made-up next
+## version renames the clock's minute; a real one adds its step to SaveSystem.steps
 ## the same way and keeps this version's fixture.
 func test_a_numbered_step_upgrades_the_fixture(t: TestCase) -> void:
 	var step := func(d: Dictionary) -> void:
 		d["clock"]["minutes"] = d["clock"]["minute"]
 		d["clock"].erase("minute")
+	var now := SaveSystem.VERSION
 	var was := _fixture()
 	var d := _fixture()
-	t.check(SaveSystem.upgrade(d, 4, {3: step}), "version 3 goes through the step")
-	t.equal(int(d["version"]), 4, "and is version 4")
+	t.check(SaveSystem.upgrade(d, now + 1, {now: step}), "this version goes through the step")
+	t.equal(int(d["version"]), now + 1, "and is the next")
 	t.equal(d["clock"]["minutes"], was["clock"]["minute"], "with the minute under its new name")
 	t.check(not d["clock"].has("minute"), "and not the old")
 	d["clock"]["minute"] = d["clock"]["minutes"]
@@ -300,9 +301,9 @@ func test_a_numbered_step_upgrades_the_fixture(t: TestCase) -> void:
 	t.equal(YearSim.first_difference(was, d), "", "and nothing else changed")
 	var five := _fixture()
 	var seen: Array[int] = []
-	t.check(SaveSystem.upgrade(five, 5, {4: func(_d: Dictionary) -> void: seen.append(4), 3: func(_d: Dictionary) -> void: seen.append(3)}), "two steps")
-	t.equal(seen, [3, 4] as Array[int], "each in turn")
-	t.check(not SaveSystem.upgrade(_fixture(), 5, {3: step}), "a missing step is refused, not skipped")
+	t.check(SaveSystem.upgrade(five, now + 2, {now + 1: func(_d: Dictionary) -> void: seen.append(2), now: func(_d: Dictionary) -> void: seen.append(1)}), "two steps")
+	t.equal(seen, [1, 2] as Array[int], "each in turn")
+	t.check(not SaveSystem.upgrade(_fixture(), now + 2, {now: step}), "a missing step is refused, not skipped")
 
 
 ## Every version since the fresh start still opens: it has its step up and a
@@ -313,3 +314,45 @@ func test_every_version_since_the_fresh_start_opens(t: TestCase) -> void:
 		var path := "res://tests/fixtures/saves/v%d.json" % v
 		var like := TestCase.new_session().to_dict()
 		t.equal(str(SaveSystem.read(path, like)["error"]), "", "the version %d sample opens" % v)
+
+
+## Park in Spring Spec, acceptance 11: a game from 0.11.63 keeps every region
+## and site it had open. Two real saves: the bridge mended before Hollowpine,
+## and Hollowpine open with the bridge job on the clipboard.
+func test_a_game_from_before_the_regions_keeps_what_it_opened(t: TestCase) -> void:
+	for row: Array in [
+			["v3_bridge_mended", ["lantern_meadows", "skull_lake_north"], ["old_cabin", "outlook", "kettle_pond", "static_tower", "river_landing", "logging_camp"]],
+			["v3_woods_open", ["lantern_meadows", "hollowpine_woods"], ["old_cabin", "outlook", "kettle_pond", "static_tower", "picnic_terraces", "trout_pool", "bird_blind", "hum_stones", "charcoal_kiln"]]]:
+		var s := TestCase.new_session()
+		DirAccess.make_dir_recursive_absolute(O5_PATH.get_base_dir())
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/saves/%s.json" % row[0]), ProjectSettings.globalize_path(O5_PATH))
+		s.save_path = O5_PATH
+		t.equal(s.load_game(), "", "%s opens" % row[0])
+		var open := s.regions.opened.keys()
+		open.sort()
+		var want: Array = (row[1] as Array).duplicate()
+		want.sort()
+		t.equal(open, want, "%s: the regions it had" % row[0])
+		t.equal(s.sites.sites_open.keys(), row[2], "%s: the sites it had" % row[0])
+		t.check(s.surveys.hint_known("bird_blind") and s.map.sighted.has("trout_pool"), "%s: what its sites show now" % row[0])
+		t.check(s.jobs.known.has("mend_bridge"), "%s: the bridge job stays" % row[0])
+		t.equal(YearSim.round_trip_difference(s), "", "%s: saves again" % row[0])
+		s.debug.skip_day()
+		t.equal(s.regions.opened.size(), want.size(), "%s: nothing opens by itself" % row[0])
+
+
+## A bridge mended at the spot before its job came in counts as open, and a
+## game past the Rail Gate gets the hint the Northern Line gives.
+func test_the_step_reads_the_bridge_and_the_rail_gate(t: TestCase) -> void:
+	for spot: String in ["bridge_mend", "rail_gate"]:
+		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v3.json"))
+		(d["jobs"]["spots"] as Array).append(spot)
+		t.check(SaveSystem.upgrade(d), "upgraded")
+		var s := TestCase.new_session()
+		s.from_dict(d)
+		t.equal(s.regions.is_open("skull_lake_north"), spot == "bridge_mend", "%s: Skull Lake North" % spot)
+		t.equal(s.surveys.hint_known("dusk_river_landing"), spot == "rail_gate", "%s: the hint beyond" % spot)
+		if spot == "bridge_mend":
+			s.jobs.add("mend_bridge", "given")
+			s.jobs.update(true)
+			t.check(s.jobs.is_done("mend_bridge"), "its job, when it comes, is done")

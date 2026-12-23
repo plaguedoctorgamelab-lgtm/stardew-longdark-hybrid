@@ -293,7 +293,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "code": "L1",
    "repair_spots": [
     "terrace_walls",
@@ -312,7 +312,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "code": "L3",
    "repair_spots": [
     "anglers_dock"
@@ -330,7 +330,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "code": "L4",
    "settle": "fact:bird_log_full",
    "repair_spots": [
@@ -349,7 +349,7 @@
    ],
    "magic": true,
    "reach": "trail",
-   "area": "lantern_meadows",
+   "region": "lantern_meadows",
    "code": "L5",
    "settle": "fact:hum_tuned",
    "_rg": "0.10.48"
@@ -365,7 +365,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "code": "H2",
    "repair_spots": [
     "kiln_shore",
@@ -384,7 +384,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "code": "H3",
    "_hw": "0.11.0"
   },
@@ -399,7 +399,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "code": "H1",
    "repair_spots": [
     "sap_shack",
@@ -421,7 +421,7 @@
    ],
    "magic": true,
    "reach": "trail",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "code": "H4",
    "settle": "fact:star_chart_full",
    "_hw": "0.11.0"
@@ -437,7 +437,7 @@
    ],
    "magic": false,
    "reach": "trail",
-   "area": "hollowpine_woods",
+   "region": "hollowpine_woods",
    "code": "H5",
    "_hw": "0.11.0"
   }

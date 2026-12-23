@@ -61,13 +61,13 @@ func test_the_first_job_teaches_and_pays(t: TestCase) -> void:
 	t.equal(done_sigs[0], 1, "job_done fired once")
 	t.equal(s.park.money.wallet, wallet + 50, "it paid $50")
 	t.check(s.jobs.unlocks.has("catalog"), "and gave the supply catalog")
-	for lm in ["test_cabin", "scenic_outlook", "kettle_pond"]:
+	for lm in ["test_cabin", "scenic_outlook"]:
 		t.check(s.rumors.has(lm), "a rumor of %s" % lm)
-	for j in ["open_cabin", "open_outlook", "open_pond", "spruce_gate", "point_fork"]:
+	for j in ["open_cabin", "open_outlook", "spruce_gate", "point_fork"]:
 		t.check(s.jobs.is_active(j), "%s is on the clipboard" % j)
 	var card := s.jobs.take_card_to_show()
 	t.equal(str(card.get("kind", "")), "done", "a finishing card waits")
-	t.check((card["unlocked"] as Array).size() >= 5, "it lists what's new on the clipboard")
+	t.check((card["unlocked"] as Array).size() >= 4, "it lists what's new on the clipboard")
 	t.check(not (card["map"] as Array).is_empty(), "and the map has changes to show")
 	# The first choice: five jobs of three types.
 	var types := {}
@@ -203,11 +203,11 @@ func test_the_pinned_note_follows_the_rules(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_shipshape(s)
 	t.equal(s.jobs.shown_job(), "", "the finished job leaves the note")
-	s.jobs.toggle_pin("open_pond")
-	t.equal(s.jobs.shown_job(), "open_pond", "a pinned job stays pinned")
+	s.jobs.toggle_pin("open_cabin")
+	t.equal(s.jobs.shown_job(), "open_cabin", "a pinned job stays pinned")
 	s.jobs.work_spot("station_papers")
-	t.equal(s.jobs.shown_job(), "open_pond", "even when other work is done")
-	s.jobs.toggle_pin("open_pond")
+	t.equal(s.jobs.shown_job(), "open_cabin", "even when other work is done")
+	s.jobs.toggle_pin("open_cabin")
 	t.equal(s.jobs.pinned, "", "unpinned")
 
 

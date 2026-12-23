@@ -1048,7 +1048,7 @@ func _telescope() -> void:
 	for r: Dictionary in content.rows("sites"):
 		var id := str(r["id"])
 		var lm := str(r["landmark"])
-		if g.sites.sites_found.has(id) or g.map.is_landmark_mapped(lm) or g.rumors.has(lm):
+		if g.sites.sites_found.has(id) or g.map.is_landmark_mapped(lm) or g.rumors.has(lm) or not g.regions.may_show(lm):
 			continue
 		g.rumors[lm] = true
 		g.map.mark_landmark(lm)

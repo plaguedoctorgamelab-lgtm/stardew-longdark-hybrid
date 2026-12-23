@@ -263,7 +263,7 @@ func on_step(walked: bool, outdoors: bool, chilled: bool) -> void:
 			mins = w("nature_full_minutes_step")
 		today["nature"] = float(today["nature"]) + mins
 		if mins >= w("nature_full_minutes_step") and not g.place.in_town():
-			today["nature_place"] = g.areas.name_of(g.areas.area_at(g.place.park_pos())) if g.areas != null else ""
+			today["nature_place"] = g.region_banner.name_of(g.region_banner.region_at(g.place.park_pos())) if g.region_banner != null else ""
 
 
 ## Phase 7b: a quiet activity's time. Pleasures only lift: their share
@@ -276,7 +276,7 @@ func on_pastime(id: String, minutes: int, nature: bool, exercise: bool) -> void:
 	if nature:
 		today["nature"] = float(today["nature"]) + minutes
 		if not s().place.in_town() and not s().place.in_building():
-			today["nature_place"] = s().areas.name_of(s().areas.area_at(s().place.park_pos()))
+			today["nature_place"] = s().region_banner.name_of(s().region_banner.region_at(s().place.park_pos()))
 	if exercise:
 		today["exercise"] = int(today["exercise"]) + minutes
 

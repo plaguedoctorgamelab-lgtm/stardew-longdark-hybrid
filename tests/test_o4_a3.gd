@@ -9,7 +9,7 @@ extends RefCounted
 ## with Hester's delivery favor taken.
 func _taken(t: TestCase) -> GameSession:
 	var s := TestCase.new_session()
-	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json")))
+	s.from_dict(TestCase.upgraded(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_143.json"))))
 	while s.town.weekday() != "thu":
 		s.debug.skip_day()
 	s.weather.today = ["clear", "clear", "clear"] as Array[String]

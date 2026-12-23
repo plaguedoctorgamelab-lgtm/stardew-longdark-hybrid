@@ -169,7 +169,7 @@ func test_favors_save_and_load(t: TestCase) -> void:
 ## up. A finished favor's found thing is forgotten now.
 func _report(n: int) -> GameSession:
 	var s := TestCase.new_session()
-	s.from_dict(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n)))
+	s.from_dict(TestCase.upgraded(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/save_report_%d.json" % n))))
 	return s
 
 

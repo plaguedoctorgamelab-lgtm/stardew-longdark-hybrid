@@ -79,3 +79,9 @@ static func new_first_days_session(seed_value: int = 12345) -> GameSession:
 	s.save_path = "user://test_saves/slot_test.json"
 	s.new_game(seed_value)
 	return s
+
+
+## A save from a report, brought up to this version as opening its file would.
+static func upgraded(d: Dictionary) -> Dictionary:
+	SaveSystem.upgrade(d)
+	return d

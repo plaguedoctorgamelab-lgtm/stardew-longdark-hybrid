@@ -40,10 +40,10 @@
    "hint": {
     "text": "landmark_hint_kettle_pond",
     "offset": [
-     10,
-     -8
+     7,
+     -5
     ],
-    "radius": 30,
+    "radius": 16,
     "rumor": true
    }
   },
@@ -55,10 +55,10 @@
    "hint": {
     "text": "landmark_hint_static_tower",
     "offset": [
-     -14,
-     11
+     -7,
+     6
     ],
-    "radius": 40,
+    "radius": 16,
     "rumor": true
    }
   },
@@ -75,7 +75,8 @@
     ],
     "radius": 32,
     "rumor": true
-   }
+   },
+   "barrier": true
   },
   {
    "id": "dusk_river_landing",
@@ -392,7 +393,7 @@
      6,
      -5
     ],
-    "radius": 24,
+    "radius": 14,
     "rumor": true
    },
    "_rg": "0.10.48"
@@ -408,7 +409,7 @@
      6,
      -5
     ],
-    "radius": 24,
+    "radius": 14,
     "rumor": true
    },
    "_rg": "0.10.48"
@@ -492,6 +493,22 @@
     "rumor": true
    },
    "_hw": "0.11.0"
+  },
+  {
+   "id": "fire_road_gate",
+   "name": "landmark_fire_road_gate",
+   "kind": "gate",
+   "reveal_radius": 8,
+   "hint": {
+    "text": "landmark_hint_fire_road_gate",
+    "offset": [
+     5,
+     5
+    ],
+    "radius": 14,
+    "rumor": true,
+    "until": "spot_done:fire_road_gate"
+   }
   }
  ]
 }

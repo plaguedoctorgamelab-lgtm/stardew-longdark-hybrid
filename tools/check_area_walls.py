@@ -1,4 +1,4 @@
-"""Checks the walls between areas (0.10.54, tracker #167) on the baked world.
+"""Checks the walls between regions (0.10.54, tracker #167) on the baked world.
 
 Walks the baked tiles from the station door, four ways, the way the ranger
 can (baked solid tiles block; in winter lakes and rivers bear weight):
@@ -18,6 +18,8 @@ can (baked solid tiles block; in winter lakes and rivers bear weight):
    the meadows; open (and the fire road shut), the woods are. The Rail Gate
    shut, nothing of the Northern Line is reached from the woods; open, the
    railbed east of it is.
+7. (0.11.64) The fallen tree by the logging camp gone, the Northern Line is
+   reached from the meadows; the high water keeps River and Swamp shut.
 6. (0.11.0) With the fire road open, everything the Hollowpine Woods' jobs
    use is reached: its landmarks, site spots, notice posts and job spots.
 
@@ -33,8 +35,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 WORLD = os.path.join(ROOT, "data", "world")
-# The six areas and their shapes live in their content table (O1: the table, not a script).
-with open(os.path.join(ROOT, "data", "content", "park_areas.json"), encoding="utf-8") as _f:
+# The six regions and their shapes live in their content table (O1: the table, not a script).
+with open(os.path.join(ROOT, "data", "content", "park_regions.json"), encoding="utf-8") as _f:
     AREAS = json.load(_f)["rows"]
 WATER = {"deep_water", "lake", "shallows"}
 SHUT = ["hollowpine_woods", "northern_line", "river_and_swamp"]
@@ -126,7 +128,7 @@ def main():
         r = spots[sid]
         return {(r["pos"][0] + dx, r["pos"][1] + dy) for dx in range(r["size"][0]) for dy in range(r["size"][1])}
     gates = {k: tiles(k) for k, r in spots.items() if r.get("blocks")}
-    for k in ("fire_road_gate", "rail_gate", "station_road_gate"):
+    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water"):
         if k not in gates:
             fails.append("the %s does not block" % k)
             gates[k] = set()
@@ -171,7 +173,7 @@ def main():
             need["spot " + k] = r["pos"]
     for k, p in need.items():
         if area(int(p[0]), int(p[1])) == "lantern_meadows" and not near(shut_summer, p, reach_of(ground, p)) \
-                and not k.startswith("point fire_road") and k != "spot fire_road_gate":
+                and not k.startswith("point fire_road") and k not in ("spot fire_road_gate", "spot line_tree", "spot high_water"):
             fails.append("not reached with the gate shut: %s %s" % (k, p))
 
     # The Station Road gate: open (the fire road shut), the woods are reached
@@ -187,6 +189,14 @@ def main():
         fails.append("Rail Gate open: the Northern Line is not reached")
     if "river_and_swamp" in {area(*t) for t in rg}:
         fails.append("Rail Gate open: reached river_and_swamp")
+
+    # The fallen tree by the logging camp gone (the Northern Line open): the
+    # old way north is clear, and leads nowhere else that is shut.
+    lt = {area(*t) for t in walk(start, solid, ground, shut_but("line_tree"), False, cleared)}
+    if "northern_line" not in lt:
+        fails.append("the fallen tree gone: the Northern Line is not reached from the meadows")
+    if "river_and_swamp" in lt or "hollowpine_woods" in lt:
+        fails.append("the fallen tree gone: reached %s" % sorted(lt & {"river_and_swamp", "hollowpine_woods"}))
 
     # Everything the Hollowpine Woods use, reached with the fire road open.
     for k, p in need.items():

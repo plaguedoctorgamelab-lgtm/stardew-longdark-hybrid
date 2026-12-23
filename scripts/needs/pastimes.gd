@@ -128,7 +128,7 @@ func places_here() -> Array[String]:
 		out.append("water")
 	if g.on_outlook():
 		out.append("view")
-	if g.ground_here() in ["grass", "tall_grass"] and g.areas.area_at(p) == "lantern_meadows":
+	if g.ground_here() in ["grass", "tall_grass"] and g.region_banner.region_at(p) == "lantern_meadows":
 		out.append("meadow")
 	if g.camping.near_warm_camp() or g.camping.near_lit_fire():
 		out.append("camp")

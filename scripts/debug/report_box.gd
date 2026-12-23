@@ -140,7 +140,7 @@ static func state_of(g: GameSession, version: String) -> Dictionary:
 		where = "inside " + g.place.building()
 		pos = g.place.pos()
 	else:
-		where = (g.areas.name_of(g.areas.current) if g.areas.current != "" else "the park") + ", outdoors"
+		where = (g.region_banner.name_of(g.region_banner.current) if g.region_banner.current != "" else "the park") + ", outdoors"
 	var jobs: Array = []
 	for k: String in g.jobs.order:
 		if g.jobs.is_active(k):

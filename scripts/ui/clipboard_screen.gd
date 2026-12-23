@@ -403,9 +403,9 @@ func _fill_detail() -> void:
 	gi.custom_minimum_size = Vector2(9, 9)
 	from.add_child(gi)
 	var size_txt := c.text("jt_size_" + str(d.get("size", "small")))
-	var where := session.regions.area_name(session.regions.job_area(k))
+	var where := session.regions.region_name(session.regions.job_region(k))
 	from.add_child(_text(c.text("jt_from", {"giver": jb.giver_name(k)}) + "   " + c.text(jb.type_row(k)["name"]) + ", " + size_txt.to_lower()
-			+ ("" if where == "" else "   " + c.text("jt_area", {"area": where})), 7, KitStyle.TEXT_DARK, w - 12))
+			+ ("" if where == "" else "   " + c.text("jt_region", {"region": where})), 7, KitStyle.TEXT_DARK, w - 12))
 	_detail.add_child(from)
 	if str(d.get("season", "")) not in ["until_done", ""]:
 		_detail.add_child(_text(c.text("jt_leaf"), 6, Color(KitStyle.PINE, 0.9), w))
@@ -579,6 +579,8 @@ func _reward_label(r: Dictionary) -> String:
 		"xp":
 			return c.text("jt_r_xp", {"n": int(r["n"]), "skill": session.skills._skill_name(str(r["skill"]))})
 		"rumor":
+			return c.text("jt_r_rumor")
+		"sight":
 			return c.text("jt_r_rumor")
 		"friendship":
 			return Hearts.gain_words(session, int(r["n"]), str(r["person"]))

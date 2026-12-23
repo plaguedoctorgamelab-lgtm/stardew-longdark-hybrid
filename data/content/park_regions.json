@@ -1,10 +1,10 @@
 {
- "note": "Region Development Spec: the park's six areas, in order. shape: tile coordinates; the first shape a point falls in wins. last_job: finishing it opens the next area. Edited here (D8).",
+ "note": "Region Development Spec, reordered by Mark 23 Dec 2026 (docs/Park in Spring Spec.md): the regions of Duskwood, in order. shape: tile coordinates; the first shape a point falls in wins. opens_when: the condition that opens the region (never: its own spec will say). The last three open in any order, none needing another. open_line: what is said then. hints: the landmarks it hints at beyond it, one for each region it leads to (added as those regions are built). Edited here (D8).",
  "rows": [
   {
    "id": "lantern_meadows",
    "order": 1,
-   "name": "area_lantern_meadows",
+   "name": "region_lantern_meadows",
    "shape": [
     [
      0,
@@ -108,13 +108,15 @@
     1330
    ],
    "emblem": "map_area_lantern_meadows",
-   "last_job": "rg_fire_road",
-   "walled": true
+   "opens_when": "always",
+   "walled": true,
+   "open_line": "rg_region_open",
+   "hints": []
   },
   {
    "id": "hollowpine_woods",
    "order": 2,
-   "name": "area_hollowpine_woods",
+   "name": "region_hollowpine_woods",
    "shape": [
     [
      0,
@@ -158,13 +160,15 @@
     900
    ],
    "emblem": "map_area_hollowpine_woods",
-   "last_job": "open_hollowpine_halt",
-   "walled": true
+   "opens_when": "spot_done:fire_road_gate",
+   "walled": true,
+   "open_line": "rg_region_open",
+   "hints": []
   },
   {
    "id": "northern_line",
    "order": 3,
-   "name": "area_northern_line",
+   "name": "region_northern_line",
    "shape": [
     [
      470,
@@ -192,13 +196,89 @@
     700
    ],
    "emblem": "",
-   "last_job": "",
-   "walled": true
+   "opens_when": "spot_done:rail_gate",
+   "walled": true,
+   "open_line": "hw_nl_reached",
+   "hints": [
+    "dusk_river_landing"
+   ]
+  },
+  {
+   "id": "skull_lake_north",
+   "order": 4,
+   "name": "region_skull_lake_north",
+   "shape": [
+    [
+     880,
+     544
+    ],
+    [
+     1472,
+     544
+    ],
+    [
+     1472,
+     1044
+    ],
+    [
+     900,
+     1044
+    ],
+    [
+     900,
+     844
+    ],
+    [
+     880,
+     844
+    ]
+   ],
+   "center": [
+    1200,
+    680
+   ],
+   "emblem": "map_area_skull_lake_country",
+   "opens_when": "spot_done:bridge_mend",
+   "walled": false,
+   "open_line": "rg_region_open",
+   "hints": []
+  },
+  {
+   "id": "skull_lake_south",
+   "order": 5,
+   "name": "region_skull_lake_south",
+   "shape": [
+    [
+     900,
+     1044
+    ],
+    [
+     1472,
+     1044
+    ],
+    [
+     1472,
+     1472
+    ],
+    [
+     900,
+     1472
+    ]
+   ],
+   "center": [
+    1180,
+    1260
+   ],
+   "emblem": "",
+   "opens_when": "never",
+   "walled": false,
+   "open_line": "rg_region_open",
+   "hints": []
   },
   {
    "id": "river_and_swamp",
-   "order": 4,
-   "name": "area_river_and_swamp",
+   "order": 6,
+   "name": "region_river_and_swamp",
    "shape": [
     [
      700,
@@ -238,76 +318,10 @@
     1250
    ],
    "emblem": "",
-   "last_job": "",
-   "walled": true
-  },
-  {
-   "id": "skull_lake_north",
-   "order": 5,
-   "name": "area_skull_lake_north",
-   "shape": [
-    [
-     880,
-     544
-    ],
-    [
-     1472,
-     544
-    ],
-    [
-     1472,
-     1044
-    ],
-    [
-     900,
-     1044
-    ],
-    [
-     900,
-     844
-    ],
-    [
-     880,
-     844
-    ]
-   ],
-   "center": [
-    1200,
-    680
-   ],
-   "emblem": "map_area_skull_lake_country",
-   "last_job": "",
-   "walled": false
-  },
-  {
-   "id": "skull_lake_south",
-   "order": 6,
-   "name": "area_skull_lake_south",
-   "shape": [
-    [
-     900,
-     1044
-    ],
-    [
-     1472,
-     1044
-    ],
-    [
-     1472,
-     1472
-    ],
-    [
-     900,
-     1472
-    ]
-   ],
-   "center": [
-    1180,
-    1260
-   ],
-   "emblem": "",
-   "last_job": "",
-   "walled": false
+   "opens_when": "never",
+   "walled": true,
+   "open_line": "rg_region_open",
+   "hints": []
   }
  ]
 }

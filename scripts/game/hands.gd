@@ -66,6 +66,7 @@ func _register_interacts() -> void:
 	r.add("job_spot", "jobs", _ix_job_spot)
 	r.add("park_sign", "first", _ix_park_sign)   # First Days: the park's own sign
 	r.add("tool_spot", "jobs", _ix_tool_spot)   # tracker #48
+	r.add("shut", "regions", _ix_shut)   # a closed region's barrier says why
 	r.add("visitor", "talking", _ix_visitor)   # tracker #124
 	r.add("park", "park", func(_p: Dictionary) -> bool: return g.park_work._park_interact())
 	r.add("gate", "world", _ix_gate)   # 0.11.2: before forage, or a full pack kept it shut
@@ -248,6 +249,14 @@ func _ix_job_spot(p: Dictionary) -> bool:
 	if js == "":
 		return false
 	work_job_spot(js)
+	return true
+
+
+func _ix_shut(p: Dictionary) -> bool:
+	var line := g.regions.shut_line(p["pos"], p["reach"])
+	if line == "":
+		return false
+	g.tell(line)
 	return true
 
 

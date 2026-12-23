@@ -171,7 +171,7 @@ func test_naming_the_park(t: TestCase) -> void:
 	t.check(on_sign, "the sign stands by the path")
 	t.equal(s.content.text("title_park"), "Pine Hollow", "the title sign")
 	t.check(s.content.text("radio_header").begins_with("Pine Hollow"), "a radio line")
-	t.check(s.content.text("area_sub_lantern_meadows").begins_with("Pine Hollow"), "the area sign")
+	t.check(s.content.text("region_sub_lantern_meadows").begins_with("Pine Hollow"), "the area sign")
 	t.check(s.content.text("meet_welcome_lyle").contains("Pine Hollow"), "a townsperson line")
 	t.check(s.content.text("park_title").begins_with("Pine Hollow"), "the park's own page")
 	t.check(s.content.fill(str(s.content.row("dialogue", "lyle_fd_named")["text"])).begins_with("Pine Hollow"), "the mayor's line about it")
@@ -284,8 +284,9 @@ func test_survey_the_gate_area(t: TestCase) -> void:
 	while not card.is_empty() and str(card.get("key", "")) != "fd_survey":
 		card = s.jobs.take_card_to_show()
 	t.check(not card.is_empty(), "its finishing card")
-	t.check((card.get("unlocked", []) as Array).size() >= 3, "brings the first choice: %s" % str(card.get("unlocked", [])))
-	for j in ["open_cabin", "open_outlook", "open_pond"]:
+	t.check((card.get("unlocked", []) as Array).size() >= 2, "brings the first choice: %s" % str(card.get("unlocked", [])))
+	t.check(not s.jobs.known.has("open_pond"), "Kettle Pond waits for the Old Cabin (Mark, 23 Dec)")
+	for j in ["open_cabin", "open_outlook"]:
 		t.check(s.jobs.is_active(j), "%s is a choice" % j)
 	t.check(s.first.open_count() <= s.tuning.integer("first_days.cap"), "within the first week's cap")
 

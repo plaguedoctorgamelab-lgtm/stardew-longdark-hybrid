@@ -29,7 +29,7 @@ var max_days := 112
 var offered := {}        # job -> absolute day it reached the clipboard
 var done := {}           # job -> absolute day it was done
 var job_seconds := {}    # job -> real seconds spent working on it
-var area_of := {}        # job -> area
+var region_of := {}        # job -> region
 var goal_day := {}       # goal id -> day reached
 var goal_seconds := {}   # goal id -> real seconds when reached
 var nights := []         # [{day, where}]
@@ -81,7 +81,7 @@ func d_started() -> bool:
 func _on_added(k: String, _src: String) -> void:
 	if not offered.has(k):
 		offered[k] = s.clock.absolute_day()
-		area_of[k] = _area(k)
+		region_of[k] = _area(k)
 
 
 func _on_done(k: String) -> void:
@@ -91,10 +91,10 @@ func _on_done(k: String) -> void:
 
 func _area(k: String) -> String:
 	var d := s.jobs.def(k)
-	if d.has("area"):
-		return str(d["area"])
+	if d.has("region"):
+		return str(d["region"])
 	if s.regions != null:
-		return str(s.regions.job_area(k))
+		return str(s.regions.job_region(k))
 	return ""
 
 
@@ -452,14 +452,14 @@ func log_text() -> String:
 	L.append("")
 	L.append("## Jobs")
 	L.append("")
-	L.append("| Job | Area | Offered (day) | Done (day) | Real minutes worked |")
+	L.append("| Job | Region | Offered (day) | Done (day) | Real minutes worked |")
 	L.append("|---|---|---|---|---|")
 	var ks := offered.keys()
 	ks.sort_custom(func(a: String, b: String) -> bool: return int(offered[a]) < int(offered[b]))
 	for k: String in ks:
 		if str(s.jobs.def(k).get("type", "")) == "townsfolk":
 			continue
-		L.append("| %s | %s | %d | %s | %.0f |" % [k, area_of.get(k, ""), int(offered[k]), str(done[k]) if done.has(k) else "-", float(job_seconds.get(k, 0.0)) / 60.0])
+		L.append("| %s | %s | %d | %s | %.0f |" % [k, region_of.get(k, ""), int(offered[k]), str(done[k]) if done.has(k) else "-", float(job_seconds.get(k, 0.0)) / 60.0])
 	L.append("")
 	if not hard_steps.is_empty():
 		L.append("## Steps that took more than 3 tries")

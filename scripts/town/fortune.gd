@@ -85,7 +85,7 @@ func path_targets() -> Array:
 		taken[str(p["target"])] = true
 	for r: Dictionary in content.rows("landmarks"):
 		var id := str(r["id"])
-		if not r.has("hint") or g.map.is_landmark_mapped(id) or taken.has("landmark:" + id):
+		if not r.has("hint") or not g.regions.may_show(id) or g.map.is_landmark_mapped(id) or taken.has("landmark:" + id):
 			continue
 		if not g.world.meta["landmarks"].has(id):
 			continue

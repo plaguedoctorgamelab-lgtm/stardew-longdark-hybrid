@@ -246,7 +246,7 @@ func test_marks_saves_convert_and_play_cleanly(t: TestCase) -> void:
 		# M0 fix 2: a tracker report holds the save under "save".
 		if d.has("save") and not d.has("seed"):
 			d = d["save"]
-		s.from_dict(d)
+		s.from_dict(TestCase.upgraded(d))
 		n += 1
 		s.town.place_everyone()
 		var errs: Array[String] = []

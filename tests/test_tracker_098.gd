@@ -50,6 +50,8 @@ func test_bare_site_opens_at_its_spot(t: TestCase) -> void:
 ## repair says what it takes and what it used.
 func test_bridge_in_reach_and_repairs_say_what(t: TestCase) -> void:
 	var s := TestCase.new_session()
+	s.jobs.spots_done["rail_gate"] = true          # 0.11.64: it waits for the Northern Line
+	s.jobs.refresh_spots()
 	var p := s.jobs.spot_pos("bridge_mend")
 	t.check(not s.world.is_solid(Vector2i(p)), "the spot stands on the bank")
 	s.leave_building()

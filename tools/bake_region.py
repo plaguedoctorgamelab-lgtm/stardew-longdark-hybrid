@@ -101,7 +101,7 @@ def bake(out_dir, quiet=False):
         ring_lines.bake(R, G, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
     write(R, out_dir, L, otypes, ox, oy, r1)
     import bake_forage
-    fo = bake_forage.bake(R, out_dir, L["seed"], R.spawns["station"])
+    fo = bake_forage.bake(R, out_dir, L["seed"], R.spawns["station"], G.get("forage_draw", {}))
     if not quiet:
         print("forage: %d ground spots, %d magic places" % (sum(len(v) for v in fo["spots"].values()), sum(len(v) for v in fo["magic"].values())))
         print("baked %dx%d tiles, %d of %d chunks hold something, %d objects" % (W, H, len(R.baked), (W // cs) * (H // cs), len(R.objects)))

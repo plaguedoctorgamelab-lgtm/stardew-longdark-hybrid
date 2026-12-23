@@ -1,6 +1,6 @@
 # The Park in Spring (M2 piece 5)
 
-**Specced 23 Dec 2026, waiting for Mark's yes.** Nothing in it is built.
+**Approved by Mark 23 Dec 2026, with the suggested answers to questions 1 to 5.** Part 5a is built (0.11.64); part 5b comes after its check build.
 
 - **Pillar:** A big park you open by exploring it.
 - **Milestone:** M2 Vertical Season, piece 5, with tracker #184.
@@ -101,6 +101,8 @@ The station, every opened site in the region you are in, and the first site of e
 | World bake (86) | Two barriers placed on Lantern Meadows' borders |
 | Wellbeing's line picker, Pastimes | The journal's rule and lines |
 | Park | Split. New files only because a file over 1,500 lines is split when it is touched |
+
+`jobs.gd` is changed by the chain, so what a job gives is split from it as `job_rewards.gd` (Mark's rule of 22 Dec: a file over 1,500 lines is split where it is touched).
 
 No new manager. Each fact keeps one owner (D1), numbers go to tuning and words to the text table (D6). Which regions are open is saved, so r1 has a numbered step and a sample save (D5).
 

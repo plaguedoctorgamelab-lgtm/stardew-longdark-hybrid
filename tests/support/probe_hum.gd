@@ -63,9 +63,9 @@ func _run() -> void:
 	var dd := s.jobs.def("open_hollow_giant")
 	print("def keys ", dd.keys(), " type ", dd.get("type"))
 	print("has site ", s.content.has("sites", "hollow_giant"), " row ", s.content.row("sites", "hollow_giant"))
-	print("strict ", s.regions.area_strict(Vector2(1007, 680)))
+	print("strict ", s.regions.region_strict(Vector2(1007, 680)))
 	for k: String in ["open_hollow_giant", "open_picnic_terraces", "piece_pond_dock", "fix_cart", "hester_delivery", "open_landing"]:
-		print(k, " -> ", s.regions.area_name(s.regions.job_area(k)))
+		print(k, " -> ", s.regions.region_name(s.regions.job_region(k)))
 	print("--- terraces spots")
 	for id in ["terrace_walls", "terrace_tables"]:
 		print(id, " shown ", s.jobs.spot_shown(id), " open ", s.jobs.spot_open(id), " pos ", s.jobs.spot_pos(id), " sprite '", s.jobs.spot_sprite(id), "'")

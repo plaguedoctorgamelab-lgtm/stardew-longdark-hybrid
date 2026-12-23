@@ -67,8 +67,8 @@ func test_what_it_loves_can_be_had_all_year(t: TestCase) -> void:
 	t.equal(s.creatures.current(CREATURE), "jack_waited", "in winter: the trail is laid")
 
 
-func test_the_outlook_and_the_cabin_point_around_them(t: TestCase) -> void:
-	for row: Array in [["open_outlook", ["trout_pool", "picnic_terraces", "hum_stones"]], ["open_cabin", ["kettle_pond", "bird_blind"]]]:
+func test_sites_point_to_the_next(t: TestCase) -> void:
+	for row: Array in [["open_cabin", ["kettle_pond"]], ["open_trout_pool", ["hum_stones"]]]:
 		var s := TestCase.new_session()
 		s.jobs.add(str(row[0]), "given")
 		s.rumors.clear()

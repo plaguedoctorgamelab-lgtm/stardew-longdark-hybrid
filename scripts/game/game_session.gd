@@ -123,8 +123,8 @@ var gate_camp: GateCamp              # Gate Campground spec: the campground in t
 var quill: Bookshop                  # Hester and Books: Quill & Cobweb, readers and book chats, Hester's romance and hints
 var archive: Archive                 # Hester and Books: the Historical Society's research, folders and old maps
 var ranger_name: String = ""            # signed on the sign-in sheet (0.9.4)
-var areas: Areas                        # the park's three named areas (0.9.4)
-signal area_entered(area: String)
+var region_banner: RegionBanner         # the sign on walking into a region (0.9.4)
+signal region_entered(region: String)
 # Phase 4: Humdrum, outside the gate. While in town the park still has the
 # ranger at its gate (Place.park_pos), so the park's rules carry on unchanged.
 var town: Town
@@ -158,7 +158,7 @@ var creatures: Creatures
 var vehicles: Vehicles           # Phase 6a: the canoe, the cart, the toll, the land's seasons
 var far: FarSites                # Phase 6b: the far bank's sites, creatures and small things
 var year: Year                   # Phase 6c: the mysteries, the homes, status, the review
-var regions: Regions             # Region Development Spec: the six areas and their new sites
+var regions: Regions             # Region Development Spec: the six regions and their new sites
 var wellbeing: Wellbeing         # Phase 7: A full life, Body, Mind and Heart, the week and its day off
 var pastimes: Pastimes           # Phase 7b: quiet activities, books, hobbies, the evening journal
 var people: People               # Phase 7c: kindness both ways, invitations, letters, the season and the year
@@ -318,7 +318,7 @@ func _make_town_and_world() -> void:
 
 ## Phase 7's systems, then the links between systems and the registries.
 func _make_life_and_wire() -> void:
-	areas = Areas.new(self)
+	region_banner = RegionBanner.new(self)
 	wellbeing = Wellbeing.new(self)
 	pastimes = Pastimes.new(self)
 	people = People.new(self)
@@ -330,7 +330,7 @@ func _make_life_and_wire() -> void:
 	jobs.job_done.connect(talking._on_favor_done)
 	jobs.job_done.connect(func(key: String) -> void: first.on_job_done(key))
 	_register_conditions()
-	jobs.register_actions(actions)
+	jobs.rewards.register(actions)
 	for o: Object in [talking, visit, quill]:
 		o.call("register_actions", actions)
 	hands._register_interacts()
@@ -367,13 +367,13 @@ func _register_conditions() -> void:
 	c.register("morning", "session", func(_a: String) -> bool: return clock.minute < tuning.integer("time.noon_minute"))
 	c.register("weather", "session", func(a: String) -> bool: return current_weather() == a)
 	c.register("dry", "session", func(_a: String) -> bool: return not (tuning.value("weather.wet") as Array).has(current_weather()))
-	for sys: Object in [jobs, first, town, talking, weird, pastimes, creatures, far, life, festivals]:
+	for sys: Object in [jobs, first, town, talking, weird, pastimes, creatures, far, life, festivals, regions]:
 		sys.call("register_conditions", c)
 
 
 ## The events log's listeners (Player Bot Spec, Stage 1).
 func _wire_events() -> void:
-	area_entered.connect(func(a: String) -> void: log_event("area", a))
+	region_entered.connect(func(a: String) -> void: log_event("region", a))
 	jobs.job_added.connect(func(k: String, src: String) -> void: log_event("job_offered", "%s (%s)" % [k, src]))
 	jobs.step_done.connect(func(k: String, i: int) -> void: log_event("step_done", "%s #%d" % [k, i]))
 	jobs.job_done.connect(func(k: String) -> void: log_event("job_done", k))
@@ -409,7 +409,7 @@ func new_game(new_seed: int = -1) -> void:
 	for item in ["hammer", "lantern", "map", "compass"]:
 		backpack.add(item)
 	structures.new_game(seed_value)
-	_start(["wildlife", "pet", "creatures", "vehicles", "far", "year", "regions", "areas"])
+	_start(["wildlife", "pet", "creatures", "vehicles", "far", "year", "regions", "region_banner"])
 	set_ranger_name("")
 	_new_ranger()
 	_new_land()
@@ -492,7 +492,7 @@ const LOAD_ORDER := {
 	"talking": "talking", "weird": "weird", "quill": "quill", "archive": "archive", "life": "life",
 	"fortune": "fortune", "festivals": "festivals", "home": "home", "home_life": "home_life",
 	"garden": "garden", "wildlife": "wildlife", "pet": "pet", "creatures": "creatures",
-	"vehicles": "vehicles", "far": "far", "year": "year", "regions": "regions", "areas": "areas",
+	"vehicles": "vehicles", "far": "far", "year": "year", "regions": "regions", "region_banner": "region_banner",
 	"wellbeing": "wellbeing", "pastimes": "pastimes", "people": "people",
 }
 
@@ -884,9 +884,9 @@ func process(real_delta: float) -> void:
 		var seen := park.spot_oddballs(place.park_pos(), tuning.num("visitors.oddball_seen_reach"))
 		if seen != "":
 			message.emit(content.text("msg_oddball_seen", {"name": content.text("oddball_name_" + seen).to_lower(), "n": park.oddballs_seen.size(), "of": content.rows("oddballs").size()}))
-	var walked_into := areas.update()
+	var walked_into := region_banner.update()
 	if walked_into != "":
-		area_entered.emit(walked_into)
+		region_entered.emit(walked_into)
 
 
 ## The clock's minute with the part of the current ten minutes gone by, so

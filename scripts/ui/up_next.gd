@@ -60,6 +60,6 @@ func _on_card_closed(c: Dictionary) -> void:
 		return
 	for ch: Dictionary in c.get("map", []):
 		_map_changes.append(ch)
-		var line := session.content.text({"rumor": "jt_map_rumors", "reveal": "jt_map_reveal", "travel": "jt_map_travel"}[str(ch["kind"])])
+		var line := session.content.text({"rumor": "jt_map_rumors", "sight": "jt_map_sights", "reveal": "jt_map_reveal", "travel": "jt_map_travel"}[str(ch["kind"])])
 		if not _map_lines.has(line):
 			_map_lines.append(line)

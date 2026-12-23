@@ -33,9 +33,9 @@ var _talk_person: String = ""  # whose hearts the talk box shows
 var _talk_before: int = 0      # their hearts before this talk: a heart filling is told as it closes
 var title_screen: TitleScreen
 var sign_in: SignInSheet                 # 0.9.4: the ranger signs in after New Game
-var area_banner: Control                 # 0.9.4: the named area walked into
-var _area_label: Label
-var _area_sub: Label
+var region_sign: Control                 # 0.9.4: the region walked into
+var _region_label: Label
+var _region_sub: Label
 var _after_sign_in: Callable
 var title_note: Label
 var pause_menu: Panel
@@ -443,8 +443,8 @@ func _build_menus() -> void:
 		session.wellbeing.sign_in(sign_in.mode, sign_in.day_off, sign_in.season)
 		_after_sign_in.call())
 	sign_in.cancelled.connect(func() -> void: title_screen.visible = true)
-	_build_area_banner(root)
-	session.area_entered.connect(_show_area_banner)
+	_build_region_sign(root)
+	session.region_entered.connect(_show_region_sign)
 	_build_pause_menu(root)
 
 
@@ -621,7 +621,7 @@ func _night_glows() -> Array[Vector4]:
 
 
 ## The music follows the moment: the title, the season, night, indoors, and
-## where you are (Music Request 1: each area and the town has its own piece).
+## where you are (Music Request 1: each region and the town has its own piece).
 func _update_music(delta: float) -> void:
 	var on_title := not started or title_screen.visible
 	var season := session.clock.season_name() if not on_title else ""
@@ -631,7 +631,7 @@ func _update_music(delta: float) -> void:
 		if session.place.in_town():
 			place = "town"
 		elif session.regions != null:
-			place = session.regions.area_at(session.place.park_pos())
+			place = session.regions.region_at(session.place.park_pos())
 	music.update(delta, on_title, season, night, not on_title and (session.place.in_building() or session.place.in_town_room()), place)
 
 
@@ -739,55 +739,55 @@ func _sign_in_then(next: Callable) -> void:
 	sign_in.open()
 
 
-func _build_area_banner(root: Node) -> void:
-	area_banner = Control.new()
-	area_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+func _build_region_sign(root: Node) -> void:
+	region_sign = Control.new()
+	region_sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tex: Texture2D = Art.texture("ui_area_banner")
 	var sz := Vector2(tex.get_width(), tex.get_height()) if tex != null else Vector2(144, 68)
-	area_banner.size = sz
-	area_banner.position = Vector2((480.0 - sz.x) / 2.0, 6)
+	region_sign.size = sz
+	region_sign.position = Vector2((480.0 - sz.x) / 2.0, 6)
 	var pic := TextureRect.new()
 	pic.texture = tex
 	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	area_banner.add_child(pic)
-	_area_label = Label.new()
-	_area_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_area_label.add_theme_color_override("font_color", Color8(252, 240, 214))
-	_area_label.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
-	_area_label.add_theme_constant_override("outline_size", 3)
-	_area_label.add_theme_font_size_override("font_size", 12)
-	_area_label.position = Vector2(0, sz.y * 0.44)
-	_area_label.size = Vector2(sz.x, 14)
-	area_banner.add_child(_area_label)
-	_area_sub = Label.new()
-	_area_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_area_sub.add_theme_color_override("font_color", Color8(252, 240, 214))
-	_area_sub.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
-	_area_sub.add_theme_constant_override("outline_size", 2)
-	_area_sub.add_theme_font_size_override("font_size", 7)
-	_area_sub.position = Vector2(0, sz.y * 0.44 + 14)
-	_area_sub.size = Vector2(sz.x, 10)
-	area_banner.add_child(_area_sub)
-	area_banner.modulate.a = 0.0
-	area_banner.visible = false
-	root.add_child(area_banner)
+	region_sign.add_child(pic)
+	_region_label = Label.new()
+	_region_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_region_label.add_theme_color_override("font_color", Color8(252, 240, 214))
+	_region_label.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
+	_region_label.add_theme_constant_override("outline_size", 3)
+	_region_label.add_theme_font_size_override("font_size", 12)
+	_region_label.position = Vector2(0, sz.y * 0.44)
+	_region_label.size = Vector2(sz.x, 14)
+	region_sign.add_child(_region_label)
+	_region_sub = Label.new()
+	_region_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_region_sub.add_theme_color_override("font_color", Color8(252, 240, 214))
+	_region_sub.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
+	_region_sub.add_theme_constant_override("outline_size", 2)
+	_region_sub.add_theme_font_size_override("font_size", 7)
+	_region_sub.position = Vector2(0, sz.y * 0.44 + 14)
+	_region_sub.size = Vector2(sz.x, 10)
+	region_sign.add_child(_region_sub)
+	region_sign.modulate.a = 0.0
+	region_sign.visible = false
+	root.add_child(region_sign)
 	# Under every sheet and menu.
-	root.move_child(area_banner, 0)
+	root.move_child(region_sign, 0)
 
 
-## A named area walked into: its sign fades in, waits, and fades out.
-func _show_area_banner(area: String) -> void:
+## A region walked into: its sign fades in, waits, and fades out.
+func _show_region_sign(region: String) -> void:
 	if menu_open():
 		return
-	_area_label.text = session.areas.name_of(area)
-	_area_sub.text = session.content.text("area_sub_" + area)
-	area_banner.visible = true
+	_region_label.text = session.region_banner.name_of(region)
+	_region_sub.text = session.content.text("region_sub_" + region)
+	region_sign.visible = true
 	var tw := create_tween()
-	tw.tween_property(area_banner, "modulate:a", 1.0, 0.6)
+	tw.tween_property(region_sign, "modulate:a", 1.0, 0.6)
 	tw.tween_interval(2.4)
-	tw.tween_property(area_banner, "modulate:a", 0.0, 0.8)
-	tw.tween_callback(func() -> void: area_banner.visible = false)
+	tw.tween_property(region_sign, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(func() -> void: region_sign.visible = false)
 
 
 ## Playtest builds: a new game with First Days done and the cabin,

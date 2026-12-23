@@ -1,0 +1,6688 @@
+{
+ "archive": {
+  "asked": [],
+  "folders": {},
+  "request": {},
+  "studied": {}
+ },
+ "areas": {
+  "current": ""
+ },
+ "backpack": {
+  "slots": [
+   {
+    "count": 1,
+    "item": "hammer"
+   },
+   {
+    "count": 1,
+    "item": "lantern"
+   },
+   {
+    "count": 1,
+    "item": "map"
+   },
+   {
+    "count": 1,
+    "item": "compass"
+   },
+   {
+    "count": 1,
+    "item": "axe"
+   },
+   {
+    "count": 13,
+    "item": "firewood"
+   },
+   {
+    "count": 1,
+    "item": "good_board"
+   },
+   {
+    "count": 2,
+    "item": "pc_old_cabin"
+   },
+   {
+    "count": 2,
+    "item": "pc_outlook"
+   },
+   {
+    "count": 2,
+    "item": "pc_kettle_pond"
+   },
+   {
+    "count": 2,
+    "item": "pc_static_tower"
+   },
+   {
+    "count": 1,
+    "item": "pc_river_landing"
+   },
+   {
+    "count": 1,
+    "item": "pc_logging_camp"
+   },
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "camping": {
+  "camp": {}
+ },
+ "clock": {
+  "day": 2,
+  "minute": 360,
+  "season": 0,
+  "year": 1
+ },
+ "convo": {},
+ "crafting": {
+  "boxes": [],
+  "expedition_pack": false,
+  "ideas": [],
+  "kits": [],
+  "pack_frame": false,
+  "recipes": [
+   "cairn",
+   "trail_sign",
+   "planks",
+   "trail_marker",
+   "repair_kit",
+   "bench",
+   "picnic_table",
+   "fire_ring",
+   "wisp_lantern",
+   "signal_lamp",
+   "thermos_coffee",
+   "packed_lunch",
+   "free_library",
+   "ramen",
+   "beans_on_toast",
+   "foil_potatoes",
+   "eggs_bacon",
+   "toasted_sandwich",
+   "smores",
+   "carve_park_sign"
+  ]
+ },
+ "creatures": {
+  "bell": false,
+  "bolted": {},
+  "burrows": [],
+  "choice": {},
+  "choice_turn": {},
+  "deal_place": "",
+  "fed": {},
+  "filled": [],
+  "five": {},
+  "gift_week": {},
+  "heard": {},
+  "mischief": {},
+  "near": {},
+  "offered": [],
+  "peace": {},
+  "points": {},
+  "spare_waiting": false,
+  "tastes": {},
+  "terms": "",
+  "trail": 0,
+  "trail_day": -1
+ },
+ "facts": {
+  "day:fd_branch_1": 0,
+  "day:fd_branch_2": 0,
+  "day:fd_branch_3": 0,
+  "day:fd_leaves_1": 0,
+  "day:fd_leaves_2": 0,
+  "day:fd_pine": 0,
+  "day:station_branch": 0,
+  "hits:fd_pine": 4
+ },
+ "far": {
+  "deal": "",
+  "deal_week": [],
+  "laid": {},
+  "ledge": false,
+  "lost": {},
+  "lost_week": -1,
+  "paid_day": 1,
+  "post": {},
+  "seen": {},
+  "shadow_target": {},
+  "shadows": {},
+  "traded": {},
+  "tune_half": 0,
+  "tune_night": -1,
+  "tune_pos": 0,
+  "wait_day": {},
+  "watched": {}
+ },
+ "favors": {
+  "board": [],
+  "cubby_key": false,
+  "declined": {},
+  "down_day": {},
+  "lost": {},
+  "mailbox": [],
+  "mailed": [],
+  "taken_down": {}
+ },
+ "festivals": {
+  "active": "",
+  "attended": [],
+  "joined": []
+ },
+ "finds": {
+  "found": []
+ },
+ "first_days": {
+  "held": [
+   "open_hollow_giant",
+   "open_beaver_ponds",
+   "piece_pond_dock",
+   "piece_outlook_telescope",
+   "piece_cabin_woodshed",
+   "build_canoe",
+   "fix_cart"
+  ],
+  "hints": [
+   "fd_firewood",
+   "axe",
+   "carry",
+   "fd_sign",
+   "fd_storm",
+   "fd_mayor",
+   "evening",
+   "fd_survey"
+  ],
+  "night_seen": true,
+  "on": true,
+  "park_name": ""
+ },
+ "food": {
+  "bake_day": -1,
+  "bought": {},
+  "deliveries": [],
+  "saved": [],
+  "sent_day": -1,
+  "share_day": -1
+ },
+ "forage": {
+  "dug": [],
+  "objects": [],
+  "picked": [],
+  "wet": []
+ },
+ "fortune": {
+  "paths": [],
+  "read_day": -1
+ },
+ "garden": {
+  "picked": [],
+  "tiles": []
+ },
+ "gate_camp": {
+  "ash": false,
+  "ash_load": 0,
+  "first_night": -1,
+  "heard": {},
+  "lit_day": -1,
+  "lit_until": 0,
+  "reported": false,
+  "sing_day": -1,
+  "sing_week": -1,
+  "wood": 20
+ },
+ "ground": {
+  "piles": []
+ },
+ "home": {
+  "building": "",
+  "done_day": -1,
+  "floor": "",
+  "level": 0,
+  "moved": {},
+  "next_id": 1,
+  "pantry": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "placed": [],
+  "wall": ""
+ },
+ "home_life": {
+  "shelters": {
+   "cedar_knob": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hemlock_tower": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hollow_giant": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "hollowpine_halt": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "static_tower": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
+   "test_cabin": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   }
+  }
+ },
+ "jobs": {
+  "draws": {},
+  "jobs": [
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_unlock",
+      "text": "A recipe: The park sign"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "30 Woodcraft experience"
+     }
+    ],
+    "id": "fd_firewood",
+    "key": "fd_firewood",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_xp",
+      "text": "20 Trailcraft experience"
+     }
+    ],
+    "id": "fd_sign",
+    "key": "fd_sign",
+    "live": {
+     "0": true,
+     "1": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_unlock",
+      "text": "The supply catalog"
+     },
+     {
+      "icon": "reward_money",
+      "text": "50 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "40 Woodcraft experience"
+     }
+    ],
+    "id": "fd_storm",
+    "key": "fd_storm",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_xp",
+      "text": "10 Trailcraft experience"
+     }
+    ],
+    "id": "fd_mayor",
+    "key": "fd_mayor",
+    "live": {
+     "0": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Old Cabin?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Scenic Outlook?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Kettle Pond?"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "60 Surveying experience"
+     }
+    ],
+    "id": "fd_survey",
+    "key": "fd_survey",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "playtest",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_travel",
+      "text": "Trail travel to Old Cabin"
+     },
+     {
+      "icon": "job_kind_note",
+      "text": "Another job: Reopen the Pond Trail"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: The Meadow Bird Blind?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Static Tower?"
+     },
+     {
+      "icon": "reward_money",
+      "text": "100 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "200 Woodcraft experience"
+     }
+    ],
+    "id": "open_cabin",
+    "key": "open_cabin",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "Behind a loose board: a chipped mug, painted with a moose. It's still warm.",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_travel",
+      "text": "Trail travel to Scenic Outlook"
+     },
+     {
+      "icon": "reward_reveal",
+      "text": "A sketch of the land round it"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: The Trout Pool?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: The Picnic Terraces?"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: The Hum Stones?"
+     },
+     {
+      "icon": "reward_unlock",
+      "text": "Benches in the catalog"
+     },
+     {
+      "icon": "reward_money",
+      "text": "40 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "100 Surveying experience"
+     }
+    ],
+    "id": "open_outlook",
+    "key": "open_outlook",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_travel",
+      "text": "Trail travel to Kettle Pond"
+     },
+     {
+      "icon": "reward_money",
+      "text": "60 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "100 Surveying experience"
+     }
+    ],
+    "id": "open_pond",
+    "key": "open_pond",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true
+    },
+    "more_text": "When you look back, someone has neatened the letters on your sign.",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_story",
+      "text": "The pond joined to the park's trails"
+     },
+     {
+      "icon": "reward_money",
+      "text": "50 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "100 Trailcraft experience"
+     }
+    ],
+    "id": "reopen_pond_trail",
+    "key": "reopen_pond_trail",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true,
+     "4": true
+    },
+    "more_text": "Something has walked your trail already. It seemed to like it.",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_travel",
+      "text": "Trail travel to Static Tower"
+     },
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Broken bridge?"
+     },
+     {
+      "icon": "job_kind_note",
+      "text": "Another job: Clear the Old Road"
+     },
+     {
+      "icon": "job_kind_note",
+      "text": "Another job: Get the Tower Radio Talking"
+     },
+     {
+      "icon": "reward_money",
+      "text": "150 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "250 Surveying experience"
+     }
+    ],
+    "id": "open_tower",
+    "key": "open_tower",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "Tonight, the radio reads tomorrow's forecast before tomorrow comes.",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "tower_radio",
+    "key": "tower_radio",
+    "live": {},
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {},
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "open_logging_camp",
+    "key": "open_logging_camp",
+    "live": {
+     "0": true
+    },
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 1,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_story",
+      "text": "A page of the last ranger's journal"
+     },
+     {
+      "icon": "reward_money",
+      "text": "20 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "60 Surveying experience"
+     }
+    ],
+    "id": "find_bridge",
+    "key": "find_bridge",
+    "live": {
+     "0": true,
+     "1": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "clear_old_road",
+    "key": "clear_old_road",
+    "live": {},
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {},
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_reveal",
+      "text": "A sketch of the burn"
+     },
+     {
+      "icon": "reward_money",
+      "text": "50 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "100 Trailcraft experience"
+     }
+    ],
+    "id": "stake_west",
+    "key": "stake_west",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "playtest",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 0,
+    "fin_day": 0,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_story",
+      "text": "The tower joined to the park's trails"
+     },
+     {
+      "icon": "reward_money",
+      "text": "60 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "100 Trailcraft experience"
+     }
+    ],
+    "id": "stake_east",
+    "key": "stake_east",
+    "live": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "more_text": "The last stake has a new ribbon. You didn't tie it.",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "playtest",
+    "steps_done": {
+     "0": true,
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 1,
+    "fin_day": 1,
+    "fin_season": 0,
+    "finished": true,
+    "given": [
+     {
+      "icon": "reward_rumor",
+      "text": "A rumor on your map: Dusk River Landing?"
+     },
+     {
+      "icon": "reward_money",
+      "text": "120 coins into your wallet"
+     },
+     {
+      "icon": "reward_xp",
+      "text": "150 Trailcraft experience"
+     }
+    ],
+    "id": "mend_bridge",
+    "key": "mend_bridge",
+    "live": {
+     "0": true,
+     "1": true
+    },
+    "more_text": "",
+    "new": true,
+    "noticed": false,
+    "paid": true,
+    "q": {},
+    "season": 0,
+    "source": "given",
+    "steps_done": {
+     "0": true,
+     "1": true
+    },
+    "tpl": false,
+    "year": 1
+   },
+   {
+    "base": {},
+    "blanks": {},
+    "broken": {},
+    "counts": {},
+    "day": 1,
+    "fin_day": -1,
+    "fin_season": -1,
+    "finished": false,
+    "given": [],
+    "id": "open_landing",
+    "key": "open_landing",
+    "live": {
+     "0": true
+    },
+    "new": true,
+    "noticed": false,
+    "paid": false,
+    "q": {},
+    "season": 0,
+    "source": "unlocked",
+    "steps_done": {
+     "0": true
+    },
+    "tpl": false,
+    "year": 1
+   }
+  ],
+  "lost_offer": -1,
+  "more": [
+   "more_cabin",
+   "more_pond_trail",
+   "more_pond",
+   "more_tower",
+   "more_stake_east"
+  ],
+  "noticed": [],
+  "offers": [
+   {
+    "day": 0,
+    "id": "spruce_gate"
+   },
+   {
+    "day": 0,
+    "id": "point_fork"
+   },
+   {
+    "day": 0,
+    "id": "stock_cabin"
+   },
+   {
+    "day": 0,
+    "id": "reopen_pond_trail"
+   },
+   {
+    "day": 0,
+    "id": "stock_tower"
+   },
+   {
+    "day": 0,
+    "id": "stake_west"
+   },
+   {
+    "day": 0,
+    "id": "stake_east"
+   },
+   {
+    "day": 0,
+    "id": "clear_old_road"
+   }
+  ],
+  "pinned": "",
+  "seen": [],
+  "spots": [
+   "fd_pine",
+   "fd_branch_1",
+   "fd_branch_2",
+   "fd_branch_3",
+   "fd_leaves_1",
+   "fd_leaves_2",
+   "station_branch",
+   "snag_east_1",
+   "snag_east_2",
+   "bridge_mend"
+  ],
+  "travel": [
+   "old_cabin",
+   "outlook",
+   "kettle_pond",
+   "static_tower"
+  ],
+  "unlocks": [
+   "catalog",
+   "catalog_bench"
+  ],
+  "working": "open_logging_camp"
+ },
+ "land": {
+  "boardwalk": [
+   [
+    225,
+    1321
+   ],
+   [
+    226,
+    1321
+   ],
+   [
+    225,
+    1322
+   ],
+   [
+    225,
+    1320
+   ],
+   [
+    226,
+    1320
+   ],
+   [
+    225,
+    1319
+   ],
+   [
+    227,
+    1320
+   ],
+   [
+    226,
+    1319
+   ],
+   [
+    228,
+    1320
+   ],
+   [
+    227,
+    1321
+   ],
+   [
+    227,
+    1319
+   ],
+   [
+    229,
+    1320
+   ],
+   [
+    228,
+    1321
+   ],
+   [
+    228,
+    1319
+   ],
+   [
+    230,
+    1320
+   ],
+   [
+    229,
+    1321
+   ],
+   [
+    229,
+    1319
+   ],
+   [
+    230,
+    1321
+   ],
+   [
+    230,
+    1319
+   ],
+   [
+    230,
+    1318
+   ],
+   [
+    384,
+    1163
+   ],
+   [
+    385,
+    1162
+   ],
+   [
+    384,
+    1162
+   ],
+   [
+    385,
+    1161
+   ],
+   [
+    386,
+    1161
+   ],
+   [
+    387,
+    1161
+   ],
+   [
+    386,
+    1160
+   ],
+   [
+    387,
+    1160
+   ],
+   [
+    385,
+    1160
+   ],
+   [
+    386,
+    1159
+   ],
+   [
+    387,
+    1159
+   ],
+   [
+    385,
+    1159
+   ],
+   [
+    386,
+    1158
+   ],
+   [
+    388,
+    1159
+   ],
+   [
+    387,
+    1158
+   ],
+   [
+    388,
+    1158
+   ],
+   [
+    387,
+    1157
+   ],
+   [
+    388,
+    1157
+   ],
+   [
+    386,
+    1157
+   ],
+   [
+    387,
+    1156
+   ],
+   [
+    388,
+    1156
+   ],
+   [
+    389,
+    1156
+   ],
+   [
+    388,
+    1155
+   ],
+   [
+    387,
+    1155
+   ],
+   [
+    388,
+    1154
+   ],
+   [
+    387,
+    1154
+   ],
+   [
+    388,
+    1153
+   ],
+   [
+    389,
+    1153
+   ],
+   [
+    390,
+    1153
+   ],
+   [
+    389,
+    1152
+   ],
+   [
+    390,
+    1152
+   ],
+   [
+    391,
+    1152
+   ],
+   [
+    391,
+    1151
+   ]
+  ],
+  "chopped": [],
+  "cleared": [
+   [
+    362,
+    1201,
+    "brush"
+   ],
+   [
+    363,
+    1201,
+    "brush"
+   ],
+   [
+    362,
+    1200,
+    "brush"
+   ],
+   [
+    363,
+    1200,
+    "brush"
+   ],
+   [
+    369,
+    1190,
+    "fallen_trunk"
+   ],
+   [
+    377,
+    1179,
+    "brush"
+   ],
+   [
+    376,
+    1178,
+    "brush"
+   ],
+   [
+    377,
+    1178,
+    "brush"
+   ],
+   [
+    378,
+    1178,
+    "brush"
+   ],
+   [
+    377,
+    1177,
+    "brush"
+   ],
+   [
+    378,
+    1177,
+    "brush"
+   ],
+   [
+    382,
+    1167,
+    "fallen_trunk"
+   ],
+   [
+    406,
+    1128,
+    "fallen_trunk"
+   ],
+   [
+    416,
+    1116,
+    "brush"
+   ],
+   [
+    417,
+    1116,
+    "brush"
+   ],
+   [
+    416,
+    1115,
+    "brush"
+   ],
+   [
+    417,
+    1115,
+    "brush"
+   ],
+   [
+    494,
+    1037,
+    "brush"
+   ],
+   [
+    498,
+    1033,
+    "brush"
+   ],
+   [
+    502,
+    1029,
+    "brush"
+   ],
+   [
+    568,
+    960,
+    "brush"
+   ],
+   [
+    577,
+    949,
+    "brush"
+   ]
+  ],
+  "dug": [
+   [
+    20,
+    1439
+   ],
+   [
+    21,
+    1442
+   ],
+   [
+    22,
+    1442
+   ],
+   [
+    23,
+    1442
+   ],
+   [
+    24,
+    1442
+   ],
+   [
+    25,
+    1442
+   ],
+   [
+    31,
+    1442
+   ],
+   [
+    32,
+    1442
+   ],
+   [
+    33,
+    1442
+   ],
+   [
+    36,
+    1440
+   ],
+   [
+    36,
+    1443
+   ],
+   [
+    38,
+    1441
+   ],
+   [
+    38,
+    1444
+   ],
+   [
+    41,
+    1442
+   ],
+   [
+    41,
+    1445
+   ],
+   [
+    45,
+    1443
+   ],
+   [
+    43,
+    1441
+   ],
+   [
+    46,
+    1441
+   ],
+   [
+    44,
+    1436
+   ],
+   [
+    44,
+    1435
+   ],
+   [
+    44,
+    1434
+   ],
+   [
+    44,
+    1433
+   ],
+   [
+    44,
+    1432
+   ],
+   [
+    44,
+    1431
+   ],
+   [
+    44,
+    1430
+   ],
+   [
+    44,
+    1429
+   ],
+   [
+    44,
+    1428
+   ],
+   [
+    44,
+    1427
+   ],
+   [
+    44,
+    1426
+   ],
+   [
+    44,
+    1425
+   ],
+   [
+    44,
+    1424
+   ],
+   [
+    44,
+    1423
+   ],
+   [
+    44,
+    1422
+   ],
+   [
+    47,
+    1422
+   ],
+   [
+    52,
+    1418
+   ],
+   [
+    53,
+    1418
+   ],
+   [
+    54,
+    1421
+   ],
+   [
+    55,
+    1421
+   ],
+   [
+    56,
+    1421
+   ],
+   [
+    57,
+    1421
+   ],
+   [
+    57,
+    1418
+   ],
+   [
+    59,
+    1417
+   ],
+   [
+    64,
+    1415
+   ],
+   [
+    62,
+    1412
+   ],
+   [
+    65,
+    1412
+   ],
+   [
+    65,
+    1407
+   ],
+   [
+    62,
+    1407
+   ],
+   [
+    64,
+    1405
+   ],
+   [
+    63,
+    1404
+   ],
+   [
+    59,
+    1405
+   ],
+   [
+    58,
+    1405
+   ],
+   [
+    57,
+    1405
+   ],
+   [
+    57,
+    1402
+   ],
+   [
+    56,
+    1402
+   ],
+   [
+    55,
+    1402
+   ],
+   [
+    50,
+    1404
+   ],
+   [
+    49,
+    1404
+   ],
+   [
+    49,
+    1401
+   ],
+   [
+    47,
+    1400
+   ],
+   [
+    45,
+    1402
+   ],
+   [
+    42,
+    1399
+   ],
+   [
+    44,
+    1397
+   ],
+   [
+    41,
+    1391
+   ],
+   [
+    44,
+    1391
+   ],
+   [
+    45,
+    1386
+   ],
+   [
+    47,
+    1388
+   ],
+   [
+    48,
+    1385
+   ],
+   [
+    52,
+    1385
+   ],
+   [
+    53,
+    1388
+   ],
+   [
+    56,
+    1386
+   ],
+   [
+    56,
+    1389
+   ],
+   [
+    59,
+    1390
+   ],
+   [
+    61,
+    1388
+   ],
+   [
+    61,
+    1391
+   ],
+   [
+    64,
+    1389
+   ],
+   [
+    64,
+    1392
+   ],
+   [
+    70,
+    1392
+   ],
+   [
+    72,
+    1390
+   ],
+   [
+    70,
+    1388
+   ],
+   [
+    73,
+    1388
+   ],
+   [
+    71,
+    1384
+   ],
+   [
+    71,
+    1383
+   ],
+   [
+    71,
+    1382
+   ],
+   [
+    71,
+    1381
+   ],
+   [
+    74,
+    1381
+   ],
+   [
+    74,
+    1380
+   ],
+   [
+    74,
+    1379
+   ],
+   [
+    74,
+    1378
+   ],
+   [
+    74,
+    1377
+   ],
+   [
+    72,
+    1372
+   ],
+   [
+    72,
+    1371
+   ],
+   [
+    75,
+    1371
+   ],
+   [
+    78,
+    1367
+   ],
+   [
+    79,
+    1367
+   ],
+   [
+    82,
+    1365
+   ],
+   [
+    82,
+    1368
+   ],
+   [
+    84,
+    1366
+   ],
+   [
+    84,
+    1369
+   ],
+   [
+    86,
+    1367
+   ],
+   [
+    86,
+    1370
+   ],
+   [
+    90,
+    1372
+   ],
+   [
+    93,
+    1369
+   ],
+   [
+    94,
+    1367
+   ],
+   [
+    96,
+    1370
+   ],
+   [
+    96,
+    1371
+   ],
+   [
+    96,
+    1372
+   ],
+   [
+    96,
+    1373
+   ],
+   [
+    96,
+    1377
+   ],
+   [
+    99,
+    1378
+   ],
+   [
+    100,
+    1379
+   ],
+   [
+    101,
+    1379
+   ],
+   [
+    102,
+    1379
+   ],
+   [
+    103,
+    1379
+   ],
+   [
+    107,
+    1381
+   ],
+   [
+    107,
+    1378
+   ],
+   [
+    108,
+    1378
+   ],
+   [
+    111,
+    1380
+   ],
+   [
+    111,
+    1377
+   ],
+   [
+    114,
+    1379
+   ],
+   [
+    115,
+    1376
+   ],
+   [
+    118,
+    1378
+   ],
+   [
+    119,
+    1378
+   ],
+   [
+    122,
+    1378
+   ],
+   [
+    120,
+    1382
+   ],
+   [
+    123,
+    1383
+   ],
+   [
+    121,
+    1386
+   ],
+   [
+    124,
+    1386
+   ],
+   [
+    122,
+    1388
+   ],
+   [
+    128,
+    1392
+   ],
+   [
+    130,
+    1394
+   ],
+   [
+    130,
+    1397
+   ],
+   [
+    132,
+    1395
+   ],
+   [
+    133,
+    1395
+   ],
+   [
+    134,
+    1395
+   ],
+   [
+    136,
+    1397
+   ],
+   [
+    139,
+    1394
+   ],
+   [
+    138,
+    1390
+   ],
+   [
+    141,
+    1390
+   ],
+   [
+    139,
+    1388
+   ],
+   [
+    140,
+    1385
+   ],
+   [
+    143,
+    1384
+   ],
+   [
+    141,
+    1381
+   ],
+   [
+    144,
+    1381
+   ],
+   [
+    142,
+    1378
+   ],
+   [
+    145,
+    1378
+   ],
+   [
+    150,
+    1373
+   ],
+   [
+    150,
+    1376
+   ],
+   [
+    152,
+    1374
+   ],
+   [
+    152,
+    1377
+   ],
+   [
+    154,
+    1378
+   ],
+   [
+    160,
+    1378
+   ],
+   [
+    160,
+    1381
+   ],
+   [
+    163,
+    1379
+   ],
+   [
+    164,
+    1379
+   ],
+   [
+    165,
+    1379
+   ],
+   [
+    173,
+    1376
+   ],
+   [
+    171,
+    1373
+   ],
+   [
+    171,
+    1372
+   ],
+   [
+    171,
+    1371
+   ],
+   [
+    170,
+    1365
+   ],
+   [
+    164,
+    1362
+   ],
+   [
+    161,
+    1364
+   ],
+   [
+    161,
+    1361
+   ],
+   [
+    158,
+    1363
+   ],
+   [
+    157,
+    1363
+   ],
+   [
+    157,
+    1360
+   ],
+   [
+    155,
+    1359
+   ],
+   [
+    153,
+    1358
+   ],
+   [
+    152,
+    1356
+   ],
+   [
+    149,
+    1356
+   ],
+   [
+    149,
+    1355
+   ],
+   [
+    152,
+    1354
+   ],
+   [
+    153,
+    1352
+   ],
+   [
+    151,
+    1350
+   ],
+   [
+    156,
+    1345
+   ],
+   [
+    158,
+    1347
+   ],
+   [
+    163,
+    1344
+   ],
+   [
+    163,
+    1347
+   ],
+   [
+    166,
+    1345
+   ],
+   [
+    166,
+    1348
+   ],
+   [
+    168,
+    1346
+   ],
+   [
+    169,
+    1345
+   ],
+   [
+    172,
+    1345
+   ],
+   [
+    173,
+    1342
+   ],
+   [
+    171,
+    1339
+   ],
+   [
+    174,
+    1338
+   ],
+   [
+    172,
+    1335
+   ],
+   [
+    175,
+    1335
+   ],
+   [
+    173,
+    1332
+   ],
+   [
+    180,
+    1326
+   ],
+   [
+    181,
+    1326
+   ],
+   [
+    185,
+    1325
+   ],
+   [
+    187,
+    1330
+   ],
+   [
+    190,
+    1329
+   ],
+   [
+    192,
+    1334
+   ],
+   [
+    195,
+    1333
+   ],
+   [
+    198,
+    1335
+   ],
+   [
+    203,
+    1338
+   ],
+   [
+    204,
+    1333
+   ],
+   [
+    205,
+    1330
+   ],
+   [
+    208,
+    1329
+   ],
+   [
+    206,
+    1326
+   ],
+   [
+    210,
+    1320
+   ],
+   [
+    216,
+    1320
+   ],
+   [
+    216,
+    1323
+   ],
+   [
+    220,
+    1323
+   ],
+   [
+    221,
+    1320
+   ],
+   [
+    224,
+    1322
+   ],
+   [
+    234,
+    1320
+   ],
+   [
+    234,
+    1317
+   ],
+   [
+    235,
+    1317
+   ],
+   [
+    238,
+    1319
+   ],
+   [
+    239,
+    1319
+   ],
+   [
+    239,
+    1316
+   ],
+   [
+    240,
+    1316
+   ],
+   [
+    243,
+    1318
+   ],
+   [
+    244,
+    1318
+   ],
+   [
+    244,
+    1315
+   ],
+   [
+    247,
+    1319
+   ],
+   [
+    250,
+    1319
+   ],
+   [
+    248,
+    1322
+   ],
+   [
+    248,
+    1323
+   ],
+   [
+    251,
+    1323
+   ],
+   [
+    252,
+    1327
+   ],
+   [
+    250,
+    1329
+   ],
+   [
+    254,
+    1329
+   ],
+   [
+    257,
+    1330
+   ],
+   [
+    267,
+    1319
+   ],
+   [
+    266,
+    1316
+   ],
+   [
+    268,
+    1313
+   ],
+   [
+    272,
+    1314
+   ],
+   [
+    276,
+    1315
+   ],
+   [
+    282,
+    1321
+   ],
+   [
+    283,
+    1325
+   ],
+   [
+    286,
+    1327
+   ],
+   [
+    288,
+    1325
+   ],
+   [
+    288,
+    1328
+   ],
+   [
+    291,
+    1326
+   ],
+   [
+    291,
+    1329
+   ],
+   [
+    295,
+    1329
+   ],
+   [
+    295,
+    1326
+   ],
+   [
+    298,
+    1326
+   ],
+   [
+    298,
+    1319
+   ],
+   [
+    298,
+    1318
+   ],
+   [
+    295,
+    1318
+   ],
+   [
+    295,
+    1317
+   ],
+   [
+    297,
+    1313
+   ],
+   [
+    294,
+    1312
+   ],
+   [
+    294,
+    1311
+   ],
+   [
+    296,
+    1306
+   ],
+   [
+    296,
+    1305
+   ],
+   [
+    296,
+    1304
+   ],
+   [
+    294,
+    1300
+   ],
+   [
+    297,
+    1300
+   ],
+   [
+    298,
+    1298
+   ],
+   [
+    299,
+    1297
+   ],
+   [
+    299,
+    1294
+   ],
+   [
+    302,
+    1296
+   ],
+   [
+    306,
+    1294
+   ],
+   [
+    306,
+    1297
+   ],
+   [
+    310,
+    1297
+   ],
+   [
+    309,
+    1296
+   ],
+   [
+    311,
+    1298
+   ],
+   [
+    309,
+    1300
+   ],
+   [
+    312,
+    1300
+   ],
+   [
+    310,
+    1302
+   ],
+   [
+    313,
+    1303
+   ],
+   [
+    313,
+    1315
+   ],
+   [
+    313,
+    1316
+   ],
+   [
+    313,
+    1317
+   ],
+   [
+    310,
+    1317
+   ],
+   [
+    310,
+    1318
+   ],
+   [
+    310,
+    1319
+   ],
+   [
+    310,
+    1320
+   ],
+   [
+    310,
+    1321
+   ],
+   [
+    313,
+    1321
+   ],
+   [
+    313,
+    1322
+   ],
+   [
+    311,
+    1324
+   ],
+   [
+    315,
+    1324
+   ],
+   [
+    316,
+    1324
+   ],
+   [
+    317,
+    1324
+   ],
+   [
+    320,
+    1326
+   ],
+   [
+    320,
+    1323
+   ],
+   [
+    322,
+    1322
+   ],
+   [
+    324,
+    1324
+   ],
+   [
+    327,
+    1316
+   ],
+   [
+    327,
+    1315
+   ],
+   [
+    327,
+    1314
+   ],
+   [
+    327,
+    1313
+   ],
+   [
+    326,
+    1310
+   ],
+   [
+    328,
+    1308
+   ],
+   [
+    325,
+    1308
+   ],
+   [
+    326,
+    1304
+   ],
+   [
+    350,
+    1303
+   ],
+   [
+    351,
+    1300
+   ],
+   [
+    354,
+    1298
+   ],
+   [
+    356,
+    1295
+   ],
+   [
+    352,
+    1294
+   ],
+   [
+    354,
+    1292
+   ],
+   [
+    341,
+    1279
+   ],
+   [
+    338,
+    1275
+   ],
+   [
+    335,
+    1275
+   ],
+   [
+    341,
+    1269
+   ],
+   [
+    344,
+    1271
+   ],
+   [
+    345,
+    1268
+   ],
+   [
+    349,
+    1270
+   ],
+   [
+    350,
+    1267
+   ],
+   [
+    354,
+    1269
+   ],
+   [
+    354,
+    1266
+   ],
+   [
+    360,
+    1263
+   ],
+   [
+    358,
+    1259
+   ],
+   [
+    354,
+    1258
+   ],
+   [
+    356,
+    1256
+   ],
+   [
+    250,
+    1315
+   ],
+   [
+    250,
+    1318
+   ],
+   [
+    253,
+    1320
+   ],
+   [
+    256,
+    1322
+   ],
+   [
+    259,
+    1324
+   ],
+   [
+    262,
+    1320
+   ],
+   [
+    265,
+    1316
+   ],
+   [
+    265,
+    1315
+   ],
+   [
+    262,
+    1314
+   ],
+   [
+    262,
+    1313
+   ],
+   [
+    264,
+    1310
+   ],
+   [
+    261,
+    1310
+   ],
+   [
+    259,
+    1306
+   ],
+   [
+    261,
+    1304
+   ],
+   [
+    255,
+    1302
+   ],
+   [
+    254,
+    1302
+   ],
+   [
+    253,
+    1302
+   ],
+   [
+    251,
+    1300
+   ],
+   [
+    250,
+    1304
+   ],
+   [
+    253,
+    1295
+   ],
+   [
+    251,
+    1293
+   ],
+   [
+    254,
+    1293
+   ],
+   [
+    252,
+    1291
+   ],
+   [
+    254,
+    1288
+   ],
+   [
+    257,
+    1288
+   ],
+   [
+    259,
+    1285
+   ],
+   [
+    257,
+    1283
+   ],
+   [
+    261,
+    1282
+   ],
+   [
+    259,
+    1280
+   ],
+   [
+    265,
+    1277
+   ],
+   [
+    260,
+    1276
+   ],
+   [
+    259,
+    1276
+   ],
+   [
+    257,
+    1278
+   ],
+   [
+    257,
+    1275
+   ],
+   [
+    251,
+    1275
+   ],
+   [
+    250,
+    1271
+   ],
+   [
+    246,
+    1267
+   ],
+   [
+    242,
+    1266
+   ],
+   [
+    244,
+    1264
+   ],
+   [
+    243,
+    1262
+   ],
+   [
+    240,
+    1262
+   ],
+   [
+    240,
+    1257
+   ],
+   [
+    243,
+    1254
+   ],
+   [
+    247,
+    1256
+   ],
+   [
+    252,
+    1254
+   ],
+   [
+    253,
+    1257
+   ],
+   [
+    257,
+    1255
+   ],
+   [
+    257,
+    1258
+   ],
+   [
+    262,
+    1257
+   ],
+   [
+    262,
+    1260
+   ],
+   [
+    264,
+    1258
+   ],
+   [
+    264,
+    1261
+   ],
+   [
+    269,
+    1260
+   ],
+   [
+    269,
+    1263
+   ],
+   [
+    271,
+    1261
+   ],
+   [
+    272,
+    1264
+   ],
+   [
+    275,
+    1264
+   ],
+   [
+    277,
+    1256
+   ],
+   [
+    277,
+    1255
+   ],
+   [
+    274,
+    1255
+   ],
+   [
+    276,
+    1251
+   ],
+   [
+    273,
+    1251
+   ],
+   [
+    272,
+    1248
+   ],
+   [
+    273,
+    1240
+   ],
+   [
+    276,
+    1237
+   ],
+   [
+    276,
+    1240
+   ],
+   [
+    279,
+    1241
+   ],
+   [
+    352,
+    1256
+   ],
+   [
+    351,
+    1256
+   ],
+   [
+    350,
+    1255
+   ],
+   [
+    350,
+    1254
+   ],
+   [
+    350,
+    1253
+   ],
+   [
+    350,
+    1252
+   ],
+   [
+    350,
+    1251
+   ],
+   [
+    351,
+    1250
+   ],
+   [
+    352,
+    1250
+   ],
+   [
+    352,
+    1249
+   ],
+   [
+    354,
+    1249
+   ],
+   [
+    354,
+    1248
+   ],
+   [
+    352,
+    1248
+   ],
+   [
+    354,
+    1247
+   ],
+   [
+    352,
+    1247
+   ],
+   [
+    352,
+    1246
+   ],
+   [
+    354,
+    1245
+   ],
+   [
+    352,
+    1245
+   ],
+   [
+    354,
+    1244
+   ],
+   [
+    352,
+    1244
+   ],
+   [
+    352,
+    1243
+   ],
+   [
+    352,
+    1242
+   ],
+   [
+    353,
+    1241
+   ],
+   [
+    355,
+    1241
+   ],
+   [
+    355,
+    1240
+   ],
+   [
+    353,
+    1240
+   ],
+   [
+    355,
+    1239
+   ],
+   [
+    353,
+    1239
+   ],
+   [
+    353,
+    1238
+   ],
+   [
+    353,
+    1237
+   ],
+   [
+    353,
+    1236
+   ],
+   [
+    354,
+    1235
+   ],
+   [
+    355,
+    1234
+   ],
+   [
+    357,
+    1234
+   ],
+   [
+    355,
+    1233
+   ],
+   [
+    357,
+    1232
+   ],
+   [
+    357,
+    1231
+   ],
+   [
+    357,
+    1230
+   ],
+   [
+    354,
+    1230
+   ],
+   [
+    356,
+    1228
+   ],
+   [
+    354,
+    1228
+   ],
+   [
+    354,
+    1227
+   ],
+   [
+    356,
+    1226
+   ],
+   [
+    356,
+    1225
+   ],
+   [
+    355,
+    1224
+   ],
+   [
+    353,
+    1224
+   ],
+   [
+    355,
+    1223
+   ],
+   [
+    353,
+    1223
+   ],
+   [
+    355,
+    1222
+   ],
+   [
+    353,
+    1222
+   ],
+   [
+    355,
+    1221
+   ],
+   [
+    353,
+    1221
+   ],
+   [
+    355,
+    1220
+   ],
+   [
+    353,
+    1220
+   ],
+   [
+    355,
+    1219
+   ],
+   [
+    353,
+    1219
+   ],
+   [
+    355,
+    1218
+   ],
+   [
+    353,
+    1218
+   ],
+   [
+    355,
+    1217
+   ],
+   [
+    353,
+    1217
+   ],
+   [
+    355,
+    1216
+   ],
+   [
+    353,
+    1216
+   ],
+   [
+    355,
+    1215
+   ],
+   [
+    353,
+    1215
+   ],
+   [
+    355,
+    1214
+   ],
+   [
+    353,
+    1214
+   ],
+   [
+    353,
+    1213
+   ],
+   [
+    356,
+    1213
+   ],
+   [
+    354,
+    1211
+   ],
+   [
+    355,
+    1210
+   ],
+   [
+    357,
+    1211
+   ],
+   [
+    356,
+    1208
+   ],
+   [
+    357,
+    1207
+   ],
+   [
+    359,
+    1208
+   ],
+   [
+    358,
+    1205
+   ],
+   [
+    359,
+    1204
+   ],
+   [
+    361,
+    1205
+   ],
+   [
+    360,
+    1202
+   ],
+   [
+    361,
+    1201
+   ],
+   [
+    363,
+    1202
+   ],
+   [
+    362,
+    1199
+   ],
+   [
+    365,
+    1199
+   ],
+   [
+    364,
+    1196
+   ],
+   [
+    367,
+    1196
+   ],
+   [
+    365,
+    1194
+   ],
+   [
+    366,
+    1193
+   ],
+   [
+    368,
+    1194
+   ],
+   [
+    369,
+    1193
+   ],
+   [
+    367,
+    1191
+   ],
+   [
+    368,
+    1190
+   ],
+   [
+    370,
+    1191
+   ],
+   [
+    371,
+    1190
+   ],
+   [
+    369,
+    1188
+   ],
+   [
+    370,
+    1187
+   ],
+   [
+    372,
+    1188
+   ],
+   [
+    373,
+    1186
+   ],
+   [
+    372,
+    1185
+   ],
+   [
+    373,
+    1185
+   ],
+   [
+    371,
+    1185
+   ],
+   [
+    372,
+    1184
+   ],
+   [
+    374,
+    1185
+   ],
+   [
+    373,
+    1184
+   ],
+   [
+    374,
+    1184
+   ],
+   [
+    373,
+    1183
+   ],
+   [
+    374,
+    1183
+   ],
+   [
+    375,
+    1183
+   ],
+   [
+    374,
+    1182
+   ],
+   [
+    375,
+    1182
+   ],
+   [
+    373,
+    1182
+   ],
+   [
+    374,
+    1181
+   ],
+   [
+    376,
+    1182
+   ],
+   [
+    375,
+    1181
+   ],
+   [
+    376,
+    1181
+   ],
+   [
+    374,
+    1180
+   ],
+   [
+    375,
+    1179
+   ],
+   [
+    377,
+    1180
+   ],
+   [
+    378,
+    1179
+   ],
+   [
+    376,
+    1177
+   ],
+   [
+    379,
+    1177
+   ],
+   [
+    377,
+    1175
+   ],
+   [
+    378,
+    1174
+   ],
+   [
+    380,
+    1175
+   ],
+   [
+    381,
+    1173
+   ],
+   [
+    379,
+    1172
+   ],
+   [
+    382,
+    1171
+   ],
+   [
+    380,
+    1170
+   ],
+   [
+    381,
+    1168
+   ],
+   [
+    384,
+    1168
+   ],
+   [
+    384,
+    1167
+   ],
+   [
+    382,
+    1166
+   ],
+   [
+    385,
+    1166
+   ],
+   [
+    385,
+    1165
+   ],
+   [
+    383,
+    1164
+   ],
+   [
+    386,
+    1163
+   ],
+   [
+    388,
+    1152
+   ],
+   [
+    389,
+    1150
+   ],
+   [
+    392,
+    1149
+   ],
+   [
+    390,
+    1148
+   ],
+   [
+    393,
+    1147
+   ],
+   [
+    391,
+    1146
+   ],
+   [
+    392,
+    1145
+   ],
+   [
+    393,
+    1145
+   ],
+   [
+    391,
+    1145
+   ],
+   [
+    392,
+    1144
+   ],
+   [
+    394,
+    1145
+   ],
+   [
+    393,
+    1144
+   ],
+   [
+    394,
+    1144
+   ],
+   [
+    393,
+    1143
+   ],
+   [
+    394,
+    1143
+   ],
+   [
+    395,
+    1143
+   ],
+   [
+    394,
+    1142
+   ],
+   [
+    395,
+    1142
+   ],
+   [
+    393,
+    1142
+   ],
+   [
+    394,
+    1141
+   ],
+   [
+    396,
+    1142
+   ],
+   [
+    395,
+    1141
+   ],
+   [
+    396,
+    1141
+   ],
+   [
+    395,
+    1140
+   ],
+   [
+    396,
+    1140
+   ],
+   [
+    397,
+    1140
+   ],
+   [
+    396,
+    1139
+   ],
+   [
+    397,
+    1139
+   ],
+   [
+    395,
+    1139
+   ],
+   [
+    396,
+    1138
+   ],
+   [
+    398,
+    1139
+   ],
+   [
+    397,
+    1138
+   ],
+   [
+    398,
+    1138
+   ],
+   [
+    397,
+    1137
+   ],
+   [
+    399,
+    1138
+   ],
+   [
+    398,
+    1137
+   ],
+   [
+    399,
+    1137
+   ],
+   [
+    398,
+    1136
+   ],
+   [
+    400,
+    1137
+   ],
+   [
+    399,
+    1136
+   ],
+   [
+    401,
+    1136
+   ],
+   [
+    402,
+    1135
+   ],
+   [
+    403,
+    1134
+   ],
+   [
+    404,
+    1133
+   ],
+   [
+    405,
+    1132
+   ],
+   [
+    406,
+    1131
+   ],
+   [
+    405,
+    1128
+   ],
+   [
+    406,
+    1127
+   ],
+   [
+    408,
+    1128
+   ],
+   [
+    407,
+    1126
+   ],
+   [
+    409,
+    1127
+   ],
+   [
+    410,
+    1126
+   ],
+   [
+    408,
+    1124
+   ],
+   [
+    409,
+    1123
+   ],
+   [
+    411,
+    1124
+   ],
+   [
+    410,
+    1122
+   ],
+   [
+    412,
+    1123
+   ],
+   [
+    411,
+    1120
+   ],
+   [
+    412,
+    1119
+   ],
+   [
+    413,
+    1118
+   ],
+   [
+    415,
+    1119
+   ],
+   [
+    416,
+    1118
+   ],
+   [
+    415,
+    1115
+   ],
+   [
+    416,
+    1114
+   ],
+   [
+    418,
+    1115
+   ],
+   [
+    419,
+    1114
+   ],
+   [
+    420,
+    1113
+   ],
+   [
+    423,
+    1110
+   ],
+   [
+    422,
+    1111
+   ],
+   [
+    424,
+    1107
+   ],
+   [
+    425,
+    1109
+   ],
+   [
+    427,
+    1108
+   ],
+   [
+    426,
+    1109
+   ],
+   [
+    426,
+    1106
+   ],
+   [
+    427,
+    1106
+   ],
+   [
+    428,
+    1108
+   ],
+   [
+    429,
+    1108
+   ],
+   [
+    429,
+    1106
+   ],
+   [
+    430,
+    1108
+   ],
+   [
+    430,
+    1106
+   ],
+   [
+    431,
+    1108
+   ],
+   [
+    431,
+    1106
+   ],
+   [
+    432,
+    1108
+   ],
+   [
+    432,
+    1106
+   ],
+   [
+    433,
+    1108
+   ],
+   [
+    433,
+    1106
+   ],
+   [
+    434,
+    1108
+   ],
+   [
+    434,
+    1106
+   ],
+   [
+    435,
+    1108
+   ],
+   [
+    435,
+    1106
+   ],
+   [
+    436,
+    1108
+   ],
+   [
+    436,
+    1106
+   ],
+   [
+    437,
+    1108
+   ],
+   [
+    437,
+    1106
+   ],
+   [
+    438,
+    1108
+   ],
+   [
+    438,
+    1106
+   ],
+   [
+    439,
+    1106
+   ],
+   [
+    440,
+    1106
+   ],
+   [
+    439,
+    1105
+   ],
+   [
+    440,
+    1105
+   ],
+   [
+    441,
+    1105
+   ],
+   [
+    440,
+    1104
+   ],
+   [
+    441,
+    1104
+   ],
+   [
+    442,
+    1104
+   ],
+   [
+    441,
+    1103
+   ],
+   [
+    442,
+    1103
+   ],
+   [
+    443,
+    1103
+   ],
+   [
+    442,
+    1102
+   ],
+   [
+    443,
+    1102
+   ],
+   [
+    444,
+    1102
+   ],
+   [
+    445,
+    1102
+   ],
+   [
+    444,
+    1103
+   ],
+   [
+    444,
+    1101
+   ],
+   [
+    445,
+    1101
+   ],
+   [
+    445,
+    1100
+   ],
+   [
+    447,
+    1099
+   ],
+   [
+    448,
+    1101
+   ],
+   [
+    448,
+    1099
+   ],
+   [
+    449,
+    1101
+   ],
+   [
+    450,
+    1101
+   ],
+   [
+    450,
+    1099
+   ],
+   [
+    451,
+    1099
+   ],
+   [
+    452,
+    1099
+   ],
+   [
+    451,
+    1098
+   ],
+   [
+    452,
+    1098
+   ],
+   [
+    453,
+    1098
+   ],
+   [
+    452,
+    1097
+   ],
+   [
+    453,
+    1097
+   ],
+   [
+    454,
+    1097
+   ],
+   [
+    453,
+    1096
+   ],
+   [
+    454,
+    1096
+   ],
+   [
+    454,
+    1095
+   ],
+   [
+    457,
+    1095
+   ],
+   [
+    457,
+    1094
+   ],
+   [
+    457,
+    1092
+   ],
+   [
+    455,
+    1091
+   ],
+   [
+    455,
+    1090
+   ],
+   [
+    455,
+    1089
+   ],
+   [
+    456,
+    1088
+   ],
+   [
+    456,
+    1087
+   ],
+   [
+    457,
+    1086
+   ],
+   [
+    458,
+    1086
+   ],
+   [
+    458,
+    1085
+   ],
+   [
+    460,
+    1085
+   ],
+   [
+    460,
+    1084
+   ],
+   [
+    458,
+    1084
+   ],
+   [
+    460,
+    1083
+   ],
+   [
+    458,
+    1083
+   ],
+   [
+    460,
+    1082
+   ],
+   [
+    458,
+    1082
+   ],
+   [
+    458,
+    1081
+   ],
+   [
+    460,
+    1080
+   ],
+   [
+    458,
+    1080
+   ],
+   [
+    460,
+    1079
+   ],
+   [
+    458,
+    1079
+   ],
+   [
+    460,
+    1078
+   ],
+   [
+    458,
+    1078
+   ],
+   [
+    460,
+    1077
+   ],
+   [
+    458,
+    1077
+   ],
+   [
+    460,
+    1076
+   ],
+   [
+    459,
+    1073
+   ],
+   [
+    460,
+    1072
+   ],
+   [
+    461,
+    1071
+   ],
+   [
+    462,
+    1070
+   ],
+   [
+    463,
+    1069
+   ],
+   [
+    464,
+    1068
+   ],
+   [
+    466,
+    1069
+   ],
+   [
+    465,
+    1067
+   ],
+   [
+    467,
+    1068
+   ],
+   [
+    466,
+    1066
+   ],
+   [
+    468,
+    1067
+   ],
+   [
+    469,
+    1066
+   ],
+   [
+    470,
+    1065
+   ],
+   [
+    473,
+    1062
+   ],
+   [
+    472,
+    1063
+   ],
+   [
+    476,
+    1055
+   ],
+   [
+    477,
+    1054
+   ],
+   [
+    478,
+    1053
+   ],
+   [
+    479,
+    1052
+   ],
+   [
+    481,
+    1053
+   ],
+   [
+    480,
+    1051
+   ],
+   [
+    482,
+    1052
+   ],
+   [
+    481,
+    1050
+   ],
+   [
+    483,
+    1051
+   ],
+   [
+    482,
+    1049
+   ],
+   [
+    484,
+    1050
+   ],
+   [
+    485,
+    1049
+   ],
+   [
+    486,
+    1048
+   ],
+   [
+    487,
+    1047
+   ],
+   [
+    489,
+    1045
+   ],
+   [
+    488,
+    1046
+   ],
+   [
+    490,
+    1043
+   ],
+   [
+    489,
+    1042
+   ],
+   [
+    490,
+    1042
+   ],
+   [
+    491,
+    1042
+   ],
+   [
+    490,
+    1041
+   ],
+   [
+    491,
+    1041
+   ],
+   [
+    492,
+    1041
+   ],
+   [
+    491,
+    1040
+   ],
+   [
+    492,
+    1040
+   ],
+   [
+    493,
+    1040
+   ],
+   [
+    492,
+    1039
+   ],
+   [
+    493,
+    1039
+   ],
+   [
+    491,
+    1039
+   ],
+   [
+    492,
+    1038
+   ],
+   [
+    494,
+    1039
+   ],
+   [
+    493,
+    1038
+   ],
+   [
+    494,
+    1038
+   ],
+   [
+    493,
+    1037
+   ],
+   [
+    495,
+    1038
+   ],
+   [
+    494,
+    1037
+   ],
+   [
+    495,
+    1037
+   ],
+   [
+    494,
+    1036
+   ],
+   [
+    496,
+    1037
+   ],
+   [
+    495,
+    1036
+   ],
+   [
+    496,
+    1036
+   ],
+   [
+    495,
+    1035
+   ],
+   [
+    497,
+    1036
+   ],
+   [
+    496,
+    1035
+   ],
+   [
+    497,
+    1035
+   ],
+   [
+    496,
+    1034
+   ],
+   [
+    498,
+    1035
+   ],
+   [
+    497,
+    1034
+   ],
+   [
+    498,
+    1034
+   ],
+   [
+    497,
+    1033
+   ],
+   [
+    499,
+    1034
+   ],
+   [
+    498,
+    1033
+   ],
+   [
+    499,
+    1033
+   ],
+   [
+    498,
+    1032
+   ],
+   [
+    500,
+    1033
+   ],
+   [
+    499,
+    1032
+   ],
+   [
+    500,
+    1032
+   ],
+   [
+    499,
+    1031
+   ],
+   [
+    501,
+    1032
+   ],
+   [
+    500,
+    1031
+   ],
+   [
+    501,
+    1031
+   ],
+   [
+    500,
+    1030
+   ],
+   [
+    502,
+    1031
+   ],
+   [
+    501,
+    1030
+   ],
+   [
+    502,
+    1030
+   ],
+   [
+    501,
+    1029
+   ],
+   [
+    502,
+    1029
+   ],
+   [
+    503,
+    1029
+   ],
+   [
+    502,
+    1028
+   ],
+   [
+    504,
+    1029
+   ],
+   [
+    503,
+    1030
+   ],
+   [
+    503,
+    1028
+   ],
+   [
+    504,
+    1028
+   ],
+   [
+    503,
+    1027
+   ],
+   [
+    504,
+    1027
+   ],
+   [
+    505,
+    1027
+   ],
+   [
+    504,
+    1026
+   ],
+   [
+    505,
+    1026
+   ],
+   [
+    506,
+    1026
+   ],
+   [
+    505,
+    1025
+   ],
+   [
+    506,
+    1025
+   ],
+   [
+    507,
+    1025
+   ],
+   [
+    506,
+    1024
+   ],
+   [
+    505,
+    1024
+   ],
+   [
+    506,
+    1023
+   ],
+   [
+    507,
+    1022
+   ],
+   [
+    508,
+    1021
+   ],
+   [
+    509,
+    1020
+   ],
+   [
+    510,
+    1019
+   ],
+   [
+    512,
+    1020
+   ],
+   [
+    511,
+    1018
+   ],
+   [
+    513,
+    1019
+   ],
+   [
+    512,
+    1017
+   ],
+   [
+    514,
+    1018
+   ],
+   [
+    513,
+    1016
+   ],
+   [
+    515,
+    1017
+   ],
+   [
+    516,
+    1016
+   ],
+   [
+    517,
+    1015
+   ],
+   [
+    518,
+    1014
+   ],
+   [
+    519,
+    1013
+   ],
+   [
+    520,
+    1008
+   ],
+   [
+    521,
+    1007
+   ],
+   [
+    522,
+    1006
+   ],
+   [
+    523,
+    1005
+   ],
+   [
+    524,
+    1004
+   ],
+   [
+    525,
+    1003
+   ],
+   [
+    527,
+    1004
+   ],
+   [
+    526,
+    1002
+   ],
+   [
+    528,
+    1003
+   ],
+   [
+    527,
+    1001
+   ],
+   [
+    529,
+    1002
+   ],
+   [
+    528,
+    1000
+   ],
+   [
+    530,
+    1001
+   ],
+   [
+    531,
+    1000
+   ],
+   [
+    532,
+    999
+   ],
+   [
+    533,
+    998
+   ],
+   [
+    535,
+    996
+   ],
+   [
+    534,
+    997
+   ],
+   [
+    537,
+    990
+   ],
+   [
+    538,
+    989
+   ],
+   [
+    539,
+    988
+   ],
+   [
+    540,
+    987
+   ],
+   [
+    541,
+    986
+   ],
+   [
+    543,
+    987
+   ],
+   [
+    542,
+    985
+   ],
+   [
+    544,
+    986
+   ],
+   [
+    543,
+    984
+   ],
+   [
+    545,
+    985
+   ],
+   [
+    546,
+    984
+   ],
+   [
+    547,
+    983
+   ],
+   [
+    548,
+    982
+   ],
+   [
+    550,
+    980
+   ],
+   [
+    549,
+    981
+   ],
+   [
+    552,
+    974
+   ],
+   [
+    553,
+    973
+   ],
+   [
+    554,
+    972
+   ],
+   [
+    555,
+    971
+   ],
+   [
+    556,
+    970
+   ],
+   [
+    558,
+    971
+   ],
+   [
+    557,
+    969
+   ],
+   [
+    559,
+    970
+   ],
+   [
+    558,
+    968
+   ],
+   [
+    560,
+    969
+   ],
+   [
+    561,
+    968
+   ],
+   [
+    562,
+    967
+   ],
+   [
+    563,
+    966
+   ],
+   [
+    564,
+    965
+   ],
+   [
+    564,
+    964
+   ],
+   [
+    563,
+    963
+   ],
+   [
+    565,
+    964
+   ],
+   [
+    564,
+    963
+   ],
+   [
+    565,
+    963
+   ],
+   [
+    564,
+    962
+   ],
+   [
+    565,
+    962
+   ],
+   [
+    566,
+    962
+   ],
+   [
+    565,
+    961
+   ],
+   [
+    566,
+    961
+   ],
+   [
+    567,
+    961
+   ],
+   [
+    566,
+    960
+   ],
+   [
+    567,
+    960
+   ],
+   [
+    568,
+    960
+   ],
+   [
+    567,
+    959
+   ],
+   [
+    568,
+    959
+   ],
+   [
+    566,
+    959
+   ],
+   [
+    567,
+    958
+   ],
+   [
+    569,
+    959
+   ],
+   [
+    568,
+    958
+   ],
+   [
+    569,
+    958
+   ],
+   [
+    568,
+    957
+   ],
+   [
+    570,
+    958
+   ],
+   [
+    569,
+    957
+   ],
+   [
+    570,
+    957
+   ],
+   [
+    569,
+    956
+   ],
+   [
+    571,
+    957
+   ],
+   [
+    570,
+    956
+   ],
+   [
+    571,
+    956
+   ],
+   [
+    570,
+    955
+   ],
+   [
+    572,
+    956
+   ],
+   [
+    571,
+    955
+   ],
+   [
+    572,
+    955
+   ],
+   [
+    571,
+    954
+   ],
+   [
+    573,
+    955
+   ],
+   [
+    572,
+    954
+   ],
+   [
+    573,
+    954
+   ],
+   [
+    572,
+    953
+   ],
+   [
+    574,
+    954
+   ],
+   [
+    573,
+    953
+   ],
+   [
+    574,
+    953
+   ],
+   [
+    573,
+    952
+   ],
+   [
+    575,
+    953
+   ],
+   [
+    574,
+    952
+   ],
+   [
+    575,
+    952
+   ],
+   [
+    574,
+    951
+   ],
+   [
+    576,
+    952
+   ],
+   [
+    575,
+    951
+   ],
+   [
+    576,
+    951
+   ],
+   [
+    575,
+    950
+   ],
+   [
+    577,
+    951
+   ],
+   [
+    576,
+    950
+   ],
+   [
+    577,
+    950
+   ],
+   [
+    576,
+    949
+   ],
+   [
+    578,
+    950
+   ],
+   [
+    577,
+    949
+   ],
+   [
+    578,
+    949
+   ],
+   [
+    577,
+    948
+   ],
+   [
+    579,
+    949
+   ],
+   [
+    578,
+    948
+   ],
+   [
+    579,
+    948
+   ],
+   [
+    578,
+    947
+   ],
+   [
+    579,
+    947
+   ],
+   [
+    580,
+    947
+   ],
+   [
+    579,
+    946
+   ],
+   [
+    581,
+    947
+   ],
+   [
+    580,
+    948
+   ],
+   [
+    580,
+    946
+   ],
+   [
+    581,
+    946
+   ],
+   [
+    580,
+    945
+   ],
+   [
+    582,
+    942
+   ],
+   [
+    583,
+    941
+   ],
+   [
+    584,
+    940
+   ],
+   [
+    585,
+    939
+   ],
+   [
+    586,
+    938
+   ],
+   [
+    588,
+    939
+   ],
+   [
+    587,
+    937
+   ],
+   [
+    589,
+    938
+   ],
+   [
+    588,
+    936
+   ],
+   [
+    590,
+    937
+   ],
+   [
+    589,
+    935
+   ],
+   [
+    591,
+    936
+   ],
+   [
+    592,
+    935
+   ],
+   [
+    593,
+    934
+   ],
+   [
+    594,
+    933
+   ],
+   [
+    595,
+    932
+   ],
+   [
+    596,
+    931
+   ],
+   [
+    597,
+    926
+   ],
+   [
+    598,
+    925
+   ],
+   [
+    599,
+    924
+   ],
+   [
+    600,
+    923
+   ],
+   [
+    601,
+    922
+   ],
+   [
+    602,
+    921
+   ],
+   [
+    604,
+    922
+   ],
+   [
+    603,
+    920
+   ],
+   [
+    605,
+    921
+   ],
+   [
+    604,
+    919
+   ],
+   [
+    606,
+    920
+   ],
+   [
+    607,
+    919
+   ],
+   [
+    608,
+    918
+   ],
+   [
+    609,
+    917
+   ],
+   [
+    610,
+    916
+   ],
+   [
+    611,
+    915
+   ],
+   [
+    639,
+    884
+   ],
+   [
+    640,
+    886
+   ],
+   [
+    640,
+    884
+   ],
+   [
+    641,
+    886
+   ],
+   [
+    641,
+    884
+   ],
+   [
+    642,
+    884
+   ],
+   [
+    642,
+    883
+   ],
+   [
+    644,
+    883
+   ]
+  ],
+  "progress": []
+ },
+ "ledger": {
+  "events": {
+   "jobs:3": {
+    "day": 1,
+    "minute": 360
+   },
+   "jobs:5": {
+    "day": 1,
+    "minute": 360
+   },
+   "site:kettle_pond": {
+    "day": 1,
+    "minute": 360
+   },
+   "site:old_cabin": {
+    "day": 1,
+    "minute": 360
+   },
+   "site:outlook": {
+    "day": 1,
+    "minute": 360
+   },
+   "site:static_tower": {
+    "day": 1,
+    "minute": 360
+   }
+  },
+  "guard": [],
+  "next_plan": 1,
+  "plans": [],
+  "said": {},
+  "thanks_due": []
+ },
+ "life": {
+  "dating": [],
+  "mail": [],
+  "seen": {}
+ },
+ "map": {
+  "height": 1472,
+  "landmarks": [
+   "test_cabin",
+   "scenic_outlook",
+   "kettle_pond",
+   "static_tower",
+   "dusk_river_landing",
+   "logging_camp"
+  ],
+  "pending": "eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBiyZwAB",
+  "revealed": "eJzt3dta48YChFF4/5feG5iZGNChqy2pMF7rNlZbqpv/EyTk5QUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+  "traced": "eJzt1TENAAAIBLHHv2kkMBJCq+C2SwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBRbQcAwEH+CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMBDDXsjAAM=",
+  "width": 1856
+ },
+ "moose_beaver": {
+  "gift_day": -1,
+  "gifts": {},
+  "late_nights": [],
+  "late_orders": {},
+  "sets_said": [],
+  "shelf_given": false,
+  "talks": 0,
+  "tips": 0
+ },
+ "needs": {
+  "energy": 246.18,
+  "warmth": 100.0
+ },
+ "park": {
+  "badgers": [],
+  "board": [
+   "hank",
+   "big_tom",
+   "dev"
+  ],
+  "booked_by": "",
+  "booked_day": -1,
+  "cards": [],
+  "carry": [],
+  "crates": {},
+  "deliver_to": "",
+  "diggings": {},
+  "events": [],
+  "gift_shelf": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "hints_used": [],
+  "last_week_mood": -1.0,
+  "letters": [
+   {
+    "day": 0,
+    "read": false,
+    "text": "Ranger,\n\nThe county crew finished the town road yesterday, so the gate's open both ways now. Humdrum would like to meet its new ranger. Wren at the Percolator says the first coffee's on her.\n\nDon't let them talk you out of the woods.\n\nThe chief"
+   },
+   {
+    "day": 1,
+    "read": false,
+    "text": "From the Chief\n\nPeople in Humdrum have started saying the park's name like it's a secret worth keeping. The general store has put up a postcard rack. Don't let it go to your head.\n\nThe Chief"
+   }
+  ],
+  "litter": {},
+  "lost": {},
+  "mess_nights": {},
+  "met_badger": false,
+  "milestones": [],
+  "money": {
+   "days": {
+    "0": {
+     "jobs": 560
+    },
+    "1": {
+     "jobs": 140
+    }
+   },
+   "earned": 700,
+   "opening": 500,
+   "wallet": 1200
+  },
+  "next_id": 1,
+  "notes": [
+   {
+    "day": 0,
+    "kind": "strange",
+    "text": "Behind a loose board: a chipped mug, painted with a moose. It's still warm."
+   },
+   {
+    "day": 0,
+    "kind": "strange",
+    "text": "Something has walked your trail already. It seemed to like it."
+   },
+   {
+    "day": 0,
+    "kind": "strange",
+    "text": "When you look back, someone has neatened the letters on your sign."
+   },
+   {
+    "day": 0,
+    "kind": "strange",
+    "text": "Tonight, the radio reads tomorrow's forecast before tomorrow comes."
+   },
+   {
+    "day": 0,
+    "kind": "strange",
+    "text": "The last stake has a new ribbon. You didn't tie it."
+   },
+   {
+    "day": 1,
+    "kind": "story",
+    "text": "A page of the last ranger's journal: \"Bridge went in the spring melt. Somebody'll mend it one day. Not me, not this year.\""
+   }
+  ],
+  "oddball_week": -1,
+  "oddballs_seen": {},
+  "offered": [],
+  "orders": [],
+  "pads": {},
+  "parties": [],
+  "raid_today": [],
+  "rent_mode": "ranger",
+  "schedule": [
+   {
+    "home": "",
+    "kind": "tour_group",
+    "minute": 523,
+    "nights": 0,
+    "size": 6
+   }
+  ],
+  "shelf_waiting": [],
+  "sim_day": 1,
+  "sim_minute": 360.0,
+  "staff": [],
+  "things": {
+   "8,1439": {
+    "id": "trash_can",
+    "lit": 0,
+    "tipped": false,
+    "trash": 0
+   }
+  },
+  "week": {
+   "badger_nights": 0,
+   "bath_days": 0,
+   "best_card": "",
+   "dirty_days": 0,
+   "filthy": {},
+   "grumbled": false,
+   "mood_n": 0,
+   "mood_sum": 0.0,
+   "visitors": 0
+  }
+ },
+ "pastimes": {
+  "chapters": {},
+  "entries": [],
+  "finished": {},
+  "hobbies": {},
+  "intro_told": false,
+  "lent": [],
+  "library": [],
+  "library_week": -1,
+  "moments": [
+   {
+    "args": {
+     "job": "Find the Old Bridge"
+    },
+    "cat": "job"
+   },
+   {
+    "args": {
+     "job": "Mend the bridge"
+    },
+    "cat": "job"
+   },
+   {
+    "args": {
+     "place": "Dusk River Landing"
+    },
+    "cat": "site_opened"
+   },
+   {
+    "args": {
+     "place": "Old Logging Camp"
+    },
+    "cat": "site_opened"
+   }
+  ],
+  "practised": {},
+  "prefer_book": "",
+  "tastes": [],
+  "taught": [],
+  "tries": {},
+  "verdicts": {},
+  "written_day": -1
+ },
+ "people": {
+  "aim": {},
+  "family_letters": 0,
+  "given": {},
+  "good_weeks": 0,
+  "left": {},
+  "memories": [],
+  "missed": {},
+  "porch": [],
+  "rare": {},
+  "replied": true,
+  "season_due": false,
+  "season_minutes": {},
+  "sent": [],
+  "summary": {},
+  "year_page_due": false
+ },
+ "pet": {
+  "bowl": -1,
+  "kind": "",
+  "name": "",
+  "offered": false,
+  "petted": -1,
+  "points": 0,
+  "spare": {}
+ },
+ "place": {
+  "facing": 0,
+  "map": "park",
+  "pos": [
+   17.5,
+   1441.5
+  ],
+  "riding": ""
+ },
+ "quill": {
+  "borrowed": {},
+  "chat_count": 0,
+  "chats": {},
+  "club_nudged": false,
+  "first_visit": -1,
+  "given": [],
+  "gossiped": [],
+  "held": "pennywhistle_1",
+  "hint_week": -1,
+  "hints": {},
+  "named": {},
+  "penny_seen": {
+   "pennywhistle_1": 1
+  },
+  "pick": "rain_on_tin",
+  "pointed": [],
+  "romancing": 0,
+  "sold_back": [],
+  "stock": [
+   "the_ninth_guest",
+   "the_lighthouse_keepers_wife",
+   "the_night_ferry",
+   "tales_from_the_dusk_river",
+   "knitting_for_the_hopeless",
+   "the_fox_who_kept_time",
+   "the_bakers_dozen",
+   "over_the_ice_ridge"
+  ],
+  "stock_week": 0,
+  "unread_friend": ""
+ },
+ "regions": {
+  "boil_day": -1,
+  "canoe": [
+   {},
+   {}
+  ],
+  "cart": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "hide_day": -1,
+  "hum_next": 0,
+  "hum_order": [],
+  "railcar": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "reached": {},
+  "report_day": -1,
+  "reported": [],
+  "sap_days": {},
+  "supply_week": -1,
+  "tarn_night": -1
+ },
+ "session": {
+  "notes_read": [],
+  "ranger_name": "",
+  "rumors": [
+   "test_cabin",
+   "scenic_outlook",
+   "kettle_pond",
+   "bird_blind",
+   "static_tower",
+   "trout_pool",
+   "picnic_terraces",
+   "hum_stones",
+   "logging_camp",
+   "broken_bridge",
+   "dusk_river_landing"
+  ],
+  "seed": 4242,
+  "selected_slot": 0,
+  "town_open": true,
+  "wake": [
+   [
+    "woodcraft",
+    1
+   ],
+   [
+    "trailcraft",
+    1
+   ],
+   [
+    "surveying",
+    1
+   ],
+   [
+    "surveying",
+    2
+   ],
+   [
+    "trailcraft",
+    2
+   ]
+  ]
+ },
+ "shops": {
+  "books_read": [],
+  "boost_until": -1
+ },
+ "signs": {
+  "placed": [
+   [
+    353,
+    1255,
+    "trail_sign",
+    "test_cabin"
+   ],
+   [
+    279,
+    1242,
+    "trail_sign",
+    "scenic_outlook"
+   ],
+   [
+    424,
+    1104,
+    "trail_sign",
+    "kettle_pond"
+   ],
+   [
+    642,
+    883,
+    "trail_sign",
+    "static_tower"
+   ]
+  ]
+ },
+ "sites": {
+  "found": [
+   "old_cabin",
+   "outlook",
+   "kettle_pond",
+   "static_tower"
+  ],
+  "open": [
+   "old_cabin",
+   "outlook",
+   "kettle_pond",
+   "static_tower",
+   "river_landing",
+   "logging_camp"
+  ]
+ },
+ "skills": {
+  "chosen": {
+   "foraging": "",
+   "lore": "",
+   "surveying": "",
+   "trailcraft": "",
+   "woodcraft": ""
+  },
+  "offered": [],
+  "xp": {
+   "foraging": 0,
+   "lore": 0,
+   "surveying": 570,
+   "trailcraft": 520,
+   "woodcraft": 270
+  }
+ },
+ "structures": {
+  "chests": {
+   "cedar_knob": [
+    {
+     "count": 1,
+     "item": "aerial_wire"
+    },
+    {
+     "count": 3,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 4,
+     "item": "firewood"
+    },
+    {
+     "count": 3,
+     "item": "apple"
+    },
+    {
+     "count": 2,
+     "item": "nails"
+    },
+    {
+     "count": 2,
+     "item": "planks"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hemlock_tower": [
+    {
+     "count": 1,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 2,
+     "item": "firewood"
+    },
+    {
+     "count": 3,
+     "item": "apple"
+    },
+    {
+     "count": 1,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hollow_giant": [
+    {
+     "count": 4,
+     "item": "firewood"
+    },
+    {
+     "count": 2,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 2,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "hollowpine_halt": [
+    {
+     "count": 3,
+     "item": "firewood"
+    },
+    {
+     "count": 2,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "nose_landing": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station": [
+    {
+     "count": 1,
+     "item": "binoculars"
+    },
+    {
+     "count": 1,
+     "item": "bedroll"
+    },
+    {
+     "count": 1,
+     "item": "shovel"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station_home": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ranger_station_wood": [
+    {
+     "count": 3,
+     "item": "kindling"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "static_tower": [
+    {
+     "count": 1,
+     "item": "journal_page_one"
+    },
+    {
+     "count": 2,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 2,
+     "item": "firewood"
+    },
+    {
+     "count": 1,
+     "item": "apple"
+    },
+    {
+     "count": 2,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "test_cabin": [
+    {
+     "count": 1,
+     "item": "saw"
+    },
+    {
+     "count": 2,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 2,
+     "item": "firewood"
+    },
+    {
+     "count": 4,
+     "item": "nails"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "progress": {
+   "cedar_knob": {
+    "ck_cab": 0,
+    "ck_stairs": 0,
+    "ck_windows": 0
+   },
+   "hemlock_tower": {
+    "ht_cab": 0,
+    "ht_stairs": 0,
+    "ht_windows": 0
+   },
+   "hollow_giant": {
+    "hg_door": 0,
+    "hg_sweep": 0,
+    "hg_window": 0
+   },
+   "hollowpine_halt": {
+    "halt_platform": 0,
+    "halt_roof": 0
+   },
+   "nose_landing": {},
+   "ranger_station": {},
+   "static_tower": {
+    "cab_floor": 3,
+    "stairs": 3,
+    "tower_roof": 3,
+    "windows": 3
+   },
+   "test_cabin": {
+    "door": 3,
+    "roof": 3,
+    "walls": 3,
+    "window": 3
+   }
+  },
+  "shelves": {
+   "ranger_station": [
+    {
+     "count": 5,
+     "item": "tin_of_beans"
+    },
+    {
+     "count": 5,
+     "item": "apple"
+    },
+    {
+     "count": 5,
+     "item": "sandwich"
+    },
+    {
+     "count": 3,
+     "item": "hot_soup"
+    },
+    {
+     "count": 5,
+     "item": "firewood"
+    },
+    {
+     "count": 10,
+     "item": "planks"
+    },
+    {
+     "count": 30,
+     "item": "nails"
+    },
+    {
+     "count": 5,
+     "item": "roofing"
+    },
+    {
+     "count": 2,
+     "item": "window_glass"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "stoves": {
+   "cedar_knob": 0,
+   "hemlock_tower": 0,
+   "hollow_giant": 0,
+   "hollowpine_halt": 0,
+   "nose_landing": 0,
+   "ranger_station": 0,
+   "static_tower": 0,
+   "test_cabin": 0
+  }
+ },
+ "talking": {
+  "circles": {},
+  "first_snow": {},
+  "gazette_unread": false,
+  "gazettes": [],
+  "meet": {
+   "call_name": {},
+   "tokens": [],
+   "welcomed": false,
+   "whos_who": false
+  },
+  "narrowed": {},
+  "news": [
+   {
+    "args": {
+     "site": "old_cabin"
+    },
+    "day": 0,
+    "event": "site_open:old_cabin",
+    "id": "site_open:old_cabin:0:0",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "old_cabin"
+    },
+    "day": 0,
+    "event": "site_open:old_cabin",
+    "id": "site_open:old_cabin:0:1",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "outlook"
+    },
+    "day": 0,
+    "event": "site_open:outlook",
+    "id": "site_open:outlook:0:2",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "outlook"
+    },
+    "day": 0,
+    "event": "site_open:outlook",
+    "id": "site_open:outlook:0:3",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "kettle_pond"
+    },
+    "day": 0,
+    "event": "site_open:kettle_pond",
+    "id": "site_open:kettle_pond:0:4",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "kettle_pond"
+    },
+    "day": 0,
+    "event": "site_open:kettle_pond",
+    "id": "site_open:kettle_pond:0:5",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "static_tower"
+    },
+    "day": 0,
+    "event": "site_open:static_tower",
+    "id": "site_open:static_tower:0:6",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "static_tower"
+    },
+    "day": 0,
+    "event": "site_open:static_tower",
+    "id": "site_open:static_tower:0:7",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "river_landing"
+    },
+    "day": 1,
+    "event": "site_open:river_landing",
+    "id": "site_open:river_landing:1:8",
+    "instant": false
+   },
+   {
+    "args": {
+     "site": "logging_camp"
+    },
+    "day": 1,
+    "event": "site_open:logging_camp",
+    "id": "site_open:logging_camp:1:9",
+    "instant": false
+   }
+  ],
+  "slow": {
+   "cards_sent": 0,
+   "hour_called": -1,
+   "hour_heard": -1,
+   "in_drawer": {},
+   "missed": [],
+   "pinned": {},
+   "said_missed_hour": -1,
+   "spent": {},
+   "thanked": [],
+   "trip": {}
+  },
+  "stories": {
+   "st_cabin": 1,
+   "st_outlook": 1,
+   "st_pond": 1,
+   "st_tower": 1
+  },
+  "topics": {
+   "creek": 1,
+   "kettle_pond": 1,
+   "logging_camp": 1,
+   "old_cabin": 1,
+   "outlook": 1,
+   "static_tower": 1,
+   "t_chief": 1,
+   "t_last_ranger": 1,
+   "t_park": 1,
+   "t_town": 1
+  },
+  "visitors_week": {
+   "good": 0,
+   "waves": 0
+  },
+  "week_deeds": [
+   {
+    "args": {
+     "site": "old_cabin"
+    },
+    "event": "site_open:old_cabin"
+   },
+   {
+    "args": {
+     "site": "old_cabin"
+    },
+    "event": "site_open:old_cabin"
+   },
+   {
+    "args": {
+     "site": "outlook"
+    },
+    "event": "site_open:outlook"
+   },
+   {
+    "args": {
+     "site": "outlook"
+    },
+    "event": "site_open:outlook"
+   },
+   {
+    "args": {
+     "site": "kettle_pond"
+    },
+    "event": "site_open:kettle_pond"
+   },
+   {
+    "args": {
+     "site": "kettle_pond"
+    },
+    "event": "site_open:kettle_pond"
+   },
+   {
+    "args": {
+     "site": "static_tower"
+    },
+    "event": "site_open:static_tower"
+   },
+   {
+    "args": {
+     "site": "static_tower"
+    },
+    "event": "site_open:static_tower"
+   },
+   {
+    "args": {
+     "site": "river_landing"
+    },
+    "event": "site_open:river_landing"
+   },
+   {
+    "args": {
+     "site": "logging_camp"
+    },
+    "event": "site_open:logging_camp"
+   }
+  ]
+ },
+ "town": {
+  "birthday_gift_year": {},
+  "friendship": {},
+  "gifts_known": {},
+  "gifts_week": {},
+  "introduced": {},
+  "met": [],
+  "talked_day": {},
+  "today_line": {}
+ },
+ "travel": {
+  "visits": {
+   "ranger_station": 3
+  }
+ },
+ "vehicles": {
+  "canoe": [],
+  "cart": [],
+  "railcar": [],
+  "toll_day": -1,
+  "widened": []
+ },
+ "version": 3,
+ "wardrobe": {
+  "coat_before": "",
+  "spare": [],
+  "worn": {
+   "boots": "work_boots",
+   "coat": "ranger_jacket",
+   "hat": "ranger_hat"
+  }
+ },
+ "weather": {
+  "seed": 4242,
+  "today": [
+   "clear",
+   "clear",
+   "clear"
+  ],
+  "tomorrow": [
+   "clear",
+   "clear",
+   "clear"
+  ]
+ },
+ "weird": {
+  "calls": {},
+  "gazette_odd": {},
+  "long_night": -1,
+  "pieces": {},
+  "seen": {},
+  "seen_on": {},
+  "solved": {},
+  "started": {},
+  "town_seen": [
+   -1,
+   0
+  ],
+  "vane_day": -1
+ },
+ "wellbeing": {
+  "bedtimes": [],
+  "days": [],
+  "days_off_taken": 0,
+  "days_off_year": 0,
+  "extra_off": -1,
+  "face": "content",
+  "favorite_season": -1,
+  "fed_until": -1,
+  "fresh_left": 0.0,
+  "intention": "",
+  "lines_used": {},
+  "low_streak": 0,
+  "mean_history": [],
+  "mode": "job",
+  "off_day": -1,
+  "pending_mode": "",
+  "pending_sleep": {},
+  "quotes_used": {},
+  "slow_day": -99,
+  "started_day": 0,
+  "switched_on": false,
+  "today": {
+   "chilled": 0,
+   "contacts": {},
+   "exercise": 0,
+   "festival": "",
+   "friend_meal": "",
+   "journal": false,
+   "kindness": false,
+   "late_lunch": false,
+   "meals": {},
+   "nature": 0.0,
+   "nature_place": "",
+   "pleasures": {},
+   "steps": 0,
+   "town_steps": 0,
+   "worked": 0.0
+  },
+  "usual_day_off": 6,
+  "values": {
+   "body": 0.2,
+   "heart": 0.2,
+   "mind": 0.2
+  },
+  "warned": 0,
+  "week_choice": -1,
+  "week_start": 0,
+  "weekly_due": false,
+  "weeks_shown": [],
+  "work_carry": 0.0,
+  "year_of_days": 1
+ },
+ "wildlife": {
+  "binoculars": true,
+  "guide": {},
+  "letters": 0,
+  "picked": {}
+ },
+ "year": {
+  "answered_day": -1,
+  "best": {},
+  "camp_nights": [
+   false
+  ],
+  "clues": {},
+  "done": {},
+  "lamp": false,
+  "last_mood": -2.0,
+  "litter_days": [
+   0
+  ],
+  "moods": [],
+  "nights": [],
+  "pages": {},
+  "reviews": {},
+  "sign_clue_n": 0,
+  "status": 1,
+  "status_day": {
+   "1": 1
+  },
+  "thermos_day": -1,
+  "wander_week": -1,
+  "wandered": {},
+  "wisp_lanterns": {}
+ }
+}
