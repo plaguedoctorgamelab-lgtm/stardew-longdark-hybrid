@@ -1,5 +1,5 @@
 {
- "note": "Phase 4: what the townsfolk say, chosen by conditions: intro (the first time), season, weather (rain covers storms), time (morning before 12:00, afternoon, evening from 18:00), event (something done in the park: site:<id>, milestone:<id>, badger, jobs:<count>) and min_hearts. No line repeats within a week for the same person. 4a first pass: about a dozen lines each.",
+ "note": "Phase 4: what the townsfolk say, chosen by conditions: intro (the first time), season, weather (rain covers storms), time (morning before 12:00, afternoon, evening from 18:00), event (something done in the park: site:<id>, milestone:<id>, badger, jobs:<count>) and min_hearts. No line repeats within a week for the same person. 4a first pass: about a dozen lines each. M2 piece 4 (0.11.61): birthday (on theirs), days ([first, last] of the month) and weekday (mon to sun); a line never heard comes before one heard, the day's own lines aside. Rows sp_ are drafts from the voice sheets.",
  "rows": [
   {
    "id": "wren_01",
@@ -652,7 +652,11 @@
    "id": "lyle_07",
    "speaker": "lyle",
    "text": "Spring! Lantern Night is coming. It'll be exactly as nice as last year. I'm very excited.",
-   "season": "spring"
+   "season": "spring",
+   "days": [
+    1,
+    19
+   ]
   },
   {
    "id": "lyle_08",
@@ -2849,7 +2853,7 @@
   {
    "id": "dot_deli_02",
    "speaker": "dot",
-   "text": "Ramen's two dollars. Don't let anyone tell you that's not dinner.",
+   "text": "Ramen's two coins. Don't let anyone tell you that's not dinner.",
    "_gf": "0.10.21"
   },
   {
@@ -3062,6 +3066,385 @@
    "speaker": "hester",
    "text": "\"The bench by the creek on a foggy evening. Bring a ghost story. Bring me.\"",
    "_dr": "0.10.27"
+  },
+  {
+   "id": "sp_wren_01",
+   "speaker": "wren",
+   "text": "First warm day, everyone wants iced. Second warm day, everyone wants hot again. That's spring, love.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_02",
+   "speaker": "wren",
+   "text": "Seed packets are out at the grocery. I bought nine. I have one windowsill.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_03",
+   "speaker": "wren",
+   "text": "Nobody finishes a sentence in the spring. They all just look out of my window.",
+   "season": "spring",
+   "at_work": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_04",
+   "speaker": "wren",
+   "text": "I've had the window open. The whole square smells of grass and toast, and I'm taking credit for both.",
+   "season": "spring",
+   "at_work": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_05",
+   "speaker": "wren",
+   "text": "Rain on the awning, love. Best drummer in town, and never asks for a tip.",
+   "weather": "rain",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_06",
+   "speaker": "wren",
+   "text": "Day off. I made tea at home. Tea, love. I feel like a spy.",
+   "weekday": "wed",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_07",
+   "speaker": "wren",
+   "text": "Lantern Night's coming. I'm baking star biscuits. So far they look like crabs. Good crabs, mind.",
+   "season": "spring",
+   "days": [
+    15,
+    19
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_wren_08",
+   "speaker": "wren",
+   "text": "I'm still finding candle wax on my shoes from Lantern Night. Good sign. Means I stood close.",
+   "season": "spring",
+   "days": [
+    21,
+    25
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_01",
+   "speaker": "marge",
+   "text": "Snowmelt. Creeks run high till it's done. Cross where it's wide, not where it's short.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_02",
+   "speaker": "marge",
+   "text": "Mud season. Gaiters. You'll laugh, then you'll buy them.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_03",
+   "speaker": "marge",
+   "text": "Spring sun lies. It's cold in the shade. Always has been.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_04",
+   "speaker": "marge",
+   "text": "I reproof my jacket every spring. Wax, a warm stove, an hour. Good hour.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_05",
+   "speaker": "marge",
+   "text": "Sold boots to a man in sandals. He thanked me. He'll thank me again.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_06",
+   "speaker": "marge",
+   "text": "Wet rock's a different rock. Short steps.",
+   "weather": "rain",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_07",
+   "speaker": "marge",
+   "text": "Sunday. Shop's shut, hill's open. That's the right way round.",
+   "weekday": "sun",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_08",
+   "speaker": "marge",
+   "text": "Lantern Night's coming. I'll bring the rope for the bank. Nobody asks. Everybody uses it.",
+   "season": "spring",
+   "days": [
+    15,
+    19
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_09",
+   "speaker": "marge",
+   "text": "Walked the creek after Lantern Night. Two lanterns and a shoe. Somebody'll want the shoe.",
+   "season": "spring",
+   "days": [
+    21,
+    25
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_10",
+   "speaker": "marge",
+   "text": "Coil your rope before you're tired. Not after. Goes for most things.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_11",
+   "speaker": "marge",
+   "text": "Good knot's one you can undo with cold hands.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_12",
+   "speaker": "marge",
+   "text": "Old boots tell you everything. That pair went dancing.",
+   "at_work": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_13",
+   "speaker": "marge",
+   "text": "Nell wants music in the shop. We compromised. Quiet music. Very quiet. Off.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_marge_14",
+   "speaker": "marge",
+   "text": "You lean left with that pack on. Everyone leans. Swap a strap now and then.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_01",
+   "speaker": "bev",
+   "text": "It's my birthday! Don't tell anyone. I've told everyone. I'm thirty-nine, love. Again.",
+   "birthday": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_02",
+   "speaker": "bev",
+   "text": "Spring cleaning! I cleaned the whole window and found a second window. Well, a mirror. Still.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_03",
+   "speaker": "bev",
+   "text": "Don't tell anyone, but the spring hats are in. One of them's a lampshade. I won't say which.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_04",
+   "speaker": "bev",
+   "text": "The daffodils by the square were planted by a duke. Or a man named Duke. It's documented.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_05",
+   "speaker": "bev",
+   "text": "Everyone's got their coats open at last. You can see who's worn the same jumper all winter. I'm naming nobody. It's Gus.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_06",
+   "speaker": "bev",
+   "text": "A robin's nesting in my gutter. I've put a little price tag on it. For the look of it.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_07",
+   "speaker": "bev",
+   "text": "Umbrellas! I've sold three, and one of them opens.",
+   "weather": "rain",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_08",
+   "speaker": "bev",
+   "text": "Tuesday! I've been bargain hunting. They wanted four coins for this scarf. I got them up to six.",
+   "weekday": "tue",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_09",
+   "speaker": "bev",
+   "text": "Lantern Night's coming! I've ordered two hundred lanterns. How many of us are there? Well. You'll want a few.",
+   "season": "spring",
+   "days": [
+    15,
+    19
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_10",
+   "speaker": "bev",
+   "text": "I've some lanterns left from Lantern Night. Only a hundred and sixty. They're nearly collectibles.",
+   "season": "spring",
+   "days": [
+    21,
+    25
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_11",
+   "speaker": "bev",
+   "text": "Don't tell anyone, but the mayor stood by the birthday cards for an hour. An hour! He bought a pencil.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_12",
+   "speaker": "bev",
+   "text": "That mug's from Paris. It says so on the bottom. It says \"Paris, dishwasher safe.\"",
+   "at_work": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_13",
+   "speaker": "bev",
+   "text": "Mind that shelf, love. It's an antique. The things on it are just old.",
+   "at_work": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_bev_14",
+   "speaker": "bev",
+   "text": "I'm writing a book about this town. I've got the title and the scandal. I just need the middle.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_01",
+   "speaker": "sol",
+   "text": "It's my birthday. I gave myself a new yellow. I've been saving it for something. I think it's for today.",
+   "birthday": true,
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_02",
+   "speaker": "sol",
+   "text": "Spring's mostly one green pretending to be twenty. No. The other way round.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_03",
+   "speaker": "sol",
+   "text": "The willow went first this year. It always looks surprised about it.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_04",
+   "speaker": "sol",
+   "text": "Have you seen the buds up close? They're red before they're green. Nobody believes me.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_05",
+   "speaker": "sol",
+   "text": "What color is the forest just now? From here it's a sort of blue smoke.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_06",
+   "speaker": "sol",
+   "text": "The creek's louder in spring. I paint louder too. I can't explain that.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_07",
+   "speaker": "sol",
+   "text": "Blossom's difficult. It isn't pink. It's white that's heard about pink.",
+   "season": "spring",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_08",
+   "speaker": "sol",
+   "text": "Rain makes the road shine. Suddenly everybody's got two of themselves.",
+   "weather": "rain",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_09",
+   "speaker": "sol",
+   "text": "Lantern Night soon. I've been mixing a black that isn't black. The creek's never black, is it?",
+   "season": "spring",
+   "days": [
+    15,
+    19
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_10",
+   "speaker": "sol",
+   "text": "I've painted three since Lantern Night. They're all just one light and a lot of dark.",
+   "season": "spring",
+   "days": [
+    21,
+    25
+   ],
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_11",
+   "speaker": "sol",
+   "text": "I left my rinse water out and a bird drank it. It seemed fine. It seemed a bit blue.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_12",
+   "speaker": "sol",
+   "text": "What's the first color you saw when you woke up? I collect those.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_13",
+   "speaker": "sol",
+   "text": "I threw out a blue. It was a perfectly good blue. It just wasn't anything's.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_14",
+   "speaker": "sol",
+   "text": "Do you get used to it? All that green, every day? I hope not.",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "sp_sol_15",
+   "speaker": "sol",
+   "text": "I finished one. I think. I've turned it to the wall so it can decide.",
+   "_ft": "0.11.61"
   }
  ]
 }

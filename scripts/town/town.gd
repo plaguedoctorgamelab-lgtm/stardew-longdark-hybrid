@@ -883,7 +883,7 @@ func talk(person: String) -> Dictionary:
 	var ans := answer(person) if content.has("routines", person) else {}
 	last_why = {"line": str(line.get("id", "")), "person": person, "day": day, "time": GameClock.time_of(s.clock.minute), "weather": s.current_weather(),
 		"season": s.clock.season_name(), "at": str(ans.get("place", "")), "doing": str(ans.get("activity", "")), "rule": str(ans.get("rule", "")),
-		"conditions": line.keys().filter(func(k: String) -> bool: return k in ["time", "weather", "season", "event", "festival", "min_hearts", "max_hearts", "dating", "at_work"]),
+		"conditions": line.keys().filter(func(k: String) -> bool: return k in ["time", "weather", "season", "event", "festival", "min_hearts", "max_hearts", "dating", "at_work", "birthday", "days", "weekday"]),
 		"fallback": content.has("fallback_lines", person) and (content.row("fallback_lines", person)["lines"] as Array).has(str(line.get("id", ""))),
 		"kept": int(kept[0]) == day, "spoiler": content.has("spoiler_dialogue", str(line.get("id", "")))}
 	return {"name": str(content.row("townsfolk", person)["name"]), "text": content.fill(str(line.get("text", ""))), "hearts": hearts(person), "mood": mood_of(line, first)}
@@ -895,7 +895,7 @@ func talk(person: String) -> Dictionary:
 static func mood_of(line: Dictionary, first: bool) -> String:
 	if line.has("mood"):
 		return str(line["mood"])
-	if first or int(line.get("min_hearts", 0)) >= 2:
+	if first or line.has("birthday") or int(line.get("min_hearts", 0)) >= 2:
 		return "happy"
 	if line.has("event"):
 		return "surprised"
@@ -957,12 +957,13 @@ func choose_line(person: String, first: bool) -> Dictionary:
 	return pick
 
 
-## How high a line stands: festival lines first, then a crowd noticed,
+## How high a line stands: the day's own lines first (a festival, their
+## birthday), then a crowd noticed,
 ## then something done in the park or a stage of a romance, then heart
 ## lines, then lines for the weather, season or hour, then the rest.
 static func line_score(r: Dictionary) -> int:
-	if r.has("festival"):
-		return 5
+	if r.has("festival") or r.has("birthday"):
+		return TownLedger.DAY_SCORE
 	if r.has("notice_many"):
 		return 4
 	if r.has("event") or r.has("park_named") or r.has("after_first_night"):
@@ -972,7 +973,7 @@ static func line_score(r: Dictionary) -> int:
 		return 3
 	if r.has("dating") or r.has("min_hearts"):
 		return 2
-	if r.has("season") or r.has("weather") or r.has("time"):
+	if r.has("season") or r.has("weather") or r.has("time") or r.has("days") or r.has("weekday"):
 		return 1
 	return 0
 
@@ -1021,6 +1022,13 @@ func line_fits(person: String, r: Dictionary) -> bool:
 	if bool(r.get("at_work", false)) and not s.place.in_town_room():
 		return false
 	if r.has("season") and str(r["season"]) != s.clock.season_name():
+		return false
+	# Their birthday, some days of the season, a day of the week (M2 piece 4).
+	if bool(r.get("birthday", false)) and not is_birthday(person):
+		return false
+	if r.has("days") and (s.clock.day < int(r["days"][0]) or s.clock.day > int(r["days"][1])):
+		return false
+	if r.has("weekday") and str(r["weekday"]) != weekday():
 		return false
 	if r.has("weather"):
 		match str(r["weather"]):

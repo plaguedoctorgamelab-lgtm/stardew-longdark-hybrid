@@ -109,7 +109,7 @@ func person_of(choice_kind: String) -> String:
 	return p if session.content.has("townsfolk", p) or p == Shops.GROCER else ""
 
 
-const TALK_KINDS := ["grocer", "talk", "gift", "reply", "intro_name", "spend", "row", "favask"]
+const TALK_KINDS := ["grocer", "talk", "gift", "reply", "intro_name", "spend", "row", "favask", "scene"]
 
 
 var _rows_wanted: int = 3   # the talk row grows to Town Talk's four

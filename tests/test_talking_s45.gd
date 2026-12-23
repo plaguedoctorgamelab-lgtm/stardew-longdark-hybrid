@@ -150,7 +150,7 @@ func test_every_favor_can_be_finished(t: TestCase) -> void:
 			t.check(s.jobs.is_done(id), "%s finishes%s" % [id, " on a day off" if day_off else ""])
 			t.check(bool(s.jobs.known[id]["paid"]), "%s pays" % id)
 			n += 1
-		t.equal(n, 28, "all 28 favors played (Hester's two since 0.10.19)")
+		t.equal(n, 29, "all 29 favors played (Marge's rope since 0.11.61)")
 
 
 func test_favor_kinds_and_pip(t: TestCase) -> void:
@@ -159,7 +159,7 @@ func test_favor_kinds_and_pip(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("town_favors"):
 		if not bool(r.get("retired", false)):
 			kinds[str(r["kind"])] = int(kinds.get(str(r["kind"]), 0)) + 1
-	t.equal(kinds, {"errand": 14, "asking": 7, "company": 7}, "14 errands, 7 asking around, 7 company (Hester's two since 0.10.19)")
+	t.equal(kinds, {"errand": 15, "asking": 7, "company": 7}, "15 errands, 7 asking around, 7 company (Hester's two since 0.10.19)")
 	for r: Dictionary in s.content.rows("spend_time"):
 		if str(r["id"]) == "pip":
 			t.equal(r["trips"], ["forest_edge"], "Pip's park trips stop at the forest edge")

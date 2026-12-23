@@ -269,6 +269,40 @@
    "_tf": "0.10.11"
   },
   {
+   "id": "marge_bank_rope",
+   "type": "townsfolk",
+   "giver": "townsfolk",
+   "from": "marge",
+   "offer": "ask",
+   "appears": "met:marge and hearts:marge:1 and season:spring",
+   "name": "fv_marge_bank_rope",
+   "note": "fvnote_marge_bank_rope",
+   "size": "small",
+   "season": "until_done",
+   "kind": "errand",
+   "steps": [
+    {
+     "kind": "give_to",
+     "label": "fvs_marge_bank_rope_0",
+     "person": "marge",
+     "item": "rope",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "friendship",
+     "person": "marge",
+     "n": 120
+    },
+    {
+     "kind": "money",
+     "n": 30
+    }
+   ],
+   "_ft": "0.11.61"
+  },
+  {
    "id": "marge_old_route",
    "type": "townsfolk",
    "giver": "townsfolk",

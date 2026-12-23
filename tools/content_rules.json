@@ -716,6 +716,21 @@
     "string"
    ],
    "refers_to": "weather_moods"
+  },
+  "birthday": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "days": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "weekday": {
+   "kinds": [
+    "string"
+   ]
   }
  },
  "facilities": {

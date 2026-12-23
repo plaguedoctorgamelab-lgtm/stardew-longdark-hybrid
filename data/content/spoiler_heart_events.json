@@ -1910,7 +1910,7 @@
     [
      "say",
      "bev",
-     "What's that? The thing. In there. I'll give you five dollars for it.",
+     "What's that? The thing. In there. I'll give you five coins for it.",
      "surprised"
     ],
     [
@@ -2927,12 +2927,12 @@
     [
      "say",
      "dot",
-     "Every Thursday someone leaves a dollar too much. Every Thursday. Fifteen years.",
+     "Every Thursday someone leaves a coin too much. Every Thursday. Fifteen years.",
      "surprised"
     ],
     [
      "do",
-     "She opens a tin under the counter. It's full of dollar coins, each one with a date scratched on it."
+     "She opens a tin under the counter. It's full of coins, each one with a date scratched on it."
     ],
     [
      "say",

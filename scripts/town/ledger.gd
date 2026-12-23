@@ -443,9 +443,14 @@ func note_said(key: String) -> void:
 	said[key] = stamp()
 
 
+const DAY_SCORE := 5   # a festival or a birthday: its line can't wait
+
+
 ## The one line picker, with the one "don't repeat" rule: of the rows that
 ## fit, those not said within talk.line_rest_days come first (all of them
-## when none is fresh); the best by `score`; then the one said longest ago;
+## when none is fresh); of those, one never said, if there is any (Mark, 23 Dec),
+## though a row scoring DAY_SCORE, the day's own, still goes before it; the best
+## by `score`; then the one said longest ago;
 ## then by id, so a test can follow it. It notes nothing: whoever says the
 ## line notes it (note_said "line:<id>").
 func pick_line(rows: Array, score: Callable = Callable()) -> Dictionary:
@@ -457,6 +462,10 @@ func pick_line(rows: Array, score: Callable = Callable()) -> Dictionary:
 		return at < 0 or _day() - at / _day_len() >= rest)
 	var pool: Array = fresh if not fresh.is_empty() else rows
 	if score.is_valid():
+		if not pool.any(func(r: Dictionary) -> bool: return int(score.call(r)) >= DAY_SCORE):
+			var unheard := pool.filter(func(r: Dictionary) -> bool: return not was_said("line:" + str(r["id"])))
+			if not unheard.is_empty():
+				pool = unheard
 		var best := -1
 		for r: Dictionary in pool:
 			best = maxi(best, int(score.call(r)))

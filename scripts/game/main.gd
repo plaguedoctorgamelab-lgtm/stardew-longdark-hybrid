@@ -179,7 +179,7 @@ func _ready() -> void:
 		if person != "" and session.content.has("townsfolk", person):
 			head = str(session.content.row("townsfolk", person)["name"]) + "\n\n"
 		_show_dialog("scene", head + text))
-	scene_player.choose.connect(func(title: String, options: Array) -> void: choice_screen.open("scene", title, options))
+	scene_player.choose.connect(func(title: String, options: Array) -> void: choice_screen.open(scene_player.choice_kind(), title, options))
 	session.fortune_read.connect(func(r: Dictionary) -> void: fortune_screen.open(r))
 	session.rest.collapsed.connect(func(text: String) -> void: _show_dialog("notice", text))
 	session.note_read.connect(func(text: String) -> void: _show_dialog("notice", text))
@@ -196,9 +196,9 @@ func _ready() -> void:
 		else:
 			choice_screen.reopen(kind, title, options))
 	choice_screen.chosen.connect(func(kind: String, option_id: String) -> void:
-		if kind == "scene":
+		if kind.begins_with("scene:"):
 			choice_screen.visible = false
-			scene_player.pick(int(option_id))
+			scene_player.pick_id(option_id)
 			return
 		if choice_screen.STATIONS.has(kind):
 			session.crafting.choose_recipe(option_id)
@@ -1187,6 +1187,8 @@ func _show_dialog_page() -> void:
 	dialog_label.size.y = h - 12
 	dialog.size.y = maxi(76 if dialog_face.visible else 40, h)
 	dialog.position.y = (VIEW.y - dialog.size.y) / 2.0
+	if _dialog_kind == "scene":
+		dialog.position.y = ChoiceScreen.ROW.end.y - dialog.size.y   # low, so its people are seen
 
 
 func _close_dialog(yes: bool) -> void:
@@ -1465,10 +1467,7 @@ func _start_scene(id: String) -> void:
 func _process(delta: float) -> void:
 	# A scene's choice closed without a pick comes back: it must be answered.
 	if scene_player.waiting == "choice" and not choice_screen.visible and not dialog.visible:
-		var opts := []
-		for i in scene_player._choice.size():
-			opts.append({"id": str(i), "label": str((scene_player._choice[i] as Array)[0])})
-		choice_screen.open("scene", session.content.text("scene_next"), opts)
+		scene_player.ask()
 	var page := _tab_page()
 	if page.is_empty():
 		menu_tabs.visible = false

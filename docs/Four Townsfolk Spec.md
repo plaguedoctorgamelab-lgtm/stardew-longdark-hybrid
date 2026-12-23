@@ -1,6 +1,6 @@
 # The Four Townsfolk (M2 piece 4)
 
-**Specced 23 Dec 2026. Waiting for Mark's approval before it is built.**
+**Specced and approved 23 Dec 2026 (yes to all four questions).** t1 to t3 built in 0.11.61, with 51 new lines instead of about 45: a daily spring needed the extra ones.
 
 - **Pillar:** Neighbors, not errands.
 - **Milestone:** M2 Vertical Season, piece 4.

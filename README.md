@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.61 (23 December 2026): something new to say all spring (M2 piece 4, t1 to t3)
+
+- **New before old.** Anyone in town says a line you've never heard before one you have, unless it's a festival or someone's birthday. A spring of daily talks with Wren, Marge, Bev or Sol repeats nothing (tested in five games; lines used to come round again from day 9).
+- **51 new spring lines** for the four, written from Mark's voice sheets: spring, rain, days off, Lantern Night, and Bev's and Sol's birthdays. They're drafts for Mark to read.
+- **Marge has a spring favor**, asked from 1 heart: two coils of rope.
+- **The answers in heart scenes work with X.** They used to open as a full-screen list where X did nothing. Now the question is asked in the talk box, with the person's face and one answer already picked. A scene's lines sit low on the screen, so you can see the people in it.
+- The last six lines that said "dollars" say coins, and the money scan now catches the word.
+
 ### 0.11.60 (23 December 2026): coins you can read (M2 piece 3, O6a, #183)
 
 - Money is coins everywhere (D13). On screens it is a coin and a number, "4,750"; in sentences it is "1 coin" or "4,750 coins", the townsfolk's lines too. "Gold", "g" and "$" are gone. No price, wage or reward changed.

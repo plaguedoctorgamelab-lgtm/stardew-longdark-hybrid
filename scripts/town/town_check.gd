@@ -21,6 +21,8 @@ extends RefCounted
 const BUILDINGS := ["home", "shop", "caravan", "bnb"]
 const TIME_WORDS := "\\b(good morning|this morning|tonight|this evening|this afternoon|at dawn)\\b"
 const WEATHER_WORDS := "\\b(still raining|raining again|this rain|the rain today|snowing|this snow|this storm|thunder|this fog|foggy today|blizzard)\\b"
+const BIRTHDAY_WORDS := "\\bmy birthday\\b"
+const LANTERN_WORDS := "\\blantern night('s| is)? (coming|soon)\\b|\\b(since|before|after|on|from) lantern night\\b"
 const SEASON_WORDS := "\\b(this spring|this summer|this autumn|this winter|summer evening|summer evenings)\\b"
 
 
@@ -153,13 +155,17 @@ static func moment_errors(r: Dictionary, moods: Dictionary) -> Array[String]:
 		out.append("line: %s mentions the time of day without a time condition" % r["id"])
 	if _matches(WEATHER_WORDS, text) and not r.has("weather"):
 		out.append("line: %s mentions the weather without a weather condition" % r["id"])
+	if _matches(BIRTHDAY_WORDS, text) and not r.has("birthday"):
+		out.append("line: %s mentions their birthday without a birthday condition" % r["id"])
+	if _matches(LANTERN_WORDS, text) and not r.has("days"):
+		out.append("line: %s mentions Lantern Night without the days it fits" % r["id"])
 	if _matches(SEASON_WORDS, text) and not r.has("season") and not mood.has("season"):
 		out.append("line: %s mentions the season without a season condition" % r["id"])
 	return out
 
 
 static func _has_moment(r: Dictionary) -> bool:
-	for k: String in ["time", "weather", "season", "event", "festival"]:
+	for k: String in ["time", "weather", "season", "event", "festival", "birthday", "days", "weekday"]:
 		if r.has(k):
 			return true
 	return false

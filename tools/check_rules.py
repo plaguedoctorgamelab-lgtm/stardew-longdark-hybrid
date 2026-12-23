@@ -37,7 +37,7 @@ ratchet only ever tightens.
 
   (load_fallbacks is a fixed zero since O5 piece s3, place_fields since O2 piece p2, D2 since O3c piece c3, D1 since c4, and names_in_code since
   O4c piece c3: not ratchets.)
-  D13  money_words     money called "gold" or "g" ("40 gold", "{n}g", "%dg", "$%d"),
+  D13  money_words     money called "gold", "dollars" or "g" ("40 gold", "{n}g", "%dg", "$%d"),
                        in the words of any content table or in a script: a
                        fixed zero since O6a. A row says "{n_coins}" and the
                        text function writes "40 coins"
@@ -268,7 +268,7 @@ def func_lengths(text):
 
 # "gold" as a colour is fine: these are the rows that mean it (or a heart of gold).
 GOLD_COLOUR = {"item_feather_magic_owl", "item_desc_feather_magic_owl", "yr_wisp_arrived", "tf_summer_eve_sol", "ta_wren_p_bev_82", "hb_ta_hester_creek_0", "morning.content.10", "rare.sit_water.2"}
-MONEY_WORDS = re.compile(r"(?:\d|\}|%d) ?g\b|\$(?:\d|\{|%d)|(?:\d|\}|%d|\b[Tt]en) gold\b")
+MONEY_WORDS = re.compile(r"\bdollars?\b|(?:\d|\}|%d) ?g\b|\$(?:\d|\{|%d)|(?:\d|\}|%d|\b[Tt]en) gold\b")
 ANY_GOLD = re.compile(r"\bgold\b", re.I)
 
 

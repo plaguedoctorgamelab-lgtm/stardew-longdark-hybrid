@@ -2313,7 +2313,7 @@
   },
   {
    "id": "chief_praise_500_week",
-   "text": "Five hundred dollars in a week. Don't spend it all on nails. Spend most of it on nails.",
+   "text": "Five hundred coins in a week. Don't spend it all on nails. Spend most of it on nails.",
    "placeholder": true
   },
   {
@@ -9099,11 +9099,6 @@
   {
    "id": "fortune_cant_afford",
    "text": "\"Ten coins, ranger. The cards don't do credit.\"",
-   "_4b": "4b"
-  },
-  {
-   "id": "scene_next",
-   "text": "X: next",
    "_4b": "4b"
   },
   {
@@ -18675,6 +18670,21 @@
    "id": "fvs_marge_soup_0",
    "text": "Bring Marge something hot",
    "_tf": "0.10.11"
+  },
+  {
+   "id": "fv_marge_bank_rope",
+   "text": "Rope for the Bank",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "fvnote_marge_bank_rope",
+   "text": "\"Creek bank's slick in spring. I string a line along it. Two coils of rope. Twist it from reeds, if you like. Or buy mine. I won't stop you.\"",
+   "_ft": "0.11.61"
+  },
+  {
+   "id": "fvs_marge_bank_rope_0",
+   "text": "Bring Marge two coils of rope",
+   "_ft": "0.11.61"
   },
   {
    "id": "fv_marge_soup",
