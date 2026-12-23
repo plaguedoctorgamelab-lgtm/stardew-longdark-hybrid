@@ -17,6 +17,7 @@ var _t: float = 0.0
 var _motes: Array = []   # {"from", "to", "start", "len", "wob"}
 var _hint: Label
 var _rng := RandomNumberGenerator.new()
+var _closing := false     # a key was pressed: it is fading out
 
 
 func setup(s: GameSession) -> void:
@@ -42,7 +43,6 @@ func open() -> void:
 	_tex = Art.texture("vig_first_night") if Art.has_picture("vig_first_night") else null
 	_glow = Art.texture("fx_first_night_glow") if Art.has_picture("fx_first_night_glow") else null
 	_rng.seed = session.seed_value
-	_t = 0.0
 	_motes = []
 	var n := session.tuning.integer("first_days.night_glows")
 	var secs := session.tuning.num("first_days.night_seconds")
@@ -51,17 +51,29 @@ func open() -> void:
 		var from := Vector2(_rng.randf_range(12, 236), _rng.randf_range(112, 132)) * 2.0
 		var to := Vector2(166 + (210.0 - 166.0) * (float(i) + 0.5) / float(n), 76 + (i % 2) * 5) * 2.0
 		_motes.append({"from": from, "to": to, "start": secs * 0.55 * float(i) / float(maxi(1, n - 1)), "len": secs * 0.4, "wob": _rng.randf_range(0, TAU)})
+	begin()
+
+
+## Fades in, from the start.
+func begin() -> void:
+	_t = 0.0
+	_closing = false
 	_hint.modulate.a = 0.0
 	modulate.a = 0.0
 	visible = true
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.8)
 
 
+## Seconds before the "any key" hint shows.
+func hint_from() -> float:
+	return session.tuning.num("first_days.night_seconds")
+
+
 func _process(delta: float) -> void:
 	if not visible:
 		return
 	_t += delta
-	_hint.modulate.a = clampf((_t - session.tuning.num("first_days.night_seconds")) * 0.8, 0.0, 0.8)
+	_hint.modulate.a = clampf((_t - hint_from()) * 0.8, 0.0, 0.8)
 	queue_redraw()
 
 
@@ -92,11 +104,12 @@ func _draw() -> void:
 
 
 func handle(event: InputEvent) -> void:
-	if _t < 1.0:
+	if _t < 1.0 or _closing:
 		return
 	var key := event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo
 	var click := event is InputEventMouseButton and (event as InputEventMouseButton).pressed
 	if key or click:
+		_closing = true
 		get_viewport().set_input_as_handled()
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.6)

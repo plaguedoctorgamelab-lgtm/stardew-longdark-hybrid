@@ -610,6 +610,7 @@ func _strike(k: int) -> void:
 	if hum_next >= 5:
 		hum_next = 0
 		g.far.count("hum_tuned")
+		g.first.magical_first("fact:hum_tuned")
 		g.tell(line + " " + _t("rg_hum_tuned"))
 	else:
 		g.tell(line + " " + _t("rg_hum_right", {"n": hum_next}))

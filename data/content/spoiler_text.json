@@ -940,6 +940,41 @@
    "id": "fd_sign_moss",
    "text": "You carved this yesterday. The moss in the letters is older than the station.",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "fs_last_stone",
+   "text": "For a moment, the rain keeps time.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_gord",
+   "text": "He checks the time. He seems to be early.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_jackalope",
+   "text": "One of the rabbits is wearing antlers. The other rabbits have not brought it up.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_magic_deer",
+   "text": "You saw the light between the trees first. Then the deer that was wearing it.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_troll_badger",
+   "text": "You took it for a mossy stone. It took you for somebody with snacks.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_badgers_settled",
+   "text": "The terms are accepted. Nobody shakes hands. Everybody chews.",
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "fs_jackalopes_settled",
+   "text": "They had not been lost. They had been waiting to be asked nicely.",
+   "_m2": "0.11.59"
   }
  ]
 }

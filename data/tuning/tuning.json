@@ -1866,6 +1866,23 @@
     "view_tiles": 15.0,
     "beats_per_item": 3
   },
+  "first_scenes": {
+    "note": "M2 piece 2 (docs/Magical Firsts Spec.md): the scenes before a magical first. The stage is in the art's own pixels and fills the screen (a row's view shows less of it, closer); rain_fall is pixels a second.",
+    "stage": [
+      160,
+      90
+    ],
+    "line_up": 36,
+    "line_size": 12,
+    "glow_low": 0.6,
+    "glow_speed": 2.5,
+    "rain_drops": 70,
+    "rain_fall": [
+      -24,
+      130
+    ],
+    "rain_light": "#b8d4ff70"
+  },
   "first_days": {
     "note": "First Days (docs/First Days Spec.md, 0.10.25). The day-1 chain, the park's name, the first week's cap. tools/gen_first_days.py writes the pine, sign and survey rows from these. The spec asks for a 2 to 3 minute walk to the pine 'just past the mapped home area'; the home area's edge is under 15 seconds from the door, so the pine sits just past it and walk_most_seconds is the test's ceiling.",
     "pine_at": [

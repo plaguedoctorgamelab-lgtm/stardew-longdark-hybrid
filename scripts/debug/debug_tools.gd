@@ -240,6 +240,7 @@ func sites_open_start(new_seed: int = -1) -> void:
 	# Their "done" cards were for the ranger who did the work, not for the
 	# player starting here.
 	g.jobs.cards.clear()
+	g.first.skip_scenes()
 
 
 ## The First Days opening, done in the world: the pine cut, the park's sign

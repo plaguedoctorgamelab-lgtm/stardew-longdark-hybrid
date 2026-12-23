@@ -36,7 +36,7 @@ IGNORED = {
     "magic_variants", "music", "park_areas", "region_sites", "night_finds", "notes", "noticeables", "obstacles", "oddballs", "old_maps",
     "pads", "path_network", "people_kindness", "placeables", "ranger_letters",
     "reader_tastes", "research_folders", "research_topics", "rewards", "routines",
-    "specialties", "spend_time", "spoiler_cards", "spoiler_dialogue", "spoiler_job_spots",
+    "specialties", "spend_time", "spoiler_cards", "spoiler_dialogue", "spoiler_first_scenes", "spoiler_job_spots",
     "spoiler_pads", "spoiler_text", "staff_roles", "stories", "structures", "suggestion_cards",
     "talk_people", "text", "topic_answers", "topics", "town_details", "town_interiors", "visitor_questions",
     "visitor_types", "weather_moods", "weather_odds", "weather_types", "weekly_quotes",

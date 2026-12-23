@@ -54,8 +54,8 @@ var fortune_screen: FortuneScreen # Esme's cards (Phase 4b)
 var clipboard: ClipboardScreen
 var job_card: JobCardScreen
 var job_note: JobNote
-var _map_changes: Array = []     # changes from finished jobs, for the map's flourish
-var _map_lines: PackedStringArray = []
+var first_scene: FirstSceneScreen   # a magical first's scene (M2 piece 2)
+var up_next := UpNext.new()     # what comes up by itself when play is free
 var pinned_button: Button
 var unlocks_button: Button
 var music_button: Button
@@ -367,7 +367,10 @@ func _build_menus() -> void:
 	job_card = JobCardScreen.new()
 	root.add_child(job_card)
 	job_card.setup(session)
-	job_card.finished.connect(_on_card_closed)
+	first_scene = FirstSceneScreen.new()
+	root.add_child(first_scene)
+	first_scene.setup(session)
+	up_next.setup(session, first_scene, journal, job_card, map_screen)
 	menu_tabs = MenuTabs.new()
 	root.add_child(menu_tabs)
 	menu_tabs.setup(session.content)
@@ -653,17 +656,6 @@ func _toggle_row(box: VBoxContainer, label_id: String, key: String, then: Callab
 	return b
 
 
-## A finishing card closed: its map changes wait for the flourish.
-func _on_card_closed(c: Dictionary) -> void:
-	if str(c.get("kind", "")) != "done" or not Settings.flag("show_unlocks_on_map"):
-		return
-	for ch: Dictionary in c.get("map", []):
-		_map_changes.append(ch)
-		var line := session.content.text({"rumor": "jt_map_rumors", "reveal": "jt_map_reveal", "travel": "jt_map_travel"}[str(ch["kind"])])
-		if not _map_lines.has(line):
-			_map_lines.append(line)
-
-
 func _show_tips_choice() -> void:
 	tips_button.text = session.content.text("ui_hover_tips_" + Settings.hover_tips())
 
@@ -808,8 +800,7 @@ func _start_playtest() -> void:
 	_dialog_pages.clear()
 	_dialog_kind = ""
 	dialog.visible = false
-	_map_changes = []
-	_map_lines = PackedStringArray()
+	up_next.clear()
 	_sign_in_then(func() -> void:
 		hud.feed.clear()   # the First Days hints, for steps already done
 		_begin())
@@ -965,7 +956,7 @@ func menu_open() -> bool:
 		return true
 	if fortune_screen != null and fortune_screen.visible:
 		return true
-	return naming_card.visible or night_screen.visible or quiet_card.visible or title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
+	return naming_card.visible or night_screen.visible or first_scene.visible or quiet_card.visible or title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
 
 
 ## The speaker's portrait for the talk box: Mark's portrait in the mood
@@ -1270,6 +1261,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if night_screen.visible:
 		night_screen.handle(event)
 		return
+	if first_scene.visible:
+		first_scene.handle(event)
+		return
 	if quiet_card.visible:
 		quiet_card.handle(event)
 		return
@@ -1490,25 +1484,10 @@ func _process(delta: float) -> void:
 		for id: String in session.crafting.recipes_new:
 			hud.show_toast(make_sheet.picture_of(id) if session.content.has("recipes", id) else "", session.content.text(session.content.row("recipes", id)["name"]))
 		session.crafting.take_new_recipes_text()
-	# Phase 7: the weekly page, on a week's first morning, once the
-	# wake-up note is read.
-	# Phase 7c: a new season's page first, and the ranger's year after the review.
-	if not menu_open() and session.pending_confirm == "" and session.people.season_due:
-		journal.open_page("season")
-	elif not menu_open() and session.pending_confirm == "" and session.people.year_page_due:
-		journal.open_page("year")
-	elif not menu_open() and session.pending_confirm == "" and session.wellbeing.weekly_due:
-		journal.open_weekly()
-	# Finishing cards wait until play resumes: never over a dialog, menu,
-	# sleep or a collapse. Several show one after another, then one map.
+	# Scenes, journal pages and finishing cards wait until play resumes: never
+	# over a dialog, menu, sleep or a collapse.
 	if not menu_open() and session.pending_confirm == "":
-		var c := session.jobs.take_card_to_show()
-		if not c.is_empty():
-			job_card.open(c)
-		elif not _map_changes.is_empty():
-			map_screen.open_flourish(_map_changes, " ".join(_map_lines))
-			_map_changes = []
-			_map_lines = PackedStringArray()
+		up_next.show_next()
 	# The Chief's letter offering a dog or a cat (Phase 5a), once play is on.
 	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.place.in_building() and session.pet.offer_due():
 		session.pet.mark_offered()
@@ -1528,7 +1507,7 @@ func _process(delta: float) -> void:
 	session.talking.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
-	var talking := talk_up()
+	var talking := talk_up() or first_scene.visible
 	hud.talk_up = talking
 	job_note.talk_up = talking
 	if not menu_open():

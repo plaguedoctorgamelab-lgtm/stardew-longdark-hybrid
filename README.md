@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.59 (22 December 2026): the magical firsts (M2 piece 2, #193)
+
+- The first time something truly strange happens, a short scene plays before the finishing card or the "new sketch" message: a few seconds, one line, any key to go on. There are seven in a first spring, among them the last stone and the first look at Gord. Each plays once in a game. One still waiting when you quit plays when you come back.
+- The scenes are built from the art already in the game. The clock stops and messages wait while one is up.
+- In a game already under way, a moment that has passed stays passed; the others still play.
+- Pressing a key twice as the first night's picture fades no longer ends it twice.
+- What comes up by itself when play is free (scenes, journal pages, finishing cards, map changes) moved out of `main.gd` into `scripts/ui/up_next.gd`. The save keeps its shape.
+
 ### 0.11.58 (22 December 2026): M2's first fixes (#196, #198)
 
 - **#196:** a campground built in any season brings its creature the next morning. It used to come only in spring, and only once a jackalope had been sketched, so a campground built after spring waited for year two. The big summer campground counts too. What the creature loves can now be had all year, so its job can be finished in any season. A game already past spring gets it the morning after loading.

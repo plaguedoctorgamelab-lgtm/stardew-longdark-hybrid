@@ -1,0 +1,1240 @@
+{
+ "note": "SPOILERS. M2 piece 2 (docs/Magical Firsts Spec.md): the short scene the first time something truly strange happens, before its finishing card. when: seen:<animal>, job:<creature job> or fact:<fact>. Places are in the art's own pixels on the stage (tuning first_scenes); a thing stands on its foot. Never described in status emails; only counted.",
+ "rows": [
+  {
+   "id": "last_stone",
+   "when": "fact:hum_tuned",
+   "ground": [
+    "ground_grass",
+    "ground_grass_alt_1",
+    "ground_grass_alt_2",
+    "ground_grass_alt_3"
+   ],
+   "light": "#5a6a9c",
+   "seconds": 6.0,
+   "line_at": 4.4,
+   "line": "fs_last_stone",
+   "things": [
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      8,
+      30
+     ]
+    },
+    {
+     "sprite": "obj_tree_spruce",
+     "at": [
+      36,
+      32
+     ]
+    },
+    {
+     "sprite": "obj_tree_fir",
+     "at": [
+      64,
+      34
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      96,
+      30
+     ]
+    },
+    {
+     "sprite": "obj_tree_spruce",
+     "at": [
+      124,
+      32
+     ]
+    },
+    {
+     "sprite": "obj_tree_fir",
+     "at": [
+      152,
+      34
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_0",
+     "at": [
+      34,
+      54
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_1",
+     "at": [
+      56,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_2",
+     "at": [
+      82,
+      41
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_3",
+     "at": [
+      108,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_4",
+     "at": [
+      128,
+      54
+     ]
+    },
+    {
+     "sprite": "obj_hum_stone_glow_1",
+     "at": [
+      56,
+      44
+     ],
+     "from": 0.8,
+     "glow": true
+    },
+    {
+     "sprite": "obj_hum_stone_glow_3",
+     "at": [
+      108,
+      44
+     ],
+     "from": 1.5,
+     "glow": true
+    },
+    {
+     "sprite": "obj_hum_stone_glow_0",
+     "at": [
+      34,
+      54
+     ],
+     "from": 2.2,
+     "glow": true
+    },
+    {
+     "sprite": "obj_hum_stone_glow_4",
+     "at": [
+      128,
+      54
+     ],
+     "from": 2.8999999999999995,
+     "glow": true
+    },
+    {
+     "sprite": "obj_hum_stone_glow_2",
+     "at": [
+      82,
+      41
+     ],
+     "from": 3.5999999999999996,
+     "glow": true
+    },
+    {
+     "sprite": "ranger",
+     "at": [
+      82,
+      72
+     ],
+     "frame": [
+      16,
+      32
+     ],
+     "frames": [
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "_m2": "0.11.59",
+   "rain": true
+  },
+  {
+   "id": "gord",
+   "when": "seen:gord_moose",
+   "ground": [
+    "ground_grass",
+    "ground_grass_alt_1",
+    "ground_grass_alt_2",
+    "ground_grass_alt_3"
+   ],
+   "light": "#ffe9c8",
+   "seconds": 6.0,
+   "line_at": 4.6,
+   "line": "fs_gord",
+   "things": [
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      8,
+      42
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      36,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      64,
+      46
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      96,
+      42
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      124,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      152,
+      46
+     ]
+    },
+    {
+     "sprite": "obj_forage_wildflowers",
+     "at": [
+      30,
+      66
+     ]
+    },
+    {
+     "sprite": "obj_forage_wildflowers",
+     "at": [
+      132,
+      60
+     ]
+    },
+    {
+     "sprite": "creature_gord_moose",
+     "at": [
+      -26,
+      68
+     ],
+     "frame": [
+      48,
+      48
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 5,
+     "to": [
+      80,
+      68
+     ],
+     "start": 0.4,
+     "secs": 3.6,
+     "then": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "loops": false
+    }
+   ],
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "jackalope",
+   "when": "seen:jackalope",
+   "ground": [
+    "ground_grass",
+    "ground_grass_alt_1",
+    "ground_grass_alt_2",
+    "ground_grass_alt_3"
+   ],
+   "light": "#eec4b8",
+   "seconds": 5.5,
+   "line_at": 3.4,
+   "line": "fs_jackalope",
+   "things": [
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      4,
+      24
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      34,
+      26
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      64,
+      24
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      92,
+      26
+     ]
+    },
+    {
+     "sprite": "animal_rabbit",
+     "at": [
+      20,
+      34
+     ],
+     "frames": [
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ],
+     "fps": 2
+    },
+    {
+     "sprite": "animal_rabbit",
+     "at": [
+      80,
+      40
+     ],
+     "frames": [
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "flip": true,
+     "frame": [
+      16,
+      16
+     ],
+     "fps": 2
+    },
+    {
+     "sprite": "animal_rabbit",
+     "at": [
+      66,
+      30
+     ],
+     "frames": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ],
+     "fps": 2
+    },
+    {
+     "sprite": "creature_jackalope",
+     "at": [
+      -10,
+      42
+     ],
+     "frame": [
+      16,
+      16
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 8,
+     "to": [
+      46,
+      41
+     ],
+     "start": 0.6,
+     "secs": 2.2,
+     "then": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    }
+   ],
+   "_m2": "0.11.59",
+   "view": [
+    96,
+    54
+   ]
+  },
+  {
+   "id": "magic_deer",
+   "when": "seen:magic_deer",
+   "ground": [
+    "ground_forest_floor",
+    "ground_forest_floor_alt_1",
+    "ground_forest_floor_alt_2",
+    "ground_forest_floor_alt_3"
+   ],
+   "light": "#4a5a86",
+   "seconds": 6.5,
+   "line_at": 4.8,
+   "line": "fs_magic_deer",
+   "things": [
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      8,
+      42
+     ]
+    },
+    {
+     "sprite": "obj_tree_fir",
+     "at": [
+      36,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_tree_spruce",
+     "at": [
+      64,
+      46
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      96,
+      42
+     ]
+    },
+    {
+     "sprite": "obj_tree_fir",
+     "at": [
+      124,
+      44
+     ]
+    },
+    {
+     "sprite": "obj_tree_spruce",
+     "at": [
+      152,
+      46
+     ]
+    },
+    {
+     "sprite": "obj_fern",
+     "at": [
+      28,
+      62
+     ]
+    },
+    {
+     "sprite": "obj_fern",
+     "at": [
+      134,
+      68
+     ]
+    },
+    {
+     "sprite": "creature_magic_deer",
+     "at": [
+      140,
+      60
+     ],
+     "frame": [
+      32,
+      32
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 4,
+     "to": [
+      84,
+      66
+     ],
+     "start": 0.8,
+     "secs": 3.4,
+     "then": [
+      [
+       0,
+       0
+      ]
+     ],
+     "flip": true,
+     "from": 2.0
+    },
+    {
+     "sprite": "creature_magic_deer_glow",
+     "at": [
+      140,
+      60
+     ],
+     "frame": [
+      32,
+      32
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 4,
+     "to": [
+      84,
+      66
+     ],
+     "start": 0.8,
+     "secs": 3.4,
+     "then": [
+      [
+       0,
+       0
+      ]
+     ],
+     "flip": true,
+     "glow": true
+    },
+    {
+     "sprite": "obj_tree_spruce",
+     "at": [
+      116,
+      84
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      20,
+      86
+     ]
+    }
+   ],
+   "_m2": "0.11.59"
+  },
+  {
+   "id": "troll_badger",
+   "when": "seen:troll_badger",
+   "ground": [
+    "ground_forest_floor",
+    "ground_forest_floor_alt_1",
+    "ground_forest_floor_alt_2",
+    "ground_forest_floor_alt_3"
+   ],
+   "light": "#e6dcc0",
+   "seconds": 5.5,
+   "line_at": 3.6,
+   "line": "fs_troll_badger",
+   "things": [
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      8,
+      20
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      42,
+      22
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      74,
+      20
+     ]
+    },
+    {
+     "sprite": "obj_fern",
+     "at": [
+      14,
+      33
+     ]
+    },
+    {
+     "sprite": "obj_bush",
+     "at": [
+      66,
+      34
+     ]
+    },
+    {
+     "sprite": "troll_badger_sheet",
+     "at": [
+      40,
+      34
+     ],
+     "frames": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "fps": 2,
+     "loops": false,
+     "frame": [
+      16,
+      16
+     ]
+    }
+   ],
+   "_m2": "0.11.59",
+   "view": [
+    80,
+    45
+   ]
+  },
+  {
+   "id": "badgers_settled",
+   "when": "job:cj_badgers",
+   "ground": [
+    "ground_grass",
+    "ground_grass_alt_1",
+    "ground_grass_alt_2",
+    "ground_grass_alt_3"
+   ],
+   "light": "#ecbfae",
+   "seconds": 6.0,
+   "line_at": 4.0,
+   "line": "fs_badgers_settled",
+   "things": [
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      6,
+      26
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      40,
+      28
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      74,
+      26
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      106,
+      28
+     ]
+    },
+    {
+     "sprite": "obj_offering_stone_full",
+     "at": [
+      56,
+      36
+     ]
+    },
+    {
+     "sprite": "troll_badger_sheet",
+     "at": [
+      -4,
+      44
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 6,
+     "to": [
+      34,
+      42
+     ],
+     "start": 0.4,
+     "secs": 2.0,
+     "then": [
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ]
+    },
+    {
+     "sprite": "troll_badger_sheet",
+     "at": [
+      118,
+      46
+     ],
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 6,
+     "to": [
+      78,
+      42
+     ],
+     "start": 1.0,
+     "secs": 2.0,
+     "then": [
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "flip": true,
+     "frame": [
+      16,
+      16
+     ]
+    },
+    {
+     "sprite": "troll_badger_sheet",
+     "at": [
+      68,
+      68
+     ],
+     "frames": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "fps": 6,
+     "to": [
+      56,
+      50
+     ],
+     "start": 1.6,
+     "secs": 1.6,
+     "then": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ]
+    }
+   ],
+   "_m2": "0.11.59",
+   "view": [
+    112,
+    63
+   ]
+  },
+  {
+   "id": "jackalopes_settled",
+   "when": "job:cj_jackalopes",
+   "ground": [
+    "ground_grass",
+    "ground_grass_alt_1",
+    "ground_grass_alt_2",
+    "ground_grass_alt_3"
+   ],
+   "light": "#e6bcd0",
+   "seconds": 6.0,
+   "line_at": 4.0,
+   "line": "fs_jackalopes_settled",
+   "things": [
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      6,
+      26
+     ]
+    },
+    {
+     "sprite": "obj_tree_oak",
+     "at": [
+      40,
+      28
+     ]
+    },
+    {
+     "sprite": "obj_tree_birch",
+     "at": [
+      74,
+      26
+     ]
+    },
+    {
+     "sprite": "obj_tree_pine",
+     "at": [
+      106,
+      28
+     ]
+    },
+    {
+     "sprite": "obj_forage_wildflowers",
+     "at": [
+      0,
+      42
+     ]
+    },
+    {
+     "sprite": "obj_forage_wildflowers",
+     "at": [
+      104,
+      52
+     ]
+    },
+    {
+     "sprite": "obj_forage_wildflowers",
+     "at": [
+      60,
+      36
+     ]
+    },
+    {
+     "sprite": "creature_jackalope",
+     "at": [
+      -32,
+      40
+     ],
+     "to": [
+      26,
+      38
+     ],
+     "start": 0.3,
+     "secs": 2.0,
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 8,
+     "then": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ]
+    },
+    {
+     "sprite": "creature_jackalope",
+     "at": [
+      -32,
+      50
+     ],
+     "to": [
+      40,
+      48
+     ],
+     "start": 0.8,
+     "secs": 2.4,
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 8,
+     "then": [
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ]
+    },
+    {
+     "sprite": "creature_jackalope",
+     "at": [
+      144,
+      44
+     ],
+     "to": [
+      86,
+      42
+     ],
+     "start": 0.6,
+     "secs": 2.2,
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 8,
+     "then": [
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ],
+     "flip": true
+    },
+    {
+     "sprite": "creature_jackalope",
+     "at": [
+      -32,
+      46
+     ],
+     "to": [
+      62,
+      46
+     ],
+     "start": 1.4,
+     "secs": 2.2,
+     "frames": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "fps": 8,
+     "then": [
+      [
+       5,
+       1
+      ]
+     ],
+     "frame": [
+      16,
+      16
+     ]
+    }
+   ],
+   "_m2": "0.11.59",
+   "view": [
+    112,
+    63
+   ]
+  }
+ ]
+}

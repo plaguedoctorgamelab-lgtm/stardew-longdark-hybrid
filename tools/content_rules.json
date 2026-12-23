@@ -3365,6 +3365,61 @@
    ]
   }
  },
+ "spoiler_first_scenes": {
+  "ground": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "light": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "line": {
+   "kinds": [
+    "string"
+   ],
+   "required": true,
+   "refers_to": "spoiler_text"
+  },
+  "line_at": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "rain": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "seconds": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "things": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "view": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  }
+ },
  "spoiler_heart_events": {
   "after_hours": {
    "kinds": [

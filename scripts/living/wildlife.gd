@@ -559,6 +559,7 @@ func record(id: String, level: String, good: bool = false) -> bool:
 	if g.pastimes != null:
 		g.pastimes.on_seen(id, level)
 	if before == "":
+		g.first.magical_first("seen:" + id)
 		_maybe_letter()
 	return better
 

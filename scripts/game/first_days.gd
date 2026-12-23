@@ -17,6 +17,7 @@ const DEFAULT_PARK := "Dusk River Park"
 const WOOD_STORE := "ranger_station_wood"
 const PINE := "fd_pine"
 const SIGN_SPOT := "fd_sign_spot"
+const SCENE_DUE := "due"
 
 var _s: WeakRef
 var on: bool = false               # this save plays the First Days opening
@@ -220,6 +221,7 @@ func on_job_added(key: String) -> void:
 
 func on_job_done(key: String) -> void:
 	var g := s()
+	magical_first("job:" + key)
 	if not on:
 		return
 	match key:
@@ -358,6 +360,37 @@ func after_night() -> void:
 	var w := _woke
 	_woke = PackedStringArray()
 	s().rest._tell_morning(w)
+
+
+# --- magical firsts (M2 piece 2) -----------------------------------------------------
+
+## Something strange happened ("seen:gord_moose", "job:cj_badgers",
+## "fact:hum_tuned"): if it has a scene that hasn't played in this game, the
+## scene is due. The game shows it when play is next free. The fact is "due"
+## until it plays, then true, so a scene still due outlives a save.
+func magical_first(what: String) -> void:
+	for r: Dictionary in s().content.rows("spoiler_first_scenes"):
+		if str(r["when"]) == what and not s().facts.has(_scene_fact(r)):
+			s().facts.put(_scene_fact(r), SCENE_DUE)
+
+
+## Takes the next scene waiting to be shown, or {}.
+func take_scene() -> Dictionary:
+	for r: Dictionary in s().content.rows("spoiler_first_scenes"):
+		if str(s().facts.value(_scene_fact(r), "")) == SCENE_DUE:
+			s().facts.put(_scene_fact(r), true)
+			return r
+	return {}
+
+
+## No scene is to come up (work done for the player, not by them).
+func skip_scenes() -> void:
+	while not take_scene().is_empty():
+		pass
+
+
+func _scene_fact(r: Dictionary) -> String:
+	return "first_scene:" + str(r["id"])
 
 
 # --- debugging -------------------------------------------------------------------------
