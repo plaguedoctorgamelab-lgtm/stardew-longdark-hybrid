@@ -51,7 +51,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 |---|---|---|---|
 | 1 | First fixes (#196, #198) | small fixes | **done** in 0.11.58, check build emailed 22 Dec |
 | 2 | Magical firsts (#193): `docs/Magical Firsts Spec.md` | 1.5 lab days (ask at 2.5) | **built** 22 Dec in 0.11.59 (1 lab day), check build emailed 22 Dec |
-| 3 | O6 Screens and coins (D7, D13, #183): `docs/O6 Screens and Coins Spec.md` | 6 lab days in two parts: O6a coins 2 (ask at 3), O6b one screen stack 4 (ask at 6) | **specced 22 Dec**, waiting for Mark's approval |
+| 3 | O6 Screens and coins (D7, D13, #183): `docs/O6 Screens and Coins Spec.md` | 6 lab days in two parts: O6a coins 2 (ask at 3), O6b one screen stack 4 (ask at 6) | **specced 22 Dec**, emailed 23 Dec, waiting for Mark's approval |
 
 ## O3 plan
 

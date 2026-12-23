@@ -12,7 +12,7 @@
 
 Looked at in 0.11.59, 22 Dec:
 
-- **Money is cut off.** The shop's price tags hide the end of the price, "you have 4750" loses its last digit, and the pack's "Funds" and "Earned" run over their frames.
+- **Money runs into its own frame**, so the last digits are hard to read: the shop's price tags, "you have 4750", and the pack's "Funds" and "Earned".
 - **Money is written three ways:** "40 gold", "10g" and a coin with a bare number. 55 lines of text say it in words.
 - **Words run past their tiles** in the clipboard's rewards and job list, and in the shop's list.
 - **Which screen is open is 21 separate yes/no flags** in `main.gd`. Every new screen has to be added to that list by hand.
