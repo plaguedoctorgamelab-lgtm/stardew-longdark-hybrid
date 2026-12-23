@@ -42,7 +42,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.62**, the four townsfolk (emailed 23 Dec), and say whether they are done.
-- **The park in spring:** approve the spec and its five questions (`docs/Park in Spring Spec.md`), 7 lab days in two parts.
+- **The park in spring** (emailed 23 Dec): approve the spec and its five questions (`docs/Park in Spring Spec.md`), 7 lab days in two parts.
 
 ## Last check build
 
