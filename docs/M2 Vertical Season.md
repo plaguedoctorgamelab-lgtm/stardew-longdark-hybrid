@@ -28,7 +28,7 @@ One season at final quality, in a slice of the park and the town, with three or 
 3. The four townsfolk are signed off by Mark.
 4. The slice's art, sound and music are final: no placeholder, and none of the old jarring tracks (#185).
 5. A campground built in year one brings its creature in year one (#196, Mark's must-fix).
-6. Money is coins (D13): O6a. (Was all of O6; Mark took the screen stack, O6b, off M2's list on 23 Dec, unless a bug needs it.)
+6. O6 is built: coins (D13, done in 0.11.60), one screen stack and one input path (D7).
 
 ## The pieces, in order
 
@@ -38,17 +38,18 @@ Each piece is specced and estimated before it starts, as in M1: the lab stops an
 |---|---|---|
 | 1 | First fixes | #196, the campground's creature. #198, what the scenic outlook shows on the map (reported 19 Dec, still to be looked at). Anything that blocks a friend's long game |
 | 2 | Magical firsts | #193, a short scene before each big magical first in the slice |
-| 3 | O6a Coins you can read | D13, with #183 (money hard to read), and reward tiles on the clipboard whose words run past the edge. O6b, one screen stack (D7), is off M2's list unless a bug needs it (Mark, 23 Dec) |
+| 3 | O6a Coins you can read | D13, with #183 (money hard to read), and reward tiles on the clipboard whose words run past the edge. O6b is piece 7 |
 | 4 | The four townsfolk | Their spring talk, scenes, favors and pictures, to "fully done". Words follow the Town Talk Spec |
 | 5 | The park in spring | The slice's look and life: what is left of Graphics Polish, repeating journal lines (#184), and the pace of a first spring |
 | 6 | One game, not two; sound | #189, the park and the town feel like two games: the lab writes a short proposal for Mark first. #185, the old tracks out, and final sound |
-| 7 | The friends' spring | A build for friends, their answers, one round of fixes, then Mark's sign-off |
+| 7 | O6b One screen stack | D7: one owner for which screen is open, one input path. Back in M2 as the piece just before the friends' spring (Mark, 23 Dec) |
+| 8 | The friends' spring | A build for friends, their answers, one round of fixes, then Mark's sign-off |
 
 ## Moved here from M1 (Mark, 22 Dec)
 
 "Move the four file splits and the numbers list into M2, done as each area gets touched." So there is no separate plan or piece for them:
 
-- **Four files over 1,500 lines** (22 Dec): `scripts/park/park.gd` 2,819, `scripts/game/jobs.gd` 2,608, `scripts/town/talking.gd` 2,170, `scripts/game/main.gd` 1,561. A piece that changes one of them splits what it touches. `main.gd` was to go with O6b and now goes with whichever piece touches it first, `talking.gd` with the townsfolk, `park.gd` with the park in spring; `jobs.gd` goes with whichever piece changes it first.
+- **Four files over 1,500 lines** (22 Dec): `scripts/park/park.gd` 2,819, `scripts/game/jobs.gd` 2,608, `scripts/town/talking.gd` 2,170, `scripts/game/main.gd` 1,561. A piece that changes one of them splits what it touches. `main.gd` goes with O6b, `talking.gd` with the townsfolk, `park.gd` with the park in spring; `jobs.gd` goes with whichever piece changes it first.
 - **Numbers in code** (634 on 22 Dec): each piece moves the numbers in the code it touches into tuning. The scan already stops the count going up. What is left at the end is the short list Mark approves.
 
 ## Saves

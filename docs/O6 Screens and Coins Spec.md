@@ -2,7 +2,7 @@
 
 **Mark, 23 Dec 2026: "Do O6a (coins you can read) with your suggested answers. Skip O6b for now: take it off M2's list unless a bug needs it. After O6a, go straight to the four townsfolk."**
 
-**O6a built 23 Dec in 0.11.60. O6b is parked:** its plan below stays for when it is wanted. Acceptance lines 1 to 4 and 10 are O6a's. Line 4 was proved by comparing the changed tables with 0.11.59's: only words differ. A job finished before 0.11.60 keeps its saved words ("40 gold").
+**O6a built 23 Dec in 0.11.60.** Mark, later on 23 Dec: "0.11.60 works ... Put O6b back into M2, as the piece just before my friends play spring." Its plan is below. Acceptance lines 1 to 4 and 10 are O6a's. Line 4 was proved by comparing the changed tables with 0.11.59's: only words differ. A job finished before 0.11.60 keeps its saved words ("40 gold").
 
 - **Pillar:** Forgiving, always. Money you can read, and keys that do the same thing on every screen.
 - **Milestone:** M2 Vertical Season, piece 3.
