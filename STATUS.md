@@ -45,8 +45,9 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Last check build
 
-- **0.11.62**, 23 Dec: the four townsfolk. Emailed to Mark 23 Dec.
-- **What to play in it:** talk to Wren, Marge, Bev and Sol every day for a week or more of spring; they shouldn't repeat themselves. Do Marge's rope favor (she asks from 1 heart). Play a heart scene and answer with X.
+- **0.11.64**, 23 Dec: the park in spring, part one. Exported and zipped; not yet emailed to Mark. It holds 0.11.62's townsfolk too.
+- **What to play in it:** a new game through Lantern Meadows. Follow where each site points, press X at the shut borders, look at the map and the fast travel list, then open the fire road. Then load an older game and check that everything it had open still is.
+- **Still to sign off from 0.11.62:** talk to Wren, Marge, Bev and Sol every day for a week or more of spring; they shouldn't repeat themselves. Do Marge's rope favor (she asks from 1 heart). Play a heart scene and answer with X.
 
 ## M2 pieces
 
@@ -58,7 +59,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 | 2 | Magical firsts (#193) | A short scene the first time something truly strange happens. `docs/Magical Firsts Spec.md` | 1.5 lab days (ask at 2.5) | done in 0.11.59 (1 lab day); Mark, 23 Dec: yes to its four questions |
 | 3 | Coins you can read (O6a, D13, #183) | Money is a coin and a clear number on every screen. `docs/O6 Screens and Coins Spec.md` | 2 lab days (ask at 3) | done in 0.11.60 (half a lab day); Mark, 23 Dec: "0.11.60 works" |
 | 4 | The four townsfolk | Wren, Marge, Bev and Sol have something new to say all spring. `docs/Four Townsfolk Spec.md` | 4.5 lab days (ask at 6.5) | done in 0.11.61 and 0.11.62, reviewed; Mark plays the check build and signs off Wren, Marge, Bev and Sol |
-| 5 | The park in spring (#184) | Regions that open one after another, sites that lead to sites, closed regions on the map; then the spring park's look and pace, and a nightly journal that doesn't repeat. `docs/Park in Spring Spec.md` | 7 lab days in two parts of 3.5 (ask at 5 each) | now: approved 23 Dec, with the suggested answers. Part 5a (the regions) is built in 0.11.64; its check build comes next, then part 5b |
+| 5 | The park in spring (#184) | Regions that open one after another, sites that lead to sites, closed regions on the map; then the spring park's look and pace, and a nightly journal that doesn't repeat. `docs/Park in Spring Spec.md` | 7 lab days in two parts of 3.5 (ask at 5 each) | now: approved 23 Dec, with the suggested answers. Part 5a (the regions) is built in 0.11.64 and its check build is exported; part 5b comes next |
 | 6 | One game, not two (#189, #185) | The park and the town feel like one game; final sound, and the old jarring music gone | to estimate | later |
 | 7 | One screen stack (O6b, D7) | Menus open, close and take keys the same way everywhere | 4 lab days (ask at 6) | later: specced, back in M2 (Mark, 23 Dec) |
 | 8 | The friends' spring | Mark and at least two friends play spring from day 1 to day 28 | to estimate | later |
@@ -66,7 +67,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 ## Now and next
 
 - **Now:** the park in spring, part one, approved 23 Dec: regions that open one after another, sites that show where to go next, a barrier with a reason on every closed border, and a map that shades what isn't open. Built as 0.11.64, reviewed and tested.
-- **Next:** the check build of part one, for Mark to play. Then part two: a journal that doesn't repeat, how the spring park looks, and its pace.
+- **Next:** Mark plays the check build of part one, 0.11.64. Then part two: a journal that doesn't repeat, how the spring park looks, and its pace.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
