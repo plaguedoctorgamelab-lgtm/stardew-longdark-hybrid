@@ -41,71 +41,32 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **The four townsfolk** (`docs/Four Townsfolk Spec.md`, 4.5 lab days): his approval, with four questions, each with a suggested answer.
+- **The four townsfolk** (`docs/Four Townsfolk Spec.md`, 4.5 lab days): his approval, with four questions, each with a suggested answer (emailed 23 Dec).
+
+## Last check build
+
+- **0.11.60**, 23 Dec: coins you can read. Mark: "0.11.60 works."
+- **What to play in it:** buy something in any shop, look at your pack, and read a job's pay on the clipboard. Every amount is a coin and a clear number, and long names stay inside their tiles.
 
 ## M2 pieces
 
 Each piece is estimated before it starts; the lab stops and asks at half again over.
 
-| # | Piece | Estimate | Status |
-|---|---|---|---|
-| 1 | First fixes (#196, #198) | small fixes | **done** in 0.11.58, check build emailed 22 Dec |
-| 2 | Magical firsts (#193): `docs/Magical Firsts Spec.md` | 1.5 lab days (ask at 2.5) | **done** in 0.11.59 (1 lab day); Mark, 23 Dec: yes to its four questions |
-| 3 | O6a Coins you can read (D13, #183): `docs/O6 Screens and Coins Spec.md` | 2 lab days (ask at 3) | **built** 23 Dec in 0.11.60 (half a lab day), **done**, Mark 23 Dec: "0.11.60 works" |
-| 4 | The four townsfolk (Wren, Marge, Bev, Sol): `docs/Four Townsfolk Spec.md` | 4.5 lab days (ask at 6.5) | next: **specced 23 Dec**, waiting for Mark's approval |
-| 5 | The park in spring (#184, Graphics Polish, pace) | to estimate | later |
-| 6 | One game, not two (#189); sound (#185) | to estimate | later |
-| 7 | O6b One screen stack (D7) | 4 lab days (ask at 6) | later: specced, back in M2 (Mark, 23 Dec) |
-| 8 | The friends' spring | to estimate | later |
-
-## O3 plan
-
-Estimate **17 lab days**, more than a week, so it is three parts, each timed on its own (stop and ask at half again over or past a week). Each piece ends with a full run that passed and a commit. **Approved by Mark 19 Dec** with the suggested answers (jobs, year and creatures flags join Facts now; today's condition syntax is D3's language; park, jobs and main stay out of O3), and **one thing he'll feel after each part** (a held bug or a tuning item), each part also ending in a check build. **O3a built 19 Dec. Lab days used: 2 of 4.5.** a1 done in 0.11.23 (one Conditions reader); a2 in 0.11.24 (one Facts store); a3 in 0.11.25 (one action language); a4 in 0.11.26 (heart events read Conditions). The thing Mark feels: #195, the packs go 24, 32, 40 (0.11.27). The check build (0.11.27, commit 7df4685) was exported and reported to Mark on 19 Dec; he played it 20 Dec (fine; packs kept). **O3b built 20 Dec. Lab days used: 3.5 of 6** (stop and ask at 9). b1 done in 0.11.28 (the interact registry, with #178 the knit cap); b2 in 0.11.29 (answers to their owners); b3 in 0.11.30 (DebugTools); b4 in 0.11.31 (ranger work part 1 to Land, TrailTravel, Crafting, Forage and Skills). The check build (0.11.31, commit d7037da) was exported and reported to Mark on 20 Dec, with the knit cap (#178) as the thing he feels. Mark played it 20 Dec: all four checks passed; go O3c with #180. **O3c built 20 Dec. Lab days used: 4 of 6.5** (stop and ask at 9.75). c1 done: first half in 0.11.32 (Signs, Sites, Finds, Surveys, Camping, Ground; #180 and #179), second half in 0.11.33 (TownVisit, Boards, Hands, ParkWork, HomeLife). c2 done in 0.11.34 (starting and loading by parts, Rest, answers registered by their owners; GameSession 1,485 lines, no function over 60, held by `check_rules.py`). c3 done in 0.11.35 (borrowed signals 349 to 0; D2 is now a fixed zero in the scans). c4 done in 0.11.36 (owner writes 97 to 0; D1 is now a fixed zero too). The check build (0.11.36, commit b158455) was exported and reported to Mark on 20 Dec, with the signs list (#180) as the thing he feels. Mark played it 20 Dec: all five checks passed; **O3 done**. He asked for O4 next if it is safe; it is, so the O4 spec and estimate come next.
-
-| Part | Pieces | Estimate | Status |
-|---|---|---|---|
-| O3a Facts, Conditions, Actions (D3) | a1 one Conditions reader; a2 one Facts store; a3 one Actions language; a4 heart events on Conditions | 4.5 lab days | **done** 19 Dec in 2 lab days (0.11.23-0.11.27); check build played by Mark 20 Dec: fine |
-| O3b GameSession's routers | b1 interact registry; b2 typed choices; b3 DebugTools; b4 ranger work part 1 (trail, crafting, foraging) | 6 lab days | **done** 20 Dec in 3.5 lab days (0.11.28-0.11.31); check build played by Mark 20 Dec: all four checks passed |
-| O3c The rest, D1 and D2 to zero | c1 ranger work part 2 (signs, sites, park, boards); c2 load and save under 1,500 lines; c3 borrowed signals 357 to 0; c4 owner writes 152 to 0 | 6.5 lab days | **started 20 Dec**; c1 done (0.11.32 with #179 and #180, 0.11.33), c2 done (0.11.34), c3 done (0.11.35), c4 done (0.11.36); **built** in 4 lab days |
-
-## O2 and O5 plan
-
-Specced 21 Dec 2026 (`docs/O2 and O5 One Place and Save v3 Spec.md`), one estimate as Mark asked: **9 lab days**, more than a week, so two parts, each timed on its own (stop and ask at half again over or past a week), each ending with a check build and one thing Mark will feel. O2 first, so version 3 is cut once with the Place in it.
-
-| Part | Pieces | Estimate | Thing Mark feels | Status |
+| # | Piece | What it is | Estimate | Status |
 |---|---|---|---|---|
-| O2 One Place (D4) | p1 the Place owner and map registry, one `travel(place, via)`; p2 every move through it, one announcement each, "place writes" at zero; p3 every reader through Place, the nine fields gone; p4 the world sweep over the registry | 4 lab days (ask at 6) | #186 the friends list sorted by friendship | **started 21 Dec**: p1 done in 0.11.48 (0.5 lab day), p2 in 0.11.49 (1.5), p3 in 0.11.50 (1), p4 in 0.11.51 (0.5): **built**; #186 done in 0.11.52, the check build: works. **Done 22 Dec in 3.5 lab days** |
-| O5 Save version 3 (D5) | s1 the v3 baseline cut once, nothing changes the world while loading; s2 old saves let go, v2 refused cleanly; s3 loading reads plainly, "load fallbacks" at zero; s4 ids checked on load, the numbered-step pattern | 5 lab days (ask at 7.5) | the fresh start: a new game at v3, never asked again | **started 22 Dec**: s1 done in 0.11.53 (1 lab day; old saves are refused from here on, and the version 2 upgrade went with it); s2 done in 0.11.54 (0.5); s3 done in 0.11.55 (0.5); s4 done in 0.11.56 (0.5): **built** in 2.5 lab days; reviewed, findings fixed in 0.11.57; check build 0.11.57 emailed 22 Dec (3 lab days used) |
-
-## O4 plan
-
-Specced 20 Dec 2026 (`docs/O4 One Conversation Pipeline Spec.md`). Estimate **12 lab days**, more than a week, so three parts like O3, each timed on its own (stop and ask at half again over or past a week), each ending with a check build and one thing Mark will feel. Builds D9, D11, D12 and finishes D3 for the town. **Approved by Mark 20 Dec** with all four suggested answers. First #197 and #199 (fixed as blockers if they block play), then O4a piece a1. Lab days used: 4 of 12 (O4a: 3 of 3.5; a1 done in 0.11.39, a2 in 0.11.40, a3 in 0.11.41; O4a built. O4b: 1 of 5; b1 done in 0.11.42).
-
-| Part | Pieces | Estimate | Thing Mark feels | Status |
-|---|---|---|---|---|
-| O4a One rule set (D9) | a1 retire the overridden talk rules' leftovers; a2 fix the half-overridden ones (T2, T13, T23, T27); a3 the talk bugs he has seen | 3.5 lab days | #200 Hester's delivery, #177 her evening scene, #181 Agnes's library line | **built**: a1 done in 0.11.39 (1.5 lab days), a2 in 0.11.40 (1 lab day), a3 in 0.11.41 (0.5 lab day); check build 0.11.41 emailed 21 Dec |
-| O4b One pipeline | b1 who is here (one reader, one plan check, one wave); b2 what can be offered (one list, one picker, one memory, one invitation system); b3 what is shown and what it changes (talk in about 3 files) | 5 lab days | the shop hours shown always match the open sign | **started**: b1 done in 0.11.42 (1 lab day; the hours match); b2 done in 0.11.43 (1 lab day); b3 done in 0.11.44 (1.5 lab days). **Built** |
-| O4c Friendship, odd things, no names in code | c1 D12 friendship; c2 D11 odd things; c3 character ids in code 46 to 0, town flags into Facts | 3.5 lab days | D12's friendship amounts, D11's witnessed odd things | **done 21 Dec** (Mark: works): c1 done in 0.11.45 (1 lab day); c2 done in 0.11.46 (0.5 lab day); c3 done in 0.11.47 (1 lab day; the scan found 71 lines, not 46). **Built, 2.5 of 3.5** |
-
-## O1 progress
-
-O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). Each piece ends with a tested commit.
-
-| # | Piece | Status |
-|---|---|---|
-| 1 | Delete the old scripts, and a guard | **done**, 0.11.15 (full run 997 passed, 0 failed) |
-| 2 | Tables from the folder | **done**, 0.11.16 (full run 999 passed, 0 failed) |
-| 3 | Content errors stop a debug boot | **done**, 0.11.17 (full run 1001 passed, 0 failed); broken references come with piece 7 |
-| 4 | Data out of code | **done**, 0.11.18 (full run 1003 passed, 0 failed; year one 0 problems) |
-| 5 | Words in code to zero | **done**, 0.11.19 (full run 1004 passed, 0 failed); the scan reads 0 |
-| 6 | The system map check | **done**, 0.11.20 (full run 1004 passed, 0 failed); failed first on the old map (43 problems) |
-| 7 | Data-check rules for the remaining tables | **done**, 0.11.21 (full run 1004 passed, 0 failed): 113 of 113 tables |
-
-**O1 is done.** All seven pieces committed (0.11.15 to 0.11.21), each after a full run that passed. The read-only review passed (its full run: 1004 passed, 0 failed). The check build is exported (0.11.21, c92fd89): it finds all 113 tables with no errors and boots cleanly. Next: Mark's check-in, then O3's spec and estimate.
+| 1 | First fixes (#196, #198) | A new campground brings its creature the next morning; the outlook and the cabin fill in the map around them | small fixes | done in 0.11.58, 22 Dec |
+| 2 | Magical firsts (#193) | A short scene the first time something truly strange happens. `docs/Magical Firsts Spec.md` | 1.5 lab days (ask at 2.5) | done in 0.11.59 (1 lab day); Mark, 23 Dec: yes to its four questions |
+| 3 | Coins you can read (O6a, D13, #183) | Money is a coin and a clear number on every screen. `docs/O6 Screens and Coins Spec.md` | 2 lab days (ask at 3) | done in 0.11.60 (half a lab day); Mark, 23 Dec: "0.11.60 works" |
+| 4 | The four townsfolk | Wren, Marge, Bev and Sol have something new to say all spring. `docs/Four Townsfolk Spec.md` | 4.5 lab days (ask at 6.5) | now: specced 23 Dec, waiting for Mark's approval |
+| 5 | The park in spring (#184) | Final art and a good pace in the spring park, and a nightly journal that doesn't repeat | to estimate | later |
+| 6 | One game, not two (#189, #185) | The park and the town feel like one game; final sound, and the old jarring music gone | to estimate | later |
+| 7 | One screen stack (O6b, D7) | Menus open, close and take keys the same way everywhere | 4 lab days (ask at 6) | later: specced, back in M2 (Mark, 23 Dec) |
+| 8 | The friends' spring | Mark and at least two friends play spring from day 1 to day 28 | to estimate | later |
 
 ## Now and next
 
-- **Now:** M2 piece 3, coins you can read (O6a), built in 0.11.60. Next: the four townsfolk.
+- **Now:** the four townsfolk are specced and wait for Mark's approval.
+- **Next:** building them, starting with new lines before old ones.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
@@ -132,7 +93,7 @@ O1 started 18 Dec 2026. **Lab days used: 4.5 of 5** (stop and ask Mark at 7.5). 
 | [x] | Automatic checks run on every change and block a broken build: tests, content checker, save test, year-one simulation, rule scans | Since 0.11.10: every commit runs the data check, the rule scans and the retired-scripts guard, and a commit that changes the game needs a full run (`tools/run_tests.py`) that passed on exactly those files (`.githooks/pre-commit`). The full run holds the tests, the save round-trip tests, the year-one simulation and the new-game smoke test. Each was shown to fail on a planted fault. Since 0.11.13 a Stop hook (`tools/stop_check.py`) blocks the lab from ending its turn while the last run failed on the files on disk; shown to block on a planted failing run |
 | [x] | Every built phase never signed off (2b, 3, 4, 5, 5b, 6, 6b, 6c, Region Development (phase one) and the Site Jobs Rework) marked done against the definition of done, or cut | Step 6, **10 of 10** signed off 18 Dec on Mark's decisions, each once its checks passed: 2b (`tests/test_m0_2b_magic.gd`); 3 (done, its tuning to the queue); 4 (`tests/test_m0_phase4.gd`: romance to dating, every station upgrade); 5 and 5b (`tests/test_m0_creatures.gd`: every creature met and settled; aurora nights and calendar events in the year-one simulation); 6, 6b, 6c, Region Development and the Site Jobs Rework (`tests/test_m0_sites.gd`: every site found and opened, which found and fixed #194; the year-one simulation) |
 | [x] | The parked specs re-ordered into the M1 list | Step 7, Mark's decisions 18 Dec, recorded in `docs/M1 Foundation.md`: the order O1, O3 (D3 first), O2, O5, O4, O6; every parked spec decided; `ROADMAP.md` retired (kept in `docs/retired/`) |
-| [x] | The status page is live and current | `tools/status/server.py`, port 8090, starts at log-on |
+| [x] | The status page is live and current | `tools/status/server.py`, port 8090. Since 23 Dec it starts at log-on, restarts itself, and is checked at the end of every lab turn |
 
 ## Queues
 
@@ -196,6 +157,8 @@ Specs in `docs/` that aren't in the Design Documents. Worked out from Mark's tag
 | Town Talk Systems Overview, Townsfolk Voice Sheets, Phase 7 Voice Guide | | Writing guides and an overview, not build specs |
 
 ## Recent changes
+
+- 23 Dec: one status page (Mark). "How it's coming along" moved into port 8090 with the road, the pieces, now and next, what waits on Mark, the last check build and build health above it; the tracker's `/dev` now sends you there. A keeper restarts it if it stops, and the Stop hook checks it is up and current. It had been down since some time after 18 Dec: nothing restarted it.
 
 - 23 Dec: Mark: "0.11.60 works", yes to the four 0.11.59 questions, O6b back into M2 just before the friends' spring, and one status page, merged and kept alive. The region map and list went to him the same day. The four townsfolk specced: measured, each repeats 9 to 13 times in a spring of daily visits.
 

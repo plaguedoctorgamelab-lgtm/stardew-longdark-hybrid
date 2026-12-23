@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strange Ranger: how it's coming along</title>
+<meta name="status" content="%STATUS%">
+<style>
+  :root {
+    --paper: #fbf6e9; --card: #fffdf7; --ink: #3a2c28; --soft: #7a6a5e; --line: #e6dccb;
+    --pine: #28614a; --leaf: #388e4c; --gold: #e9b949; --coral: #e8735f; --sky: #4e8cbe; --wood: #9d663e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); }
+  header { background: var(--pine); color: #fdf6e3; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+  header .ver { font-size: 15px; opacity: .9; }
+  header a { color: #ffe9a8; text-decoration: none; } header .ver { margin-right: auto; }
+  header a:hover { text-decoration: underline; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--soft); margin: 28px 0 10px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .card b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--soft); margin-bottom: 4px; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 120px; }
+  .stat .n { font-size: 24px; font-weight: 700; color: var(--pine); }
+  .stat .l { font-size: 12px; color: var(--soft); }
+  /* the road */
+  .track { display: flex; }
+  .stop { flex: 1; text-align: center; position: relative; }
+  .stop + .stop::before { content: ""; position: absolute; top: 24px; right: 50%; width: 100%; height: 4px; background: var(--line); }
+  .stop.done + .stop::before { background: var(--leaf); }
+  .node { position: relative; z-index: 1; width: 52px; height: 52px; line-height: 44px; margin: 0 auto 6px; border-radius: 50%; font-weight: 700; background: var(--card); color: var(--soft); border: 4px solid var(--line); }
+  .stop.done .node { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .stop.now .node { background: var(--gold); border-color: var(--wood); color: var(--ink); }
+  .lbl { font-weight: 700; line-height: 1.2; padding: 0 4px; } .mark { font-size: 12px; color: var(--soft); white-space: nowrap; }
+  .now > .mark { color: var(--wood); font-weight: 700; }
+  .open { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-top: 16px; padding: 12px 16px; }
+  .open h3 { margin: 0 0 6px; font-size: 16px; }
+  .pieces { list-style: none; margin: 0; padding: 0; }
+  .pieces li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 6px; border-top: 1px solid var(--line); }
+  .pieces li > div { flex: 1; } .pieces b { display: block; } .pieces div span { color: var(--soft); font-size: 14px; }
+  .pieces li.now { background: #fdf0cc; }
+  .tick { flex: none; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: var(--line); font-size: 13px; font-weight: 700; }
+  li.done .tick { background: var(--leaf); color: #fff; } li.now .tick { background: var(--gold); }
+  .nownext { background: var(--pine); color: #fdf6e3; border-radius: 10px; padding: 10px 16px; margin-top: 12px; }
+  .nownext span { margin-right: 14px; }
+  .card ul { margin: 0; padding-left: 18px; } .card li b { display: inline; font-size: inherit; text-transform: none; letter-spacing: 0; color: inherit; margin: 0; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; }
+  .green { background: var(--leaf); } .amber { background: var(--gold); } .red { background: #c63d32; } .run { margin: 3px 0; }
+  @media (max-width: 600px) { .track { flex-wrap: wrap; row-gap: 14px; } .stop { flex: 0 0 33.3%; } .stop::before { display: none; } }
+  /* builds per day */
+  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+  .bar { flex: 1; background: var(--leaf); border-radius: 4px 4px 0 0; min-height: 3px; position: relative; }
+  .bar:hover { background: var(--pine); }
+  .bar span { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--soft); }
+  .days { display: flex; gap: 6px; font-size: 11px; color: var(--soft); margin-top: 4px; }
+  .days div { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; }
+  /* screenshots */
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .shots a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #222; }
+  .shots img { width: 100%; display: block; image-rendering: pixelated; }
+  .shots .cap { font-size: 12px; color: var(--soft); padding: 4px 2px; background: var(--paper); }
+  /* history */
+  .day { margin: 18px 0 6px; font-weight: 700; color: var(--wood); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; }
+  summary { cursor: pointer; padding: 8px 12px; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+  summary::-webkit-details-marker { display: none; }
+  summary .vb { font-weight: 700; color: #fff; background: var(--pine); border-radius: 6px; padding: 1px 8px; font-size: 13px; white-space: nowrap; }
+  summary .t { flex: 1; }
+  details[open] summary { border-bottom: 1px solid var(--line); }
+  .body { padding: 8px 14px 10px; font-size: 14px; }
+  .body p { margin: 4px 0; }
+  .body ul { margin: 4px 0; padding-left: 20px; }
+  .body li { margin: 2px 0; }
+  code { background: #efe7d6; border-radius: 4px; padding: 0 4px; font-size: 13px; }
+  .foot { color: var(--soft); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Strange Ranger: how it's coming along</h1>
+  <span class="ver" id="ver"></span>
+  <a id="to-tracker" href="#">Tracker and download &rarr;</a> <a id="to-wiki" href="#">Ranger Wiki &rarr;</a>
+</header>
+<main>
+  <div id="top"><!--TOP--></div>
+
+  <h2>So far</h2>
+  <div class="stats" id="stats"></div>
+
+  <h2>Builds each day</h2>
+  <div class="chart"><div class="bars" id="bars"></div><div class="days" id="days"></div></div>
+
+  <h2 id="shots-title">Latest screenshots</h2>
+  <div class="shots" id="shots"></div>
+
+  <h2>Every version</h2>
+  <div id="history"></div>
+
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function md(lines) {
+  // The README's bullets and paragraphs, simply.
+  let out = "", inList = false;
+  for (const raw of lines) {
+    const m = raw.match(/^(\s*)[-*] (.*)/);
+    if (m) {
+      if (!inList) { out += "<ul>"; inList = true; }
+      out += "<li>" + inline(m[2]) + "</li>";
+    } else if (raw.startsWith("|")) {
+      continue;
+    } else {
+      if (inList) { out += "</ul>"; inList = false; }
+      out += "<p>" + inline(raw.trim()) + "</p>";
+    }
+  }
+  return out + (inList ? "</ul>" : "");
+}
+
+function title(h) {
+  if (h.title) return h.title;
+  const first = h.lines.find(l => l.trim());
+  return first ? first.replace(/^[-*]\s*/, "").replace(/\*\*/g, "").slice(0, 110) : "";
+}
+
+let first = true;   // the page came with its top drawn already
+function render(d) {
+  $("ver").textContent = "version " + d.version + (d.build && d.build.version ? "  ·  play test build " + d.build.version : "");
+  if (!first) $("top").innerHTML = d.top;
+  first = false;
+
+  const hist = d.history || [];
+  const dates = [];
+  const per = {};
+  for (const h of hist.slice().reverse()) {
+    if (!(h.date in per)) { per[h.date] = 0; dates.push(h.date); }
+    per[h.date]++;
+  }
+  $("stats").innerHTML = [
+    [hist.length, "versions"], [dates.length, "days of building"], [d.phases_done, "phases done"],
+    [hist.length ? hist[hist.length - 1].date.replace(/ \d{4}$/, "") : "", "first build"],
+  ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+  const most = Math.max(1, ...Object.values(per));
+  $("bars").innerHTML = dates.map(dt => `<div class="bar" title="${esc(dt)}: ${per[dt]} versions" style="height:${(per[dt] / most) * 100}%"><span>${per[dt]}</span></div>`).join("");
+  $("days").innerHTML = dates.map(dt => `<div>${esc(dt.replace(/ November| December| \d{4}/g, m => m.trim().startsWith("N") ? " Nov" : m.trim().startsWith("D") ? " Dec" : ""))}</div>`).join("");
+
+  const sh = d.shots || {files: []};
+  $("shots-title").textContent = sh.folder ? "Latest screenshots (" + sh.folder.replace(/_shots$/, "") + ")" : "Latest screenshots";
+  $("shots").innerHTML = sh.files.map(f => `<a href="/devshots/${sh.folder}/${f}" target="_blank"><img loading="lazy" src="/devshots/${sh.folder}/${f}" alt="${esc(f)}"><div class="cap">${esc(f.replace(/\.png$/, "").replace(/^s\w+?_\d+_/, "").replace(/_/g, " "))}</div></a>`).join("");
+
+  const open = new Set([...document.querySelectorAll("details[open]")].map(x => x.dataset.v));
+  let html = "", lastDay = "";
+  hist.forEach((h, i) => {
+    if (h.date !== lastDay) { html += `<div class="day">${esc(h.date)}</div>`; lastDay = h.date; }
+    const isOpen = open.has(h.version) || (open.size === 0 && i === 0);
+    html += `<details data-v="${esc(h.version)}"${isOpen ? " open" : ""}><summary><span class="vb">${esc(h.version)}</span><span class="t">${inline(title(h))}</span></summary><div class="body">${md(h.lines)}</div></details>`;
+  });
+  $("history").innerHTML = html;
+  $("foot").textContent = "Read " + new Date().toLocaleString([], {dateStyle: "medium", timeStyle: "short"}) + ". This page checks for changes every minute.";
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/dev", {cache: "no-store"});
+    render(await r.json());
+  } catch (e) {
+    $("foot").textContent = "Couldn't reach the status page: " + e;
+  }
+}
+$("to-tracker").href = location.protocol + "//" + location.hostname + ":8080/";
+$("to-wiki").href = location.protocol + "//" + location.hostname + ":8080/wiki/";
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

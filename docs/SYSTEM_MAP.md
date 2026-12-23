@@ -188,7 +188,7 @@ The talk work is spread over 13 files. Rows 59-73 are that cluster. ROADMAP O4 p
 | 92 | **Tests** *Machinery.* | `tools/run_tests.py`: self-test → data check → bake check → ring check → area walls → rule scans (`check_rules.py`) → retired scripts (`check_retired_scripts.py`) → system map (`check_system_map.py`) → stop hook (`stop_check.py`) → wiki → Godot import → `tests/run_tests.gd`. Commits: `.githooks/pre-commit` runs `commit_check.py`. | `tests/test_*.gd` + `tests/bot/`; `tests/known_noise.txt` (patterns ignored); `tests/rule_baseline.json` | About 23 minutes. Writes `tracker_data/last_test_run.json`. |
 | 93 | **Player bot** *Machinery.* | `tests/bot/` (`test_golden_path`, `test_styles`, on demand) | | `python tools/run_tests.py golden` |
 | 94 | **Tracker** *Machinery.* | `tools/tracker/server.py` via `start_tracker.bat` (port 8080) | `tracker_data/items.json`, `shots/`, `reports/` | By hand (sandbox off). |
-| 95 | **Status page** *Machinery.* | `tools/status/server.py` (port 8090, read-only; `--check` on every commit and stop) | `STATUS.md`, `tracker_data/last_test_run.json` | At log-on. |
+| 95 | **Status page** *Machinery.* The one page Mark reads: where the game stands, and every version. | `tools/status/server.py`, `tools/status/page.html` (port 8090, read-only; `--check` on every commit and stop, `--live` on every stop) | `STATUS.md`, `README.md`, the old plan (phases done), build screenshots, `tracker_data/last_test_run.json`, `last_year_sim.json` | At log-on; its keeper restarts it. |
 | 96 | **Play-test export** *Machinery.* | Godot `--export-debug` with `export_presets.cfg` (untracked) | → `export/StrangeRanger.exe`, `.zip`, `build_info.json` | By hand. |
 
 ## Who listens to what (signal summary)

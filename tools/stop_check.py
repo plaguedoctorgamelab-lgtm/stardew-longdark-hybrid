@@ -12,7 +12,9 @@ the game files on disk (the fingerprint tools/commit_check.py uses):
 
 First of all it checks that STATUS.md still draws the status page (tools/status/server.py,
 check(); Mark, 18 Dec): if it doesn't, the stop is blocked with what is wrong, so the page
-can't break silently.
+can't break silently. Then it checks that the page is up, kept up and shows the latest files
+(ensure_live(); Mark, 23 Dec). A page that is down is started again, and the lab is told; the stop
+is blocked only when it can't be put right.
 
 It never runs the tests itself (a full run is about 25 minutes). It blocks once per stop: when
 Claude Code says a Stop hook already blocked this stop (stop_hook_active), it lets it go, so the
@@ -32,9 +34,10 @@ sys.path.insert(0, os.path.join(TOOLS, "status"))
 import server as status_page  # noqa: E402
 
 
-def decide(hook_input, last_run, current, status_problems=()):
+def decide(hook_input, last_run, current, status_problems=(), page=((), ())):
     """The hook's answer as a dict (empty = say nothing). last_run is the record or None;
-    status_problems is what status_page.check() found in STATUS.md."""
+    status_problems is what status_page.check() found in STATUS.md; page is what
+    status_page.ensure_live() found wrong with the running page, and what is still wrong."""
     if hook_input.get("stop_hook_active"):
         return {}
     if status_problems:
@@ -42,6 +45,20 @@ def decide(hook_input, last_run, current, status_problems=()):
                 "reason": "STATUS.md no longer draws the status page properly: %s. Fix STATUS.md "
                           "(python -I tools/status/server.py --check) before ending the turn."
                           % "; ".join(status_problems)}
+    was, left = page
+    if left:
+        return {"decision": "block",
+                "reason": "The status page is not right and could not be put right: %s. Fixing it comes first "
+                          "(python -I tools/status/server.py --live; tracker_data/status_page.log)." % "; ".join(left)}
+    out = tests_verdict(last_run, current)
+    if was and "decision" not in out:
+        told = "Stop check: the status page was wrong (%s) and has been put right." % "; ".join(was)
+        out = {"systemMessage": " ".join([told] + [out[k] for k in ("systemMessage",) if k in out])}
+    return out
+
+
+def tests_verdict(last_run, current):
+    """What the last test run says about ending the turn now."""
     if not last_run:
         return {}
     tested = last_run.get("fingerprint") or ""
@@ -79,7 +96,7 @@ def main():
         hook_input = json.loads(raw) if raw.strip() else {}
         with open(status_page.STATUS, encoding="utf-8") as f:
             problems = status_page.check(f.read())
-        out = decide(hook_input, read_last_run(commit_check.LAST_RUN), commit_check.fingerprint(), problems)
+        out = decide(hook_input, read_last_run(commit_check.LAST_RUN), commit_check.fingerprint(), problems, status_page.ensure_live())
     except Exception as e:  # never trap the lab
         out = {"systemMessage": "Stop check could not run: %s" % e}
     if out:
@@ -104,9 +121,16 @@ def self_test():
         ("a broken status page blocks", {}, passed, fp, lambda o: o.get("decision") == "block" and "road" in o["reason"], ["the road is empty"]),
         ("a broken status page, second stop goes", {"stop_hook_active": True}, passed, fp, lambda o: o == {}, ["the road is empty"]),
     ]
+    page_down = (["the page does not answer"], ["the page does not answer"])
+    page_back = (["the page does not answer"], [])
+    cases = [c + (((), ()),) for c in cases] + [
+        ("a page that stays down blocks", {}, passed, fp, lambda o: o.get("decision") == "block" and "does not answer" in o["reason"], (), page_down),
+        ("a page put right is told", {}, passed, fp, lambda o: "decision" not in o and "put right" in o.get("systemMessage", ""), (), page_back),
+        ("a page put right hides no failing tests", {}, failed, fp, lambda o: o.get("decision") == "block" and "test_a.gd" in o["reason"], (), page_back),
+    ]
     bad = 0
-    for name, hin, rec, cur, ok, sp in cases:
-        out = decide(hin, rec, cur, sp)
+    for name, hin, rec, cur, ok, sp, page in cases:
+        out = decide(hin, rec, cur, sp, page)
         if not ok(out):
             bad += 1
             print("stop_check self-test FAILED: %s -> %s" % (name, out))
@@ -124,7 +148,9 @@ def self_test():
         if read_last_run(p) is not None or read_last_run(os.path.join(d, "none.json")) is not None:
             bad += 1
             print("stop_check self-test FAILED: an unreadable record should read as None")
-    print("stop_check self-test: %d of %d passed" % (len(cases) + 2 - bad, len(cases) + 2))
+    if status_page.self_test():   # the page itself, on a spare port
+        bad += 1
+    print("stop_check self-test: %d of %d passed" % (len(cases) + 3 - bad, len(cases) + 3))
     return 1 if bad else 0
 
 
