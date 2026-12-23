@@ -41,7 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-Nothing. **Mark, 22 Dec, on the M2 proposal:** "M2 approved, with your suggested answers to all six questions, and one change to the order: move the magical-first scenes (#193) up to piece 2, before O6 ... Start the first fixes." **Done:** the first fixes in 0.11.58. **Resume here:** the check build of 0.11.58, then the spec and estimate for #193. To tell him: O6 need not come first; the campground's creature no longer waits to be sketched, which his Phase 5b spec asked for.
+**His play of the check build 0.11.58** (emailed 22 Dec), and two questions with suggested answers: (1) the campground's creature no longer waits to be sketched, which his Phase 5b spec asked for: yes; (2) the five places #198 marks on the map are the right ones: yes. **Resume here:** his answers; the spec and estimate for #193 are next. Earlier: **Mark, 22 Dec, on the M2 proposal:** "M2 approved, with your suggested answers to all six questions, and one change to the order: move the magical-first scenes (#193) up to piece 2, before O6 ... Start the first fixes." **Done:** the first fixes in 0.11.58.
 
 ## O3 plan
 
