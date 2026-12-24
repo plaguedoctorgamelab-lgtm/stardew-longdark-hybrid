@@ -42,7 +42,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.66** (emailed 23 Dec; 0.11.65 plus his answers and art): the park in spring, both parts, and the four townsfolk. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
-- **Approve** piece 6, one game not two (`docs/One Game Spec.md`): 4 lab days, five questions with suggested answers.
+- **Approve** piece 6, one game not two (`docs/One Game Spec.md`, emailed 23 Dec): 4 lab days, five questions with suggested answers.
 
 ## Last check build
 
