@@ -49,7 +49,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Last check build
 
-- **0.11.69**, 24 Dec: Mark's sound notes. It holds everything since 0.11.62 too.
+- **0.11.69**, 24 Dec: Mark's sound notes. Emailed to Mark 24 Dec with the polish pass spec and six questions. It holds everything since 0.11.62 too.
 - **What to look at in it:** the two sliders in Options, and the music as a new game's first morning begins.
 - **Still to look at from 0.11.68:** walk from grass to trail to the town's cobbles, and indoors. Use the axe, shovel and hammer, pick a plant, go through the gate and a door, open the clipboard, buy something, finish a job. Stand still by the river, in the rain, and at night. Then turn Sound off in Options.
 - **Still to look at from 0.11.67:** walk out of the gate into town with the pet along, by day and at night; go into a shop and out; open the map in town and press X.
