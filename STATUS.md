@@ -41,12 +41,12 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Play 0.11.67**: part 6a, and everything still to sign off in the list below. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
+- **Play 0.11.67** (emailed 24 Dec): part 6a, and everything still to sign off in the list below. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
 - **Make the sounds** in Sound Request 1 (`docs/audio/sound_request_01.md`), a few at a time as he can: footsteps and birds first, then `park_night`.
 
 ## Last check build
 
-- **0.11.67**, 23 Dec: one game, not two, part 6a. Not yet emailed. It holds 0.11.66 (Mark's answers and Art Request 47), the park in spring part two (0.11.65, emailed 23 Dec), part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
+- **0.11.67**, 23 Dec: one game, not two, part 6a. Emailed to Mark 24 Dec with Sound Request 1, no questions. It holds 0.11.66 (Mark's answers and Art Request 47), the park in spring part two (0.11.65, emailed 23 Dec), part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
 - **What to look at in it:** walk out of the gate into town with the pet along, by day and at night; go into a shop and out; open the map in town and press X.
 - **Still to look at from 0.11.66:** the green trees, the cart trail, the high water at the east border, and the Bird Blind done in three days.
 - **Still to sign off from 0.11.65:** write in the journal every evening for a week or two of spring; no line should come back. The park should feel just as before: visitors, litter, staff and the Chief's letters.
