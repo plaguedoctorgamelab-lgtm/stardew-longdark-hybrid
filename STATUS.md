@@ -41,11 +41,11 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Play 0.11.66** (0.11.65, emailed 23 Dec, plus his answers and art): the park in spring, both parts, and the four townsfolk. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
+- **Play 0.11.66** (emailed 23 Dec; 0.11.65 plus his answers and art): the park in spring, both parts, and the four townsfolk. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
 
 ## Last check build
 
-- **0.11.66**, 23 Dec: Mark's answers and Art Request 47. Built and zipped, not emailed yet. It holds the park in spring part two (0.11.65, emailed 23 Dec), part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
+- **0.11.66**, 23 Dec: Mark's answers and Art Request 47. Emailed to Mark 23 Dec, no questions. It holds the park in spring part two (0.11.65, emailed 23 Dec), part one (0.11.64, emailed 23 Dec) and 0.11.62's townsfolk too.
 - **What to look at in it:** the green trees, the cart trail, the high water at the east border, and the Bird Blind done in three days.
 - **Still to sign off from 0.11.65:** write in the journal every evening for a week or two of spring; no line should come back. The park should feel just as before: visitors, litter, staff and the Chief's letters.
 - **Still to sign off from 0.11.64:** a new game through Lantern Meadows, following where each site points, the shut borders, the map and the fast travel list; then an older game, with everything it had open still open.
