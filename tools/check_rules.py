@@ -249,6 +249,8 @@ TALKING = os.path.join(ROOT, "scripts", "town", "talking.gd")
 PARK = [os.path.join(ROOT, "scripts", "park", f) for f in ("park.gd", "park_visitors.gd", "park_office.gd")]
 SESSION_MAX_LINES = 1500
 SESSION_MAX_FUNC = 60
+MAIN = os.path.join(ROOT, "scripts", "game", "main.gd")   # the screen host, split in O6b
+MAIN_MAX_LINES = 1300
 
 
 def func_lengths(text):
@@ -305,16 +307,16 @@ def money_words():
     return out
 
 
-def session_size(path=SESSION):
+def session_size(path=SESSION, most=SESSION_MAX_LINES):
     """What breaks the limits on a split file (GameSession since O3c, the Talk
-    owner since M2's four townsfolk): too many lines, or a long function."""
+    owner since M2's four townsfolk, main.gd since O6b): too many lines, or a long function."""
     name = os.path.basename(path)
     with open(path, encoding="utf-8") as f:
         text = f.read()
     problems = []
     n = text.count("\n") + (0 if text.endswith("\n") else 1)
-    if n >= SESSION_MAX_LINES:
-        problems.append("%s is %d lines (under %d)" % (name, n, SESSION_MAX_LINES))
+    if n >= most:
+        problems.append("%s is %d lines (under %d)" % (name, n, most))
     for fn, at, size in func_lengths(text):
         if size > SESSION_MAX_FUNC:
             problems.append("%s() at %s:%d is %d lines (at most %d)" % (fn, name, at, size, SESSION_MAX_FUNC))
@@ -412,7 +414,7 @@ def main():
     if named:
         print("rule scans FAILED: a load falls back when a save has no such key (D5: read d[\"key\"]; the save system refuses a save without it, and new_game sets its own values):\n  " + "\n  ".join(named[:10]))
         return 1
-    size = [p for f in [SESSION, TALKING] + PARK for p in session_size(f)]
+    size = [p for f in [SESSION, TALKING] + PARK for p in session_size(f)] + session_size(MAIN, MAIN_MAX_LINES)
     if size:
         print("rule scans FAILED: a split file is over its limits:\n  " + "\n  ".join(size))
         return 1

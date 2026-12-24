@@ -57,8 +57,8 @@ func _run() -> void:
 		while main.menu_open() and guard < 30:
 			guard += 1
 			if main.dialog.visible:
-				main._close_dialog(true)
-				main._close_dialog(true)
+				main.dialog.answer(true)
+				main.dialog.answer(true)
 			elif main.choice_screen.visible:
 				var ids: Array = main.choice_screen._ids
 				var pick := ""

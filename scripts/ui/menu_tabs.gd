@@ -74,6 +74,14 @@ func _notification(what: int) -> void:
 		queue_redraw()
 
 
+## Shows over the page that is up ("" none).
+func follow(page: String) -> void:
+	if page == "":
+		visible = false
+	else:
+		show_over(page, Sheet.FRAME.position + Vector2(24, 4))
+
+
 ## Shows the patches over a page whose top-left corner is `at`.
 func show_over(id: String, at: Vector2) -> void:
 	position = (at - Vector2(-8, size.y - 8)).round()

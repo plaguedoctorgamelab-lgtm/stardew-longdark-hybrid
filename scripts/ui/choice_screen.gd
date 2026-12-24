@@ -241,7 +241,7 @@ func highlighted_id() -> String:
 
 ## Keys in a talk list: move the highlight; X or Enter picks it. Returns
 ## true when the key was used.
-func handle_talk_key(event: InputEvent) -> bool:
+func handle(event: InputEvent) -> bool:
 	if person == "" or _buttons.is_empty():
 		return false
 	if event.is_action_pressed("move_up") or event.is_action_pressed("move_left"):
@@ -294,6 +294,11 @@ func is_station() -> bool:
 func refresh() -> void:
 	if visible and is_station():
 		_fill(session.crafting.recipe_options(kind))
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["backpack", "cancel"]
 
 
 func close() -> void:

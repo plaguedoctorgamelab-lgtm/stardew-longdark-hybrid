@@ -172,15 +172,10 @@ func test_the_town_is_on_the_parks_map(t: TestCase) -> void:
 	t.equal(s.travel.travel_options(), [], "no walking off down a trail from town")
 	m.switch_maps()
 	t.check(m.town_plan.visible, "and back")
-	# X closes a finished job's card, and the map opens on what changed in
-	# that same frame: the same X must not turn it over to the town's plan.
-	Input.action_press("interact")
-	m.open_flourish([], "")
-	m._x_pressed()
-	t.check(not m.town_plan.visible, "the X that opened it leaves it on the park")
-	m._opened_at = -1
-	m._x_pressed()
-	t.check(m.town_plan.visible, "the next X switches")
-	Input.action_release("interact")
+	var x := InputEventAction.new()
+	x.action = "interact"
+	x.pressed = true
+	t.check(m.handle(x) and not m.town_plan.visible, "X turns to the park's map")
+	t.check(m.handle(x) and m.town_plan.visible, "and X again to the town's plan")
 	m.close()
 	m.free()

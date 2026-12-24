@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.70 (24 December 2026): one screen stack (M2 piece 7, O6b)
+
+- **Every screen closes the same way**: Esc, or the key that opened it. Esc closes only the one on top. The backpack and the map also close with N, a chest with the X that opened it.
+- **A key pressed over a menu does nothing in the park.** Before, one or two could slip through to the world.
+- **Esc closes a long note at once**; X still turns its pages. On a card with a text box, one Esc closes it, not two.
+- In a shop and the catalog, Q turns the tabs or the place orders go. The labels said E too, but E has always closed the sheet.
+- The pause menu says what is true: the game saves when you sleep, and when you quit.
+- **Under the hood:** `screen_stack.gd` is the one owner of which screen is open (D7), and every key goes down one path. The talk box and the pause menu have files of their own, and `main.gd` is down from 1,553 lines to under 1,000; `check_rules.py` now holds it under 1,300. Five rules that sat in screens moved to the systems that own them: when the pet is offered, how fast a pastime passes, what a shop or the catalog will sell and for how much, a full pack, and what closing a journal page does. Saves are as they were.
+
 ### 0.11.69 (24 December 2026): sound sliders, and places for the next sounds
 
 Mark's notes on 0.11.68.

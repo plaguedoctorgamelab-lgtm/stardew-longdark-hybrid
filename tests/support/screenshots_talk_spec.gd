@@ -30,8 +30,8 @@ func _read_all() -> void:
 	var guard := 0
 	while main.dialog.visible and guard < 40:
 		guard += 1
-		main._close_dialog(true)
-		main._close_dialog(true)
+		main.dialog.answer(true)
+		main.dialog.answer(true)
 		for i in 3:
 			await process_frame
 

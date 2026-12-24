@@ -556,7 +556,7 @@
   },
   {
    "id": "ui_pause_note",
-   "text": "The game saves only when you sleep. Quitting loses anything since then.",
+   "text": "The game saves when you sleep, and when you quit.",
    "placeholder": true
   },
   {

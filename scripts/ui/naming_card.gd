@@ -133,7 +133,5 @@ func _cancel() -> void:
 	finished.emit(false)
 
 
-func handle(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") or (event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_ESCAPE):
-		_cancel()
-		get_viewport().set_input_as_handled()
+func back() -> void:
+	_cancel()

@@ -276,6 +276,29 @@
     "spot_reach_tiles": 4
   },
   "look": {
+    "door_fade_seconds": [
+      0.08,
+      0.35
+    ],
+    "glow_margin_px": 80,
+    "region_sign": {
+      "name_at_share": 0.44,
+      "name": {
+        "font": 12,
+        "outline": 3,
+        "tall": 14
+      },
+      "under": {
+        "font": 7,
+        "outline": 2,
+        "tall": 10
+      }
+    },
+    "region_sign_seconds": [
+      0.6,
+      2.4,
+      0.8
+    ],
     "shadow_alpha": 0.25,
     "shadow_width_share": 0.75,
     "shadow_height_share": 0.3,
@@ -298,7 +321,8 @@
         "saw": 3,
         "shovel": 3,
         "hammer": 3,
-        "fell": 5
+        "fell": 5,
+        "other": 3
       },
       "chips": 6,
       "chip_seconds": 0.45,
@@ -764,6 +788,10 @@
   },
   "ui": {
     "options_row_px": {
+      "tips": [
+        0,
+        110
+      ],
       "flag": [
         110,
         40
@@ -773,7 +801,8 @@
         60
       ]
     },
-    "hover_tip_days": 7
+    "hover_tip_days": 7,
+    "hover_look_seconds": 0.1
   },
   "jobs": {
     "notice_radius_tiles": 4,

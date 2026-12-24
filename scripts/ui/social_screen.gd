@@ -421,6 +421,10 @@ func _draw_calendar() -> void:
 
 ## Keys while the sheet is open. True when the key was used.
 func handle(event: InputEvent) -> bool:
+	# The People page and calendar: Q and E turn between them.
+	if event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
+		turn()
+		return true
 	if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
 		if page != "people" or _rows.is_empty():
 			return true
@@ -431,3 +435,13 @@ func handle(event: InputEvent) -> bool:
 		refresh()
 		return true
 	return false
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["social", "cancel"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "people"

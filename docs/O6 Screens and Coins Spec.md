@@ -32,6 +32,8 @@ Looked at in 0.11.59, 22 Dec:
 
 ## O6b: One screen stack (4 lab days, ask at 6)
 
+**Built 24 Dec in 0.11.70**, as planned below. One thing found on the way: E was written on two stamps (a shop's tabs, and where the catalog sends things) but has always closed those sheets first, so the labels now say Q.
+
 | Piece | What changes | Estimate |
 |---|---|---|
 | b1 The stack | One owner knows which screens are open and which is on top. The clock's pause, held messages and "is a menu open" all ask it. The 21 flags go | 1.5 |

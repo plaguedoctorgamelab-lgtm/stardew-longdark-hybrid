@@ -15,6 +15,7 @@ extends RefCounted
 
 signal started
 signal finished(line: String)
+signal drifted(line: String)     # a line that drifts by meanwhile
 
 const PLACES: Array[String] = ["home", "shelter", "porch", "water", "view", "meadow", "outdoors", "town", "garden", "camp", "ice", "bath", "gate_fire"]
 const WATER: Array[String] = ["lake", "shallows", "deep_water", "ice"]
@@ -45,6 +46,7 @@ var moments: Array = []             # today's small moments: {cat, args}
 var entries: Array = []             # the journal: {day, lines}
 var written_day: int = -1
 var taught: Dictionary = {}         # person -> true: their recipe is learned
+var _wait: float = 0.0           # seconds of play since the last step
 var _offer: Array = []              # tonight's offered lines, kept while the page is open
 var prefer_book: String = ""        # the book picked up to read (C with it in hand)
 var intro_told: bool = false        # the T tip has been shown (tracker #83)
@@ -306,6 +308,7 @@ func begin(id: String, minutes: int) -> bool:
 	active = {"id": id, "place": place, "left": maxi(10, minutes), "done": 0, "vignette": "vig_" + vig,
 		"touch": str(touches.get(vig, {"cat_lap": "fire", "cat_play": "tail", "slow_morning": "steam", "slow_morning_cat": "steam"}.get(vig, ""))), "drift": drift, "since": 0, "book": book_to_read() if id == "read" else "", "day": g.clock.absolute_day()}
 	active.merge(extra)
+	_wait = 0.0
 	started.emit()
 	return true
 
@@ -322,6 +325,7 @@ func begin_meal(place: String) -> bool:
 	var drift := "eat_" + place
 	active = {"id": "eat_out", "place": "town", "left": maxi(10, int(w("eat_out_minutes"))), "done": 0, "vignette": "vig_" + vig,
 		"touch": str(EAT_TOUCH.get(vig, "steam")), "drift": drift, "since": 0, "book": "", "day": g.clock.absolute_day(), "eatery": place}
+	_wait = 0.0
 	started.emit()
 	return true
 
@@ -354,6 +358,20 @@ func meal_picture(place: String) -> String:
 
 func is_active() -> bool:
 	return not active.is_empty()
+
+
+## Real seconds go by while a pastime is under way: its steps come at the
+## pace in tuning (O6b: the pace is here, the vignette only draws it).
+func run(delta: float) -> void:
+	if active.is_empty():
+		return
+	_wait += delta
+	var per := tuning.num("pastimes.seconds_per_step")
+	while _wait >= per and is_active():
+		_wait -= per
+		var line := tick()
+		if line != "":
+			drifted.emit(line)
 
 
 ## One step of passing time (ten minutes). Returns a drift line now and

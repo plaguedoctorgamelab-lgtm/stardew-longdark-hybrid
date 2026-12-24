@@ -40,7 +40,7 @@ func _run() -> void:
 	for i in 600:
 		await process_frame
 		if main.dialog.visible:
-			main._close_dialog(true)
+			main.dialog.answer(true)
 		if s.place.building() != "" and i % 60 == 0:
 			print("after: in_town=", s.place.in_town(), " inside='", s.place.town_room(), "' location='", s.place.building(), "' clock ", s.clock.time_text())
 	# Walk about: out of the station.

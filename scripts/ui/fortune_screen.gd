@@ -115,3 +115,12 @@ func _draw() -> void:
 		var r := Rect2(Vector2(cx - sz.x * w / 2.0, 44), Vector2(sz.x * w, sz.y)).abs()
 		draw_rect(Rect2(r.position + Vector2(2, 3), r.size), Color(0, 0, 0, 0.35))
 		draw_texture_rect(tex, Rect2(r.position.round(), r.size.round()), false)
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["interact", "confirm", "cancel", "use_item"]
+
+
+func back() -> void:
+	try_close()

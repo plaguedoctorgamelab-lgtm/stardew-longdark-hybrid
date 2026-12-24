@@ -196,8 +196,8 @@ func _wire(b: Button, i: int, is_pack: bool) -> void:
 	b.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 			var inv := _inv(is_pack)
-			if inv != null and inv.split(i) < 0 and int(inv.slot(i).get("count", 0)) > 1:
-				session.tell(session.content.text("msg_backpack_full"))
+			if inv != null:
+				session.hands.split_stack(inv, i)
 			refresh())
 	b.mouse_entered.connect(_on_hover.bind(i, is_pack))
 	b.mouse_exited.connect(_idle_strip)
@@ -590,10 +590,7 @@ func _on_slot(i: int, is_pack: bool) -> void:
 	if is_pack:
 		session.backpack.move_slot_to(i, other)
 	else:
-		var before := other.slot(i).duplicate()
-		other.move_slot_to(i, session.backpack)
-		if not before.is_empty() and other.slot(i).get("count", 0) == before["count"]:
-			session.tell(session.content.text("msg_backpack_full"))
+		session.hands.take_from_store(other, i)
 	refresh()
 
 
@@ -728,3 +725,13 @@ func _draw_gear_wall() -> void:
 			draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), KitStyle.WOOD_DARK)
 	if session.wardrobe.spare.is_empty():
 		draw_string(ThemeDB.fallback_font, Vector2(WALL_X + 4, y + 30), session.content.text("ui_gear_spare_none"), HORIZONTAL_ALIGNMENT_LEFT, WALL_W - 6, 6, Color(KitStyle.TEXT_DARK, 0.7))
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["backpack", "character", "cancel"] if other == null else ["backpack", "character", "cancel", "interact"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "backpack" if other == null else ""

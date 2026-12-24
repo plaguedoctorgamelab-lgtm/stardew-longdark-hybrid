@@ -262,28 +262,27 @@ func _pick(t: String, at: Vector2, w: float, on: bool, action: Callable) -> Butt
 	return b
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
-		return
-	if event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		match step:
-			"name":
-				visible = false
-				cancelled.emit()
-			"mode":
-				_go("name")
-			"life":
-				_go("mode")
-		return
-	if step == "mode":
-		if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") or event.is_action_pressed("move_left") or event.is_action_pressed("move_right"):
-			mode = "job" if mode == "full" else "full"
-			_build()
-			get_viewport().set_input_as_handled()
-		elif event.is_action_pressed("ui_accept"):
-			get_viewport().set_input_as_handled()
+func handle(event: InputEvent) -> bool:
+	if step == "mode" and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") or event.is_action_pressed("move_left") or event.is_action_pressed("move_right")):
+		mode = "job" if mode == "full" else "full"
+		_build()
+		return true
+	if event.is_action_pressed("ui_accept"):
+		if step == "mode":
 			choose_mode(mode)
-	elif step == "life" and event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		_finish()
+		elif step == "life":
+			_finish()
+		return true
+	return false
+
+
+## Esc: back a step.
+func back() -> void:
+	match step:
+		"name":
+			visible = false
+			cancelled.emit()
+		"mode":
+			_go("name")
+		"life":
+			_go("mode")

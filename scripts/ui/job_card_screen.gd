@@ -256,3 +256,12 @@ func try_close() -> bool:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
 		try_close()
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["interact", "confirm", "cancel", "use_item"]
+
+
+func back() -> void:
+	try_close()

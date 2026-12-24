@@ -840,3 +840,19 @@ func take_pending_site() -> String:
 	var site := _pending_site
 	_pending_site = ""
 	return site
+
+
+# --- the pack and a chest (O6b: the screen says which slot, this says no) ---------------
+
+## One slot of a chest into the pack, or as much as fits.
+func take_from_store(store: Inventory, i: int) -> void:
+	var before := int(store.slot(i).get("count", 0))
+	store.move_slot_to(i, g.backpack)
+	if before > 0 and int(store.slot(i).get("count", 0)) == before:
+		g.tell(content.text("msg_backpack_full"))
+
+
+## Half of a stack to an empty slot beside it.
+func split_stack(inv: Inventory, i: int) -> void:
+	if inv.split(i) < 0 and int(inv.slot(i).get("count", 0)) > 1:
+		g.tell(content.text("msg_backpack_full"))

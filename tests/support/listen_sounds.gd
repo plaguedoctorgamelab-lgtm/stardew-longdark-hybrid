@@ -76,12 +76,12 @@ func _run(main: Node) -> void:
 	await _level("sound off, music off", 1.0)
 	Settings.values["sound"] = 0.75
 	Settings.values["music"] = 0.75
-	main.open_options()
+	main.pause_menu.open_options()
 	for i in 5:
 		await process_frame
 	DirAccess.make_dir_recursive_absolute("user://screenshots")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("user://screenshots/listen_options.png")
-	main.close_options()
+	main.pause_menu.close_options()
 	main.town_view.visible = true
 	quit()

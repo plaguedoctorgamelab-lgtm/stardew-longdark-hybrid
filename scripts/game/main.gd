@@ -25,12 +25,6 @@ var make_sheet: MakeSheet   # crafting, the workbench and cooking on the clipboa
 var shop_sheet: ShopSheet   # a shop on the clipboard (0.7.19)
 var debug_panel: DebugPanel
 var report_box: ReportBox            # F9 in debug builds: a report onto the tracker
-var dialog: Panel
-var dialog_label: Label
-var dialog_face: TextureRect   # the speaker's portrait in the talk box (Phase 4)
-var dialog_hearts: Control     # the speaker's row of hearts, top right (Talking and Favors)
-var _talk_person: String = ""  # whose hearts the talk box shows
-var _talk_before: int = 0      # their hearts before this talk: a heart filling is told as it closes
 var title_screen: TitleScreen
 var sign_in: SignInSheet                 # 0.9.4: the ranger signs in after New Game
 var region_sign: Control                 # 0.9.4: the region walked into
@@ -38,7 +32,6 @@ var _region_label: Label
 var _region_sub: Label
 var _after_sign_in: Callable
 var title_note: Label
-var pause_menu: Panel
 var book_screen: BookScreen
 var social_screen: SocialScreen
 var guide_screen: GuideScreen   # the field guide (Phase 5a), on G
@@ -56,18 +49,12 @@ var job_card: JobCardScreen
 var job_note: JobNote
 var first_scene: FirstSceneScreen   # a magical first's scene (M2 piece 2)
 var up_next := UpNext.new()     # what comes up by itself when play is free
-var pinned_button: Button
-var unlocks_button: Button
-var fullscreen_button: Button
 var music: Music
 var sounds: Sounds
+var stack := ScreenStack.new()   # which screens are open, and where keys go (O6b)
+var dialog: TalkBox           # the talk box
+var pause_menu: PauseMenu     # and Options in it
 var hint_overlay: HintOverlay
-var options_panel: Panel
-var tips_button: Button
-var _dialog_kind: String = ""
-var _dialog_pages: Array[String] = []   # what a long note still has to show
-var dialog_name: Label          # Dialog Rework: the speaker's name, over their line
-var _typing: float = -1.0       # characters shown so far while a talk line types out (-1: done)
 var balloons: BalloonLayer      # Dialog Rework: quick lines over heads, out in the world
 var _hover_wait: float = 0.0
 var _hover_forage: Vector2i = Vector2i(-1, -1)   # forage under the mouse, in reach (tracker #8)
@@ -92,7 +79,25 @@ func _ready() -> void:
 	sounds = Sounds.new()
 	add_child(sounds)
 	sounds.setup(session)
+	_build_views()
+	_build_hud()
+	_build_menus()
+	lens = LensView.new()
+	hud.root.add_child(lens)
+	hud.root.move_child(lens, 0)
+	lens.setup(session)
+	_hear_the_world()
+	_hear_the_talk()
+	_hear_the_lists()
+	_dress_ranger()
+	_show_title()
+
+
+## The world's own picture: the park, the rooms, the town and the camera.
+func _build_views() -> void:
 	ranger = RangerSprite.new()
+	ranger.bob_delay = session.tuning.num("look.polish.idle_bob_delay")
+	ranger.bob_period = session.tuning.num("look.polish.idle_bob_period")
 	world = _make_world_viewport()
 	world_view = WorldView.new()
 	world.add_child(world_view)
@@ -114,18 +119,15 @@ func _ready() -> void:
 	effects = ScreenEffects.new()
 	world.add_child(effects)
 	effects.setup(session)
+
+
+func _build_hud() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.setup(session, ui_theme)
 	job_note = JobNote.new()
 	hud.root.add_child(job_note)
 	job_note.setup(session)
-	_build_menus()
-	sounds.follow_pages([inventory_screen, map_screen, clipboard, social_screen, guide_screen, journal, book_screen, make_sheet, shop_sheet, choice_screen, pause_menu, options_panel])
-	lens = LensView.new()
-	hud.root.add_child(lens)
-	hud.root.move_child(lens, 0)
-	lens.setup(session)
 	hud.face_clicked.connect(func() -> void:
 		if not menu_open():
 			journal.open_checkin())
@@ -133,39 +135,19 @@ func _ready() -> void:
 		if not menu_open():
 			clipboard.open(key))
 
+
+## What the views and the HUD follow in the game.
+func _hear_the_world() -> void:
 	session.place.place_changed.connect(func(from: Dictionary, to: Dictionary, via: String) -> void:
 		if from["map"] != to["map"] or via in Place.CARRIED:
 			show_place())
 	session.room_redrawn.connect(show_place)
+	session.region_entered.connect(_show_region_sign)
 	session.clothes_changed.connect(_dress_ranger)
-	_dress_ranger()
-	session.townsperson_spoke.connect(func(talk: Dictionary) -> void:
-		var person := str(talk.get("person", ""))
-		_face(person, str(talk.get("mood", "neutral")))
-		# Talking and Favors spec: the talk box shows the name and the same
-		# row of drawn hearts as the People page, never words or numbers.
-		_talk_person = ""
-		for c in dialog_hearts.get_children():
-			c.queue_free()
-		var with_hearts := true
-		if bool(talk.get("paw", false)):
-			_talk_hearts_row(Hearts.row_of(int(talk["hearts"]), 0, 10, 6))
-		elif session.content.has("townsfolk", person) and not bool(talk.get("no_hearts", false)):
-			_talk_hearts_row(Hearts.row(session, person, 6))
-			_talk_person = person
-			_talk_before = int(talk.get("hearts_before", session.town.hearts(person)))
-		else:
-			with_hearts = false
-		dialog_name.text = str(talk["name"])
-		_show_dialog("talk", str(talk["text"]))
-		dialog_hearts.visible = with_hearts)
-	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.waved.connect(func() -> void: ranger.wave())
 	session.pickup_toast.connect(func(item: String, n: int) -> void:
 		var label := session.hands.item_label(item)
 		hud.show_toast(str(session.content.row("items", item)["icon"]), "+%d  %s" % [n, label if label != "" else session.content.item_name(item)]))
-	session.radio_heard.connect(func(lines: PackedStringArray) -> void: _show_dialog("radio", "\n".join(lines)))
-	session.confirm_requested.connect(func(kind: String, text: String) -> void: _show_dialog(kind, text))
 	session.structures.changed.connect(func(id: String) -> void:
 		if interior_view.visible:
 			# Decorating changes the station's furniture: build the room again.
@@ -173,53 +155,40 @@ func _ready() -> void:
 				interior_view.show_room(id, ranger)
 			else:
 				interior_view.refresh())
-	scene_player = ScenePlayer.new()
-	add_child(scene_player)
-	scene_player.setup(session)
-	session.scene_started.connect(_start_scene)
-	scene_player.line.connect(func(person: String, mood: String, text: String) -> void:
-		_face(person, mood)
-		var head := ""
-		if person != "" and session.content.has("townsfolk", person):
-			head = str(session.content.row("townsfolk", person)["name"]) + "\n\n"
-		_show_dialog("scene", head + text))
-	scene_player.choose.connect(func(title: String, options: Array) -> void: choice_screen.open(scene_player.choice_kind(), title, options))
+	# A tool landed: the ranger holds still a few frames (hit-stop).
+	session.tool_landed.connect(func(tool: String, _t: Vector2i, kind: String) -> void:
+		var frames: Dictionary = session.tuning.value("look.polish.hitstop_frames")
+		ranger.freeze(int(frames.get("fell" if kind == "fell" else tool, frames["other"]))))
+	session.crafting.backpack_grew.connect(func() -> void:
+		hud.rebuild_slots()
+		inventory_screen.rebuild_slots())
+
+
+## What is said, asked or told: the talk box, and a heart event's scene.
+func _hear_the_talk() -> void:
+	session.townsperson_spoke.connect(dialog.say)
+	session.confirm_requested.connect(dialog.ask)
+	session.radio_heard.connect(func(lines: PackedStringArray) -> void: dialog.open("radio", "\n".join(lines)))
+	session.rest.collapsed.connect(func(text: String) -> void: dialog.open("notice", text))
+	session.note_read.connect(func(text: String) -> void: dialog.open("notice", text))
 	session.fortune_read.connect(func(r: Dictionary) -> void: fortune_screen.open(r))
-	session.rest.collapsed.connect(func(text: String) -> void: _show_dialog("notice", text))
-	session.note_read.connect(func(text: String) -> void: _show_dialog("notice", text))
+	session.scene_started.connect(_start_scene)
+	scene_player.line.connect(dialog.say_scene)
+	scene_player.choose.connect(func(title: String, options: Array) -> void: choice_screen.open(scene_player.choice_kind(), title, options))
+	dialog.scene_read.connect(scene_player.advance)
+
+
+## The sheets and lists the game opens, and what is picked from them.
+func _hear_the_lists() -> void:
+	session.storage_opened.connect(func(title: String, inv: Inventory) -> void: inventory_screen.open(inv, title))
 	session.workbench_opened.connect(func() -> void: make_sheet.open("workbench"))
 	session.cooking_opened.connect(func() -> void: make_sheet.open("fire"))
 	session.choice_requested.connect(func(kind: String, title: String, options: Array) -> void: choice_screen.open(kind, title, options))
-	session.list_requested.connect(func(kind: String, title: String, options: Array) -> void:
-		if kind.begins_with("shop:"):
-			choice_screen.visible = false
-			shop_sheet.open(kind.substr(5))
-		elif kind == "catalog":
-			choice_screen.visible = false
-			shop_sheet.open("catalog")
-		else:
-			choice_screen.reopen(kind, title, options))
-	choice_screen.chosen.connect(func(kind: String, option_id: String) -> void:
-		if kind.begins_with("scene:"):
-			choice_screen.visible = false
-			scene_player.pick_id(option_id)
-			return
-		if choice_screen.STATIONS.has(kind):
-			session.crafting.choose_recipe(option_id)
-			choice_screen.refresh()
-		elif kind in ["catalog", "staff", "books", "fstall", "home"] or kind.begins_with("assign:") or kind.begins_with("shop:") or kind.begins_with("buy:") or kind.begins_with("sell:"):
-			var nxt := session.answer_list(kind, option_id)
-			if nxt == "close":
-				choice_screen.visible = false
-			elif nxt.begins_with("shop:"):
-				choice_screen.visible = false
-				shop_sheet.open(nxt.substr(5))
-			elif nxt != "":
-				choice_screen.reopen(nxt, session.list_title(nxt), session.list_options(nxt))
-			elif choice_screen.visible:
-				choice_screen.reopen(kind, session.list_title(kind), session.list_options(kind))
-		else:
-			session.answer_choice(kind, option_id))
+	session.list_requested.connect(_open_list)
+	choice_screen.chosen.connect(_on_chosen)
+	shop_sheet.handed_on.connect(func(nxt: String) -> void:
+		if nxt != "" and nxt != "close":
+			_open_list(nxt, session.list_title(nxt), session.list_options(nxt)))
 	session.backpack.changed.connect(func() -> void:
 		choice_screen.refresh()
 		make_sheet.refresh()
@@ -227,16 +196,35 @@ func _ready() -> void:
 	session.surveys.survey_finished.connect(func() -> void:
 		if not menu_open():
 			map_screen.open())
-	# A tool landed: the ranger holds still a few frames (hit-stop).
-	session.tool_landed.connect(func(tool: String, _t: Vector2i, kind: String) -> void:
-		var frames: Dictionary = session.tuning.value("look.polish.hitstop_frames")
-		ranger.freeze(int(frames.get("fell" if kind == "fell" else tool, 3))))
-	ranger.bob_delay = session.tuning.num("look.polish.idle_bob_delay")
-	ranger.bob_period = session.tuning.num("look.polish.idle_bob_period")
-	session.crafting.backpack_grew.connect(func() -> void:
-		hud.rebuild_slots()
-		inventory_screen.rebuild_slots())
-	_show_title()
+
+
+## A list to pick from: a shop or the catalog on its sheet, any other as rows.
+func _open_list(kind: String, title: String, options: Array) -> void:
+	if kind.begins_with("shop:") or kind == "catalog":
+		choice_screen.visible = false
+		shop_sheet.open(kind.trim_prefix("shop:"))
+	else:
+		choice_screen.reopen(kind, title, options)
+
+
+## Something was picked. A list shows what comes next, or itself again;
+## anything else goes to whoever asked.
+func _on_chosen(kind: String, option_id: String) -> void:
+	if kind.begins_with("scene:"):
+		choice_screen.visible = false
+		scene_player.pick_id(option_id)
+	elif choice_screen.STATIONS.has(kind):
+		session.crafting.choose_recipe(option_id)
+		choice_screen.refresh()
+	elif session.lists.handles(kind):
+		var nxt := session.answer_list(kind, option_id)
+		if nxt == "close":
+			choice_screen.visible = false
+		elif nxt != "" or choice_screen.visible:
+			var to := nxt if nxt != "" else kind
+			_open_list(to, session.list_title(to), session.list_options(to))
+	else:
+		session.answer_choice(kind, option_id)
 
 
 ## What X does at the thing under the mouse, for the HUD's hover hint. Looked
@@ -245,7 +233,7 @@ func _update_world_hint(delta: float) -> void:
 	_hover_wait -= delta
 	if _hover_wait > 0.0:
 		return
-	_hover_wait = 0.1
+	_hover_wait = session.tuning.num("ui.hover_look_seconds")
 	if menu_open():
 		hud.world_hint = ""
 		_hover_forage = Vector2i(-1, -1)
@@ -300,80 +288,102 @@ func _build_menus() -> void:
 	add_child(menus)
 	var root := Control.new()
 	root.theme = ui_theme
-	root.size = Vector2(480, 270)
+	root.size = Vector2(VIEW)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menus.add_child(root)
+	scene_player = ScenePlayer.new()
+	add_child(scene_player)
+	scene_player.setup(session)
+	stack.hold = scene_player.active
+	_build_region_sign(root)
+	_build_sheets(root)
+	_build_first_days(root)
+	_build_cards(root)
+	_build_talk(root)
+	_build_debug(root)
+	_build_title(root)
+	pause_menu = PauseMenu.new()
+	_put(root, pause_menu).setup(session)
+	pause_menu.left.connect(_leave)
+	pause_menu.sound_changed.connect(sounds.try_out)
+	report_box = ReportBox.new()   # last: a report (F9) is over everything
+	_put(root, report_box).setup(session)
+	report_box.finished.connect(func(t: String) -> void:
+		if t != "":
+			session.tell(t))
+	sounds.follow_pages([inventory_screen, map_screen, clipboard, social_screen, guide_screen, journal, book_screen, make_sheet, shop_sheet, choice_screen, pause_menu.menu, pause_menu.options])
+
+
+## A screen on the menus' layer, over those before it, known to the stack.
+func _put(root: Control, screen: Control) -> Control:
+	root.add_child(screen)
+	stack.add(screen)
+	return screen
+
+
+## The game menu's pages, the lists and the shop.
+func _build_sheets(root: Control) -> void:
 	inventory_screen = InventoryScreen.new()
-	root.add_child(inventory_screen)
-	inventory_screen.setup(session)
+	_put(root, inventory_screen).setup(session)
 	map_screen = MapScreen.new()
-	root.add_child(map_screen)
-	map_screen.setup(session)
+	_put(root, map_screen).setup(session)
 	choice_screen = ChoiceScreen.new()
-	root.add_child(choice_screen)
-	choice_screen.setup(session)
+	_put(root, choice_screen).setup(session)
 	make_sheet = MakeSheet.new()
-	root.add_child(make_sheet)
-	make_sheet.setup(session)
+	_put(root, make_sheet).setup(session)
 	shop_sheet = ShopSheet.new()
-	root.add_child(shop_sheet)
-	shop_sheet.setup(session)
-	shop_sheet.handed_on.connect(func(nxt: String) -> void:
-		if nxt == "catalog":
-			shop_sheet.open("catalog")
-		elif nxt != "" and nxt != "close":
-			choice_screen.reopen(nxt, session.list_title(nxt), session.list_options(nxt)))
+	_put(root, shop_sheet).setup(session)
 	book_screen = BookScreen.new()
-	root.add_child(book_screen)
-	book_screen.setup(session)
+	_put(root, book_screen).setup(session)
 	social_screen = SocialScreen.new()
-	root.add_child(social_screen)
-	social_screen.setup(session)
+	_put(root, social_screen).setup(session)
 	guide_screen = GuideScreen.new()
-	root.add_child(guide_screen)
-	guide_screen.setup(session)
+	_put(root, guide_screen).setup(session)
 	journal = JournalScreen.new()
-	root.add_child(journal)
-	journal.setup(session)
+	_put(root, journal).setup(session)
 	vignette = VignetteScreen.new()
-	root.add_child(vignette)
-	vignette.setup(session)
+	_put(root, vignette).setup(session)
 	session.pastimes.started.connect(func() -> void: vignette.open())
+	session.pastimes.drifted.connect(vignette.show_line)
 	session.pastimes.finished.connect(vignette.note_line)
 	vignette.closed.connect(func(line: String) -> void:
 		if line != "":
 			session.tell(line))
 	session.rest.evening_journal.connect(func() -> void: journal.open_evening())
-	# First Days (0.10.25): the carving card, the first night, the quiet card.
+	social_screen.friends_asked.connect(func(person: String) -> void:
+		social_screen.close()
+		session.home_life.ask_just_friends(person))
+
+
+## First Days (0.10.25): the carving card, the first night, the quiet card.
+func _build_first_days(root: Control) -> void:
 	naming_card = NamingCard.new()
-	root.add_child(naming_card)
-	naming_card.setup(session)
+	_put(root, naming_card).setup(session)
 	session.first.naming_requested.connect(func() -> void:
 		if make_sheet.visible:
 			make_sheet.close()
 		naming_card.open())
 	naming_card.finished.connect(func(_carved: bool) -> void: world_view.refresh_park_sign())
 	night_screen = FirstNightScreen.new()
-	root.add_child(night_screen)
-	night_screen.setup(session)
+	_put(root, night_screen).setup(session)
 	session.first.night_due.connect(func() -> void: night_screen.open())
 	night_screen.closed.connect(func() -> void:
 		world_view.refresh_park_sign()
 		session.first.after_night())
 	quiet_card = QuietCard.new()
-	root.add_child(quiet_card)
-	quiet_card.setup()
+	_put(root, quiet_card).setup()
 	session.first.picture_shown.connect(func(pic: String, text: String) -> void: quiet_card.open("", PackedStringArray([text]), pic, ""))
+
+
+## The jobs' clipboard and cards, a magical first, the page tabs over them.
+func _build_cards(root: Control) -> void:
 	clipboard = ClipboardScreen.new()
-	root.add_child(clipboard)
-	clipboard.setup(session)
+	_put(root, clipboard).setup(session)
 	clipboard.show_on_map.connect(func(p: Vector2, text: String) -> void: map_screen.open_at(p, text))
 	job_card = JobCardScreen.new()
-	root.add_child(job_card)
-	job_card.setup(session)
+	_put(root, job_card).setup(session)
 	first_scene = FirstSceneScreen.new()
-	root.add_child(first_scene)
-	first_scene.setup(session)
+	_put(root, first_scene).setup(session)
 	up_next.setup(session, first_scene, journal, job_card, map_screen)
 	menu_tabs = MenuTabs.new()
 	root.add_child(menu_tabs)
@@ -381,75 +391,47 @@ func _build_menus() -> void:
 	menu_tabs.chosen.connect(open_tab)
 	inventory_screen.want_tab.connect(open_tab)
 	fortune_screen = FortuneScreen.new()
-	root.add_child(fortune_screen)
-	fortune_screen.setup(session)
-	social_screen.friends_asked.connect(func(person: String) -> void:
-		social_screen.close()
-		session.home_life.ask_just_friends(person))
+	_put(root, fortune_screen).setup(session)
+
+
+func _build_talk(root: Control) -> void:
 	balloons = BalloonLayer.new()
 	root.add_child(balloons)
-	dialog = Panel.new()
-	dialog.size = Vector2(320, 70)
-	dialog.position = Vector2(80, 90)
-	dialog.visible = false
-	root.add_child(dialog)
-	KitStyle.frame(dialog)
-	dialog_label = Label.new()
-	dialog_label.position = Vector2(8, 6)
-	dialog_label.size = Vector2(304, 58)
-	dialog_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	dialog.add_child(dialog_label)
-	dialog_face = TextureRect.new()
-	dialog_face.position = Vector2(6, 6)
-	dialog_face.size = Vector2(64, 64)
-	dialog_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	dialog_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	dialog_face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	dialog_face.visible = false
-	dialog.add_child(dialog_face)
-	dialog_name = Label.new()
-	dialog_name.visible = false
-	dialog.add_child(dialog_name)
-	dialog_hearts = Control.new()
-	dialog_hearts.visible = false
-	dialog_hearts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dialog.add_child(dialog_hearts)
+	dialog = TalkBox.new()
+	_put(root, dialog).setup(session, choice_screen)
+
+
+func _build_debug(root: Control) -> void:
+	# F1's panel is not a screen: the game runs on beside it.
 	debug_panel = DebugPanel.new()
 	root.add_child(debug_panel)
 	debug_panel.setup(session)
 	debug_panel.on_teleport = func() -> void:
 		show_place()
 		world_view.reset_chunks()
-	report_box = ReportBox.new()
-	root.add_child(report_box)
-	report_box.setup(session)
-	report_box.finished.connect(func(t: String) -> void:
-		if t != "":
-			session.tell(t))
+
+
+## The title and the sign-in sheet after New Game (0.9.4).
+func _build_title(root: Control) -> void:
 	# The title sign names the park played last (First Days).
 	var last := SaveSystem.latest()
 	if last != "":
 		session.content.globals["park"] = SaveSystem.peek_park(last, FirstDays.DEFAULT_PARK)
 	title_screen = TitleScreen.new()
-	root.add_child(title_screen)
-	var title_actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
+	var actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
 	# Playtest builds also offer a start with the first sites open.
 	if OS.is_debug_build():
-		title_actions.append(["ui_playtest_start", _start_playtest])
-	title_actions.append(["ui_quit", func() -> void: get_tree().quit()])
-	title_screen.setup(session.content, version_text(), title_actions)
+		actions.append(["ui_playtest_start", _start_playtest])
+	actions.append(["ui_quit", func() -> void: get_tree().quit()])
+	_put(root, title_screen).setup(session.content, version_text(), actions)
 	title_note = title_screen.note
 	sign_in = SignInSheet.new()
-	root.add_child(sign_in)
-	sign_in.setup(session.content)
+	_put(root, sign_in).setup(session.content)
 	sign_in.signed.connect(func(n: String) -> void:
 		session.set_ranger_name(n)
 		session.wellbeing.sign_in(sign_in.mode, sign_in.day_off, sign_in.season)
 		_after_sign_in.call())
 	sign_in.cancelled.connect(func() -> void: title_screen.visible = true)
-	_build_region_sign(root)
-	session.region_entered.connect(_show_region_sign)
-	_build_pause_menu(root)
 
 
 var _fade: ColorRect
@@ -466,18 +448,15 @@ func _fade_up() -> void:
 		_fade = ColorRect.new()
 		_fade.color = Color.BLACK
 		_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_fade.size = Vector2(480, 270)
+		_fade.size = Vector2(VIEW)
 		layer.add_child(_fade)
 	if _fade_tween != null:
 		_fade_tween.kill()
 	_fade.modulate.a = 1.0
 	_fade_tween = create_tween()
-	_fade_tween.tween_interval(FADE_HOLD)
-	_fade_tween.tween_property(_fade, "modulate:a", 0.0, FADE_SECONDS)
-
-
-const FADE_HOLD := 0.08
-const FADE_SECONDS := 0.35
+	var times: Array = session.tuning.value("look.door_fade_seconds")   # black, then fading up
+	_fade_tween.tween_interval(times[0])
+	_fade_tween.tween_property(_fade, "modulate:a", 0.0, times[1])
 
 
 ## The build's version, kept in project.godot (application/config/version).
@@ -489,89 +468,9 @@ func version_text() -> String:
 	return session.content.text("ui_version", {"v": version()})
 
 
-## Escape opens this when no other screen is open: resume, or quit.
-func _build_pause_menu(root: Control) -> void:
-	pause_menu = Panel.new()
-	pause_menu.visible = false
-	root.add_child(pause_menu)
-	var box := VBoxContainer.new()
-	box.position = Vector2(8, 6)
-	box.add_theme_constant_override("separation", 4)
-	pause_menu.add_child(box)
-	var t := Label.new()
-	t.text = session.content.text("ui_paused")
-	box.add_child(t)
-	box.add_child(_button_column([["ui_resume", close_pause], ["ui_options", open_options], ["ui_quit_title", _quit_to_title], ["ui_quit_game", func() -> void:
-		_save_on_quit()
-		get_tree().quit()]]))
-	var note := Label.new()
-	note.text = session.content.text("ui_pause_note")
-	note.custom_minimum_size = Vector2(144, 0)
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	note.modulate = Color(1, 1, 1, 0.8)
-	box.add_child(note)
-	box.reset_size()
-	pause_menu.size = box.get_combined_minimum_size() + Vector2(16, 12)
-	pause_menu.position = ((Vector2(VIEW) - pause_menu.size) / 2.0).round()
-	KitStyle.frame(pause_menu)
-	_build_options(root)
-
-
-## The Options screen, from the pause menu: the player's own settings, kept
-## for every game (Settings). For now, when the hover tips show (tracker #7).
-func _build_options(root: Control) -> void:
-	options_panel = Panel.new()
-	options_panel.visible = false
-	root.add_child(options_panel)
-	var box := VBoxContainer.new()
-	box.position = Vector2(8, 6)
-	box.add_theme_constant_override("separation", 5)
-	options_panel.add_child(box)
-	var trow := HBoxContainer.new()
-	trow.add_theme_constant_override("separation", 4)
-	box.add_child(trow)
-	var gear := KitStyle.tab_icon("options")
-	if gear != null:
-		gear.custom_minimum_size = Vector2(12, 12)
-		trow.add_child(gear)
-	var t := Label.new()
-	t.text = session.content.text("ui_options_title")
-	trow.add_child(t)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	var l := Label.new()
-	l.text = session.content.text("ui_options_hover_tips")
-	row.add_child(l)
-	tips_button = Button.new()
-	tips_button.focus_mode = Control.FOCUS_NONE
-	tips_button.custom_minimum_size = Vector2(110, 0)
-	tips_button.pressed.connect(func() -> void:
-		Settings.next_hover_tips()
-		_show_tips_choice())
-	row.add_child(tips_button)
-	var note := Label.new()
-	note.text = session.content.text("ui_options_hover_note", {"n": session.tuning.integer("ui.hover_tip_days")})
-	note.custom_minimum_size = Vector2(220, 0)
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	note.modulate = Color(1, 1, 1, 0.8)
-	box.add_child(note)
-	pinned_button = _toggle_row(box, "ui_options_pinned", "show_pinned_job")
-	unlocks_button = _toggle_row(box, "ui_options_unlock_map", "show_unlocks_on_map")
-	_toggle_row(box, "ui_options_motion", "motion")
-	_toggle_row(box, "ui_options_weather_effects", "weather_effects")
-	fullscreen_button = _toggle_row(box, "ui_options_fullscreen", "fullscreen", Settings.apply_window)
-	var loud := HBoxContainer.new()
-	loud.add_theme_constant_override("separation", 6)
-	box.add_child(loud)
-	_loudness_row(loud, "ui_options_music", "music")
-	_loudness_row(loud, "ui_options_sound", "sound")
-	box.add_child(_button_column([["ui_back", close_options]]))
-	_show_tips_choice()
-	box.reset_size()
-	options_panel.size = box.get_combined_minimum_size() + Vector2(16, 12)
-	options_panel.position = ((Vector2(VIEW) - options_panel.size) / 2.0).round()
-	KitStyle.frame(options_panel)
+## Whether a light at this spot on the screen could be seen, glow and all.
+func _glow_shows(at: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, Vector2(VIEW)).grow(session.tuning.num("look.glow_margin_px")).has_point(at)
 
 
 ## Warm light at night (Art Request 16): outdoors, each open building's
@@ -585,7 +484,7 @@ func _night_glows() -> Array[Vector4]:
 	if session.place.in_town() and not session.place.in_town_room():
 		for at: Vector2 in town_view.lamps:
 			var sp := xf * at
-			if sp.x < -80 or sp.y < -80 or sp.x > VIEW.x + 80 or sp.y > VIEW.y + 80:
+			if not _glow_shows(sp):
 				continue
 			out.append(Vector4(sp.x, sp.y, t.num("town_look.lamp_glow_tiles") * TILE, t.num("town_look.lamp_glow_strength")))
 		return out
@@ -603,103 +502,16 @@ func _night_glows() -> Array[Vector4]:
 		if not session.structures.is_open(id) and id != "ranger_station":
 			continue
 		var at := xf * ((session.door_front(id) + Vector2(0, -1.0)) * TILE)
-		if at.x < -80 or at.y < -80 or at.x > VIEW.x + 80 or at.y > VIEW.y + 80:
+		if not _glow_shows(at):
 			continue
 		out.append(Vector4(at.x, at.y, t.num("light.building_glow_tiles") * TILE, t.num("light.building_glow_strength")))
 	# Gate Campground: the fire, the tents lit from inside, the lanterns.
 	for gl: Array in session.gate_camp.glows():
 		var at := xf * ((gl[0] as Vector2) * TILE)
-		if at.x < -80 or at.y < -80 or at.x > VIEW.x + 80 or at.y > VIEW.y + 80:
+		if not _glow_shows(at):
 			continue
 		out.append(Vector4(at.x, at.y, float(gl[1]) * TILE, float(gl[2])))
 	return out
-
-
-## A loudness on the Options screen: "music" or "sound", a slider from off
-## to loud. The music follows the slider; a sound plays as it is let go.
-func _loudness_row(box: BoxContainer, label_id: String, key: String) -> void:
-	var wide: Array = session.tuning.value("ui.options_row_px.loudness")   # the label, the slider
-	var row := _labelled_row(box, label_id, wide[0])
-	var bar := HSlider.new()
-	bar.max_value = 1.0
-	bar.step = session.tuning.num("audio.slider_step")
-	bar.focus_mode = Control.FOCUS_NONE
-	bar.custom_minimum_size = Vector2(wide[1], 0)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bar.value = Settings.loudness(key)
-	bar.value_changed.connect(func(share: float) -> void: Settings.set_loudness(key, share))
-	if key == "sound":
-		bar.drag_ended.connect(func(_moved: bool) -> void: sounds.try_out())
-	row.add_child(bar)
-
-
-## An on/off setting on the Options screen.
-func _toggle_row(box: VBoxContainer, label_id: String, key: String, then: Callable = Callable()) -> Button:
-	var b := _options_row(box, label_id, session.content.text("ui_on" if Settings.flag(key) else "ui_off"))
-	b.pressed.connect(func() -> void:
-		b.text = session.content.text("ui_on" if Settings.toggle(key) else "ui_off")
-		if then.is_valid():
-			then.call())
-	return b
-
-
-## A label and its button on the Options screen.
-func _options_row(box: BoxContainer, label_id: String, text: String, size: String = "flag") -> Button:
-	var wide: Array = session.tuning.value("ui.options_row_px." + size)   # the label, the button
-	var row := _labelled_row(box, label_id, wide[0])
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(wide[1], 0)
-	b.text = text
-	row.add_child(b)
-	return b
-
-
-func _labelled_row(box: BoxContainer, label_id: String, label_wide: float) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	var l := Label.new()
-	l.text = session.content.text(label_id)
-	l.custom_minimum_size = Vector2(label_wide, 0)
-	row.add_child(l)
-	return row
-
-
-func _show_tips_choice() -> void:
-	tips_button.text = session.content.text("ui_hover_tips_" + Settings.hover_tips())
-
-
-func open_options() -> void:
-	pause_menu.visible = false
-	options_panel.visible = true
-
-
-func close_options() -> void:
-	options_panel.visible = false
-	pause_menu.visible = true
-
-
-## A column of buttons, one per [text id, action], stacked so they never overlap.
-func _button_column(pairs: Array) -> VBoxContainer:
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 3)
-	for pair: Array in pairs:
-		var b := Button.new()
-		b.text = session.content.text(pair[0])
-		b.custom_minimum_size = Vector2(80, 0)
-		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(pair[1])
-		col.add_child(b)
-	return col
-
-
-func open_pause() -> void:
-	pause_menu.visible = true
-
-
-func close_pause() -> void:
-	pause_menu.visible = false
 
 
 ## First Days: quitting saves the game exactly as it stands, from the
@@ -709,17 +521,21 @@ func _save_on_quit() -> void:
 		session.save_game()
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and session != null:
-		_save_on_quit()
-
-
-func _quit_to_title() -> void:
+## From the pause menu: back to the title, or out of the game.
+func _leave(quit_game: bool) -> void:
 	_save_on_quit()
-	close_pause()
+	if quit_game:
+		get_tree().quit()
+		return
+	pause_menu.close()
 	started = false
 	title_note.text = ""
 	_show_title()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and session != null:
+		_save_on_quit()
 
 
 func _show_title() -> void:
@@ -749,41 +565,39 @@ func _sign_in_then(next: Callable) -> void:
 	sign_in.open()
 
 
+## A line of the region sign: {font, outline, tall}.
+func _sign_line(t: Dictionary, top: float, wide: float) -> Label:
+	var l := Label.new()
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_color", Color8(252, 240, 214))
+	l.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
+	l.add_theme_constant_override("outline_size", int(t["outline"]))
+	l.add_theme_font_size_override("font_size", int(t["font"]))
+	l.position = Vector2(0, top)
+	l.size = Vector2(wide, float(t["tall"]))
+	region_sign.add_child(l)
+	return l
+
+
 func _build_region_sign(root: Node) -> void:
 	region_sign = Control.new()
 	region_sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tex: Texture2D = Art.texture("ui_area_banner")
 	var sz := Vector2(tex.get_width(), tex.get_height()) if tex != null else Vector2(144, 68)
 	region_sign.size = sz
-	region_sign.position = Vector2((480.0 - sz.x) / 2.0, 6)
+	region_sign.position = Vector2((VIEW.x - sz.x) / 2.0, 6)
 	var pic := TextureRect.new()
 	pic.texture = tex
 	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	region_sign.add_child(pic)
-	_region_label = Label.new()
-	_region_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_region_label.add_theme_color_override("font_color", Color8(252, 240, 214))
-	_region_label.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
-	_region_label.add_theme_constant_override("outline_size", 3)
-	_region_label.add_theme_font_size_override("font_size", 12)
-	_region_label.position = Vector2(0, sz.y * 0.44)
-	_region_label.size = Vector2(sz.x, 14)
-	region_sign.add_child(_region_label)
-	_region_sub = Label.new()
-	_region_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_region_sub.add_theme_color_override("font_color", Color8(252, 240, 214))
-	_region_sub.add_theme_color_override("font_outline_color", Color8(60, 36, 24))
-	_region_sub.add_theme_constant_override("outline_size", 2)
-	_region_sub.add_theme_font_size_override("font_size", 7)
-	_region_sub.position = Vector2(0, sz.y * 0.44 + 14)
-	_region_sub.size = Vector2(sz.x, 10)
-	region_sign.add_child(_region_sub)
+	var t: Dictionary = session.tuning.value("look.region_sign")
+	var top := roundf(sz.y * float(t["name_at_share"]))
+	_region_label = _sign_line(t["name"], top, sz.x)
+	_region_sub = _sign_line(t["under"], top + float(t["name"]["tall"]), sz.x)
 	region_sign.modulate.a = 0.0
 	region_sign.visible = false
-	root.add_child(region_sign)
-	# Under every sheet and menu.
-	root.move_child(region_sign, 0)
+	root.add_child(region_sign)   # first, so under every sheet and menu
 
 
 ## A region walked into: its sign fades in, waits, and fades out.
@@ -793,10 +607,11 @@ func _show_region_sign(region: String) -> void:
 	_region_label.text = session.region_banner.name_of(region)
 	_region_sub.text = session.content.text("region_sub_" + region)
 	region_sign.visible = true
+	var times: Array = session.tuning.value("look.region_sign_seconds")   # in, waiting, out
 	var tw := create_tween()
-	tw.tween_property(region_sign, "modulate:a", 1.0, 0.6)
-	tw.tween_interval(2.4)
-	tw.tween_property(region_sign, "modulate:a", 0.0, 0.8)
+	tw.tween_property(region_sign, "modulate:a", 1.0, times[0])
+	tw.tween_interval(times[1])
+	tw.tween_property(region_sign, "modulate:a", 0.0, times[2])
 	tw.tween_callback(func() -> void: region_sign.visible = false)
 
 
@@ -807,9 +622,7 @@ func _start_playtest() -> void:
 	session.save_path = SaveSystem.DEFAULT_DIR + "park_playtest.json"
 	# Nothing from the work done for the player waits to pop up.
 	job_note.feed.clear()
-	_dialog_pages.clear()
-	_dialog_kind = ""
-	dialog.visible = false
+	dialog.drop()
 	up_next.clear()
 	_sign_in_then(func() -> void:
 		hud.feed.clear()   # the First Days hints, for steps already done
@@ -902,13 +715,7 @@ func _update_look() -> void:
 
 ## Turns the game menu to one of its pages, closing whichever was open.
 func open_tab(id: String) -> void:
-	if inventory_screen.visible:
-		inventory_screen.close()
-	for scr: Control in [clipboard, map_screen, social_screen, book_screen, make_sheet, guide_screen, journal]:
-		if scr.visible:
-			scr.call("close")
-	if choice_screen.visible:
-		choice_screen.close()
+	stack.close_pages()
 	match id:
 		"journal":
 			journal.open_checkin()
@@ -928,536 +735,124 @@ func open_tab(id: String) -> void:
 			guide_screen.open()
 
 
-## Which game-menu page is open, and its top-left corner, for the tabs.
-func _tab_page() -> Array:
-	if dialog.visible or job_card.visible or pause_menu.visible or title_screen.visible:
-		return []
-	if inventory_screen.visible:
-		return ["backpack", Sheet.FRAME.position + Vector2(24, 4)] if inventory_screen.other == null else []
-	if clipboard.visible:
-		return ["jobs", ClipboardScreen.FRAME.position + Vector2(24, 4)]
-	if map_screen.visible:
-		return ["map", Sheet.FRAME.position + Vector2(24, 4)]
-	if social_screen.visible:
-		return ["people", Sheet.FRAME.position + Vector2(24, 4)]
-	if make_sheet.visible and make_sheet.station == "anywhere":
-		return ["crafting", Sheet.FRAME.position + Vector2(24, 4)]
-	if book_screen.visible:
-		return ["book", Sheet.FRAME.position + Vector2(24, 4)]
-	if guide_screen.visible:
-		return ["guide", Sheet.FRAME.position + Vector2(24, 4)]
-	if journal.visible and journal.kind == "checkin":
-		return ["journal", Sheet.FRAME.position + Vector2(24, 4)]
-	return []
-
-
 ## A conversation is on screen: a talk line, its reply row, a heart event,
 ## a favor asked, Esme's reading (0.10.28).
 func talk_up() -> bool:
-	if scene_player != null and scene_player.active():
-		return true
-	if dialog.visible and (_dialog_kind in ["talk", "scene", "fortune"] or _dialog_kind.begins_with("favor:") or _dialog_kind.begins_with("friends:")):
-		return true
-	return choice_screen.visible and choice_screen.person != ""
+	return scene_player.active() or dialog.in_talk() or (choice_screen.visible and choice_screen.person != "")
 
 
 func menu_open() -> bool:
-	if scene_player != null and scene_player.active():
-		return true
-	if fortune_screen != null and fortune_screen.visible:
-		return true
-	return naming_card.visible or night_screen.visible or first_scene.visible or quiet_card.visible or title_screen.visible or pause_menu.visible or options_panel.visible or inventory_screen.visible or map_screen.visible or dialog.visible or choice_screen.visible or make_sheet.visible or shop_sheet.visible or book_screen.visible or social_screen.visible or clipboard.visible or job_card.visible or guide_screen.visible or journal.visible or vignette.visible or (report_box != null and report_box.visible)
+	return stack.busy()
 
 
-## The speaker's portrait for the talk box: Mark's portrait in the mood
-## the line calls for, or a big crop of their sprite's head until one is
-## drawn. "" hides it.
-func _face(person: String, mood: String) -> void:
-	dialog_face.texture = null
-	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline" and not MooseBeaver.is_staff(person)):
-		return
-	var pic := "portrait_%s_%s" % [person, mood]
-	if not Art.has_picture(pic):
-		pic = "portrait_%s_neutral" % person
-	if Art.has_picture(pic):
-		dialog_face.texture = Art.texture(pic)
-		return
-	var sheet := str(session.content.row("townsfolk", person).get("sprite", "")) if session.content.has("townsfolk", person) else ""
-	if sheet != "" and Art.has_picture(sheet):
-		var head := AtlasTexture.new()
-		head.atlas = Art.texture(sheet)
-		head.region = Rect2(0, 4, 16, 16)
-		dialog_face.texture = head
+## Esc in a text box leaves the box, so the same press goes on to the screen
+## it is on, as anywhere else.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and get_viewport().gui_get_focus_owner() is LineEdit:
+		get_viewport().gui_release_focus()
 
 
-var _backdrop: Control
-var _backdrop_pic: TextureRect
-var _backdrop_name: String = ""
-
-
-## Art Request 37: a still picture behind the talk during a Spend time (the
-## two of them at that person's spot) and while the Humdrum Hour plays.
-func _update_backdrop() -> void:
-	var want := ""
-	if session.talking != null and not session.talking.scene.is_empty():
-		var p := str(session.talking.scene["person"])
-		want = "vig_st_trip" if str(session.talking.scene["kind"]) == "trip" else "vig_st_" + p
-	elif _dialog_kind == "radio" and session.talking != null and session.talking.hour.hour_on():
-		want = "vig_humdrum_hour"
-	# Hollowpine Woods: the boil and the finished star chart, as pictures.
-	elif _dialog_kind == "notice" and session.regions != null and session.regions.scene_pic != "":
-		want = session.regions.scene_pic
-	if want != "" and (not Art.has_picture(want) or not (dialog.visible or choice_screen.visible)):
-		want = ""
-	if want == _backdrop_name:
-		return
-	if want == "" and session.regions != null and _backdrop_name == session.regions.scene_pic:
-		session.regions.clear_scene_pic()
-	_backdrop_name = want
-	if _backdrop == null:
-		_backdrop = ColorRect.new()
-		(_backdrop as ColorRect).color = Color8(46, 36, 30)
-		_backdrop.size = VIEW
-		_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_backdrop_pic = TextureRect.new()
-		_backdrop_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_backdrop_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_backdrop_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_backdrop_pic.size = VIEW
-		_backdrop.add_child(_backdrop_pic)
-		dialog.get_parent().add_child(_backdrop)
-		# Under the talk box and the choice screen, whichever comes first.
-		var at := dialog.get_index()
-		if choice_screen.get_parent() == dialog.get_parent():
-			at = mini(at, choice_screen.get_index())
-		dialog.get_parent().move_child(_backdrop, at)
-	var was := _backdrop.visible
-	_backdrop.visible = want != ""
-	if want != "":
-		_backdrop_pic.texture = Art.texture(want)
-		# Dialog Rework: the scene fades in; no menu between.
-		if not was:
-			_backdrop.modulate.a = 0.0
-			create_tween().tween_property(_backdrop, "modulate:a", 1.0, session.tuning.num("dialog.fade_seconds"))
-
-
-## The talk box's row of hearts, in its top right corner.
-func _talk_hearts_row(row: Control) -> void:
-	dialog_hearts.add_child(row)
-	row.position = Vector2(0, 0)
-	dialog_hearts.position = Vector2(dialog.size.x - 6 - 10 * 7, 6)
-
-
-func _show_dialog(kind: String, text: String) -> void:
-	if kind != "talk":
-		dialog_hearts.visible = false
-		for c in dialog_hearts.get_children():
-			c.queue_free()
-	_dialog_kind = kind
-	# A favor asked: the asker's face, pleased to ask.
-	if kind.begins_with("favor:"):
-		var id := kind.substr(6)
-		_face(str(session.content.row("town_favors", id)["from"]) if session.content.has("town_favors", id) else "", "happy")
-	elif kind == "fortune":
-		_face(session.town.who("fortune_teller"), "happy")
-	elif kind != "talk" and kind != "scene":
-		dialog_face.texture = null
-	dialog_face.visible = dialog_face.texture != null
-	# Dialog Rework: a conversation's box sits low, where its row will be;
-	# one short line at a time, typing out, the speaker's name over it.
-	var talk := kind == "talk"
-	dialog_name.visible = talk
-	if talk:
-		dialog.position = ChoiceScreen.ROW.position
-		dialog.size = ChoiceScreen.ROW.size
-		dialog_name.position = Vector2(76, 4)
-	else:
-		dialog.size = Vector2(320, 70)
-		dialog.position.x = 80
-	var inset := 76.0 if dialog_face.visible else 8.0
-	dialog_label.position.x = inset
-	dialog_label.position.y = 16.0 if talk else 6.0
-	dialog_label.size.x = dialog.size.x - inset - 8.0
-	if talk:
-		dialog_hearts.position = Vector2(dialog.size.x - 6 - 10 * 7, 5)
-	# Too long for the screen: shown a page at a time, X turning on
-	# (tracker #50: the note after the cabin opened ran off the bottom).
-	_dialog_pages = talk_lines(text) if talk else dialog_pages(text)
-	_show_dialog_page()
-
-
-## Dialog Rework: a conversation's text as lines for the box, each at most
-## about two short sentences (tuning dialog.line_chars), split at sentence
-## ends where it can, else between words.
-func talk_lines(text: String) -> Array[String]:
-	var most := session.tuning.integer("dialog.line_chars")
-	var out: Array[String] = []
-	for para in text.split("\n\n", false):
-		para = para.strip_edges().replace("\n", " ")
-		var sentences := _sentences(para)
-		var line := ""
-		for sen: String in sentences:
-			var joined := sen if line == "" else line + " " + sen
-			if joined.length() <= most:
-				line = joined
-				continue
-			if line != "":
-				out.append(line)
-				line = ""
-			if sen.length() <= most:
-				line = sen
-				continue
-			for word in sen.split(" "):
-				var w2 := word if line == "" else line + " " + word
-				if w2.length() <= most:
-					line = w2
-				else:
-					out.append(line)
-					line = word
-		if line != "":
-			out.append(line)
-	if out.is_empty():
-		out.append("")
-	return out
-
-
-## Sentences, keeping a closing quote with its sentence.
-static func _sentences(para: String) -> Array[String]:
-	var out: Array[String] = []
-	var cur := ""
-	var i := 0
-	while i < para.length():
-		var ch := para[i]
-		cur += ch
-		if ch in [".", "!", "?", "…"]:
-			while i + 1 < para.length() and para[i + 1] in [".", "!", "?", "\"", "'", "”", "’", ")"]:
-				i += 1
-				cur += para[i]
-			if i + 1 >= para.length() or para[i + 1] == " ":
-				out.append(cur.strip_edges())
-				cur = ""
-		i += 1
-	if cur.strip_edges() != "":
-		out.append(cur.strip_edges())
-	return out
-
-
-## The text cut into pages that fit the screen, at paragraphs where it
-## can, else between words.
-func dialog_pages(text: String) -> Array[String]:
-	var line_h := dialog_label.get_line_height() + dialog_label.get_theme_constant("line_spacing")
-	var most := maxi(3, int((VIEW.y - 34) / line_h) - 1)
-	var fits := func(t: String) -> bool:
-		dialog_label.text = t
-		return dialog_label.get_line_count() <= most
-	var pages: Array[String] = []
-	var page := ""
-	for para in text.split("\n\n"):
-		var joined := para if page == "" else page + "\n\n" + para
-		if fits.call(joined):
-			page = joined
-			continue
-		if page != "":
-			pages.append(page)
-			page = ""
-		if fits.call(para):
-			page = para
-			continue
-		for word in para.split(" "):
-			var w2 := word if page == "" else page + " " + word
-			if fits.call(w2):
-				page = w2
-			else:
-				pages.append(page)
-				page = word
-	if page != "" or pages.is_empty():
-		pages.append(page)
-	return pages
-
-
-func _show_dialog_page() -> void:
-	var text: String = _dialog_pages.pop_front()
-	if _dialog_kind == "talk":
-		# No labels, no counts, no hints: the line types out.
-		dialog_label.text = text
-		session.convo.set_last_line(text)
-		dialog_label.visible_characters = 0
-		_typing = 0.0
-		dialog.visible = true
-		return
-	dialog_label.visible_characters = -1
-	_typing = -1.0
-	if not _dialog_pages.is_empty():
-		text += "\n" + session.content.text("dialog_more")
-	dialog_label.text = text
-	dialog.visible = true
-	# Grow the box to fit the text, and keep it centred.
-	var line_h := dialog_label.get_line_height() + dialog_label.get_theme_constant("line_spacing")
-	var h := dialog_label.get_line_count() * line_h + 14
-	dialog_label.size.y = h - 12
-	dialog.size.y = maxi(76 if dialog_face.visible else 40, h)
-	dialog.position.y = (VIEW.y - dialog.size.y) / 2.0
-	if _dialog_kind == "scene":
-		dialog.position.y = ChoiceScreen.ROW.end.y - dialog.size.y   # low, so its people are seen
-
-
-func _close_dialog(yes: bool) -> void:
-	# A talk line still typing: the press finishes it at once.
-	if yes and _dialog_kind == "talk" and _typing >= 0.0:
-		_typing = -1.0
-		dialog_label.visible_characters = -1
-		return
-	# The cancel key ends a conversation at any point.
-	if not yes and _dialog_kind == "talk":
-		_dialog_pages.clear()
-		_typing = -1.0
-	if not _dialog_pages.is_empty():
-		_show_dialog_page()
-		return
-	dialog.visible = false
-	dialog_hearts.visible = false
-	var kind := _dialog_kind
-	_dialog_kind = ""
-	# A heart that filled while talking fills now, as the talk closes.
-	if kind == "talk" and _talk_person != "" and session.town.hearts(_talk_person) > _talk_before:
-		session.tell(session.content.text("hr_filled", {"name": session.shops.first_name(_talk_person)}))
-		_talk_person = ""
-	# Any question the session is waiting on gets its answer (0.9.17: the
-	# festival's "leave the square?" from 0.9.15 never did, and X stuck).
-	if kind in ["sleep", "camp_sleep", "open_site", "rent_sign", "fortune"] or kind.begins_with("take_down:") or kind.begins_with("favor:") or kind.begins_with("friends:") or (kind != "" and kind == session.pending_confirm):
-		session.answer_confirm(yes)
-	# A heart event's line was read: on to the next.
-	if kind == "scene":
-		scene_player.advance()
-		return
-	# After someone's line: the next step of an introduction, a quick reply,
-	# a favor they'd like to ask, Esme's reading.
-	if kind == "talk" and not dialog.visible:
-		if yes:
-			session.talking.after_talk()
-		else:
-			session.talking.cancel_talk()
-	# After reading the suggestion box: pin a card that asks for something.
-	if not dialog.visible and session.park_work.box_offer:
-		session.park_work.offer_pins()
-	# A level 5 wake-up offers the specialty once the wake-up note is read.
-	if not dialog.visible and session.wake_offer:
-		session.skills.offer_specialty()
-
-
+## Every key's one path (O6b): the few that work anywhere, then the screen on
+## top, then the world.
 func _unhandled_input(event: InputEvent) -> void:
-	# F11 switches between full screen and a window (tracker #37).
-	if event.is_action_pressed("fullscreen"):
+	if _anywhere_key(event):
+		return
+	if stack.busy():
+		if event is InputEventKey and event.is_pressed() and not event.is_echo() and (event as InputEventKey).keycode == KEY_TAB and stack.page() != "":
+			_turn_page(-1 if (event as InputEventKey).shift_pressed else 1)
+		else:
+			stack.take(event)
+		get_viewport().set_input_as_handled()
+		return
+	if not started:
+		return
+	_world_key(event)
+	stack.note_opener(event)
+
+
+## F11 and F12 anywhere, the title included; F1 and the report in debug builds.
+func _anywhere_key(event: InputEvent) -> bool:
+	if event.is_action_pressed("fullscreen"):   # tracker #37
 		Settings.toggle("fullscreen")
 		Settings.apply_window()
-		if fullscreen_button != null:
-			fullscreen_button.text = session.content.text("ui_on" if Settings.flag("fullscreen") else "ui_off")
-		return
-	# F12 takes a picture anywhere, the title screen included.
+		pause_menu.show_fullscreen()
+		return true
 	if event.is_action_pressed("screenshot"):
 		var path := Screenshot.take(get_viewport())
 		if started:
 			session.tell(session.content.text("msg_screenshot", {"file": path.get_file()}) if path != "" else session.content.text("msg_screenshot_failed"))
-		return
-	if not started:
-		return
-	if event.is_action_pressed("debug_panel") and OS.is_debug_build():
+		return true
+	if not started or not OS.is_debug_build():
+		return false
+	if event.is_action_pressed("debug_panel"):
 		debug_panel.visible = not debug_panel.visible
-		return
-	if event.is_action_pressed("report_bug") and OS.is_debug_build() and not report_box.visible:
+		return true
+	if event.is_action_pressed("report_bug") and not report_box.visible:
 		report_box.open(get_viewport())
-		return
-	if report_box.visible:
-		return
-	# First Days: the first night, the quiet card, the carving card.
-	if night_screen.visible:
-		night_screen.handle(event)
-		return
-	if first_scene.visible:
-		first_scene.handle(event)
-		return
-	if quiet_card.visible:
-		quiet_card.handle(event)
-		return
-	if naming_card.visible:
-		naming_card.handle(event)
-		return
-	if event.is_action_pressed("show_version"):
-		session.tell(version_text())
-		return
-	if options_panel.visible:
-		if event.is_action_pressed("pause"):
-			close_options()
-		return
-	if pause_menu.visible:
-		if event.is_action_pressed("pause"):
-			close_pause()
-		return
-	# A finishing card: one key or click closes it, once the stamp has landed.
-	if job_card.visible:
-		if event.is_action_pressed("interact") or event.is_action_pressed("confirm") or event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("use_item"):
-			job_card.try_close()
-		return
-	if fortune_screen.visible:
-		if event.is_action_pressed("interact") or event.is_action_pressed("confirm") or event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("use_item"):
-			fortune_screen.try_close()
-		return
-	# Tab and Shift+Tab flip between the game menu's sheets (cozy UI plan).
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_TAB:
-		var pg := _tab_page()
-		if not pg.is_empty():
-			var order := ["backpack", "jobs", "map", "people", "crafting", "book", "guide", "journal"]
-			var d := -1 if (event as InputEventKey).shift_pressed else 1
-			open_tab(order[(order.find(pg[0]) + order.size() + d) % order.size()])
-			get_viewport().set_input_as_handled()
+		return true
+	return false
+
+
+## Tab and Shift+Tab turn the game menu's pages (cozy UI plan).
+func _turn_page(by: int) -> void:
+	var order := MenuTabs.TABS.map(func(tab: Array) -> String: return str(tab[0]))
+	open_tab(order[posmod(order.find(stack.page()) + by, order.size())])
+
+
+## The keys that open the game menu's pages. R is the pack too, where the
+## gear wall is (the old Ranger page's key).
+const PAGE_KEYS := {"backpack": "backpack", "character": "backpack", "jobs": "jobs", "open_map": "map", "social": "people", "craft": "crafting", "book": "book", "guide": "guide", "journal": "journal"}
+
+
+## A key with nothing open: a page, or something the ranger does.
+func _world_key(event: InputEvent) -> void:
+	for action: String in PAGE_KEYS:
+		if event.is_action_pressed(action):
+			open_tab(PAGE_KEYS[action])
 			return
-	if clipboard.visible:
-		clipboard.handle(event)
-		return
-	# Phase 7b: passing time. Esc stops, Enter skips to the end.
-	if vignette.visible:
-		vignette.handle(event)
-		return
-	# Phase 7: the journal. The weekly page closes in one tap.
-	if journal.visible and not dialog.visible:
-		journal.handle(event)
-		return
-	if make_sheet.visible and not dialog.visible:
-		make_sheet.handle(event)
-		return
-	if shop_sheet.visible and not dialog.visible:
-		shop_sheet.handle(event)
-		return
-	# A heart event between its lines: the scene plays on; keys wait.
-	if scene_player.active() and not dialog.visible and not choice_screen.visible:
-		return
 	if event.is_action_pressed("pause"):
-		# Escape closes whatever screen is open; with none open, it pauses.
-		if dialog.visible:
-			_close_dialog(false)
-		elif choice_screen.visible:
-			choice_screen.close()
-		elif book_screen.visible:
-			book_screen.close()
-		elif guide_screen.visible:
-			guide_screen.close()
-		elif session.wildlife.looking:
+		if session.wildlife.looking:
 			session.wildlife.stop_looking()
-		elif social_screen.visible:
-			social_screen.close()
-		elif map_screen.visible:
-			map_screen.close()
-		elif inventory_screen.visible:
-			inventory_screen.close()
 		else:
-			open_pause()
-		return
-	if dialog.visible:
-		if _dialog_kind == "jobs" and event.is_action_pressed("jobs"):
-			_close_dialog(false)
-		elif event.is_action_pressed("confirm") or event.is_action_pressed("interact"):
-			_close_dialog(true)
-		elif event.is_action_pressed("cancel") or event.is_action_pressed("backpack"):
-			_close_dialog(false)
-		return
-	if choice_screen.visible:
-		if event.is_action_pressed("backpack") or event.is_action_pressed("cancel") or (event.is_action_pressed("craft") and choice_screen.kind == "anywhere"):
-			choice_screen.close()
-		elif choice_screen.handle_talk_key(event):
-			get_viewport().set_input_as_handled()
-		return
-	if guide_screen.visible:
-		if guide_screen.handle(event):
-			return
-		if event.is_action_pressed("guide") or event.is_action_pressed("cancel") or event.is_action_pressed("backpack"):
-			guide_screen.close()
-		return
-	if book_screen.visible:
-		if book_screen.handle(event):
-			return
-		if event.is_action_pressed("book") or event.is_action_pressed("jobs") or event.is_action_pressed("cancel") or event.is_action_pressed("backpack"):
-			book_screen.close()
-		return
-	# The People page and calendar: Q and E turn between them.
-	if social_screen.visible:
-		if social_screen.handle(event):
-			pass
-		elif event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
-			social_screen.turn()
-		elif event.is_action_pressed("social") or event.is_action_pressed("cancel"):
-			social_screen.close()
-		return
-	# R: the pack, where the gear wall is (the old Ranger page's key).
-	if event.is_action_pressed("character"):
-		if inventory_screen.visible:
-			inventory_screen.close()
-		elif not menu_open():
-			open_tab("backpack")
-		return
-	if event.is_action_pressed("social") and not menu_open():
-		social_screen.open()
-		return
-	if event.is_action_pressed("craft") and not menu_open():
-		make_sheet.open("anywhere")
-		return
-	if event.is_action_pressed("skills") and not menu_open():
+			pause_menu.open()
+	elif event.is_action_pressed("show_version"):
+		session.tell(version_text())
+	elif event.is_action_pressed("skills"):
 		if not session.skills.offer_specialty():
-			_show_dialog("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skills.skill_lines()))
-		return
-	if event.is_action_pressed("backpack"):
-		if map_screen.visible:
-			map_screen.close()
-		elif inventory_screen.visible:
-			inventory_screen.close()
-		else:
-			inventory_screen.open(null, "")
-		return
-	if event.is_action_pressed("jobs") and not menu_open():
-		clipboard.open()
-		return
-	if event.is_action_pressed("book") and not menu_open():
-		book_screen.open()
-		return
-	if event.is_action_pressed("journal") and not menu_open():
-		journal.open_checkin()
-		return
-	if event.is_action_pressed("pass_time") and not menu_open():
+			dialog.open("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skills.skill_lines()))
+	elif event.is_action_pressed("pass_time"):
 		session.home_life.request_pastime()
-		return
-	if event.is_action_pressed("guide") and not menu_open():
-		guide_screen.open()
-		return
-	if event.is_action_pressed("open_map"):
-		if map_screen.visible:
-			map_screen.close()
-		elif not inventory_screen.visible:
-			map_screen.open()
-		return
-	if menu_open():
-		return
-	# A click on forage in reach picks it, whichever button (tracker #8).
-	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and _hover_forage.x >= 0 			and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+	elif _picks_forage(event):
 		session.forage.pick_at(_hover_forage)
 		_hover_forage = Vector2i(-1, -1)
 		_hover_wait = 0.0
-		return
-	if event.is_action_pressed("interact"):
+	elif event.is_action_pressed("interact"):
 		session.hands.interact()
 	elif event.is_action_pressed("use_item"):
 		session.hands.use_item()
 	elif event.is_action_pressed("wave"):
 		session.talking.welcome.wave_and_show()
-	# Number keys and the wheel reach the item bar's slots.
-	for i in session.crafting.bar_slots():
+	else:
+		_slot_key(event)
+
+
+## A click on forage in reach picks it, whichever button (tracker #8).
+func _picks_forage(event: InputEvent) -> bool:
+	return event is InputEventMouseButton and event.is_pressed() and _hover_forage.x >= 0 and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]
+
+
+## Number keys and the wheel reach the item bar's slots.
+func _slot_key(event: InputEvent) -> void:
+	var n := session.crafting.bar_slots()
+	for i in n:
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):
 			session.selected_slot = i
-	if event is InputEventMouseButton and event.pressed:
-		var mb := event as InputEventMouseButton
-		var n := session.crafting.bar_slots()
-		if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			session.selected_slot = (session.selected_slot + 1) % n
-		elif mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-			session.selected_slot = (session.selected_slot + n - 1) % n
+	if event is InputEventMouseButton and event.is_pressed():
+		match (event as InputEventMouseButton).button_index:
+			MOUSE_BUTTON_WHEEL_DOWN:
+				session.selected_slot = posmod(session.selected_slot + 1, n)
+			MOUSE_BUTTON_WHEEL_UP:
+				session.selected_slot = posmod(session.selected_slot - 1, n)
 
 
 ## A heart event begins: its people stand beside the ranger in whichever
@@ -1478,44 +873,52 @@ func _process(delta: float) -> void:
 	# A scene's choice closed without a pick comes back: it must be answered.
 	if scene_player.waiting == "choice" and not choice_screen.visible and not dialog.visible:
 		scene_player.ask()
-	var page := _tab_page()
-	if page.is_empty():
-		menu_tabs.visible = false
-	else:
-		menu_tabs.show_over(page[0], page[1])
+	menu_tabs.follow(stack.page())
 	var now := Music.moment(session, not started or title_screen.visible)
 	music.update(delta, now)
 	sounds.update(delta, now)
 	if not started:
 		return
 	session.clock.set_paused(menu_open())
-	# Recipes just learned: "you can make this now" (tracker #4).
-	if not menu_open() and not session.crafting.recipes_new.is_empty():
-		# Mark's toast card for each, top right; play goes on (cozy UI plan).
+	if not menu_open():
+		_what_comes_up()
+	dialog.update_backdrop()
+	_tell_whos_busy()
+	if menu_open():
+		session.moving = false
+		session.pastimes.run(delta)
+	else:
+		session.walking_slow = Input.is_action_pressed("walk_slow")
+		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		# A hit-stop holds the ranger still; the world keeps moving.
+		session.move(dir if ranger.frozen == 0 else Vector2.ZERO, delta)
+		session.process(delta)
+	_draw_ranger(delta)
+
+
+## Play is free: what waited for that. Never over a dialog, menu, sleep or a
+## collapse.
+func _what_comes_up() -> void:
+	# Recipes just learned: "you can make this now" (tracker #4), a toast card
+	# for each, top right; play goes on (cozy UI plan).
+	if not session.crafting.recipes_new.is_empty():
 		for id: String in session.crafting.recipes_new:
 			hud.show_toast(make_sheet.picture_of(id) if session.content.has("recipes", id) else "", session.content.text(session.content.row("recipes", id)["name"]))
 		session.crafting.take_new_recipes_text()
-	# Scenes, journal pages and finishing cards wait until play resumes: never
-	# over a dialog, menu, sleep or a collapse.
-	if not menu_open() and session.pending_confirm == "":
+	# Scenes, journal pages and finishing cards, then the Chief's letter
+	# offering a dog or a cat (Phase 5a).
+	if session.pending_confirm == "":
 		up_next.show_next()
-	# The Chief's letter offering a dog or a cat (Phase 5a), once play is on.
-	if not menu_open() and session.pending_confirm == "" and not session.pet.has_pet() and not session.pet.offered and not session.place.in_building() and session.pet.offer_due():
-		session.pet.mark_offered()
-		choice_screen.open("pet", session.content.text("pet_offer_title"), session.pet.offer_options())
-	_update_backdrop()
-	# Dialog Rework: a talk line types out; balloons follow their speakers.
-	if _typing >= 0.0 and dialog.visible:
-		_typing += delta * session.tuning.num("dialog.text_cps")
-		if _typing >= float(dialog_label.text.length()):
-			_typing = -1.0
-			dialog_label.visible_characters = -1
-		else:
-			dialog_label.visible_characters = int(_typing)
+	if not menu_open():
+		session.pet.offer_if_due()
+
+
+## Who waits while something is up: visitors, the message plate, the toasts.
+func _tell_whos_busy() -> void:
 	var sheet_up := menu_open() and not dialog.visible and not choice_screen.visible
 	balloons.show_for(session, town_view if session.place.in_town() and not session.place.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
-	session.talking.set_ui_busy(menu_open() or job_card.visible or session.pending_confirm != "")
+	session.talking.set_ui_busy(menu_open() or session.pending_confirm != "")
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
 	var talking := talk_up() or first_scene.visible
@@ -1523,14 +926,10 @@ func _process(delta: float) -> void:
 	if not talking:
 		sounds.talk_over()
 	job_note.talk_up = talking
-	if not menu_open():
-		session.walking_slow = Input.is_action_pressed("walk_slow")
-		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		# A hit-stop holds the ranger still; the world keeps moving.
-		session.move(dir if ranger.frozen == 0 else Vector2.ZERO, delta)
-		session.process(delta)
-	else:
-		session.moving = false
+
+
+## The ranger, the camera and the lights, where the game has them now.
+func _draw_ranger(delta: float) -> void:
 	var px := session.place.pos() * TILE
 	ranger.motion = Settings.flag("motion")
 	ranger.set_vehicle(session.place.riding)
@@ -1551,3 +950,4 @@ func _process(delta: float) -> void:
 		var fire_px := (Vector2(session.camping.camp["fire"]) + Vector2(0.5, 0.5)) * TILE
 		effects.fire_screen = world_view.get_canvas_transform() * fire_px
 	effects.glows = _night_glows()
+

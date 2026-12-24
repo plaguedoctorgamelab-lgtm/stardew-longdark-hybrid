@@ -601,3 +601,13 @@ func handle(event: InputEvent) -> bool:
 		refresh()
 		return true
 	return false
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["book", "jobs", "cancel", "backpack"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "book"

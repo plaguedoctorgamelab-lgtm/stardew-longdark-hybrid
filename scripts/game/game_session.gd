@@ -630,6 +630,14 @@ func ask_choice(kind: String, title: String, options: Array) -> void:
 	choice_requested.emit(kind, title, options)
 
 
+## A note or a talk was closed: what waited for that is offered.
+func after_reading() -> void:
+	if park_work.box_offer:   # the suggestion box: pin a card that asks for something
+		park_work.offer_pins()
+	if wake_offer:            # a level 5 wake-up: the specialty
+		skills.offer_specialty()
+
+
 ## Opens a box's storage screen.
 func open_storage(title: String, inventory: Inventory) -> void:
 	storage_opened.emit(title, inventory)

@@ -92,17 +92,18 @@ func _label(t: String, sz: int, col: Color, outline: int) -> Label:
 
 
 ## Any key or click carries on (after a breath, so a held key doesn't skip it).
-func handle(event: InputEvent) -> void:
+func handle(event: InputEvent) -> bool:
 	if Time.get_ticks_msec() - _opened_at < 250:
-		return
+		return true
 	var key := event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo
 	var click := event is InputEventMouseButton and (event as InputEventMouseButton).pressed
 	if key or click:
 		visible = false
-		get_viewport().set_input_as_handled()
 		closed.emit()
+	return true
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		handle(event)
+		accept_event()

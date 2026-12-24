@@ -42,13 +42,13 @@ func _run() -> void:
 	await _frames(5)
 	s.talking._talk_to("gus")
 	await _shot("1_gus")
-	main._close_dialog(true)
-	main._close_dialog(false)
+	main.dialog.answer(true)
+	main.dialog.answer(false)
 	s.pending_confirm = ""
 	s.talking.favor_offer = "teo_notebook"
 	s.talking.offer_favor()
 	await _shot("2_teo_asks")
-	main._close_dialog(false)
+	main.dialog.answer(false)
 	s.talking._talk_to("wren")
 	await _shot("3_wren")
 	quit(0)

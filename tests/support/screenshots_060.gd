@@ -61,7 +61,7 @@ func _run() -> void:
 	s.town.talk("wren")
 	s.hands.interact()
 	await _shot("3_talk_wren")
-	main._close_dialog(false)
+	main.dialog.answer(false)
 	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(36.5, 34.5)})
 	await _shot("4_square")
 	TestCase.put(s, {"map": Place.TOWN, "pos": Vector2(30.5, 46.5)})

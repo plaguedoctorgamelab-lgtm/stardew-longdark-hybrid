@@ -45,30 +45,8 @@ func _keeper_here() -> bool:
 	return session.shops.people_in(place).has(session.shops.keeper(place))
 
 
-## The goods on sale now: [{item, price, count, here, late}].
 func goods() -> Array:
-	var out := []
-	var r := session.shops.shop(place)
-	var minute := posmod(session.clock.minute, 1440)
-	# Phase 7d: Moose & Beaver serves some dishes at some hours (breakfast
-	# until 11, lunch and supper from then): "not now" rather than sold out.
-	var hours := place == MooseBeaver.PLACE
-	for it: Dictionary in r.get("sells", []):
-		if it.has("season") and str(it["season"]) != session.clock.season_name():
-			continue
-		# More Food: the soup of the day, Rosa's special, the morning bakes.
-		if not session.food.on_sale(place, it):
-			continue
-		var late := it.has("before") and minute >= int(it["before"])
-		var when := ""
-		if hours and late:
-			when = session.content.text("shop_served_until", {"time": GameClock.time_of(int(it["before"]))})
-		if it.has("from") and minute < int(it["from"]):
-			late = true
-			when = session.content.text("shop_served_from", {"time": GameClock.time_of(int(it["from"]))})
-		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0)), "pick": bool(it.get("pick", false)), "held": bool(it.get("held", false)),
-			"label": session.food.label(place, it, session.content.item_name(str(it["item"])))})
-	return out
+	return session.shops.goods(place)
 
 
 ## What the pack holds that the shop would buy: [{item, n, price}].
@@ -121,7 +99,7 @@ func refresh() -> void:
 	else:
 		_sell()
 	_extras()
-	set_keys([[["Q", "E"], c.text("shop_key_tabs")], [["W", "S"], c.text("key_list")], [["X"], c.text("shop_key_buy" if tab == "buy" else "shop_key_sell")], [["Esc"], c.text("shop_key_leave")]])
+	set_keys([[["Q"], c.text("shop_key_tabs")], [["W", "S"], c.text("key_list")], [["X"], c.text("shop_key_buy" if tab == "buy" else "shop_key_sell")], [["Esc"], c.text("shop_key_leave")]])
 
 
 func _choose(item: String) -> void:
@@ -152,7 +130,7 @@ func _buy() -> void:
 		# Hester and Books: her Pick, and a Pennywhistle held for the ranger.
 		if bool(g.get("pick", false)) or bool(g.get("held", false)):
 			name = c.text("shop_hester_pick" if bool(g.get("pick", false)) else "shop_hester_penny", {"name": name})
-		var ok := int(g["price"]) <= wallet and not bool(g["late"])
+		var ok := session.shops.problem(place, "here" if bool(g["here"]) else "buy", item) in ["", "shop_no_room"]
 		var cd := card(_icon(item), name, _price_chip(int(g["price"]), int(g["price"]) <= wallet), item == selected, func() -> void: _choose(item), not ok)
 		if bool(g["late"]) and str(g["when"]) == "" and Art.has_picture("shop_sold_out"):
 			cd.add_child(Sheet._pic("shop_sold_out", Vector2(LIST_W - 38, 2), Vector2(22, 22)))
@@ -173,19 +151,18 @@ func _buy() -> void:
 		detail.add_child(Sheet.chip(pick(["icon_time"]), str(chosen["when"]) if str(chosen["when"]) != "" else c.text("shop_sold_out_today"), "bad"))
 	detail.add_child(Sheet.money(wallet, c.text("shop_you_have")))
 	# 0.10.7 (tracker #85): say so here when the backpack can't take it.
-	var room := session.wardrobe.is_clothing(item) or session.backpack.room_for(item) >= int(chosen["count"])
 	# More Food: food with a full pack goes up to the station's pantry.
+	var room := session.shops.can_carry(item, int(chosen["count"]))
 	if not room and session.food.can_send(item):
-		room = true
 		detail.add_child(Sheet.chip(pick(["icon_backpack", "item_backpack"]), c.text("shop_send_pantry")))
 	elif not room:
 		detail.add_child(Sheet.chip(pick(["icon_backpack", "item_backpack"]), c.text("shop_no_room"), "bad"))
-	var late := bool(chosen["late"])
+	var can := func(kind: String) -> bool: return session.shops.problem(place, kind, item) == ""
 	if bool(chosen["here"]):
-		add_stamp(pick(["verb_cook", "verb_buy"]), c.text("shop_eat_here", {"n": int(chosen["price"])}), "X", not late and int(chosen["price"]) <= wallet, func() -> void: _do_buy("here", item))
-		add_stamp(pick(["verb_buy"]), c.text("shop_take_away", {"n": int(chosen["away"])}), "", not late and room and int(chosen["away"]) <= wallet, func() -> void: _do_buy("away", item))
+		add_stamp(pick(["verb_cook", "verb_buy"]), c.text("shop_eat_here", {"n": int(chosen["price"])}), "X", can.call("here"), func() -> void: _do_buy("here", item))
+		add_stamp(pick(["verb_buy"]), c.text("shop_take_away", {"n": int(chosen["away"])}), "", can.call("away"), func() -> void: _do_buy("away", item))
 	else:
-		add_stamp(pick(["verb_buy"]), c.text("shop_buy_for", {"n": int(chosen["price"])}), "X", room and int(chosen["price"]) <= wallet, func() -> void: _do_buy("buy", item))
+		add_stamp(pick(["verb_buy"]), c.text("shop_buy_for", {"n": int(chosen["price"])}), "X", can.call("buy"), func() -> void: _do_buy("buy", item))
 
 
 func _do_buy(kind: String, item: String) -> void:
@@ -332,16 +309,15 @@ func _catalog() -> void:
 		detail.add_child(header(str(chosen["icon"]), str(chosen["name"]) + (" ×%d" % int(chosen["count"]) if int(chosen["count"]) > 1 else ""), chips))
 		detail.add_child(Sheet.money(wallet, c.text("shop_you_have")))
 		var oid := str(chosen["id"])
-		var fee := send_fee(oid)
+		var fee := session.park.order_fee(oid)
 		if fee > 0:
 			detail.add_child(Sheet.money(fee, c.text("cat_site_fee")))
-		var cost := int(chosen["price"]) + fee
-		add_stamp(pick(["verb_buy"]), c.text("cat_order_for", {"n": cost}), "X", bool(chosen["ok"]) and session.park.money.can_afford(cost), func() -> void: _do_order(oid))
+		add_stamp(pick(["verb_buy"]), c.text("cat_order_for", {"n": session.park.order_cost(oid)}), "X", bool(chosen["ok"]), func() -> void: _do_order(oid))
 	# Mark, 17 Dec: where orders go, once a site is found (the station's
-	# shelf, or a site's crate). The stamp and Q/E step through the places.
+	# shelf, or a site's crate). The stamp and Q step through the places.
 	var sending := not session.park.crate_sites().is_empty()
 	if sending:
-		add_stamp(pick(["job_kind_crates", "icon_map", "verb_read"]), c.text("cat_send_to", {"place": session.park.dest_name(session.park.deliver_to)}), "E", true, func() -> void: step_dest(1))
+		add_stamp(pick(["job_kind_crates", "icon_map", "verb_read"]), c.text("cat_send_to", {"place": session.park.dest_name(session.park.deliver_to)}), "Q", true, func() -> void: step_dest(1))
 	# The cart: what's coming, stacked.
 	var cart := catalog_cart()
 	detail.add_child(heading(c.text("cat_on_order")))
@@ -355,7 +331,7 @@ func _catalog() -> void:
 		detail.add_child(voice(c.text("cat_cart_when")))
 	var keys := [[["W", "S"], c.text("key_list")], [["X"], c.text("cat_key_order")]]
 	if sending:
-		keys.append([["Q", "E"], c.text("cat_key_send")])
+		keys.append([["Q"], c.text("cat_key_send")])
 	keys.append([["Esc"], c.text("key_close")])
 	set_keys(keys)
 
@@ -363,15 +339,6 @@ func _catalog() -> void:
 func _do_order(id: String) -> void:
 	session.answer_list("catalog", id)
 	refresh()
-
-
-## The carrying fee a line costs on top when orders go to a site's crate
-## (kits always go to their pad, so never).
-func send_fee(id: String) -> int:
-	var site := session.park.deliver_to
-	if id.contains("@") or site == "" or not session.sites.sites_found.has(site):
-		return 0
-	return session.tuning.integer("site_jobs.site_fee")
 
 
 ## Steps where orders go: the station, then each found site, and round again.
@@ -385,9 +352,6 @@ func step_dest(by: int) -> void:
 
 ## Keys while the shop is open. True when the key was used.
 func handle(event: InputEvent) -> bool:
-	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("backpack"):
-		close()
-		return true
 	if place == "catalog":
 		if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
 			var ids: Array = catalog_lines().map(func(g: Dictionary) -> String: return str(g["id"]))
@@ -396,18 +360,18 @@ func handle(event: InputEvent) -> bool:
 				selected = str(ids[clampi(i + (1 if event.is_action_pressed("move_down") else -1), 0, ids.size() - 1)])
 				refresh()
 			return true
-		if event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
+		if event.is_action_pressed("tab_prev"):
 			if not session.park.crate_sites().is_empty():
-				step_dest(-1 if event.is_action_pressed("tab_prev") else 1)
+				step_dest(1)
 			return true
 		if event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
 			for g: Dictionary in catalog_lines():
-				if str(g["id"]) == selected and bool(g["ok"]) and session.park.money.can_afford(int(g["price"]) + send_fee(selected)):
+				if str(g["id"]) == selected and bool(g["ok"]):
 					_do_order(selected)
 					break
 			return true
 		return false
-	if event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
+	if event.is_action_pressed("tab_prev"):
 		var r := session.shops.shop(place)
 		if tab == "buy" and r.has("buys"):
 			tab = "sell"
@@ -434,3 +398,8 @@ func handle(event: InputEvent) -> bool:
 			_do_sell(selected, 1)
 		return true
 	return false
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["cancel", "backpack"]

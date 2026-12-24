@@ -505,11 +505,11 @@ func catalog_options() -> Array:
 					continue
 				out.append({"id": r["id"] + "@" + str(pr["id"]), "cat": r["id"], "pad": pr["id"], "price": price,
 					"label": content.text("ui_catalog_kit_line", {"name": content.text(r["name"]), "place": pad_place(str(pr["id"])), "price": price}),
-					"enabled": money.can_afford(price)})
+					"enabled": can_order(str(r["id"]) + "@" + str(pr["id"]))})
 		else:
 			out.append({"id": r["id"], "cat": r["id"], "pad": "", "price": price,
 				"label": content.text("ui_catalog_line", {"name": content.text(r["name"]), "price": price}),
-				"enabled": money.can_afford(price)})
+				"enabled": can_order(str(r["id"]))})
 	return out
 
 
@@ -533,6 +533,26 @@ func ordered_lines() -> Array:
 	return out
 
 
+## Which site's crate a line would go to, or "" the station (a kit always
+## goes to its pad).
+func _order_site(option_id: String) -> String:
+	return deliver_to if not option_id.contains("@") and s().sites.sites_found.has(deliver_to) else ""
+
+
+## The carrying a line costs on top when it goes to a site's crate.
+func order_fee(option_id: String) -> int:
+	return tuning.integer("site_jobs.site_fee") if _order_site(option_id) != "" else 0
+
+
+## What a line costs, carrying and all.
+func order_cost(option_id: String) -> int:
+	return int(content.row("catalog", option_id.get_slice("@", 0))["price"]) + order_fee(option_id)
+
+
+func can_order(option_id: String) -> bool:
+	return money.can_afford(order_cost(option_id))
+
+
 ## Orders one catalog line ("id" or "kit_id@pad"). Returns "" or the text id why not.
 func order(option_id: String) -> String:
 	var parts := option_id.split("@")
@@ -543,9 +563,8 @@ func order(option_id: String) -> String:
 	var pad := parts[1] if parts.size() > 1 else ""
 	if r["kind"] == "kit" and (pad == "" or not content.has("facilities", r["facility"]) or (pad_rows().filter(func(x: Dictionary) -> bool: return x["id"] == pad and x["facility"] == r["facility"])).is_empty() or pad_state(pad) != "" or not pad_shown(pad)):
 		return "msg_pad_ordered"
-	var site := deliver_to if r["kind"] != "kit" and s().sites.sites_found.has(deliver_to) else ""
-	var price := int(r["price"]) + (tuning.integer("site_jobs.site_fee") if site != "" else 0)
-	if not money.spend(today(), "catalog", price):
+	var site := _order_site(option_id)
+	if not money.spend(today(), "catalog", order_cost(option_id)):
 		return "msg_cant_afford"
 	orders.append({"cat": cat_id, "pad": pad, "site": site})
 	if pad != "":

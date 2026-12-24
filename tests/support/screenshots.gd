@@ -74,17 +74,17 @@ func _run() -> void:
 	await _shot("10_station_inside")
 	s.hands.use_radio()
 	await _shot("11_radio")
-	main._close_dialog(false)
+	main.dialog.answer(false)
 	# Added after the first play: note board, job list, map hint, camp, stumps.
 	var layout: InteriorLayout = s.interiors["ranger_station"]
 	var board := layout.furniture_rect(layout.find("note_board"))
 	TestCase.put(s, {"map": s.place.map_id(), "pos": Vector2(board.position.x + 0.5, board.end.y + 0.5)})
 	s.hands.interact()
 	await _shot("12_note_board")
-	main._close_dialog(false)
-	main._show_dialog("jobs", s.content.text("job_list_title") + "\n\n" + "\n".join(s.job_lines()))
+	main.dialog.answer(false)
+	main.dialog.open("jobs", s.content.text("job_list_title") + "\n\n" + "\n".join(s.job_lines()))
 	await _shot("13_job_list")
-	main._close_dialog(false)
+	main.dialog.answer(false)
 	s.leave_building()
 	s.debug.wipe_map()
 	s.map.reveal_circle(s.door_front("ranger_station"), 20)
@@ -207,11 +207,11 @@ func _run() -> void:
 	s.debug.set_skill("woodcraft", 3)
 	s.rest.sleep()
 	await _shot("2b_wake_up")
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	await _shot("2b_specialty_choice")
 	main.choice_screen.close()
 	s.skills.choose_specialty("foraging", "gatherer")
-	main._show_dialog("notice", s.content.text("ui_skills_title") + "
+	main.dialog.open("notice", s.content.text("ui_skills_title") + "
 
 " + "
 ".join(s.skills.skill_lines()))

@@ -703,6 +703,34 @@ func aim_options() -> Array[String]:
 	return out.slice(0, 6)
 
 
+## The journal page that is due to come up by itself: "season" first, then
+## "year", then "weekly", or "" (O6b).
+func page_due() -> String:
+	if season_due:
+		return "season"
+	if year_page_due:
+		return "year"
+	return "weekly" if s().wellbeing.weekly_due else ""
+
+
+## A journal page was closed: what was left on it is kept, and it is no
+## longer due. `left`: {intent, quote, lines}.
+func page_closed(kind: String, left: Dictionary) -> void:
+	var g := s()
+	match kind:
+		"weekly":
+			if str(left.get("quote", "")) != "":
+				g.wellbeing.use_quote(str(left["quote"]))
+			g.wellbeing.weekly_done(str(left.get("intent", "")))
+		"season":
+			if season_due:   # closed without choosing
+				choose_aim("")
+		"year":
+			set_year_page_due(false)
+		"evening":
+			g.rest.finish_evening(left.get("lines", []))
+
+
 func choose_aim(id: String) -> void:
 	var g := s()
 	season_aim = {} if id == "" else {"aim": id, "key": "%d:%d" % [g.clock.year, g.clock.season]}

@@ -31,7 +31,6 @@ var _book: Label               # the book being read, and the bookmark under it
 var _book_bar: ProgressBar
 var _total: int = 60
 var _t: float = 0.0
-var _step_wait: float = 0.0
 var _line_time: float = 0.0
 var _touch: String = ""
 var _spot: Vector2 = Vector2(0.5, 0.5)
@@ -104,7 +103,6 @@ func open() -> void:
 	_rng.seed = hash(pic)
 	_line.text = ""
 	_line_time = 0.0
-	_step_wait = 0.0
 	_total = maxi(10, int(a["left"]))
 	var reading := str(a.get("book", "")) != ""
 	_book.visible = reading
@@ -125,14 +123,6 @@ func _process(delta: float) -> void:
 	if _line_time > 0.0:
 		_line_time -= delta
 		_line.modulate.a = clampf(minf(_line_time, 4.0 - _line_time) * 1.5, 0.0, 1.0)
-	_step_wait += delta
-	var per := session.tuning.num("pastimes.seconds_per_step")
-	while _step_wait >= per and session.pastimes.is_active():
-		_step_wait -= per
-		var l := session.pastimes.tick()
-		if l != "":
-			_line.text = l
-			_line_time = 4.0
 	if not session.pastimes.is_active():
 		_close_with(session.pastimes.active)
 		return
@@ -162,15 +152,18 @@ func _update_bars() -> void:
 
 ## Esc: stop here. Enter: skip to the end.
 func handle(event: InputEvent) -> bool:
-	if not visible:
-		return false
-	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("pass_time"):
-		_finish(false)
-		return true
 	if event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 		_finish(true)
 		return true
-	return true
+	return false
+
+
+func closing_keys() -> Array:
+	return ["cancel", "pass_time"]
+
+
+func back() -> void:
+	_finish(false)
 
 
 func _finish(skip: bool) -> void:
@@ -188,6 +181,12 @@ func _done(line: String) -> void:
 	visible = false
 	_last_line = ""
 	closed.emit(line)
+
+
+## A line that drifts by while the time passes.
+func show_line(line: String) -> void:
+	_line.text = line
+	_line_time = 4.0
 
 
 ## Kept for the finished signal: the line the activity ended with.

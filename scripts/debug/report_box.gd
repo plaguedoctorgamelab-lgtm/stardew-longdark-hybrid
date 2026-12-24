@@ -217,9 +217,3 @@ func _on_sent(result: int, code: int, _headers: PackedStringArray, body: PackedB
 	else:
 		var why := "HTTP %d" % code if result == HTTPRequest.RESULT_SUCCESS else "error %d" % result
 		close("Couldn't reach the tracker (%s), so the report is saved in %s. Add shot.png to the tracker by hand." % [why, _local])
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		close()

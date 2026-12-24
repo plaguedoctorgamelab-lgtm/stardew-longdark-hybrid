@@ -61,7 +61,7 @@ func setup(s: GameSession) -> void:
 func follow_pages(pages: Array) -> void:
 	for p: CanvasItem in pages:
 		p.visibility_changed.connect(func() -> void:
-			if p.visible:
+			if p.is_visible_in_tree():
 				moment("page"))
 
 

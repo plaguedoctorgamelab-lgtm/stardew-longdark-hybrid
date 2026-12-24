@@ -166,7 +166,7 @@ func refresh() -> void:
 	var keys := []
 	if station == "anywhere":
 		keys.append([["Tab"], c.text("key_sheets")])
-	keys.append([["Q", "E"], c.text("key_where")])
+	keys.append([["Q"], c.text("key_where")])
 	keys.append([["W", "S"], c.text("key_list")])
 	keys.append([["X"], c.text("key_make")])
 	keys.append([["Esc"], c.text("key_close")])
@@ -290,13 +290,9 @@ func make(n: int) -> int:
 
 ## Keys while the sheet is open. True when the key was used.
 func handle(event: InputEvent) -> bool:
-	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("backpack") or (event.is_action_pressed("craft") and station == "anywhere"):
-		close()
-		return true
-	# Q and E turn the tabs, as on the jobs sheet.
-	if event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next"):
-		var d := -1 if event.is_action_pressed("tab_prev") else 1
-		set_tab(TABS[(TABS.find(tab) + TABS.size() + d) % TABS.size()])
+	# Q turns the tabs. E is the pack's key too, and closes the sheet.
+	if event.is_action_pressed("tab_prev"):
+		set_tab(TABS[posmod(TABS.find(tab) - 1, TABS.size())])
 		return true
 	if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
 		var ids := recipes()
@@ -312,3 +308,13 @@ func handle(event: InputEvent) -> bool:
 		make(1)
 		return true
 	return false
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["cancel", "backpack", "craft"] if station == "anywhere" else ["cancel", "backpack"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "crafting" if station == "anywhere" else ""

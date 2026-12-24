@@ -35,7 +35,7 @@ func _run() -> void:
 	s.rest._check_collapse()
 	await _frames(5)
 	print("woke in ", s.place.building(), " at ", s.place.pos(), "; dialog open ", main.dialog.visible, "; menu open ", main.menu_open(), "; pending ", s.pending_confirm)
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	await _frames(5)
 	print("after closing: menu open ", main.menu_open(), "; pending ", s.pending_confirm, "; dialog ", main.dialog.visible)
 	var moved := 0

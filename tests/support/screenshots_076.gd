@@ -49,7 +49,7 @@ func _run() -> void:
 	TestCase.put(s, s.visit.mailbox_pos() + Vector2(0, 0.6))
 	s.hands.interact()
 	await _shot("2_letter")
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	s.visit.enter_town()
 	main.show_place()
 	var board := Vector2.ZERO
@@ -61,11 +61,11 @@ func _run() -> void:
 	await _frames(6)
 	s.hands.interact()
 	await _shot("3_board")
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	s.talking.favor_offer = "teo_notebook"
 	s.talking.offer_favor()
 	await _shot("4_asked")
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	main.clipboard.open("wren_rumor_run")
 	await _shot("5_clipboard")
 	quit(0)

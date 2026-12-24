@@ -79,8 +79,8 @@ func _run() -> void:
 	main.choice_screen.open("buy:outfitters", "Outfitters", s.shops.buy_options("outfitters"))
 	await _shot("12_shop_buy")
 	main.choice_screen.close()
-	main._face("gus", "happy")
-	main._show_dialog("talk", "Morning, ranger! The crew's got the roof half done.")
+	main.dialog.set_face("gus", "happy")
+	main.dialog.open("talk", "Morning, ranger! The crew's got the roof half done.")
 	await _shot("13_talk")
 	main.dialog.visible = false
 	quit(0)

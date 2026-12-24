@@ -196,13 +196,7 @@ func buy_options(place: String) -> Array:
 	var minute := posmod(session().clock.minute, 1440)
 	for it: Dictionary in r.get("sells", []):
 		var item := str(it["item"])
-		# Seeds are sold in their own season.
-		if it.has("season") and str(it["season"]) != session().clock.season_name():
-			continue
-		# Phase 5b: Gord's coat is stocked once you've met him.
-		if it.has("fact") and session().creatures.fact(str(it["fact"])) <= 0:
-			continue
-		if not _stocked(it):
+		if not _on_shelf(it):
 			continue
 		# More Food: the soup of the day, Rosa's special, the morning bakes.
 		if not session().food.on_sale(place, it):
@@ -245,6 +239,8 @@ func sell_price(place: String, item: String) -> int:
 	if prices.has(item):
 		return maxi(1, roundi(float(prices[item]) * share))
 	var row := content.row("items", item) if content.has("items", item) else {}
+	if str(row.get("kind", "")) == "favor":   # a favor thing is never sold
+		return 0
 	if row.has("sell"):
 		return maxi(1, roundi(float(row["sell"]) * share))
 	return 0
@@ -259,9 +255,6 @@ func sell_options(place: String) -> Array:
 		if item == "" or seen.has(item):
 			continue
 		seen[item] = true
-		# A favor thing is never sold.
-		if str(content.row("items", item).get("kind", "")) == "favor":
-			continue
 		var p := sell_price(place, item)
 		if p > 0:
 			out.append({"id": "sell:" + item, "label": content.text("shop_sell_line", {"name": content.item_name(item), "n": bp.count(item), "price": p})})
@@ -286,37 +279,98 @@ func _stocked(it: Dictionary) -> bool:
 	return true
 
 
+## Whether a line is on the shelf at all: seeds in their own season, Gord's
+## coat once you've met him (Phase 5b), a card or a pack not had yet.
+func _on_shelf(it: Dictionary) -> bool:
+	if it.has("season") and str(it["season"]) != session().clock.season_name():
+		return false
+	if it.has("fact") and session().creatures.fact(str(it["fact"])) <= 0:
+		return false
+	return _stocked(it)
+
+
+## The goods on sale now: [{item, price, count, here, late}].
+func goods(place: String) -> Array:
+	var out := []
+	var r := shop(place)
+	var minute := posmod(session().clock.minute, 1440)
+	# Phase 7d: Moose & Beaver serves some dishes at some hours (breakfast
+	# until 11, lunch and supper from then): "not now" rather than sold out.
+	var hours := place == MooseBeaver.PLACE
+	for it: Dictionary in r.get("sells", []):
+		if not _on_shelf(it):
+			continue
+		# More Food: the soup of the day, Rosa's special, the morning bakes.
+		if not session().food.on_sale(place, it):
+			continue
+		var late := it.has("before") and minute >= int(it["before"])
+		var when := ""
+		if hours and late:
+			when = content.text("shop_served_until", {"time": GameClock.time_of(int(it["before"]))})
+		if it.has("from") and minute < int(it["from"]):
+			late = true
+			when = content.text("shop_served_from", {"time": GameClock.time_of(int(it["from"]))})
+		out.append({"item": str(it["item"]), "price": int(it["price"]), "count": int(it.get("count", 1)), "here": bool(it.get("here", false)), "late": late, "when": when, "away": int(it["price"]) + int(r.get("takeaway_extra", 0)), "pick": bool(it.get("pick", false)), "held": bool(it.get("held", false)),
+			"label": session().food.label(place, it, content.item_name(str(it["item"])))})
+	return out
+
+
+func _line(place: String, item: String) -> Dictionary:
+	for it: Dictionary in shop(place).get("sells", []):
+		if str(it["item"]) == item and _on_shelf(it):
+			return it
+	return {}
+
+
+## What a line costs: its price, and the box when taken away.
+func price_of(place: String, kind: String, item: String) -> int:
+	return int(_line(place, item)["price"]) + (int(shop(place).get("takeaway_extra", 0)) if kind == "away" else 0)
+
+
+## Whether it can be carried off. Clothes go with the spare clothes.
+func can_carry(item: String, count: int) -> bool:
+	return session().wardrobe.is_clothing(item) or session().backpack.room_for(item) >= count
+
+
+## Why a line can't be bought now, as a text id, or "" when it can. The shop
+## sheet and buy() both ask here (O6b).
+func problem(place: String, kind: String, item: String) -> String:
+	var s := session()
+	var it := _line(place, item)
+	var minute := posmod(s.clock.minute, 1440)
+	if it.is_empty():
+		return "shop_away"
+	if not s.food.on_sale(place, it):
+		return "shop_sold_out"
+	if it.has("from") and minute < int(it["from"]):
+		return "shop_too_early"
+	if it.has("before") and minute >= int(it["before"]):
+		return "shop_too_late"
+	if not s.park.money.can_afford(price_of(place, kind, item)):
+		return "shop_cant_afford"
+	# A recipe card is read on the spot, a pack is worn, and food with a full
+	# pack goes up to the station's pantry (More Food).
+	if kind != "here" and not it.has("learn") and not it.has("pack") and not can_carry(item, int(it.get("count", 1))) and not s.food.can_send(item):
+		return "shop_no_room"
+	return ""
+
+
 ## Buys one line. kind is "here", "away" or "buy". Returns "" or the text
 ## id of why not; the message for the ranger is emitted here.
 func buy(place: String, kind: String, item: String) -> String:
 	var s := session()
 	var r := shop(place)
-	var it := {}
-	for x: Dictionary in r.get("sells", []):
-		if str(x["item"]) == item and (not x.has("season") or str(x["season"]) == s.clock.season_name()):
-			it = x
-	if it.is_empty() or not _stocked(it):
-		return "shop_away"
-	if not s.food.on_sale(place, it):
-		s.tell(content.text("shop_sold_out", {"item": content.item_name(item)}))
-		return "shop_sold_out"
-	if it.has("from") and posmod(s.clock.minute, 1440) < int(it["from"]):
-		s.tell(content.text("shop_too_early", {"item": content.item_name(item), "time": GameClock.time_of(int(it["from"]))}))
-		return "shop_too_early"
-	if it.has("before") and posmod(s.clock.minute, 1440) >= int(it["before"]):
-		s.tell(content.text("shop_too_late", {"item": content.item_name(item), "time": GameClock.time_of(int(it["before"]))}))
-		return "shop_too_late"
-	var price := int(it["price"])
-	if kind == "away":
-		price += int(r.get("takeaway_extra", 0))
-	if not s.park.money.can_afford(price):
-		s.tell(content.text("shop_cant_afford"))
-		return "shop_cant_afford"
+	var it := _line(place, item)
+	var why := problem(place, kind, item)
+	if why == "shop_too_early" or why == "shop_too_late":
+		s.tell(content.text(why, {"item": content.item_name(item), "time": GameClock.time_of(int(it["from" if why == "shop_too_early" else "before"]))}))
+	elif why != "" and why != "shop_away":
+		s.tell(content.text(why, {"item": content.item_name(item)}))
+	if why != "":
+		return why
+	var price := price_of(place, kind, item)
 	# A recipe card is read on the spot, and a pack is worn: nothing to carry.
 	if it.has("learn") or it.has("pack"):
-		if not s.park.money.can_afford(price):
-			s.tell(content.text("shop_cant_afford"))
-			return "shop_cant_afford"
 		s.park.money.spend(s.clock.absolute_day(), "shops", price)
 		if it.has("learn"):
 			s.crafting.learn_recipe(str(it["learn"]))
@@ -327,11 +381,8 @@ func buy(place: String, kind: String, item: String) -> String:
 		return ""
 	var count := int(it.get("count", 1))
 	var clothes := s.wardrobe.is_clothing(item)
-	if kind != "here" and not clothes and s.backpack.room_for(item) < count:
+	if kind != "here" and not can_carry(item, count):
 		# More Food: food with a full pack goes up to the station's pantry.
-		if not s.food.can_send(item):
-			s.tell(content.text("shop_no_room"))
-			return "shop_no_room"
 		s.park.money.spend(s.clock.absolute_day(), "shops", price)
 		s.food.send(item, count)
 		s.food.on_bought(place, it)

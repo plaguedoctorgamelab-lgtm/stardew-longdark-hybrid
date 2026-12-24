@@ -57,6 +57,16 @@ func offer_due() -> bool:
 	return c.year > 1 or c.season >= tuning.integer("pet.offer_from_season")
 
 
+## Play is free (main.gd): the Chief's letter comes, once, out in the park,
+## to a ranger with no pet yet (O6b: the rule is here, not on a screen).
+func offer_if_due() -> void:
+	var g := s()
+	if offered or has_pet() or not offer_due() or g.pending_confirm != "" or g.place.in_building():
+		return
+	mark_offered()
+	g.ask_choice("pet", g.content.text("pet_offer_title"), offer_options())
+
+
 ## The options for the Chief's letter.
 func offer_options() -> Array:
 	var c := s().content

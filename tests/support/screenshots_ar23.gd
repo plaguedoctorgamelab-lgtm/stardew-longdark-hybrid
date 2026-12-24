@@ -89,7 +89,7 @@ func _run() -> void:
 	await _shot("5_people")
 	main.social_screen.close()
 	for mood: String in ["happy"]:
-		main._face("wren", mood)
-		main._show_dialog("talk", "Wren (%s)." % mood)
+		main.dialog.set_face("wren", mood)
+		main.dialog.open("talk", "Wren (%s)." % mood)
 		await _shot("6_wren_" + mood)
 	quit(0)

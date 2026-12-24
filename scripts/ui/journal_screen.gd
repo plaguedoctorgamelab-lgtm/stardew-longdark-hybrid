@@ -88,18 +88,8 @@ func open_page(k: String) -> void:
 func close() -> void:
 	if not visible:
 		return
-	if kind == "weekly":
-		_finish_weekly()
-	if kind == "season" and session.people.season_due:
-		session.people.choose_aim("")
-	if kind == "year":
-		session.people.set_year_page_due(false)
-	if kind == "evening":
-		visible = false
-		session.rest.finish_evening(_chosen.duplicate())
-		closed.emit()
-		return
 	visible = false
+	session.people.page_closed(kind, {"intent": _intent.text if _intent != null else "", "quote": _quote_id, "lines": _chosen.duplicate()})
 	closed.emit()
 
 
@@ -470,20 +460,11 @@ func _weekly() -> void:
 	_button(c.text("wb_week_done"), Vector2(r.x + RIGHT.size.x - 50, RIGHT.end.y - 16), 50, true, close)
 
 
-func _finish_weekly() -> void:
-	var wb := session.wellbeing
-	if _quote_id != "":
-		wb.use_quote(_quote_id)
-	wb.weekly_done(_intent.text if _intent != null else "")
-
-
 ## Keys while open: Enter or Escape closes (the weekly page in one tap);
 ## H closes the check-in page.
 func handle(event: InputEvent) -> bool:
-	if not visible:
-		return false
-	if _intent != null and _intent.has_focus() and not event.is_action_pressed("ui_cancel"):
-		return false
+	if _intent != null and _intent.has_focus():
+		return false   # writing: only Esc closes
 	if kind == "season" and event.is_action_pressed("cancel"):
 		session.people.choose_aim("")
 		close()
@@ -493,7 +474,12 @@ func handle(event: InputEvent) -> bool:
 		return true
 	if kind == "evening" and event.is_action_pressed("cancel"):
 		_chosen = []
-	if event.is_action_pressed("cancel") or event.is_action_pressed("pause") or event.is_action_pressed("confirm") or event.is_action_pressed("journal") or event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("cancel") or event.is_action_pressed("confirm") or event.is_action_pressed("journal") or event.is_action_pressed("ui_accept"):
 		close()
 		return true
 	return false
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "journal" if kind == "checkin" else ""

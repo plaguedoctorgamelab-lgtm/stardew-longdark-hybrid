@@ -76,7 +76,6 @@ var _blank: Color = PAPER     # what land not yet surveyed is painted on the scr
 var image: Image
 var texture: ImageTexture
 var zoom_index: int = 2
-var _opened_at: int = -1         # the frame it opened on: the X that led here is not for it
 var center: Vector2 = Vector2.ZERO   # the map point in the middle of the view
 var foot: Label                      # a line at the map's foot (the jobs' big moments)
 var _flourish: Array = []            # changes to draw in: [{kind, pos|landmark|place}]
@@ -376,7 +375,6 @@ func zoom() -> float:
 
 ## Opens the map: in town its plan, unless the park's was asked for.
 func open(park: bool = false) -> void:
-	_opened_at = Engine.get_process_frames()
 	var town := session.place.in_town() and not park
 	_show_town(town)
 	if town:
@@ -795,10 +793,12 @@ func close() -> void:
 	visible = false
 
 
-## A new X, not the one that closed a card and opened the map this frame.
-func _x_pressed() -> void:
-	if Input.is_action_just_pressed("interact") and Engine.get_process_frames() != _opened_at:
-		switch_maps()
+## X in town turns to the other map.
+func handle(event: InputEvent) -> bool:
+	if not event.is_action_pressed("interact") or not session.place.in_town():
+		return false
+	switch_maps()
+	return true
 
 
 ## X in town: from Humdrum's plan to the park's map, and back.
@@ -896,7 +896,6 @@ func map_name(id: String) -> String:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_x_pressed()
 	if town_plan.visible:
 		return
 	pan(Input.get_vector("move_left", "move_right", "move_up", "move_down"), delta)
@@ -931,7 +930,19 @@ func _gui_input(event: InputEvent) -> void:
 		if mb.button_index == MOUSE_BUTTON_LEFT and not Sheet.FRAME.has_point(mb.position):
 			close()
 			return
-		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if mb.button_index == MOUSE_BUTTON_RIGHT:
+			switch_maps()   # the X of the mouse
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 			change_zoom(1)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			change_zoom(-1)
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["open_map", "backpack", "cancel"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "map"

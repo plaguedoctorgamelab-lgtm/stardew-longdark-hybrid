@@ -36,14 +36,12 @@ func show_next() -> void:
 		return
 	# Phase 7: the weekly page, on a week's first morning. Phase 7c: a new
 	# season's page first, and the ranger's year after the review.
-	if session.people.season_due:
-		journal.open_page("season")
-		return
-	if session.people.year_page_due:
-		journal.open_page("year")
-		return
-	if session.wellbeing.weekly_due:
-		journal.open_weekly()
+	var page := session.people.page_due()
+	if page != "":
+		if page == "weekly":
+			journal.open_weekly()
+		else:
+			journal.open_page(page)
 		return
 	# Several cards show one after another, then one map.
 	var c := session.jobs.take_card_to_show()

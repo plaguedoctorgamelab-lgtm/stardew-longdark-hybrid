@@ -104,8 +104,8 @@ func test_the_catalog_sends_an_order_to_a_site(t: TestCase) -> void:
 	var b := _stamp(sh, send)
 	t.check(b != null, "a site found: the sheet has a Send to stamp")
 	t.equal(str(b.get_meta("label", "")) if b != null else "", s.content.text("cat_send_to", {"place": s.park.dest_name("")}), "it starts at the station")
-	sh.handle(_action("tab_next"))
-	t.equal(s.park.deliver_to, "charcoal_kiln", "E sends orders to the kiln")
+	sh.handle(_action("tab_prev"))
+	t.equal(s.park.deliver_to, "charcoal_kiln", "Q sends orders to the kiln")
 	b = _stamp(sh, send)
 	t.equal(str(b.get_meta("label", "")) if b != null else "", s.content.text("cat_send_to", {"place": s.park.dest_name("charcoal_kiln")}), "and the stamp says so")
 	sh.selected = "planks"

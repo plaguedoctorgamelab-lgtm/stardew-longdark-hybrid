@@ -639,9 +639,6 @@ func _reward_tile(icon_name: String, text: String) -> Control:
 
 ## Keys while the clipboard is open. True when the key was used.
 func handle(event: InputEvent) -> bool:
-	if event.is_action_pressed("jobs") or event.is_action_pressed("pause") or event.is_action_pressed("cancel"):
-		close()
-		return true
 	if event.is_action_pressed("tab_prev"):
 		set_tab(TABS[(TABS.find(tab) + TABS.size() - 1) % TABS.size()])
 		return true
@@ -697,3 +694,13 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		if not FRAME.has_point((event as InputEventMouseButton).position):
 			close()
+
+
+## The actions that close it, besides Esc and the key that opened it (ScreenStack).
+func closing_keys() -> Array:
+	return ["jobs", "cancel"]
+
+
+## Which page of the game menu it is (ScreenStack).
+func menu_page() -> String:
+	return "jobs"

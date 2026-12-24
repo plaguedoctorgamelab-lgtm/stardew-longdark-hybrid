@@ -50,8 +50,8 @@ func _frames(seconds: float, close_dialogs_after: float = -1.0) -> void:
 			if held >= close_dialogs_after:
 				held = 0.0
 				if main.dialog.visible:
-					main._close_dialog(true)
-					main._close_dialog(true)
+					main.dialog.answer(true)
+					main.dialog.answer(true)
 				else:
 					# The reply row: take the first answer, as a player would.
 					# A goodbye if there is one, else the first answer.

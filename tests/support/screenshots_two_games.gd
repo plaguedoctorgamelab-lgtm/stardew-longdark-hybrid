@@ -37,7 +37,7 @@ func _run(main: Node) -> void:
 	for f in 20:
 		await process_frame
 	await _shot("first_arrival")
-	main._close_dialog(true)
+	main.dialog.answer(true)
 	for f in 90:
 		await process_frame
 	await _shot("first_arrival_after")

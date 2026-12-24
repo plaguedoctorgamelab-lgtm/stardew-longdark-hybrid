@@ -103,21 +103,22 @@ func _draw() -> void:
 		draw_texture_rect_region(_glow, Rect2(p - Vector2(fw, fw), Vector2(fw, fw) * 2.0), Rect2(k * fw, 0, fw, fw), Color(1, 1, 1, a))
 
 
-func handle(event: InputEvent) -> void:
+func handle(event: InputEvent) -> bool:
 	if _t < 1.0 or _closing:
-		return
+		return true
 	var key := event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo
 	var click := event is InputEventMouseButton and (event as InputEventMouseButton).pressed
 	if key or click:
 		_closing = true
-		get_viewport().set_input_as_handled()
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.6)
 		tw.tween_callback(func() -> void:
 			visible = false
 			closed.emit())
+	return true
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		handle(event)
+		accept_event()
