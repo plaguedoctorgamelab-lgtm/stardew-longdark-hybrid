@@ -129,3 +129,28 @@ func test_clicking_forage_in_reach_picks_it(t: TestCase) -> void:
 	s.debug.spawn_forage(c, "stones")
 	TestCase.put(s, Vector2(c) + Vector2(8.5, 0.5))
 	t.equal(s.forage.forage_at(Vector2(c) + Vector2(0.5, 0.5)), Vector2i(-1, -1), "too far away to reach")
+
+
+## An old trail leads to the Trout Pool with two gaps in it: the flags stand at
+## the gap to dig next, not on the far bank of the river (0.11.66).
+func test_the_flags_follow_the_old_trail(t: TestCase) -> void:
+	for site: String in ["trout_pool", "bird_blind"]:
+		var s := TestCase.new_session()
+		var gaps: Array = s.world.meta["site_trails"][site]["gaps"]
+		for i in gaps.size():
+			var a := Vector2i(int(gaps[i][0][0]), int(gaps[i][0][1]))
+			var b := Vector2i(int(gaps[i][1][0]), int(gaps[i][1][1]))
+			var gap := s.sites.trail_gap(site)
+			t.equal(gap.get("a"), a, "%s gap %d: the near flag is on the old trail" % [site, i])
+			t.equal(gap.get("b"), b, "%s gap %d: the far flag is across the gap" % [site, i])
+			ParkHelpers.dig_line(s, a, b)
+			if i == 0:
+				t.equal(s.sites.trail_gap(site).get("a"), Vector2i(int(gaps[1][0][0]), int(gaps[1][0][1])), "%s: once dug, the flags move on" % site)
+		if site == "bird_blind":
+			s.debug.clear_obstacle(Vector2i(417, 1115))   # brush lies on the old trail
+		# What may be left is the last few tiles to the site itself.
+		var last := s.sites.trail_gap(site)
+		if not last.is_empty():
+			t.check(Vector2(last["a"]).distance_to(Vector2(last["b"])) <= 8.0, "%s: only the last bit is flagged: %s" % [site, last])
+			ParkHelpers.dig_line(s, last["a"], last["b"])
+		t.check(s.sites.trail_gap(site).is_empty(), "%s: all dug, no flags" % site)

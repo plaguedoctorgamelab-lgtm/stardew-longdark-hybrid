@@ -179,3 +179,60 @@ func test_things_cast_shadows(t: TestCase) -> void:
 		t.check((view.building_sprites[id] as Node).has_node("Shadow"), "%s has a shadow" % id)
 	view.queue_free()
 	ranger.queue_free()
+
+
+## Mark, 23 December 2026: the maples, birches and aspens are green in spring
+## and summer, and turn when autumn comes.
+func test_the_trees_turn_in_autumn(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var view := WorldView.new()
+	_scene_tree().root.add_child(view)
+	view.setup(s, RangerSprite.new())
+	s.visit.leave_town()
+	# The nearest oak wood to the station.
+	var home := Vector2i(s.door_front("ranger_station"))
+	var oak := Vector2i.ZERO
+	for r in range(4, 200, 4):
+		for d: Vector2i in [Vector2i(r, 0), Vector2i(r, r), Vector2i(0, r), Vector2i(-r, r), Vector2i(-r, 0), Vector2i(-r, -r), Vector2i(0, -r), Vector2i(r, -r)]:
+			if oak == Vector2i.ZERO and s.world.object_at(home + d) == "tree_oak":
+				oak = home + d
+	TestCase.put(s, Vector2(oak) + Vector2(0.5, 1.5))
+	view.update_chunks(true)
+	var turning: Array = (s.content.row("art_variety", "obj_tree_oak")["green"] as Dictionary).keys()
+	t.equal(turning.size(), 6, "two maples, two birches and two aspens turn")
+	var seen := {}
+	for season in [0, 1, 2, 0]:
+		s.clock.season = season
+		view.update_chunks(true)
+		var green := 0
+		var turned := 0
+		for c: Vector2i in view.loaded:
+			for y in s.world.chunk_size:
+				for x in s.world.chunk_size:
+					var tile := c * s.world.chunk_size + Vector2i(x, y)
+					var id := view.object_layer.get_cell_source_id(tile)
+					if id < 0:
+						continue
+					var pic := (view.object_layer.tile_set.get_source(id) as TileSetAtlasSource).texture.resource_path.get_file().get_basename()
+					green += int(pic.ends_with("_green"))
+					turned += int(turning.has(pic))
+		seen[season] = [green, turned]
+		if season < 2:
+			t.check(green > 0 and turned == 0, "season %d: %d green, %d turned" % [season, green, turned])
+		else:
+			t.check(green == 0 and turned > 0, "season %d: %d green, %d turned" % [season, green, turned])
+	view.queue_free()
+
+
+## The cart trail's ruts: one pair down the middle, running with the road.
+func test_the_cart_trail_has_one_pair_of_ruts(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.vehicles._baked_cart.clear()
+	for along in 20:
+		for side in 3:
+			s.vehicles.widened[Vector2i(100 + side, 200 + along)] = true
+			s.vehicles.widened[Vector2i(200 + along, 100 + side)] = true
+	t.equal(s.vehicles.rut_ground(Vector2i(101, 210)), "cart_trail", "a road running north and south")
+	t.equal(s.vehicles.rut_ground(Vector2i(210, 101)), "cart_trail_across", "a road running east and west")
+	for edge: Vector2i in [Vector2i(100, 210), Vector2i(102, 210), Vector2i(210, 100), Vector2i(210, 102), Vector2i(50, 50)]:
+		t.equal(s.vehicles.rut_ground(edge), "trail", "plain trail at %s" % edge)

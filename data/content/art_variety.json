@@ -238,7 +238,15 @@
     2,
     2,
     2
-   ]
+   ],
+   "green": {
+    "obj_tree_maple": "obj_tree_maple_green",
+    "obj_tree_maple_alt_1": "obj_tree_maple_alt_1_green",
+    "obj_tree_birch": "obj_tree_birch_green",
+    "obj_tree_birch_alt_1": "obj_tree_birch_alt_1_green",
+    "obj_tree_aspen": "obj_tree_aspen_green",
+    "obj_tree_aspen_alt_1": "obj_tree_aspen_alt_1_green"
+   }
   },
   {
    "id": "obj_tree_dead",
@@ -365,13 +373,35 @@
    ]
   },
   {
+   "id": "ground_cart_trail_across",
+   "pictures": [
+    "ground_cart_trail_across",
+    "ground_cart_trail_across_alt_1",
+    "ground_cart_trail_across_alt_2",
+    "ground_cart_trail_across_alt_3",
+    "ground_cart_trail_across_alt_4",
+    "ground_cart_trail_across_alt_5"
+   ],
+   "weights": [
+    30,
+    6,
+    6,
+    4,
+    2,
+    2
+   ]
+  },
+  {
    "id": "obj_tree_birch",
    "pictures": [
     "obj_tree_birch"
    ],
    "weights": [
     1
-   ]
+   ],
+   "green": {
+    "obj_tree_birch": "obj_tree_birch_green"
+   }
   },
   {
    "id": "obj_tree_hemlock",

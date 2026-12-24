@@ -154,6 +154,45 @@ func is_cart_trail(t: Vector2i) -> bool:
 	return _baked_cart.has(t) or widened.has(t)
 
 
+## What a trail tile is drawn as: a pair of wheel ruts down the middle of the
+## cart trail where it runs straight a few tiles, and plain trail elsewhere
+## (on a slant the ruts would break into scraps).
+func rut_ground(t: Vector2i) -> String:
+	var g := _rut_way(t)
+	if g == "trail":
+		return g
+	var way := Vector2i.RIGHT if g == "cart_trail_across" else Vector2i.DOWN
+	var least := tuning.integer("look.rut_least_tiles")
+	var n := 1
+	for side: Vector2i in [way, -way]:
+		var u := t + side
+		while n < least and _rut_way(u) == g:
+			n += 1
+			u += side
+	return g if n >= least else "trail"
+
+
+## The ruts tile t would have as the middle of the road, or "trail".
+func _rut_way(t: Vector2i) -> String:
+	if not is_cart_trail(t):
+		return "trail"
+	var up := _cart_run(t, Vector2i.UP)
+	var down := _cart_run(t, Vector2i.DOWN)
+	var left := _cart_run(t, Vector2i.LEFT)
+	var right := _cart_run(t, Vector2i.RIGHT)
+	if up + down <= left + right:
+		return "cart_trail_across" if up - down in [0, 1] else "trail"
+	return "cart_trail" if left - right in [0, 1] else "trail"
+
+
+## How many cart trail tiles run on from t one way, up to a few.
+func _cart_run(t: Vector2i, way: Vector2i) -> int:
+	var n := 0
+	while n < tuning.integer("look.rut_reach_tiles") and is_cart_trail(t + way * (n + 1)):
+		n += 1
+	return n
+
+
 ## The shovel on trail: widens it to cart trail, the faced tile and one
 ## either side of it. Returns the tiles made cart trail.
 func widen(t: Vector2i, facing: Vector2i) -> Array[Vector2i]:

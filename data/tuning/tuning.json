@@ -265,6 +265,8 @@
   "sites": {
     "crate_reach_tiles": 4,
     "find_radius_tiles": 14,
+    "bird_log_days": 3,
+    "old_gap_margin_tiles": 12,
     "sign_distance_tiles": 30,
     "reach_grounds": [
       "trail",
@@ -282,6 +284,13 @@
     "no_shadow": [
       "pawprints"
     ],
+    "_leaf_and_ruts": "0.11.66: green_seasons, when the maples, birches and aspens are green (their red and gold is for the rest); rut_reach_tiles, how far to look for the middle of a cart trail; rut_least_tiles, the shortest straight stretch that shows ruts.",
+    "green_seasons": [
+      "spring",
+      "summer"
+    ],
+    "rut_reach_tiles": 5,
+    "rut_least_tiles": 4,
     "polish": {
       "note": "Graphics Polish request (21 Nov 2026), part one. Every move snaps to whole game pixels. Switched off by Options: Motion.",
       "hitstop_frames": {

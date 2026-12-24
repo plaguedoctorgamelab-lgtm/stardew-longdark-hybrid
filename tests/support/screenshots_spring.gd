@@ -4,10 +4,11 @@ extends SceneTree
 ## user://screenshots/spring_<place>_<when>.png. Not an automated test.
 ## Run: godot --path . -s tests/support/screenshots_spring.gd -- 0 2
 ## (this half of the places, of how many halves; none given: all of them).
+## `-- 0 1 autumn high_water,cart_trail`: a season, and only those places.
 
 const WHENS := [["day", 11 * 60, "clear"], ["dusk", 19 * 60 + 15, "clear"], ["night", 23 * 60, "clear"], ["rain", 14 * 60, "rain"]]
 const PLACES := ["station", "gate", "old_cabin", "outlook", "kettle_pond", "bird_blind", "static_tower", "logging_camp", "picnic_terraces",
-	"trout_pool", "hum_stones", "fire_road_gate", "line_tree", "high_water", "bridge", "cart_trail"]
+	"trout_pool", "hum_stones", "fire_road_gate", "line_tree", "high_water", "bridge", "cart_trail", "cart_bend", "oak_wood"]
 
 var main: Node
 
@@ -25,6 +26,8 @@ func _at(s: GameSession, place: String) -> Vector2:
 		"gate": return Vector2(s.park.gate_node()) + Vector2(3, 0.5)
 		"fire_road_gate", "line_tree", "high_water": return s.jobs.spot_pos(place) + Vector2(-2, 2)
 		"bridge": return s.jobs.spot_pos("bridge_mend")
+		"cart_bend": return Vector2(665, 899)
+		"oak_wood": return s.door_front("ranger_station") + Vector2(24, 10)
 		"cart_trail": return s.sites.site_door("logging_camp") + Vector2(-14, 6)
 	return s.sites.site_door(place) + Vector2(0, 1.5)
 
@@ -50,8 +53,11 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var part := int(args[0]) if args.size() > 1 else 0
 	var parts := int(args[1]) if args.size() > 1 else 1
+	if args.size() > 2:
+		s.clock.season = ["spring", "summer", "autumn", "winter"].find(args[2])
+	var only: PackedStringArray = args[3].split(",") if args.size() > 3 else PackedStringArray()
 	for i in PLACES.size():
-		if i % parts != part:
+		if i % parts != part or (not only.is_empty() and not only.has(PLACES[i])):
 			continue
 		TestCase.put(s, _at(s, PLACES[i]))
 		main.world_view.reset_chunks()

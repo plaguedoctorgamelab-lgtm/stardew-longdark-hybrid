@@ -33,7 +33,7 @@ A day counts as new if a job came or was finished.
 ## What it shows
 
 - **The first eight or nine days are busy:** five places in the first two games, about one every two days.
-- **The middle is slow, and the Bird Blind is why.** It took 8 to 10 days from offered to open: a long trail to dig, then five sits in the hide, one a day. The Static Tower and the fire road both wait for it.
+- **The middle is slow, and the Bird Blind is why.** It took 8 to 10 days from offered to open: a long trail to dig, then five sits in the hide, one a day. The Static Tower and the fire road both wait for it. Mark, 23 December: quicker, so from 0.11.66 it takes three sits. These games were played before that.
 - **Hollowpine opens at the very end of spring, or in summer.** The bot spent about 3 to 3.5 hours of real time getting there.
 
 ## How far to trust it

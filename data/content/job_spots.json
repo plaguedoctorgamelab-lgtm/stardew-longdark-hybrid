@@ -1187,6 +1187,56 @@
    "blocks": true
   },
   {
+   "id": "high_water_post",
+   "where": "outdoor",
+   "pos": [
+    382,
+    1264
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_high_water",
+   "action": "",
+   "needs": {},
+   "shows": "not:region_open:river_and_swamp"
+  },
+  {
+   "id": "high_water_drift",
+   "where": "outdoor",
+   "pos": [
+    384,
+    1261
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_flood_drift",
+   "action": "",
+   "needs": {},
+   "shows": "not:region_open:river_and_swamp",
+   "flat": true
+  },
+  {
+   "id": "high_water_reeds",
+   "where": "outdoor",
+   "pos": [
+    384,
+    1258
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_flood_reeds",
+   "action": "",
+   "needs": {},
+   "shows": "not:region_open:river_and_swamp",
+   "flat": true
+  },
+  {
    "id": "washed_bridge",
    "where": "outdoor",
    "pos": "point:bridge_gap:0",

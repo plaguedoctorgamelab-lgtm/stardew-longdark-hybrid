@@ -1,5 +1,7 @@
 # Strange Ranger: Art Request 47, the park in spring
 
+**In the game since 0.11.66 (23 December 2026).** Mark sent three sheets and a sixth tree, a green birch; all are used. Cut by `tools/cut_ar47.py`.
+
 From the lab, 23 December 2026, for `docs/Park in Spring Spec.md` (question 5, Mark's yes). Two small sheets, and a third if Mark wants it.
 
 The lab photographed sixteen places in Lantern Meadows in spring, by day, at dusk, at night and in the rain. Most of it holds together. These things look unfinished (`ar47_as_it_is.png`: the cart trail, the high water, the trees):

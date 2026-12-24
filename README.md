@@ -157,6 +157,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.66 (23 December 2026): green trees in spring, and Art Request 47 (M2 piece 5, Mark's answers)
+
+- The maples, birches and aspens are green in spring and summer. Their red and gold is kept for autumn and winter. A row in `art_variety` can name the green picture of any version.
+- The Bird Blind's log is full after three days in the hide, not five (Mark). A game that already has three or four finishes it at its next visit.
+- The map's dig flags follow the old trail to a site: they stand at the next gap to dig. The Trout Pool's stood on the wrong bank of the river, and the Bird Blind's were off the trail too. Brush on the trail is not flagged as a gap.
+- Art Request 47 is in: one pair of wheel ruts down the middle of the cart trail where it runs straight, barer patches on the faint path, and a drowned trail post, drift and reeds in the high water. Cut by `tools/cut_ar47.py`, which matches Mark's earth and water to the game's.
+
 ### 0.11.65 (23 December 2026): a journal that doesn't repeat, and the park code split (M2 piece 5, part 5b)
 
 - The evening journal takes a line you haven't read before one you have, and in spring none comes back within 28 days (#184). In the other seasons a long run of quiet days can still bring one back: they have no quiet lines of their own yet. A moment with nothing new to say gives way to another. 78 new draft lines, most for what happens every day in spring, and some for a quiet day.

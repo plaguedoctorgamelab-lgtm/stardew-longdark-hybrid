@@ -127,7 +127,7 @@ func site_reached(site_id: String) -> bool:
 
 
 ## The gap still to dig between the station's trail and a site's: {a, b},
-## the nearest pair of tiles, a on trail joined to the station and b on the
+## on an old trail its next gap (then what is left to the door), else the nearest pair of tiles, a on trail joined to the station and b on the
 ## site's own trail (or its door), both in tiles. {} when the site is joined.
 ## Kept until the land changes, like the search behind it (tracker #2).
 func trail_gap(site_id: String) -> Dictionary:
@@ -139,17 +139,32 @@ func trail_gap(site_id: String) -> Dictionary:
 	if not _reach_cache.has("station"):
 		_reach_cache["station"] = _trail_reach_from(Vector2i(g.door_front("ranger_station")))
 	var home: Dictionary = _reach_cache["station"]
+	# An old trail leads there: its first gap not yet dug, from this end.
+	var along := home   # the trail to dig on from: the old one, once its gaps are dug
+	var old_trail := false
+	for old: Array in (world.meta.get("site_trails", {}).get(site_id, {}) as Dictionary).get("gaps", []):
+		var near_end := Vector2i(int(old[0][0]), int(old[0][1]))
+		var far_end := Vector2i(int(old[1][0]), int(old[1][1]))
+		if not home.has(far_end) and not trail_joins(near_end, far_end, tuning.integer("sites.old_gap_margin_tiles")):
+			_reach_cache[key] = {"a": near_end, "b": far_end}
+			return _reach_cache[key]
+		old_trail = true
+		if not home.has(far_end):   # brush on the way: that's for clearing, not digging
+			along = _trail_reach_from(far_end)
 	var door := Vector2i(site_door(site_id))
 	var theirs := _trail_reach_from(door)
 	if theirs.is_empty():
 		theirs = {door: 0}
 	var a := Vector2i(g.door_front("ranger_station"))
 	var best := INF
-	for t: Vector2i in home:
+	for t: Vector2i in along:
 		var d := Vector2(t).distance_squared_to(Vector2(door))
 		if d < best:
 			best = d
 			a = t
+	if old_trail and sqrt(best) <= tuning.num("sites.spot_reach_tiles"):
+		_reach_cache[key] = {}
+		return {}
 	var b := door
 	best = INF
 	for t: Vector2i in theirs:

@@ -186,6 +186,11 @@
     "list"
    ],
    "required": true
+  },
+  "green": {
+   "kinds": [
+    "object"
+   ]
   }
  },
  "badger_mischief": {

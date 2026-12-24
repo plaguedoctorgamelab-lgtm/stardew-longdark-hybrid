@@ -120,12 +120,31 @@ func test_the_bird_log(t: TestCase) -> void:
 	s.jobs.spots_done["bird_blind_hide"] = true
 	s.sites.sites_found["bird_blind"] = true
 	s.map.mark_landmark("bird_blind")
-	for d in 5:
+	for d in 3:
+		t.check(not s.far.site_settled("bird_blind"), "%d days in the log: not full yet" % d)
 		s.regions.hide_day = -1
 		s.clock.minute = 600
 		s.regions.interact(s.place.park_pos(), 1.2)
-	t.equal(s.far.fact("bird_log"), 5, "five days in the log")
+	t.equal(s.far.fact("bird_log"), 3, "three days in the log")
 	t.check(s.far.site_settled("bird_blind"), "the log full: the site's settled")
+
+
+## A game from before 0.11.66, when the log took five days: with three or four
+## already in it, the next visit to the hide finishes it.
+func test_an_old_bird_log_finishes_at_the_next_visit(t: TestCase) -> void:
+	for had: int in [3, 4]:
+		var s := TestCase.new_session()
+		s.visit.leave_town()
+		TestCase.put(s, s.jobs.spot_pos("bird_blind_hide") + Vector2(0, 1))
+		s.jobs.spots_done["bird_blind_hide"] = true
+		s.sites.sites_found["bird_blind"] = true
+		s.map.mark_landmark("bird_blind")
+		for d in had:
+			s.far.count("bird_log")
+		s.clock.minute = 600
+		s.regions.interact(s.place.park_pos(), 1.2)
+		t.check(s.far.site_settled("bird_blind"), "%d days from an older game: the log is full" % had)
+		t.equal(s.far.fact("bird_log_full"), 1, "and full once")
 
 
 func test_the_hum_stones(t: TestCase) -> void:
@@ -542,3 +561,12 @@ func test_the_pictures_the_screens_name_exist(t: TestCase) -> void:
 		for m in re.search_all(src):
 			var pic := m.get_string(1)
 			t.check(Art.has_picture(pic) or src.contains("has_picture(\"%s\")" % pic), "%s: %s" % [path.get_file(), pic])
+
+
+## The high water has its post, and drift and reeds in it, until the way opens.
+func test_the_high_water_is_marked(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	for id: String in ["high_water_post", "high_water_drift", "high_water_reeds"]:
+		t.check(Art.has_picture(s.jobs.spot_sprite(id)), "%s has its picture" % id)
+		t.check(s.jobs.spot_shown(id), "%s shows while the way is shut" % id)
+		t.equal(s.world.ground_at(Vector2i(s.jobs.spot_pos(id))), "deep_water", "%s stands in the water" % id)

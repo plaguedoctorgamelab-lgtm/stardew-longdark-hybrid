@@ -23308,7 +23308,7 @@
   },
   {
    "id": "rg_hide_full",
-   "text": "The bird log is full: five days of birds. The birders will be glad of it.",
+   "text": "The bird log is full: three days of birds. The birders will be glad of it.",
    "_rg": "0.10.48"
   },
   {
@@ -23588,7 +23588,7 @@
   },
   {
    "id": "js_settle_bird_blind",
-   "text": "Keep the bird log: sit in the hide on five days",
+   "text": "Keep the bird log: sit in the hide on three days",
    "_rg": "0.10.48"
   },
   {

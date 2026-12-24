@@ -265,7 +265,7 @@ def main():
     for r in data.get("art_variety", {}).values():
         if len(r["pictures"]) != len(r["weights"]) or min(r["weights"]) <= 0:
             problems.append("art_variety/%s: one positive weight per picture" % r["id"])
-        for n in r["pictures"] + r.get("details", []):
+        for n in r["pictures"] + r.get("details", []) + list(r.get("green", {}).values()):
             if not any(os.path.exists(os.path.join(ROOT, "art", d, n + ".png")) for d in ("final", "placeholder")):
                 problems.append("art_variety/%s: no picture %s" % (r["id"], n))
     for r in data.get("structures", {}).values():

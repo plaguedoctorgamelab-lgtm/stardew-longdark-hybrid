@@ -7,7 +7,7 @@ extends Node2D
 
 const TILE := 16
 ## Which ground spills over its neighbours: higher wins.
-const GROUND_ORDER: Array[String] = ["deep_water", "lake", "shallows", "ice", "sandbar", "boards", "trail", "railbed", "gravel", "cart_trail", "trail_snowed", "dug_earth", "bog", "fen", "grass", "tall_grass", "forest_floor", "rock"]
+const GROUND_ORDER: Array[String] = ["deep_water", "lake", "shallows", "ice", "sandbar", "boards", "trail", "railbed", "gravel", "cart_trail", "cart_trail_across", "trail_snowed", "dug_earth", "bog", "fen", "grass", "tall_grass", "forest_floor", "rock"]
 
 var session: GameSession
 var ground_layer: TileMapLayer
@@ -20,6 +20,8 @@ var loaded: Dictionary = {}   # Vector2i chunk -> true
 var _ground_source: Dictionary = {}   # ground name -> source id
 var _edge_source: Dictionary = {}     # ground name -> source id (4x4 atlas of masks)
 var _object_source: Dictionary = {}   # object kind -> Array of source ids, one per version
+var _green_source: Dictionary = {}    # the same in leaf, for kinds with green pictures (spring and summer)
+var _in_leaf: bool = false            # whether the trees are drawn green now
 var _object_weights: Dictionary = {}  # object kind -> running total of its versions' weights
 var _ground_weights: Dictionary = {}  # ground name -> running total of its versions' weights
 var _ground_details: Dictionary = {}  # ground name -> {"coords": [atlas coords], "chance": float}
@@ -350,7 +352,7 @@ func _build_tileset() -> TileSet:
 	var grounds: Array = session.world.ground_codes.values()
 	# Ground the park can make at run time: a troll badger's diggings, and
 	# (Phase 6a) what the seasons and the shovel make.
-	for extra: String in ["dug_earth", "ice", "sandbar", "trail_snowed", "cart_trail", "lake", "fen"]:
+	for extra: String in ["dug_earth", "ice", "sandbar", "trail_snowed", "cart_trail", "cart_trail_across", "lake", "fen"]:
 		if not grounds.has(extra):
 			grounds.append(extra)
 	for g: String in grounds:
@@ -409,21 +411,13 @@ func _build_tileset() -> TileSet:
 		var ot: Dictionary = types[kind]
 		var look := _variety(ot["sprite"])
 		var sources: Array[int] = []
+		var leafy: Array[int] = []
+		var green: Dictionary = look.get("green", {})
 		for pic: String in look["pictures"]:
-			var tex := Art.texture(pic)
-			var src := TileSetAtlasSource.new()
-			src.texture = tex
-			src.texture_region_size = Vector2i(tex.get_width(), tex.get_height())
-			src.create_tile(Vector2i.ZERO)
-			var fw := int(ot["size"][0])
-			var fh := int(ot["size"][1])
-			var td := src.get_tile_data(Vector2i.ZERO, 0)
-			# Stand the picture on the bottom middle of its footprint.
-			var offset := Vector2i(fw * TILE / 2 - TILE / 2, fh * TILE - TILE / 2 - tex.get_height() / 2)
-			td.texture_origin = -offset
-			td.y_sort_origin = fh * TILE - TILE / 2
-			sources.append(ts.add_source(src))
+			sources.append(_standing_source(ts, pic, ot["size"]))
+			leafy.append(_standing_source(ts, green[pic], ot["size"]) if green.has(pic) else sources[-1])
 		_object_source[kind] = sources
+		_green_source[kind] = leafy
 		if not kind in (session.tuning.value("look.no_shadow") as Array):
 			var fw := int(ot["size"][0])
 			var fh := int(ot["size"][1])
@@ -446,6 +440,20 @@ func _build_tileset() -> TileSet:
 	sd.y_sort_origin = TILE / 2
 	_stump_source = ts.add_source(stump)
 	return ts
+
+
+## One picture standing on the bottom middle of its footprint (size, in
+## tiles): its source in the tile set.
+func _standing_source(ts: TileSet, pic: String, size: Array) -> int:
+	var tex := Art.texture(pic)
+	var src := TileSetAtlasSource.new()
+	src.texture = tex
+	src.texture_region_size = Vector2i(tex.get_width(), tex.get_height())
+	src.create_tile(Vector2i.ZERO)
+	var td := src.get_tile_data(Vector2i.ZERO, 0)
+	td.texture_origin = -Vector2i(int(size[0]) * TILE / 2 - TILE / 2, int(size[1]) * TILE - TILE / 2 - tex.get_height() / 2)
+	td.y_sort_origin = int(size[1]) * TILE - TILE / 2
+	return ts.add_source(src)
 
 
 func _camp_sprite(key: String) -> Texture2D:
@@ -483,6 +491,13 @@ func _on_land_changed(t: Vector2i) -> void:
 		return
 	for d: Vector2i in [Vector2i.ZERO, Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]:
 		_draw_ground(t + d)
+	# Digging can move the middle of a cart trail, and the ruts with it.
+	if session.vehicles.is_cart_trail(t):
+		var r := session.tuning.integer("look.rut_reach_tiles") + session.tuning.integer("look.rut_least_tiles")
+		for y in range(-r, r + 1):
+			for x in range(-r, r + 1):
+				if session.vehicles.is_cart_trail(t + Vector2i(x, y)):
+					_draw_ground(t + Vector2i(x, y))
 	_draw_object(t)
 	_draw_placed(t)
 
@@ -517,9 +532,32 @@ func object_texture(t: Vector2i, standing: bool = false) -> Texture2D:
 		return null
 	if session.land.chopped.has(t) and not standing:
 		return Art.texture(session.content.row("items", "axe")["stump_sprite"])
-	var src_id: int = (_object_source[kind] as Array)[pick(t, _object_weights[kind], 1)]
+	var src_id := _object_look(kind, t)
 	var src := object_layer.tile_set.get_source(src_id) as TileSetAtlasSource
 	return src.texture
+
+
+## Which picture the object on tile t shows: its version, green while the
+## trees are in leaf.
+func _object_look(kind: String, t: Vector2i) -> int:
+	var sources: Array = (_green_source if _in_leaf else _object_source)[kind]
+	return sources[pick(t, _object_weights[kind], 1)]
+
+
+## The leaves turn with the season: every loaded object is drawn again when
+## they do (a new season, or a game from another one).
+func _turn_leaves() -> void:
+	var leaf: bool = (session.tuning.value("look.green_seasons") as Array).has(session.clock.season_name())
+	if leaf == _in_leaf:
+		return
+	_in_leaf = leaf
+	var cs := session.world.chunk_size
+	for c: Vector2i in loaded.keys() + _queued.keys():
+		for ly in cs:
+			for lx in cs:
+				var t := c * cs + Vector2i(lx, ly)
+				if object_layer.get_cell_source_id(t) >= 0:
+					_draw_object(t)
 
 
 ## Draws tile t's object again (after a jolt hid it a moment).
@@ -556,8 +594,7 @@ func _draw_object(t: Vector2i) -> void:
 		object_layer.set_cell(t, _stump_source, Vector2i.ZERO)
 		shadow_layer.erase_cell(t)
 	else:
-		var sources: Array = _object_source[kind]
-		object_layer.set_cell(t, sources[pick(t, _object_weights[kind], 1)], Vector2i.ZERO)
+		object_layer.set_cell(t, _object_look(kind, t), Vector2i.ZERO)
 		if _shadow_source.has(kind):
 			shadow_layer.set_cell(t, _shadow_source[kind], Vector2i.ZERO)
 
@@ -572,9 +609,10 @@ func _draw_ground(t: Vector2i) -> void:
 	if not w.in_bounds(t):
 		return
 	var g := w.ground_at(t)
-	# Phase 6a: trail widened for the cart is drawn with its wheel ruts.
-	if g == "trail" and session.vehicles.is_cart_trail(t):
-		g = "cart_trail"
+	# Phase 6a: trail widened for the cart is drawn with its wheel ruts, down
+	# the middle of the road (Art Request 47).
+	if g == "trail":
+		g = session.vehicles.rut_ground(t)
 	ground_layer.set_cell(t, _ground_source[g], Vector2i(pick(t, _ground_weights[g], 0) * int(_ground_frames.get(g, 1)), 0))
 	_draw_detail(t)
 	var gi := _ground_index(g)
@@ -1007,6 +1045,7 @@ func wanted_chunks() -> Dictionary:
 ## tiles and spread over frames, so no frame does too much. With `all`, every
 ## job is finished now (after a teleport).
 func update_chunks(all: bool) -> void:
+	_turn_leaves()
 	var want := wanted_chunks()
 	var center := session.world.chunk_of(session.place.park_tile())
 	# Cancel or queue removals.

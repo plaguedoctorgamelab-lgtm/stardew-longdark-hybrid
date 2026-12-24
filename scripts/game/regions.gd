@@ -24,7 +24,6 @@ signal changed
 const CART_SLOTS := 4
 const CANOE_SLOTS := 2
 const RAILCAR_SLOTS := 16
-const HIDE_DAYS := 5
 const SUPPLY: Dictionary = {"planks": 4, "nails": 6}
 const SUPPLY_CAP: Dictionary = {"planks": 8, "nails": 12}
 const STAR_PAGES := 5
@@ -577,7 +576,12 @@ func _read_notice(id: String) -> void:
 func _sit_in_hide() -> void:
 	var g := s()
 	var have := g.far.fact("bird_log")
-	if have >= HIDE_DAYS:
+	var days := g.tuning.integer("sites.bird_log_days")
+	if have >= days:
+		# A game from when the log took longer: it's full already.
+		if g.far.fact("bird_log_full") == 0:
+			g.far.count("bird_log_full")
+			changed.emit()
 		g.tell(_t("rg_hide_full"))
 		return
 	if g.wildlife.phase() == "night":
@@ -590,8 +594,8 @@ func _sit_in_hide() -> void:
 	g.pass_minutes(60)
 	g.far.count("bird_log")
 	var bird := _t("rg_bird_%d" % (absi(hash("%d:%d" % [g.seed_value, today()])) % 8))
-	g.tell(_t("rg_hide_sit", {"bird": bird, "n": have + 1, "of": HIDE_DAYS}))
-	if have + 1 >= HIDE_DAYS:
+	g.tell(_t("rg_hide_sit", {"bird": bird, "n": have + 1, "of": days}))
+	if have + 1 >= days:
 		g.far.count("bird_log_full")
 		g.tell(_t("rg_hide_full"))
 	changed.emit()
