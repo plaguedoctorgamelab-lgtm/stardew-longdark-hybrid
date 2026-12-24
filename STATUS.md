@@ -42,6 +42,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.66** (emailed 23 Dec; 0.11.65 plus his answers and art): the park in spring, both parts, and the four townsfolk. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
+- **Approve** piece 6, one game not two (`docs/One Game Spec.md`): 4 lab days, five questions with suggested answers.
 
 ## Last check build
 
@@ -62,14 +63,14 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 | 3 | Coins you can read (O6a, D13, #183) | Money is a coin and a clear number on every screen. `docs/O6 Screens and Coins Spec.md` | 2 lab days (ask at 3) | done in 0.11.60 (half a lab day); Mark, 23 Dec: "0.11.60 works" |
 | 4 | The four townsfolk | Wren, Marge, Bev and Sol have something new to say all spring. `docs/Four Townsfolk Spec.md` | 4.5 lab days (ask at 6.5) | done in 0.11.61 and 0.11.62, reviewed; Mark plays the check build and signs off Wren, Marge, Bev and Sol |
 | 5 | The park in spring (#184) | Regions that open one after another, sites that lead to sites, closed regions on the map; then the spring park's look and pace, and a nightly journal that doesn't repeat. `docs/Park in Spring Spec.md` | 7 lab days in two parts of 3.5 (ask at 5 each) | now: approved 23 Dec. Part 5a (the regions) built in 0.11.64, part 5b (journal, look, pace, park code) in 0.11.65, Mark's answers and Art Request 47 in 0.11.66; both wait for Mark to play |
-| 6 | One game, not two (#189, #185) | The park and the town feel like one game; final sound, and the old jarring music gone | to estimate | later |
+| 6 | One game, not two (#189, #185) | The park and the town feel like one game; final sound, and the old jarring music gone. `docs/One Game Spec.md` | 4 lab days in two parts of 2 (ask at 3 each) | next: specced 23 Dec, needs Mark's approval |
 | 7 | One screen stack (O6b, D7) | Menus open, close and take keys the same way everywhere | 4 lab days (ask at 6) | later: specced, back in M2 (Mark, 23 Dec) |
 | 8 | The friends' spring | Mark and at least two friends play spring from day 1 to day 28 | to estimate | later |
 
 ## Now and next
 
-- **Now:** Mark said yes to all three questions (23 Dec) and sent Art Request 47. Built as 0.11.66: a quicker Bird Blind, green trees in spring and summer, the dig flags on the right bank, and his art.
-- **Next:** Mark plays and signs off the townsfolk and the regions. Then one game, not two (#189, #185), estimated first.
+- **Now:** 0.11.66 is with Mark: his three answers and Art Request 47. The spec and estimate for piece 6 are written.
+- **Next:** Mark plays and signs off the townsfolk and the regions, and reads the spec for piece 6, one game not two (`docs/One Game Spec.md`). Nothing of it is built until he approves.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
