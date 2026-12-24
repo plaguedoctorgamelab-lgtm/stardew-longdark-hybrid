@@ -157,6 +157,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.68 (24 December 2026): one game, not two, part two: sound (M2 piece 6, #189, #185)
+
+- **The game has sounds.** Footsteps by the ground under your boots (grass, trail, cobbles, boards, shallow water), the axe, shovel and hammer, picking things up, water, doors, the gate, sheets opening, coins, and a job finished. Mark made all 20 from Sound Request 1. `data/content/sounds.json` says which plays for what; a sound whose file isn't there is silent.
+- **One quiet sound under the music**: birds by day, the street in town, crickets at night, rain, wind in winter and snow, and running water when you're near it. None indoors.
+- **Options has a Sound setting** beside Music.
+- **The old music is out (#185).** Ranger Station Morning and Trail Through the Pines are retired to `docs/audio/retired/`, and Snowbound Ridge plays only on winter days outdoors. Mark's three new pieces are in: **The Owl's Late Watch** at night, **Embers on the Hearth** indoors, **Lanterns at the Edge** at a festival. The title plays Across the Wildflowers. Each piece has its own loudness number, so none jumps out.
+- The bicycle on Main Street stands by itself, without a square of fence behind it.
+- `tests/support/listen_sounds.gd` records what the running game plays and prints how loud each sound is, since the lab can't hear.
+
 ### 0.11.67 (23 December 2026): one game, not two, part one: the look and the gate (M2 piece 6, #189)
 
 - **One grass.** The town stands on the park's own grass. 123 town pictures had their lime recoloured, shade for shade, by `tools/town_green.py`; Mark's originals are kept in `art/raw/town_lime/`. The town's maples are green in spring and summer, like the park's.

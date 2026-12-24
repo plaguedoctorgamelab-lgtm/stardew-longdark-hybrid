@@ -763,6 +763,16 @@
     "time_mult": 0.8
   },
   "ui": {
+    "options_row_px": {
+      "flag": [
+        110,
+        40
+      ],
+      "loudness": [
+        42,
+        60
+      ]
+    },
     "hover_tip_days": 7
   },
   "jobs": {
@@ -792,7 +802,20 @@
       "low": -20.0,
       "medium": -12.0,
       "high": -5.0
-    }
+    },
+    "_sounds": "One Game Spec 6b. sound_db: the Sound setting's loudness. sound_voices: how many sounds can overlap. stride_tiles: ground covered between two footsteps. pitch_spread: how far a footstep or a tool strays from its own pitch, so one take doesn't sound like a machine. same_sound_seconds: the shortest time between two of the same sound. layer_fade_seconds: how long the background takes to come or go. layer_look_seconds: how often it looks at where the ranger is. stream_reach_tiles: how near water has to be to be heard.",
+    "sound_db": {
+      "low": -10.0,
+      "medium": -4.0,
+      "high": 2.0
+    },
+    "sound_voices": 8,
+    "stride_tiles": 1.5,
+    "pitch_spread": 0.05,
+    "same_sound_seconds": 0.08,
+    "layer_fade_seconds": 3.0,
+    "layer_look_seconds": 0.5,
+    "stream_reach_tiles": 5
   },
   "town": {
     "note": "Phase 4, Humdrum (4a first pass). afternoon_minute, evening_minute: when the day's afternoon and evening start, the one answer for every line and again line (O4a a2, T23). hours_step: how finely a shop's hours are read from the one answer, in minutes; day_minutes: the day's length for that walk (O4b b1).",

@@ -5778,6 +5778,11 @@
    "placeholder": true
   },
   {
+   "id": "ui_options_sound",
+   "text": "Sound",
+   "placeholder": true
+  },
+  {
    "id": "ui_music_off",
    "text": "Off",
    "placeholder": true

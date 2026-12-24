@@ -19,6 +19,7 @@ var content: ContentDB
 var tuning: Tuning
 var size: Vector2i
 var ground: PackedStringArray = []
+var ground_names: Dictionary = {}   # the code in `ground` -> the ground's name
 var buildings: Array = []
 var objects: Array = []
 var places: Dictionary = {}       # place id -> Vector2i (a walkable tile)
@@ -59,6 +60,7 @@ func _init(session: GameSession, path: String = "res://data/world/town.json") ->
 		places[k] = Vector2i(int(d["places"][k][0]), int(d["places"][k][1]))
 	entry = Vector2(float(d["entry"][0]), float(d["entry"][1]))
 	exit_x = float(d["exit_x"])
+	ground_names = d["ground_art"]
 	var solid_grounds: Array = d["solid_grounds"]
 	for y in size.y:
 		for x in size.x:
@@ -110,6 +112,11 @@ func ground_at(t: Vector2i) -> String:
 	if not in_bounds(t):
 		return "l"
 	return ground[t.y][t.x]
+
+
+## The same ground by name ("town_cobbles"), as its picture and its footstep have it.
+func ground_name(t: Vector2i) -> String:
+	return str(ground_names[ground_at(t)])
 
 
 func building(id: String) -> Dictionary:

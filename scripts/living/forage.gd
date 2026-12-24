@@ -490,6 +490,7 @@ func _roll_double(t: Vector2i) -> bool:
 
 func _after_pick(item: String, got: int, magic: bool, quiet: bool = false) -> void:
 	var name := content.item_name(item).to_lower()
+	g.took_up()
 	if quiet:
 		pass
 	elif magic:
@@ -563,6 +564,7 @@ func pick_object(t: Vector2i) -> Dictionary:
 		return {"ok": false, "reason": "full"}
 	mark_object(t, r["id"], g.clock.absolute_day())
 	if item == "pine_resin":
+		g.took_up()
 		g.tell(content.text("msg_resin_taken"))
 		g.skills.act("pick")
 		g.crafting._check_ideas()

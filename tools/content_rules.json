@@ -2199,6 +2199,12 @@
     "string"
    ],
    "required": true
+  },
+  "db": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
   }
  },
  "night_finds": {
@@ -3185,6 +3191,61 @@
     "object"
    ],
    "required": true
+  }
+ },
+ "sounds": {
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "of": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "file": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "db": {
+   "kinds": [
+    "number"
+   ],
+   "required": true
+  },
+  "takes": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "weather": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "seasons": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "night": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "near_water": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "place": {
+   "kinds": [
+    "string"
+   ]
   }
  },
  "specialties": {

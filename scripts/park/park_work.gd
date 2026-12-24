@@ -251,6 +251,7 @@ func empty_can(t: Vector2i) -> void:
 
 func pick_litter(t: Vector2i) -> void:
 	var found := g.park.pick_litter(t)
+	g.took_up()
 	g.sites._note_litter_picked()
 	g.jobs.event("pick_up", {"pos": Vector2(t) + Vector2(0.5, 0.5)})
 	g.needs.spend(tuning.num("upkeep.litter_energy"))
@@ -324,6 +325,7 @@ func pick_up_park_thing(t: Vector2i) -> bool:
 		return false
 	g.park.pick_up_thing(t)
 	g.backpack.add(item, 1)
+	g.took_up()
 	g.land_changed_at(t)
 	g.tell(content.text("msg_thing_picked_up", {"name": content.item_name(item).to_lower()}))
 	return true

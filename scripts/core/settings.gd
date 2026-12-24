@@ -12,9 +12,9 @@ extends RefCounted
 
 const PATH := "user://settings.json"
 const HOVER_TIPS := ["first_week", "always", "off"]
-const MUSIC := ["medium", "high", "off", "low"]
+const MUSIC := ["medium", "high", "off", "low"]   # the loudness of the music, and of the sounds
 
-static var values: Dictionary = {"hover_tips": "first_week", "show_pinned_job": true, "show_unlocks_on_map": true, "music": "medium", "motion": true, "weather_effects": true, "fullscreen": true}
+static var values: Dictionary = {"hover_tips": "first_week", "show_pinned_job": true, "show_unlocks_on_map": true, "music": "medium", "sound": "medium", "motion": true, "weather_effects": true, "fullscreen": true}
 static var _loaded: bool = false
 
 
@@ -29,9 +29,10 @@ static func load_once() -> void:
 		var tips := str((parsed as Dictionary).get("hover_tips", "first_week"))
 		if HOVER_TIPS.has(tips):
 			values["hover_tips"] = tips
-		var music := str((parsed as Dictionary).get("music", "medium"))
-		if MUSIC.has(music):
-			values["music"] = music
+		for k: String in ["music", "sound"]:
+			var level := str((parsed as Dictionary).get(k, "medium"))
+			if MUSIC.has(level):
+				values[k] = level
 		for k in ["show_pinned_job", "show_unlocks_on_map", "motion", "weather_effects", "fullscreen"]:
 			if (parsed as Dictionary).has(k):
 				values[k] = bool(parsed[k])
@@ -59,17 +60,25 @@ static func next_hover_tips() -> String:
 
 ## How loud the music plays: "off", "low", "medium" (the start) or "high".
 static func music() -> String:
-	load_once()
-	return str(values.get("music", "medium"))
+	return loudness("music")
 
 
-## Moves the music setting on to the next loudness, saves it and returns it.
 static func next_music() -> String:
+	return next_loudness("music")
+
+
+## How loud "music" or "sound" plays: "off", "low", "medium" or "high".
+static func loudness(key: String) -> String:
 	load_once()
-	var i := MUSIC.find(music())
-	values["music"] = MUSIC[(i + 1) % MUSIC.size()]
+	return str(values.get(key, "medium"))
+
+
+## Moves "music" or "sound" on to the next loudness, saves it and returns it.
+static func next_loudness(key: String) -> String:
+	var i := MUSIC.find(loudness(key))
+	values[key] = MUSIC[(i + 1) % MUSIC.size()]
 	save()
-	return values["music"]
+	return values[key]
 
 
 ## An on/off setting (the jobs spec's "Show pinned job" and "Show unlocks

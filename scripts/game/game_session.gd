@@ -8,6 +8,7 @@ extends RefCounted
 
 signal message(text: String)
 signal pickup_toast(item: String, n: int)   # the small "+1" over a thing picked up
+signal hand_took                            # the ranger picked something up: a plant, litter, a placed thing
 signal waved                                # the ranger raised a hand
 signal storage_opened(title: String, inventory: Inventory)
 signal radio_heard(lines: PackedStringArray)
@@ -682,6 +683,11 @@ func open_cooking() -> void:
 ## The small "+1" over a thing picked up.
 func pickup_shown(item: String, n: int) -> void:
 	pickup_toast.emit(item, n)
+
+
+## The ranger picked something up, whatever it was.
+func took_up() -> void:
+	hand_took.emit()
 
 
 ## The ranger raised a hand.

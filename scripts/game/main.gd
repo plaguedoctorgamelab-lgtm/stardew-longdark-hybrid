@@ -58,9 +58,9 @@ var first_scene: FirstSceneScreen   # a magical first's scene (M2 piece 2)
 var up_next := UpNext.new()     # what comes up by itself when play is free
 var pinned_button: Button
 var unlocks_button: Button
-var music_button: Button
 var fullscreen_button: Button
 var music: Music
+var sounds: Sounds
 var hint_overlay: HintOverlay
 var options_panel: Panel
 var tips_button: Button
@@ -89,6 +89,9 @@ func _ready() -> void:
 	music = Music.new()
 	add_child(music)
 	music.setup(session.content, session.tuning)
+	sounds = Sounds.new()
+	add_child(sounds)
+	sounds.setup(session)
 	ranger = RangerSprite.new()
 	world = _make_world_viewport()
 	world_view = WorldView.new()
@@ -118,6 +121,7 @@ func _ready() -> void:
 	hud.root.add_child(job_note)
 	job_note.setup(session)
 	_build_menus()
+	sounds.follow_pages([inventory_screen, map_screen, clipboard, social_screen, guide_screen, journal, book_screen, make_sheet, shop_sheet, choice_screen, pause_menu, options_panel])
 	lens = LensView.new()
 	hud.root.add_child(lens)
 	hud.root.move_child(lens, 0)
@@ -557,20 +561,11 @@ func _build_options(root: Control) -> void:
 	_toggle_row(box, "ui_options_motion", "motion")
 	_toggle_row(box, "ui_options_weather_effects", "weather_effects")
 	fullscreen_button = _toggle_row(box, "ui_options_fullscreen", "fullscreen", Settings.apply_window)
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 6)
-	box.add_child(mrow)
-	var ml := Label.new()
-	ml.text = session.content.text("ui_options_music")
-	ml.custom_minimum_size = Vector2(110, 0)
-	mrow.add_child(ml)
-	music_button = Button.new()
-	music_button.focus_mode = Control.FOCUS_NONE
-	music_button.custom_minimum_size = Vector2(60, 0)
-	music_button.text = session.content.text("ui_music_" + Settings.music())
-	music_button.pressed.connect(func() -> void:
-		music_button.text = session.content.text("ui_music_" + Settings.next_music()))
-	mrow.add_child(music_button)
+	var loud := HBoxContainer.new()
+	loud.add_theme_constant_override("separation", 6)
+	box.add_child(loud)
+	_loudness_row(loud, "ui_options_music", "music")
+	_loudness_row(loud, "ui_options_sound", "sound")
 	box.add_child(_button_column([["ui_back", close_options]]))
 	_show_tips_choice()
 	box.reset_size()
@@ -620,38 +615,37 @@ func _night_glows() -> Array[Vector4]:
 	return out
 
 
-## The music follows the moment: the title, the season, night, indoors, and
-## where you are (Music Request 1: each region and the town has its own piece).
-func _update_music(delta: float) -> void:
-	var on_title := not started or title_screen.visible
-	var season := session.clock.season_name() if not on_title else ""
-	var night := false if on_title else Daylight.is_night(session.tuning, season, session.clock.minute)
-	var place := ""
-	if not on_title:
-		if session.place.in_town():
-			place = "town"
-		elif session.regions != null:
-			place = session.regions.region_at(session.place.park_pos())
-	music.update(delta, on_title, season, night, not on_title and (session.place.in_building() or session.place.in_town_room()), place)
+## A loudness on the Options screen: "music" or "sound", off to loud.
+func _loudness_row(box: BoxContainer, label_id: String, key: String) -> void:
+	var b := _options_row(box, label_id, session.content.text("ui_music_" + Settings.loudness(key)), "loudness")
+	b.pressed.connect(func() -> void:
+		b.text = session.content.text("ui_music_" + Settings.next_loudness(key)))
 
 
 ## An on/off setting on the Options screen.
 func _toggle_row(box: VBoxContainer, label_id: String, key: String, then: Callable = Callable()) -> Button:
+	var b := _options_row(box, label_id, session.content.text("ui_on" if Settings.flag(key) else "ui_off"))
+	b.pressed.connect(func() -> void:
+		b.text = session.content.text("ui_on" if Settings.toggle(key) else "ui_off")
+		if then.is_valid():
+			then.call())
+	return b
+
+
+## A label and its button on the Options screen.
+func _options_row(box: BoxContainer, label_id: String, text: String, size: String = "flag") -> Button:
+	var wide: Array = session.tuning.value("ui.options_row_px." + size)   # the label, the button
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
 	var l := Label.new()
 	l.text = session.content.text(label_id)
-	l.custom_minimum_size = Vector2(110, 0)
+	l.custom_minimum_size = Vector2(wide[0], 0)
 	row.add_child(l)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(40, 0)
-	b.text = session.content.text("ui_on" if Settings.flag(key) else "ui_off")
-	b.pressed.connect(func() -> void:
-		b.text = session.content.text("ui_on" if Settings.toggle(key) else "ui_off")
-		if then.is_valid():
-			then.call())
+	b.custom_minimum_size = Vector2(wide[1], 0)
+	b.text = text
 	row.add_child(b)
 	return b
 
@@ -1473,7 +1467,9 @@ func _process(delta: float) -> void:
 		menu_tabs.visible = false
 	else:
 		menu_tabs.show_over(page[0], page[1])
-	_update_music(delta)
+	var now := Music.moment(session, not started or title_screen.visible)
+	music.update(delta, now)
+	sounds.update(delta, now)
 	if not started:
 		return
 	session.clock.set_paused(menu_open())
