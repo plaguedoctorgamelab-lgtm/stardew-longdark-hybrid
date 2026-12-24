@@ -41,13 +41,13 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Play 0.11.68**: parts 6a and 6b, and everything still to sign off in the list below. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
+- **Play 0.11.68** (emailed 24 Dec): parts 6a and 6b, and everything still to sign off in the list below. He signs off the townsfolk and the regions separately (Mark, 23 Dec).
 - **Listen to every sound once** and say which is wrong: the lab matched the footsteps and background sounds by the order they were made. The axe was recorded very faintly and may need another take.
 - **Where does `meadow-first-day.wav` go?** Twenty-one seconds, not in the game yet. Suggested: once, on the first morning, before Across the Wildflowers.
 
 ## Last check build
 
-- **0.11.68**, 24 Dec: one game, not two, part 6b, sound. Not emailed yet. It holds everything since 0.11.62 too.
+- **0.11.68**, 24 Dec: one game, not two, part 6b, sound. Emailed to Mark 24 Dec with three questions. It holds everything since 0.11.62 too.
 - **What to look at in it:** walk from grass to trail to the town's cobbles, and indoors. Use the axe, shovel and hammer, pick a plant, go through the gate and a door, open the clipboard, buy something, finish a job. Stand still by the river, in the rain, and at night. Then turn Sound off in Options.
 - **Still to look at from 0.11.67:** walk out of the gate into town with the pet along, by day and at night; go into a shop and out; open the map in town and press X.
 - **Still to look at from 0.11.66:** the green trees, the cart trail, the high water at the east border, and the Bird Blind done in three days.
