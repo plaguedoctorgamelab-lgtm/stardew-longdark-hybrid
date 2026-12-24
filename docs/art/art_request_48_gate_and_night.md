@@ -1,6 +1,6 @@
 # Strange Ranger: Art Request 48, the park gate and the night
 
-From the lab, 24 December 2026, for `docs/Polish Pass Spec.md`. **Wait for Mark's yes to the spec before drawing.** Two sheets.
+From the lab, 24 December 2026, for `docs/Polish Pass Spec.md`. **The spec is approved (Mark, 24 Dec), so it's ready to draw.** Two sheets.
 
 ![The park gate today, at the left](polish/gate_today.png)
 

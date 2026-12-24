@@ -1,6 +1,6 @@
 # Polish Pass (M2)
 
-**Waiting for Mark's approval.** Written 24 Dec 2026 from Mark's play notes of the same day, checked on 0.11.69.
+**Approved by Mark, 24 Dec 2026**, with the suggested answers to all six questions, built after the screen stack. Written 24 Dec 2026 from Mark's play notes of the same day, checked on 0.11.69.
 
 - **Pillars:** A day of your own choosing; A soft landing; Weird, cozy and unexplained.
 - **Milestone:** M2 Vertical Season, one piece, before the friends' spring.
