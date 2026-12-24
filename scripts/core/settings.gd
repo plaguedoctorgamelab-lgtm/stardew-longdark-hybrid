@@ -12,9 +12,12 @@ extends RefCounted
 
 const PATH := "user://settings.json"
 const HOVER_TIPS := ["first_week", "always", "off"]
-const MUSIC := ["medium", "high", "off", "low"]   # the loudness of the music, and of the sounds
+const LOUDNESSES := ["music", "sound"]   # each a slider, 0 (off) to 1
+## The four words the setting was kept as before it was a slider (0.11.69).
+const OLD_LOUDNESS := {"off": 0.0, "low": 0.5, "medium": 0.75, "high": 1.0}
+const SILENT := -80.0
 
-static var values: Dictionary = {"hover_tips": "first_week", "show_pinned_job": true, "show_unlocks_on_map": true, "music": "medium", "sound": "medium", "motion": true, "weather_effects": true, "fullscreen": true}
+static var values: Dictionary = {"hover_tips": "first_week", "show_pinned_job": true, "show_unlocks_on_map": true, "music": 0.75, "sound": 0.75, "motion": true, "weather_effects": true, "fullscreen": true}
 static var _loaded: bool = false
 
 
@@ -29,10 +32,9 @@ static func load_once() -> void:
 		var tips := str((parsed as Dictionary).get("hover_tips", "first_week"))
 		if HOVER_TIPS.has(tips):
 			values["hover_tips"] = tips
-		for k: String in ["music", "sound"]:
-			var level := str((parsed as Dictionary).get(k, "medium"))
-			if MUSIC.has(level):
-				values[k] = level
+		for k: String in LOUDNESSES:
+			if (parsed as Dictionary).has(k):
+				values[k] = loudness_from(parsed[k])
 		for k in ["show_pinned_job", "show_unlocks_on_map", "motion", "weather_effects", "fullscreen"]:
 			if (parsed as Dictionary).has(k):
 				values[k] = bool(parsed[k])
@@ -58,27 +60,30 @@ static func next_hover_tips() -> String:
 	return values["hover_tips"]
 
 
-## How loud the music plays: "off", "low", "medium" (the start) or "high".
-static func music() -> String:
-	return loudness("music")
-
-
-static func next_music() -> String:
-	return next_loudness("music")
-
-
-## How loud "music" or "sound" plays: "off", "low", "medium" or "high".
-static func loudness(key: String) -> String:
+## How loud "music" or "sound" plays: 0 (off) to 1, as its slider stands.
+static func loudness(key: String) -> float:
 	load_once()
-	return str(values.get(key, "medium"))
+	return float(values[key])
 
 
-## Moves "music" or "sound" on to the next loudness, saves it and returns it.
-static func next_loudness(key: String) -> String:
-	var i := MUSIC.find(loudness(key))
-	values[key] = MUSIC[(i + 1) % MUSIC.size()]
+static func set_loudness(key: String, share: float) -> void:
+	load_once()
+	values[key] = clampf(share, 0.0, 1.0)
 	save()
-	return values[key]
+
+
+## A loudness as a settings file holds it: a share, or one of the old words.
+static func loudness_from(kept: Variant) -> float:
+	if kept is String:
+		return float(OLD_LOUDNESS.get(kept, OLD_LOUDNESS["medium"]))
+	return clampf(float(kept), 0.0, 1.0)
+
+
+## The slider's place in decibels, `top` at its far end. Cubed, so each
+## step sounds about as big as the last. SILENT is off.
+static func decibels(key: String, top: float) -> float:
+	var share := loudness(key)
+	return SILENT if share <= 0.0 else top + linear_to_db(share * share * share)
 
 
 ## An on/off setting (the jobs spec's "Show pinned job" and "Show unlocks

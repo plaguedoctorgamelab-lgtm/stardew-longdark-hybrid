@@ -20,6 +20,7 @@ const PINE := Color8(40, 97, 67)
 const CORAL := Color8(232, 115, 95)
 ## Text on paper, and text on wood or out in the world.
 const TEXT_DARK := Color8(66, 44, 34)
+const KNOB := Vector2i(6, 10)   # a slider's peg, in pixels
 const TEXT_LIGHT := Color8(252, 248, 237)
 
 
@@ -143,9 +144,22 @@ static func theme() -> Theme:
 		t.set_color(k, "OptionButton", INK)
 	t.set_color("font_disabled_color", "Button", Color(TEXT_DARK, 0.5))
 	t.set_color("font_color", "CheckBox", TEXT_DARK)
+	t.set_stylebox("slider", "HSlider", _box(WOOD_LIGHT, WOOD_DARK, 1, 1))
+	t.set_stylebox("grabber_area", "HSlider", _box(LEAF, WOOD_DARK, 1, 1))
+	t.set_stylebox("grabber_area_highlight", "HSlider", _box(LEAF, WOOD_DARK, 1, 1))
+	t.set_icon("grabber", "HSlider", _knob(WOOD_MID))
+	t.set_icon("grabber_highlight", "HSlider", _knob(WOOD_LIGHT))
 	t.set_stylebox("normal", "LineEdit", _box(PAPER, WOOD, 1, 1))
 	t.set_color("font_color", "LineEdit", TEXT_DARK)
 	return t
+
+
+## A slider's knob: a small wooden peg.
+static func _knob(wood: Color) -> Texture2D:
+	var img := Image.create(KNOB.x, KNOB.y, false, Image.FORMAT_RGBA8)
+	img.fill(WOOD_DARK)
+	img.fill_rect(Rect2i(Vector2i.ONE, KNOB - Vector2i(2, 2)), wood)
+	return ImageTexture.create_from_image(img)
 
 
 ## Mark's wooden frame (Art Request 16) round a panel, as the jobs

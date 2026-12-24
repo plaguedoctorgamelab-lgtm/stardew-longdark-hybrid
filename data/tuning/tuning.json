@@ -798,17 +798,10 @@
   "audio": {
     "fade_seconds": 2.5,
     "gap_seconds": 20.0,
-    "music_db": {
-      "low": -20.0,
-      "medium": -12.0,
-      "high": -5.0
-    },
-    "_sounds": "One Game Spec 6b. sound_db: the Sound setting's loudness. sound_voices: how many sounds can overlap. stride_tiles: ground covered between two footsteps. pitch_spread: how far a footstep or a tool strays from its own pitch, so one take doesn't sound like a machine. same_sound_seconds: the shortest time between two of the same sound. layer_fade_seconds: how long the background takes to come or go. layer_look_seconds: how often it looks at where the ranger is. stream_reach_tiles: how near water has to be to be heard.",
-    "sound_db": {
-      "low": -10.0,
-      "medium": -4.0,
-      "high": 2.0
-    },
+    "music_top_db": -4.5,
+    "slider_step": 0.05,
+    "_sounds": "One Game Spec 6b. music_top_db and sound_top_db: how loud each is with its slider at the far end; the slider starts at 0.75, which is 7.5 dB below that. Every sound was turned down 10% on 24 Dec 2026 (Mark): sound_top_db was 3.5. sound_voices: how many sounds can overlap. stride_tiles: ground covered between two footsteps. pitch_spread: how far a footstep or a tool strays from its own pitch, so one take doesn't sound like a machine. same_sound_seconds: the shortest time between two of the same sound. layer_fade_seconds: how long the background takes to come or go. layer_look_seconds: how often it looks at where the ranger is. stream_reach_tiles: how near water has to be to be heard.",
+    "sound_top_db": 2.6,
     "sound_voices": 8,
     "stride_tiles": 1.5,
     "pitch_spread": 0.05,

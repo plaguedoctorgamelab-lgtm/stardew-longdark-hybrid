@@ -5,6 +5,7 @@ extends RefCounted
 
 signal changed(energy: float, warmth: float)
 signal ran_out(which: String)
+signal ate
 
 var tuning: Tuning
 var energy: float = 270.0
@@ -108,6 +109,7 @@ func spend(amount: float) -> void:
 func eat(food: Dictionary) -> void:
 	add_energy(float(food.get("energy", 0)))
 	add_warmth(float(food.get("warmth", 0)))
+	ate.emit()
 
 
 func refill() -> void:

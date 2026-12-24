@@ -615,11 +615,22 @@ func _night_glows() -> Array[Vector4]:
 	return out
 
 
-## A loudness on the Options screen: "music" or "sound", off to loud.
+## A loudness on the Options screen: "music" or "sound", a slider from off
+## to loud. The music follows the slider; a sound plays as it is let go.
 func _loudness_row(box: BoxContainer, label_id: String, key: String) -> void:
-	var b := _options_row(box, label_id, session.content.text("ui_music_" + Settings.loudness(key)), "loudness")
-	b.pressed.connect(func() -> void:
-		b.text = session.content.text("ui_music_" + Settings.next_loudness(key)))
+	var wide: Array = session.tuning.value("ui.options_row_px.loudness")   # the label, the slider
+	var row := _labelled_row(box, label_id, wide[0])
+	var bar := HSlider.new()
+	bar.max_value = 1.0
+	bar.step = session.tuning.num("audio.slider_step")
+	bar.focus_mode = Control.FOCUS_NONE
+	bar.custom_minimum_size = Vector2(wide[1], 0)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.value = Settings.loudness(key)
+	bar.value_changed.connect(func(share: float) -> void: Settings.set_loudness(key, share))
+	if key == "sound":
+		bar.drag_ended.connect(func(_moved: bool) -> void: sounds.try_out())
+	row.add_child(bar)
 
 
 ## An on/off setting on the Options screen.
@@ -635,19 +646,24 @@ func _toggle_row(box: VBoxContainer, label_id: String, key: String, then: Callab
 ## A label and its button on the Options screen.
 func _options_row(box: BoxContainer, label_id: String, text: String, size: String = "flag") -> Button:
 	var wide: Array = session.tuning.value("ui.options_row_px." + size)   # the label, the button
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	var l := Label.new()
-	l.text = session.content.text(label_id)
-	l.custom_minimum_size = Vector2(wide[0], 0)
-	row.add_child(l)
+	var row := _labelled_row(box, label_id, wide[0])
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(wide[1], 0)
 	b.text = text
 	row.add_child(b)
 	return b
+
+
+func _labelled_row(box: BoxContainer, label_id: String, label_wide: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	box.add_child(row)
+	var l := Label.new()
+	l.text = session.content.text(label_id)
+	l.custom_minimum_size = Vector2(label_wide, 0)
+	row.add_child(l)
+	return row
 
 
 func _show_tips_choice() -> void:
@@ -1504,6 +1520,8 @@ func _process(delta: float) -> void:
 	# plate and the job toasts hold their lines for after.
 	var talking := talk_up() or first_scene.visible
 	hud.talk_up = talking
+	if not talking:
+		sounds.talk_over()
 	job_note.talk_up = talking
 	if not menu_open():
 		session.walking_slow = Input.is_action_pressed("walk_slow")

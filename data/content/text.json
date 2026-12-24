@@ -5783,26 +5783,6 @@
    "placeholder": true
   },
   {
-   "id": "ui_music_off",
-   "text": "Off",
-   "placeholder": true
-  },
-  {
-   "id": "ui_music_low",
-   "text": "Quiet",
-   "placeholder": true
-  },
-  {
-   "id": "ui_music_medium",
-   "text": "Medium",
-   "placeholder": true
-  },
-  {
-   "id": "ui_music_high",
-   "text": "Loud",
-   "placeholder": true
-  },
-  {
    "id": "ui_on",
    "text": "On",
    "placeholder": true

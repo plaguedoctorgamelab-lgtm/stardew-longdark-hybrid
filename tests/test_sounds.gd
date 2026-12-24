@@ -1,13 +1,15 @@
 extends RefCounted
 ## One Game Spec, part 6b: the sounds table and the player that follows it.
 
-var _was: String = ""   # the lab's own Sound setting, put back after each test
+var _was: float = 0.0   # the lab's own Sound setting, put back after each test
 
-const DAY := {"title": false, "season": "spring", "night": false, "indoors": false, "festival": false, "place": "lantern_meadows"}
+const DAY := {"title": false, "season": "spring", "night": false, "indoors": false, "festival": false, "first_morning": false, "place": "lantern_meadows"}
+## Asked for in Sound Request 2 and silent until Mark sends them. Take each off as it comes.
+const WAITING := ["hit_saw", "built", "ranger_tired", "ranger_cold", "ranger_ate", "ranger_hello", "hello_child", "hello_bright", "hello_warm", "hello_older"]
 
 
 ## A game with its sounds, listening, at a loudness (put back by _done).
-func _sounds(s: GameSession, level: String = "medium") -> Sounds:
+func _sounds(s: GameSession, level: float = 0.75) -> Sounds:
 	_was = Settings.loudness("sound")
 	Settings.values["sound"] = level
 	var n := Sounds.new()
@@ -46,7 +48,9 @@ func test_every_row_is_heard_at_its_moment(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var n := await _sounds(s)
 	for r: Dictionary in s.content.rows("sounds"):
-		t.check(ResourceLoader.exists(str(r["file"])), "%s's file is in" % r["id"])
+		t.equal(ResourceLoader.exists(str(r["file"])), not r["id"] in WAITING, "%s's file is in, or waited for" % r["id"])
+		if r["id"] in WAITING:
+			continue
 		if str(r["when"]) == "layer":
 			continue
 		var length := (load(str(r["file"])) as AudioStream).get_length()
@@ -65,6 +69,8 @@ func test_every_row_is_heard_at_its_moment(t: TestCase) -> void:
 func test_every_take_holds_its_hit(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for r: Dictionary in s.content.rows("sounds"):
+		if r["id"] in WAITING:
+			continue
 		for take: Array in r.get("takes", []):
 			var pb := (load(str(r["file"])) as AudioStream).instantiate_playback()
 			pb.start(float(take[0]))
@@ -235,19 +241,72 @@ func test_layers_fade_and_only_one_stays(t: TestCase) -> void:
 
 func test_sound_off_is_silent_and_leaves_the_music(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var music := Settings.music()
-	var n := await _sounds(s, "off")
+	var music := Settings.loudness("music")
+	var n := await _sounds(s, 0.0)
 	for r: Dictionary in s.content.rows("sounds"):
 		if str(r["when"]) != "layer":
 			t.check(not n.play(r), "%s is silent" % r["id"])
 	for i in 50:
 		n.update(0.1, DAY)
 	t.equal(n.layers_playing(), [], "no background either")
-	t.equal(Settings.music(), music, "the music is as it was")
+	t.equal(Settings.loudness("music"), music, "the music is as it was")
 	_done(n)
-	var seen: Array[String] = []
-	for i in Settings.MUSIC.size():
-		seen.append(Settings.next_loudness("sound"))
-	t.equal(seen.size(), 4, "four loudnesses")
-	t.equal(Settings.loudness("sound"), _was, "and round again")
-	t.equal(Settings.music(), music, "still")
+
+
+## The moments with no file yet are told of all the same: a stand-in file shows each is asked for.
+func test_the_waited_for_sounds_have_their_moments(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var n := await _sounds(s)
+	for id: String in WAITING:
+		s.content.row("sounds", id)["file"] = "res://audio/sounds/pick_up.mp3"
+	n.update(0.1, DAY)
+	s.tool_hit("saw", Vector2i.ZERO, "trunk")
+	s.structures.opened.emit("old_cabin")
+	s.waved.emit()
+	s.needs.eat({"energy": 1})
+	s.needs.set_values(1.0, 1.0)
+	n.update(0.1, DAY)
+	t.equal(Array(n.heard), ["hit_saw", "built", "ranger_hello", "ranger_ate", "ranger_tired", "ranger_cold"], "each in its turn")
+	n.heard.clear()
+	n._since.clear()
+	n.update(0.1, DAY)
+	t.check(n.heard.is_empty(), "a yawn as it starts, not all the while")
+	s.speak({"person": "wren", "text": "One."})
+	n._since.clear()
+	s.speak({"person": "wren", "text": "Two."})
+	t.equal(Array(n.heard), ["hello_bright"], "one hello to a talk")
+	n.talk_over()
+	n._since.clear()
+	s.speak({"person": "wren", "text": "Three."})
+	t.equal(n.heard.size(), 2, "and one to the next")
+	var voiced: Array = []
+	for r: Dictionary in s.content.rows("sounds"):
+		if str(r["when"]) == "townsfolk":
+			voiced.append_array(r["of"])
+	voiced.sort()
+	var people: Array = s.content.ids("townsfolk").duplicate()
+	people.sort()
+	t.equal(voiced, people, "everyone in Humdrum has one voice")
+	_done(n)
+
+
+## Mark, 24 Dec 2026: sliders, and every sound down 10%.
+func test_the_sliders(t: TestCase) -> void:
+	var was := Settings.loudness("sound")
+	for c: Array in [["off", 0.0], ["low", 0.5], ["medium", 0.75], ["high", 1.0], ["nonsense", 0.75], [0.35, 0.35], [7, 1.0]]:
+		t.equal(Settings.loudness_from(c[0]), c[1], "a settings file with %s" % c[0])
+	var s := TestCase.new_session()
+	var top := s.tuning.num("audio.sound_top_db")
+	Settings.values["sound"] = 0.75
+	# Medium was -4 dB; nine tenths of that is 0.92 dB less.
+	t.check(absf(Settings.decibels("sound", top) - (-4.0 + linear_to_db(0.9))) < 0.1, "it starts 10% quieter than it was")
+	var last := Settings.SILENT
+	for i in range(0, 21):
+		Settings.values["sound"] = i / 20.0
+		var db := Settings.decibels("sound", top)
+		t.check(db > last or i == 0, "louder with each step")
+		last = db
+	t.equal(last, top, "and loudest at the end")
+	Settings.values["sound"] = 0.0
+	t.equal(Settings.decibels("sound", top), Settings.SILENT, "off is silent")
+	Settings.values["sound"] = was

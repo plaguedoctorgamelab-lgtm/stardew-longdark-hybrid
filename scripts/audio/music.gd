@@ -1,11 +1,11 @@
 class_name Music
 extends Node
 ## Plays Mark's music. Which piece plays comes from data/content/music.json:
-## the first row whose "when" matches the moment (title, festival, indoors,
-## night, winter, region, outdoors). A "region" row plays out of doors by day
+## the first row whose "when" matches the moment (title, festival,
+## first_morning, indoors, night, winter, region, outdoors). A "region" row plays out of doors by day
 ## where its "region" is: a park region id, or "town" for Humdrum's streets.
 ## A change of piece fades across; a piece that ends is played again after a
-## little quiet. The volume is the player's own setting (Options: Music), kept
+## little quiet, unless its row says "once". The volume is the player's own setting (Options: Music), kept
 ## in user://settings.json, evened out by each row's own "db".
 
 var content: ContentDB
@@ -17,6 +17,8 @@ var _db: Array[float] = [0.0, 0.0]   # each player's own piece, louder or quiete
 var _fade: float = 1.0          # 0 to 1: how far the latest fade has come
 var _quiet_left: float = -1.0   # counting down the gap before a replay
 var _streams: Dictionary = {}   # file -> AudioStream
+var _id: String = ""            # the row playing
+var _played: Dictionary = {}    # rows marked "once" that have played to their end
 
 
 func setup(c: ContentDB, t: Tuning) -> void:
@@ -32,30 +34,34 @@ func setup(c: ContentDB, t: Tuning) -> void:
 
 
 ## Where the ranger is and when, as the music and the background sounds ask it:
-## {title, season, night, indoors, festival, place}. place is the park region,
+## {title, season, night, indoors, festival, first_morning, place}. place is the park region,
 ## or "town" anywhere in Humdrum.
 static func moment(session: GameSession, on_title: bool) -> Dictionary:
 	if on_title:
-		return {"title": true, "season": "", "night": false, "indoors": false, "festival": false, "place": ""}
+		return {"title": true, "season": "", "night": false, "indoors": false, "festival": false, "first_morning": false, "place": ""}
 	var season := session.clock.season_name()
 	return {
 		"title": false,
 		"season": season,
 		"night": Daylight.is_night(session.tuning, season, session.clock.minute),
 		"indoors": not session.place.outdoors(),
+		"first_morning": session.clock.absolute_day() == 0 and session.clock.minute < session.tuning.integer("time.noon_minute"),
 		"festival": session.place.in_town() and session.place.outdoors() and session.festivals.on_now(),
 		"place": "town" if session.place.in_town() else session.regions.region_at(session.place.park_pos()),
 	}
 
 
-## The row id that matches the moment, or "".
-static func pick(rows: Array, m: Dictionary) -> String:
+## The row id that matches the moment, or "". `played` holds the rows that
+## play once and have.
+static func pick(rows: Array, m: Dictionary, played: Dictionary = {}) -> String:
 	for r: Dictionary in rows:
+		if played.has(r["id"]):
+			continue
 		var ok := false
 		match str(r["when"]):
 			"title":
 				ok = m["title"]
-			"festival", "indoors", "night":
+			"festival", "first_morning", "indoors", "night":
 				ok = m[r["when"]]
 			"winter":
 				ok = m["season"] == "winter"
@@ -72,7 +78,10 @@ static func pick(rows: Array, m: Dictionary) -> String:
 func update(delta: float, m: Dictionary) -> void:
 	if _players.is_empty():
 		return
-	var id := pick(content.rows("music"), m)
+	if m["title"]:
+		_played.clear()   # the next game has a first morning of its own
+	var id := pick(content.rows("music"), m, _played)
+	_id = id
 	var row := content.row("music", id) if id != "" else {}
 	if str(row.get("file", "")) != _file:
 		_switch(row)
@@ -111,16 +120,17 @@ func _switch(row: Dictionary) -> void:
 
 
 func _on_finished(i: int) -> void:
-	if i == _active:
+	if i != _active:
+		return
+	if bool(content.row("music", _id).get("once", false)):
+		_played[_id] = true
+	else:
 		_quiet_left = tuning.num("audio.gap_seconds")
 
 
 ## The setting's loudness in decibels; -80 is off.
 func volume_db() -> float:
-	var level := Settings.music()
-	if level == "off":
-		return -80.0
-	return float((tuning.value("audio.music_db") as Dictionary)[level])
+	return Settings.decibels("music", tuning.num("audio.music_top_db"))
 
 
 ## The file playing now ("" for none): for tests.

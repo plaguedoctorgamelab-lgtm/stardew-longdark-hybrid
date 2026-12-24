@@ -4,7 +4,7 @@
   "load_fallbacks": {},
   "names_in_code": {},
   "numbers_in_code": {
-   "scripts/audio/music.gd": 6,
+   "scripts/audio/music.gd": 5,
    "scripts/core/art.gd": 1,
    "scripts/core/settings.gd": 1,
    "scripts/game/far_sites.gd": 32,

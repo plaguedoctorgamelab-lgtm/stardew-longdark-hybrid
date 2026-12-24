@@ -9,7 +9,7 @@ extends Node
 ## Apart from Music because music fades one piece at a time, and sounds
 ## overlap.
 
-const SILENT := -80.0
+const SILENT := Settings.SILENT
 
 var session: GameSession
 var heard: PackedStringArray = []   # each row played, in order: for tests
@@ -24,6 +24,8 @@ var _coins: int = -1                # the wallet as last seen; -1 to look again 
 var _layers: Dictionary = {}        # file -> {player, share}: the background, coming and going
 var _layer: String = ""             # the row id of the layer that should be heard
 var _look: float = 0.0
+var _spoke_with: String = ""        # who was last said hello to, until the talk is over
+var _feeling: Dictionary = {}       # "tired", "cold": how the ranger was when last looked
 var _on_title: bool = false         # the title is up: what goes on behind it is not heard
 
 
@@ -43,8 +45,15 @@ func setup(s: GameSession) -> void:
 	s.hand_took.connect(func() -> void: moment("pick_up"))
 	s.pickup_toast.connect(func(_item: String, _n: int) -> void: moment("pick_up"))
 	s.jobs.job_done.connect(func(_key: String) -> void: moment("job_done"))
+	s.structures.opened.connect(func(_id: String) -> void: moment("built"))
+	s.park.pad_built.connect(func(_pad: String) -> void: moment("built"))
+	s.needs.ate.connect(func() -> void: moment("ranger", "ate"))
+	s.waved.connect(func() -> void: moment("ranger", "hello"))
+	s.townsperson_spoke.connect(_on_spoke)
 	# A game loaded or begun, or the night's bills: no coins are counted out.
-	s.land_replaced.connect(func() -> void: _coins = -1)
+	s.land_replaced.connect(func() -> void:
+		_coins = -1
+		_feeling.clear())
 	s.day_began.connect(func() -> void: _coins = -1)
 
 
@@ -90,6 +99,11 @@ func play(r: Dictionary) -> bool:
 	_left[v] = float(take[1]) / p.pitch_scale
 	heard.append(id)
 	return true
+
+
+## One short sound, for the player to hear how loud the Sound setting is.
+func try_out() -> void:
+	play(session.content.row("sounds", "pick_up"))
 
 
 ## A voice that isn't playing, or the one nearest its end.
@@ -141,6 +155,19 @@ static func ground(s: GameSession) -> String:
 	return s.world.ground_at(s.place.tile())
 
 
+## A hello as a talk begins, not at each line of it.
+func _on_spoke(talk: Dictionary) -> void:
+	var who := str(talk.get("person", ""))
+	if who != _spoke_with:
+		moment("townsfolk", who)
+	_spoke_with = who
+
+
+## The talk is over: the next one has its own hello.
+func talk_over() -> void:
+	_spoke_with = ""
+
+
 # --- every frame --------------------------------------------------------------------
 
 ## m is Music.moment: the title, the season, night, indoors and the place.
@@ -155,11 +182,20 @@ func update(delta: float, m: Dictionary) -> void:
 		_since[id] += delta
 	if not m["title"]:
 		_count_coins()
+		_feel("tired", session.needs.is_exhausted())
+		_feel("cold", session.needs.is_chilled())
 	_look -= delta
 	if _look <= 0.0 or m["title"]:
 		_look = session.tuning.num("audio.layer_look_seconds")
 		_layer = "" if m["title"] else pick_layer(session.content.rows("sounds"), m, session.weather.current(session.clock.minute), near_water(session))
 	_fade_layers(delta)
+
+
+## The ranger yawns or shivers as it starts, not all the while.
+func _feel(what: String, now: bool) -> void:
+	if now and not bool(_feeling.get(what, now)):
+		moment("ranger", what)
+	_feeling[what] = now
 
 
 func _count_coins() -> void:
@@ -232,8 +268,7 @@ func _fade_layers(delta: float) -> void:
 
 ## The setting's loudness in decibels; SILENT is off.
 func volume_db() -> float:
-	var level := Settings.loudness("sound")
-	return SILENT if level == "off" else float((session.tuning.value("audio.sound_db") as Dictionary)[level])
+	return Settings.decibels("sound", session.tuning.num("audio.sound_top_db"))
 
 
 ## The background layers sounding now, by file: for tests.

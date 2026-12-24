@@ -11,6 +11,7 @@ extends RefCounted
 ## calls advance_to() every frame and on_new_day() at the turn of each day.
 
 signal changed            # something placed, built, dropped or moved: redraw
+signal pad_built(pad_id: String)   # the last hammer blow on a facility
 signal note(text: String) # a line for the ranger, shown as a message
 
 var tuning: Tuning
@@ -461,6 +462,7 @@ func build_action(pad_id: String) -> Dictionary:
 		p["clean"] = tuning.num("upkeep.clean_full")
 		_footprint(pad_id, true)
 		net.mark_dirty()
+		pad_built.emit(pad_id)
 	changed.emit()
 	return {"ok": true, "done": int(p["done"]), "total": total, "built": finished}
 

@@ -37,8 +37,8 @@ func _run(main: Node) -> void:
 	cap.buffer_length = 1.0
 	AudioServer.add_bus_effect(0, cap)
 	var s: GameSession = main.session
-	Settings.values["sound"] = "medium"
-	Settings.values["music"] = "medium"
+	Settings.values["sound"] = 0.75
+	Settings.values["music"] = 0.75
 	await _level("title music", 3.0)
 	s.save_path = "user://screenshots/save_listen.json"
 	s.new_game()
@@ -50,7 +50,7 @@ func _run(main: Node) -> void:
 	await create_timer(5.0).timeout
 	print("LAYERS ", main.sounds.layers_playing(), " music ", main.music.current_file())
 	await _level("music and birds", 3.0)
-	Settings.values["music"] = "off"
+	Settings.values["music"] = 0.0
 	await create_timer(0.5).timeout
 	await _level("birds alone", 3.0)
 	for id: String in s.content.ids("sounds"):
@@ -71,11 +71,11 @@ func _run(main: Node) -> void:
 	await create_timer(5.0).timeout
 	print("LAYERS ", main.sounds.layers_playing())
 	await _level("street", 2.0)
-	Settings.values["sound"] = "off"
+	Settings.values["sound"] = 0.0
 	await create_timer(1.0).timeout
 	await _level("sound off, music off", 1.0)
-	Settings.values["sound"] = "medium"
-	Settings.values["music"] = "medium"
+	Settings.values["sound"] = 0.75
+	Settings.values["music"] = 0.75
 	main.open_options()
 	for i in 5:
 		await process_frame

@@ -1,5 +1,5 @@
 {
- "note": "Which sound plays for what (One Game Spec, part 6b; Sound Request 1). 'when' is the moment: step (a footstep on one of the grounds in 'of'), tool (one of the tools in 'of' lands), pick_up, water (the watering can, the canoe), door, gate, page (a sheet opens), coins (money comes or goes), job_done; or layer, the one quiet sound under the music. Of the layers the first whose 'place' (park or town), 'weather', 'seasons', 'night' and 'near_water' all match plays, out of doors only. 'takes' are the parts of the file used, as [start, seconds] or [start, seconds, extra dB]; a file with several is never played the same way twice running. 'db' evens a sound out, by measurement: footsteps and paper peak at -14 before the Sound setting, tools at -8, doors and water at -10, and each layer sits at -36. A sound whose file isn't there is silent.",
+ "note": "Which sound plays for what (One Game Spec, part 6b; Sound Request 1). 'when' is the moment: step (a footstep on one of the grounds in 'of'), tool (one of the tools in 'of' lands), pick_up, water (the watering can, the canoe), door, gate, page (a sheet opens), coins (money comes or goes), job_done, built (a building opens or a facility is finished), ranger (the ranger is 'tired' or 'cold', 'ate', or says 'hello' with a wave), townsfolk (a talk begins with one of the people in 'of'); or layer, the one quiet sound under the music. Of the layers the first whose 'place' (park or town), 'weather', 'seasons', 'night' and 'near_water' all match plays, out of doors only. 'takes' are the parts of the file used, as [start, seconds] or [start, seconds, extra dB]; a file with several is never played the same way twice running. 'db' evens a sound out, by measurement: footsteps and paper peak at -14 before the Sound setting, tools at -8, doors and water at -10, and each layer sits at -36. A sound whose file isn't there is silent: Sound Request 2's rows wait for theirs, and their takes and db are set when the files come.",
  "rows": [
   {"id": "step_grass", "when": "step", "of": ["grass", "tall_grass", "forest_floor", "fen", "bog", "town_grass", "town_lawn_dark", "town_flowerbed"], "file": "res://audio/sounds/step_grass.mp3", "db": 5, "takes": [[0.08, 0.32]]},
   {"id": "step_trail", "when": "step", "of": ["trail", "gravel", "railbed", "dug_earth", "rock", "sandbar", "ice", "town_gravel"], "file": "res://audio/sounds/step_trail.mp3", "db": 3, "takes": [[0.67, 0.2], [1.53, 0.2], [0.9, 0.27, 8]]},
@@ -16,6 +16,16 @@
   {"id": "page", "when": "page", "file": "res://audio/sounds/page.mp3", "db": 1, "takes": [[0.24, 0.25]]},
   {"id": "coins", "when": "coins", "file": "res://audio/sounds/coins.mp3", "db": -4, "takes": [[0.03, 0.35]]},
   {"id": "job_done", "when": "job_done", "file": "res://audio/sounds/job_done.mp3", "db": -7, "takes": [[0.07, 0.4]]},
+  {"id": "hit_saw", "when": "tool", "of": ["saw"], "file": "res://audio/sounds/hit_saw.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "built", "when": "built", "file": "res://audio/sounds/built.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "ranger_tired", "when": "ranger", "of": ["tired"], "file": "res://audio/sounds/ranger_tired.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "ranger_cold", "when": "ranger", "of": ["cold"], "file": "res://audio/sounds/ranger_cold.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "ranger_ate", "when": "ranger", "of": ["ate"], "file": "res://audio/sounds/ranger_ate.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "ranger_hello", "when": "ranger", "of": ["hello"], "file": "res://audio/sounds/ranger_hello.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "hello_child", "when": "townsfolk", "of": ["pip"], "file": "res://audio/sounds/hello_child.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "hello_bright", "when": "townsfolk", "of": ["wren", "teo", "nell", "sol"], "file": "res://audio/sounds/hello_bright.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "hello_warm", "when": "townsfolk", "of": ["rosa", "bev", "gus", "hester"], "file": "res://audio/sounds/hello_warm.mp3", "db": 0, "takes": [[0, 1]]},
+  {"id": "hello_older", "when": "townsfolk", "of": ["marge", "agnes", "lyle", "dot", "esme"], "file": "res://audio/sounds/hello_older.mp3", "db": 0, "takes": [[0, 1]]},
   {"id": "amb_rain", "when": "layer", "weather": ["rain", "storm"], "file": "res://audio/sounds/amb_rain.mp3", "db": 10},
   {"id": "amb_wind", "when": "layer", "weather": ["snow", "blizzard"], "file": "res://audio/sounds/amb_wind.mp3", "db": 10},
   {"id": "amb_wind_winter", "when": "layer", "seasons": ["winter"], "file": "res://audio/sounds/amb_wind.mp3", "db": 10},

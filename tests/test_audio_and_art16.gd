@@ -5,7 +5,7 @@ extends RefCounted
 
 ## A moment as Music.moment gives it, with only what matters said.
 func _at(over: Dictionary) -> Dictionary:
-	var m := {"title": false, "season": "spring", "night": false, "indoors": false, "festival": false, "place": "nowhere"}
+	var m := {"title": false, "season": "spring", "night": false, "indoors": false, "festival": false, "first_morning": false, "place": "nowhere"}
 	m.merge(over, true)
 	return m
 
@@ -26,6 +26,7 @@ func test_each_moment_has_its_piece(t: TestCase) -> void:
 		[{"place": "town"}, "town", "Humdrum's streets"],
 		[{"place": "lantern_meadows", "night": true}, "night", "night still has its own"],
 		[{"place": "town", "indoors": true}, "indoors", "inside a shop"],
+		[{"first_morning": true, "indoors": true}, "first_morning", "waking in the station on day one"],
 		[{"place": "town", "festival": true, "night": true}, "festival", "a festival after dark"],
 	]:
 		t.equal(Music.pick(rows, _at(c[0])), c[1], c[2])
@@ -70,22 +71,44 @@ func test_every_music_file_loads(t: TestCase) -> void:
 		t.check(ResourceLoader.exists(f) and load(f) is AudioStream, "%s loads as sound" % f)
 
 
-func test_the_music_setting_cycles_and_off_is_silent(t: TestCase) -> void:
+func test_the_music_follows_its_slider(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var m := Music.new()
 	m.setup(s.content, s.tuning)
-	var start := Settings.music()
-	var seen: Array[String] = []
-	for i in Settings.MUSIC.size():
-		seen.append(Settings.next_music())
-	t.equal(Settings.music(), start, "four presses come back round")
-	t.check(seen.has("off") and seen.has("low") and seen.has("high"), "off, quiet and loud are all offered")
-	while Settings.music() != "off":
-		Settings.next_music()
+	var was := Settings.loudness("music")
+	Settings.values["music"] = 0.0
 	t.check(m.volume_db() <= -79.0, "off is silent")
-	while Settings.music() != start:
-		Settings.next_music()
+	Settings.values["music"] = 0.75
+	t.check(absf(m.volume_db() + 12.0) < 0.1, "it starts as loud as Medium was")
+	Settings.values["music"] = was
 	m.free()
+
+
+## Meadow, First Day plays once, on the first morning, then the day's own piece.
+func test_the_first_morning_has_its_own_piece_once(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.new_game(3)
+	t.check(Music.moment(s, false)["first_morning"], "day one, early")
+	var m := Music.new()
+	var tree := Engine.get_main_loop() as SceneTree
+	tree.root.add_child(m)
+	m.setup(s.content, s.tuning)
+	if not m.is_inside_tree():
+		await tree.process_frame
+	var now := _at({"first_morning": true, "place": "lantern_meadows"})
+	m.update(0.1, now)
+	t.check(m.current_file().contains("meadow_first_day"), "the first morning's piece")
+	m._on_finished(m._active)
+	m.update(0.1, now)
+	t.check(m.current_file().contains("across_the_wildflowers"), "then Across the Wildflowers")
+	m.update(0.1, _at({"title": true}))
+	m.update(0.1, now)
+	t.check(m.current_file().contains("meadow_first_day"), "and again for the next new game")
+	m.free()
+	s.clock.set_minute(s.tuning.integer("time.noon_minute"))
+	t.check(not Music.moment(s, false)["first_morning"], "over at noon")
+	s.clock.start_next_day()
+	t.check(not Music.moment(s, false)["first_morning"], "and only on day one")
 
 
 func test_the_new_pictures_are_in_use(t: TestCase) -> void:

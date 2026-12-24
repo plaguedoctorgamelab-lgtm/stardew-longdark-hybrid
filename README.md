@@ -157,6 +157,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.69 (24 December 2026): sound sliders, and places for the next sounds
+
+Mark's notes on 0.11.68.
+
+- **Music and Sound are sliders** in Options, not buttons. A loudness chosen before carries over, and letting go of the Sound slider plays a sound so you can hear it.
+- **Every sound is 10% quieter.** The music is as it was.
+- **The first morning has its own music**, `meadow-first-day.wav`, once, before Across the Wildflowers.
+- **Ten more sounds have their places**, silent until Mark's files come: the saw, a finished building, the ranger (tired, cold, eating, a hello) and four wordless hellos for the townsfolk. `docs/audio/sound_request_02.md` asks for them.
+- The polish pass is specced in `docs/Polish Pass Spec.md` and waits for Mark's yes. The one-page cozy sheet for friends is `docs/playtest/friends_cozy_sheet.pdf`.
+
 ### 0.11.68 (24 December 2026): one game, not two, part two: sound (M2 piece 6, #189, #185)
 
 - **The game has sounds.** Footsteps by the ground under your boots (grass, trail, cobbles, boards, shallow water), the axe, shovel and hammer, picking things up, water, doors, the gate, sheets opening, coins, and a job finished. Mark made all 20 from Sound Request 1. `data/content/sounds.json` says which plays for what; a sound whose file isn't there is silent.
