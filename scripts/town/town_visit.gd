@@ -26,7 +26,6 @@ func enter_town() -> void:
 	if g.place.in_town():
 		return
 	g.place.travel({"map": Place.TOWN}, "gate")
-	g.tell(content.text("msg_town_enter"))
 	# Talking and Favors: the first time, the mayor is waiting by the sign.
 	if g.talking.welcome.maybe_welcome():
 		g.talking._chat(g.town.who("mayor"))
@@ -149,6 +148,8 @@ func _interact_town() -> void:
 			g.tell(content.text("town_knock_in", {"name": g.shops.first_name(g.town.someone_home(door))}))
 		else:
 			g.tell(place_line(door))
+		return
+	g.pet.pat_in_town()
 
 
 ## Through a shop's door into its room (Phase 4, step 5).

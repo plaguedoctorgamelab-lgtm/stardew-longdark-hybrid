@@ -901,13 +901,15 @@
     "ground": {
       "l": {
         "pictures": [
-          "town_grass_0",
-          "town_grass_1",
-          "town_grass_2",
-          "town_grass_3"
+          "ground_grass_plain",
+          "ground_grass",
+          "ground_grass_alt_1",
+          "ground_grass_alt_2",
+          "ground_grass_alt_3"
         ],
         "weights": [
-          6,
+          60,
+          16,
           2,
           1,
           1
@@ -1300,6 +1302,7 @@
       -0.5
     ],
     "follow_tiles": 1.6,
+    "lost_tiles": 12,
     "speed": 4.2,
     "pet_points": 15,
     "bowl_points": 10,

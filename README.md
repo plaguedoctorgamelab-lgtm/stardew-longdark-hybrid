@@ -157,6 +157,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.67 (23 December 2026): one game, not two, part one: the look and the gate (M2 piece 6, #189)
+
+- **One grass.** The town stands on the park's own grass. 123 town pictures had their lime recoloured, shade for shade, by `tools/town_green.py`; Mark's originals are kept in `art/raw/town_lime/`. The town's maples are green in spring and summer, like the park's.
+- **One arrival.** Walking into Humdrum brings up the same wooden sign as a region.
+- **One map.** Humdrum is marked at the gate on the park's map, and in town X switches between the two maps. The town's plan fits the paper now, and no name covers another.
+- **The pet comes too.** A pet that is along follows you through the gate and down the streets, waits outside shops, and keeps up on a trail. X gives it its pat in town.
+- **Sound Request 1** for Mark: `docs/audio/sound_request_01.md`, for part two.
+
 ### 0.11.66 (23 December 2026): green trees in spring, and Art Request 47 (M2 piece 5, Mark's answers)
 
 - The maples, birches and aspens are green in spring and summer. Their red and gold is kept for autumn and winter. A row in `art_variety` can name the green picture of any version.

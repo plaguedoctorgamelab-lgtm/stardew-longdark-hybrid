@@ -105,23 +105,31 @@ func _draw_animals(outside: bool) -> void:
 				_glows.erase(key)
 
 
+## The pet's picture, where it is and what it's doing: here in the park, and
+## in the town's own view when it has come along.
+static func dress_pet(spr: Sprite2D, p: Pet, shown: bool, time: float) -> void:
+	spr.visible = shown and p.has_pet() and p.pos != Vector2.INF
+	if not spr.visible:
+		return
+	var art := "pet_" + p.kind
+	if spr.texture != Art.texture(art):
+		spr.texture = Art.texture(art)
+		spr.hframes = 8
+		spr.vframes = 3
+		spr.offset = Vector2(-8, -16)
+	var f := p.facing
+	var col := 1 + int(time * 8.0) % 3 if p.moving else (6 if not p.along else 0)
+	spr.frame_coords = Vector2i(col, 1 if f == GameSession.FACING_LEFT else f)
+	spr.flip_h = f == GameSession.FACING_LEFT
+	spr.position = (p.pos * TILE).round()
+
+
 func _draw_pet(outside: bool) -> void:
 	var p := session.pet
-	_pet.visible = outside and p.has_pet() and p.pos != Vector2.INF
+	dress_pet(_pet, p, outside and not p.in_town(), _time)
 	_bowl.visible = outside and p.has_pet()
 	if not p.has_pet():
 		return
-	var art := "pet_" + p.kind
-	if _pet.texture != Art.texture(art):
-		_pet.texture = Art.texture(art)
-		_pet.hframes = 8
-		_pet.vframes = 3
-		_pet.offset = Vector2(-8, -16)
-	var f := p.facing
-	var col := 1 + int(_time * 8.0) % 3 if p.moving else (6 if not p.along else 0)
-	_pet.frame_coords = Vector2i(col, 1 if f == GameSession.FACING_LEFT else f)
-	_pet.flip_h = f == GameSession.FACING_LEFT
-	_pet.position = (p.pos * TILE).round()
 	if _bowl.texture == null:
 		_bowl.texture = Art.texture("furniture_pet_bowl")
 		_bowl.hframes = 2

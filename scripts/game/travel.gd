@@ -115,7 +115,7 @@ func travel_minutes_per_tile() -> float:
 ## often enough and joined to here by trail. Empty when none.
 func travel_options() -> Array:
 	var out := []
-	if g.place.in_building() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
+	if g.place.in_building() or g.place.in_town() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
 		return out
 	var start := _trail_start()
 	if start.x < 0:

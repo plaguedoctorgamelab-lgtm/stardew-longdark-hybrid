@@ -388,6 +388,18 @@
    "placeholder": true
   },
   {
+   "id": "key_town_map",
+   "text": "park map, town map"
+  },
+  {
+   "id": "region_humdrum",
+   "text": "Humdrum"
+  },
+  {
+   "id": "region_sub_humdrum",
+   "text": "just down the road"
+  },
+  {
    "id": "map_town_title",
    "text": "Map of Humdrum"
   },
@@ -5894,10 +5906,6 @@
   {
    "id": "letter_town_opens",
    "text": "Ranger,\n\nThe county crew finished the town road yesterday, so the gate's open both ways now. Humdrum would like to meet its new ranger. Wren at the Percolator says the first coffee's on her.\n\nDon't let them talk you out of the woods.\n\nThe chief"
-  },
-  {
-   "id": "msg_town_enter",
-   "text": "Through the gate and down the road: Humdrum."
   },
   {
    "id": "town_notice_board",

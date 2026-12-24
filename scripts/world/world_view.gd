@@ -544,10 +544,23 @@ func _object_look(kind: String, t: Vector2i) -> int:
 	return sources[pick(t, _object_weights[kind], 1)]
 
 
+## Whether the trees are green now, in the park and in town alike.
+static func in_leaf(s: GameSession) -> bool:
+	return (s.tuning.value("look.green_seasons") as Array).has(s.clock.season_name())
+
+
+## A tree's picture in leaf (art_variety's green), or "" when it has none.
+static func green_picture(s: GameSession, art: String) -> String:
+	for r: Dictionary in s.content.rows("art_variety"):
+		if (r.get("green", {}) as Dictionary).has(art):
+			return str(r["green"][art])
+	return ""
+
+
 ## The leaves turn with the season: every loaded object is drawn again when
 ## they do (a new season, or a game from another one).
 func _turn_leaves() -> void:
-	var leaf: bool = (session.tuning.value("look.green_seasons") as Array).has(session.clock.season_name())
+	var leaf := in_leaf(session)
 	if leaf == _in_leaf:
 		return
 	_in_leaf = leaf

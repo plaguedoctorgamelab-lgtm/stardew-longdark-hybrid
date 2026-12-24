@@ -21,6 +21,8 @@ var lamps: Array[Vector2] = []  # pixel positions of the streetlamps' lights
 var flat_root: Node2D            # pieces lying on the ground, under everything standing
 var glow_layer: CanvasLayer      # lit windows, above the night's tint
 var _seasonal: Array = []        # [sprite, seasons it shows in]
+var _leafy: Array = []           # [sprite, its picture, the same in leaf]
+var _pet: Sprite2D               # the ranger's pet, when it comes along
 var _litable: Array = []         # [sprite, day picture, night picture]
 var _night: bool = false
 var _glows: Dictionary = {}       # building id -> its lit-window sprite (0.10.7)
@@ -100,9 +102,16 @@ func setup(s: GameSession) -> void:
 			lamps.append(spr.position + Vector2(0, -spr.texture.get_height() + 4))
 		if o.has("seasons"):
 			_seasonal.append([spr, o["seasons"]])
+		var green := WorldView.green_picture(session, art)
+		if green != "":
+			_leafy.append([spr, spr.texture, Art.texture(green)])
 		if Art.has_picture(art + "_lit"):
 			_litable.append([spr, Art.texture(art), Art.texture(art + "_lit")])
 	_update_lights(true)
+	_pet = Sprite2D.new()
+	_pet.centered = false
+	_pet.visible = false
+	sort_root.add_child(_pet)
 	for r: Dictionary in session.content.rows("townsfolk"):
 		_people[str(r["id"])] = _make_person(r)
 
@@ -347,6 +356,7 @@ func _process(delta: float) -> void:
 	if _glow_wait <= 0.0 and _night:
 		_glow_wait = 1.0
 		update_glows()
+	WildlifeView.dress_pet(_pet, session.pet, session.pet.in_town(), _time)
 	_update_festival()
 	_update_year()
 	_update_details()
@@ -707,6 +717,9 @@ func _update_lights(force: bool) -> void:
 		(l[0] as Sprite2D).texture = l[2] if on else l[1]
 	for e: Array in _seasonal:
 		(e[0] as Sprite2D).visible = (e[1] as Array).has(se)
+	var leaf := WorldView.in_leaf(session)
+	for l: Array in _leafy:
+		(l[0] as Sprite2D).texture = l[2] if leaf else l[1]
 	glow_layer.visible = visible and n
 	update_glows()
 

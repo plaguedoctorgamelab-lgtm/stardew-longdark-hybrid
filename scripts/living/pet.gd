@@ -6,7 +6,8 @@ extends RefCounted
 ## Phase 5 gets the same letter). The pet lives at the station: its water
 ## bowl stands by the door, to be filled each day, and X on the pet pets it
 ## (once a day, for friendship), then tells it to come along or stay home.
-## A pet along walks a little behind the ranger and waits outside doors.
+## A pet along walks a little behind the ranger and waits outside doors,
+## in the park and in town (One Game Spec, g4).
 ##
 ## How each helps, in Phase 5a:
 ##   dog: stops and barks once near a find not yet found; with a lost party
@@ -24,7 +25,8 @@ var petted_day: int = -1
 var bowl_day: int = -1           # the day the bowl was last filled
 var along: bool = false
 var offered: bool = false        # the letter has been offered this game
-var pos: Vector2 = Vector2.INF
+var pos: Vector2 = Vector2.INF   # on the park's map, or the street's while in_town()
+var _street: bool = false        # out on the town's street with the ranger
 var facing: int = 0
 var moving: bool = false
 var _sniffed: Dictionary = {}    # find tile key -> day
@@ -106,6 +108,7 @@ func morning() -> void:
 	if bowl_day == g.clock.absolute_day() - 1:
 		points += tuning.integer("pet.bowl_points")
 	along = false
+	_street = false
 	pos = home_spot()
 
 
@@ -118,23 +121,40 @@ func update(dt: float) -> void:
 	if pos == Vector2.INF:
 		pos = home_spot()
 	moving = false
-	if not along or g.place.in_building() or g.place.in_town():
-		if not along:
-			pos = home_spot()
+	if not along:
+		_street = false
+		pos = home_spot()
 		return
-	var to := g.place.park_pos() - pos
 	var keep := tuning.num("pet.follow_tiles")
-	if to.length() > 12.0:
-		pos = g.place.park_pos() - to.normalized() * keep
+	if _street != g.place.in_town():
+		# Through the gate with the ranger, either way: a step behind them.
+		_street = g.place.in_town()
+		pos = _lead() + (Vector2.RIGHT if _street else Vector2.LEFT) * keep
+	# While the ranger is indoors it comes up to the door and waits there.
+	var to := _lead() - pos
+	if to.length() > tuning.num("pet.lost_tiles"):
+		pos = _lead() - to.normalized() * keep
 	elif to.length() > keep:
-		var step := minf(to.length() - keep, tuning.num("pet.speed") * dt)
+		# It keeps up with a ranger who walks faster than it does.
+		var step := minf(to.length() - keep, maxf(tuning.num("pet.speed"), g.speed_tiles_per_second()) * dt)
 		pos += to.normalized() * step
 		moving = step > 0.001
 		facing = Wildlife._facing_of(to)
 	_hint_wait -= dt
-	if _hint_wait <= 0.0:
+	if _hint_wait <= 0.0 and g.place.map_id() == Place.PARK:
 		_hint_wait = 1.0
 		_help()
+
+
+## Whether the pet is out in town, so `pos` is a spot on the street.
+func in_town() -> bool:
+	return _street
+
+
+## Who it walks behind: the ranger, on the street or in the park.
+func _lead() -> Vector2:
+	var g := s()
+	return g.place.street_pos() if _street else g.place.park_pos()
 
 
 func _help() -> void:
@@ -169,7 +189,7 @@ func _help() -> void:
 
 
 func in_reach(p: Vector2, reach: float) -> bool:
-	return has_pet() and pos != Vector2.INF and p.distance_to(pos) <= reach + 0.6
+	return has_pet() and not _street and pos != Vector2.INF and p.distance_to(pos) <= reach + 0.6
 
 
 func bowl_in_reach(p: Vector2, reach: float) -> bool:
@@ -179,15 +199,31 @@ func bowl_in_reach(p: Vector2, reach: float) -> bool:
 ## X on the pet: a pat first each day, then come along or stay.
 func touch() -> String:
 	var g := s()
-	if petted_day != g.clock.absolute_day():
-		petted_day = g.clock.absolute_day()
-		points += tuning.integer("pet.pet_points")
-		g.skills.act("pet")
-		g.tell(g.content.text("pet_petted_" + kind, {"name": name}))
+	if _pat():
 		return "petted"
 	along = not along
 	g.tell(g.content.text("pet_along" if along else "pet_stay", {"name": name}))
 	return "along" if along else "stay"
+
+
+## The day's pat, for friendship. False once it has had it.
+func _pat() -> bool:
+	var g := s()
+	if petted_day == g.clock.absolute_day():
+		return false
+	petted_day = g.clock.absolute_day()
+	points += tuning.integer("pet.pet_points")
+	g.skills.act("pet")
+	g.tell(g.content.text("pet_petted_" + kind, {"name": name}))
+	return true
+
+
+## X on the street with nothing else in reach: the day's pat only. It is a
+## long way home, so it isn't sent there from town.
+func pat_in_town() -> bool:
+	if not _street or pos.distance_to(_lead()) > tuning.num("world.interact_reach_tiles") + 0.6:
+		return false
+	return _pat()
 
 
 func fill_bowl() -> bool:
@@ -272,6 +308,7 @@ func new_game() -> void:
 	offered = false
 	spare = {}
 	along = false
+	_street = false
 	pos = Vector2.INF
 
 
@@ -284,6 +321,7 @@ func from_dict(d: Dictionary) -> void:
 	offered = bool(d["offered"])
 	spare = d["spare"]
 	along = false
+	_street = false
 	pos = Vector2.INF
 
 

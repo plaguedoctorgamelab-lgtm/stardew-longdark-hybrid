@@ -47,7 +47,9 @@ const VIEW_AT := Vector2(46, 60)
 const TRAVEL_X := 324.0
 const PAN_SPEED := 160.0   # map pixels per second at zoom 1
 # The town plan: each town tile drawn this many pixels, and its colours.
-const TOWN_PX := 4.0
+const TOWN_LABEL := Vector2(-5, 5)   # its name, under its mark on the park's map
+const TOWN_PX := 2.8
+const TOWN_VIEW := Vector2(384, 168)   # the paper, where the town's plan sits
 const TOWN_COLORS := {
 	"l": Color8(132, 186, 92), "d": Color8(88, 140, 70), "c": Color8(176, 168, 152),
 	"g": Color8(214, 186, 132), "p": Color8(226, 212, 186), "f": Color8(156, 104, 72),
@@ -74,6 +76,7 @@ var _blank: Color = PAPER     # what land not yet surveyed is painted on the scr
 var image: Image
 var texture: ImageTexture
 var zoom_index: int = 2
+var _opened_at: int = -1         # the frame it opened on: the X that led here is not for it
 var center: Vector2 = Vector2.ZERO   # the map point in the middle of the view
 var foot: Label                      # a line at the map's foot (the jobs' big moments)
 var _flourish: Array = []            # changes to draw in: [{kind, pos|landmark|place}]
@@ -170,7 +173,6 @@ func setup(s: GameSession) -> void:
 	_keys.add_theme_constant_override("separation", 6)
 	_keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_keys)
-	Sheet.fill_keys(_keys, [[["Tab"], s.content.text("key_sheets")], [["W", "A", "S", "D"], s.content.text("key_pan")], [[], s.content.text("key_wheel_zoom")], [["M", "Esc"], s.content.text("key_close")]])
 	foot = Label.new()
 	foot.position = VIEW_AT + Vector2(4, VIEW_SIZE.y - 12)
 	foot.size = Vector2(VIEW_SIZE.x - 8, 12)
@@ -186,12 +188,27 @@ func setup(s: GameSession) -> void:
 	clip.add_child(_hover_label)
 	town_plan = Control.new()
 	town_plan.position = clip.position
-	town_plan.size = VIEW_SIZE
+	town_plan.size = TOWN_VIEW
 	town_plan.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	town_plan.draw.connect(_draw_town_plan)
 	town_plan.visible = false
 	add_child(town_plan)
 	visible = false
+
+
+## The keys along the foot: X only in town, where there are two maps.
+func _fill_keys() -> void:
+	for k in _keys.get_children():
+		_keys.remove_child(k)
+		k.queue_free()
+	var c := session.content
+	var keys := [[["Tab"], c.text("key_sheets")]]
+	if session.place.in_town():
+		keys.append([["X"], c.text("key_town_map")])
+	if not town_plan.visible:
+		keys.append_array([[["W", "A", "S", "D"], c.text("key_pan")], [[], c.text("key_wheel_zoom")]])
+	keys.append([["M", "Esc"], c.text("key_close")])
+	Sheet.fill_keys(_keys, keys)
 
 
 ## Fills the trail travel column: a card for each place the ranger can walk
@@ -357,9 +374,12 @@ func zoom() -> float:
 	return ZOOMS[zoom_index]
 
 
-func open() -> void:
-	_show_town(session.place.in_town())
-	if session.place.in_town():
+## Opens the map: in town its plan, unless the park's was asked for.
+func open(park: bool = false) -> void:
+	_opened_at = Engine.get_process_frames()
+	var town := session.place.in_town() and not park
+	_show_town(town)
+	if town:
 		title.text = session.content.text("map_town_title")
 		visible = true
 		town_plan.queue_redraw()
@@ -368,7 +388,7 @@ func open() -> void:
 	refresh_picture()
 	percent.text = session.content.text("map_revealed", {"percent": "%d" % int(session.map.percent_revealed())})
 	var shown := session.marker_visible()
-	lost.text = "" if shown else session.content.text("map_lost")
+	lost.text = "" if shown or session.place.in_town() else session.content.text("map_lost")
 	if shown:
 		center = _ranger_map_pos()
 	elif center == Vector2.ZERO:
@@ -392,7 +412,7 @@ func open_at(p: Vector2, text: String = "") -> void:
 ## are drawn on, new land fills in, a trail travel route glows, and a line
 ## at the foot says what happened.
 func open_flourish(changes: Array, text: String) -> void:
-	open()
+	open(true)
 	_flourish = changes
 	_flourish_age = 0.0
 	var pts: Array[Vector2] = []
@@ -466,6 +486,8 @@ func _layout() -> void:
 			continue
 		_add_label(str(l["text"]), l["pos"], Vector2(-12, -4), HINT, true)
 	# The opened regions: their names under their emblems.
+	if town_mark() != Vector2.INF:
+		_add_label(session.region_banner.name_of(RegionBanner.TOWN), town_mark(), TOWN_LABEL, Color.WHITE, false)
 	for a: String in opened(session):
 		var nm := session.region_banner.name_of(a)
 		_add_label(nm, session.region_banner.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
@@ -585,6 +607,8 @@ func _draw_overlay() -> void:
 	# The station is always on the map, as home.
 	if Art.has_picture("map_icon_ranger_station"):
 		_mark(overlay, map_rect.position + session.door_front("ranger_station") * z + Vector2(0, -8), "ranger_station")
+	if town_mark() != Vector2.INF:
+		_mark(overlay, map_rect.position + town_mark() * z, RegionBanner.TOWN)
 	for t: Vector2i in session.signs.placed:
 		# A cairn shows only once its ground is revealed.
 		if not session.signs.map_shows_placed(t):
@@ -771,26 +795,43 @@ func close() -> void:
 	visible = false
 
 
+## A new X, not the one that closed a card and opened the map this frame.
+func _x_pressed() -> void:
+	if Input.is_action_just_pressed("interact") and Engine.get_process_frames() != _opened_at:
+		switch_maps()
+
+
+## X in town: from Humdrum's plan to the park's map, and back.
+func switch_maps() -> void:
+	if session.place.in_town():
+		open(town_plan.visible)
+
+
+## Where Humdrum is on the park's map: at the gate, once its road is open.
+func town_mark() -> Vector2:
+	return session.visit.gate_front() if session.town_open else Vector2.INF
+
+
 ## In town the park's map has nothing to show: the plan of Humdrum takes
 ## its place, and the park's parts (travel, percent, lost) are hidden.
 func _show_town(on: bool) -> void:
 	town_plan.visible = on
-	for n: Control in [clip, percent, lost, travel_box, foot]:
+	for n: Control in [clip, percent, lost, travel_box, foot, legend_strip]:
 		n.visible = not on
 	if not on:
 		_fill_travel()
+	_fill_keys()
 
 
 func _town_origin() -> Vector2:
 	var t := session.town
-	return ((VIEW_SIZE - Vector2(t.size) * TOWN_PX) / 2.0).round()
+	return ((TOWN_VIEW - Vector2(t.size) * TOWN_PX) / 2.0).round()
 
 
 ## The plan of Humdrum: its grounds, its buildings named, and the ranger.
 func _draw_town_plan() -> void:
 	var t := session.town
 	var o := _town_origin()
-	town_plan.draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), PAPER)
 	for y in t.size.y:
 		for x in t.size.x:
 			var c: Color = TOWN_COLORS.get(t.ground_at(Vector2i(x, y)), TOWN_COLORS["l"])
@@ -804,20 +845,30 @@ func _draw_town_plan() -> void:
 		var col := TOWN_SHOP if kind == "shop" else (TOWN_HOME if kind == "home" else TOWN_OTHER)
 		town_plan.draw_rect(r, col)
 		town_plan.draw_rect(r, TRACE, false, 1.0)
-		var name := map_name(id)
+		taken.append(r.grow(-1.0))
+	# The road back to the park, on the east edge.
+	var road := session.content.text("map_town_to_park")
+	var rw := f.get_string_size(road, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
+	var ry := o.y + 33.0 * TOWN_PX + 7.0   # just under Main Street, where it leaves town
+	town_plan.draw_string(f, Vector2(o.x + float(t.size.x) * TOWN_PX - rw - 2.0, ry), road, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, INK)
+	taken.append(Rect2(o.x + float(t.size.x) * TOWN_PX - rw - 3.0, ry - 6.0, rw + 2.0, 7.0))
+	# The names over all the buildings, clear of them and of each other.
+	for b: Dictionary in t.buildings:
+		var r := Rect2(o + Vector2(float(b["pos"][0]), float(b["pos"][1])) * TOWN_PX, Vector2(float(b["size"][0]), float(b["size"][1])) * TOWN_PX)
+		var name := map_name(str(b["id"]))
 		if name == "":
 			continue
 		var w := f.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 		var at := Vector2(r.get_center().x - w / 2.0, r.position.y - 2.0).round()
-		at.x = clampf(at.x, 1.0, VIEW_SIZE.x - w - 1.0)
-		# A name that would run into its neighbour's goes under the building.
-		var box := Rect2(at - Vector2(1, 6), Vector2(w + 2, 7))
-		for k: Rect2 in taken:
-			if k.intersects(box):
-				at.y = r.end.y + 7.0
-				box.position.y = at.y - 6.0
+		at.x = clampf(at.x, 1.0, TOWN_VIEW.x - w - 1.0)
+		# A name that would run into another goes under the building, then a
+		# line further out, above or below.
+		for y: float in [r.position.y - 2.0, r.end.y + 7.0, r.position.y - 9.0, r.end.y + 14.0]:
+			at.y = roundf(y)
+			var box := Rect2(at - Vector2(1, 6), Vector2(w + 2, 7))
+			if not taken.any(func(k: Rect2) -> bool: return k.intersects(box)):
 				break
-		taken.append(box)
+		taken.append(Rect2(at - Vector2(1, 6), Vector2(w + 2, 7)))
 		town_plan.draw_string_outline(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, 2, PAPER)
 		town_plan.draw_string(f, at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, INK)
 	# The ranger: in a shop, at its door.
@@ -829,11 +880,6 @@ func _draw_town_plan() -> void:
 	var rp := o + p * TOWN_PX
 	town_plan.draw_circle(rp, 3.5, PAPER)
 	town_plan.draw_circle(rp, 2.5, Color(0.85, 0.1, 0.1))
-	# The road back to the park, on the east edge.
-	var road := session.content.text("map_town_to_park")
-	var rw := f.get_string_size(road, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
-	var ry := o.y + 33.0 * TOWN_PX + 7.0   # just under Main Street, where it leaves town
-	town_plan.draw_string(f, Vector2(o.x + float(t.size.x) * TOWN_PX - rw - 2.0, ry), road, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, INK)
 
 
 ## A building's short name on the town plan: the text table's map_<id>, or
@@ -850,6 +896,7 @@ func map_name(id: String) -> String:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	_x_pressed()
 	if town_plan.visible:
 		return
 	pan(Input.get_vector("move_left", "move_right", "move_up", "move_down"), delta)
