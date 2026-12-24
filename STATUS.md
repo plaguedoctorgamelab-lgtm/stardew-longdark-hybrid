@@ -71,7 +71,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 ## Now and next
 
 - **Now:** part 6a of piece 6 is built (0.11.67): the park and the town look like one game.
-- **Next:** part 6b, sound: the two old pieces of music go, and the game gets its first sounds. The lab builds everything silent, and each sound works as soon as its file comes from Mark.
+- **Next:** part 6b, sound: the two old pieces of music go, and the game gets its first sounds. The lab builds everything silent, and each sound works as soon as its file comes from Mark. A small one with it: the bicycle on Main Street stands on a patch of its old background.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
 - **Done:** step 5 (18 Dec): the save swap and the new-game smoke test (0.11.8); the year-one simulation, save round trips with an old-save fixture, rule scans and the commit check (0.11.10); the Stop hook (0.11.13).
