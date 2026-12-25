@@ -71,7 +71,7 @@ New places, people or features. Summer. A signed build or a store page. The game
 
 1. **Who, and how long?** Suggested: you and two or three friends, two weeks from the day they get it.
 2. **New game or their old one?** Suggested: everyone starts new. The first week is what changed most.
-3. **Friends' older games.** Suggested: bring in the small part of #215, a list of parks under Continue, so nobody loses a long game. It adds half a lab day (4.25 in all, ask at 6.25). By your rule something the same size should come out; the lab suggests leaving the indoor trim picture and the four townsfolk hellos of Sound Request 2 until after M2.
+3. **Friends' older games.** Suggested: bring in the small part of #215, a list of parks under Continue, so nobody loses a long game. It takes half a lab day. By your rule something the same size comes out, so the round of fixes would go from 1.25 days to 0.75 and the total stays 3.75.
 4. **When do friends get it?** Suggested: once you've played 0.11.71 and Art Request 48 is in. The sounds can follow. The lab builds f1 to f3 meanwhile.
 5. **Who sends it?** Suggested: you send friends the build and the page, and their reports come to you. You forward them to the lab.
 6. **What does 8 out of 10 mean?** Suggested: every sheet scores 8 or more, not the average. If one doesn't, the lab fixes what that person named and asks them again.
