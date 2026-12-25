@@ -444,6 +444,8 @@ func _process(delta: float) -> void:
 	energy_bar.value = session.needs.energy
 	warmth_bar.max_value = session.needs.max_warmth()
 	warmth_bar.value = session.needs.warmth
+	_flash(energy_bar, "energy")
+	_flash(warmth_bar, "warmth")
 	var st: PackedStringArray = []
 	if session.needs.is_exhausted():
 		st.append(session.content.text("hud_exhausted"))
@@ -522,3 +524,13 @@ static func _fit_icon(r: TextureRect) -> void:
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	r.size = Vector2(16, 16)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## A bar nearly gone flashes (the last warning before passing out); with
+## motion off it is only brighter.
+func _flash(bar: ProgressBar, which: String) -> void:
+	var c := Color.WHITE
+	if session.needs.warned(which) == 2:
+		var on := not Settings.flag("motion") or fmod(Time.get_ticks_msec() / 1000.0, session.tuning.num("ui.bar_flash_seconds")) < session.tuning.num("ui.bar_flash_seconds") / 2.0
+		c = Color(2.0, 2.0, 2.0) if on else Color(0.6, 0.6, 0.6)
+	bar.modulate = c

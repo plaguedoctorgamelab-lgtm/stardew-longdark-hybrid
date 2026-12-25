@@ -360,7 +360,7 @@ func _paper_page(paper: String, words: String, ink: Color, doodle: String, foot:
 
 func _small(picture: String, top: String, words: String, i: int, dim: bool = false) -> Control:
 	var foot := Label.new()
-	foot.text = words
+	foot.text = " ".join(words.split("\n", false))   # a letter's lines run on, to keep to one
 	foot.size = Vector2(LIST_W - 36, 10)
 	foot.clip_text = true
 	foot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -399,23 +399,29 @@ func _letters() -> void:
 		return
 	selected = clampi(selected, 0, read.size() - 1)
 	for i in read.size():
+		# Letters from home have a heading of their own (Polish Pass).
+		if i == 0 or str(read[i]["from"]) != str(read[i - 1]["from"]):
+			list.add_child(heading(c.text("letters_from_" + str(read[i]["from"]))))
 		var pic: Array = ["log_note_yellow", "log_envelope"] if bool(read[i]["ranger"]) else ["log_envelope_open", "log_envelope"]
 		list.add_child(_small(pick(pic), str(read[i]["when"]), str(read[i]["text"]), i))
 	var l: Dictionary = read[selected]
 	detail.add_child(_paper_page(pick(["log_letter_paper", "ui_paper"]), str(l["text"]), Color8(52, 40, 30), "", str(l["when"])))
 
 
-## The letters read, then the last ranger's notes found on the boards, so
+## The letters read, those from home first, then the last ranger's notes, so
 ## any can be read again (tracker #50).
 func letters_to_reread() -> Array:
 	var c := session.content
 	var out := []
-	for x: Dictionary in session.park.office.letters:
-		if bool(x["read"]):
-			out.append({"text": str(x["text"]), "when": _day(int(x["day"])), "ranger": false})
+	var office := session.park.office
+	for x: Dictionary in office.home_letters():
+		out.append({"text": str(x["text"]), "when": _day(int(x["day"])), "ranger": false, "from": "home"})
+	for x: Dictionary in office.letters:
+		if bool(x["read"]) and not office.from_home(x):
+			out.append({"text": str(x["text"]), "when": _day(int(x["day"])), "ranger": false, "from": "park"})
 	for n: Dictionary in c.rows("notes"):
 		if session.notes_read.has(n["id"]):
-			out.append({"text": c.text(n["text"]), "when": c.text("letters_last_ranger"), "ranger": true})
+			out.append({"text": c.text(n["text"]), "when": c.text("letters_last_ranger"), "ranger": true, "from": "park"})
 	return out
 
 

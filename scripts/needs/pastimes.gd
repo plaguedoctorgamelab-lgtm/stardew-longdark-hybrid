@@ -378,6 +378,21 @@ func run(delta: float) -> void:
 ## then, or "". The activity ends itself when its time is up, the day ends
 ## or the ranger collapses.
 func tick() -> String:
+	_warned = ""
+	var line := _tick()
+	return _warned if _warned != "" else line
+
+
+var _warned: String = ""   # said during the step, and shown over any other line
+
+
+## A warning given while time passes: it shows on the picture, which covers
+## the message plate (Polish Pass).
+func warn(line: String) -> void:
+	_warned = line
+
+
+func _tick() -> String:
 	if active.is_empty():
 		return ""
 	var g := s()

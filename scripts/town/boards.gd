@@ -141,8 +141,7 @@ func read_note_board() -> String:
 	if here == "ranger_station":
 		texts.append_array(g.creatures.board_lines())
 		for l: Dictionary in g.park.office.unread_letters():
-			texts.append(str(l["text"]))
-			l["read"] = true
+			texts.append(g.park.office.open_letter(l))
 		if g.park.visitors.cabin_booked():
 			texts.append(content.text("msg_cabin_booked", {"party": g.park.visitors.booked_by}))
 		var lp := g.park.visitors.lost_party()

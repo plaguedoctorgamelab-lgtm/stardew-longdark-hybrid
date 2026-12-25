@@ -792,6 +792,14 @@ func litter_near(at: Vector2, r: float) -> int:
 	return n
 
 
+## The litter within r tiles of a point is picked up.
+func pick_up_round(at: Vector2, r: float) -> void:
+	for t: Vector2i in litter.keys():
+		if Vector2(t).distance_to(at) <= r:
+			litter.erase(t)
+			_check_clean(place_of(Vector2(t)))
+
+
 ## Whether the cans at a place are full enough to want emptying: any can at
 ## or above the share of its capacity (anything in it, when no share is given), or tipped.
 func cans_need_emptying(place: String, share: float = 0.0) -> bool:

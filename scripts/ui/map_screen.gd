@@ -213,10 +213,11 @@ func _fill_keys() -> void:
 ## Fills the trail travel column: a card for each place the ranger can walk
 ## to in one go, with its map picture, its name and the hours. Click one to
 ## walk there.
-func _fill_travel() -> void:
+func _fill_travel(page: int = 0) -> void:
 	for c in travel_box.get_children():
 		c.queue_free()
-	var opts := session.travel.travel_options()
+	var pages := session.travel.in_pages(session.travel.travel_options())
+	var opts: Array = pages[page]
 	travel_box.visible = not opts.is_empty()
 	if opts.is_empty():
 		return
@@ -257,6 +258,20 @@ func _fill_travel() -> void:
 			session.travel.travel_to(id))
 		b.set_meta("place", id)
 		travel_box.add_child(b)
+	# The rest are one click away, and back again.
+	if pages.size() > 1:
+		var next := (page + 1) % pages.size()
+		var left := 0
+		for i in range(page + 1, pages.size()):
+			left += (pages[i] as Array).size()
+		var turn := Button.new()
+		turn.focus_mode = Control.FOCUS_NONE
+		turn.custom_minimum_size = Vector2(Sheet.LIST_W - 2, 14)
+		turn.add_theme_font_size_override("font_size", 7)
+		turn.text = session.content.text("ui_travel_near") if next == 0 else session.content.text("ui_travel_more", {"n": left})
+		turn.set_meta("place", "")
+		turn.pressed.connect(func() -> void: _fill_travel(next))
+		travel_box.add_child(turn)
 
 
 func _label(pos: Vector2, text: String) -> Label:

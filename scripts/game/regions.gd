@@ -656,22 +656,27 @@ func _strike(k: int) -> void:
 	if hum_order.size() != 5:
 		_shuffle_hum()
 	var pitch := int(hum_order[k])
-	var line := _t("rg_hum_note_%d" % pitch)
+	# The tune found: one press plays the whole chord, once a night.
 	if g.far.fact("hum_tuned") > 0:
-		g.tell(line + " " + _t("rg_hum_played"))
+		var tonight := g.clock.absolute_day()
+		var rest := int(g.facts.value("hum_chord_day", -1)) == tonight
+		g.facts.put("hum_chord_day", tonight)
+		g.tell(_t("rg_hum_rest" if rest else "rg_hum_played"))
 		return
+	# A right note stays rung; a wrong one only sounds wrong.
+	var note := {"note": _t("rg_hum_note_%d" % pitch)}
 	if pitch != hum_next:
-		hum_next = 0
-		g.tell(line + " " + _t("rg_hum_wrong"))
+		g.tell(_t("rg_hum_wrong" if pitch > hum_next else "rg_hum_still", note))
 		return
 	hum_next += 1
 	if hum_next >= 5:
 		hum_next = 0
 		g.far.count("hum_tuned")
 		g.first.magical_first("fact:hum_tuned")
-		g.tell(line + " " + _t("rg_hum_tuned"))
+		g.facts.put("hum_chord_day", g.clock.absolute_day())
+		g.tell(_t("rg_hum_tuned"))
 	else:
-		g.tell(line + " " + _t("rg_hum_right", {"n": hum_next}))
+		g.tell(_t("rg_hum_right", note.merged({"n": hum_next})))
 	changed.emit()
 
 

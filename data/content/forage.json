@@ -64,7 +64,9 @@
     }
    ],
    "chance": 0.4,
-   "active_share": 0.6,
+   "active_share": 0.12,
+   "off_trail": true,
+   "apart_tiles": 2,
    "bake_share": 0.4,
    "near_trail_share": 0.4
   },

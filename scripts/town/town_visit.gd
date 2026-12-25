@@ -79,6 +79,15 @@ func leave_town() -> void:
 		g.tell.call_deferred(trip_line)
 
 
+## Whether the view is to stop on the arch over the road: the first time the
+## ranger walks into the park from town.
+func arch_to_see(from: String, to: String, via: String) -> bool:
+	if via != "gate" or from != Place.TOWN or to != Place.PARK or bool(g.facts.value("arch_seen", false)):
+		return false
+	g.facts.put("arch_seen", true)
+	return true
+
+
 ## Whether the ranger is up against the park gate, walking into it.
 func _at_gate() -> bool:
 	var gnd: Array = world.meta.get("gate", [2, 1442])
@@ -320,6 +329,9 @@ func _use_in_town() -> void:
 	# 0.10.17 (tracker #114): eat or drink in town too, with nobody to give it to.
 	if item != "" and person == "" and str(content.row("items", item).get("kind", "")) == "food":
 		g.hands.eat(item)
+		return
+	if item == "letter_home" and person == "":
+		g.park.office.read_home_letter()
 		return
 	# Phase 7c: something left on a friend's step.
 	if item != "" and person == "" and not g.place.in_town_room():

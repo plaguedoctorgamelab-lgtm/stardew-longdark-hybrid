@@ -144,6 +144,19 @@ func travel_options() -> Array:
 	return out
 
 
+## The places in pages, as the map shows them: first the station and the
+## nearest few, by the time the walk takes (tuning travel.shown_nearest); the
+## rest wait behind "more", as many to a page.
+func in_pages(opts: Array) -> Array:
+	var home := opts.filter(func(o: Dictionary) -> bool: return o["id"] == Home.STATION)
+	var rest := opts.filter(func(o: Dictionary) -> bool: return o["id"] != Home.STATION)
+	var near := tuning.integer("travel.shown_nearest")
+	var pages := [home + rest.slice(0, near)]
+	for i in range(near, rest.size(), near + 1):
+		pages.append(rest.slice(i, i + near + 1))
+	return pages
+
+
 ## Walks the trail to a place in one go: the time passes and the walk tires
 ## the ranger as walking does; the way is not seen again.
 func travel_to(id: String) -> bool:

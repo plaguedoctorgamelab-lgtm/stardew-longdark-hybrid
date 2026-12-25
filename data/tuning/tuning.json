@@ -106,7 +106,13 @@
     "survey": 4,
     "map_location": 2,
     "exhausted_below": 20,
-    "collapse_wake_fraction": 0.5
+    "collapse_wake_fraction": 0.5,
+    "warn": {
+      "_note": "Polish Pass: shares of the full bar. Two warnings before passing out, each given once until the bar is back to recovered.",
+      "first": 0.25,
+      "last": 0.1,
+      "recovered": 0.5
+    }
   },
   "warmth": {
     "max": 100,
@@ -121,7 +127,12 @@
     "indoors_stove": 25,
     "stove_minutes_per_firewood": 180,
     "chilled_below": 25,
-    "chilled_energy_multiplier": 2.0
+    "chilled_energy_multiplier": 2.0,
+    "warn": {
+      "first": 0.4,
+      "last": 0.15,
+      "recovered": 0.6
+    }
   },
   "weather": {
     "_wet": "O3a: the conditions' \"dry\" is any weather not in wet (was inline in weird.gd).",
@@ -186,7 +197,79 @@
     "spot_slack_tiles": 0.6
   },
   "collapse": {
-    "wake_minute": 600
+    "wake_minute": 600,
+    "_late_warnings": "Polish Pass: midnight and 1 am, in minutes; the day ends at time.day_end_minute.",
+    "late_warnings": [
+      1440,
+      1500
+    ]
+  },
+  "overnight": {
+    "_note": "Polish Pass: the night between days, in seconds. sleep: the room darkens, the night picture comes up, dawn comes up over it, all of it fades. collapse has no darkening and no dawn.",
+    "sleep": {
+      "darken": 0.6,
+      "rise": 0.7,
+      "dawn_at": 2.6,
+      "dawn": 0.7,
+      "fade_at": 3.6,
+      "fade": 0.5
+    },
+    "collapse": {
+      "darken": 0.0,
+      "rise": 0.6,
+      "dawn_at": 0.0,
+      "dawn": 0.0,
+      "fade_at": 1.7,
+      "fade": 0.4
+    },
+    "moon_at": [
+      172,
+      34
+    ],
+    "moon_px": 24,
+    "_window": "The window in the night pictures, on the 480 by 270 screen: x, y, width, height; and its four panes, where rain and snow show.",
+    "window": [
+      96,
+      20,
+      288,
+      170
+    ],
+    "panes": [
+      [
+        96,
+        20,
+        140,
+        82
+      ],
+      [
+        244,
+        20,
+        140,
+        82
+      ],
+      [
+        96,
+        108,
+        140,
+        82
+      ],
+      [
+        244,
+        108,
+        140,
+        82
+      ]
+    ],
+    "rain_drops": 70,
+    "rain_fall": [
+      -40,
+      260
+    ],
+    "snow_flakes": 60,
+    "snow_fall": [
+      -8,
+      26
+    ]
   },
   "camp": {
     "wake_energy_fraction": 0.75,
@@ -276,6 +359,34 @@
     "spot_reach_tiles": 4
   },
   "look": {
+    "feeling_seconds": 1.6,
+    "arch_seconds": 3.0,
+    "arch": {
+      "_note": "The arch at the park gate (Polish Pass): where its feet stand from the gate's tile, and its board and lantern in the picture's pixels, from the middle of its foot.",
+      "off_gate_tiles": [
+        3.6,
+        2.6
+      ],
+      "board": [
+        -31,
+        -55,
+        62,
+        13
+      ],
+      "name_sizes": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "lantern": [
+        -32,
+        -50
+      ],
+      "glow_tiles": 3.0,
+      "glow_strength": 0.8
+    },
     "door_fade_seconds": [
       0.08,
       0.35
@@ -717,6 +828,7 @@
     "oddball_seen_reach": 8
   },
   "upkeep": {
+    "custodian_litter_tiles": 8,
     "clean_full": 100,
     "spotless_from": 95,
     "litter_tries": 12,
@@ -782,11 +894,13 @@
   "travel": {
     "enabled": true,
     "visits_needed": 2,
+    "shown_nearest": 4,
     "arrive_radius_tiles": 6,
     "leave_radius_tiles": 30,
     "time_mult": 0.8
   },
   "ui": {
+    "bar_flash_seconds": 0.7,
     "options_row_px": {
       "tips": [
         0,

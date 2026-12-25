@@ -141,7 +141,23 @@ func is_active(t: Vector2i, day: int) -> bool:
 	if not spots.has(t):
 		return false
 	var r := content.row("forage", spots[t])
-	return _roll([seed_value, "active", t.x, t.y, day / _dps()]) < float(r["active_share"])
+	if bool(r.get("off_trail", false)) and world.ground_at(t) == "trail":
+		return false
+	var roll := _season_roll(t, day)
+	if roll >= float(r["active_share"]):
+		return false
+	# Loose stones keep their distance: of two close by, one shows.
+	var apart := int(r.get("apart_tiles", 0))
+	for dy in range(-apart, apart + 1):
+		for dx in range(-apart, apart + 1):
+			var o := t + Vector2i(dx, dy)
+			if o != t and spots.get(o, "") == spots[t] and _season_roll(o, day) < roll:
+				return false
+	return true
+
+
+func _season_roll(t: Vector2i, day: int) -> float:
+	return _roll([seed_value, "active", t.x, t.y, day / _dps()])
 
 
 ## Whether new forage grew at the spot on that morning.

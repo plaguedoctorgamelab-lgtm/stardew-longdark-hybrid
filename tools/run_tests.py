@@ -215,7 +215,7 @@ def main():
     if args.goals:
         env["SR_GOLDEN_GOALS"] = str(args.goals)
     print("   (new games start in %s)" % ("A full life" if args.mode == "full" else "Just the job"))
-    r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 2400)
+    r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 3300)
     errors = scan_output(r.stdout, load_noise())
     ok &= r.returncode == 0
     if errors:

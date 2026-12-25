@@ -547,7 +547,12 @@ func feed_stove() -> bool:
 	var mult := g.camping.fire_burn_mult()
 	if g.place.building() == "test_cabin" and g.jobs.unlocks.has("cabin_chimney"):
 		mult *= tuning.num("jobs.chimney_burn_mult")
-	if not g.structures.feed_stove(g.place.building(), g.backpack, mult):
+	# From the backpack, then the wood box, then the room's other boxes.
+	var from: Array[Inventory] = [g.backpack]
+	if g.place.building() == Home.STATION and g.structures.chests.has(FirstDays.WOOD_STORE):
+		from.append(g.structures.chests[FirstDays.WOOD_STORE])
+	from.append_array(g.crafting.stores_in_reach())
+	if not from.any(func(inv: Inventory) -> bool: return g.structures.feed_stove(g.place.building(), inv, mult)):
 		g.tell(content.text("msg_stove_no_wood"))
 		return false
 	g.tell(content.text("msg_stove_fed" if was_lit else "msg_stove_lit"))
@@ -654,6 +659,8 @@ func use_item() -> void:
 		g.signs.begin_place()
 	elif row["kind"] == "kit":
 		g.crafting.set_up_kit()
+	elif item == "letter_home":
+		g.park.office.read_home_letter()
 	elif row["kind"] == "page":
 		g.finds.discover(str(row["find"]))
 	elif item in ["hammer", "axe"] and not g.place.in_building() and g.jobs.spot_in_reach(item, g.place.park_pos(), tuning.num("clearing.reach_tiles")) != "":

@@ -6,6 +6,7 @@ Run: python tools/check_data.py
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -160,6 +161,49 @@ def draft_rule(t, data):
     return out
 
 
+# Polish pass (M2): the game's own messages follow one set of rules: no
+# brackets, counts read "2 of 5", and a key is always "press X" (a prompt over
+# a thing starts with its key: "X: go in"). A message is a text said from the
+# scripts (tell, show_note, a question) or one of these families. What people
+# say, letters, the journal and labels on buttons are not messages.
+MESSAGE_FAMILIES = ("msg_", "fd_hint_", "js_", "cjs_", "job_step_", "job_item", "job_part", "job_have", "next_", "hint_", "rg_h", "guide_binoculars", "fest_how_", "garden_how_",
+                    "garden_planted", "garden_occ", "garden_wrong", "fd_r_", "fd_cut", "fd_need", "fd_name_", "fv_board_", "fv_mail_", "jt_spot_", "town_door_", "town_notice_")
+MESSAGE_CALL = re.compile(r"\b(?:tell|ask_confirm|show_note|add_morning_line|_say_if|message\.emit)\(")
+MESSAGE_KEY = re.compile(r"(?<![A-Za-z\"'.&])([B-HJ-Z])(?![A-Za-z'&-]|\.[A-Z])")
+
+
+def said_ids(scripts_dir=None):
+    """The text ids named in a line that says something to the player."""
+    out = set()
+    for d, _dirs, files in os.walk(scripts_dir or os.path.join(ROOT, "scripts")):
+        for f in files:
+            if f.endswith(".gd"):
+                with open(os.path.join(d, f), encoding="utf-8") as fh:
+                    for line in fh:
+                        if MESSAGE_CALL.search(line):
+                            out.update(re.findall(r'"([a-z][a-z0-9_]+)"', line))
+    return out
+
+
+def message_problems(texts, said):
+    """texts: id -> row. Returns the messages that break the rules."""
+    out = []
+    for i, r in texts.items():
+        t = r["text"]
+        if not (i in said or i.startswith(MESSAGE_FAMILIES)):
+            continue
+        body = t[3:] if i.startswith("hint_") and re.match(r"[A-Z]: ", t) else t
+        if re.search(r"[()\[\]]", body):
+            out.append("text/%s: a message has no brackets: %s" % (i, t))
+        if re.search(r"(\{\w+\}|\d)\s*/\s*(\{\w+\}|\d)", body):
+            out.append("text/%s: a count reads '2 of 5': %s" % (i, t))
+        for m in MESSAGE_KEY.finditer(body):
+            if not re.search(r"[Pp]ress (?:[A-Z] or )?$", body[:m.start()]):
+                out.append("text/%s: a key reads 'press %s': %s" % (i, m.group(1), t))
+                break
+    return out
+
+
 def main():
     if "--draft-rule" in sys.argv:
         data = {}
@@ -216,6 +260,14 @@ def main():
         if sorted(agot) != sorted(awant):
             print("data check self-test FAILED: actions gave %s" % agot)
             got.append("actions")
+        # Polish pass: planted messages that break the wording rules are named.
+        mtext = {i: {"text": t} for i, t in {
+            "msg_a": "You eat it. (+4)", "msg_b": "The roof ({n}/4).", "msg_c": "Hold X to go on.",
+            "msg_d": "Press X to go on. 2 of 5.", "hint_e": "X: go in", "said_f": "Open it with K.", "label_g": "Jobs (J)"}.items()}
+        mgot = [m.split(":")[0] for m in message_problems(mtext, {"said_f"})]
+        if mgot != ["text/msg_a", "text/msg_b", "text/msg_b", "text/msg_c", "text/said_f"]:
+            print("data check self-test FAILED: messages gave %s" % mgot)
+            got.append("messages")
         rules_ok = sorted(got) == sorted(want)
         if not rules_ok:
             print("data check self-test FAILED: rules found %s" % got)
@@ -612,6 +664,7 @@ def main():
     with open(RULES, encoding="utf-8") as f:
         rules = json.load(f)
     problems += rule_problems(rules, data)
+    problems += message_problems(data.get("text", {}), said_ids())
     with open(HEADS, encoding="utf-8") as f:
         heads = set(json.load(f)["heads"])
     problems += rules_condition_problems(rules, data, heads)

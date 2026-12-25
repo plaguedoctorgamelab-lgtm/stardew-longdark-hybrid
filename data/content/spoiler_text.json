@@ -139,7 +139,7 @@
   },
   {
    "id": "js_take_old_bench",
-   "text": "Take up the old bench (hammer)"
+   "text": "Take up the old bench with the hammer"
   },
   {
    "id": "js_new_bench",
@@ -558,7 +558,7 @@
   },
   {
    "id": "crs_wren_late_not_yet",
-   "text": "Wren smiles. \"Late? I hardly know you.\" (She'll stay open late for a friend.)",
+   "text": "Wren smiles. \"Late? I hardly know you.\" She'll stay open late for a friend.",
    "placeholder": true
   },
   {

@@ -178,9 +178,9 @@ func stove_lit(id: String) -> bool:
 	return int(stove_minutes.get(id, 0)) > 0
 
 
-## Puts one firewood from the backpack in the stove.
-func feed_stove(id: String, backpack: Inventory, burn_mult: float = 1.0) -> bool:
-	if not backpack.remove("firewood", 1):
+## Puts one firewood in the stove, from a pack or a box that has some.
+func feed_stove(id: String, from: Inventory, burn_mult: float = 1.0) -> bool:
+	if not from.remove("firewood", 1):
 		return false
 	stove_minutes[id] = int(stove_minutes[id]) + roundi(tuning.integer("warmth.stove_minutes_per_firewood") * burn_mult)
 	changed.emit(id)

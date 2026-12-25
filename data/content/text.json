@@ -232,7 +232,7 @@
   },
   {
    "id": "msg_repair_progress",
-   "text": "You work on the {step} ({done}/{total}).",
+   "text": "You work on the {step}. {done} of {total}.",
    "placeholder": true
   },
   {
@@ -257,7 +257,7 @@
   },
   {
    "id": "msg_ate_gains",
-   "text": "({gains})"
+   "text": "{gains}."
   },
   {
    "id": "msg_ate_warmth",
@@ -324,7 +324,7 @@
   },
   {
    "id": "msg_stove_no_wood",
-   "text": "You need firewood for the stove.",
+   "text": "You need firewood.",
    "placeholder": true
   },
   {
@@ -334,7 +334,7 @@
   },
   {
    "id": "msg_sleep_confirm",
-   "text": "Go to sleep for the night? (Y / N)",
+   "text": "Go to sleep for the night? Press Y or N.",
    "placeholder": true
   },
   {
@@ -621,7 +621,7 @@
   },
   {
    "id": "job_have",
-   "text": "{name} {have}/{need}",
+   "text": "{name} {have} of {need}",
    "placeholder": true
   },
   {
@@ -656,7 +656,7 @@
   },
   {
    "id": "msg_camp_sleep_confirm",
-   "text": "Sleep here by the fire for the night? (Y / N)",
+   "text": "Sleep here by the fire for the night? Press Y or N.",
    "placeholder": true
   },
   {
@@ -751,7 +751,7 @@
   },
   {
    "id": "msg_clear_progress",
-   "text": "You work at the {what} ({done} of {total}).",
+   "text": "You work at the {what}. {done} of {total}.",
    "placeholder": true
   },
   {
@@ -865,7 +865,7 @@
   },
   {
    "id": "msg_marker_up",
-   "text": "You put up a trail marker. (The hammer takes it down again.)",
+   "text": "You put up a trail marker. The hammer takes it down.",
    "placeholder": true
   },
   {
@@ -990,7 +990,7 @@
   },
   {
    "id": "msg_open_site_confirm",
-   "text": "Everything is ready. Declare the {name} open? (Y / N)",
+   "text": "Everything is ready. Declare the {name} open? Press Y or N.",
    "placeholder": true
   },
   {
@@ -1590,7 +1590,7 @@
   },
   {
    "id": "msg_cairn_up",
-   "text": "You stack a small cairn. (The hammer takes it down again.)",
+   "text": "You stack a small cairn. The hammer takes it down.",
    "placeholder": true
   },
   {
@@ -1939,7 +1939,7 @@
   },
   {
    "id": "staff_custodian_does",
-   "text": "Cleans up to 4 assigned bathrooms or trash cans each day.",
+   "text": "Cleans up to 4 assigned bathrooms or trash cans each day, and picks up the litter around them.",
    "placeholder": true
   },
   {
@@ -2695,7 +2695,7 @@
   },
   {
    "id": "msg_thing_placed",
-   "text": "You put down the {name}. (The hammer picks it up again.)",
+   "text": "You put down the {name}. The hammer picks it up.",
    "placeholder": true
   },
   {
@@ -3219,7 +3219,7 @@
   },
   {
    "id": "msg_dropped",
-   "text": "You put down {n} {item}. X to pick it up again.",
+   "text": "You put down {n} {item}. Press X to pick it up.",
    "placeholder": true
   },
   {
@@ -3274,7 +3274,7 @@
   },
   {
    "id": "hint_x_camp_sleep",
-   "text": "X: sleep at camp (the hammer packs it up)",
+   "text": "X: sleep at camp",
    "placeholder": true
   },
   {
@@ -3289,7 +3289,7 @@
   },
   {
    "id": "hint_x_light_stove",
-   "text": "X: light the stove (needs firewood)",
+   "text": "X: light the stove with firewood",
    "placeholder": true
   },
   {
@@ -3309,7 +3309,7 @@
   },
   {
    "id": "hint_x_read_sign",
-   "text": "X: read the sign (the hammer takes it down)",
+   "text": "X: read the sign",
    "placeholder": true
   },
   {
@@ -3388,12 +3388,12 @@
   },
   {
    "id": "hint_x_trash_can",
-   "text": "X: empty the trash can (the hammer picks it up)",
+   "text": "X: empty the trash can",
    "placeholder": true
   },
   {
    "id": "hint_x_fire_ring",
-   "text": "X: light the fire ring (needs firewood)",
+   "text": "X: light the fire ring with firewood",
    "placeholder": true
   },
   {
@@ -3403,7 +3403,7 @@
   },
   {
    "id": "hint_x_pad",
-   "text": "X: what goes here (order its kit at the station)",
+   "text": "X: what can go here",
    "placeholder": true
   },
   {
@@ -3413,12 +3413,12 @@
   },
   {
    "id": "hint_x_pad_build",
-   "text": "Hammer (C): build it",
+   "text": "C: build it with the hammer",
    "placeholder": true
   },
   {
    "id": "hint_x_fac_kiosk",
-   "text": "X: stock the gift shelf (visitors buy from it)",
+   "text": "X: stock the gift shelf",
    "placeholder": true
   },
   {
@@ -3473,7 +3473,7 @@
   },
   {
    "id": "hint_c_survey",
-   "text": "C: survey (stand still a while)",
+   "text": "C: survey, standing still a while",
    "placeholder": true
   },
   {
@@ -3513,7 +3513,7 @@
   },
   {
    "id": "hint_c_camp",
-   "text": "C: make camp here (needs firewood)",
+   "text": "C: make camp here with firewood",
    "placeholder": true
   },
   {
@@ -3578,7 +3578,7 @@
   },
   {
    "id": "next_repair",
-   "text": "repair it: hammer (C) at the door, with what it needs",
+   "text": "repair it: hold the hammer and press C at the door, with what it needs",
    "placeholder": true
   },
   {
@@ -3628,7 +3628,7 @@
   },
   {
    "id": "msg_travel_known",
-   "text": "You know the way to the {name} now. Where a trail joins it, you can walk there from the map (M).",
+   "text": "You know the way to the {name} now. Where a trail joins it, you can walk there in one go. Press M for the map.",
    "placeholder": true
   },
   {
@@ -3747,7 +3747,7 @@
   },
   {
    "id": "msg_collapse_tip_warmth",
-   "text": "Next time, when the red W bar runs low: go indoors, light a stove, or make camp with your bedroll and some firewood.",
+   "text": "Next time, when the red bar runs low, go indoors, light a stove or make camp.",
    "placeholder": true
   },
   {
@@ -3757,7 +3757,7 @@
   },
   {
    "id": "msg_collapse_tip_energy",
-   "text": "Next time, when the yellow E bar runs low: eat something from your backpack, or head for a bed before it empties.",
+   "text": "Next time, when the yellow bar runs low, eat something or head for a bed.",
    "placeholder": true
   },
   {
@@ -3767,7 +3767,7 @@
   },
   {
    "id": "msg_collapse_tip_late",
-   "text": "Next time, be in a bed (or at your camp) before the day ends at {time}.",
+   "text": "Next time, be in a bed or at your camp by {time}.",
    "placeholder": true
   },
   {
@@ -3777,7 +3777,7 @@
   },
   {
    "id": "job_item",
-   "text": "{name} {have}/{need}",
+   "text": "{name} {have} of {need}",
    "placeholder": true
   },
   {
@@ -3797,7 +3797,7 @@
   },
   {
    "id": "job_step_reach",
-   "text": "Join it to the station's trail: dig with the shovel between the two flags on your map (about {n} tiles). Trail tiles must touch side by side, not just at the corners. Saw or chop anything in the way",
+   "text": "Join it to the station's trail: dig with the shovel between the two flags on your map, about {n} tiles. Trail tiles must touch side by side, not just at the corners. Saw or chop anything in the way",
    "placeholder": true
   },
   {
@@ -3807,12 +3807,12 @@
   },
   {
    "id": "job_step_repair",
-   "text": "Repair it: hammer (C) at its door. {list}",
+   "text": "Repair it: hold the hammer and press C at its door. {list}",
    "placeholder": true
   },
   {
    "id": "job_part",
-   "text": "{name} {done}/{total}",
+   "text": "{name} {done} of {total}",
    "placeholder": true
   },
   {
@@ -4177,12 +4177,12 @@
   },
   {
    "id": "job_step_map_marker",
-   "text": "Map it: press X at its marker (a post or a cairn)",
+   "text": "Map it: press X at its marker, a post or a cairn",
    "placeholder": true
   },
   {
    "id": "job_step_open_marker",
-   "text": "Press X at its marker (a post or a cairn) to declare it open",
+   "text": "Press X at its marker, a post or a cairn, to declare it open",
    "placeholder": true
   },
   {
@@ -4437,7 +4437,7 @@
   },
   {
    "id": "js_map_cabin",
-   "text": "Map it: X at its door",
+   "text": "Map it: press X at its door",
    "placeholder": true
   },
   {
@@ -4457,7 +4457,7 @@
   },
   {
    "id": "js_open_cabin",
-   "text": "Declare it open: X at its door",
+   "text": "Declare it open: press X at its door",
    "placeholder": true
   },
   {
@@ -4477,7 +4477,7 @@
   },
   {
    "id": "js_map_outlook",
-   "text": "Map it: X at its marker post",
+   "text": "Map it: press X at its marker post",
    "placeholder": true
   },
   {
@@ -4492,7 +4492,7 @@
   },
   {
    "id": "js_open_outlook",
-   "text": "Declare it open: X at its post",
+   "text": "Declare it open: press X at its post",
    "placeholder": true
   },
   {
@@ -4517,7 +4517,7 @@
   },
   {
    "id": "js_map_pond",
-   "text": "Map it: X at its cairn",
+   "text": "Map it: press X at its cairn",
    "placeholder": true
   },
   {
@@ -4532,7 +4532,7 @@
   },
   {
    "id": "js_open_pond",
-   "text": "Declare it open: X at its cairn",
+   "text": "Declare it open: press X at its cairn",
    "placeholder": true
   },
   {
@@ -4552,7 +4552,7 @@
   },
   {
    "id": "js_map_tower",
-   "text": "Map it: X at its door",
+   "text": "Map it: press X at its door",
    "placeholder": true
   },
   {
@@ -4572,7 +4572,7 @@
   },
   {
    "id": "js_open_tower",
-   "text": "Declare it open: X at its door",
+   "text": "Declare it open: press X at its door",
    "placeholder": true
   },
   {
@@ -4587,7 +4587,7 @@
   },
   {
    "id": "js_fix_radio",
-   "text": "Fit the valve: X at the tower's radio",
+   "text": "Fit the valve: press X at the tower's radio",
    "placeholder": true
   },
   {
@@ -4607,7 +4607,7 @@
   },
   {
    "id": "js_map_bridge",
-   "text": "Map it: X at its post",
+   "text": "Map it: press X at its post",
    "placeholder": true
   },
   {
@@ -4947,7 +4947,7 @@
   },
   {
    "id": "js_talk_leader",
-   "text": "Talk to the troop leader: X beside them",
+   "text": "Talk to the troop leader: press X beside them",
    "placeholder": true
   },
   {
@@ -5342,7 +5342,7 @@
   },
   {
    "id": "js_t_lost_find",
-   "text": "Find them, and X beside them",
+   "text": "Find them, and press X beside them",
    "placeholder": true
   },
   {
@@ -5719,7 +5719,7 @@
   },
   {
    "id": "jt_spot_need",
-   "text": "You'll need {what} for that.",
+   "text": "You need {what}.",
    "placeholder": true
   },
   {
@@ -5894,7 +5894,7 @@
   },
   {
    "id": "town_notice_board",
-   "text": "The Humdrum notice board. A lost glove, a lost cat (found), Lantern Night's date, and a card that says: \"Odd jobs? Ask in person.\" Favors will be pinned here soon."
+   "text": "The Humdrum notice board. A lost glove, a lost cat, since found, Lantern Night's date, and a card that says: \"Odd jobs? Ask in person.\""
   },
   {
    "id": "town_door_home",
@@ -5918,7 +5918,7 @@
   },
   {
    "id": "town_door_closed_today",
-   "text": "{name}: closed all day ({day}). Open {hours}."
+   "text": "{name}: closed all day on {day}. Open {hours}."
   },
   {
    "id": "town_gift_love",
@@ -6744,7 +6744,7 @@
   },
   {
    "id": "shop_bought_clothes",
-   "text": "Bought: {item}, {price_coins}. It's on the gear wall's spare pegs: open the pack (E) to put it on."
+   "text": "Bought: {item}, {price_coins}. It's on the gear wall's spare pegs. Press E to put it on."
   },
   {
    "id": "item_use_ranger_hat",
@@ -7379,15 +7379,15 @@
   },
   {
    "id": "fv_board_new",
-   "text": "You take down {n} note(s): {names}. They're on your clipboard."
+   "text": "You take down what's pinned up: {names}. {n} new on your clipboard."
   },
   {
    "id": "fv_board_none",
-   "text": "Nothing new pinned up today. The Lantern Night poster, a lost cat (found), and a card: \"Odd jobs? Ask in person.\""
+   "text": "Nothing new pinned up today. The Lantern Night poster, a lost cat, since found, and a card: \"Odd jobs? Ask in person.\""
   },
   {
    "id": "fv_ask",
-   "text": "{name} asks a favor: {name_job}\n\n{note}\n\nY: \"I'll see what I can do.\"   N: \"Not now.\""
+   "text": "{name} asks a favor: {name_job}\n\n{note}\n\nPress Y for \"I'll see what I can do.\" Press N for \"Not now.\""
   },
   {
    "id": "fv_ask_yes",
@@ -7403,7 +7403,7 @@
   },
   {
    "id": "fv_handed_n",
-   "text": "You hand {name} {n} {item}. ({have} of {want})"
+   "text": "You hand {name} {n} {item}. {have} of {want}."
   },
   {
    "id": "fv_shown",
@@ -7423,7 +7423,7 @@
   },
   {
    "id": "fv_mail_new",
-   "text": "{n} letter(s). {names}: on your clipboard."
+   "text": "From the mail: {names}. {n} new on your clipboard."
   },
   {
    "id": "fv_found_thing",
@@ -8588,7 +8588,7 @@
   },
   {
    "id": "home_read_chair",
-   "text": "You sit in the reading chair a while. (+{n} energy)",
+   "text": "You sit in the reading chair a while. +{n} energy.",
    "_4b": "4b"
   },
   {
@@ -8623,7 +8623,7 @@
   },
   {
    "id": "home_carrying",
-   "text": "You lift the {item}. C to set it down somewhere else.",
+   "text": "You lift the {item}. Press C to set it down somewhere else.",
    "_4b": "4b"
   },
   {
@@ -9096,7 +9096,7 @@
   },
   {
    "id": "garden_planted",
-   "text": "You plant the {item}. Water them each day with the watering can (C), or let the rain do it.",
+   "text": "You plant the {item}. Hold the watering can and press C to water them each day, or let the rain do it.",
    "_4b": "4b"
   },
   {
@@ -9556,11 +9556,11 @@
   },
   {
    "id": "msg_spot_needs_tool",
-   "text": "This wants the {tool}. Have it in your pack and press X."
+   "text": "You need the {tool}."
   },
   {
    "id": "hint_x_spot_tool",
-   "text": "{verb} (with the {tool})"
+   "text": "{verb} with the {tool}"
   },
   {
    "id": "msg_job_place_far",
@@ -9776,7 +9776,7 @@
   },
   {
    "id": "guide_new_sketch",
-   "text": "Sketched: {name}. It's in the field guide (G)."
+   "text": "Sketched: {name}. Press G for the field guide."
   },
   {
    "id": "guide_new_photo",
@@ -9804,7 +9804,7 @@
   },
   {
    "id": "guide_binoculars_on",
-   "text": "You look through the binoculars. Stand still and the animals won't notice you. (C again to lower them)"
+   "text": "You look through the binoculars. Stand still and the animals won't notice you. Press C to lower them."
   },
   {
    "id": "guide_binoculars_off",
@@ -10221,7 +10221,7 @@
   },
   {
    "id": "cr_not_sure_yet",
-   "text": "{name} aren't sure of you yet. ({n} paw hearts first.)",
+   "text": "{name} aren't sure of you yet. You need {n} paw hearts first.",
    "placeholder": true
   },
   {
@@ -11326,7 +11326,7 @@
   },
   {
    "id": "js_build_canoe",
-   "text": "Build it at the landing: X",
+   "text": "Build it: press X at the landing",
    "_6a": "0.9.0"
   },
   {
@@ -11664,11 +11664,11 @@
   },
   {
    "id": "shop_learned_card",
-   "text": "You read the card through twice: {recipe}, learned. ({price_coins})"
+   "text": "You read the card through twice: {recipe}, learned. {price_coins}."
   },
   {
    "id": "shop_bought_pack",
-   "text": "The {item} fits like it was made for you. The pack holds {slots} now. ({price_coins})"
+   "text": "The {item} fits like it was made for you. The pack holds {slots} now. {price_coins}."
   },
   {
    "id": "item_use_pack_frame_kit",
@@ -11764,7 +11764,7 @@
   },
   {
    "id": "msg_oddball_seen",
-   "text": "Well. That's {name}. Nobody in town will believe this. (Seen in the park: {n} of {of})"
+   "text": "Well. That's {name}. Nobody in town will believe this. Seen in the park: {n} of {of}."
   },
   {
    "id": "oddball_name_banana",
@@ -11832,11 +11832,11 @@
   },
   {
    "id": "jt_spot_short",
-   "text": "{verb} takes {needs}. You're short {short}."
+   "text": "You need {short}."
   },
   {
    "id": "jt_spot_used",
-   "text": "(Used {needs}.)"
+   "text": "You used {needs}."
   },
   {
    "id": "ui_and",
@@ -12747,7 +12747,7 @@
   },
   {
    "id": "cjs_bears_2",
-   "text": "Work out what they want: X at the spring",
+   "text": "Work out what they want: press X at the spring",
    "_6b": "0.9.10"
   },
   {
@@ -12907,7 +12907,7 @@
   },
   {
    "id": "cjs_raccoons_0",
-   "text": "Meet the mayor: X at him at dusk",
+   "text": "Meet the mayor: press X at him at dusk",
    "_6b": "0.9.10"
   },
   {
@@ -12987,7 +12987,7 @@
   },
   {
    "id": "cjs_elves_3",
-   "text": "A small kindness: mend the smallest door's hinge (1 nail)",
+   "text": "A small kindness: mend the smallest door's hinge with 1 nail",
    "_6b": "0.9.10"
   },
   {
@@ -13212,7 +13212,7 @@
   },
   {
    "id": "far_lantern_laid",
-   "text": "Wisp lantern set on the pool ({n} of {of}).",
+   "text": "Wisp lantern set on the pool. {n} of {of}.",
    "_6b": "0.9.10"
   },
   {
@@ -13532,12 +13532,12 @@
   },
   {
    "id": "far_step_counted",
-   "text": "That counts ({name}).",
+   "text": "That counts: {name}.",
    "_6b": "0.9.10"
   },
   {
    "id": "far_bring_needs",
-   "text": "You'll need {n} {item} for this.",
+   "text": "You need {n} {item}.",
    "_6b": "0.9.10"
   },
   {
@@ -13852,7 +13852,7 @@
   },
   {
    "id": "yr_lamp_unsure",
-   "text": "You don't know what to say to the lighthouse yet. ({n} of 3 clues)",
+   "text": "You don't know what to say to the lighthouse yet. {n} of 3 clues.",
    "_6c": "0.9.17"
   },
   {
@@ -15357,7 +15357,7 @@
   },
   {
    "id": "item_desc_letter_home",
-   "text": "Mom and Dad's handwriting. Read and reread.",
+   "text": "Mom and Dad's handwriting. Hold it and press C to read it.",
    "_7b": "0.10.3"
   },
   {
@@ -15827,7 +15827,7 @@
   },
   {
    "id": "pt_intro",
-   "text": "T: pass some time here: read, sit a while, rest.",
+   "text": "Press T to pass some time here: read, sit a while, rest.",
    "_0107": "0.10.7"
   },
   {
@@ -21603,7 +21603,7 @@
   },
   {
    "id": "hint_x_pantry",
-   "text": "X: the pantry ({n} ready meals)",
+   "text": "X: the pantry, {n} ready meals",
    "_gf": "0.10.21"
   },
   {
@@ -22343,22 +22343,22 @@
   },
   {
    "id": "fd_hint_fd_firewood",
-   "text": "Your pinned job is at the top right (J opens the clipboard). The axe is in the station chest: X opens it.",
+   "text": "Your job is pinned at the top left. Get the axe from the station chest.",
    "_fd": "0.10.25"
   },
   {
    "id": "fd_hint_axe",
-   "text": "Choose the axe on the item bar and press C, or press X at the tree. Follow the flag on the map (M) east.",
+   "text": "Hold the axe and press C at the tree. The flag is to the east. Press M for the map.",
    "_fd": "0.10.25"
   },
   {
    "id": "fd_hint_carry",
-   "text": "That's all the firewood. Carry it home and put it in the wood box by the stove (X opens it).",
+   "text": "That's all the firewood. Take it home and put it in the wood box by the stove.",
    "_fd": "0.10.25"
   },
   {
    "id": "fd_hint_fd_sign",
-   "text": "K opens the Make sheet: carve the sign from the good board.",
+   "text": "Press K to make things. Carve the sign from the good board.",
    "_fd": "0.10.25"
   },
   {
@@ -22373,7 +22373,7 @@
   },
   {
    "id": "fd_hint_fd_storm",
-   "text": "X picks up a branch or clears the leaves.",
+   "text": "Press X to pick up a branch or clear the leaves.",
    "_fd": "0.10.25"
   },
   {
@@ -22493,7 +22493,7 @@
   },
   {
    "id": "fd_r_job_later",
-   "text": "{name} (it joins your clipboard when there's room)",
+   "text": "{name}. It joins your clipboard when there's room.",
    "_fd": "0.10.25"
   },
   {
@@ -23291,7 +23291,7 @@
   },
   {
    "id": "rg_hide_sit",
-   "text": "You sit in the hide with the log open. {bird} goes past the slot. You write it down. ({n} of {of} days)",
+   "text": "You sit in the hide with the log open. {bird} goes past the slot. You write it down. {n} of {of} days.",
    "_rg": "0.10.48"
   },
   {
@@ -23321,37 +23321,37 @@
   },
   {
    "id": "rg_hum_note_0",
-   "text": "The stone hums under your hand: a deep, slow note you feel in your boots.",
+   "text": "A deep, slow note you feel in your boots.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_note_1",
-   "text": "The stone hums under your hand: a low note, like a far-off horn.",
+   "text": "A low note, like a far-off horn.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_note_2",
-   "text": "The stone hums under your hand: a middle note, warm and round.",
+   "text": "A middle note, warm and round.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_note_3",
-   "text": "The stone hums under your hand: a high note, clear as a bell.",
+   "text": "A high note, clear as a bell.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_note_4",
-   "text": "The stone hums under your hand: a thin high note, almost a whistle.",
+   "text": "A thin high note, almost a whistle.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_right",
-   "text": "The note holds and joins the one before. ({n} of 5)",
+   "text": "{note} It holds. {n} of 5.",
    "_rg": "0.10.48"
   },
   {
    "id": "rg_hum_wrong",
-   "text": "The hum breaks off. All five stones go quiet, then begin again, one by one. Start from the lowest.",
+   "text": "{note} It sounds wrong.",
    "_rg": "0.10.48"
   },
   {
@@ -23421,7 +23421,7 @@
   },
   {
    "id": "js_repair_picnic_terraces_0",
-   "text": "Wall up the terraces at the flag by the notice post: 8 stones (X, hammer in your pack)",
+   "text": "Wall up the terraces at the flag by the notice post: hold the hammer and press X, with 8 stones",
    "_rg": "0.10.48"
   },
   {
@@ -23436,7 +23436,7 @@
   },
   {
    "id": "js_repair_picnic_terraces_1",
-   "text": "Set out tables and bins at the other flag: 6 planks, 4 nails (X)",
+   "text": "Set out tables and bins: press X at the other flag, with 6 planks and 4 nails",
    "_rg": "0.10.48"
   },
   {
@@ -23631,7 +23631,7 @@
   },
   {
    "id": "js_settle_hum_stones",
-   "text": "On a rainy night, press X at each stone (or strike it with the hammer), lowest note to highest",
+   "text": "On a rainy night, press X at each stone, lowest note to highest",
    "_rg": "0.10.48"
   },
   {
@@ -23847,7 +23847,7 @@
   },
   {
    "id": "hw_tarn_page",
-   "text": "The water is full of stars, bright and close, and none of them are the sky's. You copy what you see. (Page {n} of {of})",
+   "text": "The water is full of stars, bright and close, and none of them are the sky's. You copy what you see. Page {n} of {of}.",
    "_hw": "0.11.0"
   },
   {
@@ -23972,7 +23972,7 @@
   },
   {
    "id": "js_repair_charcoal_kiln_0",
-   "text": "Shore up the kiln: 6 planks, 4 nails, 10 stones (hammer)",
+   "text": "Shore up the kiln with the hammer: 6 planks, 4 nails, 10 stones",
    "_hw": "0.11.0"
   },
   {
@@ -23987,7 +23987,7 @@
   },
   {
    "id": "js_repair_charcoal_kiln_1",
-   "text": "Rake through the ash pit beside it (X)",
+   "text": "Rake through the ash pit: press X beside the kiln",
    "_hw": "0.11.0"
   },
   {
@@ -24047,7 +24047,7 @@
   },
   {
    "id": "js_repair_cedar_knob",
-   "text": "Repair Cedar Knob Fire Tower (hammer)",
+   "text": "Repair Cedar Knob Fire Tower with the hammer",
    "_hw": "0.11.0"
   },
   {
@@ -24062,7 +24062,7 @@
   },
   {
    "id": "js_radio_cedar_knob",
-   "text": "Take the aerial wire from the tower's trunk and call the Chief on the radio (X at the radio)",
+   "text": "Take the aerial wire from the tower's trunk, then press X at the radio to call the Chief",
    "_hw": "0.11.0"
   },
   {
@@ -24112,7 +24112,7 @@
   },
   {
    "id": "js_repair_sap_camp_0",
-   "text": "Mend the sugar shack's roof and firebox: 6 planks, 6 nails, 1 roofing (hammer)",
+   "text": "Mend the sugar shack's roof and firebox with the hammer: 6 planks, 6 nails, 1 roofing",
    "_hw": "0.11.0"
   },
   {
@@ -24137,7 +24137,7 @@
   },
   {
    "id": "js_tap_sap_camp",
-   "text": "Tap the four big maples (X at each)",
+   "text": "Tap the four big maples: press X at each",
    "_hw": "0.11.0"
   },
   {
@@ -24197,7 +24197,7 @@
   },
   {
    "id": "js_settle_star_tarn",
-   "text": "On a clear night (9 pm to 4 am, not at full moon), X at the tarn's edge: copy one page of the star chart a night, five in all",
+   "text": "On a clear night with no full moon, press X at the tarn's edge between 9 pm and 4 am: copy one page of the star chart a night, five in all",
    "_hw": "0.11.0"
   },
   {
@@ -24237,7 +24237,7 @@
   },
   {
    "id": "js_repair_hollowpine_halt",
-   "text": "Repair Hollowpine Halt (hammer)",
+   "text": "Repair Hollowpine Halt with the hammer",
    "_hw": "0.11.0"
   },
   {
@@ -24303,7 +24303,7 @@
   },
   {
    "id": "js_hw_kiln_track",
-   "text": "Clear the brush off the Kiln Track: from the fire road to the kiln and Cedar Knob (saw or axe)",
+   "text": "Clear the brush off the Kiln Track with a saw or an axe: from the fire road to the kiln and Cedar Knob",
    "_hw": "0.11.0"
   },
   {
@@ -24318,7 +24318,7 @@
   },
   {
    "id": "js_hw_fire_road_rest",
-   "text": "Clear the four trunks from the rest of the fire road, north to the railway (saw and axe)",
+   "text": "Clear the four trunks from the rest of the fire road with the saw and the axe, north to the railway",
    "_hw": "0.11.0"
   },
   {
@@ -24333,7 +24333,7 @@
   },
   {
    "id": "js_hw_station_road",
-   "text": "Clear the brush off the Station Road (saw or axe)",
+   "text": "Clear the brush off the Station Road with a saw or an axe",
    "_hw": "0.11.0"
   },
   {
@@ -24348,7 +24348,7 @@
   },
   {
    "id": "js_hw_station_road_gate",
-   "text": "Open the Station Road gate, from the wood's side (X)",
+   "text": "Open the Station Road gate: press X from the wood's side",
    "_hw": "0.11.0"
   },
   {
@@ -24378,7 +24378,7 @@
   },
   {
    "id": "js_sugaring_boil",
-   "text": "Boil it down in the shack's evaporator (X at the shack): 3 hours",
+   "text": "Boil it down in the shack's evaporator: press X at the shack. It takes 3 hours",
    "_hw": "0.11.0"
   },
   {
@@ -24470,12 +24470,12 @@
   },
   {
    "id": "js_kiln_burn_load",
-   "text": "Load the kiln with 6 firewood and seal it (X at the kiln)",
+   "text": "Load the kiln with 6 firewood and seal it: press X at the kiln",
    "_sj": "0.11.3"
   },
   {
    "id": "js_kiln_burn_open",
-   "text": "Two days later, open the kiln and take the iron (X at the kiln)",
+   "text": "Two days later, open the kiln and take the iron: press X at the kiln",
    "_sj": "0.11.3"
   },
   {
@@ -24672,6 +24672,126 @@
    "id": "rg_line_tree_gone",
    "text": "The big pine across the old way by the logging camp has been cut and hauled off.",
    "placeholder": true
+  },
+  {
+   "id": "jt_n_of_item",
+   "text": "{n} {item}",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "jt_n_more",
+   "text": "{n} more {item}",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_energy_1",
+   "text": "You're getting tired. Something to eat would help, or a bed.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_energy_2",
+   "text": "You can hardly keep your eyes open.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_warmth_1",
+   "text": "The cold's getting in. Find a fire, or go inside.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_warmth_2",
+   "text": "You can't feel your fingers.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_late_1",
+   "text": "It's midnight. You'll need to be in bed by {time}.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_late_2",
+   "text": "One more hour. Head for the nearest bed.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "rg_hum_still",
+   "text": "{note} It's still ringing.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "rg_hum_rest",
+   "text": "The stones have sung for tonight.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "ui_travel_more",
+   "text": "More places ({n})",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "ui_travel_near",
+   "text": "Nearest places",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "letter_home_kept",
+   "text": "Letters from home are kept in the Log, under Letters. Press B for the Log.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_letter_home_none",
+   "text": "You've read it so often the folds are going soft.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "letters_from_home",
+   "text": "From home",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "letters_from_park",
+   "text": "At the park",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_first_day",
+   "text": "\"Morning, Ranger. Chief here. First day on the job. The station's yours, the trails are yours, and we trust you with them. We don't say that to everyone. Start with the wood box.\"",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight",
+   "text": "\"Chief again. {done} Sleep well, Ranger.\"",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight_none",
+   "text": "The first day's mostly finding where things are. The jobs will keep.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight_fd_firewood",
+   "text": "You've got a full wood box for tonight. That's how it starts.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight_fd_sign",
+   "text": "I hear the park has a name on it. High time.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight_fd_storm",
+   "text": "The storm's mess is cleared and the park has a name. That's more than most manage in a week.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "fd_goodnight_fd_mayor",
+   "text": "A name on the park, the mess cleared, and the mayor rang to say they like you. Good first day.",
+   "_pol": "0.11.71"
+  },
+  {
+   "id": "hint_verb_needs",
+   "text": "{verb}, using {needs},",
+   "_pol": "0.11.71"
   }
  ]
 }

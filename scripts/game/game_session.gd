@@ -254,6 +254,7 @@ func _make_park_and_jobs() -> void:
 	clock.day_started.connect(_on_day_started)
 	clock.day_end_reached.connect(_on_day_end)
 	needs.ran_out.connect(_on_ran_out)
+	needs.running_low.connect(rest.warn_need)
 	park = Park.new(self)
 	gate_camp = GateCamp.new(self)
 	food = Food.new(self)
@@ -403,6 +404,7 @@ func new_game(new_seed: int = -1) -> void:
 	facts.clear()
 	clock.set_date(1, 0, 1)
 	clock.set_minute(tuning.integer("time.day_start_minute"))
+	rest.clear_waiting()
 	weather.new_game(seed_value, clock.absolute_day())
 	needs.refill()
 	crafting.new_game()
@@ -536,6 +538,7 @@ func from_dict(save: Dictionary) -> void:
 	var d: Dictionary = SaveSystem.whole(save)
 	var dropped := SaveSystem.drop_unknown(d, content)
 	_loading = true
+	rest.clear_waiting()
 	_own_from_dict(d["session"])
 	for block: String in LOAD_ORDER:
 		(get(LOAD_ORDER[block]) as Object).call("from_dict", d[block])
@@ -632,6 +635,8 @@ func ask_choice(kind: String, title: String, options: Array) -> void:
 
 ## A note or a talk was closed: what waited for that is offered.
 func after_reading() -> void:
+	first.after_greeting()    # a new game's first words from the Chief
+	rest.after_reading()      # bed, after the first day's good night
 	if park_work.box_offer:   # the suggestion box: pin a card that asks for something
 		park_work.offer_pins()
 	if wake_offer:            # a level 5 wake-up: the specialty
@@ -1076,6 +1081,7 @@ func _on_step(_minute: int) -> void:
 	camping.burn(step_minutes)
 	weather.check_change(clock.minute)
 	surveys.step()
+	rest.warn_hour()
 	if not place.in_building():
 		_update_trace()
 		finds._watch_for_finds()

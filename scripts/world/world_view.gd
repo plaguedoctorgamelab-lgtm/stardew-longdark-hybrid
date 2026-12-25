@@ -162,6 +162,10 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	polish = Polish.new()
 	add_child(polish)
 	polish.setup(session, self)
+	arch = GateArch.new()
+	sort_root.add_child(arch)
+	arch.setup(session)
+	session.day_began.connect(arch.refresh)
 	# Phase 7: the Closed today sign, hung by the park gate on a day off
 	# with nobody to cover.
 	_closed_sign = Sprite2D.new()
@@ -173,6 +177,13 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 		_closed_sign.offset = Vector2(-_closed_sign.texture.get_width() / 2.0, -_closed_sign.texture.get_height())
 	_closed_sign.visible = false
 	sort_root.add_child(_closed_sign)
+
+
+var arch: GateArch   # the arch over the road, with the park's name
+
+
+func arch_center() -> Vector2:
+	return arch.position + Vector2(0, -GateArch.TALL / 2.0)
 
 
 var _spot_sprites: Array[Sprite2D] = []
@@ -248,6 +259,7 @@ func _spot_fx(id: String) -> void:
 
 ## First Days: the park sign's picture follows the first night and the snow.
 func refresh_park_sign() -> void:
+	arch.refresh()
 	for t: Vector2i in session.signs.placed:
 		if str(session.signs.placed[t]["item"]) == "park_sign":
 			_draw_placed(t)

@@ -8,6 +8,10 @@ extends RefCounted
 signal collapsed(text: String)
 ## Phase 7b: the evening page, before bed (the game shows it).
 signal evening_journal
+## The Polish Pass: the night between days is to be shown. "sleep": the screen
+## calls pass_night() once the room is dark, "collapse": the night has passed
+## already. Either way it calls after_night() when it is over.
+signal night_due(kind: String)
 
 var _s: WeakRef
 ## The game, held weakly as Park and Vehicles hold it, so it can be freed.
@@ -21,6 +25,10 @@ var collapse_count: int = 0
 var _collapsing: bool = false
 var last_collapse_cause: String = ""   # why the ranger last passed out
 var _sleep_after_journal: String = ""
+var _sleep_after_radio: String = ""       # bed waits for the Chief's good night
+var _night: String = ""                   # "sleep", "camp_sleep" or "collapse" while a night is shown
+var _slept: bool = false                  # that night has passed
+var _told: Callable = Callable()          # what the morning has to say, once the night is over
 
 
 func _init(session: GameSession) -> void:
@@ -30,15 +38,94 @@ func _init(session: GameSession) -> void:
 	world = session.world
 
 
+## A game begins or is loaded: nothing waits from the one before.
+func clear_waiting() -> void:
+	_sleep_after_journal = ""
+	_sleep_after_radio = ""
+	_night = ""
+	_slept = false
+	_told = Callable()
+
+
 ## After the evening page: the lines chosen are written, then bed.
 func finish_evening(lines: Array) -> void:
 	g.pastimes.write(lines)
 	var kind := _sleep_after_journal
 	_sleep_after_journal = ""
-	if kind == "sleep":
-		sleep()
-	elif kind == "camp_sleep":
+	turn_in(kind)
+
+
+## To sleep, in a bed or at camp: the night is shown if anything shows it.
+## The first night has a picture of its own.
+func turn_in(kind: String) -> void:
+	if kind == "":
+		return
+	if night_due.get_connections().is_empty() or g.first.night_waits():
+		_sleep_now(kind)
+		return
+	_night = kind
+	_slept = false
+	night_due.emit("sleep")
+
+
+func _sleep_now(kind: String) -> void:
+	if kind == "camp_sleep":
 		g.camping.camp_sleep()
+	else:
+		sleep()
+
+
+## The room is dark: the night passes, once.
+func pass_night() -> void:
+	if _night in ["sleep", "camp_sleep"] and not _slept:
+		_slept = true
+		_sleep_now(_night)
+
+
+## The night is over: the morning says what it has to.
+func after_night() -> void:
+	pass_night()
+	_night = ""
+	var told := _told
+	_told = Callable()
+	if told.is_valid():
+		told.call()
+
+
+## A note or the radio was read: bed, if it waited for that.
+func after_reading() -> void:
+	var kind := _sleep_after_radio
+	_sleep_after_radio = ""
+	_go_to_bed(kind)
+
+
+## The evening journal first when it's due, then sleep.
+func _go_to_bed(kind: String) -> void:
+	if kind == "":
+		return
+	if evening_journal.get_connections().size() > 0 and g.pastimes.journal_due():
+		_sleep_after_journal = kind
+		evening_journal.emit()
+	else:
+		turn_in(kind)
+
+
+## Each step: midnight and one o'clock are said, before the day ends.
+func warn_hour() -> void:
+	var at: Array = tuning.value("collapse.late_warnings")
+	for i in at.size():
+		if g.clock.minute == int(at[i]):
+			_warn(content.text("msg_warn_late_%d" % (i + 1), {"time": GameClock.time_of(tuning.integer("time.day_end_minute"))}))
+
+
+## Energy or warmth is running low (Needs says when).
+func warn_need(which: String, level: int) -> void:
+	_warn(content.text("msg_warn_%s_%d" % [which, level]))
+
+
+func _warn(line: String) -> void:
+	g.tell(line)
+	g.pastimes.warn(line)
 
 
 func _check_collapse() -> void:
@@ -86,6 +173,9 @@ func collapse() -> void:
 	last_collapse_cause = cause
 	_collapsing = true
 	collapse_count += 1
+	_night = "" if night_due.get_connections().is_empty() else "collapse"
+	if _night != "":
+		night_due.emit("collapse")
 	g.surveys.stop()
 	g.pending_confirm = ""
 	# 0.10.29 (tracker #142): passing out in town, the ranger is carried home
@@ -111,9 +201,14 @@ func collapse() -> void:
 	var woke := wake_lines()
 	woke.append_array(take_morning_lines())
 	g.save_game()
-	collapsed.emit(text if woke.is_empty() else text + "\n\n" + "\n".join(woke))
-	# The line over the item bar stays short: the note has the rest.
-	g.tell(rescued)
+	var tell := func() -> void:
+		collapsed.emit(text if woke.is_empty() else text + "\n\n" + "\n".join(woke))
+		# The line over the item bar stays short: the note has the rest.
+		g.tell(rescued)
+	if _night == "":
+		tell.call()
+	else:
+		_told = tell
 
 
 ## A rescue costs a share of the wallet, up to a most; nothing from an empty one.
@@ -134,17 +229,14 @@ func request_sleep() -> void:
 	g.ask_confirm("sleep", content.text("msg_sleep_confirm"))
 
 
-## Bed or bedroll: the evening journal first when it's due, then sleep.
+## Bed or bedroll: the first day's good night, the evening journal, then sleep.
 func _cf_sleep(q: Dictionary, yes: bool) -> void:
 	if not yes:
 		return
-	if evening_journal.get_connections().size() > 0 and g.pastimes.journal_due():
-		_sleep_after_journal = q["kind"]
-		evening_journal.emit()
-	elif q["kind"] == "sleep":
-		sleep()
+	if q["kind"] == "sleep" and g.first.goodnight():
+		_sleep_after_radio = q["kind"]
 	else:
-		g.camping.camp_sleep()
+		_go_to_bed(q["kind"])
 
 
 func sleep() -> void:
@@ -163,6 +255,9 @@ func sleep() -> void:
 ## The wake-up note. Phase 7's morning line alone goes over the item bar,
 ## so an ordinary morning needs no key press.
 func _tell_morning(woke: PackedStringArray) -> void:
+	if _night != "":
+		_told = _tell_morning.bind(woke)
+		return
 	var wb := take_morning_lines()
 	if woke.is_empty():
 		if not wb.is_empty():

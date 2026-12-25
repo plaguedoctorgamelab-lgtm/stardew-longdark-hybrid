@@ -230,3 +230,99 @@ func test_collapse_wakes_in_nearer_bed(t: TestCase) -> void:
 	t.equal(s.place.building(), "test_cabin", "woke in the cabin")
 	t.equal(texts.size(), 1, "a message says who found the ranger")
 	t.check(str(texts[0]).length() > 10, "rescue message has text")
+
+
+# --- the Polish Pass (M2 piece 8) ------------------------------------------------------
+
+## Acceptance 9: two warnings before passing out, each said once, and again
+## only once recovered.
+func test_two_warnings_before_the_energy_runs_out(t: TestCase) -> void:
+	_two_warnings(t, "energy")
+
+
+func test_two_warnings_before_the_warmth_runs_out(t: TestCase) -> void:
+	_two_warnings(t, "warmth")
+
+
+func _two_warnings(t: TestCase, which: String) -> void:
+	var s := TestCase.new_session()
+	var first := s.content.text("msg_warn_%s_1" % which)
+	var last := s.content.text("msg_warn_%s_2" % which)
+	var said := []
+	s.message.connect(func(x: String) -> void:
+		if x in [first, last]:
+			said.append(x))
+	var most := s.needs.max_energy() if which == "energy" else s.needs.max_warmth()
+	var add := func(share: float) -> void:
+		s.needs.call("add_" + which, most * share)
+	s.needs.refill()
+	add.call(-0.55)
+	t.equal(said, [], "%s at 45%%: nothing yet" % which)
+	add.call(-0.25)
+	t.equal(said, [first], "low: the first warning")
+	add.call(-0.02)
+	t.equal(said, [first], "once")
+	t.equal(s.needs.warned(which), 1, "and the bar is steady")
+	add.call(-0.1)
+	t.equal(said, [first, last], "very low: the last warning")
+	t.equal(s.needs.warned(which), 2, "and the bar flashes")
+	add.call(0.2)
+	add.call(-0.2)
+	t.equal(said.size(), 2, "a bite to eat isn't recovered: not said again")
+	add.call(0.8)
+	t.equal(s.needs.warned(which), 0, "recovered")
+	add.call(-0.65)
+	t.equal(said, [first, last, first], "then said again")
+	# A game loaded while low doesn't say it over.
+	var s2 := TestCase.new_session()
+	s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	t.equal(s2.needs.warned(which), 1, "a loaded game knows it was said")
+
+
+func test_two_warnings_before_the_day_ends(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.visit.leave_town()
+	s.debug.drain(false, false)
+	s.debug.set_time(23 * 60 + 30)
+	var said := []
+	s.message.connect(func(x: String) -> void: said.append(x))
+	s.pass_minutes(30)
+	t.equal(said.count(s.content.text("msg_warn_late_1", {"time": "2:00 am"})), 1, "at midnight")
+	s.pass_minutes(50)
+	t.equal(said.count(s.content.text("msg_warn_late_2")), 0, "nothing between")
+	s.pass_minutes(10)
+	t.equal(said.count(s.content.text("msg_warn_late_2")), 1, "at one")
+	t.equal(said.count(s.content.text("msg_warn_late_1", {"time": "2:00 am"})), 1, "each once")
+	t.equal(s.rest.collapse_count, 0, "all before passing out")
+
+
+## Acceptance 7: the stove takes wood from the pack, then the wood box, then
+## the chest.
+func test_the_stove_takes_wood_from_the_wood_box(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.enter_building("ranger_station")
+	var box: Inventory = s.structures.chests[FirstDays.WOOD_STORE]
+	var chest: Inventory = s.structures.chests["ranger_station"]
+	for inv: Inventory in [s.backpack] + s.crafting.stores_in_reach():
+		inv.remove("firewood", inv.count("firewood"))
+	t.check(not s.hands.feed_stove(), "no wood anywhere: no fire")
+	s.backpack.add("firewood", 1)
+	box.add("firewood", 1)
+	chest.add("firewood", 1)
+	t.check(s.hands.feed_stove(), "it lights")
+	t.equal([s.backpack.count("firewood"), box.count("firewood"), chest.count("firewood")], [0, 1, 1], "from the pack first")
+	s.hands.feed_stove()
+	t.equal([box.count("firewood"), chest.count("firewood")], [0, 1], "then the wood box")
+	s.hands.feed_stove()
+	t.equal(chest.count("firewood"), 0, "then the chest")
+
+
+## Passing time covers the message plate, so the warning shows on its picture.
+func test_a_warning_shows_while_time_passes(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.visit.leave_town()
+	s.debug.drain(false, false)
+	s.debug.set_time(23 * 60 + 50)
+	s.pastimes.active = {"id": "sit_while", "left": 60, "done": 0, "since": 0, "place": "", "drift": "", "day": s.clock.absolute_day()}
+	t.equal(s.pastimes.tick(), s.content.text("msg_warn_late_1", {"time": "2:00 am"}), "midnight, over the picture")
+	t.check(s.pastimes.tick() != s.content.text("msg_warn_late_1", {"time": "2:00 am"}), "once")

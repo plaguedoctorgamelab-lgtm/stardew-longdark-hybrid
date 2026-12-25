@@ -182,12 +182,12 @@ func update(delta: float, m: Dictionary) -> void:
 		_since[id] += delta
 	if not m["title"]:
 		_count_coins()
-		_feel("tired", session.needs.is_exhausted())
-		_feel("cold", session.needs.is_chilled())
+		_feel("tired", session.needs.warned("energy") > 0)
+		_feel("cold", session.needs.warned("warmth") > 0)
 	_look -= delta
 	if _look <= 0.0 or m["title"]:
 		_look = session.tuning.num("audio.layer_look_seconds")
-		_layer = "" if m["title"] else pick_layer(session.content.rows("sounds"), m, session.weather.current(session.clock.minute), near_water(session))
+		_layer = "" if m["title"] else pick_layer(session.content.rows("sounds"), m, m.get("weather", session.weather.current(session.clock.minute)), not m.has("weather") and near_water(session))
 	_fade_layers(delta)
 
 

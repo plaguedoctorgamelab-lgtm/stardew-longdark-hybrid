@@ -24,6 +24,7 @@ func _init(seed_value: int = 2026, mode: String = "job") -> void:
 	s = GameSession.new()
 	s.save_path = SAVE
 	s.new_game(seed_value)
+	s.first.after_greeting()   # the Chief's first words, read
 	s.set_ranger_name("Sim")
 	s.wellbeing.sign_in(mode, 6, 0)
 	# Indoors at the station, as a player waiting out the year would be (out

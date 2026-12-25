@@ -114,7 +114,10 @@ func _staff_work() -> void:
 			continue
 		var role := content.row("staff_roles", st["role"])
 		if st["role"] == "custodian":
+			if (st["assigned"] as Array).is_empty():
+				_auto_assign(st)
 			for key: String in st["assigned"]:
+				park.pick_up_round(_place_of_key(key), tuning.num("upkeep.custodian_litter_tiles"))
 				if key.begins_with("can:"):
 					var t := Park._tparse(key.trim_prefix("can:"))
 					if park.things.has(t):
@@ -233,13 +236,25 @@ func jobs_for_custodian() -> Array:
 	return out
 
 
+## Where a thing a custodian looks after stands.
+func _place_of_key(key: String) -> Vector2:
+	if key.begins_with("can:"):
+		return Vector2(Park._tparse(key.trim_prefix("can:")))
+	return park.pad_center(key)
+
+
+## A custodian takes on what nobody looks after, the nearest to the gate first.
 func _auto_assign(st: Dictionary) -> void:
 	var taken := {}
 	for o: Dictionary in staff:
 		for k: String in o["assigned"]:
 			taken[k] = true
 	var most := int(content.row("staff_roles", "custodian")["jobs"])
-	for j: Dictionary in jobs_for_custodian():
+	var gate := Vector2(park.gate_node())
+	var near := jobs_for_custodian()
+	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return gate.distance_squared_to(_place_of_key(a["key"])) < gate.distance_squared_to(_place_of_key(b["key"])))
+	for j: Dictionary in near:
 		if (st["assigned"] as Array).size() >= most:
 			break
 		if not taken.has(j["key"]):
@@ -366,6 +381,40 @@ func _weekly_report() -> void:
 	_send_letter(text)
 	last_week_mood = m
 	park._reset_week()
+
+
+## A letter from home: it is signed as every one of them is.
+func from_home(l: Dictionary) -> bool:
+	return str(l["text"]).ends_with(content.text("family_sign"))
+
+
+## The letters from home read so far, oldest first.
+func home_letters() -> Array:
+	return letters.filter(func(l: Dictionary) -> bool: return bool(l["read"]) and from_home(l))
+
+
+## C on a letter from home: the newest not yet read, else the newest.
+func read_home_letter() -> void:
+	var mine := letters.filter(from_home)
+	if mine.is_empty():
+		s().tell(content.text("msg_letter_home_none"))
+		return
+	var l: Dictionary = mine[-1]
+	for x: Dictionary in mine:
+		if not bool(x["read"]):
+			l = x
+	s().show_note(open_letter(l))
+
+
+## A letter's words as it is opened, read from now on. The first from home
+## says where they are kept.
+func open_letter(l: Dictionary) -> String:
+	l["read"] = true
+	var text := str(l["text"])
+	if from_home(l) and not bool(s().facts.value("home_letters_told", false)):
+		s().facts.put("home_letters_told", true)
+		text += "\n\n" + content.text("letter_home_kept")
+	return text
 
 
 func unread_letters() -> Array:

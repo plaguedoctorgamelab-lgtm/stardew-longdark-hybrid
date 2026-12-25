@@ -39,6 +39,7 @@ var journal: JournalScreen      # Phase 7: the check-in page (H) and the weekly 
 var vignette: VignetteScreen    # Phase 7b: passing time (T), a still picture while the clock runs
 var naming_card: NamingCard     # First Days: carving the park's name
 var night_screen: FirstNightScreen   # First Days: the first night's picture (sealed)
+var overnight: OvernightScreen  # the night between two days (Polish Pass)
 var quiet_card: QuietCard       # First Days: the resume card, and a thing's close-up
 var lens: LensView              # binoculars and camera over the screen (Phase 5a)
 var menu_tabs: MenuTabs   # the game menu's picture tabs over the open page (0.7.9)
@@ -140,11 +141,16 @@ func _build_hud() -> void:
 func _hear_the_world() -> void:
 	session.place.place_changed.connect(func(from: Dictionary, to: Dictionary, via: String) -> void:
 		if from["map"] != to["map"] or via in Place.CARRIED:
-			show_place())
+			show_place()
+		if session.visit.arch_to_see(from["map"], to["map"], via):
+			_arch_left = session.tuning.num("look.arch_seconds"))
 	session.room_redrawn.connect(show_place)
 	session.region_entered.connect(_show_region_sign)
 	session.clothes_changed.connect(_dress_ranger)
 	session.waved.connect(func() -> void: ranger.wave())
+	session.needs.running_low.connect(func(which: String, level: int) -> void:
+		if level == 1:
+			ranger.feel(which, session.tuning.num("look.feeling_seconds")))
 	session.pickup_toast.connect(func(item: String, n: int) -> void:
 		var label := session.hands.item_label(item)
 		hud.show_toast(str(session.content.row("items", item)["icon"]), "+%d  %s" % [n, label if label != "" else session.content.item_name(item)]))
@@ -399,6 +405,10 @@ func _build_talk(root: Control) -> void:
 	root.add_child(balloons)
 	dialog = TalkBox.new()
 	_put(root, dialog).setup(session, choice_screen)
+	overnight = OvernightScreen.new()
+	_put(root, overnight).setup(session)
+	session.rest.night_due.connect(overnight.open_night)
+	overnight.closed.connect(session.rest.after_night)
 
 
 func _build_debug(root: Control) -> void:
@@ -506,7 +516,7 @@ func _night_glows() -> Array[Vector4]:
 			continue
 		out.append(Vector4(at.x, at.y, t.num("light.building_glow_tiles") * TILE, t.num("light.building_glow_strength")))
 	# Gate Campground: the fire, the tents lit from inside, the lanterns.
-	for gl: Array in session.gate_camp.glows():
+	for gl: Array in session.gate_camp.glows() + [world_view.arch.glow()]:
 		var at := xf * ((gl[0] as Vector2) * TILE)
 		if not _glow_shows(at):
 			continue
@@ -555,7 +565,9 @@ func _start_new() -> void:
 	session.new_game()
 	# Unnamed until the sign is carved; then the file takes the park's name.
 	session.save_path = SaveSystem.DEFAULT_DIR + "park_unnamed_%d.json" % session.seed_value
-	_sign_in_then(_begin)
+	_sign_in_then(func() -> void:
+		_begin()
+		session.first.greet())
 
 
 ## The sign-in sheet, then on (0.9.4).
@@ -876,6 +888,8 @@ func _process(delta: float) -> void:
 	menu_tabs.follow(stack.page())
 	var now := Music.moment(session, not started or title_screen.visible)
 	music.update(delta, now)
+	if overnight.visible:   # the night's own sound, as from the bed
+		now.merge({"indoors": false, "night": true, "weather": overnight.weather, "place": Place.PARK}, true)
 	sounds.update(delta, now)
 	if not started:
 		return
@@ -891,6 +905,11 @@ func _process(delta: float) -> void:
 		session.walking_slow = Input.is_action_pressed("walk_slow")
 		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		# A hit-stop holds the ranger still; the world keeps moving.
+		# The first walk in from town: the key still held doesn't end the look
+		# at the arch; pressing one again does.
+		if _arch_left > 0.0:
+			_arch_left = 0.0 if _fresh_step() else maxf(0.0, _arch_left - delta)
+			dir = Vector2.ZERO if _arch_left > 0.0 else dir
 		session.move(dir if ranger.frozen == 0 else Vector2.ZERO, delta)
 		session.process(delta)
 	_draw_ranger(delta)
@@ -919,13 +938,31 @@ func _tell_whos_busy() -> void:
 	balloons.show_for(session, town_view if session.place.in_town() and not session.place.in_town_room() and not sheet_up else null)
 	# Talking and Favors: nobody comes over while a menu, talk or card is up.
 	session.talking.set_ui_busy(menu_open() or session.pending_confirm != "")
+	# The Chief's first words, too (Polish Pass).
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
-	var talking := talk_up() or first_scene.visible
+	var talking := talk_up() or first_scene.visible or overnight.visible or (dialog.visible and dialog.kind == "radio")
 	hud.talk_up = talking
 	if not talking:
 		sounds.talk_over()
 	job_note.talk_up = talking
+
+
+var _arch_left: float = 0.0   # seconds the view still has for the arch over the road
+
+
+func _fresh_step() -> bool:
+	return ["move_left", "move_right", "move_up", "move_down"].any(func(a: String) -> bool: return Input.is_action_just_pressed(a))
+
+
+## The first walk in from town: the view goes to the arch, stops there a
+## moment and comes back.
+func _view_on_arch(px: Vector2) -> Vector2:
+	if _arch_left <= 0.0:
+		return px
+	var whole := session.tuning.num("look.arch_seconds")
+	var there := sin(clampf(1.0 - _arch_left / whole, 0.0, 1.0) * PI)
+	return px.lerp(world_view.arch_center(), minf(1.0, there * 2.0))
 
 
 ## The ranger, the camera and the lights, where the game has them now.
@@ -938,7 +975,7 @@ func _draw_ranger(delta: float) -> void:
 	if session.place.in_building() or session.place.in_town_room():
 		camera.position = interior_view.room_center_px()
 	else:
-		camera.position = px.round()
+		camera.position = _view_on_arch(px).round()
 	# Through the binoculars the view reaches twice as far.
 	var z := session.tuning.num("wildlife.binocular_zoom") if session.wildlife.looking and not session.place.in_building() else 1.0
 	camera.zoom = Vector2(z, z) if camera.zoom.x != z else camera.zoom

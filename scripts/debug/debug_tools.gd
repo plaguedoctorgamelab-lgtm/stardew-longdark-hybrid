@@ -247,6 +247,7 @@ func sites_open_start(new_seed: int = -1) -> void:
 ## up, the storm's mess cleared, the first can out. The park keeps the name
 ## it has before the sign is carved.
 func _first_days_done() -> void:
+	g.first.skip_greeting()
 	if g.backpack.count("axe") == 0:
 		g.backpack.add("axe")
 		g.structures.chests["ranger_station"].remove("axe", 1)

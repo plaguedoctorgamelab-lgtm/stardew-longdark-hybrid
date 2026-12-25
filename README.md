@@ -157,6 +157,24 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.71 (24 December 2026): the polish pass (M2 piece 8)
+
+Mark's play notes of 24 December, so a friend's first week has no rough edges.
+
+- **The first day** opens with the Chief on the radio, and closes with a word from them about what you did.
+- **An arch stands over the road at the park gate** (#206), with the park's name on it once you carve the sign, snow in winter and a lantern at night. The first time you walk in from town, the view stops on it for a moment.
+- **Fewer loose stones** (#207): about a fifth as many, spread out, and none on a trail.
+- **Messages all read the same way** (#208): short, no brackets, "2 of 5", "Press X". The data check fails on one that isn't.
+- **Letters from home** (#209): press C on the letter to read it. In the Log they have a heading of their own.
+- **The Hum Stones** (#210): a wrong stone only sounds wrong, and the ones you got right stay. Once you have the tune, one press plays it all, once a night.
+- **The stove takes wood** from your backpack, then the wood box, then the chest (#211).
+- **Night between the days** (#212): the room darkens, a window shows that night's weather and moon, and morning comes up. About four seconds; any key skips it. Passing out has a shorter one.
+- **Two warnings before you pass out** (#213), for energy, warmth and the hour, and the bar flashes at the last. When you pass out hasn't changed.
+- **Fast travel** (#214) shows the station and the nearest four places, with the rest behind "More places".
+- **Custodians** (#204) also pick up the litter around what they look after, and one with nothing to do takes on what is nearest the gate.
+- The arch and the night pictures are the lab's stand-ins until Art Request 48.
+- **Under the hood:** two new files, `overnight_screen.gd` and `gate_arch.gd`, both named in the spec. Saves are as they were.
+
 ### 0.11.70 (24 December 2026): one screen stack (M2 piece 7, O6b)
 
 - **Every screen closes the same way**: Esc, or the key that opened it. Esc closes only the one on top. The backpack and the map also close with N, a chest with the X that opened it.

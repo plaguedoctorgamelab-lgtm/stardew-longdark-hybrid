@@ -159,13 +159,34 @@ func test_the_hum_stones(t: TestCase) -> void:
 	s.clock.minute = 1380
 	s.debug.force_weather("rain")
 	t.check(s.regions.humming(), "a rainy night: they hum")
-	# A wrong stone first starts it over.
+	# Acceptance 6 of the Polish Pass: a wrong stone only sounds wrong; the
+	# right ones stay rung.
 	s.regions._strike(s.regions.stone_with_pitch(3))
-	t.equal(s.regions.hum_next, 0, "out of order: start again")
-	for p in 5:
+	t.equal(s.regions.hum_next, 0, "out of order: nothing rung")
+	s.regions._strike(s.regions.stone_with_pitch(0))
+	s.regions._strike(s.regions.stone_with_pitch(1))
+	s.regions._strike(s.regions.stone_with_pitch(4))
+	t.equal(str(msgs[-1]), s.content.text("rg_hum_wrong", {"note": s.content.text("rg_hum_note_4")}), "a wrong one sounds wrong")
+	t.equal(s.regions.hum_next, 2, "the right ones stay rung")
+	s.regions._strike(s.regions.stone_with_pitch(0))
+	t.equal(s.regions.hum_next, 2, "one already rung changes nothing")
+	for p in [2, 3, 4]:
 		s.regions._strike(s.regions.stone_with_pitch(p))
 	t.check(s.far.fact("hum_tuned") > 0, "lowest to highest: tuned")
 	t.check(s.far.site_settled("hum_stones"), "the Hum Stones are settled")
+	# The tune found: one press plays it, once a night.
+	s.clock.start_next_day()
+	s.clock.minute = 1380
+	s.debug.force_weather("rain")
+	s.regions._strike(2)
+	t.equal(str(msgs[-1]), s.content.text("rg_hum_played"), "the whole chord")
+	s.regions._strike(1)
+	t.equal(str(msgs[-1]), s.content.text("rg_hum_rest"), "not twice in a night")
+	s.clock.start_next_day()
+	s.clock.minute = 1380
+	s.debug.force_weather("rain")
+	s.regions._strike(1)
+	t.equal(str(msgs[-1]), s.content.text("rg_hum_played"), "the next rainy night, again")
 
 
 func test_the_old_fire_road_leads_on(t: TestCase) -> void:
@@ -570,3 +591,24 @@ func test_the_high_water_is_marked(t: TestCase) -> void:
 		t.check(Art.has_picture(s.jobs.spot_sprite(id)), "%s has its picture" % id)
 		t.check(s.jobs.spot_shown(id), "%s shows while the way is shut" % id)
 		t.equal(s.world.ground_at(Vector2i(s.jobs.spot_pos(id))), "deep_water", "%s stands in the water" % id)
+
+
+# --- the Polish Pass (M2 piece 8) ------------------------------------------------------
+
+## Acceptance 10: a short list, and "more" for the rest.
+func test_travel_shows_the_nearest_and_more(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var opts := []
+	for i in 9:
+		opts.append({"id": "place_%d" % i, "minutes": 10 + i})
+	opts.append({"id": "ranger_station", "minutes": 99})
+	var ids := func(l: Array) -> Array: return l.map(func(o: Dictionary) -> String: return str(o["id"]))
+	var got := s.travel.in_pages(opts)
+	t.equal(ids.call(got[0]), ["ranger_station", "place_0", "place_1", "place_2", "place_3"], "the station, then the 4 nearest")
+	t.equal(ids.call(got[1]), ["place_4", "place_5", "place_6", "place_7", "place_8"], "the rest behind more")
+	t.equal(got.size(), 2, "and that's all")
+	for i in range(9, 14):
+		opts.append({"id": "place_%d" % i, "minutes": 10 + i})
+	t.equal(s.travel.in_pages(opts).map(func(p: Array) -> int: return p.size()), [5, 5, 5], "never more on a page than fit")
+	t.equal(s.travel.in_pages(opts.slice(0, 3)).size(), 1, "a few places: no more")
+	t.equal(s.travel.in_pages([]), [[]], "none: an empty page")

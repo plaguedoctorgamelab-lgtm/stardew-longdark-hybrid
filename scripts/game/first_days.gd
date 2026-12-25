@@ -26,6 +26,7 @@ var night_seen: bool = false       # the first night's picture has played
 var held: Array = []               # job ids the first-week cap held back, oldest first
 var hints: Dictionary = {}         # hint id -> true: each one-line key prompt once
 var _woke := PackedStringArray()   # the morning's lines, told after the picture
+var _greeting: bool = false        # a new game, and the Chief hasn't finished speaking
 
 
 func _init(session: GameSession) -> void:
@@ -52,6 +53,7 @@ func new_game() -> void:
 	held = []
 	hints = {}
 	_woke = PackedStringArray()
+	_greeting = true
 	apply_name()
 
 
@@ -65,6 +67,7 @@ func from_dict(d: Dictionary) -> void:
 	night_seen = bool(d["night_seen"])
 	held = (d["held"] as Array).duplicate()
 	hints = {}
+	_greeting = false
 	for h: Variant in d["hints"]:
 		hints[str(h)] = true
 	apply_name()
@@ -73,6 +76,44 @@ func from_dict(d: Dictionary) -> void:
 ## The first night's picture is not to come up (the playtest start).
 func skip_night() -> void:
 	night_seen = true
+
+
+# --- the Chief on the radio, as the first day begins and ends (Polish Pass) ------------
+
+## A new game begins: the Chief speaks before anything else.
+func greet() -> void:
+	s().hear_radio(PackedStringArray([_t("fd_first_day")]))
+
+
+## A game that starts past the first morning (the playtest start).
+func skip_greeting() -> void:
+	_greeting = false
+
+
+## What the Chief said was read: the first job starts from it.
+func after_greeting() -> void:
+	if _greeting:
+		_greeting = false
+		hint(CHAIN[0])
+
+
+## Going to bed in the station on the first day: the Chief has one line about
+## what was done. True if so; bed follows once it is read.
+func goodnight() -> bool:
+	var g := s()
+	if not on or g.clock.absolute_day() > 0 or g.place.building() != Home.STATION or g.radio_heard.get_connections().is_empty():
+		return false
+	var done := "none"
+	for k: String in CHAIN:
+		if g.jobs.is_done(k):
+			done = k
+	g.hear_radio(PackedStringArray([_t("fd_goodnight", {"done": _t("fd_goodnight_" + done)})]))
+	return true
+
+
+## The name carved on the arch over the road: none until the park has one.
+func arch_name() -> String:
+	return park_name
 
 
 # --- the park's name -----------------------------------------------------------------
@@ -205,7 +246,7 @@ func release() -> void:
 
 ## One line about a key, the first time it's needed.
 func hint(id: String) -> void:
-	if hints.has(id) or not on:
+	if hints.has(id) or not on or _greeting:
 		return
 	hints[id] = true
 	s().tell(_t("fd_hint_" + id))
@@ -242,6 +283,8 @@ func watch() -> void:
 	if not on:
 		return
 	var jb := g.jobs
+	if jb.is_active(CHAIN[0]):
+		hint(CHAIN[0])
 	if jb.is_active("fd_firewood") and g.backpack.has("axe"):
 		hint("axe")
 	if jb.is_active("fd_firewood") and g.backpack.count("firewood") >= g.tuning.integer("first_days.firewood"):
@@ -344,10 +387,15 @@ func walk_seconds() -> float:
 
 # --- the first night -----------------------------------------------------------------
 
+## Whether the next sleep plays the first night's picture.
+func night_waits() -> bool:
+	return on and not night_seen
+
+
 ## Asleep: the first time (not a collapse), the picture plays before the
 ## morning's note. Returns true if it will.
 func on_sleep(woke: PackedStringArray) -> bool:
-	if night_seen or not on:
+	if not night_waits():
 		return false
 	night_seen = true
 	_woke = woke

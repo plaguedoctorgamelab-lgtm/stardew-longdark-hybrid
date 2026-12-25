@@ -6,6 +6,8 @@ extends RefCounted
 signal changed(energy: float, warmth: float)
 signal ran_out(which: String)
 signal ate
+## A bar is running low: 1 the first warning, 2 the last (the Polish Pass).
+signal running_low(which: String, level: int)
 
 var tuning: Tuning
 var energy: float = 270.0
@@ -13,6 +15,7 @@ var warmth: float = 100.0
 var energy_drain_on: bool = true
 var warmth_drain_on: bool = true
 var cap_mult: float = 1.0    # Phase 7: Body's swing on the energy cap (A full life only)
+var _warned: Dictionary = {"energy": 0, "warmth": 0}   # the warning given last, until recovered
 var walk_mult: float = 1.0   # Phase 7: well fed after a meal (Just the job only)
 
 
@@ -88,6 +91,7 @@ func add_energy(amount: float) -> void:
 	var before := energy
 	energy = clampf(energy + amount, 0.0, max_energy())
 	changed.emit(energy, warmth)
+	_warn("energy", energy / max_energy(), amount < 0.0)
 	if energy <= 0.0 and before > 0.0:
 		ran_out.emit("energy")
 
@@ -98,8 +102,38 @@ func add_warmth(amount: float) -> void:
 	var before := warmth
 	warmth = clampf(warmth + amount, 0.0, max_warmth())
 	changed.emit(energy, warmth)
+	_warn("warmth", warmth / max_warmth(), amount < 0.0)
 	if warmth <= 0.0 and before > 0.0:
 		ran_out.emit("warmth")
+
+
+## The warnings before passing out: two for each bar, each given once, and
+## again only once the bar has recovered (tuning energy.warn, warmth.warn).
+func _warn(which: String, share: float, falling: bool) -> void:
+	if share >= tuning.num(which + ".warn.recovered"):
+		_warned[which] = 0
+	var level := _level(which, share)
+	if falling and level > int(_warned[which]):
+		_warned[which] = level
+		if share > 0.0:
+			running_low.emit(which, level)
+
+
+func _level(which: String, share: float) -> int:
+	if share <= tuning.num(which + ".warn.last"):
+		return 2
+	return 1 if share <= tuning.num(which + ".warn.first") else 0
+
+
+## The warning a bar is under: 0 none, 1 low, 2 nearly gone.
+func warned(which: String) -> int:
+	return int(_warned[which])
+
+
+## The bars were set outright (a night's sleep, a loaded game): a warning for
+## how they stand now counts as given.
+func _set_warned() -> void:
+	_warned = {"energy": _level("energy", energy / max_energy()), "warmth": _level("warmth", warmth / max_warmth())}
 
 
 func spend(amount: float) -> void:
@@ -115,12 +149,14 @@ func eat(food: Dictionary) -> void:
 func refill() -> void:
 	energy = max_energy()
 	warmth = max_warmth()
+	_set_warned()
 	changed.emit(energy, warmth)
 
 
 func set_values(e: float, w: float) -> void:
 	energy = clampf(e, 0.0, max_energy())
 	warmth = clampf(w, 0.0, max_warmth())
+	_set_warned()
 	changed.emit(energy, warmth)
 
 
@@ -131,6 +167,7 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	energy = float(d["energy"])
 	warmth = float(d["warmth"])
+	_set_warned()
 
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---

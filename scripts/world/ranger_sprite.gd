@@ -27,6 +27,33 @@ var _wave: float = 0.0       # seconds left of a wave (Art Request 37)
 func wave(seconds: float = 1.2) -> void:
 	if vehicle == "" and Art.has_picture("ranger_wave"):
 		_wave = seconds
+
+
+## Shows how the ranger feels for a moment: a picture over the head, and for
+## the cold a shiver.
+func feel(what: String, seconds: float) -> void:
+	if _feeling == null:
+		_feeling = Sprite2D.new()
+		_feeling.position = Vector2(0, -FRAME.y - 4)
+		add_child(_feeling)
+	_feeling.texture = Art.texture({"energy": "emote_sleep", "warmth": "emote_sweat"}[what])
+	_feel_left = seconds
+	_shivers = what == "warmth" and motion
+
+
+var _feeling: Sprite2D
+var _feel_left: float = 0.0
+var _shivers: bool = false
+
+
+func _show_feeling(delta: float) -> void:
+	if _feeling == null:
+		return
+	_feel_left -= delta
+	_feeling.visible = _feel_left > 0.0
+	sprite.position.x = float(int(_feel_left * 20.0) % 2) if _shivers and _feel_left > 0.0 else 0.0
+
+
 const VEHICLE_SHEETS := {"canoe": ["ranger_canoe", 2], "cart": ["vehicle_cart", 1]}
 
 
@@ -92,6 +119,7 @@ func show_state(pixel_pos: Vector2, facing: int, walking: bool, delta: float) ->
 		frozen -= 1
 		return
 	position = pixel_pos.round()
+	_show_feeling(delta)
 	if vehicle != "":
 		if walking:
 			_anim += delta * 3.0

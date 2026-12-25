@@ -634,7 +634,7 @@ func work_spot(id: String) -> String:
 		if r.has("shut"):
 			g.tell(_t(str(r["shut"])))
 			return ""
-		g.tell(_t("jt_spot_short", {"verb": _t(str(r.get("verb", "fb_verb_repair"))), "needs": needs_text(needs), "short": needs_text(short)}))
+		g.tell(_t("jt_spot_short", {"short": needs_text(short, "jt_n_more")}))
 		return ""
 	# First Days: some spots take several goes (the pine's four cuts),
 	# each with its own effort and time.
@@ -687,10 +687,10 @@ func _name_of_row(id: String) -> String:
 
 
 ## "6 nails and 3 roofing" for a {item: n} list.
-func needs_text(items: Dictionary) -> String:
+func needs_text(items: Dictionary, each: String = "jt_n_of_item") -> String:
 	var parts: Array[String] = []
 	for it: String in items:
-		parts.append("%d %s" % [int(items[it]), s().content.item_name(it).to_lower()])
+		parts.append(_t(each, {"n": int(items[it]), "item": s().content.item_name(it).to_lower()}))
 	if parts.size() <= 1:
 		return "".join(parts)
 	return ", ".join(parts.slice(0, parts.size() - 1)) + " " + _t("ui_and") + " " + parts[-1]

@@ -65,7 +65,7 @@ func test_short_says_so(t: TestCase) -> void:
 	s.message.connect(func(m: String) -> void: said.append(m))
 	s.hands.work_job_spot("pond_dock")
 	t.equal(s.pending_confirm, "", "no question")
-	t.check(not said.is_empty() and said[-1].contains("short"), "says what's short")
+	t.check(not said.is_empty() and said[-1].begins_with("You need ") and said[-1].contains(" more "), "says what's short")
 
 
 ## #131: litter in reach is picked up before a build is offered.

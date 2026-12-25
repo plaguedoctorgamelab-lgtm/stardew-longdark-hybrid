@@ -395,3 +395,56 @@ func test_a_held_sites_notice_says_it_waits(t: TestCase) -> void:
 	t.check(s.jobs.known.has("open_trout_pool"), "slots free: the job arrives, after the one held before it")
 	s.regions.interact(s.place.park_pos(), 1.2)
 	t.check(said.size() == 2 and not str(said[1]).contains(s.content.text("rg_notice_held")), "and the notice no longer says it waits")
+
+
+# --- the Polish Pass (M2 piece 8) ------------------------------------------------------
+
+## Acceptance 1: the Chief speaks before anything else, and says it's the
+## first day; the first job's hint starts from it.
+func test_the_chief_opens_the_first_day(t: TestCase) -> void:
+	var s := GameSession.new()
+	s.save_path = "user://test_saves/slot_test.json"
+	var heard := []
+	s.message.connect(func(x: String) -> void: heard.append(x))
+	s.note_read.connect(func(x: String) -> void: heard.append(x))
+	s.radio_heard.connect(func(l: PackedStringArray) -> void: heard.append("\n".join(l)))
+	s.new_game(12345)
+	t.equal(heard.size(), 0, "nothing is said before the Chief: %s" % [heard])
+	s.first.greet()
+	t.equal(heard.size(), 1, "the Chief, on the radio")
+	t.check(str(heard[0]).contains("First day on the job") and str(heard[0]).contains("we trust you"), "it's your first day, and you're trusted")
+	s.after_reading()
+	t.equal(str(heard[-1]), s.content.text("fd_hint_fd_firewood"), "then the first job")
+	s.after_reading()
+	t.equal(heard.size(), 2, "each once")
+
+
+## The first job's hint isn't lost with a game left while the Chief talks.
+func test_the_first_hint_comes_after_a_load(t: TestCase) -> void:
+	var s := TestCase.new_first_days_session()
+	s.first.greet()
+	var s2 := TestCase.new_first_days_session()
+	s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	var heard := []
+	s2.message.connect(func(x: String) -> void: heard.append(x))
+	s2.jobs.update(true)
+	t.check(heard.has(s2.content.text("fd_hint_fd_firewood")), "said when the game goes on")
+
+
+func test_the_chief_ends_the_first_day(t: TestCase) -> void:
+	var s := _fd()
+	s.first.skip_night()
+	TestCase.put(s, {"map": Home.STATION})
+	var heard := []
+	s.radio_heard.connect(func(l: PackedStringArray) -> void: heard.append("\n".join(l)))
+	_firewood(s)
+	var day := s.clock.absolute_day()
+	s.rest._cf_sleep({"kind": "sleep"}, true)
+	t.equal(heard.size(), 1, "the Chief says good night")
+	t.check(str(heard[0]).contains(s.content.text("fd_goodnight_fd_firewood")), "about what you did")
+	t.equal(s.clock.absolute_day(), day, "not asleep yet")
+	s.after_reading()
+	t.equal(s.clock.absolute_day(), day + 1, "then to sleep")
+	s.rest._cf_sleep({"kind": "sleep"}, true)
+	t.equal(heard.size(), 1, "only on the first day")
+	t.equal(s.clock.absolute_day(), day + 2, "the next night has no radio")

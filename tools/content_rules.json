@@ -1146,6 +1146,16 @@
     "number"
    ]
   },
+  "apart_tiles": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "off_trail": {
+   "kinds": [
+    "bool"
+   ]
+  },
   "chance": {
    "kinds": [
     "number"

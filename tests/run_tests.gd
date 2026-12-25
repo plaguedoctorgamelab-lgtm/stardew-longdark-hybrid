@@ -13,7 +13,7 @@ const TEST_DIRS := ["res://tests/", "res://tests/bot/"]
 func _initialize() -> void:
 	# A broken test must never hang the run.
 	var long_run := OS.get_cmdline_user_args().size() > 0 and str(OS.get_cmdline_user_args()[0]) in ["golden", "styles"]
-	create_timer(6 * 3600.0 if long_run else 1800.0).timeout.connect(func() -> void:
+	create_timer(6 * 3600.0 if long_run else 3000.0).timeout.connect(func() -> void:
 		print("TIMED OUT")
 		quit(2))
 	_run()

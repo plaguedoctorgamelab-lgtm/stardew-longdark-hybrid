@@ -82,7 +82,7 @@ func x_hint() -> String:
 			var verb := _t(str(s.jobs.spot_row(ts)["verb"]))
 			var nd: Dictionary = s.jobs.spot_row(ts).get("needs", {})
 			if not nd.is_empty():
-				verb += " (" + s.jobs.needs_text(nd) + ")"
+				verb = _t("hint_verb_needs", {"verb": verb, "needs": s.jobs.needs_text(nd)})
 			return _t("hint_x_spot_tool", {"verb": verb, "tool": s.content.item_name(tool).to_lower()})
 	# As X does: the post before any forage around it (0.10.48).
 	if lm_first:

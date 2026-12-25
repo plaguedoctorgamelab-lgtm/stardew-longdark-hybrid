@@ -116,7 +116,7 @@ func test_the_garden_says_when_its_thirsty(t: TestCase) -> void:
 	t.equal(int(g.tiles[tile]["grown"]), 0, "and it didn't grow")
 	g.morning(true)
 	t.check(not g.thirsty, "rain waters it")
-	t.check(s.content.text("garden_planted").contains("Water"), "planting says to water")
+	t.check(s.content.text("garden_planted").contains("to water them"), "planting says to water")
 
 
 func test_animals_keep_out_of_the_garden(t: TestCase) -> void:
