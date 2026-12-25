@@ -50,7 +50,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Last check build
 
-- **0.11.71**, 24 Dec: the polish pass. Exported; the email to Mark comes next. It holds everything since 0.11.62 too.
+- **0.11.71**, 24 Dec: the polish pass. Exported and emailed to Mark. It holds everything since 0.11.62 too.
 - **What to look at in it:** start a new game and play the first two days: the Chief's words, the walk in through the gate, the first night, then an ordinary night. Let your energy or warmth run low once. Read a letter from home with C, and light the stove with wood only in the wood box. Open the map for fast travel. If you have custodians, look at the gate the next morning.
 - **Still to look at from 0.11.70:** open and close every menu with its own key, and with Esc. Open a note on top of a menu: Esc closes only the note. Buy something, order from the catalog, use a chest. With a menu open, no key should do anything in the park.
 - **Still to look at from 0.11.69:** the two sliders in Options, and the music as a new game's first morning begins.
