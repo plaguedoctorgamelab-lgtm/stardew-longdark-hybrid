@@ -41,6 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
+- **Play 0.11.70**, one screen stack (what to look at is below), and one question: X buys in a shop and makes things at the workbench, so there it doesn't close the sheet. Keep it that way? (Suggested: yes.)
 - **Art Request 48** (the park gate and the night pictures), as he can. The polish pass uses it.
 - **Sound Request 2:** ten sounds, the saw and the finished building first. The game plays each one as soon as its file is in.
 - **Sign off** the four townsfolk and the regions, separately (Mark, 23 Dec), and the rest of the list below.
@@ -48,7 +49,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Last check build
 
-- **0.11.70**, 24 Dec: one screen stack. Exported; the email to Mark is drafted. It holds everything since 0.11.62 too.
+- **0.11.70**, 24 Dec: one screen stack. Exported and emailed to Mark. It holds everything since 0.11.62 too.
 - **What to look at in it:** open and close every menu with its own key, and with Esc. Open a note on top of a menu: Esc closes only the note. Buy something, order from the catalog, use a chest. With a menu open, no key should do anything in the park.
 - **Still to look at from 0.11.69:** the two sliders in Options, and the music as a new game's first morning begins.
 - **Still to look at from 0.11.68:** walk from grass to trail to the town's cobbles, and indoors. Use the axe, shovel and hammer, pick a plant, go through the gate and a door, open the clipboard, buy something, finish a job. Stand still by the river, in the rain, and at night. Then turn Sound off in Options.
