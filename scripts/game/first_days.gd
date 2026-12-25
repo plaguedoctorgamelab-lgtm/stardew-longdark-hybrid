@@ -289,8 +289,31 @@ func watch() -> void:
 		hint("axe")
 	if jb.is_active("fd_firewood") and g.backpack.count("firewood") >= g.tuning.integer("first_days.firewood"):
 		hint("carry")
+	if jb.is_active("fd_firewood") and _next_kind("fd_firewood") == "light":
+		hint("stove")
 	if jb.is_active("fd_sign") and g.backpack.has("park_sign"):
 		hint("place")
+
+
+## The kind of the first step a job still waits for, or "".
+func _next_kind(key: String) -> String:
+	var jb := s().jobs
+	var steps: Array = jb.def(key)["steps"]
+	for i in steps.size():
+		if not bool(jb.check(key, i)["done"]):
+			return str(steps[i]["kind"])
+	return ""
+
+
+## Each step: the first time the cold bites out in the park, a line says what
+## the red bar is and how to make a fire, well before the first warning.
+func feel_cold(ctx: Dictionary) -> void:
+	var g := s()
+	if hints.has("cold") or hints.has("cold_chest") or bool(ctx["indoors"]) or g.place.in_town():
+		return
+	if g.needs.warmth_delta(ctx) >= 0.0 or g.needs.warmth >= g.needs.max_warmth() * g.tuning.num("first_days.cold_lesson_below"):
+		return
+	hint("cold" if g.tool_in_pack("bedroll") != "" else "cold_chest")
 
 
 # --- the downed pine, the wood box and the sign ----------------------------------------

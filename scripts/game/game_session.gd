@@ -1070,6 +1070,7 @@ func _on_step(_minute: int) -> void:
 	var ctx := needs_context()
 	needs.set_walk_mult(wellbeing.walk_mult())
 	needs.step(ctx)
+	first.feel_cold(ctx)
 	wellbeing.on_step(bool(ctx["walked"]), not bool(ctx["indoors"]), needs.is_chilled())
 	if place.building() == Home.STATION and home.warmth_bonus() > 0.0:
 		needs.add_warmth(home.warmth_bonus())

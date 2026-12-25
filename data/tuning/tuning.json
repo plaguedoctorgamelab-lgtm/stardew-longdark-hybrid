@@ -2166,6 +2166,7 @@
     "survey_reach": 4,
     "cap": 4,
     "cap_days": 7,
+    "cold_lesson_below": 0.8,
     "spring_upkeep_day": 3,
     "name_min": 3,
     "name_max": 24,

@@ -53,6 +53,14 @@ func make_camp() -> bool:
 	return true
 
 
+## Whether the pack holds what a fire needs, out in the park.
+func could_light_fire() -> bool:
+	if g.place.in_building() or g.place.in_town():
+		return false
+	var roll := g.tool_in_pack("bedroll")
+	return roll != "" and (g.backpack.has("firewood") or g.refit_of(roll) == "ember_moss")
+
+
 ## Whether the camp's bedroll or fire is within reach.
 func camp_in_reach() -> bool:
 	if camp.is_empty() or g.place.in_building():

@@ -21,8 +21,15 @@ func _active(s: GameSession) -> Array[String]:
 	return out
 
 
-## Takes the axe, cuts the pine and stacks the wood: the first job.
+## Takes the axe, cuts the pine, stacks the wood and lights the stove: the
+## first job.
 func _firewood(s: GameSession) -> void:
+	_stack_wood(s)
+	s.jobs.event("light", {"structure": "ranger_station"})
+	s.jobs.update(true)
+
+
+func _stack_wood(s: GameSession) -> void:
 	(s.structures.chests["ranger_station"] as Inventory).remove("axe", 1)
 	s.backpack.add("axe")
 	s.jobs.update(true)

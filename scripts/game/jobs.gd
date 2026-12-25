@@ -1225,7 +1225,11 @@ func needs(key: String) -> Dictionary:
 						if more > 0:
 							need[it] = int(need.get(it, 0)) + more
 			"light":
-				need["firewood"] = int(need.get("firewood", 0)) + maxi(1, _open_buildings().size())
+				# One building's stove burns one of the firewood already asked for.
+				if stp.has("structure"):
+					need["firewood"] = maxi(1, int(need.get("firewood", 0)))
+				else:
+					need["firewood"] = int(need.get("firewood", 0)) + maxi(1, _open_buildings().size())
 			"survey":
 				for it in ["map", "compass"]:
 					need[it] = 1

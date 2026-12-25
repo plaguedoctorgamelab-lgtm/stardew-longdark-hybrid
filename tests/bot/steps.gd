@@ -681,6 +681,14 @@ func _survey(k: String, i: int, stp: Dictionary) -> bool:
 
 
 func _light(k: String, i: int, stp: Dictionary) -> bool:
+	# One building's stove: walk in to it and press X, as a player does.
+	if s.interiors.has(str(stp.get("structure", ""))):
+		var building := str(stp["structure"])
+		if not _to_furniture(building, (s.interiors[building] as InteriorLayout).find("stove")):
+			return false
+		bot.x("light the stove")
+		bot.d.close_all()
+		return true
 	return _go_x(k, i, stp)
 
 

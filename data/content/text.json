@@ -3791,7 +3791,7 @@
   },
   {
    "id": "msg_collapse_tip_warmth",
-   "text": "Next time, when the red bar runs low, go indoors, light a stove or make camp.",
+   "text": "Next time, when the red bar runs low, go indoors or make a fire. The bedroll and one firewood will do it.",
    "placeholder": true
   },
   {
@@ -22286,6 +22286,11 @@
    "_fd": "0.10.25"
   },
   {
+   "id": "js_fd_light",
+   "text": "Light the station stove",
+   "_cold": "0.11.74"
+  },
+  {
    "id": "jn_fd_sign",
    "text": "Put Up a Sign",
    "_fd": "0.10.25"
@@ -22394,6 +22399,21 @@
    "id": "fd_hint_axe",
    "text": "Hold the axe and press C at the tree. The flag is to the east. Press M for the map.",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "fd_hint_stove",
+   "text": "Now press X at the stove to light it. The red bar is your warmth, and a fire fills it fast.",
+   "_cold": "0.11.74"
+  },
+  {
+   "id": "fd_hint_cold",
+   "text": "It's cold out, and your red bar is dropping. Hold the bedroll and press C to make a fire. It takes one firewood.",
+   "_cold": "0.11.74"
+  },
+  {
+   "id": "fd_hint_cold_chest",
+   "text": "It's cold out, and your red bar is dropping. The bedroll in the station chest makes a fire anywhere, with one firewood.",
+   "_cold": "0.11.74"
   },
   {
    "id": "fd_hint_carry",
@@ -24736,6 +24756,11 @@
    "id": "msg_warn_energy_2",
    "text": "You can hardly keep your eyes open.",
    "_pol": "0.11.71"
+  },
+  {
+   "id": "msg_warn_warmth_fire",
+   "text": "The cold's getting in. Hold the bedroll and press C to light a fire.",
+   "_cold": "0.11.74"
   },
   {
    "id": "msg_warn_warmth_1",

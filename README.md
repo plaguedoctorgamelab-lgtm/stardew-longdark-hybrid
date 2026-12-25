@@ -162,6 +162,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.74 (25 December 2026): a fire keeps you warm
+
+The test player passed out from cold 9 to 15 times a spring. Mark asked that the first days teach what to do about it.
+
+- **The first job ends by lighting the station stove.** Once the wood is stacked, a line says to press X at the stove, and that the red bar is your warmth. A stove lit earlier counts.
+- **The first time your red bar drops in the park,** a line says the bedroll and one firewood make a fire anywhere, or that the bedroll is in the station chest. It comes once, well before the first warning.
+- **The first cold warning says what you can do now:** with the bedroll and firewood in your pack, press C to light a fire. Otherwise, find a fire or go inside.
+- **After passing out from cold,** the morning note names the bedroll and one firewood too.
+- How fast you get cold hasn't changed.
+
 ### 0.11.73 (25 December 2026): Mark's ten notes from his spring
 
 Mark played 0.11.72 from day 1 into summer; these are his tracker items #216 to #225.

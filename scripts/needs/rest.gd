@@ -125,6 +125,10 @@ func warn_hour() -> void:
 
 ## Energy or warmth is running low (Needs says when).
 func warn_need(which: String, level: int) -> void:
+	# With a bedroll and firewood in the pack, the way out is right there.
+	if which == "warmth" and level == 1 and g.camping.could_light_fire():
+		_warn(content.text("msg_warn_warmth_fire"))
+		return
 	_warn(content.text("msg_warn_%s_%d" % [which, level]))
 
 

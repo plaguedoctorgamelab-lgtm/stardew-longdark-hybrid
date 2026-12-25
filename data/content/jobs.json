@@ -2222,6 +2222,11 @@
       "firewood": 12
      },
      "keep": true
+    },
+    {
+     "kind": "light",
+     "label": "js_fd_light",
+     "structure": "ranger_station"
     }
    ],
    "rewards": [
