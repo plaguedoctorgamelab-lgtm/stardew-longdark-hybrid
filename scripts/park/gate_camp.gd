@@ -168,6 +168,26 @@ func at_camp() -> Array:
 	return parties().filter(func(p: Dictionary) -> bool: return p["state"] == "camp")
 
 
+## Whether a party is by its own tent: at camp, pitching, or not off yet
+## (tracker #222: they stood in a heap on the path until it was time to go).
+func by_tent(p: Dictionary) -> bool:
+	return str(p["home"]) == PAD and (p["state"] == "camp" or s().park.visitors.doing(p) in ["pitch", "wake"])
+
+
+## In their tent: in quiet hours, and in the morning until they get ready to go.
+func asleep(p: Dictionary) -> bool:
+	if s().park.visitors.doing(p) == "wake":
+		return float(p["wait"]) > t("up_minutes")
+	return p["state"] == "camp" and quiet()
+
+
+## Where person i of a party stands by their tent, in rows.
+func tent_spot(p: Dictionary, i: int) -> Vector2:
+	var across := int(t("tent_row"))
+	var gap: Array = s().tuning.value("gate_camp.tent_gap")
+	return tent_pos(int(p.get("tent", 0))) + Vector2(-0.6 + float(gap[0]) * (i % across), 0.5 + float(gap[1]) * (i / across))
+
+
 ## Tents up: parties that have pitched.
 func tents_up() -> Array:
 	return parties().filter(func(p: Dictionary) -> bool: return p.has("tent"))

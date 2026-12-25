@@ -121,7 +121,7 @@ func test_letters_from_home_have_their_own_heading(t: TestCase) -> void:
 
 func test_the_nights_picture(t: TestCase) -> void:
 	t.equal(OvernightScreen.picture_for("clear"), "vig_night_clear", "stars")
-	t.equal(OvernightScreen.picture_for("overcast"), "vig_night_clear", "a gray night has the quiet picture")
+	t.equal(OvernightScreen.picture_for("overcast"), "vig_night_gray", "a gray night has no stars")
 	t.equal(OvernightScreen.picture_for("storm"), "vig_night_rain", "rain on the glass")
 	t.equal(OvernightScreen.picture_for("blizzard"), "vig_night_snow", "snow")
 

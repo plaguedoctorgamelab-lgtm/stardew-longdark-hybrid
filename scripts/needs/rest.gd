@@ -75,6 +75,11 @@ func _sleep_now(kind: String) -> void:
 		sleep()
 
 
+## The night being shown is one in the bedroll.
+func night_outdoors() -> bool:
+	return _night == "camp_sleep"
+
+
 ## The room is dark: the night passes, once.
 func pass_night() -> void:
 	if _night in ["sleep", "camp_sleep"] and not _slept:

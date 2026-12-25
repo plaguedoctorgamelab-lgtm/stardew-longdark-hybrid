@@ -100,7 +100,7 @@ func test_parties_spread_out(t: TestCase) -> void:
 	var centers: Array[Vector2] = []
 	for p: Dictionary in s.park.visitors.parties:
 		if str(p["state"]) == "dwell":
-			var c: Vector2 = Vector2(p["pos"]) + (pv._party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
+			var c: Vector2 = pv._gather(p) + (pv._party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
 			t.check(not s.world.is_solid(Vector2i(floori(c.x), floori(c.y))), "on open ground")
 			for o: Vector2 in centers:
 				t.check(o.distance_to(c) >= 2.2, "apart from the others (%s, %s)" % [o, c])

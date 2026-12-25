@@ -101,7 +101,7 @@ func use_in_garden(item: String) -> void:
 		return
 	var cid := g.garden.crop_for_seed(item)
 	var season := content.text("season_" + str(g.garden.crop(cid)["season"])) if cid != "" else ""
-	g.tell(content.text(res, {"item": content.item_name(item).to_lower(), "season": season}))
+	g.tell(content.text(res, {"item": content.item_name(item).to_lower(), "season": season, "n": g.garden.days_left()}))
 
 
 ## After Esme's line at her open caravan: a reading, as a yes or no.

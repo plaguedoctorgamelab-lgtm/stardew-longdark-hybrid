@@ -317,6 +317,17 @@ func picnic_places(from: Vector2i, t0: float) -> Array:
 	return out
 
 
+## The trail tile a picnic at a place is had from: beside its tables, or the
+## place itself when a picnic table of the ranger's own stands there (tracker
+## #218: families had theirs on the gate they came in by).
+func picnic_node(place: String) -> Vector2i:
+	for pad: String in park.built_pads("picnic_area", place):
+		var n := park.pad_node(pad)
+		if n.x >= 0:
+			return n
+	return park.place_node(place)
+
+
 func dock_pads(from: Vector2i, t0: float) -> Array:
 	var out := []
 	for pad: String in park.built_pads("dock"):
@@ -475,7 +486,19 @@ func _price(source: String) -> int:
 
 
 func party_name(p: Dictionary) -> String:
-	return content.text("party_of", {"n": int(p["size"]), "kind": content.text(content.row("visitor_types", p["kind"])["name"])})
+	var kind := str(p["kind"])
+	var id := ("party_one_" if int(p["size"]) == 1 else "party_") + kind
+	if not content.has("text", id):
+		id = "party_of"
+	return content.text(id, {"n": int(p["size"]), "kind": content.text(content.row("visitor_types", kind)["name"])})
+
+
+## What a party is doing where it stands ("picnic", "wake"...), or "" on the way.
+func doing(p: Dictionary) -> String:
+	var legs: Array = p["legs"]
+	if str(p["state"]) != "dwell" or int(p["leg"]) >= legs.size():
+		return ""
+	return str((legs[int(p["leg"])] as Dictionary)["act"])
 
 
 func party(id: int) -> Dictionary:
@@ -532,7 +555,7 @@ func _plan_first_day(p: Dictionary) -> void:
 			if place != "":
 				if place != "gate":
 					legs.append(_leg(park.place_node(place), "visit", place))
-				legs.append(_leg(park.place_node(place), "picnic", place))
+				legs.append(_leg(picnic_node(place), "picnic", place))
 				p["dest"] = place
 		"fish":
 			var docks := dock_pads(g, now)

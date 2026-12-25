@@ -10,6 +10,7 @@ var session: GameSession
 var _pic: Sprite2D
 var _name: Label
 var _lantern: Sprite2D   # lit at night
+var _closed: Sprite2D    # Phase 7: hung under the name on a day off with nobody to cover
 
 
 func setup(s: GameSession) -> void:
@@ -34,6 +35,16 @@ func setup(s: GameSession) -> void:
 	var at: Array = s.tuning.value("look.arch.lantern")
 	_lantern.position = Vector2(at[0], at[1])
 	add_child(_lantern)
+	_closed = Sprite2D.new()
+	_closed.texture = Art.texture("obj_sign_closed_today")
+	_closed.centered = false
+	_closed.region_enabled = true
+	var cut: Array = s.tuning.value("look.arch.closed_cut")
+	_closed.region_rect = Rect2(cut[0], cut[1], cut[2], cut[3])
+	var hung: Array = s.tuning.value("look.arch.closed_at")
+	_closed.position = Vector2(hung[0], hung[1])
+	add_child(_closed)
+	show_closed()
 	s.land_replaced.connect(refresh)
 	s.clock.step_passed.connect(func(_m: int) -> void: _light())
 	refresh()
@@ -55,6 +66,11 @@ func refresh() -> void:
 			break
 	_name.size = Vector2(board[2], board[3])
 	_light()
+
+
+## The Closed today sign, when the park is.
+func show_closed() -> void:
+	_closed.visible = session.wellbeing.park_closed()
 
 
 func _light() -> void:

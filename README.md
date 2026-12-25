@@ -162,6 +162,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.73 (25 December 2026): Mark's ten notes from his spring
+
+Mark played 0.11.72 from day 1 into summer; these are his tracker items #216 to #225.
+
+- **Picnics happen at the picnic tables** (#218). Families were having theirs on the gate they came in by, which looked like a crowd stuck there.
+- **Campers stay in their tents until half an hour before they leave** (#222), then stand by their own tent, not in a heap on the path.
+- **No litter falls on the road to town** (#221), where reaching for it walked you out of the park. An older game's is swept from there.
+- **A pet along with you never takes the press** (#224): X does what's in front of you, and only sends the pet home when there's nothing else.
+- **The garden warns you** (#223) three days before the season ends and on its last day, and when you plant something that can't ripen in time. Plants still wither when the season turns.
+- **A night in the bedroll has its own picture** (#217), by the campfire, and a night shows one kind of weather: no stars over rain, no pink dawn before a gray morning. Gray, rainy and snowy camps are stand-ins until Mark draws them.
+- **Full hearts say what's next** (#225): the Social page tells what the last two hearts are for.
+- **The gate:** the old gate is gone (#219), Closed today hangs under the park's name, the name sits in the middle of its board (#216), and the bathroom stands clear of the arch (#220).
+- Parties are "a family of 3", not "3 a family".
+
 ### 0.11.72 (25 December 2026): a build for friends (M2 piece 9)
 
 For the friends' spring (`docs/Friends' Spring Spec.md`, approved by Mark 25 December).

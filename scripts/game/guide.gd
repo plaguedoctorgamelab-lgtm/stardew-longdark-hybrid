@@ -25,6 +25,21 @@ func _t(id: String, args: Dictionary = {}) -> String:
 
 func x_hint() -> String:
 	var s: GameSession = _s.get_ref()
+	var hint := _x_thing()
+	# The pet at the ranger's heels comes last, as it does for X.
+	if hint == "" and s.pending_confirm == "" and not s.place.in_building() and s.pet.along and s.garden.faced().x < 0:
+		return _x_pet(s, s.tuning.num("world.interact_reach_tiles"))
+	return hint
+
+
+func _x_pet(s: GameSession, reach: float) -> String:
+	if not s.pet.in_reach(s.place.park_pos(), reach):
+		return ""
+	return _t("hint_x_pet" if s.pet.petted_day != s.clock.absolute_day() else ("hint_x_pet_stay" if s.pet.along else "hint_x_pet_along"), {"name": s.pet.name})
+
+
+func _x_thing() -> String:
+	var s: GameSession = _s.get_ref()
 	if s.pending_confirm != "":
 		return ""
 	if s.place.in_building():
@@ -45,8 +60,8 @@ func x_hint() -> String:
 		if s.place.park_pos().distance_to(Vector2(s.camping.camp["fire"]) + Vector2(0.5, 0.5)) <= reach:
 			return _t("hint_x_cook") if s.camping.campfire_lit() else _t("hint_x_feed_fire")
 	# The pet, its bowl, and what's only there after dark (Phase 5a).
-	if s.pet.in_reach(s.place.park_pos(), reach):
-		return _t("hint_x_pet" if s.pet.petted_day != s.clock.absolute_day() else ("hint_x_pet_stay" if s.pet.along else "hint_x_pet_along"), {"name": s.pet.name})
+	if not s.pet.along and s.pet.in_reach(s.place.park_pos(), reach):
+		return _x_pet(s, reach)
 	if s.pet.bowl_in_reach(s.place.park_pos(), reach):
 		return _t("hint_x_pet_bowl")
 	var nf := s.wildlife.night_find_in_reach(s.place.park_pos(), reach)

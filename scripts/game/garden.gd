@@ -123,7 +123,23 @@ func plant(t: Vector2i, seed_item: String) -> String:
 	d["crop"] = cid
 	d["grown"] = 0
 	d["ripe_at"] = int(crop(cid)["days"])
-	return "garden_planted"
+	return "garden_planted" if int(d["ripe_at"]) <= days_left() else "garden_planted_late"
+
+
+## Mornings left in the season: the most days a crop can still grow.
+func days_left() -> int:
+	return s().clock.days_per_season() - s().clock.day
+
+
+## A few days before the season ends, and on its last day: what is planted
+## won't last past it (tracker #223). "" on other days, or with nothing in.
+func season_warning() -> String:
+	if not (tuning.value("garden.warn_days_left") as Array).any(func(n: Variant) -> bool: return int(n) == days_left()):
+		return ""
+	if not tiles.values().any(func(d: Dictionary) -> bool: return str(d["crop"]) != "" and not bool(d["withered"])):
+		return ""
+	var season := content.text("season_" + s().clock.season_name())
+	return content.text("garden_season_ends" if days_left() > 0 else "garden_season_last", {"season": season, "n": days_left()})
 
 
 func water(t: Vector2i) -> String:

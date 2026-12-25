@@ -35,13 +35,14 @@
    "site": "gate",
    "facility": "bathroom",
    "pos": [
-    8,
-    1445
+    10,
+    1447
    ],
    "size": [
     2,
     2
-   ]
+   ],
+   "_why": "0.11.73 (tracker #220): clear of the arch, was at 8, 1445"
   },
   {
    "id": "gate_picnic",

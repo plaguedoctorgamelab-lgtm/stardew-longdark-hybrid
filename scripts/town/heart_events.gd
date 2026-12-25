@@ -265,6 +265,15 @@ func give_bouquet(person: String) -> String:
 	return "romance_accept"
 
 
+## What the last two hearts wait for, once the rest are full (tracker #225);
+## "" for anyone else, and before then.
+func capped_line(person: String) -> String:
+	var g := s()
+	if not can_date(person) or dating.has(person) or g.town.points(person) < g.town.cap(person):
+		return ""
+	return content.text("social_capped", {"name": g.shops.first_name(person)})
+
+
 ## "I think we should just be friends." The hearts stay; dating ends.
 func end_dating(person: String) -> bool:
 	if not dating.has(person):

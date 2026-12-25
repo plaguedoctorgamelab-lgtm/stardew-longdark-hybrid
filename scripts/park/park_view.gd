@@ -449,7 +449,7 @@ var _party_lag: Dictionary = {}     # party id -> how far behind a party ahead o
 ## each group on its own patch of open ground, so they never stack into one
 ## pile (tracker #134: families waiting at the gate, two parties that set
 ## off together walking as one heap).
-const GROUP_SLOTS := [Vector2(0, 0), Vector2(2.6, 0.3), Vector2(-2.6, 0.3), Vector2(0, 2.0), Vector2(2.6, 2.3), Vector2(-2.6, 2.3), Vector2(0, -2.0), Vector2(5.2, 0.6)]
+const GROUP_SLOTS := [Vector2(0, 0), Vector2(2.6, 0.3), Vector2(-2.6, 0.3), Vector2(0, 2.0), Vector2(2.6, 2.3), Vector2(-2.6, 2.3), Vector2(0, -2.0), Vector2(5.2, 0.6), Vector2(-5.2, 0.6), Vector2(0, 4.6), Vector2(2.6, 4.9), Vector2(-2.6, 4.9)]
 
 
 func _spread_parties() -> void:
@@ -462,7 +462,9 @@ func _spread_parties() -> void:
 		var st := str(p["state"])
 		if st == "camp" or st == "done" or st == "lost":
 			continue
-		var pos: Vector2 = p["pos"]
+		if session.gate_camp.by_tent(p):
+			continue
+		var pos := _gather(p)
 		var walking := st == "walk"
 		var shift := Vector2.ZERO
 		if walking:
@@ -480,6 +482,19 @@ func _spread_parties() -> void:
 				break
 		placed.append([pos + shift, walking])
 		_party_shift[int(p["id"])] = shift
+
+
+## Where a party gathers: its own spot, or beside the tables at a picnic.
+func _gather(p: Dictionary) -> Vector2:
+	var pos: Vector2 = p["pos"]
+	var visitors := session.park.visitors
+	if visitors.doing(p) != "picnic":
+		return pos
+	var place := str((p["legs"][int(p["leg"])] as Dictionary)["ref"])
+	for pad: String in session.park.built_pads("picnic_area", place):
+		var r := Rect2(session.park.pad_rect(pad)).grow(1.0)
+		return pos.clamp(r.position, r.end)
+	return pos
 
 
 func _solid_near(c: Vector2) -> bool:
@@ -506,20 +521,20 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 	if walking:
 		# A loose line behind the leader.
 		at = pos - dir * (0.75 * i + float(_party_lag.get(int(p["id"]), 0.0))) + Vector2(-dir.y, dir.x) * jit.x
-	elif state == "camp" and str(p["home"]) == GateCamp.PAD:
+	elif session.gate_camp.by_tent(p):
 		# Gate Campground: by their tent in the afternoon, round the fire in
 		# the evening, in their tent in quiet hours.
 		var gc := session.gate_camp
-		if gc.quiet():
+		if gc.asleep(p):
 			node.visible = false
 			return
-		if gc.evening() and gc.fire_lit():
+		if state == "camp" and gc.evening() and gc.fire_lit():
 			var n := maxi(1, gc.at_camp().size())
 			var k := gc.at_camp().find(p)
 			var a := TAU * (float(maxi(k, 0)) + float(i) / maxf(1.0, float(p["size"])) * 0.6) / float(n) + 0.4
 			at = gc.fire_pos() + Vector2(cos(a) * 1.5, sin(a) * 0.9 + 0.1)
 		else:
-			at = gc.tent_pos(int(p.get("tent", 0))) + Vector2(-0.6 + 0.55 * float(i), 0.5)
+			at = gc.tent_spot(p, i) + jit * 0.8
 	elif state == "camp" and str(p["home"]) != "" and str(p["home"]) != "cabin":
 		var c := session.park.pad_center(str(p["home"]))
 		var a := TAU * float(i) / maxf(1.0, float(p["size"]))
@@ -528,7 +543,7 @@ func _pose(node: Node2D, p: Dictionary, i: int) -> void:
 		# A loose ring, wide enough that nobody stands on anybody (tracker #134).
 		var n := maxf(1.0, float(p["size"]) + float(p["guide"]))
 		var a := TAU * float(i) / n + 0.5
-		var c: Vector2 = pos + (_party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
+		var c: Vector2 = _gather(p) + (_party_shift.get(int(p["id"]), Vector2.ZERO) as Vector2)
 		var ring := 0.0 if n <= 1.0 else 0.45 + 0.2 * n
 		at = c + Vector2(cos(a) * ring, sin(a) * ring * 0.6) + jit * 0.5
 		if _solid_near(at) and not _solid_near(c + Vector2(-cos(a) * ring, sin(a) * ring * 0.6)):

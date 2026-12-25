@@ -217,7 +217,9 @@ func from_dict(d: Dictionary) -> void:
 		things[_tparse(k)] = {"id": str(th["id"]), "trash": int(th["trash"]), "lit": int(th["lit"]), "tipped": bool(th["tipped"])}
 	litter = {}
 	for k: String in d["litter"]:
-		litter[_tparse(k)] = int(d["litter"][k])
+		# A game from before 0.11.73 may have some on the road to town.
+		if (Vector2(_tparse(k)) + Vector2(0.5, 0.5)).distance_to(_gate_mid()) >= tuning.num("upkeep.litter_gate_clear_tiles"):
+			litter[_tparse(k)] = int(d["litter"][k])
 	orders = (d["orders"] as Array).duplicate(true)
 	shelf_waiting = []
 	for w: Array in d["shelf_waiting"]:
@@ -758,7 +760,7 @@ func scatter_litter(at: Vector2, n: int, r: float, seed_value: int) -> void:
 		if put >= n:
 			break
 		var c := Vector2i(at + Vector2(g.randf_range(-r, r), g.randf_range(-r, r)))
-		if litter.has(c) or things.has(c) or world.is_solid(c) or Vector2(c).distance_to(at) > r or near_door(c):
+		if litter.has(c) or things.has(c) or world.is_solid(c) or Vector2(c).distance_to(at) > r or not litter_reachable(c):
 			continue
 		if world.ground_at(c) in ["shallows", "deep_water", "rock"]:
 			continue
@@ -781,6 +783,17 @@ func near_door(t: Vector2i) -> bool:
 			if side.x >= 0 and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(Vector2(float(side.x) + 0.5, float(side.y) + 1.0)) <= r:
 				return true
 	return false
+
+
+## Whether litter may lie on a tile: clear of the doors, and of the road to
+## town, where reaching for it walks the ranger out of the park (tracker #221).
+func litter_reachable(t: Vector2i) -> bool:
+	return not near_door(t) and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(_gate_mid()) >= tuning.num("upkeep.litter_gate_clear_tiles")
+
+
+func _gate_mid() -> Vector2:
+	var g: Array = world.meta["gate"]
+	return Vector2(float(g[0]) + 0.5, float(g[1]) + 0.5)
 
 
 ## Litter lying within r tiles of a point.
@@ -814,9 +827,13 @@ func cans_need_emptying(place: String, share: float = 0.0) -> bool:
 
 func _drop_litter_near(t: Vector2i) -> bool:
 	var near := tuning.integer("upkeep.litter_drop_tiles")
+	# What is dropped by the gate blows a little way in.
+	var clear := tuning.num("upkeep.litter_gate_clear_tiles") + near
+	if (Vector2(t) + Vector2(0.5, 0.5)).distance_to(_gate_mid()) < clear:
+		t = Vector2i(ceili(_gate_mid().x + clear), t.y)
 	for attempt in tuning.integer("upkeep.litter_tries"):
 		var c := t + Vector2i(rng.randi_range(-near, near), rng.randi_range(-near, near))
-		if litter.has(c) or things.has(c) or world.is_solid(c) or near_door(c):
+		if litter.has(c) or things.has(c) or world.is_solid(c) or not litter_reachable(c):
 			continue
 		if world.ground_at(c) in ["shallows", "deep_water", "rock"]:
 			continue

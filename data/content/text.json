@@ -2844,12 +2844,12 @@
   },
   {
    "id": "msg_lost_radio",
-   "text": "Ranger, a party of {party} hasn't come back. Last seen near {place}.",
+   "text": "Ranger, {party} didn't come back. Last seen near {place}.",
    "placeholder": true
   },
   {
    "id": "msg_lost_board",
-   "text": "A party of {party} is lost, last seen near {place}. Find them if you can.",
+   "text": "Lost: {party}, last seen near {place}. Find them if you can.",
    "placeholder": true
   },
   {
@@ -5401,7 +5401,7 @@
   },
   {
    "id": "jtnote_find_lost_0",
-   "text": "The radio: {party} hasn't come back. Last seen near {place}. Probably fine. Probably.",
+   "text": "The radio: {party} didn't come back. Last seen near {place}. Probably fine. Probably.",
    "placeholder": true
   },
   {
@@ -16627,7 +16627,7 @@
   },
   {
    "id": "jt_lost_offer",
-   "text": "{party} haven't come back from {place}. Go and look for them?",
+   "text": "No sign yet of {party}, last seen near {place}. Go and look for them?",
    "_tf": "0.10.11"
   },
   {
@@ -17527,12 +17527,12 @@
   },
   {
    "id": "vis_wave",
-   "text": "{party} wave back.",
+   "text": "A wave back from {party}.",
    "_tf": "0.10.11"
   },
   {
    "id": "vis_wave_kids",
-   "text": "{party} wave back, the kids hardest of all.",
+   "text": "A wave back from {party}, the kids hardest of all.",
    "_tf": "0.10.11"
   },
   {
@@ -19472,7 +19472,7 @@
   },
   {
    "id": "vis_has_question",
-   "text": "{party} have a question for you. Press X near them.",
+   "text": "There's a question for you from {party}. Press X near them.",
    "_tf": "0.10.17"
   },
   {
@@ -24836,6 +24836,96 @@
    "id": "hint_verb_needs",
    "text": "{verb}, using {needs},",
    "_pol": "0.11.71"
+  },
+  {
+   "id": "party_family",
+   "text": "a family of {n}",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_tour_group",
+   "text": "a tour group of {n}",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_scout_troop",
+   "text": "a scout troop of {n}",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_summer_camp",
+   "text": "a summer camp of {n}",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_oddball",
+   "text": "an odd party of {n}",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_family",
+   "text": "a parent out alone",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_tour_group",
+   "text": "a tour of one",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_scout_troop",
+   "text": "a lone scout",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_summer_camp",
+   "text": "a lone camper",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_oddball",
+   "text": "an oddball",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_day_hiker",
+   "text": "a day hiker",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_campers",
+   "text": "a camper",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_anglers",
+   "text": "an angler",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "party_one_cryptid_hunter",
+   "text": "a Cryptid hunter",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "garden_planted_late",
+   "text": "You plant the {item}, but {season} may end first: mornings left to grow, {n}. What's still in the ground then withers.",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "garden_season_ends",
+   "text": "{season} ends in {n} days, and the garden's plants with it. Pick what's ripe before then.",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "garden_season_last",
+   "text": "It's the last day of {season}. Pick what's ripe in the garden today: the plants wither overnight.",
+   "_mk": "0.11.73"
+  },
+  {
+   "id": "social_capped",
+   "text": "{name} couldn't be a better friend. The last two hearts are for a sweetheart: if that's what you'd like, give a bouquet from Bev's gift shop. If not, nothing is missing.",
+   "_mk": "0.11.73"
   }
  ]
 }

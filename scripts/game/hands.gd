@@ -75,12 +75,22 @@ func _register_interacts() -> void:
 	r.add("forage", "forage", _ix_forage)
 	r.add("placed", "signs", _ix_placed)
 	r.add("world_thing", "world", _ix_world_thing)   # a find, the gate, a landmark
+	r.add("pet_along", "pet", _ix_pet_along)   # tracker #224: a pet at your heels never takes the press
 
 
 func _ix_porch(_p: Dictionary) -> bool:
 	if not g.people.porch_in_reach():
 		return false
 	g.show_note(g.people.take_porch())
+	return true
+
+
+## The pet walking along with the ranger: last of all, when X has nothing
+## else to do.
+func _ix_pet_along(p: Dictionary) -> bool:
+	if bool(p["at_door"]) or not g.pet.along or not g.pet.in_reach(p["pos"], p["reach"]):
+		return false
+	g.pet.touch()
 	return true
 
 
@@ -137,11 +147,12 @@ func _ix_pet(p: Dictionary) -> bool:
 		return false
 	var pos: Vector2 = p["pos"]
 	var reach := float(p["reach"])
-	if g.pet.bowl_in_reach(pos, reach) and not g.pet.in_reach(pos, reach):
+	var treat := g.selected_item() == "pet_treat"
+	if g.pet.bowl_in_reach(pos, reach) and (g.pet.along and not treat or not g.pet.in_reach(pos, reach)):
 		g.pet.fill_bowl()
 		return true
-	if g.pet.in_reach(pos, reach):
-		if g.selected_item() == "pet_treat" and g.pet.give_treat():
+	if g.pet.in_reach(pos, reach) and (treat or not g.pet.along):
+		if treat and g.pet.give_treat():
 			return true
 		g.pet.touch()
 		return true

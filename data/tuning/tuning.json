@@ -381,9 +381,20 @@
       ],
       "board": [
         -27,
-        -49,
+        -47,
         55,
         13
+      ],
+      "_closed": "0.11.73 (tracker #216): the board of the Closed today sign, cut from its picture, and where it hangs under the name.",
+      "closed_cut": [
+        0,
+        12,
+        72,
+        16
+      ],
+      "closed_at": [
+        -36,
+        -33
       ],
       "name_sizes": [
         8,
@@ -429,6 +440,10 @@
     "shadow_max_height": 9,
     "no_shadow": [
       "pawprints"
+    ],
+    "_no_picture": "0.11.73 (tracker #219): things on the map that something else draws; the arch stands for the old gate.",
+    "no_picture": [
+      "gate"
     ],
     "_leaf_and_ruts": "0.11.66: green_seasons, when the maples, birches and aspens are green (their red and gold is for the rest); rut_reach_tiles, how far to look for the middle of a cart trail; rut_least_tiles, the shortest straight stretch that shows ruts.",
     "green_seasons": [
@@ -856,6 +871,8 @@
     "_first_spring": "Tuning #190 (Mark, 18 Dec: early upkeep should feel small and easy): in the first spring a bathroom wears, and a visitor drops litter, at this share.",
     "first_spring_share": 0.5,
     "litter_door_clear_tiles": 3.5,
+    "_litter_gate": "0.11.73 (tracker #221): no litter this near the gate, where walking up to it goes to town.",
+    "litter_gate_clear_tiles": 6.0,
     "belonging_chance": 0.02,
     "belongings": 6,
     "clean_minutes": 20,
@@ -1407,6 +1424,11 @@
     "gate": [
       6,
       3
+    ],
+    "_warn": "0.11.73 (tracker #223): how many days before the season ends the garden's morning warning comes; 0 is the last day.",
+    "warn_days_left": [
+      3,
+      0
     ]
   },
   "far_bank": {
@@ -2039,7 +2061,14 @@
     "glow_fire_tiles": 4.5,
     "glow_tent_tiles": 1.8,
     "glow_lantern_tiles": 2.2,
-    "lights_out_step": 12
+    "lights_out_step": 12,
+    "_mornings": "0.11.73 (tracker #222): up_minutes before they leave, a party is out of its tent; tent_row people stand side by side at it, tent_gap apart.",
+    "up_minutes": 30,
+    "tent_row": 3,
+    "tent_gap": [
+      0.6,
+      0.45
+    ]
   },
   "food": {
     "note": "More Food spec: two portions from a station supper (one to the pantry), deliveries by 18:00, prepared meals heat in 5 minutes, 4 of each morning bake until noon (the town buys them up from 7:30), Wren saves one from 4 hearts, Rosa's bigger plate (+25%) from 4 hearts, a camper shares a plate 1 evening in 4, lunch is packed before 11:00; cold days for the bread bowl.",

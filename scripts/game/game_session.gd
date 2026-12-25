@@ -1145,6 +1145,8 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	if garden.thirsty:
 		# How to water, and where to get a can if there's none (tracker #125).
 		wellbeing.add_morning_line(content.text("garden_thirsty") + " " + content.text("garden_how_water" if hands.owns_item("watering_can") else "garden_get_can"))
+	if garden.season_warning() != "":
+		wellbeing.add_morning_line(garden.season_warning())
 	wildlife.morning()
 	pet.morning()
 	far.morning()

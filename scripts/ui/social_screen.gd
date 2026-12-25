@@ -300,6 +300,9 @@ func _fill_detail() -> void:
 	v.add_child(hr)
 	head.add_child(v)
 	detail.add_child(head)
+	var capped := session.life.capped_line(id)
+	if capped != "":
+		detail.add_child(text(capped, 7, KitStyle.TEXT_DARK, DETAIL_W - 10))
 	# Chips: birthday, talked today, the week's gifts, where now.
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 3)

@@ -166,17 +166,6 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	sort_root.add_child(arch)
 	arch.setup(session)
 	session.day_began.connect(arch.refresh)
-	# Phase 7: the Closed today sign, hung by the park gate on a day off
-	# with nobody to cover.
-	_closed_sign = Sprite2D.new()
-	_closed_sign.texture = Art.texture("obj_sign_closed_today") if Art.has_picture("obj_sign_closed_today") else null
-	_closed_sign.centered = false
-	var gt: Array = session.world.meta.get("gate", [2, 1442])
-	_closed_sign.position = Vector2(float(gt[0]) + 2.5, float(gt[1]) + 2.0) * TILE
-	if _closed_sign.texture != null:
-		_closed_sign.offset = Vector2(-_closed_sign.texture.get_width() / 2.0, -_closed_sign.texture.get_height())
-	_closed_sign.visible = false
-	sort_root.add_child(_closed_sign)
 
 
 var arch: GateArch   # the arch over the road, with the park's name
@@ -610,7 +599,8 @@ func _fade_buildings(delta: float) -> void:
 
 func _draw_object(t: Vector2i) -> void:
 	var kind := session.world.object_at(t)
-	if kind == "":
+	# The old gate is still what stands there; the arch is its picture (#219).
+	if kind == "" or kind in (session.tuning.value("look.no_picture") as Array):
 		return
 	if session.land.cleared.has(t) or session.finds.seasonal_hidden.has(t):
 		object_layer.erase_cell(t)
@@ -837,7 +827,6 @@ func _draw_ripple() -> void:
 	_ripple.draw_arc(c, 8.0 + k * 300.0, 0.0, TAU, 64, Color(1, 1, 1, 0.5 * (1.0 - k)), 1.0)
 
 
-var _closed_sign: Sprite2D
 var _porch_gift: Sprite2D
 var _garden_mark: Node2D     # 0.10.7: the patch of soil seeds or water would go on
 
@@ -891,8 +880,7 @@ func _process(delta: float) -> void:
 		var g: Sprite2D = e[0]
 		if is_instance_valid(g):
 			g.visible = session.place.park_pos().distance_to(e[1]) <= near and fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
-	if _closed_sign != null:
-		_closed_sign.visible = session.wellbeing.park_closed()
+	arch.show_closed()
 	# Phase 7c: something left on the porch, by the station's door.
 	if _porch_gift == null and Art.has_picture("obj_porch_gift"):
 		_porch_gift = Sprite2D.new()

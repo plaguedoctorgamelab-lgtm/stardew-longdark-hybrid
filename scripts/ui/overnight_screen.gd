@@ -20,6 +20,8 @@ var _kind: String = "sleep"
 var _t: float = 0.0
 var _moon: int = -1          # its phase, or -1 for none
 var _dark: bool = false
+var _camp: bool = false      # out in the bedroll, not in a room with a window
+var _dawns: bool = false     # known once the night has passed: the morning's weather
 var _pic: TextureRect
 var _dawn: TextureRect
 var _sky: Control
@@ -56,20 +58,33 @@ func _full_picture() -> TextureRect:
 	return r
 
 
-## The night's picture for a weather.
-static func picture_for(w: String) -> String:
+## The night's picture for a weather: past the window, or round the ranger's
+## own fire for a night in the bedroll (tracker #217).
+static func picture_for(w: String, camp: bool = false) -> String:
+	if camp:
+		return "vig_campfire" if w == "clear" else ("vig_camp_snow" if w in ["snow", "blizzard"] else "vig_camp_gray")
 	if w in ["rain", "storm"]:
 		return "vig_night_rain"
-	return "vig_night_snow" if w in ["snow", "blizzard"] else "vig_night_clear"
+	if w in ["snow", "blizzard"]:
+		return "vig_night_snow"
+	return "vig_night_clear" if w == "clear" else "vig_night_gray"
+
+
+## Whether the pink dawn comes up: only over a clear night before a clear
+## morning, so a night never shows two kinds of weather. It is the window's.
+static func dawn_shows(night: String, morning: String, camp: bool) -> bool:
+	return night == "clear" and morning == "clear" and not camp
 
 
 ## "sleep" or "collapse" (Rest.night_due).
 func open_night(kind: String) -> void:
 	_kind = kind
 	weather = session.current_weather()
-	picture = picture_for(weather)
+	_camp = session.rest.night_outdoors()
+	picture = picture_for(weather, _camp)
 	_pic.texture = Art.texture(picture)
-	_moon = session.creatures.moon_phase() if weather == "clear" else -1
+	_moon = session.creatures.moon_phase() if weather == "clear" and not _camp else -1
+	_dawns = false
 	_t = 0.0
 	_dark = false
 	visible = true
@@ -91,7 +106,7 @@ func advance(delta: float) -> void:
 	var dark_at := _secs("darken")
 	var lit := clampf((_t - dark_at) / _secs("rise"), 0.0, 1.0)
 	_pic.modulate = Color(lit, lit, lit)
-	_dawn.modulate.a = clampf((_t - _secs("dawn_at")) / _secs("dawn"), 0.0, 1.0) if _secs("dawn") > 0.0 else 0.0
+	_dawn.modulate.a = clampf((_t - _secs("dawn_at")) / _secs("dawn"), 0.0, 1.0) if _dawns and _secs("dawn") > 0.0 else 0.0
 	_sky.queue_redraw()
 	if _t < dark_at:
 		modulate.a = _t / dark_at
@@ -99,6 +114,7 @@ func advance(delta: float) -> void:
 	if not _dark:
 		_dark = true
 		dark.emit()
+		_dawns = dawn_shows(weather, session.current_weather(), _camp)
 	modulate.a = 1.0 - clampf((_t - _secs("fade_at")) / _secs("fade"), 0.0, 1.0)
 	if _t >= _secs("fade_at") + _secs("fade"):
 		finish()
@@ -132,9 +148,9 @@ func _draw_sky() -> void:
 		var px := float(strip.get_height())
 		var at: Array = t.value("overnight.moon_at")
 		_sky.draw_texture_rect_region(strip, Rect2(Vector2(at[0], at[1]), Vector2.ONE * t.num("overnight.moon_px")), Rect2(_moon * px, 0, px, px))
-	if picture == "vig_night_rain":
+	if weather in ["rain", "storm"]:
 		_draw_falling(t.integer("overnight.rain_drops"), t.value("overnight.rain_fall"), Vector2(2, 8), Color(0.65, 0.75, 0.9, 0.35))
-	elif picture == "vig_night_snow":
+	elif weather in ["snow", "blizzard"]:
 		_draw_falling(t.integer("overnight.snow_flakes"), t.value("overnight.snow_fall"), Vector2(2, 2), Color(1, 1, 1, 0.7))
 
 
@@ -145,11 +161,13 @@ func _draw_falling(n: int, fall: Array, drop: Vector2, ink: Color) -> void:
 		var from := Vector2(absi(hash(i)) % int(pane.size.x), absi(hash(-i)) % int(pane.size.y))
 		var p := (from + Vector2(fall[0], fall[1]) * _t).posmodv(pane.size)
 		var at := Rect2((pane.position + p).round(), drop)
-		if panes.any(func(a: Array) -> bool: return Rect2(a[0], a[1], a[2], a[3]).encloses(at)):
+		if _camp or panes.any(func(a: Array) -> bool: return Rect2(a[0], a[1], a[2], a[3]).encloses(at)):
 			_sky.draw_rect(at, ink)
 
 
-## The window in the picture, on the screen.
+## The window in the picture, on the screen; at camp, all of it.
 func _pane() -> Rect2:
+	if _camp:
+		return Rect2(Vector2.ZERO, VIEW)
 	var a: Array = session.tuning.value("overnight.window")
 	return Rect2(a[0], a[1], a[2], a[3])
