@@ -45,7 +45,7 @@ Each piece is specced and estimated before it starts, as in M1: the lab stops an
 | 6 | One game, not two; sound | #189, the park and the town feel like two games: the lab writes a short proposal for Mark first. #185, the old tracks out, and final sound |
 | 7 | O6b One screen stack | D7: one owner for which screen is open, one input path. Back in M2 as the piece just before the friends' spring (Mark, 23 Dec) |
 | 8 | The polish pass | Mark's play notes of 24 Dec: the first day, the gate, rocks, messages, letters, the stones, wood, the night, warnings, travel. `docs/Polish Pass Spec.md`, approved 24 Dec |
-| 9 | The friends' spring | A build for friends, their answers, one round of fixes, then Mark's sign-off |
+| 9 | The friends' spring | `docs/Friends' Spring Spec.md`, written 25 Dec, not approved yet. A build for friends, their answers, one round of fixes, then Mark's sign-off |
 
 ## Moved here from M1 (Mark, 22 Dec)
 
