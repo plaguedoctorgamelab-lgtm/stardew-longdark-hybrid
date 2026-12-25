@@ -43,7 +43,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 - **Play 0.11.71**, the polish pass (what to look at is below). One question: with no stones on the trails, an hour's walk in winter finds a touch less than the target of 2 slots (1.96). Leave it? (Suggested: yes.)
 - **Still open from 0.11.70:** X buys in a shop and makes things at the workbench, so there it doesn't close the sheet. Keep it that way? (Suggested: yes.)
-- **The friends' spring plan:** six questions, each with a suggested answer, in `docs/Friends' Spring Spec.md`. Not emailed to him yet.
+- **The friends' spring plan:** six questions, each with a suggested answer, in `docs/Friends' Spring Spec.md`. Emailed to him 25 Dec.
 - **Art Request 48** (the park gate and the night pictures), as he can. Until then the game shows the lab's stand-ins.
 - **Sound Request 2:** ten sounds, the saw and the finished building first. The game plays each one as soon as its file is in.
 - **Sign off** the four townsfolk and the regions, separately (Mark, 23 Dec), and the rest of the list below.
