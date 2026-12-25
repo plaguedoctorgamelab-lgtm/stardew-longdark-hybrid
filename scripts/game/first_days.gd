@@ -13,7 +13,6 @@ signal naming_requested    # the carving card is to be opened
 signal picture_shown(pic: String, text: String)   # a close-up with a line under it
 
 const CHAIN: Array[String] = ["fd_firewood", "fd_sign", "fd_storm", "fd_mayor", "fd_survey"]
-const DEFAULT_PARK := "Dusk River Park"
 const WOOD_STORE := "ranger_station_wood"
 const PINE := "fd_pine"
 const SIGN_SPOT := "fd_sign_spot"
@@ -118,9 +117,9 @@ func arch_name() -> String:
 
 # --- the park's name -----------------------------------------------------------------
 
-## The name the game uses: the one carved, or Dusk River Park before.
+## The name the game uses: the one carved, or Duskwood before.
 func shown_name() -> String:
-	return park_name if park_name != "" else DEFAULT_PARK
+	return park_name if park_name != "" else _t("ui_park_default")
 
 
 func apply_name() -> void:

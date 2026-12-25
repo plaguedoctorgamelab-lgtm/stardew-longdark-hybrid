@@ -6,7 +6,7 @@ extends RefCounted
 
 func test_title_words_are_in_the_text_table(t: TestCase) -> void:
 	var c := ContentDB.new()
-	t.equal(c.text("title_park"), "Dusk River Park", "the park is Dusk River Park")
+	t.equal(c.text("title_park"), "Duskwood", "the park is Duskwood")
 	for id in ["title_game", "title_welcome", "title_tagline", "map_legend", "map_poster_subtitle"]:
 		t.check(c.has("text", id), "%s is in the text table" % id)
 

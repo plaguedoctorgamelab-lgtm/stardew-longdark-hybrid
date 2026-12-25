@@ -164,7 +164,7 @@ func test_naming_the_park(t: TestCase) -> void:
 	for bad: String in ["ab", "A name far too long for the board", "Pine*Hollow", "   ", "'--'"]:
 		t.check(s.first.name_problem(bad) != "", "'%s' is refused" % bad)
 	t.equal(s.first.name_problem("O'Hara's Hollow-2"), "", "letters, digits, spaces, apostrophes, hyphens")
-	t.equal(s.content.text("title_park"), "Dusk River Park", "Dusk River Park before a name")
+	t.equal(s.content.text("title_park"), "Duskwood", "Duskwood before a name")
 	_sign(s, "Pine Hollow")
 	t.equal(s.first.park_name, "Pine Hollow", "the park is named")
 	t.check(s.save_path.ends_with("park_pine_hollow.json"), "the save file takes the name: %s" % s.save_path)

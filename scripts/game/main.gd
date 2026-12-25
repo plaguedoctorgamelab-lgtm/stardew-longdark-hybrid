@@ -427,7 +427,7 @@ func _build_title(root: Control) -> void:
 	# The title sign names the park played last (First Days).
 	var last := SaveSystem.latest()
 	if last != "":
-		session.content.globals["park"] = SaveSystem.peek_park(last, FirstDays.DEFAULT_PARK)
+		session.content.globals["park"] = SaveSystem.peek_park(last, session.content.text("ui_park_default"))
 	title_screen = TitleScreen.new()
 	var actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
 	# The lab's builds also offer a start with the first sites open.

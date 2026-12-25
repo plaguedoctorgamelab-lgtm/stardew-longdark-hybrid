@@ -162,6 +162,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.75 (25 December 2026): the park is Duskwood
+
+Mark named the whole year-one park Duskwood.
+
+- **The park is called Duskwood until you carve its sign,** where the game said Dusk River Park. The carving card starts from Duskwood too. A park already named keeps its name.
+- The river, the landing and the book keep the name Dusk River. The title picture still says Dusk River Park until Mark redraws it (Art Request 49).
+
 ### 0.11.74 (25 December 2026): a fire keeps you warm
 
 The test player passed out from cold 9 to 15 times a spring. Mark asked that the first days teach what to do about it.

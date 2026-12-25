@@ -1,6 +1,6 @@
 class_name TitleScreen
 extends Control
-## The title screen: the entrance to Dusk River Park at dusk
+## The title screen: the entrance to the park at dusk
 ## (docs/art/visual_direction_brief.md). A clear one-colour sky, layered mountains
 ## and pines with the Dusk River winding through, drifting slowly; fireflies
 ## and fog; the game's name in big poster letters; and the park's routed-wood
