@@ -22,7 +22,12 @@ in `tracker_data/items.json`, on this computer only, not in git.
 **Screenshots:** paste one (Ctrl+V), drop one on, or pick a file, when adding
 an item or editing one. They're kept in `tracker_data/shots`.
 
-**F9 in the game** (debug builds) sends a report straight to the tracker: a
+**A friend's report** comes as a zip (F9 in the friends' build). Put it on the
+tracker with `python -I tools/tracker/read_report.py <file.zip> --from NAME`.
+The friends' build is the export preset "Friends", the same as "Windows
+Desktop" but with the custom feature `friends`.
+
+**F9 in the game** (the lab's builds) sends a report straight to the tracker: a
 line saying what happened, optional notes, the screen as it was when F9 was
 pressed, and the game's state (day, time, weather, where, active jobs, and a
 copy of the save, in `tracker_data/reports`). The game sends to
@@ -156,6 +161,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.15.x | Overhauls |
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
+
+### 0.11.72 (25 December 2026): a build for friends (M2 piece 9)
+
+For the friends' spring (`docs/Friends' Spring Spec.md`, approved by Mark 25 December).
+
+- **The friends' build** has no F1 panel and no Playtest start on the title. The lab's own build keeps both.
+- **F9 in the friends' build** saves one file in Downloads for the friend to send to Mark: the picture, what they wrote, the save, the last events and the game's log, with the computer's folder names taken out. Nothing goes over the network. `python -I tools/tracker/read_report.py <file.zip> --from NAME` puts it on the tracker.
+- **Continue lists your parks** when this computer has more than one (part of #215), the last played first, with the day each has reached. With one park it opens at once, as before.
+- **A page for friends**, `docs/playtest/friends_start_here.pdf`: opening the game, the keys, saving, F9, and the cozy sheet at the end.
+- **Mark's art for the gate and the night** (Art Request 48): the arch in summer and in snow, its lantern, and the ranger's window on a clear, rainy or snowy night and at dawn. The arch is wider than the stand-in, and a long park name is cut small enough to stay on its board.
+- **The old bridge can be mapped where the map's mark is:** X at the gap maps it and says why it's shut. Before, only a post 15 tiles back counted, and nothing said so. The Player Bot found it.
+- The Player Bot reads places marked from a lookout, and goes indoors to a job's furniture.
 
 ### 0.11.71 (24 December 2026): the polish pass (M2 piece 8)
 

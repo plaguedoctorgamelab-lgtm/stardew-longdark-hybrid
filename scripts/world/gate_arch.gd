@@ -23,7 +23,7 @@ func setup(s: GameSession) -> void:
 	_name = Label.new()
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_name.add_theme_color_override("font_color", KitStyle.CREAM)
+	_name.add_theme_color_override("font_color", KitStyle.INK)
 	var board: Array = s.tuning.value("look.arch.board")
 	_name.position = Vector2(board[0], board[1])
 	_name.size = Vector2(board[2], board[3])
@@ -51,7 +51,7 @@ func refresh() -> void:
 	var font := _name.get_theme_font("font")
 	for px: int in sizes:
 		_name.add_theme_font_size_override("font_size", px)
-		if font.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= _name.size.x:
+		if font.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= float(board[2]):
 			break
 	_name.size = Vector2(board[2], board[3])
 	_light()

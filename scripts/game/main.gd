@@ -61,6 +61,7 @@ var _hover_wait: float = 0.0
 var _hover_forage: Vector2i = Vector2i(-1, -1)   # forage under the mouse, in reach (tracker #8)
 var _cursor: String = ""
 var started: bool = false
+var saves_dir := SaveSystem.DEFAULT_DIR   # where Continue looks (the tests look elsewhere)
 
 
 func _ready() -> void:
@@ -429,8 +430,8 @@ func _build_title(root: Control) -> void:
 		session.content.globals["park"] = SaveSystem.peek_park(last, FirstDays.DEFAULT_PARK)
 	title_screen = TitleScreen.new()
 	var actions: Array = [["ui_new_game", _start_new], ["ui_continue", _continue]]
-	# Playtest builds also offer a start with the first sites open.
-	if OS.is_debug_build():
+	# The lab's builds also offer a start with the first sites open.
+	if DebugTools.on():
 		actions.append(["ui_playtest_start", _start_playtest])
 	actions.append(["ui_quit", func() -> void: get_tree().quit()])
 	_put(root, title_screen).setup(session.content, version_text(), actions)
@@ -549,6 +550,7 @@ func _notification(what: int) -> void:
 
 
 func _show_title() -> void:
+	title_screen.show_menu()
 	title_screen.visible = true
 	session.clock.set_paused(true)
 
@@ -642,9 +644,31 @@ func _start_playtest() -> void:
 
 
 func _continue() -> void:
-	# The park played last (one save per park).
-	var last := SaveSystem.latest()
-	session.save_path = last if last != "" else SaveSystem.slot_path(1)
+	# One save per park: with more than one, which? (#215)
+	var parks := SaveSystem.parks(saves_dir)
+	if parks.size() > 1:
+		title_screen.show_list(parks.map(func(p: Dictionary) -> Array: return [_park_words(p), _open_park.bind(p["path"])]))
+	else:
+		_open_park(parks[0]["path"] if not parks.is_empty() else SaveSystem.slot_path(1, saves_dir))
+
+
+## A park on Continue's list: its name and how far it has got.
+func _park_words(p: Dictionary) -> String:
+	var c := session.content
+	var name := str(p["name"]) if p["name"] != "" else c.text("title_unnamed_park")
+	var at: Dictionary = p["clock"]
+	if not (at.has("season") and at.has("day") and at.has("year")):
+		return name
+	return c.text("title_park_row", {"name": name, "season": session.clock.season_name_of(int(at["season"])).capitalize(), "day": at["day"], "year": at["year"]})
+
+
+func _open_park(path: String) -> void:
+	session.save_path = path
+	# Nothing the last park was about to say comes up in this one.
+	job_note.feed.clear()
+	hud.feed.clear()
+	dialog.drop()
+	up_next.clear()
 	var err := session.load_game()
 	if err != "":
 		title_note.text = session.content.text(err, {"part": session.load_missing})
@@ -782,7 +806,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	stack.note_opener(event)
 
 
-## F11 and F12 anywhere, the title included; F1 and the report in debug builds.
+## F11 and F12 anywhere, the title included; the report (F9) in a game, and
+## F1 in the lab's builds.
 func _anywhere_key(event: InputEvent) -> bool:
 	if event.is_action_pressed("fullscreen"):   # tracker #37
 		Settings.toggle("fullscreen")
@@ -794,9 +819,9 @@ func _anywhere_key(event: InputEvent) -> bool:
 		if started:
 			session.tell(session.content.text("msg_screenshot", {"file": path.get_file()}) if path != "" else session.content.text("msg_screenshot_failed"))
 		return true
-	if not started or not OS.is_debug_build():
+	if not started:
 		return false
-	if event.is_action_pressed("debug_panel"):
+	if DebugTools.on() and event.is_action_pressed("debug_panel"):
 		debug_panel.visible = not debug_panel.visible
 		return true
 	if event.is_action_pressed("report_bug") and not report_box.visible:

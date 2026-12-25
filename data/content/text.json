@@ -520,6 +520,50 @@
    "text": "Playtest start"
   },
   {
+   "id": "title_more_parks",
+   "text": "More parks"
+  },
+  {
+   "id": "title_unnamed_park",
+   "text": "A park with no name yet"
+  },
+  {
+   "id": "title_park_row",
+   "text": "{name}: {season} {day}, year {year}"
+  },
+  {
+   "id": "report_title",
+   "text": "Tell the ranger station what happened"
+  },
+  {
+   "id": "report_what",
+   "text": "What happened?"
+  },
+  {
+   "id": "report_notes",
+   "text": "Notes (optional): what you expected"
+  },
+  {
+   "id": "report_keys",
+   "text": "Enter: next line, then save.  Esc: cancel."
+  },
+  {
+   "id": "report_empty",
+   "text": "Say what happened first."
+  },
+  {
+   "id": "msg_report_saved",
+   "text": "Report saved to Downloads: {file}. Send it to Mark."
+  },
+  {
+   "id": "msg_report_saved_in",
+   "text": "Report saved: {file}, in {folder}. Send it to Mark."
+  },
+  {
+   "id": "msg_report_failed",
+   "text": "The report couldn't be saved."
+  },
+  {
    "id": "ui_quit",
    "text": "Quit",
    "placeholder": true

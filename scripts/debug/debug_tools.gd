@@ -8,6 +8,15 @@ extends RefCounted
 
 var g: GameSession
 
+## A build for friends (M2 piece 9): exported with the "friends" feature, so
+## the lab's keys are off and F9 saves a file. The tests set it by hand.
+static var friends: bool = OS.has_feature("friends")
+
+
+## Whether the lab's own tools are on: F1, Playtest start, F9 to the tracker.
+static func on() -> bool:
+	return OS.is_debug_build() and not friends
+
 
 func _init(session: GameSession) -> void:
 	g = session

@@ -174,6 +174,19 @@ func shut_line(pos: Vector2, reach: float) -> String:
 	return ""
 
 
+## A barrier that is itself a place still to map (the old bridge), in reach,
+## or "". X maps it, then says why it's shut: the map's mark is there,
+## and the bridge's post stands 15 tiles back.
+func shut_place(pos: Vector2, reach: float) -> String:
+	if shut_line(pos, reach) == "":
+		return ""
+	for r: Dictionary in content.rows("landmarks"):
+		var id := str(r["id"])
+		if bool(r.get("barrier", false)) and not s().map.is_landmark_mapped(id) and pos.distance_to(s().world.landmark_pos(id)) <= reach + s().jobs.spot_slack():
+			return id
+	return ""
+
+
 ## The point of an outdoor spot nearest to pos (a barrier is several tiles long).
 func _nearest_on(id: String, pos: Vector2) -> Vector2:
 	var at := s().jobs.spot_pos(id)

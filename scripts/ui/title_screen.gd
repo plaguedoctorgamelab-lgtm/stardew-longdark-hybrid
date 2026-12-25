@@ -44,6 +44,7 @@ var content: ContentDB
 var buttons: VBoxContainer
 var note: Label
 var version_label: Label
+var _menu: Array = []             # the menu's planks: [words, what it does]
 var _time: float = 0.0
 var _flies: Array[Vector3] = []   # x, y, phase
 var _font: Font
@@ -56,6 +57,9 @@ const LAYERS := {"title_layer_mountains": [38.0, 1.0], "title_layer_ridge": [78.
 const SIGN_AT := Vector2(96, 92)
 const EMBLEM_AT := Vector2(352, 84)
 const LANTERN_AT := Vector2(352, 186)
+const PLANK_W := 84.0
+const LIST_W := 184.0
+const LIST_ROWS := 3
 
 
 func setup(c: ContentDB, version_text: String, actions: Array) -> void:
@@ -81,19 +85,8 @@ func setup(c: ContentDB, version_text: String, actions: Array) -> void:
 	buttons = VBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 4)
 	add_child(buttons)
-	for pair: Array in actions:
-		var b := Button.new()
-		b.text = c.text(pair[0])
-		b.custom_minimum_size = Vector2(84, 15)
-		b.focus_mode = Control.FOCUS_NONE
-		_plank(b)
-		b.pressed.connect(pair[1])
-		buttons.add_child(b)
-	buttons.reset_size()
-	var under := _sign_rect()
-	# Hung just under the board, between its posts (tracker #75: they sat
-	# too near the bottom of the screen).
-	buttons.position = Vector2(under.get_center().x - buttons.get_combined_minimum_size().x / 2.0, under.end.y - 20)
+	_menu = actions.map(func(pair: Array) -> Array: return [c.text(pair[0]), pair[1]])
+	show_menu()
 	note = Label.new()
 	note.position = Vector2(110, 252)
 	note.size = Vector2(260, 16)
@@ -110,6 +103,49 @@ func setup(c: ContentDB, version_text: String, actions: Array) -> void:
 	version_label.add_theme_color_override("font_outline_color", INK)
 	version_label.add_theme_constant_override("outline_size", 2)
 	add_child(version_label)
+
+
+## The menu under the sign.
+func show_menu() -> void:
+	_hang(_menu, PLANK_W)
+
+
+## A list on wider planks in the menu's place, with Back (Esc too) under it.
+## More than LIST_ROWS and a plank turns to the next ones.
+func show_list(rows: Array, from: int = 0) -> void:
+	var planks := rows.slice(from, from + LIST_ROWS)
+	if rows.size() > LIST_ROWS:
+		var next := from + LIST_ROWS
+		planks.append([content.text("title_more_parks"), show_list.bind(rows, next if next < rows.size() else 0)])
+	planks.append([content.text("ui_back"), back])
+	_hang(planks, LIST_W)
+
+
+## Esc, or the Back plank: the menu again.
+func back() -> void:
+	if note != null:
+		note.text = ""
+	show_menu()
+
+
+func _hang(planks: Array, wide: float) -> void:
+	for old in buttons.get_children():
+		buttons.remove_child(old)
+		old.queue_free()
+	buttons.add_theme_constant_override("separation", 4 if planks.size() < 5 else 2)
+	for pair: Array in planks:
+		var b := Button.new()
+		b.text = pair[0]
+		b.custom_minimum_size = Vector2(wide, 15)
+		b.focus_mode = Control.FOCUS_NONE
+		_plank(b)
+		b.pressed.connect(pair[1])
+		buttons.add_child(b)
+	buttons.reset_size()
+	var under := _sign_rect()
+	# Hung just under the board, between its posts (tracker #75: they sat
+	# too near the bottom of the screen).
+	buttons.position = Vector2(under.get_center().x - buttons.get_combined_minimum_size().x / 2.0, under.end.y - 20)
 
 
 ## Where the sign stands: Mark's picture, or the drawn stand-in.

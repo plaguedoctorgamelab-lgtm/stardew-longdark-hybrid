@@ -60,6 +60,8 @@ func work(k: String, i: int) -> bool:
 		"repair":
 			if stp.has("structure") and not stp.has("spot"):
 				return _repair_structure(k, i, str(stp["structure"]))
+			if stp.has("spot") and s.jobs.spot_row(str(stp["spot"])).has("furniture"):
+				return _x_indoors(k, i, s.jobs.spot_row(str(stp["spot"])))
 			if str(s.jobs.spot_row(str(stp.get("spot", ""))).get("action", "")) == "x" if stp.has("spot") else false:
 				return _x_at(k, i, s.jobs.spot_pos(str(stp["spot"])))
 			return _tool_at(k, i, stp, str(stp.get("tool", "hammer")))
@@ -174,6 +176,9 @@ func _find(k: String, i: int, stp: Dictionary) -> bool:
 		if str(h.get("id", "")) == lm:
 			center = h["center"]
 			radius = float(h.get("radius", 4.0))
+	# A place seen from a lookout is marked on the map itself.
+	if center == Vector2.INF and s.map.sighted.has(lm):
+		center = s.world.landmark_pos(lm)
 	if center == Vector2.INF:
 		center = _where(k, i)
 	if center == Vector2.INF:
@@ -312,6 +317,23 @@ func _x_at(k: String, i: int, p: Vector2) -> bool:
 		if _done(k, i):
 			break
 	return true
+
+
+## A spot that is a piece of furniture in a building: go in to it, and X.
+func _x_indoors(k: String, i: int, row: Dictionary) -> bool:
+	var where := str(row["where"])
+	var lay: InteriorLayout = s.interiors[where]
+	for f: Dictionary in lay.furniture:
+		if str(f["kind"]) != str(row["furniture"]):
+			continue
+		var r := lay.furniture_rect(f)
+		if not bot.go("inside:" + where, Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5), 0.3, k):   # close, or the thing beside it takes the X
+			return false
+		face(Vector2(r.position) + Vector2(r.size) / 2.0)
+		bot.x("the %s for %s" % [row["furniture"], k])
+		bot.d.close_all()
+		return true
+	return bot.fail("no %s in %s for %s" % [row["furniture"], where, k])
 
 
 ## Walk to the step's spot, face it and press X; then C if X did nothing.

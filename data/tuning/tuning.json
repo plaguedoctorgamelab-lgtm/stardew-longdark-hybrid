@@ -223,40 +223,52 @@
       "fade": 0.4
     },
     "moon_at": [
-      172,
-      34
+      228,
+      48
     ],
     "moon_px": 24,
-    "_window": "The window in the night pictures, on the 480 by 270 screen: x, y, width, height; and its four panes, where rain and snow show.",
+    "_window": "The window in the night pictures, on the 480 by 270 screen: x, y, width, height; and its six panes, where rain and snow show.",
     "window": [
-      96,
-      20,
-      288,
-      170
+      113,
+      28,
+      255,
+      174
     ],
     "panes": [
       [
-        96,
-        20,
-        140,
+        113,
+        28,
+        77,
         82
       ],
       [
-        244,
-        20,
-        140,
+        200,
+        28,
+        80,
         82
       ],
       [
-        96,
-        108,
-        140,
+        290,
+        28,
+        78,
         82
       ],
       [
-        244,
-        108,
-        140,
+        113,
+        120,
+        77,
+        82
+      ],
+      [
+        200,
+        120,
+        80,
+        82
+      ],
+      [
+        290,
+        120,
+        78,
         82
       ]
     ],
@@ -368,9 +380,9 @@
         2.6
       ],
       "board": [
-        -31,
-        -55,
-        62,
+        -27,
+        -49,
+        55,
         13
       ],
       "name_sizes": [
@@ -381,8 +393,8 @@
         4
       ],
       "lantern": [
-        -32,
-        -50
+        -51,
+        -54
       ],
       "glow_tiles": 3.0,
       "glow_strength": 0.8

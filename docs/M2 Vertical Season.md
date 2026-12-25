@@ -29,7 +29,7 @@ One season at final quality, in a slice of the park and the town, with three or 
 4. The slice's art, sound and music are final: no placeholder, and none of the old jarring tracks (#185).
 5. A campground built in year one brings its creature in year one (#196, Mark's must-fix).
 6. O6 is built: coins (D13, done in 0.11.60), one screen stack and one input path (D7).
-7. **Certified Cozy** (added by Mark, 24 Dec): at spring's end Mark and at least two friends each fill in the cozy sheet, and it scores 8 or more out of 10. Friends get the one-page version, `docs/playtest/friends_cozy_sheet.pdf`, which has the three questions of point 2 on it.
+7. **Certified Cozy** (added by Mark, 24 Dec): at spring's end Mark and at least two friends each fill in the cozy sheet, and the sheets average 8 or more out of 10 with none below 6 (Mark, 25 Dec). Friends get the one-page version, `docs/playtest/friends_cozy_sheet.pdf`, which has the three questions of point 2 on it.
 
 ## The pieces, in order
 
@@ -45,7 +45,7 @@ Each piece is specced and estimated before it starts, as in M1: the lab stops an
 | 6 | One game, not two; sound | #189, the park and the town feel like two games: the lab writes a short proposal for Mark first. #185, the old tracks out, and final sound |
 | 7 | O6b One screen stack | D7: one owner for which screen is open, one input path. Back in M2 as the piece just before the friends' spring (Mark, 23 Dec) |
 | 8 | The polish pass | Mark's play notes of 24 Dec: the first day, the gate, rocks, messages, letters, the stones, wood, the night, warnings, travel. `docs/Polish Pass Spec.md`, approved 24 Dec |
-| 9 | The friends' spring | `docs/Friends' Spring Spec.md`, written 25 Dec, not approved yet. A build for friends, their answers, one round of fixes, then Mark's sign-off |
+| 9 | The friends' spring | `docs/Friends' Spring Spec.md`, approved 25 Dec. A build for friends, their answers, one round of fixes, then Mark's sign-off |
 
 ## Moved here from M1 (Mark, 22 Dec)
 

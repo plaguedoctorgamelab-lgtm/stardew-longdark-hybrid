@@ -256,6 +256,9 @@ func _ix_shut(p: Dictionary) -> bool:
 	var line := g.regions.shut_line(p["pos"], p["reach"])
 	if line == "":
 		return false
+	var lm := g.regions.shut_place(p["pos"], p["reach"])
+	if lm != "":
+		g.surveys.map_location(lm)
 	g.tell(line)
 	return true
 

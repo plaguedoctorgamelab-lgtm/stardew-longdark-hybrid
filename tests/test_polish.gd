@@ -326,3 +326,18 @@ func test_a_new_game_has_no_night_waiting(t: TestCase) -> void:
 	s.after_reading()
 	t.equal(s.clock.absolute_day(), day, "nothing left over from the game before")
 	o.free()
+
+
+## Art Request 48: a name of any length stays on the board.
+func test_the_name_fits_the_arch_board(t: TestCase) -> void:
+	var s := TestCase.new_first_days_session()
+	var wide := float(s.tuning.value("look.arch.board")[2])
+	for n: String in ["Fern", "Dusk River Park", "W".repeat(s.tuning.integer("first_days.name_max"))]:
+		s.first.park_name = n
+		var arch := GateArch.new()
+		(Engine.get_main_loop() as SceneTree).root.add_child(arch)
+		arch.setup(s)
+		var px := arch._name.get_theme_font_size("font_size")
+		var w := arch._name.get_theme_font("font").get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		t.check(w <= wide or px == int(s.tuning.value("look.arch.name_sizes").back()), "%s: %.0f wide at size %d, board %.0f" % [n, w, px, wide])
+		arch.free()

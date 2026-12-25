@@ -87,6 +87,8 @@ func x_hint() -> String:
 	# As X does: the post before any forage around it (0.10.48).
 	if lm_first:
 		return _t("hint_x_map") if not s.map.is_landmark_mapped(str(lm0["interact"]).substr(9)) else _t("hint_x_open_site")
+	if s.regions.shut_place(s.place.park_pos(), reach) != "":
+		return _t("hint_x_map")
 	if s.regions.shut_line(s.place.park_pos(), reach) != "":
 		return _t("hint_x_look")
 	var park := _x_park(s, reach)

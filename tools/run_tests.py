@@ -194,6 +194,8 @@ def main():
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_system_map.py")]).returncode == 0
     print("== stop hook")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "stop_check.py"), "--self-test"]).returncode == 0
+    print("== report reader")
+    ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "tracker", "read_report.py"), "--self-test"]).returncode == 0
     print("== wiki check")
     ok &= subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "check_wiki.py"), "--build"]).returncode == 0
     print("== godot tests")

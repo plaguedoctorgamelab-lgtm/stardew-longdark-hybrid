@@ -99,11 +99,11 @@ def load():
 
 def save(d):
     os.makedirs(DATA_DIR, exist_ok=True)
-    if os.path.exists(DATA):
-        os.replace(DATA, DATA + ".bak")
-    tmp = DATA + ".tmp"
+    tmp = DATA + ".tmp"   # written whole first: a write that fails leaves the list as it was
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=1, ensure_ascii=False)
+    if os.path.exists(DATA):
+        os.replace(DATA, DATA + ".bak")
     os.replace(tmp, DATA)
 
 

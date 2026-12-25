@@ -176,29 +176,46 @@ static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
 	return dir + "slot_%d.json" % slot
 
 
-## The save written most recently in the folder (one file per park), or "" if there are none.
-static func latest(dir: String = DEFAULT_DIR) -> String:
+## The save files in the folder (one per park), the last played first.
+static func _newest_first(dir: String) -> Array[String]:
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".json.bak") or f.ends_with(".json.tmp"):
 			_recover(dir + f.get_basename())
-	var best := ""
-	var best_t := -1
+	var out: Array[String] = []
+	var when := {}
 	for f in DirAccess.get_files_at(dir):
-		if not f.ends_with(".json"):
-			continue
-		var t := FileAccess.get_modified_time(dir + f)
-		if t > best_t:
-			best_t = t
-			best = dir + f
-	return best
+		if f.ends_with(".json"):
+			out.append(dir + f)
+			when[dir + f] = FileAccess.get_modified_time(dir + f)
+	out.sort_custom(func(a: String, b: String) -> bool: return when[a] > when[b] or (when[a] == when[b] and a < b))
+	return out
+
+
+## The save written most recently in the folder, or "" if there are none.
+static func latest(dir: String = DEFAULT_DIR) -> String:
+	var all := _newest_first(dir)
+	return "" if all.is_empty() else all[0]
+
+
+## Every park in the folder, the last played first: {path, name, clock}.
+## `name` is "" for one not named yet, `clock` {} for a file that can't be read.
+static func parks(dir: String = DEFAULT_DIR) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for path in _newest_first(dir):
+		var parsed: Variant = whole(_parse(path))
+		var clock: Variant = parsed.get("clock") if parsed is Dictionary else null
+		out.append({"path": path, "name": peek_park(path, "", parsed), "clock": clock if clock is Dictionary else {}})
+	return out
 
 
 ## A save's park name, without loading it (the title sign).
-static func peek_park(path: String, fallback: String) -> String:
-	var parsed: Variant = _parse(path)
+static func peek_park(path: String, fallback: String, parsed: Variant = null) -> String:
+	if parsed == null:
+		parsed = _parse(path)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return fallback
-	var n := str(((parsed as Dictionary).get("first_days", {}) as Dictionary).get("park_name", ""))
+	var first: Variant = (parsed as Dictionary).get("first_days")
+	var n := str((first as Dictionary).get("park_name", "")) if first is Dictionary else ""
 	return n if n != "" else fallback
 
 
