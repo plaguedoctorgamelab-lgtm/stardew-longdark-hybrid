@@ -125,7 +125,7 @@ func _favor_asks(person: String) -> Array:
 			var stp: Dictionary = steps[i]
 			if str(stp["kind"]) != "talk_to" or str(stp.get("person", "")) != person or not stp.has("topic"):
 				continue
-			if bool(g.jobs.check(k, i)["done"]) or (not g.jobs._earlier_done(k, i) and not g.jobs._any_order_ok(g.jobs.def(k), i)):
+			if bool(g.jobs.step_checks.check(k, i)["done"]) or (not g.jobs._earlier_done(k, i) and not g.jobs._any_order_ok(g.jobs.def(k), i)):
 				continue
 			out.append({"key": k, "i": i, "topic": str(stp["topic"])})
 	return out
@@ -156,7 +156,7 @@ func favor_talk(person: String, topic: String) -> String:
 		g.ledger.note_said("asked:%s:%s" % [person, topic])
 		_gives(person, topic, ex)
 		# Dialog Rework: no counts in the talk box; the step ticks as a note.
-		g.tell(_t("ask_step_ticked", {"favor": str(g.jobs.def(key)["name"]), "n": g.jobs.steps_done_count(key), "of": (g.jobs.def(key)["steps"] as Array).size()}))
+		g.tell(_t("ask_step_ticked", {"favor": str(g.jobs.def(key)["name"]), "n": g.jobs.pages.steps_done_count(key), "of": (g.jobs.def(key)["steps"] as Array).size()}))
 		return _fill(str(ex.get("text", ""))) + ("\n\n" + _fill(str(ex["next"])) if str(ex.get("next", "")) != "" else "")
 	return ""
 
@@ -562,7 +562,7 @@ func give_card(id: String) -> void:
 	if not g.content.has("items", card):
 		return
 	if g.backpack.add(card, 1) > 0:
-		(g.structures.chests["ranger_station"] as Inventory).add(card, 1)
+		g.structures.keep(card)
 	g.tell(_t("pc_got", {"card": g.content.item_name(card)}))
 
 
@@ -853,7 +853,7 @@ func favor_lines(person: String) -> Array:
 		seen[item] = true
 		# Anything an open favor asks of them, ordinary things too: Bev's
 		# three stones never showed, and Give hides job things (#161).
-		var want := g.jobs.wants(person, item)
+		var want := g.jobs.pages.wants(person, item)
 		if not want.is_empty():
 			out.append({"id": "give:" + item, "label": _favor_give_line(person, item)})
 			continue
@@ -899,7 +899,7 @@ func _job_item(item: String) -> bool:
 	if not g.favors.owner_of(item).is_empty() or item in ["returned_book", "unread_book"]:
 		return true
 	for r: Dictionary in g.content.rows("townsfolk"):
-		if not g.jobs.wants(str(r["id"]), item).is_empty():
+		if not g.jobs.pages.wants(str(r["id"]), item).is_empty():
 			return true
 	return false
 
@@ -995,7 +995,7 @@ func _act_hand(r: Dictionary, ctx: Dictionary) -> String:
 	var item := str(r["item"])
 	if bool(r.get("claim", false)) and g.favors.claim(p, item) == "":
 		return ""
-	var want := g.jobs.wants(p, item)
+	var want := g.jobs.pages.wants(p, item)
 	if not want.is_empty():
 		_hand_over(p, item, want)
 	return _handed_line(p) if bool(r.get("thank", false)) else ""
@@ -1267,7 +1267,7 @@ func _give_to(person: String, item: String) -> void:
 		if g.content.has("foods", item):
 			g.creatures.feed("gord", item)
 		return
-	var want := g.jobs.wants(person, item)
+	var want := g.jobs.pages.wants(person, item)
 	if not want.is_empty():
 		_hand_over(person, item, want)
 

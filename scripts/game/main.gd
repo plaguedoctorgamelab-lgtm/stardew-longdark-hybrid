@@ -683,7 +683,7 @@ func _show_resume_card() -> void:
 	var c := session.content
 	var lines := PackedStringArray()
 	lines.append(c.text("fd_resume_day", {"season": session.clock.season_name().capitalize(), "day": session.clock.day, "time": session.clock.time_text()}))
-	var k := session.jobs.shown_job()
+	var k := session.jobs.pages.shown_job()
 	lines.append(c.text("fd_resume_job", {"job": session.jobs.def(k)["name"]}) if k != "" else c.text("fd_resume_none"))
 	quiet_card.open(session.first.shown_name(), lines, "", c.text("fd_resume_go"))
 

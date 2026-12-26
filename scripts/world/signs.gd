@@ -177,7 +177,7 @@ func put_up(t: Vector2i, item: String, place_id: String) -> bool:
 	if why != "" or not g.backpack.remove(item, 1):
 		g.tell(content.text(why if why != "" else "msg_place_bad_spot"))
 		return false
-	var said := g.jobs.placed_feedback(t, item, place_id)
+	var said := g.jobs.pages.placed_feedback(t, item, place_id)
 	placed[t] = {"item": item, "place": place_id}
 	var is_sign := item == "trail_sign"
 	g.needs.spend(tuning.num("signs.put_up_energy") * (g.skills.energy_for("sign") if is_sign else 1.0))

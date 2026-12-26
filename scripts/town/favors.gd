@@ -175,7 +175,7 @@ func _stock_board(n: int) -> void:
 	for t: Dictionary in g.content.rows("job_templates"):
 		if str(t["type"]) != "townsfolk":
 			continue
-		for b: Dictionary in g.jobs.candidates(str(t["id"])):
+		for b: Dictionary in g.jobs.templates.candidates(str(t["id"])):
 			var o := {"tpl": str(t["id"]), "blanks": b}
 			var key := offer_key(o)
 			if not g.jobs.is_active(key) and not keys.has(key) and not _resting(key) and _free(str(b.get("person", ""))):
@@ -645,7 +645,7 @@ func claim(person: String, item: String) -> String:
 				offer = b
 		if offer.is_empty():
 			var tid := key.get_slice(":", 1)
-			for b: Dictionary in s().jobs.candidates(tid):
+			for b: Dictionary in s().jobs.templates.candidates(tid):
 				if str(b.get("_at", "")) == person:
 					offer = {"tpl": tid, "blanks": b}
 		if offer.is_empty():

@@ -404,4 +404,4 @@ func where_to_get(item: String) -> String:
 ## The gaps to dig for every open job, for the map's flags: [{a, b}].
 func trail_gaps() -> Array:
 	var s: GameSession = _s.get_ref()
-	return s.jobs.dig_gaps()
+	return s.jobs.pages.dig_gaps()

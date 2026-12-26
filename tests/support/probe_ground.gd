@@ -35,5 +35,5 @@ func _initialize() -> void:
 	print(key)
 	var j: Dictionary = s.jobs.def("rg_fire_road")
 	for i in (j["steps"] as Array).size():
-		print("  card ", j["steps"][i]["kind"], ": ", s.jobs.check("rg_fire_road", i))
+		print("  card ", j["steps"][i]["kind"], ": ", s.jobs.step_checks.check("rg_fire_road", i))
 	quit(0)

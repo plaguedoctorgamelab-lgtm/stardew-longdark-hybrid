@@ -89,8 +89,24 @@ func home() -> String:
 	var best := "ranger_station"
 	if space().begins_with("inside:"):
 		return space().trim_prefix("inside:") if _has_bed(space().trim_prefix("inside:")) else best
+	var near := nearest_open(func(id: String) -> bool: return _has_bed(id))
+	return near if near != "" else best
+
+
+## The open building with the shortest walk that `fits`, or "". By the walk
+## there, not as the crow flies: a ridge or the river can make the nearer one
+## the longer way.
+func nearest_open(fits: Callable) -> String:
+	var best := ""
+	var best_walk := INF
 	for id: String in s.structures.ids():
-		if s.structures.is_open(id) and _has_bed(id) and s.place.park_pos().distance_to(s.door_front(id)) < s.place.park_pos().distance_to(s.door_front(best)):
+		if not s.structures.is_open(id) or not fits.call(id):
+			continue
+		if s.place.park_pos().distance_to(s.door_front(id)) >= best_walk:
+			continue
+		var path := plan(s.door_front(id), 1.0)
+		if not path.is_empty() and path.size() < best_walk:
+			best_walk = path.size()
 			best = id
 	return best
 
@@ -116,6 +132,10 @@ func bed_late() -> bool:
 
 
 ## Fails the run with a reason and writes the dump.
+var working := false     # on a job's step, which winter's shut trails may put off
+var snow_shut := false   # that step's way was shut by the snow
+
+
 func fail(reason: String) -> bool:
 	if failed != "":
 		return false
@@ -394,6 +414,10 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 	if path.is_empty():
 		if soft_routes:
 			act("no way to %s (reach %.1f) %s: trying elsewhere" % [target, reach, why])
+			return false
+		if working and bool(s.vehicles.land_state()["snowed"]):
+			snow_shut = true   # the high trails are shut for the winter: a job for spring
+			act("no way to %s in the snow %s: leaving it" % [target, why])
 			return false
 		return fail("no way from %s %s to %s (reach %.1f) %s" % [here_space, tile(), target, reach, why])
 	act("walk %s -> %s (%d tiles) %s" % [tile(), path[-1], path.size(), why])

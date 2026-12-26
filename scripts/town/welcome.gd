@@ -202,7 +202,7 @@ func finish_meeting(p: String) -> String:
 		parts.append(g.content.text(str(tk["text"])))
 		if tk.has("item"):
 			if g.backpack.add(str(tk["item"]), 1) > 0:
-				(g.structures.chests["ranger_station"] as Inventory).add(str(tk["item"]), 1)
+				g.structures.keep(str(tk["item"]))
 		if str(tk.get("flag", "")) == "cubby_key":
 			g.favors.give_cubby_key()
 	g.town.befriend(p, "introduction")

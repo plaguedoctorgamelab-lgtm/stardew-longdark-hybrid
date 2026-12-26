@@ -394,8 +394,8 @@ func _maybe_lend(person: String, book: String) -> String:
 	pool.sort()
 	var lend: String = pool[rng.randi_range(0, pool.size() - 1)]
 	var item := item_of(lend)
-	if g.backpack.add(item, 1) <= 0:
-		(g.structures.chests[Home.STATION] as Inventory).add(item, 1)
+	if g.backpack.add(item, 1) > 0:
+		g.structures.keep(item)
 	borrowed[lend] = person
 	return _t("hb_lent_you", {"name": g.shops.first_name(person), "book": title(lend)})
 
@@ -471,8 +471,8 @@ func give_skill_book(person: String, book: String) -> String:
 		return ""
 	given[book] = true
 	var item := item_of(book)
-	if g.backpack.add(item, 1) <= 0:
-		(g.structures.chests[Home.STATION] as Inventory).add(item, 1)
+	if g.backpack.add(item, 1) > 0:
+		g.structures.keep(item)
 	return _t("hb_skill_given", {"name": g.shops.first_name(person), "book": title(book), "line": _t("hb_give_" + book)})
 
 
@@ -634,8 +634,8 @@ func update(delta: float) -> void:
 		h = _due("found_near_water")
 		if h != "" and g.town.places.has("creek_path") and g.place.street_pos().distance_to(Vector2(g.town.places["creek_path"])) <= 4.0:
 			g.tell(_t("hq_hint_h3_found"))
-			if g.backpack.add("painted_stone", 1) <= 0:
-				(g.structures.chests[Home.STATION] as Inventory).add("painted_stone", 1)
+			if g.backpack.add("painted_stone", 1) > 0:
+				g.structures.keep("painted_stone")
 			_done(h)
 		h = _due("speech")
 		if h != "" and g.clock.minute >= 660 and g.clock.minute < 900 and g.town.places.has("bandstand_front"):

@@ -43,16 +43,16 @@ func test_a_new_game_offers_only_the_first_job(t: TestCase) -> void:
 			active.append(k)
 	t.equal(active, ["station_shipshape"] as Array[String], "a new game offers only Get the Station Shipshape")
 	t.check(not s.jobs.unlocks.has("catalog"), "the catalog waits for the station to be shipshape")
-	t.equal(s.jobs.shown_job(), "", "nothing worked on yet")
+	t.equal(s.jobs.pages.shown_job(), "", "nothing worked on yet")
 
 
 func test_the_first_job_teaches_and_pays(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var k := "station_shipshape"
-	t.equal(s.jobs.next_step(k), 0, "the first step is tidying")
+	t.equal(s.jobs.pages.next_step(k), 0, "the first step is tidying")
 	_tidy_station(s)
-	t.check(bool(s.jobs.check(k, 0)["done"]), "three spots tidied: the station is tidy")
-	t.check(s.jobs.shown_job() == k, "the job last worked on shows on the note")
+	t.check(bool(s.jobs.step_checks.check(k, 0)["done"]), "three spots tidied: the station is tidy")
+	t.check(s.jobs.pages.shown_job() == k, "the job last worked on shows on the note")
 	var wallet := s.park.money.wallet
 	var done_sigs := [0]
 	s.jobs.job_done.connect(func(_k: String) -> void: done_sigs[0] += 1)
@@ -105,15 +105,15 @@ func test_steps_that_stay_and_steps_that_break(t: TestCase) -> void:
 	var undone := [0]
 	s.jobs.step_undone.connect(func(_k: String, _i: int) -> void: undone[0] += 1)
 	var gp := s.jobs.gap("pond_gap_1")
-	t.check(not bool(s.jobs.check(k, dig)["done"]), "not dug at the start")
+	t.check(not bool(s.jobs.step_checks.check(k, dig)["done"]), "not dug at the start")
 	for p: Array in gp["tiles"]:
 		s.debug.dig(Vector2i(int(p[0]), int(p[1])))
 	s.jobs.update(true)
-	t.check(bool(s.jobs.check(k, dig)["done"]), "dug: the gap's ends are joined")
+	t.check(bool(s.jobs.step_checks.check(k, dig)["done"]), "dug: the gap's ends are joined")
 	var mid: Array = gp["tiles"][(gp["tiles"] as Array).size() / 2]
 	s.debug.dig(Vector2i(int(mid[0]), int(mid[1])), false)
 	s.jobs.update(true)
-	t.check(not bool(s.jobs.check(k, dig)["done"]), "a dug step that breaks comes undone")
+	t.check(not bool(s.jobs.step_checks.check(k, dig)["done"]), "a dug step that breaks comes undone")
 	t.equal(undone[0], 1, "step_undone fired once")
 	s.debug.dig(Vector2i(int(mid[0]), int(mid[1])))
 	# Clearing (stays done) is recorded once.
@@ -122,11 +122,11 @@ func test_steps_that_stay_and_steps_that_break(t: TestCase) -> void:
 			s.debug.clear_obstacle(Vector2i(int(p[0]), int(p[1])))
 	s.jobs.update(true)
 	var clear_i := 1
-	t.check(bool(s.jobs.check(k, clear_i)["done"]), "trunks sawn and brush cleared")
+	t.check(bool(s.jobs.step_checks.check(k, clear_i)["done"]), "trunks sawn and brush cleared")
 	for p: Array in s.world.meta["trail_job_points"]["pond_trunks"]:
 		s.debug.clear_obstacle(Vector2i(int(p[0]), int(p[1])), false)
 	s.jobs.update(true)
-	t.check(bool(s.jobs.check(k, clear_i)["done"]), "a step that stays done never comes undone")
+	t.check(bool(s.jobs.step_checks.check(k, clear_i)["done"]), "a step that stays done never comes undone")
 
 
 func test_trail_gaps_are_one_screen(t: TestCase) -> void:
@@ -168,11 +168,11 @@ func test_opening_a_joined_site_gives_trail_travel(t: TestCase) -> void:
 
 func test_templates_fit_the_park(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.check(s.jobs.candidates("a_seat").is_empty(), "no open site: no bench job")
+	t.check(s.jobs.templates.candidates("a_seat").is_empty(), "no open site: no bench job")
 	ParkHelpers.ready_site(s, "outlook")
 	s.debug.open_site("outlook")
-	t.check(not s.jobs.candidates("a_seat").is_empty(), "an open site with no bench: a bench job fits")
-	var c: Array = s.jobs.candidates("a_seat")
+	t.check(not s.jobs.templates.candidates("a_seat").is_empty(), "an open site with no bench: a bench job fits")
+	var c: Array = s.jobs.templates.candidates("a_seat")
 	var key := s.jobs.draw("a_seat", c[0])
 	t.check(key != "" and s.jobs.is_active(key), "drawn")
 	t.equal(s.jobs.draw("a_seat", c[0]), "", "never twice at the same place")
@@ -183,7 +183,7 @@ func test_the_season_turn_retires_untouched_templates(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	ParkHelpers.ready_site(s, "outlook")
 	s.debug.open_site("outlook")
-	var key := s.jobs.draw("a_seat", s.jobs.candidates("a_seat")[0])
+	var key := s.jobs.draw("a_seat", s.jobs.templates.candidates("a_seat")[0])
 	_shipshape(s)
 	var drawn_in := s.clock.season
 	s.debug.skip_season()
@@ -202,11 +202,11 @@ func test_the_season_turn_retires_untouched_templates(t: TestCase) -> void:
 func test_the_pinned_note_follows_the_rules(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_shipshape(s)
-	t.equal(s.jobs.shown_job(), "", "the finished job leaves the note")
+	t.equal(s.jobs.pages.shown_job(), "", "the finished job leaves the note")
 	s.jobs.toggle_pin("open_cabin")
-	t.equal(s.jobs.shown_job(), "open_cabin", "a pinned job stays pinned")
+	t.equal(s.jobs.pages.shown_job(), "open_cabin", "a pinned job stays pinned")
 	s.jobs.work_spot("station_papers")
-	t.equal(s.jobs.shown_job(), "open_cabin", "even when other work is done")
+	t.equal(s.jobs.pages.shown_job(), "open_cabin", "even when other work is done")
 	s.jobs.toggle_pin("open_cabin")
 	t.equal(s.jobs.pinned, "", "unpinned")
 
@@ -214,13 +214,13 @@ func test_the_pinned_note_follows_the_rules(t: TestCase) -> void:
 func test_the_clipboard_sorts_and_never_overflows(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_shipshape(s)
-	var keys := s.jobs.list("current")
+	var keys := s.jobs.pages.list("current")
 	var last := -1
 	for k in keys:
 		var o := Jobs.TYPE_ORDER.find(s.jobs.def(k)["type"])
 		t.check(o >= last, "grouped by type in order")
 		last = o
-	t.equal(s.jobs.list("done"), ["station_shipshape"] as Array[String], "the done tab")
+	t.equal(s.jobs.pages.list("done"), ["station_shipshape"] as Array[String], "the done tab")
 	var cb := ClipboardScreen.new()
 	cb.setup(s)
 	cb.open()
@@ -243,7 +243,7 @@ func test_a_job_done_by_someone_else_pays_half(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.debug.build("gate_bathroom")
 	s.debug.set_clean("gate_bathroom", 30.0)
-	var c := s.jobs.candidates("clean_up")
+	var c := s.jobs.templates.candidates("clean_up")
 	t.check(not c.is_empty(), "a grubby bathroom: a clean-up job fits")
 	var key := s.jobs.draw("clean_up", c[0])
 	var wallet := s.park.money.wallet

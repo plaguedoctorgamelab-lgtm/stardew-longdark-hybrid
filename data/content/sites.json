@@ -375,6 +375,7 @@
   },
   {
    "id": "cedar_knob",
+   "waits": "spot_done:cedar_radio",
    "name": "landmark_cedar_knob",
    "structure": "cedar_knob",
    "landmark": "cedar_knob",
@@ -428,6 +429,7 @@
   },
   {
    "id": "hollowpine_halt",
+   "waits": "job_active:open_hollowpine_halt or job_done:open_hollowpine_halt",
    "name": "landmark_hollowpine_halt",
    "structure": "hollowpine_halt",
    "landmark": "hollowpine_halt",

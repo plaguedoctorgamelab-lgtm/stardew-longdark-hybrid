@@ -201,9 +201,13 @@ func test_the_halt_opens_the_northern_line(t: TestCase) -> void:
 	_done(s, "rg_fire_road")
 	s.sites.sites_found["hollowpine_halt"] = true
 	s.jobs.update(true)
-	# Site Jobs Rework (#170): the Halt's job comes as soon as it's found; its
-	# railcar step waits for the other four sites' pieces.
-	t.check(s.jobs.known.has("open_hollowpine_halt"), "found: the Halt's job")
+	# M3 (Mark, 25 Dec): found, its job still waits for the other four sites.
+	t.check(not s.jobs.known.has("open_hollowpine_halt"), "found: not yet")
+	for id: String in SITES:
+		if id != "hollowpine_halt":
+			s.sites.sites_open[id] = true
+	s.jobs.update(true)
+	t.check(s.jobs.known.has("open_hollowpine_halt"), "the other four open: the Halt's job")
 	t.check(not s.regions.is_open("northern_line"), "the line not open yet")
 	var g := Vector2i(s.jobs.spot_tile("rail_gate"))
 	t.check(s.world.is_solid(g), "the Rail Gate shuts the railbed")
@@ -227,6 +231,7 @@ func test_the_station_road_gate_is_one_way(t: TestCase) -> void:
 	TestCase.put(s, s.jobs.spot_pos("station_road_gate") + Vector2(1.2, 0))
 	t.equal(s.jobs.work_spot("station_road_gate"), "", "from the meadows: bolted on the other side")
 	t.check(not s.jobs.spots_done.has("station_road_gate"), "still shut")
+	s.sites.sites_open["hollowpine_halt"] = true   # the bolt waits for the last place (M3)
 	TestCase.put(s, s.jobs.spot_pos("station_road_gate") + Vector2(-1.2, 0))
 	s.jobs.work_spot("station_road_gate")
 	t.check(s.jobs.spots_done.has("station_road_gate"), "from the woods: it opens")

@@ -93,7 +93,7 @@ func test_the_cart_to_fix_has_an_arrow(t: TestCase) -> void:
 	s.jobs.update(true)
 	var at := s.jobs.spot_pos("cart_fix")
 	var marked := false
-	for m: Dictionary in s.jobs.clear_marks():
+	for m: Dictionary in s.jobs.pages.clear_marks():
 		if (m["pos"] as Vector2).distance_to(at) < 1.0:
 			marked = true
 	t.check(s.jobs.spot_shown("cart_fix"), "the broken cart is on the ground")

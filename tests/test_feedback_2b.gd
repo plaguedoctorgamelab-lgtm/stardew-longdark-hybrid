@@ -188,7 +188,7 @@ func test_next_step_for_a_found_site(t: TestCase) -> void:
 	s.sites.sites_found["static_tower"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("open_tower"), "finding the tower adds its job")
-	var i := s.jobs.next_step("open_tower")
+	var i := s.jobs.pages.next_step("open_tower")
 	t.check(s.jobs.def("open_tower")["steps"][i]["kind"] in ["pack", "map"], "the next thing is packing or mapping it")
 
 

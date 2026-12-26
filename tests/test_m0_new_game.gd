@@ -145,7 +145,7 @@ func test_a_locked_catalog_names_todays_job(t: TestCase) -> void:
 	var job := s.content.text("jn_fd_storm")
 	t.check(said.size() == 1 and said[0].contains(job), "the locked catalog names %s: %s" % [job, said])
 	t.check(said.size() == 1 and not said[0].to_lower().contains("shipshape"), "and not the retired first job")
-	t.check(s.jobs.catalog_lock("planks") == "" or s.content.text("jt_lock_" + s.jobs.catalog_lock("planks")).to_lower().find("shipshape") < 0, "the job card's lock line doesn't name it either")
+	t.check(s.jobs.step_checks.catalog_lock("planks") == "" or s.content.text("jt_lock_" + s.jobs.step_checks.catalog_lock("planks")).to_lower().find("shipshape") < 0, "the job card's lock line doesn't name it either")
 
 
 ## The new-game smoke test: from the title, in both ways to play, through the

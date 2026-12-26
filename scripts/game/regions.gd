@@ -152,7 +152,8 @@ func open_due() -> void:
 			_irons_note()
 		# What it hints at beyond: one site in each region it leads to.
 		for lm: String in r["hints"]:
-			s().actions.do({"kind": "rumor", "landmark": lm}, {})
+			if s().actions.do({"kind": "rumor", "landmark": lm}, {}) != "":
+				s().tell(_t("rg_new_mark"))
 		changed.emit()
 
 
@@ -568,12 +569,38 @@ func report_in() -> String:
 	return text
 
 
+## The other sites in a site's region: [how many are open, how many there are].
+func rest_of(site: String) -> Array[int]:
+	var home := str(content.row("sites", site)["region"])
+	var out: Array[int] = [0, 0]
+	for r: Dictionary in content.rows("sites"):
+		if str(r["id"]) != site and str(r.get("region", "")) == home:
+			out[1] += 1
+			if s().sites.sites_open.has(str(r["id"])):
+				out[0] += 1
+	return out
+
+
+## Whether every other site in a site's region is open (a region's last place
+## waits for them: M3, Mark 25 Dec).
+func rest_open(site: String) -> bool:
+	var n := rest_of(site)
+	return n[0] == n[1]
+
+
 func _read_notice(id: String) -> void:
 	var g := s()
 	var r := row(id)
 	var job := str(r.get("job", ""))
 	var jr := content.row("jobs", job)
 	var parts := PackedStringArray([_t("rg_notice")])
+	# The region's last place: its note would name the others, so until its
+	# job comes the notice says only what it waits for.
+	if not jr.is_empty() and not g.jobs.known.has(job) and str(jr["appears"]).contains("region_rest_open:") and not rest_open(id):
+		var n := rest_of(id)
+		parts.append(_t("rg_notice_waits", {"n": n[0], "of": n[1]}))
+		g.show_note("\n\n".join(parts))
+		return
 	if not jr.is_empty():
 		parts.append(_t(str(jr["note"])))
 	if g.sites.sites_open.has(id):
@@ -852,6 +879,7 @@ func from_dict(d: Dictionary) -> void:
 ## owner registers its own; GameSession only asks each to).
 func register_conditions(c: Conditions) -> void:
 	c.register("region_open", "regions", func(a: String) -> bool: return is_open(a))
+	c.register("region_rest_open", "regions", func(a: String) -> bool: return rest_open(a))
 
 
 func register_answers() -> void:

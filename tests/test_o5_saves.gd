@@ -356,3 +356,20 @@ func test_the_step_reads_the_bridge_and_the_rail_gate(t: TestCase) -> void:
 			s.jobs.add("mend_bridge", "given")
 			s.jobs.update(true)
 			t.check(s.jobs.is_done("mend_bridge"), "its job, when it comes, is done")
+
+
+## A damaged save from an older version names its missing part, before the
+## upgrade steps read from it (26 Dec: the step to version 5 fell over).
+func test_a_damaged_older_save_names_its_part(t: TestCase) -> void:
+	var path := "user://test_saves/o5_damaged_old.json"
+	DirAccess.make_dir_recursive_absolute("user://test_saves")
+	for part: String in SaveSystem.STEP_PARTS:
+		var d: Dictionary = JSON.parse_string(JSON.stringify(TestCase.new_session().to_dict()))
+		d["version"] = 4
+		d.erase(part)
+		var f := FileAccess.open(path, FileAccess.WRITE)   # as it is: write() would stamp today's version
+		f.store_string(JSON.stringify(d))
+		f.close()
+		var got := SaveSystem.read(path)
+		t.equal([got["ok"], got["error"], got["missing"]], [false, "msg_save_missing", part], part + ": named")
+	DirAccess.remove_absolute(path)

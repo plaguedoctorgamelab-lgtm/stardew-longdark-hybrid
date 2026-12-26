@@ -208,7 +208,7 @@ func _update_note(delta: float) -> void:
 		_done_time -= delta
 		_note.visible = true
 		return
-	var k := jb.shown_job()
+	var k := jb.pages.shown_job()
 	if _key != "" and k != _key and jb.is_done(_key):
 		# The job just finished: "Done!" briefly.
 		_step.text = c.text("jt_pinned_done")
@@ -221,16 +221,16 @@ func _update_note(delta: float) -> void:
 		_note.visible = true
 		_icon.texture = Art.texture(jb.type_row(k)["icon"])
 		_say_name(str(d["name"]))
-		var i := jb.next_step(k)
+		var i := jb.pages.next_step(k)
 		var step := ""
 		if i >= 0:
 			step = jb.step_label(k, i)
-			var ck := jb.check(k, i)
+			var ck := jb.step_checks.check(k, i)
 			if int(ck["total"]) > 1:
 				step += "  " + c.text("jt_count", {"done": ck["n"], "total": ck["total"]})
 		_step.text = step
 		return
-	var n := jb.active_count()
+	var n := jb.pages.active_count()
 	_icon.texture = Art.texture("job_kind_note")
 	if n > 0:
 		_note.visible = true

@@ -353,7 +353,7 @@ func test_x_on_the_map_marker_maps_each_new_site(t: TestCase) -> void:
 			for k in steps.size():
 				if str(steps[k]["kind"]) == "map":
 					i = k
-			TestCase.put(s, s.jobs.step_pos(job, i))
+			TestCase.put(s, s.jobs.pages.step_pos(job, i))
 			s.hands.interact()
 			var lm := str(s.content.row("sites", id)["landmark"])
 			t.check(s.map.is_landmark_mapped(lm), "%s (%s): X on the map marker maps it" % [id, "rainy night" if night else "day"])

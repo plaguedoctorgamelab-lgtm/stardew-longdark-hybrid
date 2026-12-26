@@ -9,10 +9,10 @@ func test_things_to_bring_say_where_they_are(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("open_cabin", "given")
 	var station := s.content.text(s.content.row("structures", "ranger_station")["name"])
-	t.equal(s.jobs.where_to_get("open_cabin", "shovel"), s.content.text("where_chest", {"place": station}), "the shovel is in the station's chest")
+	t.equal(s.jobs.step_checks.where_to_get("open_cabin", "shovel"), s.content.text("where_chest", {"place": station}), "the shovel is in the station's chest")
 	var tower := s.content.text(s.content.row("structures", "static_tower")["name"])
-	t.check(not s.jobs.where_to_get("open_cabin", "planks").contains(tower), "never a chest in a building still locked")
-	t.check(s.jobs.where_to_get("open_cabin", "radio_valve").contains(s.content.text("jt_lock_catalog")), "a catalog thing says what it waits for")
+	t.check(not s.jobs.step_checks.where_to_get("open_cabin", "planks").contains(tower), "never a chest in a building still locked")
+	t.check(s.jobs.step_checks.where_to_get("open_cabin", "radio_valve").contains(s.content.text("jt_lock_catalog")), "a catalog thing says what it waits for")
 
 
 ## Sites with no building are opened at their post or cairn: before 0.4.10

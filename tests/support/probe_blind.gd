@@ -23,7 +23,7 @@ func _initialize() -> void:
 	print("job known: ", s.jobs.known.get("open_bird_blind"))
 	var j: Dictionary = s.jobs.def("open_bird_blind")
 	for i in (j["steps"] as Array).size():
-		print("  card ", j["steps"][i]["kind"], ": ", s.jobs.check("open_bird_blind", i))
+		print("  card ", j["steps"][i]["kind"], ": ", s.jobs.step_checks.check("open_bird_blind", i))
 	print("site_ready: ", s.sites.site_ready("bird_blind"), "  open: ", s.sites.sites_open.has("bird_blind"))
 	for st: String in ["find", "map", "reach", "repair", "sign", "settle"]:
 		print("  site step ", st, ": ", s.sites.site_step_done("bird_blind", st))

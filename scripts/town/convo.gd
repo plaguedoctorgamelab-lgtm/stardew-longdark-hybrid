@@ -176,7 +176,7 @@ func report_step(p: String) -> Dictionary:
 			var stp: Dictionary = steps[i]
 			if str(stp["kind"]) != "talk_to" or str(stp.get("person", "")) != p or stp.has("topic"):
 				continue
-			if bool(g.jobs.check(k, i)["done"]) or (not g.jobs._earlier_done(k, i) and not g.jobs._any_order_ok(g.jobs.def(k), i)):
+			if bool(g.jobs.step_checks.check(k, i)["done"]) or (not g.jobs._earlier_done(k, i) and not g.jobs._any_order_ok(g.jobs.def(k), i)):
 				continue
 			return {"key": k, "i": i}
 	return {}

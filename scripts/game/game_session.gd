@@ -565,6 +565,8 @@ func _after_load() -> void:
 		festivals.end_active()
 	place.settle()
 	weather.check_change(clock.minute)
+	jobs.rewards.return_lost()
+	_say_if(vehicles.come_down())
 	_announce()
 
 
@@ -1126,6 +1128,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	camping.put_out()
 	land._regrow_trees()
 	finds._apply_seasons()
+	wellbeing.add_morning_line(vehicles.come_down())
 	weather.check_change(clock.minute)
 	park.start_day()
 	jobs.morning(clock.day == 1)

@@ -198,7 +198,7 @@ func read_box() -> String:
 	for c: Dictionary in got:
 		texts.append(str(c["text"]))
 	var text := "\n\n".join(texts)
-	box_offer = got.any(func(c: Dictionary) -> bool: return bool(c["asks"]) and not g.jobs.card_template(c).is_empty())
+	box_offer = got.any(func(c: Dictionary) -> bool: return bool(c["asks"]) and not g.jobs.templates.card_template(c).is_empty())
 	g.show_note(text)
 	return text
 
@@ -210,7 +210,7 @@ func offer_pins() -> bool:
 	var offered := 0
 	for i in range(g.park.office.cards.size() - 1, -1, -1):
 		var c: Dictionary = g.park.office.cards[i]
-		if bool(c["asks"]) and not bool(c.get("taken", false)) and bool(c["read"]) and not g.jobs.card_template(c).is_empty() and offered < tuning.integer("jobs.cards_offer_most"):
+		if bool(c["asks"]) and not bool(c.get("taken", false)) and bool(c["read"]) and not g.jobs.templates.card_template(c).is_empty() and offered < tuning.integer("jobs.cards_offer_most"):
 			opts.append({"id": str(i), "label": content.text("ui_box_pin", {"text": c["text"]})})
 			offered += 1
 	if opts.is_empty():
@@ -307,7 +307,7 @@ func place_park_thing() -> bool:
 		return false
 	if not g.backpack.remove(item, 1):
 		return false
-	var said := g.jobs.placed_feedback(t, id)
+	var said := g.jobs.pages.placed_feedback(t, id)
 	g.park.put_thing(t, id)
 	g.land_changed_at(t)
 	g.tell(content.text("msg_thing_placed", {"name": content.item_name(item).to_lower()}))

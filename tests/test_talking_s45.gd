@@ -104,7 +104,7 @@ func _play(s: GameSession, key: String) -> void:
 		match str(stp["kind"]):
 			"give_to":
 				s.backpack.add(str(stp["item"]), int(stp.get("n", 1)))
-				var want := s.jobs.wants(str(stp["person"]), str(stp["item"]))
+				var want := s.jobs.pages.wants(str(stp["person"]), str(stp["item"]))
 				if not want.is_empty():
 					s.talking._hand_over(str(stp["person"]), str(stp["item"]), want)
 			"talk_to":
@@ -219,7 +219,7 @@ func _play_vane(s: GameSession) -> void:
 	if s.favors.lost.has("lyle_weathervane"):
 		s.favors.pick_lost("lyle_weathervane")
 	s.jobs.update(true)
-	var want := s.jobs.wants("lyle", "weathervane")
+	var want := s.jobs.pages.wants("lyle", "weathervane")
 	s.talking._hand_over("lyle", "weathervane", want)
 	s.jobs.update(true)
 

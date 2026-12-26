@@ -47,6 +47,7 @@
   "romancing": "life: romancing this person (flirting back with Hester, or dating)",
   "heart_flag": "life: a flag a heart event opened",
   "festival_day": "festivals: today is a festival's day",
-  "region_open": "regions: the player has opened this region"
+  "region_open": "regions: the player has opened this region",
+  "region_rest_open": "regions: every other site in this site's region is open"
  }
 }

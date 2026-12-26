@@ -2719,7 +2719,8 @@
     {
      "kind": "join_trail",
      "label": "js_join_charcoal_kiln",
-     "site": "charcoal_kiln"
+     "site": "charcoal_kiln",
+     "link": "hw_kiln_track"
     },
     {
      "kind": "sign",
@@ -2728,6 +2729,10 @@
     }
    ],
    "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "cedar_knob"
+    },
     {
      "kind": "money",
      "n": 120
@@ -2784,7 +2789,8 @@
     {
      "kind": "join_trail",
      "label": "js_join_cedar_knob",
-     "site": "cedar_knob"
+     "site": "cedar_knob",
+     "link": "hw_kiln_track"
     },
     {
      "kind": "sign",
@@ -2793,6 +2799,14 @@
     }
    ],
    "rewards": [
+    {
+     "kind": "sight",
+     "landmark": "sap_camp"
+    },
+    {
+     "kind": "sight",
+     "landmark": "star_tarn"
+    },
     {
      "kind": "things",
      "items": {
@@ -2863,6 +2877,10 @@
    ],
    "rewards": [
     {
+     "kind": "rumor",
+     "landmark": "hollowpine_halt"
+    },
+    {
      "kind": "things",
      "items": {
       "pump_lever": 1
@@ -2918,6 +2936,10 @@
    ],
    "rewards": [
     {
+     "kind": "rumor",
+     "landmark": "hollowpine_halt"
+    },
+    {
      "kind": "things",
      "items": {
       "lamp_glass": 1
@@ -2948,7 +2970,7 @@
    "name": "jn_open_hollowpine_halt",
    "note": "jnote_open_hollowpine_halt",
    "size": "large",
-   "appears": "start_done and site_found:hollowpine_halt",
+   "appears": "start_done and site_found:hollowpine_halt and region_rest_open:hollowpine_halt",
    "steps": [
     {
      "kind": "map",

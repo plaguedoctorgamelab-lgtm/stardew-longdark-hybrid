@@ -26,6 +26,9 @@ var order: Array[String] = []       # keys, in the order they were added
 var spots_done: Dictionary = {}     # spot id -> true
 var unlocks: Dictionary = {}        # unlock id -> true: catalog, catalog_bench ...
 var rewards: JobRewards              # what finishing one gives
+var step_checks: JobSteps            # whether a step is done
+var templates: JobTemplates          # where the template ones fit
+var pages: JobPages                  # what the screens read
 var travel_open: Dictionary = {}    # travel place id -> true
 var seen_landmarks: Dictionary = {} # landmark id -> true: come within finding distance
 var noticed_seen: Dictionary = {}   # noticeable id -> true
@@ -54,6 +57,9 @@ var auto_take: bool = false         # tests: offers are taken as they come, as b
 func _init(session: GameSession) -> void:
 	_s = weakref(session)
 	rewards = JobRewards.new(session)
+	step_checks = JobSteps.new(session)
+	templates = JobTemplates.new(session)
+	pages = JobPages.new(session)
 	var c := session.content
 	for r: Dictionary in c.rows("jobs") + c.rows("spoiler_jobs") + c.rows("town_favors") + c.rows("creature_jobs"):
 		_rows[r["id"]] = r
@@ -360,7 +366,7 @@ func _take_base(key: String) -> void:
 	for i in (d["steps"] as Array).size():
 		var stp: Dictionary = d["steps"][i]
 		if stp["kind"] == "place" and bool(stp.get("more_than_now", false)):
-			st["base"][str(i)] = _count_placed(key, stp)
+			st["base"][str(i)] = step_checks._count_placed(key, stp)
 
 
 func is_active(key: String) -> bool:
@@ -388,8 +394,8 @@ func register_conditions(c: Conditions) -> void:
 	# "step_open:job,i": the job is on the clipboard and step i isn't done.
 	c.register("step_open", "jobs", func(a: String) -> bool:
 		var parts := a.split(",")
-		return parts.size() == 2 and is_active(parts[0]) and not bool(check(parts[0], int(parts[1]))["done"]))
-	c.register("rain_recent", "jobs", func(_a: String) -> bool: return int(s().facts.value("rain_day", -99)) >= s().clock.absolute_day() - 1)
+		return parts.size() == 2 and is_active(parts[0]) and not bool(step_checks.check(parts[0], int(parts[1]))["done"]))
+	c.register("rain_recent", "jobs", func(_a: String) -> bool: return s().facts.has("rain_day") and int(s().facts.value("rain_day")) >= s().clock.absolute_day() - 1)
 	c.register("scouts_camped", "jobs", func(_a: String) -> bool: return not _scout_party().is_empty())
 	c.register("site_open_any_building", "jobs", func(_a: String) -> bool: return not _open_buildings().is_empty())
 	# The opening is over: the gate survey (or the tests' old first job).
@@ -440,21 +446,21 @@ func _scout_party() -> Dictionary:
 func _where(key: String, at: String) -> Vector2:
 	var g := s()
 	if at.begins_with("spot:"):
-		return spot_pos(at.substr(5))
+		return spot_pos(at.trim_prefix("spot:"))
 	if at.begins_with("spawn:"):
-		return g.world.spawn(at.substr(6))
+		return g.world.spawn(at.trim_prefix("spawn:"))
 	if at.begins_with("place:"):
-		var pl := at.substr(6)
+		var pl := at.trim_prefix("place:")
 		if pl != "gate" and not g.content.has("sites", pl):
 			return Vector2.INF
 		return g.park.place_spot(pl)
 	if at.begins_with("pad:"):
-		return g.park.pad_center(at.substr(4))
+		return g.park.pad_center(at.trim_prefix("pad:"))
 	if at.begins_with("point_xy:"):
-		var xy := at.substr(9).split(",")
+		var xy := at.trim_prefix("point_xy:").split(",")
 		return Vector2(float(xy[0]) + 0.5, float(xy[1]) + 0.5)
 	if at.begins_with("point:"):
-		return _point(at.substr(6), 0)
+		return _point(at.trim_prefix("point:"), 0)
 	if at == "scout_camp":
 		if known.has(key) and (known[key]["blanks"] as Dictionary).has("camp_x"):
 			return Vector2(float(known[key]["blanks"]["camp_x"]), float(known[key]["blanks"]["camp_y"]))
@@ -623,6 +629,10 @@ func work_spot(id: String) -> String:
 			and (g.place.park_pos() - spot_pos(id)).dot(Vector2(float(r["from_side"][0]), float(r["from_side"][1]))) <= 0.0:
 		g.tell(_t("hw_gate_other_side"))
 		return ""
+	# Not yet: it waits for something, and says so (the last place's key).
+	if r.has("waits") and not g.conditions.test(str(r["waits"])):
+		g.tell(_t(str(r["waits_text"])))
+		return ""
 	var needs: Dictionary = r.get("needs", {})
 	# Say everything it takes and what's short, not just the first thing
 	# missing (tracker #69: the sawmill took its things without a word).
@@ -731,7 +741,7 @@ func event(kind: String, data: Dictionary) -> void:
 			# what Bev said only counts once Bev has said it.
 			if str(d["type"]) == "townsfolk" and not _earlier_done(k, i) and not _any_order_ok(d, i):
 				continue
-			if str(d["type"]) == "townsfolk" and bool(check(k, i)["done"]):
+			if str(d["type"]) == "townsfolk" and bool(step_checks.check(k, i)["done"]):
 				continue
 			var key := str(i)
 			if kind == "clean" and data.has("pad"):
@@ -805,458 +815,9 @@ func _any_order_ok(d: Dictionary, i: int) -> bool:
 
 func _earlier_done(key: String, i: int) -> bool:
 	for j in i:
-		if not bool(check(key, j)["done"]):
+		if not bool(step_checks.check(key, j)["done"]):
 			return false
 	return true
-
-
-# --- the step checks -------------------------------------------------------------------
-
-## A step as it stands: {done, n, total}. n and total are given for steps
-## with a count (0 and 0 otherwise).
-func check(key: String, i: int) -> Dictionary:
-	var st: Dictionary = known[key]
-	var d := def(key)
-	var stp: Dictionary = d["steps"][i]
-	var kind := str(stp["kind"])
-	if (st["steps_done"] as Dictionary).has(str(i)):
-		return {"done": true, "n": 0, "total": 0}
-	var g := s()
-	# Phase 5b: a creature job's steps go in order, and read the creatures.
-	if Creatures.STEP_KINDS.has(kind):
-		var cr := g.creatures.step_check(stp)
-		cr["done"] = bool(cr["done"]) and _earlier_done(key, i)
-		return cr
-	match kind:
-		"pack":
-			var need := needs(key)
-			for it: String in need:
-				if g.crafting.have(it) < int(need[it]):
-					return {"done": _others_done(key, i), "n": 0, "total": 0}
-			return {"done": true, "n": 0, "total": 0}
-		"go_to":
-			return _check_go_to(key, i, stp)
-		"find":
-			if stp.has("site"):
-				return {"done": g.sites.sites_found.has(stp["site"]), "n": 0, "total": 0}
-			return {"done": seen_landmarks.has(stp["landmark"]), "n": 0, "total": 0}
-		"map":
-			var lm := str(stp.get("landmark", ""))
-			if stp.has("site"):
-				lm = str(g.content.row("sites", stp["site"])["landmark"])
-			return {"done": g.map.is_landmark_mapped(lm), "n": 0, "total": 0}
-		"read":
-			return {"done": g.notes_read.has(stp["note"]), "n": 0, "total": 0}
-		"talk_to":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
-		"clear":
-			return _check_clear(stp)
-		"dig":
-			return _check_dig(stp)
-		"join_trail":
-			return {"done": joined(key, stp), "n": 0, "total": 0}
-		"repair":
-			if stp.has("spot"):
-				# Site Jobs Rework: the railcar's step counts the pieces at hand.
-				var sr := spot_row(str(stp["spot"]))
-				if bool(sr.get("count_needs", false)) and not spots_done.has(stp["spot"]):
-					var have := 0
-					var need: Dictionary = sr.get("needs", {})
-					for it: String in need:
-						if g.sites.owned_anywhere(it) >= int(need[it]):
-							have += 1
-					return {"done": false, "n": have, "total": need.size()}
-				return {"done": spots_done.has(stp["spot"]), "n": 0, "total": 0}
-			var sid := str(stp["structure"])
-			var parts := g.content.row("structures", sid)["repair_steps"] as Array
-			var done := 0
-			for rs: Dictionary in parts:
-				if g.structures.step_done(sid, rs["id"]):
-					done += 1
-			return {"done": g.structures.is_open(sid), "n": done, "total": parts.size()}
-		"sign":
-			return _check_sign(key, stp)
-		"place":
-			var have := _count_placed(key, stp) - int(st["base"].get(str(i), 0))
-			var want := int(stp["n"])
-			return {"done": have >= want, "n": clampi(have, 0, want), "total": want if want > 1 else 0}
-		"deliver":
-			if stp.has("spot"):
-				return {"done": spots_done.has(stp["spot"]), "n": 0, "total": 0}
-			return _check_deliver(stp)
-		"clean":
-			if stp.has("spots"):
-				var n := 0
-				for sp: String in stp["spots"]:
-					if spots_done.has(sp):
-						n += 1
-				var tot := (stp["spots"] as Array).size()
-				return {"done": n >= tot, "n": n, "total": tot if tot > 1 else 0}
-			return _check_clean(key, i, stp)
-		"empty":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0 and not g.park.cans_need_emptying(str(stp["place"])), "n": 0, "total": 0}
-		# Gate Campground: the woodpile filled, the ash cleared.
-		"stock_woodpile":
-			var most := g.tuning.integer("gate_camp.wood_most")
-			return {"done": g.gate_camp.wood >= most, "n": g.gate_camp.wood, "total": most}
-		"clear_ash":
-			return {"done": not g.gate_camp.ash, "n": 0, "total": 0}
-		"pick_up":
-			var n := int(st["counts"].get(str(i), 0))
-			var want := int(stp["n"])
-			return {"done": n >= want, "n": mini(n, want), "total": want if want > 1 else 0}
-		"shoo":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0 or g.park.badger_at(str(stp["place"])) < 0, "n": 0, "total": 0}
-		"survey":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
-		"light":
-			# Hollowpine Halt: one building's stove.
-			if stp.has("structure"):
-				return {"done": int(st["counts"].get(str(i) + ":" + str(stp["structure"]), 0)) > 0, "n": 0, "total": 0}
-			var bs := _open_buildings()
-			var n := 0
-			for b in bs:
-				if int(st["counts"].get(str(i) + ":" + b, 0)) > 0:
-					n += 1
-			return {"done": n >= bs.size() and not bs.is_empty(), "n": n, "total": bs.size() if bs.size() > 1 else 0}
-		"open":
-			return {"done": g.sites.sites_open.has(stp["site"]), "n": 0, "total": 0}
-		"settle":
-			return {"done": g.sites.site_step_done(str(stp["site"]), "settle"), "n": 0, "total": 0}
-		"give_to":
-			var n := int(st["counts"].get(str(i), 0))
-			var want := int(stp["n"])
-			return {"done": n >= want, "n": mini(n, want), "total": want if want > 1 else 0}
-		"collect":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
-		"help":
-			var m := int(st["counts"].get(str(i), 0))
-			var want := int(stp["minutes"])
-			return {"done": m >= want, "n": mini(m, want), "total": want}
-		"find_thing":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0 or g.backpack.count(str(stp["item"])) > 0, "n": 0, "total": 0}
-		"spend", "trip":
-			return {"done": int(st["counts"].get(str(i), 0)) > 0, "n": 0, "total": 0}
-		# First Days: the park named; a person met.
-		"named":
-			return {"done": g.first.park_name != "", "n": 0, "total": 0}
-		"meet":
-			return {"done": g.town.met.has(str(stp["person"])), "n": 0, "total": 0}
-	return {"done": false, "n": 0, "total": 0}
-
-
-func _others_done(key: String, i: int) -> bool:
-	var d := def(key)
-	for j in (d["steps"] as Array).size():
-		if j == i or str(d["steps"][j]["kind"]) == "open":
-			continue
-		if not bool(check(key, j)["done"]):
-			return false
-	return true
-
-
-func _check_go_to(key: String, i: int, stp: Dictionary) -> Dictionary:
-	var g := s()
-	var st: Dictionary = known[key]
-	if str(stp["at"]) == "open_buildings":
-		var bs := _open_buildings()
-		var n := 0
-		for b in bs:
-			if int(st["counts"].get(str(i) + ":" + b, 0)) > 0:
-				n += 1
-			elif g.place.building() == b or (not g.place.in_building() and g.place.park_pos().distance_to(g.door_front(b)) <= float(stp["r"])):
-				st["counts"][str(i) + ":" + b] = 1
-				n += 1
-		return {"done": n >= bs.size() and not bs.is_empty(), "n": n, "total": bs.size() if bs.size() > 1 else 0}
-	if g.place.in_building():
-		return {"done": false, "n": 0, "total": 0}
-	var at := _where(key, str(stp["at"]))
-	if at == Vector2.INF or g.place.park_pos().distance_to(at) > float(stp["r"]):
-		return {"done": false, "n": 0, "total": 0}
-	if stp.has("window"):
-		var w: Array = stp["window"]
-		if g.clock.minute < int(w[0]) or g.clock.minute > int(w[1]):
-			return {"done": false, "n": 0, "total": 0}
-	if stp.has("weather") and g.current_weather() != str(stp["weather"]):
-		return {"done": false, "n": 0, "total": 0}
-	if bool(stp.get("fresh_day", false)) and g.clock.absolute_day() <= int(st["day"]):
-		return {"done": false, "n": 0, "total": 0}
-	return {"done": true, "n": 0, "total": 0}
-
-
-func _clear_targets(stp: Dictionary) -> Dictionary:
-	# {"tiles": [obstacle tiles to clear], "spots": [spot ids]}
-	var tiles: Array[Vector2i] = []
-	if stp.has("points"):
-		# One named set of points, or several (trunks and the brush beside them).
-		var names: Array = stp["points"] if stp["points"] is Array else [stp["points"]]
-		for nm: Variant in names:
-			var pts: Variant = (s().world.meta.get("trail_job_points", {}) as Dictionary).get(str(nm), [])
-			if pts is Array and (pts as Array).size() > 0:
-				if (pts as Array)[0] is Array:
-					for p: Array in pts:
-						tiles.append(Vector2i(int(p[0]), int(p[1])))
-				else:
-					tiles.append(Vector2i(int(pts[0]), int(pts[1])))
-	if stp.has("gap_brush"):
-		var gp := gap(str(stp["gap_brush"]))
-		for p: Array in gp.get("tiles", []):
-			var t := Vector2i(int(p[0]), int(p[1]))
-			if s().world.object_at(t) == "brush":
-				tiles.append(t)
-	return {"tiles": tiles, "spots": stp.get("spots", [])}
-
-
-func _check_clear(stp: Dictionary) -> Dictionary:
-	var g := s()
-	var tg := _clear_targets(stp)
-	var n := 0
-	var tot := 0
-	for t: Vector2i in tg["tiles"]:
-		tot += 1
-		if g.land.cleared.has(t) or g.land.obstacle_at(t).is_empty():
-			n += 1
-	for sp: String in tg["spots"]:
-		tot += 1
-		if spots_done.has(sp):
-			n += 1
-	return {"done": n >= tot, "n": n, "total": tot if tot > 1 else 0}
-
-
-## A gap is dug when trail joins its two ends; its count is the tiles of its
-## line that are trail.
-func _check_dig(stp: Dictionary) -> Dictionary:
-	var g := s()
-	if stp.has("diggings"):
-		var place := str(stp["diggings"])
-		for t: Vector2i in g.park.diggings:
-			if g.park.place_of(Vector2(t)) == place:
-				return {"done": false, "n": 0, "total": 0}
-		return {"done": true, "n": 0, "total": 0}
-	var gp := gap(str(stp["gap"]))
-	if gp.is_empty():
-		return {"done": false, "n": 0, "total": 0}
-	var grounds: Array = g.tuning.value("sites.reach_grounds")
-	var n := 0
-	var tiles: Array = gp["tiles"]
-	for p: Array in tiles:
-		if grounds.has(g.world.ground_at(Vector2i(int(p[0]), int(p[1])))):
-			n += 1
-	var a := Vector2i(int(gp["a"][0]), int(gp["a"][1]))
-	var b := Vector2i(int(gp["b"][0]), int(gp["b"][1]))
-	var done := g.sites.trail_joins(a, b, 6)
-	return {"done": done, "n": n if not done else tiles.size(), "total": tiles.size()}
-
-
-## Whether a join_trail step's two ends are joined by trail.
-func joined(key: String, stp: Dictionary) -> bool:
-	var g := s()
-	var to := Vector2.INF
-	var to_site := ""
-	if stp.has("site"):
-		to_site = str(stp["site"])
-	elif stp.has("point"):
-		to = _point(str(stp["point"]), 0)
-	if not stp.has("from_site") and not stp.has("from_point"):
-		return to_site != "" and g.sites.site_reached(to_site)
-	var from := Vector2.INF
-	if stp.has("from_site"):
-		from = g.sites.site_door(str(stp["from_site"]))
-	else:
-		from = _point(str(stp["from_point"]), 0)
-	if to_site != "":
-		to = g.sites.site_door(to_site)
-	if from == Vector2.INF or to == Vector2.INF:
-		return false
-	return g.sites.trail_reach_near(from, to, g.tuning.integer("sites.spot_reach_tiles"))
-
-
-func _check_sign(key: String, stp: Dictionary) -> Dictionary:
-	var g := s()
-	if stp.has("site"):
-		return {"done": g.sites.site_signed(str(stp["site"])), "n": 0, "total": 0}
-	var at := _where(key, str(stp["at"]))
-	if at == Vector2.INF:
-		return {"done": false, "n": 0, "total": 0}
-	var places: Array = stp.get("places", [])
-	var n := 0
-	for pl: String in places:
-		for t: Vector2i in g.signs.placed:
-			# Measured from the tile's middle, with half a tile to spare, as
-			# for things put down (tracker #29).
-			if str(g.signs.placed[t]["item"]) != "trail_sign" or (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) > float(stp["r"]) + 0.5:
-				continue
-			if pl == "any" or str(g.signs.placed[t]["place"]) == pl:
-				n += 1
-				break
-	return {"done": n >= places.size(), "n": n, "total": places.size() if places.size() > 1 else 0}
-
-
-func _count_placed(key: String, stp: Dictionary) -> int:
-	var g := s()
-	var at := _where(key, str(stp["at"]))
-	if at == Vector2.INF:
-		return 0
-	var r := float(stp["r"])
-	var thing := str(stp["thing"])
-	var n := 0
-	for t: Vector2i in g.park.things:
-		if str(g.park.things[t]["id"]) == thing and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) <= r + 0.5:
-			n += 1
-	for t: Vector2i in g.signs.placed:
-		if str(g.signs.placed[t]["item"]) == thing and (Vector2(t) + Vector2(0.5, 0.5)).distance_to(at) <= r + 0.5:
-			n += 1
-	return n
-
-
-func _check_deliver(stp: Dictionary) -> Dictionary:
-	var g := s()
-	var chests: Array[String] = []
-	if str(stp["chest"]) == "open_buildings":
-		chests = _open_buildings()
-	else:
-		chests.append(str(stp["chest"]))
-	var items: Dictionary = stp["items"]
-	var n := 0
-	for c in chests:
-		if not g.structures.chests.has(c):
-			continue
-		var all := true
-		for it: String in items:
-			if (g.structures.chests[c] as Inventory).count(it) < int(items[it]):
-				all = false
-		if all:
-			n += 1
-	return {"done": n >= chests.size() and not chests.is_empty(), "n": n, "total": chests.size() if chests.size() > 1 else 0}
-
-
-func _check_clean(key: String, i: int, stp: Dictionary) -> Dictionary:
-	var g := s()
-	var st: Dictionary = known[key]
-	var pads: Array[String] = []
-	if str(stp["bathroom"]) == "all":
-		for p: String in g.park.built_pads("bathroom"):
-			pads.append(p)
-	else:
-		pads.append(str(stp["bathroom"]))
-	var n := 0
-	for p in pads:
-		if int(st["counts"].get(str(i) + ":" + p, 0)) > 0:
-			n += 1
-	return {"done": n >= pads.size(), "n": n, "total": pads.size() if pads.size() > 1 else 0}
-
-
-## Everything the steps still to do will need, with counts: {item: count}.
-## Tools once each; materials added up.
-func needs(key: String) -> Dictionary:
-	var g := s()
-	var d := def(key)
-	var need := {}
-	for i in (d["steps"] as Array).size():
-		var stp: Dictionary = d["steps"][i]
-		if str(stp["kind"]) == "pack":
-			for it: String in stp.get("items", {}):
-				need[it] = int(need.get(it, 0)) + int(stp["items"][it])
-			continue
-		if bool(check(key, i)["done"]):
-			continue
-		match str(stp["kind"]):
-			"repair":
-				if stp.has("spot"):
-					var r := spot_row(str(stp["spot"]))
-					if str(r.get("action", "")) in ["axe", "hammer"]:
-						need[r["action"]] = 1
-					for it: String in r.get("needs", {}):
-						need[it] = maxi(int(need.get(it, 0)), int(r["needs"][it]))
-				else:
-					var sid := str(stp["structure"])
-					for rs: Dictionary in g.content.row("structures", sid)["repair_steps"]:
-						if int(g.structures.progress[sid][rs["id"]]) > 0:
-							continue
-						for m: String in rs["materials"]:
-							need[m] = int(need.get(m, 0)) + int(rs["materials"][m])
-					need["hammer"] = 1
-			"dig", "join_trail":
-				need["shovel"] = 1
-			"clear":
-				var tg := _clear_targets(stp)
-				for t: Vector2i in tg["tiles"]:
-					var ob := g.land.obstacle_at(t)
-					if not ob.is_empty():
-						need[str(g.content.row("obstacles", ob["id"])["tool"])] = 1
-				for sp: String in tg["spots"]:
-					var r := spot_row(sp)
-					if not spots_done.has(sp) and str(r.get("action", "")) in ["axe", "hammer"]:
-						need[r["action"]] = 1
-				if stp.has("tool"):
-					need[stp["tool"]] = 1
-			"sign":
-				var c := check(key, i)
-				var missing := 1
-				if int(c["total"]) > 0:
-					missing = int(c["total"]) - int(c["n"])
-				need["trail_sign"] = int(need.get("trail_sign", 0)) + missing
-				need["hammer"] = 1
-			"place":
-				var c := check(key, i)
-				var want := int(stp["n"])
-				var have := int(c["n"]) if int(c["total"]) > 0 else 0
-				var item := str(stp["thing"])
-				need[item] = int(need.get(item, 0)) + want - have
-				if item == "cairn" or s().content.row("items", item).get("needs_tool", "") == "hammer":
-					need["hammer"] = 1
-			"deliver":
-				if stp.has("spot"):
-					for it: String in stp.get("items", {}):
-						need[it] = int(need.get(it, 0)) + int(stp["items"][it])
-				else:
-					# Typed, so a single chest doesn't throw (found by the Player Bot:
-					# the job card's "needs" stopped short at the wood box).
-					var chests: Array[String] = []
-					if str(stp["chest"]) == "open_buildings":
-						chests = _open_buildings()
-					else:
-						chests.append(str(stp["chest"]))
-					for it: String in stp["items"]:
-						var more := 0
-						for c: String in chests:
-							if g.structures.chests.has(c):
-								more += maxi(0, int(stp["items"][it]) - (g.structures.chests[c] as Inventory).count(it))
-						if more > 0:
-							need[it] = int(need.get(it, 0)) + more
-			"light":
-				# One building's stove burns one of the firewood already asked for.
-				if stp.has("structure"):
-					need["firewood"] = maxi(1, int(need.get("firewood", 0)))
-				else:
-					need["firewood"] = int(need.get("firewood", 0)) + maxi(1, _open_buildings().size())
-			"survey":
-				for it in ["map", "compass"]:
-					need[it] = 1
-	return need
-
-
-## Where to get something a job needs, in a few words, or "".
-func where_to_get(key: String, item: String) -> String:
-	var g := s()
-	var d := def(key)
-	for stp: Dictionary in d["steps"]:
-		if str(stp.get("from_spot", "")) != "" and str(stp.get("thing", "")) == item and not spots_done.has(str(stp["from_spot"])):
-			return _t("jt_where_spot")
-	var lock := catalog_lock(item)
-	if lock != "" and g.guide.where_to_get(item) == _t("where_order"):
-		return _t("jt_where_locked_catalog", {"what": _t("jt_lock_" + lock)})
-	return g.guide.where_to_get(item)
-
-
-## The unlock a catalog item waits for, or "" when it can be ordered.
-func catalog_lock(item: String) -> String:
-	if not unlocks.has("catalog"):
-		return "catalog"
-	for r: Dictionary in s().content.rows("catalog"):
-		if str(r.get("item", "")) == item and str(r.get("unlock", "")) != "" and not unlocks.has(str(r["unlock"]).trim_prefix("catalog_")) and not unlocks.has(str(r["unlock"])):
-			return str(r["unlock"]).trim_prefix("catalog_")
-	return ""
 
 
 # --- the tick ---------------------------------------------------------------------------
@@ -1500,17 +1061,18 @@ func _update_job(k: String) -> void:
 	for i in n_steps:
 		var stp: Dictionary = d["steps"][i]
 		var kind := str(stp["kind"])
-		var c := check(k, i)
+		var c := step_checks.check(k, i)
 		var was := (st["steps_done"] as Dictionary).has(str(i)) or (st["broken"] as Dictionary).has(str(i)) == false and (st.get("live", {}) as Dictionary).has(str(i))
 		var stays := _stays(kind)
 		var ok := bool(c["done"])
-		if kind == "open" and not _others_done(k, i):
+		if kind == "open" and not step_checks._others_done(k, i):
 			ok = ok and false
 		# Count toasts at each quarter.
 		if not ok and int(c["total"]) > 1:
-			var q := int(floor(float(c["n"]) * 4.0 / float(c["total"])))
+			var most := s().tuning.integer("jobs.count_toasts")
+			var q := int(floor(float(c["n"]) * float(most) / float(c["total"])))
 			var lastq := int(st["q"].get(str(i), 0))
-			if q > lastq and q < 4:
+			if q > lastq and q < most:
 				st["q"][str(i)] = q
 				working = k
 				toast.emit(type_row(k)["icon"], type_color(d["type"]), _t("jt_count_toast", {"step": step_label(k, i), "done": c["n"], "total": c["total"]}), "")
@@ -1551,7 +1113,7 @@ func _made_pointless(k: String) -> bool:
 	var check_id := str(_tpl[tid]["check"])
 	if check_id not in ["bath_grubby", "cans_full", "litter_near"]:
 		return false
-	for b: Dictionary in candidates(tid):
+	for b: Dictionary in templates.candidates(tid):
 		if str(b.get("_at", "")) == str(st["blanks"].get("_at", "")):
 			return false
 	return true
@@ -1767,7 +1329,7 @@ func _draw_templates() -> void:
 				var r: Dictionary = _tpl[tid]
 				if r["type"] != typ or bool(r.get("card", false)) or str(r["check"]) == "lost_party":
 					continue
-				for b: Dictionary in candidates(tid):
+				for b: Dictionary in templates.candidates(tid):
 					var key := "tpl:%s:%s" % [tid, str(b.get("_at", ""))]
 					if not is_active(key) and not on_board.has(key):
 						cands.append([tid, b, key])
@@ -1798,234 +1360,9 @@ func draw(tid: String, blanks: Dictionary) -> String:
 	return key
 
 
-## Where a template fits in the park now: a list of blanks, one per place.
-func candidates(tid: String) -> Array:
-	var g := s()
-	var r: Dictionary = _tpl[tid]
-	var out := []
-	var check_id := str(r["check"])
-	var open_places: Array = ["gate"]
-	for id: String in g.sites.sites_open:
-		open_places.append(id)
-	match check_id:
-		"bath_grubby":
-			for pad: String in g.park.built_pads("bathroom"):
-				if g.park.bath_state(pad) in ["grubby", "filthy"]:
-					var pl := str(g.park.pad_row(pad).get("place", g.park.place_of(g.park.pad_center(pad))))
-					out.append(_blanks(pl, {"pad": pad}))
-		"cans_full":
-			for pl: String in open_places:
-				if g.park.cans_need_emptying(pl, g.tuning.num("jobs.cans_full_share")):
-					out.append(_blanks(pl, {}))
-		"litter_near":
-			for pl: String in open_places:
-				var n := g.park.litter_near(g.park.place_spot(pl), 14.0)
-				if n >= g.tuning.integer("jobs.litter_template_min"):
-					out.append(_blanks(pl, {"count": n}))
-		"few_cans":
-			for pl: String in open_places:
-				if pl == "gate":
-					continue
-				var cans := 0
-				for t: Vector2i in g.park.things:
-					if str(g.park.things[t]["id"]) == "trash_can" and g.park.place_of(Vector2(t)) == pl:
-						cans += 1
-				if cans < 2 and g.park.visitors.visits_week(pl) > 0:
-					out.append(_blanks(pl, {"count": 2 - cans}))
-		"no_bench":
-			for pl: String in open_places:
-				if pl == "gate":
-					continue
-				var has := false
-				for t: Vector2i in g.park.things:
-					if str(g.park.things[t]["id"]) == "bench" and g.park.place_of(Vector2(t)) == pl:
-						has = true
-				if not has:
-					out.append(_blanks(pl, {}))
-		"gate_wood_low":
-			if g.gate_camp.built() and g.gate_camp.wood <= g.tuning.integer("gate_camp.wood_low"):
-				out.append(_blanks("gate", {}))
-		"gate_ash":
-			if g.gate_camp.built() and g.gate_camp.ash:
-				out.append(_blanks("gate", {}))
-		"low_firewood":
-			for b in _open_buildings():
-				if g.structures.chests.has(b) and (g.structures.chests[b] as Inventory).count("firewood") < g.tuning.integer("jobs.restock_below"):
-					var bl := _blanks("", {"structure": b, "building": _t(g.content.row("structures", b)["name"])})
-					bl["_at"] = b
-					out.append(bl)
-		"badger_at":
-			for b: Dictionary in g.park.badgers:
-				if int(b["away_until"]) <= g.clock.absolute_day():
-					out.append(_blanks(str(b["place"]), {}))
-		"diggings":
-			var seen := {}
-			for t: Vector2i in g.park.diggings:
-				var pl := g.park.place_of(Vector2(t))
-				if pl != "" and not seen.has(pl):
-					seen[pl] = true
-					out.append(_blanks(pl, {}))
-		"name_sign_gone":
-			for id: String in g.sites.sites_open:
-				if not g.sites.site_signed(id):
-					out.append(_blanks(id, {}))
-		"tree_down", "junction_no_pointer":
-			pass   # needs storms that drop trees, and named junctions: not yet in the game
-		# Townsfolk Favors (Phase 4, 4a step 7): one per person someone met.
-		"forage_wish", "hot_dish":
-			var season := g.clock.season_name()
-			for id: String in _met_people():
-				for it: String in _likes(id):
-					if not g.content.has("items", it):
-						continue
-					var ok := false
-					if check_id == "forage_wish":
-						ok = g.content.has("forage", it) and (g.content.row("forage", it)["seasons"] as Array).has(season) and str(g.content.row("items", it)["kind"]) != "magic"
-					else:
-						ok = str(g.content.row("items", it)["kind"]) == "food" and g.content.has("recipes", it)
-					if ok:
-						out.append(_person_blanks(id, {"item": it, "item_name": g.content.item_name(it).to_lower(), "count": 4}))
-						break
-		"parcel":
-			for id: String in _met_people():
-				if not g.town.marked(id, "mayor"):
-					out.append(_person_blanks(id, {}))
-		"lost_thing":
-			var things := ["lost_mitten", "lost_keys", "lost_locket", "lost_glasses"]
-			for id: String in _met_people():
-				# Someone who just had a lost thing found doesn't lose another
-				# for a season (tracker #65: Marge's keys again).
-				var prev := "tpl:%s:%s" % [tid, id]
-				if known.has(prev) and bool(known[prev].get("finished", false)) and g.clock.absolute_day() - int(known[prev].get("fin_day", -999)) < g.clock.days_per_season():
-					continue
-				# Tracker #168: two people never lose the same kind of thing
-				# at once, so two sets of keys can't be mixed up.
-				var start := absi(hash(id)) % things.size()
-				var it := ""
-				for n in things.size():
-					var cand: String = things[(start + n) % things.size()]
-					if not g.favors.thing_out(cand, "tpl:%s:%s" % [tid, id]):
-						it = cand
-						break
-				if it == "":
-					continue
-				out.append(_person_blanks(id, {"item": it, "item_name": g.content.item_name(it).to_lower(), "at": "trail"}))
-		"shop_hand":
-			for pl: Dictionary in g.content.rows("town_places"):
-				var keepers := g.shops.keepers_of(str(pl["id"]))
-				var keeper := str(keepers[0]) if not keepers.is_empty() else ""
-				if str(pl["kind"]) == "shop" and keeper != "" and g.town.met.has(keeper) and g.shops.has_room(str(pl["id"])):
-					var b := _person_blanks(keeper, {"place": str(pl["id"]), "shop_name": str(pl["name"])})
-					b["_at"] = str(pl["id"])
-					out.append(b)
-	return out
-
-
-func _met_people() -> Array[String]:
-	var out: Array[String] = []
-	for r: Dictionary in s().content.rows("townsfolk"):
-		if s().town.met.has(str(r["id"])):
-			out.append(str(r["id"]))
-	return out
-
-
-## The things a person loves and likes, plain items only.
-func _likes(person: String) -> Array[String]:
-	var out: Array[String] = []
-	var c := s().content
-	if not c.has("gift_tastes", person):
-		return out
-	var r := c.row("gift_tastes", person)
-	for it: String in (r.get("love", []) as Array) + (r.get("like", []) as Array):
-		if not it.begins_with("group:"):
-			out.append(it)
-	return out
-
-
-func _person_blanks(person: String, extra: Dictionary) -> Dictionary:
-	var g := s()
-	var b := {"person": person, "person_name": g.shops.first_name(person), "_giver": str(g.content.row("townsfolk", person)["name"]), "_at": person}
-	b.merge(extra, true)
-	return b
-
-
-## The things favors collect at a place now (a parcel at the post office):
-## each collect step there whose turn has come.
-func collect_here(place: String) -> Array[String]:
-	var out: Array[String] = []
-	for w: Dictionary in collect_waiting(place):
-		out.append(str(w["item"]))
-	return out
-
-
-## The same, with each thing's favor: [{key, item}].
-func collect_waiting(place: String) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for k: String in order:
-		if not is_active(k) or str(def(k)["type"]) != "townsfolk":
-			continue
-		var d := def(k)
-		for i in (d["steps"] as Array).size():
-			var stp: Dictionary = d["steps"][i]
-			if str(stp["kind"]) != "collect" or str(stp["place"]) != place or not _earlier_done(k, i):
-				continue
-			if not bool(check(k, i)["done"]):
-				out.append({"key": k, "item": str(stp["item"])})
-	return out
-
-
-## The give-to step of an active favor that wants this item from the ranger
-## for this person now: {key, i, left, keep}, or {}.
-func wants(person: String, item: String) -> Dictionary:
-	for k: String in order:
-		if not is_active(k):
-			continue
-		var d := def(k)
-		if str(d["type"]) != "townsfolk":
-			continue
-		for i in (d["steps"] as Array).size():
-			var stp: Dictionary = d["steps"][i]
-			if str(stp["kind"]) != "give_to" or str(stp["person"]) != person or str(stp["item"]) != item:
-				continue
-			if bool(check(k, i)["done"]) or not _earlier_done(k, i):
-				continue
-			var left := int(stp["n"]) - int(known[k]["counts"].get(str(i), 0))
-			return {"key": k, "i": i, "left": left, "keep": bool(d.get("keep_items", false))}
-	return {}
-
-
-func _blanks(place: String, extra: Dictionary) -> Dictionary:
-	var g := s()
-	var b := {"site": g.park.place_name(place) if place != "" else "", "site_id": place, "_at": place}
-	b.merge(extra, true)
-	return b
-
-
-## A suggestion card that asks for something: its template, filled. {} if
-## the card's ask has none.
-func card_template(card: Dictionary) -> Dictionary:
-	var ev := str(card.get("event", ""))
-	var map := {"want_bench": "v_bench", "want_picnic": "v_picnic", "bathroom_filthy": "v_bathroom", "lost_home": "v_sign", "no_trash_can": "v_cans"}
-	if not map.has(ev) or not _tpl.has(map[ev]):
-		return {}
-	var g := s()
-	var place := str(card.get("place", "gate"))
-	var b := _blanks(place, {"card": str(card["text"])})
-	if map[ev] == "v_bathroom":
-		var pads := g.park.built_pads("bathroom", place)
-		if pads.is_empty():
-			return {}
-		b["pad"] = pads[0]
-	if map[ev] == "v_cans":
-		b["count"] = 2
-	b["_at"] = place + ":" + str(card.get("day", 0))
-	b["_giver"] = _t("jt_giver_card", {"who": str(card.get("who", _t("jt_giver_visitors")))})
-	return {"tid": map[ev], "blanks": b}
-
-
 ## Takes a card on as a job ("Take this on"). Returns the job's key or "".
 func take_card(card: Dictionary) -> String:
-	var t := card_template(card)
+	var t := templates.card_template(card)
 	if t.is_empty():
 		return ""
 	card["taken"] = true
@@ -2034,357 +1371,8 @@ func take_card(card: Dictionary) -> String:
 
 # --- reading for the screens ----------------------------------------------------------
 
-## The tab a job is on: "current", "noticed" or "done".
-func tab_of(k: String) -> String:
-	var st: Dictionary = known[k]
-	if bool(st["finished"]):
-		return "done"
-	var started := not (st["steps_done"] as Dictionary).is_empty() or not (st.get("live", {}) as Dictionary).is_empty()
-	if bool(st["noticed"]) and not started and pinned != k:
-		return "noticed"
-	return "current"
-
-
-## The jobs on a tab, in the page's order: grouped by type; within a type
-## pinned first, then most progress, then newest. Done: newest first.
-func list(tab: String) -> Array[String]:
-	var keys: Array[String] = []
-	for k: String in order:
-		if tab_of(k) == tab:
-			keys.append(k)
-	if tab == "done":
-		keys.sort_custom(func(a: String, b: String) -> bool: return int(known[a]["fin_day"]) > int(known[b]["fin_day"]))
-		return keys
-	var idx := {}
-	for i in order.size():
-		idx[order[i]] = i
-	keys.sort_custom(func(a: String, b: String) -> bool:
-		var ta := TYPE_ORDER.find(def(a)["type"])
-		var tb := TYPE_ORDER.find(def(b)["type"])
-		if ta != tb:
-			return ta < tb
-		if (a == pinned) != (b == pinned):
-			return a == pinned
-		var pa := progress(a)
-		var pb := progress(b)
-		if pa != pb:
-			return pa > pb
-		return int(idx[a]) > int(idx[b]))
-	return keys
-
-
-## Steps done out of steps, as a share.
-func progress(k: String) -> float:
-	var d := def(k)
-	var n := (d["steps"] as Array).size()
-	return float(steps_done_count(k)) / float(maxi(1, n))
-
-
-func steps_done_count(k: String) -> int:
-	if is_done(k):
-		return (def(k)["steps"] as Array).size()
-	var d := def(k)
-	var n := 0
-	for i in (d["steps"] as Array).size():
-		if bool(check(k, i)["done"]):
-			n += 1
-	return n
-
-
-## The first step not done, or -1.
-func next_step(k: String) -> int:
-	if is_done(k):
-		return -1
-	var d := def(k)
-	for i in (d["steps"] as Array).size():
-		if not bool(check(k, i)["done"]):
-			return i
-	return -1
-
-
-## The job the pinned note shows: pinned, else the one last worked on.
-func shown_job() -> String:
-	if pinned != "" and is_active(pinned):
-		return pinned
-	if working != "" and is_active(working):
-		return working
-	return ""
-
-
-func active_count() -> int:
-	var n := 0
-	for k: String in order:
-		if is_active(k):
-			n += 1
-	return n
-
-
 func toggle_pin(k: String) -> void:
 	pinned = "" if pinned == k else k
-
-
-## The job a step links to, or "" (a step another job would complete).
-## "link" may list several jobs along the way (the tower's trail needs Stake
-## Trail East, then West, then the pond trail): the first still to do is
-## named, so a finished one never leaves the step pointing at it (tracker
-## #34). With all of them done, nothing is named and the gap still to dig
-## is marked instead.
-func link_of(k: String, i: int) -> String:
-	var stp: Dictionary = def(k)["steps"][i]
-	if bool(check(k, i)["done"]):
-		return ""
-	var links: Variant = stp.get("link", [])
-	if links is String:
-		links = [links]
-	for l: String in links:
-		if known.has(l) and not is_done(l):
-			return l
-	return ""
-
-
-## Where a job's next step happens, in tiles, or Vector2.INF. A place not yet
-## found is never given away: those steps have no spot.
-## Where "Show on map" should look for a step: its place, or for a place
-## not found yet the rumor's circle (tracker #22: these showed nothing).
-func map_pos(k: String, i: int) -> Vector2:
-	var p := step_pos(k, i)
-	if p != Vector2.INF or i < 0:
-		return p
-	var stp: Dictionary = def(k)["steps"][i]
-	var lm := str(stp.get("landmark", ""))
-	if stp.has("site"):
-		lm = str(s().content.row("sites", stp["site"])["landmark"])
-	if lm == "":
-		return Vector2.INF
-	for h: Dictionary in MapScreen.hints(s()):
-		if str(h.get("id", "")) == lm:
-			return h["center"]
-	return Vector2.INF
-
-
-func step_pos(k: String, i: int) -> Vector2:
-	var g := s()
-	if i < 0:
-		return Vector2.INF
-	var stp: Dictionary = def(k)["steps"][i]
-	if Creatures.STEP_KINDS.has(str(stp["kind"])):
-		return g.creatures.step_pos(stp)
-	match str(stp["kind"]):
-		"pack":
-			return g.door_front("ranger_station")
-		"find":
-			return Vector2.INF
-		"map", "open", "sign", "join_trail":
-			if stp.has("site"):
-				if not g.sites.sites_found.has(str(stp["site"])):
-					return Vector2.INF
-				if str(stp["kind"]) == "join_trail":
-					var gp := g.sites.trail_gap(str(stp["site"]))
-					if not gp.is_empty():
-						return Vector2(gp["b"]) + Vector2(0.5, 0.5)
-				return g.sites.site_door(str(stp["site"]))
-			if stp.has("landmark"):
-				return g.world.landmark_pos(str(stp["landmark"])) if seen_landmarks.has(str(stp["landmark"])) else Vector2.INF
-			if stp.has("point"):
-				return _point(str(stp["point"]), 0)
-			if stp.has("at"):
-				return _where(k, str(stp["at"]))
-		"repair":
-			if stp.has("spot"):
-				return spot_pos(str(stp["spot"]))
-			return g.door_front(str(stp["structure"]))
-		"dig":
-			if stp.has("gap"):
-				var gp := gap(str(stp["gap"]))
-				if not gp.is_empty():
-					return Vector2(float(gp["a"][0]) + 0.5, float(gp["a"][1]) + 0.5)
-		"clear":
-			var tg := _clear_targets(stp)
-			for sp: String in tg["spots"]:
-				if not spots_done.has(sp):
-					return spot_pos(sp)
-			for t: Vector2i in tg["tiles"]:
-				if not g.land.obstacle_at(t).is_empty():
-					return Vector2(t) + Vector2(0.5, 0.5)
-		"clean":
-			if stp.has("spots"):
-				for sp: String in stp["spots"]:
-					if not spots_done.has(sp):
-						return spot_pos(sp)
-			elif str(stp.get("bathroom", "")) not in ["", "all"]:
-				return g.park.pad_center(str(stp["bathroom"]))
-		"place", "pick_up", "go_to", "survey":
-			if str(stp.get("at", "")) == "open_buildings":
-				return Vector2.INF
-			return _where(k, str(stp["at"]))
-		"deliver":
-			if stp.has("spot"):
-				return spot_pos(str(stp["spot"]))
-			if str(stp["chest"]).begins_with("ranger_station"):
-				return g.door_front("ranger_station")
-			if str(stp["chest"]) != "open_buildings":
-				return g.door_front(str(stp["chest"]))
-		"empty", "shoo":
-			return g.park.place_spot(str(stp["place"]))
-		"stock_woodpile":
-			return g.gate_camp.piece_pos("woodpile")
-		"clear_ash":
-			return g.gate_camp.fire_pos()
-		"talk_to":
-			if stp.has("person"):
-				return Vector2.INF
-			if str(stp["party"]) == "lost":
-				return _where(k, "lost")
-			return _where(k, "scout_camp")
-		"find_thing":
-			var b: Dictionary = known[k].get("blanks", {}) if known.has(k) else {}
-			if b.has("lost_cx"):
-				return Vector2(float(b["lost_cx"]), float(b["lost_cy"]))
-			if stp.has("at") and not str(stp["at"]).contains("{"):
-				return _where(k, str(stp["at"]))
-			return Vector2.INF
-		"light":
-			return Vector2.INF
-		"meet":
-			return g.park.place_spot("gate")
-	return Vector2.INF
-
-
-## The dig gaps of every active job, for the map's red flags: [{a, b}].
-func dig_gaps() -> Array:
-	var out := []
-	for k: String in order:
-		if not is_active(k):
-			continue
-		var d := def(k)
-		for i in (d["steps"] as Array).size():
-			var stp: Dictionary = d["steps"][i]
-			if str(stp["kind"]) == "dig" and stp.has("gap") and not bool(check(k, i)["done"]):
-				var gp := gap(str(stp["gap"]))
-				if not gp.is_empty():
-					out.append({"a": Vector2i(int(gp["a"][0]), int(gp["a"][1])), "b": Vector2i(int(gp["b"][0]), int(gp["b"][1]))})
-			elif str(stp["kind"]) == "join_trail" and stp.has("site") and not stp.has("from_site") and not bool(check(k, i)["done"]) and s().map.is_landmark_mapped(str(s().content.row("sites", stp["site"])["landmark"])):
-				var gp := s().sites.trail_gap(str(stp["site"]))
-				if not gp.is_empty() and link_of(k, i) == "":
-					out.append(gp)
-	return out
-
-
-## What active jobs still want cleared, for the marks over them in the world
-## (tracker #26: the burn's brush was hard to tell from its bushes).
-## [{pos: tiles, top middle of the thing}]
-func clear_marks() -> Array:
-	var out := []
-	var g := s()
-	var seen := {}
-	for k: String in order:
-		if not is_active(k):
-			continue
-		var d := def(k)
-		# The next step's spot to fix (the cart, the boathouse): an arrow
-		# over it too, so it can be found on the ground (tracker #80).
-		var ni := next_step(k)
-		if ni >= 0:
-			var ns: Dictionary = d["steps"][ni]
-			var sid := str(ns.get("spot", ""))
-			if str(ns["kind"]) == "repair" and sid != "" and not spots_done.has(sid) and spot_shown(sid) and not seen.has(sid):
-				seen[sid] = true
-				var sp0 := spot_pos(sid)
-				if sp0 != Vector2.INF and str(spot_row(sid)["where"]) == "outdoor":
-					out.append({"pos": sp0 - Vector2(0, 0.5)})
-		for i in (d["steps"] as Array).size():
-			var stp: Dictionary = d["steps"][i]
-			if str(stp["kind"]) != "clear" or bool(check(k, i)["done"]):
-				continue
-			var tg := _clear_targets(stp)
-			for t: Vector2i in tg["tiles"]:
-				var ob := g.land.obstacle_at(t)
-				if ob.is_empty() or seen.has(ob["origin"]):
-					continue
-				var o: Vector2i = ob["origin"]
-				seen[o] = true
-				var w := float(g.world.object_type(g.world.object_at(o))["size"][0])
-				out.append({"pos": Vector2(o.x + w / 2.0, o.y)})
-			for sp: String in tg["spots"]:
-				if spots_done.has(sp):
-					continue
-				var p := spot_pos(sp)
-				if p != Vector2.INF:
-					out.append({"pos": p - Vector2(0, 0.5)})
-	return out
-
-
-## The map's markers: one per active job with a known next step:
-## [{pos, color, pinned, name, step}].
-func map_marks() -> Array:
-	var out := []
-	var shown := shown_job()
-	for k: String in order:
-		if not is_active(k):
-			continue
-		var i := next_step(k)
-		var p := step_pos(k, i)
-		if p == Vector2.INF:
-			continue
-		# A step that wants something put down within r shows its circle
-		# (tracker #55: which marker? the map didn't say).
-		var stp: Dictionary = def(k)["steps"][i]
-		var r := float(stp.get("r", 0)) if str(stp["kind"]) in ["sign", "place"] and not stp.has("site") else 0.0
-		# Survey spots can be done in any order: each one not yet surveyed is
-		# flagged, with how near is near enough (tracker #137).
-		if str(stp["kind"]) == "survey":
-			var steps: Array = def(k)["steps"]
-			for j in steps.size():
-				var sj: Dictionary = steps[j]
-				if str(sj["kind"]) != "survey" or bool(check(k, j)["done"]):
-					continue
-				var pj := step_pos(k, j)
-				if pj != Vector2.INF:
-					out.append({"pos": pj, "color": type_color(def(k)["type"]), "pinned": k == shown, "name": def(k)["name"], "step": step_label(k, j), "key": k, "r": float(sj.get("r", 0))})
-			continue
-		out.append({"pos": p, "color": type_color(def(k)["type"]), "pinned": k == shown, "name": def(k)["name"], "step": step_label(k, i), "key": k, "r": r})
-	return out
-
-
-## What a sign, cairn or park thing about to go down at t will do for the
-## jobs, as lines to say (tracker #61: a sign that didn't count said
-## nothing). `thing` is the item for signs and markers, the placeable id
-## for park things.
-func placed_feedback(t: Vector2i, thing: String, place_id: String = "") -> Array[String]:
-	var out: Array[String] = []
-	var g := s()
-	var p := Vector2(t) + Vector2(0.5, 0.5)
-	for k: String in order:
-		if not is_active(k):
-			continue
-		var i := next_step(k)
-		if i < 0:
-			continue
-		var stp: Dictionary = def(k)["steps"][i]
-		var kind := str(stp["kind"])
-		var is_sign := kind == "sign" and thing == "trail_sign" and not stp.has("site")
-		if not is_sign and not (kind == "place" and str(stp.get("thing", "")) == thing):
-			continue
-		var at := _where(k, str(stp["at"]))
-		if at == Vector2.INF:
-			continue
-		var r := float(stp["r"])
-		var d := p.distance_to(at)
-		var name := str(def(k)["name"])
-		if d > r + 0.5:
-			if d <= r * 4.0 + 6.0:
-				out.append(_t("msg_job_place_far", {"job": name, "n": ceili(d - r)}))
-			continue
-		if is_sign:
-			var places: Array = stp.get("places", [])
-			if not places.has("any") and not places.has(place_id):
-				var names := PackedStringArray()
-				for pl in places:
-					names.append(g.signs.place_name(str(pl)))
-				out.append(_t("msg_job_sign_wrong", {"job": name, "places": ", ".join(names)}))
-				continue
-		out.append(_t("msg_job_place_counts", {"job": name}))
-	return out
 
 
 ## Takes the next card waiting to be shown, or {}.
@@ -2405,13 +1393,6 @@ func take_card_to_show() -> Dictionary:
 func mark_seen(k: String) -> void:
 	if known.has(k):
 		known[k]["new"] = false
-
-
-func any_new(tab: String) -> bool:
-	for k: String in list(tab):
-		if bool(known[k]["new"]):
-			return true
-	return false
 
 
 # --- debug --------------------------------------------------------------------------------
@@ -2448,7 +1429,7 @@ func debug_lines(spoilers: bool) -> PackedStringArray:
 		if bool(known[k]["noticed"]) and not spoilers:
 			out.append(ContentDB.lab("lab_noticed_hidden"))
 			continue
-		out.append("%s  %s  %d/%d" % [k, "DONE" if is_done(k) else "", steps_done_count(k), (d["steps"] as Array).size()])
+		out.append("%s  %s  %d/%d" % [k, "DONE" if is_done(k) else "", pages.steps_done_count(k), (d["steps"] as Array).size()])
 	return out
 
 

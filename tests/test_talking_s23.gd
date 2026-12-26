@@ -111,7 +111,7 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	_town(s)
 	s.jobs.add("wren_rumor_run", "board")
 	s.talking._chat("bev")
-	t.check(not bool(s.jobs.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
+	t.check(not bool(s.jobs.step_checks.check("wren_rumor_run", 0)["done"]), "a chat isn't asking")
 	# O4a a1: the favor's question is in the talk row (the Ask list is retired).
 	var asks: Array = s.talking.favor_menu_lines("bev").map(func(o: Dictionary) -> String: return str(o["id"]))
 	t.check(asks.size() > 0 and asks[0] == "fask:old_bridge", "the favor's question is in the row: %s" % [asks])
@@ -121,7 +121,7 @@ func test_favor_talk_steps_are_asked_about(t: TestCase) -> void:
 	t.check(said.contains("'72"), "Bev's own exchange: %s" % said)
 	# Dialog Rework: no counts in the talk box; the step ticks as a note.
 	t.check(notes.any(func(m: String) -> bool: return m.contains("1 of 4")), "the step ticks on screen")
-	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "and counts")
+	t.check(bool(s.jobs.step_checks.check("wren_rumor_run", 0)["done"]), "and counts")
 	t.check(s.talking.town_news.circles.has("old_bridge"), "Bev's account goes on the map as a rumor circle")
 	s.talking.favor_talk("marge", "old_bridge")
 	s.talking.favor_talk("agnes", "old_bridge")

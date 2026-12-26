@@ -219,7 +219,7 @@ func test_a_tree_never_regrows_on_dug_trail(t: TestCase) -> void:
 func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("open_cabin", "given")
-	var need := s.jobs.needs("open_cabin")
+	var need := s.jobs.step_checks.needs("open_cabin")
 	t.equal(int(need["planks"]), 8, "every plank for the four parts")
 	t.equal(int(need["nails"]), 20, "and the nails")
 	t.equal(int(need["hammer"]), 1, "and the hammer")
@@ -229,7 +229,7 @@ func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:
 	s.debug.add_item("planks", 2)
 	s.debug.add_item("nails", 4)
 	s.hands.hammer()
-	t.equal(int(s.jobs.needs("open_cabin")["planks"]), 6, "door planks no longer needed once begun")
+	t.equal(int(s.jobs.step_checks.needs("open_cabin")["planks"]), 6, "door planks no longer needed once begun")
 	for step in ["door", "walls", "roof", "window"]:
 		s.debug.cabin_step(step, true)
 	s.jobs.update(true)
@@ -237,4 +237,4 @@ func test_cabin_job_tracks_what_it_needs(t: TestCase) -> void:
 	for i in (s.jobs.def("open_cabin")["steps"] as Array).size():
 		if s.jobs.def("open_cabin")["steps"][i]["kind"] == "repair":
 			rep = i
-	t.check(bool(s.jobs.check("open_cabin", rep)["done"]), "the repair step is done when the cabin opens")
+	t.check(bool(s.jobs.step_checks.check("open_cabin", rep)["done"]), "the repair step is done when the cabin opens")

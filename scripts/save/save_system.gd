@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 4
+const VERSION := 5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
@@ -290,6 +290,10 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 		return {"ok": false, "data": {}, "error": "msg_save_too_new", "missing": ""}
 	if v < FIRST_VERSION:
 		return {"ok": false, "data": {}, "error": "msg_save_old", "missing": ""}
+	# A damaged older save is told apart before its steps read from it.
+	for needed: String in STEP_PARTS if v < VERSION else []:
+		if typeof(data.get(needed)) != TYPE_DICTIONARY:
+			return {"ok": false, "data": {}, "error": "msg_save_missing", "missing": needed}
 	if not upgrade(data):
 		return {"ok": false, "data": {}, "error": "msg_save_broken", "missing": ""}
 	var part := missing_part(data, like)
@@ -298,14 +302,18 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 	return {"ok": true, "data": data, "error": "", "missing": ""}
 
 
+## The parts the upgrade steps read.
+const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
+
+
 ## The upgrade steps (D5): the version a save is at -> what makes it the
 ## next one, changing the save's dictionary in place. To change what a save
 ## holds: raise VERSION, add its step here, keep the sample save
-## (tests/fixtures/saves/v4.json) and add one for the new version. Steps never
+## (tests/fixtures/saves/v5.json) and add one for the new version. Steps never
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	return {FIRST_VERSION: _v3_to_v4}
+	return {FIRST_VERSION: _v3_to_v4, FIRST_VERSION + 1: _v4_to_v5}
 
 
 ## Version 4 (23 Dec 2026, Park in Spring Spec): a park region is opened by the
@@ -342,6 +350,29 @@ static func _v3_to_v4(d: Dictionary) -> void:
 		if done.has(row[0]):
 			sighted.append_array(row[1])
 	d["map"]["sighted"] = sighted
+
+
+## Version 5 (26 Dec 2026, M3 piece 1): Hollowpine's sites lead to each other.
+## A game already in the woods has been shown what its road and its opened
+## sites show now. Nothing it found, opened or began is touched.
+static func _v4_to_v5(d: Dictionary) -> void:
+	var rumors: Array = d["session"]["rumors"]
+	var sighted: Array = d["map"]["sighted"]
+	var mapped: Array = d["map"]["landmarks"]
+	var done := {}
+	if (d["regions"]["opened"] as Dictionary).has("hollowpine_woods"):
+		done["hollowpine_woods"] = true
+	for j: Dictionary in d["jobs"]["jobs"]:
+		if bool(j["finished"]):
+			done[str(j["key"])] = true
+	for row: Array in [["hollowpine_woods", "charcoal_kiln", false], ["open_charcoal_kiln", "cedar_knob", false], ["open_cedar_knob", "sap_camp", true],
+			["open_cedar_knob", "star_tarn", true], ["open_sap_camp", "hollowpine_halt", false], ["open_star_tarn", "hollowpine_halt", false]]:
+		if not done.has(row[0]):
+			continue
+		if not rumors.has(row[1]):
+			rumors.append(row[1])
+		if row[2] and not sighted.has(row[1]) and not mapped.has(row[1]):
+			sighted.append(row[1])
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

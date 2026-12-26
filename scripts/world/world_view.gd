@@ -913,7 +913,7 @@ func _process(delta: float) -> void:
 	if _forage_wait <= 0.0:
 		_forage_wait = 0.25
 		refresh_forage()
-		_marks = session.jobs.clear_marks() if not session.place.in_building() else []
+		_marks = session.jobs.pages.clear_marks() if not session.place.in_building() else []
 	_job_marks.queue_redraw()
 	for key: String in forage_sprites:
 		if key.begins_with("s"):

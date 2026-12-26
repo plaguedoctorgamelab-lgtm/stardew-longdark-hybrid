@@ -158,7 +158,7 @@ func _clear_step(s: GameSession, job: String, i: int) -> void:
 	if not s.jobs.known.has(job):
 		s.jobs.add(job, "given")
 	var stp: Dictionary = s.jobs.def(job)["steps"][i]
-	var tg := s.jobs._clear_targets(stp)
+	var tg := s.jobs.step_checks._clear_targets(stp)
 	for t: Vector2i in tg["tiles"]:
 		s.debug.clear_obstacle(t)
 	for sp: String in tg["spots"]:
@@ -244,7 +244,7 @@ func _dig_gap(s: GameSession, gname: String) -> void:
 				s.debug.dig(t3)
 				t3 = prev[t3]
 		print("   routed: ", prev.has(b))
-	print(gname, " a=", a, " b=", b, " tiles=", tiles.size(), " blocked=", blocked, " joins=", s.sites.trail_joins(a, b, 6), " check=", s.jobs._check_dig({"gap": gname}))
+	print(gname, " a=", a, " b=", b, " tiles=", tiles.size(), " blocked=", blocked, " joins=", s.sites.trail_joins(a, b, 6), " check=", s.jobs.step_checks._check_dig({"gap": gname}))
 
 
 func _show(s: GameSession, when: String) -> void:
@@ -255,5 +255,5 @@ func _show(s: GameSession, when: String) -> void:
 		var d := s.jobs.def(k)
 		var line := "%s %s:" % [k, "DONE" if s.jobs.is_done(k) else ""]
 		for i in (d["steps"] as Array).size():
-			line += " %d%s" % [i, "+" if bool(s.jobs.check(k, i)["done"]) else "-"]
+			line += " %d%s" % [i, "+" if bool(s.jobs.step_checks.check(k, i)["done"]) else "-"]
 		print("  ", line)

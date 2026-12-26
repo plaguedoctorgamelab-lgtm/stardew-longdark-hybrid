@@ -105,7 +105,7 @@ func test_an_unknown_step_kind_fails_and_names_it(t: TestCase) -> void:
 	t.check(k != "", "a job is on the clipboard after First Days")
 	if k == "":
 		return
-	var stp: Dictionary = g.s.jobs.def(k)["steps"][g.s.jobs.next_step(k)]
+	var stp: Dictionary = g.s.jobs.def(k)["steps"][g.s.jobs.pages.next_step(k)]
 	var was := str(stp["kind"])
 	stp["kind"] = "planted_mystery"
 	var got := g._next_job()

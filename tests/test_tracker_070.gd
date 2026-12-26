@@ -48,11 +48,11 @@ func test_the_tower_step_names_the_trail_still_to_do(t: TestCase) -> void:
 		if i < 0 and str(steps[k]["kind"]) == "join_trail":
 			i = k
 	t.check(i >= 0, "a step joins the tower by trail")
-	t.equal(s.jobs.link_of("open_tower", i), "stake_east", "at first it points to Stake Trail, East")
+	t.equal(s.jobs.pages.link_of("open_tower", i), "stake_east", "at first it points to Stake Trail, East")
 	s.jobs.debug_finish("stake_east")
-	t.equal(s.jobs.link_of("open_tower", i), "stake_west", "with East done it points to West, not to a finished job (tracker #34)")
+	t.equal(s.jobs.pages.link_of("open_tower", i), "stake_west", "with East done it points to West, not to a finished job (tracker #34)")
 	s.jobs.debug_finish("stake_west")
-	t.equal(s.jobs.link_of("open_tower", i), "reopen_pond_trail", "then to the pond trail")
+	t.equal(s.jobs.pages.link_of("open_tower", i), "reopen_pond_trail", "then to the pond trail")
 
 
 func test_a_door_says_it_is_shut_today(t: TestCase) -> void:

@@ -62,6 +62,18 @@ func _init(seed_v: int = 1, play_style: String = "steady", use: GameSession = nu
 			_on_added(k, "start")
 
 
+## A run that goes on from a save (a checkpoint of an earlier run), so a later
+## region can be played without the ones before it.
+static func from_save(path: String, seed_v: int, play_style: String = "steady") -> GoldenPath:
+	var to := "user://test_saves/golden_%s_%d.json" % [play_style, seed_v]
+	DirAccess.make_dir_recursive_absolute(to.get_base_dir())
+	DirAccess.copy_absolute(path, to)
+	var g := GameSession.new()
+	g.save_path = to
+	g.load_game()
+	return GoldenPath.new(seed_v, play_style, g)
+
+
 func _new_bot() -> void:
 	bot = Bot.new(s, seed_value, "golden_%s_%d" % [style, seed_value])
 	bot.style = style
@@ -139,6 +151,8 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 			continue
 		if _packed_day != s.clock.absolute_day():
 			_pack_for_the_day()
+		if not planted_lock and _take_road_notes():
+			continue
 		var k := "" if planted_lock else _next_job()
 		if (k == "" or _optional(k)) and not planted_lock and bot.ok() and steps.follow_map():
 			s.jobs.update(true)
@@ -148,7 +162,7 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 			waits.append("%s nothing to do, waited an hour" % bot._when())
 			_wait_minutes(60)
 			continue
-		var i := s.jobs.next_step(k)
+		var i := s.jobs.pages.next_step(k)
 		if i < 0:
 			s.jobs.update(true)
 			continue
@@ -156,13 +170,18 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		var before := bot.d.calls.duplicate()
 		var t0 := _real()
 		var g0 := s.clock.absolute_day() * 1440 + s.clock.minute
+		bot.working = true
+		bot.snow_shut = false
 		steps.work(k, i)
+		bot.working = false
 		job_seconds[k] = float(job_seconds.get(k, 0.0)) + (_real() - t0)
 		s.jobs.update(true)
-		if s.jobs.next_step(k) == i and not s.jobs.is_done(k):
+		if s.jobs.pages.next_step(k) == i and not s.jobs.is_done(k):
 			if int(steps.tries.get(tk, 0)) > 3:
 				hard_steps[tk] = int(steps.tries[tk])
 			var spent := s.clock.absolute_day() * 1440 + s.clock.minute - g0
+			if bot.snow_shut:
+				_skip[k] = s.clock.absolute_day()
 			if int(steps.tries.get(tk, 0)) >= 6 or (spent >= 180 and _optional(k)):
 				# An optional job that ate the afternoon waits three days; the
 				# main chain waits only till tomorrow.
@@ -187,15 +206,7 @@ var _packed_day := -1
 ## Cold: into the nearest open building with a room until warm, as a
 ## player ducks into the cabin.
 func _warm_up() -> void:
-	var best := ""
-	var best_d := INF
-	for id: String in s.structures.ids():
-		if not s.structures.is_open(id) or not s.interiors.has(id):
-			continue
-		var dd := s.place.park_pos().distance_to(s.door_front(id))
-		if dd < best_d:
-			best_d = dd
-			best = id
+	var best := bot.nearest_open(func(id: String) -> bool: return s.interiors.has(id))
 	if best == "":
 		return
 	bot.act("cold (%d): warming up in %s" % [int(s.needs.warmth), best])
@@ -238,12 +249,44 @@ func _real() -> float:
 	return real_seconds
 
 
+## The Chief's notes on the station board about the woods' roads, taken as a
+## player does who has read the kiln's step (it points at the Kiln Track).
+var _notes_day := -1
+
+
+func _take_road_notes() -> bool:
+	var today := s.clock.absolute_day()
+	if _notes_day == today or not s.jobs.is_done("rg_fire_road"):
+		return false
+	var wanted := ""
+	for o: Dictionary in s.jobs.offers:
+		if str(s.jobs._offer_def(o).get("region", "")) == "hollowpine_woods":
+			wanted = str(s.jobs.offers.find(o))
+			break
+	if wanted == "":
+		return false
+	_notes_day = today
+	var lay: InteriorLayout = s.interiors["ranger_station"]
+	if not steps.to_furniture("ranger_station", lay.find("note_board")):
+		return true
+	bot.x("the station's note board")
+	if str(bot.d.pending_choice.get("kind", "")) != "station_board":
+		bot.act("the board didn't offer its notes: " + bot._last_message())
+	else:
+		bot.d.choose(wanted)
+		if s.pending_confirm.begins_with("joboffer"):
+			bot.d.confirm(true)
+			_notes_day = -1   # the next note too
+	bot.d.close_all()
+	return true
+
+
 ## The job a player would do next: the pinned one, then the clipboard's park
 ## jobs in order (favors are left to the town; the golden path is the park).
 func _next_job() -> String:
 	var today := s.clock.absolute_day()
 	var cands: Array[String] = []
-	var shown := s.jobs.shown_job()
+	var shown := s.jobs.pages.shown_job()
 	if shown != "":
 		cands.append(shown)
 	for k: String in s.jobs.order:
@@ -260,7 +303,7 @@ func _next_job() -> String:
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue
-		var i := s.jobs.next_step(k)
+		var i := s.jobs.pages.next_step(k)
 		if i < 0:
 			continue
 		var stp: Dictionary = s.jobs.def(k)["steps"][i]
@@ -402,8 +445,10 @@ func _morning_check() -> void:
 	for k: String in SEASONAL:
 		if s.jobs.is_active(k):
 			seasonal_wait = true
-	if today - last_progress_day >= 3 and not seasonal_wait:
-		bot.fail("stall: nothing on the main chain moved for 3 mornings (since day %d)" % last_progress_day)
+	# Out in the woods a trip for supplies and back takes days.
+	var patience := 6 if s.jobs.is_done("rg_fire_road") else 3
+	if today - last_progress_day >= patience and not seasonal_wait:
+		bot.fail("stall: nothing on the main chain moved for %d mornings (since day %d)" % [patience, last_progress_day])
 
 
 func _wait_minutes(n: int) -> void:

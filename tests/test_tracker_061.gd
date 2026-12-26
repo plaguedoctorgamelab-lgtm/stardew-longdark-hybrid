@@ -29,15 +29,15 @@ func test_the_pond_is_found_from_its_shore(t: TestCase) -> void:
 
 func test_brush_a_job_wants_cleared_is_marked(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	var before := s.jobs.clear_marks().size()
+	var before := s.jobs.pages.clear_marks().size()
 	s.jobs.add("stake_west", "debug")
-	var marks := s.jobs.clear_marks()
+	var marks := s.jobs.pages.clear_marks()
 	t.equal(marks.size(), before + 3, "the west gap's three brush are marked")
-	var tg: Dictionary = s.jobs._clear_targets(s.jobs.def("stake_west")["steps"][1])
+	var tg: Dictionary = s.jobs.step_checks._clear_targets(s.jobs.def("stake_west")["steps"][1])
 	var first: Vector2i = tg["tiles"][0]
 	s.land.cleared[first] = true
 	s.world._cleared[first] = true
-	t.equal(s.jobs.clear_marks().size(), before + 2, "a cleared one loses its mark")
+	t.equal(s.jobs.pages.clear_marks().size(), before + 2, "a cleared one loses its mark")
 
 
 func _pieces(s: GameSession, id: String) -> Array:

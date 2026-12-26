@@ -201,7 +201,7 @@ func give_binoculars() -> void:
 	binoculars_given = true
 	if g.backpack.has("binoculars") or (g.structures.chests["ranger_station"] as Inventory).count("binoculars") > 0:
 		return
-	(g.structures.chests["ranger_station"] as Inventory).add("binoculars", 1)
+	g.structures.keep("binoculars")
 
 
 func _lay_night() -> void:

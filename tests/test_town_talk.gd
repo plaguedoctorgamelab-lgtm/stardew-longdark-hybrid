@@ -371,7 +371,7 @@ func test_company_favors(t: TestCase) -> void:
 		# Kept.
 		var before := int(s.town.friendship.get(who, 0))
 		_keep(s, fav)
-		t.check(bool(s.jobs.check(fav, i)["done"]) or s.jobs.is_done(fav), fav + " finishes its step")
+		t.check(bool(s.jobs.step_checks.check(fav, i)["done"]) or s.jobs.is_done(fav), fav + " finishes its step")
 		t.check(int(s.town.friendship.get(who, 0)) - before in [0] or s.jobs.is_done(fav), fav + ": the scene itself gives no friendship")
 
 
@@ -388,7 +388,7 @@ func test_hester_150(t: TestCase) -> void:
 		s.ledger.book_meet(fav)
 	t.check(not s.ledger.appointment(fav).is_empty(), "talking to her books a time")
 	_keep(s, fav)
-	t.check(bool(s.jobs.check(fav, _step(s, fav))["done"]) or s.jobs.is_done(fav), "Hester's step is done")
+	t.check(bool(s.jobs.step_checks.check(fav, _step(s, fav))["done"]) or s.jobs.is_done(fav), "Hester's step is done")
 
 
 ## Every favor can be finished: each step kind has a way to be done.

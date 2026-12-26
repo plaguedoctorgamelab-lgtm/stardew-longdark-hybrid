@@ -22,7 +22,7 @@ func _dusk(s: GameSession) -> int:
 
 func _job_steps_done(s: GameSession, key: String) -> int:
 	s.jobs.update(true)
-	return s.jobs.steps_done_count(key)
+	return s.jobs.pages.steps_done_count(key)
 
 
 func test_full_moons_on_the_7th_and_21st(t: TestCase) -> void:

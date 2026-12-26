@@ -196,7 +196,7 @@ func test_the_chosen_card_is_in_view(t: TestCase) -> void:
 	var down := InputEventAction.new()
 	down.action = "move_down"
 	down.pressed = true
-	for i in s.jobs.list("current").size():
+	for i in s.jobs.pages.list("current").size():
 		m.clipboard.handle(down)
 		await _frames(5)
 		var card: Control = m.clipboard._cards[m.clipboard.selected]

@@ -129,11 +129,11 @@ func _finish_favor(t: TestCase, r: Dictionary) -> void:
 		for i in (r["steps"] as Array).size():
 			var st: Dictionary = r["steps"][i]
 			var p := str(st["person"])
-			if s.jobs.is_done(id) or bool(s.jobs.check(id, i)["done"]):
+			if s.jobs.is_done(id) or bool(s.jobs.step_checks.check(id, i)["done"]):
 				continue
 			if str(st["kind"]) == "give_to":
 				s.backpack.add(str(st["item"]), int(st["n"]))
-				s.talking._hand_over(p, str(st["item"]), s.jobs.wants(p, str(st["item"])))
+				s.talking._hand_over(p, str(st["item"]), s.jobs.pages.wants(p, str(st["item"])))
 				t.equal(s.backpack.count(str(st["item"])), 0, "%s: all handed over" % id)
 			else:
 				s.talking.favor_talk(p, str(st["topic"]))

@@ -202,7 +202,7 @@ func setup(s: GameSession) -> void:
 	_tpl_pick = _pick(jr, tids)
 	_btn(jr, "Draw template", func() -> void:
 		var tid := _tpl_pick.get_item_text(_tpl_pick.selected)
-		var c := session.jobs.candidates(tid)
+		var c := session.jobs.templates.candidates(tid)
 		session.message.emit(("Drawn: " + session.jobs.draw(tid, c[0])) if not c.is_empty() else "It fits nowhere in the park now")
 		_fill_job_pick())
 	_btn(jr, "Notice all", func() -> void:

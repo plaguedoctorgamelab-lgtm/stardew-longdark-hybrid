@@ -160,7 +160,7 @@ func morning() -> Array[String]:
 			if l != "":
 				out.append(l)
 	if g.clock.weekday() == 0 and not g.park.sites().is_empty() and _rng.randf() < w("visitor_card_chance"):
-		(g.structures.chests[Home.STATION] as Inventory).add("thank_you_card", 1)
+		g.structures.keep("thank_you_card")
 		var l := g.wellbeing.pick("visitor", "card")
 		if l != "":
 			out.append(l)
@@ -224,7 +224,7 @@ func take_porch() -> String:
 	for p: Dictionary in porch:
 		var left := g.backpack.add(str(p["item"]), int(p["count"]))
 		if left > 0:
-			(g.structures.chests[Home.STATION] as Inventory).add(str(p["item"]), left)
+			g.structures.keep(str(p["item"]), left)
 		var who := _first(str(p["person"]))
 		parts.append((content.text("pt_porch_take", {"name": who}) + "\n" if who != "" else "") + str(p["note"]))
 		g.pastimes.moment("gift_received", {"friend": who})
@@ -500,7 +500,7 @@ func _letters(d: int) -> Array[String]:
 		var rows := _letter_rows("chief", "parcel")
 		var r: Dictionary = rows[_rng.randi_range(0, rows.size() - 1)]
 		for it: String in r["items"]:
-			(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
+			g.structures.keep(it)
 		_post(content.fill(str(r["text"])), "chief_sign")
 		out.append(content.text("msg_letter"))
 	# From home: each season (its third day) and on the birthday.
@@ -513,7 +513,7 @@ func _letters(d: int) -> Array[String]:
 	if is_birthday() and not sent.has("birthday:%d" % g.clock.year):
 		sent["birthday:%d" % g.clock.year] = true
 		_family_letter(_row_text(_letter_rows("family", "birthday")))
-		(g.structures.chests[Home.STATION] as Inventory).add("birthday_card", 1)
+		g.structures.keep("birthday_card")
 		out.append(content.text("pt_letter_home"))
 		# Closer friends leave something small together.
 		var fr := friends()
@@ -531,7 +531,7 @@ func _family_letter(text: String) -> void:
 	family_letters += 1
 	replied = false
 	g.park.office.add_letter(text + "\n\n" + content.text("family_sign"), false)
-	(g.structures.chests[Home.STATION] as Inventory).add("letter_home", 1)
+	g.structures.keep("letter_home")
 
 
 func _family_parcel() -> String:
@@ -539,7 +539,7 @@ func _family_parcel() -> String:
 	var rows := _letter_rows("family", "parcel")
 	var r: Dictionary = rows[_rng.randi_range(0, rows.size() - 1)]
 	for it: String in r["items"]:
-		(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
+		g.structures.keep(it)
 		if it == "recipe_card_family":
 			# More Food: the family's recipes come one letter at a time.
 			for rid: String in ["pancakes", "chicken_noodle_soup", "potato_hash"]:

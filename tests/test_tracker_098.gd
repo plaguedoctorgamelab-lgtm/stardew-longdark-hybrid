@@ -76,14 +76,14 @@ func test_bridge_in_reach_and_repairs_say_what(t: TestCase) -> void:
 func test_parcel_favor_pays(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.town.met["teo"] = true
-	var key := s.jobs.draw("fv_parcel", s.jobs._person_blanks("teo", {}))
+	var key := s.jobs.draw("fv_parcel", s.jobs.templates._person_blanks("teo", {}))
 	for r: Dictionary in s.jobs.def(key)["rewards"]:
 		if str(r["kind"]) == "friendship":
 			t.equal(str(r["person"]), "teo", "the reward names Teo")
 	s.jobs.event("collect", {"place": "town_hall"})
 	s.backpack.add("parcel", 1)
 	var before := s.town.points("teo")
-	s.talking._hand_over("teo", "parcel", s.jobs.wants("teo", "parcel"))
+	s.talking._hand_over("teo", "parcel", s.jobs.pages.wants("teo", "parcel"))
 	t.check(s.jobs.is_done(key), "delivered")
 	t.check(s.town.points("teo") > before, "and Teo's friendship paid")
 

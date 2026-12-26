@@ -582,7 +582,7 @@ func _draw_overlay() -> void:
 		_flag(overlay, b)
 	# Where there is work: the pinned job's next step gets a flag in its
 	# type's color, the others a small dot.
-	for m: Dictionary in session.jobs.map_marks():
+	for m: Dictionary in session.jobs.pages.map_marks():
 		var p := map_rect.position + (m["pos"] as Vector2) * z
 		var col: Color = m["color"]
 		# Put-down steps show how close is close enough (tracker #55).
@@ -925,7 +925,7 @@ func _hover_job() -> void:
 	var mp := clip.get_local_mouse_position()
 	var best := {}
 	var best_d := 6.0
-	for m: Dictionary in session.jobs.map_marks():
+	for m: Dictionary in session.jobs.pages.map_marks():
 		var p := map_rect.position + (m["pos"] as Vector2) * zoom()
 		var d := p.distance_to(mp + Vector2(0, 2))
 		if d < best_d:

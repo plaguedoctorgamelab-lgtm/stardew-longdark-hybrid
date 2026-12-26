@@ -92,6 +92,7 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 	var from := _walks(s, true)
 	var opened := 0
 	var land := []
+	var late := []
 	for r: Dictionary in s.content.rows("sites"):
 		var id := str(r["id"])
 		if str(r.get("reach", "trail")) == "water":
@@ -142,9 +143,23 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		t.check(s.sites.site_step_done(id, "sign"), "%s: signed" % id)
 		if not s.sites.site_step_done(id, "settle"):
 			s.debug.site_step(id, "settle", true)
+		# The lookout wants its aerial up, and a region's last place its job,
+		# which comes once the rest are open (M3 piece 1).
+		if not s.sites.site_step_done(id, "waits"):
+			t.check(not s.sites.open_site(id), "%s: waits for its own work" % id)
+			s.jobs.spots_done["cedar_radio"] = true
+			s.jobs.update(true)
+			late.append(id)
+			continue
 		if s.sites.open_site(id):
 			opened += 1
 		t.check(s.sites.sites_open.has(id), "%s: declared open" % id)
+	for id: String in late:
+		if not s.jobs.known.has("open_" + id):
+			s.jobs.add("open_" + id, "given")
+		if s.sites.open_site(id):
+			opened += 1
+		t.check(s.sites.sites_open.has(id), "%s: declared open, its work done" % id)
 	print("    %d land sites found and opened" % opened)
 	t.equal(opened, land.size(), "every land site opened")
 

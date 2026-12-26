@@ -11484,6 +11484,11 @@
    "_6a": "0.9.0"
   },
   {
+   "id": "fb_snow_came_down",
+   "text": "Snow came early in the night, and the high trail will be shut till spring. You came down to the station ahead of it.",
+   "_m3": "0.11.79"
+  },
+  {
    "id": "fb_canoe_winter",
    "text": "The canoe's put away for the winter.",
    "_6a": "0.9.0"
@@ -24001,7 +24006,7 @@
   },
   {
    "id": "hw_rail_gate_shut",
-   "text": "A striped railway gate across the track, padlocked. The key would be at the Halt.",
+   "text": "A striped railway gate across the track, padlocked. A railway lock wants a railway key, and you haven't got one yet.",
    "_hw": "0.11.0"
   },
   {
@@ -24367,7 +24372,7 @@
   },
   {
    "id": "js_hw_kiln_track",
-   "text": "Clear the brush off the Kiln Track with a saw or an axe: from the fire road to the kiln and Cedar Knob",
+   "text": "Clear the brush off the Kiln Track with a saw or an axe: from the fire road past the kiln and up the hill",
    "_hw": "0.11.0"
   },
   {
@@ -24377,7 +24382,7 @@
   },
   {
    "id": "jnote_hw_kiln_track",
-   "text": "From the Chief: \"There's an old cart track off the fire road, just north of the gate: the Kiln Track. It runs west to the charcoal kiln and on up to Cedar Knob. Clear the brush off it and you've a way into the wood.\"",
+   "text": "From the Chief: \"There's an old cart track off the fire road, just north of the gate: the Kiln Track. It runs west to the charcoal kiln and on up the hill behind it. Clear the brush off it and you've a way into the wood.\"",
    "_hw": "0.11.0"
   },
   {
@@ -24961,6 +24966,26 @@
    "id": "garden_brought_none",
    "text": "There was no room in the station chest or your backpack, so these crops withered in the garden: {items}.",
    "_mk": "0.11.76"
+  },
+  {
+   "id": "rg_new_mark",
+   "text": "There's a new mark on your map.",
+   "_m3": "0.11.79"
+  },
+  {
+   "id": "rg_notice_waits",
+   "text": "This one's the last of the work out here. It starts once the woods' other sites are all open: {n} of {of} so far.",
+   "_m3": "0.11.79"
+  },
+  {
+   "id": "hw_key_waits",
+   "text": "A brass key hangs behind the grille. The notice outside says the other sites come first, so you leave it on its hook.",
+   "_m3": "0.11.79"
+  },
+  {
+   "id": "hw_gate_rusted",
+   "text": "The bolt has rusted solid. It isn't worth the fight until everything else out here is open.",
+   "_m3": "0.11.79"
   }
  ]
 }

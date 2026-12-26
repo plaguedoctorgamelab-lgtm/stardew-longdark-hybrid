@@ -311,7 +311,7 @@ func _next_kind(key: String) -> String:
 	var jb := s().jobs
 	var steps: Array = jb.def(key)["steps"]
 	for i in steps.size():
-		if not bool(jb.check(key, i)["done"]):
+		if not bool(jb.step_checks.check(key, i)["done"]):
 			return str(steps[i]["kind"])
 	return ""
 

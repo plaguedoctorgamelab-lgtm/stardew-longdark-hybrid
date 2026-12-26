@@ -4,6 +4,7 @@ extends RefCounted
 
 func _fd() -> GameSession:
 	# Each test names its park afresh: no park left from the one before.
+	DirAccess.make_dir_recursive_absolute("user://test_saves")
 	for f in DirAccess.get_files_at("user://test_saves/"):
 		if f.begins_with("park_"):
 			DirAccess.remove_absolute("user://test_saves/" + f)
@@ -90,7 +91,7 @@ func test_a_new_game_offers_only_firewood_pinned(t: TestCase) -> void:
 	t.equal(_active(s), ["fd_firewood"] as Array[String], "a new game offers exactly Firewood for the Station")
 	t.equal(s.jobs.pinned, "fd_firewood", "pinned")
 	t.check(not s.jobs.known.has("station_shipshape"), "Get the Station Shipshape is retired as the first job")
-	var flag := s.jobs.map_pos("fd_firewood", 1)
+	var flag := s.jobs.pages.map_pos("fd_firewood", 1)
 	t.check(flag.distance_to(s.jobs.spot_pos(FirstDays.PINE)) < 0.1, "its map flag sits on the downed tree")
 
 
@@ -319,7 +320,7 @@ func test_survey_the_gate_area(t: TestCase) -> void:
 	var pts: Array = s.tuning.value("first_days.survey_at")
 	t.equal(pts.size(), 3, "three spots")
 	# Tracker #137: each spot is flagged on the ground and the map until surveyed.
-	var marks := s.jobs.map_marks().filter(func(m: Dictionary) -> bool: return str(m["key"]) == "fd_survey")
+	var marks := s.jobs.pages.map_marks().filter(func(m: Dictionary) -> bool: return str(m["key"]) == "fd_survey")
 	t.equal(marks.size(), 3, "all three on the map")
 	t.check(float(marks[0]["r"]) > 0.0, "with how near is near enough")
 	for k in 3:

@@ -17,7 +17,7 @@ func _initialize() -> void:
 	print("active: ", _active(s))
 	# Template jobs that want cans and a bench at the outlook and the cabin.
 	for tid in ["more_cans", "a_seat", "v_cans", "v_bench"]:
-		print(tid, " candidates: ", s.jobs.candidates(tid))
+		print(tid, " candidates: ", s.jobs.templates.candidates(tid))
 	for site in ["outlook", "old_cabin"]:
 		var k := s.jobs.draw("more_cans", {"site_id": site, "count": 2, "site": site, "_at": site})
 		var k2 := s.jobs.draw("a_seat", {"site_id": site, "site": site, "_at": site})
@@ -36,7 +36,7 @@ func _initialize() -> void:
 		for kk in [k, k2]:
 			if kk == "":
 				continue
-			print("  ", kk, " done=", s.jobs.is_done(kk), " step0=", s.jobs.check(kk, 0), " where=", s.jobs._where(kk, str(s.jobs.def(kk)["steps"][0]["at"])), " count=", s.jobs._count_placed(kk, s.jobs.def(kk)["steps"][0]))
+			print("  ", kk, " done=", s.jobs.is_done(kk), " step0=", s.jobs.step_checks.check(kk, 0), " where=", s.jobs._where(kk, str(s.jobs.def(kk)["steps"][0]["at"])), " count=", s.jobs.step_checks._count_placed(kk, s.jobs.def(kk)["steps"][0]))
 	quit(0)
 
 

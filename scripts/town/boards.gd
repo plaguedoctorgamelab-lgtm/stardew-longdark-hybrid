@@ -78,13 +78,13 @@ func offer_letter() -> void:
 
 ## Parcels waiting at the post office for the ranger now.
 func parcels_waiting() -> Array[String]:
-	return g.jobs.collect_here(GameSession.POST_OFFICE)
+	return g.jobs.pages.collect_here(GameSession.POST_OFFICE)
 
 
 ## Picks up the next waiting parcel: from Dot's shelf, or the cubby outside
 ## hours. A full pack says so and the parcel waits.
 func collect_parcel(cubby: bool) -> bool:
-	var waiting := g.jobs.collect_waiting(GameSession.POST_OFFICE)
+	var waiting := g.jobs.pages.collect_waiting(GameSession.POST_OFFICE)
 	if waiting.is_empty():
 		return false
 	if cubby and not g.favors.cubby_key:

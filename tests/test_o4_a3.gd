@@ -60,7 +60,7 @@ func test_delivery_can_be_done(t: TestCase) -> void:
 	while not s.talking.scene.is_empty() and guard < 20:
 		s.talking.skip()
 		guard += 1
-	t.check(s.jobs.is_done("hester_delivery") or bool(s.jobs.check("hester_delivery", 0)["done"]), "the favor's step is done")
+	t.check(s.jobs.is_done("hester_delivery") or bool(s.jobs.step_checks.check("hester_delivery", 0)["done"]), "the favor's step is done")
 
 
 ## #200's cause: a keeper held in their own shut shop by a favor's meeting

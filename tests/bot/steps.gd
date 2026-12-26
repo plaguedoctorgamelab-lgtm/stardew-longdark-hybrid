@@ -129,6 +129,26 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 					bot.x("stone %d" % p)
 				if not _done(k, i):
 					not_today[k] = today
+		"star_tarn":
+			# A page a clear night, three nights: the day spent in the warm.
+			if s.current_weather() != "clear" or s.creatures.is_full_moon_day() or s.regions.tarn_night == today:
+				not_today[k] = today
+				return true
+			if s.clock.minute < 18 * 60:
+				if not _to_furniture(bot.home(), s.interiors[bot.home()].find("bed")):
+					return false
+				bot.wait_until(18 * 60)
+			var shore: Vector2 = s.regions.spot(site) + Vector2(0.0, -1.5)
+			if not bot.go_near("park", shore, k):
+				return false
+			bot.wait_until(21 * 60 + 5)
+			var pages := s.far.fact("star_chart")
+			face(shore)
+			bot.x("copy the stars (%d pages)" % pages)
+			bot.d.close_all()
+			if s.far.fact("star_chart") > pages:
+				dug += 1
+			not_today[k] = today
 		_:
 			return bot.fail("no way known to settle %s" % site)
 	return true
@@ -136,14 +156,14 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 
 func _done(k: String, i: int) -> bool:
 	s.jobs.update(true)
-	return s.jobs.is_done(k) or bool(s.jobs.check(k, i)["done"])
+	return s.jobs.is_done(k) or bool(s.jobs.step_checks.check(k, i)["done"])
 
 
 ## Where the step happens, as the map shows it, in the park.
 func _where(k: String, i: int) -> Vector2:
-	var p := s.jobs.step_pos(k, i)
+	var p := s.jobs.pages.step_pos(k, i)
 	if p == Vector2.INF:
-		p = s.jobs.map_pos(k, i)
+		p = s.jobs.pages.map_pos(k, i)
 	return p
 
 
@@ -324,12 +344,17 @@ func _x_indoors(k: String, i: int, row: Dictionary) -> bool:
 	var where := str(row["where"])
 	var lay: InteriorLayout = s.interiors[where]
 	for f: Dictionary in lay.furniture:
-		if str(f["kind"]) != str(row["furniture"]):
+		if str(f["kind"]) != str(row["furniture"]) and str(f["id"]) != str(row["furniture"]):
 			continue
 		var r := lay.furniture_rect(f)
-		if not bot.go("inside:" + where, Vector2(r.position.x + r.size.x / 2.0, r.end.y + 0.5), 0.3, k):   # close, or the thing beside it takes the X
+		if not _to_furniture(where, f):
 			return false
 		face(Vector2(r.position) + Vector2(r.size) / 2.0)
+		# Up close, till X would use this piece and not the stove beside it.
+		for n in 12:
+			if str(lay.furniture_near(bot.pos(), s.tuning.num("world.interact_reach_tiles")).get("id", "")) == str(f["id"]):
+				break
+			bot.d.step(Vector2.UP)
 		bot.x("the %s for %s" % [row["furniture"], k])
 		bot.d.close_all()
 		return true
@@ -444,17 +469,10 @@ func _dig(k: String, i: int, stp: Dictionary) -> bool:
 		var gp := {}
 		if str(stp["kind"]) == "join_trail" and stp.has("site"):
 			gp = s.sites.trail_gap(str(stp["site"]))
-			# An old trail leads there: dig its gaps, as a player following it.
-			for og: Variant in (s.world.meta.get("site_trails", {}).get(str(stp["site"]), {}) as Dictionary).get("gaps", []):
-				var oa := Vector2i(int(og[0][0]), int(og[0][1]))
-				var ob := Vector2i(int(og[1][0]), int(og[1][1]))
-				if not s.sites.trail_joins(oa, ob, 12):
-					gp = {"a": oa, "b": ob}
-					break
 		elif stp.has("gap"):
 			gp = s.jobs.gap(str(stp["gap"]))
 		if gp.is_empty():
-			var gaps := s.jobs.dig_gaps()
+			var gaps := s.jobs.pages.dig_gaps()
 			if gaps.is_empty():
 				return true
 			gp = gaps[0]
@@ -701,7 +719,7 @@ func _pack(k: String) -> bool:
 
 ## The job's materials: anything short is fetched from the station first.
 func _fetch_needs(k: String, all: bool = false) -> bool:
-	var need: Dictionary = s.jobs.needs(k)
+	var need: Dictionary = s.jobs.step_checks.needs(k)
 	for it: String in need:
 		var want := int(need[it]) if typeof(need[it]) in [TYPE_INT, TYPE_FLOAT] else 1
 		if s.backpack.count(it) < want and not _fetch(it, want - s.backpack.count(it)):
@@ -815,6 +833,20 @@ func _take_from_station(item: String, n: int) -> bool:
 		return false
 	bot.x("open the " + where)
 	var got := bot.d.take(item, n)
+	if got == 0 and _make_room():
+		got = bot.d.take(item, n)
 	bot.act("took %d %s from the %s" % [got, item, where])
 	bot.d.close_all()
 	return got > 0
+
+
+## A full pack, with a shelf or chest open: put away what's only being
+## carried about (postcards, forage and armfuls of sticks), as a player does.
+func _make_room() -> bool:
+	var put := 0
+	for i in s.backpack.size():
+		var it := s.backpack.item_at(i)
+		if it.begins_with("pc_") or it == "sticks" or s.content.has("forage", it):
+			put += bot.d.store(it, maxi(0, s.backpack.count(it) - (20 if it == "sticks" else 0)))
+	bot.act("put away %d things to make room" % put)
+	return put > 0

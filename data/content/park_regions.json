@@ -163,7 +163,9 @@
    "opens_when": "spot_done:fire_road_gate",
    "walled": true,
    "open_line": "rg_region_open",
-   "hints": []
+   "hints": [
+    "charcoal_kiln"
+   ]
   },
   {
    "id": "northern_line",

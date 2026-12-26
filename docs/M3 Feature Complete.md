@@ -1,6 +1,6 @@
 # M3: Feature Complete
 
-**Approved by Mark 25 December 2026**, with the suggested answers and one change: how the last three regions are reached (question 4). **M3 starts after M2 is signed off, not before:** his friends may reach Hollowpine in spring. Nothing here is built. Checked on 0.11.74.
+**Approved by Mark 25 December 2026**, with the suggested answers and one change: how the last three regions are reached (question 4). Mark's rule was that M3 starts after M2 is signed off, because his friends may reach Hollowpine in spring. **On 26 December the lab was told to start it over the holidays, while friends are busy.** To keep the reason for the rule, friends play the frozen 0.11.78 build (git tag `friends-0.11.78`), and M3 goes on in Mark's build only. Piece 1 is built, in 0.11.79. The state of the park below was checked on 0.11.74.
 
 ## The goal
 
@@ -115,6 +115,32 @@ Until the Northern Line opens, it stays shaded on the map with no detail. When i
 | 7 | Given the test player starts a new game, then it opens all five sites and the gate to the Northern Line | the Player Bot |
 
 **Systems used:** Regions, Jobs and what a job gives, Map state, Notices. Nothing new.
+
+### As built (0.11.79, 26 December)
+
+- The chain, the borders and the last place's wait are as above. The tests are `tests/test_hollowpine_region.gd`.
+- **Two ways round the wait are closed.** The last place's key could be taken before its job began, and the shortcut gate could be unbolted from the woods at any time. Both now wait, and say so.
+- **A third way round, found in review:** the last place could be built, joined and signed before its job. A site can now wait for something before it opens (`waits` in the sites table). The lookout uses it too, for its aerial, so opening it always shows the next two places. A site already open in an older game stays open.
+- **A fault from 0.11.3, found by the test player:** the kiln's ash pit asked for 6 firewood, because a later job's spot is on the same tile and took the press. With 6 firewood in the pack the later job was done early and the pit could then be tidied, so it was a snag and not a dead end. The friends' build got the fix in 0.11.78.1.
+- **The dig flags for the kiln and the lookout, found by the test player,** marked a dig of over 100 tiles across the ridge and the river. The Kiln Track stops three tiles short of the fire road and again by the kiln, and the flags now follow the way with the least to dig. No other site's flags changed. The join steps point at the Chief's Kiln Track job. The friends' build got the fix in 0.11.78.1.
+- **Unflagged trail, found by the test player:** the old trail to the fourth place stops two tiles short of the Kiln Track, and one gap's flag stood a step off the trail, so it never counted as dug. A test now follows the flags alone to all five places.
+- **Lost rewards, found by the test player:** what didn't fit in a full pack and a full station chest was lost, in 23 places in the code. One was the part the last place's railcar needs, with no other way to get it. The chests' owner now makes room (`structures.keep`), a test holds everyone to it, and a game that lost such a part gets it back when it's opened. The friends' build got the fix in 0.11.78.1.
+- **A trap, found by the test player:** whoever slept in the Fire Tower on the last night of autumn woke in a pocket of 240 tiles for the whole winter, with no map travel. The ranger now comes down to the station, on that morning or on opening a game saved there. The friends' build got the fix in 0.11.78.1.
+- **The day each place opened, in two test games** (year of 112 days; Lantern Meadows done on day 21 and day 43):
+
+  | Place | Game one | Game two |
+  |---|---|---|
+  | Charcoal Kiln | 32 | 51 |
+  | the lookout | 45 | 67 |
+  | Sap Camp | 157 | 85 |
+  | the night place | 178 | 116 |
+  | the last place | 189 | 119 |
+
+  Game one lost about 110 days to the unflagged trail before it was fixed, so game two is the fair one. Each game was played in stretches from its own saves, as faults were fixed. The night place takes three clear nights. No numbers were changed: that's for Mark to say.
+- **The Chief's first job in the woods** named the lookout. It now says only "up the hill".
+- **A reward card still gives a place's full name** where the map gives a vague one. Lantern Meadows does the same, so it was left alone: a question for Mark.
+- Save version 5: a game already in the woods is shown what its opened places show now. A damaged save from an older version names its missing part before the step reads from it.
+- `jobs.gd` went from 2,486 lines to under 1,500, in four files with one owner.
 
 ## Not in M3
 

@@ -130,7 +130,7 @@ func test_signs_say_whether_they_count_for_a_job(t: TestCase) -> void:
 	# The map draws the circle for the pinned step (tracker #55).
 	s.jobs.pinned = "point_fork"
 	var r := 0.0
-	for m: Dictionary in s.jobs.map_marks():
+	for m: Dictionary in s.jobs.pages.map_marks():
 		if str(m["key"]) == "point_fork":
 			r = float(m["r"])
 	t.equal(r, 8.0, "#55: the map mark knows the step's circle")

@@ -13,7 +13,7 @@ func _fill(s: GameSession, item: String, n: int) -> void:
 
 
 func _hand(s: GameSession, person: String, item: String) -> void:
-	var want := s.jobs.wants(person, item)
+	var want := s.jobs.pages.wants(person, item)
 	s.talking._hand_over(person, item, want)
 
 
@@ -57,7 +57,7 @@ func test_steps_count_in_order(t: TestCase) -> void:
 	_town(s)
 	s.jobs.add("wren_rumor_run", "board")
 	s.jobs.event("talk", {"person": "wren", "topic": "old_bridge"})
-	t.check(not bool(s.jobs.check("wren_rumor_run", 2)["done"]), "telling Wren before asking Bev counts for nothing")
+	t.check(not bool(s.jobs.step_checks.check("wren_rumor_run", 2)["done"]), "telling Wren before asking Bev counts for nothing")
 	s.jobs.event("talk", {"person": "bev", "topic": "old_bridge"})
 	s.jobs.event("talk", {"person": "agnes", "topic": "old_bridge"})
 	s.jobs.event("talk", {"person": "marge", "topic": "old_bridge"})
@@ -83,10 +83,10 @@ func test_asking_and_not_now(t: TestCase) -> void:
 	t.check(b.has("lost_x"), "the notebook is out on the trail")
 	var tile := Vector2i(int(b["lost_x"]), int(b["lost_y"]))
 	t.equal(s.favors.lost_at(tile), "teo_notebook", "lying where it fell, glinting (Talking and Favors)")
-	t.check(s.jobs.step_pos("teo_notebook", 0) != Vector2.INF, "with a mark near it on the map")
+	t.check(s.jobs.pages.step_pos("teo_notebook", 0) != Vector2.INF, "with a mark near it on the map")
 	t.check(s.favors.pick_lost("teo_notebook"), "picked up like a rock")
 	s.jobs.update(true)
-	t.check(bool(s.jobs.check("teo_notebook", 0)["done"]), "found")
+	t.check(bool(s.jobs.step_checks.check("teo_notebook", 0)["done"]), "found")
 	_hand(s, "teo", "song_notebook")
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("teo_notebook"), "and given back: done")
@@ -114,7 +114,7 @@ func test_the_parcel_and_the_mailbox(t: TestCase) -> void:
 func test_two_parcels_at_the_post_office_are_each_handed_over(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	_town(s)
-	var pk := s.jobs.draw("fv_parcel", s.jobs.candidates("fv_parcel")[0])
+	var pk := s.jobs.draw("fv_parcel", s.jobs.templates.candidates("fv_parcel")[0])
 	t.check(pk != "", "a parcel favor is taken")
 	s.jobs.add("lyle_bunting", "board")
 	s.visit.enter_town()
@@ -180,7 +180,7 @@ func test_a_finished_favors_found_thing_is_forgotten(t: TestCase) -> void:
 	_town(s)
 	var offers := {}
 	for who: String in ["marge", "wren"]:
-		for b: Dictionary in s.jobs.candidates("fv_lost_thing"):
+		for b: Dictionary in s.jobs.templates.candidates("fv_lost_thing"):
 			if str(b["person"]) == who and str(b["item"]) == "lost_keys":
 				offers[who] = b
 	t.equal(offers.keys(), ["marge", "wren"], "both can lose their keys")
@@ -199,11 +199,11 @@ func test_a_finished_favors_found_thing_is_forgotten(t: TestCase) -> void:
 	t.equal(str(s.favors.owner_of("lost_keys").get("owner", "")), "wren", "they're Wren's keys")
 	t.equal(s.favors.claim("marge", "lost_keys"), "", "Marge doesn't claim them")
 	t.check(s.favors.claim("wren", "lost_keys") != "", "Wren does")
-	t.check(not s.jobs.wants("wren", "lost_keys").is_empty(), "and her favor wants them handed over")
+	t.check(not s.jobs.pages.wants("wren", "lost_keys").is_empty(), "and her favor wants them handed over")
 
 
 func test_two_people_never_lose_the_same_thing(t: TestCase) -> void:
 	var s := _report(168)
-	for b: Dictionary in s.jobs.candidates("fv_lost_thing"):
+	for b: Dictionary in s.jobs.templates.candidates("fv_lost_thing"):
 		if str(b.get("person", "")) != "wren":
 			t.check(str(b.get("item", "")) != "lost_keys", "%s isn't offered as losing keys while Wren's are out" % b.get("person", ""))

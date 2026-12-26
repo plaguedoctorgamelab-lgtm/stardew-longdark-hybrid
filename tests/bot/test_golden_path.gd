@@ -1,7 +1,8 @@
 extends RefCounted
 ## Player Bot Spec, Stage 4: the golden path, on demand only
 ## (python tools/run_tests.py golden). One seed by default; set
-## SR_GOLDEN_SEEDS=3 for three, SR_GOLDEN_FIRST for another first seed, SR_GOLDEN_GOALS to stop early.
+## SR_GOLDEN_SEEDS=3 for three, SR_GOLDEN_FIRST for another first seed, SR_GOLDEN_GOALS to stop early,
+## SR_GOLDEN_FROM=<a checkpoint save> to go on from there.
 
 const ON_DEMAND := "golden"
 
@@ -18,7 +19,8 @@ func _seeds() -> Array[int]:
 func test_golden_path(t: TestCase) -> void:
 	var goals := int(OS.get_environment("SR_GOLDEN_GOALS")) if OS.get_environment("SR_GOLDEN_GOALS") != "" else GoldenPath.GOALS.size()
 	for sd: int in _seeds():
-		var g := GoldenPath.new(sd, "steady")
+		var from := OS.get_environment("SR_GOLDEN_FROM")
+		var g := GoldenPath.new(sd, "steady") if from == "" else GoldenPath.from_save(from, sd)
 		var reached := g.run(goals)
 		var path := g.write_log()
 		print("        seed %d: reached %d of %d goals; log %s" % [sd, reached, goals, path])

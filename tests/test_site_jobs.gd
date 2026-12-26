@@ -107,19 +107,21 @@ func test_each_site_gives_a_piece(t: TestCase) -> void:
 		t.check(got, "%s gives %s" % [job, PIECES[job]])
 	_start_done(s)
 	s.sites.sites_found["hollowpine_halt"] = true
+	for id: String in ["charcoal_kiln", "cedar_knob", "sap_camp", "star_tarn"]:
+		s.sites.sites_open[id] = true   # it waits for these (M3, Mark 25 Dec)
 	s.jobs.update(true)
-	t.check(s.jobs.known.has("open_hollowpine_halt"), "the Halt's job, on finding it")
+	t.check(s.jobs.known.has("open_hollowpine_halt"), "the Halt's job, once the other four are open")
 	var i := -1
 	var steps: Array = s.jobs.def("open_hollowpine_halt")["steps"]
 	for k in steps.size():
 		if str(steps[k].get("spot", "")) == "halt_railcar":
 			i = k
 	t.check(i >= 0, "it has the railcar step")
-	var c := s.jobs.check("open_hollowpine_halt", i)
+	var c := s.jobs.step_checks.check("open_hollowpine_halt", i)
 	t.equal([c["n"], c["total"]], [0, 4], "no pieces yet: 0 of 4")
 	s.backpack.add("cedar_decking", 1)
 	s.structures.chests["ranger_station"].add("pump_lever", 1)
-	c = s.jobs.check("open_hollowpine_halt", i)
+	c = s.jobs.step_checks.check("open_hollowpine_halt", i)
 	t.equal(c["n"], 2, "one in the pack, one in the station's chest: 2 of 4")
 
 

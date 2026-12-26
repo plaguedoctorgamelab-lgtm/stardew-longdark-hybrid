@@ -247,6 +247,7 @@ func other(d: Dictionary) -> void:
 SESSION = os.path.join(ROOT, "scripts", "game", "game_session.gd")
 TALKING = os.path.join(ROOT, "scripts", "town", "talking.gd")
 PARK = [os.path.join(ROOT, "scripts", "park", f) for f in ("park.gd", "park_visitors.gd", "park_office.gd")]
+JOBS = [os.path.join(ROOT, "scripts", "game", f) for f in ("jobs.gd", "job_step_checks.gd", "job_templates.gd", "job_pages.gd")]
 SESSION_MAX_LINES = 1500
 SESSION_MAX_FUNC = 60
 MAIN = os.path.join(ROOT, "scripts", "game", "main.gd")   # the screen host, split in O6b
@@ -414,7 +415,7 @@ def main():
     if named:
         print("rule scans FAILED: a load falls back when a save has no such key (D5: read d[\"key\"]; the save system refuses a save without it, and new_game sets its own values):\n  " + "\n  ".join(named[:10]))
         return 1
-    size = [p for f in [SESSION, TALKING] + PARK for p in session_size(f)] + session_size(MAIN, MAIN_MAX_LINES)
+    size = [p for f in [SESSION, TALKING] + PARK for p in session_size(f)] + session_size(MAIN, MAIN_MAX_LINES) + [p for f in JOBS for p in session_size(f) if " lines (under " in p]
     if size:
         print("rule scans FAILED: a split file is over its limits:\n  " + "\n  ".join(size))
         return 1

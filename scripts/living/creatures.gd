@@ -369,7 +369,7 @@ func current(c: String) -> String:
 	var key := str(row(c).get("job", ""))
 	if not j.is_active(key):
 		return ""
-	var i := j.next_step(key)
+	var i := j.pages.next_step(key)
 	if i < 0:
 		return ""
 	return str(j.def(key)["steps"][i].get("fact", ""))
@@ -502,7 +502,7 @@ func _gifts() -> void:
 			continue
 		gift_week[c] = week
 		var chest := "test_cabin" if g.structures.is_open("test_cabin") else "ranger_station"
-		(g.structures.chests[chest] as Inventory).add("creature_gift", 1)
+		g.structures.keep("creature_gift", 1, chest)
 		g.tell(_t("cr_gift_left", {"name": name_of(c), "where": _t("cr_where_" + chest)}))
 
 

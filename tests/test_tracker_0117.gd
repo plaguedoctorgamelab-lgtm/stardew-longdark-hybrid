@@ -18,7 +18,7 @@ func test_a_favors_question_is_in_the_talk_menu(t: TestCase) -> void:
 	t.equal(line.size(), 1, "Bev's menu asks about the weathervane straight away")
 	s.talking.answer_talk("bev", "fask:weathervane")
 	s.jobs.update(true)
-	t.check(bool(s.jobs.check("lyle_weathervane", 0)["done"]), "and the step ticks")
+	t.check(bool(s.jobs.step_checks.check("lyle_weathervane", 0)["done"]), "and the step ticks")
 	t.check(s.convo.row("pip").any(func(o: Dictionary) -> bool: return str(o["id"]) == "fask:weathervane"), "next, Pip's menu asks it")
 
 

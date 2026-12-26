@@ -715,7 +715,7 @@ func _meet_step_open(fav: String) -> bool:
 	var steps: Array = g.jobs.def(fav)["steps"]
 	for i in steps.size():
 		if str(steps[i]["kind"]) in ["spend", "trip"]:
-			return not bool(g.jobs.check(fav, i)["done"])
+			return not bool(g.jobs.step_checks.check(fav, i)["done"])
 	return false
 
 

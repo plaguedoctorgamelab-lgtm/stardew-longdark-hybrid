@@ -136,10 +136,10 @@ var _day_off_stamp: TextureRect
 func open(key: String = "") -> void:
 	visible = true
 	if key != "" and session.jobs.known.has(key):
-		tab = session.jobs.tab_of(key)
+		tab = session.jobs.pages.tab_of(key)
 		selected = key
 	else:
-		var shown := session.jobs.shown_job()
+		var shown := session.jobs.pages.shown_job()
 		if shown != "":
 			tab = "current"
 			selected = shown
@@ -161,13 +161,13 @@ func set_tab(t: String) -> void:
 
 func refresh() -> void:
 	var jb := session.jobs
-	var keys := jb.list(tab)
+	var keys := jb.pages.list(tab)
 	if selected == "" or not keys.has(selected):
 		selected = keys[0] if not keys.is_empty() else ""
 	for i in TABS.size():
 		var b := _tab_buttons[i]
-		var n := jb.list(TABS[i]).size()
-		b.text = "%s %d%s" % [session.content.text("jt_tab_" + TABS[i]), n, " *" if jb.any_new(TABS[i]) and TABS[i] != tab else ""]
+		var n := jb.pages.list(TABS[i]).size()
+		b.text = "%s %d%s" % [session.content.text("jt_tab_" + TABS[i]), n, " *" if jb.pages.any_new(TABS[i]) and TABS[i] != tab else ""]
 		var open_tab: bool = TABS[i] == tab
 		var art := "ui_jtab_open" if open_tab else "ui_jtab"
 		for st in ["normal", "hover", "pressed"]:
@@ -202,7 +202,7 @@ func refresh() -> void:
 				session.jobs.toggle_pin(selected)
 				refresh())
 		_stamps.add_child(_pin_button)
-		if jb.map_pos(selected, jb.next_step(selected)) != Vector2.INF:
+		if jb.pages.map_pos(selected, jb.pages.next_step(selected)) != Vector2.INF:
 			_map_button = Sheet.stamp_button(Sheet.pick(["item_map"]), session.content.text("jt_show_map").get_slice(" (", 0), "M", true, func() -> void: _show_on_map())
 			_stamps.add_child(_map_button)
 	if selected != "":
@@ -294,7 +294,7 @@ func _card(k: String) -> Control:
 	foot.custom_minimum_size = Vector2(LIST_W - 32, 9)
 	words.add_child(foot)
 	var total := (d["steps"] as Array).size()
-	var done := jb.steps_done_count(k)
+	var done := jb.pages.steps_done_count(k)
 	var bar := _bar(float(done) / float(maxi(1, total)), Vector2(0, 2), Vector2(LIST_W - 52, 5))
 	foot.add_child(bar)
 	var cnt := Label.new()
@@ -422,7 +422,7 @@ func _fill_detail() -> void:
 		return
 	# You'll need.
 	_detail.add_child(_heading(c.text("jt_need")))
-	var need := jb.needs(k)
+	var need := jb.step_checks.needs(k)
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 2)
 	flow.add_theme_constant_override("v_separation", 2)
@@ -445,7 +445,7 @@ func _fill_detail() -> void:
 		_detail.add_child(flow)
 	# Steps.
 	_detail.add_child(_heading(c.text("jt_steps")))
-	var nxt := jb.next_step(k)
+	var nxt := jb.pages.next_step(k)
 	for i in (d["steps"] as Array).size():
 		_detail.add_child(_step_row(k, i, nxt, w))
 	# Rewards.
@@ -505,7 +505,7 @@ func _item_tile(k: String, item: String, n: int, handy: bool) -> Control:
 	var words := Sheet.words_in(p, Vector2(17, 0), 60)
 	var count := "" if handy else " " + session.content.text("jt_have_need", {"have": mini(have, n), "need": n})
 	words.add_child(Sheet.tile_words(session.content.item_name(item) + count, 6, Color(0.45, 0.45, 0.45) if handy else (KitStyle.LEAF if have >= n else KitStyle.TEXT_DARK), 60))
-	var where := "" if have >= n else jb.where_to_get(k, item)
+	var where := "" if have >= n else jb.step_checks.where_to_get(k, item)
 	if handy:
 		where = session.content.text("jt_handy") + ("" if have > 0 else " " + session.guide.where_to_get(item))
 	if where != "":
@@ -515,7 +515,7 @@ func _item_tile(k: String, item: String, n: int, handy: bool) -> Control:
 
 func _step_row(k: String, i: int, nxt: int, w: float) -> Control:
 	var jb := session.jobs
-	var c := jb.check(k, i)
+	var c := jb.step_checks.check(k, i)
 	var st: Dictionary = jb.known[k]
 	var done := bool(c["done"])
 	var broken := not done and (st["broken"] as Dictionary).has(str(i))
@@ -538,7 +538,7 @@ func _step_row(k: String, i: int, nxt: int, w: float) -> Control:
 		text += "  " + session.content.text("jt_count", {"done": c["n"], "total": c["total"]})
 	if broken:
 		text += "  (" + session.content.text("jt_broken") + ")"
-	var link := jb.link_of(k, i)
+	var link := jb.pages.link_of(k, i)
 	var l := _text(text, 7, Color(KitStyle.TEXT_DARK, 0.6) if done else KitStyle.TEXT_DARK, w - 16)
 	if link == "":
 		h.add_child(l)
@@ -646,7 +646,7 @@ func handle(event: InputEvent) -> bool:
 		set_tab(TABS[(TABS.find(tab) + 1) % TABS.size()])
 		return true
 	if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
-		var keys := session.jobs.list(tab)
+		var keys := session.jobs.pages.list(tab)
 		if keys.is_empty():
 			return true
 		var i := keys.find(selected)
@@ -666,7 +666,7 @@ func handle(event: InputEvent) -> bool:
 	if event.is_action_pressed("interact"):
 		if selected != "":
 			for i in (session.jobs.def(selected)["steps"] as Array).size():
-				var l := session.jobs.link_of(selected, i)
+				var l := session.jobs.pages.link_of(selected, i)
 				if l != "":
 					open(l)
 					return true
@@ -681,8 +681,8 @@ func _scroll_to_selected() -> void:
 func _show_on_map() -> void:
 	if selected == "" or not session.jobs.is_active(selected):
 		return
-	var i := session.jobs.next_step(selected)
-	var p := session.jobs.map_pos(selected, i)
+	var i := session.jobs.pages.next_step(selected)
+	var p := session.jobs.pages.map_pos(selected, i)
 	if p == Vector2.INF:
 		return
 	close()

@@ -162,6 +162,21 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.79 (26 December 2026): the Hollowpine Woods lead you on (M3 piece 1)
+
+- **The map shows where to go next in the Hollowpine Woods.** Opening the Old Fire Road marks the first place, and each place you open marks the next: a small circle with a vague name, or the real spot when you've seen it from a lookout.
+- **The woods' last place waits for the other four.** Its notice says how many are open so far. A game that has already begun it carries on.
+- **Fixed: the Charcoal Kiln's ash pit asked for firewood.** A later job's spot on the same tile took the press. It now appears only with its own job.
+- **Fixed: the dig flags to the Charcoal Kiln and the lookout.** They marked a dig straight over the ridge and the river. They now mark the few tiles where the Kiln Track stops short of the Old Fire Road, and the job points at the Kiln Track.
+- **Fixed: trail to dig with no flag on it.** Further into the woods, an old trail stopped two tiles short of the Kiln Track with nothing to show it, and one flag never came down.
+- **Fixed: rewards lost to a full chest.** With a full pack and a full station chest, a job's reward, a gift or a parcel was gone, and one of them is needed to finish the woods. The chest now makes room. A game that lost a part a job needs gets it back.
+- **Fixed: a book from the bookshop's people came twice, or not at all.** A second copy went to the chest when the pack had room, and nothing came when it was full.
+- **A place opens only when its own job's work is done.** The last place can't be built and signed ahead of the others, and the lookout needs its aerial up. Places already open stay open.
+- **Fixed: a night in the Fire Tower as winter came shut you in till spring.** The snow closed its trail and map travel with it. You now come down to the station ahead of the snow, and a game saved up there opens at the station.
+- **Shut gates say why, and give nothing away.** The shortcut gate home opens from the woods once the last place is open.
+- Older games open with everything they had, and their maps show what their opened places show now (save version 5).
+- For the lab: `jobs.gd` split into four files (2,486 lines to under 1,500), and 14 more numbers moved to tuning.
+
 ### 0.11.78 (25 December 2026): a second park gets its own name
 
 - **The naming card always offers a name you can use.** A name can only be used once, so if another park is already Dusk River Park, the card starts with "Dusk River Park 2", then 3 and so on. It can still be kept or typed over.

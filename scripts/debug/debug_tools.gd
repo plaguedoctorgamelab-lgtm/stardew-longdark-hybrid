@@ -45,7 +45,7 @@ func site_step(site_id: String, step: String, done: bool) -> void:
 
 
 func open_site(site_id: String) -> void:
-	for step in GameSession.SITE_STEPS:
+	for step: String in GameSession.SITE_STEPS + ["waits"]:
 		g.sites.site_overrides[site_id + ":" + step] = true
 	g.sites.open_site(site_id)
 
@@ -621,7 +621,7 @@ func creature_step(c: String) -> String:
 	var f := g.creatures.current(c)
 	if f == "":
 		return ContentDB.lab("lab_no_step")
-	var i := g.jobs.next_step(key)
+	var i := g.jobs.pages.next_step(key)
 	var stp: Dictionary = g.jobs.def(key)["steps"][i]
 	var want := int(stp.get("n", 1))
 	if f == "trail":

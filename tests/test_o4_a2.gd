@@ -25,7 +25,7 @@ func test_a_favors_talk_step_is_not_an_ask(t: TestCase) -> void:
 	var said := s.talking.favor_talk("bev", "weathervane")
 	t.check(said != "", "Bev's own exchange: %s" % said)
 	s.jobs.update(true)
-	t.check(bool(s.jobs.check("lyle_weathervane", 0)["done"]), "the step ticks")
+	t.check(bool(s.jobs.step_checks.check("lyle_weathervane", 0)["done"]), "the step ticks")
 	t.check(notes.any(func(m: String) -> bool: return m.contains("1 of")), "and says so on screen: %s" % [notes])
 	t.check(not s.talking.has_method("ask"), "Ask about's path is gone")
 	t.check(not s.weird.has_method("on_ask") and not "asked_twice" in s.weird, "asks are not counted toward mysteries")

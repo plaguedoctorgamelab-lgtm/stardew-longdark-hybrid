@@ -31,7 +31,7 @@ func _hold(s: GameSession, item: String) -> void:
 func _clear(s: GameSession, job: String, i: int) -> void:
 	if not s.jobs.known.has(job):
 		s.jobs.add(job, "given")
-	var tg := s.jobs._clear_targets(s.jobs.def(job)["steps"][i])
+	var tg := s.jobs.step_checks._clear_targets(s.jobs.def(job)["steps"][i])
 	for t: Vector2i in tg["tiles"]:
 		s.debug.clear_obstacle(t)
 	for sp: String in tg["spots"]:
@@ -100,7 +100,7 @@ func test_the_pond_trail_joins_once_its_work_is_done(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.sites.site_reached("kettle_pond"), "trail joins the station to the pond (tracker #19)")
 	for i in [1, 2, 3, 4]:
-		t.check(bool(s.jobs.check("reopen_pond_trail", i)["done"]), "pond trail step %d done" % i)
+		t.check(bool(s.jobs.step_checks.check("reopen_pond_trail", i)["done"]), "pond trail step %d done" % i)
 
 
 func test_the_stake_trail_reaches_the_tower(t: TestCase) -> void:
@@ -119,7 +119,7 @@ func test_the_stake_trail_reaches_the_tower(t: TestCase) -> void:
 	s.jobs.update(true)
 	for job in ["stake_west", "stake_east"]:
 		for i in [1, 2, 3]:
-			t.check(bool(s.jobs.check(job, i)["done"]), "%s step %d done (tracker #23)" % [job, i])
+			t.check(bool(s.jobs.step_checks.check(job, i)["done"]), "%s step %d done (tracker #23)" % [job, i])
 	t.check(s.sites.site_reached("static_tower"), "trail joins the station to the tower")
 
 
@@ -173,6 +173,6 @@ func test_show_on_map_has_somewhere_for_a_place_not_found(t: TestCase) -> void:
 	var k := "open_pond"
 	if not s.jobs.known.has(k):
 		s.jobs.add(k, "given")
-	t.equal(s.jobs.step_pos(k, 0), Vector2.INF, "finding the pond has no place of its own")
+	t.equal(s.jobs.pages.step_pos(k, 0), Vector2.INF, "finding the pond has no place of its own")
 	if s.surveys.hint_known("kettle_pond"):
-		t.check(s.jobs.map_pos(k, 0) != Vector2.INF, "but Show on map goes to its rumor (tracker #22)")
+		t.check(s.jobs.pages.map_pos(k, 0) != Vector2.INF, "but Show on map goes to its rumor (tracker #22)")

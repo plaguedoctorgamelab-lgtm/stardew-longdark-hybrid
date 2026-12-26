@@ -75,7 +75,7 @@ func test_one_way_to_talk_counts_at_the_counter(t: TestCase) -> void:
 	var step := s.convo.favor_action("bev")
 	t.check(str(step.get("id", "")).begins_with("fask:"), "the step tops Bev's row: " + str(step.get("id", "")))
 	s.talking.answer_row("bev", str(step.get("id", "")))
-	t.check(bool(s.jobs.check("wren_rumor_run", 0)["done"]), "talking to Bev through the counter's Talk stamp ticks the step (tracker #104)")
+	t.check(bool(s.jobs.step_checks.check("wren_rumor_run", 0)["done"]), "talking to Bev through the counter's Talk stamp ticks the step (tracker #104)")
 
 
 func test_parcels_wait_on_dots_counter(t: TestCase) -> void:

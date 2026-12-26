@@ -246,7 +246,7 @@ func test_woodpile_job(t: TestCase) -> void:
 	var s := _park()
 	_build(s)
 	s.gate_camp.wood = 4
-	t.check(not s.jobs.candidates("gate_woodpile").is_empty(), "a woodpile job is wanted")
+	t.check(not s.jobs.templates.candidates("gate_woodpile").is_empty(), "a woodpile job is wanted")
 	s.backpack.add("firewood", 10)
 	TestCase.put(s, s.gate_camp.piece_pos("woodpile"))
 	t.check(s.gate_camp.interact(), "X at the woodpile")
@@ -256,7 +256,7 @@ func test_woodpile_job(t: TestCase) -> void:
 	s.gate_camp.stock()
 	t.equal(s.gate_camp.wood, 20, "holds 20")
 	t.equal(s.backpack.count("firewood"), 4, "the rest stays in the pack")
-	t.check(s.jobs.candidates("gate_woodpile").is_empty(), "no job when full")
+	t.check(s.jobs.templates.candidates("gate_woodpile").is_empty(), "no job when full")
 
 
 ## Busy weekends leave ash; clearing it is a job; a fire waits for it.
@@ -274,7 +274,7 @@ func test_ash(t: TestCase) -> void:
 	t.check(not s.gate_camp.ash, "one night is fine")
 	s.gate_camp.night(fri + 1, ps)
 	t.check(s.gate_camp.ash, "a busy weekend leaves ash")
-	t.check(not s.jobs.candidates("gate_ash").is_empty(), "an ash job")
+	t.check(not s.jobs.templates.candidates("gate_ash").is_empty(), "an ash job")
 	_at(s, 1200)
 	t.check(not s.gate_camp.fire_lit(), "no fire on the ash")
 	s.gate_camp.clear_ash()

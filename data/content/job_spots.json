@@ -1100,7 +1100,9 @@
    "verb": "fb_verb_halt_key",
    "done_text": "fb_done_halt_key",
    "minutes": 5,
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "waits": "job_active:open_hollowpine_halt or job_done:open_hollowpine_halt",
+   "waits_text": "hw_key_waits"
   },
   {
    "id": "rail_gate",
@@ -1123,7 +1125,8 @@
    "done_text": "fb_done_rail_gate",
    "minutes": 10,
    "blocks": true,
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "shut": "hw_rail_gate_shut"
   },
   {
    "id": "station_road_gate",
@@ -1148,7 +1151,9 @@
    "done_text": "fb_done_station_road_gate",
    "minutes": 5,
    "blocks": true,
-   "_hw": "0.11.0"
+   "_hw": "0.11.0",
+   "waits": "site_open:hollowpine_halt",
+   "waits_text": "hw_gate_rusted"
   },
   {
    "id": "line_tree",
@@ -1275,6 +1280,7 @@
   },
   {
    "id": "kiln_burn_load",
+   "shows": "job_active:kiln_burn",
    "where": "outdoor",
    "pos": [
     194,

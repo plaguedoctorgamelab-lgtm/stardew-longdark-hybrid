@@ -879,7 +879,7 @@ func _review_gifts(got: Dictionary) -> PackedStringArray:
 	for st: String in STAMPS:
 		if int(got[st]) >= 4 and not s().facts.has("postcard_" + st):
 			s().facts.put("postcard_" + st, true)
-			(g.structures.chests[Home.STATION] as Inventory).add("postcard_" + st, 1)
+			g.structures.keep("postcard_" + st)
 			out.append(_t("yr_postcard_gift", {"what": content.item_name("postcard_" + st)}))
 	return out
 
@@ -996,7 +996,7 @@ func floorboard() -> void:
 	s().facts.put("tin", true)
 	for it: String in ["old_tin", "old_badge", "old_photo"]:
 		if g.backpack.add(it, 1) > 0:
-			(g.structures.chests[Home.STATION] as Inventory).add(it, 1)
+			g.structures.keep(it)
 	g.show_note(_t("yr_floorboard"))
 	g._refresh_spot_rooms()
 

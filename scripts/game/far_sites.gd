@@ -358,7 +358,7 @@ func current_step(c: String) -> Dictionary:
 	var key := str(creature_row(c).get("job", ""))
 	if not j.is_active(key):
 		return {}
-	var i := j.next_step(key)
+	var i := j.pages.next_step(key)
 	if i < 0:
 		return {}
 	return j.def(key)["steps"][i]
