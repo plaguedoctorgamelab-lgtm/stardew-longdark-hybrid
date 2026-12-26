@@ -138,6 +138,12 @@ func is_open(id: String) -> bool:
 	return opened.has(id)
 
 
+## Whether a spot is behind the walls of a region not yet open.
+func is_shut(pos: Vector2) -> bool:
+	var id := region_strict(pos)
+	return id != "" and bool(region_row(id)["walled"]) and not is_open(id)
+
+
 ## Opens every region whose own condition (opens_when) now holds, and says so.
 func open_due() -> void:
 	for r: Dictionary in _regions:
@@ -154,6 +160,7 @@ func open_due() -> void:
 		for lm: String in r["hints"]:
 			if s().actions.do({"kind": "rumor", "landmark": lm}, {}) != "":
 				s().tell(_t("rg_new_mark"))
+		s().finds._apply_seasons()   # the river's ford and ice wait for both its banks
 		changed.emit()
 
 

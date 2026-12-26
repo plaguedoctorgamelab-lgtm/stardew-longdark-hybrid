@@ -99,9 +99,16 @@ def bake(out_dir, quiet=False):
     if "lines" in G:
         import ring_lines
         ring_lines.bake(R, G, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
-    write(R, out_dir, L, otypes, ox, oy, r1)
     import bake_forage
-    fo = bake_forage.bake(R, out_dir, L["seed"], R.spawns["station"], G.get("forage_draw", {}))
+    later = {k: v for k, v in G.get("later", {}).items() if isinstance(v, dict)}
+    fo = bake_forage.bake(R, L["seed"], R.spawns["station"], G.get("forage_draw", {}), later)
+    # Regions built after games began: laid over the forage already drawn, so
+    # no spot anywhere else moves; a spot their land covers is dropped.
+    for rid, cfg in later.items():
+        touched = ring_lines.bake_later(R, cfg, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
+        bake_forage.trim(R, fo, touched, rid)
+    write(R, out_dir, L, otypes, ox, oy, r1)
+    bake_forage.write(fo, out_dir)
     if not quiet:
         print("forage: %d ground spots, %d magic places" % (sum(len(v) for v in fo["spots"].values()), sum(len(v) for v in fo["magic"].values())))
         print("baked %dx%d tiles, %d of %d chunks hold something, %d objects" % (W, H, len(R.baked), (W // cs) * (H // cs), len(R.objects)))

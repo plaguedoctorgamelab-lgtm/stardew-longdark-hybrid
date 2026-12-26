@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.81 (26 December 2026): the Northern Line's land (M3 piece 2, part 1 of 6)
+
+- **The Northern Line has places to go.** The clearings, the broken trails and a road from the old pine are on the land. Their jobs come in the next parts. Nothing moved in the other regions.
+- **The line is blocked.** The railcar stops where rock has come down across the rails, and a line says why. A hammer breaks it up.
+- **The river is a border.** Its summer ford and its winter ice are there only once the regions on both banks are open. The canoe can't land on a bank whose region is shut, and says so. Someone left behind a shut border by an older game wakes at the station.
+- **The place on the far bank counts with Skull Lake North** (Mark, 26 December).
+- **Mark's Art Request 50 pictures are in:** the ghost train, Carl, the badge and the region's emblem, cut by `tools/cut_ar50.py`. The emblem is on the map; the rest wait for their night.
+- For the lab: a region built after games began is baked in its own step, after the forage is drawn (`tools/ring_lines.py` `bake_later`), so nothing already in the park moves.
+
 ### 0.11.80 (26 December 2026): the pinned note has its picture
 
 - **Fixed: a pink square on the "On the station board" notice.** Its picture was never made. The notice now shows the job's own badge, like every other job notice.

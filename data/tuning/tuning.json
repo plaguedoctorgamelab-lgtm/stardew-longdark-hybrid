@@ -328,6 +328,11 @@
       "actions": 3,
       "minutes": 20,
       "energy": 6
+    },
+    "rockfall": {
+      "actions": 3,
+      "minutes": 20,
+      "energy": 6
     }
   },
   "trail": {

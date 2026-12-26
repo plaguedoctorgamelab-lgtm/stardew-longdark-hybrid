@@ -184,6 +184,169 @@ def _lay_area_walls(R, C, road, protected, touched, ring_one):
     R.wall_tiles = set(walls)
 
 
+def _lay_sites(R, cfgs, touched, ring_one):
+    """A spot (a landmark), a clearing and a notice post for each site.
+    Returns the notice posts' tiles."""
+    pts_out = R.extra.setdefault("trail_job_points", {})
+    notice_tiles = []
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "content", "structures.json"),
+              encoding="utf-8") as f:
+        structures = {r["id"]: r for r in json.load(f)["rows"]}
+    for sid, cfg in cfgs.items():
+        if sid == "note":
+            continue
+        cx, cy = cfg["c"]
+        for t in disc(cx + 0.5, cy + 0.5, cfg.get("clear", 5)):
+            if not R.inside(*t) or _in_structure(R, t):
+                continue
+            g = R.ground[t[1]][t[0]]
+            if g in KEEP_GROUNDS or g == "railbed":
+                continue
+            k = R.objects.get(t, "")
+            if k and _clearable(k):
+                R.objects.pop(t)
+            if g in ("forest_floor", "tall_grass"):
+                _set(R, t, "grass", ring_one)
+            touched.add(t)
+        pts_out["site_" + sid] = [cx, cy]
+        R.landmarks[sid] = [cx + 0.5, cy + 0.5]
+        if "structure" in cfg:
+            # A building, as ring three stands them: its door on the spot.
+            row = structures[cfg["structure"]]
+            fw, fh = row["footprint"]
+            door = row["door"]
+            x0, y0 = cx - door[0], cy - door[1]
+            for yy in range(y0, y0 + fh):
+                for xx in range(x0, x0 + fw):
+                    R.objects.pop((xx, yy), None)
+                    if R.ground[yy][xx] in ("forest_floor", "tall_grass", "railbed"):
+                        _set(R, (xx, yy), "grass", ring_one)
+                    touched.add((xx, yy))
+            R.structures.append({"id": cfg["structure"], "pos": [x0, y0], "size": [fw, fh], "door": [x0 + door[0], y0 + door[1]]})
+            for xx in range(cx - 1, cx + 2):
+                R.objects.pop((xx, cy + 1), None)
+        # The site's notice post: up and to the left of the spot, on the
+        # nearest dry, open tile (never in the water).
+        best = None
+        for r in range(0, 5):
+            for dy in range(-r, r + 1):
+                for dx in range(-r, r + 1):
+                    t = (cx - 3 + dx, cy - 2 + dy)
+                    if best is None and R.inside(*t) and R.ground[t[1]][t[0]] in ("grass", "forest_floor", "trail") \
+                            and not _in_structure(R, t) and (R.objects.get(t, "") == "" or _clearable(R.objects[t])):
+                        best = t
+            if best is not None:
+                break
+        R.objects.pop(best, None)
+        notice_tiles.append(best)
+        pts_out["notice_" + sid] = [best[0], best[1]]
+    return notice_tiles
+
+
+def _lay_site_trails(R, stc, protected, touched, ring_one):
+    """Old trails to sites, with gaps to dig (tracker #165)."""
+    for sid, cfg in stc.items():
+        if not isinstance(cfg, dict):
+            continue
+        spts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
+        skip = set()
+        gaps = []
+        for (a, b) in cfg.get("gaps", []):
+            i0, i1 = int(a * len(spts)), int(b * len(spts))
+            skip.update(range(i0, i1))
+            gaps.append([[int(spts[i0][0]), int(spts[i0][1])], [int(spts[i1][0]), int(spts[i1][1])]])
+        laid = 0
+        for i, (px, py) in enumerate(spts):
+            if i in skip:
+                continue
+            for t in disc(px, py, stc.get("radius", 0.9)):
+                if not R.inside(*t) or _in_structure(R, t) or t in protected:
+                    continue
+                if R.ground[t[1]][t[0]] in ("deep_water", "shallows", "lake", "rock", "railbed"):
+                    continue
+                k = R.objects.get(t, "")
+                if k and not _clearable(k):
+                    continue
+                R.objects.pop(t, None)
+                _set(R, t, "trail", ring_one)
+                touched.add(t)
+                laid += 1
+        R.extra.setdefault("site_trails", {})[sid] = {"tiles": laid, "gaps": gaps}
+
+
+def _lay_roads(R, rds, protected, touched, ring_one):
+    """Old roads, whole but with brush across them to clear (0.11.0)."""
+    pts_out = R.extra.setdefault("trail_job_points", {})
+    for rid, cfg in rds.items():
+        if not isinstance(cfg, dict):
+            continue
+        rpts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
+        laid = 0
+        for (px, py) in rpts:
+            for t in disc(px, py, cfg.get("radius", 0.9)):
+                if not R.inside(*t) or _in_structure(R, t) or t in protected:
+                    continue
+                if R.ground[t[1]][t[0]] in ("deep_water", "shallows", "lake", "rock", "railbed"):
+                    continue
+                k = R.objects.get(t, "")
+                if k and not _clearable(k):
+                    continue
+                R.objects.pop(t, None)
+                _set(R, t, "trail", ring_one)
+                touched.add(t)
+                laid += 1
+        brush = []
+        for frac in cfg.get("brush", []):
+            i = min(len(rpts) - 1, int(frac * len(rpts)))
+            px, py = rpts[i]
+            for t in disc(px, py, cfg.get("radius", 0.9) + 0.6):
+                if R.inside(*t) and R.ground[t[1]][t[0]] == "trail" and t not in R.objects and not _in_structure(R, t):
+                    R.objects[t] = "brush"
+                    touched.add(t)
+                    brush.append(list(t))
+        pts_out["road_" + rid] = brush
+        R.extra.setdefault("roads", {})[rid] = {"tiles": laid, "brush": len(brush)}
+
+
+def _settle(R, otypes, notice_tiles, touched, ring_one):
+    """What a change to the land needs after it: ring one's list, which tiles
+    are solid, and which chunks to bake."""
+    # Ring one keeps a list of every tile changed there (its check allows only those).
+    listed = set(R.edits)
+    for t in sorted(touched):
+        if ring_one(*t) and t not in listed:
+            R.edits.append(t)
+            listed.add(t)
+
+    # --- solidity, for every tile touched ---------------------------------------------------------
+    for t in touched:
+        x, y = t
+        R.solid[y][x] = R.ground[y][x] in bw.SOLID_GROUNDS
+    for t in list(touched):
+        kind = R.objects.get(t)
+        if kind is None:
+            continue
+        ot = otypes[kind]
+        if ot["solid"]:
+            w, h = ot["size"]
+            for yy in range(t[1], t[1] + h):
+                for xx in range(t[0], t[0] + w):
+                    if R.inside(xx, yy):
+                        R.solid[yy][xx] = True
+    # A notice post is solid, so nothing else (forage) lands on it.
+    for (x, y) in notice_tiles:
+        R.solid[y][x] = True
+    # The walls reach the park's far edges: mark only the chunks they touch,
+    # not the box round them (that would bake empty rock chunks).
+    walls = getattr(R, "wall_tiles", set())
+    xs = [t[0] for t in touched if t not in walls]
+    ys = [t[1] for t in touched if t not in walls]
+    if xs:
+        R.mark_baked_rect(min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+    for (x, y) in walls:
+        R.mark_baked_rect(x, y, x + 1, y + 1)
+
+
 def bake(R, G, otypes, r1_rect):
     C = G.get("lines")
     if not C:
@@ -290,59 +453,7 @@ def bake(R, G, otypes, r1_rect):
     R.landmarks["fire_road_gate"] = [int(gate[0]) + 0.5, int(gate[1]) + 0.5]
     R.extra["fire_road"] = {"tiles": len(road), "north": [int(pts[-1][0]), int(pts[-1][1])]}
 
-    # --- the new sites: a spot (a landmark) and a clearing each --------------------------------------
-    notice_tiles = []
-    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "content", "structures.json"),
-              encoding="utf-8") as f:
-        structures = {r["id"]: r for r in json.load(f)["rows"]}
-    for sid, cfg in C.get("sites", {}).items():
-        if sid == "note":
-            continue
-        cx, cy = cfg["c"]
-        for t in disc(cx + 0.5, cy + 0.5, cfg.get("clear", 5)):
-            if not R.inside(*t) or _in_structure(R, t):
-                continue
-            g = R.ground[t[1]][t[0]]
-            if g in KEEP_GROUNDS or g == "railbed":
-                continue
-            k = R.objects.get(t, "")
-            if k and _clearable(k):
-                R.objects.pop(t)
-            if g in ("forest_floor", "tall_grass"):
-                _set(R, t, "grass", ring_one)
-            touched.add(t)
-        pts_out["site_" + sid] = [cx, cy]
-        R.landmarks[sid] = [cx + 0.5, cy + 0.5]
-        if "structure" in cfg:
-            # A building, as ring three stands them: its door on the spot.
-            row = structures[cfg["structure"]]
-            fw, fh = row["footprint"]
-            door = row["door"]
-            x0, y0 = cx - door[0], cy - door[1]
-            for yy in range(y0, y0 + fh):
-                for xx in range(x0, x0 + fw):
-                    R.objects.pop((xx, yy), None)
-                    if R.ground[yy][xx] in ("forest_floor", "tall_grass", "railbed"):
-                        _set(R, (xx, yy), "grass", ring_one)
-                    touched.add((xx, yy))
-            R.structures.append({"id": cfg["structure"], "pos": [x0, y0], "size": [fw, fh], "door": [x0 + door[0], y0 + door[1]]})
-            for xx in range(cx - 1, cx + 2):
-                R.objects.pop((xx, cy + 1), None)
-        # The site's notice post: up and to the left of the spot, on the
-        # nearest dry, open tile (never in the water).
-        best = None
-        for r in range(0, 5):
-            for dy in range(-r, r + 1):
-                for dx in range(-r, r + 1):
-                    t = (cx - 3 + dx, cy - 2 + dy)
-                    if best is None and R.inside(*t) and R.ground[t[1]][t[0]] in ("grass", "forest_floor", "trail") \
-                            and not _in_structure(R, t) and (R.objects.get(t, "") == "" or _clearable(R.objects[t])):
-                        best = t
-            if best is not None:
-                break
-        R.objects.pop(best, None)
-        notice_tiles.append(best)
-        pts_out["notice_" + sid] = [best[0], best[1]]
+    notice_tiles = _lay_sites(R, C.get("sites", {}), touched, ring_one)
 
     # --- Site Jobs Rework (0.11.3): gravel along the rails, the Halt's platform and railcar -------
     # Tracker #171: a gravel bed each side of the railbed, all along the line:
@@ -390,103 +501,66 @@ def bake(R, G, otypes, r1_rect):
             R.objects[t] = "wild_rose"
             touched.add(t)
 
-    # --- old trails to sites, with gaps to dig (tracker #165) ------------------------------------
-    stc = C.get("site_trails", {})
     protected = set(tuple(t) for t in notice_tiles)
-    for sid, cfg in stc.items():
-        if not isinstance(cfg, dict):
-            continue
-        spts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
-        skip = set()
-        gaps = []
-        for (a, b) in cfg.get("gaps", []):
-            i0, i1 = int(a * len(spts)), int(b * len(spts))
-            skip.update(range(i0, i1))
-            gaps.append([[int(spts[i0][0]), int(spts[i0][1])], [int(spts[i1][0]), int(spts[i1][1])]])
-        laid = 0
-        for i, (px, py) in enumerate(spts):
-            if i in skip:
-                continue
-            for t in disc(px, py, stc.get("radius", 0.9)):
-                if not R.inside(*t) or _in_structure(R, t) or t in protected:
-                    continue
-                if R.ground[t[1]][t[0]] in ("deep_water", "shallows", "lake", "rock", "railbed"):
-                    continue
-                k = R.objects.get(t, "")
-                if k and not _clearable(k):
-                    continue
-                R.objects.pop(t, None)
-                _set(R, t, "trail", ring_one)
-                touched.add(t)
-                laid += 1
-        R.extra.setdefault("site_trails", {})[sid] = {"tiles": laid, "gaps": gaps}
-
-    # --- old roads, whole but with brush across them to clear (0.11.0) -----------------------------
-    rds = C.get("roads", {})
-    for rid, cfg in rds.items():
-        if not isinstance(cfg, dict):
-            continue
-        rpts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
-        laid = 0
-        for (px, py) in rpts:
-            for t in disc(px, py, cfg.get("radius", 0.9)):
-                if not R.inside(*t) or _in_structure(R, t) or t in protected:
-                    continue
-                if R.ground[t[1]][t[0]] in ("deep_water", "shallows", "lake", "rock", "railbed"):
-                    continue
-                k = R.objects.get(t, "")
-                if k and not _clearable(k):
-                    continue
-                R.objects.pop(t, None)
-                _set(R, t, "trail", ring_one)
-                touched.add(t)
-                laid += 1
-        brush = []
-        for frac in cfg.get("brush", []):
-            i = min(len(rpts) - 1, int(frac * len(rpts)))
-            px, py = rpts[i]
-            for t in disc(px, py, cfg.get("radius", 0.9) + 0.6):
-                if R.inside(*t) and R.ground[t[1]][t[0]] == "trail" and t not in R.objects and not _in_structure(R, t):
-                    R.objects[t] = "brush"
-                    touched.add(t)
-                    brush.append(list(t))
-        pts_out["road_" + rid] = brush
-        R.extra.setdefault("roads", {})[rid] = {"tiles": laid, "brush": len(brush)}
+    _lay_site_trails(R, C.get("site_trails", {}), protected, touched, ring_one)
+    _lay_roads(R, C.get("roads", {}), protected, touched, ring_one)
 
     # --- walls between areas (tracker #167) -------------------------------------------------------
     _lay_area_walls(R, C, road, protected, touched, ring_one)
 
-    # Ring one keeps a list of every tile changed there (its check allows only those).
-    listed = set(R.edits)
-    for t in sorted(touched):
-        if ring_one(*t) and t not in listed:
-            R.edits.append(t)
-            listed.add(t)
+    _settle(R, otypes, notice_tiles, touched, ring_one)
 
-    # --- solidity, for every tile touched ---------------------------------------------------------
-    for t in touched:
-        x, y = t
-        R.solid[y][x] = R.ground[y][x] in bw.SOLID_GROUNDS
-    for t in list(touched):
-        kind = R.objects.get(t)
-        if kind is None:
-            continue
-        ot = otypes[kind]
-        if ot["solid"]:
-            w, h = ot["size"]
-            for yy in range(t[1], t[1] + h):
-                for xx in range(t[0], t[0] + w):
-                    if R.inside(xx, yy):
-                        R.solid[yy][xx] = True
-    # A notice post is solid, so nothing else (forage) lands on it.
-    for (x, y) in notice_tiles:
-        R.solid[y][x] = True
-    # The walls reach the park's far edges: mark only the chunks they touch,
-    # not the box round them (that would bake empty rock chunks).
-    walls = getattr(R, "wall_tiles", set())
-    xs = [t[0] for t in touched if t not in walls]
-    ys = [t[1] for t in touched if t not in walls]
-    if xs:
-        R.mark_baked_rect(min(xs), min(ys), max(xs) + 1, max(ys) + 1)
-    for (x, y) in walls:
-        R.mark_baked_rect(x, y, x + 1, y + 1)
+
+def bake_later(R, cfg, otypes, r1_rect):
+    """The land of a region built after games began (M3 piece 2): laid over the
+    finished bake and its forage, so nothing in the other regions moves.
+    pools: water in an ellipse, with a rock face round its far side. ridges:
+    rock along a line, never over the railway. heaps: an object on named tiles.
+    sites, site_trails and roads are as in bake(). Returns the tiles touched."""
+    rx0, ry0, rx1, ry1 = r1_rect
+
+    def ring_one(x, y):
+        return rx0 <= x < rx1 and ry0 <= y < ry1
+
+    touched = set()
+    pts_out = R.extra.setdefault("trail_job_points", {})
+    noise = bw.Noise(cfg["seed"], 5)
+
+    def lay(t, ground):
+        if not R.inside(*t) or _in_structure(R, t):
+            return
+        if R.ground[t[1]][t[0]] in ("railbed", "gravel", "boards", "deep_water"):
+            return
+        k = R.objects.get(t, "")
+        if k and not _clearable(k):
+            return
+        R.objects.pop(t, None)
+        _set(R, t, ground, ring_one)
+        touched.add(t)
+
+    for pool in cfg.get("pools", []):
+        cx, cy = pool["c"]
+        rx, ry, face = pool["rx"], pool["ry"], pool["face"]
+        for t in disc(cx, cy, max(rx, ry) + face + 2):
+            dx, dy = t[0] + 0.5 - cx, t[1] + 0.5 - cy
+            d = (dx * dx / (rx * rx) + dy * dy / (ry * ry)) ** 0.5
+            out = (d - 1.0) * min(rx, ry)      # tiles past the water's edge
+            if out <= 0:
+                lay(t, "shallows" if out > -1.5 and dy > 0 else "deep_water")
+            elif out <= face + noise.at(*t) and dy <= pool["open_from"]:
+                lay(t, "rock")
+    for ridge in cfg.get("ridges", []):
+        for (px, py) in bw.resample(bw.catmull_rom([tuple(p) for p in ridge["points"]]), 0.5):
+            for t in disc(px, py, ridge["radius"] + ridge["wobble"] * noise.at(int(px), int(py))):
+                lay(t, "rock")
+    notice_tiles = _lay_sites(R, cfg.get("sites", {}), touched, ring_one)
+    protected = set(tuple(t) for t in notice_tiles)
+    _lay_site_trails(R, cfg.get("site_trails", {}), protected, touched, ring_one)
+    _lay_roads(R, cfg.get("roads", {}), protected, touched, ring_one)
+    for name, h in cfg.get("heaps", {}).items():
+        for t in h["tiles"]:
+            R.objects[tuple(t)] = h["object"]
+            touched.add(tuple(t))
+        pts_out[name] = [list(t) for t in h["tiles"]]
+    _settle(R, otypes, notice_tiles, touched, ring_one)
+    return touched | protected

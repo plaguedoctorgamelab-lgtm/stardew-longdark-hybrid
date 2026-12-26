@@ -14,6 +14,15 @@
    "object": "fallen_trunk",
    "tool": "saw",
    "name": "obstacle_fallen_trunk"
+  },
+  {
+   "id": "rockfall",
+   "object": "rockfall",
+   "tool": "hammer",
+   "name": "obstacle_rockfall",
+   "gives": {
+    "stones": 2
+   }
   }
  ]
 }

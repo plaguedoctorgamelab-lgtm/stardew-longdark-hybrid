@@ -95,6 +95,14 @@ func test_loading_twice_gives_the_same_state(t: TestCase) -> void:
 	other.from_dict(d.duplicate(true))
 	t.equal(YearSim.first_difference(once, _all(other)), "", "and a game already under way becomes the saved one")
 	d.erase("version")
+	# A building newer than the file is added, untouched.
+	for part: String in ["progress", "chests", "stoves"]:
+		var now: Dictionary = once["save"]["structures"][part]
+		for id: String in now.keys():
+			if not (d["structures"][part] as Dictionary).has(id):
+				var held: String = JSON.stringify(now[id])
+				t.check(not RegEx.create_from_string(":\\s*[1-9]|^[1-9]").search(held), "%s %s as it was found: %s" % [id, part, held])
+				now.erase(id)
 	t.equal(YearSim.first_difference(d, once["save"]), "", "which is what the file says")
 
 

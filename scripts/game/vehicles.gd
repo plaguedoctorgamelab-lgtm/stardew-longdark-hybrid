@@ -25,6 +25,7 @@ var widened: Dictionary = {}         # tiles the ranger widened to cart trail
 var toll_day: int = -1               # the day the toll was last paid
 var grumbled_day: int = -1
 var mended_applied: bool = false
+var _at_block: bool = false          # stopped at what blocks the line, and told so
 var _baked_cart: Dictionary = {}
 var _flow: PackedVector2Array = PackedVector2Array()
 
@@ -76,12 +77,15 @@ func is_rail(t: Vector2i) -> bool:
 func land_state() -> Dictionary:
 	var c := s().clock
 	var t: Dictionary = tuning.value("far_bank.seasons")
+	# The river is a border: its ford and its ice join the Northern Line to
+	# Skull Lake North, so neither is there until both are open.
+	var river := s().regions.is_open("northern_line") and s().regions.is_open("skull_lake_north")
 	return {
 		# The first spring is the ranger's first week: no melt to cut them off.
 		"melt": c.year >= 2 and c.season == 0 and c.day <= int(t["melt_days"]),
-		"low_water": c.season == 1,
+		"low_water": c.season == 1 and river,
 		"frozen": c.season == 3 and c.day >= int(t["freeze_day"]),
-		"ice_crossing": c.season == 3 and c.day >= int(t["ice_crossing_day"]),
+		"ice_crossing": river and c.season == 3 and c.day >= int(t["ice_crossing_day"]),
 		"snowed": c.season == 3,
 	}
 
@@ -92,9 +96,15 @@ func apply_land() -> bool:
 
 
 ## The high trails close for the winter: a ranger who slept above the snow
-## comes down to the station, or they'd be shut in till spring. Returns the
-## line to say, or "" when nothing holds them.
+## comes down to the station, or they'd be shut in till spring. So does one
+## who had crossed the river into a region not yet open: its gate is locked,
+## and the way over has gone. Returns the line to say, or "" when nothing
+## holds them.
 func come_down() -> String:
+	var at := s().place.park_pos()
+	if not s().place.in_town() and s().regions.is_shut(at):
+		s().rest._put_in_bed(Home.STATION)
+		return content.text("fb_river_came_back")
 	if not _shut_in_by_snow():
 		return ""
 	s().rest._put_in_bed(Home.STATION)
@@ -319,6 +329,8 @@ func leave() -> String:
 			break
 	if best == Vector2.INF:
 		return content.text("fb_no_room_out")
+	if g.place.riding == "canoe" and g.regions.is_shut(best):
+		return content.text("fb_shut_bank")
 	var was := g.place.riding
 	if was == "canoe":
 		canoe_pos = here
@@ -402,9 +414,20 @@ func update() -> void:
 		cart_pos = g.place.park_pos()
 	elif g.place.riding == "railcar":
 		railcar_pos = g.place.park_pos()
+	_check_line()
 	# The canoe is put away for winter: off the water with you.
 	if g.place.riding == "canoe" and not canoe_season():
 		g.tell(leave())
+
+
+## The railcar has come up to what blocks the line: say why it stops, once
+## each time.
+func _check_line() -> void:
+	var g := s()
+	var block := g.land.obstacle_in_reach("hammer") if g.place.riding == "railcar" else {}
+	if not block.is_empty() and not _at_block:
+		g.tell(content.text("nl_line_blocked"))
+	_at_block = not block.is_empty()
 
 
 # --- saving -------------------------------------------------------------------------------------

@@ -242,7 +242,7 @@ func use_hint(item: String = "") -> String:
 		"hammer":
 			if not s.place.in_building() and s.regions.hum_stone_in_reach(s.place.park_pos(), s.tuning.num("world.interact_reach_tiles")) >= 0:
 				return _t("hint_x_hum_stone")
-			return _hammer_hint(s, front)
+			return _hammer_hint(s, front) if s.land.obstacle_in_reach("hammer").is_empty() else _t("hint_c_clear")
 		"binoculars":
 			return "" if s.place.in_building() or s.place.in_town() else _t("hint_c_binoculars_off" if s.wildlife.looking else "hint_c_binoculars")
 		"camera":

@@ -682,6 +682,8 @@ func use_item() -> void:
 	elif item == "hammer" and not g.place.in_building() and g.regions.hum_stone_in_reach(g.place.park_pos(), tuning.num("world.interact_reach_tiles")) >= 0:
 		# The Hum Stones: the hammer strikes one, as X does (tracker #156).
 		g.regions.strike(g.regions.hum_stone_in_reach(g.place.park_pos(), tuning.num("world.interact_reach_tiles")))
+	elif item == "hammer" and not g.land.obstacle_in_reach("hammer").is_empty():
+		_landed(item, g.land.clear_obstacle())
 	elif item == "hammer":
 		if bool(hammer().get("ok", false)):
 			g.tool_hit(item, g.place.park_tile() + g.facing_vector(), "hammer")

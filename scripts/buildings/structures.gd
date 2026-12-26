@@ -213,6 +213,14 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
+	# A building newer than the save stands as it was found, with nothing
+	# left in it from the game that was open before.
+	for id: String in progress:
+		for step: String in progress[id]:
+			progress[id][step] = 0
+	for id: String in chests:
+		(chests[id] as Inventory).clear()
+	stoves_out()
 	for id: String in d["progress"]:
 		if progress.has(id):
 			for step: String in d["progress"][id]:

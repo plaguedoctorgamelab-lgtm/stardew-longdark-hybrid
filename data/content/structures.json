@@ -1953,6 +1953,234 @@
    "starting_chest": [],
    "note": "Hollowpine Woods (0.11.0): the old railway halt's waiting room (Art Request 44): the bench is the bed, the timetable on the wall, the ticket window with the Rail Gate's key.",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "fire_watch",
+   "name": "structure_fire_watch",
+   "kind": "tower",
+   "sprite": "building_tower4_broken",
+   "sprite_repaired": "building_tower4_repaired",
+   "footprint": [
+    3,
+    3
+   ],
+   "door": [
+    1,
+    2
+   ],
+   "starts_repaired": false,
+   "has_bed": true,
+   "interior": {
+    "size": [
+     10,
+     10
+    ],
+    "floor": "interior_plank_floor",
+    "wall": "interior_wall_stone",
+    "wall_base": "interior_wall_stone_base",
+    "trim": "interior_trim",
+    "wall_height": 3,
+    "entry": [
+     4,
+     8
+    ],
+    "decor": [
+     {
+      "sprite": "interior_window_curtains",
+      "pos": [
+       2,
+       0
+      ]
+     },
+     {
+      "sprite": "interior_window_curtains",
+      "pos": [
+       6,
+       0
+      ]
+     },
+     {
+      "sprite": "interior_picture",
+      "pos": [
+       4,
+       1
+      ]
+     }
+    ],
+    "rugs": [
+     {
+      "sprite": "interior_rug",
+      "pos": [
+       3,
+       5
+      ]
+     }
+    ],
+    "furniture": [
+     {
+      "id": "bed",
+      "kind": "bed",
+      "pos": [
+       1,
+       3
+      ],
+      "size": [
+       2,
+       2
+      ],
+      "sprite": "int_bunk"
+     },
+     {
+      "id": "stove",
+      "kind": "stove",
+      "pos": [
+       6,
+       3
+      ],
+      "size": [
+       2,
+       2
+      ],
+      "sprite": "furniture_stove"
+     },
+     {
+      "id": "radio",
+      "kind": "radio",
+      "pos": [
+       8,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "int_tower_radio_set",
+      "sprite_on": "int_tower_radio_set_on"
+     },
+     {
+      "id": "chest",
+      "kind": "chest",
+      "pos": [
+       6,
+       8
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "furniture_trunk"
+     },
+     {
+      "id": "door",
+      "kind": "exit",
+      "pos": [
+       4,
+       9
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_door"
+     },
+     {
+      "id": "note_board",
+      "kind": "note_board",
+      "pos": [
+       4,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_note_board"
+     },
+     {
+      "id": "desk",
+      "kind": "decor",
+      "pos": [
+       6,
+       6
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "furniture_desk"
+     },
+     {
+      "id": "map_table",
+      "kind": "decor",
+      "pos": [
+       1,
+       6
+      ],
+      "size": [
+       2,
+       1
+      ],
+      "sprite": "furniture_map_table"
+     },
+     {
+      "id": "lamp",
+      "kind": "decor",
+      "pos": [
+       3,
+       3
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "sprite": "furniture_oil_lamp"
+     }
+    ],
+    "kit_spot": {
+     "pos": [
+      1,
+      8
+     ],
+     "size": [
+      3,
+      1
+     ]
+    },
+    "note": "Laid out like Cedar Knob."
+   },
+   "repair_steps": [
+    {
+     "id": "fw_frame",
+     "name": "repair_step_cab_frame",
+     "materials": {
+      "planks": 6,
+      "nails": 6
+     }
+    },
+    {
+     "id": "fw_walls",
+     "name": "repair_step_cab_walls",
+     "materials": {
+      "planks": 6,
+      "nails": 6
+     }
+    },
+    {
+     "id": "fw_roof",
+     "name": "repair_step_cab_roof",
+     "materials": {
+      "roofing": 3,
+      "nails": 6,
+      "window_glass": 2
+     }
+    }
+   ],
+   "repair_tool": "hammer",
+   "shelf_stock": [],
+   "starting_chest": [],
+   "note": "The Northern Line (M3 piece 2): the lookout on Fire Watch Rock, laid out like the other towers. Rebuilt from salvage, a part a day.",
+   "_nl": "0.11.81",
+   "found_supplies": []
   }
  ]
 }

@@ -68,6 +68,9 @@ func test_only_the_mended_bridge_crosses(t: TestCase) -> void:
 
 func test_seasons_change_the_land(t: TestCase) -> void:
 	var s := TestCase.new_session()
+	# The river's ford and ice wait for both its banks (0.11.81).
+	s.regions.opened["northern_line"] = 0
+	s.regions.opened["skull_lake_north"] = 0
 	var lake := Vector2i(s.world.landmark_pos("skull_lake")) + Vector2i(0, -80)
 	var ford: Vector2i = _tiles(s, "fords")[0]
 	var sand: Vector2i = _tiles(s, "summer_ford")[0]

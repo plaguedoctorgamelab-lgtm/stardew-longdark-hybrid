@@ -81,8 +81,9 @@ def _open_tiles(R, reach):
     return sorted(t for t in reach if t not in covered)
 
 
-def _site_pieces():
-    """Tiles the Region Development sites put things on (see bake)."""
+def _site_pieces(want):
+    """Tiles the Region Development sites put things on (see bake), of the
+    sites and spots whose row want() takes."""
     out = []
     if not os.path.exists(REGION_SITES):
         return out
@@ -91,7 +92,7 @@ def _site_pieces():
     with open(JOB_SPOTS, encoding="utf-8") as f:
         spots = {r["id"]: r for r in json.load(f)["rows"]}
     for r in sites:
-        if not r.get("spot"):
+        if not r.get("spot") or not want(r):
             continue
         sx, sy = int(r["spot"][0]), int(r["spot"][1])
         out.append((sx, sy))
@@ -109,7 +110,7 @@ def _site_pieces():
                         out.append((sx + int(b[0]) + xx, sy + int(b[1]) + yy))
     for r in spots.values():
         # The region sites' own pieces and gates (Lantern Meadows, the Hollowpine Woods).
-        if not (r.get("_rg") or r.get("_hw")) or r.get("where") != "outdoor":
+        if not want(r) or r.get("where") != "outdoor" or not isinstance(r["pos"], list):
             continue
         x0, y0 = int(r["pos"][0]), int(r["pos"][1])
         w, h = (r.get("size") or [1, 1])
@@ -119,10 +120,11 @@ def _site_pieces():
     return out
 
 
-def bake(R, out_dir, seed, start, draw=None):
+def bake(R, seed, start, draw=None, later=()):
     """draw: region.json's forage_draw. The draw walks the open tiles in order,
     so one tile more or less would move every spot after it, in games already
-    under way; it names the tiles to leave out and the ones still to count."""
+    under way; it names the tiles to leave out and the ones still to count. later: the
+    regions laid after the draw, whose pieces it must not know about."""
     draw = draw or {}
     skip = {tuple(t) for t in draw.get("skip", [])}
     spend = {tuple(t) for t in draw.get("spend", [])}
@@ -160,7 +162,10 @@ def bake(R, out_dir, seed, start, draw=None):
     # The Region Development sites' own pieces keep clear too: the spot, its
     # notice post, its props (the Hum Stones) and its job spots (the hide),
     # so forage never sits on something solid (0.10.53).
-    for p in _site_pieces():
+    def drawn_with(r):
+        return bool(r.get("_rg") or r.get("_hw") or r.get("spot")) and r.get("region", "") not in later
+
+    for p in _site_pieces(drawn_with):
         for oy in range(-1, 2):
             for ox in range(-1, 2):
                 keep_clear.add((p[0] + ox, p[1] + oy))
@@ -208,7 +213,33 @@ def bake(R, out_dir, seed, start, draw=None):
         if len(chosen) < places:
             R.problems.append("magic %s: only %d places fit (want %d)" % (row["id"], len(chosen), places))
         out["magic"][row["id"]] = [list(t) for t in sorted(chosen)]
+    return out
+
+
+def trim(R, out, touched, region):
+    """Drops the spots a later region's land or pieces have covered. A magic
+    place lost is a problem: move the land, or a save could be left short."""
+    clear = {(x + dx, y + dy) for (x, y) in _site_pieces(lambda r: r.get("region", "") == region)
+             for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+
+    with open(FORAGE, encoding="utf-8") as f:
+        rules = {r["id"]: r.get("where", []) for r in json.load(f)["rows"]}
+    with open(MAGIC, encoding="utf-8") as f:
+        rules.update({r["id"]: r.get("where", []) for r in json.load(f)["rows"]})
+
+    def stands(kind, p):
+        x, y = p
+        return (x, y) not in clear and ((x, y) not in touched or (
+            not R.solid[y][x] and (x, y) not in R.objects and any(_fits(R, x, y, rule) for rule in rules[kind])))
+
+    for kind, places in out["spots"].items():
+        places[:] = [p for p in places if stands(kind, p)]
+    for mid, places in out["magic"].items():
+        if not all(stands(mid, p) for p in places):
+            R.problems.append("magic %s: a place is covered by %s" % (mid, region))
+
+
+def write(out, out_dir):
     with open(os.path.join(out_dir, "forage.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, separators=(",", ":"), sort_keys=True)
         f.write("\n")
-    return out

@@ -24986,6 +24986,38 @@
    "id": "hw_gate_rusted",
    "text": "The bolt has rusted solid. It isn't worth the fight until everything else out here is open.",
    "_m3": "0.11.79"
+  },
+  {
+   "id": "structure_fire_watch",
+   "text": "Fire Watch Rock Tower"
+  },
+  {
+   "id": "repair_step_cab_frame",
+   "text": "Cab frame"
+  },
+  {
+   "id": "repair_step_cab_walls",
+   "text": "Cab walls"
+  },
+  {
+   "id": "repair_step_cab_roof",
+   "text": "Cab roof"
+  },
+  {
+   "id": "obstacle_rockfall",
+   "text": "rockfall"
+  },
+  {
+   "id": "fb_shut_bank",
+   "text": "The bank's too steep to climb out here, and there's no trail behind it yet. Try the other side."
+  },
+  {
+   "id": "fb_river_came_back",
+   "text": "The river came up in the night and the way over went with it. You're back at the station, dry, with your boots on the wrong feet."
+  },
+  {
+   "id": "nl_line_blocked",
+   "text": "The railcar rolls to a stop. The cutting ahead is full of fallen rock. A hammer would break it up, a piece at a time."
   }
  ]
 }

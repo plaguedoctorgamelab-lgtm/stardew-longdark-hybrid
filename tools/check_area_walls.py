@@ -1,13 +1,12 @@
 """Checks the walls between regions (0.10.54, tracker #167) on the baked world.
 
 Walks the baked tiles from the station door, four ways, the way the ranger
-can (baked solid tiles block; in winter lakes and rivers bear weight):
+can (baked solid tiles block; in winter the lake bears weight):
 
 1. With the fire road's gate shut, no tile of the Hollowpine Woods, the
-   Northern Line or River and Swamp is reached in summer, nor the Hollowpine
-   Woods in winter. (In winter the frozen Dusk River runs past the far bank
-   to the Northern Line's and River and Swamp's banks: reported, not failed,
-   until those areas are built.)
+   Northern Line or River and Swamp is reached, summer or winter. The ice is
+   the game's: the lake and its shore. The river never freezes, but for a
+   crossing the game lays only once both its banks are open.
 2. With the gate open, the Hollowpine Woods are reached, and still not the
    Northern Line or River and Swamp (summer).
 3. With the gate shut, everything Lantern Meadows' jobs use is reached: its
@@ -20,6 +19,10 @@ can (baked solid tiles block; in winter lakes and rivers bear weight):
    railbed east of it is.
 7. (0.11.64) The fallen tree by the logging camp gone, the Northern Line is
    reached from the meadows; the high water keeps River and Swamp shut.
+8. (0.11.81) From the far bank the Northern Line is not reached, summer or
+   winter; the river's summer ford and winter crossing do join the two (the
+   game lays them once both are open). With the Rail Gate open, everything
+   the Northern Line uses is reached.
 6. (0.11.0) With the fire road open, everything the Hollowpine Woods' jobs
    use is reached: its landmarks, site spots, notice posts and job spots.
 
@@ -79,13 +82,14 @@ def load():
     return w, solid, ground
 
 
-def walk(start, solid, ground, shut, winter, cleared):
+def walk(start, solid, ground, shut, ice, cleared):
+    """ice: the tiles that bear weight today, besides the open ground."""
     def blocked(t):
         if t in shut or t not in solid:
             return True
         if t in cleared:
             return ground[t] in ("rock", "deep_water", "lake")
-        if winter and ground[t] in WATER:
+        if t in ice:
             return False
         return solid[t]
 
@@ -114,6 +118,8 @@ def reach_of(ground, p):
 def main():
     w, solid, ground = load()
     fails = []
+    sea = {k: {tuple(p) for p in v} for k, v in w["seasonal"].items() if k != "note"}
+    ice = {t for t, g in ground.items() if g == "lake"} | sea["lake_shore"]
     tjp = w["trail_job_points"]
     # The fire road's first stretch is the meadows' last job: count it cleared.
     cleared = {tuple(p) for p in tjp["fire_road_first"]}
@@ -142,15 +148,14 @@ def main():
     gate = shut_but()
     start = tuple(int(v) for v in w["spawns"]["station"])
 
-    shut_summer = walk(start, solid, ground, gate, False, cleared)
+    shut_summer = walk(start, solid, ground, gate, (), cleared)
     got = sorted({area(*t) for t in shut_summer} & set(SHUT))
     if got:
         fails.append("gate shut: reached %s" % got)
-    winter = {area(*t) for t in walk(start, solid, ground, gate, True, cleared)}
-    if "hollowpine_woods" in winter:
-        fails.append("gate shut (winter): reached hollowpine_woods")
-    notes = sorted(winter & {"northern_line", "river_and_swamp"})
-    opened = walk(start, solid, ground, shut_but("fire_road_gate"), False, cleared)
+    got = sorted({area(*t) for t in walk(start, solid, ground, gate, ice, cleared)} & set(SHUT))
+    if got:
+        fails.append("gate shut (winter): reached %s" % got)
+    opened = walk(start, solid, ground, shut_but("fire_road_gate"), (), cleared)
     got = {area(*t) for t in opened}
     if "hollowpine_woods" not in got:
         fails.append("gate open: the Hollowpine Woods are not reached")
@@ -178,13 +183,13 @@ def main():
 
     # The Station Road gate: open (the fire road shut), the woods are reached
     # from the meadows.
-    sr = {area(*t) for t in walk(start, solid, ground, shut_but("station_road_gate"), False, cleared)}
+    sr = {area(*t) for t in walk(start, solid, ground, shut_but("station_road_gate"), (), cleared)}
     if "hollowpine_woods" not in sr:
         fails.append("Station Road gate open: the Hollowpine Woods are not reached from the meadows")
     if "northern_line" in sr:
         fails.append("Station Road gate open: reached northern_line")
     # The Rail Gate: open, the railbed east of it is reached.
-    rg = walk(start, solid, ground, shut_but("fire_road_gate", "rail_gate"), False, cleared)
+    rg = walk(start, solid, ground, shut_but("fire_road_gate", "rail_gate"), (), cleared)
     if "northern_line" not in {area(*t) for t in rg}:
         fails.append("Rail Gate open: the Northern Line is not reached")
     if "river_and_swamp" in {area(*t) for t in rg}:
@@ -192,7 +197,7 @@ def main():
 
     # The fallen tree by the logging camp gone (the Northern Line open): the
     # old way north is clear, and leads nowhere else that is shut.
-    lt = {area(*t) for t in walk(start, solid, ground, shut_but("line_tree"), False, cleared)}
+    lt = {area(*t) for t in walk(start, solid, ground, shut_but("line_tree"), (), cleared)}
     if "northern_line" not in lt:
         fails.append("the fallen tree gone: the Northern Line is not reached from the meadows")
     if "river_and_swamp" in lt or "hollowpine_woods" in lt:
@@ -204,14 +209,24 @@ def main():
                 and k not in ("spot rail_gate", "spot station_road_gate"):
             fails.append("Hollowpine: not reached with the fire road open: %s %s" % (k, p))
 
+    # Everything the Northern Line uses, reached with the Rail Gate open.
+    for k, p in need.items():
+        if area(int(p[0]), int(p[1])) == "northern_line" and not near(rg, p, reach_of(ground, p)):
+            fails.append("Northern Line: not reached with the Rail Gate open: %s %s" % (k, p))
+
     # The far bank: every landmark there still reached from the landing.
     # Islands are reached on the ice (or by canoe): summer or winter will do,
     # but the Upfalls are reached on foot in summer.
     landing = tuple(int(v) for v in w["spawns"]["landing"])
-    far = walk(landing, solid, ground, gate, False, cleared)
-    far_ice = walk(landing, solid, ground, gate, True, cleared)
+    far = walk(landing, solid, ground, gate, (), cleared)
+    far_ice = walk(landing, solid, ground, gate, ice, cleared)
+    for when, seen in (("", far), (" (winter)", far_ice)):
+        if "northern_line" in {area(*t) for t in seen}:
+            fails.append("the far bank%s: reached the Northern Line over the river" % when)
+    for when, way in (("summer ford", sea["summer_ford"]), ("ice crossing", sea["ice_crossing"])):
+        if "northern_line" not in {area(*t) for t in walk(landing, solid, ground, gate, way, cleared)}:
+            fails.append("the river's %s does not join its two banks" % when)
     for k, v in w["landmarks"].items():
-        # The Upfalls sit on the far shore, inside the Northern Line's shape.
         r = reach_of(ground, v)
         if k == "upfalls" and not near(far, v, r):
             fails.append("the Upfalls are not reached from the landing in summer")
@@ -226,8 +241,6 @@ def main():
             x, y = p
             if all(solid.get((x + dx, y + dy), True) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 fails.append("%s at %s is shut in" % (kind, p))
-    if notes:
-        print("area walls: note: in winter the river ice reaches %s (empty until built)" % ", ".join(notes))
     for f in fails:
         print("area walls FAILED:", f)
     if not fails:
