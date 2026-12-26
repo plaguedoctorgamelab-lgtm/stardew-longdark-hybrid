@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.77 (25 December 2026): ten new sounds, and Dusk River Park
+
+- **Mark's ten sounds are in** (Sound Request 2): the saw, a finished building, your ranger yawning, shivering, eating and waving, and a hello from everyone in Humdrum as a talk begins.
+- **The park is Dusk River Park again.** Duskwood is the whole forest, as the title sign says (Mark, 25 Dec). The naming card on day one has "Dusk River Park" filled in, to keep or to type over. A park already named keeps its name.
+
 ### 0.11.76 (25 December 2026): ripe crops are saved, and the Duskwood sign
 
 - **When the season turns, the garden's ripe crops go into the station chest** (Mark). If the chest is full they go into your backpack, and a morning line says what went where. Unripe crops still wither.

@@ -97,7 +97,7 @@ func test_friend_invitations_come_from_their_table(t: TestCase) -> void:
 ## text table; the lab's own words from lab_text, word for word as before.
 func test_words_come_from_tables(t: TestCase) -> void:
 	var c := ContentDB.new()
-	t.equal(c.globals, {"ranger": "Ranger", "ranger_title": "Ranger", "park": "Duskwood"}, "the name defaults come from the text table")
+	t.equal(c.globals, {"ranger": "Ranger", "ranger_title": "Ranger", "park": "Dusk River Park"}, "the name defaults come from the text table")
 	t.equal(ContentDB.lab("lab_row_duplicate_id") % ["fortune", 23, "intro"], "table fortune row 23 has duplicate id intro", "a lab line reads as it did")
 	t.equal(ContentDB.lab("lab_no_far_site"), "No far site.", "a debug reply reads as it did")
 	var g := GameSession.new()

@@ -4,8 +4,6 @@ extends RefCounted
 var _was: float = 0.0   # the lab's own Sound setting, put back after each test
 
 const DAY := {"title": false, "season": "spring", "night": false, "indoors": false, "festival": false, "first_morning": false, "place": "lantern_meadows"}
-## Asked for in Sound Request 2 and silent until Mark sends them. Take each off as it comes.
-const WAITING := ["hit_saw", "built", "ranger_tired", "ranger_cold", "ranger_ate", "ranger_hello", "hello_child", "hello_bright", "hello_warm", "hello_older"]
 
 
 ## A game with its sounds, listening, at a loudness (put back by _done).
@@ -48,9 +46,7 @@ func test_every_row_is_heard_at_its_moment(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var n := await _sounds(s)
 	for r: Dictionary in s.content.rows("sounds"):
-		t.equal(ResourceLoader.exists(str(r["file"])), not r["id"] in WAITING, "%s's file is in, or waited for" % r["id"])
-		if r["id"] in WAITING:
-			continue
+		t.check(ResourceLoader.exists(str(r["file"])), "%s's file is in" % r["id"])
 		if str(r["when"]) == "layer":
 			continue
 		var length := (load(str(r["file"])) as AudioStream).get_length()
@@ -69,8 +65,6 @@ func test_every_row_is_heard_at_its_moment(t: TestCase) -> void:
 func test_every_take_holds_its_hit(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for r: Dictionary in s.content.rows("sounds"):
-		if r["id"] in WAITING:
-			continue
 		for take: Array in r.get("takes", []):
 			var pb := (load(str(r["file"])) as AudioStream).instantiate_playback()
 			pb.start(float(take[0]))
@@ -253,12 +247,10 @@ func test_sound_off_is_silent_and_leaves_the_music(t: TestCase) -> void:
 	_done(n)
 
 
-## The moments with no file yet are told of all the same: a stand-in file shows each is asked for.
-func test_the_waited_for_sounds_have_their_moments(t: TestCase) -> void:
+## Sound Request 2: the saw, a finished building and the voices, each at its moment.
+func test_the_saw_the_building_and_the_voices_have_their_moments(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var n := await _sounds(s)
-	for id: String in WAITING:
-		s.content.row("sounds", id)["file"] = "res://audio/sounds/pick_up.mp3"
 	n.update(0.1, DAY)
 	s.tool_hit("saw", Vector2i.ZERO, "trunk")
 	s.structures.opened.emit("old_cabin")

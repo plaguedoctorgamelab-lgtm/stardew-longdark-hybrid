@@ -164,7 +164,7 @@ func test_naming_the_park(t: TestCase) -> void:
 	for bad: String in ["ab", "A name far too long for the board", "Pine*Hollow", "   ", "'--'"]:
 		t.check(s.first.name_problem(bad) != "", "'%s' is refused" % bad)
 	t.equal(s.first.name_problem("O'Hara's Hollow-2"), "", "letters, digits, spaces, apostrophes, hyphens")
-	t.equal(s.content.text("title_park"), "Duskwood", "Duskwood before a name")
+	t.equal(s.content.text("title_park"), "Dusk River Park", "Dusk River Park before a name")
 	_sign(s, "Pine Hollow")
 	t.equal(s.first.park_name, "Pine Hollow", "the park is named")
 	t.check(s.save_path.ends_with("park_pine_hollow.json"), "the save file takes the name: %s" % s.save_path)
@@ -207,6 +207,22 @@ func test_storm_mess_kindling_then_mayor(t: TestCase) -> void:
 	t.equal(_active(s).size(), 0, "then the clipboard is empty")
 	s.enter_building(Home.STATION)
 	t.check(not s.jobs.known.has("fd_desk"), "no Desk's a mess (tracker #135)")
+
+
+## Mark, 25 Dec: Duskwood is the whole forest; the park is Dusk River Park,
+## already on the naming card, to keep or to type over.
+func test_the_card_starts_with_the_parks_own_name(t: TestCase) -> void:
+	var s := _fd()
+	_firewood(s)
+	var card := NamingCard.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(card)
+	card.setup(s)
+	if not card.is_inside_tree():
+		await (Engine.get_main_loop() as SceneTree).process_frame   # the tree starts after the first test does
+	card.open()
+	t.equal(card._edit.text, "Dusk River Park", "filled in")
+	t.equal(s.first.name_problem(card._edit.text), "", "and it can be kept")
+	card.free()
 
 
 ## Tracker #135 and #136 (0.10.26): the station has no dusty or messy pieces

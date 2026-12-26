@@ -117,7 +117,7 @@ func arch_name() -> String:
 
 # --- the park's name -----------------------------------------------------------------
 
-## The name the game uses: the one carved, or Duskwood before.
+## The name the game uses: the one carved, or Dusk River Park before.
 func shown_name() -> String:
 	return park_name if park_name != "" else _t("ui_park_default")
 

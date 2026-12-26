@@ -115,7 +115,7 @@ func ids(table: String) -> Array[String]:
 ## Words any text can use, set by the game (0.9.4): {ranger}, the ranger's
 ## name ("Ranger" before one is signed), and {ranger_title}, "Ranger" and the
 ## name ("Ranger Robin"). First Days (0.10.25): {park}, the park's name as
-## carved on its sign ("Duskwood" until then).
+## carved on its sign ("Dusk River Park" until then).
 ## Their first words come from the text table (O1, D6), set when content loads.
 var globals: Dictionary = {}
 
