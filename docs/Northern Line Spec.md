@@ -1,6 +1,6 @@
 # The Northern Line (M3 piece 2)
 
-**For Mark to approve.** Written 26 December 2026, checked against 0.11.80.
+**Approved by Mark 26 December 2026, with the suggested answers to all four questions.** Checked against 0.11.80.
 
 - **Pillar:** A big park you open by exploring it.
 - **Milestone:** M3 Feature Complete, piece 2.
@@ -139,9 +139,9 @@ New tests go in `test_northern_line.gd`.
 - Final art, and the region's look by season: M4.
 - Friends' games. They stay on their own build, 0.11.78.2.
 
-## Questions, with suggested answers
+## Questions, all answered by Mark on 26 December: the suggested answers stand
 
 1. **When can the October event first happen?** You set it on the full moon before the October festival, once the line is clear. Our test player reached this region on day 58 in one game and day 73 in the other. That festival is on day 84, and its full moon is on day 77. Most players would clear the line too late and wait a year. *Suggested: if the line is cleared too late for it, it comes on the next full moon. After that, once a year, in October.*
 2. **How long should this region take?** A year is 112 days. If this region takes a month, the last three regions start in winter. *Suggested: aim for about two weeks for the test player, from the gate to the river. You see its list of days before any number changes.*
 3. **The place on the far bank.** One place counted in this region stands across the river, and is reached only from there. *Suggested: count it with Skull Lake North, and draw the border down the river. A game that has opened it keeps it.*
-4. **The art request has to name what it wants drawn.** *Suggested: the lab builds with stand-ins, and sends the art request after you've played, so nothing is given away first.*
+4. **The art request has to name what it wants drawn.** *Suggested: the lab builds with stand-ins, and sends the art request after you've played, so nothing is given away first.* Art Request 50 asks only for the October event and the map emblem, which give nothing away.

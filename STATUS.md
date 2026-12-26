@@ -42,7 +42,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.80** when you like: the Hollowpine Woods, below under "Last check build".
-- **Approve the Northern Line spec** (`docs/Northern Line Spec.md`), with four questions: when the October event can first happen, how long the region should take, which region a place on the far bank belongs to, and when the art request comes.
+- **Art Request 50** (`docs/art/art_request_50_october_night.md`): the October night and the map emblem. The build doesn't wait for it.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
 - **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
@@ -72,12 +72,12 @@ Each piece is specced and estimated again before it starts; the lab stops and as
 | # | Piece | What it is | Estimate | Status |
 |---|---|---|---|---|
 | 1 | The Hollowpine Woods | The map leads from each place to the next, and the last place waits for the other four | 2.5 lab days (ask at 3.75) | now: built in 0.11.79 and 0.11.80, 26 Dec; the test player played it from a new game twice without a stop; Mark to play |
-| 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | next: spec written 26 Dec, for Mark to approve (`docs/Northern Line Spec.md`) |
+| 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | next: spec approved by Mark 26 Dec with all four suggested answers (`docs/Northern Line Spec.md`); the build is starting |
 | 3 | Skull Lake North | Its 15 sites put in an order that leads you on, and 3 new ones | 4 lab days (ask at 6) | later |
 | 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 5 | River and Swamp | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 6 | Tools and keys | The tool belt (#192), and fewer keys to learn | 2 lab days (ask at 3) | later |
-| 7 | A whole year, checked | The test player plays from day 1 to the last day of winter, and the code is checked against the system map | 2.5 lab days (ask at 3.75) | later |
+| 7 | A whole year, checked | The test player plays from day 1 to the last day of winter, and the code is checked against the system map. With a table of the day each region opens (Mark, 26 Dec) | 2.5 lab days (ask at 3.75) | later |
 
 ## M2 pieces
 
@@ -98,7 +98,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 ## Now and next
 
 - **Now:** M3 piece 1, the Hollowpine Woods, is built (0.11.80) and with Mark to play. The friends' build (0.11.78.2) is ready to send after the holidays.
-- **Next:** M3 piece 2, the Northern Line: its spec is written (`docs/Northern Line Spec.md`) and needs Mark's yes before the build starts. After the holidays, friends play spring for two weeks, then one round of fixes.
+- **Next:** M3 piece 2, the Northern Line: approved by Mark 26 Dec (`docs/Northern Line Spec.md`). The build starts with the land. After the holidays, friends play spring for two weeks, then one round of fixes.
 - **Done:** M3 piece 1 of 7 (26 Dec), estimated at 2.5 lab days (ask at 3.75): `docs/M3 Feature Complete.md`.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
@@ -162,7 +162,7 @@ Frozen on 17 Dec 2026; each decided by Mark at step 7 (18 Dec). Built code gets 
 | Townsfolk Talk Spec, Dialog Rework Spec | Built (0.10.36, 0.10.27) | Retired; their code is deleted in O4 (D9) |
 | First Days Spec | Built (0.10.25) | Kept as it is |
 | Hester and Books, Moose & Beaver | Built (0.10.19, 0.10.9) | Kept, frozen until after M2 |
-| Northern Line | Written 26 Dec | Needs Mark's approval |
+| Northern Line | Approved 26 Dec | M3 piece 2 |
 | Region Development's later stages (the last three regions) | Not written | M3 pieces 3 to 5 |
 
 ## Specs in the repository only

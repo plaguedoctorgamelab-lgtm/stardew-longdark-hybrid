@@ -38,7 +38,7 @@ Each is specced and estimated again before it starts, and ends with a check buil
 | 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 4.5 | 6.75 |
 | 5 | River and Swamp | Its spec, its own way in, and 6 sites | 4.5 | 6.75 |
 | 6 | Tools and keys | The tool belt (#192), and fewer keys to learn | 2 | 3 |
-| 7 | A whole year, checked | The test player plays from day 1 to the last day of winter. The lab checks the code against the system map, as at the end of every milestone, and fixes what it finds | 2.5 | 3.75 |
+| 7 | A whole year, checked | The test player plays from day 1 to the last day of winter. The lab checks the code against the system map, as at the end of every milestone, and fixes what it finds. Mark, 26 Dec: it also gives him a table of the day each region opens across the whole year, to see whether the last three have enough time | 2.5 | 3.75 |
 | | **Total** | | **25** | |
 
 **About the estimate.** M1 was planned at 43 lab days and its five overhauls took 29. M2's pieces have mostly come in under too. New regions carry more unknowns, so the lab hasn't trimmed the numbers. Your art and play time are extra: expect one art request for each of pieces 2 to 5.
