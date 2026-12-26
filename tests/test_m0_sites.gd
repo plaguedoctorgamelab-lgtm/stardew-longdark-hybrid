@@ -28,7 +28,8 @@ func _free_near(s: GameSession, at: Vector2) -> Vector2:
 ## clear (trail_only: only over ground that is or can be made trail, by the
 ## shovel or a boardwalk): the parent of each tile reached (-1: not reached).
 func _walks(s: GameSession, trail_only: bool = false) -> PackedInt32Array:
-	var can: Array = ["trail", "boards"]
+	# What already counts as trail (the railway too), and what can be made so.
+	var can: Array = (s.tuning.value("sites.reach_grounds") as Array).duplicate()
 	can.append_array(s.tuning.value("trail.diggable"))
 	can.append_array(s.tuning.value("trail.boardwalk_on"))
 	var from := PackedInt32Array()
@@ -110,7 +111,7 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 			if not s.land.obstacle_at(tt).is_empty():
 				s.debug.clear_obstacle(tt)
 			var g := s.world.ground_at(tt)
-			if g != "trail" and g != "boards":
+			if not (s.tuning.value("sites.reach_grounds") as Array).has(g):
 				if (s.tuning.value("trail.boardwalk_on") as Array).has(g):
 					s.land._set_boardwalk(tt, true)
 				else:
@@ -143,11 +144,13 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		t.check(s.sites.site_step_done(id, "sign"), "%s: signed" % id)
 		if not s.sites.site_step_done(id, "settle"):
 			s.debug.site_step(id, "settle", true)
-		# The lookout wants its aerial up, and a region's last place its job,
+		# The lookout wants its aerial up, the cutting its rock cleared, and a region's last place its job,
 		# which comes once the rest are open (M3 piece 1).
 		if not s.sites.site_step_done(id, "waits"):
 			t.check(not s.sites.open_site(id), "%s: waits for its own work" % id)
 			s.jobs.spots_done["cedar_radio"] = true
+			for v: Array in s.world.meta["trail_job_points"]["cutting_rockfall"]:
+				s.debug.clear_obstacle(Vector2i(int(v[0]), int(v[1])))
 			s.jobs.update(true)
 			late.append(id)
 			continue

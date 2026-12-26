@@ -25018,6 +25018,421 @@
   {
    "id": "nl_line_blocked",
    "text": "The railcar rolls to a stop. The cutting ahead is full of fallen rock. A hammer would break it up, a piece at a time."
+  },
+  {
+   "id": "landmark_quarry_pool",
+   "text": "The Quarry Pool",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_quarry_pool",
+   "text": "Still water?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_fire_watch",
+   "text": "Fire Watch Rock Tower",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_fire_watch",
+   "text": "High rock?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_ridge_cutting",
+   "text": "The Ridge Cutting",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_ridge_cutting",
+   "text": "Rocks?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_last_signal",
+   "text": "The Last Train Signal",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_last_signal",
+   "text": "A light?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_trestle",
+   "text": "The Rickety Trestle",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_trestle",
+   "text": "A crossing?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_cave_door",
+   "text": "The Hollow Mountain Cave",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_cave_door",
+   "text": "A door?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_patrol_hut",
+   "text": "The Old Patrol Hut",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_patrol_hut",
+   "text": "A roof?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_moose_lick",
+   "text": "The Moose Lick",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "landmark_hint_moose_lick",
+   "text": "Tracks?",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_verb_quarry_fence",
+   "text": "mend the rail",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_done_quarry_fence",
+   "text": "The rail goes up tight and level. Nobody will walk off this bit of the edge.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_verb_watch_timber",
+   "text": "pull out a sound timber",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_done_watch_timber",
+   "text": "A good straight timber from the old cab. The weather hardly touched it.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_verb_signal_clean",
+   "text": "clean the lamp",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_done_signal_clean",
+   "text": "Forty years of soot come off on your sleeve. Behind it the glass is whole.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_verb_trestle_deck",
+   "text": "rebuild the trestle",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_done_trestle_deck",
+   "text": "The chain takes the weight, the beams drop into place, and the stone holds. The green lamp shines at the far end. The line crosses the river again.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_verb_trestle_rail",
+   "text": "put up the handrail",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fb_done_trestle_rail",
+   "text": "A handrail, all the way over. The river looks a good deal further down than it did.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_hoist_chain",
+   "text": "Hoist chain",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_desc_hoist_chain",
+   "text": "Twenty feet of heavy chain off the quarry derrick. It once lifted blocks as big as a wagon.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_long_beams",
+   "text": "Long beams",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_desc_long_beams",
+   "text": "Two long beams from the old lookout's frame, straight as the day they were cut.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_dressed_stone",
+   "text": "Dressed stone",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_desc_dressed_stone",
+   "text": "Squared blocks, picked out of the rockfall. Good footings for something heavy.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_green_lens",
+   "text": "Green lens",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_desc_green_lens",
+   "text": "The old signal's green glass. Green means the way is clear.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_salvage_timber",
+   "text": "Salvaged timber",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "item_desc_salvage_timber",
+   "text": "Sound timber from a fallen cab. It can go straight back up.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_fence_quarry_pool",
+   "text": "Mend the four broken rails along the edge with the hammer: 2 planks and 2 nails each",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_timber_fire_watch",
+   "text": "Pull four sound timbers from the fallen cab: press X at each",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_repair_fire_watch",
+   "text": "Rebuild the cab with the hammer, a part a day: the frame, the walls, the roof",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_clear_ridge_cutting",
+   "text": "Break up the rockfall on the line with the hammer",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_clean_last_signal",
+   "text": "Clean the signal's lamp: press X at it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_deck_trestle",
+   "text": "Rebuild the trestle with the hammer: a hoist chain, long beams, dressed stone and a green lens",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_rail_trestle",
+   "text": "Put up the handrail with the hammer: 8 planks, 8 nails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "nl_trestle_waits",
+   "text": "It would take more than you have to put this right, and you can't yet tell what.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_open_quarry_pool",
+   "text": "Open the Quarry Pool",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_open_quarry_pool",
+   "text": "A notice on a post, in the last ranger's hand: \"The old quarry. They cut stone for the railway here until they hit a spring, and it filled up overnight, tools and all. Cleanest water you ever saw, and the best swimming in the park, but the rail along the edge has gone. Mend it before you let anyone near. The derrick's chain is still good.\"",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_find_quarry_pool",
+   "text": "Find the Quarry Pool",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_map_quarry_pool",
+   "text": "Map it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_join_quarry_pool",
+   "text": "Join it to the park's trails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_sign_quarry_pool",
+   "text": "Put up a sign naming it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_open_quarry_pool",
+   "text": "Declare it open",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_open_fire_watch",
+   "text": "Open Fire Watch Rock Tower",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_open_fire_watch",
+   "text": "A notice on a post: \"FIRE WATCH ROCK LOOKOUT. The third tower. A storm took the cab off and dropped it round the foot of the rock. The frame is sound. Some of the timber can go straight back up. You can see the whole line from here.\"",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_find_fire_watch",
+   "text": "Find fire Watch Rock Tower",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_map_fire_watch",
+   "text": "Map it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_join_fire_watch",
+   "text": "Join it to the park's trails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_sign_fire_watch",
+   "text": "Put up a sign naming it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_open_fire_watch",
+   "text": "Declare it open",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_open_ridge_cutting",
+   "text": "Open the Ridge Cutting",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_open_ridge_cutting",
+   "text": "A notice on a post: \"DANGER. ROCK ON THE LINE. The cutting came down the spring after the last train. Good stone in it, squared by hand. Break up the rest and take it slowly. Nothing is getting past until it's gone.\"",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_find_ridge_cutting",
+   "text": "Find the Ridge Cutting",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_map_ridge_cutting",
+   "text": "Map it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_join_ridge_cutting",
+   "text": "Join it to the park's trails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_sign_ridge_cutting",
+   "text": "Put up a sign naming it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_open_ridge_cutting",
+   "text": "Declare it open",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_open_last_signal",
+   "text": "Open the Last Train Signal",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_open_last_signal",
+   "text": "A notice on a post, in the last ranger's hand: \"The last signal on the line. It hasn't been lit since the railway closed. That's what the railway says, anyway. Clean the glass, if you like, and see for yourself.\"",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_find_last_signal",
+   "text": "Find the Last Train Signal",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_map_last_signal",
+   "text": "Map it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_join_last_signal",
+   "text": "Join it to the park's trails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_sign_last_signal",
+   "text": "Put up a sign naming it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_open_last_signal",
+   "text": "Declare it open",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_open_trestle",
+   "text": "Open the Rickety Trestle",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_open_trestle",
+   "text": "The railway's old bridge over the river. It needs a hoist chain to lift with, long beams to span it, dressed stone for its footings, and a green lens, so whoever comes next knows the way is clear. Then ride the line across.",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_find_trestle",
+   "text": "Find the Rickety Trestle",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_map_trestle",
+   "text": "Map it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_join_trestle",
+   "text": "Join it to the park's trails",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_sign_trestle",
+   "text": "Put up a sign naming it",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_open_trestle",
+   "text": "Declare it open",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jn_nl_tower_road",
+   "text": "Clear the Old Road North",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "jnote_nl_tower_road",
+   "text": "\"With that big pine gone there's a short way up from the logging camp to the railway. Brush has it blocked in a few spots. Clear it, and you won't have to go round by the woods every time.\"",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "js_nl_tower_road",
+   "text": "Clear the brush off the old road north of the logging camp",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "msg_repair_tomorrow",
+   "text": "That's one part done. The next wants a night to settle first.",
+   "_nl": "0.11.82"
   }
  ]
 }

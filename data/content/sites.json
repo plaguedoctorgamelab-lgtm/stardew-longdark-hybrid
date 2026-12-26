@@ -442,6 +442,96 @@
    "region": "hollowpine_woods",
    "code": "H5",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "quarry_pool",
+   "name": "landmark_quarry_pool",
+   "structure": "",
+   "landmark": "quarry_pool",
+   "spot": [
+    520,
+    718
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "northern_line",
+   "code": "N1",
+   "repair_spots": [
+    "quarry_fence_0",
+    "quarry_fence_1",
+    "quarry_fence_2",
+    "quarry_fence_3"
+   ],
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fire_watch",
+   "name": "landmark_fire_watch",
+   "structure": "fire_watch",
+   "landmark": "fire_watch",
+   "spot": [
+    720,
+    700
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "northern_line",
+   "code": "N2",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "ridge_cutting",
+   "name": "landmark_ridge_cutting",
+   "structure": "",
+   "landmark": "ridge_cutting",
+   "spot": [
+    728,
+    749
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "northern_line",
+   "code": "N3",
+   "waits": "line_clear",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "last_signal",
+   "name": "landmark_last_signal",
+   "structure": "",
+   "landmark": "last_signal",
+   "spot": [
+    590,
+    749
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "northern_line",
+   "code": "N4",
+   "repair_spots": [
+    "signal_clean"
+   ],
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "trestle",
+   "name": "landmark_trestle",
+   "structure": "",
+   "landmark": "trestle",
+   "spot": [
+    856,
+    749
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "northern_line",
+   "code": "N5",
+   "repair_spots": [
+    "trestle_deck",
+    "trestle_rail"
+   ],
+   "waits": "job_active:open_trestle or job_done:open_trestle",
+   "_nl": "0.11.82"
   }
  ]
 }

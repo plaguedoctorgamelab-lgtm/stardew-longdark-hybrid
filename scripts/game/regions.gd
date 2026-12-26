@@ -157,9 +157,12 @@ func open_due() -> void:
 			s().tell(_t("rg_line_tree_gone"))
 			_irons_note()
 		# What it hints at beyond: one site in each region it leads to.
+		var marks := 0
 		for lm: String in r["hints"]:
 			if s().actions.do({"kind": "rumor", "landmark": lm}, {}) != "":
-				s().tell(_t("rg_new_mark"))
+				marks += 1
+		if marks > 0:
+			s().tell(_t("rg_new_mark"))
 		s().finds._apply_seasons()   # the river's ford and ice wait for both its banks
 		changed.emit()
 
@@ -595,6 +598,14 @@ func rest_open(site: String) -> bool:
 	return n[0] == n[1]
 
 
+## Whether the rockfall on the Northern Line has all been broken up.
+func line_clear() -> bool:
+	for v: Array in s().world.meta["trail_job_points"]["cutting_rockfall"]:
+		if not s().land.obstacle_at(Vector2i(int(v[0]), int(v[1]))).is_empty():
+			return false
+	return true
+
+
 func _read_notice(id: String) -> void:
 	var g := s()
 	var r := row(id)
@@ -887,6 +898,7 @@ func from_dict(d: Dictionary) -> void:
 func register_conditions(c: Conditions) -> void:
 	c.register("region_open", "regions", func(a: String) -> bool: return is_open(a))
 	c.register("region_rest_open", "regions", func(a: String) -> bool: return rest_open(a))
+	c.register("line_clear", "regions", func(_a: String) -> bool: return line_clear())
 
 
 func register_answers() -> void:

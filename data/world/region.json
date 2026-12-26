@@ -2038,13 +2038,15 @@
  "later": {
   "note": "Regions built after games began (M3): laid over the finished bake and its forage draw, so nothing in the other regions moves. See tools/ring_lines.py bake_later.",
   "northern_line": {
+   "tag": "_nl",
    "seed": 20261226,
    "pools": [{"c": [520, 706], "rx": 13, "ry": 8, "face": 4, "open_from": 2}],
    "ridges": [{"points": [[742, 668], [739, 690], [743, 712], [741, 739]], "radius": 5, "wobble": 2.5}, {"points": [[741, 749], [743, 764], [739, 782]], "radius": 4, "wobble": 2.5}],
    "sites": {"quarry_pool": {"c": [520, 718], "clear": 4}, "fire_watch": {"c": [720, 700], "clear": 6, "structure": "fire_watch"}, "ridge_cutting": {"c": [728, 749], "clear": 3}, "last_signal": {"c": [590, 749], "clear": 3}, "trestle": {"c": [856, 749], "clear": 4}, "cave_door": {"c": [552, 679], "clear": 3}},
-   "site_trails": {"radius": 0.9, "quarry_pool": {"points": [[500, 743], [506, 734], [514, 727], [520, 721]], "gaps": [[0.3, 0.55]]}, "fire_watch": {"points": [[704, 742], [708, 728], [716, 716], [719, 704]], "gaps": [[0.25, 0.4], [0.62, 0.75]]}},
+   "site_trails": {"radius": 0.9, "quarry_pool": {"points": [[501, 736], [506, 734], [514, 727], [520, 721]], "gaps": [[0.3, 0.55]]}, "fire_watch": {"points": [[704, 740], [708, 728], [716, 716], [719, 704]], "gaps": [[0.25, 0.4], [0.62, 0.75]]}},
    "roads": {"tower_road": {"points": [[740, 839], [735, 820], [722, 800], [714, 778], [709, 760], [706, 748]], "brush": [0.2, 0.5, 0.8]}},
-   "heaps": {"cutting_rockfall": {"object": "rockfall", "tiles": [[740, 742], [740, 743], [740, 744], [740, 745], [740, 746], [742, 742], [742, 743], [742, 744], [742, 745], [742, 746], [738, 743], [745, 745]]}}
+   "heaps": {"cutting_rockfall": {"object": "rockfall", "tiles": [[740, 742], [740, 743], [740, 744], [740, 745], [740, 746], [742, 742], [742, 743], [742, 744], [742, 745], [742, 746], [738, 743], [745, 745]]}},
+   "landmarks": {"patrol_hut": [1000, 1200], "moose_lick": [810, 1010]}
   }
  }
 }

@@ -107,6 +107,14 @@ func choose_step(id: String, backpack: Inventory) -> String:
 
 ## One hammer action. Materials are used when a step is begun. Returns a
 ## result: {ok, reason, step, done, total, step_finished, opened}.
+## Whether a step is begun and not yet finished.
+func mid_step(id: String) -> bool:
+	for step: String in progress[id]:
+		if int(progress[id][step]) > 0 and not step_done(id, step):
+			return true
+	return false
+
+
 func repair_action(id: String, backpack: Inventory) -> Dictionary:
 	var tool: String = row(id).get("repair_tool", "hammer")
 	if not backpack.has(tool):

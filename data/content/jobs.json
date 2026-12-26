@@ -1026,7 +1026,7 @@
    "name": "jn_open_landing",
    "note": "jnote_open_landing",
    "size": "large",
-   "appears": "job_done:mend_bridge",
+   "appears": "region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1218,7 +1218,7 @@
    "name": "jn_open_hollow_giant",
    "note": "jnote_open_hollow_giant",
    "size": "large",
-   "appears": "job_done:mend_bridge",
+   "appears": "region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1273,7 +1273,7 @@
    "name": "jn_open_beaver_ponds",
    "note": "jnote_open_beaver_ponds",
    "size": "large",
-   "appears": "job_done:mend_bridge",
+   "appears": "region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1328,7 +1328,7 @@
    "name": "jn_open_birch_point",
    "note": "jnote_open_birch_point",
    "size": "large",
-   "appears": "far:wave:2 or site_found:birch_point and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:birch_point and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1383,7 +1383,7 @@
    "name": "jn_open_jawbone_campground",
    "note": "jnote_open_jawbone_campground",
    "size": "large",
-   "appears": "far:wave:2 or site_found:jawbone_campground and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:jawbone_campground and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1438,7 +1438,7 @@
    "name": "jn_open_hemlock_tower",
    "note": "jnote_open_hemlock_tower",
    "size": "large",
-   "appears": "far:wave:2 or site_found:hemlock_tower and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:hemlock_tower and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1493,7 +1493,7 @@
    "name": "jn_open_left_eye_island",
    "note": "jnote_open_left_eye_island",
    "size": "large",
-   "appears": "far:wave:2 or site_found:left_eye_island and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:left_eye_island and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1543,7 +1543,7 @@
    "name": "jn_open_upfalls",
    "note": "jnote_open_upfalls",
    "size": "large",
-   "appears": "far:wave:2 or site_found:upfalls and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:upfalls and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1598,7 +1598,7 @@
    "name": "jn_open_wisp_fen",
    "note": "jnote_open_wisp_fen",
    "size": "large",
-   "appears": "far:wave:2 or site_found:wisp_fen and job_done:mend_bridge",
+   "appears": "far:wave:2 or site_found:wisp_fen and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1653,7 +1653,7 @@
    "name": "jn_open_sprite_market",
    "note": "jnote_open_sprite_market",
    "size": "large",
-   "appears": "far:wave:3 or site_found:sprite_market and job_done:mend_bridge",
+   "appears": "far:wave:3 or site_found:sprite_market and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1708,7 +1708,7 @@
    "name": "jn_open_raccoon_camp",
    "note": "jnote_open_raccoon_camp",
    "size": "large",
-   "appears": "far:wave:3 or site_found:raccoon_camp and job_done:mend_bridge",
+   "appears": "far:wave:3 or site_found:raccoon_camp and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1763,7 +1763,7 @@
    "name": "jn_open_elf_post",
    "note": "jnote_open_elf_post",
    "size": "large",
-   "appears": "far:wave:3 or site_found:elf_post and job_done:mend_bridge",
+   "appears": "far:wave:3 or site_found:elf_post and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1818,7 +1818,7 @@
    "name": "jn_open_ring_of_nine",
    "note": "jnote_open_ring_of_nine",
    "size": "large",
-   "appears": "far:wave:3 or site_found:ring_of_nine and job_done:mend_bridge",
+   "appears": "far:wave:3 or site_found:ring_of_nine and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1868,7 +1868,7 @@
    "name": "jn_open_teeth",
    "note": "jnote_open_teeth",
    "size": "large",
-   "appears": "far:wave:3 or site_found:teeth and job_done:mend_bridge",
+   "appears": "far:wave:3 or site_found:teeth and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1923,7 +1923,7 @@
    "name": "jn_open_right_eye_island",
    "note": "jnote_open_right_eye_island",
    "size": "large",
-   "appears": "far:wave:4 or site_found:right_eye_island and job_done:mend_bridge",
+   "appears": "far:wave:4 or site_found:right_eye_island and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -1973,7 +1973,7 @@
    "name": "jn_open_nose_island",
    "note": "jnote_open_nose_island",
    "size": "large",
-   "appears": "far:wave:4 or site_found:nose_island and job_done:mend_bridge",
+   "appears": "far:wave:4 or site_found:nose_island and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "map",
@@ -2018,7 +2018,7 @@
    "name": "jn_piece_pond_dock",
    "note": "jnote_piece_pond_dock",
    "size": "small",
-   "appears": "job_done:mend_bridge and site_open:kettle_pond",
+   "appears": "region_open:skull_lake_north and site_open:kettle_pond",
    "steps": [
     {
      "kind": "pack",
@@ -2054,7 +2054,7 @@
    "name": "jn_piece_outlook_telescope",
    "note": "jnote_piece_outlook_telescope",
    "size": "small",
-   "appears": "job_done:mend_bridge and site_open:outlook",
+   "appears": "region_open:skull_lake_north and site_open:outlook",
    "steps": [
     {
      "kind": "pack",
@@ -2090,7 +2090,7 @@
    "name": "jn_piece_cabin_woodshed",
    "note": "jnote_piece_cabin_woodshed",
    "size": "small",
-   "appears": "job_done:mend_bridge and site_open:old_cabin",
+   "appears": "region_open:skull_lake_north and site_open:old_cabin",
    "steps": [
     {
      "kind": "pack",
@@ -2127,7 +2127,7 @@
    "name": "jn_piece_tower_dial",
    "note": "jnote_piece_tower_dial",
    "size": "small",
-   "appears": "job_done:tower_radio and job_done:mend_bridge",
+   "appears": "job_done:tower_radio and region_open:skull_lake_north",
    "steps": [
     {
      "kind": "pack",
@@ -3036,6 +3036,349 @@
    "last_of_region": true,
    "_hw": "0.11.0",
    "_sj_edit": "0.11.3"
+  },
+  {
+   "id": "open_quarry_pool",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_quarry_pool",
+   "note": "jnote_open_quarry_pool",
+   "size": "large",
+   "appears": "start_done and site_found:quarry_pool",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_quarry_pool",
+     "site": "quarry_pool"
+    },
+    {
+     "kind": "clean",
+     "label": "js_fence_quarry_pool",
+     "spots": [
+      "quarry_fence_0",
+      "quarry_fence_1",
+      "quarry_fence_2",
+      "quarry_fence_3"
+     ],
+     "tool": "hammer"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_quarry_pool",
+     "site": "quarry_pool"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_quarry_pool",
+     "site": "quarry_pool"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "fire_watch"
+    },
+    {
+     "kind": "things",
+     "items": {
+      "hoist_chain": 1
+     }
+    },
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "northern_line",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "open_fire_watch",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_fire_watch",
+   "note": "jnote_open_fire_watch",
+   "size": "large",
+   "appears": "start_done and site_found:fire_watch",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_fire_watch",
+     "site": "fire_watch"
+    },
+    {
+     "kind": "clean",
+     "label": "js_timber_fire_watch",
+     "spots": [
+      "watch_timber_0",
+      "watch_timber_1",
+      "watch_timber_2",
+      "watch_timber_3"
+     ]
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_fire_watch",
+     "structure": "fire_watch"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_fire_watch",
+     "site": "fire_watch"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_fire_watch",
+     "site": "fire_watch"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "sight",
+     "landmark": "ridge_cutting"
+    },
+    {
+     "kind": "sight",
+     "landmark": "last_signal"
+    },
+    {
+     "kind": "things",
+     "items": {
+      "long_beams": 1
+     }
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "northern_line",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "open_ridge_cutting",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_ridge_cutting",
+   "note": "jnote_open_ridge_cutting",
+   "size": "large",
+   "appears": "start_done and site_found:ridge_cutting",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_ridge_cutting",
+     "site": "ridge_cutting"
+    },
+    {
+     "kind": "clear",
+     "label": "js_clear_ridge_cutting",
+     "points": "cutting_rockfall",
+     "tool": "hammer"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_ridge_cutting",
+     "site": "ridge_cutting"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_ridge_cutting",
+     "site": "ridge_cutting"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "trestle"
+    },
+    {
+     "kind": "things",
+     "items": {
+      "dressed_stone": 1
+     }
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "northern_line",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "open_last_signal",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_last_signal",
+   "note": "jnote_open_last_signal",
+   "size": "large",
+   "appears": "start_done and site_found:last_signal",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_last_signal",
+     "site": "last_signal"
+    },
+    {
+     "kind": "clean",
+     "label": "js_clean_last_signal",
+     "spots": [
+      "signal_clean"
+     ]
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_last_signal",
+     "site": "last_signal"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_last_signal",
+     "site": "last_signal"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "cave_door"
+    },
+    {
+     "kind": "things",
+     "items": {
+      "green_lens": 1
+     }
+    },
+    {
+     "kind": "money",
+     "n": 120
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 120
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "northern_line",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "open_trestle",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_open_trestle",
+   "note": "jnote_open_trestle",
+   "size": "large",
+   "appears": "start_done and site_found:trestle and region_rest_open:trestle",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_trestle",
+     "site": "trestle"
+    },
+    {
+     "kind": "repair",
+     "label": "js_deck_trestle",
+     "spot": "trestle_deck"
+    },
+    {
+     "kind": "repair",
+     "label": "js_rail_trestle",
+     "spot": "trestle_rail"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_trestle",
+     "site": "trestle"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_trestle",
+     "site": "trestle"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 250
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "northern_line",
+   "last_of_region": true,
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "nl_tower_road",
+   "type": "trail",
+   "giver": "chief",
+   "name": "jn_nl_tower_road",
+   "note": "jnote_nl_tower_road",
+   "size": "medium",
+   "appears": "region_open:northern_line and job_done:open_quarry_pool",
+   "steps": [
+    {
+     "kind": "clear",
+     "label": "js_nl_tower_road",
+     "points": "road_tower_road"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 60
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 80
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "saw",
+    "axe"
+   ],
+   "region": "northern_line",
+   "_nl": "0.11.82"
   },
   {
    "id": "hw_kiln_track",

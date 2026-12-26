@@ -2153,16 +2153,18 @@
      "id": "fw_frame",
      "name": "repair_step_cab_frame",
      "materials": {
-      "planks": 6,
-      "nails": 6
+      "planks": 4,
+      "nails": 6,
+      "salvage_timber": 2
      }
     },
     {
      "id": "fw_walls",
      "name": "repair_step_cab_walls",
      "materials": {
-      "planks": 6,
-      "nails": 6
+      "planks": 4,
+      "nails": 6,
+      "salvage_timber": 2
      }
     },
     {
@@ -2180,7 +2182,8 @@
    "starting_chest": [],
    "note": "The Northern Line (M3 piece 2): the lookout on Fire Watch Rock, laid out like the other towers. Rebuilt from salvage, a part a day.",
    "_nl": "0.11.81",
-   "found_supplies": []
+   "found_supplies": [],
+   "part_a_day": true
   }
  ]
 }

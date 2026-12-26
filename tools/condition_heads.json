@@ -48,6 +48,7 @@
   "heart_flag": "life: a flag a heart event opened",
   "festival_day": "festivals: today is a festival's day",
   "region_open": "regions: the player has opened this region",
+  "line_clear": "regions: the rockfall on the Northern Line is all broken up",
   "region_rest_open": "regions: every other site in this site's region is open"
  }
 }

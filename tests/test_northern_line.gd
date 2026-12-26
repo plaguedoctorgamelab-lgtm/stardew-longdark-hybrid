@@ -126,12 +126,16 @@ func test_the_railcar_stops_at_the_block(t: TestCase) -> void:
 	for at in _rockfall(s):
 		s.land._set_cleared(at, "rockfall", true)
 	t.check(_rides(s, 700, 858), "cleared: on to the river")
+	t.check(_rides(s, 475, 700), "and from the gate, nothing else is across the line")
 
 
 ## Whether the railcar can be driven from one x to another along the line.
 func _rides(s: GameSession, from: int, to: int) -> bool:
-	var seen := {Vector2i(from, 744): true}
-	var queue: Array[Vector2i] = [Vector2i(from, 744)]
+	var start := Vector2i(from, 740)
+	while s.world.ground_at(start) != "railbed":
+		start.y += 1
+	var seen := {start: true}
+	var queue: Array[Vector2i] = [start]
 	while not queue.is_empty():
 		var at: Vector2i = queue.pop_back()
 		if at.x == to:
@@ -173,3 +177,218 @@ func test_the_land_has_its_places(t: TestCase) -> void:
 		t.check((s.world.meta["site_trails"] as Dictionary).has(id), "%s has a trail" % id)
 	t.check(s.structures.ids().has("fire_watch"), "the lookout is a building to mend")
 	t.check(not s.structures.is_open("fire_watch"), "not mended yet")
+
+
+# --- the chain (n2) and the first three places (n3) ---------------------------------------------
+
+const FOUR: Array[String] = ["quarry_pool", "fire_watch", "ridge_cutting", "last_signal"]
+const LAST := "trestle"
+const BEYOND: Array[String] = ["dusk_river_landing", "moose_lick", "patrol_hut"]
+
+
+## A ranger with the opening done, in the region with its gate unlocked.
+func _in_region(started: bool = true) -> GameSession:
+	var s := TestCase.new_session()
+	if started:
+		s.jobs.known["station_shipshape"]["finished"] = true
+	s.visit.leave_town()
+	for id: String in ["hollowpine_woods"]:
+		s.regions.opened[id] = 0
+	s.rumors.clear()
+	s.map.sighted.clear()
+	s.jobs.spots_done["fire_road_gate"] = true
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	return s
+
+
+func _finish(s: GameSession, job: String) -> void:
+	if not s.jobs.known.has(job):
+		s.jobs.add(job, "given")
+	s.jobs.debug_finish(job)
+
+
+func _shown(s: GameSession) -> Array:
+	var circles := MapScreen.hints(s).map(func(h: Dictionary) -> String: return str(h["id"]))
+	circles.sort()
+	var spots := s.map.sighted.keys()
+	spots.sort()
+	return [circles, spots]
+
+
+func _sorted(a: Array) -> Array:
+	var out := a.duplicate()
+	out.sort()
+	return out
+
+
+## 2: the gate unlocked shows the first place and one in each region beyond.
+func test_the_gate_shows_the_first_place(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.rumors.clear()
+	var said := _heard(s)
+	s.jobs.spots_done["rail_gate"] = true
+	s.jobs.refresh_spots()
+	t.equal(_shown(s), [_sorted(BEYOND + (["quarry_pool"] as Array[String])), []], "the first place, one beyond in each, and no more")
+	t.equal(said.count(s.content.text("rg_new_mark")), 1, "one line for the new marks, not four")
+	for h: Dictionary in MapScreen.hints(s):
+		t.check(str(h["text"]).ends_with("?"), "%s: a vague name" % h["id"])
+
+
+## 3: each place shows what comes next, and nothing else.
+func test_each_place_leads_to_the_next(t: TestCase) -> void:
+	for row: Array in [["quarry_pool", ["fire_watch"], []], ["fire_watch", [], ["last_signal", "ridge_cutting"]],
+			["ridge_cutting", [LAST], []], ["last_signal", ["cave_door"], []]]:
+		var s := _in_region(false)
+		s.rumors.clear()
+		_finish(s, "open_" + str(row[0]))
+		t.equal(_shown(s), [row[1], row[2]], "%s shows" % row[0])
+
+
+## 4: the last place's notice says how many are open, and none of its work
+## can be done early. The shut door isn't one of the four.
+func test_the_last_place_waits(t: TestCase) -> void:
+	var s := _in_region()
+	s.sites.sites_found[LAST] = true
+	for item: String in ["hammer", "hoist_chain", "long_beams", "dressed_stone", "green_lens"]:
+		s.backpack.add(item, 1)
+	t.equal(s.regions.rest_of(LAST), [0, 4] as Array[int], "it waits for four")
+	for n in 5:
+		s.jobs.update(true)
+		var said: Array = []
+		s.note_read.connect(func(m: String) -> void: said.append(m))
+		TestCase.put(s, s.regions.notice_pos(LAST) + Vector2(0, 1))
+		t.check(s.regions.interact(s.place.park_pos(), 1.2), "the notice reads")
+		if n < 4:
+			t.check(not s.jobs.known.has("open_trestle"), "%d open: no job yet" % n)
+			t.check(str(said[0]).contains(s.content.text("rg_notice_waits", {"n": n, "of": 4})), "%d open: it says so" % n)
+			t.equal(s.jobs.work_spot("trestle_deck"), "", "%d open: nothing can be built" % n)
+			t.check(not s.jobs.spots_done.has("trestle_deck"), "%d open: not built" % n)
+			s.sites.sites_open[FOUR[n]] = true
+		else:
+			t.check(s.jobs.known.has("open_trestle"), "all four: the job comes")
+			s.jobs.work_spot("trestle_deck")
+			t.check(s.jobs.spots_done.has("trestle_deck"), "and it can be built")
+			t.check(s.regions.is_open("skull_lake_north"), "which opens the region across the river")
+
+
+## 7: over the river with the bridge never mended, all 20 jobs that waited for
+## it can come, and the bridge can still be mended.
+func test_no_job_across_the_river_waits_for_the_bridge(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var moved := 0
+	for r: Dictionary in s.content.rows("jobs"):
+		var when := str(r.get("appears", ""))
+		if when.contains("region_open:skull_lake_north") or when.contains("far:wave"):
+			moved += 1
+		if not str(r["id"]) in ["mend_bridge", "kiln_burn"]:
+			t.check(not when.contains("mend_bridge") and not when.contains("bridge_mend"), "%s doesn't ask for the bridge" % r["id"])
+	t.check(moved >= 20, "20 jobs ask for the region (%d)" % moved)
+	s.regions.opened["skull_lake_north"] = 0
+	t.check(s.conditions.test("far:wave:1"), "the far bank's first jobs come")
+	t.check(str(s.content.row("jobs", "mend_bridge")["appears"]).contains("region_open:northern_line"), "the bridge still can be mended")
+
+
+## N1: the four rails take the hammer, planks and nails.
+func test_the_first_place(t: TestCase) -> void:
+	var s := _in_region()
+	s.sites.sites_found["quarry_pool"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.is_active("open_quarry_pool"), "found: its job comes")
+	for it: Array in [["hammer", 1], ["planks", 8], ["nails", 8]]:
+		s.backpack.add(it[0], it[1])
+	for n in 4:
+		var id := "quarry_fence_%d" % n
+		s.needs.energy = 100.0
+		s.jobs.work_spot(id)
+		t.check(s.jobs.spots_done.has(id), "%s mended" % id)
+	t.equal(s.backpack.count("planks"), 0, "with all eight planks")
+
+
+## N2: timber pulled from the fallen cab, then a part a day.
+func test_the_lookout_goes_up_a_part_a_day(t: TestCase) -> void:
+	var s := _in_region()
+	s.sites.sites_found["fire_watch"] = true
+	s.jobs.update(true)
+	for n in 4:
+		s.jobs.work_spot("watch_timber_%d" % n)
+	t.equal(s.backpack.count("salvage_timber"), 4, "four timbers")
+	for it: Array in [["hammer", 1], ["planks", 8], ["nails", 18], ["roofing", 3], ["window_glass", 2]]:
+		s.backpack.add(it[0], it[1])
+	TestCase.put(s, s.door_front("fire_watch"))
+	for part in 3:
+		var said := _heard(s)
+		for i in 12:
+			s.needs.energy = 100.0
+			s.hands.hammer()
+		var up := 0
+		for st: Dictionary in s.content.row("structures", "fire_watch")["repair_steps"]:
+			up += 1 if s.structures.step_done("fire_watch", st["id"]) else 0
+		t.equal(up, part + 1, "day %d: one more part and no more" % (part + 1))
+		if part < 2:
+			t.check(said.has(s.content.text("msg_repair_tomorrow")), "it says why")
+			s.clock.day += 1
+	t.check(s.structures.is_open("fire_watch"), "three days: rebuilt")
+
+
+## N3: the line cleared is its own work; until then the place can't open.
+func test_the_heavy_work(t: TestCase) -> void:
+	var s := _in_region()
+	t.check(not s.regions.line_clear(), "blocked")
+	for at in _rockfall(s):
+		s.land._set_cleared(at, "rockfall", true)
+	t.check(s.regions.line_clear(), "clear")
+	s.jobs.add("open_ridge_cutting", "given")
+	var steps: Array = s.jobs.def("open_ridge_cutting")["steps"]
+	for i in steps.size():
+		if steps[i]["kind"] == "clear":
+			t.check(s.jobs.step_checks.check("open_ridge_cutting", i)["done"], "and its step is done")
+
+
+## 11: the trails and the flags reach every place.
+func test_every_place_can_be_joined(t: TestCase) -> void:
+	var s := _in_region()
+	# As a game that came by the woods: their brush cleared, their places joined.
+	for k: String in ["fire_road_first", "fire_road_rest", "road_kiln_track", "cutting_rockfall"]:
+		for v: Array in s.world.meta["trail_job_points"][k]:
+			var ob := s.land.obstacle_at(Vector2i(int(v[0]), int(v[1])))
+			if not ob.is_empty():
+				s.land._set_cleared(ob["origin"], str(ob["id"]), true)
+	var help: RefCounted = load("res://tests/test_hollowpine_region.gd").new()
+	for site: String in (["charcoal_kiln", "hollowpine_halt"] as Array[String]) + FOUR + ([LAST] as Array[String]):
+		var asked := []
+		var gap: Dictionary = s.sites.trail_gap(site)
+		while not gap.is_empty() and asked.size() < 8:
+			t.check(not asked.has(gap), "%s: a gap once dug isn't asked for again (%s)" % [site, gap])
+			asked.append(gap)
+			t.check(Vector2(gap["a"]).distance_to(Vector2(gap["b"])) < 25.0, "%s: a short dig (%s)" % [site, gap])
+			help._dig(s, gap["a"], gap["b"])
+			gap = s.sites.trail_gap(site)
+		help._clear_track(s, site)
+		t.check(s.sites.site_reached(site), "%s is joined" % site)
+
+
+## 13: a game from 0.11.80, already in the region, is shown its first place.
+func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> void:
+	var a := TestCase.new_session()
+	for id: String in ["hollowpine_woods", "northern_line"]:
+		a.regions.opened[id] = 3
+	a.sites.sites_open["upfalls"] = true
+	a.rumors.clear()
+	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
+	d["version"] = 5
+	t.check(SaveSystem.upgrade(d), "upgraded")
+	var s := TestCase.new_session()
+	s.from_dict(SaveSystem.whole(d))
+	for id: String in ["quarry_pool", "moose_lick", "patrol_hut"]:
+		t.check(s.surveys.hint_known(id), "%s shows" % id)
+	t.check(not s.surveys.hint_known("fire_watch"), "the next one doesn't")
+	t.check(s.sites.sites_open.has("upfalls") and s.regions.is_open("northern_line"), "what it had open is open")
+	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v5.json"))
+	var was := o.duplicate(true)
+	SaveSystem.upgrade(o)
+	o["version"] = was["version"]
+	var home: Dictionary = o["home_life"]["shelters"]["fire_watch"]
+	t.check(home["placed"].is_empty() and home["pantry"].is_empty(), "a game that never got here has the lookout, empty")
+	o["home_life"]["shelters"].erase("fire_watch")
+	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")

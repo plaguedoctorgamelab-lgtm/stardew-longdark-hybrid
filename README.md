@@ -162,6 +162,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.82 (26 December 2026): the Northern Line leads you on (M3 piece 2, parts 2 and 3 of 6)
+
+- **Each place leads to the next.** Opening the region shows its first place and one hint in each region beyond it. Each place you open shows the next, and the last one waits until the other four are open. Its notice says how many are.
+- **The first three places are there to do**, with stand-in pictures: rails to mend, a lookout to rebuild a part a day from its own fallen timber, and the rock to break off the line. The night place's lamp can be cleaned, and the last place's work is listed. Their nights and their crossing come in parts 4 and 5.
+- **The far bank opens either way over**, by the Old Bridge or by the last place on this side. The 20 jobs that waited for the Old Bridge now wait for the far bank to be open.
+- **Older games open.** Saves are version 6: each gets the new lookout, empty, and a game already in the region is shown its first place.
+- A place's trail may now join the railway as well as a trail.
+
 ### 0.11.81 (26 December 2026): the Northern Line's land (M3 piece 2, part 1 of 6)
 
 - **The Northern Line has places to go.** The clearings, the broken trails and a road from the old pine are on the land. Their jobs come in the next parts. Nothing moved in the other regions.

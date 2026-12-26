@@ -553,6 +553,9 @@ def bake_later(R, cfg, otypes, r1_rect):
         for (px, py) in bw.resample(bw.catmull_rom([tuple(p) for p in ridge["points"]]), 0.5):
             for t in disc(px, py, ridge["radius"] + ridge["wobble"] * noise.at(int(px), int(py))):
                 lay(t, "rock")
+    for lid, (x, y) in cfg.get("landmarks", {}).items():
+        # Only a mark on the map: the place itself is built with its region.
+        R.landmarks[lid] = [x + 0.5, y + 0.5]
     notice_tiles = _lay_sites(R, cfg.get("sites", {}), touched, ring_one)
     protected = set(tuple(t) for t in notice_tiles)
     _lay_site_trails(R, cfg.get("site_trails", {}), protected, touched, ring_one)

@@ -106,7 +106,7 @@ def bake(out_dir, quiet=False):
     # no spot anywhere else moves; a spot their land covers is dropped.
     for rid, cfg in later.items():
         touched = ring_lines.bake_later(R, cfg, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
-        bake_forage.trim(R, fo, touched, rid)
+        bake_forage.trim(R, fo, touched, rid, cfg["tag"])
     write(R, out_dir, L, otypes, ox, oy, r1)
     bake_forage.write(fo, out_dir)
     if not quiet:

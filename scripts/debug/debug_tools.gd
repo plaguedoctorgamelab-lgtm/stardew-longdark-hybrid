@@ -422,6 +422,7 @@ func far_bank(what: String) -> String:
 		"bridge":
 			g.jobs.spots_done["bridge_mend"] = true
 			g.jobs.mark_dirty()
+			g.jobs.refresh_spots()
 			g.vehicles.update()
 			return ContentDB.lab("lab_bridge_mended")
 		"canoe", "cart":

@@ -4173,6 +4173,11 @@
   }
  },
  "structures": {
+  "part_a_day": {
+   "kinds": [
+    "bool"
+   ]
+  },
   "art_door_px": {
    "kinds": [
     "number"

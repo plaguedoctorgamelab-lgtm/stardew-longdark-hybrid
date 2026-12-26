@@ -3643,6 +3643,46 @@
    "stack": 1,
    "icon": "item_lamp_glass",
    "_sj": "0.11.3"
+  },
+  {
+   "id": "hoist_chain",
+   "name": "item_hoist_chain",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_hoist_chain",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "long_beams",
+   "name": "item_long_beams",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_long_beams",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "dressed_stone",
+   "name": "item_dressed_stone",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_dressed_stone",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "green_lens",
+   "name": "item_green_lens",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_green_lens",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "salvage_timber",
+   "name": "item_salvage_timber",
+   "kind": "material",
+   "stack": 10,
+   "icon": "item_salvage_timber",
+   "_nl": "0.11.82"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

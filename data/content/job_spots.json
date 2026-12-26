@@ -1279,6 +1279,262 @@
    "_sj": "0.11.3"
   },
   {
+   "id": "quarry_fence_0",
+   "where": "outdoor",
+   "pos": [
+    518,
+    715
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_quarry_fence_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 2,
+    "nails": 2
+   },
+   "verb": "fb_verb_quarry_fence",
+   "done_text": "fb_done_quarry_fence",
+   "minutes": 30,
+   "sprite_done": "obj_quarry_fence",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "quarry_fence_1",
+   "where": "outdoor",
+   "pos": [
+    520,
+    715
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_quarry_fence_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 2,
+    "nails": 2
+   },
+   "verb": "fb_verb_quarry_fence",
+   "done_text": "fb_done_quarry_fence",
+   "minutes": 30,
+   "sprite_done": "obj_quarry_fence",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "quarry_fence_2",
+   "where": "outdoor",
+   "pos": [
+    522,
+    715
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_quarry_fence_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 2,
+    "nails": 2
+   },
+   "verb": "fb_verb_quarry_fence",
+   "done_text": "fb_done_quarry_fence",
+   "minutes": 30,
+   "sprite_done": "obj_quarry_fence",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "quarry_fence_3",
+   "where": "outdoor",
+   "pos": [
+    524,
+    716
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_quarry_fence_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 2,
+    "nails": 2
+   },
+   "verb": "fb_verb_quarry_fence",
+   "done_text": "fb_done_quarry_fence",
+   "minutes": 30,
+   "sprite_done": "obj_quarry_fence",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "watch_timber_0",
+   "where": "outdoor",
+   "pos": [
+    715,
+    702
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_salvage_timber",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_watch_timber",
+   "done_text": "fb_done_watch_timber",
+   "minutes": 15,
+   "gives": {
+    "salvage_timber": 1
+   },
+   "shows": "job_active:open_fire_watch or job_done:open_fire_watch",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "watch_timber_1",
+   "where": "outdoor",
+   "pos": [
+    717,
+    705
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_salvage_timber",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_watch_timber",
+   "done_text": "fb_done_watch_timber",
+   "minutes": 15,
+   "gives": {
+    "salvage_timber": 1
+   },
+   "shows": "job_active:open_fire_watch or job_done:open_fire_watch",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "watch_timber_2",
+   "where": "outdoor",
+   "pos": [
+    724,
+    705
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_salvage_timber",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_watch_timber",
+   "done_text": "fb_done_watch_timber",
+   "minutes": 15,
+   "gives": {
+    "salvage_timber": 1
+   },
+   "shows": "job_active:open_fire_watch or job_done:open_fire_watch",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "watch_timber_3",
+   "where": "outdoor",
+   "pos": [
+    726,
+    702
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_salvage_timber",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_watch_timber",
+   "done_text": "fb_done_watch_timber",
+   "minutes": 15,
+   "gives": {
+    "salvage_timber": 1
+   },
+   "shows": "job_active:open_fire_watch or job_done:open_fire_watch",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "signal_clean",
+   "where": "outdoor",
+   "pos": [
+    592,
+    748
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_signal_dark",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_signal_clean",
+   "done_text": "fb_done_signal_clean",
+   "minutes": 30,
+   "sprite_done": "obj_signal_clean",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "trestle_deck",
+   "where": "outdoor",
+   "pos": [
+    858,
+    748
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_trestle_broken",
+   "action": "hammer",
+   "needs": {
+    "hoist_chain": 1,
+    "long_beams": 1,
+    "dressed_stone": 1,
+    "green_lens": 1
+   },
+   "verb": "fb_verb_trestle_deck",
+   "done_text": "fb_done_trestle_deck",
+   "minutes": 180,
+   "count_needs": true,
+   "sprite_done": "obj_trestle_mended",
+   "waits": "job_active:open_trestle or job_done:open_trestle",
+   "waits_text": "nl_trestle_waits",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "trestle_rail",
+   "where": "outdoor",
+   "pos": [
+    858,
+    740
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_quarry_fence_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 8,
+    "nails": 8
+   },
+   "verb": "fb_verb_trestle_rail",
+   "done_text": "fb_done_trestle_rail",
+   "minutes": 60,
+   "sprite_done": "obj_quarry_fence",
+   "shows": "spot_done:trestle_deck",
+   "_nl": "0.11.82"
+  },
+  {
    "id": "kiln_burn_load",
    "shows": "job_active:kiln_burn",
    "where": "outdoor",

@@ -371,7 +371,9 @@
     "sign_distance_tiles": 30,
     "reach_grounds": [
       "trail",
-      "boards"
+      "boards",
+      "railbed",
+      "gravel"
     ],
     "ford_max_tiles": 24,
     "spot_reach_tiles": 4

@@ -16,14 +16,33 @@ OUT = os.path.join(ROOT, "art", "placeholder")
 # stand-in: (the picture it borrows, its shade)
 BORROWED = {
     "obj_rockfall": ("obj_boulder", (1.5, 1.38, 1.22)),
+    "obj_quarry_fence_broken": ("obj_stake_leaning", (1.0, 1.0, 1.0)),
+    "obj_quarry_fence": ("obj_fence", (1.0, 1.0, 1.0)),
+    "obj_quarry_derrick": ("obj_bridge_post", (0.9, 0.8, 0.7)),
+    "obj_salvage_timber": ("obj_plank_pile", (0.85, 0.8, 0.75)),
+    "obj_signal_dark": ("obj_signal_lamp", (0.45, 0.45, 0.5)),
+    "obj_signal_clean": ("obj_signal_lamp", (0.8, 0.8, 0.85)),
+    "obj_trestle_broken": ("obj_bridge_post", (0.7, 0.62, 0.55)),
+    "obj_trestle_mended": ("obj_bridge_post", (1.05, 1.0, 0.95)),
+    "item_hoist_chain": ("item_bridge_irons", (0.8, 0.85, 0.95)),
+    "item_long_beams": ("item_cedar_decking", (0.85, 0.75, 0.65)),
+    "item_dressed_stone": ("item_stones", (1.2, 1.15, 1.05)),
+    "item_green_lens": ("item_lamp_glass", (0.5, 1.1, 0.6)),
+    "item_salvage_timber": ("item_planks", (0.8, 0.75, 0.7)),
     "building_tower4_broken": ("building_tower3_broken", (0.92, 0.96, 1.04)),
     "building_tower4_repaired": ("building_tower3_repaired", (0.92, 0.96, 1.04)),
 }
+# The signal lamp's picture is two frames side by side: the unlit one is used.
+FIRST_FRAME = ("obj_signal_dark", "obj_signal_clean")
 
 
 def main():
     for name, (source, shade) in BORROWED.items():
         w, h, px = read_png(os.path.join(ROOT, "art", "final", source + ".png"))
+        if name in FIRST_FRAME:
+            half = w // 2
+            px = bytearray(b for y in range(h) for b in px[y * w * 4:(y * w + half) * 4])
+            w = half
         for i in range(0, len(px), 4):
             for n in range(3):
                 px[i + n] = min(255, int(px[i + n] * shade[n]))

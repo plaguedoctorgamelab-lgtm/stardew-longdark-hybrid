@@ -203,6 +203,7 @@ func test_an_older_game_outside_the_woods_is_unchanged(t: TestCase) -> void:
 	SaveSystem.upgrade(d)
 	if not (was["regions"]["opened"] as Dictionary).has("hollowpine_woods"):
 		d["version"] = was["version"]
+		d["home_life"]["shelters"].erase("fire_watch")   # the lookout, empty, from version 6
 		t.equal(YearSim.first_difference(was, d), "", "nothing else changed")
 	else:
 		t.check((d["session"]["rumors"] as Array).has("charcoal_kiln") or (d["map"]["landmarks"] as Array).has("charcoal_kiln"), "the kiln shows")

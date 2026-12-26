@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 5
+const VERSION := 6
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
@@ -309,11 +309,11 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## The upgrade steps (D5): the version a save is at -> what makes it the
 ## next one, changing the save's dictionary in place. To change what a save
 ## holds: raise VERSION, add its step here, keep the sample save
-## (tests/fixtures/saves/v5.json) and add one for the new version. Steps never
+## (tests/fixtures/saves/v6.json) and add one for the new version. Steps never
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	return {FIRST_VERSION: _v3_to_v4, FIRST_VERSION + 1: _v4_to_v5}
+	return {FIRST_VERSION: _v3_to_v4, FIRST_VERSION + 1: _v4_to_v5, FIRST_VERSION + 2: _v5_to_v6}
 
 
 ## Version 4 (23 Dec 2026, Park in Spring Spec): a park region is opened by the
@@ -373,6 +373,19 @@ static func _v4_to_v5(d: Dictionary) -> void:
 			rumors.append(row[1])
 		if row[2] and not sighted.has(row[1]) and not mapped.has(row[1]):
 			sighted.append(row[1])
+
+
+## Version 6 (26 Dec 2026, M3 piece 2): the Northern Line has places. Every
+## game gets its lookout, a shelter with nothing in it yet; one already in the
+## region is shown its first place, and one hint in each region beyond.
+static func _v5_to_v6(d: Dictionary) -> void:
+	d["home_life"]["shelters"]["fire_watch"] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+	if not (d["regions"]["opened"] as Dictionary).has("northern_line"):
+		return
+	var rumors: Array = d["session"]["rumors"]
+	for id: String in ["quarry_pool", "patrol_hut", "moose_lick"]:
+		if not rumors.has(id):
+			rumors.append(id)
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

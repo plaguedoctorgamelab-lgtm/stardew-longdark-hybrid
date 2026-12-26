@@ -495,6 +495,134 @@
    "_hw": "0.11.0"
   },
   {
+   "id": "quarry_pool",
+   "name": "landmark_quarry_pool",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_quarry_pool",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 16,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fire_watch",
+   "name": "landmark_fire_watch",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_fire_watch",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 16,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "ridge_cutting",
+   "name": "landmark_ridge_cutting",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_ridge_cutting",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 14,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "last_signal",
+   "name": "landmark_last_signal",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_last_signal",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 14,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "trestle",
+   "name": "landmark_trestle",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_trestle",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 14,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "cave_door",
+   "name": "landmark_cave_door",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_cave_door",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 14,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "patrol_hut",
+   "name": "landmark_patrol_hut",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_patrol_hut",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "moose_lick",
+   "name": "landmark_moose_lick",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_moose_lick",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_nl": "0.11.82"
+  },
+  {
    "id": "fire_road_gate",
    "name": "landmark_fire_road_gate",
    "kind": "gate",

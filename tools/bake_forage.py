@@ -120,11 +120,12 @@ def _site_pieces(want):
     return out
 
 
-def bake(R, seed, start, draw=None, later=()):
+def bake(R, seed, start, draw=None, later={}):
     """draw: region.json's forage_draw. The draw walks the open tiles in order,
     so one tile more or less would move every spot after it, in games already
     under way; it names the tiles to leave out and the ones still to count. later: the
-    regions laid after the draw, whose pieces it must not know about."""
+    regions laid after the draw, whose rows (marked with each one's tag) it
+    must not know about."""
     draw = draw or {}
     skip = {tuple(t) for t in draw.get("skip", [])}
     spend = {tuple(t) for t in draw.get("spend", [])}
@@ -163,7 +164,7 @@ def bake(R, seed, start, draw=None, later=()):
     # notice post, its props (the Hum Stones) and its job spots (the hide),
     # so forage never sits on something solid (0.10.53).
     def drawn_with(r):
-        return bool(r.get("_rg") or r.get("_hw") or r.get("spot")) and r.get("region", "") not in later
+        return bool(r.get("_rg") or r.get("_hw") or r.get("spot")) and not any(cfg["tag"] in r for cfg in later.values())
 
     for p in _site_pieces(drawn_with):
         for oy in range(-1, 2):
@@ -216,10 +217,10 @@ def bake(R, seed, start, draw=None, later=()):
     return out
 
 
-def trim(R, out, touched, region):
+def trim(R, out, touched, region, tag):
     """Drops the spots a later region's land or pieces have covered. A magic
     place lost is a problem: move the land, or a save could be left short."""
-    clear = {(x + dx, y + dy) for (x, y) in _site_pieces(lambda r: r.get("region", "") == region)
+    clear = {(x + dx, y + dy) for (x, y) in _site_pieces(lambda r: tag in r)
              for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
 
     with open(FORAGE, encoding="utf-8") as f:

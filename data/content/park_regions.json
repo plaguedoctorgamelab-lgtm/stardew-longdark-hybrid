@@ -230,7 +230,10 @@
    "walled": true,
    "open_line": "hw_nl_reached",
    "hints": [
-    "dusk_river_landing"
+    "quarry_pool",
+    "dusk_river_landing",
+    "patrol_hut",
+    "moose_lick"
    ]
   },
   {
@@ -296,7 +299,7 @@
     680
    ],
    "emblem": "map_area_skull_lake_country",
-   "opens_when": "spot_done:bridge_mend",
+   "opens_when": "spot_done:bridge_mend or spot_done:trestle_deck",
    "walled": false,
    "open_line": "rg_region_open",
    "hints": []

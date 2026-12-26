@@ -177,6 +177,7 @@ func test_wave_two_jobs_come_in_summer(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("mend_bridge", "given")
 	s.jobs.known["mend_bridge"]["finished"] = true
+	s.debug.far_bank("bridge")
 	s.clock.season = 0
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("open_birch_point"), "not in spring")
@@ -463,6 +464,7 @@ func test_wave_four_jobs_come_in_winter(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.jobs.add("mend_bridge", "given")
 	s.jobs.known["mend_bridge"]["finished"] = true
+	s.debug.far_bank("bridge")
 	s.clock.season = 2
 	s.jobs.update(true)
 	t.check(not s.jobs.known.has("open_right_eye_island"), "not in autumn")

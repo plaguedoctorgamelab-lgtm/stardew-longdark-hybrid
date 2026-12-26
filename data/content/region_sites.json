@@ -413,6 +413,112 @@
    "earn": null,
    "name": "landmark_hollowpine_halt",
    "_hw": "0.11.0"
+  },
+  {
+   "id": "quarry_pool",
+   "code": "N1",
+   "spot": [
+    520,
+    718
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_quarry_pool",
+   "props": [
+    {
+     "sprite": "obj_quarry_derrick",
+     "at": [
+      3,
+      -1
+     ],
+     "size": [
+      1,
+      1
+     ]
+    }
+   ],
+   "earn": {
+    "source": "entrance",
+    "n": [
+     2,
+     6
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "name": "landmark_quarry_pool",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "fire_watch",
+   "code": "N2",
+   "spot": [
+    720,
+    700
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_fire_watch",
+   "props": [],
+   "earn": null,
+   "name": "landmark_fire_watch",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "ridge_cutting",
+   "code": "N3",
+   "spot": [
+    728,
+    749
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_ridge_cutting",
+   "props": [],
+   "earn": null,
+   "name": "landmark_ridge_cutting",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "last_signal",
+   "code": "N4",
+   "spot": [
+    590,
+    749
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_last_signal",
+   "props": [],
+   "earn": null,
+   "name": "landmark_last_signal",
+   "_nl": "0.11.82"
+  },
+  {
+   "id": "trestle",
+   "code": "N5",
+   "spot": [
+    856,
+    749
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_trestle",
+   "props": [],
+   "earn": null,
+   "name": "landmark_trestle",
+   "_nl": "0.11.82"
   }
  ]
 }

@@ -808,6 +808,11 @@ func hammer() -> Dictionary:
 			target = id
 	if target == "":
 		return {"ok": false, "reason": "nothing"}
+	# Some buildings go up a part a day (Fire Watch Rock).
+	var part_day := "part_day_" + target if bool(content.row("structures", target).get("part_a_day", false)) else ""
+	if part_day != "" and int(g.facts.value(part_day, -1)) == g.clock.absolute_day() and not g.structures.mid_step(target):
+		g.tell(content.text("msg_repair_tomorrow"))
+		return {"ok": false, "reason": "tomorrow"}
 	g.sites._crate_to_pack_for(target)
 	var res := g.structures.repair_action(target, g.backpack)
 	if not res["ok"]:
@@ -815,6 +820,8 @@ func hammer() -> Dictionary:
 		return res
 	g.needs.spend(tuning.num("energy.repair_action") * g.skills.energy_for("repair"))
 	g.skills.act("repair")
+	if part_day != "" and res["step_finished"]:
+		g.facts.put(part_day, g.clock.absolute_day())
 	var step_name := content.text(g.structures.step_row(target, res["step"])["name"])
 	if res["opened"]:
 		g.tell(content.text("msg_cabin_repaired"))
