@@ -7,8 +7,8 @@ extends RefCounted
 ## planted by hand (C); the watering can waters a tile, and rain waters
 ## everything. A crop grows one day for each morning after a day it was
 ## watered, and is picked with X when ripe; some regrow. A crop never dies:
-## unwatered, it just waits. When the season turns, the old season's crops
-## wither gently (X clears them). In winter the garden rests under snow.
+## unwatered, it just waits. When the season turns, ripe crops are picked into
+## the station chest (Mark, 25 Dec) and the rest wither gently (X clears them). In winter the garden rests under snow.
 ## Small on purpose: Strange Ranger is not a farming game.
 
 var _s: WeakRef
@@ -172,13 +172,23 @@ func pick(t: Vector2i) -> String:
 	var g := s()
 	if not ripe(t):
 		return ""
+	if g.backpack.room_for(_item_at(t)) < 1:
+		g.tell(content.text("shop_no_room"))
+		return ""
+	return _pick_into(g.backpack, t)
+
+
+func _item_at(t: Vector2i) -> String:
+	return str(crop(str(tiles[t]["crop"]))["item"])
+
+
+## Picks a ripe crop into a store that has room for it.
+func _pick_into(store: Inventory, t: Vector2i) -> String:
+	var g := s()
 	var d: Dictionary = tiles[t]
 	var c := crop(str(d["crop"]))
 	var item := str(c["item"])
-	if g.backpack.room_for(item) < 1:
-		g.tell(content.text("shop_no_room"))
-		return ""
-	g.backpack.add(item, 1)
+	store.add(item, 1)
 	if int(c["regrow"]) > 0:
 		d["ripe_at"] = int(d["grown"]) + int(c["regrow"])
 		d["regrowing"] = true
@@ -193,9 +203,41 @@ func pick(t: Vector2i) -> String:
 	return item
 
 
-## Each morning: crops watered yesterday (or rained on) grow a day; the old
-## season's crops wither when the season turns.
+## The season turned on a ripe crop: into the station chest, or the backpack
+## when the chest is full. Says where it went, for the morning's line.
+func _bring_in(t: Vector2i) -> void:
+	var g := s()
+	var item := _item_at(t)
+	var chest: Inventory = g.structures.chests[Home.STATION]
+	var where := "garden_brought_chest" if chest.room_for(item) > 0 else ("garden_brought_pack" if g.backpack.room_for(item) > 0 else "garden_brought_none")
+	if where != "garden_brought_none":
+		_pick_into(chest if where == "garden_brought_chest" else g.backpack, t)
+	if not _brought.has(where):
+		_brought[where] = {}
+	_brought[where][item] = int(_brought[where].get(item, 0)) + 1
+
+
+## The garden's lines for the morning: thirsty crops, the season's end coming,
+## and what was brought in when it came.
+func morning_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	if thirsty:
+		# How to water, and where to get a can if there's none (tracker #125).
+		out.append(content.text("garden_thirsty") + " " + content.text("garden_how_water" if s().hands.owns_item("watering_can") else "garden_get_can"))
+	if season_warning() != "":
+		out.append(season_warning())
+	for where: String in _brought:
+		var items := PackedStringArray()
+		for item: String in _brought[where]:
+			items.append(content.text("msg_picked_part", {"n": _brought[where][item], "item": content.item_name(item).to_lower()}))
+		out.append(content.text(where, {"items": ", ".join(items)}))
+	return out
+
+
+## Each morning: crops watered yesterday (or rained on) grow a day; when the
+## season turns, the old season's ripe crops are brought in and the rest wither.
 var thirsty: bool = false   # 0.10.7: crops went unwatered yesterday (a morning word)
+var _brought: Dictionary = {}   # this morning only: text id -> {item: count}
 
 
 func morning(rained: bool) -> void:
@@ -203,12 +245,16 @@ func morning(rained: bool) -> void:
 	var yesterday := g.clock.absolute_day() - 1
 	var season := g.clock.season_name()
 	thirsty = false
+	_brought = {}
 	for t: Vector2i in tiles:
 		var d: Dictionary = tiles[t]
 		if str(d["crop"]) == "" or bool(d["withered"]):
 			continue
 		if str(crop(str(d["crop"]))["season"]) != season:
-			d["withered"] = true
+			if ripe(t):
+				_bring_in(t)
+			# A crop that is picked once leaves bare soil, with nothing to wither.
+			tiles[t]["withered"] = str(tiles[t]["crop"]) != ""
 			continue
 		if rained or int(d["watered"]) == yesterday:
 			d["grown"] = int(d["grown"]) + 1

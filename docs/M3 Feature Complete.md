@@ -1,6 +1,6 @@
-# M3: Feature Complete (proposal)
+# M3: Feature Complete
 
-**For Mark to review while friends play. Nothing here is built, and nothing starts until M2 is signed off and Mark says yes.** Written 25 December 2026, checked on 0.11.74.
+**Approved by Mark 25 December 2026**, with the suggested answers and one change: how the last three regions are reached (question 4). **M3 starts after M2 is signed off, not before:** his friends may reach Hollowpine in spring. Nothing here is built. Checked on 0.11.74.
 
 ## The goal
 
@@ -124,12 +124,14 @@ Until the Northern Line opens, it stays shaded on the map with no detail. When i
 - What comes after dating (#188) and the postcard board (#187): still parked.
 - A controller. Keyboard and mouse only, as the Game Bible says.
 
-## Questions, with suggested answers
+## Questions, all answered by Mark on 25 December
+
+The suggested answers stand, except for question 4.
 
 1. **Is this the right cut?** All six regions working in M3, and all the finishing in M4. (Suggested: yes.)
 2. **Hollowpine's chain.** Does the order above feel right? (Suggested: yes.)
 3. **The last place waits for the other four**, as you first approved. (Suggested: yes. Games that have already begun it carry on.)
-4. **Two regions need a new way in.** On 10 December, the way into Skull Lake South was through Skull Lake North, and River and Swamp came after both. Your later rule says none of the three may need another. (Suggested: each gets its own way in from the Northern Line, designed in its own spec.)
+4. **Two regions need a new way in.** On 10 December, the way into Skull Lake South was through Skull Lake North, and River and Swamp came after both. Your later rule says none of the three may need another. **Mark's answer:** none of the three may need another to be finished first, but the way in can be from any side. Skull Lake South doesn't border the Northern Line, so each region's spec designs its own way in: for example, River and Swamp through the high water from Lantern Meadows, and Skull Lake South by boat or from River and Swamp. The thing that opens each can still come from the Northern Line.
 5. **The cave.** (Suggested: after version 1. Its one site in the Northern Line stays a place you can find but not enter.)
 6. **Fewer keys.** The game has about 15. The jobs, map, journal, guide, people and Make things pages would become tabs of one book, opened with one key, and the old keys would still work. (Suggested: yes, in M3, so every region is built with it.)
 7. **Hester and Books, and Moose & Beaver** were frozen until after M2. (Suggested: unfreeze them for M4, as content.)

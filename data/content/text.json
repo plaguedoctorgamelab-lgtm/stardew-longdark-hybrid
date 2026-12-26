@@ -24934,23 +24934,38 @@
   },
   {
    "id": "garden_planted_late",
-   "text": "You plant the {item}, but {season} may end first: mornings left to grow, {n}. What's still in the ground then withers.",
+   "text": "You plant the {item}, but {season} may end first: mornings left to grow, {n}. What isn't ripe then withers.",
    "_mk": "0.11.73"
   },
   {
    "id": "garden_season_ends",
-   "text": "{season} ends in {n} days, and the garden's plants with it. Pick what's ripe before then.",
+   "text": "{season} ends in {n} days, and the garden's plants with it. Whatever is ripe by then goes into the station chest.",
    "_mk": "0.11.73"
   },
   {
    "id": "garden_season_last",
-   "text": "It's the last day of {season}. Pick what's ripe in the garden today: the plants wither overnight.",
+   "text": "It's the last day of {season}. Tonight the garden's ripe crops go into the station chest, and the rest wither.",
    "_mk": "0.11.73"
   },
   {
    "id": "social_capped",
    "text": "{name} couldn't be a better friend. The last two hearts are for a sweetheart: if that's what you'd like, give a bouquet from Bev's gift shop. If not, nothing is missing.",
    "_mk": "0.11.73"
+  },
+  {
+   "id": "garden_brought_chest",
+   "text": "The season has turned. The garden's ripe crops are in the station chest: {items}.",
+   "_mk": "0.11.76"
+  },
+  {
+   "id": "garden_brought_pack",
+   "text": "The station chest is full, so these ripe crops are in your backpack: {items}.",
+   "_mk": "0.11.76"
+  },
+  {
+   "id": "garden_brought_none",
+   "text": "There was no room in the station chest or your backpack, so these crops withered in the garden: {items}.",
+   "_mk": "0.11.76"
   }
  ]
 }

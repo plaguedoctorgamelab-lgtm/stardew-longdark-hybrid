@@ -162,6 +162,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.76 (25 December 2026): ripe crops are saved, and the Duskwood sign
+
+- **When the season turns, the garden's ripe crops go into the station chest** (Mark). If the chest is full they go into your backpack, and a morning line says what went where. Unripe crops still wither.
+- A plant that gives more than one picking gives its last one, then withers.
+- The garden's warnings near the end of a season say this now, in place of telling you to pick everything that day.
+- **The title sign says "Welcome to Duskwood"**: Mark's new picture (Art Request 49), cut by `tools/cut_ar49.py`.
+
 ### 0.11.75 (25 December 2026): the park is Duskwood
 
 Mark named the whole year-one park Duskwood.
