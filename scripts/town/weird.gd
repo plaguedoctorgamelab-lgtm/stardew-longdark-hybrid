@@ -355,7 +355,7 @@ func on_favor_done(id: String) -> void:
 	solved[m] = _day()
 	g.tell(_fill(str(fin["text"])))
 	if fin.has("gives"):
-		(g.structures.chests["ranger_station"] as Inventory).add(str(fin["gives"]), 1)
+		g.structures.keep(str(fin["gives"]))
 	if fin.has("opens"):
 		g.jobs.add(str(fin["opens"]), "asked")
 	g.pastimes.moment("talk", {"friend": g.shops.first_name(str(fin.get("person", g.town.who("mayor"))))})

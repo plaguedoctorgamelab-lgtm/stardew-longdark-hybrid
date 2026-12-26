@@ -143,14 +143,21 @@ func trail_gap(site_id: String) -> Dictionary:
 	var along := home   # the trail to dig on from: the old one, once its gaps are dug
 	var old_trail := false
 	for old: Array in (world.meta.get("site_trails", {}).get(site_id, {}) as Dictionary).get("gaps", []):
-		var near_end := Vector2i(int(old[0][0]), int(old[0][1]))
-		var far_end := Vector2i(int(old[1][0]), int(old[1][1]))
+		var near_end := _onto_track(Vector2i(int(old[0][0]), int(old[0][1])))
+		var far_end := _onto_track(Vector2i(int(old[1][0]), int(old[1][1])))
 		if not home.has(far_end) and not trail_joins(near_end, far_end, tuning.integer("sites.old_gap_margin_tiles")):
 			_reach_cache[key] = {"a": near_end, "b": far_end}
 			return _reach_cache[key]
 		old_trail = true
 		if not home.has(far_end):   # brush on the way: that's for clearing, not digging
 			along = _trail_reach_from(far_end)
+	# The rest of the way, an old trail's own start included: it may stop
+	# short of the trail it leaves.
+	var own := _track_gap(site_id, home)
+	if own.has("found"):
+		own.erase("found")
+		_reach_cache[key] = own
+		return own
 	var door := Vector2i(site_door(site_id))
 	var theirs := _trail_reach_from(door)
 	if theirs.is_empty():
@@ -175,6 +182,90 @@ func trail_gap(site_id: String) -> Dictionary:
 	var gap := {"a": a, "b": b}
 	_reach_cache[key] = gap
 	return gap
+
+
+## The first gap on the way to a site that needs the least digging, following
+## the pieces of track there are (M3 piece 1: the Kiln Track stops three tiles
+## short of the fire road, and again by the kiln). Brush on a track is for
+## clearing, not digging, so it is looked through. {"found", "a", "b"};
+## {"found"} when there is nothing to dig, and {} when no way over dry
+## land with only a few tiles to dig is there.
+func _track_gap(site_id: String, home: Dictionary) -> Dictionary:
+	var ring := _track_ends(site_id)
+	var from := {}   # tile -> the tile it was reached from, nearer the site
+	for t: Vector2i in ring:
+		from[t] = t
+	for _n in tuning.integer("sites.track_dig_most") + 1:
+		# Along the track costs nothing; off it, each tile is one to dig.
+		var next := {}   # tile to dig -> the tile it was reached from
+		var head := 0
+		while head < ring.size():
+			var t := ring[head]
+			head += 1
+			if home.has(t):
+				return _first_gap(t, from)
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var n := t + d
+				if from.has(n) or (world.is_solid(n) and g.land.obstacle_at(n).is_empty()):
+					continue
+				if _is_track(n):
+					from[n] = t
+					ring.append(n)
+				elif not next.has(n) and world.ground_at(n) != "shallows":
+					next[n] = t
+		ring = []
+		for n: Vector2i in next:
+			if not from.has(n):
+				from[n] = next[n]
+				ring.append(n)
+	return {}
+
+
+## The tile itself if it's trail, else the first trail tile beside it: an old
+## trail's end can be laid a step off its trail, where no digging would join it.
+func _onto_track(t: Vector2i) -> Vector2i:
+	if _is_track(t):
+		return t
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if _is_track(t + Vector2i(dx, dy)):
+				return t + Vector2i(dx, dy)
+	return t
+
+
+func _is_track(t: Vector2i) -> bool:
+	return (tuning.value("sites.reach_grounds") as Array).has(g.travel.trail_ground_at(t))
+
+
+## Where a trail to a site may end: its door, or for a site with no building
+## any trail near enough its spot (as site_reached asks).
+func _track_ends(site_id: String) -> Array[Vector2i]:
+	var door := Vector2i(site_door(site_id))
+	var out: Array[Vector2i] = []
+	if str(content.row("sites", site_id)["structure"]) == "":
+		var r := tuning.integer("sites.spot_reach_tiles")
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var t := door + Vector2i(dx, dy)
+				if Vector2(t).distance_to(Vector2(door)) <= r and _is_track(t):
+					out.append(t)
+	if out.is_empty():
+		out.append(door)
+	return out
+
+
+## From a tile of the park's trails back to the site: the last tile of trail
+## before the first stretch to dig, and the first after it.
+func _first_gap(at: Vector2i, from: Dictionary) -> Dictionary:
+	var a := at
+	var t := at
+	while from[t] != t:
+		t = from[t]
+		if _is_track(t):
+			if absi(a.x - t.x) + absi(a.y - t.y) > 1:
+				return {"found": true, "a": a, "b": t}
+			a = t
+	return {"found": true} if a == t else {"found": true, "a": a, "b": t}
 
 
 ## Whether trail joins tile b to tile a, searching only near the two (for a

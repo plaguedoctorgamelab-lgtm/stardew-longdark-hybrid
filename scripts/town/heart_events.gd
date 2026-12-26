@@ -191,7 +191,7 @@ func give_keepsake(item: String) -> void:
 		g.wardrobe.keep(item)
 		g.dressed()
 	elif g.backpack.add(item, 1) > 0:
-		(g.structures.chests["ranger_station"] as Inventory).add(item, 1)
+		g.structures.keep(item)
 		g.tell(content.text("fest_prize_chest", {"item": name}))
 		return
 	g.tell(content.text("fest_prize", {"item": name}))
@@ -301,7 +301,7 @@ func take_mail_gifts() -> PackedStringArray:
 	for e: Array in mail_gifts:
 		var item := str(e[1])
 		if g.backpack.add(item, 1) > 0:
-			(g.structures.chests["ranger_station"] as Inventory).add(item, 1)
+			g.structures.keep(item)
 		out.append(content.text("romance_gift_mail", {"name": g.shops.first_name(str(e[0])), "item": content.item_name(item).to_lower()}))
 	mail_gifts.clear()
 	return out

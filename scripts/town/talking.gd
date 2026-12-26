@@ -562,7 +562,7 @@ func give_card(id: String) -> void:
 	if not g.content.has("items", card):
 		return
 	if g.backpack.add(card, 1) > 0:
-		(g.structures.chests["ranger_station"] as Inventory).add(card, 1)
+		g.structures.keep(card)
 	g.tell(_t("pc_got", {"card": g.content.item_name(card)}))
 
 

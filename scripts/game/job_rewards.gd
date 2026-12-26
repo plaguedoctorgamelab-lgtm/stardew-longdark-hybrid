@@ -115,7 +115,7 @@ func register(a: Actions) -> void:
 			var left := g.backpack.add(it, int(items[it]))
 			if left > 0:
 				left_any = true
-				(g.structures.chests["ranger_station"] as Inventory).add(it, left)
+				g.structures.keep(it, left)
 		var list := ", ".join(parts)
 		if left_any:
 			return _t("jt_r_things_chest", {"list": list, "place": _t(g.content.row("structures", "ranger_station")["name"])})
@@ -152,7 +152,7 @@ func register(a: Actions) -> void:
 		var sid := str(r["structure"])
 		if g.structures.chests.has(sid):
 			for it: String in r["items"]:
-				(g.structures.chests[sid] as Inventory).add(it, int(r["items"][it]))
+				g.structures.keep(it, int(r["items"][it]), sid)
 		return "")
 	a.register("stoves", "jobs", [], func(_r: Dictionary, _ctx: Dictionary) -> String:
 		for b in j._open_buildings():
@@ -172,3 +172,32 @@ func _dup(value: int) -> String:
 		return ""
 	g.park.money.earn(g.park.today(), "jobs", value)
 	return _t("jt_r_dup", {"n": value})
+
+
+## A part only a job gives, lost to a full chest before 0.11.78.1, is put back
+## in the station chest when the game is opened: the Star Tarn's lamp glass,
+## say, without which the railcar can't be mended.
+func return_lost() -> void:
+	var c := g.content
+	var owed := {}   # part -> how many finished jobs have given
+	for k: String in j.order:
+		if j.is_done(k):
+			for r: Dictionary in j.def(k).get("rewards", []):
+				if str(r["kind"]) == "things":
+					for it: String in r["items"]:
+						if not c.has("catalog", it):
+							owed[it] = int(owed.get(it, 0)) + int(r["items"][it])
+	for it: String in owed:
+		var used := 0
+		var wanted := false
+		for r: Dictionary in c.rows("job_spots"):
+			var n := int((r.get("needs", {}) as Dictionary).get(it, 0))
+			if j.spots_done.has(str(r["id"])):
+				used += n
+			elif n > 0:
+				wanted = true
+		var lost := int(owed[it]) - used - g.sites.owned_anywhere(it)
+		for t: Vector2i in g.ground.piles:
+			lost -= (g.ground.piles[t] as Inventory).count(it)
+		if wanted and lost > 0:
+			g.structures.keep(it, lost)

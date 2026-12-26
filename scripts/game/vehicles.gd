@@ -91,6 +91,49 @@ func apply_land() -> bool:
 	return s().world.set_land_season(land_state())
 
 
+## The high trails close for the winter: a ranger who slept above the snow
+## comes down to the station, or they'd be shut in till spring. Returns the
+## line to say, or "" when nothing holds them.
+func come_down() -> String:
+	if not _shut_in_by_snow():
+		return ""
+	s().rest._put_in_bed(Home.STATION)
+	return content.text("fb_snow_came_down")
+
+
+## Whether the ranger's ground is a small pocket with snowed-in trail at its
+## edge and no way to the rest of the park.
+func _shut_in_by_snow() -> bool:
+	var g := s()
+	if not bool(land_state()["snowed"]) or g.place.in_town():
+		return false
+	var from := g.place.park_tile()
+	if g.place.in_building():
+		if not g.structures.ids().has(g.place.building()):
+			return false
+		from = Vector2i(g.door_front(g.place.building()))
+	var most := tuning.integer("far_bank.snow_pocket_tiles")
+	var seen := {from: true}
+	var queue: Array[Vector2i] = [from]
+	var head := 0
+	var snow := false
+	while head < queue.size():
+		var t := queue[head]
+		head += 1
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var n := t + d
+			if seen.has(n):
+				continue
+			if g.world.is_solid(n):
+				snow = snow or g.world.ground_at(n) == "trail_snowed"
+				continue
+			seen[n] = true
+			queue.append(n)
+		if queue.size() > most:
+			return false
+	return snow
+
+
 # --- Troll Badger Bridge ------------------------------------------------------------------
 
 func bridge_mended() -> bool:

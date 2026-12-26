@@ -1452,6 +1452,8 @@ func apply_cap() -> void:
 
 ## A line to be told on waking.
 func add_morning_line(line: String) -> void:
+	if line == "":
+		return   # nothing to say this morning
 	morning_lines.append(line)
 
 

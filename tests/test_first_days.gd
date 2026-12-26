@@ -4,6 +4,7 @@ extends RefCounted
 
 func _fd() -> GameSession:
 	# Each test names its park afresh: no park left from the one before.
+	DirAccess.make_dir_recursive_absolute("user://test_saves")
 	for f in DirAccess.get_files_at("user://test_saves/"):
 		if f.begins_with("park_"):
 			DirAccess.remove_absolute("user://test_saves/" + f)

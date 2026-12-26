@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.78.1 (26 December 2026): for friends
+
+Four fixes to the friends' build, with nothing from M3 in it.
+
+- A night in the Fire Tower as winter came shut you in till spring. You now come down to the station ahead of the snow, and a game saved up there opens at the station.
+- The dig flags for the Charcoal Kiln and the lookout marked a dig over the ridge and the river. They now mark the few tiles that are missing. Two more places in the woods had a last bit of trail to dig with no flag on it, or a flag that never came down.
+- The Charcoal Kiln's ash pit asked for firewood it doesn't need.
+- With a full pack and a full station chest, a job's reward, a gift or a parcel was lost, and one is needed to finish the woods. The chest now makes room, and a game that lost such a part gets it back. A book from the bookshop's people comes once.
+
 ### 0.11.78 (25 December 2026): a second park gets its own name
 
 - **The naming card always offers a name you can use.** A name can only be used once, so if another park is already Dusk River Park, the card starts with "Dusk River Park 2", then 3 and so on. It can still be kept or typed over.

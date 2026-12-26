@@ -173,7 +173,7 @@ func on_meal(item: String, kind: String) -> Array:
 					g.backpack.add("gift_shelf", 1)
 					out.append(content.text("mb_shelf_given", {"name": staff_name(on_duty())}))
 				else:
-					(g.structures.chests[Home.STATION] as Inventory).add("gift_shelf", 1)
+					g.structures.keep("gift_shelf")
 					out.append(content.text("mb_shelf_sent", {"name": staff_name(on_duty())}))
 			var season := g.clock.season_name()
 			if set_complete(season) and not sets_said.has(season):

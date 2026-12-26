@@ -234,6 +234,17 @@ func mark_changed(structure_id: String) -> void:
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
 
+## Something sent to the ranger waits in a building's chest (the station's, if
+## none is named). A full chest makes room: a reward, a gift or a letter is
+## never lost for want of a slot.
+func keep(item: String, n: int = 1, id: String = Home.STATION) -> void:
+	var chest: Inventory = chests[id]
+	var left := chest.add(item, n)
+	while left > 0 and chest.accepts(item):
+		chest.resize(chest.size() + 1)
+		left = chest.add(item, left)
+
+
 ## A new day: every stove has gone out.
 func stoves_out() -> void:
 	for id: String in stove_minutes:

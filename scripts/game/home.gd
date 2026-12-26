@@ -439,7 +439,7 @@ func put_up_surface(item: String) -> String:
 	var old := wall if is_wall else floor_item
 	if old != "":
 		if g.backpack.add(old, 1) > 0:
-			(g.structures.chests[room_id] as Inventory).add(old, 1)
+			g.structures.keep(old, 1, room_id)
 	if is_wall:
 		wall = item
 	else:

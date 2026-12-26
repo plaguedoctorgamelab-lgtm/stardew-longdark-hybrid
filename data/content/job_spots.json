@@ -1275,6 +1275,7 @@
   },
   {
    "id": "kiln_burn_load",
+   "shows": "job_active:kiln_burn",
    "where": "outdoor",
    "pos": [
     194,

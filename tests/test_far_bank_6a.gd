@@ -208,3 +208,28 @@ func test_vehicles_save_and_load(t: TestCase) -> void:
 	t.check(s2.vehicles.widened.has(Vector2i(10, 10)), "widened trail")
 	s2.vehicles.update()
 	t.equal(s2.world.ground_at(_pt(s2, "bridge_gap")), "boards", "the bridge still mended")
+
+
+## A night in the Fire Tower as winter comes: the high trail closes, and the
+## ranger comes down ahead of the snow, not shut up there till spring (found by
+## the test player, 26 Dec). A game saved up there opens at the station too.
+func test_winter_never_shuts_the_ranger_in(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.debug.repair_all("static_tower", true)
+	_season(s, 2, s.clock.days_per_season())
+	s.rest._put_in_bed("static_tower")
+	s.rest.sleep()
+	t.equal(s.clock.season_name(), "winter", "winter has come")
+	t.equal(s.place.building(), "ranger_station", "and the ranger wakes at the station")
+	s.rest._put_in_bed("static_tower")
+	var d: Dictionary = JSON.parse_string(JSON.stringify(s.to_dict()))
+	var s2 := TestCase.new_session()
+	s2.from_dict(d)
+	t.equal(s2.place.building(), "ranger_station", "a game saved shut in opens at the station")
+	# Everywhere else the ranger wakes where they slept.
+	var s3 := TestCase.new_session()
+	s3.debug.repair_all("test_cabin", true)
+	_season(s3, 2, s3.clock.days_per_season())
+	s3.rest._put_in_bed("test_cabin")
+	s3.rest.sleep()
+	t.equal(s3.place.building(), "test_cabin", "at the cabin, nothing moves them")
