@@ -251,3 +251,18 @@ func test_a_job_done_by_someone_else_pays_half(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.is_done(key), "cleaned by someone else: the job finishes on its own")
 	t.equal(s.park.money.wallet, wallet + roundi(15 * s.tuning.num("jobs.half_pay_share")), "and pays half")
+
+
+## A note pinned on the station board tells of itself with its job's badge,
+## and every badge has a picture (it asked for one that was never made, and
+## showed a pink square from 0.10.11 to 0.11.79).
+func test_a_pinned_note_has_its_picture(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	var icons := []
+	s.jobs.toast.connect(func(icon: String, _c: Color, _text: String, _snd: String) -> void: icons.append(icon))
+	s.jobs._offer({"id": "hw_kiln_track"})
+	t.equal(icons.size(), 1, "one notice")
+	for icon: String in icons:
+		t.check(Art.has_picture(icon), icon + " is a picture")
+	for r: Dictionary in s.content.rows("job_types"):
+		t.check(Art.has_picture(str(r["icon"])), "%s: a badge with a picture" % r["id"])

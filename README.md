@@ -162,6 +162,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.80 (26 December 2026): the pinned note has its picture
+
+- **Fixed: a pink square on the "On the station board" notice.** Its picture was never made. The notice now shows the job's own badge, like every other job notice.
+
 ### 0.11.79 (26 December 2026): the Hollowpine Woods lead you on (M3 piece 1)
 
 - **The map shows where to go next in the Hollowpine Woods.** Opening the Old Fire Road marks the first place, and each place you open marks the next: a small circle with a vague name, or the real spot when you've seen it from a lookout.

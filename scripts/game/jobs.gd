@@ -903,7 +903,8 @@ func _offer(o: Dictionary) -> void:
 			return
 	o["day"] = s().clock.absolute_day()
 	offers.append(o)
-	toast.emit("icon_notes", Color(0.55, 0.45, 0.3), _t("jt_offer_pinned", {"name": _name_words(_offer_def(o))}), "paper")
+	var d := _offer_def(o)
+	toast.emit(str(s().content.row("job_types", str(d["type"]))["icon"]), type_color(str(d["type"])), _t("jt_offer_pinned", {"name": _name_words(d)}), "paper")
 
 
 func _offer_key(o: Dictionary) -> String:

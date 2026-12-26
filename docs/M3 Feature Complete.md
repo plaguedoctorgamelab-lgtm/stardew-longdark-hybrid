@@ -126,17 +126,19 @@ Until the Northern Line opens, it stays shaded on the map with no detail. When i
 - **Unflagged trail, found by the test player:** the old trail to the fourth place stops two tiles short of the Kiln Track, and one gap's flag stood a step off the trail, so it never counted as dug. A test now follows the flags alone to all five places.
 - **Lost rewards, found by the test player:** what didn't fit in a full pack and a full station chest was lost, in 23 places in the code. One was the part the last place's railcar needs, with no other way to get it. The chests' owner now makes room (`structures.keep`), a test holds everyone to it, and a game that lost such a part gets it back when it's opened. The friends' build got the fix in 0.11.78.1.
 - **A trap, found by the test player:** whoever slept in the Fire Tower on the last night of autumn woke in a pocket of 240 tiles for the whole winter, with no map travel. The ranger now comes down to the station, on that morning or on opening a game saved there. The friends' build got the fix in 0.11.78.1.
-- **The day each place opened, in two test games** (year of 112 days; Lantern Meadows done on day 21 and day 43):
+- **The day each place opened, in two test games,** each played from a new game to the gate east without a stop:
 
   | Place | Game one | Game two |
   |---|---|---|
-  | Charcoal Kiln | 32 | 51 |
-  | the lookout | 45 | 67 |
-  | Sap Camp | 157 | 85 |
-  | the night place | 178 | 116 |
-  | the last place | 189 | 119 |
+  | Old Fire Road (Lantern Meadows done) | 21 | 21 |
+  | Charcoal Kiln | 32 | 32 |
+  | the lookout | 36 | 33 |
+  | Sap Camp | 38 | 41 |
+  | the night place | 70 | 54 |
+  | the last place, and the gate east | 73 | 58 |
 
-  Game one lost about 110 days to the unflagged trail before it was fixed, so game two is the fair one. Each game was played in stretches from its own saves, as faults were fixed. The night place takes three clear nights. No numbers were changed: that's for Mark to say.
+  Seasons are 28 days, so the woods are done in the fall of the first year. The night place takes three clear nights with no full moon, and it's the long wait. The test player walks straight from job to job, so a person will be slower. No numbers were changed: that's for Mark to say.
+- **The pink square** on the notice for a pinned note, in every build since 0.10.11, was a picture never made. The notice shows the job's own badge from 0.11.80.
 - **The Chief's first job in the woods** named the lookout. It now says only "up the hill".
 - **A reward card still gives a place's full name** where the map gives a vague one. Lantern Meadows does the same, so it was left alone: a question for Mark.
 - Save version 5: a game already in the woods is shown what its opened places show now. A damaged save from an older version names its missing part before the step reads from it.
