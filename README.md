@@ -162,6 +162,10 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.78.2 (26 December 2026): for friends
+
+- The "On the station board" notice showed a pink square: its picture was never made. It now shows the job's own badge.
+
 ### 0.11.78.1 (26 December 2026): for friends
 
 Four fixes to the friends' build, with nothing from M3 in it.
