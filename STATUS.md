@@ -42,6 +42,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.80** when you like: the Hollowpine Woods, below under "Last check build".
+- **Approve the Northern Line spec** (`docs/Northern Line Spec.md`), with four questions: when the October event can first happen, how long the region should take, which region a place on the far bank belongs to, and when the art request comes.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
 - **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
@@ -71,7 +72,7 @@ Each piece is specced and estimated again before it starts; the lab stops and as
 | # | Piece | What it is | Estimate | Status |
 |---|---|---|---|---|
 | 1 | The Hollowpine Woods | The map leads from each place to the next, and the last place waits for the other four | 2.5 lab days (ask at 3.75) | now: built in 0.11.79 and 0.11.80, 26 Dec; the test player played it from a new game twice without a stop; Mark to play |
-| 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | next: the spec first |
+| 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | next: spec written 26 Dec, for Mark to approve (`docs/Northern Line Spec.md`) |
 | 3 | Skull Lake North | Its 15 sites put in an order that leads you on, and 3 new ones | 4 lab days (ask at 6) | later |
 | 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 5 | River and Swamp | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
@@ -97,7 +98,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 ## Now and next
 
 - **Now:** M3 piece 1, the Hollowpine Woods, is built (0.11.80) and with Mark to play. The friends' build (0.11.78.2) is ready to send after the holidays.
-- **Next:** M3 piece 2, the Northern Line: its spec first. After the holidays, friends play spring for two weeks, then one round of fixes.
+- **Next:** M3 piece 2, the Northern Line: its spec is written (`docs/Northern Line Spec.md`) and needs Mark's yes before the build starts. After the holidays, friends play spring for two weeks, then one round of fixes.
 - **Done:** M3 piece 1 of 7 (26 Dec), estimated at 2.5 lab days (ask at 3.75): `docs/M3 Feature Complete.md`.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
@@ -137,7 +138,7 @@ Since 0.11.11 the tracker (port 8080) keeps the four queues as tabs, each with i
 | Bugs | 0 open. Fixed in 0.11.73: Mark's ten, #216 to #225. Before: custodians pick up the litter round what they look after (#204, 0.11.71); the Trout Pool's dig flag on the wrong bank fixed (0.11.66);  #198 what the outlook and cabin show on the map (0.11.58); #200, #177, #181 fixed (0.11.41); #197 fixed (0.11.37), #199 closed (as designed) | Fixed in 0.11.41: #200 Hester's delivery favor, #177 her evening in her flat, #181 Agnes's library lines; #180 the signs list never removes signs made (held until after M0, Mark 18 Dec; #179 and #180 come in O3c). Fixed: #178 the knit cap can be worn (0.11.28); #194 a far-bank site could never be joined by trail (0.11.12); #175 the bunting favor and #176 lost trail (0.11.11) |
 | Tuning | 0 open, 7 done | Done in 0.11.71: #207 too many rocks; #210 ringing the stones. Done in 0.11.58: #196 a campground built in year one brings its creature in year one. Done in 0.11.12: #182 the pack. Done in 0.11.22: #190 an easier first spring; #191 fewer animals at the gate, more in the forest. Done in 0.11.27: #195 the packs go 24, 32, 40 |
 | Polish | the older ones | Done in 0.11.71: #205 first day, #206 the gate, #208 messages, #209 letters, #211 wood, #212 the night, #213 warnings, #214 trail travel. Older: #183 money hard to read (with D13's coins; Mark's reference picture); #184 nightly journal lines repeat; #185 the old jarring music tracks |
-| Ideas (parked) | 4, and 3 older | (#215, a list of parks, was built in 0.11.72.) #187 a postcard board (postcards themselves parked in 0.11.45, with the oddity that needs ten sent: it comes back with them, Mark 21 Dec); #188 what comes after dating (beyond v1); #189 park and town feel like two games (M2); #192 a tool belt (M1). Older: the Northern Line spec; the Locations Proposal's unbuilt sites (#155) |
+| Ideas (parked) | 4, and 1 older | (#215, a list of parks, was built in 0.11.72.) #187 a postcard board (postcards themselves parked in 0.11.45, with the oddity that needs ten sent: it comes back with them, Mark 21 Dec); #188 what comes after dating (beyond v1); #189 park and town feel like two games (M2); #192 a tool belt (M1). Older: the Locations Proposal's unbuilt sites (#155) |
 
 ## Health
 
@@ -161,7 +162,8 @@ Frozen on 17 Dec 2026; each decided by Mark at step 7 (18 Dec). Built code gets 
 | Townsfolk Talk Spec, Dialog Rework Spec | Built (0.10.36, 0.10.27) | Retired; their code is deleted in O4 (D9) |
 | First Days Spec | Built (0.10.25) | Kept as it is |
 | Hester and Books, Moose & Beaver | Built (0.10.19, 0.10.9) | Kept, frozen until after M2 |
-| Northern Line (Area 3), Region Development's later stages | Not written / not started | Revisited when M2 is planned |
+| Northern Line | Written 26 Dec | Needs Mark's approval |
+| Region Development's later stages (the last three regions) | Not written | M3 pieces 3 to 5 |
 
 ## Specs in the repository only
 
