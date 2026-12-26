@@ -4,7 +4,8 @@ extends Control
 ## workbench (ui_carve_board, shown twice the size) with the name being
 ## typed across its middle in dark, carved letters, and little curls of wood
 ## (fx_wood_curls) flicking up as each letter goes in. It starts with "Dusk
-## River Park", to keep or to type over (Mark, 25 Dec). Enter carves it, Esc puts it off.
+## River Park" (numbered if another park has it), to keep or to type over
+## (Mark, 25 Dec). Enter carves it, Esc puts it off.
 
 signal finished(carved: bool)
 
@@ -94,7 +95,7 @@ func _label(t: String, sz: int, col: Color, outline: int) -> Label:
 
 
 func open() -> void:
-	_edit.text = session.content.text("ui_park_default")
+	_edit.text = session.first.offered_name()
 	_edit.caret_column = _edit.text.length()
 	_why.text = ""
 	visible = true

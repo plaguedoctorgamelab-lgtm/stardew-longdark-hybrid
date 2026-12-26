@@ -178,6 +178,8 @@ static func slot_path(slot: int, dir: String = DEFAULT_DIR) -> String:
 
 ## The save files in the folder (one per park), the last played first.
 static func _newest_first(dir: String) -> Array[String]:
+	if not DirAccess.dir_exists_absolute(dir):
+		return []   # nothing saved on this computer yet
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".json.bak") or f.ends_with(".json.tmp"):
 			_recover(dir + f.get_basename())

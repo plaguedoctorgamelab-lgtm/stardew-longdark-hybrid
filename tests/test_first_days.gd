@@ -225,6 +225,36 @@ func test_the_card_starts_with_the_parks_own_name(t: TestCase) -> void:
 	card.free()
 
 
+## 0.11.78: a name can be used once, so a second park is
+## offered the first free number instead of a name that is refused.
+func test_the_card_offers_a_name_that_is_free(t: TestCase) -> void:
+	var s := _fd()
+	var dir := s.save_path.get_base_dir() + "/"
+	var made: Array[String] = []
+	for taken: String in ["Dusk River Park", "Dusk River Park 2"]:
+		var path := FirstDays.path_for(taken, dir)
+		t.check(not FileAccess.file_exists(path), "%s starts free" % taken)
+		var f := FileAccess.open(path, FileAccess.WRITE)
+		f.store_string("{}")
+		f.close()
+		made.append(path)
+		t.equal(s.first.name_problem(taken), "fd_name_taken", "%s is now taken" % taken)
+		var next := "Dusk River Park %d" % (made.size() + 1)
+		t.equal(s.first.offered_name(), next, "so %s is offered" % next)
+		t.equal(s.first.name_problem(next), "", "and it can be kept")
+	var card := NamingCard.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(card)
+	card.setup(s)
+	if not card.is_inside_tree():
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	card.open()
+	t.equal(card._edit.text, "Dusk River Park 3", "the card has it filled in")
+	card.free()
+	for path in made:
+		DirAccess.remove_absolute(path)
+	t.equal(s.first.offered_name(), "Dusk River Park", "with none taken, the park's own name")
+
+
 ## Tracker #135 and #136 (0.10.26): the station has no dusty or messy pieces
 ## and no trash bucket; the first trash can waits in the supply closet.
 func test_the_station_is_tidy_and_the_can_is_in_the_closet(t: TestCase) -> void:

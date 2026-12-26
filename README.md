@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.78 (25 December 2026): a second park gets its own name
+
+- **The naming card always offers a name you can use.** A name can only be used once, so if another park is already Dusk River Park, the card starts with "Dusk River Park 2", then 3 and so on. It can still be kept or typed over.
+- A computer that has never saved a game no longer writes errors in the log at the title screen.
+
 ### 0.11.77 (25 December 2026): ten new sounds, and Dusk River Park
 
 - **Mark's ten sounds are in** (Sound Request 2): the saw, a finished building, your ranger yawning, shivering, eating and waving, and a hello from everyone in Humdrum as a talk begins.

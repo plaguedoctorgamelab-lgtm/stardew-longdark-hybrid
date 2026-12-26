@@ -11,11 +11,14 @@
 On demand only (never in a plain run): `run_tests.py golden` plays the
 golden path, `run_tests.py styles` the three play styles (tests/bot/).
 
-Run: python tools/run_tests.py [--godot PATH] [--mode job|full] [filter]
+Run: python tools/run_tests.py [--godot PATH] [--mode job|full] [--parts N] [filter]
+--parts 3 runs the same tests in three Godots at once, each with its own
+files and its own save folder; the run fails if any file is not accounted for.
 --mode full starts every test's new game in A full life (Phase 7).
 The Godot path can also be set with the GODOT environment variable.
 """
 import argparse
+import concurrent.futures
 import re
 import filecmp
 import json
@@ -136,6 +139,8 @@ def scan_output(text, noise):
         if line.startswith("  RUN  "):
             current = line[7:].strip()
             continue
+        if line.startswith("  FILE  "):
+            continue
         if not line.strip() or any((sc is None or sc == current) and n.search(line) for sc, n in noise):
             continue
         print(line)
@@ -163,6 +168,91 @@ def scan_self_test():
     return ok
 
 
+TEST_TIMES = os.path.join(ROOT, "tracker_data", "test_times.json")
+
+
+def test_files():
+    """The files tests/run_tests.gd runs."""
+    return sorted(f for d in ("tests", os.path.join("tests", "bot")) for f in os.listdir(os.path.join(ROOT, d))
+                  if f.startswith("test_") and f.endswith(".gd"))
+
+
+def split_files(files, times, parts):
+    """Shares the files out, the longest first, each to the lightest part."""
+    out = [[] for _ in range(parts)]
+    load = [0] * parts
+    for f in sorted(files, key=lambda f: (-times.get(f, 5000), f)):
+        k = load.index(min(load))
+        out[k].append(f)
+        load[k] += times.get(f, 5000)
+    return [p for p in out if p]
+
+
+def file_times(text):
+    """How long each file's tests took, in ms."""
+    out = {}
+    for f, ms in re.findall(r"^  (?:PASS)  (\w+):\w+  \((\d+) ms\)", text, re.M):
+        out[f + ".gd"] = out.get(f + ".gd", 0) + int(ms)
+    return out
+
+
+def join_parts(results, files):
+    """One result from the parts': (output, passed all). A part that stopped
+    early, or a file no part finished, fails the run."""
+    ok, passed, failed, text = True, 0, 0, ""
+    for code, out in results:
+        text += out + "\n"
+        m = re.search(r"^(\d+) passed, (\d+) failed", out, re.M)
+        ok &= code == 0 and m is not None
+        if m:
+            passed += int(m.group(1))
+            failed += int(m.group(2))
+    done = sorted(re.findall(r"^  FILE  (\S+)", text, re.M))
+    if done != sorted(files):
+        text += "ERROR: test files not finished once each: %s\n" % sorted(set(files) ^ set(done))
+        ok = False
+    text = re.sub(r"^(\d+ passed, \d+ failed)", r"part: \1", text, flags=re.M)
+    return text + "\n%d passed, %d failed\n" % (passed, failed), ok
+
+
+def parts_self_test():
+    """Joining the parts: all well passes; a part that died or a file left out fails."""
+    good = (0, "  PASS  test_a:test_x  (5 ms)\n  FILE  test_a.gd\n\n2 passed, 0 failed  (1 s)\n")
+    more = (0, "  FILE  test_b.gd\n\n3 passed, 0 failed  (1 s)\n")
+    both = ["test_a.gd", "test_b.gd"]
+    text, ok = join_parts([good, more], both)
+    fine = ok and re.search(r"^(\d+) passed, (\d+) failed", text, re.M).group(1) == "5"
+    fine &= not join_parts([good], both)[1]
+    fine &= not join_parts([good, (3221225477, "  FILE  test_b.gd\n")], both)[1]
+    fine &= not join_parts([good, (1, "  FILE  test_b.gd\n\n3 passed, 1 failed\n")], both)[1]
+    fine &= sorted(sum(split_files(both, {"test_a.gd": 9}, 2), [])) == both
+    print("parts self-test %s" % ("passed" if fine else "FAILED"))
+    return fine
+
+
+def run_parts(cmd, env, parts):
+    """The Godot tests in several Godots at once, each with its own user folder."""
+    times = {}
+    if os.path.exists(TEST_TIMES):
+        with open(TEST_TIMES, encoding="utf-8") as f:
+            times = json.load(f)
+    files = test_files()
+    home = tempfile.mkdtemp(prefix="sr_tests_")
+
+    def one(job):
+        n, names = job
+        mine = dict(env, APPDATA=os.path.join(home, str(n)))
+        os.makedirs(mine["APPDATA"])
+        r = subprocess.run(cmd + ["--", "files=" + ",".join(names)], env=mine, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=3300)
+        return r.returncode, r.stdout
+    try:
+        with concurrent.futures.ThreadPoolExecutor(parts) as pool:
+            results = list(pool.map(one, enumerate(split_files(files, times, parts))))
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+    return join_parts(results, files)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
@@ -170,9 +260,11 @@ def main():
     ap.add_argument("--mode", choices=["job", "full"], default="job", help="the way to play new test games start in (Phase 7: every test runs in both)")
     ap.add_argument("--seeds", type=int, default=0, help="golden/styles: how many seeds (default 1)")
     ap.add_argument("--goals", type=int, default=0, help="golden/styles: stop after this many goals")
+    ap.add_argument("--parts", type=int, default=1, choices=[1, 2, 3], help="how many Godots share the tests (whole runs only)")
     args = ap.parse_args()
     ok = True
     ok &= scan_self_test()
+    ok &= parts_self_test()
     # M0 step 5: the files tested, for the commit check (tools/commit_check.py).
     import commit_check
     tested = commit_check.fingerprint()
@@ -217,9 +309,17 @@ def main():
     if args.goals:
         env["SR_GOLDEN_GOALS"] = str(args.goals)
     print("   (new games start in %s)" % ("A full life" if args.mode == "full" else "Just the job"))
-    r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 3300)
-    errors = scan_output(r.stdout, load_noise())
-    ok &= r.returncode == 0
+    if args.parts > 1 and not args.filter:
+        godot_out, passed_all = run_parts(cmd, env, args.parts)
+    else:
+        r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=6 * 3600 if args.filter in ("golden", "styles") else 3300)
+        godot_out, passed_all = r.stdout, r.returncode == 0
+    errors = scan_output(godot_out, load_noise())
+    ok &= passed_all
+    if not args.filter:
+        os.makedirs(os.path.dirname(TEST_TIMES), exist_ok=True)
+        with open(TEST_TIMES, "w", encoding="utf-8") as f:
+            json.dump(file_times(godot_out), f, indent=1)
     if errors:
         print("== %d error line(s) in the log (add a line to tests/known_noise.txt only if it isn't a real error):" % len(errors))
         for test, line in errors:
@@ -230,13 +330,13 @@ def main():
     if commit_check.fingerprint() != tested:
         print("   (the game's files changed during this run; the commit check will want another run)")
         tested = "changed during the run"
-    write_last_run(ok, r.stdout, args.filter, tested)
+    write_last_run(ok, godot_out, args.filter, tested)
     sys.exit(0 if ok else 1)
 
 
 def write_last_run(ok, godot_out, filt, tested=""):
     """tracker_data/last_test_run.json, for the status page (M0). Local only."""
-    m = re.search(r"(\d+) passed, (\d+) failed", godot_out or "")
+    m = re.search(r"^(\d+) passed, (\d+) failed", godot_out or "", re.M)
     fails = re.findall(r"^FAILED: (.+)$", godot_out or "", re.M)
     rec = {"ok": bool(ok), "passed": int(m.group(1)) if m else None, "failed": int(m.group(2)) if m else None,
            "failures": fails, "filter": filt, "finished": time.strftime("%d %b %Y %H:%M"), "fingerprint": tested}

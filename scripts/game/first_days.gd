@@ -146,6 +146,18 @@ func name_problem(n: String) -> String:
 	return ""
 
 
+## The name the carving card starts with: the park's own, or the same with
+## the first free number when another park already has it (0.11.78).
+func offered_name() -> String:
+	var first := _t("ui_park_default")
+	var name := first
+	var n := 1
+	while name_problem(name) == "fd_name_taken":
+		n += 1
+		name = "%s %d" % [first, n]
+	return name
+
+
 ## The save file's name for a park: safe on any computer.
 static func file_stem(name: String) -> String:
 	var out := ""

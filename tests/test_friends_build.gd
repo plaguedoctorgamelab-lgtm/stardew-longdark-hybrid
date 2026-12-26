@@ -303,3 +303,13 @@ func test_the_old_bridge_can_be_mapped(t: TestCase) -> void:
 	s.jobs.update(true)
 	t.check(s.jobs.is_done("find_bridge"), "and the job is done")
 	t.check(said.has(s.content.text("rg_shut_bridge")), "and it says why the bridge is shut: %s" % [said])
+
+
+## 0.11.78: a computer that has never saved has no saves folder. Continue
+## finds nothing there, and the log stays clean (the error scan in
+## tools/run_tests.py fails this test if a line is logged).
+func test_no_saves_folder_yet_is_quiet(t: TestCase) -> void:
+	var dir := "user://test_saves/never_made/"
+	t.check(not DirAccess.dir_exists_absolute(dir), "the folder isn't there")
+	t.equal(SaveSystem.latest(dir), "", "nothing to continue")
+	t.equal(SaveSystem.parks(dir).size(), 0, "and no parks to list")
