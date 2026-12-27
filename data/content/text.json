@@ -25998,6 +25998,186 @@
    "id": "ss_done_river_boom",
    "text": "You reach out from the canoe and lift the hook. The chain slides under. The logs turn with the current, one after another, and go off down the river in a line. One of them takes your pole.",
    "_ss": "0.11.87"
+  },
+  {
+   "id": "structure_patrol_hut",
+   "text": "Patrol Hut",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jn_open_patrol_hut",
+   "text": "Open the Patrol Hut",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jn_open_outlet_ford",
+   "text": "Open the Outlet Creek Ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jn_open_barrens",
+   "text": "Replant the Blueberry Barrens",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_repair_patrol_hut",
+   "text": "Repair the hut with the hammer",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_stock_patrol_hut",
+   "text": "Stock the locker for whoever comes by: 10 firewood, 3 tins of beans, 1 rope",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_blocks_outlet_ford",
+   "text": "Gather four flat stones from along the bank",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_set_outlet_ford",
+   "text": "Set the stones across the creek",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_plant_barrens",
+   "text": "Plant the five burnt patches. The starts are in the crate",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jnote_open_patrol_hut",
+   "text": "A notice on a post, in the last ranger's hand: \"This was the hut you walked to when you'd walked too far. Dry bed, full locker, no questions. The rule was: take what you need, and next time bring some back. Mend it, fill the locker, and leave the door off the latch.\"",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jnote_open_outlet_ford",
+   "text": "A notice on a post, in the last ranger's hand: \"The creek runs deeper than it looks. There were stones across it, till the spring they weren't. Most of them are still along the bank, sulking. Four will do it. Lift with your knees. Everything east of here is on the other side.\"",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "jnote_open_barrens",
+   "text": "A notice on a post, in the last ranger's hand: \"This hill was blue in August, before the fire. You could hear the bears chewing. I left starts in a crate and never got back to them. They're stubborn. So, I hear, are you. Plant them any season. They'll wait.\"",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "item_ford_stone",
+   "text": "Stepping stone",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "item_desc_ford_stone",
+   "text": "Flat on top, and heavier than it has any right to be. It belongs in a creek.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "item_berry_start",
+   "text": "Blueberry start",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "item_desc_berry_start",
+   "text": "A twig in a twist of sacking. It has one leaf, and it means it.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_verb_ford_block",
+   "text": "pry up a flat stone",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_done_ford_block",
+   "text": "It comes up with a sound like a boot out of mud. Something small and offended walks away.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_verb_ford_set",
+   "text": "set the stones across",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_done_ford_set",
+   "text": "Four stones, one good stride apart. You cross, and cross back, to be sure. Then once more, because you can.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_verb_barrens_crate",
+   "text": "open the crate",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_done_barrens_crate",
+   "text": "Five blueberry starts, wrapped in damp sacking. Somebody has kept the sacking damp. You decide not to think about it.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_verb_patch",
+   "text": "plant a blueberry start",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_done_patch",
+   "text": "You press the ash down round it with both hands. It looks like a twig in a burnt hill. Give it a year.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_fruit_got",
+   "text": "You pick {n} blueberries. The hill has plenty more on the way.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_fruit_soon",
+   "text": "You've picked this one over. It wants a few days.",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_map_patrol_hut",
+   "text": "Map it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_join_patrol_hut",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_sign_patrol_hut",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_map_outlet_ford",
+   "text": "Map it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_join_outlet_ford",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_sign_outlet_ford",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_map_barrens",
+   "text": "Map it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_join_barrens",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "js_sign_barrens",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ss_verb_pick_fruit",
+   "text": "pick the blueberries",
+   "_ss": "0.11.88"
   }
  ]
 }

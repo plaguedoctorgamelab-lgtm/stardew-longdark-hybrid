@@ -19,8 +19,8 @@ func test_the_four_stand_in_their_new_regions(t: TestCase) -> void:
 		t.check(at.distance_to(s.far.spot(id)) < 0.1, "%s: the map, the land and its pictures agree" % id)
 		t.check(str(s.content.row("jobs", "open_" + id)["appears"]).begins_with("region_open:%s and " % MOVED[id]), "%s's job waits for its region" % id)
 	t.equal(_count(s, "skull_lake_north"), 15, "Skull Lake North")
-	t.equal(_count(s, "skull_lake_south"), 2, "Skull Lake South, with six to build")
-	t.equal(_count(s, "river_and_swamp"), 2, "River and Swamp, with six to build")
+	t.check(_count(s, "skull_lake_south") in range(2, 9), "Skull Lake South: the two, and up to six of its own")
+	t.check(_count(s, "river_and_swamp") in range(2, 9), "River and Swamp: the two, and up to six of its own")
 	var strange := MOVED.keys().filter(func(id: String) -> bool: return MOVED[id] == "skull_lake_south" and bool(s.content.row("sites", id)["magic"]))
 	t.equal(strange.size(), 1, "one strange place in Skull Lake South")
 
@@ -65,6 +65,7 @@ func test_an_older_game_keeps_what_it_opened(t: TestCase) -> void:
 		t.check(not d["sites"]["found"].has(id) and not d["map"]["landmarks"].has(id) and not d["session"]["rumors"].has(id), "%s is to be found again" % id)
 		t.check(not _keys(d).has("open_" + id) and not _keys(d).has(CREATURE[id]), "%s leaves no job that can't be done" % id)
 	var s := TestCase.new_session()
+	SaveSystem.upgrade(d)
 	s.from_dict(SaveSystem.whole(d))
 	t.equal(s.jobs.pinned, "", "and no pin on one")
 	t.check(s.sites.sites_open.has("wisp_fen") and not s.jobs.known.has("cj_raccoons"), "it loads so")

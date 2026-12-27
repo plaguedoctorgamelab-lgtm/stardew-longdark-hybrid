@@ -205,6 +205,7 @@ func test_an_older_game_outside_the_woods_is_unchanged(t: TestCase) -> void:
 		d["version"] = was["version"]
 		d["home_life"]["shelters"].erase("fire_watch")   # the lookout, empty, from version 6
 		d["home_life"]["shelters"].erase("hemlock_siding")   # and the second home, from version 7
+		d["home_life"]["shelters"].erase("patrol_hut")   # and the hut, from version 9
 		t.equal(YearSim.first_difference(was, d), "", "nothing else changed")
 	else:
 		t.check((d["session"]["rumors"] as Array).has("charcoal_kiln") or (d["map"]["landmarks"] as Array).has("charcoal_kiln"), "the kiln shows")

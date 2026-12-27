@@ -603,6 +603,57 @@
    "earn": null,
    "name": "landmark_cable_ferry",
    "_sk": "0.11.84"
+  },
+  {
+   "id": "patrol_hut",
+   "code": "S1",
+   "spot": [
+    1000,
+    1200
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_patrol_hut",
+   "props": [],
+   "earn": null,
+   "name": "landmark_patrol_hut",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "outlet_ford",
+   "code": "S4",
+   "spot": [
+    1256,
+    1300
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_outlet_ford",
+   "props": [],
+   "earn": null,
+   "name": "landmark_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens",
+   "code": "S2",
+   "spot": [
+    1385,
+    1160
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_barrens",
+   "props": [],
+   "earn": null,
+   "name": "landmark_barrens",
+   "_ss": "0.11.88"
   }
  ]
 }

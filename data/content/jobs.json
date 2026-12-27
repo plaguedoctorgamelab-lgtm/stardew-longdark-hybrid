@@ -3832,6 +3832,206 @@
    "season": "until_done",
    "region": "hollowpine_woods",
    "_sj": "0.11.3"
+  },
+  {
+   "id": "open_patrol_hut",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_patrol_hut",
+   "note": "jnote_open_patrol_hut",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:patrol_hut",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_patrol_hut",
+     "site": "patrol_hut"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_patrol_hut",
+     "structure": "patrol_hut"
+    },
+    {
+     "kind": "deliver",
+     "label": "js_stock_patrol_hut",
+     "items": {
+      "firewood": 10,
+      "tin_of_beans": 3,
+      "rope": 1
+     },
+     "chest": "patrol_hut_locker"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_patrol_hut",
+     "site": "patrol_hut"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_patrol_hut",
+     "site": "patrol_hut"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "outlet_ford"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "patrol_hut"
+    }
+   ],
+   "region": "skull_lake_south",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "open_outlet_ford",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_outlet_ford",
+   "note": "jnote_open_outlet_ford",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:outlet_ford",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_outlet_ford",
+     "site": "outlet_ford"
+    },
+    {
+     "kind": "clean",
+     "label": "js_blocks_outlet_ford",
+     "spots": [
+      "ford_block_0",
+      "ford_block_1",
+      "ford_block_2",
+      "ford_block_3"
+     ]
+    },
+    {
+     "kind": "repair",
+     "label": "js_set_outlet_ford",
+     "spot": "ford_set"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_outlet_ford",
+     "site": "outlet_ford"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_outlet_ford",
+     "site": "outlet_ford"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "barrens"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "outlet_ford"
+    }
+   ],
+   "region": "skull_lake_south",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "open_barrens",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_barrens",
+   "note": "jnote_open_barrens",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:barrens",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_barrens",
+     "site": "barrens"
+    },
+    {
+     "kind": "clean",
+     "label": "js_plant_barrens",
+     "spots": [
+      "barrens_patch_0",
+      "barrens_patch_1",
+      "barrens_patch_2",
+      "barrens_patch_3",
+      "barrens_patch_4"
+     ]
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_barrens",
+     "site": "barrens"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_barrens",
+     "site": "barrens"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "south_ridge_tower"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "jawbone_campground"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "barrens"
+    }
+   ],
+   "region": "skull_lake_south",
+   "_ss": "0.11.88"
   }
  ]
 }

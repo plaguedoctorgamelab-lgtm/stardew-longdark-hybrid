@@ -602,6 +602,61 @@
     "handcar_shed"
    ],
    "_sk": "0.11.84"
+  },
+  {
+   "id": "patrol_hut",
+   "name": "landmark_patrol_hut",
+   "structure": "patrol_hut",
+   "landmark": "patrol_hut",
+   "spot": [
+    1000,
+    1200
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S1",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "outlet_ford",
+   "name": "landmark_outlet_ford",
+   "structure": "",
+   "landmark": "outlet_ford",
+   "spot": [
+    1256,
+    1300
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S4",
+   "repair_spots": [
+    "ford_set"
+   ],
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens",
+   "name": "landmark_barrens",
+   "structure": "",
+   "landmark": "barrens",
+   "spot": [
+    1385,
+    1160
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S2",
+   "repair_spots": [
+    "barrens_patch_0",
+    "barrens_patch_1",
+    "barrens_patch_2",
+    "barrens_patch_3",
+    "barrens_patch_4"
+   ],
+   "_ss": "0.11.88"
   }
  ]
 }

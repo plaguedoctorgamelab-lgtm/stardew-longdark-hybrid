@@ -2308,14 +2308,15 @@
       1000,
       1200
      ],
-     "clear": 7
+     "clear": 8,
+     "structure": "patrol_hut"
     },
     "outlet_ford": {
      "c": [
       1256,
       1300
      ],
-     "clear": 4
+     "clear": 8
     },
     "barrens": {
      "c": [

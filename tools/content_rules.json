@@ -1731,6 +1731,16 @@
   }
  },
  "job_spots": {
+  "grown": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "fruits": {
+   "kinds": [
+    "object"
+   ]
+  },
   "along": {
    "kinds": [
     "bool"

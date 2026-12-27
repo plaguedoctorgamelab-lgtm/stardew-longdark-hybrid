@@ -198,3 +198,120 @@ func test_the_creek_way_is_open_in_winter(t: TestCase) -> void:
 	if s.pending_confirm != "":
 		s.hands.work_job_spot("creek_jam", true)
 	t.check(s.regions.is_open(REGION), "the jam opens it")
+
+
+# --- the first three places (s3) --------------------------------------------------------------
+
+func _inside() -> GameSession:
+	var s := _ready_to_go(true)
+	s.rumors.clear()
+	s.map.sighted.clear()
+	s.jobs.spots_done["creek_jam"] = true
+	s.jobs.refresh_spots()
+	return s
+
+
+func _work(s: GameSession, id: String) -> void:
+	TestCase.put(s, s.jobs.spot_pos(id) + Vector2(0, 0.6))
+	s.hands.work_job_spot(id, true)
+
+
+## 5: each place shows what the chain says, and no more.
+func test_each_place_leads_on(t: TestCase) -> void:
+	for row: Array in [["patrol_hut", ["outlet_ford"]], ["outlet_ford", ["barrens"]], ["barrens", ["jawbone_campground", "south_ridge_tower"]]]:
+		var s := _inside()
+		s.rumors.clear()
+		s.sites.sites_found[row[0]] = true
+		s.jobs.update(true)
+		t.check(s.jobs.is_active("open_" + str(row[0])), "%s's job comes when it's found" % row[0])
+		var before := s.rumors.keys()
+		s.jobs.debug_finish("open_" + str(row[0]))
+		var shown := s.rumors.keys().filter(func(id: String) -> bool: return not before.has(id))
+		shown.sort()
+		t.equal(shown, row[1], "%s shows" % row[0])
+		t.check(s.map.sighted.is_empty(), "%s: circles, not spots" % row[0])
+
+
+## The hut is mended, stocked and slept in.
+func test_the_hut_is_a_home(t: TestCase) -> void:
+	var s := _inside()
+	s.sites.sites_found["patrol_hut"] = true
+	s.jobs.update(true)
+	t.check(not s.structures.is_open("patrol_hut"), "broken at first")
+	s.debug.repair_all("patrol_hut", true)
+	t.check(s.enter_building("patrol_hut"), "in you go")
+	var layout: InteriorLayout = s.interiors["patrol_hut"]
+	t.check(not layout.find("bed").is_empty(), "a bed")
+	t.check(s.shelter_homes.has("patrol_hut"), "a home of its own")
+	var step: Dictionary = (s.content.row("jobs", "open_patrol_hut")["steps"] as Array).filter(func(x: Dictionary) -> bool: return str(x["kind"]) == "deliver")[0]
+	t.check(not bool(s.jobs.step_checks._check_deliver(step)["done"]), "the locker is empty")
+	for it: String in step["items"]:
+		(s.structures.chests["patrol_hut_locker"] as Inventory).add(it, int(step["items"][it]))
+	t.check(bool(s.jobs.step_checks._check_deliver(step)["done"]), "stocked")
+
+
+## 7: four stones gathered and set, and the creek can be crossed.
+func test_the_crossing_is_set(t: TestCase) -> void:
+	var s := _inside()
+	s.sites.sites_found["outlet_ford"] = true
+	s.jobs.update(true)
+	var mid := Vector2i(1264, 1300)
+	t.check(s.world.is_solid(mid), "too deep to wade")
+	_work(s, "ford_set")
+	t.check(not s.jobs.spots_done.has("ford_set"), "not without its stones")
+	var walk := _walk(s, LANDING, {})
+	for i in 4:
+		t.check(_near(walk, s.jobs.spot_pos("ford_block_%d" % i)), "stone %d is on this bank" % i)
+		_work(s, "ford_block_%d" % i)
+	t.equal(s.backpack.count("ford_stone"), 4, "four stones")
+	_work(s, "ford_set")
+	s.vehicles.apply_bridge()
+	t.check(s.jobs.spots_done.has("ford_set") and not s.world.is_solid(mid), "set, and crossed")
+	t.check(_near(_walk(s, LANDING, {}), s.world.landmark_pos("barrens")), "and the east is reached")
+	var again := TestCase.new_session()
+	again.from_dict(s.to_dict())
+	again.vehicles.apply_bridge()
+	t.check(not again.world.is_solid(mid), "still there in the morning")
+
+
+## 8: planted in any season; it looks different in each that follows, and
+## gives berries in the summers after.
+func test_the_planting_grows(t: TestCase) -> void:
+	for season in 4:
+		var s := _inside()
+		s.clock.season = season
+		s.sites.sites_found["barrens"] = true
+		s.jobs.update(true)
+		_work(s, "barrens_crate")
+		t.equal(s.backpack.count("berry_start"), 5, "the starts")
+		for i in 5:
+			t.equal(s.jobs.spot_sprite("barrens_patch_%d" % i), "obj_burnt_patch", "burnt")
+			_work(s, "barrens_patch_%d" % i)
+			t.check(s.jobs.spots_done.has("barrens_patch_%d" % i), "patch %d planted, season %d" % [i, season])
+		var looks := {s.jobs.spot_sprite("barrens_patch_0"): true}
+		for k in range(1, 5):
+			if s.clock.season == 3:
+				s.clock.year += 1
+			s.clock.season = (s.clock.season + 1) % 4
+			looks[s.jobs.spot_sprite("barrens_patch_0")] = true
+			TestCase.put(s, s.jobs.spot_pos("barrens_patch_0") + Vector2(0, 0.6))
+			t.equal(s.guide.x_hint() == s.content.text("ss_verb_pick_fruit"), s.clock.season == 1, "the prompt says so")
+			var had := s.backpack.count("berries")
+			var picked := s.regions._pick_fruit(s.place.park_pos(), 1.0)
+			t.equal(picked, s.clock.season == 1, "season %d, %d on: fruit only in summer" % [s.clock.season, k])
+			if picked:
+				t.equal(s.backpack.count("berries") - had, s.tuning.integer("skull_lake_south.fruit_each"), "berries")
+				s.regions._pick_fruit(s.place.park_pos(), 1.0)
+				t.equal(s.backpack.count("berries") - had, s.tuning.integer("skull_lake_south.fruit_each"), "once a week")
+		t.equal(looks.size(), 5, "planted, then four looks: %s" % [looks.keys()])
+
+
+## 12: an older game gets the hut, empty, and nothing else changes.
+func test_an_older_game_gets_the_hut(t: TestCase) -> void:
+	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v8.json"))
+	var was := o.duplicate(true)
+	t.check(SaveSystem.upgrade(o), "upgraded")
+	o["version"] = was["version"]
+	t.check((o["home_life"]["shelters"]["patrol_hut"]["placed"] as Array).is_empty(), "the hut, empty")
+	o["home_life"]["shelters"].erase("patrol_hut")
+	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

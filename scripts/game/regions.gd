@@ -451,6 +451,8 @@ func interact(pos: Vector2, reach: float) -> bool:
 		if id == "last_signal" and signal_for_x(pos, reach):
 			_tend_signal()
 			return true
+		if id == "barrens" and _pick_fruit(pos, reach):
+			return true
 		if id == "sap_camp":
 			for k in MAPLES:
 				var mid := "sap_maple_%d" % k
@@ -524,6 +526,42 @@ func _copy_stars() -> void:
 		scene_pic = "vig_star_tarn"
 		g.show_note(_t("hw_tarn_full"))
 	changed.emit()
+
+
+## What was planted and is in fruit within reach, the nearest, or "".
+func fruit_in_reach(pos: Vector2, reach: float) -> String:
+	var jb := s().jobs
+	var best := ""
+	var best_d := reach + jb.spot_slack()
+	for id: String in jb.spot_ids():
+		var fruit: Dictionary = jb.spot_row(id).get("fruits", {})
+		if fruit.is_empty() or not jb.spots_done.has(id):
+			continue
+		var d := pos.distance_to(jb.spot_pos(id))
+		if d <= best_d and s().conditions.test(str(fruit["when"])):
+			best_d = d
+			best = id
+	return best
+
+
+## X at something planted that fruits (a job spot's `fruits`): picks it, every
+## few days while its season lasts. The day is kept as a fact.
+func _pick_fruit(pos: Vector2, reach: float) -> bool:
+	var g := s()
+	var id := fruit_in_reach(pos, reach)
+	if id != "":
+		var fruit: Dictionary = g.jobs.spot_row(id)["fruits"]
+		if today() - int(g.facts.value("picked:" + id, -tuning.integer("skull_lake_south.fruit_days"))) < tuning.integer("skull_lake_south.fruit_days"):
+			g.tell(_t("ss_fruit_soon"))
+			return true
+		var n := tuning.integer("skull_lake_south.fruit_each")
+		g.facts.put("picked:" + id, today())
+		var left := g.backpack.add(str(fruit["item"]), n)
+		if left > 0:
+			g.ground.to_ground(str(fruit["item"]), left)
+		g.tell(_t("ss_fruit_got", {"n": n}))
+		return true
+	return false
 
 
 ## Whether the sap runs today: spring's first two weeks.

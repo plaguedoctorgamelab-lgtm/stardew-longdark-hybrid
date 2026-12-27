@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 8
+const VERSION := 9
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
@@ -313,7 +313,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -442,6 +442,13 @@ static func _v7_to_v8(d: Dictionary) -> void:
 			jobs.erase(j)   # loading lets go of a pin on a job that isn't there
 		elif bool(j["finished"]) and str(j["key"]) == "open_birch_point" and not rumors.has("teeth"):
 			rumors.append("teeth")
+
+
+## Version 9 (27 Dec 2026, M3 piece 4): every game gets the Patrol Hut, a
+## shelter with nothing in it yet. (The hooked pole, for a game that has done
+## the Northern Line's heavy work, is put back on loading, as any job part is.)
+static func _v8_to_v9(d: Dictionary) -> void:
+	d["home_life"]["shelters"]["patrol_hut"] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.88 (27 December 2026): the first three places south of the lake
+
+- **Skull Lake South, step 3 of 6 (M3 piece 4).** Its first place is a home to mend, with a bed and a locker to stock for whoever comes by. Its crossing is set by hand, and everything east lies beyond it. Its planting changes with every season after, and gives berries in the summers that follow.
+- Each of them shows the next one on the map. Stand-in pictures until the art request. Save version 9: every game gets the new home, empty.
+
 ### 0.11.87 (27 December 2026): the land south of the lake, and two ways in
 
 - **Skull Lake South, steps 1 and 2 of 6 (M3 piece 4).** Its clearings, old trails and river landing are laid, and its creek is too deep to wade but for one place. Nothing moved in the regions already open. Its places can't be opened yet.

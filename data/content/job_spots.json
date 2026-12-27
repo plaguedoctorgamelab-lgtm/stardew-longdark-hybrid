@@ -1928,6 +1928,370 @@
    "done_text": "ss_done_river_boom",
    "minutes": 60,
    "_ss": "0.11.87"
+  },
+  {
+   "id": "ford_block_0",
+   "where": "outdoor",
+   "pos": [
+    1250,
+    1297
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ford_block",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "ss_verb_ford_block",
+   "done_text": "ss_done_ford_block",
+   "minutes": 15,
+   "gives": {
+    "ford_stone": 1
+   },
+   "shows": "job_active:open_outlet_ford or job_done:open_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ford_block_1",
+   "where": "outdoor",
+   "pos": [
+    1251,
+    1304
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ford_block",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "ss_verb_ford_block",
+   "done_text": "ss_done_ford_block",
+   "minutes": 15,
+   "gives": {
+    "ford_stone": 1
+   },
+   "shows": "job_active:open_outlet_ford or job_done:open_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ford_block_2",
+   "where": "outdoor",
+   "pos": [
+    1258,
+    1306
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ford_block",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "ss_verb_ford_block",
+   "done_text": "ss_done_ford_block",
+   "minutes": 15,
+   "gives": {
+    "ford_stone": 1
+   },
+   "shows": "job_active:open_outlet_ford or job_done:open_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ford_block_3",
+   "where": "outdoor",
+   "pos": [
+    1257,
+    1294
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ford_block",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "ss_verb_ford_block",
+   "done_text": "ss_done_ford_block",
+   "minutes": 15,
+   "gives": {
+    "ford_stone": 1
+   },
+   "shows": "job_active:open_outlet_ford or job_done:open_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "ford_set",
+   "where": "outdoor",
+   "pos": [
+    1261,
+    1300
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ford_post",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {
+    "ford_stone": 4
+   },
+   "count_needs": true,
+   "verb": "ss_verb_ford_set",
+   "done_text": "ss_done_ford_set",
+   "minutes": 90,
+   "shows": "job_active:open_outlet_ford or job_done:open_outlet_ford",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_crate",
+   "where": "outdoor",
+   "pos": [
+    1379,
+    1165
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_supply_crate",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "gives": {
+    "berry_start": 5
+   },
+   "verb": "ss_verb_barrens_crate",
+   "done_text": "ss_done_barrens_crate",
+   "minutes": 10,
+   "shows": "job_active:open_barrens or job_done:open_barrens",
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_patch_0",
+   "where": "outdoor",
+   "pos": [
+    1378,
+    1154
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_burnt_patch",
+   "sprite_done": "obj_berry_starts",
+   "action": "x",
+   "needs": {
+    "berry_start": 1
+   },
+   "verb": "ss_verb_patch",
+   "done_text": "ss_done_patch",
+   "minutes": 20,
+   "grown": [
+    [
+     "days_since:barrens_patch_0,7 and season:spring",
+     "obj_berry_spring"
+    ],
+    [
+     "days_since:barrens_patch_0,7 and season:summer",
+     "obj_berry_summer"
+    ],
+    [
+     "days_since:barrens_patch_0,7 and season:autumn",
+     "obj_berry_autumn"
+    ],
+    [
+     "days_since:barrens_patch_0,7 and season:winter",
+     "obj_berry_winter"
+    ]
+   ],
+   "fruits": {
+    "item": "berries",
+    "when": "days_since:barrens_patch_0,28 and season:summer"
+   },
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_patch_1",
+   "where": "outdoor",
+   "pos": [
+    1385,
+    1152
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_burnt_patch",
+   "sprite_done": "obj_berry_starts",
+   "action": "x",
+   "needs": {
+    "berry_start": 1
+   },
+   "verb": "ss_verb_patch",
+   "done_text": "ss_done_patch",
+   "minutes": 20,
+   "grown": [
+    [
+     "days_since:barrens_patch_1,7 and season:spring",
+     "obj_berry_spring"
+    ],
+    [
+     "days_since:barrens_patch_1,7 and season:summer",
+     "obj_berry_summer"
+    ],
+    [
+     "days_since:barrens_patch_1,7 and season:autumn",
+     "obj_berry_autumn"
+    ],
+    [
+     "days_since:barrens_patch_1,7 and season:winter",
+     "obj_berry_winter"
+    ]
+   ],
+   "fruits": {
+    "item": "berries",
+    "when": "days_since:barrens_patch_1,28 and season:summer"
+   },
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_patch_2",
+   "where": "outdoor",
+   "pos": [
+    1392,
+    1155
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_burnt_patch",
+   "sprite_done": "obj_berry_starts",
+   "action": "x",
+   "needs": {
+    "berry_start": 1
+   },
+   "verb": "ss_verb_patch",
+   "done_text": "ss_done_patch",
+   "minutes": 20,
+   "grown": [
+    [
+     "days_since:barrens_patch_2,7 and season:spring",
+     "obj_berry_spring"
+    ],
+    [
+     "days_since:barrens_patch_2,7 and season:summer",
+     "obj_berry_summer"
+    ],
+    [
+     "days_since:barrens_patch_2,7 and season:autumn",
+     "obj_berry_autumn"
+    ],
+    [
+     "days_since:barrens_patch_2,7 and season:winter",
+     "obj_berry_winter"
+    ]
+   ],
+   "fruits": {
+    "item": "berries",
+    "when": "days_since:barrens_patch_2,28 and season:summer"
+   },
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_patch_3",
+   "where": "outdoor",
+   "pos": [
+    1390,
+    1163
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_burnt_patch",
+   "sprite_done": "obj_berry_starts",
+   "action": "x",
+   "needs": {
+    "berry_start": 1
+   },
+   "verb": "ss_verb_patch",
+   "done_text": "ss_done_patch",
+   "minutes": 20,
+   "grown": [
+    [
+     "days_since:barrens_patch_3,7 and season:spring",
+     "obj_berry_spring"
+    ],
+    [
+     "days_since:barrens_patch_3,7 and season:summer",
+     "obj_berry_summer"
+    ],
+    [
+     "days_since:barrens_patch_3,7 and season:autumn",
+     "obj_berry_autumn"
+    ],
+    [
+     "days_since:barrens_patch_3,7 and season:winter",
+     "obj_berry_winter"
+    ]
+   ],
+   "fruits": {
+    "item": "berries",
+    "when": "days_since:barrens_patch_3,28 and season:summer"
+   },
+   "_ss": "0.11.88"
+  },
+  {
+   "id": "barrens_patch_4",
+   "where": "outdoor",
+   "pos": [
+    1384,
+    1167
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_burnt_patch",
+   "sprite_done": "obj_berry_starts",
+   "action": "x",
+   "needs": {
+    "berry_start": 1
+   },
+   "verb": "ss_verb_patch",
+   "done_text": "ss_done_patch",
+   "minutes": 20,
+   "grown": [
+    [
+     "days_since:barrens_patch_4,7 and season:spring",
+     "obj_berry_spring"
+    ],
+    [
+     "days_since:barrens_patch_4,7 and season:summer",
+     "obj_berry_summer"
+    ],
+    [
+     "days_since:barrens_patch_4,7 and season:autumn",
+     "obj_berry_autumn"
+    ],
+    [
+     "days_since:barrens_patch_4,7 and season:winter",
+     "obj_berry_winter"
+    ]
+   ],
+   "fruits": {
+    "item": "berries",
+    "when": "days_since:barrens_patch_4,28 and season:summer"
+   },
+   "_ss": "0.11.88"
   }
  ]
 }

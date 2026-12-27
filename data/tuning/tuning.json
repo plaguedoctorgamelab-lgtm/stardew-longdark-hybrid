@@ -2239,6 +2239,11 @@
     "crew_nudge_litter": 25,
     "crew_nudge_days": 3
   },
+  "skull_lake_south": {
+    "note": "M3 piece 4. The planted barrens: each patch gives fruit_each berries, every fruit_days, in the summers after.",
+    "fruit_days": 7,
+    "fruit_each": 6
+  },
   "skull_lake_north": {
     "_note": "M3 piece 3 (scripts/game/vehicles.gd). ferry_minutes: one pull across. load_reach_tiles: how near the railcar must stand to load, unload or build from its bed. greased_speed: how many times faster it runs once the shed is open.",
     "ferry_minutes": 10,

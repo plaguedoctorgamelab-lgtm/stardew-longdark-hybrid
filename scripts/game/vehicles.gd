@@ -160,6 +160,7 @@ func apply_bridge() -> void:
 	_lay_crossing("bridge_mend", "bridge_gap")
 	_lay_crossing("trestle_deck", "trestle_gap")
 	_lay_crossing("level_crossing", "crossing_gap")
+	_lay_crossing("ford_set", "ford_gap")
 	if not _laid.has("ferry") and s().jobs.spots_done.has("ferry_raft"):
 		_laid["ferry"] = true   # the trails join over the water now
 		s().sites.reach_changed()

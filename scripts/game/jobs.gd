@@ -580,6 +580,9 @@ func spot_sprite(id: String) -> String:
 		# The sugar shack, steaming while the sap boils (Hollowpine Woods).
 		if r.has("sprite_busy") and s().regions.busy(id):
 			return str(r["sprite_busy"])
+		for look: Array in r.get("grown", []):   # what was planted, by its age and the season
+			if s().conditions.test(str(look[0])):
+				return str(look[1])
 		return str(r.get("sprite_done", ""))
 	# A spot worked in several goes (the downed pine): a picture for each.
 	if r.has("stages"):

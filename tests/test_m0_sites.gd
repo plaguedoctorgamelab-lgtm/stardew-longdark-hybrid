@@ -83,6 +83,8 @@ func _ready_park(s: GameSession, season: String) -> void:
 	for id: String in s.jobs.spot_ids():
 		if bool(s.jobs.spot_row(id).get("blocks", false)):
 			s.jobs.spots_done[id] = true
+	s.jobs.spots_done["ford_set"] = true   # the way over the south's creek (M3 piece 4)
+	s.vehicles.apply_bridge()
 	s.jobs.sync_blocks()
 
 
