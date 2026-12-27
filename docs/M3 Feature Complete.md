@@ -20,8 +20,8 @@ Regions you haven't reached are given by number only, as you asked.
 | 2 | Hollowpine Woods | 5 | 0 | Partly: see below |
 | 3 | Northern Line | 1 | 6 | The way in, and one of its three hints |
 | 4 to 6 | Skull Lake North | 15 | 3 | The way in only |
-| 4 to 6 | Skull Lake South | 0 | 6 | Not yet: it has no way in |
-| 4 to 6 | River and Swamp | 0 | 6 | Not yet: it has no way in |
+| 4 to 6 | Skull Lake South | 2, moved in from Skull Lake North (Mark, 27 Dec) | 6 | Not yet: it has no way in |
+| 4 to 6 | River and Swamp | 2, moved in from Skull Lake North (Mark, 27 Dec) | 6 | Not yet: it has no way in |
 | | **Whole park** | **30** | **21** | |
 
 Each new site has a kind of work no other site has, as you approved on 10 December. That is why the regions belong in M3 and not in M4: building them is how the last systems get made.

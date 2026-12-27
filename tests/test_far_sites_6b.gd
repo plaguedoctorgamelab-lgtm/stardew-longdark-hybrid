@@ -180,7 +180,8 @@ func _set_phase(s: GameSession, ph: String) -> void:
 ## M3 piece 3: the jobs come when their places are found, in any season.
 func test_the_other_jobs_come_when_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.regions.opened["skull_lake_north"] = 0
+	for region: String in ["skull_lake_north", "skull_lake_south", "river_and_swamp"]:
+		s.regions.opened[region] = 0   # four of them stand in the last two (0.11.86)
 	for season in 4:
 		s.clock.season = season
 		for id: String in _sites_in_wave(s, season + 1):

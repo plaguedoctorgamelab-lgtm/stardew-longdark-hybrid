@@ -76,11 +76,11 @@ func test_the_region_opens_on_one_place(t: TestCase) -> void:
 
 ## 2: each place opened shows what the chain says, and nothing else.
 func test_each_place_leads_to_the_next(t: TestCase) -> void:
-	for row: Array in [["river_landing", ["beaver_ponds"], []], ["beaver_ponds", ["hollow_giant", "wisp_fen"], []],
+	for row: Array in [["river_landing", ["beaver_ponds"], []], ["beaver_ponds", ["hollow_giant"], []],
 			["hollow_giant", ["elf_post", "hemlock_siding"], []], ["hemlock_siding", ["hemlock_tower", "ring_of_nine"], []],
 			["hemlock_tower", [], ["handcar_shed", "left_eye_island", "nose_island", "right_eye_island"]],
-			["handcar_shed", ["cable_ferry", "raccoon_camp"], []], ["cable_ferry", ["birch_point", "jawbone_campground"], []],
-			["ring_of_nine", ["sprite_market", "upfalls"], []], ["jawbone_campground", ["teeth"], []]]:
+			["handcar_shed", ["cable_ferry"], []], ["cable_ferry", ["birch_point"], []],
+			["ring_of_nine", ["upfalls"], []], ["birch_point", ["teeth"], []]]:
 		var s := _in_region()
 		s.rumors.clear()
 		var before := s.map.sighted.keys()
@@ -363,7 +363,7 @@ func test_every_place_is_joined(t: TestCase) -> void:
 	t.check(s.sites._reach_cache.is_empty(), "what the trails join is worked out again")
 	var near := _steps_to(s, from, "birch_point")
 	t.check(near > 0 and near < 300, "with it, under 300 (%d)" % near)
-	for id: String in ["hemlock_siding", "hemlock_tower", "handcar_shed", "teeth", "jawbone_campground"]:
+	for id: String in ["hemlock_siding", "hemlock_tower", "handcar_shed", "teeth"]:
 		t.check(_steps_to(s, from, id) > 0, "%s is joined" % id)
 
 

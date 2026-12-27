@@ -12126,8 +12126,9 @@
   },
   {
    "id": "jnote_open_jawbone_campground",
-   "text": "A page of the last ranger's journal: \"Along the jaw of the lake: a campground, the biggest the park ever had. Fire rings still there. Bathroom roof is in the lake.\"",
-   "_6b": "0.9.10"
+   "text": "A page of the last ranger's journal: \"Down the creek from the jaw of the lake: a campground, the biggest the park ever had. Fire rings still there. Bathroom roof is in the creek.\"",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "landmark_hemlock_tower",
@@ -12321,8 +12322,9 @@
   },
   {
    "id": "jnote_open_wisp_fen",
-   "text": "A page of the last ranger's journal: \"Little lights over the fen east of the beaver ponds, at dusk. I lost my good gloves on the far bank. Found them at the fen three days later, folded.\"",
-   "_6b": "0.9.10"
+   "text": "A page of the last ranger's journal: \"Little lights over the fen in the swamp, at dusk. I lost my good gloves across the river. Found them at the fen three days later, folded.\"",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "landmark_sprite_market",
@@ -12371,8 +12373,9 @@
   },
   {
    "id": "jnote_open_sprite_market",
-   "text": "A page of the last ranger's journal: \"Fairy ring in the meadow north of the lake. Empty by day. I went back at night. There were STALLS. Somebody sold me a jar of starlight for a button. I have no buttons left.\"",
-   "_6b": "0.9.10"
+   "text": "A page of the last ranger's journal: \"Fairy ring on dry ground, past the swamp. Empty by day. I went back at night. There were STALLS. Somebody sold me a jar of starlight for a button. I have no buttons left.\"",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "landmark_raccoon_camp",
@@ -12421,8 +12424,9 @@
   },
   {
    "id": "jnote_open_raccoon_camp",
-   "text": "A page of the last ranger's journal: \"Old campground on the north shore. Raccoons live in the tents. They have a mayor. He wears a bottle cap. Do not laugh at the bottle cap.\"",
-   "_6b": "0.9.10"
+   "text": "A page of the last ranger's journal: \"Old campground in the south woods, over the river. Raccoons live in the tents. They have a mayor. He wears a bottle cap. Do not laugh at the bottle cap.\"",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "landmark_elf_post",
@@ -12861,18 +12865,21 @@
   },
   {
    "id": "cjnote_wisps",
-   "text": "Things lost on the far bank turn up at the fen. So, perhaps, could people.",
-   "_6b": "0.9.10"
+   "text": "Things lost in the forest turn up at the fen. So, perhaps, could people.",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "cr_brochure_hint_wisps",
-   "text": "Strange lights and small voices are reported on the far bank.",
-   "_6b": "0.9.10"
+   "text": "Strange lights and small voices are reported in the swamp.",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "cr_brochure_public_wisps",
-   "text": "See the wisps on the far bank!",
-   "_6b": "0.9.10"
+   "text": "See the wisps in the swamp!",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "crs_five_wisps",
@@ -12921,18 +12928,21 @@
   },
   {
    "id": "cjnote_sprites",
-   "text": "The empty fairy ring north of the lake is a market after dark. The sellers don't trust rangers yet.",
-   "_6b": "0.9.10"
+   "text": "The empty fairy ring past the swamp is a market after dark. The sellers don't trust rangers yet.",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "cr_brochure_hint_sprites",
-   "text": "Strange lights and small voices are reported on the far bank.",
-   "_6b": "0.9.10"
+   "text": "Strange lights and small voices are reported in the swamp.",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "cr_brochure_public_sprites",
-   "text": "See the sprites on the far bank!",
-   "_6b": "0.9.10"
+   "text": "See the sprites by the swamp!",
+   "_6b": "0.9.10",
+   "_rb": "0.11.86"
   },
   {
    "id": "crs_five_sprites",

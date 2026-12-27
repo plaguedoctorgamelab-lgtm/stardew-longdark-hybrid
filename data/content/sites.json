@@ -112,13 +112,14 @@
    "structure": "",
    "landmark": "jawbone_campground",
    "spot": [
-    1312,
-    972
+    1216,
+    1160
    ],
    "magic": false,
    "wave": 2,
    "reach": "trail",
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_ss": "0.11.86"
   },
   {
    "id": "hemlock_tower",
@@ -170,14 +171,15 @@
    "structure": "",
    "landmark": "wisp_fen",
    "spot": [
-    970,
-    752
+    500,
+    1330
    ],
    "magic": true,
    "wave": 2,
    "reach": "trail",
    "settle": "job:cj_wisps",
-   "_6b": "0.9.11"
+   "_6b": "0.9.11",
+   "_rs": "0.11.86"
   },
   {
    "id": "sprite_market",
@@ -185,14 +187,15 @@
    "structure": "",
    "landmark": "sprite_market",
    "spot": [
-    1284,
-    650
+    780,
+    1340
    ],
    "magic": true,
    "wave": 3,
    "reach": "trail",
    "settle": "job:cj_sprites",
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_rs": "0.11.86"
   },
   {
    "id": "raccoon_camp",
@@ -200,14 +203,15 @@
    "structure": "",
    "landmark": "raccoon_camp",
    "spot": [
-    1302,
-    690
+    1120,
+    1400
    ],
    "magic": true,
    "wave": 3,
    "reach": "trail",
    "settle": "job:cj_raccoons",
-   "_6b": "0.9.13"
+   "_6b": "0.9.13",
+   "_ss": "0.11.86"
   },
   {
    "id": "elf_post",

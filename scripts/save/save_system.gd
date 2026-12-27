@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 7
+const VERSION := 8
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
@@ -313,7 +313,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -419,6 +419,29 @@ static func _v6_to_v7(d: Dictionary) -> void:
 			rumors.append(row[1])
 		if row[2] and not sighted.has(row[1]) and not mapped.has(row[1]):
 			sighted.append(row[1])
+
+
+## Version 8 (27 Dec 2026, Mark's site rebalance): four of Skull Lake North's
+## places now stand in the two regions still to open. One a game has opened
+## stays open. One it only found or heard of is to be found again, over there:
+## its marks and its unfinished jobs go, and what was done there still counts
+## when its job comes back. The teeth are now shown by Birch Point.
+static func _v7_to_v8(d: Dictionary) -> void:
+	var open: Array = d["sites"]["open"]
+	var gone: Array = []
+	for row: Array in [["jawbone_campground", ""], ["raccoon_camp", "cj_raccoons"], ["wisp_fen", "cj_wisps"], ["sprite_market", "cj_sprites"]]:
+		if open.has(row[0]):
+			continue
+		for list: Array in [d["sites"]["found"], d["session"]["rumors"], d["map"]["sighted"], d["map"]["landmarks"]]:
+			list.erase(row[0])
+		gone.append_array(["open_" + str(row[0]), row[1]])
+	var jobs: Array = d["jobs"]["jobs"]
+	var rumors: Array = d["session"]["rumors"]
+	for j: Dictionary in jobs.duplicate():
+		if not bool(j["finished"]) and gone.has(str(j["key"])):
+			jobs.erase(j)   # loading lets go of a pin on a job that isn't there
+		elif bool(j["finished"]) and str(j["key"]) == "open_birch_point" and not rumors.has("teeth"):
+			rumors.append("teeth")
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

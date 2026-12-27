@@ -278,14 +278,18 @@ func test_the_last_place_waits(t: TestCase) -> void:
 func test_no_job_across_the_river_waits_for_the_bridge(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var moved := 0
+	var south := 0   # four of them went on to the two regions beyond (0.11.86)
 	for r: Dictionary in s.content.rows("jobs"):
 		var when := str(r.get("appears", ""))
 		var on := RegEx.create_from_string("^site_open:(\\w+)").search(when)   # its pieces, one place on from the last (piece 3)
 		if when.contains("region_open:skull_lake_north") or on != null and s.regions.region_at(s.sites.site_pos(on.get_string(1))) == "skull_lake_north":
 			moved += 1
+		elif when.contains("region_open:skull_lake_south") or when.contains("region_open:river_and_swamp"):
+			south += 1
 		if not str(r["id"]) in ["mend_bridge", "kiln_burn"]:
 			t.check(not when.contains("mend_bridge") and not when.contains("bridge_mend"), "%s doesn't ask for the bridge" % r["id"])
-	t.check(moved >= 20, "20 jobs ask for the region (%d)" % moved)
+	t.check(south >= 4, "four ask for the regions beyond (%d)" % south)
+	t.check(moved + south >= 20, "20 jobs ask for their region (%d)" % (moved + south))
 	s.regions.opened["skull_lake_north"] = 0
 	t.check(str(s.content.row("jobs", "mend_bridge")["appears"]).contains("region_open:northern_line"), "the bridge still can be mended")
 

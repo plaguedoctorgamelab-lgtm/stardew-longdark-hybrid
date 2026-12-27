@@ -719,8 +719,7 @@
     "clear": 7,
     "shore": true
    },
-   "jawbone_campground": {
-    "c": [
+   "jawbone_campground": {"note": "Moved in 0.11.86 (see later): only the old clearing stays, so nothing else here moves.", "c": [
      1310,
      470
     ],
@@ -746,8 +745,7 @@
     ],
     "clear": 4
    },
-   "wisp_fen": {
-    "c": [
+   "wisp_fen": {"note": "Moved in 0.11.86 (see later): only the old clearing stays, so nothing else here moves.", "c": [
      968,
      690
     ],
@@ -755,15 +753,13 @@
     "ground": "fen",
     "ground_r": 5
    },
-   "sprite_market": {
-    "c": [
+   "sprite_market": {"note": "Moved in 0.11.86 (see later): only the old clearing stays, so nothing else here moves.", "c": [
      1282,
      792
     ],
     "clear": 7
    },
-   "raccoon_camp": {
-    "c": [
+   "raccoon_camp": {"note": "Moved in 0.11.86 (see later): only the old clearing stays, so nothing else here moves.", "c": [
      1300,
      752
     ],
@@ -2233,30 +2229,12 @@
        1032
       ],
       [
-       1168,
-       1034
-      ],
-      [
-       1200,
+       1166,
        1033
-      ],
-      [
-       1240,
-       1027
-      ],
-      [
-       1280,
-       1004
-      ],
-      [
-       1308,
-       977
       ]
      ],
      "brush": [
-      0.2,
-      0.5,
-      0.8
+      0.49
      ]
     }
    },
@@ -2282,6 +2260,46 @@
       1014,
       721
      ]
+    }
+   }
+  },
+  "skull_lake_south": {
+   "tag": "_ss",
+   "seed": 20261228,
+   "sites": {
+    "jawbone_campground": {
+     "c": [
+      1216,
+      1160
+     ],
+     "clear": 9
+    },
+    "raccoon_camp": {
+     "c": [
+      1120,
+      1400
+     ],
+     "clear": 8
+    }
+   }
+  },
+  "river_and_swamp": {
+   "tag": "_rs",
+   "seed": 20261229,
+   "sites": {
+    "wisp_fen": {
+     "c": [
+      500,
+      1330
+     ],
+     "clear": 6
+    },
+    "sprite_market": {
+     "c": [
+      780,
+      1340
+     ],
+     "clear": 7
     }
    }
   }

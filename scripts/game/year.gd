@@ -1069,7 +1069,7 @@ func badges() -> Array:
 	var far_all := true
 	for r: Dictionary in g.far.rows():
 		var id := str(r["id"])
-		if content.has("sites", id) and not g.sites.sites_found.has(id):
+		if content.has("sites", id) and g.regions.region_at(g.far.spot(id)) == "skull_lake_north" and not g.sites.sites_found.has(id):
 			far_all = false
 	var skull := true
 	for site: String in ["left_eye_island", "right_eye_island", "nose_island", "teeth"]:

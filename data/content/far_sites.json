@@ -139,8 +139,8 @@
    "id": "jawbone_campground",
    "wave": 2,
    "spot": [
-    1312,
-    972
+    1216,
+    1160
    ],
    "props": [
     {
@@ -180,7 +180,8 @@
      "autumn"
     ]
    },
-   "name": "landmark_jawbone_campground"
+   "name": "landmark_jawbone_campground",
+   "_ss": "0.11.86"
   },
   {
    "id": "hemlock_tower",
@@ -339,8 +340,8 @@
    "id": "wisp_fen",
    "wave": 2,
    "spot": [
-    970,
-    752
+    500,
+    1330
    ],
    "props": [
     {
@@ -388,14 +389,15 @@
      "autumn"
     ]
    },
-   "name": "landmark_wisp_fen"
+   "name": "landmark_wisp_fen",
+   "_rs": "0.11.86"
   },
   {
    "id": "sprite_market",
    "wave": 3,
    "spot": [
-    1284,
-    650
+    780,
+    1340
    ],
    "props": [
     {
@@ -460,14 +462,15 @@
     ],
     "shows": "far:shown:sprites"
    },
-   "name": "landmark_sprite_market"
+   "name": "landmark_sprite_market",
+   "_rs": "0.11.86"
   },
   {
    "id": "raccoon_camp",
    "wave": 3,
    "spot": [
-    1302,
-    690
+    1120,
+    1400
    ],
    "props": [
     {
@@ -539,7 +542,8 @@
      "autumn"
     ]
    },
-   "name": "landmark_raccoon_camp"
+   "name": "landmark_raccoon_camp",
+   "_ss": "0.11.86"
   },
   {
    "id": "elf_post",

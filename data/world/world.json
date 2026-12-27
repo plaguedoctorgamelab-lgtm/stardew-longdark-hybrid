@@ -5560,8 +5560,8 @@
    1412.5
   ],
   "jawbone_campground": [
-   1312.5,
-   972.5
+   1216.5,
+   1160.5
   ],
   "kettle_pond": [
    426,
@@ -5600,8 +5600,8 @@
    718.5
   ],
   "raccoon_camp": [
-   1302.5,
-   690.5
+   1120.5,
+   1400.5
   ],
   "ridge_cutting": [
    728.5,
@@ -5632,8 +5632,8 @@
    827
   ],
   "sprite_market": [
-   1284.5,
-   650.5
+   780.5,
+   1340.5
   ],
   "star_tarn": [
    180.5,
@@ -5664,8 +5664,8 @@
    642.5
   ],
   "wisp_fen": [
-   970.5,
-   752.5
+   500.5,
+   1330.5
   ]
  },
  "note": "Baked by tools/bake_world.py from layout.json and region.json. Do not edit by hand.",
@@ -10895,8 +10895,8 @@
    "tiles": 1408
   },
   "lakeshore": {
-   "brush": 13,
-   "tiles": 1235
+   "brush": 4,
+   "tiles": 589
   },
   "station_road": {
    "brush": 15,
@@ -47646,6 +47646,10 @@
    93,
    1410
   ],
+  "notice_jawbone_campground": [
+   1213,
+   1158
+  ],
   "notice_last_signal": [
    587,
    747
@@ -47658,6 +47662,10 @@
    517,
    716
   ],
+  "notice_raccoon_camp": [
+   1117,
+   1398
+  ],
   "notice_ridge_cutting": [
    725,
    747
@@ -47665,6 +47673,10 @@
   "notice_sap_camp": [
    247,
    988
+  ],
+  "notice_sprite_market": [
+   777,
+   1338
   ],
   "notice_star_tarn": [
    177,
@@ -47677,6 +47689,10 @@
   "notice_trout_pool": [
    234,
    1437
+  ],
+  "notice_wisp_fen": [
+   497,
+   1328
   ],
   "plank_pile": [
    748,
@@ -48034,42 +48050,6 @@
    [
     1116,
     1013
-   ],
-   [
-    1190,
-    1033
-   ],
-   [
-    1191,
-    1033
-   ],
-   [
-    1192,
-    1033
-   ],
-   [
-    1190,
-    1034
-   ],
-   [
-    1191,
-    1034
-   ],
-   [
-    1266,
-    1012
-   ],
-   [
-    1267,
-    1012
-   ],
-   [
-    1268,
-    1012
-   ],
-   [
-    1267,
-    1013
    ]
   ],
   "road_station_road": [
@@ -48261,8 +48241,8 @@
    1412
   ],
   "site_jawbone_campground": [
-   1312,
-   972
+   1216,
+   1160
   ],
   "site_last_signal": [
    590,
@@ -48285,8 +48265,8 @@
    718
   ],
   "site_raccoon_camp": [
-   1302,
-   690
+   1120,
+   1400
   ],
   "site_ridge_cutting": [
    728,
@@ -48305,8 +48285,8 @@
    990
   ],
   "site_sprite_market": [
-   1284,
-   650
+   780,
+   1340
   ],
   "site_star_tarn": [
    180,
@@ -48329,8 +48309,8 @@
    642
   ],
   "site_wisp_fen": [
-   970,
-   752
+   500,
+   1330
   ],
   "stake_end": [
    612,

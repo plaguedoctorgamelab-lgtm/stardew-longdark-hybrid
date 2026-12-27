@@ -1323,10 +1323,6 @@
      "job": "open_hollow_giant"
     },
     {
-     "kind": "rumor",
-     "landmark": "wisp_fen"
-    },
-    {
      "kind": "money",
      "n": 100
     },
@@ -1382,6 +1378,10 @@
    ],
    "rewards": [
     {
+     "kind": "rumor",
+     "landmark": "teeth"
+    },
+    {
      "kind": "money",
      "n": 100
     },
@@ -1412,7 +1412,7 @@
    "name": "jn_open_jawbone_campground",
    "note": "jnote_open_jawbone_campground",
    "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:jawbone_campground",
+   "appears": "region_open:skull_lake_south and site_found:jawbone_campground",
    "steps": [
     {
      "kind": "map",
@@ -1437,10 +1437,6 @@
    ],
    "rewards": [
     {
-     "kind": "rumor",
-     "landmark": "teeth"
-    },
-    {
      "kind": "money",
      "n": 150
     },
@@ -1462,7 +1458,8 @@
    ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
+   "_sj_edit": "0.11.3",
+   "_ss": "0.11.86"
   },
   {
    "id": "open_hemlock_tower",
@@ -1654,7 +1651,7 @@
    "name": "jn_open_wisp_fen",
    "note": "jnote_open_wisp_fen",
    "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:wisp_fen",
+   "appears": "region_open:river_and_swamp and site_found:wisp_fen",
    "steps": [
     {
      "kind": "map",
@@ -1700,7 +1697,8 @@
    ],
    "_6b": "0.9.11",
    "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
+   "_sj_edit": "0.11.3",
+   "_rs": "0.11.86"
   },
   {
    "id": "open_sprite_market",
@@ -1709,7 +1707,7 @@
    "name": "jn_open_sprite_market",
    "note": "jnote_open_sprite_market",
    "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:sprite_market",
+   "appears": "region_open:river_and_swamp and site_found:sprite_market",
    "steps": [
     {
      "kind": "map",
@@ -1755,7 +1753,8 @@
    ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
+   "_sj_edit": "0.11.3",
+   "_rs": "0.11.86"
   },
   {
    "id": "open_raccoon_camp",
@@ -1764,7 +1763,7 @@
    "name": "jn_open_raccoon_camp",
    "note": "jnote_open_raccoon_camp",
    "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:raccoon_camp",
+   "appears": "region_open:skull_lake_south and site_found:raccoon_camp",
    "steps": [
     {
      "kind": "map",
@@ -1810,7 +1809,8 @@
    ],
    "_6b": "0.9.13",
    "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
+   "_sj_edit": "0.11.3",
+   "_ss": "0.11.86"
   },
   {
    "id": "open_elf_post",
@@ -1896,10 +1896,6 @@
     {
      "kind": "rumor",
      "landmark": "upfalls"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "sprite_market"
     },
     {
      "kind": "money",
@@ -3542,11 +3538,6 @@
      "landmark": "cable_ferry"
     },
     {
-     "kind": "rumor",
-     "landmark": "raccoon_camp",
-     "job": "open_raccoon_camp"
-    },
-    {
      "kind": "things",
      "items": {
       "iron_runners": 1
@@ -3609,10 +3600,6 @@
      "kind": "rumor",
      "landmark": "birch_point",
      "job": "open_birch_point"
-    },
-    {
-     "kind": "rumor",
-     "landmark": "jawbone_campground"
     },
     {
      "kind": "money",

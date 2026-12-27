@@ -1,10 +1,11 @@
 # Skull Lake South (M3 piece 4)
 
-**Written 27 December 2026 for Mark to approve. Nothing is built.** Checked against 0.11.84.
+**Approved by Mark 27 December 2026.** Questions 1 and 3 as suggested. Question 2: the region keeps its calm feel but has one odd thing, so he had four of Skull Lake North's optional places moved first (0.11.86): two to this region, one of them strange, and two to River and Swamp. Checked against 0.11.84.
 
 - **Pillar:** A big park you open by exploring it.
 - **Milestone:** M3 Feature Complete, piece 4.
 - **Goal:** the wide, quiet back country south of the lake. You come in by water, open six new places one after another, and leave it ready for people to walk through.
+- **Two more places are already here**, moved in from Skull Lake North: 8 in all. They are optional, and off the main way.
 - **Estimate:** 5 lab days. The M3 plan said 4.5. The lab stops and asks at 7.5.
 
 No place is named here, as before. They are called **the first place, the crossing, the planting, the lookout, the hikers' place and the last place**. The lab keeps the details in a sealed file.
@@ -67,7 +68,9 @@ All six are the ones you approved on 10 December. Each has a kind of work no oth
 | **All five** | The last place's job can start | Until then, its notice says how many are open |
 | **The last place** | Nothing yet. River and Swamp is piece 5 | Its far end stays shut until then |
 
-One new job at a time, and finding a place by walking to it still counts. Nothing strange is in this chain, because none of the six you approved here is strange (question 2).
+The two that moved in are extra, and the last place never waits for them. The planting also shows the plain one, and the hikers' place the strange one, each as a small circle with a vague name.
+
+One new job at a time, and finding a place by walking to it still counts. Nothing strange is in this chain. The one odd place is off to the side (question 2).
 
 The walks are longer here than anywhere else. The first place to the crossing is about 340 tiles, and the crossing to the planting about 270. That's why it has two beds, and why new trails join every place.
 
@@ -120,7 +123,7 @@ No new system. Each piece extends the owner it already has.
 | Far-bank sites | A late hiker is looked for the way a lost visitor already is there, and not by a second set of rules |
 | Land | The planted ground, and how it looks each season |
 | World bake | The land above |
-| Saves | Version 8, with a numbered step and a sample save (D5) |
+| Saves | Version 9 (0.11.86 used 8), with a numbered step and a sample save (D5) |
 
 Numbers go to tuning, and words to the text table (D6). `jobs.gd` is at 1,471 lines, close to its limit of 1,500, so this piece adds rows and not code there. If the hikers would take `park.gd` or another file over its limit, that file is split first.
 
@@ -155,6 +158,6 @@ New tests go in `test_skull_lake_south.gd`.
 
 ## Questions, with suggested answers
 
-1. **The ways in.** By canoe down the river from the old bridge, or on foot down the creek, both opened by a pole from the Northern Line's heavy work. In winter only the creek works, so you must have crossed the river, though nothing over there has to be done. *Suggested: yes to both ways.*
-2. **Nothing strange.** None of the six places you approved here is strange, while every other region has at least one, or will. *Suggested: leave it so. After Skull Lake North, a calm region is a rest. If you miss it when you play, one small night sight can be added in M4.*
-3. **The last place.** Three spans, one a day, in place of collecting pieces for a fourth time. *Suggested: yes.*
+1. **The ways in.** By canoe down the river from the old bridge, or on foot down the creek, both opened by a pole from the Northern Line's heavy work. In winter only the creek works, so you must have crossed the river, though nothing over there has to be done. *Suggested: yes to both ways.* **Mark: yes.**
+2. **Nothing strange.** None of the six places you approved here is strange, while every other region has at least one, or will. *Suggested: leave it so. After Skull Lake North, a calm region is a rest. If you miss it when you play, one small night sight can be added in M4.* **Mark: one strange place moves in, so it has one odd thing.**
+3. **The last place.** Three spans, one a day, in place of collecting pieces for a fourth time. *Suggested: yes.* **Mark: yes.**

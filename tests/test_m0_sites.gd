@@ -98,6 +98,10 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 		var id := str(r["id"])
 		if str(r.get("reach", "trail")) == "water":
 			continue
+		if s.regions.region_at(s.sites.site_door(id)) == "river_and_swamp":
+			# Shut until M3 piece 5 gives it a way in: then this goes, and its places are walked to like the rest.
+			t.check(_reached_near(walk, Vector2i(s.sites.site_door(id))).x < 0, "%s: no way in yet" % id)
+			continue
 		land.append(id)
 		t.check(_reached_near(walk, Vector2i(s.sites.site_door(id))).x >= 0, "%s: walked to from the station" % id)
 		var near := _reached_near(from, Vector2i(s.sites.site_door(id)))

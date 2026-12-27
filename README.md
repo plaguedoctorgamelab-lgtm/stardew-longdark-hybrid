@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.86 (27 December 2026): the sites are spread more evenly
+
+- **Four places moved (Mark, 27 December).** Skull Lake North had 19 of the park's 50 sites. Two of its optional places now stand in Skull Lake South and two in River and Swamp, which are both still to open: 15, 8 and 8 with the ones planned. Their creatures, jobs and rewards went with them. The seven on the main way and the three on the lake didn't move, and neither did anything else in the park.
+- **Older games** keep a moved place they had opened. One they had only found is to be found again in its new region. Save version 8.
+
 ### 0.11.85 (27 December 2026): the railcar has its words, and the test player lights fires
 
 - **The railcar's line on the reward card.** Opening Hollowpine's last place gives the railcar, and the card showed a code name for it. It now says how to ride. A test holds every such reward to having its words.
