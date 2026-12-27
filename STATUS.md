@@ -42,7 +42,6 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **Play 0.11.84** when you like: Skull Lake North, over the river from the Northern Line. Your game from 0.11.83 opens in it. What to look at is below, under "Last check build".
-- **Skull Lake North took the test player 31 days in both games,** where you hoped for about three weeks. The lab suggests leaving the numbers alone until you've played it.
 - **Your play days for the Northern Line:** you're testing it, and they follow (Mark, 26 Dec). No number changes until then.
 - **One question, in the 27 Dec email:** leave Skull Lake North's numbers alone until you've played it? The test player took 31 days, against about three weeks. Suggested: yes.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
