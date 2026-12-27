@@ -136,8 +136,17 @@ var working := false     # on a job's step, which winter's shut trails may put o
 var snow_shut := false   # that step's way was shut by the snow
 
 
+var side_job := false    # on a job the main way doesn't wait for
+var gave_up := ""        # why that job was left
+
+
 func fail(reason: String) -> bool:
 	if failed != "":
+		return false
+	# A small job it has no way to do is left alone; being stuck never is.
+	if side_job and not ["stuck", "replanned", "walk to", "no way"].any(func(w: String) -> bool: return reason.begins_with(w)):
+		gave_up = reason
+		act("leaving it: " + reason)
 		return false
 	failed = reason
 	act("FAIL " + reason)
@@ -448,6 +457,13 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 		frames += 1
 		spent += dt
 		after_frame()
+		if here_space == "park" and too_cold():
+			var was_day := s.clock.absolute_day()
+			fire_stop()
+			if s.clock.absolute_day() != was_day or going_in:
+				return false   # slept by the fire, or a blizzard: a new plan
+			last_tile = tile()
+			still_min = 0.0
 		if trace and frames % 20 == 0:
 			print("    trace %s pos %s goal %s dt %.4f t %s still %.1f" % [_when(), pos(), goal, dt, tile(), still_min])
 		# The stuck detector.
@@ -767,6 +783,153 @@ func _look_after() -> void:
 			_ate_at = now
 			act("eat " + food)
 			d.eat(food)
+
+
+# --- a fire in the cold (Mark, 27 Dec) --------------------------------------------
+
+const BLIZZARD_AT := 60.0      # in a blizzard: go in below this
+const BLIZZARD_REACH := 120.0  # minutes to a door, or it's a fire after all
+var going_in := false
+const FIRE_AT := 30.0          # stop on a walk below this (the first warning is at 40)
+const WARM_ENOUGH := 80.0
+const FIRE_WOOD := 4           # firewood to carry in the cold months
+var shelter_minutes := 30.0    # a door this close is better than a fire
+var fires := 0
+var fire_nights: Array[int] = []
+var _by_fire := false
+var to_bed := false            # on the way to bed: a fire is where the night is spent
+var _fire_checked := -1000
+
+
+## Cold enough to stop a walk, with the means to light a fire here.
+func too_cold() -> bool:
+	return keep_alive and not _by_fire and s.needs.warmth < (BLIZZARD_AT if blizzard() else FIRE_AT) and s.place.riding == "" and s.camping.could_light_fire()
+
+
+## A fire barely holds its own in a blizzard: a player goes in and waits.
+func blizzard() -> bool:
+	return s.current_weather() == "blizzard"
+
+
+## Into the nearest open building till it's warm and the blizzard has passed.
+func wait_indoors() -> void:
+	going_in = false
+	var best := nearest_open(func(id: String) -> bool: return s.interiors.has(id))
+	if best == "":
+		return
+	act("a blizzard: into %s" % best)
+	_by_fire = true   # no stops on the way in
+	var lay: InteriorLayout = s.interiors[best]
+	if go("inside:" + best, Vector2(lay.door_tile) + Vector2(0.5, -0.5), 2.0, "out of the blizzard"):
+		var guard := 0
+		while ok() and guard < 900 and (blizzard() or s.needs.warmth < 90.0) and s.clock.minute < 22 * 60:
+			idle(1.0)
+			guard += 1
+	_by_fire = false
+
+
+## Minutes to the nearest open door, INF if there's none.
+func minutes_to_shelter() -> float:
+	var id := nearest_open(func(q: String) -> bool: return s.interiors.has(q))
+	return INF if id == "" else estimate(plan(s.door_front(id), 1.0)) * game_minutes_per_second()
+
+
+## On a walk: the fire, unless a door is close. Looked at every 20 minutes.
+func fire_stop() -> void:
+	var now := s.clock.absolute_day() * 1440 + s.clock.minute
+	if now - _fire_checked < 20:
+		return
+	_fire_checked = now
+	if blizzard() and not to_bed and minutes_to_shelter() <= BLIZZARD_REACH:
+		going_in = true
+		return
+	if s.needs.warmth >= 15.0 and minutes_to_shelter() <= shelter_minutes:
+		return
+	light_fire()
+
+
+## Lays out the bedroll and lights a fire with what's in the pack, warms up,
+## packs up and goes on. Late at night it sleeps there. False if it can't.
+func light_fire() -> bool:
+	if not s.camping.could_light_fire() or s.place.riding != "":
+		return false
+	var roll := s.tool_in_pack("bedroll")
+	_by_fire = true
+	var lit := false
+	for dir: Vector2 in [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP]:
+		d.step(dir, 0.0001)
+		if hold(roll):
+			c("light a fire (warmth %d)" % int(s.needs.warmth))
+		if not s.camping.camp.is_empty():
+			lit = true
+			break
+	if lit:
+		fires += 1
+		var m := s.clock.minute
+		# Work that waits for the night goes on once warm: only bedtime sleeps.
+		if to_bed or m >= 23 * 60 or m < 5 * 60:
+			_sleep_by_fire()
+		else:
+			var stop_at := s.clock.absolute_day() * 1440 + m + 180
+			while ok() and s.needs.warmth < WARM_ENOUGH and s.clock.absolute_day() * 1440 + s.clock.minute < stop_at:
+				idle(1.0)
+		if not s.camping.camp.is_empty() and hold("hammer"):
+			c("pack up the camp")
+	_by_fire = false
+	return lit
+
+
+## Too far from any bed to be in it by 1:30: the bedroll, where it stands.
+func too_far_for_bed() -> bool:
+	if space() != "park" or not s.camping.could_light_fire():
+		return false
+	var m := s.clock.minute
+	return m >= 21 * 60 and m + estimate(plan(s.door_front(home()), 1.0)) * game_minutes_per_second() * 1.4 > 25 * 60 + 30
+
+
+func _sleep_by_fire() -> void:
+	var day := s.clock.absolute_day()
+	hold_nothing()
+	act("X the bedroll")
+	d.x()   # not x(): after_frame says no to a question asked outdoors
+	if s.pending_confirm == "camp_sleep":
+		d.confirm(true)
+	after_frame()
+	d.close_all()
+	if s.clock.absolute_day() != day:
+		fire_nights.append(day)
+	else:
+		act("couldn't sleep by the fire: " + _last_message())
+
+
+## Cuts trees near by until there are n firewood in the pack.
+func cut_firewood(n: int) -> void:
+	if not s.backpack.has("axe") or space() != "park":
+		return
+	for tries in n:
+		if s.backpack.count("firewood") >= n or not ok() or late():
+			return
+		var at := _near_tree()
+		if at.x < 0 or not go("park", Vector2(at) + Vector2(0.5, 0.5), 1.1, "a tree for firewood"):
+			return
+		if hold("axe"):
+			var to := Vector2(at) + Vector2(0.5, 0.5) - pos()
+			d.step(Vector2(signf(to.x), 0) if absf(to.x) > absf(to.y) else Vector2(0, signf(to.y)), 0.0001)
+			c("cut firewood")
+
+
+## The nearest tree the axe can cut that has somewhere to stand by it.
+func _near_tree() -> Vector2i:
+	var here := tile()
+	for r in range(1, 25):
+		for dx in range(-r, r + 1):
+			for dy in range(-r, r + 1):
+				var t := here + Vector2i(dx, dy)
+				if maxi(absi(dx), absi(dy)) != r or not s.land._is_choppable(t):
+					continue
+				if not plan(Vector2(t) + Vector2(0.5, 0.5), 1.1).is_empty():
+					return t
+	return Vector2i(-1, -1)
 
 
 ## The most filling food in the pack, or "".

@@ -38,12 +38,27 @@ func work(k: String, i: int) -> bool:
 	bot.act("step %s #%d %s (try %d)" % [k, i, kind, tries[tk]])
 	if not _fetch_needs(k):
 		return bot.ok()
+	# The trip for supplies took the evening: bed first, the step tomorrow.
+	if bot.bed_late():
+		tries[tk] -= 1
+		return true
 	# Something to find that's in the station's shelf or chest: take it.
 	if kind == "find_thing" and _fetch(str(stp["item"]), 1):
 		return true
 	for sp: String in (stp.get("spots", []) as Array) + ([stp["spot"]] if stp.has("spot") else []):
 		if bool(s.jobs.spot_row(sp).get("by_rail", false)) and not s.jobs.spots_done.has(sp):
 			return _by_rail(k, i, sp)
+	# Spots to clean or clear: by hand or with a tool, as each spot says.
+	if kind in ["clean", "clear"] and stp.has("spots"):
+		for sp: String in stp["spots"]:
+			if s.jobs.spots_done.has(sp) or str(s.jobs.spot_row(sp).get("where", "outdoor")) != "outdoor":
+				continue
+			var by := str(s.jobs.spot_row(sp).get("action", ""))
+			if by == "x" and kind == "clear":
+				return _x_at(k, i, s.jobs.spot_pos(sp))
+			if by in ["hammer", "axe", "saw", "shovel"]:
+				return _tool_at(k, i, stp, by)
+			break
 	match kind:
 		"furnish":
 			return _furnish(k, i, str(stp["structure"]))
@@ -187,12 +202,14 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 				dug += 1
 			not_today[k] = today
 		"hum_stones":
-			if not s.weather.today[2] in ["rain", "storm"] or s.regions.humming() and bot.late():
+			if not s.weather.today[2] in ["rain", "storm"] or s.regions.humming() and bot.bed_late():
 				not_today[k] = today
+			elif bot.late():
+				return true   # cold: a fire first, and the night goes on
 			elif not s.regions.humming():
 				bot.go_near("park", s.sites.site_door(site), k)
 				bot.wait_until(mini(s.clock.minute + 30, 23 * 60))
-				if bot.late():
+				if bot.bed_late():
 					not_today[k] = today
 			else:
 				for p in 5:
@@ -348,7 +365,9 @@ func _site_x(k: String, i: int, stp: Dictionary) -> bool:
 	bot.hold_nothing()
 	# It didn't take from there last time: right up to it.
 	if int(tries.get("%s#%d" % [k, i], 0)) > 1:
+		bot.soft_routes = true   # the marker itself can't be stood on
 		bot.go("park", p, 0.5, k)
+		bot.soft_routes = false
 	for n in 3:
 		face(p)
 		bot.x("%s %s" % [stp["kind"], lm])
@@ -523,6 +542,11 @@ func _repair_structure(k: String, i: int, id: String) -> bool:
 				break
 		if s.backpack.count(it) < int(need[it]):
 			bot.act("%d of %d %s for the %s" % [s.backpack.count(it), need[it], it, id])
+	# A building that goes up a part a day: today's part is done.
+	if int(s.facts.value("part_day_" + id, -1)) == s.clock.absolute_day() and not st.mid_step(id):
+		not_today[k] = s.clock.absolute_day()
+		tries["%s#%d" % [k, i]] = 0
+		return bot.ok()
 	if st.choose_step(id, s.backpack) == "":
 		not_today[k] = s.clock.absolute_day()
 		return bot.ok()
@@ -536,6 +560,10 @@ func _repair_structure(k: String, i: int, id: String) -> bool:
 		face(door - Vector2(0, 1))
 		bot.c("hammer the " + id)
 		bot.idle(0.2)
+		if int(s.facts.value("part_day_" + id, -1)) == s.clock.absolute_day() and not st.mid_step(id):
+			not_today[k] = s.clock.absolute_day()
+			tries["%s#%d" % [k, i]] = 0
+			break
 		if not st.is_open(id) and st.choose_step(id, s.backpack) == "":
 			bot.act("out of materials for " + id + ": " + bot._last_message())
 			break
@@ -732,8 +760,15 @@ func _place(k: String, i: int, stp: Dictionary) -> bool:
 	bot.c("place " + thing)
 	# A thing to set down may ask where: C again sets it.
 	bot.idle(0.2)
-	if not _done(k, i):
+	if not _done(k, i) and s.pending_confirm != "sign_place":
 		bot.c("set it down")
+	# A sign asks which place it names: the first one does.
+	if s.pending_confirm == "sign_place":
+		var opts: Array = bot.d.pending_choice.get("options", [])
+		if not opts.is_empty():
+			bot.act("it names %s" % opts[0]["id"])
+			bot.d.choose(str(opts[0]["id"]))
+	bot.d.close_all()
 	return true
 
 
@@ -890,6 +925,29 @@ func _make(item: String, n: int, depth: int = 0) -> bool:
 	return false
 
 
+## Takes up to n of a thing kept in the building the ranger is in (its chests
+## and wood box), with no trip elsewhere.
+func take_here(id: String, item: String, n: int) -> int:
+	var got := 0
+	var lay: InteriorLayout = s.interiors[id]
+	for row: Dictionary in lay.furniture:
+		if got >= n:
+			break
+		var st := str(row.get("store", id))
+		if not str(row["kind"]) in ["chest", "shelf", "wood_box"]:
+			continue
+		var box: Variant = s.structures.shelves.get(st) if str(row["kind"]) == "shelf" else s.structures.chests.get(st)
+		if box == null or (box as Inventory).count(item) == 0 or not _to_furniture(id, row):
+			continue
+		bot.d.storage = {}
+		bot.x("open the " + str(row["kind"]))
+		if not bot.d.storage.is_empty():
+			got += bot.d.take(item, n - got)
+		bot.d.close_all()
+	bot.act("took %d %s from %s" % [got, item, id])
+	return got
+
+
 ## Takes n of a thing from the station's shelf or chest. False if there's none.
 func _take_from_station(item: String, n: int) -> bool:
 	# The station first, then any open building whose chest holds it (the
@@ -920,7 +978,20 @@ func _take_from_station(item: String, n: int) -> bool:
 		return false
 	bot.x("open the " + where)
 	var got := bot.d.take(item, n)
-	if got == 0 and _make_room():
+	if got == 0 and where == "shelf":
+		# The supply shelf is where orders come: what's put away goes in the
+		# chest (0.11.85: postcards and sticks filled it, and no order fitted).
+		bot.d.close_all()
+		var made := false
+		for row: Dictionary in lay.furniture:
+			if not made and str(row["kind"]) == "chest" and str(row.get("store", st)) == st and _to_furniture(st, row):
+				bot.x("open the chest")
+				made = _make_room()
+				bot.d.close_all()
+		if made and _to_furniture(st, f):
+			bot.x("open the shelf")
+			got = bot.d.take(item, n)
+	elif got == 0 and _make_room():
 		got = bot.d.take(item, n)
 	bot.act("took %d %s from the %s" % [got, item, where])
 	bot.d.close_all()

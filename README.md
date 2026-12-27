@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.85 (27 December 2026): the railcar has its words, and the test player lights fires
+
+- **The railcar's line on the reward card.** Opening Hollowpine's last place gives the railcar, and the card showed a code name for it. It now says how to ride. A test holds every such reward to having its words.
+- **The test player keeps warm (Mark, 27 December).** It carries its bedroll and firewood, lights a fire when it's cold and no door is near, and sleeps by it when bed is too far. In a blizzard it goes indoors and waits. It also uses the right tool on every spot, answers what a sign names, keeps the supply shelf clear for orders, works on through a cold night, and leaves small jobs it has no way to do.
+
 ### 0.11.84 (27 December 2026): Skull Lake North leads you on (M3 piece 3)
 
 - **One place after another.** The far bank used to put up to 16 jobs on the clipboard as soon as you crossed the river. Now one place shows, and each place you open shows the next. Its jobs come when you find their places, in any season.

@@ -123,6 +123,7 @@ func goal_reached(g: Dictionary) -> bool:
 ## Returns the goals reached.
 func run(goals_wanted: int = GOALS.size()) -> int:
 	bot.start()
+	bot.idle(0.5)   # a loaded game's first frames: what is built is joined to the land
 	var start_day := s.clock.absolute_day()
 	last_progress_day = start_day
 	var reached := 0
@@ -151,6 +152,11 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 			session_start = real_seconds
 			session_day = s.clock.absolute_day()
 			continue
+		if bot.going_in or (bot.blizzard() and bot.space() != "park"):
+			bot.wait_indoors()
+			if not _bedtime() and bot.blizzard():
+				_wait_minutes(60)
+			continue
 		if s.needs.warmth < 45.0 and bot.space() == "park" and not _bedtime():
 			_warm_up()
 			continue
@@ -158,6 +164,8 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 			_dress_warm()
 		if _packed_day != s.clock.absolute_day():
 			_pack_for_the_day()
+		if _kit_day != s.clock.absolute_day():
+			_pack_for_a_fire()
 		if not planted_lock and _take_road_notes():
 			continue
 		var k := "" if planted_lock else _next_job()
@@ -179,11 +187,19 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		var g0 := s.clock.absolute_day() * 1440 + s.clock.minute
 		bot.working = true
 		bot.snow_shut = false
+		var slept_out := bot.fire_nights.size()
+		bot.side_job = _optional(k)
+		bot.gave_up = ""
 		steps.work(k, i)
+		bot.side_job = false
+		if bot.fire_nights.size() > slept_out or bot.going_in:
+			steps.tries[tk] = maxi(0, int(steps.tries.get(tk, 1)) - 1)   # the night, not the step
 		bot.working = false
 		job_seconds[k] = float(job_seconds.get(k, 0.0)) + (_real() - t0)
 		s.jobs.update(true)
-		if s.jobs.pages.next_step(k) == i and not s.jobs.is_done(k):
+		if bot.gave_up != "":
+			_skip[k] = s.clock.absolute_day() + 14
+		elif s.jobs.pages.next_step(k) == i and not s.jobs.is_done(k):
 			if int(steps.tries.get(tk, 0)) > 3:
 				hard_steps[tk] = int(steps.tries[tk])
 			var spent := s.clock.absolute_day() * 1440 + s.clock.minute - g0
@@ -213,6 +229,9 @@ var _packed_day := -1
 ## Cold: into the nearest open building with a room until warm, as a
 ## player ducks into the cabin.
 func _warm_up() -> void:
+	# A fire where it stands, unless a door is close (Mark, 27 Dec).
+	if s.camping.could_light_fire() and bot.minutes_to_shelter() > bot.shelter_minutes and bot.light_fire():
+		return
 	var best := bot.nearest_open(func(id: String) -> bool: return s.interiors.has(id))
 	if best == "":
 		return
@@ -246,6 +265,30 @@ func _pack_for_the_day() -> void:
 			food += n
 	if food < 3:
 		steps._order("tin_of_beans", 3)
+
+
+## A bedroll once First Days is done, and firewood in the cold months: what a
+## fire needs. From the building it woke in, else cut from the trees near by.
+var _kit_day := -1
+
+
+func _pack_for_a_fire() -> void:
+	_kit_day = s.clock.absolute_day()
+	if not s.jobs.is_done("fd_survey"):
+		return
+	var here := s.place.building()
+	if s.tool_in_pack("bedroll") == "" and here == "ranger_station":
+		steps._take_from_station("bedroll", 1)
+	if s.tool_in_pack("bedroll") == "" or s.clock.season_name() == "summer":
+		return
+	var short := Bot.FIRE_WOOD - s.backpack.count("firewood")
+	if short > 0 and here != "":
+		steps.take_here(here, "firewood", short)
+	if s.backpack.count("firewood") >= 2:
+		return
+	if here != "" and not bot.go("park", s.door_front(here), 1.0, "out for firewood"):
+		return
+	bot.cut_firewood(Bot.FIRE_WOOD)
 
 
 ## Warm clothes for the cold half of the year. The shop is in town, where the
@@ -364,11 +407,22 @@ var _walk_checked_at := -1
 
 
 func _go_to_bed() -> void:
+	_to_bed()
+	bot.to_bed = false
+
+
+func _to_bed() -> void:
 	var day := s.clock.absolute_day()
 	var where := bot.home()
 	bot.act("bedtime")
+	bot.to_bed = s.clock.minute >= 20 * 60
+	if bot.too_far_for_bed() and bot.light_fire() and s.clock.absolute_day() != day:
+		nights.append({"day": day, "where": "by a fire"})
+		return
 	var lay: InteriorLayout = s.interiors[where]
 	if not steps.to_furniture(where, lay.find("bed")):
+		if s.clock.absolute_day() != day and day in bot.fire_nights:
+			nights.append({"day": day, "where": "by a fire"})
 		return
 	bot.x("the bed")
 	if s.pending_confirm == "sleep":
@@ -490,12 +544,14 @@ func _quit_and_continue() -> void:
 	bot.act("quit for the evening (session %d)" % sessions)
 	var frames := bot.frames
 	var acts := bot.actions
+	var fires_lit := bot.fires
 	s = bot.d.quit_and_continue()
 	var old_calls := bot.d.calls
 	_carried += bot.d.real_seconds
 	_new_bot()
 	bot.frames = frames
 	bot.actions = acts
+	bot.fires = fires_lit
 	bot.d.calls = old_calls
 	bot.start()
 	s.jobs.job_added.connect(_on_added)
@@ -529,8 +585,8 @@ func log_text() -> String:
 		else:
 			L.append("| %s | not reached | |" % g["name"])
 	L.append("")
-	L.append("Money: %d gold at the start, %d at the end. Collapses: %d. Nights: %d (%d away from the station). Sessions: %d." % [
-		money_start, s.park.money.wallet, collapses.size(), nights.size(), nights.filter(func(n: Dictionary) -> bool: return str(n["where"]) != "ranger_station").size(), sessions + 1])
+	L.append("Money: %d gold at the start, %d at the end. Collapses: %d. Fires lit in the cold: %d. Nights: %d (%d away from the station). Sessions: %d." % [
+		money_start, s.park.money.wallet, collapses.size(), bot.fires, nights.size(), nights.filter(func(n: Dictionary) -> bool: return str(n["where"]) != "ranger_station").size(), sessions + 1])
 	L.append("")
 	L.append("## Jobs")
 	L.append("")
