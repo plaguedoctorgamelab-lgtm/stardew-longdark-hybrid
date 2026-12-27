@@ -82,6 +82,10 @@ func check(key: String, i: int) -> Dictionary:
 				if g.structures.step_done(sid, rs["id"]):
 					done += 1
 			return {"done": g.structures.is_open(sid), "n": done, "total": parts.size()}
+		"watch":
+			# M3 piece 4: a shift on watch, in one sitting.
+			var done := g.sites.site_step_done(str(stp["site"]), "settle")
+			return {"done": done, "n": g.regions.watch_looks(str(stp["structure"])), "total": g.tuning.integer("skull_lake_south.watch_looks")}
 		"furnish":
 			# M3 piece 3: pieces of the ranger's own put in a shelter.
 			var pieces := (g.shelter_homes[str(stp["structure"])].placed as Array).size()

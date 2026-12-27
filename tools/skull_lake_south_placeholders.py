@@ -28,6 +28,9 @@ BORROWED = {
     "obj_berry_summer": ("obj_bush_berries", (0.7, 0.8, 1.3), 0),
     "obj_berry_autumn": ("obj_bush_berries", (1.4, 0.6, 0.4), 0),
     "obj_berry_winter": ("obj_bush_berries", (1.3, 1.35, 1.5), 0),
+    "building_south_tower": ("building_tower3_repaired", (0.9, 1.0, 0.8), 0),
+    "obj_register_down": ("obj_post_box", (0.5, 0.45, 0.4), 0),
+    "obj_register_box": ("obj_post_box", (0.85, 0.95, 0.7), 0),
     "obj_river_boom": ("obj_fallen_trunk", (0.75, 0.8, 0.75), 20),
 }
 PATCHES = ("obj_burnt_patch", "obj_berry_starts", "obj_berry_spring", "obj_berry_summer", "obj_berry_autumn", "obj_berry_winter")

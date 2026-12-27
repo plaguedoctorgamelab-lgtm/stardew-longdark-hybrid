@@ -444,11 +444,12 @@ static func _v7_to_v8(d: Dictionary) -> void:
 			rumors.append("teeth")
 
 
-## Version 9 (27 Dec 2026, M3 piece 4): every game gets the Patrol Hut, a
-## shelter with nothing in it yet. (The hooked pole, for a game that has done
+## Version 9 (27 Dec 2026, M3 piece 4): every game gets the Patrol Hut
+## and the South Ridge tower, two shelters with nothing in them yet. (The hooked pole, for a game that has done
 ## the Northern Line's heavy work, is put back on loading, as any job part is.)
 static func _v8_to_v9(d: Dictionary) -> void:
-	d["home_life"]["shelters"]["patrol_hut"] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+	for id: String in ["patrol_hut", "south_ridge_tower"]:
+		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

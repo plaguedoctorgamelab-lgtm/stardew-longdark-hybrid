@@ -885,7 +885,16 @@ func _maybe_lose() -> void:
 	if hash("%d:lost:%d" % [g.seed_value, today()]) % 7 != 0 and today() % 7 != 6:
 		return
 	var site := str(sites[hash("%d:%d" % [g.seed_value, today()]) % sites.size()])
-	var c := Vector2i(spot(site))
+	if _seat_lost(site):
+		lost_week = week
+		g.tell(_t("far_lost_visitor", {"place": _t(str(content.row("sites", site)["name"]))}))
+		changed.emit()
+
+
+## Someone sits down to wait on open ground near a site. False if there's none.
+func _seat_lost(site: String) -> bool:
+	var g := s()
+	var c := Vector2i(g.world.landmark_pos(str(content.row("sites", site)["landmark"])))
 	var off: Array = tuning.value("far_sites.lost_off_tiles")
 	for k in 30:
 		var a := float(hash("%d:%d:a" % [today(), k]) % 360) * PI / 180.0
@@ -893,10 +902,8 @@ func _maybe_lose() -> void:
 		var t := c + Vector2i(roundi(cos(a) * d), roundi(sin(a) * d))
 		if g.world.in_bounds(t) and not g.world.is_solid(t):
 			lost = {"pos": [t.x + 0.5, t.y + 0.7], "day": today(), "place": site}
-			lost_week = week
-			g.tell(_t("far_lost_visitor", {"place": _t(str(content.row("sites", site)["name"]))}))
-			changed.emit()
-			return
+			return true
+	return false
 
 
 func _lost_tick() -> void:
@@ -913,9 +920,15 @@ func _find_lost(by_wisps: bool) -> void:
 		return
 	var tip := tuning.integer("far_sites.lost_tip")
 	g.park.money.earn(g.park.today(), "tips", tip)
+	if hikers_late():
+		_hikers_out()
+		if not by_wisps:
+			g.show_note(_t("ss_hiker_here") + "\n\n" + _t("ss_hiker_found", {"party": _party(), "money": tip}))
+			g.park.office.add_note(_t("ss_hiker_note", {"party": _party()}), "heart")
+		count("hikers_out")
 	if by_wisps:
 		g.tell(_t("far_lost_wisps", {"place": _t(str(content.row("sites", str(lost["place"]))["name"])), "money": tip}))
-	else:
+	elif not hikers_late():
 		g.show_note(_t("far_lost_here") + "
 
 " + _t("far_lost_found", {"money": tip}))
@@ -923,11 +936,83 @@ func _find_lost(by_wisps: bool) -> void:
 	changed.emit()
 
 
-## Where the lost visitor is, roughly, for the map: a circle, or INF.
-func lost_hint() -> Vector2:
-	if lost.is_empty():
-		return Vector2.INF
-	return spot(str(lost["place"]))
+## Where late hikers are, roughly, for the map: a circle, or {}.
+func lost_hint() -> Dictionary:
+	if not hikers_late():
+		return {}
+	return {"center": s().sites.site_door("trailhead"), "radius": tuning.num("skull_lake_south.hiker_map_radius"), "text": _t("ss_hiker_hint")}
+
+
+# --- the hikers who stay out overnight (M3 piece 4) --------------------------------------------
+# They sign the register at the trailhead and sign back in. A party that's
+# late is a lost visitor like any other, sat down near the trailhead.
+
+func hikers_late() -> bool:
+	return not lost.is_empty() and str(lost["place"]) == "trailhead"
+
+
+func register_in_reach(pos: Vector2, reach: float) -> bool:
+	var g := s()
+	return g.jobs.spots_done.has("register_box") and g.hands.bare_site_in_reach(reach) != "trailhead" \
+			and pos.distance_to(g.jobs.spot_pos("register_box")) <= reach + g.jobs.spot_slack()
+
+
+func _party() -> String:
+	return _t("ss_party_%d" % (fact("hikers_out") % tuning.integer("skull_lake_south.hiker_parties")))
+
+
+## Where "see everyone out" points: the late hikers' circle, or the register.
+func hikers_pos() -> Vector2:
+	return s().sites.site_door("trailhead") if hikers_late() else s().jobs.spot_pos("register_box")
+
+
+## X at the register. The first reading finds a party that never signed back in.
+func read_register() -> void:
+	var g := s()
+	if hikers_late():
+		g.tell(_t("ss_register_out", {"party": _party()}))
+	elif fact("hiker_home") > 0:
+		var now := _t("ss_register_in", {"party": _party()}) if g.facts.has("hikers_due") else _t("ss_register_empty")
+		g.tell(_t("ss_register", {"n": fact("hikers_out"), "now": now}))
+	elif lost.is_empty() and _seat_lost("trailhead"):
+		g.show_note(_t("ss_register_first", {"party": _party()}))
+		changed.emit()
+	else:
+		g.tell(_t("ss_register_wait"))
+
+
+## A party is out: the first one that was late, or any after.
+func _hikers_out() -> void:
+	s().facts.erase("hikers_due")
+	count("hiker_home")
+
+
+## Mornings: a late party has walked out by itself; one that's due signs back
+## in, or now and then doesn't; and outside winter another may set out.
+func _hikers_morning() -> void:
+	var g := s()
+	if hikers_late():
+		if today() > int(lost["day"]):
+			g.tell(_t("ss_hiker_sheepish", {"party": _party()}))
+			_hikers_out()
+			lost = {}
+			count("hikers_out")
+		return
+	if not g.sites.sites_open.has("trailhead"):
+		return
+	var roll := hash("%d:hikers:%d" % [g.seed_value, today()])
+	if g.facts.has("hikers_due"):
+		if today() < int(g.facts.value("hikers_due")):
+			return
+		if lost.is_empty() and roll % tuning.integer("skull_lake_south.hiker_late_one_in") == 0 and _seat_lost("trailhead"):
+			g.tell(_t("ss_hiker_late", {"party": _party()}))
+			return
+		g.tell(_t("ss_hikers_home", {"party": _party()}))
+		_hikers_out()
+		count("hikers_out")
+	elif g.clock.season_name() != "winter" and roll % tuning.integer("skull_lake_south.hiker_days_between") == 0:
+		g.facts.put("hikers_due", today() + tuning.integer("skull_lake_south.hiker_nights"))
+		g.tell(_t("ss_hikers_in", {"party": _party()}))
 
 
 # --- the Ring of Nine's shadows ----------------------------------------------------------------
@@ -1085,6 +1170,7 @@ func turn_dial() -> void:
 func morning() -> void:
 	var g := s()
 	_deliver_post()
+	_hikers_morning()
 	if not lost.is_empty() and today() - int(lost["day"]) >= 2:
 		lost = {}
 	if paid_day == today():

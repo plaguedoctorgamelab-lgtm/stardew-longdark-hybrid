@@ -4032,6 +4032,137 @@
    ],
    "region": "skull_lake_south",
    "_ss": "0.11.88"
+  },
+  {
+   "id": "open_south_ridge_tower",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_south_ridge_tower",
+   "note": "jnote_open_south_ridge_tower",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:south_ridge_tower",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_south_ridge_tower",
+     "site": "south_ridge_tower"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_south_ridge_tower",
+     "structure": "south_ridge_tower"
+    },
+    {
+     "kind": "watch",
+     "label": "js_watch_south_ridge_tower",
+     "site": "south_ridge_tower",
+     "structure": "south_ridge_tower"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_south_ridge_tower",
+     "site": "south_ridge_tower"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_south_ridge_tower",
+     "site": "south_ridge_tower"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "sight",
+     "landmark": "trailhead"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "south_ridge_tower"
+    }
+   ],
+   "region": "skull_lake_south",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "open_trailhead",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_trailhead",
+   "note": "jnote_open_trailhead",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:trailhead",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_trailhead",
+     "site": "trailhead"
+    },
+    {
+     "kind": "repair",
+     "label": "js_box_trailhead",
+     "spot": "register_box"
+    },
+    {
+     "kind": "settle",
+     "label": "js_hikers_trailhead",
+     "site": "trailhead"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_trailhead",
+     "site": "trailhead"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_trailhead",
+     "site": "trailhead"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "suspension_bridge"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "raccoon_camp"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "trailhead"
+    }
+   ],
+   "region": "skull_lake_south",
+   "_ss": "0.11.89"
   }
  ]
 }

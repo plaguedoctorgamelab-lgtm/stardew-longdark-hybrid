@@ -2330,7 +2330,8 @@
       1440,
       1290
      ],
-     "clear": 7
+     "clear": 7,
+     "structure": "south_ridge_tower"
     },
     "trailhead": {
      "c": [

@@ -75,6 +75,10 @@ func _x_thing() -> String:
 		return _t("hint_x_look" if s.regions.signal_green() or s.regions.signal_burning() else "fb_verb_signal_fill")
 	if s.regions.hum_stone_for_x(s.place.park_pos(), reach) >= 0:
 		return _t("hint_x_hum_stone")
+	if not s.far.lost.is_empty() and s.far.in_reach(s.place.park_pos(), reach).get("what", "") == "lost":
+		return _t("hint_x_lost")
+	if s.far.register_in_reach(s.place.park_pos(), reach):
+		return _t("ss_verb_register")
 	if s.regions.fruit_in_reach(s.place.park_pos(), reach) != "":
 		return _t("ss_verb_pick_fruit")
 	var bare := s.hands.bare_site_in_reach(reach)

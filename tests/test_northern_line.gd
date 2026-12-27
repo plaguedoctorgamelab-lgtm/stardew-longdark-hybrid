@@ -399,6 +399,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	t.check(home["placed"].is_empty() and home["pantry"].is_empty(), "a game that never got here has the lookout, empty")
 	o["home_life"]["shelters"].erase("fire_watch")
 	o["home_life"]["shelters"].erase("hemlock_siding")
+	o["home_life"]["shelters"].erase("south_ridge_tower")
 	o["home_life"]["shelters"].erase("patrol_hut")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 

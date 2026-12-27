@@ -630,6 +630,58 @@
     "placed": [],
     "wall": ""
    },
+   "south_ridge_tower": {
+    "building": "",
+    "done_day": -1,
+    "floor": "",
+    "level": 0,
+    "moved": {},
+    "next_id": 1,
+    "pantry": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "placed": [],
+    "wall": ""
+   },
    "static_tower": {
     "building": "",
     "done_day": -1,
@@ -1616,6 +1668,20 @@
     {},
     {}
    ],
+   "south_ridge_tower": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
    "static_tower": [
     {
      "count": 1,
@@ -1704,6 +1770,9 @@
     "hut_roof": 0
    },
    "ranger_station": {},
+   "south_ridge_tower": {
+    "st_door": 0
+   },
    "static_tower": {
     "cab_floor": 0,
     "stairs": 0,
@@ -1773,6 +1842,7 @@
    "nose_landing": 0,
    "patrol_hut": 0,
    "ranger_station": 0,
+   "south_ridge_tower": 0,
    "static_tower": 0,
    "test_cabin": 0
   }

@@ -351,6 +351,9 @@ static func hints(s: GameSession) -> Array:
 	var lost := s.park_work.lost_hint()
 	if not lost.is_empty():
 		out.append(lost)
+	var hikers := s.far.lost_hint()
+	if not hikers.is_empty():
+		out.append(hikers)
 	return out
 
 

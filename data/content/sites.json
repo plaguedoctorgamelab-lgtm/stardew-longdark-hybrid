@@ -657,6 +657,41 @@
     "barrens_patch_4"
    ],
    "_ss": "0.11.88"
+  },
+  {
+   "id": "south_ridge_tower",
+   "name": "landmark_south_ridge_tower",
+   "structure": "south_ridge_tower",
+   "landmark": "south_ridge_tower",
+   "spot": [
+    1440,
+    1290
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S5",
+   "settle": "fact:ridge_watched",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "trailhead",
+   "name": "landmark_trailhead",
+   "structure": "",
+   "landmark": "trailhead",
+   "spot": [
+    1400,
+    1440
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S3",
+   "repair_spots": [
+    "register_box"
+   ],
+   "settle": "fact:hiker_home",
+   "_ss": "0.11.89"
   }
  ]
 }

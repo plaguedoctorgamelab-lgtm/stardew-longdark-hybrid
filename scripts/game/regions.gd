@@ -57,6 +57,7 @@ var _land: Dictionary = {}         # region id -> its land as polygons (shapes o
 
 
 var _train: Dictionary = {}        # the ghost train as it passes: x of its front, seen (never saved)
+var _watch: Dictionary = {}       # a shift on watch under way: {at, looks, smoke, day}
 var _hum_day: int = -1            # the night the rails were last heard to hum
 
 
@@ -451,6 +452,9 @@ func interact(pos: Vector2, reach: float) -> bool:
 		if id == "last_signal" and signal_for_x(pos, reach):
 			_tend_signal()
 			return true
+		if id == "trailhead" and g.far.register_in_reach(pos, reach):
+			g.far.read_register()
+			return true
 		if id == "barrens" and _pick_fruit(pos, reach):
 			return true
 		if id == "sap_camp":
@@ -615,6 +619,52 @@ func _boil() -> void:
 	changed.emit()
 
 
+# --- the lookout's watch (M3 piece 4) ---------------------------------------------------------
+
+## How many looks of a shift are done, sitting where the ranger is now.
+func watch_looks(structure: String) -> int:
+	return int(_watch["looks"]) if _watch.get("at", "") == structure else 0
+
+
+## X at a watch desk: one look, an hour long. A shift is a few of them in one
+## sitting, and the smoke seen on one is called in on the radio before the next.
+func keep_watch() -> void:
+	var g := s()
+	var at := g.place.building()
+	if g.wellbeing.is_day_off():
+		g.tell(g.wellbeing.refusal_line())
+		return
+	if g.far.fact("ridge_watched") > 0:
+		g.tell(_t("ss_watch_done"))
+		return
+	if not g.jobs.is_active("open_" + at):
+		g.tell(_t("ss_watch_idle"))
+		return
+	if watch_looks(at) == 0 and g.wildlife.phase() == "night":
+		g.tell(_t("ss_watch_dark"))
+		return
+	if bool(_watch.get("smoke", false)):
+		g.tell(_t("ss_watch_call_first"))
+		return
+	if _watch.get("at", "") != at:
+		_watch = {"at": at, "looks": 0, "smoke": false, "day": today()}
+	g.pass_minutes(tuning.integer("skull_lake_south.watch_minutes"))
+	if _watch.is_empty() or g.place.building() != at:
+		return
+	var n := int(_watch["looks"]) + 1
+	_watch["looks"] = n
+	if n >= tuning.integer("skull_lake_south.watch_looks"):
+		_watch = {}
+		g.far.count("ridge_watched")
+		g.show_note(_t("ss_watch_look_4") + "\n\n" + _t("ss_watch_over"))
+	elif n == tuning.integer("skull_lake_south.watch_smoke_at"):
+		_watch["smoke"] = true
+		g.tell(_t("ss_watch_smoke"))
+	else:
+		g.tell(_t("ss_watch_look_1" if n == 1 else "ss_watch_look_2"))
+	g.jobs.mark_dirty()
+
+
 ## Whether a spot is busy today (the sugar shack boiling).
 func busy(id: String) -> bool:
 	if id == "signal_clean":
@@ -626,6 +676,10 @@ func busy(id: String) -> bool:
 ## any tower's radio offers Report in. True when handled here.
 func radio(location: String) -> bool:
 	var g := s()
+	if bool(_watch.get("smoke", false)) and _watch["at"] == location:
+		_watch["smoke"] = false
+		g.show_note(_t("ss_watch_called"))
+		return true
 	if location == "cedar_knob" and not g.jobs.spots_done.has("cedar_radio"):
 		if g.jobs.is_active("open_cedar_knob") and g.jobs.spot_open("cedar_radio"):
 			g.hands.work_job_spot("cedar_radio")
@@ -867,6 +921,8 @@ func morning() -> void:
 ## by it (morning() counts it for one who isn't), and the ghost train.
 func update(delta: float) -> void:
 	var g := s()
+	if not _watch.is_empty() and (g.place.building() != _watch["at"] or _watch["day"] != today()):
+		_watch = {}      # one sitting: stepping out ends the shift
 	if not _train.is_empty():
 		_run_train(delta)
 		return
@@ -1127,6 +1183,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	_train = {}
+	_watch = {}
 	_hum_day = -1
 	opened = (d["opened"] as Dictionary).duplicate()
 	cart_bed.clear()

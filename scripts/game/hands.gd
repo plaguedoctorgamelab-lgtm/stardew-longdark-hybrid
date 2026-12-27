@@ -477,6 +477,9 @@ func _interact_inside() -> void:
 			if g.regions.radio(g.place.building()):
 				return
 			g.far.lake_forecast()
+		"watch":
+			g.regions.keep_watch()
+			g.rest._check_collapse()
 		"job_spot":
 			work_job_spot(str(f["id"]))
 		"shelf":

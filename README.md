@@ -162,6 +162,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.89 (27 December 2026): somebody on watch, and somebody late
+
+- **Skull Lake South, step 4 of 6 (M3 piece 4).** Its lookout still stands and needs somebody in it for one shift: four looks of an hour each, in one sitting, with anything seen called in on the radio. It has a bed.
+- **Hikers stay out overnight.** They sign the register and sign back in. Now and then a party is late: go and look, and they leave a tip and a good word; leave them, and they walk out by themselves the next day, with nothing lost. Nobody sets out in winter.
+- The map draws a circle where late hikers are waiting. New kind of job step: keep watch.
+
 ### 0.11.88 (27 December 2026): the first three places south of the lake
 
 - **Skull Lake South, step 3 of 6 (M3 piece 4).** Its first place is a home to mend, with a bed and a locker to stock for whoever comes by. Its crossing is set by hand, and everything east lies beyond it. Its planting changes with every season after, and gives berries in the summers that follow.

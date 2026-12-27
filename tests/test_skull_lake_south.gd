@@ -218,7 +218,7 @@ func _work(s: GameSession, id: String) -> void:
 
 ## 5: each place shows what the chain says, and no more.
 func test_each_place_leads_on(t: TestCase) -> void:
-	for row: Array in [["patrol_hut", ["outlet_ford"]], ["outlet_ford", ["barrens"]], ["barrens", ["jawbone_campground", "south_ridge_tower"]]]:
+	for row: Array in [["patrol_hut", ["outlet_ford"]], ["outlet_ford", ["barrens"]], ["barrens", ["jawbone_campground", "south_ridge_tower"]], ["trailhead", ["raccoon_camp", "suspension_bridge"]]]:
 		var s := _inside()
 		s.rumors.clear()
 		s.sites.sites_found[row[0]] = true
@@ -306,12 +306,167 @@ func test_the_planting_grows(t: TestCase) -> void:
 		t.equal(looks.size(), 5, "planted, then four looks: %s" % [looks.keys()])
 
 
+# --- the lookout and the hikers (s4) ----------------------------------------------------------
+
+## A ranger in the tower's cab, by daylight.
+func _in_the_cab(season: int = 1) -> GameSession:
+	var s := _inside()
+	s.clock.season = season
+	s.sites.sites_found["south_ridge_tower"] = true
+	s.jobs.update(true)
+	s.debug.repair_all("south_ridge_tower", true)
+	s.debug.set_time(8 * 60)
+	s.enter_building("south_ridge_tower")
+	return s
+
+
+func _look(s: GameSession) -> void:
+	s.regions.keep_watch()
+
+
+## 5: the lookout shows a real spot, with its name.
+func test_the_lookout_shows_the_real_spot(t: TestCase) -> void:
+	var s := _in_the_cab()
+	s.jobs.debug_finish("open_south_ridge_tower")
+	t.equal(s.map.sighted.keys(), ["trailhead"], "the hikers' place, by name")
+	t.check(s.rumors.is_empty() or not s.rumors.has("suspension_bridge"), "and no more")
+
+
+## 10: a shift is kept in any season: four looks, and the smoke called in.
+func test_a_shift_on_watch(t: TestCase) -> void:
+	for season in 4:
+		var s := _in_the_cab(season)
+		var start := s.clock.minute
+		var steps: Array = s.content.row("jobs", "open_south_ridge_tower")["steps"]
+		var i := steps.find_custom(func(x: Dictionary) -> bool: return x["kind"] == "watch")
+		var check := func() -> Dictionary: return s.jobs.step_checks.check("open_south_ridge_tower", i)
+		for n in 3:
+			_look(s)
+			t.equal(int(check.call()["n"]), n + 1, "look %d, season %d" % [n + 1, season])
+		_look(s)
+		t.equal(int(check.call()["n"]), 3, "the smoke is called in first")
+		t.check(s.regions.radio("south_ridge_tower"), "the radio takes the call")
+		t.check(not bool(check.call()["done"]), "not over yet")
+		_look(s)
+		t.check(bool(check.call()["done"]), "the shift is over, season %d" % season)
+		t.equal(s.clock.minute - start, 240, "four hours")
+		_look(s)
+		t.equal(s.clock.minute - start, 240, "after that, a glance takes no time")
+
+
+## One sitting: stepping out starts it again, and it can't start in the dark.
+func test_a_shift_is_one_sitting(t: TestCase) -> void:
+	var s := _in_the_cab()
+	_look(s)
+	_look(s)
+	s.leave_building()
+	s.regions.update(0.1)
+	s.enter_building("south_ridge_tower")
+	t.equal(s.regions.watch_looks("south_ridge_tower"), 0, "stepped out: from the start")
+	s.debug.set_time(23 * 60)
+	_look(s)
+	t.equal(s.regions.watch_looks("south_ridge_tower"), 0, "too dark to start")
+
+
+## The desk works by X, and says so.
+func test_the_watch_desk_works_by_x(t: TestCase) -> void:
+	var s := _in_the_cab()
+	var layout: InteriorLayout = s.interiors["south_ridge_tower"]
+	var desk := Rect2(layout.furniture_rect(layout.find("watch")))
+	TestCase.put(s, {"map": "south_ridge_tower", "pos": desk.get_center() + Vector2(0, desk.size.y / 2.0 + 0.4)})
+	t.equal(s.guide.x_hint(), s.content.text("hint_x_watch"), "the prompt")
+	s.hands.interact()
+	t.equal(s.regions.watch_looks("south_ridge_tower"), 1, "one look")
+
+
+## A ranger at the hikers' place with its register up.
+func _at_the_register(season: int = 1) -> GameSession:
+	var s := _inside()
+	s.clock.season = season
+	s.sites.sites_found["trailhead"] = true
+	s.jobs.update(true)
+	s.debug.set_time(9 * 60)
+	s.backpack.add("hammer", 1)
+	s.backpack.add("planks", 2)
+	s.backpack.add("nails", 4)
+	_work(s, "register_box")
+	return s
+
+
+func _home(s: GameSession) -> bool:
+	return s.sites.site_step_done("trailhead", "settle")
+
+
+## 9, 10: a late hiker found goes home, and the park is thanked, in any season.
+func test_a_late_hiker_is_found(t: TestCase) -> void:
+	for season in 4:
+		var s := _at_the_register(season)
+		t.check(s.jobs.spots_done.has("register_box"), "the register is up")
+		s.far.read_register()
+		t.check(s.far.hikers_late(), "somebody never signed back in, season %d" % season)
+		t.check(not s.far.lost_hint().is_empty(), "a circle on the map")
+		var at := s.far._v(s.far.lost["pos"])
+		t.check(at.distance_to(s.far.lost_hint()["center"]) <= float(s.far.lost_hint()["radius"]), "they're inside it")
+		t.check(_near(_walk(s, Vector2i(s.jobs.spot_pos("register_box")) + Vector2i(0, 2), {}), at), "and can be walked to")
+		t.check(not _home(s), "not home yet")
+		var had := s.park.money.wallet
+		var notes := s.park.office.notes.size()
+		TestCase.put(s, at)
+		t.equal(s.guide.x_hint(), s.content.text("hint_x_lost"), "the prompt")
+		s.hands.interact()
+		t.check(_home(s) and s.far.lost.is_empty(), "home, season %d" % season)
+		t.check(s.park.money.wallet > had, "a tip")
+		t.equal(s.park.office.notes.size(), notes + 1, "a good word, written down")
+
+
+## 9: not looked for, they're out by themselves the next day, with nothing lost.
+func test_a_late_hiker_walks_out(t: TestCase) -> void:
+	var s := _at_the_register()
+	s.far.read_register()
+	t.check(s.far.hikers_late(), "late")
+	var again := TestCase.new_session()
+	again.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	t.check(again.far.hikers_late(), "still late after a load")
+	var had := s.park.money.wallet
+	s.far._hikers_morning()
+	t.check(s.far.hikers_late(), "not the same day")
+	s.clock.day += 1
+	s.far._hikers_morning()
+	t.check(_home(s) and s.far.lost.is_empty(), "out by themselves")
+	t.equal(s.park.money.wallet, had, "nothing lost")
+
+
+## Once it's open, parties set out and sign back in; now and then one is late.
+## In winter nobody sets out.
+func test_hikers_come_and_go(t: TestCase) -> void:
+	var s := _at_the_register()
+	s.sites.sites_open["trailhead"] = true
+	s.far.count("hiker_home")
+	var set_out := 0
+	var late := 0
+	for season: int in [0, 1, 2, 3]:
+		s.clock.season = season
+		for d in range(1, 29):
+			s.clock.day = d
+			var out := s.facts.has("hikers_due")
+			s.far._hikers_morning()
+			if s.facts.has("hikers_due") and not out:
+				set_out += 1
+				t.check(season < 3, "nobody sets out in winter")
+			if s.far.hikers_late() and int(s.far.lost["day"]) == s.clock.absolute_day():
+				late += 1
+	t.check(set_out >= 8, "parties set out: %d" % set_out)
+	t.check(late >= 1 and late < set_out, "now and then one is late: %d" % late)
+	t.check(s.far.fact("hikers_out") >= set_out - 1, "and they all come back: %d" % s.far.fact("hikers_out"))
+
+
 ## 12: an older game gets the hut, empty, and nothing else changes.
-func test_an_older_game_gets_the_hut(t: TestCase) -> void:
+func test_an_older_game_gets_the_two_shelters(t: TestCase) -> void:
 	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v8.json"))
 	var was := o.duplicate(true)
 	t.check(SaveSystem.upgrade(o), "upgraded")
 	o["version"] = was["version"]
-	t.check((o["home_life"]["shelters"]["patrol_hut"]["placed"] as Array).is_empty(), "the hut, empty")
-	o["home_life"]["shelters"].erase("patrol_hut")
+	for id: String in ["patrol_hut", "south_ridge_tower"]:
+		t.check((o["home_life"]["shelters"][id]["placed"] as Array).is_empty(), "%s, empty" % id)
+		o["home_life"]["shelters"].erase(id)
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

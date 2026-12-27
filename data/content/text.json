@@ -26178,6 +26178,261 @@
    "id": "ss_verb_pick_fruit",
    "text": "pick the blueberries",
    "_ss": "0.11.88"
+  },
+  {
+   "id": "structure_south_ridge_tower",
+   "text": "South Ridge Fire Tower",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "repair_step_swollen_door",
+   "text": "the swollen door",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "jt_kind_watch",
+   "text": "Keep watch",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "jn_open_south_ridge_tower",
+   "text": "Open the South Ridge Fire Tower",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "jn_open_trailhead",
+   "text": "Open the Back-Country Trailhead",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_repair_south_ridge_tower",
+   "text": "Knock the swollen door loose with the hammer",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_watch_south_ridge_tower",
+   "text": "Keep watch from the watch desk, for one whole shift",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_box_trailhead",
+   "text": "Set the register box back on its post: 2 planks, 4 nails",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_hikers_trailhead",
+   "text": "Read the register, and see that everyone is out",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "jnote_open_south_ridge_tower",
+   "text": "A notice on a post, in the last ranger's hand: \"Nothing wrong with this one but the door, which sulks in the wet. What it wants is somebody in it. One shift. Four looks, an hour apiece. If you see smoke, call it in. If you don't see smoke, that is the job going well.\"",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "jnote_open_trailhead",
+   "text": "A notice on a post, in the last ranger's hand: \"People go out from here for a night or two and come back smelling of beans. They sign out. They sign in. Now and then somebody doesn't, and you go and look. They're always fine. Go anyway.\"",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "furn_watch",
+   "text": "Watch desk",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "hint_x_watch",
+   "text": "X: keep watch",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_idle",
+   "text": "You can see a great many trees. None of them needs anything.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_dark",
+   "text": "It's too dark to tell smoke from sky. Keep watch by daylight.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_look_1",
+   "text": "An hour. The lake, a hawk, the lake again. The shadow of one cloud takes its time.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_look_2",
+   "text": "Another hour. You have named a tree. You feel it was the right name.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_smoke",
+   "text": "There: a thread of smoke, thin and straight, far down in the south. Call it in on the radio.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_call_first",
+   "text": "The smoke is still there. Call it in on the radio before you look again.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_called",
+   "text": "\"South Ridge, that'll be the back-country trailhead,\" says the radio. \"Somebody's always cooking something there. Good eyes, though. Keep at it.\" There's a pause. \"Beans, I should think.\"",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_look_4",
+   "text": "A last hour. The smoke thins out and stops. Dinner, evidently.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_over",
+   "text": "That's the shift. You write it up in the log: one smoke, beans. Under the last ranger's hand, forty years of pages say much the same.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_watch_done",
+   "text": "You take a look, out of habit. Trees, lake, sky, all present.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_verb_register_box",
+   "text": "set the register box on its post",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_done_register_box",
+   "text": "The box goes back up, and the register goes back in it. The pencil on the string has somehow never left.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_verb_register",
+   "text": "read the register",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register_first",
+   "text": "The last line says: {party}. \"Back by noon yesterday.\" There's nothing after it. They'll have sat down somewhere close by to wait. The rough place is on your map.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register_out",
+   "text": "{party} still haven't signed back in. They'll have sat down somewhere close by.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register_wait",
+   "text": "Somebody else is lost over here just now. See to them first, and then read this properly.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register",
+   "text": "Parties out and back: {n}. {now}",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register_empty",
+   "text": "Nobody's out tonight.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_register_in",
+   "text": "Out now: {party}.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hikers_in",
+   "text": "{party} have signed the register at the back-country trailhead. Two nights, they say.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hikers_home",
+   "text": "{party} have signed back in at the back-country trailhead. \"Lovely,\" they've written. \"Damp.\"",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_late",
+   "text": "{party} should have signed back in at the back-country trailhead by now. They'll be sitting somewhere near it. Go and look, if you like. They know the way out.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_here",
+   "text": "\"Oh, good,\" they say. \"We weren't lost. We'd just stopped knowing where we were.\" You walk them back to the register, and they sign it very neatly.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_found",
+   "text": "{party} are out, and glad of it. They leave {money_coins} at the box and tell everyone they meet about the ranger who came looking.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_note",
+   "text": "Found {party} near the back-country trailhead. They've been telling people about the park. Kindly, for once.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_sheepish",
+   "text": "{party} walked out by themselves this morning. They've signed the register \"Sorry!!\", a bit sheepishly, with a drawing of a boot.",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_hiker_hint",
+   "text": "Late hikers",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_party_0",
+   "text": "The Pruitts",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_party_1",
+   "text": "Two brothers from Humdrum",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_party_2",
+   "text": "The Tuesday Walking Club",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_party_3",
+   "text": "A pair of retired surveyors",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_party_4",
+   "text": "Three cousins with one map",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_map_south_ridge_tower",
+   "text": "Map it",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_join_south_ridge_tower",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_sign_south_ridge_tower",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_map_trailhead",
+   "text": "Map it",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_join_trailhead",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "js_sign_trailhead",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.89"
   }
  ]
 }

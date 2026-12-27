@@ -2240,7 +2240,15 @@
     "crew_nudge_days": 3
   },
   "skull_lake_south": {
-    "note": "M3 piece 4. The planted barrens: each patch gives fruit_each berries, every fruit_days, in the summers after.",
+    "note": "M3 piece 4. The planted barrens: each patch gives fruit_each berries, every fruit_days, in the summers after. The lookout: a shift is watch_looks looks of watch_minutes, with smoke on look watch_smoke_at. Hikers: a party sets out about every hiker_days_between days, for hiker_nights nights; one in hiker_late_one_in is late.",
+    "watch_looks": 4,
+    "watch_minutes": 60,
+    "watch_smoke_at": 3,
+    "hiker_parties": 5,
+    "hiker_nights": 2,
+    "hiker_days_between": 4,
+    "hiker_late_one_in": 3,
+    "hiker_map_radius": 16.0,
     "fruit_days": 7,
     "fruit_each": 6
   },

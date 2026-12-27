@@ -233,6 +233,11 @@
    "stays_done": true,
    "label": "jt_kind_meet",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "watch",
+   "stays_done": true,
+   "label": "jt_kind_watch"
   }
  ]
 }

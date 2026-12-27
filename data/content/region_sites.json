@@ -654,6 +654,40 @@
    "earn": null,
    "name": "landmark_barrens",
    "_ss": "0.11.88"
+  },
+  {
+   "id": "south_ridge_tower",
+   "code": "S5",
+   "spot": [
+    1440,
+    1290
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_south_ridge_tower",
+   "props": [],
+   "earn": null,
+   "name": "landmark_south_ridge_tower",
+   "_ss": "0.11.89"
+  },
+  {
+   "id": "trailhead",
+   "code": "S3",
+   "spot": [
+    1400,
+    1440
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_trailhead",
+   "props": [],
+   "earn": null,
+   "name": "landmark_trailhead",
+   "_ss": "0.11.89"
   }
  ]
 }
