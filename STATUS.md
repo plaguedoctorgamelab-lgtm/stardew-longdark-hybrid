@@ -43,7 +43,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 - **Play 0.11.84** when you like: Skull Lake North, over the river from the Northern Line. Your game from 0.11.83 opens in it. What to look at is below, under "Last check build".
 - **Your play days for the Northern Line:** you're testing it, and they follow (Mark, 26 Dec). No number changes until then.
-- **The Skull Lake South spec** (`docs/Skull Lake South Spec.md`), for you to approve: 5 lab days, and three questions with suggested answers. Nothing is built.
+- **The Skull Lake South spec** (`docs/Skull Lake South Spec.md`), for you to approve: 5 lab days, and three questions with suggested answers. Nothing is built. Emailed 27 Dec with a map of all 50 sites, no names (`docs/regions_for_mark/regions_and_sites.png`): do you want any moved or added? Skull Lake North has 19 of them.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
 - **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
