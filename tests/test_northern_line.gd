@@ -280,13 +280,13 @@ func test_no_job_across_the_river_waits_for_the_bridge(t: TestCase) -> void:
 	var moved := 0
 	for r: Dictionary in s.content.rows("jobs"):
 		var when := str(r.get("appears", ""))
-		if when.contains("region_open:skull_lake_north") or when.contains("far:wave"):
+		var on := RegEx.create_from_string("^site_open:(\\w+)").search(when)   # its pieces, one place on from the last (piece 3)
+		if when.contains("region_open:skull_lake_north") or on != null and s.regions.region_at(s.sites.site_pos(on.get_string(1))) == "skull_lake_north":
 			moved += 1
 		if not str(r["id"]) in ["mend_bridge", "kiln_burn"]:
 			t.check(not when.contains("mend_bridge") and not when.contains("bridge_mend"), "%s doesn't ask for the bridge" % r["id"])
 	t.check(moved >= 20, "20 jobs ask for the region (%d)" % moved)
 	s.regions.opened["skull_lake_north"] = 0
-	t.check(s.conditions.test("far:wave:1"), "the far bank's first jobs come")
 	t.check(str(s.content.row("jobs", "mend_bridge")["appears"]).contains("region_open:northern_line"), "the bridge still can be mended")
 
 
@@ -394,6 +394,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	var home: Dictionary = o["home_life"]["shelters"]["fire_watch"]
 	t.check(home["placed"].is_empty() and home["pantry"].is_empty(), "a game that never got here has the lookout, empty")
 	o["home_life"]["shelters"].erase("fire_watch")
+	o["home_life"]["shelters"].erase("hemlock_siding")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 
 

@@ -12,6 +12,7 @@ var _canoe: Sprite2D
 var _cart: Sprite2D
 var _toll: Sprite2D
 var _railcar: Sprite2D
+var _raft: Sprite2D
 var _crates: Dictionary = {}   # site -> Sprite2D (Site Jobs Rework: supply crates)
 var _signs: Array[Sprite2D] = []
 var _signs_on: int = -1
@@ -27,6 +28,8 @@ func setup(s: GameSession, root: Node2D) -> void:
 	_cart.offset = Vector2(-16, -28)
 	_toll = _make("obj_toll_box")
 	_railcar = _make("vehicle_railcar")
+	_raft = _make("obj_ferry_raft")
+	_raft.z_index = -1
 
 
 func _make(art: String) -> Sprite2D:
@@ -56,6 +59,13 @@ func _process(_delta: float) -> void:
 		# The ranger rides on its deck: drawn under them as they pump.
 		_railcar.position = (v.railcar_pos * TILE).round()
 		_railcar.z_index = -1 if session.place.riding == "railcar" else 0
+	# The ferry waits at whichever bank the ranger is nearer.
+	var banks := v.ferry_ends()
+	_raft.visible = outside and not banks.is_empty()
+	if _raft.visible:
+		var y: float = session.place.park_pos().y
+		var south: bool = absf(y - banks[1].y) < absf(y - banks[0].y)
+		_raft.position = ((banks[1] + Vector2(0, -1.5) if south else banks[0] + Vector2(0, 2.0)) * TILE).round()
 	_update_crates(outside)
 	var tb := v.toll_box_pos()
 	_toll.visible = outside and tb != Vector2.INF

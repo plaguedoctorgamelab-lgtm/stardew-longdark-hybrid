@@ -43,7 +43,6 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 - **Play 0.11.83** when you like: the Northern Line, and the Hollowpine Woods if you haven't yet. Both are below, under "Last check build".
 - **Your play days for the Northern Line:** you're testing it, and they follow (Mark, 26 Dec). No number changes until then.
-- **The Skull Lake North spec:** approve it, with its four questions. Nothing is built until you do.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
 - **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
@@ -87,7 +86,7 @@ Each piece is specced and estimated again before it starts; the lab stops and as
 |---|---|---|---|---|
 | 1 | The Hollowpine Woods | The map leads from each place to the next, and the last place waits for the other four | 2.5 lab days (ask at 3.75) | done: built in 0.11.79 and 0.11.80, 26 Dec; the test player played it from a new game twice without a stop; Mark to play |
 | 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | now: built in 0.11.81 to 0.11.83, 26 Dec (`docs/Northern Line Spec.md`); Mark to play. An art request for its places follows his play |
-| 3 | Skull Lake North | Its 15 sites put in an order that leads you on, and 3 new ones | 4.5 lab days (ask at 6.75); the plan said 4 | later: specced 27 Dec (`docs/Skull Lake North Spec.md`), waiting for Mark; nothing built |
+| 3 | Skull Lake North | Its 15 sites put in an order that leads you on, and 3 new ones | 4.5 lab days (ask at 6.75); the plan said 4 | now: approved by Mark 27 Dec, all four questions as suggested (`docs/Skull Lake North Spec.md`); building |
 | 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 5 | River and Swamp | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 6 | Tools and keys | The tool belt (#192), and fewer keys to learn | 2 lab days (ask at 3) | later |
@@ -111,8 +110,8 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 
 ## Now and next
 
-- **Now:** M3 piece 2, the Northern Line, is built (0.11.83) and with Mark to play, along with the Hollowpine Woods. The friends' build (0.11.78.2) is ready to send after the holidays.
-- **Next:** Mark's notes on the Northern Line, then the art request for its places. Skull Lake North (M3 piece 3) is specced and waits for his approval. After the holidays, friends play spring for two weeks, then one round of fixes.
+- **Now:** building Skull Lake North (M3 piece 3), approved by Mark 27 Dec. The Northern Line is built (0.11.83) and with Mark to play, along with the Hollowpine Woods. The friends' build (0.11.78.2) is ready to send after the holidays.
+- **Next:** Mark's notes on the Northern Line, then the art request for its places. Then the check build for Skull Lake North. After the holidays, friends play spring for two weeks, then one round of fixes.
 - **Done:** M3 piece 1 of 7 (26 Dec), estimated at 2.5 lab days (ask at 3.75): `docs/M3 Feature Complete.md`.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).

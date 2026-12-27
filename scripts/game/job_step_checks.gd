@@ -82,6 +82,10 @@ func check(key: String, i: int) -> Dictionary:
 				if g.structures.step_done(sid, rs["id"]):
 					done += 1
 			return {"done": g.structures.is_open(sid), "n": done, "total": parts.size()}
+		"furnish":
+			# M3 piece 3: pieces of the ranger's own put in a shelter.
+			var pieces := (g.shelter_homes[str(stp["structure"])].placed as Array).size()
+			return {"done": pieces >= int(stp["n"]), "n": mini(pieces, int(stp["n"])), "total": int(stp["n"])}
 		"sign":
 			return _check_sign(key, stp)
 		"place":
@@ -363,6 +367,9 @@ func needs(key: String) -> Dictionary:
 			"repair":
 				if stp.has("spot"):
 					var r := j.spot_row(str(stp["spot"]))
+					# What comes by rail is nothing to pack.
+					if bool(r.get("by_rail", false)):
+						continue
 					if str(r.get("action", "")) in ["axe", "hammer"]:
 						need[r["action"]] = 1
 					for it: String in r.get("needs", {}):

@@ -15,7 +15,11 @@ const GOALS := [
 	{"id": "lantern_meadows", "name": "Lantern Meadows (the Old Fire Road)", "job": "rg_fire_road"},
 	{"id": "hollowpine_woods", "name": "the Hollowpine Woods (the Rail Gate)", "job": "open_hollowpine_halt"},
 	{"id": "northern_line", "name": "the Northern Line (over the river)", "job": "open_trestle"},
+	{"id": "skull_lake_north", "name": "Skull Lake North (the south shore)", "job": "open_cable_ferry"},
 ]
+## The jobs on Skull Lake North's main way, in order: the bot leaves its
+## strange places and the south shore for another day.
+const FAR_WAY := ["open_landing", "open_beaver_ponds", "open_hollow_giant", "open_hemlock_siding", "open_hemlock_tower", "open_handcar_shed", "open_cable_ferry"]
 ## Jobs that wait for a season or a kind of night: never a stall.
 const SEASONAL := ["sugaring_off", "open_hum_stones", "open_star_tarn", "open_last_signal"]
 
@@ -24,7 +28,7 @@ var bot: Bot
 var steps: BotSteps
 var seed_value: int
 var style := "steady"
-var max_days := 112
+var max_days := 168
 
 ## The record.
 var offered := {}        # job -> absolute day it reached the clipboard
@@ -320,8 +324,9 @@ func _next_job() -> String:
 	for k: String in cands:
 		if str(s.jobs.def(k).get("type", "")) == "townsfolk":
 			continue
-		# One region at a time: the far bank waits until the line is done.
-		if _area(k) == "skull_lake_north":
+		# One region at a time: the far bank waits until the line is done, and
+		# then it's the main way.
+		if _area(k) == "skull_lake_north" and not (goal_reached(GOALS[3]) and k in FAR_WAY):
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue
@@ -347,7 +352,7 @@ func _optional(k: String) -> bool:
 			_optional_ids[str(r.get("job", ""))] = true
 		for r: Dictionary in s.content.rows("spoiler_jobs"):
 			_optional_ids[str(r["id"])] = true
-	return _optional_ids.has(k) or k.begins_with("cj_")
+	return _optional_ids.has(k) or k.begins_with("cj_") or k.begins_with("piece_") or k in ["fix_cart", "sugaring_off", "build_canoe"]
 
 
 func _bedtime() -> bool:

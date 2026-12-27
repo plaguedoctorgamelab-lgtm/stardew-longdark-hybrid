@@ -134,12 +134,6 @@ func atom(arg: String) -> bool:
 	var head := arg if i < 0 else arg.substr(0, i)
 	var rest := "" if i < 0 else arg.substr(i + 1)
 	match head:
-		"wave":
-			# A wave's jobs reach the clipboard from its season's 1st, once
-			# the far bank is open (Phase 6b Spec, 1; by either way over, M3).
-			if not g.regions.is_open("skull_lake_north"):
-				return false
-			return g.clock.year > 1 or g.clock.season >= int(rest) - 1
 		"night":
 			return g.wildlife.phase() == "night"
 		"dusk_night":
@@ -787,7 +781,7 @@ func _elf_doors(item: String) -> void:
 func post_shelters() -> Array:
 	var g := s()
 	var out := []
-	for id: String in ["ranger_station", "test_cabin", "static_tower", "hollow_giant", "hemlock_tower", "cedar_knob", "hollowpine_halt", "fire_watch"]:
+	for id: String in ["ranger_station"] + Year.SHELTERS:
 		if id == "ranger_station" or g.structures.is_open(id):
 			out.append(id)
 	return out

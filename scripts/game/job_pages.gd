@@ -221,6 +221,8 @@ func step_pos(k: String, i: int) -> Vector2:
 			if stp.has("spot"):
 				return j.spot_pos(str(stp["spot"]))
 			return g.door_front(str(stp["structure"]))
+		"furnish":
+			return g.door_front(str(stp["structure"]))
 		"dig":
 			if stp.has("gap"):
 				var gp := j.gap(str(stp["gap"]))

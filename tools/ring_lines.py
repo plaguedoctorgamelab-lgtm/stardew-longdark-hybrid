@@ -515,8 +515,11 @@ def bake_later(R, cfg, otypes, r1_rect):
     """The land of a region built after games began (M3 piece 2): laid over the
     finished bake and its forage, so nothing in the other regions moves.
     pools: water in an ellipse, with a rock face round its far side. ridges:
-    rock along a line, never over the railway. heaps: an object on named tiles.
+    rock along a line, never over the railway; keep_x leaves a way through (a
+    creek, closed by a job spot in the game). heaps: an object on named tiles.
     crossings: a gap over water, laid once its spot in the game is built.
+    rejoins: a trail that cuts the railway, laid as rails the same way.
+    landings: named pairs of points the game reads (a ferry's two banks).
     sites, site_trails and roads are as in bake(). Returns the tiles touched."""
     rx0, ry0, rx1, ry1 = r1_rect
 
@@ -553,7 +556,8 @@ def bake_later(R, cfg, otypes, r1_rect):
     for ridge in cfg.get("ridges", []):
         for (px, py) in bw.resample(bw.catmull_rom([tuple(p) for p in ridge["points"]]), 0.5):
             for t in disc(px, py, ridge["radius"] + ridge["wobble"] * noise.at(int(px), int(py))):
-                lay(t, "rock")
+                if not any(a <= t[0] <= b for a, b in [ridge.get("keep_x", (1, 0))]):
+                    lay(t, "rock")
     for lid, (x, y) in cfg.get("landmarks", {}).items():
         # Only a mark on the map: the place itself is built with its region.
         R.landmarks[lid] = [x + 0.5, y + 0.5]
@@ -576,5 +580,20 @@ def bake_later(R, cfg, otypes, r1_rect):
                     lay((x, y), "gravel")
                 gap.append([x, y, "railbed" if y == c["rail"] else "boards"])
         R.extra[name] = gap
+    for name, c in cfg.get("rejoins", {}).items():
+        (ax, ay), (bx, by) = c["from"], c["to"]
+        gap = []
+        for x in range(ax, bx + 1):
+            rail = round(ay + (by - ay) * (x - ax) / (bx - ax))
+            for y in range(rail - 2, rail + 3):
+                if y == rail or R.ground[y][x] == "trail":
+                    gap.append([x, y, "railbed" if y == rail else "gravel"])
+        R.extra[name] = gap
+    for name, ends in cfg.get("landings", {}).items():
+        R.extra[name] = ends
+        for (x, y) in ends:
+            for t in disc(x + 0.5, y + 0.5, 1.6):
+                if R.ground[t[1]][t[0]] in ("grass", "forest_floor", "tall_grass"):
+                    lay(t, "trail")
     _settle(R, otypes, notice_tiles, touched, ring_one)
     return touched | protected

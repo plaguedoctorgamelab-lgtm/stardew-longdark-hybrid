@@ -3677,6 +3677,65 @@
    "_nl": "0.11.82"
   },
   {
+   "id": "ferry_winch",
+   "name": "item_ferry_winch",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_ferry_winch",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "cable_drum",
+   "name": "item_cable_drum",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_cable_drum",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "ferry_timbers",
+   "name": "item_ferry_timbers",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_ferry_timbers",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "iron_runners",
+   "name": "item_iron_runners",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_iron_runners",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_rails",
+   "name": "item_load_rails",
+   "kind": "job",
+   "stack": 1,
+   "icon": "item_load_rails",
+   "heavy": true,
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_wheels",
+   "name": "item_load_wheels",
+   "kind": "job",
+   "stack": 1,
+   "icon": "item_load_wheels",
+   "heavy": true,
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_jack",
+   "name": "item_load_jack",
+   "kind": "job",
+   "stack": 1,
+   "icon": "item_load_jack",
+   "heavy": true,
+   "_sk": "0.11.84"
+  },
+  {
    "id": "lamp_oil",
    "name": "item_lamp_oil",
    "kind": "material",

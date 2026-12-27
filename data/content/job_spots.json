@@ -1556,6 +1556,252 @@
    "_nl": "0.11.82"
   },
   {
+   "id": "level_crossing",
+   "where": "outdoor",
+   "pos": [
+    1007,
+    728
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_crossing_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 4,
+    "nails": 4
+   },
+   "verb": "fb_verb_level_crossing",
+   "done_text": "fb_done_level_crossing",
+   "minutes": 45,
+   "sprite_done": "obj_crossing_mended",
+   "shows": "site_found:hemlock_siding",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "siding_crate",
+   "where": "outdoor",
+   "pos": [
+    1099,
+    698
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_supply_crate",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_siding_crate",
+   "done_text": "fb_done_siding_crate",
+   "minutes": 10,
+   "gives": {
+    "deco_table_lamp": 1,
+    "deco_stool": 1,
+    "interior_rug_round": 1
+   },
+   "shows": "building_open:hemlock_siding",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_rails",
+   "where": "outdoor",
+   "pos": [
+    314,
+    747
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_load_rails",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_load_rails",
+   "done_text": "fb_done_load_rails",
+   "minutes": 30,
+   "gives": {
+    "load_rails": 1
+   },
+   "gives_to": "railcar",
+   "by_rail": true,
+   "shows": "job_active:open_handcar_shed or job_done:open_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_wheels",
+   "where": "outdoor",
+   "pos": [
+    730,
+    747
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_load_wheels",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_load_wheels",
+   "done_text": "fb_done_load_wheels",
+   "minutes": 30,
+   "gives": {
+    "load_wheels": 1
+   },
+   "gives_to": "railcar",
+   "by_rail": true,
+   "shows": "job_active:open_handcar_shed or job_done:open_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "load_jack",
+   "where": "outdoor",
+   "pos": [
+    1083,
+    698
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_load_jack",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_load_jack",
+   "done_text": "fb_done_load_jack",
+   "minutes": 30,
+   "gives": {
+    "load_jack": 1
+   },
+   "gives_to": "railcar",
+   "by_rail": true,
+   "shows": "job_active:open_handcar_shed or job_done:open_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "shed_unload",
+   "where": "outdoor",
+   "pos": [
+    1439,
+    732
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_shed_pallet",
+   "action": "x",
+   "needs": {
+    "load_rails": 1,
+    "load_wheels": 1,
+    "load_jack": 1
+   },
+   "verb": "fb_verb_shed_unload",
+   "done_text": "fb_done_shed_unload",
+   "minutes": 60,
+   "by_rail": true,
+   "sprite_done": "",
+   "count_needs": true,
+   "shows": "job_active:open_handcar_shed or job_done:open_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "shed_roof",
+   "where": "outdoor",
+   "pos": [
+    1442,
+    734
+   ],
+   "size": [
+    4,
+    1
+   ],
+   "sprite": "obj_handcar_shed_broken",
+   "action": "hammer",
+   "needs": {
+    "planks": 8,
+    "nails": 8,
+    "roofing": 2
+   },
+   "verb": "fb_verb_shed_roof",
+   "done_text": "fb_done_shed_roof",
+   "minutes": 90,
+   "sprite_done": "obj_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "ferry_rig",
+   "where": "outdoor",
+   "pos": [
+    992,
+    831
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_ferry_post_broken",
+   "action": "hammer",
+   "needs": {
+    "ferry_winch": 1,
+    "cable_drum": 1,
+    "ferry_timbers": 1,
+    "iron_runners": 1
+   },
+   "verb": "fb_verb_ferry_rig",
+   "done_text": "fb_done_ferry_rig",
+   "minutes": 180,
+   "count_needs": true,
+   "sprite_done": "obj_ferry_post",
+   "waits": "job_active:open_cable_ferry or job_done:open_cable_ferry",
+   "waits_text": "sk_ferry_waits",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "ferry_raft",
+   "where": "outdoor",
+   "pos": [
+    988,
+    832
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_plank_pile",
+   "action": "hammer",
+   "needs": {
+    "planks": 8,
+    "nails": 8
+   },
+   "verb": "fb_verb_ferry_raft",
+   "done_text": "fb_done_ferry_raft",
+   "minutes": 60,
+   "sprite_done": "",
+   "shows": "spot_done:ferry_rig",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "creek_jam",
+   "where": "outdoor",
+   "pos": [
+    1200,
+    1043
+   ],
+   "size": [
+    10,
+    3
+   ],
+   "sprite": "obj_creek_jam",
+   "action": "",
+   "needs": {},
+   "shows": "not:region_open:skull_lake_south",
+   "shut": "sk_creek_jam",
+   "blocks": true,
+   "_sk": "0.11.84"
+  },
+  {
    "id": "line_pine",
    "where": "outdoor",
    "pos": [
@@ -1569,7 +1815,7 @@
    "sprite": "obj_line_pine",
    "action": "",
    "needs": {},
-   "shows": "region_open:skull_lake_north",
+   "shows": "region_open:skull_lake_north and not:building_open:hemlock_siding",
    "shut": "nl_line_pine",
    "blocks": true,
    "_nl": "0.11.83"
@@ -1588,7 +1834,7 @@
    "sprite": "",
    "action": "",
    "needs": {},
-   "shows": "region_open:skull_lake_north",
+   "shows": "region_open:skull_lake_north and not:building_open:hemlock_siding",
    "shut": "nl_line_pine",
    "blocks": true,
    "_nl": "0.11.83"

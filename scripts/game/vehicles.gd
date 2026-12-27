@@ -106,7 +106,7 @@ func come_down() -> String:
 	var at := s().place.park_pos()
 	if not s().place.in_town() and (s().regions.is_shut(at) or s().regions.over_the_river(at)):
 		s().rest._put_in_bed(Home.STATION)
-		return content.text("fb_river_came_back")
+		return content.text("sk_south_shut" if s().regions.region_at(at) == "skull_lake_south" else "fb_river_came_back")
 	if not _shut_in_by_snow():
 		return ""
 	s().rest._put_in_bed(Home.STATION)
@@ -152,11 +152,16 @@ func bridge_mended() -> bool:
 	return s().jobs.spots_done.has("bridge_mend")
 
 
-## The crossings built on this save, laid over the water: the mended bridge's
-## boards, and the trestle's deck with the rails down its middle.
+## The crossings built on this save: the mended bridge's boards and the
+## trestle's deck, laid over the water, and the rails through the trail that
+## had buried them.
 func apply_bridge() -> void:
 	_lay_crossing("bridge_mend", "bridge_gap")
 	_lay_crossing("trestle_deck", "trestle_gap")
+	_lay_crossing("level_crossing", "crossing_gap")
+	if not _laid.has("ferry") and s().jobs.spots_done.has("ferry_raft"):
+		_laid["ferry"] = true   # the trails join over the water now
+		s().sites.reach_changed()
 
 
 func _lay_crossing(spot_id: String, gap: String) -> void:
@@ -209,6 +214,61 @@ func _check_toll() -> void:
 	if g.place.park_pos().distance_to(_point("toll_box")) < 12.0:
 		grumbled_day = day
 		g.tell(content.text("fb_toll_grumble"))
+
+
+# --- the cable ferry (M3 piece 3) -----------------------------------------------------------
+
+## Its two banks, north then south, or none until its deck is built.
+func ferry_ends() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	if s().jobs.spots_done.has("ferry_raft"):
+		for v: Array in s().world.meta["ferry_landings"]:
+			out.append(Vector2(float(v[0]) + 0.5, float(v[1]) + 0.5))
+	return out
+
+
+## The bank within reach (0 north, 1 south), or -1.
+func ferry_bank(pos: Vector2, reach: float) -> int:
+	var ends := ferry_ends()
+	for i in ends.size():
+		if pos.distance_to(ends[i]) <= reach + s().jobs.spot_slack():
+			return i
+	return -1
+
+
+## Pulls the raft over to the other bank, the ranger on it.
+func cross_ferry(from: int) -> String:
+	s().place.travel({"map": Place.PARK, "pos": ferry_ends()[1 - from]}, "ferry")
+	s().pass_minutes(tuning.integer("skull_lake_north.ferry_minutes"))
+	return content.text("sk_ferry_over")
+
+
+## The bank a trail goes on from, for a trail tile at the ferry: how the
+## walks that follow the trails get over. (-1, -1) for any other tile.
+func ferry_over(t: Vector2i) -> Vector2i:
+	var ends := ferry_ends()
+	for i in ends.size():
+		if Vector2i(ends[i]) == t:
+			return Vector2i(ends[1 - i])
+	return Vector2i(-1, -1)
+
+
+# --- heavy loads -----------------------------------------------------------------------------
+
+## Whether the railcar stands close enough to a place to load or unload.
+func railcar_near(pos: Vector2) -> bool:
+	return has_railcar() and railcar_pos != Vector2.INF and railcar_pos.distance_to(pos) <= tuning.num("skull_lake_north.load_reach_tiles")
+
+
+## Why a spot worked by rail can't be yet, or "": the railcar isn't
+## alongside, or has no room for what the spot gives.
+func rail_refusal(id: String, gives: Dictionary) -> String:
+	if not railcar_near(s().jobs.spot_pos(id)) or not railcar_near(s().place.park_pos()):
+		return content.text("sk_too_heavy")
+	for it: String in gives:
+		if s().regions.railcar_bed.room_for(it) < int(gives[it]):
+			return content.text("sk_no_room")
+	return ""
 
 
 # --- cart trail ----------------------------------------------------------------------------
@@ -395,7 +455,8 @@ func speed(dir: Vector2) -> float:
 	var g := s()
 	var walk := tuning.num("movement.trail_speed_tiles")
 	if g.place.riding == "cart" or g.place.riding == "railcar":
-		return walk * tuning.num("far_bank.cart_speed")
+		var greased := g.place.riding == "railcar" and g.sites.sites_open.has("handcar_shed")
+		return walk * tuning.num("far_bank.cart_speed") * (tuning.num("skull_lake_north.greased_speed") if greased else 1.0)
 	var sp := walk * tuning.num("far_bank.canoe_speed")
 	var f := flow_at(g.place.park_pos())
 	if f == Vector2.ZERO:

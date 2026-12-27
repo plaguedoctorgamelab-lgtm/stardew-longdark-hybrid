@@ -302,7 +302,9 @@
    "opens_when": "spot_done:bridge_mend or spot_done:trestle_deck",
    "walled": false,
    "open_line": "rg_region_open",
-   "hints": []
+   "hints": [
+    "dusk_river_landing"
+   ]
   },
   {
    "id": "skull_lake_south",
@@ -332,7 +334,7 @@
    ],
    "emblem": "",
    "opens_when": "never",
-   "walled": false,
+   "walled": true,
    "open_line": "rg_region_open",
    "hints": []
   },

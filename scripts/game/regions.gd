@@ -70,6 +70,7 @@ func _init(session: GameSession) -> void:
 	cart_bed = Inventory.new(content, CART_SLOTS)
 	canoe_bag = Inventory.new(content, CANOE_SLOTS)
 	railcar_bed = Inventory.new(content, RAILCAR_SLOTS)
+	railcar_bed.takes_heavy = true
 	session.jobs.job_done.connect(_on_job_done)
 	session.jobs.spots_changed.connect(_on_spots)
 
@@ -617,12 +618,15 @@ func report_in() -> String:
 	return text
 
 
-## The other sites in a site's region: [how many are open, how many there are].
+## The sites a region's last place waits for, itself apart: [how many are
+## open, how many there are]. Its row names them (waits_for), or it's every
+## other site in the region.
 func rest_of(site: String) -> Array[int]:
-	var home := str(content.row("sites", site)["region"])
+	var last := content.row("sites", site)
 	var out: Array[int] = [0, 0]
 	for r: Dictionary in content.rows("sites"):
-		if str(r["id"]) != site and str(r.get("region", "")) == home:
+		var counts: bool = str(r["id"]) in last["waits_for"] if last.has("waits_for") else str(r.get("region", "")) == str(last["region"])
+		if str(r["id"]) != site and counts:
 			out[1] += 1
 			if s().sites.sites_open.has(str(r["id"])):
 				out[0] += 1

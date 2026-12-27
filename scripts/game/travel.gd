@@ -92,6 +92,11 @@ func _trail_steps_from(a: Vector2i) -> Dictionary:
 			steps[n] = int(steps[t]) + 1
 			run[n] = r
 			queue.append(n)
+		var over := g.vehicles.ferry_over(t)
+		if over.x >= 0 and not steps.has(over):
+			steps[over] = int(steps[t]) + absi(over.y - t.y)
+			run[over] = 0
+			queue.append(over)
 	return steps
 
 

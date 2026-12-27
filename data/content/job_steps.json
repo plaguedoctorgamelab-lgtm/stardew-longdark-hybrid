@@ -52,6 +52,12 @@
    "label": "jt_kind_repair"
   },
   {
+   "id": "furnish",
+   "stays_done": true,
+   "label": "jt_kind_furnish",
+   "_sk": "0.11.84"
+  },
+  {
    "id": "sign",
    "stays_done": false,
    "label": "jt_kind_sign"

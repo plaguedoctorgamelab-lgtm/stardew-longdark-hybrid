@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.84 (27 December 2026): Skull Lake North leads you on (M3 piece 3)
+
+- **One place after another.** The far bank used to put up to 16 jobs on the clipboard as soon as you crossed the river. Now one place shows, and each place you open shows the next. Its jobs come when you find their places, in any season.
+- **Three new places.** A second home on the railway, which you mend and furnish yourself. The end of the line, where three heavy loads have to come by rail. And a last place that waits for the other six, and brings the south shore within a short walk.
+- **The railway runs to the end.** Mend the line where the trail crosses it, and the railcar goes all the way. Heavy loads ride on its flatbed and can't be carried. What's on the flatbed counts for building when it's alongside, as a supply crate does.
+- **The far south is shut,** on foot, by canoe and over the ice, and says so.
+- **Older games open as they were.** Jobs already on the clipboard stay, the map shows what your opened places show now, and parts already earned are given back.
+- Its places have stand-in pictures until Mark has played it.
+
 ### 0.11.83 (26 December 2026): the Northern Line at night, and over the river (M3 piece 2, parts 4 and 5 of 6)
 
 - **The night place can be finished.** Its lamp burns oil, from the grocery or the catalog. The nights it burns add up, wherever you sleep; letting it run dry loses nothing.

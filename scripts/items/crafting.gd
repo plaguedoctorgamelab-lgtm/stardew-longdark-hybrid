@@ -79,6 +79,9 @@ func stores_in_reach() -> Array[Inventory]:
 	if not g.place.in_building():
 		for inv: Inventory in g.park.crates_near(g.place.park_pos(), tuning.num("site_jobs.crate_reach_tiles")).values():
 			out.append(inv)
+		# M3 piece 3: and what's on the railcar's bed, when it's alongside.
+		if g.vehicles.railcar_near(g.place.park_pos()):
+			out.append(g.regions.railcar_bed)
 		return out
 	if g.structures.chests.has(g.place.building()):
 		out.append(g.structures.chests[g.place.building()])

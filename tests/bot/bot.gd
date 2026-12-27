@@ -170,7 +170,7 @@ func _solid_fn() -> Callable:
 		return s.town.is_solid
 	if s.place.in_building():
 		return (s.interiors[s.place.building()] as InteriorLayout).is_solid
-	return s.world.is_solid
+	return s.vehicles.blocks if s.place.riding != "" else s.world.is_solid
 
 
 func _cost(t: Vector2i) -> float:
@@ -205,6 +205,7 @@ func _grid_wire() -> void:
 	s.land.tree_changed.connect(_grid_tile)
 	s.land_changed.connect(_grid_tile)
 	s.finds.land_season_changed.connect(func() -> void: _grid_dirty = true)
+	s.jobs.spots_changed.connect(func() -> void: _grid_dirty = true)   # a gate opened, a tree over the line
 
 
 func _grid_build() -> void:
@@ -298,7 +299,7 @@ func plan(target: Vector2, reach: float) -> Array[Vector2i]:
 		goals = {goal_t: true} if not solid.call(goal_t) else {}
 	if goals.is_empty():
 		return [] as Array[Vector2i]
-	if space() == "park":
+	if space() == "park" and s.place.riding == "":
 		bot_pos_cache = pos()
 		var fast := _plan_park(target, goals)
 		if fast.is_empty() and not _grid_dirty:
@@ -441,7 +442,7 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 			continue
 		var dt := DT * (8.0 if turbo else 1.0)
 		# Never step past the tile's centre (big turbo slices overshot).
-		var sp := maxf(0.1, s.speed_tiles_per_second())
+		var sp := maxf(0.1, s.speed_tiles_per_second() if s.place.riding == "" else s.vehicles.speed(to.normalized()))
 		dt = minf(dt, maxf(DT * 0.25, (to.length() - 0.05) / sp))
 		d.step(to.normalized(), dt)
 		frames += 1

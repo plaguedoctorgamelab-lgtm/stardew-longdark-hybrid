@@ -60,8 +60,12 @@ func test_wave_one_jobs_come_after_the_bridge(t: TestCase) -> void:
 	s.debug.far_bank("bridge")
 	s.jobs.known["mend_bridge"]["finished"] = true
 	s.jobs.update(true)
-	for id: String in ["open_hollow_giant", "open_beaver_ponds"]:
-		t.check(s.jobs.known.has(id), "%s reaches the clipboard once the bridge is mended" % id)
+	t.check(s.jobs.known.has("open_landing"), "the first place's job reaches the clipboard once the bridge is mended")
+	for id: String in ["hollow_giant", "beaver_ponds"]:
+		t.check(not s.jobs.known.has("open_" + id), "%s's waits till it's found (M3)" % id)
+		s.sites.sites_found[id] = true
+		s.jobs.update(true)
+		t.check(s.jobs.known.has("open_" + id), "%s's comes with it" % id)
 
 
 func test_a_site_found_early_waits_for_the_bridge(t: TestCase) -> void:
@@ -173,18 +177,18 @@ func _set_phase(s: GameSession, ph: String) -> void:
 	s.debug.far_site("", ph)
 
 
-func test_wave_two_jobs_come_in_summer(t: TestCase) -> void:
+## M3 piece 3: the jobs come when their places are found, in any season.
+func test_the_other_jobs_come_when_found(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.jobs.add("mend_bridge", "given")
-	s.jobs.known["mend_bridge"]["finished"] = true
-	s.debug.far_bank("bridge")
-	s.clock.season = 0
-	s.jobs.update(true)
-	t.check(not s.jobs.known.has("open_birch_point"), "not in spring")
-	s.clock.season = 1
-	s.jobs.update(true)
-	for id: String in _sites_in_wave(s, 2):
-		t.check(s.jobs.known.has("open_" + id), "%s's job in summer" % id)
+	s.regions.opened["skull_lake_north"] = 0
+	for season in 4:
+		s.clock.season = season
+		for id: String in _sites_in_wave(s, season + 1):
+			s.jobs.update(true)
+			t.check(not s.jobs.known.has("open_" + id), "%s's job waits" % id)
+			s.sites.sites_found[id] = true
+			s.jobs.update(true)
+			t.check(s.jobs.known.has("open_" + id), "%s's job comes when it's found" % id)
 
 
 func test_hemlock_tower_and_the_lake_forecast(t: TestCase) -> void:
@@ -459,20 +463,6 @@ func test_the_teeth_tune(t: TestCase) -> void:
 
 
 # --- wave 4 (0.9.14) ----------------------------------------------------------------------------
-
-func test_wave_four_jobs_come_in_winter(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	s.jobs.add("mend_bridge", "given")
-	s.jobs.known["mend_bridge"]["finished"] = true
-	s.debug.far_bank("bridge")
-	s.clock.season = 2
-	s.jobs.update(true)
-	t.check(not s.jobs.known.has("open_right_eye_island"), "not in autumn")
-	s.clock.season = 3
-	s.jobs.update(true)
-	for id: String in ["right_eye_island", "nose_island"]:
-		t.check(s.jobs.known.has("open_" + id), "%s's job in winter" % id)
-
 
 func test_right_eye_and_its_lighthouse(t: TestCase) -> void:
 	var s := TestCase.new_session()

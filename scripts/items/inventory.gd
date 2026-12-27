@@ -9,6 +9,8 @@ var content: ContentDB
 var slots: Array = []   # each slot is {} (empty) or {"item": id, "count": n}
 ## When set, only these items may be put in (the gift shelf). Empty: anything.
 var only: Dictionary = {}
+## A heavy load (rails, an axle) goes only where this is set: the railcar's bed.
+var takes_heavy: bool = false
 
 
 func _init(c: ContentDB, slot_count: int) -> void:
@@ -71,7 +73,7 @@ func has_all(materials: Dictionary) -> bool:
 
 ## How many of n would fit.
 func room_for(item_id: String) -> int:
-	if not only.is_empty() and not only.has(item_id):
+	if not accepts(item_id):
 		return 0
 	var cap := stack_size(item_id)
 	var room := 0
@@ -85,7 +87,7 @@ func room_for(item_id: String) -> int:
 
 ## Adds up to n items. Returns how many did not fit.
 func add(item_id: String, n: int = 1) -> int:
-	if not only.is_empty() and not only.has(item_id):
+	if not accepts(item_id):
 		return n
 	var cap := stack_size(item_id)
 	var left := n
@@ -218,8 +220,10 @@ func move_slot_to(i: int, other: Inventory) -> void:
 
 
 ## Whether this inventory may hold the item at all (the gift shelf only
-## takes some).
+## takes some, and only the railcar's bed takes a heavy load).
 func accepts(item_id: String) -> bool:
+	if not takes_heavy and bool(content.row("items", item_id).get("heavy", false)):
+		return false
 	return only.is_empty() or only.has(item_id)
 
 

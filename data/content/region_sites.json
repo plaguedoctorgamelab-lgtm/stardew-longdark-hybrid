@@ -528,6 +528,81 @@
    "earn": null,
    "name": "landmark_trestle",
    "_nl": "0.11.82"
+  },
+  {
+   "id": "hemlock_siding",
+   "code": "K1",
+   "spot": [
+    1090,
+    697
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_hemlock_siding",
+   "props": [
+    {
+     "sprite": "obj_freight_shed",
+     "at": [
+      7,
+      0
+     ],
+     "size": [
+      3,
+      1
+     ]
+    }
+   ],
+   "earn": null,
+   "name": "landmark_hemlock_siding",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "handcar_shed",
+   "code": "K2",
+   "spot": [
+    1440,
+    735
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_handcar_shed",
+   "props": [
+    {
+     "sprite": "obj_buffer_stop",
+     "at": [
+      7,
+      -5
+     ],
+     "size": [
+      1,
+      1
+     ]
+    }
+   ],
+   "earn": null,
+   "name": "landmark_handcar_shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "cable_ferry",
+   "code": "K3",
+   "spot": [
+    990,
+    829
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_cable_ferry",
+   "props": [],
+   "earn": null,
+   "name": "landmark_cable_ferry",
+   "_sk": "0.11.84"
   }
  ]
 }

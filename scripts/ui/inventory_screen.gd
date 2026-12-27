@@ -466,6 +466,8 @@ func _drop_on(_at: Vector2, d: Variant, j: int, is_pack: bool) -> void:
 	if to == null:
 		return
 	var from: Inventory = d["inv"]
+	if to == session.backpack and not to.accepts(from.item_at(int(d["i"]))):
+		session.tell(session.content.text("sk_heavy_stays"))
 	from.move_to_slot(int(d["i"]), to, j)
 	refresh()
 

@@ -282,6 +282,8 @@ func _make_park_and_jobs() -> void:
 		if str(sp["where"]) != "outdoor" and not sp.has("furniture") and interiors.has(sp["where"]):
 			(interiors[sp["where"]] as InteriorLayout).furniture.append({"id": id, "kind": "job_spot", "pos": sp["pos"], "size": sp["size"], "sprite": sp["sprite"]})
 	jobs.spots_changed.connect(_refresh_spot_rooms)
+	# A building mended may show a spot, or take one off the line.
+	structures.opened.connect(func(_id: String) -> void: jobs.refresh_spots())
 	_make_town_and_world()
 
 
@@ -351,6 +353,7 @@ func _register_conditions() -> void:
 	c.register("new_game", "session", func(_a: String) -> bool: return true)
 	c.register("never", "session", func(_a: String) -> bool: return false)
 	c.register("site_found", "session", func(a: String) -> bool: return sites.sites_found.has(a))
+	c.register("building_open", "session", func(a: String) -> bool: return structures.is_open(a))
 	c.register("site_open", "session", func(a: String) -> bool: return sites.sites_open.has(a))
 	c.register("site_mapped", "session", func(a: String) -> bool: return map.is_landmark_mapped(str(content.row("sites", a)["landmark"])))
 	c.register("landmark_mapped", "session", func(a: String) -> bool: return map.is_landmark_mapped(a))

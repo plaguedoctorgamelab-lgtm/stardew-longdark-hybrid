@@ -1723,6 +1723,11 @@
    "kinds": [
     "string"
    ]
+  },
+  "heavy": {
+   "kinds": [
+    "bool"
+   ]
   }
  },
  "job_spots": {
@@ -1894,6 +1899,11 @@
     "string"
    ],
    "refers_to": "text"
+  },
+  "by_rail": {
+   "kinds": [
+    "bool"
+   ]
   }
  },
  "job_steps": {
@@ -3203,6 +3213,12 @@
    "kinds": [
     "number"
    ]
+  },
+  "waits_for": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "sites"
   }
  },
  "skills": {

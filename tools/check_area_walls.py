@@ -21,7 +21,8 @@ can (baked solid tiles block; in winter the lake bears weight):
    reached from the meadows; the high water keeps River and Swamp shut.
 8. (0.11.81) From the far bank the Northern Line is not reached, summer or
    winter; the river's summer ford and winter crossing do join the two (the
-   game lays them once both are open). With the Rail Gate open, everything
+   game lays them once both are open). (0.11.84) Nor is Skull Lake South, with
+   the log jam in its creek. With the Rail Gate open, everything
    the Northern Line uses is reached.
 6. (0.11.0) With the fire road open, everything the Hollowpine Woods' jobs
    use is reached: its landmarks, site spots, notice posts and job spots.
@@ -42,7 +43,7 @@ WORLD = os.path.join(ROOT, "data", "world")
 with open(os.path.join(ROOT, "data", "content", "park_regions.json"), encoding="utf-8") as _f:
     AREAS = json.load(_f)["rows"]
 WATER = {"deep_water", "lake", "shallows"}
-SHUT = ["hollowpine_woods", "northern_line", "river_and_swamp"]
+SHUT = ["hollowpine_woods", "northern_line", "river_and_swamp", "skull_lake_south"]
 NEAR = 3
 
 
@@ -134,7 +135,7 @@ def main():
         r = spots[sid]
         return {(r["pos"][0] + dx, r["pos"][1] + dy) for dx in range(r["size"][0]) for dy in range(r["size"][1])}
     gates = {k: tiles(k) for k, r in spots.items() if r.get("blocks")}
-    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water"):
+    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water", "creek_jam"):
         if k not in gates:
             fails.append("the %s does not block" % k)
             gates[k] = set()
@@ -223,6 +224,8 @@ def main():
     for when, seen in (("", far), (" (winter)", far_ice)):
         if "northern_line" in {area(*t) for t in seen}:
             fails.append("the far bank%s: reached the Northern Line over the river" % when)
+        if "skull_lake_south" in {area(*t) for t in seen}:
+            fails.append("the far bank%s: reached Skull Lake South" % when)
     for when, way in (("summer ford", sea["summer_ford"]), ("ice crossing", sea["ice_crossing"])):
         if "northern_line" not in {area(*t) for t in walk(landing, solid, ground, gate, way, cleared)}:
             fails.append("the river's %s does not join its two banks" % when)
@@ -230,7 +233,7 @@ def main():
         r = reach_of(ground, v)
         if k == "upfalls" and not near(far, v, r):
             fails.append("the Upfalls are not reached from the landing in summer")
-        elif area(int(v[0]), int(v[1])).startswith("skull_lake") and not near(far, v, r) and not near(far_ice, v, r):
+        elif area(int(v[0]), int(v[1])) == "skull_lake_north" and not near(far, v, r) and not near(far_ice, v, r):
             fails.append("far bank landmark not reached from the landing: %s" % k)
 
     # No forage or magic place shut in where nobody can stand beside it.

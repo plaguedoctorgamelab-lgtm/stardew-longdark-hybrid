@@ -12811,7 +12811,7 @@
   },
   {
    "id": "cjnote_bears",
-   "text": "The bears at the hot spring chase visitors off. Politely. Firmly. Find out what they want.",
+   "text": "The bears at the hot spring chase visitors off. Politely. Firmly. Find out what they want. They aren't there in winter.",
    "_6b": "0.9.10"
   },
   {
@@ -25538,6 +25538,366 @@
    "id": "nl_ice_thin",
    "text": "The ice is thin along this bank. You can hear the river going by under it. It won't hold you.",
    "_nl": "0.11.83"
+  },
+  {
+   "id": "landmark_hemlock_siding",
+   "text": "Hemlock Siding",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_hint_hemlock_siding",
+   "text": "A roof by the line?",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_handcar_shed",
+   "text": "The Handcar Shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_hint_handcar_shed",
+   "text": "The line's end?",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_cable_ferry",
+   "text": "The Cable Ferry",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_hint_cable_ferry",
+   "text": "A cable?",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_level_crossing",
+   "text": "mend the crossing",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_level_crossing",
+   "text": "The rails meet again under a neat bed of planks. The trail goes over, and the line goes through.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_siding_crate",
+   "text": "open the crate",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_siding_crate",
+   "text": "A lamp, a stool and a rug, folded in newspaper. The stationmaster meant to come back for them.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_load_rails",
+   "text": "load the rails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_load_rails",
+   "text": "You lever the rails across, one at a time. The flatbed settles on its springs.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_load_wheels",
+   "text": "load the wheels",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_load_wheels",
+   "text": "The wheels roll up a plank and onto the flatbed. They were made to go somewhere.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_load_jack",
+   "text": "load the jack",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_load_jack",
+   "text": "It takes both arms, one knee and some language. The jack is aboard.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_shed_unload",
+   "text": "unload the railcar",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_shed_unload",
+   "text": "Rails, wheels and jack, all in the right place at last. The old shed looks like it remembers what it was for.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_shed_roof",
+   "text": "mend the shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_shed_roof",
+   "text": "The roof is tight and the doors swing. From here on the railcar gets its grease, and it runs like it.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_ferry_rig",
+   "text": "rig the ferry",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_ferry_rig",
+   "text": "The winch bites, the cable lifts out of the water, dripping, and pulls tight from bank to bank.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_verb_ferry_raft",
+   "text": "build the deck",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "fb_done_ferry_raft",
+   "text": "The deck floats level. Pull on the cable, and the far bank comes to you.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_ferry_winch",
+   "text": "Ferry winch",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_ferry_winch",
+   "text": "A hand winch from the old boathouse. Slow, patient and very strong.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_cable_drum",
+   "text": "Drum of cable",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_cable_drum",
+   "text": "Steel cable that once held a tower up in the wind. There is plenty left.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_ferry_timbers",
+   "text": "Deck timbers",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_ferry_timbers",
+   "text": "Long square timbers, cut for the railway and never laid.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_iron_runners",
+   "text": "Iron runners",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_iron_runners",
+   "text": "Two iron runners with grooved wheels. They ride along a cable.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_load_rails",
+   "text": "Bundle of rails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_load_rails",
+   "text": "Six short rails, strapped together. No backpack was ever built for this.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_load_wheels",
+   "text": "Wheels and axles",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_load_wheels",
+   "text": "Two sets of wheels, still on their axles. They only want to roll.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_load_jack",
+   "text": "Railway jack",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "item_desc_load_jack",
+   "text": "It can lift a wagon. Nobody can lift it.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_repair_hemlock_siding",
+   "text": "Repair the station house with the hammer",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_crossing_hemlock_siding",
+   "text": "Mend the line where the trail crosses it, to the west, with the hammer: 4 planks, 4 nails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_furnish_hemlock_siding",
+   "text": "Make it a home: put three pieces of furniture in it. There are some in the crate by the freight shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_load_handcar_shed",
+   "text": "Load the railcar: rails at Hollowpine Halt, wheels at the Ridge Cutting, a jack at Hemlock Siding. Stop beside each and press X",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_unload_handcar_shed",
+   "text": "Bring the railcar to the shed and unload it: press X",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_roof_handcar_shed",
+   "text": "Mend the shed with the hammer: 8 planks, 8 nails, 2 roofing",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_rig_cable_ferry",
+   "text": "Rig the ferry with the hammer: a winch, a drum of cable, deck timbers and iron runners",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_raft_cable_ferry",
+   "text": "Build its deck with the hammer: 8 planks, 8 nails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_ferry_waits",
+   "text": "A rusted post, and a cable that goes down into the water and doesn't come up. It would take more than you have to put this right.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_creek_jam",
+   "text": "A log jam, as high as a house. The creek gets through. Nothing else does, not from this side.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_too_heavy",
+   "text": "Far too heavy to carry. Bring the railcar alongside.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_heavy_stays",
+   "text": "That stays on the flatbed. Nobody could carry it.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_no_room",
+   "text": "There's no room on the flatbed. Take something off it first.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_ferry_over",
+   "text": "You pull on the cable, hand over hand, and the far bank comes to you.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "sk_south_shut",
+   "text": "The way south of the lake is shut now, so you've come back to the station.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "hint_x_ferry",
+   "text": "Cross",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "repair_step_floor",
+   "text": "Floor",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jt_kind_furnish",
+   "text": "Furnish it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jn_open_hemlock_siding",
+   "text": "Open Hemlock Siding",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jnote_open_hemlock_siding",
+   "text": "A notice on a post, in the last ranger's hand: \"Trains used to wait here for other trains. The stationmaster had rooms upstairs, with a view of the lake. The house is sound, under all that. Mend it and put a chair in it, and you have a second home out here. The line west wants mending too, where the trail goes over it. Do both and the railcar comes to your door.\"",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_map_hemlock_siding",
+   "text": "Map it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_join_hemlock_siding",
+   "text": "Join it to the park's trails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_sign_hemlock_siding",
+   "text": "Put up a sign naming it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jn_open_handcar_shed",
+   "text": "Open the Handcar Shed",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jnote_open_handcar_shed",
+   "text": "A notice on a post: \"END OF THE LINE. All railcars to be greased here before going back. Stores wanted: rails, wheels, one jack. Will come up by the next train.\" There is no date on it.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_map_handcar_shed",
+   "text": "Map it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_join_handcar_shed",
+   "text": "Join it to the park's trails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_sign_handcar_shed",
+   "text": "Put up a sign naming it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jn_open_cable_ferry",
+   "text": "Open the Cable Ferry",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "jnote_open_cable_ferry",
+   "text": "There was a ferry here once, a raft on a cable, and the south shore was a few minutes away. It needs a winch to pull with, cable to hold it, timbers for the deck and iron runners to ride on. Put it back, and nobody has to walk round the lake again.",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_map_cable_ferry",
+   "text": "Map it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_join_cable_ferry",
+   "text": "Join it to the park's trails",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "js_sign_cable_ferry",
+   "text": "Put up a sign naming it",
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "structure_hemlock_siding",
+   "text": "Hemlock Siding",
+   "_sk": "0.11.84"
   }
  ]
 }

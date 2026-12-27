@@ -575,6 +575,54 @@
    "_nl": "0.11.82"
   },
   {
+   "id": "hemlock_siding",
+   "name": "landmark_hemlock_siding",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_hemlock_siding",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 20,
+    "rumor": true
+   },
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "handcar_shed",
+   "name": "landmark_handcar_shed",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_handcar_shed",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 20,
+    "rumor": true
+   },
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "cable_ferry",
+   "name": "landmark_cable_ferry",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_cable_ferry",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 16,
+    "rumor": true
+   },
+   "_sk": "0.11.84"
+  },
+  {
    "id": "cave_door",
    "name": "landmark_cave_door",
    "kind": "site",

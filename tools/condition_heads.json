@@ -5,6 +5,7 @@
   "new_game": "session",
   "never": "session",
   "site_found": "session: a site found (its sign seen)",
+  "building_open": "session: a building mended (arg: structure id)",
   "site_open": "session: a site opened",
   "site_mapped": "session: a site's landmark mapped (arg: site id)",
   "landmark_mapped": "session: a landmark mapped (arg: landmark id)",

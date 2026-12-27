@@ -11,7 +11,7 @@ extends RefCounted
 
 const KINDS := ["find_thing", "find", "clear", "deliver", "named", "place", "clean", "meet", "survey",
 		"go_to", "repair", "dig", "join_trail", "map", "open", "sign", "pick_up", "read", "pack",
-		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep"]
+		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep", "furnish"]
 
 var bot: Bot
 var s: GameSession
@@ -41,7 +41,12 @@ func work(k: String, i: int) -> bool:
 	# Something to find that's in the station's shelf or chest: take it.
 	if kind == "find_thing" and _fetch(str(stp["item"]), 1):
 		return true
+	for sp: String in (stp.get("spots", []) as Array) + ([stp["spot"]] if stp.has("spot") else []):
+		if bool(s.jobs.spot_row(sp).get("by_rail", false)) and not s.jobs.spots_done.has(sp):
+			return _by_rail(k, i, sp)
 	match kind:
+		"furnish":
+			return _furnish(k, i, str(stp["structure"]))
 		"find":
 			return _find(k, i, stp)
 		"map", "open":
@@ -94,6 +99,54 @@ func work(k: String, i: int) -> bool:
 		"settle":
 			return _settle(k, i, stp)
 	return bot.fail("no solver for step kind '%s'" % kind)
+
+
+## A heavy load: the railcar driven alongside, then X at the spot.
+func _by_rail(k: String, i: int, spot: String) -> bool:
+	var at := s.jobs.spot_pos(spot)
+	if not s.vehicles.railcar_near(at):
+		if s.place.riding != "railcar":
+			if not bot.go_near("park", s.vehicles.railcar_pos, "the railcar"):
+				return false
+			bot.hold_nothing()
+			face(s.vehicles.railcar_pos)
+			bot.x("the railcar")
+			bot.d.choose("ride")
+		if s.place.riding != "railcar":
+			bot.act("couldn't get on the railcar: " + bot._last_message())
+			return true
+		if not bot.walk_to(at, s.tuning.num("skull_lake_north.load_reach_tiles") - 0.7, "by rail to " + spot):
+			return false
+		bot.x("off the railcar")
+	if not bot.go_near("park", at, k):
+		return false
+	bot.hold_nothing()
+	face(at)
+	bot.x(spot)
+	bot.d.close_all()
+	bot.act("%s: %s" % [spot, bot._last_message()])
+	if s.jobs.spots_done.has(spot):
+		tries.erase("%s#%d" % [k, i])
+	return true
+
+
+## A house made a home: the crate opened, then each piece put down in it.
+func _furnish(k: String, i: int, id: String) -> bool:
+	if s.jobs.spot_open("siding_crate"):
+		return _x_at(k, i, s.jobs.spot_pos("siding_crate")) if bot.space() == "park" else bot.go("park", s.jobs.spot_pos("siding_crate"), 1.5, k)
+	var home: Home = s.shelter_homes[id]
+	var lay: InteriorLayout = s.interiors[id]
+	for slot in s.backpack.size():
+		var item := s.backpack.item_at(slot)
+		if not s.content.has("furniture", item):
+			continue
+		var had := home.placed.size()
+		for y in range(3, 9):
+			for x in range(1, 11):
+				if home.placed.size() == had and not lay.is_solid(Vector2i(x, y)) and not lay.doors.has(Vector2i(x, y)) and bot.ok():
+					if bot.go("inside:" + id, Vector2(x + 0.5, y + 0.5), 0.3, "a place for the " + item) and bot.hold(item):
+						bot.c("put down the " + item)
+	return true
 
 
 var not_today := {}   # job -> day it can't go further
@@ -262,13 +315,20 @@ func follow_map() -> bool:
 		var lm := str(h.get("id", ""))
 		for r: Dictionary in s.content.rows("sites"):
 			var id := str(r["id"])
-			if str(r["landmark"]) != lm or s.sites.sites_found.has(id) or int(_sought.get(lm, -1)) == today:
+			if str(r["landmark"]) != lm or not _on_the_way(id) or s.sites.sites_found.has(id) or int(_sought.get(lm, -1)) == today:
 				continue
 			_sought[lm] = today
 			bot.act("the map hints at %s" % lm)
 			_search(h["center"], float(h.get("radius", 4.0)), lm, func() -> bool: return s.sites.sites_found.has(id))
 			return true
 	return false
+
+
+## Whether the bot looks for a site: over the river, only the main way's.
+func _on_the_way(id: String) -> bool:
+	if s.regions.region_at(s.sites.site_pos(id)) != "skull_lake_north":
+		return true
+	return GoldenPath.FAR_WAY.has("open_" + id) or id == "river_landing"
 
 
 ## A site's map and opening: X at its building's door, or at its marker
@@ -574,7 +634,10 @@ func _deliver(k: String, i: int, stp: Dictionary) -> bool:
 	var chest := str(stp.get("chest", ""))
 	for it: String in items:
 		if s.backpack.count(it) < 1 and not _fetch(it, int(items[it])):
-			return bot.fail("%s step %d needs %d %s and there's none to get" % [k, i, int(items[it]), it])
+			# Out of season, say: tried again tomorrow, as a player would.
+			bot.act("%s step %d needs %d %s and there's none to get" % [k, i, int(items[it]), it])
+			not_today[k] = s.clock.absolute_day()
+			return bot.ok()
 	var building := chest
 	var store := chest
 	if chest.begins_with("ranger_station"):

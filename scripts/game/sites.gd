@@ -361,6 +361,10 @@ func _trail_reach_from(a: Vector2i) -> Dictionary:
 			if not best.has(n) or int(best[n]) > r:
 				best[n] = r
 				queue.append([n, r])
+		var over := g.vehicles.ferry_over(t)
+		if over.x >= 0 and not best.has(over):
+			best[over] = 0
+			queue.append([over, 0])
 	return best
 
 

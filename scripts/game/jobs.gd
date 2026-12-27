@@ -633,6 +633,9 @@ func work_spot(id: String) -> String:
 	if r.has("waits") and not g.conditions.test(str(r["waits"])):
 		g.tell(_t(str(r["waits_text"])))
 		return ""
+	if bool(r.get("by_rail", false)) and g.vehicles.rail_refusal(id, r.get("gives", {})) != "":
+		g.tell(g.vehicles.rail_refusal(id, r.get("gives", {})))
+		return ""
 	var needs: Dictionary = r.get("needs", {})
 	# Say everything it takes and what's short, not just the first thing
 	# missing (tracker #69: the sawmill took its things without a word).
@@ -665,7 +668,7 @@ func work_spot(id: String) -> String:
 	if r.has("hits"):
 		s().facts.put("hits:" + id, int(r["hits"]))
 	var gives: Dictionary = r.get("gives", {})
-	var into: Inventory = g.structures.chests.get(str(r.get("gives_to", "")), null)
+	var into: Inventory = g.regions.railcar_bed if str(r.get("gives_to", "")) == "railcar" else g.structures.chests.get(str(r.get("gives_to", "")), null)
 	for it: String in gives:
 		if into != null:
 			into.add(it, int(gives[it]))

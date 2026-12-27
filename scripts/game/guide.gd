@@ -83,6 +83,8 @@ func _x_thing() -> String:
 	var cr := s.creatures.in_reach(s.place.park_pos(), reach)
 	if str(cr.get("what", "")) == "stone" and not (s.creatures._stone_idle() and s.park_work.pickup_in_reach()):
 		return _t("hint_x_badger_stone" if s.creatures._stone_idle() else "hint_x_badger_offer")
+	if s.place.riding == "" and s.vehicles.in_reach(s.place.park_pos(), reach) == "" and s.vehicles.ferry_bank(s.place.park_pos(), reach) >= 0:
+		return _t("hint_x_ferry")
 	var js := s.jobs.spot_in_reach("x", s.place.park_pos(), reach)
 	if js != "":
 		return _t(str(s.jobs.spot_row(js)["verb"]))

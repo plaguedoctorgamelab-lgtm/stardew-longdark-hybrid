@@ -49,7 +49,7 @@ func interact() -> void:
 func _register_interacts() -> void:
 	var r := g.interacts
 	r.add("porch", "people", _ix_porch)   # Phase 7c: something left on the porch
-	r.add("vehicle", "vehicles", _ix_vehicle)   # Phase 6a: out of the canoe or cart, or into one; the toll box
+	r.add("vehicle", "vehicles", _ix_vehicle)   # Phase 6a: out of the canoe or cart, or into one; the toll box; the ferry
 	r.add("crate", "park", _ix_crate)   # Site Jobs Rework: a site's supply crate
 	r.add_at("year", "year", g.year.interact, false)   # Phase 6c: pages, the signal lamp, a wisp lantern, the badgers
 	r.add("mailbox", "favors", _ix_mailbox)
@@ -106,6 +106,10 @@ func _ix_vehicle(p: Dictionary) -> bool:
 		return true
 	if Vector2(p["pos"]).distance_to(g.vehicles.toll_box_pos()) <= float(p["reach"]) + 0.5:
 		g.tell(g.vehicles.pay_toll())
+		return true
+	var bank := g.vehicles.ferry_bank(p["pos"], p["reach"])
+	if bank >= 0:
+		g.tell(g.vehicles.cross_ferry(bank))
 		return true
 	return false
 
@@ -886,6 +890,9 @@ func take_pending_site() -> String:
 ## One slot of a chest into the pack, or as much as fits.
 func take_from_store(store: Inventory, i: int) -> void:
 	var before := int(store.slot(i).get("count", 0))
+	if before > 0 and not g.backpack.accepts(store.item_at(i)):
+		g.tell(content.text("sk_heavy_stays"))
+		return
 	store.move_slot_to(i, g.backpack)
 	if before > 0 and int(store.slot(i).get("count", 0)) == before:
 		g.tell(content.text("msg_backpack_full"))

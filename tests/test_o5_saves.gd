@@ -351,7 +351,8 @@ func test_the_step_reads_the_bridge_and_the_rail_gate(t: TestCase) -> void:
 		var s := TestCase.new_session()
 		s.from_dict(d)
 		t.equal(s.regions.is_open("skull_lake_north"), spot == "bridge_mend", "%s: Skull Lake North" % spot)
-		t.equal(s.surveys.hint_known("dusk_river_landing"), spot == "rail_gate", "%s: the hint beyond" % spot)
+		# Over the bridge it's the region's first place, shown since version 7.
+		t.check(s.surveys.hint_known("dusk_river_landing"), "%s: the hint beyond" % spot)
 		if spot == "bridge_mend":
 			s.jobs.add("mend_bridge", "given")
 			s.jobs.update(true)

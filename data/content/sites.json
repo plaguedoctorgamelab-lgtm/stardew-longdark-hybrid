@@ -533,6 +533,71 @@
    ],
    "waits": "job_active:open_trestle or job_done:open_trestle",
    "_nl": "0.11.82"
+  },
+  {
+   "id": "hemlock_siding",
+   "name": "landmark_hemlock_siding",
+   "structure": "hemlock_siding",
+   "landmark": "hemlock_siding",
+   "spot": [
+    1090,
+    697
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_north",
+   "code": "K1",
+   "repair_spots": [
+    "level_crossing"
+   ],
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "handcar_shed",
+   "name": "landmark_handcar_shed",
+   "structure": "",
+   "landmark": "handcar_shed",
+   "spot": [
+    1440,
+    735
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_north",
+   "code": "K2",
+   "repair_spots": [
+    "shed_unload",
+    "shed_roof"
+   ],
+   "_sk": "0.11.84"
+  },
+  {
+   "id": "cable_ferry",
+   "name": "landmark_cable_ferry",
+   "structure": "",
+   "landmark": "cable_ferry",
+   "spot": [
+    990,
+    829
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_north",
+   "code": "K3",
+   "repair_spots": [
+    "ferry_rig",
+    "ferry_raft"
+   ],
+   "waits": "job_active:open_cable_ferry or job_done:open_cable_ferry",
+   "waits_for": [
+    "river_landing",
+    "beaver_ponds",
+    "hollow_giant",
+    "hemlock_siding",
+    "hemlock_tower",
+    "handcar_shed"
+   ],
+   "_sk": "0.11.84"
   }
  ]
 }

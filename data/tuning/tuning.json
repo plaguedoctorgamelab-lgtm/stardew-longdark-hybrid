@@ -2234,5 +2234,11 @@
     "crate_slots": 24,
     "crew_nudge_litter": 25,
     "crew_nudge_days": 3
+  },
+  "skull_lake_north": {
+    "_note": "M3 piece 3 (scripts/game/vehicles.gd). ferry_minutes: one pull across. load_reach_tiles: how near the railcar must stand to load, unload or build from its bed. greased_speed: how many times faster it runs once the shed is open.",
+    "ferry_minutes": 10,
+    "load_reach_tiles": 6.0,
+    "greased_speed": 1.33
   }
 }
