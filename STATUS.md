@@ -43,7 +43,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 - **Play 0.11.84** when you like: Skull Lake North, over the river from the Northern Line. Your game from 0.11.83 opens in it. What to look at is below, under "Last check build".
 - **Your play days for the Northern Line:** you're testing it, and they follow (Mark, 26 Dec). No number changes until then.
-- **One question, in the 27 Dec email:** leave Skull Lake North's numbers alone until you've played it? The test player took 31 days, against about three weeks. Suggested: yes.
+- **The Skull Lake South spec** (`docs/Skull Lake South Spec.md`), for you to approve: 5 lab days, and three questions with suggested answers. Nothing is built.
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
 - **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
@@ -103,7 +103,7 @@ Each piece is specced and estimated again before it starts; the lab stops and as
 | 1 | The Hollowpine Woods | The map leads from each place to the next, and the last place waits for the other four | 2.5 lab days (ask at 3.75) | done: built in 0.11.79 and 0.11.80, 26 Dec; the test player played it from a new game twice without a stop; Mark to play |
 | 2 | The Northern Line | Its spec, its 6 sites, its lookouts and borders | 5 lab days (ask at 7.5) | now: built in 0.11.81 to 0.11.83, 26 Dec (`docs/Northern Line Spec.md`); Mark to play. An art request for its places follows his play |
 | 3 | Skull Lake North | Its 15 sites put in an order that leads you on, and 3 new ones | 4.5 lab days (ask at 6.75); the plan said 4 | now: built in 0.11.84, 27 Dec (`docs/Skull Lake North Spec.md`); Mark to play. An art request for its new places follows his play |
-| 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
+| 4 | Skull Lake South | Its spec, its own way in, and 6 sites | 5 lab days (ask at 7.5); the plan said 4.5 | later: specced 27 Dec (`docs/Skull Lake South Spec.md`), for Mark to approve |
 | 5 | River and Swamp | Its spec, its own way in, and 6 sites | 4.5 lab days (ask at 6.75) | later |
 | 6 | Tools and keys | The tool belt (#192), and fewer keys to learn | 2 lab days (ask at 3) | later |
 | 7 | A whole year, checked | The test player plays from day 1 to the last day of winter, and the code is checked against the system map. With a table of the day each region opens (Mark, 26 Dec) | 2.5 lab days (ask at 3.75) | later |
@@ -126,8 +126,8 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 
 ## Now and next
 
-- **Now:** Skull Lake North (M3 piece 3) is built, and 0.11.84 is with Mark to play. He is still playing the Northern Line, and his days follow. The friends' build (0.11.78.2) is ready to send after the holidays.
-- **Next:** Mark's notes on the Northern Line, then the art request for its places. Then the spec for Skull Lake South (M3 piece 4). After the holidays, friends play spring for two weeks, then one round of fixes.
+- **Now:** Skull Lake North (M3 piece 3) is built, and 0.11.84 is with Mark to play. He is still playing the Northern Line, and his days follow. The friends' build (0.11.78.2) is ready to send after the holidays. The test player has learned to light a fire when it's cold (Mark, 27 Dec). It is replaying spring, the Northern Line and Skull Lake North in two games, for fairer day counts. Skull Lake North's numbers stay as they are until Mark has played it (Mark, 27 Dec).
+- **Next:** Mark's notes on the Northern Line, then the art request for its places. Then build Skull Lake South (M3 piece 4), once Mark approves its spec. After the holidays, friends play spring for two weeks, then one round of fixes.
 - **Done:** M3 piece 1 of 7 (26 Dec), estimated at 2.5 lab days (ask at 3.75): `docs/M3 Feature Complete.md`.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
