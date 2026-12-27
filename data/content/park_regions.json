@@ -333,7 +333,7 @@
     1260
    ],
    "emblem": "",
-   "opens_when": "never",
+   "opens_when": "spot_done:creek_jam or spot_done:river_boom",
    "walled": true,
    "open_line": "rg_region_open",
    "hints": []

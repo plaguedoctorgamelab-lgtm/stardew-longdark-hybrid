@@ -540,6 +540,8 @@ func spot_pos(id: String) -> Vector2:
 	if str(r["where"]) != "outdoor":
 		return s().door_front(r["where"])
 	var p: Variant = r.get("pos", [0, 0])
+	if r.has("pos_before") and not s().conditions.test(str(r["pos_before"]["until"])):
+		p = r["pos_before"]["pos"]
 	if p is String:
 		var parts := (p as String).split(":")
 		return _point(parts[1], int(parts[2]))
@@ -609,7 +611,7 @@ func spot_in_reach(action: String, pos: Vector2, reach: float) -> String:
 		var r: Dictionary = _spots[id]
 		if str(r["where"]) != "outdoor" or str(r.get("action", "")) != action or not spot_open(id):
 			continue
-		var d := pos.distance_to(spot_pos(id))
+		var d := pos.distance_to(s().regions._nearest_on(id, pos) if r.has("along") else spot_pos(id))
 		if d <= best_d:
 			best_d = d
 			best = id

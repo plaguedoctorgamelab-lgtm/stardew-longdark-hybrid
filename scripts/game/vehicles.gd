@@ -3,7 +3,8 @@ extends RefCounted
 ## Phase 6a (Phase 6 Spec, sections 1 to 3): the far bank's ways and
 ## seasons.
 ##
-## - The canoe, built at Dusk River Landing. It goes on any open water from
+## - The canoe, built at Dusk River Landing, or by the old bridge before that
+##   is open. It goes on any open water from
 ##   spring to autumn: fast downstream on the river, slow upstream, and not
 ##   upstream at all in the spring melt.
 ## - The cart, found broken at the Old Logging Camp and mended. It drives
@@ -399,7 +400,7 @@ func leave() -> String:
 			break
 	if best == Vector2.INF:
 		return content.text("fb_no_room_out")
-	if g.place.riding == "canoe" and g.regions.is_shut(best):
+	if g.place.riding == "canoe" and (g.regions.is_shut(best) or g.regions.over_the_river(best)):
 		return content.text("fb_shut_bank")
 	var was := g.place.riding
 	if was == "canoe":
@@ -428,7 +429,7 @@ func off_the_line() -> void:
 func blocks(t: Vector2i) -> bool:
 	var g := s()
 	if g.place.riding == "canoe":
-		return not is_water(t) and not _over_water.has(t)
+		return g.world.is_blocked(t) or not is_water(t) and not _over_water.has(t)
 	if g.place.riding == "cart":
 		return g.world.is_solid(t) or not is_cart_trail(t)
 	if g.place.riding == "railcar":
@@ -474,6 +475,9 @@ func speed(dir: Vector2) -> float:
 func place_new() -> void:
 	if has_canoe() and canoe_pos == Vector2.INF:
 		canoe_pos = _point("canoe_put_in")
+		if not s().sites.sites_open.has("river_landing"):   # built by the old bridge, on the near bank
+			var near: Array = tuning.value("far_bank.canoe_near_put_in")
+			canoe_pos = Vector2(float(near[0]) + 0.5, float(near[1]) + 0.5)
 	if has_cart() and cart_pos == Vector2.INF:
 		cart_pos = _point("cart")
 	if has_railcar() and railcar_pos == Vector2.INF:

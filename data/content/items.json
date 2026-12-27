@@ -3750,6 +3750,14 @@
    "stack": 10,
    "icon": "item_salvage_timber",
    "_nl": "0.11.82"
+  },
+  {
+   "id": "log_pole",
+   "name": "item_log_pole",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_log_pole",
+   "_ss": "0.11.87"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

@@ -135,7 +135,7 @@ def main():
         r = spots[sid]
         return {(r["pos"][0] + dx, r["pos"][1] + dy) for dx in range(r["size"][0]) for dy in range(r["size"][1])}
     gates = {k: tiles(k) for k, r in spots.items() if r.get("blocks")}
-    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water", "creek_jam"):
+    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water", "creek_jam", "river_boom"):
         if k not in gates:
             fails.append("the %s does not block" % k)
             gates[k] = set()

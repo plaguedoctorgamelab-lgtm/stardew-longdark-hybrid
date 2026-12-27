@@ -97,6 +97,9 @@ func _ix_pet_along(p: Dictionary) -> bool:
 
 func _ix_vehicle(p: Dictionary) -> bool:
 	if g.place.riding != "":
+		# The chain of logs is worked from the canoe: there's no bank to stand on.
+		if g.place.riding == "canoe" and g.jobs.spot_row(g.jobs.spot_in_reach("x", p["pos"], p["reach"])).has("along") and _ix_job_spot(p):
+			return true
 		g.tell(g.vehicles.leave())
 		return true
 	var vk := g.vehicles.in_reach(p["pos"], p["reach"])

@@ -11365,7 +11365,7 @@
   },
   {
    "id": "jnote_build_canoe",
-   "text": "The last ranger left plans pinned in the boathouse: a canvas canoe, planks for the ribs, rope to lash it. \"Six planks, two rope, one afternoon.\"",
+   "text": "The last ranger's plans for a canvas canoe: planks for the ribs, rope to lash it. \"Six planks, two rope, one afternoon. Build it by the old bridge, where the bank is low.\"",
    "_6a": "0.9.0"
   },
   {
@@ -25791,7 +25791,7 @@
   },
   {
    "id": "sk_creek_jam",
-   "text": "A log jam, as high as a house. The creek gets through. Nothing else does, not from this side.",
+   "text": "A log jam, as high as a house. The creek gets through. Nothing else does. One log near the bottom holds the rest. You'd want a long pole with a hook.",
    "_sk": "0.11.84"
   },
   {
@@ -25913,6 +25913,91 @@
    "id": "structure_hemlock_siding",
    "text": "Hemlock Siding",
    "_sk": "0.11.84"
+  },
+  {
+   "id": "landmark_outlet_ford",
+   "text": "Outlet Creek Ford",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_hint_outlet_ford",
+   "text": "Shallow water?",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_barrens",
+   "text": "Blueberry Barrens",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_hint_barrens",
+   "text": "Bare hill?",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_south_ridge_tower",
+   "text": "South Ridge Fire Tower",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_hint_south_ridge_tower",
+   "text": "Tower?",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_trailhead",
+   "text": "Back-Country Trailhead",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_hint_trailhead",
+   "text": "A post?",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_suspension_bridge",
+   "text": "Swamp Edge Suspension Bridge",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "landmark_hint_suspension_bridge",
+   "text": "Cables?",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "item_log_pole",
+   "text": "Hooked pole",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "item_desc_log_pole",
+   "text": "Twelve feet of ash with an iron hook on the end, for moving logs from a safe way off.",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "ss_verb_creek_jam",
+   "text": "Work the key log loose",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "ss_done_creek_jam",
+   "text": "You hook the key log and lean. For a while nothing happens. Then everything does. When the noise stops, there's a creek going south, and the pole has gone with it.",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "ss_river_boom",
+   "text": "Logs chained end to end, right across the river. They've been here so long there are ferns on them. The hook on the chain is out of reach. You'd want a long pole.",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "ss_verb_river_boom",
+   "text": "Unhook the chain of logs",
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "ss_done_river_boom",
+   "text": "You reach out from the canoe and lift the hook. The chain slides under. The logs turn with the current, one after another, and go off down the river in a line. One of them takes your pole.",
+   "_ss": "0.11.87"
   }
  ]
 }

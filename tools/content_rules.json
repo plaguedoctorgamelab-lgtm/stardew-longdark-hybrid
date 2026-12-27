@@ -1731,6 +1731,16 @@
   }
  },
  "job_spots": {
+  "along": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "pos_before": {
+   "kinds": [
+    "object"
+   ]
+  },
   "action": {
    "kinds": [
     "string"

@@ -518,6 +518,7 @@ def bake_later(R, cfg, otypes, r1_rect):
     rock along a line, never over the railway; keep_x leaves a way through (a
     creek, closed by a job spot in the game). heaps: an object on named tiles.
     crossings: a gap over water, laid once its spot in the game is built.
+    deepen: a creek made too deep to wade, in a box of tiles.
     rejoins: a trail that cuts the railway, laid as rails the same way.
     landings: named pairs of points the game reads (a ferry's two banks).
     sites, site_trails and roads are as in bake(). Returns the tiles touched."""
@@ -553,6 +554,11 @@ def bake_later(R, cfg, otypes, r1_rect):
                 lay(t, "shallows" if out > -1.5 and dy > 0 else "deep_water")
             elif out <= face + noise.at(*t) and dy <= pool["open_from"]:
                 lay(t, "rock")
+    for deep in cfg.get("deepen", []):
+        for y in range(deep["y"][0], deep["y"][1] + 1):
+            for x in range(deep["x"][0], deep["x"][1] + 1):
+                if R.ground[y][x] == "shallows":
+                    lay((x, y), "deep_water")
     for ridge in cfg.get("ridges", []):
         for (px, py) in bw.resample(bw.catmull_rom([tuple(p) for p in ridge["points"]]), 0.5):
             for t in disc(px, py, ridge["radius"] + ridge["wobble"] * noise.at(int(px), int(py))):
@@ -578,7 +584,7 @@ def bake_later(R, cfg, otypes, r1_rect):
             for x in range(c["x"][0], c["x"][1] + 1):
                 if R.ground[y][x] not in ("deep_water", "shallows"):
                     lay((x, y), "gravel")
-                gap.append([x, y, "railbed" if y == c["rail"] else "boards"])
+                gap.append([x, y, "railbed" if y == c.get("rail") else "boards"])
         R.extra[name] = gap
     for name, c in cfg.get("rejoins", {}).items():
         (ax, ay), (bx, by) = c["from"], c["to"]

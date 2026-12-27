@@ -1096,7 +1096,7 @@
    "name": "jn_build_canoe",
    "note": "jnote_build_canoe",
    "size": "small",
-   "appears": "site_open:river_landing",
+   "appears": "site_open:river_landing or region_open:northern_line",
    "steps": [
     {
      "kind": "pack",
@@ -1124,7 +1124,8 @@
     }
    ],
    "season": "until_done",
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "_ss": "0.11.87"
   },
   {
    "id": "open_logging_camp",
@@ -3272,7 +3273,8 @@
     {
      "kind": "things",
      "items": {
-      "dressed_stone": 1
+      "dressed_stone": 1,
+      "log_pole": 1
      }
     },
     {
@@ -3290,7 +3292,8 @@
     "hammer"
    ],
    "region": "northern_line",
-   "_nl": "0.11.82"
+   "_nl": "0.11.82",
+   "_ss": "0.11.87"
   },
   {
    "id": "open_last_signal",

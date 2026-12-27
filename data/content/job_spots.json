@@ -296,7 +296,7 @@
    ],
    "sprite": "item_canoe_kit",
    "sprite_done": "",
-   "shows": "site_open:river_landing",
+   "shows": "site_open:river_landing or region_open:northern_line",
    "action": "x",
    "needs": {
     "planks": 6,
@@ -305,7 +305,15 @@
    "verb": "fb_verb_build_canoe",
    "done_text": "fb_canoe_built",
    "minutes": 120,
-   "_6a": "0.9.0"
+   "_6a": "0.9.0",
+   "pos_before": {
+    "until": "site_open:river_landing",
+    "pos": [
+     865,
+     820
+    ]
+   },
+   "_ss": "0.11.87"
   },
   {
    "id": "sawmill",
@@ -1795,12 +1803,20 @@
     3
    ],
    "sprite": "obj_creek_jam",
-   "action": "",
-   "needs": {},
+   "action": "x",
+   "needs": {
+    "log_pole": 1
+   },
    "shows": "not:region_open:skull_lake_south",
    "shut": "sk_creek_jam",
    "blocks": true,
-   "_sk": "0.11.84"
+   "_sk": "0.11.84",
+   "sprite_done": "",
+   "verb": "ss_verb_creek_jam",
+   "done_text": "ss_done_creek_jam",
+   "minutes": 90,
+   "along": true,
+   "_ss": "0.11.87"
   },
   {
    "id": "line_pine",
@@ -1886,6 +1902,32 @@
    "done_text": "fb_done_kiln_burn_open",
    "minutes": 15,
    "_sj": "0.11.3"
+  },
+  {
+   "id": "river_boom",
+   "where": "outdoor",
+   "pos": [
+    902,
+    1044
+   ],
+   "size": [
+    20,
+    1
+   ],
+   "sprite": "obj_river_boom",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {
+    "log_pole": 1
+   },
+   "shows": "not:region_open:skull_lake_south",
+   "shut": "ss_river_boom",
+   "blocks": true,
+   "along": true,
+   "verb": "ss_verb_river_boom",
+   "done_text": "ss_done_river_boom",
+   "minutes": 60,
+   "_ss": "0.11.87"
   }
  ]
 }

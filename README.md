@@ -162,6 +162,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.87 (27 December 2026): the land south of the lake, and two ways in
+
+- **Skull Lake South, steps 1 and 2 of 6 (M3 piece 4).** Its clearings, old trails and river landing are laid, and its creek is too deep to wade but for one place. Nothing moved in the regions already open. Its places can't be opened yet.
+- **Two ways in:** down the river past a chain of logs, or down the creek past the log jam. A hooked pole from the Northern Line's heavy work opens either one, and a game that has done that work finds the pole in the station chest.
+- **The canoe can be built sooner:** by the old bridge, once the Northern Line is open. It can't land where a region is still shut.
+
 ### 0.11.86 (27 December 2026): the sites are spread more evenly
 
 - **Four places moved (Mark, 27 December).** Skull Lake North had 19 of the park's 50 sites. Two of its optional places now stand in Skull Lake South and two in River and Swamp, which are both still to open: 15, 8 and 8 with the ones planned. Their creatures, jobs and rewards went with them. The seven on the main way and the three on the lake didn't move, and neither did anything else in the park.

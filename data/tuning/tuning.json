@@ -1449,6 +1449,10 @@
     "note": "Phase 6a: the far bank. Speeds are times walking speed on trail. Seasons: the melt floods the fords for melt_days of spring; the lake freezes from freeze_day of winter, the river's ice crossing from ice_crossing_day.",
     "snow_pocket_tiles": 3000,
     "canoe_speed": 1.6,
+    "canoe_near_put_in": [
+      877,
+      819
+    ],
     "canoe_downstream": 1.6,
     "canoe_upstream": 0.55,
     "melt_downstream": 1.4,

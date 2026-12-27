@@ -686,6 +686,86 @@
     "rumor": true,
     "until": "spot_done:fire_road_gate"
    }
+  },
+  {
+   "id": "outlet_ford",
+   "name": "landmark_outlet_ford",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_outlet_ford",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 20,
+    "rumor": true
+   },
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "barrens",
+   "name": "landmark_barrens",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_barrens",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "south_ridge_tower",
+   "name": "landmark_south_ridge_tower",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_south_ridge_tower",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "trailhead",
+   "name": "landmark_trailhead",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_trailhead",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 24,
+    "rumor": true
+   },
+   "_ss": "0.11.87"
+  },
+  {
+   "id": "suspension_bridge",
+   "name": "landmark_suspension_bridge",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_suspension_bridge",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 20,
+    "rumor": true
+   },
+   "_ss": "0.11.87"
   }
  ]
 }
