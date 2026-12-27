@@ -8,7 +8,8 @@ extends Node2D
 const TILE := 16
 ## Frame sizes of the creature sheets; others come from the animals table.
 const FRAMES := {"npc_sprite": Vector2i(16, 16), "npc_sprite_b": Vector2i(16, 16), "npc_elf": Vector2i(16, 16),
-	"creature_wisp": Vector2i(8, 12), "npc_raccoon_mayor": Vector2i(16, 16)}
+	"creature_wisp": Vector2i(8, 12), "npc_raccoon_mayor": Vector2i(16, 16), "ghost_train_engine": Vector2i(96, 48), "ghost_train_car": Vector2i(80, 48),
+	"ghost_train_caboose": Vector2i(64, 48), "ghost_carl_1": Vector2i(24, 32), "ghost_carl_2": Vector2i(24, 32)}
 
 var session: GameSession
 var sort_root: Node2D
@@ -115,7 +116,7 @@ func _process(delta: float) -> void:
 
 
 func _draw_beings(outside: bool) -> void:
-	var out: Array = session.far.creatures_out() + session.far.beavers_out() if outside else []
+	var out: Array = session.far.creatures_out() + session.far.beavers_out() + session.regions.train_out() if outside else []
 	while _beings.size() < out.size():
 		var spr := Sprite2D.new()
 		spr.centered = false
@@ -128,6 +129,8 @@ func _draw_beings(outside: bool) -> void:
 			continue
 		var o: Dictionary = out[i]
 		var art := str(o["sprite"])
+		if bool(o.get("wave", false)):
+			art += "_%d" % (1 + int(_t * 3.0) % 2)   # Carl's two pictures: his arm up, his arm down
 		if spr.texture == null or str(spr.get_meta("art", "")) != art:
 			if not Art.has_picture(art):
 				spr.visible = false
@@ -137,7 +140,7 @@ func _draw_beings(outside: bool) -> void:
 			var fs := _frame_size(art)
 			spr.hframes = maxi(1, spr.texture.get_width() / fs.x)
 			spr.vframes = maxi(1, spr.texture.get_height() / fs.y)
-			spr.offset = Vector2(-fs.x / 2.0, -fs.y)
+			spr.offset = Vector2(-fs.x / 2.0, -fs.y - float(o.get("lift", 0.0)))
 		spr.visible = true
 		var bob := sin(_t * 3.0 + float(i)) * 2.0 if bool(o.get("fly", false)) else 0.0
 		spr.position = (Vector2(o["pos"]) * TILE + Vector2(0, bob - (6.0 if bool(o.get("fly", false)) else 0.0))).round()

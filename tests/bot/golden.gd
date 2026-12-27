@@ -3,7 +3,7 @@ extends RefCounted
 ## Player Bot Spec, Stage 4 (TESTING_PLAN T9, brought forward): the bot plays
 ## the main chain from New game, at goal level: finish First Days, finish
 ## Lantern Meadows (the Old Fire Road), finish the Hollowpine Woods (the Rail
-## Gate). It picks the next job from the clipboard as a player would.
+## Gate), and the Northern Line (over the river). It picks the next job from the clipboard as a player would.
 ##
 ## Each morning the main chain must have something doable today or within 2
 ## days (seasonal waits allowed); three mornings with nothing fails the run.
@@ -14,9 +14,10 @@ const GOALS := [
 	{"id": "first_days", "name": "First Days", "job": "fd_survey"},
 	{"id": "lantern_meadows", "name": "Lantern Meadows (the Old Fire Road)", "job": "rg_fire_road"},
 	{"id": "hollowpine_woods", "name": "the Hollowpine Woods (the Rail Gate)", "job": "open_hollowpine_halt"},
+	{"id": "northern_line", "name": "the Northern Line (over the river)", "job": "open_trestle"},
 ]
 ## Jobs that wait for a season or a kind of night: never a stall.
-const SEASONAL := ["sugaring_off", "open_hum_stones", "open_star_tarn"]
+const SEASONAL := ["sugaring_off", "open_hum_stones", "open_star_tarn", "open_last_signal"]
 
 var s: GameSession
 var bot: Bot
@@ -149,6 +150,8 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		if s.needs.warmth < 45.0 and bot.space() == "park" and not _bedtime():
 			_warm_up()
 			continue
+		if not _dressed and s.clock.season_name() in ["autumn", "winter"]:
+			_dress_warm()
 		if _packed_day != s.clock.absolute_day():
 			_pack_for_the_day()
 		if not planted_lock and _take_road_notes():
@@ -241,6 +244,22 @@ func _pack_for_the_day() -> void:
 		steps._order("tin_of_beans", 3)
 
 
+## Warm clothes for the cold half of the year. The shop is in town, where the
+## bot doesn't go: the coins are paid and the clothes put on without the trip,
+## and the log says so.
+const WARM := {"wool_coat": 180, "wool_toque": 40, "insulated_boots": 160}
+var _dressed := false
+
+
+func _dress_warm() -> void:
+	_dressed = true
+	for id: String in WARM:
+		if s.park.money.wallet >= int(WARM[id]):
+			s.park.money.wallet -= int(WARM[id])
+			s.wardrobe.worn[str(s.content.row("clothing", id)["slot"])] = id
+	bot.act("bought warm clothes (setup: the trip to town isn't played)")
+
+
 var _carried := 0.0   # real seconds from earlier sessions
 
 
@@ -300,6 +319,9 @@ func _next_job() -> String:
 	cands = main + extra
 	for k: String in cands:
 		if str(s.jobs.def(k).get("type", "")) == "townsfolk":
+			continue
+		# One region at a time: the far bank waits until the line is done.
+		if _area(k) == "skull_lake_north":
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue

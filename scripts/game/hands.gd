@@ -75,6 +75,7 @@ func _register_interacts() -> void:
 	r.add("forage", "forage", _ix_forage)
 	r.add("placed", "signs", _ix_placed)
 	r.add("world_thing", "world", _ix_world_thing)   # a find, the gate, a landmark
+	r.add("shut_water", "regions", _ix_shut_water)   # a closed region's river, after all there is to pick up
 	r.add("pet_along", "pet", _ix_pet_along)   # tracker #224: a pet at your heels never takes the press
 
 
@@ -270,6 +271,14 @@ func _ix_shut(p: Dictionary) -> bool:
 	var lm := g.regions.shut_place(p["pos"], p["reach"])
 	if lm != "":
 		g.surveys.map_location(lm)
+	g.tell(line)
+	return true
+
+
+func _ix_shut_water(_p: Dictionary) -> bool:
+	var line := g.regions.shut_water()
+	if line == "":
+		return false
 	g.tell(line)
 	return true
 

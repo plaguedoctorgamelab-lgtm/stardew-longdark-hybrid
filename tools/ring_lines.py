@@ -516,6 +516,7 @@ def bake_later(R, cfg, otypes, r1_rect):
     finished bake and its forage, so nothing in the other regions moves.
     pools: water in an ellipse, with a rock face round its far side. ridges:
     rock along a line, never over the railway. heaps: an object on named tiles.
+    crossings: a gap over water, laid once its spot in the game is built.
     sites, site_trails and roads are as in bake(). Returns the tiles touched."""
     rx0, ry0, rx1, ry1 = r1_rect
 
@@ -565,5 +566,15 @@ def bake_later(R, cfg, otypes, r1_rect):
             R.objects[tuple(t)] = h["object"]
             touched.add(tuple(t))
         pts_out[name] = [list(t) for t in h["tiles"]]
+    for name, c in cfg.get("crossings", {}).items():
+        # A gap to be bridged in play: [x, y, what it's laid with]. Its banks
+        # are cleared now, so the deck meets the line.
+        gap = []
+        for y in range(c["y"][0], c["y"][1] + 1):
+            for x in range(c["x"][0], c["x"][1] + 1):
+                if R.ground[y][x] not in ("deep_water", "shallows"):
+                    lay((x, y), "gravel")
+                gap.append([x, y, "railbed" if y == c["rail"] else "boards"])
+        R.extra[name] = gap
     _settle(R, otypes, notice_tiles, touched, ring_one)
     return touched | protected

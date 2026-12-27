@@ -948,6 +948,10 @@
      "item": "card_mac_cheese_home",
      "price": 25,
      "learn": "mac_cheese_home"
+    },
+    {
+     "item": "lamp_oil",
+     "price": 12
     }
    ],
    "buys": {

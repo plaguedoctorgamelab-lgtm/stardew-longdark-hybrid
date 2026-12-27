@@ -11,7 +11,7 @@ extends RefCounted
 
 const KINDS := ["find_thing", "find", "clear", "deliver", "named", "place", "clean", "meet", "survey",
 		"go_to", "repair", "dig", "join_trail", "map", "open", "sign", "pick_up", "read", "pack",
-		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle"]
+		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep"]
 
 var bot: Bot
 var s: GameSession
@@ -76,7 +76,11 @@ func work(k: String, i: int) -> bool:
 		"place":
 			return _place(k, i, stp)
 		"clean", "empty", "shoo", "clear_ash", "stock_woodpile":
-			return _go_x(k, i, stp)
+			var went := _go_x(k, i, stp)
+			# The old signal: lit as soon as it's clean, so its nights count.
+			return _keep(k, i) if went and k == "open_last_signal" and s.jobs.spots_done.has("signal_clean") else went
+		"keep":
+			return _keep(k, i)
 		"meet", "wait_at":
 			return _meet(k, i, stp)
 		"survey":
@@ -93,6 +97,23 @@ func work(k: String, i: int) -> bool:
 
 
 var not_today := {}   # job -> day it can't go further
+
+
+## The old signal kept lit: filled when it's dry, then left to burn.
+func _keep(k: String, i: int) -> bool:
+	tries.erase("%s#%d" % [k, i])
+	if str(s.jobs.def(k)["steps"][i]["kind"]) == "keep":
+		not_today[k] = s.clock.absolute_day()
+	if s.regions.signal_burning() or not s.backpack.has("lamp_oil"):
+		return bot.ok()
+	var at := s.jobs.spot_pos("signal_clean")
+	if not bot.go_near("park", at, k):
+		return false
+	bot.hold_nothing()
+	face(at)
+	bot.x("fill the signal")
+	bot.d.close_all()
+	return true
 
 
 ## A site's last step, which takes days: the bird log (a sit in the hide a
@@ -265,6 +286,9 @@ func _site_x(k: String, i: int, stp: Dictionary) -> bool:
 	if not bot.go_near("park", p, k):
 		return false
 	bot.hold_nothing()
+	# It didn't take from there last time: right up to it.
+	if int(tries.get("%s#%d" % [k, i], 0)) > 1:
+		bot.go("park", p, 0.5, k)
 	for n in 3:
 		face(p)
 		bot.x("%s %s" % [stp["kind"], lm])

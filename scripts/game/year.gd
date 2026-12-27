@@ -1063,7 +1063,7 @@ func morning() -> void:
 
 # --- badges -----------------------------------------------------------------------------------
 
-## [[id, earned]] for the far bank's twelve badges.
+## [[id, earned]] for the far bank's badges and the railway's.
 func badges() -> Array:
 	var g := s()
 	var far_all := true
@@ -1088,6 +1088,7 @@ func badges() -> Array:
 		["sprite_night", s().facts.has("sprite_night")],
 		["five_star", any_outstanding()],
 		["famous", status >= 4],
+		["midnight_train", s().facts.has("midnight_train")],
 	]
 
 

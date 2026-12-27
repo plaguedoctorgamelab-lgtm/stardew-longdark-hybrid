@@ -75,3 +75,19 @@ func test_every_picture_exists(t: TestCase) -> void:
 		names.append("ground_" + g)
 	for n in names:
 		t.check(ResourceLoader.exists(Art.PLACEHOLDER_DIR + n + ".png"), "placeholder exists for %s" % n)
+
+
+## A job spot's and a new site's pictures, in every state: a missing one is a
+## pink square in the park (0.11.80, and again building 0.11.83).
+func test_every_spot_and_prop_has_its_picture(t: TestCase) -> void:
+	var c := TestCase.new_session().content
+	for table: String in ["job_spots", "spoiler_job_spots"]:
+		for r: Dictionary in c.rows(table):
+			for k: String in r:
+				if k.begins_with("sprite") and r[k] is String and str(r[k]) != "":
+					t.check(Art.has_picture(str(r[k])), "%s: %s" % [r["id"], r[k]])
+			for st: Variant in r.get("stages", []):
+				t.check(Art.has_picture(str(st)), "%s: %s" % [r["id"], st])
+	for r: Dictionary in c.rows("region_sites"):
+		for p: Dictionary in r["props"]:
+			t.check(Art.has_picture(str(p["sprite"])), "%s: %s" % [r["id"], p["sprite"]])

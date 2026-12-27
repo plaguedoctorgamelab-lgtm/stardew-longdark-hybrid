@@ -900,6 +900,7 @@ func process(real_delta: float) -> void:
 	creatures.update(real_delta)
 	far.update(real_delta)
 	year.update(real_delta)
+	regions.update(real_delta)
 	vehicles.update()
 	if not place.in_building() and not place.in_town():
 		var seen := park.office.spot_oddballs(place.park_pos(), tuning.num("visitors.oddball_seen_reach"))

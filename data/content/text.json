@@ -217,7 +217,7 @@
   },
   {
    "id": "msg_cabin_locked",
-   "text": "The cabin is too run-down to enter. Still needed: {steps}.",
+   "text": "It's too run-down to go in. Still needed: {steps}.",
    "placeholder": true
   },
   {
@@ -25351,7 +25351,7 @@
   },
   {
    "id": "jnote_open_last_signal",
-   "text": "A notice on a post, in the last ranger's hand: \"The last signal on the line. It hasn't been lit since the railway closed. That's what the railway says, anyway. Clean the glass, if you like, and see for yourself.\"",
+   "text": "A notice on a post, in the last ranger's hand: \"The last signal on the line. It hasn't been lit since the railway closed. That's what the railway says, anyway. Clean the glass and keep it burning seven nights. One tin of oil lasts four. You needn't sit up with it.\"",
    "_nl": "0.11.82"
   },
   {
@@ -25433,6 +25433,111 @@
    "id": "msg_repair_tomorrow",
    "text": "That's one part done. The next wants a night to settle first.",
    "_nl": "0.11.82"
+  },
+  {
+   "id": "js_keep_last_signal",
+   "text": "Keep it lit seven nights, with lamp oil from the general store or the catalog",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "item_lamp_oil",
+   "text": "Lamp oil",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "item_desc_lamp_oil",
+   "text": "A tin of clean-burning oil for an old railway lamp. One fill lasts four nights.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "cat_lamp_oil",
+   "text": "Lamp oil",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "fb_verb_signal_fill",
+   "text": "fill the lamp",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_no_oil",
+   "text": "The lamp is dry. It wants lamp oil: the general store has it, and so does the catalog.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_lit",
+   "text": "The wick catches, and the old signal shines down the line. There's oil for {nights} nights.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_burning",
+   "text": "It's burning well, with oil for {left} more nights. Lit so far: {n} of {of} nights.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_dry",
+   "text": "The old signal will have burned dry in the night. The nights it burned still count.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_turned",
+   "text": "At midnight a whistle blows, a long way off. The old signal clunks, and its light turns green.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_found",
+   "text": "You woke in the night, sure you had heard a train whistle. The old signal is showing green this morning.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_signal_green",
+   "text": "Green, and steady, with no oil in it that you can see. The way is clear.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_rails_hum",
+   "text": "The rails have begun to hum.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_train_seen",
+   "text": "A train goes by without a sound, blue as moonlight. A man on the caboose raises his hand to you, as if he does this every year. The rails are cold.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_train_again",
+   "text": "The midnight train, right on time. The man on the caboose knows you now. He waves first.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_train_note",
+   "text": "Midnight, on the old line. A train passed that isn't in any timetable. The man on the caboose waved.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_cave_shut",
+   "text": "A door in the rock, bricked up neatly from the outside. The sign reads: \"HOLLOW MOUNTAIN CAVE. Closed until further notice. Please do not knock.\" Under it, in pencil: \"It knocks back.\"",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "badge_tip_midnight_train",
+   "text": "Saw the midnight train",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_line_pine",
+   "text": "A pine is down right across the line. The railcar goes no further than this, for now.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_river_shut",
+   "text": "The river's wide here, and too fast to wade. The old line went across it once.",
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "nl_ice_thin",
+   "text": "The ice is thin along this bank. You can hear the river going by under it. It won't hold you.",
+   "_nl": "0.11.83"
   }
  ]
 }

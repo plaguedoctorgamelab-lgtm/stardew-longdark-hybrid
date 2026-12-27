@@ -1172,7 +1172,7 @@ func step_pos(stp: Dictionary) -> Vector2:
 			for i in sp.size():
 				if not laid.has("wisps:%d" % i):
 					return sp[i]
-		return spot(site)
+		return spot(site) if spot(site) != Vector2.INF else s().regions.spot(site)
 	return Vector2.INF
 
 

@@ -71,6 +71,8 @@ func _x_thing() -> String:
 		return _t("hint_x_feather")
 	if s.regions.notice_for_x(s.place.park_pos(), reach) != "":
 		return _t("hint_x_read_notice")
+	if s.regions.signal_for_x(s.place.park_pos(), reach):
+		return _t("hint_x_look" if s.regions.signal_green() or s.regions.signal_burning() else "fb_verb_signal_fill")
 	if s.regions.hum_stone_for_x(s.place.park_pos(), reach) >= 0:
 		return _t("hint_x_hum_stone")
 	var bare := s.hands.bare_site_in_reach(reach)
@@ -119,7 +121,7 @@ func _x_thing() -> String:
 		return _t("hint_x_read_sign")
 	var obj := s.world.interactive_near(s.place.park_pos(), reach + 0.5)
 	if obj.is_empty():
-		return ""
+		return _t("hint_x_look") if s.regions.shut_water() != "" else ""
 	if s.finds.seasonal_hidden.has(Vector2i(floori(obj["pos"].x), floori(obj["pos"].y))) or s.finds._hidden_near(obj["pos"]):
 		return ""
 	var what: String = obj["interact"]

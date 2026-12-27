@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmal33mcyxsrm"
-path="res://.godot/imported/obj_trestle_mended.png-fb08415c20bdb9c9f3931eb31a5ab0bf.ctex"
+uid="uid://bfxm4u2r3fxrc"
+path="res://.godot/imported/obj_signal_lit.png-7d5fe4e0df51754fb599c19e286dc2fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/placeholder/obj_trestle_mended.png"
-dest_files=["res://.godot/imported/obj_trestle_mended.png-fb08415c20bdb9c9f3931eb31a5ab0bf.ctex"]
+source_file="res://art/placeholder/obj_signal_lit.png"
+dest_files=["res://.godot/imported/obj_signal_lit.png-7d5fe4e0df51754fb599c19e286dc2fb.ctex"]
 
 [params]
 

@@ -3677,6 +3677,14 @@
    "_nl": "0.11.82"
   },
   {
+   "id": "lamp_oil",
+   "name": "item_lamp_oil",
+   "kind": "material",
+   "stack": 10,
+   "icon": "item_lamp_oil",
+   "_nl": "0.11.83"
+  },
+  {
    "id": "salvage_timber",
    "name": "item_salvage_timber",
    "kind": "material",

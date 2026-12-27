@@ -498,7 +498,16 @@
     -2
    ],
    "job": "open_last_signal",
-   "props": [],
+   "props": [
+    {
+     "sprite": "obj_signal_green",
+     "at": [
+      2,
+      -0.98
+     ],
+     "shows": "signal_green"
+    }
+   ],
    "earn": null,
    "name": "landmark_last_signal",
    "_nl": "0.11.82"

@@ -1534,6 +1534,31 @@
       1.5
     ]
   },
+  "northern_line": {
+    "_note": "M3 piece 2 (scripts/game/regions.gd). The old signal: one lamp_oil burns oil_nights, it turns green after signal_nights lit; signal_near_tiles: how near its last midnight is seen. The ghost train: autumn's train_day, from midnight, along train_x (the rails lie between the rows rail_y), seen within train_sight_tiles of them; train_cars: how far behind the front each is, in tiles. aside_tiles: how far down the railcar looks for gravel to stand on. river_most_tiles: the widest water still read as the river.",
+    "oil_nights": 4,
+    "signal_nights": 7,
+    "fill_minutes": 10,
+    "river_most_tiles": 40,
+    "aside_tiles": 6,
+    "signal_near_tiles": 20.0,
+    "hum_minute": 1420,
+    "midnight": 1440,
+    "train_day": 21,
+    "train_x": [475, 862],
+    "rail_y": [736, 748],
+    "rail_smooth_tiles": 2,
+    "train_sight_tiles": 9.0,
+    "train_start_tiles": 26.0,
+    "train_speed_tiles": 7.0,
+    "caboose_tiles": 13.0,
+    "train_cars": [
+      {"sprite": "ghost_train_engine", "back": 3.0},
+      {"sprite": "ghost_train_car", "back": 8.4},
+      {"sprite": "ghost_train_caboose", "back": 12.8},
+      {"sprite": "ghost_carl", "back": 14.0, "lift": 12.0, "in_front": 0.02, "wave": true}
+    ]
+  },
   "moon": {
     "note": "Phase 5b: two full moons a season, on the 7th and 21st (Mark's answer to question 1).",
     "full_days": [

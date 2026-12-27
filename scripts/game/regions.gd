@@ -36,6 +36,7 @@ const MAPLES := 4
 
 var _s: WeakRef
 var content: ContentDB
+var tuning: Tuning
 var opened: Dictionary = {}         # region id -> the day the player opened it
 var cart_bed: Inventory
 var canoe_bag: Inventory
@@ -55,9 +56,14 @@ var _regions: Array = []
 var _land: Dictionary = {}         # region id -> its land as polygons (shapes overlap; the first wins)
 
 
+var _train: Dictionary = {}        # the ghost train as it passes: x of its front, seen (never saved)
+var _hum_day: int = -1            # the night the rails were last heard to hum
+
+
 func _init(session: GameSession) -> void:
 	_s = weakref(session)
 	content = session.content
+	tuning = session.tuning
 	_rows = content.rows("region_sites")
 	_regions = content.rows("park_regions")
 	_regions.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["order"]) < int(b["order"]))
@@ -144,6 +150,13 @@ func is_shut(pos: Vector2) -> bool:
 	return id != "" and bool(region_row(id)["walled"]) and not is_open(id)
 
 
+## Whether this is the far bank while it's still to open. It has no walls,
+## only the river, whose ford and ice wait for it to open: an older game may
+## have left its ranger there.
+func over_the_river(pos: Vector2) -> bool:
+	return region_strict(pos) == "skull_lake_north" and not is_open("skull_lake_north")
+
+
 ## Opens every region whose own condition (opens_when) now holds, and says so.
 func open_due() -> void:
 	for r: Dictionary in _regions:
@@ -182,6 +195,26 @@ func shut_line(pos: Vector2, reach: float) -> String:
 		var r := jb.spot_row(id)
 		if r.has("shut") and str(r["action"]) == "" and jb.spot_shown(id) and pos.distance_to(_nearest_on(id, pos)) <= reach + jb.spot_slack():
 			return _t(str(r["shut"]))
+	return ""
+
+
+## The river by a ranger on the Northern Line, while the region across it is
+## still to open: its water, or in winter its ice, is that region's border.
+## X asks this last, so the bank's own things come first.
+func shut_water() -> String:
+	var g := s()
+	if g.place.riding != "" or region_strict(g.place.park_pos()) != "northern_line":
+		return ""
+	var way := g.facing_vector()
+	var t := g.place.park_tile() + way
+	if not g.vehicles.is_water(t):
+		return ""
+	for _n in tuning.integer("northern_line.river_most_tiles"):
+		t += way
+		if not g.vehicles.is_water(t):
+			if is_open(region_at(Vector2(t) + Vector2(0.5, 0.5))):
+				return ""
+			return _t("nl_ice_thin" if g.clock.season_name() == "winter" else "nl_river_shut")
 	return ""
 
 
@@ -414,6 +447,9 @@ func interact(pos: Vector2, reach: float) -> bool:
 		if id == "star_tarn" and pos.distance_to(spot(id) + Vector2(0.0, -1.5)) <= reach + 1.5 and g.hands.bare_site_in_reach(reach) != "star_tarn":
 			_copy_stars()
 			return true
+		if id == "last_signal" and signal_for_x(pos, reach):
+			_tend_signal()
+			return true
 		if id == "sap_camp":
 			for k in MAPLES:
 				var mid := "sap_maple_%d" % k
@@ -542,6 +578,8 @@ func _boil() -> void:
 
 ## Whether a spot is busy today (the sugar shack boiling).
 func busy(id: String) -> bool:
+	if id == "signal_clean":
+		return signal_burning()
 	return id == "sap_shack" and boil_day == today()
 
 
@@ -775,6 +813,179 @@ func morning() -> void:
 	if total > 0:
 		g.tell(_t("far_earned", {"money": total, "list": ", ".join(parts)}))
 	_supply_drop()
+	if line_clear() and not g.facts.has("line_clear_day"):
+		g.facts.put("line_clear_day", today() - 1)
+	if int(g.facts.value("signal_day", -1)) < today() - 1:
+		_signal_night(today() - 1, false)
+
+
+# --- the Northern Line's nights (M3 piece 2) ------------------------------------------------
+
+## Each frame: the signal's night counts at midnight for a ranger standing
+## by it (morning() counts it for one who isn't), and the ghost train.
+func update(delta: float) -> void:
+	var g := s()
+	if not _train.is_empty():
+		_run_train(delta)
+		return
+	if g.clock.minute < tuning.integer("northern_line.hum_minute") or g.place.in_building() or g.place.in_town() \
+			or not is_open("northern_line"):
+		return
+	if g.clock.minute >= tuning.integer("northern_line.midnight") and int(g.facts.value("signal_day", -1)) < today() \
+			and g.place.park_pos().distance_to(spot("last_signal")) <= tuning.num("northern_line.signal_near_tiles"):
+		_signal_night(today(), true)
+	if _train_due():
+		_start_train()
+
+
+## The cleaned signal in reach, for X: filled with oil, or looked at.
+func signal_for_x(pos: Vector2, reach: float) -> bool:
+	var g := s()
+	return g.jobs.spots_done.has("signal_clean") and g.hands.bare_site_in_reach(reach) != "last_signal" \
+			and pos.distance_to(g.jobs.spot_pos("signal_clean")) <= reach + g.jobs.spot_slack()
+
+
+## Whether the signal has burned its nights and turned green for good.
+func signal_green() -> bool:
+	return s().far.fact("signal_green") > 0
+
+
+func signal_burning() -> bool:
+	return s().far.fact("signal_oil") > 0
+
+
+func _tend_signal() -> void:
+	var g := s()
+	var of := tuning.integer("northern_line.signal_nights")
+	if signal_green():
+		g.tell(_t("nl_signal_green"))
+	elif signal_burning():
+		g.tell(_t("nl_signal_burning", {"left": g.far.fact("signal_oil"), "n": g.far.fact("signal_nights"), "of": of}))
+	elif g.crafting.have("lamp_oil") < 1:
+		g.tell(_t("nl_signal_no_oil"))
+	else:
+		g.crafting._take("lamp_oil", 1)
+		g.far.count("signal_oil", tuning.integer("northern_line.oil_nights"))
+		g.pass_minutes(tuning.integer("northern_line.fill_minutes"))
+		g.tell(_t("nl_signal_lit", {"nights": tuning.integer("northern_line.oil_nights")}))
+		g.jobs.refresh_spots()
+		changed.emit()
+
+
+## A night the lamp burned. It counts wherever the ranger sleeps, and running
+## dry keeps the count. On the last it whistles and turns green.
+func _signal_night(day: int, near: bool) -> void:
+	var g := s()
+	if signal_green() or not signal_burning():
+		return
+	g.facts.put("signal_day", day)
+	g.far.count("signal_oil", -1)
+	g.far.count("signal_nights")
+	if g.far.fact("signal_nights") >= tuning.integer("northern_line.signal_nights"):
+		g.far.count("signal_green")
+		g.park.office.add_note(_t("nl_signal_turned" if near else "nl_signal_found"), "strange")
+		g.tell(_t("nl_signal_turned" if near else "nl_signal_found"))
+	elif g.far.fact("signal_oil") == 0:
+		g.tell(_t("nl_signal_dry"))
+	g.jobs.refresh_spots()
+	changed.emit()
+
+
+## The night of the ghost train (Mark, 10 and 26 Dec): autumn's second full
+## moon, once the line is clear. Cleared after that in its year, the train
+## comes on the next full moon instead, that once.
+func train_night(day: int) -> bool:
+	var clear := int(s().facts.value("line_clear_day", -1))
+	if clear < 0 or day < clear:
+		return false
+	var season_days := s().clock.days_per_season()
+	var year_days := season_days * GameClock.SEASONS.size()
+	var october := GameClock.SEASONS.find("autumn") * season_days + tuning.integer("northern_line.train_day") - 1
+	if day % year_days == october:
+		return true
+	# "The next full moon": not the one of the night it was cleared.
+	if day == clear or clear % year_days <= october or not s().creatures.is_full_moon_day(s().clock.day_of(day)):
+		return false
+	for d in range(clear + 1, day):
+		if s().creatures.is_full_moon_day(s().clock.day_of(d)):
+			return false          # it has been already
+	return true
+
+
+## Whether it comes now: its night, just after midnight, not yet seen
+## tonight, and the ranger in sight of the rails. It waits for a ranger on
+## the railcar to step off.
+func _train_due() -> bool:
+	var g := s()
+	if line_clear() and not g.facts.has("line_clear_day"):
+		g.facts.put("line_clear_day", today())
+	if int(g.facts.value("train_day", -1)) == today() or not train_night(today()) or not _by_the_line():
+		return false
+	if _hum_day != today():
+		_hum_day = today()
+		g.tell(_t("nl_rails_hum"))
+	return g.clock.minute >= tuning.integer("northern_line.midnight") and g.place.riding == ""
+
+
+func _by_the_line() -> bool:
+	var at := s().place.park_pos()
+	var x: Array = tuning.value("northern_line.train_x")
+	return at.x >= float(x[0]) and at.x <= float(x[1]) and absf(at.y - _rail_y(at.x)) <= tuning.num("northern_line.train_sight_tiles")
+
+
+## Where the rails are at x, in tiles: smoothed, since they step down the map.
+func _rail_y(x: float) -> float:
+	var x_ends: Array = tuning.value("northern_line.train_x")
+	var y_ends: Array = tuning.value("northern_line.rail_y")
+	var sum := 0.0
+	var n := 0
+	var each_way := tuning.integer("northern_line.rail_smooth_tiles")
+	for dx in range(-each_way, each_way + 1):
+		var tx := clampi(floori(x) + dx, int(x_ends[0]), int(x_ends[1]))
+		for ty in range(int(y_ends[0]), int(y_ends[1]) + 1):
+			if s().world.ground_at(Vector2i(tx, ty)) == "railbed":
+				sum += ty + 1.0
+				n += 1
+				break
+	return sum / n if n > 0 else float(y_ends[1])
+
+
+func _start_train() -> void:
+	var g := s()
+	g.vehicles.off_the_line()
+	_train = {"x": g.place.park_pos().x - tuning.num("northern_line.train_start_tiles"), "seen": false}
+
+
+## The train rolls by, west to east. As the caboose draws level it's been
+## seen: only by the ranger, and only from here (D11).
+func _run_train(delta: float) -> void:
+	var g := s()
+	var x: float = float(_train["x"]) + delta * tuning.num("northern_line.train_speed_tiles")
+	_train["x"] = x
+	if g.place.in_building() or g.place.in_town() or not _by_the_line():
+		_train = {}
+		return
+	var past := x - tuning.num("northern_line.caboose_tiles") - g.place.park_pos().x
+	if not bool(_train["seen"]) and past >= 0.0:
+		_train["seen"] = true
+		g.facts.put("train_day", today())
+		var first := not g.facts.has("midnight_train")
+		g.facts.put("midnight_train", true)
+		g.tell(_t("nl_train_seen" if first else "nl_train_again"))
+		g.park.office.add_note(_t("nl_train_note"), "strange")
+	if past > tuning.num("northern_line.train_start_tiles"):
+		_train = {}
+
+
+## The train to draw now, front first: [{sprite, pos, lift}].
+func train_out() -> Array:
+	var out: Array = []
+	if _train.is_empty():
+		return out
+	for c: Dictionary in tuning.value("northern_line.train_cars"):
+		var x := float(_train["x"]) - float(c["back"])
+		out.append({"sprite": str(c["sprite"]), "pos": Vector2(x, _rail_y(x) + float(c.get("in_front", 0.0))), "lift": float(c.get("lift", 0.0)), "wave": bool(c.get("wave", false))})
+	return out
 
 
 func earn_for(r: Dictionary, day: int) -> int:
@@ -873,6 +1084,8 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
+	_train = {}
+	_hum_day = -1
 	opened = (d["opened"] as Dictionary).duplicate()
 	cart_bed.clear()
 	canoe_bag.clear()
@@ -898,6 +1111,7 @@ func from_dict(d: Dictionary) -> void:
 func register_conditions(c: Conditions) -> void:
 	c.register("region_open", "regions", func(a: String) -> bool: return is_open(a))
 	c.register("region_rest_open", "regions", func(a: String) -> bool: return rest_open(a))
+	c.register("signal_green", "regions", func(_a: String) -> bool: return signal_green())
 	c.register("line_clear", "regions", func(_a: String) -> bool: return line_clear())
 
 

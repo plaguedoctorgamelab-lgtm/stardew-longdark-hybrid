@@ -162,6 +162,18 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.83 (26 December 2026): the Northern Line at night, and over the river (M3 piece 2, parts 4 and 5 of 6)
+
+- **The night place can be finished.** Its lamp burns oil, from the grocery or the catalog. The nights it burns add up, wherever you sleep; letting it run dry loses nothing.
+- **Something comes in October**, on one night a year. If the line is cleared too late for it, it comes on the next full moon, that once.
+- **The last place can be finished.** Its crossing joins the rails over the river, on foot and by railcar, and opens the far bank. A fallen tree is as far as the line goes for now.
+- **The river says why.** On the Northern Line's bank, the water (or the thin ice in winter) says why there's no way over yet.
+- **A door that is shut** in the rock says so. What's behind it is for later.
+- **"You'll need" lists more.** A job whose rails take planks and nails, or whose lamp takes oil, now says so on its card.
+- **The canoe goes under** the Old Bridge and the new crossing.
+- **Nobody is left over the river.** An older game that stopped on the far bank before it opened wakes at the station.
+- A check that everything placed on the land has its picture, so nothing shows as a pink square.
+
 ### 0.11.82 (26 December 2026): the Northern Line leads you on (M3 piece 2, parts 2 and 3 of 6)
 
 - **Each place leads to the next.** Opening the region shows its first place and one hint in each region beyond it. Each place you open shows the next, and the last one waits until the other four are open. Its notice says how many are.

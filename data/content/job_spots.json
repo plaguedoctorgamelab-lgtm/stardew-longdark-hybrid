@@ -1480,7 +1480,28 @@
    "done_text": "fb_done_signal_clean",
    "minutes": 30,
    "sprite_done": "obj_signal_clean",
-   "_nl": "0.11.82"
+   "_nl": "0.11.82",
+   "sprite_busy": "obj_signal_lit"
+  },
+  {
+   "id": "cave_door_shut",
+   "where": "outdoor",
+   "pos": [
+    552,
+    676
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_cave_door",
+   "action": "",
+   "needs": {},
+   "verb": "",
+   "done_text": "",
+   "minutes": 0,
+   "shut": "nl_cave_shut",
+   "_nl": "0.11.83"
   },
   {
    "id": "trestle_deck",
@@ -1505,7 +1526,7 @@
    "done_text": "fb_done_trestle_deck",
    "minutes": 180,
    "count_needs": true,
-   "sprite_done": "obj_trestle_mended",
+   "sprite_done": "",
    "waits": "job_active:open_trestle or job_done:open_trestle",
    "waits_text": "nl_trestle_waits",
    "_nl": "0.11.82"
@@ -1533,6 +1554,44 @@
    "sprite_done": "obj_quarry_fence",
    "shows": "spot_done:trestle_deck",
    "_nl": "0.11.82"
+  },
+  {
+   "id": "line_pine",
+   "where": "outdoor",
+   "pos": [
+    891,
+    745
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_line_pine",
+   "action": "",
+   "needs": {},
+   "shows": "region_open:skull_lake_north",
+   "shut": "nl_line_pine",
+   "blocks": true,
+   "_nl": "0.11.83"
+  },
+  {
+   "id": "line_pine_top",
+   "where": "outdoor",
+   "pos": [
+    891,
+    741
+   ],
+   "size": [
+    1,
+    4
+   ],
+   "sprite": "",
+   "action": "",
+   "needs": {},
+   "shows": "region_open:skull_lake_north",
+   "shut": "nl_line_pine",
+   "blocks": true,
+   "_nl": "0.11.83"
   },
   {
    "id": "kiln_burn_load",

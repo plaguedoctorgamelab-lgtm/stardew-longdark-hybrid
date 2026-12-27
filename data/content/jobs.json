@@ -3262,6 +3262,14 @@
      "kind": "sign",
      "label": "js_sign_last_signal",
      "site": "last_signal"
+    },
+    {
+     "kind": "keep",
+     "label": "js_keep_last_signal",
+     "fact": "signal_nights",
+     "item": "lamp_oil",
+     "n": 7,
+     "at": "site:last_signal"
     }
    ],
    "rewards": [

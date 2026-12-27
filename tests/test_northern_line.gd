@@ -86,8 +86,9 @@ func test_nobody_is_left_in_a_shut_region(t: TestCase) -> void:
 	t.equal(s2.vehicles.come_down(), "", "open: left where they are")
 	var s3 := TestCase.new_session()
 	s3.visit.leave_town()
+	_open(s3, ["skull_lake_north"])
 	TestCase.put(s3, s3.world.spawn("landing"))
-	t.equal(s3.vehicles.come_down(), "", "the far bank has no walls")
+	t.equal(s3.vehicles.come_down(), "", "the far bank, once it's open")
 
 
 ## Mark's answer 3: the border runs down the river.
@@ -295,6 +296,8 @@ func test_the_first_place(t: TestCase) -> void:
 	s.sites.sites_found["quarry_pool"] = true
 	s.jobs.update(true)
 	t.check(s.jobs.is_active("open_quarry_pool"), "found: its job comes")
+	var need: Dictionary = s.jobs.step_checks.needs("open_quarry_pool")
+	t.check(int(need["planks"]) == 8 and int(need["nails"]) == 8 and need.has("hammer"), "its card lists what the rails take")
 	for it: Array in [["hammer", 1], ["planks", 8], ["nails", 8]]:
 		s.backpack.add(it[0], it[1])
 	for n in 4:
@@ -392,3 +395,218 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	t.check(home["placed"].is_empty() and home["pantry"].is_empty(), "a game that never got here has the lookout, empty")
 	o["home_life"]["shelters"].erase("fire_watch")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
+
+
+# --- the night (n4) -------------------------------------------------------------------------------
+
+func _signal(s: GameSession) -> void:
+	s.jobs.spots_done["signal_clean"] = true
+	s.sites.sites_found["last_signal"] = true
+	s.map.mark_landmark("last_signal")
+	TestCase.put(s, s.jobs.spot_pos("signal_clean") + Vector2(0, 1))
+
+
+## 8: seven nights lit, counted wherever the ranger sleeps; one fill burns
+## four, and running dry costs nothing but the wait.
+func test_the_night_place_counts_its_nights(t: TestCase) -> void:
+	var s := _in_region()
+	_signal(s)
+	var said := _heard(s)
+	t.check(s.regions.interact(s.place.park_pos(), 1.2), "X at the lamp")
+	t.check(said.has(s.content.text("nl_signal_no_oil")), "dry: it says what it wants")
+	s.backpack.add("lamp_oil", 2)
+	s.regions.interact(s.place.park_pos(), 1.2)
+	t.equal(s.backpack.count("lamp_oil"), 1, "one tin")
+	t.equal(s.jobs.spot_sprite("signal_clean"), "obj_signal_lit", "it's lit")
+	TestCase.put(s, s.door_front("ranger_station"))
+	for n in 6:
+		s.clock.start_next_day()
+		s.regions.morning()
+	t.equal(s.far.fact("signal_nights"), 4, "four nights on a fill, from the station")
+	t.equal(s.jobs.spot_sprite("signal_clean"), "obj_signal_clean", "then dry")
+	t.check(not s.sites.site_step_done("last_signal", "settle"), "not yet")
+	_signal(s)
+	s.regions.interact(s.place.park_pos(), 1.2)
+	TestCase.put(s, s.door_front("ranger_station"))
+	for n in 3:
+		s.clock.start_next_day()
+		s.regions.morning()
+	t.check(s.regions.signal_green() and s.sites.site_step_done("last_signal", "settle"), "the seventh: green")
+	t.check(said.has(s.content.text("nl_signal_found")), "and a line in the morning")
+
+
+## The last night seen from beside it counts at midnight, and only once.
+func test_the_last_night_can_be_watched(t: TestCase) -> void:
+	var s := _in_region()
+	_signal(s)
+	s.far.count("signal_nights", 6)
+	s.far.count("signal_oil", 2)
+	var said := _heard(s)
+	s.clock.set_minute(1430)
+	s.regions.update(0.1)
+	t.check(not s.regions.signal_green(), "not before midnight")
+	s.clock.set_minute(1440)
+	s.regions.update(0.1)
+	t.check(s.regions.signal_green() and said.has(s.content.text("nl_signal_turned")), "at midnight it turns")
+	s.clock.start_next_day()
+	s.regions.morning()
+	t.equal(s.far.fact("signal_nights"), 7, "the morning doesn't count it again")
+
+
+## 9: which nights it comes, for a line cleared in time, late, and very late.
+func test_the_october_night_comes_when_it_should(t: TestCase) -> void:
+	var s := _in_region()
+	for row: Array in [[-1, []], [40, [76, 188]], [76, [76, 188]], [77, [90, 188]], [90, [104, 188]], [105, [118, 188]], [120, [188]]]:
+		s.facts.put("line_clear_day", row[0])
+		var nights: Array = []
+		for d in 224:
+			if s.regions.train_night(d):
+				nights.append(d)
+		t.equal(nights, row[1], "cleared on day %d" % row[0])
+
+
+## 9: seen from beside the line, once that night, with its badge; never from
+## far off, and never before midnight.
+func test_the_october_event(t: TestCase) -> void:
+	var s := _in_region()
+	s.facts.put("line_clear_day", 40)
+	s.clock.season = 2
+	s.clock.day = 21
+	s.place.ride("")
+	s.jobs.unlocks["railcar"] = true
+	var said := _heard(s)
+	s.vehicles.railcar_pos = Vector2(600.5, 744.5)
+	TestCase.put(s, Vector2(600.5, 747.5))
+	s.clock.set_minute(1420)
+	s.regions.update(0.1)
+	t.check(said.has(s.content.text("nl_rails_hum")), "the rails hum first")
+	t.check(s.regions.train_out().is_empty(), "nothing before midnight")
+	s.clock.set_minute(1440)
+	TestCase.put(s, Vector2(600.5, 770.5))
+	s.regions.update(0.1)
+	t.check(s.regions.train_out().is_empty(), "nothing from far off")
+	TestCase.put(s, Vector2(600.5, 747.5))
+	var most := 0
+	for i in 200:
+		s.regions.update(0.1)
+		most = maxi(most, s.regions.train_out().size())
+	t.equal(most, 4, "an engine, a car, a caboose and someone on it")
+	t.equal(said.count(s.content.text("nl_train_seen")), 1, "seen once")
+	t.check(s.regions.train_out().is_empty(), "and gone")
+	t.check(s.year.badges().has(["midnight_train", true]), "its badge")
+	t.check(s.world.ground_at(Vector2i(s.vehicles.railcar_pos)) == "gravel", "the railcar stood aside")
+	s.clock.season = 2
+	s.clock.year = 2
+	for i in 200:
+		s.regions.update(0.1)
+	t.equal(said.count(s.content.text("nl_train_again")), 1, "again the next year")
+
+
+## The shut door: X puts it on the map and reads it, and it opens nothing.
+func test_the_shut_door(t: TestCase) -> void:
+	var s := _in_region()
+	var at := s.world.landmark_pos("cave_door")
+	TestCase.put(s, at + Vector2(0, -1))
+	var said := _heard(s)
+	s.hands.interact()
+	t.check(said.has(s.content.text("nl_cave_shut")), "its sign is read")
+	t.check(s.map.is_landmark_mapped("cave_door"), "and it's on the map")
+	t.check(not s.content.has("sites", "cave_door"), "it isn't a site to open")
+
+
+# --- the last place (n5) ------------------------------------------------------------------------
+
+## The last place built: the line crosses the river, on foot or by railcar,
+## and the railcar stops a short way past the bank and says why. Its deck is
+## there again when the game is loaded.
+func test_the_railcar_crosses_the_river(t: TestCase) -> void:
+	var s := _in_region()
+	for at in _rockfall(s):
+		s.land._set_cleared(at, "rockfall", true)
+	s.place.ride("railcar")
+	t.check(not _rides(s, 800, 884), "no way over at first")
+	s.jobs.spots_done["trestle_deck"] = true
+	s.jobs.refresh_spots()
+	s.vehicles.update()
+	t.check(s.regions.is_open("skull_lake_north"), "the far bank opens")
+	s.place.ride("railcar")
+	t.check(_rides(s, 800, 888), "the rails go over")
+	t.check(not _rides(s, 884, 900), "and stop at the tree")
+	TestCase.put(s, Vector2(889.5, 743.5))
+	s.place.ride("railcar")
+	var said := _heard(s)
+	s.vehicles.update()
+	t.equal(said, [s.content.text("nl_line_pine")], "a line says why, once")
+	s.vehicles.update()
+	t.equal(said.size(), 1, "once")
+	var s2 := TestCase.new_session()
+	s2.from_dict(SaveSystem.whole(JSON.parse_string(JSON.stringify(s.to_dict()))))
+	s2.vehicles.update()
+	s2.place.ride("railcar")
+	t.check(_rides(s2, 800, 888), "there again after a load")
+	t.check(not s2.vehicles.bridge_mended(), "and the bridge is still to mend")
+
+
+## 12: X at the river says why, by its season, while the bank across it is
+## shut, and nothing once it's open.
+func test_the_river_says_why(t: TestCase) -> void:
+	var s := _in_region()
+	TestCase.put(s, Vector2(863.5, 750.5))
+	while not s.vehicles.is_water(s.place.park_tile() + Vector2i(1, 0)):
+		TestCase.put(s, s.place.park_pos() + Vector2(1, 0))
+	s.place.turn(GameSession.FACING_RIGHT)
+	t.equal(s.regions.shut_water(), s.content.text("nl_river_shut"), "the river")
+	var said := _heard(s)
+	# Something to pick on the bank comes before the river, so take it first.
+	for n in 5:
+		if s.guide.x_hint() == s.content.text("hint_x_look"):
+			break
+		s.hands.interact()
+	t.equal(s.interacts.run({"pos": s.place.park_pos(), "reach": s.tuning.num("world.interact_reach_tiles"), "at_door": false}), "shut_water", "X at the bank")
+	t.check(said.has(s.content.text("nl_river_shut")), "reads it (%s)" % [said])
+	s.clock.season = 3
+	t.equal(s.regions.shut_water(), s.content.text("nl_ice_thin"), "its ice")
+	s.regions.opened["skull_lake_north"] = 0
+	t.equal(s.regions.shut_water(), "", "nothing once it's open")
+
+
+## An older game can have left its ranger on the far bank before it opens.
+func test_nobody_is_left_over_the_river(t: TestCase) -> void:
+	var s := _in_region()
+	TestCase.put(s, Vector2(900.5, 760.5))
+	t.check(s.vehicles.come_down() != "", "it says so")
+	t.equal(s.place.building(), "ranger_station", "home at the station")
+	s.visit.leave_town()
+	s.regions.opened["skull_lake_north"] = 0
+	TestCase.put(s, Vector2(900.5, 760.5))
+	t.equal(s.vehicles.come_down(), "", "not once it's open")
+
+
+## The canoe goes under what's built over the river.
+func test_the_canoe_goes_under_the_crossing(t: TestCase) -> void:
+	var s := _in_region()
+	s.jobs.spots_done["trestle_deck"] = true
+	s.jobs.refresh_spots()
+	s.vehicles.apply_bridge()
+	s.place.ride("canoe")
+	for y in range(740, 750):
+		t.check(not s.vehicles.blocks(Vector2i(871, y)), "row %d" % y)
+	s.place.ride("")
+
+
+## The signal's nights have their flag on the map, and a dry lamp filled
+## after midnight still gets that night.
+func test_the_signal_is_flagged(t: TestCase) -> void:
+	var s := _in_region()
+	s.jobs.spots_done["signal_clean"] = true
+	s.jobs.add("open_last_signal", "given")
+	var steps: Array = s.jobs.def("open_last_signal")["steps"]
+	for i in steps.size():
+		if str(steps[i]["kind"]) == "keep":
+			t.check(s.jobs.pages.step_pos("open_last_signal", i).distance_to(s.regions.spot("last_signal")) < 6.0, "flagged")
+	TestCase.put(s, s.regions.spot("last_signal"))
+	s.clock.set_minute(1445)
+	s.regions.update(0.1)
+	s.far.count("signal_oil", 4)
+	s.regions.update(0.1)
+	t.equal(s.far.fact("signal_nights"), 1, "the night counts")

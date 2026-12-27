@@ -511,7 +511,8 @@
    "repair_spots": [
     "signal_clean"
    ],
-   "_nl": "0.11.82"
+   "_nl": "0.11.82",
+   "settle": "fact:signal_green"
   },
   {
    "id": "trestle",

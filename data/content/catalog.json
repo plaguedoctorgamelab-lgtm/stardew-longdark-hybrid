@@ -34,6 +34,14 @@
    "name": "cat_window_glass"
   },
   {
+   "id": "lamp_oil",
+   "kind": "supply",
+   "item": "lamp_oil",
+   "count": 1,
+   "price": 12,
+   "name": "cat_lamp_oil"
+  },
+  {
    "id": "firewood",
    "kind": "supply",
    "item": "firewood",

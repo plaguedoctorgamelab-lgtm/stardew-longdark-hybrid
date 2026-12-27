@@ -280,10 +280,10 @@ func test_the_review_comes_each_winter_and_keeps_the_best(t: TestCase) -> void:
 	t.check(s.year.badges()[10][1], "five-star stamp badge")
 
 
-func test_badges_twelve(t: TestCase) -> void:
+func test_badges_thirteen(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var b := s.year.badges()
-	t.equal(b.size(), 12, "twelve far bank badges")
+	t.equal(b.size(), 13, "twelve far bank badges, and the Northern Line's")
 	for e: Array in b:
 		t.check(s.content.has("text", "badge_tip_" + str(e[0])), "%s has its words" % e[0])
 		t.check(Art.has_picture("badge_" + str(e[0])), "%s has Mark's picture" % e[0])

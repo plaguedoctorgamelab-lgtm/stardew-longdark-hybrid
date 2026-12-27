@@ -375,6 +375,19 @@ func needs(key: String) -> Dictionary:
 						for m: String in rs["materials"]:
 							need[m] = int(need.get(m, 0)) + int(rs["materials"][m])
 					need["hammer"] = 1
+			"clean":
+				# Spots that take things to put right (the quarry's rails).
+				for sp: String in stp.get("spots", []):
+					var r := j.spot_row(sp)
+					if j.spots_done.has(sp) or (r.get("needs", {}) as Dictionary).is_empty():
+						continue
+					if str(r.get("action", "")) in ["axe", "hammer"]:
+						need[r["action"]] = 1
+					for it: String in r["needs"]:
+						need[it] = int(need.get(it, 0)) + int(r["needs"][it])
+			"keep":
+				if stp.has("item") and not g.regions.signal_burning():
+					need[stp["item"]] = 1
 			"dig", "join_trail":
 				need["shovel"] = 1
 			"clear":

@@ -24,7 +24,9 @@ var railcar_pos: Vector2 = Vector2.INF  # Site Jobs Rework: where the railcar st
 var widened: Dictionary = {}         # tiles the ranger widened to cart trail
 var toll_day: int = -1               # the day the toll was last paid
 var grumbled_day: int = -1
-var mended_applied: bool = false
+var _laid: Dictionary = {}         # crossings laid on this save's land
+const WATER := ["deep_water", "shallows", "lake"]
+var _over_water: Dictionary = {}    # their tiles that were water: a canoe goes under
 var _at_block: bool = false          # stopped at what blocks the line, and told so
 var _baked_cart: Dictionary = {}
 var _flow: PackedVector2Array = PackedVector2Array()
@@ -102,7 +104,7 @@ func apply_land() -> bool:
 ## holds them.
 func come_down() -> String:
 	var at := s().place.park_pos()
-	if not s().place.in_town() and s().regions.is_shut(at):
+	if not s().place.in_town() and (s().regions.is_shut(at) or s().regions.over_the_river(at)):
 		s().rest._put_in_bed(Home.STATION)
 		return content.text("fb_river_came_back")
 	if not _shut_in_by_snow():
@@ -150,15 +152,23 @@ func bridge_mended() -> bool:
 	return s().jobs.spots_done.has("bridge_mend")
 
 
-## The mended bridge's gap: boards across the water, for this save.
+## The crossings built on this save, laid over the water: the mended bridge's
+## boards, and the trestle's deck with the rails down its middle.
 func apply_bridge() -> void:
+	_lay_crossing("bridge_mend", "bridge_gap")
+	_lay_crossing("trestle_deck", "trestle_gap")
+
+
+func _lay_crossing(spot_id: String, gap: String) -> void:
 	var g := s()
-	if not bridge_mended() or mended_applied:
+	if _laid.has(gap) or not g.jobs.spots_done.has(spot_id):
 		return
-	mended_applied = true
-	for v: Array in g.world.meta.get("bridge_gap", []):
+	_laid[gap] = true
+	for v: Array in g.world.meta.get(gap, []):
 		var t := Vector2i(int(v[0]), int(v[1]))
-		g.world.set_ground(t, "boards")
+		if g.world._raw_ground(t) in WATER:
+			_over_water[t] = true
+		g.world.set_ground(t, str(v[2]) if v.size() > 2 else "boards")
 		g.map.touch(t)
 		g.land_changed_at(t)
 
@@ -271,7 +281,7 @@ func widen(t: Vector2i, facing: Vector2i) -> Array[Vector2i]:
 # --- getting in and out ------------------------------------------------------------------
 
 func is_water(t: Vector2i) -> bool:
-	return s().world.ground_at(t) in ["deep_water", "shallows", "lake"]
+	return s().world.ground_at(t) in WATER
 
 
 func canoe_season() -> bool:
@@ -342,11 +352,23 @@ func leave() -> String:
 	return content.text("fb_" + was + "_out")
 
 
+## The railcar stands aside for the ghost train: down off the rails, on the
+## gravel beside them.
+func off_the_line() -> void:
+	if not has_railcar() or railcar_pos == Vector2.INF or s().regions.region_at(railcar_pos) != "northern_line":
+		return
+	for dy in tuning.integer("northern_line.aside_tiles"):
+		var t := Vector2i(railcar_pos.floor()) + Vector2i(0, dy)
+		if s().world.ground_at(t) == "gravel" and s().world.ground_at(t + Vector2i(0, -1)) != "railbed":
+			railcar_pos = Vector2(t) + Vector2(0.5, 0.5)
+			return
+
+
 ## What the vehicle can't go through.
 func blocks(t: Vector2i) -> bool:
 	var g := s()
 	if g.place.riding == "canoe":
-		return not is_water(t)
+		return not is_water(t) and not _over_water.has(t)
 	if g.place.riding == "cart":
 		return g.world.is_solid(t) or not is_cart_trail(t)
 	if g.place.riding == "railcar":
@@ -425,9 +447,11 @@ func update() -> void:
 func _check_line() -> void:
 	var g := s()
 	var block := g.land.obstacle_in_reach("hammer") if g.place.riding == "railcar" else {}
-	if not block.is_empty() and not _at_block:
-		g.tell(content.text("nl_line_blocked"))
-	_at_block = not block.is_empty()
+	# Past the river, a tree down across the rails: that one is a barrier.
+	var shut := g.regions.shut_line(g.place.park_pos(), tuning.num("world.interact_reach_tiles")) if g.place.riding == "railcar" else ""
+	if not _at_block and (not block.is_empty() or shut != ""):
+		g.tell(content.text("nl_line_blocked") if shut == "" else shut)
+	_at_block = not block.is_empty() or shut != ""
 
 
 # --- saving -------------------------------------------------------------------------------------
@@ -456,7 +480,8 @@ func from_dict(d: Dictionary) -> void:
 		widened[Vector2i(int(v[0]), int(v[1]))] = true
 	toll_day = int(d["toll_day"])
 	grumbled_day = -1
-	mended_applied = false
+	_laid = {}
+	_over_water = {}
 
 
 func new_game() -> void:
@@ -466,4 +491,5 @@ func new_game() -> void:
 	widened = {}
 	toll_day = -1
 	grumbled_day = -1
-	mended_applied = false
+	_laid = {}
+	_over_water = {}
