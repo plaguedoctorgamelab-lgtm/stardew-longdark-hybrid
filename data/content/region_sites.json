@@ -688,6 +688,23 @@
    "earn": null,
    "name": "landmark_trailhead",
    "_ss": "0.11.89"
+  },
+  {
+   "id": "suspension_bridge",
+   "code": "S6",
+   "spot": [
+    914,
+    1290
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_suspension_bridge",
+   "props": [],
+   "earn": null,
+   "name": "landmark_suspension_bridge",
+   "_ss": "0.11.90"
   }
  ]
 }

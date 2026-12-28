@@ -162,6 +162,11 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.90 (27 December 2026): the way back over the river
+
+- **Skull Lake South, step 5 of 6 (M3 piece 4).** Its last place waits until the other five are open; until then its notice says how many are. The two places that moved in don't count. It goes up in three spans, one a day, from ordinary planks, rope and nails, and after each you can walk out farther over the water.
+- The canoe goes under it. The gate at its far end stays shut until River and Swamp is built.
+
 ### 0.11.89 (27 December 2026): somebody on watch, and somebody late
 
 - **Skull Lake South, step 4 of 6 (M3 piece 4).** Its lookout still stands and needs somebody in it for one shift: four looks of an hour each, in one sitting, with anything seen called in on the radio. It has a bed.

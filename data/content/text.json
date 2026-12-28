@@ -26433,6 +26433,71 @@
    "id": "js_sign_trailhead",
    "text": "Put up a sign naming it",
    "_ss": "0.11.89"
+  },
+  {
+   "id": "jn_open_suspension_bridge",
+   "text": "Open the Swamp Edge Suspension Bridge",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "jnote_open_suspension_bridge",
+   "text": "There was a footbridge over the river down there, on two cables. The cables are still good. Everything you'd stand on isn't. It goes back in three spans, one a day, because the lashings need a night to settle, and so will you. Planks, rope and nails for each. Don't look down till the second one.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "js_map_suspension_bridge",
+   "text": "Map it",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "js_spans_suspension_bridge",
+   "text": "Build the three spans, one a day: 6 planks, 2 rope and 6 nails each",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "js_join_suspension_bridge",
+   "text": "Join it to the park's trails",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "js_sign_suspension_bridge",
+   "text": "Put up a sign naming it",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_verb_span",
+   "text": "build a span",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_bridge_waits",
+   "text": "Two cables, and a great deal of river. This one can wait until the rest of the country behind you is open.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_span_tomorrow",
+   "text": "The lashings on the last span need a night to settle. Come back tomorrow.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_done_span_0",
+   "text": "The first span holds. You walk out to the end of it and stand over the shallows, feeling taller.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_done_span_1",
+   "text": "The second span holds. You're over the middle now. The whole river goes by under your boots, and doesn't look up.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_done_span_2",
+   "text": "The last span holds. It sways a little when you walk, like something breathing. On the far side is a gate, and past the gate is a smell of mud and frogs.",
+   "_ss": "0.11.90"
+  },
+  {
+   "id": "ss_shut_far_gate",
+   "text": "The far gate is wired shut, and the ground past it is mostly water. Not yet.",
+   "_ss": "0.11.90"
   }
  ]
 }

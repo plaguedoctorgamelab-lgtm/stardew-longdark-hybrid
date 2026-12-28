@@ -4163,6 +4163,59 @@
    ],
    "region": "skull_lake_south",
    "_ss": "0.11.89"
+  },
+  {
+   "id": "open_suspension_bridge",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_open_suspension_bridge",
+   "note": "jnote_open_suspension_bridge",
+   "size": "large",
+   "appears": "region_open:skull_lake_south and site_found:suspension_bridge and region_rest_open:suspension_bridge or region_open:skull_lake_south and rumor:suspension_bridge and region_rest_open:suspension_bridge",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_suspension_bridge",
+     "site": "suspension_bridge"
+    },
+    {
+     "kind": "clean",
+     "label": "js_spans_suspension_bridge",
+     "spots": [
+      "span_0",
+      "span_1",
+      "span_2"
+     ]
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_suspension_bridge",
+     "site": "suspension_bridge"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_suspension_bridge",
+     "site": "suspension_bridge"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 250
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "region": "skull_lake_south",
+   "last_of_region": true,
+   "_ss": "0.11.90"
   }
  ]
 }

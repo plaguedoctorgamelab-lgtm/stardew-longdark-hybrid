@@ -460,6 +460,104 @@ func test_hikers_come_and_go(t: TestCase) -> void:
 	t.check(s.far.fact("hikers_out") >= set_out - 1, "and they all come back: %d" % s.far.fact("hikers_out"))
 
 
+# --- the last place (s5) ------------------------------------------------------------------------
+
+const FIVE: Array[String] = ["patrol_hut", "outlet_ford", "barrens", "south_ridge_tower", "trailhead"]
+const DECK_Y := 1288
+
+
+## A ranger by the last place with the other five open or not, and enough to build with.
+func _at_the_cables(open: int, season: int = 1) -> GameSession:
+	var s := _inside()
+	s.clock.season = season
+	s.clock.day = 20         # in winter, with the ice in
+	s.finds._apply_seasons()
+	s.sites.sites_found["suspension_bridge"] = true
+	for i in open:
+		s.sites.sites_open[FIVE[i]] = true
+	s.jobs.update(true)
+	s.debug.set_time(8 * 60)
+	for it: Array in [["hammer", 1], ["planks", 18], ["rope", 6], ["nails", 18]]:
+		s.backpack.add(it[0], it[1])
+	return s
+
+
+## The farthest west a ranger can walk along the deck from its near end.
+func _walk_out(s: GameSession) -> int:
+	var x := 906
+	while x > 870 and not s.world.is_solid(Vector2i(x - 1, DECK_Y)):
+		x -= 1
+	return x
+
+
+## 6: until the five are open its notice counts them, and nothing can be done early.
+func test_the_last_place_waits_for_the_five(t: TestCase) -> void:
+	for n in 6:
+		var s := _at_the_cables(n)
+		s.sites.sites_open["jawbone_campground"] = true   # the two that moved in don't count
+		s.jobs.update(true)
+		t.equal(s.regions.rest_of("suspension_bridge"), [n, 5] as Array[int], "%d of 5" % n)
+		t.equal(s.jobs.known.has("open_suspension_bridge"), n == 5, "its job, with %d open" % n)
+		if n < 5:
+			var said: Array = []
+			s.note_read.connect(func(m: String) -> void: said.append(m))
+			TestCase.put(s, s.regions.notice_pos("suspension_bridge") + Vector2(0, 1))
+			t.check(s.regions.interact(s.place.park_pos(), 1.2), "the notice reads")
+			t.check(str(said[0]).contains(s.content.text("rg_notice_waits", {"n": n, "of": 5})), "%d open: it says so" % n)
+		_work(s, "span_0")
+		t.equal(s.jobs.spots_done.has("span_0"), n == 5, "the first span, with %d open" % n)
+
+
+## 10: three spans, one a day, in any season, and farther out after each.
+func test_three_spans_one_a_day(t: TestCase) -> void:
+	for season in 4:
+		var s := _at_the_cables(5, season)
+		var out := [_walk_out(s)]
+		for i in 3:
+			t.check(s.jobs.spot_shown("span_%d" % i), "span %d is there to build, season %d" % [i, season])
+			_work(s, "span_%d" % i)
+			s.vehicles.apply_bridge()
+			t.check(s.jobs.spots_done.has("span_%d" % i), "span %d, season %d" % [i, season])
+			out.append(_walk_out(s))
+			t.check(out[i + 1] < out[i], "farther out: %s, season %d" % [out, season])
+			if i < 2:
+				_work(s, "span_%d" % (i + 1))
+				t.check(not s.jobs.spots_done.has("span_%d" % (i + 1)), "not two in a day")
+			s.clock.day += 1
+		t.equal(s.backpack.count("planks") + s.backpack.count("rope") + s.backpack.count("nails"), 0, "all used")
+		var again := TestCase.new_session()
+		again.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+		again.vehicles.apply_bridge()
+		t.equal(_walk_out(again), out[3], "still there after a load")
+
+
+## Its far end stays shut until River and Swamp, whatever the season, and says so.
+func test_the_far_end_is_shut(t: TestCase) -> void:
+	for season in [1, 3]:
+		var s := _at_the_cables(5, season)
+		for i in 3:
+			s.jobs.spots_done["span_%d" % i] = true
+		s.jobs.refresh_spots()
+		s.vehicles.apply_bridge()
+		t.equal(_walk_out(s), 888, "as far as the gate, season %d" % season)
+		var walk := _walk(s, LANDING, _deck(s))
+		t.check(not walk.has(Vector2i(880, 1290)), "no way round it, season %d" % season)
+		var said := _press_x_at(s, Vector2(888.5, 1288.5))
+		t.check(said.has(s.content.text("ss_shut_far_gate")), "it says why: %s" % [said])
+
+
+## The canoe still goes down the river, under the deck.
+func test_the_canoe_goes_under(t: TestCase) -> void:
+	var s := _at_the_cables(5)
+	for i in 3:
+		s.jobs.spots_done["span_%d" % i] = true
+	s.jobs.refresh_spots()
+	s.vehicles.apply_bridge()
+	_afloat(s, Vector2(893.5, 1284.5))
+	for y in range(1284, 1293):
+		t.check(not s.vehicles.blocks(Vector2i(893, y)), "clear water at %d" % y)
+
+
 ## 12: an older game gets the hut, empty, and nothing else changes.
 func test_an_older_game_gets_the_two_shelters(t: TestCase) -> void:
 	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v8.json"))

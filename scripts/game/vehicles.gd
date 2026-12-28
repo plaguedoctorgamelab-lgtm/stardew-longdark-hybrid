@@ -27,6 +27,7 @@ var toll_day: int = -1               # the day the toll was last paid
 var grumbled_day: int = -1
 var _laid: Dictionary = {}         # crossings laid on this save's land
 const WATER := ["deep_water", "shallows", "lake"]
+const SPANS := 3                  # the footbridge at the south end of the river (M3 piece 4)
 var _over_water: Dictionary = {}    # their tiles that were water: a canoe goes under
 var _at_block: bool = false          # stopped at what blocks the line, and told so
 var _baked_cart: Dictionary = {}
@@ -161,6 +162,8 @@ func apply_bridge() -> void:
 	_lay_crossing("trestle_deck", "trestle_gap")
 	_lay_crossing("level_crossing", "crossing_gap")
 	_lay_crossing("ford_set", "ford_gap")
+	for i in SPANS:
+		_lay_crossing("span_%d" % i, "span_gap_%d" % i)
 	if not _laid.has("ferry") and s().jobs.spots_done.has("ferry_raft"):
 		_laid["ferry"] = true   # the trails join over the water now
 		s().sites.reach_changed()

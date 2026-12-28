@@ -692,6 +692,34 @@
    ],
    "settle": "fact:hiker_home",
    "_ss": "0.11.89"
+  },
+  {
+   "id": "suspension_bridge",
+   "name": "landmark_suspension_bridge",
+   "structure": "",
+   "landmark": "suspension_bridge",
+   "spot": [
+    914,
+    1290
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "skull_lake_south",
+   "code": "S6",
+   "repair_spots": [
+    "span_0",
+    "span_1",
+    "span_2"
+   ],
+   "waits": "job_active:open_suspension_bridge or job_done:open_suspension_bridge",
+   "waits_for": [
+    "patrol_hut",
+    "outlet_ford",
+    "barrens",
+    "south_ridge_tower",
+    "trailhead"
+   ],
+   "_ss": "0.11.90"
   }
  ]
 }
