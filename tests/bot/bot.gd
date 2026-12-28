@@ -854,6 +854,11 @@ func light_fire() -> bool:
 	if not s.camping.could_light_fire() or s.place.riding != "":
 		return false
 	var roll := s.tool_in_pack("bedroll")
+	# Clear of a building's door first: X there is the door, not the bedroll.
+	for id: String in s.structures.ids():
+		if to_bed and s.door_front(id).distance_to(pos()) < 3.0:
+			_by_fire = true
+			walk_to(s.door_front(id) + Vector2(0, 6), 2.0, "clear of the door, to camp")
 	_by_fire = true
 	var lit := false
 	for dir: Vector2 in [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP]:

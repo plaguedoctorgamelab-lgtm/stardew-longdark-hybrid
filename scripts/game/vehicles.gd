@@ -106,13 +106,37 @@ func apply_land() -> bool:
 ## holds them.
 func come_down() -> String:
 	var at := s().place.park_pos()
-	if not s().place.in_town() and (s().regions.is_shut(at) or s().regions.over_the_river(at)):
+	var line := _home_by_river()
+	if line != "":
+		return line
+	# The river itself is nobody's walls: a ranger in the canoe stays in it.
+	if not s().place.in_town() and s().place.riding != "canoe" and (s().regions.is_shut(at) or s().regions.over_the_river(at)):
 		s().rest._put_in_bed(Home.STATION)
 		return content.text("sk_south_shut" if s().regions.region_at(at) == "skull_lake_south" else "fb_river_came_back")
 	if not _shut_in_by_snow():
 		return ""
 	s().rest._put_in_bed(Home.STATION)
 	return content.text("fb_snow_came_down")
+
+
+## Until the lake's side is open, the canoe is the only way in or out of the
+## country south of it. Whoever would be left there without it (it's put away
+## for the winter, or on the other side) comes home with it; and one left down
+## there with its ranger back up here is brought up to them (0.11.91).
+func _home_by_river() -> String:
+	var g := s()
+	if not has_canoe() or g.regions.is_open("skull_lake_north") or not g.regions.is_open("skull_lake_south"):
+		return ""
+	var south := not g.place.in_town() and g.regions.region_strict(g.place.park_pos()) == "skull_lake_south"
+	var canoe_south := canoe_pos != Vector2.INF and canoe_pos.y > g.jobs.spot_pos("river_boom").y
+	if g.place.riding == "canoe" or south == canoe_south and (not south or canoe_season()):
+		return ""
+	canoe_pos = Vector2.INF
+	place_new()
+	if not south:
+		return content.text("ss_canoe_back")
+	g.rest._put_in_bed(Home.STATION)
+	return content.text("ss_home_by_river")
 
 
 ## Whether the ranger's ground is a small pocket with snowed-in trail at its

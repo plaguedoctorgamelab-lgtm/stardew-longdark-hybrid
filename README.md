@@ -162,6 +162,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.91 (27 December 2026): nobody left on the wrong side of the river
+
+- **Skull Lake South, step 6 of 6 (M3 piece 4): what the review and the test player found.**
+- Its trails start at the river landing, and one joined to the landing now counts as joined to the park's. Before, the first place could never be opened, by canoe or on foot, so nothing after it could be either.
+- With only the canoe to bring you back, you can't be stranded. When it's put away for the winter you come home with it, and if you wake up on the other side of the river from it, it's brought back.
+- Quitting out on the last place, or paddling down the lower river, leaves you there. It used to put you in the station's bed.
+- A game that had already opened one of the four places that moved isn't sent there, by a job, a lost visitor or trail travel, until that region is open.
+- No look is taken from the lookout after dark. The clipboard's map shows where the first place's locker is.
+- X by the radio in the lookout is the radio. The stove stood so close that it was often the stove.
+- The test player can play the region, on foot and by canoe.
+
 ### 0.11.90 (27 December 2026): the way back over the river
 
 - **Skull Lake South, step 5 of 6 (M3 piece 4).** Its last place waits until the other five are open; until then its notice says how many are. The two places that moved in don't count. It goes up in three spans, one a day, from ordinary planks, rope and nails, and after each you can walk out farther over the water.

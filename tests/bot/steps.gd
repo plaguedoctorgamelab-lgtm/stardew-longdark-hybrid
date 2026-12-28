@@ -11,7 +11,7 @@ extends RefCounted
 
 const KINDS := ["find_thing", "find", "clear", "deliver", "named", "place", "clean", "meet", "survey",
 		"go_to", "repair", "dig", "join_trail", "map", "open", "sign", "pick_up", "read", "pack",
-		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep", "furnish"]
+		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep", "furnish", "watch"]
 
 var bot: Bot
 var s: GameSession
@@ -42,6 +42,8 @@ func work(k: String, i: int) -> bool:
 	if bot.bed_late():
 		tries[tk] -= 1
 		return true
+	if _done(k, i):
+		return true   # gathering for the job was the step
 	# Something to find that's in the station's shelf or chest: take it.
 	if kind == "find_thing" and _fetch(str(stp["item"]), 1):
 		return true
@@ -53,6 +55,11 @@ func work(k: String, i: int) -> bool:
 		for sp: String in stp["spots"]:
 			if s.jobs.spots_done.has(sp) or str(s.jobs.spot_row(sp).get("where", "outdoor")) != "outdoor":
 				continue
+			# One a day (the last place's spans): the next waits till tomorrow.
+			if s.jobs.spot_row(sp).has("waits") and not s.conditions.test(str(s.jobs.spot_row(sp)["waits"])):
+				not_today[k] = s.clock.absolute_day()
+				tries[tk] = 0
+				return true
 			var by := str(s.jobs.spot_row(sp).get("action", ""))
 			if by == "x" and kind == "clear":
 				return _x_at(k, i, s.jobs.spot_pos(sp))
@@ -113,6 +120,8 @@ func work(k: String, i: int) -> bool:
 			return _light(k, i, stp)
 		"settle":
 			return _settle(k, i, stp)
+		"watch":
+			return _watch(k, i, str(stp["structure"]))
 	return bot.fail("no solver for step kind '%s'" % kind)
 
 
@@ -240,6 +249,23 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 			if s.far.fact("star_chart") > pages:
 				dug += 1
 			not_today[k] = today
+		"trailhead":
+			if not s.far.hikers_late():
+				if not _x_at(k, i, s.jobs.spot_pos("register_box")):
+					return false
+			if s.far.hikers_late():
+				var about := s.far.lost_hint()
+				# Seen from a little way off, as on the screen; then up to them.
+				var seen := func() -> bool: return s.far.lost.is_empty() or bot.pos().distance_to(s.far._v(s.far.lost["pos"])) < 9.0
+				if not _search(about["center"], float(about["radius"]), "the late hikers", seen):
+					return false
+				if seen.call() and not s.far.lost.is_empty():
+					var at := s.far._v(s.far.lost["pos"])
+					if not bot.go_near("park", at, "the late hikers"):
+						return false
+					face(at)
+					bot.x("walk them home")
+					bot.d.close_all()
 		_:
 			return bot.fail("no way known to settle %s" % site)
 	return true
@@ -315,6 +341,151 @@ func _search(center: Vector2, radius: float, why: String, found: Callable) -> bo
 	return true
 
 
+## A shift on watch: X at the desk, a look at a time, and the radio when
+## there's smoke.
+func _watch(k: String, i: int, building: String) -> bool:
+	if s.clock.minute > 17 * 60:
+		not_today[k] = s.clock.absolute_day()   # not by lamplight
+		return true
+	var lay: InteriorLayout = s.interiors[building]
+	var called := false
+	for n in 10:
+		if _done(k, i):
+			return true
+		var smoke := not called and bot._last_message() in [s.content.text("ss_watch_smoke"), s.content.text("ss_watch_call_first")]
+		if not _to_furniture(building, lay.find("radio" if smoke else "watch")):
+			return false
+		if smoke:
+			face(Vector2(lay.furniture_rect(lay.find("radio")).get_center()))
+		bot.x("call it in" if smoke else "a look from the watch desk")
+		called = called or smoke
+		bot.d.close_all()
+	return true
+
+
+## Something a place in the park gives (the planting's crate of starts).
+func _from_a_spot(item: String) -> bool:
+	for r: Dictionary in s.content.rows("job_spots"):
+		var id := str(r["id"])
+		if not (r.get("gives", {}) as Dictionary).has(item) or str(r.get("action", "")) != "x" or r.has("by_rail") \
+				or str(r.get("where", "")) != "outdoor" or not s.jobs.spot_open(id):
+			continue
+		if not bot.go_near("park", s.jobs.spot_pos(id), item):
+			return false
+		bot.hold_nothing()
+		face(s.jobs.spot_pos(id))
+		bot.x("the %s, for %s" % [id, item])
+		bot.d.close_all()
+		return s.backpack.has(item)
+	return false
+
+
+var south_now := false    # set by the runner: Skull Lake South is next
+var by_canoe := false     # and it's gone to down the river
+
+
+var _station_only := false   # packing at the station: no trips to other chests
+var _loaded := false         # packed for Skull Lake South
+var _load_day := -1
+var _load_tries := 0
+
+
+## Packs at the station for all of Skull Lake South at once, as a player does
+## for a place a day's walk away. True while there's still a crate to wait for.
+func load_up() -> bool:
+	if _loaded or not south_now or by_canoe:
+		return false
+	if _load_day == s.clock.absolute_day():
+		return true
+	_load_day = s.clock.absolute_day()
+	_load_tries += 1
+	var need := {}
+	for k: String in GoldenPath.SOUTH_WAY:
+		if s.jobs.is_done(k):
+			continue
+		var lists: Array = []   # {item: how many}, from the tables: its job may not have come yet
+		for stp: Dictionary in s.content.row("jobs", k)["steps"]:
+			lists.append(stp.get("items", {}))
+			if str(stp["kind"]) == "sign":
+				lists.append({"trail_sign": 1})
+			for sp: String in (stp.get("spots", []) as Array) + ([stp["spot"]] if stp.has("spot") else []):
+				if not s.jobs.spots_done.has(sp):
+					lists.append(s.jobs.spot_row(sp).get("needs", {}))
+			if str(stp["kind"]) == "repair" and stp.has("structure"):
+				for rs: Dictionary in s.content.row("structures", str(stp["structure"]))["repair_steps"]:
+					lists.append(rs["materials"])
+		for n: Dictionary in lists:
+			for it: String in n:
+				if not it in ["firewood", "berry_start", "ford_stone"]:
+					need[it] = int(need.get(it, 0)) + int(n[it])
+	_station_only = true
+	var short := []
+	for it: String in need:
+		for n in 4:
+			var miss := int(need[it]) - s.backpack.count(it)
+			if miss <= 0 or not _fetch(it, miss):
+				break
+		if s.backpack.count(it) < int(need[it]):
+			short.append("%s %d of %d" % [it, s.backpack.count(it), need[it]])
+	_station_only = false
+	_loaded = short.is_empty() or _load_tries >= 4
+	bot.act("packing for the south, try %d: %s" % [_load_tries, "all in" if short.is_empty() else "short of %s" % [short]])
+	return not _loaded
+
+
+## The way into Skull Lake South, with the hooked pole: the log jam on foot,
+## or the chain of logs from the canoe. No job says so; the map's hint and the
+## barrier do. False when there's nothing to do about it now.
+func open_south() -> bool:
+	if not south_now or s.regions.is_open("skull_lake_south") and s.place.riding != "canoe":
+		return false
+	if load_up():
+		return false
+	if not s.regions.is_open("skull_lake_south") and not s.backpack.has("log_pole") and not _fetch("log_pole", 1):
+		return false
+	if bot.late():
+		return false
+	if not by_canoe:
+		var jam := Vector2(1205.5, 1042.0)
+		if not bot.go_near("park", jam, "the log jam"):
+			return bot.ok()
+		bot.hold_nothing()
+		bot.d.step(Vector2(0, 1), 0.0001)
+		_pole("the log jam")
+		return true
+	if not s.jobs.unlocks.has("canoe"):
+		return false
+	if s.place.riding != "canoe":
+		if not bot.go_near("park", s.vehicles.canoe_pos, "the canoe"):
+			return bot.ok()
+		bot.hold_nothing()
+		face(s.vehicles.canoe_pos)
+		bot.x("the canoe")
+		bot.d.choose("ride")
+		if s.place.riding != "canoe":
+			bot.act("couldn't get in the canoe: " + bot._last_message())
+			return true
+	if not s.regions.is_open("skull_lake_south"):
+		if not bot.walk_to(Vector2(912.5, 1043.5), 0.6, "down the river"):
+			return bot.ok()
+		bot.d.step(Vector2(0, 1), 0.0001)
+		_pole("the chain of logs")
+		if not s.regions.is_open("skull_lake_south"):
+			return true
+	if bot.walk_to(Vector2(906.5, 1190.5), 3.0, "to the landing"):
+		bot.x("ashore")
+		bot.act("ashore at %s: %s" % [bot.tile(), bot._last_message()])
+	return true
+
+
+func _pole(what: String) -> void:
+	bot.x(what)
+	if s.pending_confirm.begins_with("build_spot"):
+		bot.d.confirm(true)
+	bot.d.close_all()
+	bot.act("%s: %s" % [what, bot._last_message()])
+
+
 var dug := 0   # trail tiles dug, for the stall check
 var _sought := {}   # landmark -> day last looked for
 
@@ -343,8 +514,13 @@ func follow_map() -> bool:
 
 ## Whether the bot looks for a site: over the river, only the main way's.
 func _on_the_way(id: String) -> bool:
-	if s.regions.region_at(s.sites.site_pos(id)) != "skull_lake_north":
+	var region := s.regions.region_at(s.sites.site_pos(id))
+	if region == "skull_lake_south":
+		return south_now and s.regions.is_open(region) and GoldenPath.SOUTH_WAY.has("open_" + id)
+	if region != "skull_lake_north":
 		return true
+	if by_canoe:
+		return false
 	return GoldenPath.FAR_WAY.has("open_" + id) or id == "river_landing"
 
 
@@ -436,6 +612,9 @@ func _x_at(k: String, i: int, p: Vector2) -> bool:
 	for n in 4:
 		face(p)
 		bot.x("the spot for %s" % k)
+		if s.pending_confirm.begins_with("build_spot"):
+			bot.act("yes: " + s.pending_confirm)
+			bot.d.confirm(true)
 		bot.d.close_all()
 		if _done(k, i):
 			break
@@ -670,6 +849,7 @@ func _deliver(k: String, i: int, stp: Dictionary) -> bool:
 	var store := chest
 	if chest.begins_with("ranger_station"):
 		building = "ranger_station"
+	building = s.jobs.pages.building_of(building)
 	if not s.interiors.has(building):
 		return bot.fail("%s step %d delivers to %s, which has no inside" % [k, i, chest])
 	var lay: InteriorLayout = s.interiors[building]
@@ -852,13 +1032,38 @@ func _fetch_needs(k: String, all: bool = false) -> bool:
 ## Gets n of a thing: from the station's shelf or chest, else made on the
 ## Make sheet (its inputs fetched first). False if neither works.
 func _fetch(item: String, n: int) -> bool:
+	# Trees are nearer than any chest, down south.
+	if item == "firewood" and south_now and bot.space() == "park":
+		bot.cut_firewood(s.backpack.count(item) + n)
+		if s.backpack.count(item) >= n:
+			return true
 	if _take_from_station(item, n):
+		return true
+	if _from_a_spot(item):
 		return true
 	if _make(item, n):
 		return true
 	if not s.content.has("catalog", item) and s.content.has("forage", item):
 		return _gather(item, n)
+	if _from_town(item, n):
+		return true
 	_order(item, n)
+	return false
+
+
+## What only the Outfitters sells (rope). The bot doesn't shop in town: the
+## coins are paid without the trip, and the log says so.
+func _from_town(item: String, n: int) -> bool:
+	if s.content.has("catalog", item):
+		return false
+	for row: Dictionary in s.content.row("shops", "outfitters")["sells"]:
+		var cost := int(row.get("price", 0)) * n
+		if str(row.get("item", "")) != item or row.has("count") or s.park.money.wallet < cost:
+			continue
+		s.park.money.wallet -= cost
+		s.backpack.add(item, n)
+		bot.act("bought %d %s for %d (setup: the trip to town isn't played)" % [n, item, cost])
+		return true
 	return false
 
 
@@ -956,7 +1161,7 @@ func _take_from_station(item: String, n: int) -> bool:
 	var where := ""
 	var order: Array[String] = ["ranger_station"]
 	for id: String in s.structures.ids():
-		if id != "ranger_station" and s.structures.is_open(id) and s.interiors.has(id):
+		if not _station_only and id != "ranger_station" and s.structures.is_open(id) and s.interiors.has(id):
 			order.append(id)
 	for id: String in order:
 		if s.structures.shelves.has(id) and (s.structures.shelves[id] as Inventory).count(item) > 0:

@@ -58,6 +58,7 @@ var _land: Dictionary = {}         # region id -> its land as polygons (shapes o
 
 var _train: Dictionary = {}        # the ghost train as it passes: x of its front, seen (never saved)
 var _watch: Dictionary = {}       # a shift on watch under way: {at, looks, smoke, day}
+var _site_region: Dictionary = {}  # site -> the region it is in (site_shut)
 var _hum_day: int = -1            # the night the rails were last heard to hum
 
 
@@ -152,6 +153,15 @@ func is_shut(pos: Vector2) -> bool:
 	return id != "" and bool(region_row(id)["walled"]) and not is_open(id)
 
 
+## Whether a site is in a region not yet open. A site doesn't move, so where it
+## is gets looked up once: trail travel asks every frame.
+func site_shut(id: String) -> bool:
+	if not _site_region.has(id):
+		_site_region[id] = region_strict(s().sites.site_pos(id))
+	var region := str(_site_region[id])
+	return region != "" and bool(region_row(region)["walled"]) and not is_open(region)
+
+
 ## Whether this is the far bank while it's still to open. It has no walls,
 ## only the river, whose ford and ice wait for it to open: an older game may
 ## have left its ranger there.
@@ -178,6 +188,7 @@ func open_due() -> void:
 				marks += 1
 		if marks > 0:
 			s().tell(_t("rg_new_mark"))
+		s().sites.reach_changed()    # a way in by water joins its landing's trail
 		s().finds._apply_seasons()   # the river's ford and ice wait for both its banks
 		changed.emit()
 
@@ -640,11 +651,11 @@ func keep_watch() -> void:
 	if not g.jobs.is_active("open_" + at):
 		g.tell(_t("ss_watch_idle"))
 		return
-	if watch_looks(at) == 0 and g.wildlife.phase() == "night":
-		g.tell(_t("ss_watch_dark"))
-		return
 	if bool(_watch.get("smoke", false)):
 		g.tell(_t("ss_watch_call_first"))
+		return
+	if g.wildlife.phase() == "night":
+		g.tell(_t("ss_watch_dark"))
 		return
 	if _watch.get("at", "") != at:
 		_watch = {"at": at, "looks": 0, "smoke": false, "day": today()}

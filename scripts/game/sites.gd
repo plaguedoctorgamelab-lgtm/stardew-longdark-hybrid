@@ -109,9 +109,7 @@ func site_reached(site_id: String) -> bool:
 	# One search from the station answers for every site. It walks the whole
 	# trail, so it is kept until the land changes: the hints and "?" marks
 	# ask several times a second.
-	if not _reach_cache.has("station"):
-		_reach_cache["station"] = _trail_reach_from(Vector2i(g.door_front("ranger_station")))
-	var home: Dictionary = _reach_cache["station"]
+	var home := _home_reach()
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var start := Vector2i(site_door(site_id))
 	if str(content.row("sites", site_id)["structure"]) == "":
@@ -130,6 +128,29 @@ func site_reached(site_id: String) -> bool:
 	return home.has(start)
 
 
+## The tiles trail joins to the station's door. South of the lake the trails
+## start at the river landing, and no trail comes down to them from the rest of
+## the park, so once that region is open its landing counts as joined (0.11.91).
+func _home_reach() -> Dictionary:
+	if not _reach_cache.has("station"):
+		var home := _trail_reach_from(Vector2i(g.door_front("ranger_station")))
+		if g.regions.is_open("skull_lake_south"):
+			for v: Array in world.meta["south_landing"]:
+				home.merge(_trail_reach_from(Vector2i(int(v[0]), int(v[1]))))
+		_reach_cache["station"] = home
+	return _reach_cache["station"]
+
+
+## The open sites a job, a visitor or trail travel can send the ranger to: not
+## one in a region still shut (an older game may have opened it before it moved).
+func open_in_reach() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in sites_open:
+		if not g.regions.site_shut(id):
+			out.append(id)
+	return out
+
+
 ## The gap still to dig between the station's trail and a site's: {a, b},
 ## on an old trail its next gap (then what is left at either end), else the
 ## first on the way with the least to dig (_track_gap), else the nearest pair
@@ -142,9 +163,7 @@ func trail_gap(site_id: String) -> Dictionary:
 	var key := "gap:" + site_id
 	if _reach_cache.has(key):
 		return _reach_cache[key]
-	if not _reach_cache.has("station"):
-		_reach_cache["station"] = _trail_reach_from(Vector2i(g.door_front("ranger_station")))
-	var home: Dictionary = _reach_cache["station"]
+	var home := _home_reach()
 	# An old trail leads there: its first gap not yet dug, from this end.
 	var along := home   # the trail to dig on from: the old one, once its gaps are dug
 	var old_trail := false

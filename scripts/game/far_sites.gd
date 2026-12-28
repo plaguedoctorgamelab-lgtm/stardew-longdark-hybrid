@@ -865,7 +865,7 @@ func _open_far_sites() -> Array:
 	var out := []
 	for r: Dictionary in _rows:
 		var id := str(r["id"])
-		if content.has("sites", id) and g.sites.sites_open.has(id) and r.get("spot") != null:
+		if content.has("sites", id) and g.sites.sites_open.has(id) and not g.regions.site_shut(id) and r.get("spot") != null:
 			out.append(id)
 	return out
 

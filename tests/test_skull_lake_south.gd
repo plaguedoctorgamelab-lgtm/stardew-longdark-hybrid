@@ -354,6 +354,14 @@ func test_a_shift_on_watch(t: TestCase) -> void:
 		t.equal(s.clock.minute - start, 240, "after that, a glance takes no time")
 
 
+## Standing by the radio, X is the radio and not the stove along the wall.
+func test_x_by_the_radio_is_the_radio(t: TestCase) -> void:
+	var s := _in_the_cab()
+	var lay: InteriorLayout = s.interiors["south_ridge_tower"]
+	for at: Vector2 in [Vector2(8.5, 4.5), Vector2(8.2, 4.6), Vector2(8.1, 4.9)]:
+		t.equal(str(lay.furniture_near(at, s.tuning.num("world.interact_reach_tiles")).get("id", "")), "radio", "from %s" % at)
+
+
 ## One sitting: stepping out starts it again, and it can't start in the dark.
 func test_a_shift_is_one_sitting(t: TestCase) -> void:
 	var s := _in_the_cab()
@@ -556,6 +564,215 @@ func test_the_canoe_goes_under(t: TestCase) -> void:
 	_afloat(s, Vector2(893.5, 1284.5))
 	for y in range(1284, 1293):
 		t.check(not s.vehicles.blocks(Vector2i(893, y)), "clear water at %d" % y)
+
+
+## Every step that happens somewhere shows where, on the clipboard's map.
+func test_every_step_has_its_place(t: TestCase) -> void:
+	var s := _at_the_cables(5)
+	for id: String in PLACES.slice(0, 6):
+		s.sites.sites_found[id] = true
+	s.jobs.update(true)
+	t.equal(s.jobs.pages.step_pos("open_patrol_hut", 2), s.door_front("patrol_hut"), "stocking the locker is at the hut")
+	for id: String in PLACES.slice(0, 6):
+		var steps: Array = s.content.row("jobs", "open_" + id)["steps"]
+		for i in steps.size():
+			t.check(s.jobs.pages.step_pos("open_" + id, i) != Vector2.INF, "%s, step %d (%s)" % [id, i, steps[i]["kind"]])
+
+
+# --- what the review found (0.11.91) ----------------------------------------------------------
+
+## Come down the river, with nothing open over it.
+func _by_river() -> GameSession:
+	var s := _ready_to_go()
+	s.jobs.unlocks["canoe"] = true
+	s.jobs.spots_done["river_boom"] = true
+	s.jobs.refresh_spots()
+	s.vehicles.canoe_pos = Vector2(909.5, 1188.5)
+	return s
+
+
+func _loaded(s: GameSession) -> GameSession:
+	var again := TestCase.new_session()
+	again.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	return again
+
+
+## 3: a place reached by canoe is joined by its trail to the landing.
+func test_the_landing_joins_the_trails(t: TestCase) -> void:
+	var s := _by_river()
+	var gap := s.sites.trail_gap("patrol_hut")
+	t.check(not gap.is_empty(), "there's trail to dig")
+	t.check(Vector2(gap.get("a", Vector2i.ZERO)).distance_to(LANDING) < 40.0, "it starts from the landing: %s" % [gap])
+	_dig_trail(s, "patrol_hut")
+	t.check(s.sites.site_reached("patrol_hut"), "joined, with nothing over the river open")
+	var on_foot := _inside()
+	_dig_trail(on_foot, "patrol_hut")
+	t.check(on_foot.sites.site_reached("patrol_hut"), "and for who came on foot, by the creek")
+
+
+func _dig_trail(s: GameSession, id: String) -> void:
+	for n in 12:
+		var gap := s.sites.trail_gap(id)
+		if gap.is_empty():
+			return
+		var a := Vector2(gap["a"])
+		var b := Vector2(gap["b"])
+		if a.distance_to(b) > 60.0:
+			return
+		# Round the trees, as a ranger digs: the shortest way between the ends.
+		var from := {Vector2i(b): Vector2i(b)}
+		var queue: Array[Vector2i] = [Vector2i(b)]
+		var head := 0
+		while head < queue.size() and not from.has(Vector2i(a)):
+			var u := queue[head]
+			head += 1
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if not from.has(u + d) and not s.world.is_solid(u + d) and Vector2(u + d).distance_to(a) < 80.0:
+					from[u + d] = u
+					queue.append(u + d)
+		if not from.has(Vector2i(a)):
+			return
+		var at := Vector2i(a)
+		while true:
+			if s.world.ground_at(at) != "trail":
+				s.land._set_dug(at, true)
+			if at == Vector2i(b):
+				break
+			at = from[at]
+		s.sites.reach_changed()
+
+
+## Quitting out on the bridge, or paddling below it, leaves you where you were.
+func test_a_load_leaves_you_on_the_river(t: TestCase) -> void:
+	var s := _at_the_cables(5)
+	for i in 3:
+		s.jobs.spots_done["span_%d" % i] = true
+	s.jobs.refresh_spots()
+	s.vehicles.apply_bridge()
+	TestCase.put(s, Vector2(890.5, 1288.5))
+	t.equal(s.regions.region_at(s.place.park_pos()), REGION, "the deck is this region's")
+	t.equal(_loaded(s).place.park_pos(), Vector2(890.5, 1288.5), "still out on the bridge")
+	var p := _by_river()
+	_afloat(p, Vector2(893.5, 1320.5))
+	t.equal(p.place.riding, "canoe", "in the canoe")
+	var back := _loaded(p)
+	t.equal(back.place.riding, "canoe", "still in it")
+	t.equal(back.place.park_pos(), Vector2(893.5, 1320.5), "and where you were")
+
+
+## The canoe is the only way back with nothing over the river open: when it's
+## put away, or it's over the other side, you both come home.
+func test_nobody_is_stranded_in_the_south(t: TestCase) -> void:
+	var s := _by_river()
+	TestCase.put(s, Vector2(1000.5, 1203.5))
+	t.equal(s.vehicles.come_down(), "", "in summer you stay")
+	s.clock.season = 3
+	t.equal(s.vehicles.come_down(), s.content.text("ss_home_by_river"), "in winter you come home")
+	t.equal(s.place.building(), "ranger_station", "to the station")
+	t.check(s.vehicles.canoe_pos.y < 844.0, "with the canoe: %s" % s.vehicles.canoe_pos)
+	var c := _by_river()   # passed out, and woke across the river from it
+	t.equal(c.vehicles.come_down(), c.content.text("ss_canoe_back"), "the canoe comes back up")
+	t.check(c.vehicles.canoe_pos.y < 844.0, "by the old bridge")
+	var open := _by_river()
+	open.regions.opened["skull_lake_north"] = 0
+	open.clock.season = 3
+	TestCase.put(open, Vector2(1000.5, 1203.5))
+	t.equal(open.vehicles.come_down(), "", "with the lake's side open, there's a way to walk")
+
+
+## A place opened before it moved here isn't work while the region is shut.
+func test_a_moved_place_waits_for_its_region(t: TestCase) -> void:
+	var s := _ready_to_go(true)
+	s.sites.sites_open["raccoon_camp"] = true
+	t.check(not s.far._open_far_sites().has("raccoon_camp"), "nobody's lost there")
+	t.check(not s.travel.travel_places().has("raccoon_camp"), "no trail travel there")
+	t.check(not s.sites.open_in_reach().has("raccoon_camp"), "no jobs there")
+	s.regions.opened[REGION] = 0
+	t.check(s.far._open_far_sites().has("raccoon_camp"), "someone might be, once it's open")
+	t.check(s.travel.travel_places().has("raccoon_camp"), "trail travel too")
+	t.check(not s.content.text("far_lost_visitor", {"place": "x"}).contains("far bank"), "said without the far bank")
+
+
+## No look is taken in the dark, the last ones either.
+func test_no_look_after_dark(t: TestCase) -> void:
+	var s := _in_the_cab()
+	s.regions.keep_watch()
+	t.equal(s.regions.watch_looks("south_ridge_tower"), 1, "one look by day")
+	s.clock.minute = 23 * 60
+	s.regions.keep_watch()
+	t.equal(s.regions.watch_looks("south_ridge_tower"), 1, "not one at night")
+
+
+## 4: in winter there's a way on foot over the ice to the jam, and in.
+func test_the_winter_walk(t: TestCase) -> void:
+	var s := _ready_to_go(true)
+	s.clock.season = 3
+	s.clock.day = 20
+	s.finds._apply_seasons()
+	var from := Vector2i(865, 820)
+	var seen := {from: true}
+	var queue: Array[Vector2i] = [from]
+	var head := 0
+	var at_jam := false
+	while head < queue.size() and not at_jam:
+		var u := queue[head]
+		head += 1
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var n := u + d
+			if n.x >= 540 and n.y >= 560 and n.y < 1046 and not seen.has(n) and not s.world.is_solid(n):
+				seen[n] = true
+				queue.append(n)
+				at_jam = at_jam or Vector2(n).distance_to(Vector2(1205.5, 1042.4)) < 2.0
+	var east := Vector2i.ZERO
+	var low := Vector2i.ZERO
+	for u: Vector2i in seen:
+		east = u if u.x > east.x else east
+		low = u if u.y > low.y else low
+	t.check(at_jam, "from the near bank to the log jam (%d tiles, east to %s, south to %s)" % [seen.size(), east, low])
+	s.jobs.spots_done["creek_jam"] = true
+	s.jobs.refresh_spots()
+	t.check(_near(_walk(s, Vector2i(1205, 1045), {}), s.world.landmark_pos("patrol_hut")), "and on to the first place")
+
+
+## 10: nothing in the six jobs waits for a season.
+func test_no_step_waits_for_a_season(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	for id: String in PLACES.slice(0, 6):
+		var row := s.content.row("jobs", "open_" + id)
+		t.check(str(row.get("season", "until_done")) == "until_done", "%s's job" % id)
+		t.check(not JSON.stringify(row).contains("season:"), "%s asks for no season" % id)
+		for stp: Dictionary in row["steps"]:
+			for sp: String in (stp.get("spots", []) as Array) + ([stp["spot"]] if stp.has("spot") else []):
+				for key: String in ["shows", "waits"]:
+					t.check(not str(s.jobs.spot_row(sp).get(key, "")).contains("season:"), "%s's %s" % [id, sp])
+
+
+## 11: with every gap dug, the trails alone join all six places.
+func test_the_trails_join_every_place(t: TestCase) -> void:
+	for s: GameSession in [_by_river(), _inside()]:
+		_all_join(t, s)
+
+
+func _all_join(t: TestCase, s: GameSession) -> void:
+	s.jobs.spots_done["ford_set"] = true
+	s.vehicles.apply_bridge()
+	for id: String in PLACES.slice(0, 6):
+		_dig_trail(s, id)
+		t.check(s.sites.site_reached(id), "%s by trail (left to dig: %s)" % [id, s.sites.trail_gap(id)])
+
+
+## 12: a canoe built before all this is still where it was, and still rides.
+func test_an_older_canoe_still_works(t: TestCase) -> void:
+	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v8.json"))
+	o["jobs"]["unlocks"].append("canoe")
+	o["vehicles"]["canoe"] = [893.5, 819.5]
+	o["clock"]["season"] = 1
+	t.check(SaveSystem.upgrade(o), "upgraded")
+	var s := TestCase.new_session()
+	s.from_dict(o)
+	t.equal(s.vehicles.canoe_pos, Vector2(893.5, 819.5), "where it was left")
+	s.vehicles.board("canoe")
+	t.equal(s.place.riding, "canoe", "and it goes")
 
 
 ## 12: an older game gets the hut, empty, and nothing else changes.

@@ -16,10 +16,13 @@ const GOALS := [
 	{"id": "hollowpine_woods", "name": "the Hollowpine Woods (the Rail Gate)", "job": "open_hollowpine_halt"},
 	{"id": "northern_line", "name": "the Northern Line (over the river)", "job": "open_trestle"},
 	{"id": "skull_lake_north", "name": "Skull Lake North (the south shore)", "job": "open_cable_ferry"},
+	{"id": "skull_lake_south", "name": "Skull Lake South (the way back over the river)", "job": "open_suspension_bridge"},
 ]
 ## The jobs on Skull Lake North's main way, in order: the bot leaves its
 ## strange places and the south shore for another day.
 const FAR_WAY := ["open_landing", "open_beaver_ponds", "open_hollow_giant", "open_hemlock_siding", "open_hemlock_tower", "open_handcar_shed", "open_cable_ferry"]
+## And Skull Lake South's, which it does after, or by canoe before (by_canoe).
+const SOUTH_WAY := ["open_patrol_hut", "open_outlet_ford", "open_barrens", "open_south_ridge_tower", "open_trailhead", "open_suspension_bridge"]
 ## Jobs that wait for a season or a kind of night: never a stall.
 const SEASONAL := ["sugaring_off", "open_hum_stones", "open_star_tarn", "open_last_signal"]
 
@@ -46,6 +49,8 @@ var last_progress_day := 0
 var waits: Array[String] = []
 var sessions := 0        # quit-and-continue count (short evenings)
 var real_seconds := 0.0
+var by_canoe := false     # Skull Lake South straight after the Northern Line, down the river
+var stop_site := ""       # stop once this place is found (the canoe's trip)
 var stop_job := ""        # stop once this job is done (the smoke test's first morning)
 
 
@@ -137,6 +142,10 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 				bot.act("GOAL " + str(g["name"]))
 				_checkpoint(str(g["id"]))
 		reached = goal_day.size()
+		if stop_site != "" and s.sites.sites_found.has(stop_site):
+			break
+		steps.south_now = goal_reached(GOALS[3 if by_canoe else 4])
+		steps.by_canoe = by_canoe
 		if reached >= goals_wanted or (stop_job != "" and s.jobs.is_done(stop_job)):
 			break
 		_real()
@@ -169,7 +178,7 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		if not planted_lock and _take_road_notes():
 			continue
 		var k := "" if planted_lock else _next_job()
-		if (k == "" or _optional(k)) and not planted_lock and bot.ok() and steps.follow_map():
+		if (k == "" or _optional(k)) and not planted_lock and bot.ok() and (steps.open_south() or steps.follow_map()):
 			s.jobs.update(true)
 			continue
 		if k == "":
@@ -369,7 +378,9 @@ func _next_job() -> String:
 			continue
 		# One region at a time: the far bank waits until the line is done, and
 		# then it's the main way.
-		if _area(k) == "skull_lake_north" and not (goal_reached(GOALS[3]) and k in FAR_WAY):
+		if _area(k) == "skull_lake_north" and (by_canoe or not (goal_reached(GOALS[3]) and k in FAR_WAY)):
+			continue
+		if _area(k) == "skull_lake_south" and not (steps.south_now and k in SOUTH_WAY):
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue
@@ -395,7 +406,7 @@ func _optional(k: String) -> bool:
 			_optional_ids[str(r.get("job", ""))] = true
 		for r: Dictionary in s.content.rows("spoiler_jobs"):
 			_optional_ids[str(r["id"])] = true
-	return _optional_ids.has(k) or k.begins_with("cj_") or k.begins_with("piece_") or k in ["fix_cart", "sugaring_off", "build_canoe"]
+	return _optional_ids.has(k) or k.begins_with("cj_") or k.begins_with("piece_") or k in ["fix_cart", "sugaring_off"] or k == "build_canoe" and not by_canoe
 
 
 func _bedtime() -> bool:

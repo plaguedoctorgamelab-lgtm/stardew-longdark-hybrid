@@ -256,7 +256,7 @@ func step_pos(k: String, i: int) -> Vector2:
 			if str(stp["chest"]).begins_with("ranger_station"):
 				return g.door_front("ranger_station")
 			if str(stp["chest"]) != "open_buildings":
-				return g.door_front(str(stp["chest"]))
+				return g.door_front(building_of(str(stp["chest"])))
 		"empty", "shoo":
 			return g.park.place_spot(str(stp["place"]))
 		"stock_woodpile":
@@ -423,3 +423,13 @@ func any_new(tab: String) -> bool:
 		if bool(j.known[k]["new"]):
 			return true
 	return false
+
+
+## The building a chest stands in: its own name, or the one whose furniture
+## keeps it (the hut's locker, M3 piece 4).
+func building_of(store: String) -> String:
+	for id: String in g.interiors:
+		for f: Dictionary in (g.interiors[id] as InteriorLayout).furniture:
+			if str(f.get("store", "")) == store:
+				return id
+	return store

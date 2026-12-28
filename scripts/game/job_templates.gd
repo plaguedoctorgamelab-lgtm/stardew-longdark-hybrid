@@ -27,7 +27,7 @@ func candidates(tid: String) -> Array:
 	var out := []
 	var check_id := str(r["check"])
 	var open_places: Array = ["gate"]
-	for id: String in g.sites.sites_open:
+	for id: String in g.sites.open_in_reach():
 		open_places.append(id)
 	match check_id:
 		"bath_grubby":
@@ -88,7 +88,7 @@ func candidates(tid: String) -> Array:
 					seen[pl] = true
 					out.append(_blanks(pl, {}))
 		"name_sign_gone":
-			for id: String in g.sites.sites_open:
+			for id: String in g.sites.open_in_reach():
 				if not g.sites.site_signed(id):
 					out.append(_blanks(id, {}))
 		"tree_down", "junction_no_pointer":

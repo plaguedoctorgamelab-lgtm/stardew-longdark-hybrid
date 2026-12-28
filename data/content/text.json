@@ -13226,7 +13226,7 @@
   },
   {
    "id": "far_lost_visitor",
-   "text": "Someone's lost on the far bank, near {place}. They'll be sitting somewhere waiting.",
+   "text": "Someone's lost, near {place}. They'll be sitting somewhere waiting.",
    "_6b": "0.9.10"
   },
   {
@@ -26248,6 +26248,16 @@
    "id": "ss_watch_idle",
    "text": "You can see a great many trees. None of them needs anything.",
    "_ss": "0.11.89"
+  },
+  {
+   "id": "ss_canoe_back",
+   "text": "The canoe was still down the river without you. It's been brought back up, and it's waiting by the old bridge.",
+   "_ss": "0.11.91"
+  },
+  {
+   "id": "ss_home_by_river",
+   "text": "There'd be no way back up the river from the south without the canoe. You've come home to the station, and it's come with you.",
+   "_ss": "0.11.91"
   },
   {
    "id": "ss_watch_dark",

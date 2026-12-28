@@ -2410,7 +2410,7 @@
    "sprite": "",
    "action": "",
    "needs": {},
-   "shows": "not:region_open:river_and_swamp",
+   "shows": "spot_done:span_2 and not:region_open:river_and_swamp",
    "shut": "ss_shut_far_gate",
    "blocks": true,
    "_ss": "0.11.90"

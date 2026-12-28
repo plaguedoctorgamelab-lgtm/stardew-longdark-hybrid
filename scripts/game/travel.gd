@@ -29,7 +29,7 @@ func _init(session: GameSession) -> void:
 ## {id: door point}.
 func travel_places() -> Dictionary:
 	var out := {"ranger_station": g.door_front("ranger_station")}
-	for id: String in g.sites.sites_open:
+	for id: String in g.sites.open_in_reach():
 		out[id] = g.sites.site_door(id)
 	return out
 

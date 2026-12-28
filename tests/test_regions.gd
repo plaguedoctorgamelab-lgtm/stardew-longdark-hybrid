@@ -508,6 +508,7 @@ func test_the_fast_travel_list(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.visit.leave_town()
 	s.sites.sites_open = {}
+	s.regions.opened["hollowpine_woods"] = 0   # a place in a shut region isn't offered
 	for id: String in ["trout_pool", "cedar_knob", "bird_blind", "charcoal_kiln"]:
 		s.sites.sites_open[id] = true
 	s.sites.sites_found["hum_stones"] = true

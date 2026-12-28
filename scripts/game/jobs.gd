@@ -508,7 +508,7 @@ func _busiest() -> String:
 	var g := s()
 	var best := "gate"
 	var most := -1
-	for id: String in g.sites.sites_open:
+	for id: String in g.sites.open_in_reach():
 		var n := 0
 		for t: Vector2i in g.park.things:
 			if g.park.place_of(Vector2(t)) == id:
