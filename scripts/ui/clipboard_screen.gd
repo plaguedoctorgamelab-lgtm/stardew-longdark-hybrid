@@ -538,6 +538,9 @@ func _step_row(k: String, i: int, nxt: int, w: float) -> Control:
 		text += "  " + session.content.text("jt_count", {"done": c["n"], "total": c["total"]})
 	if broken:
 		text += "  (" + session.content.text("jt_broken") + ")"
+	var how := jb.pages.join_help(k, i) if i == nxt else ""
+	if how != "":
+		text += "\n" + how
 	var link := jb.pages.link_of(k, i)
 	var l := _text(text, 7, Color(KitStyle.TEXT_DARK, 0.6) if done else KitStyle.TEXT_DARK, w - 16)
 	if link == "":
@@ -685,8 +688,9 @@ func _show_on_map() -> void:
 	var p := session.jobs.pages.map_pos(selected, i)
 	if p == Vector2.INF:
 		return
+	var how := session.jobs.pages.join_help(selected, i, true)
 	close()
-	show_on_map.emit(p, session.jobs.def(selected)["name"] + ": " + session.jobs.step_label(selected, i))
+	show_on_map.emit(p, session.jobs.def(selected)["name"] + ": " + (how if how != "" else session.jobs.step_label(selected, i)))
 
 
 func _gui_input(event: InputEvent) -> void:

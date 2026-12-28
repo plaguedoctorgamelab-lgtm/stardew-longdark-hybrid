@@ -181,6 +181,9 @@ func trail_gap(site_id: String) -> Dictionary:
 	var own := _track_gap(site_id, home)
 	if own.has("found"):
 		own.erase("found")
+		if own.has("block"):
+			_reach_cache["block:" + site_id] = own["block"]
+			own.erase("block")
 		_reach_cache[key] = own
 		return own
 	var door := Vector2i(site_door(site_id))
@@ -207,6 +210,15 @@ func trail_gap(site_id: String) -> Dictionary:
 	var gap := {"a": a, "b": b}
 	_reach_cache[key] = gap
 	return gap
+
+
+## What still cuts a site off once its digging is done: the first tile of brush,
+## trunk or rock on its way, from the park's side. (-1, -1) when it's joined, or
+## there is digging to do first (0.11.92: the flags just vanished).
+func trail_block(site_id: String) -> Vector2i:
+	if site_reached(site_id) or not trail_gap(site_id).is_empty():
+		return Vector2i(-1, -1)
+	return _reach_cache.get("block:" + site_id, Vector2i(-1, -1))
 
 
 ## The first gap on the way to a site that needs the least digging, following
@@ -290,7 +302,17 @@ func _first_gap(at: Vector2i, from: Dictionary) -> Dictionary:
 			if absi(a.x - t.x) + absi(a.y - t.y) > 1:
 				return {"found": true, "a": a, "b": t}
 			a = t
-	return {"found": true} if a == t else {"found": true, "a": a, "b": t}
+	if a != t:
+		return {"found": true, "a": a, "b": t}
+	# Nothing to dig: the first thing on the way to clear, if any.
+	t = at
+	while true:
+		if not g.land.obstacle_at(t).is_empty():
+			return {"found": true, "block": t}
+		if from[t] == t:
+			break
+		t = from[t]
+	return {"found": true}
 
 
 ## Whether trail joins tile b to tile a, searching only near the two (for a

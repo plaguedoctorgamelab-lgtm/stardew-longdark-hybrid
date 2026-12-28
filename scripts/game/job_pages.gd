@@ -210,6 +210,9 @@ func step_pos(k: String, i: int) -> Vector2:
 					var gp := g.sites.trail_gap(str(stp["site"]))
 					if not gp.is_empty():
 						return Vector2(gp["b"]) + Vector2(0.5, 0.5)
+					var block := g.sites.trail_block(str(stp["site"]))
+					if block.x >= 0:
+						return Vector2(block) + Vector2(0.5, 0.5)
 				return g.sites.site_door(str(stp["site"]))
 			if stp.has("landmark"):
 				return g.world.landmark_pos(str(stp["landmark"])) if j.seen_landmarks.has(str(stp["landmark"])) else Vector2.INF
@@ -298,9 +301,38 @@ func dig_gaps() -> Array:
 					out.append({"a": Vector2i(int(gp["a"][0]), int(gp["a"][1])), "b": Vector2i(int(gp["b"][0]), int(gp["b"][1]))})
 			elif str(stp["kind"]) == "join_trail" and stp.has("site") and not stp.has("from_site") and not bool(j.step_checks.check(k, i)["done"]) and g.map.is_landmark_mapped(str(g.content.row("sites", stp["site"])["landmark"])):
 				var gp := g.sites.trail_gap(str(stp["site"]))
-				if not gp.is_empty() and link_of(k, i) == "":
+				if link_of(k, i) != "":
+					continue
+				var block := g.sites.trail_block(str(stp["site"]))
+				if not gp.is_empty():
 					out.append(gp)
+				elif block.x >= 0:
+					out.append({"a": block, "b": block})
 	return out
+
+
+## How to join a place to the trails, for the step that asks it: map it, dig
+## between the flags, or clear what's still in the way. "" for any other step.
+## brief: the few words the note on screen has room for.
+func join_help(k: String, i: int, brief: bool = false) -> String:
+	var stp: Dictionary = j.def(k)["steps"][i]
+	if str(stp["kind"]) != "join_trail" or not stp.has("site") or stp.has("from_site") or stp.has("from_point"):
+		return ""
+	if bool(j.step_checks.check(k, i)["done"]) or link_of(k, i) != "":
+		return ""
+	var site := str(stp["site"])
+	var tail := "_brief" if brief else ""
+	if not g.map.is_landmark_mapped(str(g.content.row("sites", site)["landmark"])):
+		return _t("jt_join_map_first")
+	var gp := g.sites.trail_gap(site)
+	if not gp.is_empty():
+		var d: Vector2i = (gp["b"] as Vector2i) - (gp["a"] as Vector2i)
+		return _t("jt_join_dig" + tail, {"n": maxi(1, absi(d.x) + absi(d.y) - 1)})
+	var ob := g.land.obstacle_at(g.sites.trail_block(site))
+	if ob.is_empty():
+		return ""
+	var row := g.content.row("obstacles", ob["id"])
+	return _t("jt_join_clear" + tail, {"what": _t(row["name"]), "tool": g.content.item_name(str(row["tool"])).to_lower()})
 
 
 ## What active jobs still want cleared, for the marks over them in the world
@@ -326,6 +358,11 @@ func clear_marks() -> Array:
 					out.append({"pos": sp0 - Vector2(0, 0.5)})
 		for i in (d["steps"] as Array).size():
 			var stp: Dictionary = d["steps"][i]
+			if str(stp["kind"]) == "join_trail" and i == ni and stp.has("site") and not stp.has("from_site") and not stp.has("from_point") and link_of(k, i) == "":
+				var block := g.land.obstacle_at(g.sites.trail_block(str(stp["site"])))
+				if not block.is_empty() and not seen.has(block["origin"]):
+					seen[block["origin"]] = true
+					out.append({"pos": Vector2(block["origin"]) + Vector2(0.5, 0.0)})
 			if str(stp["kind"]) != "clear" or bool(j.step_checks.check(k, i)["done"]):
 				continue
 			var tg := j.step_checks._clear_targets(stp)
@@ -374,7 +411,9 @@ func map_marks() -> Array:
 				if pj != Vector2.INF:
 					out.append({"pos": pj, "color": j.type_color(j.def(k)["type"]), "pinned": k == shown, "name": j.def(k)["name"], "step": j.step_label(k, other), "key": k, "r": float(sj.get("r", 0))})
 			continue
-		out.append({"pos": p, "color": j.type_color(j.def(k)["type"]), "pinned": k == shown, "name": j.def(k)["name"], "step": j.step_label(k, i), "key": k, "r": r})
+		out.append({"pos": p, "color": j.type_color(j.def(k)["type"]), "pinned": k == shown, "name": j.def(k)["name"], "step": j.step_label(k, i), "key": k, "r": r,
+			# Red flags already show where to dig or clear: one of its own would cover them.
+			"red_flags": str(stp["kind"]) == "join_trail" and not join_help(k, i) in ["", _t("jt_join_map_first")]})
 	return out
 
 

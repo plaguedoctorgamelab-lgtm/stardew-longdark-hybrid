@@ -3840,6 +3840,26 @@
    "placeholder": true
   },
   {
+   "id": "jt_join_map_first",
+   "text": "Map it first. Then red flags on your map show where to dig."
+  },
+  {
+   "id": "jt_join_dig",
+   "text": "Dig with the shovel from one of the two red flags on your map to the other, about {n} tiles. Trail tiles must touch side by side, not just at the corners. If the flags move, there is another gap to dig."
+  },
+  {
+   "id": "jt_join_dig_brief",
+   "text": "Dig between the map's red flags"
+  },
+  {
+   "id": "jt_join_clear",
+   "text": "The digging is done. Still in the way, at the red flag on your map: {what}. Clear it with the {tool}."
+  },
+  {
+   "id": "jt_join_clear_brief",
+   "text": "Clear the {what} (red flag)"
+  },
+  {
    "id": "job_step_reach",
    "text": "Join it to the station's trail: dig with the shovel between the two flags on your map, about {n} tiles. Trail tiles must touch side by side, not just at the corners. Saw or chop anything in the way",
    "placeholder": true

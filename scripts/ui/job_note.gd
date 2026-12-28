@@ -224,7 +224,8 @@ func _update_note(delta: float) -> void:
 		var i := jb.pages.next_step(k)
 		var step := ""
 		if i >= 0:
-			step = jb.step_label(k, i)
+			var how := jb.pages.join_help(k, i, true)
+			step = how if how != "" else jb.step_label(k, i)
 			var ck := jb.step_checks.check(k, i)
 			if int(ck["total"]) > 1:
 				step += "  " + c.text("jt_count", {"done": ck["n"], "total": ck["total"]})

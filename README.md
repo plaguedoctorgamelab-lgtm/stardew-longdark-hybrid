@@ -162,6 +162,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.92 (28 December 2026): how to join a place to the trails
+
+- A job that asks you to join a place to the park's trails now says how: dig with the shovel between the two red flags on your map, about so many tiles, side by side. It only said "Join it to the park's trails". The pinned note and the map say it in short.
+- When the digging is done and something still blocks the trail, the job names it and the tool for it, a red flag marks it on the map, and an arrow stands over it. Before, the flags just vanished.
+- The job's own flag no longer covers one of the two red ones.
+
 ### 0.11.91 (27 December 2026): nobody left on the wrong side of the river
 
 - **Skull Lake South, step 6 of 6 (M3 piece 4): what the review and the test player found.**

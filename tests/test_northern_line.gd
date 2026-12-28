@@ -617,3 +617,47 @@ func test_the_signal_is_flagged(t: TestCase) -> void:
 	s.far.count("signal_oil", 4)
 	s.regions.update(0.1)
 	t.equal(s.far.fact("signal_nights"), 1, "the night counts")
+
+
+## Play note, 28 Dec 2026: "no idea how to connect to trail". The step says to
+## dig between the flags, and once that's dug, what still blocks the way.
+func test_joining_a_trail_says_how(t: TestCase) -> void:
+	var s := _in_region()
+	var k := "open_quarry_pool"
+	s.jobs.add(k, "given")
+	var i := 0
+	while str(s.jobs.def(k)["steps"][i]["kind"]) != "join_trail":
+		i += 1
+	t.equal(s.jobs.pages.join_help(k, i), s.content.text("jt_join_map_first"), "not mapped yet: map it first")
+	s.map.mark_landmark("quarry_pool")
+	s.sites.sites_found["quarry_pool"] = true
+	for f in 4:
+		s.jobs.spots_done["quarry_fence_%d" % f] = true
+	var help: RefCounted = load("res://tests/test_hollowpine_region.gd").new()
+	var gap: Dictionary = s.sites.trail_gap("quarry_pool")
+	t.check(not gap.is_empty(), "there is digging to do")
+	t.check(s.jobs.pages.join_help(k, i).contains("two red flags"), "it says how: " + s.jobs.pages.join_help(k, i))
+	t.equal(s.sites.trail_block("quarry_pool"), Vector2i(-1, -1), "digging comes first")
+	while not gap.is_empty():
+		help._dig(s, gap["a"], gap["b"])
+		gap = s.sites.trail_gap("quarry_pool")
+	# All dug, and brush far along the way still cuts it off.
+	var cleared := 0
+	while not s.sites.site_reached("quarry_pool") and cleared < 200:
+		var at: Vector2i = s.sites.trail_block("quarry_pool")
+		var ob := s.land.obstacle_at(at)
+		t.check(not ob.is_empty(), "something to clear at %s" % at)
+		if ob.is_empty():
+			break
+		if cleared == 0:
+			t.check(s.jobs.pages.join_help(k, i).contains(s.content.text("obstacle_" + str(ob["id"]))), "it names it: " + s.jobs.pages.join_help(k, i))
+			t.equal(Vector2i(s.jobs.pages.step_pos(k, i)), at, "Show on map goes there")
+			t.check(s.jobs.pages.dig_gaps().has({"a": at, "b": at}), "a red flag on the map")
+			var mark: Array = s.jobs.pages.map_marks().filter(func(m: Dictionary) -> bool: return m["key"] == k)
+			t.check(mark.size() == 1 and bool(mark[0]["red_flags"]), "and no other flag over it")
+			t.check(s.jobs.pages.clear_marks().any(func(m: Dictionary) -> bool: return Vector2i(m["pos"]).distance_to(at) < 3.0), "an arrow over it")
+		s.land._set_cleared(ob["origin"], str(ob["id"]), true)
+		cleared += 1
+	t.check(cleared > 0, "brush was in the way")
+	t.check(s.sites.site_reached("quarry_pool"), "clearing what it names joins it (%d)" % cleared)
+	t.equal(s.jobs.pages.join_help(k, i), "", "nothing more to say")

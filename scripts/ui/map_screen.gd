@@ -586,6 +586,8 @@ func _draw_overlay() -> void:
 	# Where there is work: the pinned job's next step gets a flag in its
 	# type's color, the others a small dot.
 	for m: Dictionary in session.jobs.pages.map_marks():
+		if bool(m.get("red_flags", false)):
+			continue
 		var p := map_rect.position + (m["pos"] as Vector2) * z
 		var col: Color = m["color"]
 		# Put-down steps show how close is close enough (tracker #55).
