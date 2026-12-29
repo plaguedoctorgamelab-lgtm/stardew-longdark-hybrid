@@ -31,6 +31,9 @@ const SPANS := 3                  # the footbridge at the south end of the river
 var _over_water: Dictionary = {}    # their tiles that were water: a canoe goes under
 var _at_block: bool = false          # stopped at what blocks the line, and told so
 var _baked_cart: Dictionary = {}
+var _line: Array = []              # the railway's pieces, west to east (world.json's rail_line)
+var _pushed: float = 0.0           # which way it was last pushed
+var _roll: float = 0.0             # how fast the railcar rolls, in tiles a second: east is more than 0
 var _flow: PackedVector2Array = PackedVector2Array()
 
 
@@ -40,6 +43,7 @@ func _init(session: GameSession) -> void:
 	tuning = session.tuning
 	for v: Array in session.world.meta.get("cart_trail", []):
 		_baked_cart[Vector2i(int(v[0]), int(v[1]))] = true
+	_line = session.world.meta["rail_line"]
 	for v: Array in session.world.meta.get("river_flow", []):
 		_flow.append(Vector2(float(v[0]), float(v[1])))
 
@@ -69,10 +73,119 @@ func has_railcar() -> bool:
 	return s().jobs.unlocks.has("railcar") or s().jobs.spots_done.has("halt_railcar")
 
 
-## The line: the railbed and the gravel bed either side of it (the rails
-## are one tile wide; the gravel gives the railcar room on the bends).
+## Whether the track lies on a tile (it is two tiles tall; the gravel either
+## side of it is no part of the way).
 func is_rail(t: Vector2i) -> bool:
-	return s().world.ground_at(t) in ["railbed", "gravel"]
+	return s().world.ground_at(t) == "railbed"
+
+
+# --- the railway (the railway rework, 0.11.93) ------------------------------------------
+
+## The row the middle of the track is at, at x, in tiles: level, but for its
+## curves, one smooth S each. Past either end, or over the river, the nearest.
+func rail_y(x: float) -> float:
+	var y := float(_line[0][2])
+	for p: Array in _line:
+		if x < float(p[0]):
+			break
+		y = lerpf(float(p[2]), float(p[3]), smoothstep(float(p[0]), float(p[1]), x))
+	return y
+
+
+## How steep the line is at x: rows down for each tile east.
+func rail_slope(x: float) -> float:
+	return rail_y(x + 0.5) - rail_y(x - 0.5)
+
+
+## A spot on the middle of the track, as near x as the railcar can stand.
+func on_the_rails(x: float) -> Vector2:
+	var half := tuning.num("railway.car_half_tiles")
+	var at := clampf(x, float(_line[0][0]) + half, float(_line[-1][1]) - half)
+	return Vector2(at, rail_y(at))
+
+
+## Whether the track is there and clear at x: both its rails.
+func rail_open(x: float) -> bool:
+	if x < float(_line[0][0]) or x >= float(_line[-1][1]):
+		return false
+	for side: float in [-tuning.num("railway.rail_out_tiles"), tuning.num("railway.rail_out_tiles")]:
+		var t := Vector2i(floori(x), floori(rail_y(x) + side))
+		if not is_rail(t) or s().world.is_solid(t):
+			return false
+	return true
+
+
+## Whether the track is open from the railcar's middle to its bumper, with
+## its middle at x and going one way. All of that half counts: a car from an
+## older game can stand with a shut gate under it.
+func _way_clear(x: float, way: float) -> bool:
+	var half := tuning.num("railway.car_half_tiles")
+	var probe := tuning.num("railway.probe_tiles")
+	var out := 0.0
+	while out < half:
+		if not rail_open(x + way * out):
+			return false
+		out += probe
+	return rail_open(x + way * half)
+
+
+## The railcar for real_delta seconds, pushed left or right (or not: it rolls
+## to a stop). Returns where it is now: always on the middle of the track.
+func roll(push: float, delta: float) -> Vector2:
+	var way := signf(push) if absf(push) >= tuning.num("railway.push_least") else 0.0
+	_pushed = way if way != 0.0 else _pushed
+	var full := speed(Vector2.RIGHT)
+	_roll = move_toward(_roll, way * full, full / tuning.num("railway.seconds_to_full") * delta)
+	var x := s().place.park_pos().x
+	var left := absf(_roll) * delta
+	var half := tuning.num("railway.car_half_tiles")
+	var grain := tuning.num("railway.probe_tiles")
+	while left > 0.0:
+		var by := signf(_roll) * minf(left, grain)
+		if not _way_clear(x + by, signf(_roll)):
+			grain /= 2.0      # right up to it, then stop
+			if grain > tuning.num("railway.stop_within_tiles"):
+				continue
+			_roll = 0.0
+			break
+		x += by
+		left -= absf(by)
+	return Vector2(x, rail_y(x))
+
+
+func rolling() -> float:
+	return _roll
+
+
+## What stops the railcar just past its front, going one way: a line that
+## says why, or "" with the way clear.
+func why_stopped(way: float) -> String:
+	var from := s().place.park_pos().x
+	var out := 0.0
+	while out < tuning.num("railway.car_half_tiles") + tuning.num("railway.look_ahead_tiles"):
+		out += tuning.num("railway.probe_tiles")
+		if not rail_open(from + way * out):
+			return _why_shut(from + way * out)
+	return ""
+
+
+func _why_shut(x: float) -> String:
+	var g := s()
+	if x < float(_line[0][0]) or x >= float(_line[-1][1]):
+		return content.text("rw_line_end")
+	for side: float in [-tuning.num("railway.rail_out_tiles"), tuning.num("railway.rail_out_tiles")]:
+		var t := Vector2i(floori(x), floori(rail_y(x) + side))
+		if not g.land.obstacle_at(t).is_empty():
+			return content.text("nl_line_blocked")
+		var shut := g.jobs.shut_at(t)
+		if shut != "":
+			return content.text(shut)
+		if not is_rail(t):
+			for v: Array in g.world.meta["crossing_gap"]:
+				if Vector2i(int(v[0]), int(v[1])) == t:
+					return content.text("rw_track_cut")
+			return content.text("rw_no_bridge")
+	return content.text("rw_in_the_way")
 
 
 # --- the land's seasons ---------------------------------------------------------------
@@ -385,7 +498,8 @@ func in_reach(pos: Vector2, reach: float) -> String:
 		return "canoe"
 	if has_cart() and cart_pos != Vector2.INF and pos.distance_to(cart_pos) <= reach + 0.8:
 		return "cart"
-	if has_railcar() and railcar_pos != Vector2.INF and pos.distance_to(railcar_pos) <= reach + 0.8:
+	# It's three tiles long: beside any of it will do.
+	if has_railcar() and railcar_pos != Vector2.INF and pos.distance_to(Vector2(clampf(pos.x, railcar_pos.x - 1.0, railcar_pos.x + 1.0), railcar_pos.y)) <= reach + 0.8:
 		return "railcar"
 	return ""
 
@@ -403,6 +517,8 @@ func board(kind: String) -> String:
 		g.facts.put("first_cart", true)
 		return content.text("fb_cart_in")
 	if kind == "railcar":
+		_roll = 0.0
+		railcar_pos = on_the_rails(railcar_pos.x)
 		g.place.travel({"map": Place.PARK, "pos": railcar_pos, "riding": kind}, kind)
 		return content.text("fb_railcar_in")
 	return ""
@@ -415,7 +531,8 @@ func leave() -> String:
 	var here := g.place.park_pos()
 	var t := g.place.park_tile()
 	var best := Vector2.INF
-	var order: Array[Vector2i] = [g.facing_vector()]
+	# Off the railcar it's down beside the track, not along it.
+	var order: Array[Vector2i] = [Vector2i(0, 1) if g.place.riding == "railcar" else g.facing_vector()]
 	for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
 		order.append(d)
 	for k in 2:
@@ -435,6 +552,7 @@ func leave() -> String:
 		canoe_pos = here
 	elif was == "railcar":
 		railcar_pos = here
+		_roll = 0.0
 	else:
 		cart_pos = here
 	g.place.travel({"map": Place.PARK, "pos": best, "riding": ""}, was)
@@ -442,13 +560,13 @@ func leave() -> String:
 
 
 ## The railcar stands aside for the ghost train: down off the rails, on the
-## gravel beside them.
+## gravel beside them. Getting on sets it back.
 func off_the_line() -> void:
 	if not has_railcar() or railcar_pos == Vector2.INF or s().regions.region_at(railcar_pos) != "northern_line":
 		return
 	for dy in tuning.integer("northern_line.aside_tiles"):
 		var t := Vector2i(railcar_pos.floor()) + Vector2i(0, dy)
-		if s().world.ground_at(t) == "gravel" and s().world.ground_at(t + Vector2i(0, -1)) != "railbed":
+		if s().world.ground_at(t) == "gravel":
 			railcar_pos = Vector2(t) + Vector2(0.5, 0.5)
 			return
 
@@ -461,7 +579,7 @@ func blocks(t: Vector2i) -> bool:
 	if g.place.riding == "cart":
 		return g.world.is_solid(t) or not is_cart_trail(t)
 	if g.place.riding == "railcar":
-		return g.world.is_solid(t) or not is_rail(t)
+		return not is_rail(t)
 	return g.world.is_solid(t)
 
 
@@ -509,7 +627,7 @@ func place_new() -> void:
 	if has_cart() and cart_pos == Vector2.INF:
 		cart_pos = _point("cart")
 	if has_railcar() and railcar_pos == Vector2.INF:
-		railcar_pos = _point("railcar")
+		railcar_pos = on_the_rails(_point("railcar").x)
 
 
 ## Each frame.
@@ -535,16 +653,18 @@ func update() -> void:
 		g.tell(leave())
 
 
-## The railcar has come up to what blocks the line: say why it stops, once
-## each time.
+## The railcar has come up to what stops it: say why, once each time.
 func _check_line() -> void:
 	var g := s()
-	var block := g.land.obstacle_in_reach("hammer") if g.place.riding == "railcar" else {}
-	# Past the river, a tree down across the rails: that one is a barrier.
-	var shut := g.regions.shut_line(g.place.park_pos(), tuning.num("world.interact_reach_tiles")) if g.place.riding == "railcar" else ""
-	if not _at_block and (not block.is_empty() or shut != ""):
-		g.tell(content.text("nl_line_blocked") if shut == "" else shut)
-	_at_block = not block.is_empty() or shut != ""
+	var why := ""
+	if g.place.riding == "railcar" and _roll == 0.0 and _pushed != 0.0:
+		why = why_stopped(_pushed)
+	if why != "" and not _at_block:
+		g.tell(why)
+	if why != "":
+		_at_block = true
+	elif g.place.riding != "railcar" or why_stopped(_pushed) == "":
+		_at_block = false
 
 
 # --- saving -------------------------------------------------------------------------------------
@@ -573,6 +693,8 @@ func from_dict(d: Dictionary) -> void:
 		widened[Vector2i(int(v[0]), int(v[1]))] = true
 	toll_day = int(d["toll_day"])
 	grumbled_day = -1
+	_roll = 0.0
+	_pushed = 0.0
 	_laid = {}
 	_over_water = {}
 
@@ -584,5 +706,7 @@ func new_game() -> void:
 	widened = {}
 	toll_day = -1
 	grumbled_day = -1
+	_roll = 0.0
+	_pushed = 0.0
 	_laid = {}
 	_over_water = {}

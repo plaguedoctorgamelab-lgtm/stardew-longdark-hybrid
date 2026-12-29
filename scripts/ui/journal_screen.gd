@@ -290,10 +290,27 @@ func _evening() -> void:
 		b.size = Vector2(LEFT.size.x, 22)
 		y += 28
 	var r := RIGHT.position
-	var shown := 0
-	for e: Dictionary in session.pastimes.entries.slice(maxi(0, session.pastimes.entries.size() - 2)):
-		var l2 := _label(_day_label(int(e["day"])) + "\n" + "\n".join(e["lines"]), Vector2(r.x, r.y + shown), RIGHT.size.x, 7, SOFT)
-		shown += int(_h(l2)) + 6
+	# The last pages, newest at the foot, as many whole ones as the page has
+	# room for above its buttons (tracker #235: they ran over them).
+	var most := RIGHT.size.y - 22.0
+	var texts: Array[String] = []
+	for k in range(session.pastimes.entries.size() - 1, maxi(-1, session.pastimes.entries.size() - 3), -1):
+		var e: Dictionary = session.pastimes.entries[k]
+		var probe := _label(_day_label(int(e["day"])) + "\n" + "\n".join(e["lines"]), r, RIGHT.size.x, 7, SOFT)
+		var tall := _h(probe) + 6.0
+		var lines: Array = (e["lines"] as Array).duplicate()
+		while tall > most and texts.is_empty() and lines.size() > 1:
+			lines.pop_back()
+			probe.text = _day_label(int(e["day"])) + "\n" + "\n".join(lines)
+			tall = _h(probe) + 6.0
+		if tall <= most:
+			texts.push_front(probe.text)
+			most -= tall
+		_box.remove_child(probe)
+		probe.free()
+	var shown := 0.0
+	for text: String in texts:
+		shown += _h(_label(text, Vector2(r.x, r.y + shown), RIGHT.size.x, 7, SOFT)) + 6.0
 	_button(c.text("wb_evening_skip"), Vector2(r.x, RIGHT.end.y - 16), 60, false, func() -> void:
 		_chosen = []
 		close())

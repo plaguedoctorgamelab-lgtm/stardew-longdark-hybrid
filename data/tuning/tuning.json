@@ -107,6 +107,15 @@
     "map_location": 2,
     "exhausted_below": 20,
     "collapse_wake_fraction": 0.5,
+    "bed_wake_fraction": 1.0,
+    "unfed": {
+      "_note": "Food that matters (0.11.93, Mark 28 Dec 2026): a proper meal the day before is what fills you. Without one you wake with share of what you'd have had, wherever you slept. The first forgiven_mornings of a game are full all the same, and for the first week the station's chest always holds larder_count of larder_item.",
+      "share": 0.6667,
+      "forgiven_mornings": 3,
+      "larder_days": 7,
+      "larder_item": "tin_of_beans",
+      "larder_count": 2
+    },
     "warn": {
       "_note": "Polish Pass: shares of the full bar. Two warnings before passing out, each given once until the bar is back to recovered.",
       "first": 0.25,
@@ -864,6 +873,9 @@
   },
   "upkeep": {
     "custodian_litter_tiles": 8,
+    "_custodian_rounds": "0.11.93 (tracker #229): on the hour between these minutes of the day, each custodian on duty picks up this many pieces of litter at the places they look after.",
+    "custodian_rounds": [480, 1140],
+    "custodian_round_litter": 4,
     "clean_full": 100,
     "spotless_from": 95,
     "litter_tries": 12,
@@ -1538,8 +1550,23 @@
       1.5
     ]
   },
+  "railway": {
+    "_note": "The railway rework (0.11.93, scripts/game/vehicles.gd). The railcar: seconds_to_full, from standing to full speed and back again; car_half_tiles, from its middle to its bumper; frames_per_tile, how fast its handle pumps; stand_px, where the ranger stands on its deck, behind the handle and up from the rails; tip, how much of a curve's slope it leans; wheels_down_tiles, from the middle of the track to where wheels meet the near rail. rail_out_tiles, how far each rail lies from the middle; probe_tiles, how far apart the way ahead is felt for; stop_within_tiles, how near what stops it; look_ahead_tiles, how far past its bumper it looks to say why; push_least, how far over a stick must be held, left or right, to drive it. The track's looks: chance of each other look for a plain piece (track_straight, and its alt_1 and alt_2).",
+    "seconds_to_full": 1.0,
+    "car_half_tiles": 1.5,
+    "frames_per_tile": 1.6,
+    "stand_px": [11, 8],
+    "tip": 0.35,
+    "wheels_down_tiles": 0.5,
+    "look_chances": [0.16, 0.08],
+    "rail_out_tiles": 0.45,
+    "probe_tiles": 0.25,
+    "stop_within_tiles": 0.01,
+    "look_ahead_tiles": 0.3,
+    "push_least": 0.5
+  },
   "northern_line": {
-    "_note": "M3 piece 2 (scripts/game/regions.gd). The old signal: one lamp_oil burns oil_nights, it turns green after signal_nights lit; signal_near_tiles: how near its last midnight is seen. The ghost train: autumn's train_day, from midnight, along train_x (the rails lie between the rows rail_y), seen within train_sight_tiles of them; train_cars: how far behind the front each is, in tiles. aside_tiles: how far down the railcar looks for gravel to stand on. river_most_tiles: the widest water still read as the river.",
+    "_note": "M3 piece 2 (scripts/game/regions.gd). The old signal: one lamp_oil burns oil_nights, it turns green after signal_nights lit; signal_near_tiles: how near its last midnight is seen. The ghost train: autumn's train_day, from midnight, along train_x seen within train_sight_tiles of them; train_cars: how far behind the front each is, in tiles. aside_tiles: how far down the railcar looks for gravel to stand on. river_most_tiles: the widest water still read as the river.",
     "oil_nights": 4,
     "signal_nights": 7,
     "fill_minutes": 10,
@@ -1550,8 +1577,6 @@
     "midnight": 1440,
     "train_day": 21,
     "train_x": [475, 862],
-    "rail_y": [736, 748],
-    "rail_smooth_tiles": 2,
     "train_sight_tiles": 9.0,
     "train_start_tiles": 26.0,
     "train_speed_tiles": 7.0,

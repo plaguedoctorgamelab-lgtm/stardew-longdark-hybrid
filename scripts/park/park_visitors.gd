@@ -728,6 +728,8 @@ func _tick(dt: float) -> void:
 
 
 func _ten_minutes() -> void:
+	if sim_day == park.today():
+		park.office.rounds(int(sim_minute))
 	if s().gate_camp != null and sim_day == park.today():
 		s().gate_camp.ten_minutes(int(sim_minute))
 	for t: Vector2i in park.things_with("fire"):

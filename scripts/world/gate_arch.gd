@@ -11,6 +11,8 @@ var _pic: Sprite2D
 var _name: Label
 var _lantern: Sprite2D   # lit at night
 var _closed: Sprite2D    # Phase 7: hung under the name on a day off with nobody to cover
+const OFF_PX := 6     # the size of the day-off board's words
+var _off: Label          # the words on its board when the staff keep the park open
 
 
 func setup(s: GameSession) -> void:
@@ -44,6 +46,14 @@ func setup(s: GameSession) -> void:
 	var hung: Array = s.tuning.value("look.arch.closed_at")
 	_closed.position = Vector2(hung[0], hung[1])
 	add_child(_closed)
+	_off = Label.new()
+	_off.text = s.content.text("arch_day_off")
+	_off.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_off.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_off.add_theme_color_override("font_color", KitStyle.INK)
+	_off.add_theme_font_size_override("font_size", OFF_PX)
+	_closed.add_child(_off)
+	_off.size = Vector2(cut[2], cut[3])
 	show_closed()
 	s.land_replaced.connect(refresh)
 	s.clock.step_passed.connect(func(_m: int) -> void: _light())
@@ -68,9 +78,13 @@ func refresh() -> void:
 	_light()
 
 
-## The Closed today sign, when the park is.
+## On the ranger's day off: the Closed today sign, or, with staff to keep the
+## park open, the same board saying the ranger is off (tracker #228).
 func show_closed() -> void:
-	_closed.visible = session.wellbeing.park_closed()
+	var closed := session.wellbeing.park_closed()
+	_closed.visible = session.wellbeing.is_day_off()
+	_closed.texture = Art.texture("obj_sign_closed_today" if closed else "obj_sign_day_off")
+	_off.visible = not closed
 
 
 func _light() -> void:

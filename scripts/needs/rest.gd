@@ -196,7 +196,7 @@ func collapse() -> void:
 	_put_in_bed(bed)
 	g.wellbeing.on_sleep(g.wellbeing.place_of_bed(bed), true)
 	g.clock.start_next_day(tuning.integer("collapse.wake_minute"))
-	g.needs.set_values(g.needs.max_energy() * tuning.num("energy.collapse_wake_fraction"), g.needs.max_warmth())
+	wake_with(g.needs.max_energy() * tuning.num("energy.collapse_wake_fraction"), g.needs.max_warmth())
 	_collapsing = false
 	var kind: String = content.row("structures", bed)["kind"]
 	var text := content.text({"cabin": "msg_rescue_cabin", "tower": "msg_rescue_tower"}.get(kind, "msg_rescue_station"))
@@ -253,12 +253,20 @@ func sleep() -> void:
 	g.year.on_sleep(g.place.building())
 	g.wellbeing.on_sleep(g.wellbeing.place_of_bed(g.place.building()))
 	g.clock.start_next_day(tuning.integer("time.day_start_minute"))
-	g.needs.refill()
+	wake_with(g.needs.max_energy() * tuning.num("energy.bed_wake_fraction"), g.needs.max_warmth())
 	var woke := wake_lines()
 	g.save_game()
 	g.tell(content.text("msg_saved"))
 	if not g.first.on_sleep(woke):
 		_tell_morning(woke)
+
+
+## Waking with this much, wherever the ranger slept: less without a proper
+## meal the day before, and the morning says so, kindly.
+func wake_with(energy: float, warmth: float) -> void:
+	var day := g.clock.absolute_day()
+	if g.needs.wake(energy, warmth, day <= tuning.integer("energy.unfed.forgiven_mornings")):
+		g.wellbeing.add_morning_line(content.text("rest_woke_hungry_tin" if g.food.larder_kept() else "rest_woke_hungry"))
 
 
 ## The wake-up note. Phase 7's morning line alone goes over the item bar,

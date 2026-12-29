@@ -125,6 +125,22 @@ func work(k: String, i: int) -> bool:
 	return bot.fail("no solver for step kind '%s'" % kind)
 
 
+## Along the rails, left or right held, until the spot is in reach.
+func _drive_to(at: Vector2, spot: String) -> bool:
+	var stuck := 0
+	bot.act("by rail to " + spot)
+	while not s.vehicles.railcar_near(at):
+		if not bot.ok():
+			return false
+		var was := bot.pos().x
+		bot.d.step(Vector2(signf(at.x - was), 0), bot.DT)
+		bot.after_frame()
+		stuck = stuck + 1 if is_equal_approx(bot.pos().x, was) else 0
+		if stuck > 60:
+			return bot.fail("the railcar can't get to " + spot)
+	return true
+
+
 ## A heavy load: the railcar driven alongside, then X at the spot.
 func _by_rail(k: String, i: int, spot: String) -> bool:
 	var at := s.jobs.spot_pos(spot)
@@ -139,7 +155,7 @@ func _by_rail(k: String, i: int, spot: String) -> bool:
 		if s.place.riding != "railcar":
 			bot.act("couldn't get on the railcar: " + bot._last_message())
 			return true
-		if not bot.walk_to(at, s.tuning.num("skull_lake_north.load_reach_tiles") - 0.7, "by rail to " + spot):
+		if not _drive_to(at, spot):
 			return false
 		bot.x("off the railcar")
 	if not bot.go_near("park", at, k):

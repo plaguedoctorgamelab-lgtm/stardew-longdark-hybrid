@@ -1118,11 +1118,11 @@
    "where": "outdoor",
    "pos": [
     469,
-    740
+    743
    ],
    "size": [
     1,
-    1
+    2
    ],
    "sprite": "obj_rail_gate",
    "sprite_done": "obj_rail_gate_open",
@@ -1134,6 +1134,11 @@
    "done_text": "fb_done_rail_gate",
    "minutes": 10,
    "blocks": true,
+   "_drawn_at": [
+    469,
+    740
+   ],
+   "_rw": "0.11.93",
    "_hw": "0.11.0",
    "shut": "hw_rail_gate_shut"
   },

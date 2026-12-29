@@ -49,6 +49,7 @@ const PAN_SPEED := 160.0   # map pixels per second at zoom 1
 # The town plan: each town tile drawn this many pixels, and its colours.
 const TOWN_LABEL := Vector2(-5, 5)   # its name, under its mark on the park's map
 const TOWN_PX := 2.8
+const LABEL_PX := 7                   # the size places are named in
 const TOWN_VIEW := Vector2(384, 168)   # the paper, where the town's plan sits
 const TOWN_COLORS := {
 	"l": Color8(132, 186, 92), "d": Color8(88, 140, 70), "c": Color8(176, 168, 152),
@@ -68,6 +69,8 @@ var title: Label
 var percent: Label
 var lost: Label
 var landmark_labels: Control
+var _taken: Array[Rect2] = []         # where names already lie, so none runs into another (tracker #230)
+var _named: Array = []                # every place named or not for want of room: {at, name}
 var travel_box: VBoxContainer
 var deco: Control
 var _painted: bool = false   # the first open paints the whole sheet
@@ -486,13 +489,21 @@ func _layout() -> void:
 		paper_tile.position = map_rect.position
 		paper_tile.size = map_rect.size
 	for c in landmark_labels.get_children():
+		landmark_labels.remove_child(c)
 		c.queue_free()
+	_taken.clear()
+	_named.clear()
+	# The regions' emblems carry their names; one without an emblem yet is
+	# written, before anything else asks for the room.
+	for a: String in opened(session):
+		if not Art.has_picture(_emblem(a)):
+			var nm := session.region_banner.name_of(a)
+			_add_label(nm, session.region_banner.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
+		else:
+			_taken.append(_emblem_rect(a))
 	for r: Dictionary in session.content.rows("landmarks"):
 		if session.map.is_landmark_mapped(r["id"]):
-			var label := session.content.text(r["name"])
-			if session.sites.sites_open.has(r["id"]):
-				label = session.content.text("map_site_open", {"name": label})
-			_add_label(label, session.world.landmark_pos(r["id"]), Vector2(3, -6), Color.WHITE, false)
+			_add_label(session.content.text(r["name"]), session.world.landmark_pos(r["id"]), Vector2(3, -6), Color.WHITE, false)
 		elif session.map.sighted.has(r["id"]):
 			_add_label(session.content.text(r["name"]), session.world.landmark_pos(r["id"]), Vector2(5, -6), HINT, true)
 	# Hester and Books: old names from the Historical Society's maps, on
@@ -501,12 +512,8 @@ func _layout() -> void:
 		if not session.regions.is_open(session.regions.region_at(l["pos"])):
 			continue
 		_add_label(str(l["text"]), l["pos"], Vector2(-12, -4), HINT, true)
-	# The opened regions: their names under their emblems.
 	if town_mark() != Vector2.INF:
 		_add_label(session.region_banner.name_of(RegionBanner.TOWN), town_mark(), TOWN_LABEL, Color.WHITE, false)
-	for a: String in opened(session):
-		var nm := session.region_banner.name_of(a)
-		_add_label(nm, session.region_banner.center(a), Vector2(-float(nm.length()) * 2.2, 20), Color.WHITE, false)
 	if session.debug_show_visitors:
 		for p: Dictionary in session.park.visitors.parties:
 			var vp := map_rect.position + (p["pos"] as Vector2) * z
@@ -535,9 +542,30 @@ func _add_label(text: String, at: Vector2, nudge: Vector2, color: Color, tinted:
 	l.text = text
 	if tinted:
 		l.add_theme_color_override("font_color", color)
-	l.add_theme_font_size_override("font_size", 8)
-	l.position = map_rect.position + at * zoom() + nudge
-	landmark_labels.add_child(l)
+	l.add_theme_font_size_override("font_size", LABEL_PX)
+	var from := map_rect.position + at * zoom()
+	_named.append({"at": from, "name": text})
+	# Where it fits (tracker #230): where it always went, then to the left,
+	# under and over the mark. With no room it waits for the mouse on its mark.
+	var wide := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX)
+	for n: Vector2 in [nudge, Vector2(-wide.x - 5.0, nudge.y), Vector2(-wide.x / 2.0, 4.0), Vector2(-wide.x / 2.0, -wide.y - 3.0)]:
+		var box := Rect2(from + n, Vector2(wide.x, wide.y - 2.0))
+		if not Rect2(Vector2.ZERO, VIEW_SIZE).encloses(box) or _taken.any(func(k: Rect2) -> bool: return k.intersects(box)):
+			continue
+		_taken.append(box)
+		l.position = from + n
+		landmark_labels.add_child(l)
+		return
+	l.free()
+
+
+func _emblem_rect(region: String) -> Rect2:
+	var size := Art.texture(_emblem(region)).get_size()
+	return Rect2((map_rect.position + session.region_banner.center(region) * zoom() - size / 2.0).round(), size)
+
+
+func _emblem(region: String) -> String:
+	return str(session.regions.region_row(region).get("emblem", "map_area_" + region))
 
 
 ## The regions the map names, borders and draws: the opened ones, in order.
@@ -564,6 +592,10 @@ func _draw_regions(z: float) -> void:
 func _draw_overlay() -> void:
 	var z := zoom()
 	_draw_regions(z)
+	# Mark's emblem for each opened region, under everything marked on it.
+	for a: String in opened(session):
+		if Art.has_picture(_emblem(a)):
+			overlay.draw_texture(Art.texture(_emblem(a)), _emblem_rect(a).position)
 	# A mapped landmark: its pictogram if Mark drew one, else a red star.
 	for r: Dictionary in session.content.rows("landmarks"):
 		if session.map.is_landmark_mapped(r["id"]):
@@ -615,13 +647,6 @@ func _draw_overlay() -> void:
 			var pc := map_rect.position + cp * z
 			var rr := 10.0 + 6.0 * sin(_flourish_age * 5.0)
 			overlay.draw_arc(pc, rr, 0.0, TAU * t, 32, HINT, 1.5)
-	# Mark's emblem for each opened region.
-	for a: String in opened(session):
-		var pic := str(session.regions.region_row(a).get("emblem", "map_area_" + a))
-		if Art.has_picture(pic):
-			var tex := Art.texture(pic)
-			var at := map_rect.position + session.region_banner.center(a) * z - Vector2(tex.get_width(), tex.get_height()) / 2.0
-			overlay.draw_texture(tex, at.round())
 	# The station is always on the map, as home.
 	if Art.has_picture("map_icon_ranger_station"):
 		_mark(overlay, map_rect.position + session.door_front("ranger_station") * z + Vector2(0, -8), "ranger_station")
@@ -925,7 +950,7 @@ func _process(delta: float) -> void:
 	_hover_job()
 
 
-## Hovering a job's flag or dot shows its name and next step.
+## Hovering a job's flag or dot shows its name and next step; a place, its name.
 func _hover_job() -> void:
 	var mp := clip.get_local_mouse_position()
 	var best := {}
@@ -936,10 +961,14 @@ func _hover_job() -> void:
 		if d < best_d:
 			best_d = d
 			best = m
+	for m: Dictionary in _named:
+		var d := (m["at"] as Vector2).distance_to(mp)
+		if d < best_d:
+			best_d = d
+			best = m
 	_hover_label.visible = not best.is_empty()
 	if _hover_label.visible:
-		_hover_label.text = str(best["name"]) + "
-" + str(best["step"])
+		_hover_label.text = str(best["name"]) + ("\n" + str(best["step"]) if best.has("step") else "")
 		_hover_label.reset_size()
 		_hover_label.position = (mp + Vector2(6, -_hover_label.size.y - 2)).clamp(Vector2.ZERO, VIEW_SIZE - _hover_label.size)
 

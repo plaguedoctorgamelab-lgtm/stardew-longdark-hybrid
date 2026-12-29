@@ -400,6 +400,7 @@ func on_activity(id: String, a: Dictionary) -> String:
 				g.wellbeing.on_contact(person)
 			var k := invite_kind(TownLedger.invite_kind_of(inv))
 			if bool(k["meal"]):
+				g.needs.fed_well()
 				g.wellbeing.on_shared_meal(person)
 				g.pastimes.moment("friend_meal", {"friend": _first(person)})
 			else:

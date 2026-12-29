@@ -81,6 +81,22 @@ static func new_first_days_session(seed_value: int = 12345) -> GameSession:
 	return s
 
 
+## The railcar driven along the line from x to x with left or right held.
+## Whether it got there: it stops short at whatever is in its way.
+static func drives(s: GameSession, from: float, to: float) -> bool:
+	s.place.ride("")
+	s.vehicles.railcar_pos = s.vehicles.on_the_rails(from)
+	s.vehicles.board("railcar")
+	var way := signf(to - from)
+	while (to - s.place.park_pos().x) * way > 0.0:
+		var was := s.place.park_pos().x
+		s.move(Vector2(way, 0), 0.1)
+		s.vehicles.update()
+		if is_equal_approx(s.place.park_pos().x, was):
+			return false
+	return true
+
+
 ## A save from a report, brought up to this version as opening its file would.
 static func upgraded(d: Dictionary) -> Dictionary:
 	SaveSystem.upgrade(d)

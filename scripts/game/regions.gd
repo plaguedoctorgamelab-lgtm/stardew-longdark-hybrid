@@ -751,6 +751,19 @@ func line_clear() -> bool:
 	return true
 
 
+## What a region's last place says while its job waits for the others, or "".
+func site_waits(id: String) -> String:
+	var r := row(id)
+	var job := str(r.get("job", ""))
+	if job == "":
+		return ""       # a building with no site to open
+	var jr := content.row("jobs", job)
+	if jr.is_empty() or s().jobs.known.has(job) or not str(jr["appears"]).contains("region_rest_open:") or rest_open(id):
+		return ""
+	var n := rest_of(id)
+	return _t("rg_site_waits", {"name": content.text(str(content.row("landmarks", id)["name"])), "n": n[0], "of": n[1]})
+
+
 func _read_notice(id: String) -> void:
 	var g := s()
 	var r := row(id)
@@ -1039,24 +1052,7 @@ func _train_due() -> bool:
 func _by_the_line() -> bool:
 	var at := s().place.park_pos()
 	var x: Array = tuning.value("northern_line.train_x")
-	return at.x >= float(x[0]) and at.x <= float(x[1]) and absf(at.y - _rail_y(at.x)) <= tuning.num("northern_line.train_sight_tiles")
-
-
-## Where the rails are at x, in tiles: smoothed, since they step down the map.
-func _rail_y(x: float) -> float:
-	var x_ends: Array = tuning.value("northern_line.train_x")
-	var y_ends: Array = tuning.value("northern_line.rail_y")
-	var sum := 0.0
-	var n := 0
-	var each_way := tuning.integer("northern_line.rail_smooth_tiles")
-	for dx in range(-each_way, each_way + 1):
-		var tx := clampi(floori(x) + dx, int(x_ends[0]), int(x_ends[1]))
-		for ty in range(int(y_ends[0]), int(y_ends[1]) + 1):
-			if s().world.ground_at(Vector2i(tx, ty)) == "railbed":
-				sum += ty + 1.0
-				n += 1
-				break
-	return sum / n if n > 0 else float(y_ends[1])
+	return at.x >= float(x[0]) and at.x <= float(x[1]) and absf(at.y - s().vehicles.rail_y(at.x)) <= tuning.num("northern_line.train_sight_tiles")
 
 
 func _start_train() -> void:
@@ -1093,7 +1089,7 @@ func train_out() -> Array:
 		return out
 	for c: Dictionary in tuning.value("northern_line.train_cars"):
 		var x := float(_train["x"]) - float(c["back"])
-		out.append({"sprite": str(c["sprite"]), "pos": Vector2(x, _rail_y(x) + float(c.get("in_front", 0.0))), "lift": float(c.get("lift", 0.0)), "wave": bool(c.get("wave", false))})
+		out.append({"sprite": str(c["sprite"]), "pos": Vector2(x, s().vehicles.rail_y(x) + tuning.num("railway.wheels_down_tiles") + float(c.get("in_front", 0.0))), "lift": float(c.get("lift", 0.0)), "wave": bool(c.get("wave", false))})
 	return out
 
 

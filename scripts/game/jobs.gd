@@ -723,6 +723,16 @@ func spot_blocks_dig(t: Vector2i) -> bool:
 	return false
 
 
+## What the shut thing standing on a tile says (its text's id), or "".
+func shut_at(t: Vector2i) -> String:
+	for id: String in _spots:
+		var r: Dictionary = _spots[id]
+		if bool(r.get("blocks", false)) and r.has("shut") and spot_shown(id) and not spots_done.has(id) \
+				and Rect2i(int(r["pos"][0]), int(r["pos"][1]), int(r["size"][0]), int(r["size"][1])).has_point(t):
+			return str(r["shut"])
+	return ""
+
+
 # --- events -----------------------------------------------------------------------------
 
 ## Something happened that a step counts: litter picked up, a bathroom

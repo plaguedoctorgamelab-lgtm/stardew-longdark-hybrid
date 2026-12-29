@@ -107,10 +107,7 @@ func _pay_wages() -> void:
 
 func _staff_work() -> void:
 	for st: Dictionary in staff:
-		if bool(st["off"]) or int(st.get("from", 0)) > park.today():
-			continue
-		# Phase 7c: staff take their own day off (A full life).
-		if s().wellbeing != null and s().wellbeing.staff_off(st):
+		if not on_duty(st):
 			continue
 		var role := content.row("staff_roles", st["role"])
 		if st["role"] == "custodian":
@@ -203,6 +200,35 @@ func _refresh_board() -> void:
 		var i := r.randi() % pool.size()
 		board.append(pool[i])
 		pool.remove_at(i)
+
+
+const HOUR := 60     # minutes
+
+
+## On the hour, each custodian on duty goes round the places they look after
+## and picks some of the litter up (tracker #229: it only went overnight, and
+## only right beside each can).
+func rounds(minute: int) -> void:
+	var hours: Array = tuning.value("upkeep.custodian_rounds")
+	if minute % HOUR != 0 or minute < int(hours[0]) or minute > int(hours[1]):
+		return
+	for st: Dictionary in staff:
+		if st["role"] != "custodian" or not on_duty(st):
+			continue
+		var theirs := {}
+		for key: String in st["assigned"]:
+			theirs[park.place_of(_place_of_key(key))] = true
+		theirs.erase("")
+		var left := tuning.integer("upkeep.custodian_round_litter")
+		for t: Vector2i in park.litter.keys():
+			if left > 0 and theirs.has(park.place_of(Vector2(t))):
+				park.pick_up_round(Vector2(t), 0.0)
+				left -= 1
+
+
+## Whether someone is at work today: paid, started, and not on their day off.
+func on_duty(st: Dictionary) -> bool:
+	return not bool(st["off"]) and int(st.get("from", 0)) <= park.today() and not (s().wellbeing != null and s().wellbeing.staff_off(st))
 
 
 func hire(person: String) -> bool:

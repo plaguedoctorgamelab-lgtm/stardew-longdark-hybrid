@@ -12,6 +12,7 @@ signal running_low(which: String, level: int)
 var tuning: Tuning
 var energy: float = 270.0
 var warmth: float = 100.0
+var fed: bool = false        # a proper meal since waking
 var energy_drain_on: bool = true
 var warmth_drain_on: bool = true
 var cap_mult: float = 1.0    # Phase 7: Body's swing on the energy cap (A full life only)
@@ -140,17 +141,36 @@ func spend(amount: float) -> void:
 	add_energy(-amount)
 
 
+## Food that matters (0.11.93): a proper meal, whoever cooked it. The next
+## night's sleep fills the bar.
+func fed_well() -> void:
+	fed = true
+
+
 func eat(food: Dictionary) -> void:
+	if bool(food.get("meal", false)):
+		fed_well()
 	add_energy(float(food.get("energy", 0)))
 	add_warmth(float(food.get("warmth", 0)))
 	ate.emit()
 
 
 func refill() -> void:
+	fed = false
 	energy = max_energy()
 	warmth = max_warmth()
 	_set_warned()
 	changed.emit(energy, warmth)
+
+
+## Waking with these values, had there been a proper meal the day before.
+## Without one (and not forgiven, as the first mornings are) there is less
+## energy. Returns whether the ranger went to bed unfed.
+func wake(e: float, w: float, forgiven: bool) -> bool:
+	var unfed := not fed
+	fed = false
+	set_values(minf(e, max_energy()) * (tuning.num("energy.unfed.share") if unfed and not forgiven else 1.0), w)
+	return unfed
 
 
 func set_values(e: float, w: float) -> void:
@@ -161,12 +181,13 @@ func set_values(e: float, w: float) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"energy": energy, "warmth": warmth}
+	return {"energy": energy, "warmth": warmth, "fed": fed}
 
 
 func from_dict(d: Dictionary) -> void:
 	energy = float(d["energy"])
 	warmth = float(d["warmth"])
+	fed = bool(d["fed"])
 	_set_warned()
 
 

@@ -28,6 +28,8 @@ func setup(s: GameSession, root: Node2D) -> void:
 	_cart.offset = Vector2(-16, -28)
 	_toll = _make("obj_toll_box")
 	_railcar = _make("vehicle_railcar")
+	_railcar.hframes = 4
+	_railcar.offset = Vector2(-24, -32)
 	_raft = _make("obj_ferry_raft")
 	_raft.z_index = -1
 
@@ -56,9 +58,15 @@ func _process(_delta: float) -> void:
 		_cart.position = (v.cart_pos * TILE).round()
 	_railcar.visible = outside and v.has_railcar() and v.railcar_pos != Vector2.INF
 	if _railcar.visible:
-		# The ranger rides on its deck: drawn under them as they pump.
-		_railcar.position = (v.railcar_pos * TILE).round()
-		_railcar.z_index = -1 if session.place.riding == "railcar" else 0
+		# The ranger rides on its deck: drawn under them as they pump. Its
+		# handle goes by how far it has rolled, so it stops when the car does.
+		var on := session.place.riding == "railcar"
+		_railcar.position = ((v.railcar_pos + Vector2(0, session.tuning.num("railway.wheels_down_tiles"))) * TILE).round()
+		_railcar.z_index = -1 if on else 0
+		_railcar.frame = posmod(floori(v.railcar_pos.x * session.tuning.num("railway.frames_per_tile")), 4)
+		_railcar.rotation = v.rail_slope(v.railcar_pos.x) * session.tuning.num("railway.tip")
+		if on:
+			_railcar.flip_h = session.place.facing == GameSession.FACING_LEFT
 	# The ferry waits at whichever bank the ranger is nearer.
 	var banks := v.ferry_ends()
 	_raft.visible = outside and not banks.is_empty()

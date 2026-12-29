@@ -603,3 +603,135 @@ def bake_later(R, cfg, otypes, r1_rect):
                     lay(t, "trail")
     _settle(R, otypes, notice_tiles, touched, ring_one)
     return touched | protected
+
+
+# --- the railway rework (0.11.93) -----------------------------------------------------------------
+
+def _smooth(t):
+    return t * t * (3.0 - 2.0 * t)
+
+
+def rail_line(ra):
+    """The railway's pieces, west to east: [first x, end x, the middle's row
+    at the first, and at the end]. Each part is level from its start but for
+    the places it curves, up (-1) or down (1)."""
+    out = []
+    for part in ra["parts"]:
+        x, mid = part["from"], part["mid"]
+        for cx, way in part["curves"]:
+            if cx > x:
+                out.append([x, cx, mid, mid])
+            x, was = cx + ra["curve_long"], mid
+            mid += way * ra["curve_rise"]
+            out.append([cx, x, was, mid])
+        if part["to"] > x:
+            out.append([x, part["to"], mid, mid])
+    return out
+
+
+def rail_rows(line):
+    """The rows under the track at each column: [first, last]. The rails lie
+    0.45 of a tile either side of the middle."""
+    out = {}
+    for x0, x1, m0, m1 in line:
+        for x in range(x0, x1):
+            ends = [m0 + (m1 - m0) * _smooth((x + d - x0) / float(x1 - x0)) for d in (0, 1)]
+            out[x] = [int(min(ends) - 0.55), int(max(ends) + 0.55 - 0.0001)]
+    return out
+
+
+def move_rails(R, ra, otypes, r1_rect):
+    """Lays the railway where it runs now, over the finished bake (its old bed
+    was baked first, so no tree, forage or trail anywhere else moves): the old
+    bed goes back to the ground beside it, the track is two tiles tall on
+    gravel with one tile of it either side, a trail that came to the old bed
+    is carried on to the new one, and the gate's gap in the rock moves with it.
+    Returns the tiles touched."""
+    rx0, ry0, rx1, ry1 = r1_rect
+
+    def ring_one(x, y):
+        return rx0 <= x < rx1 and ry0 <= y < ry1
+
+    line = rail_line(ra)
+    rows = rail_rows(line)
+    touched = set()
+    old = {}
+    for y in range(ra["within"][0], ra["within"][1]):
+        for x in range(R.W):
+            if R.ground[y][x] in ("railbed", "gravel"):
+                old.setdefault(x, []).append(y)
+
+    def lay(t, ground):
+        R.objects.pop(t, None)
+        _set(R, t, ground, ring_one)
+        touched.add(t)
+
+    # Older saves were made on the old bed: its first and last row, column by
+    # column, from "from" (SaveSystem's step to version 10 reads it).
+    a, b = min(old), max(old)
+    R.extra["rail_was"] = {"from": a, "rows": [[min(old[x]), max(old[x])] if x in old else [] for x in range(a, b + 1)]}
+    # The old bed: whatever lies just outside it, and rock at the gate.
+    for x, ys in old.items():
+        top, low = min(ys), max(ys)
+        for y in ys:
+            if R.objects.get((x, y)) == "rockfall":
+                continue        # it lies across the new line too
+            near = R.ground[top - 1][x] if y - top <= low - y else R.ground[low + 1][x]
+            lay((x, y), near if near in ("grass", "tall_grass", "forest_floor", "rock") else "forest_floor")
+    for (x0, y0, x1, y1) in ra["rock"]:
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                lay((x, y), "rock")
+    # The track, and its gravel.
+    gaps = [range(a, b + 1) for a, b in ra["cut"]]
+    for x, (first, last) in rows.items():
+        for y in range(first - 1, last + 2):
+            t = (x, y)
+            if _in_structure(R, t):
+                R.problems.append("the railway runs into a building at %d, %d" % t)
+                continue
+            on = first <= y <= last
+            g = R.ground[y][x]
+            if g == "trail" and not on or g == "boards" and not on or g in ("deep_water", "shallows", "lake"):
+                continue
+            if g == "rock" and not on and R.objects.get(t) != "rockfall":
+                continue
+            if g == "trail" and any(x in c for c in gaps):
+                continue
+            k = R.objects.get(t, "")
+            if k and not _clearable(k) and k != "rockfall":
+                R.problems.append("a %s stands on the railway at %d, %d" % ((k,) + t))
+            if k == "rockfall":
+                _set(R, t, "railbed" if on else "gravel", ring_one)
+                touched.add(t)
+                continue
+            lay(t, "railbed" if on and not any(x in c for c in gaps) else "gravel")
+    # The trails that came to the old bed.
+    for x, ys in old.items():
+        if x not in rows:
+            continue
+        top, low = min(ys), max(ys)
+        for way, edge, to in ((1, top, rows[x][0] - 1), (-1, low, rows[x][1] + 1)):
+            on = [y for y in range(edge - 2 * way, to, way) if R.ground[y][x] == "trail"]
+            for y in range(on[-1] + way if on else to, to, way):
+                if R.ground[y][x] in ("forest_floor", "grass", "tall_grass") and not _in_structure(R, (x, y)):
+                    lay((x, y), "trail")
+    # What the game reads.
+    R.extra["rail_line"] = line
+    R.extra["rail_rows"] = {"from": min(rows), "rows": [list(rows[x]) if x in rows else [] for x in range(min(rows), max(rows) + 1)]}
+    R.extra["railbed"] = {"tiles": sum(b - a + 1 for a, b in rows.values()), "west": [line[0][0], line[0][2]], "east": [line[-1][1], line[-1][3]]}
+    x, _y = R.extra["trail_job_points"]["railcar"]
+    R.extra["trail_job_points"]["railcar"] = [x, rows[x][1]]
+    for name, c in ra["crossings"].items():
+        gap = []
+        for x in range(c["x"][0], c["x"][1] + 1):
+            first, last = rows.get(x, c.get("rail"))
+            for y in range(first - 1, last + 2):
+                on = first <= y <= last
+                if R.ground[y][x] in ("forest_floor", "grass", "tall_grass") and c["beside"] == "boards":
+                    lay((x, y), "gravel")      # the banks, so the deck meets the line
+                if on or c["beside"] == "boards" or R.ground[y][x] == "trail":
+                    gap.append([x, y, "railbed" if on else c["beside"]])
+        R.extra[name] = gap
+    _settle(R, otypes, [], touched, ring_one)
+    return touched

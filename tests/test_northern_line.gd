@@ -113,39 +113,17 @@ func test_the_railcar_stops_at_the_block(t: TestCase) -> void:
 	_open(s, ["hollowpine_woods", "northern_line"])
 	s.jobs.spots_done["halt_railcar"] = true
 	s.vehicles.place_new()
-	s.vehicles.railcar_pos = Vector2(700.5, 744.5)
-	s.vehicles.board("railcar")
-	t.check(not _rides(s, 700, 800), "blocked")
 	var said := _heard(s)
-	s.place.step(Vector2(733.5, 744.5))
-	s.vehicles.update()
-	t.equal(said, [], "nothing said on the way")
-	s.place.step(Vector2(738.5, 744.5))
+	t.check(not TestCase.drives(s, 700, 800), "blocked")
+	t.near(s.place.park_pos().x, 736.5, 0.1, "right before the rocks")
 	for i in 3:
+		s.move(Vector2.RIGHT, 0.1)
 		s.vehicles.update()
 	t.equal(said, [s.content.text("nl_line_blocked")], "it says why, once")
 	for at in _rockfall(s):
 		s.land._set_cleared(at, "rockfall", true)
-	t.check(_rides(s, 700, 858), "cleared: on to the river")
-	t.check(_rides(s, 475, 700), "and from the gate, nothing else is across the line")
-
-
-## Whether the railcar can be driven from one x to another along the line.
-func _rides(s: GameSession, from: int, to: int) -> bool:
-	var start := Vector2i(from, 740)
-	while s.world.ground_at(start) != "railbed":
-		start.y += 1
-	var seen := {start: true}
-	var queue: Array[Vector2i] = [start]
-	while not queue.is_empty():
-		var at: Vector2i = queue.pop_back()
-		if at.x == to:
-			return true
-		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if not seen.has(at + d) and at.x >= from and not s.vehicles.blocks(at + d):
-				seen[at + d] = true
-				queue.append(at + d)
-	return false
+	t.check(TestCase.drives(s, 700, 858), "cleared: on to the river")
+	t.check(TestCase.drives(s, 475, 700), "and from the gate, nothing else is across the line")
 
 
 ## The rockfall is broken up with the hammer, a few blows a rock.
@@ -401,6 +379,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	o["home_life"]["shelters"].erase("hemlock_siding")
 	o["home_life"]["shelters"].erase("south_ridge_tower")
 	o["home_life"]["shelters"].erase("patrol_hut")
+	o["needs"].erase("fed")   # from version 10
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 
 
@@ -530,27 +509,22 @@ func test_the_railcar_crosses_the_river(t: TestCase) -> void:
 	var s := _in_region()
 	for at in _rockfall(s):
 		s.land._set_cleared(at, "rockfall", true)
-	s.place.ride("railcar")
-	t.check(not _rides(s, 800, 884), "no way over at first")
+	t.check(not TestCase.drives(s, 800, 884), "no way over at first")
 	s.jobs.spots_done["trestle_deck"] = true
 	s.jobs.refresh_spots()
 	s.vehicles.update()
 	t.check(s.regions.is_open("skull_lake_north"), "the far bank opens")
-	s.place.ride("railcar")
-	t.check(_rides(s, 800, 888), "the rails go over")
-	t.check(not _rides(s, 884, 900), "and stop at the tree")
-	TestCase.put(s, Vector2(889.5, 743.5))
-	s.place.ride("railcar")
+	t.check(TestCase.drives(s, 800, 888), "the rails go over")
 	var said := _heard(s)
-	s.vehicles.update()
-	t.equal(said, [s.content.text("nl_line_pine")], "a line says why, once")
-	s.vehicles.update()
-	t.equal(said.size(), 1, "once")
+	t.check(not TestCase.drives(s, 884, 900), "and stop at the tree")
+	for i in 3:
+		s.move(Vector2.RIGHT, 0.1)
+		s.vehicles.update()
+	t.equal(said.count(s.content.text("nl_line_pine")), 1, "a line says why, once")
 	var s2 := TestCase.new_session()
 	s2.from_dict(SaveSystem.whole(JSON.parse_string(JSON.stringify(s.to_dict()))))
 	s2.vehicles.update()
-	s2.place.ride("railcar")
-	t.check(_rides(s2, 800, 888), "there again after a load")
+	t.check(TestCase.drives(s2, 800, 888), "there again after a load")
 	t.check(not s2.vehicles.bridge_mended(), "and the bridge is still to mend")
 
 

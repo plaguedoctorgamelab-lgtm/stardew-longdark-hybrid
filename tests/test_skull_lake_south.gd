@@ -784,4 +784,5 @@ func test_an_older_game_gets_the_two_shelters(t: TestCase) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		t.check((o["home_life"]["shelters"][id]["placed"] as Array).is_empty(), "%s, empty" % id)
 		o["home_life"]["shelters"].erase(id)
+	o["needs"].erase("fed")   # from version 10
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

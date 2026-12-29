@@ -85,7 +85,7 @@ func chop() -> Dictionary:
 		return {"ok": false}
 	var t := tree_in_reach()
 	if t.x < 0:
-		g.tell(content.text("msg_no_tree"))
+		_nothing_for_it("msg_no_tree")
 		return {"ok": false}
 	var extra := int((tuning.value("axe.firewood_extra") as Dictionary).get(world.object_at(t), 0))
 	_set_chopped(t, g.clock.absolute_day())
@@ -215,6 +215,13 @@ func obstacle_in_reach(tool: String = "") -> Dictionary:
 	return best
 
 
+## A tool with nothing to work on: beside a barrier that no tool shifts, why
+## it's shut (tracker #237), else the line given.
+func _nothing_for_it(line: String) -> void:
+	var shut := g.regions.shut_line(g.place.park_pos(), tuning.num("world.interact_reach_tiles"))
+	g.tell(shut if shut != "" else content.text(line))
+
+
 func _set_cleared(origin: Vector2i, id: String, on: bool) -> void:
 	var kind := world.object_at(origin)
 	var size: Array = world.object_type(kind).get("size", [1, 1]) if kind != "" else [1, 1]
@@ -236,7 +243,7 @@ func clear_obstacle() -> Dictionary:
 		return {"ok": false, "reason": "day_off"}
 	var ob := obstacle_in_reach()
 	if ob.is_empty():
-		g.tell(content.text("msg_nothing_to_clear"))
+		_nothing_for_it("msg_nothing_to_clear")
 		return {"ok": false, "reason": "nothing"}
 	var row := content.row("obstacles", ob["id"])
 	var what := content.text(row["name"])

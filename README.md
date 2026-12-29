@@ -162,6 +162,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.93 (28 December 2026): a real railway, and a reason to eat
+
+- **The railway is laid again, two tiles wide, with Mark's own track.** Long level stretches, smooth curves, a proper bridge, a buffer at each end, and weeds on the part nobody has opened yet.
+- **The railcar rides the rails.** Left and right drive it. It gathers speed, rolls to a stop, pumps its handle as it goes, and never leaves the track. When something stops it, it says what.
+- **A proper meal the day before means you wake full.** Without one you wake at two thirds, and the morning says so. At a camp, or after passing out, it's a third less than before. The first three mornings are full whatever you ate, and there are always beans in the station's chest in the first week.
+- Games from before open with everything they had: signs, camps and things put up on the new line are moved beside it, and trails to the old line are carried on to the new one.
+- **Fixed from play:** the map's names no longer lie on top of each other or on the region badges, and a place's name shows when you point at it. The park's arch says "Ranger off" on your day off. Litter crews pick up all day, not only at night. Notices wait their turn instead of covering each other. A shop minding itself says so when you walk in. A place not open yet says why. An axe swung at a barrier says why it won't do. The journal's evening page no longer runs under its buttons. A big old tree that was drawn with its top cut off has its crown.
+
 ### 0.11.92 (28 December 2026): how to join a place to the trails
 
 - A job that asks you to join a place to the park's trails now says how: dig with the shovel between the two red flags on your map, about so many tiles, side by side. It only said "Join it to the park's trails". The pinned note and the map say it in short.

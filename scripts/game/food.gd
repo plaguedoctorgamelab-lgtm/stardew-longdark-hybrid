@@ -53,6 +53,23 @@ func new_game() -> void:
 	share_day = -1
 
 
+## The first week: there is always something to eat at the station.
+func larder_kept() -> bool:
+	return day() < s().tuning.integer("energy.unfed.larder_days")
+
+
+## Each of those mornings, and as a game begins: the tins made up to their
+## number, if the chest has room.
+func stock_larder() -> void:
+	if not larder_kept():
+		return
+	var item: String = s().tuning.value("energy.unfed.larder_item")
+	var chest: Inventory = s().structures.chests["ranger_station"]
+	var short := s().tuning.integer("energy.unfed.larder_count") - chest.count(item)
+	if short > 0:
+		chest.add(item, short)
+
+
 func to_dict() -> Dictionary:
 	return {"deliveries": deliveries.duplicate(true), "sent_day": sent_day, "bake_day": bake_day, "bought": bought.duplicate(),
 		"saved": saved.keys(), "share_day": share_day}

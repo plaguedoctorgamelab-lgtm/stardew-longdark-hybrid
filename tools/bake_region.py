@@ -107,6 +107,10 @@ def bake(out_dir, quiet=False):
     for rid, cfg in later.items():
         touched = ring_lines.bake_later(R, cfg, otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
         bake_forage.trim(R, fo, touched, rid, cfg["tag"])
+    # The railway where it runs now (0.11.93), last of all for the same reason.
+    if "railway_now" in G:
+        touched = ring_lines.move_rails(R, G["railway_now"], otypes, (ox, oy, ox + r1["W"], oy + r1["H"]))
+        bake_forage.trim(R, fo, touched, "the railway", "_rw")
     write(R, out_dir, L, otypes, ox, oy, r1)
     bake_forage.write(fo, out_dir)
     if not quiet:

@@ -145,50 +145,29 @@ func test_the_last_place_waits_for_six(t: TestCase) -> void:
 	t.check(far.jobs.known.has("open_cable_ferry"), "six open and the map showing it: the job comes before you walk there")
 
 
-## Whether the railcar can be driven from one x to another along the line.
-func _rides(s: GameSession, from: int, to: int, rows: Vector2i) -> bool:
-	s.jobs.unlocks["railcar"] = true
-	s.place.riding = "railcar"
-	var start := Vector2i(from, rows.x)
-	while s.world.ground_at(start) != "railbed" and start.y < rows.y:
-		start.y += 1
-	var seen := {start: true}
-	var queue: Array[Vector2i] = [start]
-	var reached := false
-	while not queue.is_empty() and not reached:
-		var at: Vector2i = queue.pop_back()
-		reached = at.x == to
-		for d: Vector2i in [Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT]:
-			if not seen.has(at + d) and not s.vehicles.blocks(at + d):
-				seen[at + d] = true
-				queue.append(at + d)
-	s.place.riding = ""
-	return reached
-
-
 ## 5: the crossing mended, the railcar runs from the trestle to the base and
 ## on to the end; the pines are gone once the base is repaired.
 func test_the_line_runs_to_the_end(t: TestCase) -> void:
 	var s := _in_region()
 	for v: Array in s.world.meta["trail_job_points"]["cutting_rockfall"]:
-		s.land.cleared[Vector2i(int(v[0]), int(v[1]))] = true
+		s.land._set_cleared(Vector2i(int(v[0]), int(v[1])), "rockfall", true)
 	s.jobs.spots_done["trestle_deck"] = true
 	s.jobs.spots_done["trestle_rail"] = true
 	s.jobs.refresh_spots()
 	s.vehicles.apply_bridge()
-	t.check(not _rides(s, 884, 1000, Vector2i(738, 752)), "the pines are across it")
+	t.check(not TestCase.drives(s, 884, 1000), "the pines are across it")
 	t.equal(s.jobs.spot_shown("siding_crate"), false, "no crate yet")
 	var spoke := [0]
 	s.jobs.spots_changed.connect(func() -> void: spoke[0] += 1)
 	_hammer(s, "hemlock_siding")
 	t.check(spoke[0] > 0, "the world is told to draw again: the pines and the crate")
-	t.check(_rides(s, 884, 1008, Vector2i(738, 752)), "the base mended: the pines are gone")
-	t.check(not _rides(s, 884, 1090, Vector2i(738, 752)), "but the trail still cuts the line")
+	t.check(TestCase.drives(s, 884, 1006), "the base mended: the pines are gone")
+	t.check(not TestCase.drives(s, 884, 1090), "but the trail still cuts the line")
 	s.jobs.spots_done["level_crossing"] = true
 	s.vehicles.apply_bridge()
-	t.check(_rides(s, 884, 1090, Vector2i(738, 752)), "the crossing mended: to the base")
-	t.check(_rides(s, 1090, 1444, Vector2i(695, 705)), "and on to the end")
-	t.check(s.world.ground_at(Vector2i(1012, 720)) in ["trail", "gravel"], "the trail still goes over")
+	t.check(TestCase.drives(s, 884, 1090), "the crossing mended: to the base")
+	t.check(TestCase.drives(s, 1090, 1444), "and on to the end")
+	t.check(s.world.ground_at(Vector2i(1015, 720)) in ["trail", "gravel"], "the trail still goes over")
 
 
 ## A building mended as a player mends it, by the hammer.
@@ -482,4 +461,5 @@ func test_a_game_not_here_is_unchanged(t: TestCase) -> void:
 	o["home_life"]["shelters"].erase("hemlock_siding")
 	o["home_life"]["shelters"].erase("south_ridge_tower")
 	o["home_life"]["shelters"].erase("patrol_hut")
+	o["needs"].erase("fed")   # from version 10
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

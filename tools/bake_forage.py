@@ -81,7 +81,7 @@ def _open_tiles(R, reach):
     return sorted(t for t in reach if t not in covered)
 
 
-def _site_pieces(want):
+def _site_pieces(want, drawing=False):
     """Tiles the Region Development sites put things on (see bake), of the
     sites and spots whose row want() takes."""
     out = []
@@ -114,6 +114,9 @@ def _site_pieces(want):
             continue
         x0, y0 = int(r["pos"][0]), int(r["pos"][1])
         w, h = (r.get("size") or [1, 1])
+        # A piece moved since games began still takes its old turn in the draw.
+        if drawing and "_drawn_at" in r:
+            (x0, y0), (w, h) = r["_drawn_at"], (1, 1)
         for yy in range(y0, y0 + int(h)):
             for xx in range(x0, x0 + int(w)):
                 out.append((xx, yy))
@@ -166,7 +169,7 @@ def bake(R, seed, start, draw=None, later={}):
     def drawn_with(r):
         return bool(r.get("_rg") or r.get("_hw") or r.get("spot")) and not any(cfg["tag"] in r for cfg in later.values())
 
-    for p in _site_pieces(drawn_with):
+    for p in _site_pieces(drawn_with, True):
         for oy in range(-1, 2):
             for ox in range(-1, 2):
                 keep_clear.add((p[0] + ox, p[1] + oy))

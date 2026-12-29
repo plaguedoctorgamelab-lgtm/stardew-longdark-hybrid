@@ -154,6 +154,12 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	_job_marks.z_index = 45
 	_job_marks.draw.connect(_draw_job_marks)
 	add_child(_job_marks)
+	_rails = Node2D.new()
+	_rails.z_index = -17
+	_rails.draw.connect(_draw_rails)
+	add_child(_rails)
+	session.land_changed.connect(func(_t: Vector2i) -> void: _rails.queue_redraw())
+	session.jobs.spots_changed.connect(_rails.queue_redraw)
 	_border_lines = Node2D.new()
 	_border_lines.z_index = 50
 	_border_lines.draw.connect(_draw_borders)
@@ -166,6 +172,67 @@ func setup(s: GameSession, ranger_node: Node2D) -> void:
 	sort_root.add_child(arch)
 	arch.setup(session)
 	session.day_began.connect(arch.refresh)
+
+
+var _rails: Node2D            # the railway's track, laid over its bed
+var _rails_from: int = -1     # the stretch drawn now, from this column
+const RAIL_VIEW := 40         # tiles drawn either side of the ranger
+
+
+## The track near the ranger: straight pieces two tiles long, and one curve,
+## turned over to go the other way. A piece is there only where its bed is:
+## not over the river before the bridge, nor where a trail has cut it.
+func _draw_rails() -> void:
+	var v := session.vehicles
+	var here := session.place.park_pos().x
+	var line: Array = session.world.meta["rail_line"]
+	for p: Array in line:
+		if float(p[1]) < here - RAIL_VIEW or float(p[0]) > here + RAIL_VIEW:
+			continue
+		if int(p[2]) != int(p[3]):
+			var up := int(p[3]) < int(p[2])
+			var size := Vector2(int(p[1]) - int(p[0]), 0) * TILE
+			var at := Vector2(int(p[0]), mini(int(p[2]), int(p[3])) - 1) * TILE
+			var tex := Art.texture("track_curve")
+			if up:
+				_rails.draw_texture(tex, at)
+			else:
+				_rails.draw_set_transform(at + size, 0.0, Vector2(-1, 1))
+				_rails.draw_texture(tex, Vector2.ZERO)
+				_rails.draw_set_transform(Vector2.ZERO)
+			continue
+		for x in range(int(p[0]), int(p[1]), 2):
+			if absf(x - here) <= RAIL_VIEW and v.is_rail(Vector2i(x, int(p[2]))) and v.is_rail(Vector2i(x + 1, int(p[2]))):
+				_draw_piece(x, int(p[2]), x == int(line[0][0]), x >= int(line[-1][1]) - 2)
+	# The bridge between the two parts of the line.
+	for q: Array in session.world.meta["trestle_gap"]:
+		var x := int(q[0])
+		if (x - 861) % 2 == 0 and str(q[2]) == "railbed" and v.is_rail(Vector2i(x, int(q[1]))) and int(q[1]) == int(v.rail_y(x)):
+			_rails.draw_texture(Art.texture("track_bridge"), Vector2(x, int(q[1]) - 1) * TILE)
+
+
+func _draw_piece(x: int, mid: int, first: bool, last: bool) -> void:
+	var at := Vector2(x, mid - 1) * TILE
+	if first:
+		_rails.draw_set_transform(at + Vector2(TILE * 2, 0), 0.0, Vector2(-1, 1))
+		_rails.draw_texture(Art.texture("track_end"), Vector2.ZERO)
+		_rails.draw_set_transform(Vector2.ZERO)
+	elif last:
+		_rails.draw_texture(Art.texture("track_end"), at)
+	else:
+		_rails.draw_texture(Art.texture(_track_look(x)), at)
+
+
+## Which look a piece of plain track has: overgrown until its region is open,
+## then tidy, with a weedy or a cracked one here and there.
+func _track_look(x: int) -> String:
+	var roll := float(posmod(hash(x * 7919), 1000)) / 1000.0
+	if not session.regions.is_open(session.regions.region_at(Vector2(x, session.vehicles.rail_y(x)))):
+		return "track_overgrown" if roll < 0.5 else "track_overgrown_alt_1"
+	var chances: Array = session.tuning.value("railway.look_chances")
+	if roll < float(chances[0]):
+		return "track_straight_alt_1"
+	return "track_straight_alt_2" if roll < float(chances[0]) + float(chances[1]) else "track_straight"
 
 
 var arch: GateArch   # the arch over the road, with the park's name
@@ -881,6 +948,9 @@ func _process(delta: float) -> void:
 		if is_instance_valid(g):
 			g.visible = session.place.park_pos().distance_to(e[1]) <= near and fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
 	arch.show_closed()
+	if floori(session.place.park_pos().x / 8.0) != _rails_from:
+		_rails_from = floori(session.place.park_pos().x / 8.0)
+		_rails.queue_redraw()
 	# Phase 7c: something left on the porch, by the station's door.
 	if _porch_gift == null and Art.has_picture("obj_porch_gift"):
 		_porch_gift = Sprite2D.new()

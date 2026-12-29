@@ -138,7 +138,7 @@ func camp_sleep() -> void:
 	var bonus := float(content.row("items", str(camp.get("bedroll", "bedroll"))).get("rest_bonus", 0.0))
 	ef += bonus
 	wf += bonus
-	g.needs.set_values(
+	g.rest.wake_with(
 		maxf(g.needs.energy, minf(g.needs.max_energy(), g.needs.max_energy() * ef + extra)),
 		maxf(g.needs.warmth, minf(g.needs.max_warmth(), g.needs.max_warmth() * wf + extra)))
 	g.place.travel({"map": Place.PARK, "pos": Vector2(camp["bed"]) + Vector2(0.5, 0.5), "facing": GameSession.FACING_DOWN}, "camp")

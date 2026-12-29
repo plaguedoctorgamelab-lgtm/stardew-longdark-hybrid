@@ -5,7 +5,9 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 9
+const VERSION := 10
+const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
+const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
 const DEFAULT_DIR := "user://saves/"
 ## A block whose keys are its own content, not fixed ones.
@@ -313,7 +315,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -450,6 +452,172 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## Version 10 (28 Dec 2026). Food that matters: the next morning is a full one,
+## whatever was eaten. And the railway rework: the track is two tiles tall and
+## lies elsewhere. Its bed is kept clear: trail dug or widened there goes, and
+## what stood there, or where rock is now, is moved to the nearest clear
+## ground beside it, each to a tile of its own. A trail dug as far as the old
+## bed is carried on to the new one, and the railcar, with the ranger if
+## they're on it, is set on the track.
+static func _v9_to_v10(d: Dictionary) -> void:
+	d["needs"]["fed"] = true
+	var rail := {"meta": _parse("res://data/world/world.json"), "chunks": {}, "full": {}}
+	_v10_trails(d, rail)
+	_v10_things(d, rail)
+	_v10_vehicles(d, rail)
+
+
+## The rows of the railway's bed at a column, its gravel with it ([first,
+## last], or [] with no railway there): as it is now, or as it `was`.
+static func _v10_bed(rail: Dictionary, x: int, was: bool = false) -> Array:
+	var from: Dictionary = rail["meta"]["rail_was" if was else "rail_rows"]
+	var i := x - int(from["from"])
+	if i < 0 or i >= (from["rows"] as Array).size() or (from["rows"][i] as Array).is_empty():
+		return []
+	var rows: Array = from["rows"][i]
+	return [int(rows[0]), int(rows[1])] if was else [int(rows[0]) - 1, int(rows[1]) + 1]
+
+
+static func _v10_on_bed(rail: Dictionary, t: Vector2i, was: bool = false) -> bool:
+	var rows := _v10_bed(rail, t.x, was)
+	return not rows.is_empty() and t.y >= int(rows[0]) and t.y <= int(rows[1])
+
+
+## Whether the world has something solid at a tile, before anything a game did.
+static func _v10_solid(rail: Dictionary, t: Vector2i) -> bool:
+	var n := int(rail["meta"]["chunk_size"])
+	var c := Vector2i(floori(float(t.x) / n), floori(float(t.y) / n))
+	var chunks: Dictionary = rail["chunks"]
+	if not chunks.has(c):
+		var path := "res://data/world/chunks/c_%d_%d.json" % [c.x, c.y]
+		chunks[c] = _parse(path) if FileAccess.file_exists(path) else {}
+	if (chunks[c] as Dictionary).is_empty():
+		return true
+	return str(chunks[c]["solid"][t.y - c.y * n])[t.x - c.x * n] == "1"
+
+
+## Whether what stands at t can stay: off the new bed, and not where rock
+## closed over the old one.
+static func _v10_stays(rail: Dictionary, t: Vector2i) -> bool:
+	return not _v10_on_bed(rail, t) and not (_v10_on_bed(rail, t, true) and _v10_solid(rail, t))
+
+
+## Where something that stood at t stands now: there, if the railway left it
+## be, or on the nearest clear tile off the bed that nothing else has.
+static func _v10_place(rail: Dictionary, t: Vector2i) -> Vector2i:
+	var full: Dictionary = rail["full"]
+	if _v10_stays(rail, t):
+		full[t] = true
+		return t
+	var best := t
+	var nearest := INF
+	for dy in range(-V10_REACH, V10_REACH + 1):
+		for dx in range(-V10_REACH, V10_REACH + 1):
+			var u := t + Vector2i(dx, dy)
+			var far := Vector2(dx, dy).length()
+			if far < nearest and not full.has(u) and not _v10_on_bed(rail, u) and not _v10_solid(rail, u):
+				best = u
+				nearest = far
+	full[best] = true
+	return best
+
+
+static func _v10_trails(d: Dictionary, rail: Dictionary) -> void:
+	var off := func(t: Array) -> bool: return not _v10_on_bed(rail, Vector2i(int(t[0]), int(t[1])))
+	var dug: Array = (d["land"]["dug"] as Array).filter(off)
+	d["vehicles"]["widened"] = (d["vehicles"]["widened"] as Array).filter(off)
+	var has := {}
+	for t: Array in dug:
+		has[Vector2i(int(t[0]), int(t[1]))] = true
+	for t: Vector2i in has.keys():
+		var old := _v10_bed(rail, t.x, true)
+		var now := _v10_bed(rail, t.x)
+		if old.is_empty() or now.is_empty():
+			continue
+		var way := 0
+		if t.y == int(old[0]) - 1:
+			way = 1
+		elif t.y == int(old[1]) + 1:
+			way = -1
+		var y := t.y + way
+		while way != 0 and (y < int(now[0]) if way > 0 else y > int(now[1])):
+			var u := Vector2i(t.x, y)
+			if not has.has(u):
+				has[u] = true
+				dug.append([u.x, u.y])
+			y += way
+	d["land"]["dug"] = dug
+
+
+static func _v10_things(d: Dictionary, rail: Dictionary) -> void:
+	var signs: Array = d["signs"]["placed"]
+	var things: Dictionary = d["park"]["things"]
+	var piles: Array = d["ground"]["piles"]
+	# What stays where it is keeps its tile, before anything is moved.
+	var stay: Array = signs + piles
+	for key: String in things:
+		var at := key.split_floats(",")
+		stay.append([at[0], at[1]])
+	for e: Array in stay:
+		var t := Vector2i(int(e[0]), int(e[1]))
+		if _v10_stays(rail, t):
+			rail["full"][t] = true
+	var wandered: Dictionary = d["year"]["wandered"]
+	for sign: Array in signs:
+		var t := Vector2i(int(sign[0]), int(sign[1]))
+		var to := _v10_place(rail, t)
+		var key := "%d,%d" % [t.x, t.y]
+		if to == t:
+			continue
+		if wandered.has(key):
+			wandered["%d,%d" % [to.x, to.y]] = wandered[key]
+			wandered.erase(key)
+		sign[0] = to.x
+		sign[1] = to.y
+	for e: Array in piles:
+		var t := Vector2i(int(e[0]), int(e[1]))
+		var to := _v10_place(rail, t)
+		if to != t:
+			e[0] = to.x
+			e[1] = to.y
+	var moved := {}
+	for key: String in things:
+		var at := key.split_floats(",")
+		var to := _v10_place(rail, Vector2i(int(at[0]), int(at[1])))
+		moved["%d,%d" % [to.x, to.y]] = things[key]
+	d["park"]["things"] = moved
+	var camp: Dictionary = d["camping"]["camp"]
+	for part: String in ["bed", "fire"]:
+		if camp.has(part):
+			var to := _v10_place(rail, Vector2i(int(camp[part][0]), int(camp[part][1])))
+			camp[part] = [to.x, to.y]
+
+
+## The railcar on its track; a cart left on the new bed back where carts
+## start; and a ranger on the car, or beside the bed if it is rock there now.
+static func _v10_vehicles(d: Dictionary, rail: Dictionary) -> void:
+	var line: Array = rail["meta"]["rail_line"]
+	var car: Array = d["vehicles"]["railcar"]
+	if not car.is_empty():
+		var x := clampf(float(car[0]), float(line[0][0]) + 2.0, float(line[-1][1]) - 2.0)
+		var y := float(line[0][2])
+		for p: Array in line:
+			if x >= float(p[0]):
+				y = lerpf(float(p[2]), float(p[3]), smoothstep(float(p[0]), float(p[1]), x))
+		d["vehicles"]["railcar"] = [x, y]
+	var place: Dictionary = d["place"]
+	var cart: Array = d["vehicles"]["cart"]
+	if not cart.is_empty() and str(place["riding"]) != "cart" and _v10_on_bed(rail, Vector2i(Vector2(cart[0], cart[1]).floor())):
+		d["vehicles"]["cart"] = []
+	if str(place["riding"]) == "railcar" and not car.is_empty():
+		place["pos"] = (d["vehicles"]["railcar"] as Array).duplicate()
+	elif str(place["map"]) == "park":
+		var at := Vector2i(Vector2(place["pos"][0], place["pos"][1]).floor())
+		if _v10_on_bed(rail, at, true) and _v10_solid(rail, at):
+			var to := _v10_place(rail, at)
+			place["pos"] = [to.x + HALF, to.y + HALF]
 
 
 ## Takes a save up to version `to`, one step at a time. False if a step is

@@ -167,6 +167,7 @@ func enter_town_room(place: String) -> void:
 		return
 	g.place.travel({"map": place, "door": "main"}, "door")
 	g.tell(place_line(place))
+	_say_minding(place)
 	if place == MooseBeaver.PLACE:
 		g.mb.on_enter()
 	g.weird.on_enter_room(place)
@@ -176,6 +177,26 @@ func enter_town_room(place: String) -> void:
 	# A parcel waiting on Dot's shelf: she calls out.
 	if place == GameSession.POST_OFFICE and not g.boards.parcels_waiting().is_empty() and g.shops.people_in(place).has(g.town.who("postmaster")):
 		g.tell(content.text("po_one_for_you"))
+
+
+## Minding a shop is just being in it: say so, and how far along it is
+## (tracker #226: it looked as if nothing had started).
+func _say_minding(place: String) -> void:
+	if not g.town.is_open(place):
+		return
+	for k: String in g.jobs.order:
+		if not g.jobs.is_active(k):
+			continue
+		var d := g.jobs.def(k)
+		for i in (d["steps"] as Array).size():
+			var stp: Dictionary = d["steps"][i]
+			if str(stp["kind"]) != "help" or str(stp["place"]) != place:
+				continue
+			var c := g.jobs.step_checks.check(k, i)
+			if not bool(c["done"]):
+				var who := str((g.jobs.known[k]["blanks"] as Dictionary).get("person_name", ""))
+				g.tell(content.text("fv_help_here", {"person_name": who, "n": c["n"], "of": c["total"]}))
+				return
 
 
 ## Out of a shop onto the street, in front of its door.

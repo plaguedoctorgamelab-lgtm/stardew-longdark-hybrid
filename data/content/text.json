@@ -1043,11 +1043,6 @@
    "placeholder": true
   },
   {
-   "id": "map_site_open",
-   "text": "{name} (open)",
-   "placeholder": true
-  },
-  {
    "id": "landmark_hint_kettle_pond",
    "text": "Water?",
    "placeholder": true
@@ -25561,7 +25556,7 @@
   },
   {
    "id": "nl_line_pine",
-   "text": "A pine is down right across the line. The railcar goes no further than this, for now.",
+   "text": "A pine is down right across the line, far too big for your axe or saw. A railway crew could shift it, once there's a siding further east for them to work from.",
    "_nl": "0.11.83"
   },
   {
@@ -26528,6 +26523,51 @@
    "id": "ss_shut_far_gate",
    "text": "The far gate is wired shut, and the ground past it is mostly water. Not yet.",
    "_ss": "0.11.90"
+  },
+  {
+   "id": "fv_help_here",
+   "text": "You're minding the shop with {person_name}. Just stay in here: {n} of {of} minutes so far.",
+   "_fx": "0.11.93"
+  },
+  {
+   "id": "arch_day_off",
+   "text": "RANGER OFF",
+   "_fx": "0.11.93"
+  },
+  {
+   "id": "rg_site_waits",
+   "text": "{name} has work to do, but not yet: it's the last site in its region. Its job comes once the others are all open: {n} of {of} so far.",
+   "_fx": "0.11.93"
+  },
+  {
+   "id": "rw_line_end",
+   "text": "The end of the line. There's a buffer, and past that only trees.",
+   "_rw": "0.11.93"
+  },
+  {
+   "id": "rw_track_cut",
+   "text": "The railcar rolls to a stop. A trail has worn the track away here. It has to be mended before anything can roll over it.",
+   "_rw": "0.11.93"
+  },
+  {
+   "id": "rw_no_bridge",
+   "text": "The railcar rolls to a stop at the water. The track goes no further until there's a bridge to carry it.",
+   "_rw": "0.11.93"
+  },
+  {
+   "id": "rw_in_the_way",
+   "text": "The railcar rolls to a stop. Something stands on the track.",
+   "_rw": "0.11.93"
+  },
+  {
+   "id": "rest_woke_hungry",
+   "text": "You're hungry: no proper meal yesterday. Breakfast would help, and a good meal today means a full night's rest.",
+   "_food": "0.11.93"
+  },
+  {
+   "id": "rest_woke_hungry_tin",
+   "text": "You're hungry: no proper meal yesterday. Breakfast would help. There's always a tin of beans in the station's chest this week.",
+   "_food": "0.11.93"
   }
  ]
 }

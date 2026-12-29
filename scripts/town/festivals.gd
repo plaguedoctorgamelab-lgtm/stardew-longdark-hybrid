@@ -487,6 +487,7 @@ func supper() -> String:
 	if _done(_key(active, "supper")):
 		return content.text("fest_supper_done")
 	_mark(_key(active, "supper"), true)
+	g.needs.fed_well()
 	g.needs.add_energy(g.needs.max_energy())
 	g.needs.add_warmth(g.needs.max_warmth())
 	return content.text("fest_supper")

@@ -966,7 +966,7 @@ func _tell_whos_busy() -> void:
 	# The Chief's first words, too (Polish Pass).
 	# 0.10.28 (tracker #138, #142): while someone is talking, the message
 	# plate and the job toasts hold their lines for after.
-	var talking := talk_up() or first_scene.visible or overnight.visible or (dialog.visible and dialog.kind == "radio")
+	var talking := talk_up() or first_scene.visible or overnight.visible or dialog.visible
 	hud.talk_up = talking
 	if not talking:
 		sounds.talk_over()
@@ -995,7 +995,13 @@ func _draw_ranger(delta: float) -> void:
 	var px := session.place.pos() * TILE
 	ranger.motion = Settings.flag("motion")
 	ranger.set_vehicle(session.place.riding)
-	ranger.show_state(px, session.place.facing, session.moving, delta)
+	# On the railcar the ranger stands on its deck, behind the handle.
+	var riding_rails := session.place.riding == "railcar"
+	var feet := px
+	if riding_rails:
+		var stand: Array = session.tuning.value("railway.stand_px")
+		feet += Vector2(-float(stand[0]) if session.place.facing != GameSession.FACING_LEFT else float(stand[0]), -float(stand[1]))
+	ranger.show_state(feet, session.place.facing, session.moving and not riding_rails, delta)
 	_update_look()
 	if session.place.in_building() or session.place.in_town_room():
 		camera.position = interior_view.room_center_px()

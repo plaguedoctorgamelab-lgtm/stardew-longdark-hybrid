@@ -2031,6 +2031,22 @@
   }
  },
  "forage_draw": {"note": "Tiles whose ground changed after friends' games began (0.11.64, the barriers). skip: opened since, and no forage grows there. spend: closed since, or a trail now: nothing grows there, and it still takes its turn in the draw. magic_was: the same, for one magical ingredient. So every other forage spot stays where it was. Used by tools/bake_forage.py.", "skip": [[362, 1262], [363, 1262], [363, 1263], [364, 1262], [364, 1263], [365, 1262], [365, 1263], [367, 1263], [368, 1262], [374, 1263], [375, 1263], [377, 1262], [377, 1263], [378, 1262], [378, 1263], [379, 1262], [379, 1263], [380, 1262], [380, 1263], [739, 838], [739, 840], [740, 839], [740, 846]], "spend": [[385, 1263], [385, 1264], [385, 1265], [386, 1260], [386, 1261], [386, 1262], [386, 1263], [386, 1264], [387, 1262], [739, 839], [739, 841], [739, 842], [739, 843], [739, 844], [739, 845], [739, 846], [739, 847], [740, 838], [740, 840], [740, 841], [740, 842], [740, 843], [740, 844], [740, 845], [740, 847], [741, 838], [741, 839], [741, 840], [741, 841], [741, 842], [741, 843], [741, 844], [741, 845], [741, 846], [741, 847]], "magic_was": {"lodestone_sliver": [[386, 1264], [387, 1262], [387, 1264], [738, 840], [739, 839], [739, 845], [740, 845], [741, 838], [741, 839], [741, 845], [742, 845]]}},
+ "railway_now": {
+  "note": "The railway as it runs since the railway rework (0.11.93), laid last over the old one ('railway' in 'lines', still baked first so nothing else in the park moves). Two tiles tall, its middle on a tile's edge. Each part is level but for its curves: [where one starts, up -1 or down 1]; a curve moves it curve_rise tiles over curve_long. rock: the old gate's gap, closed. cut: columns whose track waits for the level crossing. The river between the parts is the trestle's.",
+  "within": [685, 760],
+  "curve_long": 8,
+  "curve_rise": 4,
+  "parts": [
+   {"from": 21, "to": 861, "mid": 744, "curves": []},
+   {"from": 883, "to": 1447, "mid": 744, "curves": [[905, -1], [937, -1], [961, -1], [969, -1], [977, -1], [1021, -1], [1029, -1], [1037, -1], [1059, -1], [1075, -1], [1123, -1], [1151, -1], [1247, 1], [1291, 1], [1339, 1], [1363, 1], [1371, 1], [1403, 1], [1415, 1], [1427, 1]]}
+  ],
+  "rock": [[468, 738, 471, 742]],
+  "cut": [[1009, 1014]],
+  "crossings": {
+   "trestle_gap": {"x": [861, 882], "rail": [743, 744], "beside": "boards"},
+   "crossing_gap": {"x": [1009, 1014], "beside": "gravel"}
+  }
+ },
  "later": {
   "note": "Regions built after games began (M3): laid over the finished bake and its forage draw, so nothing in the other regions moves. See tools/ring_lines.py bake_later.",
   "northern_line": {

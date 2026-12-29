@@ -430,6 +430,7 @@ func new_game(new_seed: int = -1) -> void:
 		(shelter_homes[sh] as Home).new_game()
 	_start(["garden", "wellbeing", "pastimes", "people"])
 	home_life._after_home()
+	food.stock_larder()
 	_announce()
 
 
@@ -925,6 +926,9 @@ func park_minute() -> float:
 
 ## Moves the ranger by an input direction for real_delta seconds.
 func move(direction: Vector2, real_delta: float) -> void:
+	if place.riding == "railcar":
+		_drive(direction.x, real_delta)
+		return
 	moving = direction.length() > 0.01
 	if not moving:
 		return
@@ -947,6 +951,18 @@ func move(direction: Vector2, real_delta: float) -> void:
 			_update_trace()
 		return
 	_walk_outdoors(dir, motion, box)
+
+
+## The railcar: left and right drive it, and it follows the track by itself.
+func _drive(push: float, real_delta: float) -> void:
+	var to := vehicles.roll(push, real_delta)
+	moving = vehicles.rolling() != 0.0
+	if absf(push) >= tuning.num("railway.push_least"):
+		place.turn(FACING_RIGHT if push > 0.0 else FACING_LEFT)
+		if surveys.survey_steps_left > 0:
+			surveys._cancel_survey()
+	if to != place.park_pos() and _step_outdoors(to) >= 0.0:
+		_update_trace()
 
 
 ## Walking in a town room, the town street or a park building. True when
@@ -1149,6 +1165,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	life.morning()
 	home.morning()
 	home_life._after_home()
+	food.stock_larder()
 	garden.morning(int(facts.value("rain_day", -9)) == clock.absolute_day() - 1)
 	for l: String in garden.morning_lines():
 		wellbeing.add_morning_line(l)
@@ -1266,6 +1283,9 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 	if structure_id == Home.STATION and not pastimes.intro_told and clock.minute % 1440 >= 17 * 60:
 		pastimes.mark_intro_told()
 		message.emit(content.text("pt_intro"))
+	# A place whose job is still to come says so (tracker #231).
+	if content.has("sites", structure_id):
+		tell(regions.site_waits(structure_id))
 	return true
 
 
