@@ -1,6 +1,6 @@
 # Strange Ranger: Art Request 51, the railway
 
-From the lab, 28 December 2026, for `docs/Railway Rework Spec.md` (waiting for your approval).
+From the lab, 28 December 2026, for `docs/Railway Rework Spec.md`. **Done: Mark's two sheets came on 28 December and are in 0.11.93.**
 
 **Please wait to draw until you've said yes to the plan,** since it sets the sizes. The build won't wait for the art: the lab uses stand-ins.
 
