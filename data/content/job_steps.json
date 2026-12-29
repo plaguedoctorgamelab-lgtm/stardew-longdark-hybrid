@@ -238,6 +238,11 @@
    "id": "watch",
    "stays_done": true,
    "label": "jt_kind_watch"
+  },
+  {
+   "id": "follow",
+   "stays_done": true,
+   "label": "jt_kind_follow"
   }
  ]
 }

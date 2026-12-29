@@ -138,7 +138,7 @@ func test_the_last_place_says_what_it_waits_for(t: TestCase) -> void:
 	s.regions.opened["hollowpine_woods"] = 0
 	var line := s.regions.site_waits("hollowpine_halt")
 	var n := s.regions.rest_of("hollowpine_halt")
-	t.check(line.contains("%d of %d" % [n[0], n[1]]), "how many are open: %s" % line)
+	t.check(line.contains("once %d of the others are open: %d so far" % [n[1], n[0]]), "how many are open: %s" % line)
 	var said := _heard(s)
 	s.debug.repair_all("hollowpine_halt", true)
 	s.enter_building("hollowpine_halt")

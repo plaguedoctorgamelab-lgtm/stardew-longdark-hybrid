@@ -131,12 +131,14 @@ func site_reached(site_id: String) -> bool:
 ## The tiles trail joins to the station's door. South of the lake the trails
 ## start at the river landing, and no trail comes down to them from the rest of
 ## the park, so once that region is open its landing counts as joined (0.11.91).
+## So does the landing on the swamp's dry side, a second start (0.11.94).
 func _home_reach() -> Dictionary:
 	if not _reach_cache.has("station"):
 		var home := _trail_reach_from(Vector2i(g.door_front("ranger_station")))
-		if g.regions.is_open("skull_lake_south"):
-			for v: Array in world.meta["south_landing"]:
-				home.merge(_trail_reach_from(Vector2i(int(v[0]), int(v[1]))))
+		for by_water: Array in [["skull_lake_south", "south_landing"], ["river_and_swamp", "swamp_landing"]]:
+			if g.regions.is_open(by_water[0]):
+				for v: Array in world.meta[by_water[1]]:
+					home.merge(_trail_reach_from(Vector2i(int(v[0]), int(v[1]))))
 		_reach_cache["station"] = home
 	return _reach_cache["station"]
 

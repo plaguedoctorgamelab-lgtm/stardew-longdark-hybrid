@@ -157,7 +157,7 @@ func nearest_bed() -> String:
 	var best_d := INF
 	for r: Dictionary in content.rows("structures"):
 		var id: String = r["id"]
-		if not r.get("has_bed", false) or not g.structures.is_open(id) or g.park_work.bed_taken(id):
+		if not r.get("has_bed", false) or not g.structures.is_open(id) or g.park_work.bed_taken(id) or g.regions.flooded(id):
 			continue
 		var p: Dictionary = world.structure_placement(id)
 		var d := here.distance_to(Vector2(float(p["door"][0]) + 0.5, float(p["door"][1]) + 1.0))
@@ -234,6 +234,9 @@ func _put_in_bed(structure_id: String) -> void:
 
 
 func request_sleep() -> void:
+	if g.regions.flooded(g.place.building()):
+		g.tell(content.text("rs_bed_wet"))
+		return
 	g.pending_confirm = "sleep"
 	g.ask_confirm("sleep", content.text("msg_sleep_confirm"))
 

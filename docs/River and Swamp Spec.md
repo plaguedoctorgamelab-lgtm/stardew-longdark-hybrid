@@ -1,6 +1,6 @@
 # River and Swamp (M3 piece 5)
 
-**Waiting for Mark's approval.** Written 28 December 2026 and checked against 0.11.93. Four questions at the end, each with a suggested answer.
+**Approved by Mark 29 December 2026, all four questions as suggested. Built as 0.11.94.** Written 28 December 2026 and checked against 0.11.93.
 
 - **Pillar:** A big park you open by exploring it.
 - **Milestone:** M3 Feature Complete, piece 5. It's the last of the six regions.

@@ -86,6 +86,10 @@ func check(key: String, i: int) -> Dictionary:
 			# M3 piece 4: a shift on watch, in one sitting.
 			var done := g.sites.site_step_done(str(stp["site"]), "settle")
 			return {"done": done, "n": g.regions.watch_looks(str(stp["structure"])), "total": g.tuning.integer("skull_lake_south.watch_looks")}
+		"follow":
+			# M3 piece 5: the lights followed to the end, a night at a time.
+			var nights := g.far.fact("hummock_nights")
+			return {"done": nights >= g.regions.light_nights(), "n": nights, "total": g.regions.light_nights()}
 		"furnish":
 			# M3 piece 3: pieces of the ranger's own put in a shelter.
 			var pieces := (g.shelter_homes[str(stp["structure"])].placed as Array).size()

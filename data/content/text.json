@@ -24754,8 +24754,8 @@
   },
   {
    "id": "rg_shut_high_water",
-   "text": "High water. The trail goes in here and doesn't come out anywhere you can see. It isn't dropping yet.",
-   "placeholder": true
+   "text": "High water. The trail goes in here and doesn't come out anywhere you can see. It isn't dropping. There's an iron gate in the bank beside it, with a square peg where a wheel should be.",
+   "_rs": "0.11.94"
   },
   {
    "id": "rg_shut_bridge",
@@ -25004,7 +25004,7 @@
   },
   {
    "id": "rg_notice_waits",
-   "text": "This one's the last of the work out here. It starts once the woods' other sites are all open: {n} of {of} so far.",
+   "text": "This one's the last of the work out here. It starts once {of} of the others are open: {n} so far.",
    "_m3": "0.11.79"
   },
   {
@@ -26520,11 +26520,6 @@
    "_ss": "0.11.90"
   },
   {
-   "id": "ss_shut_far_gate",
-   "text": "The far gate is wired shut, and the ground past it is mostly water. Not yet.",
-   "_ss": "0.11.90"
-  },
-  {
    "id": "fv_help_here",
    "text": "You're minding the shop with {person_name}. Just stay in here: {n} of {of} minutes so far.",
    "_fx": "0.11.93"
@@ -26536,7 +26531,7 @@
   },
   {
    "id": "rg_site_waits",
-   "text": "{name} has work to do, but not yet: it's the last site in its region. Its job comes once the others are all open: {n} of {of} so far.",
+   "text": "{name} has work to do, but not yet: it's the last site in its region. Its job comes once {of} of the others are open: {n} so far.",
    "_fx": "0.11.93"
   },
   {
@@ -26568,6 +26563,516 @@
    "id": "rest_woke_hungry_tin",
    "text": "You're hungry: no proper meal yesterday. Breakfast would help. There's always a tin of beans in the station's chest this week.",
    "_food": "0.11.93"
+  },
+  {
+   "id": "item_gate_wheel",
+   "text": "Gate wheel",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "item_desc_gate_wheel",
+   "text": "An iron wheel with a square hole in the middle. It was hanging in the fire watch with a tag on it: \"SWAMP GATE. PUT BACK.\" Nobody did.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_water_gate",
+   "text": "turn the water gate",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_shut_water_gate",
+   "text": "An iron water gate, let into the bank by the people who built the railway. It has a square peg and no wheel. It won't turn by hand. You've now tried.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_water_gate",
+   "text": "The wheel goes onto the peg as if it had never been anywhere else. It takes your whole weight, twice. Then something under the bank clears its throat, and the water starts to go. It'll want the night.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_shut_dropping",
+   "text": "It's going down. There's a wet line on the reeds a hand above the water already. By morning, you'd say.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_swamp_boardwalk",
+   "text": "Boardwalk",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_hint_swamp_boardwalk",
+   "text": "Old boards?",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_trapper_shack",
+   "text": "Trapper's Stilt Shack",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_hint_trapper_shack",
+   "text": "Something on legs?",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_lick_footbridge",
+   "text": "Moose Lick Footbridge",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_hint_lick_footbridge",
+   "text": "Posts in the river?",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_peat_cutting",
+   "text": "Peat Cutting",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_hint_peat_cutting",
+   "text": "A black bank?",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_lantern_hummock",
+   "text": "Lantern Hummock",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "landmark_hint_lantern_hummock",
+   "text": "Dry ground?",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "structure_trapper_shack",
+   "text": "Trapper's Stilt Shack",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "repair_step_ladder",
+   "text": "the ladder",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "furn_pump",
+   "text": "Pump",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "hint_x_pump",
+   "text": "X: work the pump",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jt_kind_follow",
+   "text": "Follow the lights",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_swamp_boardwalk",
+   "text": "Open the Boardwalk",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_trapper_shack",
+   "text": "Open the Trapper's Stilt Shack",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_moose_lick",
+   "text": "Open the Moose Lick",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_lick_footbridge",
+   "text": "Open the Moose Lick Footbridge",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_peat_cutting",
+   "text": "Open the Peat Cutting",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jn_open_lantern_hummock",
+   "text": "Open Lantern Hummock",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_swamp_boardwalk",
+   "text": "A notice on a post, in the last ranger's hand: \"You can walk across the swamp without boards. I did it once, and I still have one of the boots. Three stretches want laying. After that it's a stroll. Mind the frogs. They think it's theirs.\"",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_trapper_shack",
+   "text": "A notice on a post, in the last ranger's hand: \"A trapper built this on legs and never caught a thing, which is why we're friends with him. Mend the ladder and the roof. Then pump it out, because the spring gets in every year and makes itself at home. An hour or three at the pump. After that it's the driest bed in the swamp. It's the only bed in the swamp.\"",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_moose_lick",
+   "text": "A notice on a post, in the last ranger's hand: \"There's salt in the ground here, and at dusk somebody very large comes to see about it. People will want to stand too close. Put up a rope and a seat behind it. Then sit in the seat yourself one evening, so you know what you're protecting. And from whom.\"",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_lick_footbridge",
+   "text": "A notice on a post, in the last ranger's hand: \"The river took the legs out from under the footbridge. It wants three cribs: a box of logs, filled with stone, and sunk. The river can push a post over. It can't be bothered with a box of rocks. Then lay the deck on top.\"",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_peat_cutting",
+   "text": "A notice on a post, in the last ranger's hand: \"This bank burns. Not now. Cut four rows, stack them so the wind gets through, and leave them two days. Then put one in a stove and go to bed. It'll still be going at breakfast. Smells like a very old library.\"",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "jnote_open_lantern_hummock",
+   "text": "Every place in the swamp country is open now but one. There's a dry hump of ground at the south end that the old maps mark with a lantern and no explanation. Three rangers have written in the log that they saw lights there, and that the lights were \"helpful.\" Go at night. See what they want help with.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_boards_swamp_boardwalk",
+   "text": "Lay the three stretches of boards: 10 planks and 8 nails each",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_repair_trapper_shack",
+   "text": "Mend the shack with the hammer",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_dry_trapper_shack",
+   "text": "Pump the shack dry. The pump is inside",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_rope_moose_lick",
+   "text": "Put up two rope posts, 1 plank and 1 rope each, and a seat for 2 planks and 4 nails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_watch_moose_lick",
+   "text": "Sit on the seat at dusk",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_cribs_lick_footbridge",
+   "text": "Build three cribs and fill them with stone: 8 stones and 4 nails each",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_deck_lick_footbridge",
+   "text": "Sink the cribs and lay the deck: 10 planks, 8 nails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_cut_peat_cutting",
+   "text": "Cut four rows of peat, and stack them",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_dry_peat_cutting",
+   "text": "Let the stack dry for two days, then take some",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_follow_lantern_hummock",
+   "text": "Follow the lights to the end, on three nights",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_boards",
+   "text": "lay a stretch of boards",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_boards_0",
+   "text": "The first stretch is down, straight over the pool. You walk it end to end with dry feet. A frog has already moved in.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_boards_1",
+   "text": "The second stretch goes down. Behind you there's a road, more or less. It smells of new wood and old water.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_boards_2",
+   "text": "The last stretch. From here you can see something up ahead, standing on legs, with its door hanging open like a mouth.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_lick_post",
+   "text": "put up a rope post",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_lick_post",
+   "text": "The rope goes up at about the height of a sensible person. It won't stop anybody large. It isn't for them.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_lick_seat",
+   "text": "build the seat",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_lick_seat",
+   "text": "A plank on a log, with a view of some mud. It'll be a better view at dusk.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_watch_lick",
+   "text": "sit and watch",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_lick_not_yet",
+   "text": "Mud, with hoofprints in it as big as dinner plates. Nobody's here now. Dusk, the notice said.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_lick_first",
+   "text": "You sit. The light goes the color of tea. Then part of the woods walks out of the woods.\n\nThe moose looks at the rope, and at you, and you have the feeling of having been filed. Then it puts its enormous head down and eats some mud with every sign of pleasure.\n\nYou don't move for half an hour. Neither of you minds.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_lick_again",
+   "text": "The moose is here. It eats its mud. You sit with it for half an hour, and nobody asks either of you for anything.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_lick_still_here",
+   "text": "Still eating mud. You leave it to its supper.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_crib",
+   "text": "build a crib",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_crib_0",
+   "text": "A box of logs, full of stones. It isn't pretty. It isn't going anywhere, either.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_crib_1",
+   "text": "The second box. You've started to have opinions about stones.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_crib_2",
+   "text": "The third. All three are ready to go in. The river goes by, pretending not to look.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_lick_deck",
+   "text": "sink the cribs and lay the deck",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_lick_deck",
+   "text": "The cribs go in one after another with a noise like a cow sitting down. The river pushes at them, thinks it over, and goes round. The deck goes on top. You jump on it. It lets you.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_shut_lick_gate",
+   "text": "There's a gate halfway over, chained. The country on the far side isn't open yet, and the chain knows it. Come back when it is.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_peat_cut",
+   "text": "cut a row of peat",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_peat_cut",
+   "text": "It cuts like cold butter and comes up in black bricks. One has a leaf in it, whole, from before there was a park.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_peat_stack",
+   "text": "stack the peat to dry",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_done_peat_stack",
+   "text": "You stack it like a small bad wall, with gaps for the wind. Two days should do it.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_verb_peat_take",
+   "text": "see to the peat",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_peat_wet",
+   "text": "Still wet. You could wring it out, but it wouldn't thank you. Give it two days from the stacking.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_peat_got",
+   "text": "Dry, light, and black as a hat. You take {n} peats and stack some more behind them.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_peat_soon",
+   "text": "The next lot is still drying. It wants a week.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_peat_stoves",
+   "text": "Peat wants a stove round it. Out here it would only sulk.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "item_peat",
+   "text": "Peat",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "item_desc_peat",
+   "text": "A dry black brick of very old swamp. In a stove it burns for more than twice as long as firewood, and smells like a library.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_bed_wet",
+   "text": "The bed's standing in water. So are you. Work the pump first.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_pump_dry",
+   "text": "It coughs up a spoonful and stops. The floor's dry.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_pump_1",
+   "text": "An hour at the pump. The water's gone from your ankles to your soles. A newt leaves by the door, with dignity.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_pump_2",
+   "text": "Another hour. You can see the floor now. Somebody painted it blue, once.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_pump_done",
+   "text": "The pump sucks air and gives up, and so do you. The floor's dry, the stove draws, and it's the best bed for miles. It'll do till next spring's flood.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_flood_in",
+   "text": "The spring flood's up. The stilt shack will be wet inside. What's in the locker is above the waterline, but the bed wants pumping out before anybody sleeps there.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_light_moves",
+   "text": "A small light, about knee high, over the wet ground. You walk up to it. It lets you get close. Then it goes on ahead, and waits.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_light_night_1",
+   "text": "The light stops over a tussock, and goes out. In the grass is a red mitten with a name sewn in it. You know the name: she runs the post office in Humdrum, and she must have been about six.\n\nYou send it back. The answer comes with a coin taped to it, and no questions.\n\nThere are more nights in it than one.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_light_night_2",
+   "text": "The light stops at the foot of a dead tree. Hanging from a nail, at the height you'd hang it, is a tin cup. It's scratched on the bottom: PROPERTY OF THE PARK. RETURN TO RANGER.\n\nWell. Here you are.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "rs_light_night_3",
+   "text": "Tonight there are more of them. They go north, in a line, and they don't stop where you stop. One by one they slide away between the trees, toward the far ridge, as if there were a door in it, and someone were holding it open.\n\nThe last one waits a while beside you. Then it goes too.\n\nThere was a door, once. Somebody bricked it up. You stand there for some time, listening, and you can't say what for. Not tonight. Not this year, maybe. But they know the way, and now they know you.",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_swamp_boardwalk",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_swamp_boardwalk",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_swamp_boardwalk",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_trapper_shack",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_trapper_shack",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_trapper_shack",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_moose_lick",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_moose_lick",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_moose_lick",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_lick_footbridge",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_lick_footbridge",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_lick_footbridge",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_peat_cutting",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_peat_cutting",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_peat_cutting",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_map_lantern_hummock",
+   "text": "Map it",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_join_lantern_hummock",
+   "text": "Join it to the park's trails",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "js_sign_lantern_hummock",
+   "text": "Put up a sign naming it",
+   "_rs": "0.11.94"
   }
  ]
 }

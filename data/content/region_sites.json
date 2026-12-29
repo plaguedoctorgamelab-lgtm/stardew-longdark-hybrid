@@ -705,6 +705,199 @@
    "earn": null,
    "name": "landmark_suspension_bridge",
    "_ss": "0.11.90"
+  },
+  {
+   "id": "swamp_boardwalk",
+   "code": "R4",
+   "spot": [
+    440,
+    1180
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_swamp_boardwalk",
+   "props": [],
+   "earn": null,
+   "name": "landmark_swamp_boardwalk",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "trapper_shack",
+   "code": "R5",
+   "spot": [
+    650,
+    1340
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_trapper_shack",
+   "props": [],
+   "earn": null,
+   "name": "landmark_trapper_shack",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "moose_lick",
+   "code": "R1",
+   "spot": [
+    810,
+    1010
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_moose_lick",
+   "props": [
+    {
+     "sprite": "obj_lick_moose",
+     "at": [
+      0,
+      -5
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "lick_moose"
+    },
+    {
+     "sprite": "obj_lick_visitors",
+     "at": [
+      2,
+      1
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "lick_moose and site_open:moose_lick"
+    }
+   ],
+   "earn": {
+    "source": "tour",
+    "n": [
+     1,
+     4
+    ]
+   },
+   "name": "landmark_moose_lick",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "lick_footbridge",
+   "code": "R2",
+   "spot": [
+    886,
+    1010
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_lick_footbridge",
+   "props": [],
+   "earn": null,
+   "name": "landmark_lick_footbridge",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "peat_cutting",
+   "code": "R3",
+   "spot": [
+    790,
+    1180
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_peat_cutting",
+   "props": [],
+   "earn": null,
+   "name": "landmark_peat_cutting",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "lantern_hummock",
+   "code": "R6",
+   "spot": [
+    640,
+    1440
+   ],
+   "notice_at": [
+    -3,
+    -2
+   ],
+   "job": "open_lantern_hummock",
+   "props": [],
+   "earn": null,
+   "name": "landmark_lantern_hummock",
+   "_rs": "0.11.94",
+   "lights": [
+    [
+     [
+      630,
+      1430
+     ],
+     [
+      614,
+      1424
+     ],
+     [
+      600,
+      1429
+     ],
+     [
+      590,
+      1439
+     ]
+    ],
+    [
+     [
+      652,
+      1429
+     ],
+     [
+      668,
+      1424
+     ],
+     [
+      684,
+      1430
+     ],
+     [
+      698,
+      1424
+     ]
+    ],
+    [
+     [
+      646,
+      1424
+     ],
+     [
+      648,
+      1404
+     ],
+     [
+      639,
+      1388
+     ],
+     [
+      629,
+      1372
+     ],
+     [
+      626,
+      1356
+     ]
+    ]
+   ]
   }
  ]
 }

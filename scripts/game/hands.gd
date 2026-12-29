@@ -480,6 +480,9 @@ func _interact_inside() -> void:
 		"watch":
 			g.regions.keep_watch()
 			g.rest._check_collapse()
+		"pump":
+			g.regions.work_pump()
+			g.rest._check_collapse()
 		"job_spot":
 			work_job_spot(str(f["id"]))
 		"shelf":
@@ -573,7 +576,8 @@ func use_radio() -> PackedStringArray:
 	return lines
 
 
-func feed_stove() -> bool:
+## With what's in hand if that burns, else firewood, else peat.
+func feed_stove(fuel: String = "firewood") -> bool:
 	if not g.place.in_building() or not g.structures.stove_minutes.has(g.place.building()):
 		return false
 	var was_lit := g.structures.stove_lit(g.place.building())
@@ -585,7 +589,9 @@ func feed_stove() -> bool:
 	if g.place.building() == Home.STATION and g.structures.chests.has(FirstDays.WOOD_STORE):
 		from.append(g.structures.chests[FirstDays.WOOD_STORE])
 	from.append_array(g.crafting.stores_in_reach())
-	if not from.any(func(inv: Inventory) -> bool: return g.structures.feed_stove(g.place.building(), inv, mult)):
+	var fed := func(what: String) -> bool:
+		return from.any(func(inv: Inventory) -> bool: return g.structures.feed_stove(g.place.building(), inv, mult, what))
+	if not fed.call(fuel) and not fed.call("firewood") and not fed.call("peat"):
 		g.tell(content.text("msg_stove_no_wood"))
 		return false
 	g.tell(content.text("msg_stove_fed" if was_lit else "msg_stove_lit"))
@@ -731,6 +737,9 @@ func use_item() -> void:
 		g.camping.make_camp()
 	elif item == "firewood" and g.park_work.fire_ring_in_reach().x >= 0:
 		g.park_work.light_fire_ring(g.park_work.fire_ring_in_reach())
+	elif item == "peat":
+		if not feed_stove("peat"):
+			g.tell(content.text("rs_peat_stoves"))
 	elif item == "firewood":
 		if g.place.in_building() and (g.interiors[g.place.building()] as InteriorLayout).find("stove").size() > 0:
 			feed_stove()

@@ -135,6 +135,7 @@
     "indoors": 10,
     "indoors_stove": 25,
     "stove_minutes_per_firewood": 180,
+    "stove_minutes_per_peat": 420,
     "chilled_below": 25,
     "chilled_energy_multiplier": 2.0,
     "warn": {
@@ -2276,6 +2277,20 @@
     "hiker_map_radius": 16.0,
     "fruit_days": 7,
     "fruit_each": 6
+  },
+  "river_and_swamp": {
+    "note": "M3 piece 5. The swamp bed wants pump_goes goes of pump_minutes at the pump when it's mended and each spring. The peat stack gives peat_each, every peat_days. The lights go on ahead once the ranger is within light_near_tiles.",
+    "pump_goes": 3,
+    "pump_minutes": 60,
+    "pump_energy": 6,
+    "peat_each": 6,
+    "peat_days": 7,
+    "lick_minutes": 30,
+    "light_near_tiles": 3.5,
+    "light_glow_tiles": 3.0,
+    "light_glow_strength": 1.0,
+    "flood_color": [0.2, 0.4, 0.6, 0.45],
+    "lost_thing_money": 30
   },
   "skull_lake_north": {
     "_note": "M3 piece 3 (scripts/game/vehicles.gd). ferry_minutes: one pull across. load_reach_tiles: how near the railcar must stand to load, unload or build from its bed. greased_speed: how many times faster it runs once the shed is open.",

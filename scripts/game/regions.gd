@@ -59,6 +59,7 @@ var _land: Dictionary = {}         # region id -> its land as polygons (shapes o
 var _train: Dictionary = {}        # the ghost train as it passes: x of its front, seen (never saved)
 var _watch: Dictionary = {}       # a shift on watch under way: {at, looks, smoke, day}
 var _site_region: Dictionary = {}  # site -> the region it is in (site_shut)
+var _light: Dictionary = {}       # the lights on the last place's hummock: {night, leg} (never saved)
 var _hum_day: int = -1            # the night the rails were last heard to hum
 
 
@@ -91,6 +92,7 @@ func today() -> int:
 
 func new_game() -> void:
 	opened = {}
+	_light = {}
 	for r: Dictionary in _regions:
 		if str(r["opens_when"]) == "always":
 			opened[str(r["id"])] = today()
@@ -402,6 +404,8 @@ func props() -> Array:
 				art = "obj_star_tarn_night"
 			out.append({"sprite": art, "pos": c + Vector2(float(p["at"][0]), float(p["at"][1])) + Vector2(0.0, 0.5),
 					"frames": int(p.get("frames", 1)), "fps": float(p.get("fps", 2.0)), "site": str(r["id"])})
+	if lights_out():
+		out.append({"sprite": "obj_follow_light", "pos": light_pos(), "frames": 1, "fps": 1.0, "site": "lantern_hummock"})
 	return out
 
 
@@ -466,7 +470,10 @@ func interact(pos: Vector2, reach: float) -> bool:
 		if id == "trailhead" and g.far.register_in_reach(pos, reach):
 			g.far.read_register()
 			return true
-		if id == "barrens" and _pick_fruit(pos, reach):
+		if id in ["barrens", "peat_cutting"] and _pick_fruit(pos, reach):
+			return true
+		if id == "moose_lick" and lick_seat_in_reach(pos, reach):
+			_watch_the_lick()
 			return true
 		if id == "sap_camp":
 			for k in MAPLES:
@@ -498,12 +505,17 @@ func night_of() -> int:
 	return today() if m >= 21 * 60 else today() - 1
 
 
+## The hours the strange places keep: 9 pm to 4 am.
+func _late_night() -> bool:
+	var m := s().clock.minute
+	return m >= 21 * 60 or m < 4 * 60
+
+
 ## Whether the Star Tarn shows its stars now: a clear night, 9 pm to 4 am,
 ## not at full moon.
 func stars_showing() -> bool:
 	var g := s()
-	var m := g.clock.minute
-	return (m >= 21 * 60 or m < 4 * 60) and g.current_weather() == "clear" and not g.creatures.is_full_moon_day()
+	return _late_night() and g.current_weather() == "clear" and not g.creatures.is_full_moon_day()
 
 
 func _copy_stars() -> void:
@@ -543,7 +555,8 @@ func _copy_stars() -> void:
 	changed.emit()
 
 
-## What was planted and is in fruit within reach, the nearest, or "".
+## What was planted and is in fruit within reach, the nearest, or "". One that
+## has something to say before it's ready (`unripe`: the peat, still wet) counts.
 func fruit_in_reach(pos: Vector2, reach: float) -> String:
 	var jb := s().jobs
 	var best := ""
@@ -553,28 +566,42 @@ func fruit_in_reach(pos: Vector2, reach: float) -> String:
 		if fruit.is_empty() or not jb.spots_done.has(id):
 			continue
 		var d := pos.distance_to(jb.spot_pos(id))
-		if d <= best_d and s().conditions.test(str(fruit["when"])):
+		if d <= best_d and (fruit.has("unripe") or s().conditions.test(str(fruit["when"]))):
 			best_d = d
 			best = id
 	return best
 
 
+## What X does at it, for the prompt.
+func fruit_verb(id: String) -> String:
+	return _t(str((s().jobs.spot_row(id)["fruits"] as Dictionary).get("verb", "ss_verb_pick_fruit")))
+
+
 ## X at something planted that fruits (a job spot's `fruits`): picks it, every
-## few days while its season lasts. The day is kept as a fact.
+## few days while its season lasts. The day is kept as a fact. The peat is the
+## same: a stack, taken when it has dried, and cut again.
 func _pick_fruit(pos: Vector2, reach: float) -> bool:
 	var g := s()
 	var id := fruit_in_reach(pos, reach)
 	if id != "":
 		var fruit: Dictionary = g.jobs.spot_row(id)["fruits"]
-		if today() - int(g.facts.value("picked:" + id, -tuning.integer("skull_lake_south.fruit_days"))) < tuning.integer("skull_lake_south.fruit_days"):
-			g.tell(_t("ss_fruit_soon"))
+		if not g.conditions.test(str(fruit["when"])):
+			g.tell(_t(str(fruit["unripe"])))
 			return true
-		var n := tuning.integer("skull_lake_south.fruit_each")
+		var from := str(fruit.get("tuning", "skull_lake_south.fruit"))
+		var days := tuning.integer(from + "_days")
+		if today() - int(g.facts.value("picked:" + id, -days)) < days:
+			g.tell(_t(str(fruit.get("soon", "ss_fruit_soon"))))
+			return true
+		var n := tuning.integer(from + "_each")
+		if fruit.has("fact") and g.far.fact(str(fruit["fact"])) == 0:
+			g.far.count(str(fruit["fact"]))
+			g.jobs.mark_dirty()
 		g.facts.put("picked:" + id, today())
 		var left := g.backpack.add(str(fruit["item"]), n)
 		if left > 0:
 			g.ground.to_ground(str(fruit["item"]), left)
-		g.tell(_t("ss_fruit_got", {"n": n}))
+		g.tell(_t(str(fruit.get("got", "ss_fruit_got")), {"n": n}))
 		return true
 	return false
 
@@ -674,6 +701,126 @@ func keep_watch() -> void:
 	else:
 		g.tell(_t("ss_watch_look_1" if n == 1 else "ss_watch_look_2"))
 	g.jobs.mark_dirty()
+
+
+# --- River and Swamp (M3 piece 5) ------------------------------------------------------------
+
+## The seat behind the rope at the watching place, in reach.
+func lick_seat_in_reach(pos: Vector2, reach: float) -> bool:
+	var g := s()
+	return g.jobs.spots_done.has("lick_seat") and g.hands.bare_site_in_reach(reach) != "moose_lick" \
+			and pos.distance_to(g.jobs.spot_pos("lick_seat")) <= reach + g.jobs.spot_slack()
+
+
+## Whether what comes at dusk is there now.
+func lick_moose() -> bool:
+	return s().jobs.spots_done.has("lick_seat") and s().wildlife.phase() == "dusk"
+
+
+func _watch_the_lick() -> void:
+	var g := s()
+	if not lick_moose():
+		g.tell(_t("rs_lick_not_yet"))
+		return
+	if int(g.facts.value("lick_day", -1)) == today():
+		g.tell(_t("rs_lick_still_here"))
+		return
+	g.facts.put("lick_day", today())
+	var first := g.far.fact("moose_watched") == 0
+	g.far.count("moose_watched")
+	g.pass_minutes(tuning.integer("river_and_swamp.lick_minutes"))
+	if first:
+		g.show_note(_t("rs_lick_first"))
+	else:
+		g.tell(_t("rs_lick_again"))
+	g.jobs.mark_dirty()
+
+
+## Whether the spring flood is in a building (its row's `floods`): it wants
+## pumping out when it's first mended, and again each spring.
+func flooded(id: String) -> bool:
+	var g := s()
+	if id == "" or not content.has("structures", id) or not content.row("structures", id).has("floods") or not g.structures.is_open(id):
+		return false
+	var spring := today() - g.clock.season * tuning.integer("time.days_per_season") - (g.clock.day - 1)
+	return int(g.facts.value("dried:" + id, -1)) < spring or not g.facts.has("dried:" + id)
+
+
+## X at the pump: an hour's work, a few times over.
+func work_pump() -> void:
+	var g := s()
+	var id := g.place.building()
+	if not flooded(id):
+		g.tell(_t("rs_pump_dry"))
+		return
+	if g.wellbeing.is_day_off():
+		g.tell(g.wellbeing.refusal_line())
+		return
+	g.needs.spend(tuning.num("river_and_swamp.pump_energy"))
+	g.pass_minutes(tuning.integer("river_and_swamp.pump_minutes"))
+	var n := int(g.facts.value("pumped:" + id, 0)) + 1
+	if n < tuning.integer("river_and_swamp.pump_goes"):
+		g.facts.put("pumped:" + id, n)
+		g.tell(_t("rs_pump_%d" % n))
+		return
+	g.facts.put("pumped:" + id, 0)
+	g.facts.put("dried:" + id, today())
+	g.far.count("shack_dry")
+	g.tell(_t("rs_pump_done"))
+	g.jobs.mark_dirty()
+
+
+## The lights over the last place come out on any night, whatever the weather,
+## while its job is on and tonight's haven't been followed to the end.
+func lights_out() -> bool:
+	var g := s()
+	return _late_night() and g.jobs.is_active("open_lantern_hummock") \
+			and g.far.fact("hummock_nights") < light_nights() and int(g.facts.value("hummock_day", -1)) != night_of()
+
+
+func light_nights() -> int:
+	return (row("lantern_hummock")["lights"] as Array).size()
+
+
+## Where the light waits now: it goes on ahead as the ranger comes up to it.
+func light_pos() -> Vector2:
+	var path: Array = row("lantern_hummock")["lights"][s().far.fact("hummock_nights")]
+	var at: Array = path[int(_light["leg"]) if int(_light.get("night", -1)) == night_of() else 0]
+	return Vector2(float(at[0]) + 0.5, float(at[1]) + 0.5)
+
+
+## What shines there at night, for the screen: [where, how far, how bright].
+func glows() -> Array:
+	if not lights_out():
+		return []
+	return [[light_pos(), tuning.num("river_and_swamp.light_glow_tiles"), tuning.num("river_and_swamp.light_glow_strength")]]
+
+
+func _follow_lights() -> void:
+	var g := s()
+	if g.place.in_building() or g.place.in_town() or not lights_out() \
+			or g.place.park_pos().distance_to(light_pos()) > tuning.num("river_and_swamp.light_near_tiles"):
+		return
+	var n := g.far.fact("hummock_nights")
+	var path: Array = row("lantern_hummock")["lights"][n]
+	if int(_light.get("night", -1)) != night_of():
+		_light = {"night": night_of(), "leg": 0}
+		g.tell(_t("rs_light_moves"))
+	_light["leg"] = int(_light["leg"]) + 1
+	if int(_light["leg"]) < path.size():
+		changed.emit()
+		return
+	g.facts.put("hummock_day", night_of())
+	_light = {}
+	g.far.count("hummock_nights")
+	if n == 0:      # the mitten's owner pays its way back
+		g.park.money.earn(g.park.today(), "jobs", tuning.integer("river_and_swamp.lost_thing_money"))
+	elif n + 1 == light_nights():
+		g.far.count("hummock_followed")
+		g.actions.do({"kind": "rumor", "landmark": "cave_door"}, {})
+	g.show_note(_t("rs_light_night_%d" % (n + 1)))
+	g.jobs.mark_dirty()
+	changed.emit()
 
 
 ## Whether a spot is busy today (the sugar shack boiling).
@@ -919,6 +1066,11 @@ func stone_with_pitch(pitch: int) -> int:
 
 func morning() -> void:
 	var g := s()
+	open_due()      # the water gate's work shows by the morning after
+	if g.clock.season == 0 and g.clock.day == 1:
+		for sh: String in Year.SHELTERS:
+			if flooded(sh) and g.facts.has("dried:" + sh):
+				g.wellbeing.add_morning_line(_t("rs_flood_in"))
 	var total := 0
 	var parts: PackedStringArray = []
 	for r: Dictionary in _rows:
@@ -947,6 +1099,7 @@ func update(delta: float) -> void:
 	var g := s()
 	if not _watch.is_empty() and (g.place.building() != _watch["at"] or _watch["day"] != today()):
 		_watch = {}      # one sitting: stepping out ends the shift
+	_follow_lights()
 	if not _train.is_empty():
 		_run_train(delta)
 		return
@@ -1191,6 +1344,7 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	_train = {}
 	_watch = {}
+	_light = {}
 	_hum_day = -1
 	opened = (d["opened"] as Dictionary).duplicate()
 	cart_bed.clear()
@@ -1218,6 +1372,7 @@ func register_conditions(c: Conditions) -> void:
 	c.register("region_open", "regions", func(a: String) -> bool: return is_open(a))
 	c.register("region_rest_open", "regions", func(a: String) -> bool: return rest_open(a))
 	c.register("signal_green", "regions", func(_a: String) -> bool: return signal_green())
+	c.register("lick_moose", "regions", func(_a: String) -> bool: return lick_moose())
 	c.register("line_clear", "regions", func(_a: String) -> bool: return line_clear())
 
 

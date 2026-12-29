@@ -3214,7 +3214,8 @@
     {
      "kind": "things",
      "items": {
-      "long_beams": 1
+      "long_beams": 1,
+      "gate_wheel": 1
      }
     },
     {
@@ -3232,7 +3233,8 @@
     "hammer"
    ],
    "region": "northern_line",
-   "_nl": "0.11.82"
+   "_nl": "0.11.82",
+   "_rs": "0.11.94"
   },
   {
    "id": "open_ridge_cutting",
@@ -4216,6 +4218,383 @@
    "region": "skull_lake_south",
    "last_of_region": true,
    "_ss": "0.11.90"
+  },
+  {
+   "id": "open_swamp_boardwalk",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_swamp_boardwalk",
+   "note": "jnote_open_swamp_boardwalk",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and site_found:swamp_boardwalk",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_swamp_boardwalk",
+     "site": "swamp_boardwalk"
+    },
+    {
+     "kind": "clean",
+     "label": "js_boards_swamp_boardwalk",
+     "spots": [
+      "board_0",
+      "board_1",
+      "board_2"
+     ]
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_swamp_boardwalk",
+     "site": "swamp_boardwalk"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_swamp_boardwalk",
+     "site": "swamp_boardwalk"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "trapper_shack"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "swamp_boardwalk"
+    }
+   ],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "open_trapper_shack",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_trapper_shack",
+   "note": "jnote_open_trapper_shack",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and site_found:trapper_shack",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_trapper_shack",
+     "site": "trapper_shack"
+    },
+    {
+     "kind": "repair",
+     "label": "js_repair_trapper_shack",
+     "structure": "trapper_shack"
+    },
+    {
+     "kind": "settle",
+     "label": "js_dry_trapper_shack",
+     "site": "trapper_shack"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_trapper_shack",
+     "site": "trapper_shack"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_trapper_shack",
+     "site": "trapper_shack"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "lantern_hummock"
+    },
+    {
+     "kind": "rumor",
+     "landmark": "wisp_fen"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "trapper_shack"
+    }
+   ],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "open_moose_lick",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_moose_lick",
+   "note": "jnote_open_moose_lick",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and site_found:moose_lick",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_moose_lick",
+     "site": "moose_lick"
+    },
+    {
+     "kind": "clean",
+     "label": "js_rope_moose_lick",
+     "spots": [
+      "lick_post_0",
+      "lick_post_1",
+      "lick_seat"
+     ]
+    },
+    {
+     "kind": "settle",
+     "label": "js_watch_moose_lick",
+     "site": "moose_lick"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_moose_lick",
+     "site": "moose_lick"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_moose_lick",
+     "site": "moose_lick"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "lick_footbridge"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "moose_lick"
+    }
+   ],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "open_lick_footbridge",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_lick_footbridge",
+   "note": "jnote_open_lick_footbridge",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and site_found:lick_footbridge",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_lick_footbridge",
+     "site": "lick_footbridge"
+    },
+    {
+     "kind": "clean",
+     "label": "js_cribs_lick_footbridge",
+     "spots": [
+      "crib_0",
+      "crib_1",
+      "crib_2"
+     ]
+    },
+    {
+     "kind": "repair",
+     "label": "js_deck_lick_footbridge",
+     "spot": "lick_deck"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_lick_footbridge",
+     "site": "lick_footbridge"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_lick_footbridge",
+     "site": "lick_footbridge"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "peat_cutting"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "trailcraft",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [
+    "hammer"
+   ],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "lick_footbridge"
+    }
+   ],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "open_peat_cutting",
+   "type": "exploring",
+   "giver": "last_ranger",
+   "name": "jn_open_peat_cutting",
+   "note": "jnote_open_peat_cutting",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and site_found:peat_cutting",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_peat_cutting",
+     "site": "peat_cutting"
+    },
+    {
+     "kind": "clean",
+     "label": "js_cut_peat_cutting",
+     "spots": [
+      "peat_cut_0",
+      "peat_cut_1",
+      "peat_cut_2",
+      "peat_cut_3",
+      "peat_stack"
+     ]
+    },
+    {
+     "kind": "settle",
+     "label": "js_dry_peat_cutting",
+     "site": "peat_cutting"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_peat_cutting",
+     "site": "peat_cutting"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_peat_cutting",
+     "site": "peat_cutting"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "rumor",
+     "landmark": "sprite_market"
+    },
+    {
+     "kind": "money",
+     "n": 150
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [],
+   "on_add": [
+    {
+     "kind": "mark_rumor",
+     "landmark": "peat_cutting"
+    }
+   ],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "open_lantern_hummock",
+   "type": "exploring",
+   "giver": "chief",
+   "name": "jn_open_lantern_hummock",
+   "note": "jnote_open_lantern_hummock",
+   "size": "large",
+   "appears": "region_open:river_and_swamp and region_rest_open:lantern_hummock and site_found:lantern_hummock or region_open:river_and_swamp and region_rest_open:lantern_hummock and rumor:lantern_hummock",
+   "steps": [
+    {
+     "kind": "map",
+     "label": "js_map_lantern_hummock",
+     "site": "lantern_hummock"
+    },
+    {
+     "kind": "join_trail",
+     "label": "js_join_lantern_hummock",
+     "site": "lantern_hummock"
+    },
+    {
+     "kind": "sign",
+     "label": "js_sign_lantern_hummock",
+     "site": "lantern_hummock"
+    },
+    {
+     "kind": "follow",
+     "label": "js_follow_lantern_hummock",
+     "site": "lantern_hummock"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "money",
+     "n": 250
+    },
+    {
+     "kind": "xp",
+     "skill": "surveying",
+     "n": 150
+    }
+   ],
+   "season": "until_done",
+   "handy": [],
+   "region": "river_and_swamp",
+   "_rs": "0.11.94",
+   "last_of_region": true
   }
  ]
 }

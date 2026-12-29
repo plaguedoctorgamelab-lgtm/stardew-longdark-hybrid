@@ -3025,6 +3025,11 @@
     "list"
    ],
    "required": true
+  },
+  "lights": {
+   "kinds": [
+    "list"
+   ]
   }
  },
  "research_folders": {
@@ -4316,6 +4321,11 @@
   "wing_tiles": {
    "kinds": [
     "number"
+   ]
+  },
+  "floods": {
+   "kinds": [
+    "string"
    ]
   }
  },

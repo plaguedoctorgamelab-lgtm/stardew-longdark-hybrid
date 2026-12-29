@@ -539,19 +539,20 @@ func test_three_spans_one_a_day(t: TestCase) -> void:
 		t.equal(_walk_out(again), out[3], "still there after a load")
 
 
-## Its far end stays shut until River and Swamp, whatever the season, and says so.
-func test_the_far_end_is_shut(t: TestCase) -> void:
+## Its far end opens with the last span, and with it River and Swamp (M3 piece 5).
+func test_the_far_end_opens_the_swamp(t: TestCase) -> void:
 	for season in [1, 3]:
 		var s := _at_the_cables(5, season)
-		for i in 3:
+		for i in 2:
 			s.jobs.spots_done["span_%d" % i] = true
 		s.jobs.refresh_spots()
 		s.vehicles.apply_bridge()
-		t.equal(_walk_out(s), 888, "as far as the gate, season %d" % season)
-		var walk := _walk(s, LANDING, _deck(s))
-		t.check(not walk.has(Vector2i(880, 1290)), "no way round it, season %d" % season)
-		var said := _press_x_at(s, Vector2(888.5, 1288.5))
-		t.check(said.has(s.content.text("ss_shut_far_gate")), "it says why: %s" % [said])
+		t.check(not s.regions.is_open("river_and_swamp"), "shut with two spans, season %d" % season)
+		s.jobs.spots_done["span_2"] = true
+		s.jobs.refresh_spots()
+		s.vehicles.apply_bridge()
+		t.check(s.regions.is_open("river_and_swamp"), "the last span opens it, season %d" % season)
+		t.check(_walk_out(s) < 888, "and you walk off the far end")
 
 
 ## The canoe still goes down the river, under the deck.
@@ -785,4 +786,5 @@ func test_an_older_game_gets_the_two_shelters(t: TestCase) -> void:
 		t.check((o["home_life"]["shelters"][id]["placed"] as Array).is_empty(), "%s, empty" % id)
 		o["home_life"]["shelters"].erase(id)
 	o["needs"].erase("fed")   # from version 10
+	o["home_life"]["shelters"].erase("trapper_shack")   # from version 11
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

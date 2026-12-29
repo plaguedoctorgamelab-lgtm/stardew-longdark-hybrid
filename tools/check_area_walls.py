@@ -24,6 +24,9 @@ can (baked solid tiles block; in winter the lake bears weight):
    game lays them once both are open). (0.11.84) Nor is Skull Lake South, with
    the log jam in its creek. With the Rail Gate open, everything
    the Northern Line uses is reached.
+9. (0.11.94) The water let down, River and Swamp is reached from the meadows,
+   with everything it uses once its boards are laid; and nothing past its
+   far gates is.
 6. (0.11.0) With the fire road open, everything the Hollowpine Woods' jobs
    use is reached: its landmarks, site spots, notice posts and job spots.
 
@@ -135,7 +138,7 @@ def main():
         r = spots[sid]
         return {(r["pos"][0] + dx, r["pos"][1] + dy) for dx in range(r["size"][0]) for dy in range(r["size"][1])}
     gates = {k: tiles(k) for k, r in spots.items() if r.get("blocks")}
-    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water", "creek_jam", "river_boom"):
+    for k in ("fire_road_gate", "rail_gate", "station_road_gate", "line_tree", "high_water", "high_water_dropping", "creek_jam", "river_boom", "lick_gate"):
         if k not in gates:
             fails.append("the %s does not block" % k)
             gates[k] = set()
@@ -179,7 +182,7 @@ def main():
             need["spot " + k] = r["pos"]
     for k, p in need.items():
         if area(int(p[0]), int(p[1])) == "lantern_meadows" and not near(shut_summer, p, reach_of(ground, p)) \
-                and not k.startswith("point fire_road") and k not in ("spot fire_road_gate", "spot line_tree", "spot high_water"):
+                and not k.startswith("point fire_road") and k not in ("spot fire_road_gate", "spot line_tree", "spot high_water", "spot high_water_dropping"):
             fails.append("not reached with the gate shut: %s %s" % (k, p))
 
     # The Station Road gate: open (the fire road shut), the woods are reached
@@ -215,6 +218,21 @@ def main():
         if area(int(p[0]), int(p[1])) == "northern_line" and not near(rg, p, reach_of(ground, p)):
             fails.append("Northern Line: not reached with the Rail Gate open: %s %s" % (k, p))
 
+    # The water let down (River and Swamp open): in from the meadows, and with
+    # its boards and river crossing laid, to everything it uses and no farther.
+    laid = [tuple(v[:2]) for k in ("low_water", "board_gap_0", "board_gap_1", "board_gap_2", "lick_gap") for v in w[k]]
+    sw = walk(start, solid, ground, shut_but("high_water", "high_water_dropping"), set(laid), cleared)
+    got = {area(*t) for t in sw}
+    if "river_and_swamp" not in got:
+        fails.append("the water let down: River and Swamp is not reached from the meadows")
+    # (By its landmarks, but the old bridge, whose near end is in the meadows.)
+    for k, v in w["landmarks"].items():
+        if area(int(v[0]), int(v[1])) in ("northern_line", "skull_lake_north", "skull_lake_south") and near(sw, v) and not near(shut_summer, v):
+            fails.append("the water let down: reached past its far gates: %s" % k)
+    for k, p in need.items():
+        if area(int(p[0]), int(p[1])) == "river_and_swamp" and not near(sw, p, reach_of(ground, p)):
+            fails.append("River and Swamp: not reached with the water let down: %s %s" % (k, p))
+
     # The far bank: every landmark there still reached from the landing.
     # Islands are reached on the ice (or by canoe): summer or winter will do,
     # but the Upfalls are reached on foot in summer.
@@ -226,6 +244,8 @@ def main():
             fails.append("the far bank%s: reached the Northern Line over the river" % when)
         if "skull_lake_south" in {area(*t) for t in seen}:
             fails.append("the far bank%s: reached Skull Lake South" % when)
+        if "river_and_swamp" in {area(*t) for t in seen}:
+            fails.append("the far bank%s: reached River and Swamp" % when)
     for when, way in (("summer ford", sea["summer_ford"]), ("ice crossing", sea["ice_crossing"])):
         if "northern_line" not in {area(*t) for t in walk(landing, solid, ground, gate, way, cleared)}:
             fails.append("the river's %s does not join its two banks" % when)

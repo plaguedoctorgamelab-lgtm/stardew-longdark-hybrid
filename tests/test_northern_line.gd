@@ -379,6 +379,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	o["home_life"]["shelters"].erase("hemlock_siding")
 	o["home_life"]["shelters"].erase("south_ridge_tower")
 	o["home_life"]["shelters"].erase("patrol_hut")
+	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 

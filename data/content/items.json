@@ -3774,6 +3774,22 @@
    "stack": 5,
    "icon": "item_berry_start",
    "_ss": "0.11.88"
+  },
+  {
+   "id": "gate_wheel",
+   "name": "item_gate_wheel",
+   "kind": "material",
+   "stack": 1,
+   "icon": "item_gate_wheel",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "peat",
+   "name": "item_peat",
+   "kind": "fuel",
+   "stack": 20,
+   "icon": "item_peat",
+   "_rs": "0.11.94"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

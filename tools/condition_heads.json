@@ -51,6 +51,7 @@
   "region_open": "regions: the player has opened this region",
   "signal_green": "regions: the old signal has burned its nights and turned green",
   "line_clear": "regions: the rockfall on the Northern Line is all broken up",
-  "region_rest_open": "regions: every other site in this site's region is open"
+  "region_rest_open": "regions: every other site in this site's region is open",
+  "lick_moose": "regions: what comes to the watching place at dusk is there"
  }
 }

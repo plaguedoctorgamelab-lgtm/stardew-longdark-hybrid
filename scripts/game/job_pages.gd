@@ -227,6 +227,10 @@ func step_pos(k: String, i: int) -> Vector2:
 		"settle":
 			if str(stp["site"]) == "trailhead":
 				return g.far.hikers_pos()
+			if g.content.row("sites", str(stp["site"])).get("region", "") == "river_and_swamp":
+				return g.sites.site_door(str(stp["site"]))
+		"follow":
+			return g.regions.light_pos() if g.regions.lights_out() else g.sites.site_door(str(stp["site"]))
 		"watch", "furnish":
 			return g.door_front(str(stp["structure"]))
 		"dig":

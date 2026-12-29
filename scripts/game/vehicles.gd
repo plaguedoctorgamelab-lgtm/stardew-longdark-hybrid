@@ -27,7 +27,7 @@ var toll_day: int = -1               # the day the toll was last paid
 var grumbled_day: int = -1
 var _laid: Dictionary = {}         # crossings laid on this save's land
 const WATER := ["deep_water", "shallows", "lake"]
-const SPANS := 3                  # the footbridge at the south end of the river (M3 piece 4)
+const SPANS := 3                  # the footbridge at the south end of the river (M3 piece 4); the boards over the swamp are as many
 var _over_water: Dictionary = {}    # their tiles that were water: a canoe goes under
 var _at_block: bool = false          # stopped at what blocks the line, and told so
 var _baked_cart: Dictionary = {}
@@ -232,13 +232,13 @@ func come_down() -> String:
 	return content.text("fb_snow_came_down")
 
 
-## Until the lake's side is open, the canoe is the only way in or out of the
+## Until the lake's side is open, or the last span joins it to the swamp, the canoe is the only way in or out of the
 ## country south of it. Whoever would be left there without it (it's put away
 ## for the winter, or on the other side) comes home with it; and one left down
 ## there with its ranger back up here is brought up to them (0.11.91).
 func _home_by_river() -> String:
 	var g := s()
-	if not has_canoe() or g.regions.is_open("skull_lake_north") or not g.regions.is_open("skull_lake_south"):
+	if not has_canoe() or g.regions.is_open("skull_lake_north") or g.jobs.spots_done.has("span_2") or not g.regions.is_open("skull_lake_south"):
 		return ""
 	var south := not g.place.in_town() and g.regions.region_strict(g.place.park_pos()) == "skull_lake_south"
 	var canoe_south := canoe_pos != Vector2.INF and canoe_pos.y > g.jobs.spot_pos("river_boom").y
@@ -301,14 +301,23 @@ func apply_bridge() -> void:
 	_lay_crossing("ford_set", "ford_gap")
 	for i in SPANS:
 		_lay_crossing("span_%d" % i, "span_gap_%d" % i)
+		_lay_crossing("board_%d" % i, "board_gap_%d" % i)
+	_lay_crossing("lick_deck", "lick_gap")
+	if s().regions.is_open("river_and_swamp"):
+		_lay_gap("low_water")
 	if not _laid.has("ferry") and s().jobs.spots_done.has("ferry_raft"):
 		_laid["ferry"] = true   # the trails join over the water now
 		s().sites.reach_changed()
 
 
 func _lay_crossing(spot_id: String, gap: String) -> void:
+	if s().jobs.spots_done.has(spot_id):
+		_lay_gap(gap)
+
+
+func _lay_gap(gap: String) -> void:
 	var g := s()
-	if _laid.has(gap) or not g.jobs.spots_done.has(spot_id):
+	if _laid.has(gap):
 		return
 	_laid[gap] = true
 	for v: Array in g.world.meta.get(gap, []):

@@ -251,6 +251,8 @@ def _lay_site_trails(R, stc, protected, touched, ring_one):
         spts = bw.resample(bw.catmull_rom([tuple(p) for p in cfg["points"]]), 0.5)
         skip = set()
         gaps = []
+        for (a, b) in cfg.get("wet", []):
+            skip.update(range(int(a * len(spts)), int(b * len(spts))))
         for (a, b) in cfg.get("gaps", []):
             i0, i1 = int(a * len(spts)), int(b * len(spts))
             skip.update(range(i0, i1))
@@ -272,6 +274,17 @@ def _lay_site_trails(R, stc, protected, touched, ring_one):
                 touched.add(t)
                 laid += 1
         R.extra.setdefault("site_trails", {})[sid] = {"tiles": laid, "gaps": gaps}
+        # Wet stretches: left as they are now, and laid with boards in play,
+        # one job spot each (<wet_name>_0 and on).
+        for n, (a, b) in enumerate(cfg.get("wet", [])):
+            wet = set()
+            for (px, py) in spts[int(a * len(spts)):int(b * len(spts))]:
+                wet.update(t for t in disc(px, py, stc.get("radius", 0.9)) if R.ground[t[1]][t[0]] != "trail")
+            for t in wet:
+                if _clearable(R.objects.get(t, "")):
+                    R.objects.pop(t)
+            touched |= wet
+            R.extra["%s_%d" % (cfg["wet_name"], n)] = [[x, y, "boards"] for x, y in sorted(wet)]
 
 
 def _lay_roads(R, rds, protected, touched, ring_one):
@@ -517,7 +530,8 @@ def bake_later(R, cfg, otypes, r1_rect):
     pools: water in an ellipse, with a rock face round its far side. ridges:
     rock along a line, never over the railway; keep_x leaves a way through (a
     creek, closed by a job spot in the game). heaps: an object on named tiles.
-    crossings: a gap over water, laid once its spot in the game is built.
+    crossings: a gap over water, laid once its spot in the game is built. One
+    with a path is water let down: a trail on those rows, and mud either side.
     deepen: a creek made too deep to wade, in a box of tiles.
     rejoins: a trail that cuts the railway, laid as rails the same way.
     landings: named pairs of points the game reads (a ferry's two banks).
@@ -580,6 +594,14 @@ def bake_later(R, cfg, otypes, r1_rect):
         # A gap to be bridged in play: [x, y, what it's laid with]. Its banks
         # are cleared now, so the deck meets the line.
         gap = []
+        if "path" in c:
+            # Water let down in play: a trail comes up out of it, and mud.
+            for y in range(c["y"][0], c["y"][1] + 1):
+                for x in range(c["x"][0], c["x"][1] + 1):
+                    if R.ground[y][x] == "deep_water":
+                        gap.append([x, y, "trail" if c["path"][0] <= y <= c["path"][1] else c["mud"]])
+            R.extra[name] = gap
+            continue
         for y in range(c["y"][0], c["y"][1] + 1):
             for x in range(c["x"][0], c["x"][1] + 1):
                 if R.ground[y][x] not in ("deep_water", "shallows"):

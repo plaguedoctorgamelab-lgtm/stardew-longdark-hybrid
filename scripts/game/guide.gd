@@ -79,8 +79,11 @@ func _x_thing() -> String:
 		return _t("hint_x_lost")
 	if s.far.register_in_reach(s.place.park_pos(), reach):
 		return _t("ss_verb_register")
-	if s.regions.fruit_in_reach(s.place.park_pos(), reach) != "":
-		return _t("ss_verb_pick_fruit")
+	var fruit := s.regions.fruit_in_reach(s.place.park_pos(), reach)
+	if fruit != "":
+		return s.regions.fruit_verb(fruit)
+	if s.regions.lick_seat_in_reach(s.place.park_pos(), reach):
+		return _t("rs_verb_watch_lick")
 	var bare := s.hands.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")

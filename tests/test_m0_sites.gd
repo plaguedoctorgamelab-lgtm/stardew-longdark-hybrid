@@ -84,6 +84,9 @@ func _ready_park(s: GameSession, season: String) -> void:
 		if bool(s.jobs.spot_row(id).get("blocks", false)):
 			s.jobs.spots_done[id] = true
 	s.jobs.spots_done["ford_set"] = true   # the way over the south's creek (M3 piece 4)
+	for id: String in ["board_0", "board_1", "board_2", "lick_deck"]:   # the swamp's boards and its river crossing (M3 piece 5)
+		s.jobs.spots_done[id] = true
+	s.regions.open_due()
 	s.vehicles.apply_bridge()
 	s.jobs.sync_blocks()
 
@@ -99,10 +102,6 @@ func test_every_site_can_be_found_and_opened(t: TestCase) -> void:
 	for r: Dictionary in s.content.rows("sites"):
 		var id := str(r["id"])
 		if str(r.get("reach", "trail")) == "water":
-			continue
-		if s.regions.region_at(s.sites.site_door(id)) == "river_and_swamp":
-			# Shut until M3 piece 5 gives it a way in: then this goes, and its places are walked to like the rest.
-			t.check(_reached_near(walk, Vector2i(s.sites.site_door(id))).x < 0, "%s: no way in yet" % id)
 			continue
 		land.append(id)
 		t.check(_reached_near(walk, Vector2i(s.sites.site_door(id))).x >= 0, "%s: walked to from the station" % id)

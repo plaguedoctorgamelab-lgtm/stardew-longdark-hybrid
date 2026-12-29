@@ -397,10 +397,12 @@
     1250
    ],
    "emblem": "",
-   "opens_when": "never",
+   "opens_when": "days_since:water_gate,1 or spot_done:span_2",
    "walled": true,
    "open_line": "rg_region_open",
-   "hints": []
+   "hints": [
+    "swamp_boardwalk"
+   ]
   }
  ]
 }

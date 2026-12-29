@@ -1201,7 +1201,7 @@
    "sprite": "",
    "action": "",
    "needs": {},
-   "shows": "not:region_open:river_and_swamp",
+   "shows": "not:region_open:river_and_swamp and not:spot_done:water_gate",
    "shut": "rg_shut_high_water",
    "blocks": true
   },
@@ -2402,11 +2402,297 @@
    "_ss": "0.11.90"
   },
   {
-   "id": "far_gate",
+   "id": "water_gate",
    "where": "outdoor",
    "pos": [
-    887,
-    1287
+    377,
+    1261
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_water_gate",
+   "sprite_done": "obj_water_gate_wheel",
+   "action": "x",
+   "needs": {
+    "gate_wheel": 1
+   },
+   "verb": "rs_verb_water_gate",
+   "done_text": "rs_done_water_gate",
+   "minutes": 30,
+   "_rs": "0.11.94",
+   "shut": "rs_shut_water_gate",
+   "shows": "not:region_open:river_and_swamp or spot_done:water_gate"
+  },
+  {
+   "id": "high_water_dropping",
+   "where": "outdoor",
+   "pos": [
+    381,
+    1260
+   ],
+   "size": [
+    1,
+    6
+   ],
+   "sprite": "",
+   "action": "",
+   "needs": {},
+   "shows": "spot_done:water_gate and not:region_open:river_and_swamp",
+   "shut": "rs_shut_dropping",
+   "blocks": true,
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "board_0",
+   "where": "outdoor",
+   "pos": [
+    481,
+    1218
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_board_pile",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "planks": 10,
+    "nails": 8
+   },
+   "verb": "rs_verb_boards",
+   "done_text": "rs_done_boards_0",
+   "minutes": 120,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_swamp_boardwalk or job_done:open_swamp_boardwalk",
+   "flat": true
+  },
+  {
+   "id": "board_1",
+   "where": "outdoor",
+   "pos": [
+    530,
+    1253
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_board_pile",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "planks": 10,
+    "nails": 8
+   },
+   "verb": "rs_verb_boards",
+   "done_text": "rs_done_boards_1",
+   "minutes": 120,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_swamp_boardwalk or job_done:open_swamp_boardwalk",
+   "flat": true
+  },
+  {
+   "id": "board_2",
+   "where": "outdoor",
+   "pos": [
+    572,
+    1283
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_board_pile",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "planks": 10,
+    "nails": 8
+   },
+   "verb": "rs_verb_boards",
+   "done_text": "rs_done_boards_2",
+   "minutes": 120,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_swamp_boardwalk or job_done:open_swamp_boardwalk",
+   "flat": true
+  },
+  {
+   "id": "lick_post_0",
+   "where": "outdoor",
+   "pos": [
+    807,
+    1006
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_lick_stake",
+   "sprite_done": "obj_lick_rope",
+   "action": "hammer",
+   "needs": {
+    "planks": 1,
+    "rope": 1
+   },
+   "verb": "rs_verb_lick_post",
+   "done_text": "rs_done_lick_post",
+   "minutes": 30,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_moose_lick or job_done:open_moose_lick"
+  },
+  {
+   "id": "lick_post_1",
+   "where": "outdoor",
+   "pos": [
+    813,
+    1006
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_lick_stake",
+   "sprite_done": "obj_lick_rope",
+   "action": "hammer",
+   "needs": {
+    "planks": 1,
+    "rope": 1
+   },
+   "verb": "rs_verb_lick_post",
+   "done_text": "rs_done_lick_post",
+   "minutes": 30,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_moose_lick or job_done:open_moose_lick"
+  },
+  {
+   "id": "lick_seat",
+   "where": "outdoor",
+   "pos": [
+    810,
+    1008
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_lick_log",
+   "sprite_done": "obj_lick_seat",
+   "action": "hammer",
+   "needs": {
+    "planks": 2,
+    "nails": 4
+   },
+   "verb": "rs_verb_lick_seat",
+   "done_text": "rs_done_lick_seat",
+   "minutes": 30,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_moose_lick or job_done:open_moose_lick"
+  },
+  {
+   "id": "crib_0",
+   "where": "outdoor",
+   "pos": [
+    889,
+    1007
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_crib_logs",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "stones": 8,
+    "nails": 4
+   },
+   "verb": "rs_verb_crib",
+   "done_text": "rs_done_crib_0",
+   "minutes": 75,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_lick_footbridge or job_done:open_lick_footbridge"
+  },
+  {
+   "id": "crib_1",
+   "where": "outdoor",
+   "pos": [
+    890,
+    1010
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_crib_logs",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "stones": 8,
+    "nails": 4
+   },
+   "verb": "rs_verb_crib",
+   "done_text": "rs_done_crib_1",
+   "minutes": 75,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_lick_footbridge or job_done:open_lick_footbridge"
+  },
+  {
+   "id": "crib_2",
+   "where": "outdoor",
+   "pos": [
+    891,
+    1013
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_crib_logs",
+   "sprite_done": "",
+   "action": "hammer",
+   "needs": {
+    "stones": 8,
+    "nails": 4
+   },
+   "verb": "rs_verb_crib",
+   "done_text": "rs_done_crib_2",
+   "minutes": 75,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_lick_footbridge or job_done:open_lick_footbridge"
+  },
+  {
+   "id": "lick_deck",
+   "where": "outdoor",
+   "pos": [
+    889,
+    1011
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_bridge_post",
+   "sprite_done": "obj_bridge_post",
+   "action": "hammer",
+   "needs": {
+    "planks": 10,
+    "nails": 8
+   },
+   "verb": "rs_verb_lick_deck",
+   "done_text": "rs_done_lick_deck",
+   "minutes": 120,
+   "_rs": "0.11.94",
+   "shows": "spot_done:crib_0 and spot_done:crib_1 and spot_done:crib_2"
+  },
+  {
+   "id": "lick_gate",
+   "where": "outdoor",
+   "pos": [
+    899,
+    1009
    ],
    "size": [
     1,
@@ -2415,17 +2701,17 @@
    "sprite": "",
    "action": "",
    "needs": {},
-   "shows": "spot_done:span_2 and not:region_open:river_and_swamp",
-   "shut": "ss_shut_far_gate",
+   "shows": "spot_done:lick_deck and not:region_open:skull_lake_north",
+   "shut": "rs_shut_lick_gate",
    "blocks": true,
-   "_ss": "0.11.90"
+   "_rs": "0.11.94"
   },
   {
-   "id": "far_gate_0",
+   "id": "lick_gate_0",
    "where": "outdoor",
    "pos": [
-    887,
-    1287
+    899,
+    1009
    ],
    "size": [
     1,
@@ -2434,15 +2720,15 @@
    "sprite": "obj_wood_gate",
    "action": "",
    "needs": {},
-   "shows": "spot_done:span_2 and not:region_open:river_and_swamp",
-   "_ss": "0.11.90"
+   "shows": "spot_done:lick_deck and not:region_open:skull_lake_north",
+   "_rs": "0.11.94"
   },
   {
-   "id": "far_gate_1",
+   "id": "lick_gate_1",
    "where": "outdoor",
    "pos": [
-    887,
-    1288
+    899,
+    1010
    ],
    "size": [
     1,
@@ -2451,15 +2737,15 @@
    "sprite": "obj_wood_gate",
    "action": "",
    "needs": {},
-   "shows": "spot_done:span_2 and not:region_open:river_and_swamp",
-   "_ss": "0.11.90"
+   "shows": "spot_done:lick_deck and not:region_open:skull_lake_north",
+   "_rs": "0.11.94"
   },
   {
-   "id": "far_gate_2",
+   "id": "lick_gate_2",
    "where": "outdoor",
    "pos": [
-    887,
-    1289
+    899,
+    1011
    ],
    "size": [
     1,
@@ -2468,8 +2754,127 @@
    "sprite": "obj_wood_gate",
    "action": "",
    "needs": {},
-   "shows": "spot_done:span_2 and not:region_open:river_and_swamp",
-   "_ss": "0.11.90"
+   "shows": "spot_done:lick_deck and not:region_open:skull_lake_north",
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "peat_cut_0",
+   "where": "outdoor",
+   "pos": [
+    785,
+    1183
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_peat_bank",
+   "sprite_done": "obj_peat_cut",
+   "action": "x",
+   "needs": {},
+   "verb": "rs_verb_peat_cut",
+   "done_text": "rs_done_peat_cut",
+   "minutes": 40,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_peat_cutting or job_done:open_peat_cutting",
+   "flat": true
+  },
+  {
+   "id": "peat_cut_1",
+   "where": "outdoor",
+   "pos": [
+    788,
+    1184
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_peat_bank",
+   "sprite_done": "obj_peat_cut",
+   "action": "x",
+   "needs": {},
+   "verb": "rs_verb_peat_cut",
+   "done_text": "rs_done_peat_cut",
+   "minutes": 40,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_peat_cutting or job_done:open_peat_cutting",
+   "flat": true
+  },
+  {
+   "id": "peat_cut_2",
+   "where": "outdoor",
+   "pos": [
+    794,
+    1184
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_peat_bank",
+   "sprite_done": "obj_peat_cut",
+   "action": "x",
+   "needs": {},
+   "verb": "rs_verb_peat_cut",
+   "done_text": "rs_done_peat_cut",
+   "minutes": 40,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_peat_cutting or job_done:open_peat_cutting",
+   "flat": true
+  },
+  {
+   "id": "peat_cut_3",
+   "where": "outdoor",
+   "pos": [
+    796,
+    1182
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_peat_bank",
+   "sprite_done": "obj_peat_cut",
+   "action": "x",
+   "needs": {},
+   "verb": "rs_verb_peat_cut",
+   "done_text": "rs_done_peat_cut",
+   "minutes": 40,
+   "_rs": "0.11.94",
+   "shows": "job_active:open_peat_cutting or job_done:open_peat_cutting",
+   "flat": true
+  },
+  {
+   "id": "peat_stack",
+   "where": "outdoor",
+   "pos": [
+    791,
+    1184
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "obj_peat_wet",
+   "sprite_done": "obj_peat_stack",
+   "action": "x",
+   "needs": {},
+   "verb": "rs_verb_peat_stack",
+   "done_text": "rs_done_peat_stack",
+   "minutes": 30,
+   "_rs": "0.11.94",
+   "shows": "spot_done:peat_cut_0 and spot_done:peat_cut_1 and spot_done:peat_cut_2 and spot_done:peat_cut_3",
+   "fruits": {
+    "item": "peat",
+    "when": "days_since:peat_stack,2",
+    "unripe": "rs_peat_wet",
+    "verb": "rs_verb_peat_take",
+    "got": "rs_peat_got",
+    "soon": "rs_peat_soon",
+    "tuning": "river_and_swamp.peat",
+    "fact": "peat_dry"
+   }
   }
  ]
 }

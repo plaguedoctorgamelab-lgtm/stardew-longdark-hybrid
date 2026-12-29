@@ -766,6 +766,86 @@
     "rumor": true
    },
    "_ss": "0.11.87"
+  },
+  {
+   "id": "swamp_boardwalk",
+   "name": "landmark_swamp_boardwalk",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_swamp_boardwalk",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "trapper_shack",
+   "name": "landmark_trapper_shack",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_trapper_shack",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "lick_footbridge",
+   "name": "landmark_lick_footbridge",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_lick_footbridge",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "peat_cutting",
+   "name": "landmark_peat_cutting",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_peat_cutting",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_rs": "0.11.94"
+  },
+  {
+   "id": "lantern_hummock",
+   "name": "landmark_lantern_hummock",
+   "kind": "site",
+   "reveal_radius": 18,
+   "hint": {
+    "text": "landmark_hint_lantern_hummock",
+    "offset": [
+     6,
+     -5
+    ],
+    "radius": 30,
+    "rumor": true
+   },
+   "_rs": "0.11.94"
   }
  ]
 }

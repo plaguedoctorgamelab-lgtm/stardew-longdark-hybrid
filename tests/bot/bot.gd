@@ -112,7 +112,7 @@ func nearest_open(fits: Callable) -> String:
 
 
 func _has_bed(id: String) -> bool:
-	return s.interiors.has(id) and not (s.interiors[id] as InteriorLayout).find("bed").is_empty()
+	return s.interiors.has(id) and not (s.interiors[id] as InteriorLayout).find("bed").is_empty() and not s.regions.flooded(id)
 
 
 func bed_late() -> bool:

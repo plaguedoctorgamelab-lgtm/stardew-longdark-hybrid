@@ -720,6 +720,131 @@
     "trailhead"
    ],
    "_ss": "0.11.90"
+  },
+  {
+   "id": "swamp_boardwalk",
+   "name": "landmark_swamp_boardwalk",
+   "structure": "",
+   "landmark": "swamp_boardwalk",
+   "spot": [
+    440,
+    1180
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R4",
+   "_rs": "0.11.94",
+   "repair_spots": [
+    "board_0",
+    "board_1",
+    "board_2"
+   ]
+  },
+  {
+   "id": "trapper_shack",
+   "name": "landmark_trapper_shack",
+   "structure": "trapper_shack",
+   "landmark": "trapper_shack",
+   "spot": [
+    650,
+    1340
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R5",
+   "_rs": "0.11.94",
+   "settle": "fact:shack_dry"
+  },
+  {
+   "id": "moose_lick",
+   "name": "landmark_moose_lick",
+   "structure": "",
+   "landmark": "moose_lick",
+   "spot": [
+    810,
+    1010
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R1",
+   "_rs": "0.11.94",
+   "repair_spots": [
+    "lick_post_0",
+    "lick_post_1",
+    "lick_seat"
+   ],
+   "settle": "fact:moose_watched"
+  },
+  {
+   "id": "lick_footbridge",
+   "name": "landmark_lick_footbridge",
+   "structure": "",
+   "landmark": "lick_footbridge",
+   "spot": [
+    886,
+    1010
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R2",
+   "_rs": "0.11.94",
+   "repair_spots": [
+    "crib_0",
+    "crib_1",
+    "crib_2",
+    "lick_deck"
+   ]
+  },
+  {
+   "id": "peat_cutting",
+   "name": "landmark_peat_cutting",
+   "structure": "",
+   "landmark": "peat_cutting",
+   "spot": [
+    790,
+    1180
+   ],
+   "magic": false,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R3",
+   "_rs": "0.11.94",
+   "repair_spots": [
+    "peat_cut_0",
+    "peat_cut_1",
+    "peat_cut_2",
+    "peat_cut_3",
+    "peat_stack"
+   ],
+   "settle": "fact:peat_dry"
+  },
+  {
+   "id": "lantern_hummock",
+   "name": "landmark_lantern_hummock",
+   "structure": "",
+   "landmark": "lantern_hummock",
+   "spot": [
+    640,
+    1440
+   ],
+   "magic": true,
+   "reach": "trail",
+   "region": "river_and_swamp",
+   "code": "R6",
+   "_rs": "0.11.94",
+   "settle": "fact:hummock_followed",
+   "waits": "job_active:open_lantern_hummock or job_done:open_lantern_hummock",
+   "waits_for": [
+    "swamp_boardwalk",
+    "trapper_shack",
+    "moose_lick",
+    "lick_footbridge",
+    "peat_cutting"
+   ]
   }
  ]
 }

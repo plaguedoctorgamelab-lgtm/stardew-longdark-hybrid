@@ -54,6 +54,9 @@ func _process(delta: float) -> void:
 	if k != _sky:
 		_sky = k
 		_floor.queue_redraw()
+	if session.regions.flooded(current) != _wet:
+		_wet = not _wet
+		_floor.queue_redraw()
 
 
 ## What the windows show of the weather by day: "" (the picture's own blue
@@ -101,6 +104,7 @@ func _weather_window(name: String, kind: String) -> Texture2D:
 	return tex
 
 
+var _wet := false    # the spring flood is over the floor (River and Swamp)
 var _ghost: Node2D   # where held furniture would go, in the station (Phase 4b)
 
 
@@ -140,6 +144,7 @@ func show_room(structure_id: String, ranger_node: Node2D) -> void:
 	ranger_node.reparent(sort_root)
 	_night = _is_night()
 	_sky = _sky_kind()
+	_wet = session.regions.flooded(current)
 	refresh()
 	_floor.queue_redraw()
 
@@ -286,6 +291,9 @@ func _draw_room() -> void:
 	for y in range(wh, h - 1):
 		for x in range(1, w - 1):
 			_floor.draw_texture(floors[posmod(x * 7 + y * 13 + x * y, floors.size())], Vector2(x, y) * TILE)
+	if session.regions.flooded(current):      # the spring flood, over the boards
+		var c: Array = session.tuning.value("river_and_swamp.flood_color")
+		_floor.draw_rect(Rect2(Vector2(1, wh) * TILE, Vector2(w - 2, h - 1 - wh) * TILE), Color(c[0], c[1], c[2], c[3]))
 	for d: Dictionary in inside.get("decor", []):
 		var dn := str(d["sprite"])
 		if _night and Art.has_picture(dn + "_night"):

@@ -195,7 +195,9 @@ func return_lost() -> void:
 			if j.spots_done.has(str(r["id"])):
 				used += n
 			elif n > 0:
-				wanted = true
+				# Not for a barrier whose region opened another way (the water gate).
+				var shows := str(r.get("shows", ""))
+				wanted = wanted or not shows.begins_with("not:region_open:") or g.conditions.test(shows)
 		var lost := int(owed[it]) - used - g.sites.owned_anywhere(it)
 		for t: Vector2i in g.ground.piles:
 			lost -= (g.ground.piles[t] as Inventory).count(it)

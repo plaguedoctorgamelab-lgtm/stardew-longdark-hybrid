@@ -162,6 +162,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.94 (29 December 2026): River and Swamp
+
+- **The last of the six regions opens (M3 piece 5).** Six new places, and the two that moved in from the lake. Every region of the park now has its way in and its places.
+- **Two ways in.** The high water in Lantern Meadows can be let down, with something the Northern Line gives you, and it takes a night. The last place in Skull Lake South opens it too, without that.
+- **Two starts.** One on foot from the meadows, one by the river, where the canoe now lands. Each leads on by itself until the last place asks for both.
+- **A bed in the swamp.** The spring flood gets in every year. It wants pumping out before you can sleep there, and what's in its locker stays dry.
+- **A new fuel** that dries before it burns, and then burns more than twice as long as firewood in any stove.
+- **The last place** takes three nights, in any weather and any season.
+- The test player plays this region too. Stand-in pictures until Mark's sheets come. Saves are version 11, and games from 0.11.57 on open.
+
 ### 0.11.93 (28 December 2026): a real railway, and a reason to eat
 
 - **The railway is laid again, two tiles wide, with Mark's own track.** Long level stretches, smooth curves, a proper bridge, a buffer at each end, and weeds on the part nobody has opened yet.

@@ -21,8 +21,8 @@ Regions you haven't reached are given by number only, as you asked.
 | 3 | Northern Line | 5 | 0 | Yes, since 0.11.83 |
 | 4 to 6 | Skull Lake North | 15 | 0 | Yes, since 0.11.84 |
 | 4 to 6 | Skull Lake South | 8, two of them moved in from Skull Lake North (Mark, 27 Dec) | 0 | Yes, since 0.11.91 |
-| 4 to 6 | River and Swamp | 2, moved in from Skull Lake North (Mark, 27 Dec) | 6 | Not yet: it has no way in |
-| | **Whole park** | **44** | **6** | |
+| 4 to 6 | River and Swamp | 8, two of them moved in from Skull Lake North (Mark, 27 Dec) | 0 | Yes, since 0.11.94 |
+| | **Whole park** | **50** | **0** | |
 
 Each new site has a kind of work no other site has, as you approved on 10 December. That is why the regions belong in M3 and not in M4: building them is how the last systems get made.
 

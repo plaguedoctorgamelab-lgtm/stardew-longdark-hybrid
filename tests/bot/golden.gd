@@ -17,12 +17,15 @@ const GOALS := [
 	{"id": "northern_line", "name": "the Northern Line (over the river)", "job": "open_trestle"},
 	{"id": "skull_lake_north", "name": "Skull Lake North (the south shore)", "job": "open_cable_ferry"},
 	{"id": "skull_lake_south", "name": "Skull Lake South (the way back over the river)", "job": "open_suspension_bridge"},
+	{"id": "river_and_swamp", "name": "River and Swamp (its night place)", "job": "open_lantern_hummock"},
 ]
 ## The jobs on Skull Lake North's main way, in order: the bot leaves its
 ## strange places and the south shore for another day.
 const FAR_WAY := ["open_landing", "open_beaver_ponds", "open_hollow_giant", "open_hemlock_siding", "open_hemlock_tower", "open_handcar_shed", "open_cable_ferry"]
 ## And Skull Lake South's, which it does after, or by canoe before (by_canoe).
 const SOUTH_WAY := ["open_patrol_hut", "open_outlet_ford", "open_barrens", "open_south_ridge_tower", "open_trailhead", "open_suspension_bridge"]
+## And River and Swamp's: open as soon as the south's last place is.
+const SWAMP_WAY := ["open_swamp_boardwalk", "open_trapper_shack", "open_moose_lick", "open_lick_footbridge", "open_peat_cutting", "open_lantern_hummock"]
 ## Jobs that wait for a season or a kind of night: never a stall.
 const SEASONAL := ["sugaring_off", "open_hum_stones", "open_star_tarn", "open_last_signal"]
 
@@ -145,6 +148,7 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		if stop_site != "" and s.sites.sites_found.has(stop_site):
 			break
 		steps.south_now = goal_reached(GOALS[3 if by_canoe else 4])
+		steps.swamp_now = goal_reached(GOALS[5])
 		steps.by_canoe = by_canoe
 		if reached >= goals_wanted or (stop_job != "" and s.jobs.is_done(stop_job)):
 			break
@@ -381,6 +385,8 @@ func _next_job() -> String:
 		if _area(k) == "skull_lake_north" and (by_canoe or not (goal_reached(GOALS[3]) and k in FAR_WAY)):
 			continue
 		if _area(k) == "skull_lake_south" and not (steps.south_now and k in SOUTH_WAY):
+			continue
+		if _area(k) == "river_and_swamp" and not (steps.swamp_now and k in SWAMP_WAY):
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue

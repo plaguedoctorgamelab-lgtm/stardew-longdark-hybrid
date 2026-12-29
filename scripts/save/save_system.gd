@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 10
+const VERSION := 11
 const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
 const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
@@ -315,7 +315,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -452,6 +452,12 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## Version 11 (29 Dec 2026): River and Swamp's one bed, its shelter empty. (The
+## wheel its water gate wants comes back by return_lost, like any lost part.)
+static func _v10_to_v11(d: Dictionary) -> void:
+	d["home_life"]["shelters"]["trapper_shack"] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
 
 
 ## Version 10 (28 Dec 2026). Food that matters: the next morning is a full one,

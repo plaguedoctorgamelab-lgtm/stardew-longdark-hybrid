@@ -461,5 +461,6 @@ func test_a_game_not_here_is_unchanged(t: TestCase) -> void:
 	o["home_life"]["shelters"].erase("hemlock_siding")
 	o["home_life"]["shelters"].erase("south_ridge_tower")
 	o["home_life"]["shelters"].erase("patrol_hut")
+	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

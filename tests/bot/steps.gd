@@ -11,7 +11,7 @@ extends RefCounted
 
 const KINDS := ["find_thing", "find", "clear", "deliver", "named", "place", "clean", "meet", "survey",
 		"go_to", "repair", "dig", "join_trail", "map", "open", "sign", "pick_up", "read", "pack",
-		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep", "furnish", "watch"]
+		"lay_trail", "wait_at", "light", "stock_woodpile", "clear_ash", "empty", "shoo", "settle", "keep", "furnish", "watch", "follow"]
 
 var bot: Bot
 var s: GameSession
@@ -120,6 +120,8 @@ func work(k: String, i: int) -> bool:
 			return _light(k, i, stp)
 		"settle":
 			return _settle(k, i, stp)
+		"follow":
+			return _follow_lights(k)
 		"watch":
 			return _watch(k, i, str(stp["structure"]))
 	return bot.fail("no solver for step kind '%s'" % kind)
@@ -282,6 +284,34 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 					face(at)
 					bot.x("walk them home")
 					bot.d.close_all()
+		"trapper_shack":
+			for n in 6:
+				if _done(k, i):
+					break
+				if not _to_furniture(site, s.interiors[site].find("pump")):
+					return false
+				bot.x("the pump")
+		"moose_lick":
+			if s.clock.minute < 15 * 60 or s.regions.lick_moose() or not bot.late():
+				if not bot.go_near("park", s.jobs.spot_pos("lick_seat"), k):
+					return false
+				var sun: Array = s.tuning.value("light.sun." + s.clock.season_name())
+				bot.wait_until(int(sun[1]))
+				if not bot.go_near("park", s.jobs.spot_pos("lick_seat"), k):
+					return false
+				face(s.jobs.spot_pos("lick_seat"))
+				bot.x("sit and watch")
+				bot.d.close_all()
+			if not _done(k, i):
+				not_today[k] = today
+		"peat_cutting":
+			if today - int(s.facts.value("day:peat_stack", today)) < 2:
+				not_today[k] = today
+				return true
+			if not bot.go_near("park", s.jobs.spot_pos("peat_stack"), k):
+				return false
+			face(s.jobs.spot_pos("peat_stack"))
+			bot.x("the peat")
 		_:
 			return bot.fail("no way known to settle %s" % site)
 	return true
@@ -357,6 +387,30 @@ func _search(center: Vector2, radius: float, why: String, found: Callable) -> bo
 	return true
 
 
+## River and Swamp's night place: there by nine, then up to each light in turn.
+func _follow_lights(k: String) -> bool:
+	var today := s.clock.absolute_day()
+	if s.clock.minute < 17 * 60:
+		if not _to_furniture(bot.home(), s.interiors[bot.home()].find("bed")):
+			return false
+		bot.wait_until(17 * 60)
+	if not bot.go_near("park", s.sites.site_door("lantern_hummock"), k):
+		return false
+	bot.wait_until(21 * 60 + 5)
+	var nights := s.far.fact("hummock_nights")
+	for leg in 12:
+		if not s.regions.lights_out():
+			break
+		if not bot.go("park", s.regions.light_pos(), 2.5, k):
+			return false
+		bot.idle(0.2)
+	bot.d.close_all()
+	if s.far.fact("hummock_nights") > nights:
+		dug += 1
+	not_today[k] = today
+	return true
+
+
 ## A shift on watch: X at the desk, a look at a time, and the radio when
 ## there's smoke.
 func _watch(k: String, i: int, building: String) -> bool:
@@ -397,6 +451,7 @@ func _from_a_spot(item: String) -> bool:
 
 
 var south_now := false    # set by the runner: Skull Lake South is next
+var swamp_now := false    # and River and Swamp after it
 var by_canoe := false     # and it's gone to down the river
 
 
@@ -533,6 +588,8 @@ func _on_the_way(id: String) -> bool:
 	var region := s.regions.region_at(s.sites.site_pos(id))
 	if region == "skull_lake_south":
 		return south_now and s.regions.is_open(region) and GoldenPath.SOUTH_WAY.has("open_" + id)
+	if region == "river_and_swamp":
+		return swamp_now and GoldenPath.SWAMP_WAY.has("open_" + id)
 	if region != "skull_lake_north":
 		return true
 	if by_canoe:
