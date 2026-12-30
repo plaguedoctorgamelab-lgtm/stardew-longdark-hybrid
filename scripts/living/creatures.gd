@@ -245,7 +245,7 @@ func taste(c: String, item: String) -> String:
 	for k: String in ["loves", "likes", "wont"]:
 		if (r.get(k, []) as Array).has(item):
 			return k
-	return "ok"
+	return "wont" if content.row("items", item).get("kind", "") == "tool" else "ok"
 
 
 ## Gives a creature the food held. Once a day each.

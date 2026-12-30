@@ -138,9 +138,7 @@ func test_tower_things(t: TestCase) -> void:
 	t.equal(chest.count("journal_page_one"), 1, "a page in the chest")
 	chest.remove("journal_page_one", 1)
 	s.backpack.add("journal_page_one", 1)
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == "journal_page_one":
-			s.selected_slot = i
+	TestCase.hold(s, "journal_page_one")
 	s.hands.use_item()
 	t.check(s.finds.finds_found.has("journal_page_one"), "read, it is noticed")
 

@@ -13,6 +13,7 @@ extends Control
 ## No numbers anywhere: the page reads like a journal, never a dashboard.
 
 signal closed
+signal skills_wanted
 
 const PAGE_AT := Vector2(80, 44)
 const INK := Color8(58, 44, 40)
@@ -263,8 +264,11 @@ func _comforts(at: Vector2) -> void:
 	if b != "":
 		_label(c.text("wb_reading_now", {"book": c.row("ranger_books", b)["title"]}), Vector2(at.x, y), RIGHT.size.x, 7, SOFT)
 		y += 10
-	_button(c.text("wb_btn_entries"), Vector2(at.x, y), 66, false, func() -> void: open_page("entries"))
-	_button(c.text("wb_btn_handbook"), Vector2(at.x + 68, y), 66, false, func() -> void: open_page("handbook"))
+	_button(c.text("wb_btn_entries"), Vector2(at.x, y), 48, false, func() -> void: open_page("entries"))
+	_button(c.text("wb_btn_handbook"), Vector2(at.x + 49, y), 54, false, func() -> void: open_page("handbook"))
+	_button(c.text("ui_skills_title"), Vector2(at.x + 104, y), 30, false, func() -> void:
+		close()
+		skills_wanted.emit())
 
 
 # --- the evening page (7b) ------------------------------------------------------------------

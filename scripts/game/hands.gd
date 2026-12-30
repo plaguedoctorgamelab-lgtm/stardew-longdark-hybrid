@@ -24,6 +24,49 @@ func _init(session: GameSession) -> void:
 	world = session.world
 
 
+# --- the item bar's two sides (Tools and Keys) -------------------------------------------
+
+var _last_held: Dictionary = {}   # tools side or not -> what was held there last
+
+
+func tools_up() -> bool:
+	return g.selected_slot >= Inventory.BELT
+
+
+## The places the bar shows now: the belt's pegs, or the pack's first slots.
+func bar() -> Array:
+	return range(Inventory.BELT, Inventory.BELT + g.backpack.belt_order.size()) if tools_up() else range(g.crafting.bar_slots())
+
+
+## Those of them a number key or the wheel can hold: a lantern and a compass
+## work by hanging there.
+func bar_reach() -> Array:
+	return bar().slice(0, g.crafting.bar_slots())
+
+
+## Q: the bar turns over, from pack to tools or back, to what was held there.
+func turn_bar() -> void:
+	var now := tools_up()
+	_last_held[now] = g.selected_slot
+	g.selected_slot = int(_last_held.get(not now, 0 if now else Inventory.BELT))
+
+
+func hold_at(i: int) -> void:
+	if i in bar_reach():
+		g.selected_slot = i
+
+
+## The wheel: the next place along, past any bare peg.
+func hold_next(by: int) -> void:
+	var places := bar_reach()
+	var i := places.find(g.selected_slot)
+	for step in places.size():
+		i = posmod(i + by, places.size())
+		if not tools_up() or g.backpack.item_at(places[i]) != "":
+			break
+	g.selected_slot = places[i]
+
+
 ## How a favor item is named in the pack ("Teo's keys, for Teo"), or "".
 func item_label(item: String) -> String:
 	return g.favors.item_label(item) if g.favors != null else ""
@@ -76,6 +119,7 @@ func _register_interacts() -> void:
 	r.add("placed", "signs", _ix_placed)
 	r.add("world_thing", "world", _ix_world_thing)   # a find, the gate, a landmark
 	r.add("shut_water", "regions", _ix_shut_water)   # a closed region's river, after all there is to pick up
+	r.add("clear", "land", _ix_clear)   # Tools and Keys: what's in the way, with the right tool
 	r.add("pet_along", "pet", _ix_pet_along)   # tracker #224: a pet at your heels never takes the press
 
 
@@ -92,6 +136,16 @@ func _ix_pet_along(p: Dictionary) -> bool:
 	if bool(p["at_door"]) or not g.pet.along or not g.pet.in_reach(p["pos"], p["reach"]):
 		return false
 	return g.pet.touch() != ""
+
+
+## A log, a boulder or brush in reach: cleared with the tool it needs, off the
+## belt, whatever is in hand. Never a standing tree, and never a dig.
+func _ix_clear(p: Dictionary) -> bool:
+	var ob := g.land.obstacle_in_reach()
+	if ob.is_empty() or bool(p["at_door"]):
+		return false
+	_landed(str(content.row("obstacles", ob["id"])["tool"]), g.land.clear_obstacle())
+	return true
 
 
 func _ix_vehicle(p: Dictionary) -> bool:

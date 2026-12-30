@@ -3,7 +3,7 @@ extends RefCounted
 ## block under its own name, one list says the order they load in, and
 ## nothing is announced or changed outside an owner until every block is in.
 
-const FIXTURE := "res://tests/fixtures/saves/v13.json"
+const FIXTURE := "res://tests/fixtures/saves/v14.json"
 
 
 func _fixture() -> Dictionary:

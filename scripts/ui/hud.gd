@@ -61,30 +61,42 @@ var _bar_hover: int = -1        # the item-bar slot under the mouse, or -1
 var _message_time: float = 0.0
 
 
-## The item bar: the first backpack slots (tuned, 10), one row, each marked
-## with the number key that holds it. The rest of the backpack is on E.
+var _places: Array = []            # the places the bar shows: slots, or the belt's pegs
+var _turn: Control              # beside it: Q, and what the other side holds
+
+
+## The item bar: the first backpack slots (tuned, 10), or the belt's tools
+## (Tools and Keys), one row, each marked with the number key that holds it.
 func rebuild_slots() -> void:
+	_places = session.hands.bar()
+	_bar_hover = -1
+	if _turn != null:
+		_turn.queue_free()
+	_turn = _turn_mark()
 	for n: Node in slot_panels + slot_icons + slot_counts + slot_keys:
 		n.queue_free()
 	slot_panels.clear()
 	slot_icons.clear()
 	slot_counts.clear()
 	slot_keys.clear()
-	var n := mini(session.crafting.bar_slots(), session.backpack.size())
+	var n := _places.size()
+	var reach := session.hands.bar_reach().size()
 	var x0 := (480 - SLOT * n) / 2.0
+	_turn.position = Vector2(x0 - _turn.size.x - 2, 252)
 	for i in n:
+		var at: int = _places[i]
 		var p := Panel.new()
 		p.position = Vector2(x0 + i * SLOT, 250)
 		p.size = Vector2(SLOT, SLOT)
 		# Hover a slot to see what C does with it here; click to hold it.
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
-		p.mouse_entered.connect(func() -> void: _bar_hover = i)
+		p.mouse_entered.connect(func() -> void: _bar_hover = at)
 		p.mouse_exited.connect(func() -> void:
-			if _bar_hover == i:
+			if _bar_hover == at:
 				_bar_hover = -1)
 		p.gui_input.connect(func(e: InputEvent) -> void:
 			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-				session.selected_slot = i)
+				session.hands.hold_at(at))
 		p.add_theme_stylebox_override("panel", KitStyle.peg(false))
 		root.add_child(p)
 		var icon := TextureRect.new()
@@ -95,7 +107,7 @@ func rebuild_slots() -> void:
 		KitStyle.over_world(cnt)
 		cnt.add_theme_constant_override("outline_size", 2)
 		var key := _label(p.position + Vector2(1, -2))
-		key.text = str((i + 1) % 10)
+		key.text = str((i + 1) % 10) if i < reach else ""
 		key.add_theme_font_size_override("font_size", 6)
 		KitStyle.over_world(key)
 		key.add_theme_constant_override("outline_size", 2)
@@ -103,6 +115,22 @@ func rebuild_slots() -> void:
 		slot_icons.append(icon)
 		slot_counts.append(cnt)
 		slot_keys.append(key)
+
+
+## The other side's picture with its key, just left of the bar.
+func _turn_mark() -> Control:
+	var row := Control.new()
+	row.size = Vector2(26, 14)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.is_pressed() and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			session.hands.turn_bar())
+	root.add_child(row)
+	row.add_child(Sheet.key_cap("Q"))
+	var other := Sheet._pic("item_backpack" if session.hands.tools_up() else "item_hammer", Vector2(13, 1), Vector2(12, 12))
+	other.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(other)
+	return row
 
 
 func setup(s: GameSession, theme: Theme) -> void:
@@ -453,8 +481,10 @@ func _process(delta: float) -> void:
 		st.append(session.content.text("hud_chilled"))
 	status_label.text = " ".join(st)
 	var tremble := session.forage.compass_trembling()
-	for i in mini(session.backpack.size(), slot_icons.size()):
-		var s := session.backpack.slot(i)
+	if session.hands.tools_up() != (int(_places[0]) >= Inventory.BELT):
+		rebuild_slots()
+	for i in slot_icons.size():
+		var s := session.backpack.slot(_places[i])
 		slot_icons[i].position = slot_panels[i].position + Vector2(1, 1)
 		if s.is_empty():
 			slot_icons[i].texture = null
@@ -465,7 +495,7 @@ func _process(delta: float) -> void:
 			# The compass needle trembles near something buried.
 			if tremble and session.family_of(s["item"]) == "compass":
 				slot_icons[i].position += Vector2(randi_range(-1, 1), 0)
-		var held := i == session.selected_slot
+		var held: bool = _places[i] == session.selected_slot
 		if slot_panels[i].get_meta("held", false) != held:
 			slot_panels[i].set_meta("held", held)
 			slot_panels[i].add_theme_stylebox_override("panel", KitStyle.peg(held))
@@ -487,7 +517,7 @@ func _update_tip() -> void:
 	look_tag.visible = false
 	var text := ""
 	var key := ""
-	if _bar_hover >= 0 and _bar_hover < session.backpack.size():
+	if _bar_hover >= 0:
 		var item := session.backpack.item_at(_bar_hover)
 		if item != "":
 			text = session.content.item_name(item)

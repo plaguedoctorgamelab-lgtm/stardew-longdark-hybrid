@@ -263,6 +263,12 @@ func hint(id: String) -> void:
 	s().tell(_t("fd_hint_" + id))
 
 
+## A game from before the belt: once, a line says where the tools went.
+func tell_belt() -> void:
+	if hints.erase("belt_due"):
+		s().tell(_t("msg_belt_new"))
+
+
 func on_job_added(key: String) -> void:
 	if not on or key not in CHAIN:
 		return

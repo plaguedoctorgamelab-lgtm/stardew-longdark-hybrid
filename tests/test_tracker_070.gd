@@ -6,10 +6,7 @@ extends RefCounted
 func _hold(s: GameSession, item: String) -> void:
 	if s.backpack.count(item) == 0:
 		s.backpack.add(item, 1)
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == item:
-			s.selected_slot = i
-			return
+	TestCase.hold(s, item)
 
 
 func test_a_sign_by_the_ford_counts_at_the_edge(t: TestCase) -> void:

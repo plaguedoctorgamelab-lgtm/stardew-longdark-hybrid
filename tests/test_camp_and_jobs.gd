@@ -69,9 +69,7 @@ func test_use_bedroll_item_makes_camp(t: TestCase) -> void:
 	_outdoors_on_grass(s)
 	s.debug.add_item("bedroll")
 	s.debug.add_item("firewood")
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == "bedroll":
-			s.selected_slot = i
+	TestCase.hold(s, "bedroll")
 	s.hands.use_item()
 	t.check(not s.camping.camp.is_empty(), "using the bedroll makes camp")
 

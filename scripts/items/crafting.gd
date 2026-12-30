@@ -202,6 +202,7 @@ func craft_problem(recipe_id: String) -> String:
 		# Room is counted after the inputs leave the backpack.
 		var after := Inventory.new(content, g.backpack.size())
 		after.from_array(g.backpack.to_array())
+		after.copy_belt(g.backpack)
 		for k: String in r["inputs"]:
 			after.remove(k, mini(int(r["inputs"][k]), after.count(k)))
 		var box := bench_box()
@@ -331,7 +332,8 @@ func _set_pack_frame(on: bool) -> void:
 		if n < g.backpack.size():
 			g.backpack.clear()
 		g.backpack.resize(n)
-		g.selected_slot = mini(g.selected_slot, n - 1)
+		if g.selected_slot < Inventory.BELT:
+			g.selected_slot = mini(g.selected_slot, n - 1)
 		backpack_grew.emit()
 
 

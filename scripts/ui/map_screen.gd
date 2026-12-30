@@ -209,7 +209,7 @@ func _fill_keys() -> void:
 		keys.append([["X"], c.text("key_town_map")])
 	if not town_plan.visible:
 		keys.append_array([[["W", "A", "S", "D"], c.text("key_pan")], [[], c.text("key_wheel_zoom")]])
-	keys.append([["M", "Esc"], c.text("key_close")])
+	keys.append([["Esc"], c.text("key_close")])
 	Sheet.fill_keys(_keys, keys)
 
 

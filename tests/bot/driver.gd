@@ -91,6 +91,8 @@ func pick_slot(i: int) -> void:
 ## The backpack screen: drag a thing into the item bar, so a number key holds
 ## it. Returns the bar slot, or -1 if it isn't in the pack.
 func to_bar(item: String) -> int:
+	if s.backpack.item_at(s.backpack.peg_of(item)) == item:   # Q, and its number
+		return s.backpack.peg_of(item)
 	var bar := s.crafting.bar_slots()
 	for i in bar:
 		if s.backpack.item_at(i) == item:

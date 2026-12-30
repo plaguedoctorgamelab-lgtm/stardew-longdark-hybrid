@@ -188,6 +188,7 @@ func test_ids_the_game_no_longer_has_are_dropped_and_logged(t: TestCase) -> void
 	a.jobs.add("clear_old_road", "test")
 	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
 	var slots: Array = d["backpack"]["slots"]
+	slots[0] = {"item": "stones", "count": 2}
 	var kept: Variant = slots[0]
 	slots[1] = {"item": "gone_item", "count": 4}
 	d["structures"]["chests"]["ranger_station"][2] = {"item": "gone_item", "count": 1}

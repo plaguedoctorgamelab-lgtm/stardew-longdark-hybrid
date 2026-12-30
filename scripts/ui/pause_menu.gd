@@ -7,25 +7,38 @@ extends Control
 signal left(quit_game: bool)
 signal sound_changed
 
+## The keys a new ranger learns (Tools and Keys), then the rest, which all
+## still work: [the caps, what they do].
+const KEYS := [[["W", "A", "S", "D"], "keys_walk"], [["X"], "keys_do"], [["C"], "keys_use"], [["Q"], "keys_turn"],
+	[["Tab"], "keys_menu"], [["T"], "keys_time"], [["F"], "keys_wave"], [["Esc"], "keys_back"]]
+const OLD_KEYS := [[["1", "0"], "keys_hold"], [["Shift"], "keys_slow"], [["E"], "keys_pack"], [["J"], "keys_jobs"], [["M"], "keys_map"],
+	[["O"], "keys_town"], [["K"], "keys_make"], [["B"], "keys_book"], [["G"], "keys_guide"], [["H"], "keys_journal"],
+	[["L"], "keys_skills"], [["F9"], "keys_report"], [["F11"], "keys_screen"], [["F12"], "keys_picture"]]
+
 var session: GameSession
 var menu: Panel
 var options: Panel
+var keys: Panel
+var version: String = ""
 var tips_button: Button
 var fullscreen_button: Button
 
 
-func setup(s: GameSession) -> void:
+func setup(s: GameSession, version_line: String = "") -> void:
 	session = s
+	version = version_line
 	size = Vector2(480, 270)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	_build_menu()
 	_build_options()
+	_build_keys()
 
 
 func open() -> void:
 	menu.visible = true
 	options.visible = false
+	keys.visible = false
 	visible = true
 
 
@@ -38,13 +51,19 @@ func open_options() -> void:
 	options.visible = true
 
 
+func open_keys() -> void:
+	menu.visible = false
+	keys.visible = true
+
+
 func close_options() -> void:
 	options.visible = false
+	keys.visible = false
 	menu.visible = true
 
 
 func back() -> void:
-	if options.visible:
+	if options.visible or keys.visible:
 		close_options()
 	else:
 		close()
@@ -93,10 +112,43 @@ func _build_menu() -> void:
 	var t := Label.new()
 	t.text = session.content.text("ui_paused")
 	box.add_child(t)
-	box.add_child(_button_column([["ui_resume", close], ["ui_options", open_options], ["ui_quit_title", func() -> void: left.emit(false)],
+	box.add_child(_button_column([["ui_resume", close], ["ui_options", open_options], ["ui_keys", open_keys], ["ui_quit_title", func() -> void: left.emit(false)],
 		["ui_quit_game", func() -> void: left.emit(true)]]))
-	_note(box, session.content.text("ui_pause_note"), 144)
+	_note(box, session.content.text("ui_pause_note") + ("\n" + version if version != "" else ""), 144)
 	menu = _fit(box)
+
+
+## The keys on one card: the few to learn, then the old ones, smaller.
+func _build_keys() -> void:
+	var box := _panel(3)
+	var t := Label.new()
+	t.text = session.content.text("ui_keys")
+	box.add_child(t)
+	_key_rows(box, KEYS, 2, false)
+	_note(box, session.content.text("ui_keys_old"), 300)
+	_key_rows(box, OLD_KEYS, 4, true)
+	box.add_child(_button_column([["ui_back", close_options]]))
+	keys = _fit(box)
+	keys.visible = false
+
+
+func _key_rows(box: VBoxContainer, rows: Array, across: int, small: bool) -> void:
+	var grid := GridContainer.new()
+	grid.columns = across
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 2)
+	box.add_child(grid)
+	for r: Array in rows:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 1)
+		for k: String in r[0]:
+			row.add_child(Sheet.key_cap(k))
+		var l := Label.new()
+		l.text = " " + session.content.text(r[1])
+		if small:
+			l.add_theme_font_size_override("font_size", 6)
+		row.add_child(l)
+		grid.add_child(row)
 
 
 func _build_options() -> void:

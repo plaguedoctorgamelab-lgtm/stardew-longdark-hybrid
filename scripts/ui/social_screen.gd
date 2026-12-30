@@ -100,7 +100,7 @@ func refresh() -> void:
 		_fill_howto()
 	else:
 		_cal.queue_redraw()
-	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("town_key_turn")], [["W", "S"], c.text("key_list")], [["O", "Esc"], c.text("key_close")]])
+	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("town_key_turn")], [["W", "S"], c.text("key_list")], [["Esc"], c.text("key_close")]])
 
 
 ## The Who's Who: a frame for each resident, filled in as they're met,

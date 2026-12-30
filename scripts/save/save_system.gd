@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 13
+const VERSION := 14
 const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
 const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
@@ -47,6 +47,7 @@ const NO_TABLE: Dictionary = {"site": ["gate", "bridge", "forest_edge"], "pad": 
 ## "0"; "key_of" is a field that is called key). A new list of ids in a save gets its line here (O5 s4).
 const ID_PLACES: Array[Array] = [
 	["item", "backpack.slots.*", "item"],
+	["item", "backpack.belt.*", ""],
 	["item", "structures.chests.*.*", "item"],
 	["item", "structures.shelves.*.*", "item"],
 	["item", "home.pantry.*", "item"],
@@ -307,7 +308,7 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 
 
 ## The parts the upgrade steps read.
-const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place", "forage", "home", "home_life"]
+const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place", "forage", "home", "home_life", "backpack", "first_days"]
 
 
 ## The upgrade steps (D5): the version a save is at -> what makes it the
@@ -317,7 +318,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13, _v13_to_v14]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -454,6 +455,38 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## The belt version 14 brought, peg by peg, each kind of tool's best first.
+const V14_PEGS := 100   # the first peg's number
+const V14_BELT := [["axe", ["axe"]], ["saw", ["saw"]], ["shovel", ["shovel"]], ["hammer", ["hammer"]], ["map", ["map"]],
+	["bedroll", ["ember_bedroll", "bedroll_big", "bedroll"]], ["watering_can", ["watering_can"]], ["binoculars", ["binoculars"]],
+	["camera", ["camera"]], ["camp_radio", ["camp_radio"]], ["lantern", ["glowcap_lantern", "lantern"]], ["compass", ["true_compass", "compass"]]]
+
+
+## Version 14 (30 Dec 2026, Tools and Keys): the tools in the pack hang on a
+## belt of their own, and what was in hand stays in hand.
+static func _v13_to_v14(d: Dictionary) -> void:
+	var slots: Array = d["backpack"]["slots"]
+	var belt := {}
+	var held := int(d["session"]["selected_slot"])
+	for p in V14_BELT.size():
+		for item: String in V14_BELT[p][1]:
+			var at := -1
+			for i in slots.size():
+				if at < 0 and str((slots[i] as Dictionary).get("item", "")) == item:
+					at = i
+			if at < 0:
+				continue
+			belt[V14_BELT[p][0]] = item
+			if at == held:
+				d["session"]["selected_slot"] = V14_PEGS + p
+			slots[at]["count"] = int(slots[at]["count"]) - 1
+			if int(slots[at]["count"]) <= 0:
+				slots[at] = {}
+			break
+	d["backpack"]["belt"] = belt
+	d["first_days"]["hints"].append("belt_due")
 
 
 ## Version 13 (29 Dec 2026, Mark's yes to the play notes): what the pet has

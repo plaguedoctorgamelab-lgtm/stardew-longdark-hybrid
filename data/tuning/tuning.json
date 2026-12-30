@@ -193,6 +193,8 @@
   "storage": {
     "backpack_slots": 24,
     "bar_slots": 10,
+    "belt": ["axe", "saw", "shovel", "hammer", "map", "bedroll", "watering_can", "binoculars", "camera", "camp_radio", "lantern", "compass"],
+    "_why_belt": "Tools and Keys (30 Dec 2026): a peg for each family of tool, in the order of the number keys; the last two work by hanging there. New ones go at the end: a save knows a peg by its place.",
     "chest_slots": 12,
     "pile_slots": 20,
     "bench_slots": 10,

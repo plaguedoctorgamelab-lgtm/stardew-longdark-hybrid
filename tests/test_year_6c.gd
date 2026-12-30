@@ -12,10 +12,7 @@ func _round_trip(s: GameSession) -> GameSession:
 
 
 func _hold(s: GameSession, item: String) -> void:
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == item:
-			s.selected_slot = i
-			return
+	TestCase.hold(s, item)
 
 
 func _inside(s: GameSession, room: String) -> void:

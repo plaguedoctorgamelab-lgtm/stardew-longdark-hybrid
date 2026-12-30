@@ -56,9 +56,7 @@ func test_hot_chocolate_in_town(t: TestCase) -> void:
 	s.town_open = true
 	s.visit.enter_town()
 	s.backpack.add("hot_chocolate", 1)
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == "hot_chocolate":
-			s.selected_slot = i
+	TestCase.hold(s, "hot_chocolate")
 	t.equal(s.guide.use_hint("hot_chocolate"), s.content.text("hint_c_drink"), "C: drink")
 	s.needs.warmth = 10.0
 	s.hands.use_item()

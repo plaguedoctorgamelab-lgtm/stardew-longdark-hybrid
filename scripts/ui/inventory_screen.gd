@@ -55,6 +55,7 @@ var hint: Label
 var info: Label   # kept for older callers: the tags say it all now
 var _pack_buttons: Array[Button] = []
 var _other_buttons: Array[Button] = []
+var _peg_buttons: Array[Button] = []   # the belt's tools, when the bar's tools side is up
 var drop_button: Button
 var trash_button: Button
 var sort_button: Button
@@ -101,6 +102,7 @@ func setup(s: GameSession) -> void:
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_numbers.append(n)
 	_pack_buttons = _make_pack_slots()
+	_make_pegs()
 	_build_pack_bar()
 	_build_gear_wall()
 	_keys = HBoxContainer.new()
@@ -108,7 +110,7 @@ func setup(s: GameSession) -> void:
 	_keys.add_theme_constant_override("separation", 6)
 	_keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_keys)
-	Sheet.fill_keys(_keys, [[["Tab"], s.content.text("key_sheets")], [["E", "Esc"], s.content.text("key_close")], [["C"], s.content.text("key_use")], [[], s.content.text("key_drag")], [[], s.content.text("key_split")]])
+	Sheet.fill_keys(_keys, [[["Tab"], s.content.text("key_sheets")], [["Esc"], s.content.text("key_close")], [["Q"], s.content.text("key_turn")], [["C"], s.content.text("key_use")], [[], s.content.text("key_drag")], [[], s.content.text("key_split")]])
 	session.clothes_changed.connect(refresh)
 	session.backpack.changed.connect(refresh)
 	_layout()
@@ -211,6 +213,31 @@ func _make_pack_slots() -> Array[Button]:
 		_wire(b, i, true)
 		out.append(b)
 	return out
+
+
+## The belt's tools, in the item bar's place on the hip belt.
+func _make_pegs() -> void:
+	var n := session.backpack.belt_order.size()
+	var step := float(COLS * (SLOT + GAP)) / n
+	for i in n:
+		var b := _slot_button(Vector2(PACK_X + 7 + i * step, BELT_Y + 11), "belt")
+		b.size = Vector2(step - 1, step - 1)
+		b.add_theme_constant_override("icon_max_width", int(step) - 4)
+		_wire(b, Inventory.BELT + i, true)
+		_peg_buttons.append(b)
+
+
+func tools_up() -> bool:
+	return other == null and session.hands.tools_up()
+
+
+## Q turns the hip belt over, as it does the item bar.
+func handle(event: InputEvent) -> bool:
+	if not event.is_action_pressed("turn_bar") or other != null:
+		return false
+	session.hands.turn_bar()
+	refresh()
+	return true
 
 
 func _make_other_slots() -> Array[Button]:
@@ -446,8 +473,8 @@ func _inv(is_pack: bool) -> Inventory:
 
 func _drag_from(_at: Vector2, i: int, is_pack: bool, b: Button) -> Variant:
 	var inv := _inv(is_pack)
-	if inv == null or inv.slot(i).is_empty():
-		return null
+	if inv == null or inv.slot(i).is_empty() or i >= Inventory.BELT:
+		return null   # a tool stays on its peg
 	var pic := TextureRect.new()
 	pic.texture = b.icon
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -468,7 +495,10 @@ func _drop_on(_at: Vector2, d: Variant, j: int, is_pack: bool) -> void:
 	var from: Inventory = d["inv"]
 	if to == session.backpack and not to.accepts(from.item_at(int(d["i"]))):
 		session.tell(session.content.text("sk_heavy_stays"))
-	from.move_to_slot(int(d["i"]), to, j)
+	if j < Inventory.BELT:
+		from.move_to_slot(int(d["i"]), to, j)
+	elif from == to and to.peg_of(from.item_at(int(d["i"]))) == j:
+		to.hang_from_slot(int(d["i"]))   # one of two of a kind, picked for the belt
 	refresh()
 
 
@@ -547,6 +577,13 @@ func refresh() -> void:
 	if session == null:
 		return
 	_fill(_pack_buttons, session.backpack, true)
+	_fill(_peg_buttons, session.backpack, true, Inventory.BELT)
+	for i in COLS:
+		_pack_buttons[i].visible = not tools_up()
+		var under: Button = _peg_buttons[i] if tools_up() else _pack_buttons[i]
+		_numbers[i].position.x = under.position.x + (under.size.x - _numbers[i].size.x) / 2.0
+	for b in _peg_buttons:
+		b.visible = tools_up()
 	if other != null:
 		_fill(_other_buttons, other, false)
 	var w := session.wardrobe
@@ -567,17 +604,18 @@ func refresh() -> void:
 	queue_redraw()
 
 
-func _fill(buttons: Array[Button], inv: Inventory, is_pack: bool) -> void:
-	for i in buttons.size():
+func _fill(buttons: Array[Button], inv: Inventory, is_pack: bool, from: int = 0) -> void:
+	for k in buttons.size():
+		var i := from + k
 		var s := inv.slot(i)
-		var b := buttons[i]
+		var b := buttons[k]
 		if s.is_empty():
 			b.icon = null
 			b.text = ""
 		else:
 			b.icon = _icon(str(s["item"]))
 			b.text = str(s["count"]) if int(s["count"]) > 1 else ""
-		var kind := "belt" if is_pack and i < COLS else ""
+		var kind := "belt" if is_pack and (i < COLS or i >= Inventory.BELT) else ""
 		if is_pack and i == session.selected_slot:
 			kind = "held"
 		style_pocket(b, kind)
@@ -585,9 +623,11 @@ func _fill(buttons: Array[Button], inv: Inventory, is_pack: bool) -> void:
 
 func _on_slot(i: int, is_pack: bool) -> void:
 	if other == null:
-		if is_pack:
+		if i >= Inventory.BELT:
+			session.hands.hold_at(i)
+		elif is_pack:
 			session.selected_slot = i
-			refresh()
+		refresh()
 		return
 	if is_pack:
 		session.backpack.move_slot_to(i, other)

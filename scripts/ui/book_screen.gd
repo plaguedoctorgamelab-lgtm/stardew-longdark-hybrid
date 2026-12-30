@@ -123,7 +123,7 @@ func refresh() -> void:
 		"badges":
 			_full_box.add_child(_badges)
 			_badges.refresh()
-	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("log_key_pages")], [["W", "S"], c.text("key_list")], [["B", "Esc"], c.text("key_close")]])
+	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("log_key_pages")], [["W", "S"], c.text("key_list")], [["Esc"], c.text("key_close")]])
 
 
 # --- park -----------------------------------------------------------------------------

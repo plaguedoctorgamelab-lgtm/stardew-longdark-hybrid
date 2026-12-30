@@ -27,9 +27,7 @@ func test_a_felled_tree_tells_the_views(t: TestCase) -> void:
 		if found:
 			break
 	t.check(found, "a tree to stand by")
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == "axe":
-			s.selected_slot = i
+	TestCase.hold(s, "axe")
 	s.hands.use_item()
 	t.equal(heard.size(), 1, "one landing heard")
 	if heard.size() == 1:

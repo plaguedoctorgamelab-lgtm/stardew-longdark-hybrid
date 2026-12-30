@@ -222,7 +222,7 @@
   },
   {
    "id": "msg_repair_need_hammer",
-   "text": "You need the hammer in your backpack.",
+   "text": "You need the hammer.",
    "placeholder": true
   },
   {
@@ -284,7 +284,7 @@
   },
   {
    "id": "msg_survey_need_tools",
-   "text": "Surveying needs the map and compass in your backpack.",
+   "text": "Surveying needs the map and compass.",
    "placeholder": true
   },
   {
@@ -635,8 +635,7 @@
   },
   {
    "id": "job_list_title",
-   "text": "Jobs (J to close)",
-   "placeholder": true
+   "text": "Jobs"
   },
   {
    "id": "job_none",
@@ -675,8 +674,7 @@
   },
   {
    "id": "msg_job_added",
-   "text": "Job added. Press J to see it.",
-   "placeholder": true
+   "text": "Job added. It's on the menu's jobs page: press Tab."
   },
   {
    "id": "msg_camp_made",
@@ -3675,8 +3673,7 @@
   },
   {
    "id": "msg_travel_known",
-   "text": "You know the way to the {name} now. Where a trail joins it, you can walk there in one go. Press M for the map.",
-   "placeholder": true
+   "text": "You know the way to the {name} now. Where a trail joins it, you can walk there in one go. Press Tab and turn to the Map."
   },
   {
    "id": "msg_travel_cant",
@@ -4024,8 +4021,7 @@
   },
   {
    "id": "ui_where_anywhere",
-   "text": "anywhere (K)",
-   "placeholder": true
+   "text": "anywhere"
   },
   {
    "id": "ui_where_workbench",
@@ -5499,8 +5495,7 @@
   },
   {
    "id": "jt_show_map",
-   "text": "Show on map (M)",
-   "placeholder": true
+   "text": "Show on map"
   },
   {
    "id": "jt_keys",
@@ -5584,13 +5579,11 @@
   },
   {
    "id": "jt_waiting",
-   "text": "{n} jobs on the clipboard (J)",
-   "placeholder": true
+   "text": "{n} jobs on the menu's jobs page: press Tab"
   },
   {
    "id": "jt_waiting_one",
-   "text": "1 job on the clipboard (J)",
-   "placeholder": true
+   "text": "1 job on the menu's jobs page: press Tab"
   },
   {
    "id": "jt_nothing",
@@ -5856,8 +5849,7 @@
   },
   {
    "id": "book_hint_b",
-   "text": "B opens the book. J opens the clipboard.",
-   "placeholder": true
+   "text": "Press Tab for the menu: the Log and the jobs are both in it."
   },
   {
    "id": "jt_thank_you_card",
@@ -6806,7 +6798,7 @@
   },
   {
    "id": "shop_bought_clothes",
-   "text": "Bought: {item}, {price_coins}. It's on the gear wall's spare pegs. Press E to put it on."
+   "text": "Bought: {item}, {price_coins}. It's on the gear wall's spare pegs. Press Tab and turn to Pack to put it on."
   },
   {
    "id": "item_use_ranger_hat",
@@ -6826,7 +6818,7 @@
   },
   {
    "id": "ui_ranger_hint",
-   "text": "R to close · click a spare piece to put it on"
+   "text": "Esc to close · click a spare piece to put it on"
   },
   {
    "id": "ui_ranger_slot_hat",
@@ -6918,7 +6910,7 @@
   },
   {
    "id": "ui_social_hint",
-   "text": "O to close · Q / E: people or calendar"
+   "text": "Esc to close · Q / E: people or calendar"
   },
   {
    "id": "social_none",
@@ -9838,7 +9830,7 @@
   },
   {
    "id": "guide_new_sketch",
-   "text": "Sketched: {name}. Press G for the field guide."
+   "text": "Sketched: {name}. Press Tab for the menu: it's in the field guide."
   },
   {
    "id": "guide_new_photo",
@@ -14304,7 +14296,7 @@
   },
   {
    "id": "wb_face_tip",
-   "text": "How I'm doing (H)",
+   "text": "How I'm doing",
    "_7a": "0.10.0"
   },
   {
@@ -15694,7 +15686,7 @@
   },
   {
    "id": "sign_in_life_note",
-   "text": "You can change the day off each week, and switch the way to play from the journal (H) at any time.",
+   "text": "You can change the day off each week, and switch the way to play from the journal at any time.",
    "_7": "0.10.6"
   },
   {
@@ -22305,17 +22297,17 @@
   },
   {
    "id": "fd_hint_axe",
-   "text": "Hold the axe and press C at the tree. The flag is to the east. Press M for the map.",
+   "text": "The axe hangs on your belt: 1 holds it. Face the tree and press C to use it. The flag is to the east.",
    "_fd": "0.10.25"
   },
   {
    "id": "fd_hint_stove",
-   "text": "Now press X at the stove to light it. The red bar is your warmth, and a fire fills it fast.",
+   "text": "Now light the stove: stand beside it and press X. The red bar is your warmth, and a fire fills it fast.",
    "_cold": "0.11.74"
   },
   {
    "id": "fd_hint_cold",
-   "text": "It's cold out, and your red bar is dropping. Hold the bedroll and press C to make a fire. It takes one firewood.",
+   "text": "It's cold out, and your red bar is dropping. Hold the bedroll, 6 on your belt, and press C to make a fire. It takes one firewood.",
    "_cold": "0.11.74"
   },
   {
@@ -22330,7 +22322,7 @@
   },
   {
    "id": "fd_hint_fd_sign",
-   "text": "Press K to make things. Carve the sign from the good board.",
+   "text": "Press Tab for the menu, and turn to Make. Carve the sign from the good board.",
    "_fd": "0.10.25"
   },
   {
@@ -22340,12 +22332,12 @@
   },
   {
    "id": "fd_hint_place",
-   "text": "Hold the sign on the item bar and press C beside the flag on the station path.",
+   "text": "The sign is in your pack. Press Q to turn the item bar over, hold the sign, and press C beside the flag on the station path.",
    "_fd": "0.10.25"
   },
   {
    "id": "fd_hint_fd_storm",
-   "text": "Press X to pick up a branch or clear the leaves.",
+   "text": "Clear up after the storm: press X at each branch and heap of leaves.",
    "_fd": "0.10.25"
   },
   {
@@ -22360,7 +22352,7 @@
   },
   {
    "id": "fd_hint_fd_survey",
-   "text": "Hold the map and press C on a flagged spot to survey it.",
+   "text": "Hold the map, 5 on your belt, and press C on a flagged spot to survey it.",
    "_fd": "0.10.25"
   },
   {
@@ -24667,7 +24659,7 @@
   },
   {
    "id": "msg_warn_warmth_fire",
-   "text": "The cold's getting in. Hold the bedroll and press C to light a fire.",
+   "text": "The cold's getting in. Hold the bedroll, 6 on your belt, and press C to light a fire.",
    "_cold": "0.11.74"
   },
   {
@@ -24712,7 +24704,7 @@
   },
   {
    "id": "letter_home_kept",
-   "text": "Letters from home are kept in the Log, under Letters. Press B for the Log.",
+   "text": "Letters from home are kept in the Log, under Letters. Press Tab for the menu.",
    "_pol": "0.11.71"
   },
   {
@@ -27076,6 +27068,118 @@
    "id": "hint_x_camp_fire",
    "text": "X: sit and listen",
    "placeholder": true
+  },
+  {
+   "id": "key_turn",
+   "text": "tools or pack"
+  },
+  {
+   "id": "hint_x_clear",
+   "text": "X: clear the way with the {tool}"
+  },
+  {
+   "id": "hint_x_clear_needs",
+   "text": "X: in the way, and it needs the {tool}"
+  },
+  {
+   "id": "msg_belt_new",
+   "text": "Your tools hang on a belt of their own now, out of the pack. Press Q to turn the item bar over."
+  },
+  {
+   "id": "ui_keys",
+   "text": "Keys"
+  },
+  {
+   "id": "ui_keys_old",
+   "text": "These still work too:"
+  },
+  {
+   "id": "keys_walk",
+   "text": "walk"
+  },
+  {
+   "id": "keys_do",
+   "text": "do it: talk, open, pick up, clear"
+  },
+  {
+   "id": "keys_use",
+   "text": "use what's in your hand"
+  },
+  {
+   "id": "keys_turn",
+   "text": "tools or pack on the item bar"
+  },
+  {
+   "id": "keys_menu",
+   "text": "the menu, and its next page"
+  },
+  {
+   "id": "keys_time",
+   "text": "pass some time"
+  },
+  {
+   "id": "keys_wave",
+   "text": "wave"
+  },
+  {
+   "id": "keys_back",
+   "text": "go back, or this menu"
+  },
+  {
+   "id": "keys_hold",
+   "text": "any number: hold a thing"
+  },
+  {
+   "id": "keys_slow",
+   "text": "walk slowly"
+  },
+  {
+   "id": "keys_pack",
+   "text": "pack"
+  },
+  {
+   "id": "keys_jobs",
+   "text": "jobs"
+  },
+  {
+   "id": "keys_map",
+   "text": "map"
+  },
+  {
+   "id": "keys_town",
+   "text": "town"
+  },
+  {
+   "id": "keys_make",
+   "text": "make things"
+  },
+  {
+   "id": "keys_book",
+   "text": "the Log"
+  },
+  {
+   "id": "keys_guide",
+   "text": "field guide"
+  },
+  {
+   "id": "keys_journal",
+   "text": "journal"
+  },
+  {
+   "id": "keys_skills",
+   "text": "skills"
+  },
+  {
+   "id": "keys_report",
+   "text": "report a bug"
+  },
+  {
+   "id": "keys_screen",
+   "text": "full screen"
+  },
+  {
+   "id": "keys_picture",
+   "text": "take a picture"
   }
  ]
 }

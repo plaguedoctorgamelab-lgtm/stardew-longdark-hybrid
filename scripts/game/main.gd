@@ -311,7 +311,7 @@ func _build_menus() -> void:
 	_build_debug(root)
 	_build_title(root)
 	pause_menu = PauseMenu.new()
-	_put(root, pause_menu).setup(session)
+	_put(root, pause_menu).setup(session, version_text())
 	pause_menu.left.connect(_leave)
 	pause_menu.sound_changed.connect(sounds.try_out)
 	report_box = ReportBox.new()   # last: a report (F9) is over everything
@@ -349,6 +349,7 @@ func _build_sheets(root: Control) -> void:
 	_put(root, guide_screen).setup(session)
 	journal = JournalScreen.new()
 	_put(root, journal).setup(session)
+	journal.skills_wanted.connect(_show_skills)
 	vignette = VignetteScreen.new()
 	_put(root, vignette).setup(session)
 	session.pastimes.started.connect(func() -> void: vignette.open())
@@ -750,8 +751,12 @@ func _update_look() -> void:
 	hud.look_at = world_view.get_canvas_transform() * (interior_view.position + Vector2(r.get_center().x * TILE, top))
 
 
+var _last_page: String = "jobs"   # where Tab opens the menu
+
+
 ## Turns the game menu to one of its pages, closing whichever was open.
 func open_tab(id: String) -> void:
+	_last_page = id
 	stack.close_pages()
 	match id:
 		"journal":
@@ -844,6 +849,9 @@ const PAGE_KEYS := {"backpack": "backpack", "character": "backpack", "jobs": "jo
 
 ## A key with nothing open: a page, or something the ranger does.
 func _world_key(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed() and not event.is_echo() and (event as InputEventKey).keycode == KEY_TAB:
+		open_tab(_last_page)
+		return
 	for action: String in PAGE_KEYS:
 		if event.is_action_pressed(action):
 			open_tab(PAGE_KEYS[action])
@@ -856,8 +864,9 @@ func _world_key(event: InputEvent) -> void:
 	elif event.is_action_pressed("show_version"):
 		session.tell(version_text())
 	elif event.is_action_pressed("skills"):
-		if not session.skills.offer_specialty():
-			dialog.open("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skills.skill_lines()))
+		_show_skills()
+	elif event.is_action_pressed("turn_bar"):
+		session.hands.turn_bar()
 	elif event.is_action_pressed("pass_time"):
 		session.home_life.request_pastime()
 	elif _picks_forage(event):
@@ -874,6 +883,12 @@ func _world_key(event: InputEvent) -> void:
 		_slot_key(event)
 
 
+## The skills, or the choice one of them waits for (L, or the journal).
+func _show_skills() -> void:
+	if not session.skills.offer_specialty():
+		dialog.open("notice", session.content.text("ui_skills_title") + "\n\n" + "\n".join(session.skills.skill_lines()))
+
+
 ## A click on forage in reach picks it, whichever button (tracker #8).
 func _picks_forage(event: InputEvent) -> bool:
 	return event is InputEventMouseButton and event.is_pressed() and _hover_forage.x >= 0 and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]
@@ -881,16 +896,16 @@ func _picks_forage(event: InputEvent) -> bool:
 
 ## Number keys and the wheel reach the item bar's slots.
 func _slot_key(event: InputEvent) -> void:
-	var n := session.crafting.bar_slots()
-	for i in n:
+	var places := session.hands.bar_reach()
+	for i in places.size():
 		if InputMap.has_action("slot_%d" % (i + 1)) and event.is_action_pressed("slot_%d" % (i + 1)):
-			session.selected_slot = i
+			session.hands.hold_at(places[i])
 	if event is InputEventMouseButton and event.is_pressed():
 		match (event as InputEventMouseButton).button_index:
 			MOUSE_BUTTON_WHEEL_DOWN:
-				session.selected_slot = posmod(session.selected_slot + 1, n)
+				session.hands.hold_next(1)
 			MOUSE_BUTTON_WHEEL_UP:
-				session.selected_slot = posmod(session.selected_slot - 1, n)
+				session.hands.hold_next(-1)
 
 
 ## A heart event begins: its people stand beside the ranger in whichever

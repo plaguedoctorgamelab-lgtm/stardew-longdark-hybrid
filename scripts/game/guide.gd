@@ -26,10 +26,29 @@ func _t(id: String, args: Dictionary = {}) -> String:
 func x_hint() -> String:
 	var s: GameSession = _s.get_ref()
 	var hint := _x_thing()
+	if hint == "" and s.pending_confirm == "" and not s.place.in_building():
+		hint = _x_clear(s)
 	# The pet at the ranger's heels comes last, as it does for X.
 	if hint == "" and s.pending_confirm == "" and not s.place.in_building() and s.pet.along and s.garden.faced().x < 0:
 		return _x_pet(s, s.tuning.num("world.interact_reach_tiles"))
 	return hint
+
+
+func _x_clear(s: GameSession) -> String:
+	var ob := s.land.obstacle_in_reach()
+	if ob.is_empty() or _x_unsaid(s):
+		return ""
+	var tool: String = s.content.row("obstacles", ob["id"])["tool"]
+	return _t("hint_x_clear" if s.backpack.has(tool) else "hint_x_clear_needs", {"tool": s.content.item_name(tool).to_lower()})
+
+
+## Things X does before clearing that have no hint of their own.
+func _x_unsaid(s: GameSession) -> bool:
+	var at := s.place.park_pos()
+	var reach := s.tuning.num("world.interact_reach_tiles")
+	return s.place.riding != "" or s.garden.faced().x >= 0 or s.vehicles.in_reach(at, reach) != "" \
+		or s.people.porch_in_reach() or not s.park.crates_near(at, reach + 0.5).is_empty() \
+		or not s.talking.visitors.party_asking_near(at, s.tuning.num("talk.visitor_ask_tiles")).is_empty()
 
 
 func _x_pet(s: GameSession, reach: float) -> String:

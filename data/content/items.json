@@ -350,7 +350,8 @@
    "stack": 1,
    "icon": "item_glowcap_lantern",
    "family": "lantern",
-   "refit": "glowcap"
+   "refit": "glowcap",
+   "grade": 1
   },
   {
    "id": "ember_bedroll",
@@ -364,7 +365,8 @@
     "bed": "obj_camp_bedroll",
     "fire": "obj_campfire",
     "fire_out": "obj_firepit"
-   }
+   },
+   "grade": 2
   },
   {
    "id": "true_compass",
@@ -373,7 +375,8 @@
    "stack": 1,
    "icon": "item_true_compass",
    "family": "compass",
-   "refit": "lodestone_sliver"
+   "refit": "lodestone_sliver",
+   "grade": 1
   },
   {
    "id": "bench",
@@ -581,7 +584,8 @@
     "fire_out": "obj_firepit"
    },
    "family": "bedroll",
-   "rest_bonus": 0.05
+   "rest_bonus": 0.05,
+   "grade": 1
   },
   {
    "id": "song_notebook",

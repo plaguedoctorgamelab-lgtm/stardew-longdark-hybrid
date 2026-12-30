@@ -82,7 +82,7 @@ func refresh() -> void:
 			foot.add_child(st)
 		list.add_child(card(_small_pic(r, lv), name, foot, id == selected, func() -> void: _choose(id), lv == ""))
 	_fill_detail(c.text("guide_progress", {"n": known, "of": es.size()}))
-	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("guide_key_pages")], [["W", "S"], c.text("key_list")], [["G", "Esc"], c.text("key_close")]])
+	set_keys([[["Tab"], c.text("key_sheets")], [["Q", "E"], c.text("guide_key_pages")], [["W", "S"], c.text("key_list")], [["Esc"], c.text("key_close")]])
 
 
 func _small_pic(r: Dictionary, lv: String) -> String:

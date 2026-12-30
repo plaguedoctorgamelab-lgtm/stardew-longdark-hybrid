@@ -143,6 +143,8 @@ func test_marker_counts_as_trail_at_night(t: TestCase) -> void:
 
 
 func _slot_of(s: GameSession, item: String) -> int:
+	if s.backpack.item_at(s.backpack.peg_of(item)) == item:
+		return s.backpack.peg_of(item)
 	for i in s.backpack.size():
 		if s.backpack.item_at(i) == item:
 			return i

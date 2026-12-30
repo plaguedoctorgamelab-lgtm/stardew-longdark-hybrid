@@ -98,7 +98,11 @@ static func drives(s: GameSession, from: float, to: float) -> bool:
 
 
 ## Takes out of an upgraded save what version 13 added, to compare it with an older one.
-static func before_v13(o: Dictionary) -> void:
+static func before_v13(o: Dictionary, was: Dictionary) -> void:
+	# Version 14 hangs the tools on the belt (test_tools_and_keys looks at that).
+	o["backpack"] = was["backpack"]
+	o["session"]["selected_slot"] = was["session"]["selected_slot"]
+	o["first_days"]["hints"] = was["first_days"]["hints"]
 	for key: String in ["told", "gift_day", "pictured"]:
 		(o["pet"] as Dictionary).erase(key)
 	(o["forage"] as Dictionary).erase("left")
@@ -112,3 +116,15 @@ static func before_v13(o: Dictionary) -> void:
 static func upgraded(d: Dictionary) -> Dictionary:
 	SaveSystem.upgrade(d)
 	return d
+
+
+## Holds a thing the ranger has: a tool off the belt, anything else from the pack.
+static func hold(s: GameSession, item: String) -> void:
+	var peg := s.backpack.peg_of(item)
+	if peg >= 0 and s.backpack.item_at(peg) == item:
+		s.selected_slot = peg
+		return
+	for i in s.backpack.size():
+		if s.backpack.item_at(i) == item:
+			s.selected_slot = i
+			return

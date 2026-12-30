@@ -768,7 +768,7 @@ func _watch_magic() -> void:
 ## its light.
 func sparkle_tiles() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	if g.place.in_building() or g.refit_of(g.selected_item()) != "glowcap":
+	if g.place.in_building() or g.refit_of(g.tool_in_pack("lantern")) != "glowcap":
 		return out
 	var r := g.lantern_radius()
 	var finds: Dictionary = world.meta.get("finds", {})

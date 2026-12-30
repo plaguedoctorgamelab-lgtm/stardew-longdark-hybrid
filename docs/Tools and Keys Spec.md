@@ -1,6 +1,6 @@
 # Tools and Keys (M3 piece 6)
 
-From the lab, 29 December 2026. **For Mark to approve. Nothing is built yet.**
+From the lab, 29 December 2026. **Mark said yes to all five questions on 30 December.** His one check: friends stay on 0.11.78.2 for their spring, so the belt reaches them when they move to a newer build.
 
 - **Milestone:** M3 Feature Complete, piece 6. It holds your idea #192 (a tool belt) and "fewer keys", which you approved on 25 December (M3 plan, question 6).
 - **Pillars:** Forgiving, always; Your day, your whim.
@@ -65,7 +65,7 @@ X already does this at a job's own spots. Now it does it for anything in the way
 - **C3.** About 20 lines in the game name a page's key ("Press J to see it"). They name Tab and the page. Nothing teaches a page key any more. *test_no_line_teaches_a_page_key*
 - **C4.** What L shows (skills) goes on the journal page, and what V shows (the version) on the Esc menu. Both keys still work, untaught. *test_skills_and_version_have_a_page*
 - **C5.** The Esc menu has a **Keys** card: the eight above on one small page, then the old ones in a smaller list. *test_the_keys_card*
-- **C6.** The first days teach the keys one at a time, each when it's first needed, and none twice. *test_first_days_teach_one_key_at_a_time*
+- **C6.** The first days bring in Tab and Q once each, when they're first needed. (A later line may still name X or C, so nobody has to remember.) *test_first_days_teach_one_key_at_a_time*
 
 ## Older games
 

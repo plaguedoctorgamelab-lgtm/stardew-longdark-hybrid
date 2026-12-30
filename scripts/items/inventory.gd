@@ -5,12 +5,21 @@ extends RefCounted
 
 signal changed
 
+## The belt's pegs are numbered from here, past any slot: item_at(BELT + 3)
+## is what hangs on the fourth.
+const BELT := 100
+
 var content: ContentDB
 var slots: Array = []   # each slot is {} (empty) or {"item": id, "count": n}
 ## When set, only these items may be put in (the gift shelf). Empty: anything.
 var only: Dictionary = {}
 ## A heavy load (rails, an axle) goes only where this is set: the railcar's bed.
 var takes_heavy: bool = false
+## The backpack's tool belt (Tools and Keys): one peg for each family of tool
+## in belt_order, and what hangs there. A chest has no pegs.
+var belt_order: Array = []
+var belt: Dictionary = {}   # family -> item
+var _set_down := Callable()   # puts a tool down outside this inventory: func(item) -> bool
 
 
 func _init(c: ContentDB, slot_count: int) -> void:
@@ -32,18 +41,65 @@ func resize(n: int) -> void:
 	changed.emit()
 
 
-## The first slot holding an item of this family (the item itself, or a
-## refitted version of it), or -1.
+func wear_belt(order: Array) -> void:
+	belt_order = order
+
+
+func family_of(item_id: String) -> String:
+	return str(content.row("items", item_id).get("family", item_id))
+
+
+## What puts a tool down when the pockets are full: func(item) -> bool.
+func set_down_with(how: Callable) -> void:
+	_set_down = how
+
+
+## The peg an item hangs on, or -1 when it's no tool of the belt's.
+func peg_of(item_id: String) -> int:
+	var i := belt_order.find(family_of(item_id)) if not belt_order.is_empty() and item_id != "" else -1
+	return BELT + i if i >= 0 else -1
+
+
+## Hangs a tool on its peg if the peg is bare, or holds one that isn't as
+## good: that one goes in a slot. False when it doesn't go on the belt.
+func _hang(item_id: String) -> bool:
+	if peg_of(item_id) < 0:
+		return false
+	var family := family_of(item_id)
+	var old := str(belt.get(family, ""))
+	if old != "" and _grade(item_id) <= _grade(old):
+		return false
+	# The old one needs a place first: a pocket, or set down. Without one the
+	# better tool stays where it was.
+	if old != "" and _add_to_slots(old, 1) > 0 and not (_set_down.is_valid() and bool(_set_down.call(old))):
+		return false
+	belt[family] = item_id
+	return true
+
+
+## How good a tool is among its family: the plain one is 0.
+func _grade(item_id: String) -> int:
+	return int(content.row("items", item_id).get("grade", 0))
+
+
+## The peg or slot holding an item of this family (the item itself, or a
+## refitted version of it), the belt first; or -1.
 func find_family(family: String) -> int:
+	if belt.has(family):
+		return BELT + belt_order.find(family)
 	for i in slots.size():
 		var s: Dictionary = slots[i]
-		if not s.is_empty() and str(content.row("items", s["item"]).get("family", s["item"])) == family:
+		if not s.is_empty() and family_of(s["item"]) == family:
 			return i
 	return -1
 
 
 ## Puts another item in slot i in place of what is there (a refit).
 func replace_at(i: int, item_id: String) -> void:
+	if i >= BELT:
+		belt[belt_order[i - BELT]] = item_id
+		changed.emit()
+		return
 	slots[i] = {"item": item_id, "count": 1}
 	changed.emit()
 
@@ -53,7 +109,7 @@ func stack_size(item_id: String) -> int:
 
 
 func count(item_id: String) -> int:
-	var n := 0
+	var n := 1 if belt.values().has(item_id) else 0
 	for s: Dictionary in slots:
 		if s.get("item", "") == item_id:
 			n += int(s["count"])
@@ -76,7 +132,7 @@ func room_for(item_id: String) -> int:
 	if not accepts(item_id):
 		return 0
 	var cap := stack_size(item_id)
-	var room := 0
+	var room := 1 if peg_of(item_id) >= 0 and item_at(peg_of(item_id)) == "" else 0
 	for s: Dictionary in slots:
 		if s.is_empty():
 			room += cap
@@ -89,6 +145,15 @@ func room_for(item_id: String) -> int:
 func add(item_id: String, n: int = 1) -> int:
 	if not accepts(item_id):
 		return n
+	var left := n
+	if left > 0 and _hang(item_id):
+		left -= 1
+	left = _add_to_slots(item_id, left)
+	changed.emit()
+	return left
+
+
+func _add_to_slots(item_id: String, n: int) -> int:
 	var cap := stack_size(item_id)
 	var left := n
 	for s: Dictionary in slots:
@@ -105,7 +170,6 @@ func add(item_id: String, n: int = 1) -> int:
 			var put := mini(left, cap)
 			slots[i] = {"item": item_id, "count": put}
 			left -= put
-	changed.emit()
 	return left
 
 
@@ -124,6 +188,8 @@ func remove(item_id: String, n: int = 1) -> bool:
 			left -= take
 			if int(s["count"]) <= 0:
 				slots[i] = {}
+	if left > 0:
+		belt.erase(family_of(item_id))
 	changed.emit()
 	return true
 
@@ -188,10 +254,15 @@ func remove_all(materials: Dictionary) -> bool:
 
 
 func slot(i: int) -> Dictionary:
+	if i >= BELT:
+		var item := item_at(i)
+		return {"item": item, "count": 1} if item != "" else {}
 	return slots[i]
 
 
 func item_at(i: int) -> String:
+	if i >= BELT:
+		return str(belt.get(belt_order[i - BELT], "")) if i - BELT < belt_order.size() else ""
 	if i < 0 or i >= slots.size():
 		return ""
 	return (slots[i] as Dictionary).get("item", "")
@@ -200,6 +271,7 @@ func item_at(i: int) -> String:
 func clear() -> void:
 	for i in slots.size():
 		slots[i] = {}
+	belt.clear()
 	changed.emit()
 
 
@@ -236,6 +308,12 @@ func move_to_slot(i: int, other: Inventory, j: int) -> bool:
 	var a: Dictionary = slots[i]
 	if a.is_empty() or not other.accepts(a["item"]):
 		return false
+	# A tool dragged into the pack hangs on its peg, if that's bare or holds a
+	# lesser one.
+	var peg := other.peg_of(a["item"])
+	if other != self and peg >= 0 and (other.item_at(peg) == "" or other._grade(a["item"]) > other._grade(other.item_at(peg))):
+		move_slot_to(i, other)
+		return true
 	var b: Dictionary = other.slots[j]
 	if b.is_empty():
 		other.slots[j] = a
@@ -259,10 +337,25 @@ func move_to_slot(i: int, other: Inventory, j: int) -> bool:
 	return true
 
 
+## A tool in slot i trades places with the one on its peg (or takes a bare
+## one): how the ranger picks between two of a kind.
+func hang_from_slot(i: int) -> bool:
+	var item := item_at(i)
+	if i >= BELT or peg_of(item) < 0:
+		return false
+	var old := str(belt.get(family_of(item), ""))
+	belt[family_of(item)] = item
+	slots[i] = {"item": old, "count": 1} if old != "" else {}
+	changed.emit()
+	return true
+
+
 ## Splits the stack in slot i in two: half (rounded down) goes to the first
 ## empty slot after it, else any empty slot (tracker #58). Returns the slot
 ## the half went to, or -1 if there was nothing to split or no room.
 func split(i: int) -> int:
+	if i >= BELT:
+		return -1   # one tool to a peg
 	var s: Dictionary = slots[i]
 	if s.is_empty() or int(s["count"]) < 2:
 		return -1
@@ -344,16 +437,24 @@ func swap(a: int, b: int) -> void:
 ## The slots alone, n of them and all empty (a load: nothing is announced).
 func empty_to(n: int) -> void:
 	slots = []
+	belt = {}
 	for i in n:
 		slots.append({})
 
 
 func to_dict() -> Dictionary:
-	return {"slots": to_array()}
+	return {"slots": to_array(), "belt": belt.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
 	from_array(d["slots"])
+	belt = (d["belt"] as Dictionary).duplicate()
+
+
+## What is on the belt, as another inventory of the same kind has it.
+func copy_belt(from: Inventory) -> void:
+	belt_order = from.belt_order
+	belt = from.belt.duplicate()
 
 
 func to_array() -> Array:

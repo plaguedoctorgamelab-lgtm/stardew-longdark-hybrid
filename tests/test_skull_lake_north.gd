@@ -289,9 +289,7 @@ func test_the_crate_furnishes_the_base(t: TestCase) -> void:
 	var home: Home = s.shelter_homes["hemlock_siding"]
 	for item: String in ["deco_table_lamp", "deco_stool", "interior_rug_round"]:
 		t.equal(s.backpack.count(item), 1, "%s from the crate" % item)
-		for i in s.backpack.slots.size():
-			if s.backpack.item_at(i) == item:
-				s.selected_slot = i
+		TestCase.hold(s, item)
 		var before := home.placed.size()
 		for y in range(4, 8):
 			for x in range(3, 9):
@@ -464,6 +462,6 @@ func test_a_game_not_here_is_unchanged(t: TestCase) -> void:
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	o["pet"].erase("along")   # version 12, with a place it cut
-	TestCase.before_v13(o)
+	TestCase.before_v13(o, was)
 	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

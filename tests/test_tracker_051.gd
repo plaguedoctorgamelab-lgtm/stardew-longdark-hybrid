@@ -21,10 +21,7 @@ func _start(s: GameSession) -> void:
 func _hold(s: GameSession, item: String) -> void:
 	if s.backpack.count(item) == 0:
 		s.backpack.add(item, 1)
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == item:
-			s.selected_slot = i
-			return
+	TestCase.hold(s, item)
 
 
 ## Clears what a clear step asks for and digs a gap along an open route.

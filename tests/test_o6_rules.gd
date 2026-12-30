@@ -134,7 +134,7 @@ func test_a_full_pack_says_so(t: TestCase) -> void:
 	t.equal(chest.count("hammer"), 1, "and it stays in the chest")
 	s.backpack.slots[0] = {}
 	s.hands.take_from_store(chest, 0)
-	t.equal([said.size(), s.backpack.count("hammer")], [1, 1], "with room it comes along")
+	t.equal([said.size(), s.backpack.count("hammer")], [1, 2], "with room it comes along")
 	s.backpack.slots[0] = {"item": "sticks", "count": 4}
 	s.hands.split_stack(s.backpack, 0)
 	t.equal(said.size(), 2, "no room to split either")

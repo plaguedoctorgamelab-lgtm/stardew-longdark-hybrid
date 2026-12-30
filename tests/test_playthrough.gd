@@ -52,7 +52,7 @@ func test_the_proving_scene(t: TestCase) -> void:
 	t.check(s.map.is_landmark_mapped("test_cabin"), "mapped the cabin")
 	s.hands.interact()
 	t.equal(s.place.building(), "", "cannot enter the run-down cabin")
-	s.selected_slot = 0
+	TestCase.hold(s, "hammer")
 	t.equal(s.selected_item(), "hammer", "holding the hammer")
 	var actions := 0
 	while not s.structures.is_open("test_cabin") and actions < 20:

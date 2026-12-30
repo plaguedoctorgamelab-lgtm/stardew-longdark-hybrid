@@ -22,9 +22,7 @@ func _at_hester(t: TestCase) -> GameSession:
 	t.check(here.has("hester"), "Hester is in her shop")
 	TestCase.put(s, {"map": s.place.map_id(), "pos": (here["hester"] as Vector2) + Vector2(0, 1)})
 	s.backpack.add("moonflower", 1)
-	for i in s.backpack.size():
-		if s.backpack.item_at(i) == "moonflower":
-			s.selected_slot = i
+	TestCase.hold(s, "moonflower")
 	t.equal(s.selected_item(), "moonflower", "holding the moonflower")
 	t.equal(s.talking.sign_of("hester"), "need", "her \"!\" is up")
 	return s

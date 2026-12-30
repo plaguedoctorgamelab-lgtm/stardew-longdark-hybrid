@@ -219,6 +219,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	weather = WeatherSystem.new(tuning, content)
 	needs = Needs.new(tuning)
 	backpack = Inventory.new(content, tuning.integer("storage.backpack_slots"))
+	backpack.wear_belt(tuning.value("storage.belt"))
 	structures = Structures.new(content, tuning)
 	map = MapState.new(world.width, world.height, world.explorable_mask(), world.chunk_size)
 	for r: Dictionary in content.rows("structures"):
@@ -234,6 +235,7 @@ func _init(tuning_path: String = Tuning.DEFAULT_PATH, content_dir: String = Cont
 	surveys = Surveys.new(self)
 	camping = Camping.new(self)
 	ground = Ground.new(self)
+	backpack.set_down_with(ground.set_down)   # not a lambda: that would hold the session
 	visit = TownVisit.new(self)
 	boards = Boards.new(self)
 	hands = Hands.new(self)
@@ -446,7 +448,7 @@ func _new_ranger() -> void:
 	# The ground around the station starts mapped, so home is never lost.
 	map.reveal_circle(door_front("ranger_station"), tuning.num("map.home_reveal_radius"))
 	place.new_game()
-	selected_slot = 0
+	selected_slot = backpack.peg_of("hammer")
 	surveys.stop()
 	_last_tile = Vector2i(-9999, -9999)
 
@@ -571,6 +573,7 @@ func _after_load() -> void:
 	weather.check_change(clock.minute)
 	jobs.rewards.return_lost()
 	_say_if(vehicles.come_down())
+	first.tell_belt()
 	_announce()
 
 
@@ -819,14 +822,15 @@ func tool_in_pack(family: String) -> String:
 	return backpack.item_at(i) if i >= 0 else ""
 
 
+## The lantern on the belt lights itself once it's dark (Tools and Keys).
 func lantern_lit() -> bool:
-	return family_of(selected_item()) == "lantern"
+	return is_night() and tool_in_pack("lantern") != ""
 
 
-## How far the held lantern lights, in tiles.
+## How far the lantern lights, in tiles.
 func lantern_radius() -> float:
 	var add := pet.lantern_add() if pet != null else 0.0
-	if refit_of(selected_item()) == "glowcap":
+	if refit_of(tool_in_pack("lantern")) == "glowcap":
 		return tuning.num("refits.glowcap_lantern_radius") + add
 	return tuning.num("light.lantern_radius_tiles") + add
 

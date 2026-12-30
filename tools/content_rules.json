@@ -1654,6 +1654,11 @@
     "object"
    ]
   },
+  "grade": {
+   "kinds": [
+    "number"
+   ]
+  },
   "family": {
    "kinds": [
     "string"

@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.97 (30 December 2026): a tool belt, and fewer keys (M3 piece 6, #192)
+
+- **Tools hang on a belt.** Each has its own peg, always the same one, and takes no room in the pack. The lantern and the compass hang at the end and work by being there.
+- **The item bar has two sides,** tools and pack. Q turns it over, and each side remembers what you last held. The pack page turns over with it.
+- **X brings the right tool.** At a log, a boulder or brush, X clears it with the tool it needs, whatever is in your hand. It never fells a tree or digs.
+- **The lantern lights itself** once it's dark.
+- **Tab opens the menu** at the page you last looked at. The old page keys still work; the game just doesn't teach them any more. Skills are on the journal page, the version is on the Esc menu, and a Keys card there lists everything.
+- Saves are version 14. A game from 0.11.57 on opens with its tools on the belt, and says so once.
+
 ### 0.11.96 (29 December 2026): mushroom patches, a fonder pet, two campgrounds and a trunk
 
 - **Mushrooms grow in patches.** Three to five at the foot of a tree, pale caps with a dark edge, never hidden behind another tree. One press picks the patch: the ranger stoops and they come up one by one. Fewer places than before, about as many mushrooms. The morning after rain, patches come up beside trail you dug.

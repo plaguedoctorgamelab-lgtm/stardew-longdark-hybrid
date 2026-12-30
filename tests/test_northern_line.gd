@@ -138,9 +138,7 @@ func test_the_hammer_clears_the_rockfall(t: TestCase) -> void:
 	t.check(not s.land.obstacle_in_reach("hammer").is_empty(), "in reach")
 	if not s.backpack.has("hammer"):
 		s.backpack.add("hammer", 1)
-	for i in s.backpack.slots.size():
-		if s.backpack.item_at(i) == "hammer":
-			s.selected_slot = i
+	TestCase.hold(s, "hammer")
 	t.equal(s.selected_item(), "hammer", "hammer in hand")
 	t.equal(s.guide.use_hint(), s.content.text("hint_c_clear"), "the hint says so")
 	for i in s.tuning.integer("clearing.rockfall.actions"):
@@ -382,7 +380,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	o["pet"].erase("along")   # version 12, with a place it cut
-	TestCase.before_v13(o)
+	TestCase.before_v13(o, was)
 	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 

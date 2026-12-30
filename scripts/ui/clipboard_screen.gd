@@ -114,7 +114,7 @@ func setup(s: GameSession) -> void:
 	keys.position = Vector2(FRAME.position.x + 30, FRAME.end.y - 16)
 	keys.add_theme_constant_override("separation", 6)
 	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Sheet.fill_keys(keys, [[["Tab"], s.content.text("key_sheets")], [["Q", "E"], s.content.text("jt_key_tabs")], [["W", "S"], s.content.text("key_list")], [["P"], s.content.text("jt_key_pin")], [["M"], s.content.text("jt_key_map")], [["J", "Esc"], s.content.text("key_close")]])
+	Sheet.fill_keys(keys, [[["Tab"], s.content.text("key_sheets")], [["Q", "E"], s.content.text("jt_key_tabs")], [["W", "S"], s.content.text("key_list")], [["P"], s.content.text("jt_key_pin")], [["M"], s.content.text("jt_key_map")], [["Esc"], s.content.text("key_close")]])
 	add_child(keys)
 
 

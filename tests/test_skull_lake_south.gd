@@ -787,7 +787,7 @@ func test_an_older_game_gets_the_two_shelters(t: TestCase) -> void:
 		o["home_life"]["shelters"].erase(id)
 	o["needs"].erase("fed")   # from version 10
 	o["pet"].erase("along")   # version 12, with a place it cut
-	TestCase.before_v13(o)
+	TestCase.before_v13(o, was)
 	was["far"].erase("ledge")
 	o["home_life"]["shelters"].erase("trapper_shack")   # from version 11
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

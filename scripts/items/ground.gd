@@ -43,6 +43,17 @@ func to_ground(item: String, n: int) -> int:
 	return left
 
 
+## Sets one thing down beside the ranger: on the ground, or indoors in the
+## building's chest. False if there's nowhere to put it.
+func set_down(item: String) -> bool:
+	if g.place.in_town():
+		return false
+	if g.place.in_building():
+		var chest: Inventory = g.structures.chests.get(g.place.building(), null)
+		return chest != null and chest.add(item, 1) == 0
+	return to_ground(item, 1) == 0
+
+
 ## Drops the stack in slot i of an inventory: on the ground where the ranger
 ## stands, or, indoors, into the building's chest. Returns true if it went.
 func drop_slot(inv: Inventory, i: int) -> bool:
