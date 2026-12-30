@@ -207,22 +207,6 @@
    "_6b": "0.9.11"
   },
   {
-   "id": "upfalls",
-   "name": "landmark_upfalls",
-   "kind": "site",
-   "reveal_radius": 20,
-   "hint": {
-    "text": "landmark_hint_upfalls",
-    "offset": [
-     7,
-     -5
-    ],
-    "radius": 30,
-    "rumor": true
-   },
-   "_6b": "0.9.11"
-  },
-  {
    "id": "wisp_fen",
    "name": "landmark_wisp_fen",
    "kind": "site",
@@ -261,22 +245,6 @@
    "reveal_radius": 20,
    "hint": {
     "text": "landmark_hint_raccoon_camp",
-    "offset": [
-     7,
-     -5
-    ],
-    "radius": 30,
-    "rumor": true
-   },
-   "_6b": "0.9.13"
-  },
-  {
-   "id": "elf_post",
-   "name": "landmark_elf_post",
-   "kind": "site",
-   "reveal_radius": 20,
-   "hint": {
-    "text": "landmark_hint_elf_post",
     "offset": [
      7,
      -5

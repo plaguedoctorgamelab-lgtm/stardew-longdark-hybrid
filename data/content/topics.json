@@ -147,12 +147,12 @@
    "_tf": "0.10.11"
   },
   {
-   "id": "upfalls",
+   "id": "ring_of_nine",
    "kind": "place",
-   "name": "topic_upfalls",
-   "cond": "rumor:upfalls",
-   "note": "topic_note_upfalls",
-   "landmark": "upfalls",
+   "name": "topic_ring_of_nine",
+   "cond": "rumor:ring_of_nine",
+   "note": "topic_note_ring_of_nine",
+   "landmark": "ring_of_nine",
    "rkind": "park",
    "_tf": "0.10.11"
   },

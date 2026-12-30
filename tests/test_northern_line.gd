@@ -94,7 +94,7 @@ func test_nobody_is_left_in_a_shut_region(t: TestCase) -> void:
 ## Mark's answer 3: the border runs down the river.
 func test_the_border_runs_down_the_river(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.equal(s.regions.region_at(s.world.landmark_pos("upfalls")), "skull_lake_north", "the far bank's place is the lake's")
+	t.equal(s.regions.region_at(s.world.landmark_pos("beaver_ponds")), "skull_lake_north", "the far bank's place is the lake's")
 	for y: int in [620, 650, 700, 744, 780]:
 		var west := Vector2i(840, y)
 		while west.x < 900 and not s.vehicles.is_water(west):
@@ -358,7 +358,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	var a := TestCase.new_session()
 	for id: String in ["hollowpine_woods", "northern_line"]:
 		a.regions.opened[id] = 3
-	a.sites.sites_open["upfalls"] = true
+	a.sites.sites_open["beaver_ponds"] = true
 	a.rumors.clear()
 	var d: Dictionary = JSON.parse_string(JSON.stringify(a.to_dict()))
 	d["version"] = 5
@@ -368,7 +368,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	for id: String in ["quarry_pool", "moose_lick", "patrol_hut"]:
 		t.check(s.surveys.hint_known(id), "%s shows" % id)
 	t.check(not s.surveys.hint_known("fire_watch"), "the next one doesn't")
-	t.check(s.sites.sites_open.has("upfalls") and s.regions.is_open("northern_line"), "what it had open is open")
+	t.check(s.sites.sites_open.has("beaver_ponds") and s.regions.is_open("northern_line"), "what it had open is open")
 	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/saves/v5.json"))
 	var was := o.duplicate(true)
 	SaveSystem.upgrade(o)
@@ -381,6 +381,8 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	o["home_life"]["shelters"].erase("patrol_hut")
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
+	o["pet"].erase("along")   # version 12, with a place it cut
+	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 
 

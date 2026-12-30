@@ -234,8 +234,7 @@ def main():
             fails.append("River and Swamp: not reached with the water let down: %s %s" % (k, p))
 
     # The far bank: every landmark there still reached from the landing.
-    # Islands are reached on the ice (or by canoe): summer or winter will do,
-    # but the Upfalls are reached on foot in summer.
+    # Islands are reached on the ice (or by canoe): summer or winter will do.
     landing = tuple(int(v) for v in w["spawns"]["landing"])
     far = walk(landing, solid, ground, gate, (), cleared)
     far_ice = walk(landing, solid, ground, gate, ice, cleared)
@@ -251,9 +250,7 @@ def main():
             fails.append("the river's %s does not join its two banks" % when)
     for k, v in w["landmarks"].items():
         r = reach_of(ground, v)
-        if k == "upfalls" and not near(far, v, r):
-            fails.append("the Upfalls are not reached from the landing in summer")
-        elif area(int(v[0]), int(v[1])) == "skull_lake_north" and not near(far, v, r) and not near(far_ice, v, r):
+        if area(int(v[0]), int(v[1])) == "skull_lake_north" and not near(far, v, r) and not near(far_ice, v, r):
             fails.append("far bank landmark not reached from the landing: %s" % k)
 
     # No forage or magic place shut in where nobody can stand beside it.

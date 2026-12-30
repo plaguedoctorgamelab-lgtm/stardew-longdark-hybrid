@@ -161,13 +161,11 @@ func test_far_bank_saves_and_loads(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	s.far.deal = "caps"
 	s.far.post = {"test_cabin": ["apple"]}
-	s.far.ledge_done = true
 	s.far.lost = {"pos": [10.5, 10.7], "day": 3, "place": "beaver_ponds"}
 	var s2 := TestCase.new_session()
 	s2.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
 	t.equal(s2.far.deal, "caps", "the raccoons' deal")
 	t.equal((s2.far.post["test_cabin"] as Array).size(), 1, "post on its way")
-	t.check(s2.far.ledge_done, "the ledge reached")
 	t.equal(str(s2.far.lost["place"]), "beaver_ponds", "a lost visitor still waiting")
 
 
@@ -261,22 +259,6 @@ func test_left_eye_and_the_bears(t: TestCase) -> void:
 	s.needs.warmth = 10.0
 	s.far._spring("")
 	t.check(s.needs.warmth >= s.needs.max_warmth() - 0.1, "a winter soak warms right through")
-
-
-func test_the_upfalls_lift_after_dark(t: TestCase) -> void:
-	var s := TestCase.new_session()
-	var c := s.far.spot("upfalls")
-	TestCase.put(s, c)
-	_set_phase(s, "day")
-	s.far._lift()
-	t.check(s.place.park_pos().distance_to(c) < 1.0, "by day it's just a waterfall")
-	_set_phase(s, "night")
-	s.far._lift()
-	t.check(s.place.park_pos().distance_to(s.far.ledge_pos()) < 1.0, "after dark it lifts you to the ledge")
-	t.check(s.backpack.has("heron_feather"), "a feather from the nest")
-	t.check(s.far.site_settled("upfalls"), "the ledge settles the site")
-	s.far._lift()
-	t.check(s.place.park_pos().distance_to(c) < 1.5, "and floats you back down")
 
 
 func test_wisp_fen_lanterns_and_lost_visitors(t: TestCase) -> void:
@@ -396,8 +378,14 @@ func test_raccoon_camp_and_its_deal(t: TestCase) -> void:
 
 func test_the_elves_and_their_post(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	s.sites.sites_found["elf_post"] = true
+	s.sites.sites_found["hollow_giant"] = true
 	s.jobs.update(true)
+	t.check(not s.jobs.is_active("cj_elves"), "nothing of them until the Hollow Giant is open")
+	s.sites.sites_open["hollow_giant"] = true
+	s.jobs.update(true)
+	var doors: Vector2 = s.far._prop_pos("hollow_giant", s.far.row("hollow_giant")["props"][0], s.far.spot("hollow_giant"))
+	t.equal(str(s.far.in_reach(doors + Vector2(0, 1), 1.2)["what"]), "elf_doors", "their doors are at its foot")
+	t.check(s.far.in_reach(s.far.spot("hollow_giant") + Vector2(0, 1), 1.2).get("what", "") != "elf_doors", "clear of its own")
 	t.check(s.jobs.is_active("cj_elves"), "the elves' job")
 	_facts(s, {"elves_found": 1})
 	s.far.on_choice("far:letter", "0")
@@ -510,4 +498,4 @@ func test_every_far_site_can_be_opened(t: TestCase) -> void:
 			continue
 		_open(s, id)
 		t.check(s.sites.sites_open.has(id), "%s opens" % id)
-	t.equal(s.content.rows("sites").filter(func(r: Dictionary) -> bool: return int(r.get("wave", 0)) > 0).size(), 15, "fifteen new sites")
+	t.equal(s.content.rows("sites").filter(func(r: Dictionary) -> bool: return int(r.get("wave", 0)) > 0).size(), 13, "thirteen of the far bank's sites")

@@ -410,7 +410,7 @@ func assign_options(person: String) -> Array:
 func lost_hint() -> Dictionary:
 	if g.park.visitors.lost.is_empty():
 		return {}
-	return {"center": g.park.visitors.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
+	return {"id": "lost_party", "center": g.park.visitors.lost["center"], "radius": tuning.num("visitors.lost_rumor_radius"), "text": content.text("msg_lost_hint")}
 
 
 # --- answers to what the game asks (O3c piece c2, from GameSession) --------

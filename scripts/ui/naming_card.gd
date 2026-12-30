@@ -76,6 +76,7 @@ func setup(s: GameSession) -> void:
 		var b := Button.new()
 		b.text = c.text(pair[0])
 		b.focus_mode = Control.FOCUS_NONE
+		b.button_mask = MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_RIGHT
 		b.pressed.connect(pair[1])
 		row.add_child(b)
 

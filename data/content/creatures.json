@@ -134,7 +134,7 @@
    "job": "cj_elves",
    "stays": "stay",
    "far": true,
-   "site": "elf_post",
+   "site": "hollow_giant",
    "choice": true,
    "out": {
     "sprite": "npc_elf",
@@ -147,6 +147,10 @@
      "summer",
      "autumn",
      "winter"
+    ],
+    "at": [
+     4,
+     1
     ]
    },
    "_6b": "0.9.13"

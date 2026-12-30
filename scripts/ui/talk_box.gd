@@ -159,6 +159,14 @@ func handle(event: InputEvent) -> bool:
 	return true
 
 
+## A click on the box itself: the right button is X's (Mark, 29 Dec: it did
+## nothing here).
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		handle(event)
+		accept_event()
+
+
 ## Esc, and the key that opened it: closed, whatever is left to read.
 func back() -> void:
 	pages.clear()

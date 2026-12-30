@@ -409,6 +409,8 @@ def _place_sites(R, C, P, ground, r3, hill):
         if cfg.get("shore"):
             cx, cy = dry_near(cx, cy)
         clear(cx, cy, cfg.get("clear", 5))
+        if cfg.get("cut"):   # a place Mark cut: its clearing, and nothing else
+            continue
         if "ground" in cfg:
             for t in disc(cx, cy, cfg.get("ground_r", 4)):
                 if r3(*t) and ground[t[1]][t[0]] not in WET:

@@ -91,8 +91,7 @@ func _ix_porch(_p: Dictionary) -> bool:
 func _ix_pet_along(p: Dictionary) -> bool:
 	if bool(p["at_door"]) or not g.pet.along or not g.pet.in_reach(p["pos"], p["reach"]):
 		return false
-	g.pet.touch()
-	return true
+	return g.pet.touch() != ""
 
 
 func _ix_vehicle(p: Dictionary) -> bool:

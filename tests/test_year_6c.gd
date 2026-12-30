@@ -56,11 +56,8 @@ func test_every_page_can_be_found(t: TestCase) -> void:
 		match str(r["where"]):
 			"outdoor":
 				var site := str(r["site"])
-				if site == "upfalls":
-					s.far.ledge_done = true
-				else:
-					s.sites.sites_found[site] = true
-					s.debug.open_site(site)
+				s.sites.sites_found[site] = true
+				s.debug.open_site(site)
 				t.check(s.year.page_shown(n), "page %d shows once %s is open" % [n, site])
 				TestCase.put(s, s.year.page_pos(n))
 				t.check(s.year.interact(s.place.park_pos(), 1.5), "X takes page %d" % n)

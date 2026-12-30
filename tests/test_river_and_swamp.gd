@@ -527,6 +527,8 @@ func test_an_older_game_gets_the_shelter(t: TestCase) -> void:
 	o["version"] = was["version"]
 	t.check((o["home_life"]["shelters"]["trapper_shack"]["placed"] as Array).is_empty(), "empty")
 	o["home_life"]["shelters"].erase("trapper_shack")
+	o["pet"].erase("along")   # version 12, with a place it cut
+	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")
 
 

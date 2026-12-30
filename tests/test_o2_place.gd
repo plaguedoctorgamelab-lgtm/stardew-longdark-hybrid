@@ -153,14 +153,11 @@ func test_a_vehicle_on_closed_ground(t: TestCase) -> void:
 	t.equal([s.place.park_pos(), s.place.riding], [at, "cart"], "in the cart where it lies")
 
 
-func test_lift_and_wisps(t: TestCase) -> void:
+func test_the_wisp_road(t: TestCase) -> void:
 	var s := _session()
 	s.clock.set_minute(1380)
 	s.wildlife.refresh_creatures()
-	TestCase.put(s, s.far.spot("upfalls"))
-	_one(t, s, "the lift up", "lift", Place.PARK, func() -> void: s.far._lift())
-	t.equal(s.place.park_pos(), s.far.ledge_pos() + Vector2(0, 0.4), "on the ledge")
-	_one(t, s, "the lift down", "lift", Place.PARK, func() -> void: s.far._lift())
+	TestCase.put(s, s.far.spot("beaver_ponds"))
 	s.year.wisp_lanterns[Home.STATION] = true
 	_one(t, s, "the wisp road", "wisp", Place.PARK, func() -> void: s.year.travel(Home.STATION))
 	t.equal(s.place.park_pos(), s.year.wisp_spot(Home.STATION), "by the station's lantern")

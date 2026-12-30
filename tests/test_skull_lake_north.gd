@@ -77,10 +77,10 @@ func test_the_region_opens_on_one_place(t: TestCase) -> void:
 ## 2: each place opened shows what the chain says, and nothing else.
 func test_each_place_leads_to_the_next(t: TestCase) -> void:
 	for row: Array in [["river_landing", ["beaver_ponds"], []], ["beaver_ponds", ["hollow_giant"], []],
-			["hollow_giant", ["elf_post", "hemlock_siding"], []], ["hemlock_siding", ["hemlock_tower", "ring_of_nine"], []],
+			["hollow_giant", ["hemlock_siding"], []], ["hemlock_siding", ["hemlock_tower", "ring_of_nine"], []],
 			["hemlock_tower", [], ["handcar_shed", "left_eye_island", "nose_island", "right_eye_island"]],
 			["handcar_shed", ["cable_ferry"], []], ["cable_ferry", ["birch_point"], []],
-			["ring_of_nine", ["upfalls"], []], ["birch_point", ["teeth"], []]]:
+			["ring_of_nine", [], []], ["birch_point", ["teeth"], []]]:
 		var s := _in_region()
 		s.rumors.clear()
 		var before := s.map.sighted.keys()
@@ -463,4 +463,6 @@ func test_a_game_not_here_is_unchanged(t: TestCase) -> void:
 	o["home_life"]["shelters"].erase("patrol_hut")
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
+	o["pet"].erase("along")   # version 12, with a place it cut
+	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

@@ -27,7 +27,6 @@ var traded: Dictionary = {}         # "stall:day" -> true
 var lost: Dictionary = {}           # {pos: [x, y], day, place}
 var lost_week: int = -1
 var post: Dictionary = {}           # shelter -> Array of items on their way there
-var ledge_done: bool = false
 var shadows_read: Dictionary = {}   # turning day id -> true
 var shadow_target: Dictionary = {}  # {id, pos: [x, y]} while one is out
 var tune_pos: int = 0               # the next stone of the Teeth's tune
@@ -107,7 +106,6 @@ func new_game() -> void:
 	lost = {}
 	lost_week = -1
 	post = {}
-	ledge_done = false
 	shadows_read = {}
 	shadow_target = {}
 	tune_pos = 0
@@ -283,7 +281,8 @@ func creatures_out() -> Array:
 		for k in int(o["n"]):
 			var a := float(k) * TAU / float(o["n"]) + t * 0.01 * (1.0 + 0.2 * k)
 			var rad := 2.5 + float(k % 3)
-			var p := home + Vector2(cos(a) * rad, sin(a) * rad * 0.6) + Vector2(0, 1)
+			var by: Array = o.get("at", [0, 0])   # where they keep to, from its spot
+			var p := home + Vector2(float(by[0]), float(by[1])) + Vector2(cos(a) * rad, sin(a) * rad * 0.6) + Vector2(0, 1)
 			out.append({"creature": c, "sprite": str(o.get("alt", o["sprite"])) if k % 2 == 1 else str(o["sprite"]), "pos": p, "fly": c in ["wisps", "sprites"]})
 		if o.has("mayor"):
 			out.append({"creature": c, "sprite": str(o["mayor"]), "pos": home + Vector2(1.5, 1.5), "mayor": true})
@@ -429,9 +428,6 @@ func in_reach(pos: Vector2, reach: float) -> Dictionary:
 		if pos.distance_to(c) > 7.0:
 			continue
 		match id:
-			"upfalls":
-				if pos.distance_to(c) <= r or pos.distance_to(ledge_pos()) <= r:
-					return {"what": "lift", "site": id}
 			"left_eye_island":
 				if pos.distance_to(c + Vector2(0, 0.5)) <= r + 1.0:
 					return {"what": "spring", "site": id}
@@ -447,8 +443,8 @@ func in_reach(pos: Vector2, reach: float) -> Dictionary:
 					return {"what": "bin", "site": id}
 				if pos.distance_to(c + Vector2(-2, 3.5)) <= r:
 					return {"what": "raccoon_sign", "site": id}
-			"elf_post":
-				if pos.distance_to(c + Vector2(0, -0.5)) <= r + 1.0:
+			"hollow_giant":
+				if pos.distance_to(_prop_pos(id, rr["props"][0], c)) <= r + 1.0:
 					return {"what": "elf_doors", "site": id}
 			"ring_of_nine":
 				if pos.distance_to(c) <= 5.0:
@@ -505,8 +501,6 @@ func interact(pos: Vector2, reach: float) -> bool:
 			_mayor(item)
 		"lantern":
 			_lay_lantern(int(hit["i"]), item)
-		"lift":
-			_lift()
 		"spring":
 			_spring(item)
 		"stall":
@@ -537,32 +531,6 @@ func interact(pos: Vector2, reach: float) -> bool:
 func _v(a: Variant) -> Vector2:
 	var p: Array = a
 	return Vector2(float(p[0]), float(p[1]))
-
-
-# --- Upfalls: the lift ------------------------------------------------------------------------
-
-func ledge_pos() -> Vector2:
-	return spot("upfalls") + Vector2(0, -4)
-
-
-func _lift() -> void:
-	var g := s()
-	if g.wildlife.phase() not in ["dusk", "night"]:
-		g.tell(_t("far_lift_day"))
-		return
-	var c := spot("upfalls")
-	if g.place.park_pos().distance_to(ledge_pos()) < g.place.park_pos().distance_to(c):
-		g.place.travel({"map": Place.PARK, "pos": c + Vector2(0, 0.6)}, "lift")
-		g.tell(_t("far_lift_down"))
-		return
-	g.place.travel({"map": Place.PARK, "pos": ledge_pos() + Vector2(0, 0.4)}, "lift")
-	g.tell(_t("far_lift_up"))
-	if not ledge_done:
-		ledge_done = true
-		count("upfalls_ledge")
-		g.map.reveal_circle(ledge_pos() + Vector2(0, -30), tuning.num("far_sites.ledge_reveal"))
-		g.backpack.add("heron_feather", 1)
-		g.show_note(_t("far_ledge") + "\n\n" + _t("far_ledge_feather"))
 
 
 # --- Left Eye's hot spring --------------------------------------------------------------------
@@ -940,7 +908,7 @@ func _find_lost(by_wisps: bool) -> void:
 func lost_hint() -> Dictionary:
 	if not hikers_late():
 		return {}
-	return {"center": s().sites.site_door("trailhead"), "radius": tuning.num("skull_lake_south.hiker_map_radius"), "text": _t("ss_hiker_hint")}
+	return {"id": "late_hikers", "center": s().sites.site_door("trailhead"), "radius": tuning.num("skull_lake_south.hiker_map_radius"), "text": _t("ss_hiker_hint")}
 
 
 # --- the hikers who stay out overnight (M3 piece 4) --------------------------------------------
@@ -1289,7 +1257,7 @@ func debug_lose() -> String:
 
 func to_dict() -> Dictionary:
 	return {"watched": watched_phases, "wait_day": wait_day, "laid": laid, "deal": deal, "deal_week": deal_week.keys(),
-		"traded": traded, "lost": lost, "lost_week": lost_week, "post": post, "ledge": ledge_done, "shadows": shadows_read,
+		"traded": traded, "lost": lost, "lost_week": lost_week, "post": post, "shadows": shadows_read,
 		"shadow_target": shadow_target, "tune_pos": tune_pos, "tune_night": tune_night, "tune_half": tune_half, "seen": seen_far, "paid_day": paid_day}
 
 
@@ -1305,7 +1273,6 @@ func from_dict(d: Dictionary) -> void:
 	lost = d["lost"]
 	lost_week = int(d["lost_week"])
 	post = d["post"]
-	ledge_done = bool(d["ledge"])
 	shadows_read = d["shadows"]
 	shadow_target = d["shadow_target"]
 	tune_pos = int(d["tune_pos"])

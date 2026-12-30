@@ -4,6 +4,8 @@ extends RefCounted
 ## their steps, trail joins and signs, opening them, and the Site Jobs
 ## Rework's crates and short travel list.
 
+signal trail_joined(site_id: String)   # a trail being built met another, or reached a place ("" if none)
+
 var _s: WeakRef
 ## The game, held weakly as Park and Vehicles hold it, so it can be freed.
 var g: GameSession:
@@ -105,11 +107,10 @@ func site_ready(site_id: String) -> bool:
 ## Whether unbroken trail, cleared of obstacles, joins the site's door to the
 ## station's door. A trail may ford water: a short wade through shallows
 ## between trail on both banks counts, a walk along a stream does not.
-func site_reached(site_id: String) -> bool:
+func site_reached(site_id: String, home: Dictionary = _home_reach()) -> bool:
 	# One search from the station answers for every site. It walks the whole
 	# trail, so it is kept until the land changes: the hints and "?" marks
 	# ask several times a second.
-	var home := _home_reach()
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var start := Vector2i(site_door(site_id))
 	if str(content.row("sites", site_id)["structure"]) == "":
@@ -126,6 +127,75 @@ func site_reached(site_id: String) -> bool:
 	if world.is_solid(start) or not grounds.has(world.ground_at(start)):
 		return false
 	return home.has(start)
+
+
+## Makes a change to the land's trails, and says so when they connect (Mark,
+## 29 Dec): a place now joined to the park's trails by name, or the tiles
+## `made` closing the way between two stretches. Returns whether they did.
+func around(change: Callable, made: Array) -> bool:
+	var was := _home_reach()
+	change.call()
+	var said := false
+	for r: Dictionary in content.rows("sites"):
+		var id := str(r["id"])
+		if str(r.get("reach", "trail")) == "water" or not (sites_found.has(id) or g.map.is_landmark_mapped(str(r["landmark"]))):
+			continue
+		if site_reached(id) and not site_reached(id, was):
+			said = true
+			g.tell(content.text("msg_trail_joined_place", {"place": content.text(r["name"])}))
+			trail_joined.emit(id)
+	if not said and _closed_a_gap(made, was):
+		said = true
+		g.tell(content.text("msg_trail_joined"))
+		trail_joined.emit("")
+	return said
+
+
+## Whether new tiles of trail lie between stretches that nothing else joins
+## near by. A stretch of a tile or two is no trail yet, and all that could be
+## walked to from home already (`was`) is one stretch: closing a loop is no news.
+func _closed_a_gap(made: Array, was: Dictionary) -> bool:
+	if made.is_empty():
+		return false
+	var box := Rect2i(made[0], Vector2i.ONE)
+	for t: Vector2i in made:
+		box = box.expand(t).expand(t + Vector2i.ONE)
+	box = box.grow(tuning.integer("trail.join_look_tiles"))
+	var least := tuning.integer("trail.join_least_tiles")
+	var seen := {}
+	for t: Vector2i in made:
+		seen[t] = true
+	var others := 0
+	var home := 0
+	for t: Vector2i in made:
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if _stretch(t + d, seen, box) >= least:
+				if was.has(t + d):
+					home = 1
+				else:
+					others += 1
+	return others + home > 1
+
+
+## How many tiles of trail there are from a tile on, wading shallows, inside a
+## box and off the tiles already `seen` (it adds its own).
+func _stretch(from: Vector2i, seen: Dictionary, box: Rect2i) -> int:
+	var queue: Array[Vector2i] = [from]
+	var head := 0
+	var n := 0
+	while head < queue.size():
+		var t := queue[head]
+		head += 1
+		if seen.has(t) or not box.has_point(t) or world.is_solid(t):
+			continue
+		var on_trail := _is_track(t)
+		if not on_trail and world.ground_at(t) != "shallows":
+			continue
+		seen[t] = true
+		n += int(on_trail)
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			queue.append(t + d)
+	return n
 
 
 ## The tiles trail joins to the station's door. South of the lake the trails

@@ -1,5 +1,5 @@
 {
- "note": "Phase 6b: the far bank's sites, as the game draws and pays them. props: pictures around a site, at in tiles; shows is a jobs condition, with far: atoms (scripts/game/far_sites.gd). Edited here (D8).",
+ "note": "Phase 6b: the far bank's sites, as the game draws and pays them. props: pictures around a site, at in tiles; shows is a jobs condition, with far: atoms (scripts/game/far_sites.gd). Edited here (D8). Mark cut Upfalls and the Elf Post Office on 29 Dec; the elves' doors are at the Hollow Giant's foot.",
  "rows": [
   {
    "id": "hollow_giant",
@@ -8,9 +8,22 @@
     1007,
     680
    ],
-   "props": [],
+   "props": [
+    {
+     "sprite": "obj_elf_doors",
+     "at": [
+      4,
+      0
+     ],
+     "size": [
+      3,
+      1
+     ]
+    }
+   ],
    "earn": null,
-   "name": "landmark_hollow_giant"
+   "name": "landmark_hollow_giant",
+   "_cut": "0.11.95"
   },
   {
    "id": "beaver_ponds",
@@ -292,51 +305,6 @@
    "name": "landmark_left_eye_island"
   },
   {
-   "id": "upfalls",
-   "wave": 2,
-   "spot": [
-    876,
-    642
-   ],
-   "props": [
-    {
-     "sprite": "obj_upfalls_day",
-     "frames": 4,
-     "fps": 6,
-     "night": "obj_upfalls_night",
-     "at": "river",
-     "size": [
-      0,
-      0
-     ]
-    },
-    {
-     "sprite": "obj_upfalls_ledge",
-     "at": [
-      0,
-      -4
-     ],
-     "size": [
-      0,
-      0
-     ]
-    }
-   ],
-   "earn": {
-    "source": "tour",
-    "n": [
-     1,
-     3
-    ],
-    "seasons": [
-     "spring",
-     "summer",
-     "autumn"
-    ]
-   },
-   "name": "landmark_upfalls"
-  },
-  {
    "id": "wisp_fen",
    "wave": 2,
    "spot": [
@@ -544,29 +512,6 @@
    },
    "name": "landmark_raccoon_camp",
    "_ss": "0.11.86"
-  },
-  {
-   "id": "elf_post",
-   "wave": 3,
-   "spot": [
-    1026,
-    660
-   ],
-   "props": [
-    {
-     "sprite": "obj_elf_doors",
-     "at": [
-      0,
-      -1
-     ],
-     "size": [
-      3,
-      1
-     ]
-    }
-   ],
-   "earn": null,
-   "name": "landmark_elf_post"
   },
   {
    "id": "ring_of_nine",

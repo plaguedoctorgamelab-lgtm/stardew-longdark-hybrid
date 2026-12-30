@@ -349,6 +349,8 @@
     "tiles_per_action": 2,
     "minutes": 10,
     "energy": 2,
+    "join_look_tiles": 12,
+    "join_least_tiles": 3,
     "boardwalk_minutes": 10,
     "boardwalk_energy": 2,
     "boardwalk_on": [
@@ -1528,6 +1530,7 @@
     ],
     "follow_tiles": 1.6,
     "lost_tiles": 12,
+    "stay_tiles": 2.0,
     "speed": 4.2,
     "pet_points": 15,
     "bowl_points": 10,
@@ -1658,7 +1661,6 @@
       "bottle_cap",
       "lost_mitten"
     ],
-    "ledge_reveal": 40,
     "post_slots": 3,
     "lost_off_tiles": [
       8,
@@ -1713,7 +1715,7 @@
     ]
   },
   "year": {
-    "note": "Phase 6c, the year (docs/Phase 6c Spec.md). pages: journal pages in all; steps_open_pages: pages that open Nose Island's way down. signs_*: the wandering signs start in this season (0 spring) once this many signs are up; sign_clues: clues turned signs leave; sign_clues_needed before the elves own up. second_home_nights: nights counted for the second home. wisp_*: the Wisp Road's cost. status: each step's needs (sites open, map share, nights with campers in the last 7, best stamp level); status_visitors: visitors added a step. bus_times: minutes the park bus reaches the gate; bus_stays its minutes there. review_day / review_minute: winter's day and the time the Chief's letter is on the desk. stamps: each stamp's cut-offs (a measure 0..1 at or over each is a level up from A start). litter_bad: litter a day that makes upkeep nil; wildlife_full: guide entries (a settled creature counts settled_counts) for a full measure. heron_from: midsummer's minute the heron stands on the ledge; bigfoot_*: when and how near Bigfoot is glimpsed.",
+    "note": "Phase 6c, the year (docs/Phase 6c Spec.md). pages: journal pages in all; steps_open_pages: pages that open Nose Island's way down. signs_*: the wandering signs start in this season (0 spring) once this many signs are up; sign_clues: clues turned signs leave; sign_clues_needed before the elves own up. second_home_nights: nights counted for the second home. wisp_*: the Wisp Road's cost. status: each step's needs (sites open, map share, nights with campers in the last 7, best stamp level); status_visitors: visitors added a step. bus_times: minutes the park bus reaches the gate; bus_stays its minutes there. review_day / review_minute: winter's day and the time the Chief's letter is on the desk. stamps: each stamp's cut-offs (a measure 0..1 at or over each is a level up from A start). litter_bad: litter a day that makes upkeep nil; wildlife_full: guide entries (a settled creature counts settled_counts) for a full measure. heron_from: midsummer's minute the heron stands in the beaver ponds, at heron_at from their spot, seen from heron_near_tiles; bigfoot_*: when and how near Bigfoot is glimpsed.",
     "pages": 9,
     "steps_open_pages": 8,
     "signs_from_season": 1,
@@ -1790,6 +1792,11 @@
     "midsummer_day": 14,
     "solstice_shadow": "midwinter",
     "heron_from": 1380,
+    "heron_at": [
+      0,
+      4
+    ],
+    "heron_near_tiles": 7.0,
     "bigfoot_from_day": 15,
     "bigfoot_seen_tiles": 14,
     "ottoline_lines": 5

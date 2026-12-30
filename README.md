@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.95 (29 December 2026): Mark's play notes, and two places cut
+
+- **A trail that joins up says so.** Dig, clear or board the last gap and a chime plays: "Your trail joins up with the next stretch", or the name of the place it now reaches.
+- **The pet stays with you.** It forgot it was walking along every night and every time a game was opened, and X in the field could send it home. Now it stays until you send it home, at its bed. In a game from before, ask it along once more.
+- **Right-click answers question boxes,** choices and the naming cards, the same as left-click.
+- **Two places are cut:** the waterfall north of the lake and the elves' post office. The elves are still here, with their doors at the foot of the big hollow tree. A game that had either place opens without it, and a sign that named one is on the ground nearby, to pick up.
+- **Fixed from play:** the map's red dot is there again while someone is lost. The Old Bridge is called that everywhere, and its job says where to stand to mend it. The station's kitchen has the big cream range, so you can see it's been built.
+- Saves are version 12, and games from 0.11.57 on open.
+
 ### 0.11.94 (29 December 2026): River and Swamp
 
 - **The last of the six regions opens (M3 piece 5).** Six new places, and the two that moved in from the lake. Every region of the park now has its way in and its places.

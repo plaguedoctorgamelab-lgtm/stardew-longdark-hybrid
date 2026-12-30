@@ -367,8 +367,10 @@ func test_raccoons(t: TestCase) -> void:
 
 func test_elves(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	_found(s, "elf_post")
-	t.check(s.jobs.is_active("cj_elves"), "elves: met (the post found)")
+	_found(s, "hollow_giant")
+	s.sites.sites_open["hollow_giant"] = true
+	s.jobs.update(true)
+	t.check(s.jobs.is_active("cj_elves"), "elves: met (the Hollow Giant open)")
 	_t2(s, 1, 3, 13 * 60)
 	_hour_near(s, "elves", "dusk")
 	s.jobs.update(true)
@@ -378,7 +380,7 @@ func test_elves(t: TestCase) -> void:
 	t.check(_near_days(s, "elves", 3, "dusk") >= 0, "elves: three hours near, earned")
 	s.jobs.update(true)
 	s.backpack.add("nails", 1)
-	TestCase.put(s, s.far.spot("elf_post") + Vector2(0, 3))
+	TestCase.put(s, s.far.spot("hollow_giant") + Vector2(4, 3))
 	s.far._elf_doors("")
 	s.jobs.update(true)
 	t.check(_hearts(s, "elves", s.tuning.integer("creatures.last_step_hearts"), "dusk") >= 0, "elves: two paw hearts, earned")

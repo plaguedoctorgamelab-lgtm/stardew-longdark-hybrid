@@ -35,6 +35,8 @@ func x_hint() -> String:
 func _x_pet(s: GameSession, reach: float) -> String:
 	if not s.pet.in_reach(s.place.park_pos(), reach):
 		return ""
+	if s.pet.along and s.pet.petted_day == s.clock.absolute_day() and not s.pet.at_bed():
+		return ""
 	return _t("hint_x_pet" if s.pet.petted_day != s.clock.absolute_day() else ("hint_x_pet_stay" if s.pet.along else "hint_x_pet_along"), {"name": s.pet.name})
 
 

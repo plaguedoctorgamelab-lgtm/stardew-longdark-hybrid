@@ -5,9 +5,10 @@ extends RefCounted
 ## The Chief's letter offers both; the ranger picks one (a game saved before
 ## Phase 5 gets the same letter). The pet lives at the station: its water
 ## bowl stands by the door, to be filled each day, and X on the pet pets it
-## (once a day, for friendship), then tells it to come along or stay home.
-## A pet along walks a little behind the ranger and waits outside doors,
-## in the park and in town (One Game Spec, g4).
+## (once a day, for friendship), then tells it to come along. A pet along
+## walks a little behind the ranger and waits outside doors, in the park and
+## in town (One Game Spec, g4), day after day, until X at its own bed sends it
+## home (Mark, 29 Dec: it kept staying behind by itself).
 ##
 ## How each helps, in Phase 5a:
 ##   dog: stops and barks once near a find not yet found; with a lost party
@@ -117,7 +118,6 @@ func morning() -> void:
 		return
 	if bowl_day == g.clock.absolute_day() - 1:
 		points += tuning.integer("pet.bowl_points")
-	along = false
 	_street = false
 	pos = home_spot()
 
@@ -206,11 +206,20 @@ func bowl_in_reach(p: Vector2, reach: float) -> bool:
 	return has_pet() and p.distance_to(bowl_spot()) <= reach + 0.6
 
 
-## X on the pet: a pat first each day, then come along or stay.
+## Whether X tells it to stay home: only beside its bed, so a stray press out
+## in the park never sends it off.
+func at_bed() -> bool:
+	return s().place.park_pos().distance_to(home_spot()) <= tuning.num("pet.stay_tiles")
+
+
+## X on the pet: a pat first each day, then come along, or stay at its bed.
+## "" when there was nothing to do.
 func touch() -> String:
 	var g := s()
 	if _pat():
 		return "petted"
+	if along and not at_bed():
+		return ""
 	along = not along
 	g.tell(g.content.text("pet_along" if along else "pet_stay", {"name": name}))
 	return "along" if along else "stay"
@@ -305,7 +314,7 @@ func swap() -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"kind": kind, "name": name, "points": points, "petted": petted_day, "bowl": bowl_day, "offered": offered, "spare": spare}
+	return {"kind": kind, "name": name, "points": points, "petted": petted_day, "bowl": bowl_day, "offered": offered, "spare": spare, "along": along}
 
 
 ## No pet yet.
@@ -330,7 +339,7 @@ func from_dict(d: Dictionary) -> void:
 	bowl_day = int(d["bowl"])
 	offered = bool(d["offered"])
 	spare = d["spare"]
-	along = false
+	along = bool(d["along"])
 	_street = false
 	pos = Vector2.INF
 

@@ -87,7 +87,7 @@ func test_a_pet_along_does_not_take_the_press(t: TestCase) -> void:
 	t.check(not s.park.litter.has(tile), "the litter is picked up")
 	t.check(s.pet.along, "and the dog is still along")
 	s.hands.interact()
-	t.check(not s.pet.along, "with nothing else in reach, X sends it home")
+	t.check(s.pet.along, "and a stray press out here leaves it along (Mark, 29 Dec)")
 
 
 func test_a_pet_along_does_not_keep_you_from_its_bowl(t: TestCase) -> void:

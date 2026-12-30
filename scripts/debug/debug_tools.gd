@@ -484,7 +484,7 @@ func year(what: String, arg: int = 0) -> String:
 			g.clock.day = g.tuning.integer("year.midsummer_day")
 			g.clock.set_minute(g.tuning.integer("year.heron_from") + 5)
 			g.finds._apply_seasons()
-			g.far.ledge_done = true
+			g.sites.sites_open["beaver_ponds"] = true
 			g.far.changed.emit()
 			return ContentDB.lab("lab_midsummer_night")
 		"bigfoot":

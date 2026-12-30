@@ -740,7 +740,7 @@
   },
   {
    "id": "landmark_broken_bridge",
-   "text": "Broken bridge",
+   "text": "The Old Bridge",
    "placeholder": true
   },
   {
@@ -802,6 +802,14 @@
    "id": "msg_dug",
    "text": "You dig out a stretch of trail.",
    "placeholder": true
+  },
+  {
+   "id": "msg_trail_joined",
+   "text": "Your trail joins up with the next stretch."
+  },
+  {
+   "id": "msg_trail_joined_place",
+   "text": "Your trail reaches {place}. It's joined to the park's trails."
   },
   {
    "id": "msg_cant_dig",
@@ -4242,11 +4250,6 @@
   {
    "id": "job_step_open_marker",
    "text": "Press X at its marker, a post or a cairn, to declare it open",
-   "placeholder": true
-  },
-  {
-   "id": "msg_trail_joined",
-   "text": "The {name} is joined to the station's trail! Its flags are off the map.",
    "placeholder": true
   },
   {
@@ -8562,7 +8565,7 @@
   },
   {
    "id": "home_kitchen_desc",
-   "text": "A cooking range in the woodstove's place, and a pantry",
+   "text": "A cooking range in the woodstove's place: cook any time, with no fire to light",
    "_4b": "4b"
   },
   {
@@ -11300,7 +11303,7 @@
   },
   {
    "id": "jn_mend_bridge",
-   "text": "Mend the bridge",
+   "text": "Mend the Old Bridge",
    "_6a": "0.9.0"
   },
   {
@@ -11310,7 +11313,7 @@
   },
   {
    "id": "js_mend_bridge",
-   "text": "Mend the gap: hammer at the bridge",
+   "text": "Mend the Old Bridge with the hammer, at the gap over the Dusk River, marked on your map",
    "_6a": "0.9.0"
   },
   {
@@ -12241,56 +12244,6 @@
    "_6b": "0.9.10"
   },
   {
-   "id": "landmark_upfalls",
-   "text": "Upfalls",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "landmark_hint_upfalls",
-   "text": "Falls?",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_find_upfalls",
-   "text": "Find Upfalls",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_map_upfalls",
-   "text": "Map it",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_join_upfalls",
-   "text": "Join it to the park's trails",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_sign_upfalls",
-   "text": "Put up a sign naming it",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_settle_upfalls",
-   "text": "Ride the falls up to the ledge, after dark",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_open_upfalls",
-   "text": "Declare it open",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "jn_open_upfalls",
-   "text": "Open Upfalls",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "jnote_open_upfalls",
-   "text": "A page of the last ranger's journal: \"Waterfall on the river above the bridge. Pretty by day. Do not go there after dark unless you want to go UP.\"",
-   "_6b": "0.9.10"
-  },
-  {
    "id": "landmark_wisp_fen",
    "text": "Wisp Fen",
    "_6b": "0.9.10"
@@ -12442,56 +12395,6 @@
    "text": "A page of the last ranger's journal: \"Old campground in the south woods, over the river. Raccoons live in the tents. They have a mayor. He wears a bottle cap. Do not laugh at the bottle cap.\"",
    "_6b": "0.9.10",
    "_rb": "0.11.86"
-  },
-  {
-   "id": "landmark_elf_post",
-   "text": "The Elf Post Office",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "landmark_hint_elf_post",
-   "text": "Old oak?",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_find_elf_post",
-   "text": "Find the Elf Post Office",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_map_elf_post",
-   "text": "Map it",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_join_elf_post",
-   "text": "Join it to the park's trails",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_sign_elf_post",
-   "text": "Put up a sign naming it",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_settle_elf_post",
-   "text": "Win the elves over",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "js_open_elf_post",
-   "text": "Declare it open",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "jn_open_elf_post",
-   "text": "Open the Elf Post Office",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "jnote_open_elf_post",
-   "text": "A page of the last ranger's journal: \"Big oak by the Hollow Giant has three doors at the bottom the size of my hand. One has a mailbox. I left a note. Next morning my boots were laced.\"",
-   "_6b": "0.9.10"
   },
   {
    "id": "landmark_ring_of_nine",
@@ -13071,12 +12974,12 @@
   },
   {
    "id": "cj_elves",
-   "text": "The Elf Post Office",
+   "text": "The elves' doors",
    "_6b": "0.9.10"
   },
   {
    "id": "cjnote_elves",
-   "text": "Three tiny doors at the foot of the old oak, and a mailbox. Somebody here delivers things.",
+   "text": "Three tiny doors at the foot of the Hollow Giant, and a mailbox. Somebody here delivers things.",
    "_6b": "0.9.10"
   },
   {
@@ -13182,31 +13085,6 @@
   {
    "id": "far_earned",
    "text": "The far bank earned {money_coins} today: {list}.",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "far_lift_up",
-   "text": "The water lifts you, slow and cold and gentle, all the way to the ledge.",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "far_lift_down",
-   "text": "You step off the edge and float down with the spray.",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "far_lift_day",
-   "text": "By day it's just a waterfall. A very pretty one.",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "far_ledge",
-   "text": "On the ledge: an old heron's nest the size of a bathtub, and a view right up the river. Your map fills in to the north.",
-   "_6b": "0.9.10"
-  },
-  {
-   "id": "far_ledge_feather",
-   "text": "There's a long grey feather in the nest. You take it.",
    "_6b": "0.9.10"
   },
   {
@@ -13336,7 +13214,7 @@
   },
   {
    "id": "far_elves_doors",
-   "text": "Three tiny doors at the foot of the oak. One has a mailbox.",
+   "text": "Three tiny doors at the foot of the big hemlock. One has a mailbox.",
    "_6b": "0.9.10"
   },
   {
@@ -13571,7 +13449,7 @@
   },
   {
    "id": "item_desc_heron_feather",
-   "text": "A long grey feather from the nest on the Upfalls ledge. A magic ingredient.",
+   "text": "A long grey feather. Whatever dropped it was big. A magic ingredient.",
    "_6b": "0.9.10"
   },
   {
@@ -13641,7 +13519,7 @@
   },
   {
    "id": "far_shadow_midsummer",
-   "text": "On the Upfalls ledge, at noon: a date cut in the rock, 1961, and a long grey feather.",
+   "text": "On a ledge above the river, at noon: a date cut in the rock, 1961, and a long grey feather.",
    "_6b": "0.9.10"
   },
   {
@@ -17936,13 +17814,13 @@
    "_tf": "0.10.11"
   },
   {
-   "id": "topic_upfalls",
-   "text": "the upfalls",
+   "id": "topic_ring_of_nine",
+   "text": "the ring of stones",
    "_tf": "0.10.11"
   },
   {
-   "id": "topic_note_upfalls",
-   "text": "A waterfall people talk about, somewhere in the far forest.",
+   "id": "topic_note_ring_of_nine",
+   "text": "A ring of old stones people talk about, somewhere in the far forest.",
    "_tf": "0.10.11"
   },
   {

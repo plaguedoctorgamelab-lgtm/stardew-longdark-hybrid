@@ -100,7 +100,7 @@ func _run() -> void:
 	main.book_screen.visible = false
 	# 9. The heron on midsummer night.
 	s.debug.year("midsummer")
-	TestCase.put(s, s.far.ledge_pos() + Vector2(-2, 2))
+	TestCase.put(s, s.year.heron_pos() + Vector2(-2, 2))
 	s.far.changed.emit()
 	main.show_place()
 	await _shot("9_heron")

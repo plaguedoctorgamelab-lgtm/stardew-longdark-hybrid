@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 11
+const VERSION := 12
 const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
 const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
@@ -305,7 +305,7 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 
 
 ## The parts the upgrade steps read.
-const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
+const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place"]
 
 
 ## The upgrade steps (D5): the version a save is at -> what makes it the
@@ -315,7 +315,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions"]
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -452,6 +452,78 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## Where the elves' doors stand by the Hollow Giant since version 12.
+const V12_DOORS := Rect2i(1010, 680, 3, 1)
+
+
+## Version 12 (29 Dec 2026, Mark's directions). The pet along is kept, not sent
+## home by every load. And two places are cut, Upfalls and the Elf Post Office:
+## what a game knew of them goes, a sign that named one lies on the ground where
+## it stood, and talk of the falls is talk of the ring of stones.
+static func _v11_to_v12(d: Dictionary) -> void:
+	d["pet"]["along"] = false
+	(d["far"] as Dictionary).erase("ledge")
+	(d["facts"] as Dictionary).erase("upfalls_ledge")
+	var cut := ["upfalls", "elf_post"]
+	for id: String in cut:
+		for list: Array in [d["sites"]["found"], d["sites"]["open"], d["session"]["rumors"], d["map"]["sighted"], d["map"]["landmarks"], d["jobs"]["seen"]]:
+			list.erase(id)
+		(d["regions"]["reported"] as Array).erase("open_" + id)
+		(d["travel"]["visits"] as Dictionary).erase(id)
+	var jobs: Array = d["jobs"]["jobs"]
+	for j: Dictionary in jobs.duplicate():
+		if str(j["key"]) in ["open_upfalls", "open_elf_post"]:
+			jobs.erase(j)
+	var news: Array = d["talking"]["news"]
+	for n: Dictionary in news.duplicate():
+		if cut.has(str((n["args"] as Dictionary).get("site", ""))):
+			news.erase(n)
+	var deeds: Array = d["talking"]["week_deeds"]
+	for n: Dictionary in deeds.duplicate():
+		if cut.has(str((n["args"] as Dictionary).get("site", ""))):
+			deeds.erase(n)
+	var topics: Dictionary = d["talking"]["topics"]
+	if topics.has("upfalls"):
+		topics["ring_of_nine"] = topics["upfalls"]
+		topics.erase("upfalls")
+	(d["talking"]["circles"] as Dictionary).erase("upfalls")
+	(d["talking"]["narrowed"] as Dictionary).erase("upfalls")
+	var asked: Array = d["archive"]["asked"]
+	if asked.has("upfalls"):
+		asked.erase("upfalls")
+		if not asked.has("ring_of_nine"):
+			asked.append("ring_of_nine")
+	if str((d["archive"]["request"] as Dictionary).get("topic", "")) == "upfalls":
+		d["archive"]["request"]["topic"] = "ring_of_nine"
+	for animal: String in d["wildlife"]["guide"]:
+		var where: Dictionary = (d["wildlife"]["guide"][animal] as Dictionary).get("where", {})
+		where.erase("upfalls")
+		if where.erase("elf_post"):
+			where["hollow_giant"] = true
+	var wandered: Dictionary = d["year"]["wandered"]
+	for e: Array in (d["signs"]["placed"] as Array).duplicate():
+		var spot := "%d,%d" % [int(e[0]), int(e[1])]
+		if not cut.has(str(wandered.get(spot, e[3]))):
+			continue
+		d["signs"]["placed"].erase(e)
+		wandered.erase(spot)
+		var lying := {"count": 1, "item": str(e[2])}
+		var there: Array = (d["ground"]["piles"] as Array).filter(func(p: Array) -> bool: return int(p[0]) == int(e[0]) and int(p[1]) == int(e[1]))
+		if there.is_empty():
+			d["ground"]["piles"].append([e[0], e[1], [lying]])
+		else:
+			(there[0][2] as Array).append(lying)
+	# The elves' doors stand by the Hollow Giant now: whoever was there steps
+	# down a tile, and so does what lay there.
+	var at: Array = d["place"]["pos"]
+	if str(d["place"]["map"]) == "park" and V12_DOORS.has_point(Vector2i(floori(float(at[0])), floori(float(at[1])))):
+		at[1] = float(at[1]) + 1.0
+	for lot: Array in [d["ground"]["piles"], d["signs"]["placed"]]:
+		for e: Array in lot:
+			if V12_DOORS.has_point(Vector2i(int(e[0]), int(e[1]))):
+				e[1] = int(e[1]) + 1
 
 
 ## Version 11 (29 Dec 2026): River and Swamp's one bed, its shelter empty. (The

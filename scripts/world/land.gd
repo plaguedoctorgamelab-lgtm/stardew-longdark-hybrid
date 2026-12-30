@@ -265,7 +265,7 @@ func clear_obstacle() -> Dictionary:
 	if ob["id"] == "fallen_trunk":
 		g.skills.act(action)
 	if finished:
-		_set_cleared(origin, ob["id"], true)
+		g.sites.around(func() -> void: _set_cleared(origin, ob["id"], true), [])
 		if ob["id"] != "fallen_trunk":
 			g.skills.act(action)
 		g.tell(content.text("msg_cleared", {"what": what}))
@@ -341,18 +341,21 @@ func dig() -> Dictionary:
 		g.home_life.work_minutes(tuning.integer("trail.minutes"))
 		g.rest._check_collapse()
 		return {"ok": true, "tiles": wide}
-	for i in g.forage.dig_tiles():
-		if not can_dig(t):
-			break
-		_set_dug(t, true)
-		made.append(t)
-		t += g.facing_vector()
+	var dug_out := func() -> void:
+		for i in g.forage.dig_tiles():
+			if not can_dig(t):
+				break
+			_set_dug(t, true)
+			made.append(t)
+			t += g.facing_vector()
+	var joined := g.sites.around(dug_out, made)
 	if made.is_empty():
 		g.tell(content.text("msg_cant_dig"))
 		return {"ok": false, "reason": "here"}
 	g.needs.spend(tuning.num("trail.energy") * g.skills.value("dig_energy", 1.0) * g.skills.energy_for("dig_tile"))
 	g.skills.act("dig_tile", made.size())
-	g.tell(content.text("msg_dug"))
+	if not joined:
+		g.tell(content.text("msg_dug"))
 	g.home_life.work_minutes(tuning.integer("trail.minutes"))
 	g.rest._check_collapse()
 	return {"ok": true, "tiles": made}
@@ -370,10 +373,13 @@ func lay_boardwalk() -> bool:
 		return false
 	if not g.backpack.remove("boardwalk", 1):
 		return false
-	_set_boardwalk(t, true)
+	# Shallows are waded, so boards over them join nothing that wasn't.
+	var wet := world.ground_at(t) == "shallows"
+	var joined := g.sites.around(func() -> void: _set_boardwalk(t, true), [] if wet else [t])
 	g.needs.spend(tuning.num("trail.boardwalk_energy") * g.skills.energy_for("boardwalk"))
 	g.skills.act("boardwalk")
-	g.tell(content.text("msg_boardwalk_laid"))
+	if not joined:
+		g.tell(content.text("msg_boardwalk_laid"))
 	g.home_life.work_minutes(tuning.integer("trail.boardwalk_minutes"))
 	g.rest._check_collapse()
 	return true

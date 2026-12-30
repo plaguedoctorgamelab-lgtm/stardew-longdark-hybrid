@@ -704,7 +704,7 @@
      ]
     ]
    },
-   "elf_post": {
+   "elf_post": {"cut": true, "note": "Cut by Mark, 29 Dec: only its old clearing stays, so nothing else here moves.",
     "c": [
      1024,
      782
@@ -738,7 +738,7 @@
     "island": "left_eye_island",
     "clear": 7
    },
-   "upfalls": {
+   "upfalls": {"cut": true, "note": "Cut by Mark, 29 Dec: only its old clearing stays, so nothing else here moves.",
     "c": [
      874,
      800

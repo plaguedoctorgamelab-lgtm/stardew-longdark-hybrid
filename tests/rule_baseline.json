@@ -21,7 +21,7 @@
    "scripts/game/regions.gd": 27,
    "scripts/game/travel.gd": 1,
    "scripts/game/vehicles.gd": 11,
-   "scripts/game/year.gd": 52,
+   "scripts/game/year.gd": 51,
    "scripts/items/inventory.gd": 2,
    "scripts/living/creatures.gd": 38,
    "scripts/living/forage.gd": 10,

@@ -45,6 +45,7 @@ func setup(s: GameSession) -> void:
 	s.hand_took.connect(func() -> void: moment("pick_up"))
 	s.pickup_toast.connect(func(_item: String, _n: int) -> void: moment("pick_up"))
 	s.jobs.job_done.connect(func(_key: String) -> void: moment("job_done"))
+	s.sites.trail_joined.connect(func(_site: String) -> void: moment("trail_joined"))
 	s.structures.opened.connect(func(_id: String) -> void: moment("built"))
 	s.park.pad_built.connect(func(_pad: String) -> void: moment("built"))
 	s.needs.ate.connect(func() -> void: moment("ranger", "ate"))

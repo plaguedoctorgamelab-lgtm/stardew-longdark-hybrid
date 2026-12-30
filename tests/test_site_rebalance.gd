@@ -18,7 +18,7 @@ func test_the_four_stand_in_their_new_regions(t: TestCase) -> void:
 		t.equal(s.regions.region_at(at), MOVED[id], "%s's region" % id)
 		t.check(at.distance_to(s.far.spot(id)) < 0.1, "%s: the map, the land and its pictures agree" % id)
 		t.check(str(s.content.row("jobs", "open_" + id)["appears"]).begins_with("region_open:%s and " % MOVED[id]), "%s's job waits for its region" % id)
-	t.equal(_count(s, "skull_lake_north"), 15, "Skull Lake North")
+	t.equal(_count(s, "skull_lake_north"), 13, "Skull Lake North, with two cut (Mark, 29 Dec)")
 	t.check(_count(s, "skull_lake_south") in range(2, 9), "Skull Lake South: the two, and up to six of its own")
 	t.check(_count(s, "river_and_swamp") in range(2, 9), "River and Swamp: the two, and up to six of its own")
 	var strange := MOVED.keys().filter(func(id: String) -> bool: return MOVED[id] == "skull_lake_south" and bool(s.content.row("sites", id)["magic"]))

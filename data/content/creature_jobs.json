@@ -452,7 +452,7 @@
    "id": "cj_elves",
    "type": "creature",
    "giver": "creature",
-   "appears": "site_found:elf_post",
+   "appears": "site_open:hollow_giant",
    "name": "cj_elves",
    "note": "cjnote_elves",
    "size": "large",
@@ -463,20 +463,20 @@
      "label": "cjs_elves_0",
      "fact": "elves_found",
      "phase": "dusk",
-     "at": "site:elf_post"
+     "at": "site:hollow_giant"
     },
     {
      "kind": "choose",
      "label": "cjs_elves_1",
      "fact": "elves_letter",
-     "at": "site:elf_post"
+     "at": "site:hollow_giant"
     },
     {
      "kind": "be_near",
      "label": "cjs_elves_2",
      "fact": "near:elves",
      "n": 3,
-     "at": "site:elf_post"
+     "at": "site:hollow_giant"
     },
     {
      "kind": "bring",
@@ -484,14 +484,14 @@
      "fact": "elves_hinge",
      "item": "nails",
      "count": 1,
-     "at": "site:elf_post"
+     "at": "site:hollow_giant"
     },
     {
      "kind": "choose",
      "label": "cjs_elves_4",
      "fact": "elves_secret",
      "gate": true,
-     "at": "site:elf_post"
+     "at": "site:hollow_giant"
     }
    ],
    "rewards": [

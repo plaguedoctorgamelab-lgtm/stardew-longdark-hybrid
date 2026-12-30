@@ -151,21 +151,6 @@
    "_6b": "0.9.11"
   },
   {
-   "id": "upfalls",
-   "name": "landmark_upfalls",
-   "structure": "",
-   "landmark": "upfalls",
-   "spot": [
-    876,
-    642
-   ],
-   "magic": true,
-   "wave": 2,
-   "reach": "trail",
-   "settle": "fact:upfalls_ledge",
-   "_6b": "0.9.11"
-  },
-  {
    "id": "wisp_fen",
    "name": "landmark_wisp_fen",
    "structure": "",
@@ -212,21 +197,6 @@
    "settle": "job:cj_raccoons",
    "_6b": "0.9.13",
    "_ss": "0.11.86"
-  },
-  {
-   "id": "elf_post",
-   "name": "landmark_elf_post",
-   "structure": "",
-   "landmark": "elf_post",
-   "spot": [
-    1026,
-    660
-   ],
-   "magic": true,
-   "wave": 3,
-   "reach": "trail",
-   "settle": "job:cj_elves",
-   "_6b": "0.9.13"
   },
   {
    "id": "ring_of_nine",

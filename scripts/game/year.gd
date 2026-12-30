@@ -110,10 +110,7 @@ func page_shown(n: int) -> bool:
 	var g := s()
 	match str(r["where"]):
 		"outdoor":
-			var site := str(r["site"])
-			if site == "upfalls":
-				return g.far.ledge_done
-			return g.sites.sites_open.has(site)
+			return g.sites.sites_open.has(str(r["site"]))
 		"landing":
 			return page_count() >= tuning.integer("year.steps_open_pages")
 		"raccoon", "post":
@@ -159,7 +156,7 @@ func props() -> Array:
 	if last_stall_now():
 		out.append({"sprite": "obj_sprite_stall_last", "pos": last_stall_pos(), "frames": 1, "fps": 1.0, "site": "sprite_market"})
 	if heron_now():
-		out.append({"sprite": "creature_great_heron", "pos": g.far.ledge_pos() + Vector2(1.5, 0.2), "frames": 2, "fps": 0.3, "site": "upfalls"})
+		out.append({"sprite": "creature_great_heron", "pos": heron_pos(), "frames": 2, "fps": 0.3, "site": "beaver_ponds"})
 	if bigfoot_now():
 		var bp := bigfoot_pos()
 		out.append({"sprite": "creature_bigfoot_glimpse", "pos": bp, "frames": 1, "fps": 1.0, "site": "bigfoot"})
@@ -172,8 +169,6 @@ func page_pos(n: int) -> Vector2:
 	var at: Array = r.get("at", [0, 0])
 	var off := Vector2(float(at[0]), float(at[1]))
 	var site := str(r["site"])
-	if site == "upfalls":
-		return s().far.ledge_pos() + off
 	var c := s().far.spot(site)
 	if c == Vector2.INF:
 		c = s().sites.site_door(site)
@@ -502,7 +497,7 @@ func interact(pos: Vector2, reach: float) -> bool:
 	if last_stall_now() and pos.distance_to(last_stall_pos()) <= r + 0.5:
 		last_stall()
 		return true
-	if heron_now() and pos.distance_to(g.far.ledge_pos()) <= 6.0 and not s().facts.has("heron"):
+	if heron_now() and pos.distance_to(heron_pos()) <= tuning.num("year.heron_near_tiles") and not s().facts.has("heron"):
 		s().facts.put("heron", true)
 		g.show_note(_t("yr_heron"))
 		return true
@@ -914,9 +909,15 @@ func midsummer() -> bool:
 	return g.clock.season == 1 and g.clock.day == tuning.integer("year.midsummer_day")
 
 
+## Where it stands: in the water by the beavers' dam.
+func heron_pos() -> Vector2:
+	var at: Array = tuning.value("year.heron_at")
+	return s().far.spot("beaver_ponds") + Vector2(float(at[0]), float(at[1]))
+
+
 func heron_now() -> bool:
 	var g := s()
-	if not midsummer() or not g.far.ledge_done:
+	if not midsummer() or not g.sites.sites_open.has("beaver_ponds"):
 		return false
 	var m := g.clock.minute
 	return m >= tuning.integer("year.heron_from") and m < tuning.integer("year.heron_from") + 60

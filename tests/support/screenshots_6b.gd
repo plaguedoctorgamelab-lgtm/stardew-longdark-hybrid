@@ -109,8 +109,6 @@ func _wave2(s: GameSession) -> void:
 	s.clock.day = 5
 	_at(s, "left_eye_island", Vector2(-2, 3), 7 * 60)
 	await _shot("w2_3_left_eye_bears")
-	_at(s, "upfalls", Vector2(1, 2), 23 * 60)
-	await _shot("w2_4_upfalls_night")
 	_at(s, "wisp_fen", Vector2(0, 2), int((s.tuning.value("light.sun.summer") as Array)[1]) + 15)
 	await _shot("w2_5_wisp_fen_dusk")
 
@@ -122,8 +120,8 @@ func _wave3(s: GameSession) -> void:
 	s.far.deal = "leftovers"
 	_at(s, "raccoon_camp", Vector2(0, 4), int((s.tuning.value("light.sun.autumn") as Array)[1]) + 20)
 	await _shot("w3_2_raccoon_camp")
-	_at(s, "elf_post", Vector2(0, 2), int((s.tuning.value("light.sun.autumn") as Array)[1]) + 10)
-	await _shot("w3_3_elf_post")
+	_at(s, "hollow_giant", Vector2(4, 2), int((s.tuning.value("light.sun.autumn") as Array)[1]) + 10)
+	await _shot("w3_3_elf_doors")
 	_at(s, "ring_of_nine", Vector2(0, 5), 12 * 60)
 	await _shot("w3_4_ring_of_nine")
 	s.creatures.forced_aurora = s.clock.absolute_day()

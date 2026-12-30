@@ -1,5 +1,5 @@
 {
- "note": "SPOILERS. Phase 6c: where the last ranger's journal pages are. where: a room, outdoor (a site's spot + at, the Upfalls ledge for upfalls), raccoon (the mayor trades it), post (comes by elf post once the elves are settled) or landing (under Nose Island). kind floorboard (O1): the station's loose floorboard, a room piece at pos (it was placed by code before).",
+ "note": "SPOILERS. Phase 6c: where the last ranger's journal pages are. where: a room, outdoor (a site's spot + at), raccoon (the mayor trades it), post (comes by elf post once the elves are settled) or landing (under Nose Island). kind floorboard (O1): the station's loose floorboard, a room piece at pos (it was placed by code before).",
  "rows": [
   {
    "id": "page_1",
@@ -61,13 +61,13 @@
    "id": "page_6",
    "kind": "page",
    "n": 6,
-   "where": "outdoor",
-   "site": "upfalls",
-   "at": [
-    1,
-    0
+   "where": "fire_watch",
+   "_6c": "0.9.17",
+   "pos": [
+    8,
+    5
    ],
-   "_6c": "0.9.17"
+   "_cut": "0.11.95"
   },
   {
    "id": "page_7",
@@ -82,7 +82,7 @@
    "kind": "page",
    "n": 8,
    "where": "post",
-   "site": "elf_post",
+   "site": "hollow_giant",
    "_6c": "0.9.17"
   },
   {

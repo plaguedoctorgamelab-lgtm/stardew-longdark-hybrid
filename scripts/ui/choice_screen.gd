@@ -189,6 +189,7 @@ func _fill(options: Array) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.custom_minimum_size = Vector2(scroll.size.x - 12 if talk else size.x - 28, 0)
 		b.disabled = not bool(o.get("enabled", true))
+		b.button_mask = MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_RIGHT   # the right button is X's
 		# A favor's own line stands out (tracker #112).
 		if bool(o.get("favor", false)):
 			b.add_theme_color_override("font_color", KitStyle.PINE)
@@ -255,6 +256,12 @@ func handle(event: InputEvent) -> bool:
 			_pick(_ids[highlight])
 		return true
 	return false
+
+
+## A right-click beside the choices is X as well: the marked one.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and handle(event):
+		accept_event()
 
 
 func _pick(option_id: String) -> void:

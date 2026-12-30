@@ -633,18 +633,18 @@
    "_tf": "0.10.11"
   },
   {
-   "id": "ta_nell_upfalls_78",
+   "id": "ta_nell_ring_of_nine_78",
    "person": "nell",
-   "topic": "upfalls",
-   "text": "There's a waterfall out there somewhere that people say runs uphill. I want to see it before I believe it.",
+   "topic": "ring_of_nine",
+   "text": "There's a ring of stones out there somewhere that nobody counts the same twice. I want to count them before I believe it.",
    "rumor": true,
    "_tf": "0.10.11"
   },
   {
-   "id": "ta_esme_upfalls_79",
+   "id": "ta_esme_ring_of_nine_79",
    "person": "esme",
-   "topic": "upfalls",
-   "text": "You'll find it when you stop looking for the bottom.",
+   "topic": "ring_of_nine",
+   "text": "You'll find it when you stop counting.",
    "rumor": true,
    "_tf": "0.10.11"
   },

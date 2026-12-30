@@ -1260,10 +1260,6 @@
      "job": "open_hemlock_siding"
     },
     {
-     "kind": "rumor",
-     "landmark": "elf_post"
-    },
-    {
      "kind": "money",
      "n": 120
     },
@@ -1591,61 +1587,6 @@
    "_sj_edit": "0.11.3"
   },
   {
-   "id": "open_upfalls",
-   "type": "exploring",
-   "giver": "last_ranger",
-   "name": "jn_open_upfalls",
-   "note": "jnote_open_upfalls",
-   "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:upfalls",
-   "steps": [
-    {
-     "kind": "map",
-     "label": "js_map_upfalls",
-     "site": "upfalls"
-    },
-    {
-     "kind": "join_trail",
-     "label": "js_join_upfalls",
-     "site": "upfalls"
-    },
-    {
-     "kind": "sign",
-     "label": "js_sign_upfalls",
-     "site": "upfalls"
-    },
-    {
-     "kind": "settle",
-     "label": "js_settle_upfalls",
-     "site": "upfalls"
-    }
-   ],
-   "rewards": [
-    {
-     "kind": "money",
-     "n": 100
-    },
-    {
-     "kind": "xp",
-     "skill": "surveying",
-     "n": 150
-    }
-   ],
-   "season": "until_done",
-   "handy": [
-    "hammer"
-   ],
-   "on_add": [
-    {
-     "kind": "mark_rumor",
-     "landmark": "upfalls"
-    }
-   ],
-   "_6b": "0.9.11",
-   "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
-  },
-  {
    "id": "open_wisp_fen",
    "type": "exploring",
    "giver": "last_ranger",
@@ -1814,61 +1755,6 @@
    "_ss": "0.11.86"
   },
   {
-   "id": "open_elf_post",
-   "type": "exploring",
-   "giver": "last_ranger",
-   "name": "jn_open_elf_post",
-   "note": "jnote_open_elf_post",
-   "size": "large",
-   "appears": "region_open:skull_lake_north and site_found:elf_post",
-   "steps": [
-    {
-     "kind": "map",
-     "label": "js_map_elf_post",
-     "site": "elf_post"
-    },
-    {
-     "kind": "join_trail",
-     "label": "js_join_elf_post",
-     "site": "elf_post"
-    },
-    {
-     "kind": "sign",
-     "label": "js_sign_elf_post",
-     "site": "elf_post"
-    },
-    {
-     "kind": "settle",
-     "label": "js_settle_elf_post",
-     "site": "elf_post"
-    }
-   ],
-   "rewards": [
-    {
-     "kind": "money",
-     "n": 80
-    },
-    {
-     "kind": "xp",
-     "skill": "surveying",
-     "n": 150
-    }
-   ],
-   "season": "until_done",
-   "handy": [
-    "hammer"
-   ],
-   "on_add": [
-    {
-     "kind": "mark_rumor",
-     "landmark": "elf_post"
-    }
-   ],
-   "_6b": "0.9.13",
-   "_bg": "0.10.52",
-   "_sj_edit": "0.11.3"
-  },
-  {
    "id": "open_ring_of_nine",
    "type": "exploring",
    "giver": "last_ranger",
@@ -1894,10 +1780,6 @@
     }
    ],
    "rewards": [
-    {
-     "kind": "rumor",
-     "landmark": "upfalls"
-    },
     {
      "kind": "money",
      "n": 100
