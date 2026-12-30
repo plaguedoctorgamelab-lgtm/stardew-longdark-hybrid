@@ -41,7 +41,7 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 
 ## Waiting on Mark
 
-- **Approve the tools and keys spec** (`docs/Tools and Keys Spec.md`, M3 piece 6): five questions, each with a suggested answer. Not emailed yet.
+- **Approve the tools and keys spec** (`docs/Tools and Keys Spec.md`, M3 piece 6): five questions, each with a suggested answer. Emailed 29 Dec.
 - **One question in the 0.11.96 email:** his winter park and festival pictures are in the project's art folder: put them in the game with M4, as he said, or sooner while it's still winter outside? Suggested: with M4.
 - **Pictures wanted when he can:** the pet at full hearts, one for the dog and one for the cat. Stand-ins are in.
 - **One question in the 0.11.93 email:** look at what work costs now, or after a few days with the food rule? Suggested: after.
