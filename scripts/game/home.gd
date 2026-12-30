@@ -27,7 +27,7 @@ const STATION := "ranger_station"
 ## Pieces that can be moved but never taken out of the station.
 const FIXED_KINDS: Array[String] = ["bed", "chest", "workbench", "range", "pantry", "reading_chair"]
 ## Pieces the way from the door must always reach.
-const USED_KINDS: Array[String] = ["bed", "chest", "workbench", "range", "pantry", "reading_chair", "catalog", "note_board", "radio", "shelf", "staff_board", "stove"]
+const USED_KINDS: Array[String] = ["bed", "chest", "workbench", "range", "pantry", "reading_chair", "trunk", "catalog", "note_board", "radio", "shelf", "staff_board", "stove"]
 
 var _s: WeakRef
 var content: ContentDB
@@ -39,6 +39,7 @@ var placed: Array = []           # {id, item, pos: [x, y]}: furniture put in the
 var moved: Dictionary = {}       # a station piece's id -> [x, y]
 var wall: String = ""            # wallpaper item put up, or "" for the station's own
 var floor_item: String = ""      # flooring item put down, or ""
+var trunks: Dictionary = {}      # a placed trunk's id -> Inventory (play notes of 29 Dec)
 var carrying: Dictionary = {}    # a piece lifted to move: its furniture row
 var pantry: Inventory
 var _next_id: int = 1
@@ -227,10 +228,19 @@ func apply() -> void:
 	for p: Dictionary in placed:
 		var r := content.row("furniture", str(p["item"]))
 		if str(r["place"]) == "floor":
-			furn.append({"id": str(p["id"]), "kind": "decor", "pos": (p["pos"] as Array).duplicate(), "size": (r["size"] as Array).duplicate(), "sprite": sprite_of(str(p["item"])), "item": str(p["item"])})
+			if r.has("holds"):
+				trunk_of(str(p["id"]), int(r["holds"]))
+			furn.append({"id": str(p["id"]), "kind": "trunk" if r.has("holds") else "decor", "pos": (p["pos"] as Array).duplicate(), "size": (r["size"] as Array).duplicate(), "sprite": sprite_of(str(p["item"])), "item": str(p["item"])})
 	lay.furniture = furn
 	lay.find_doors()
 	s()._refresh_spot_rooms()
+
+
+## A placed trunk's things.
+func trunk_of(id: String, slots: int) -> Inventory:
+	if not trunks.has(id):
+		trunks[id] = Inventory.new(content, slots)
+	return trunks[id]
 
 
 func sprite_of(item: String) -> String:
@@ -362,6 +372,10 @@ func way_problem(r: Rect2i, ignore: String = "") -> String:
 				var adj := (x >= fr.position.x and x < fr.end.x) != (y >= fr.position.y and y < fr.end.y)
 				if adj and seen.has(Vector2i(x, y)):
 					ok = true
+		# A trunk already shut in (one set down when it was only for show)
+		# mustn't stop the rest of the room from being furnished.
+		if not ok and str(f["kind"]) == "trunk" and r.has_area() and way_problem(Rect2i(), ignore) != "":
+			continue
 		if not ok:
 			return "home_blocks"
 	return ""
@@ -495,9 +509,13 @@ func use_empty_hand() -> String:
 		return set_down()
 	var p := placed_faced()
 	if not p.is_empty():
+		if trunks.has(str(p["id"])) and not (trunks[str(p["id"])] as Inventory).to_array().all(func(e: Variant) -> bool: return e == null or (e as Dictionary).is_empty()):
+			g.tell(content.text("home_trunk_full", {"item": content.item_name(str(p["item"])).to_lower()}))
+			return "full"
 		if g.backpack.room_for(str(p["item"])) < 1:
 			return "home_no_room"
 		placed.erase(p)
+		trunks.erase(str(p["id"]))
 		g.backpack.add(str(p["item"]), 1)
 		apply()
 		g.tell(content.text("home_picked", {"item": content.item_name(str(p["item"])).to_lower()}))
@@ -550,7 +568,10 @@ func way_ok() -> bool:
 # --- saving ---------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id}
+	var held := {}
+	for id: String in trunks:
+		held[id] = (trunks[id] as Inventory).to_array()
+	return {"trunks": held, "level": level, "building": building, "done_day": done_day, "placed": placed.duplicate(true), "moved": moved.duplicate(true), "wall": wall, "floor": floor_item, "pantry": pantry.to_array(), "next_id": _next_id}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -569,7 +590,11 @@ func from_dict(d: Dictionary) -> void:
 	pantry.from_array(d["pantry"])
 	_next_id = int(d["next_id"])
 	carrying = {}
+	trunks = {}
 	apply()
+	for id: String in d["trunks"]:
+		if trunks.has(id):
+			(trunks[id] as Inventory).from_array(d["trunks"][id])
 
 
 func new_game() -> void:
@@ -583,4 +608,5 @@ func new_game() -> void:
 	floor_item = ""
 	_next_id = 1
 	carrying = {}
+	trunks = {}
 	apply()

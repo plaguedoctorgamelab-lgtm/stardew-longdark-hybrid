@@ -916,6 +916,20 @@
    },
    "learned": "job",
    "_fd": "0.10.25"
+  },
+  {
+   "id": "storage_trunk",
+   "name": "recipe_storage_trunk",
+   "station": "workbench",
+   "inputs": {
+    "planks": 6,
+    "nails": 8
+   },
+   "result": {
+    "item": "storage_trunk",
+    "count": 1
+   },
+   "learned": "start"
   }
  ]
 }

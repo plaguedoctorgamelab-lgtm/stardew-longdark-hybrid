@@ -2875,6 +2875,46 @@
     "tuning": "river_and_swamp.peat",
     "fact": "peat_dry"
    }
+  },
+  {
+   "id": "nose_island_pitches",
+   "where": "outdoor",
+   "pos": [
+    1200,
+    867
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_branch_a",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_pitches",
+   "done_text": "fb_done_pitches",
+   "minutes": 40,
+   "shows": "job_active:open_nose_island"
+  },
+  {
+   "id": "birch_point_pitches",
+   "where": "outdoor",
+   "pos": [
+    1091,
+    967
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "sprite": "obj_storm_branch_a",
+   "sprite_done": "",
+   "action": "x",
+   "needs": {},
+   "verb": "fb_verb_pitches",
+   "done_text": "fb_done_pitches",
+   "minutes": 40,
+   "shows": "job_active:open_birch_point"
   }
  ]
 }

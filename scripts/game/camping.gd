@@ -107,6 +107,8 @@ func near_lit_fire() -> bool:
 		return false
 	if g.park.fire_ring_lit_near(g.place.park_pos(), tuning.num("camp.fire_radius_tiles")):
 		return true
+	if g.far.camp_fire_near(g.place.park_pos(), tuning.num("camp.fire_radius_tiles")) != "":
+		return true
 	if g.gate_camp.near_lit_fire(g.place.park_pos(), tuning.num("camp.fire_radius_tiles")):
 		return true
 	if not campfire_lit():

@@ -73,6 +73,20 @@ def _fits(R, x, y, rule):
     return False
 
 
+def _foot_of_tree(R, x, y, tiles):
+    """Whether a tree stands within so many tiles, and none so close in front
+    (below) that its crown would hide what grows here. 0: neither matters."""
+    if not tiles:
+        return True
+
+    def tree(nx, ny):
+        return str(R.objects.get((nx, ny), "")).startswith("tree")
+
+    if any(tree(x + dx, y + dy) for dy in range(1, 4) for dx in (-1, 0, 1)):
+        return False
+    return any(tree(x + dx, y + dy) for dy in range(-tiles, tiles + 1) for dx in range(-tiles, tiles + 1))
+
+
 def _open_tiles(R, reach):
     """Open, reachable tiles with nothing on them, in a fixed order."""
     covered = set()
@@ -197,7 +211,8 @@ def bake(R, seed, start, draw=None, later={}):
             roll = rng.random()
             if (x, y) in spend:
                 continue
-            if roll < (trail_share if (x, y) in near else share) and any(_fits(R, x, y, rule) for rule in row["where"]):
+            if roll < (trail_share if (x, y) in near else share) and any(_fits(R, x, y, rule) for rule in row["where"]) \
+                    and _foot_of_tree(R, x, y, int(row.get("tree_tiles", 0))):
                 got.append([x, y])
         out["spots"][row["id"]] = got
     for row in magic:

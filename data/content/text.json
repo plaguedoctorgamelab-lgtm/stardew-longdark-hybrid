@@ -12084,7 +12084,7 @@
   },
   {
    "id": "jnote_open_birch_point",
-   "text": "A page of the last ranger's journal: \"West end of the lake's jaw: white birches, a sand beach, the warmest water in the park. Somebody's old swim raft is sunk off the point.\"",
+   "text": "A page of the last ranger's journal: \"West end of the lake's jaw: white birches, a sand beach, the warmest water in the park. Somebody's old swim raft is sunk off the point. People used to camp above the sand.\"",
    "_6b": "0.9.10"
   },
   {
@@ -12573,7 +12573,7 @@
   },
   {
    "id": "jnote_open_nose_island",
-   "text": "A page of the last ranger's journal: \"Cave in the nose island. Steps going down, rope rail. Old. Older than the park. I'm going to look.\"",
+   "text": "A page of the last ranger's journal: \"Cave in the nose island. Steps going down, rope rail. Old. Older than the park. I'm going to look. Good flat ground south of it, room for a few tents.\"",
    "_6b": "0.9.10"
   },
   {
@@ -26951,6 +26951,131 @@
    "id": "js_sign_lantern_hummock",
    "text": "Put up a sign naming it",
    "_rs": "0.11.94"
+  },
+  {
+   "id": "msg_picked_patch",
+   "text": "You kneel and gather the patch: {n} mushrooms.",
+   "placeholder": true
+  },
+  {
+   "id": "msg_picked_patch_full",
+   "text": "You gather {n} of the mushrooms. Your backpack is full.",
+   "placeholder": true
+  },
+  {
+   "id": "msg_rain_patch",
+   "text": "There's a fresh patch of mushrooms beside your trail, up since the rain.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_cat_shy",
+   "text": "The shy animals don't mind you with {name} along. You can get twice as close.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_cat_night",
+   "text": "{name}'s eyes catch the light. With a cat along, your lantern reaches a little further.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_dog_gift",
+   "text": "{name} digs like mad, then drops something at your feet: {item}.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_cat_gift",
+   "text": "{name} came home with a visitor's lost {thing}. The owner was so pleased they sent {money}.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_gift_thing_1",
+   "text": "glove",
+   "placeholder": true
+  },
+  {
+   "id": "pet_gift_thing_2",
+   "text": "hat",
+   "placeholder": true
+  },
+  {
+   "id": "pet_gift_thing_3",
+   "text": "key ring",
+   "placeholder": true
+  },
+  {
+   "id": "pet_gift_thing_4",
+   "text": "scarf",
+   "placeholder": true
+  },
+  {
+   "id": "pet_hearts_dog",
+   "text": "{name} leans on your leg and sighs. This is {name}'s park now, and you're {name}'s ranger.",
+   "placeholder": true
+  },
+  {
+   "id": "pet_hearts_cat",
+   "text": "{name} climbs into your lap, turns round twice and stays. You've been chosen.",
+   "placeholder": true
+  },
+  {
+   "id": "item_storage_trunk",
+   "text": "Storage trunk",
+   "placeholder": true
+  },
+  {
+   "id": "item_desc_storage_trunk",
+   "text": "A plain, deep trunk. Set it down in the station or a shelter to keep things in.",
+   "placeholder": true
+  },
+  {
+   "id": "recipe_storage_trunk",
+   "text": "Storage trunk",
+   "placeholder": true
+  },
+  {
+   "id": "recipe_use_storage_trunk",
+   "text": "Set it down in the station or a shelter: it holds 20 kinds of thing.",
+   "placeholder": true
+  },
+  {
+   "id": "ui_trunk",
+   "text": "Trunk",
+   "placeholder": true
+  },
+  {
+   "id": "home_trunk_full",
+   "text": "There are things in the {item}. Empty it before you pick it up.",
+   "placeholder": true
+  },
+  {
+   "id": "js_pitches_nose_island",
+   "text": "Clear the pitches",
+   "placeholder": true
+  },
+  {
+   "id": "js_pitches_birch_point",
+   "text": "Clear the pitches",
+   "placeholder": true
+  },
+  {
+   "id": "fb_verb_pitches",
+   "text": "Clear the pitches",
+   "placeholder": true
+  },
+  {
+   "id": "fb_done_pitches",
+   "text": "Branches dragged off, ground raked flat: room for three tents and a fire.",
+   "placeholder": true
+  },
+  {
+   "id": "far_camp_nothing",
+   "text": "The campers nod to you. The fire pops.",
+   "placeholder": true
+  },
+  {
+   "id": "hint_x_camp_fire",
+   "text": "X: sit and listen",
+   "placeholder": true
   }
  ]
 }

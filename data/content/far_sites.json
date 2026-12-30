@@ -133,6 +133,101 @@
       1
      ],
      "shows": "far:frozen and site_open:birch_point"
+    },
+    {
+     "sprite": "obj_tent_a",
+     "night": "obj_tent_a_lit",
+     "at": [
+      -3,
+      -5
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:birch_point"
+    },
+    {
+     "sprite": "obj_tent_b",
+     "night": "obj_tent_b_lit",
+     "at": [
+      3,
+      -5
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:birch_point"
+    },
+    {
+     "sprite": "obj_tent_c",
+     "night": "obj_tent_c_lit",
+     "at": [
+      0,
+      -7
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:birch_point"
+    },
+    {
+     "sprite": "obj_fire_ring",
+     "at": [
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "site_open:birch_point and not:far:camp_fire:birch_point"
+    },
+    {
+     "sprite": "obj_fire_ring_lit",
+     "at": [
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:camp_fire:birch_point"
+    },
+    {
+     "sprite": "patron_camper_chair",
+     "sheet": [
+      4,
+      4
+     ],
+     "at": [
+      -2,
+      -4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers_up:birch_point"
+    },
+    {
+     "sprite": "patron_camper_guitar",
+     "sheet": [
+      4,
+      4
+     ],
+     "at": [
+      2,
+      -4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers_up:birch_point"
     }
    ],
    "earn": {
@@ -146,7 +241,23 @@
      "winter"
     ]
    },
-   "name": "landmark_birch_point"
+   "name": "landmark_birch_point",
+   "camp": {
+    "fire": [
+     0,
+     -4
+    ],
+    "source": "camping",
+    "n": [
+     0,
+     3
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   }
   },
   {
    "id": "jawbone_campground",
@@ -817,10 +928,121 @@
       1,
       1
      ]
+    },
+    {
+     "sprite": "obj_tent_a",
+     "night": "obj_tent_a_lit",
+     "at": [
+      -7,
+      1
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:nose_island"
+    },
+    {
+     "sprite": "obj_tent_b",
+     "night": "obj_tent_b_lit",
+     "at": [
+      -1,
+      6
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:nose_island"
+    },
+    {
+     "sprite": "obj_tent_c",
+     "night": "obj_tent_c_lit",
+     "at": [
+      -3,
+      2
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers:nose_island"
+    },
+    {
+     "sprite": "obj_fire_ring",
+     "at": [
+      -2,
+      4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "site_open:nose_island and not:far:camp_fire:nose_island"
+    },
+    {
+     "sprite": "obj_fire_ring_lit",
+     "at": [
+      -2,
+      4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:camp_fire:nose_island"
+    },
+    {
+     "sprite": "patron_camper_chair",
+     "sheet": [
+      4,
+      4
+     ],
+     "at": [
+      -3,
+      4
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers_up:nose_island"
+    },
+    {
+     "sprite": "patron_camper_guitar",
+     "sheet": [
+      4,
+      4
+     ],
+     "at": [
+      -1,
+      3
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "shows": "far:campers_up:nose_island"
     }
    ],
    "earn": null,
-   "name": "landmark_nose_island"
+   "name": "landmark_nose_island",
+   "camp": {
+    "fire": [
+     -2,
+     4
+    ],
+    "source": "camping",
+    "n": [
+     0,
+     3
+    ],
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   }
   },
   {
    "id": "piece_pond_dock",

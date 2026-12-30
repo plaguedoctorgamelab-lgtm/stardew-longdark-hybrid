@@ -210,6 +210,7 @@ func test_an_older_game_outside_the_woods_is_unchanged(t: TestCase) -> void:
 		d["home_life"]["shelters"].erase("trapper_shack")
 		d["needs"].erase("fed")   # from version 10
 		d["pet"].erase("along")   # version 12, with a place it cut
+		TestCase.before_v13(d)
 		was["far"].erase("ledge")
 		t.equal(YearSim.first_difference(was, d), "", "nothing else changed")
 	else:

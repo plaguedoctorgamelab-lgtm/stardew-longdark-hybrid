@@ -166,6 +166,7 @@ func _hear_the_world() -> void:
 	session.tool_landed.connect(func(tool: String, _t: Vector2i, kind: String) -> void:
 		var frames: Dictionary = session.tuning.value("look.polish.hitstop_frames")
 		ranger.freeze(int(frames.get("fell" if kind == "fell" else tool, frames["other"]))))
+	session.forage.patch_picked.connect(func(_t: Vector2i, _n: int) -> void: ranger.stoop(session.tuning.num("forage.patch_seconds")))
 	session.crafting.backpack_grew.connect(func() -> void:
 		hud.rebuild_slots()
 		inventory_screen.rebuild_slots())
@@ -517,7 +518,7 @@ func _night_glows() -> Array[Vector4]:
 			continue
 		out.append(Vector4(at.x, at.y, t.num("light.building_glow_tiles") * TILE, t.num("light.building_glow_strength")))
 	# Gate Campground: the fire, the tents lit from inside, the lanterns.
-	for gl: Array in session.gate_camp.glows() + [world_view.arch.glow()] + session.regions.glows():
+	for gl: Array in session.gate_camp.glows() + session.far.glows() + [world_view.arch.glow()] + session.regions.glows():
 		var at := xf * ((gl[0] as Vector2) * TILE)
 		if not _glow_shows(at):
 			continue

@@ -97,6 +97,17 @@ static func drives(s: GameSession, from: float, to: float) -> bool:
 	return true
 
 
+## Takes out of an upgraded save what version 13 added, to compare it with an older one.
+static func before_v13(o: Dictionary) -> void:
+	for key: String in ["told", "gift_day", "pictured"]:
+		(o["pet"] as Dictionary).erase(key)
+	(o["forage"] as Dictionary).erase("left")
+	(o["forage"] as Dictionary).erase("rain")
+	(o["home"] as Dictionary).erase("trunks")
+	for id: String in o["home_life"]["shelters"]:
+		(o["home_life"]["shelters"][id] as Dictionary).erase("trunks")
+
+
 ## A save from a report, brought up to this version as opening its file would.
 static func upgraded(d: Dictionary) -> Dictionary:
 	SaveSystem.upgrade(d)

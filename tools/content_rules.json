@@ -872,6 +872,11 @@
   }
  },
  "far_sites": {
+  "camp": {
+   "kinds": [
+    "object"
+   ]
+  },
   "earn": {
    "kinds": [
     "null",
@@ -1136,6 +1141,21 @@
     "number"
    ]
   },
+  "patch": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "tree_tiles": {
+   "kinds": [
+    "number"
+   ]
+  },
+  "rain_seasons": {
+   "kinds": [
+    "list"
+   ]
+  },
   "after_weather": {
    "kinds": [
     "list"
@@ -1300,6 +1320,11 @@
   }
  },
  "furniture": {
+  "holds": {
+   "kinds": [
+    "number"
+   ]
+  },
   "place": {
    "kinds": [
     "string"

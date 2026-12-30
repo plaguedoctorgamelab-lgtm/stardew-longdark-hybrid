@@ -25,7 +25,7 @@
    "scripts/items/inventory.gd": 2,
    "scripts/living/creatures.gd": 38,
    "scripts/living/forage.gd": 10,
-   "scripts/living/pet.gd": 7,
+   "scripts/living/pet.gd": 6,
    "scripts/living/wildlife.gd": 24,
    "scripts/map/map_state.gd": 3,
    "scripts/needs/needs.gd": 2,

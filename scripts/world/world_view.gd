@@ -1049,7 +1049,7 @@ func _daily_forage(c: Vector2i) -> Dictionary:
 	var out := {}
 	for t: Vector2i in session.forage.by_chunk.get(c, []):
 		if session.forage.forage_showing(t):
-			out["f%d,%d" % [t.x, t.y]] = [t, session.content.row("forage", session.forage.spots[t])["sprite"], 0.0]
+			out["f%d,%d" % [t.x, t.y]] = [t, session.forage.picture_at(t, session.clock.absolute_day()), 0.0]
 	for ot: Vector2i in _overlay_tiles(c):
 		var r := session.forage.object_forage_ready(ot)
 		if r.has("overlay"):
@@ -1090,7 +1090,10 @@ func refresh_forage() -> void:
 			forage_sprites.erase(key)
 	for key: String in want:
 		if forage_sprites.has(key):
-			continue
+			var there: Sprite2D = forage_sprites[key]
+			if there.texture == Art.texture(want[key][1]):
+				continue
+			there.queue_free()   # a patch part picked, or grown again: its picture has changed
 		var t: Vector2i = want[key][0]
 		var lift := float(want[key][2])
 		var spr := Sprite2D.new()

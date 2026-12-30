@@ -13,7 +13,11 @@ extends RefCounted
 
 signal changed
 
+## A patch's mushrooms were picked, one after another: the world shows them come up.
+signal patch_picked(tile: Vector2i, n: int)
+
 const SEASONS: Array[String] = ["spring", "summer", "autumn", "winter"]
+const PATCH_PICTURES := 5   # obj_mushroom_patch_1 to _5
 
 # O3b b4: the ranger's side of this system reaches the game through g.
 var _s: WeakRef
@@ -36,6 +40,9 @@ var picked: Dictionary = {}         # tile -> absolute day last picked (ground a
 var obj_picked: Dictionary = {}     # tile -> {forage id: absolute day} (bushes and pines)
 var dug: Dictionary = {}            # tile -> true: a buried ingredient dug up for good
 var wet_days: Dictionary = {}       # absolute day -> true: it rained that day
+var patch_left: Dictionary = {}     # tile -> [mushrooms left, the day the patch grew]: one picked with a full pack
+var rain_up: Dictionary = {}        # tile -> the morning a patch came up by the ranger's trail, after rain
+var _rain_noted: int = -1           # the day the first patch after rain was pointed out
 
 static var _baked: Dictionary = {}  # world dir -> parsed forage.json
 
@@ -89,6 +96,9 @@ func start(new_seed: int) -> void:
 	obj_picked.clear()
 	dug.clear()
 	wet_days.clear()
+	patch_left.clear()
+	rain_up.clear()
+	_rain_noted = -1
 	_choose_magic()
 	changed.emit()
 
@@ -144,7 +154,7 @@ func is_active(t: Vector2i, day: int) -> bool:
 	if bool(r.get("off_trail", false)) and world.ground_at(t) == "trail":
 		return false
 	var roll := _season_roll(t, day)
-	if roll >= float(r["active_share"]):
+	if roll >= float(r["active_share"]) or not _by_a_tree(t, int(r.get("tree_tiles", 0))):
 		return false
 	# Loose stones keep their distance: of two close by, one shows.
 	var apart := int(r.get("apart_tiles", 0))
@@ -156,22 +166,83 @@ func is_active(t: Vector2i, day: int) -> bool:
 	return true
 
 
+## Whether a tree stands within so many tiles (0: it needn't).
+func _by_a_tree(t: Vector2i, tiles: int) -> bool:
+	for dy in range(-tiles, tiles + 1):
+		for dx in range(-tiles, tiles + 1):
+			if world.object_at(t + Vector2i(dx, dy)).begins_with("tree"):
+				return true
+	return tiles == 0
+
+
 func _season_roll(t: Vector2i, day: int) -> float:
 	return _roll([seed_value, "active", t.x, t.y, day / _dps()])
 
 
 ## Whether new forage grew at the spot on that morning.
 func grew_on(t: Vector2i, day: int) -> bool:
+	if rain_patch_on(t, day):
+		return true
 	if not is_active(t, day):
 		return false
 	var r := content.row("forage", spots[t])
 	var ok := in_season(r, day)
 	if not ok and r.has("after_weather"):
-		ok = wet_days.has(day - 1)
+		ok = wet_days.has(day - 1) and (r.get("rain_seasons", SEASONS) as Array).has(season_of(day))
 	if not ok:
 		return false
 	var chance := float(r["chance"]) * float((r.get("season_chance", {}) as Dictionary).get(season_of(day), 1.0))
 	return _roll([seed_value, "grow", t.x, t.y, day]) < chance
+
+
+## Whether a patch came up here that morning because it had rained and the
+## ranger's own trail ran near (Mark, 29 Dec).
+func rain_patch_on(t: Vector2i, day: int) -> bool:
+	return int(rain_up.get(t, -1)) == day
+
+
+## The morning after rain: patches come up by the ranger's trails, settled
+## then, so digging later in the day neither brings one nor takes one away.
+func _raise_rain_patches(day: int) -> void:
+	for t: Vector2i in rain_up.keys():
+		if int(rain_up[t]) <= day - tuning.integer("forage.lasts_days"):
+			rain_up.erase(t)
+	if g == null or g.land.dug.is_empty():
+		return
+	for t: Vector2i in spots:
+		if _rain_raises(t, day):
+			rain_up[t] = day
+
+
+func _rain_raises(t: Vector2i, day: int) -> bool:
+	var r := content.row("forage", spots[t])
+	if not r.has("patch") or not (r["rain_seasons"] as Array).has(season_of(day)) or not _by_a_tree(t, int(r["tree_tiles"])):
+		return false
+	if _roll([seed_value, "rain", t.x, t.y, day]) >= tuning.num("forage.rain_trail_chance"):
+		return false
+	var near := tuning.integer("forage.rain_trail_tiles")
+	for dy in range(-near, near + 1):
+		for dx in range(-near, near + 1):
+			if g.land.dug.has(t + Vector2i(dx, dy)):
+				return true
+	return false
+
+
+## How many there are to pick at a spot: one, or a patch.
+func count_at(t: Vector2i, today: int) -> int:
+	var patch: Array = content.row("forage", spots[t]).get("patch", [])
+	if patch.is_empty():
+		return 1
+	var grew := grown_day(t, today)
+	if patch_left.has(t) and int(patch_left[t][1]) == grew:
+		return int(patch_left[t][0])
+	return int(patch[0]) + posmod(hash([seed_value, "patch", t.x, t.y, grew]), int(patch[1]) - int(patch[0]) + 1)
+
+
+## The picture of what is at a spot now.
+func picture_at(t: Vector2i, today: int) -> String:
+	var r := content.row("forage", spots[t])
+	return "obj_mushroom_patch_%d" % mini(count_at(t, today), PATCH_PICTURES) if r.has("patch") else str(r["sprite"])
 
 
 ## The morning the forage now at the spot grew, or -1 if the spot is empty.
@@ -265,6 +336,7 @@ func note_wet_day(day: int) -> void:
 	for d: int in wet_days.keys():
 		if d < day - 7:
 			wet_days.erase(d)
+	_raise_rain_patches(day + 1)
 
 
 ## Everything grows back at once (debug and tests).
@@ -305,6 +377,7 @@ func has_ground_now(t: Vector2i, today: int) -> bool:
 
 func take_ground(t: Vector2i, today: int) -> void:
 	forced.erase(t)
+	patch_left.erase(t)
 	mark_picked(t, today)
 
 
@@ -318,6 +391,8 @@ func to_dict() -> Dictionary:
 		"objects": objs,
 		"dug": dug.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y]),
 		"wet": wet_days.keys(),
+		"rain": rain_up.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, rain_up[t]]),
+		"left": patch_left.keys().map(func(t: Vector2i) -> Array: return [t.x, t.y, patch_left[t][0], patch_left[t][1]]),
 	}
 
 
@@ -328,6 +403,9 @@ func from_dict(d: Dictionary) -> void:
 	dug.clear()
 	wet_days.clear()
 	forced.clear()
+	patch_left.clear()
+	rain_up.clear()
+	_rain_noted = -1
 	_choose_magic()
 	for e: Array in d["picked"]:
 		picked[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
@@ -340,6 +418,10 @@ func from_dict(d: Dictionary) -> void:
 		dug[Vector2i(int(e[0]), int(e[1]))] = true
 	for v: Variant in d["wet"]:
 		wet_days[int(v)] = true
+	for e: Array in d["rain"]:
+		rain_up[Vector2i(int(e[0]), int(e[1]))] = int(e[2])
+	for e: Array in d["left"]:
+		patch_left[Vector2i(int(e[0]), int(e[1]))] = [int(e[2]), int(e[3])]
 	calm_sensing()
 
 
@@ -459,6 +541,9 @@ func pick_forage_around(first: Vector2i) -> Dictionary:
 		if not got.has(res["item"]):
 			order.append(res["item"])
 		got[res["item"]] = int(got.get(res["item"], 0)) + int(res["count"])
+		if patch_left.has(t):   # part of a patch didn't fit
+			full = true
+			break
 	if order.is_empty():
 		if full:
 			g.tell(content.text("msg_backpack_full"))
@@ -477,9 +562,11 @@ func pick_forage(t: Vector2i, quiet: bool = false) -> Dictionary:
 	var magic := magic_at(t) != ""
 	var id := magic_at(t) if magic else str(spots[t])
 	var item: String = content.row("forage", id)["item"]
-	var n := 1
+	var patch: bool = not magic and content.row("forage", id).has("patch")
+	var there := 1 if magic else count_at(t, today)
+	var n := there
 	if not magic and _roll_double(t):
-		n = 2
+		n += 1
 	g.crafting.hold_ideas(true)
 	var left := g.backpack.add(item, n)
 	g.crafting.hold_ideas(false)
@@ -489,9 +576,16 @@ func pick_forage(t: Vector2i, quiet: bool = false) -> Dictionary:
 		return {"ok": false, "reason": "full"}
 	if magic:
 		mark_picked(t, today)
+	elif patch and left > 0:
+		patch_left[t] = [mini(left, there), grown_day(t, today)]   # a full pack leaves the rest in the ground
+		changed.emit()
 	else:
 		take_ground(t, today)
-	_after_pick(item, n - left, magic, quiet)
+	_after_pick(item, n - left, magic, quiet or patch)
+	if patch:
+		patch_picked.emit(t, n - left)
+		if not quiet:
+			g.tell(content.text("msg_picked_patch_full" if left > 0 else "msg_picked_patch", {"n": n - left}))
 	return {"ok": true, "item": item, "count": n - left}
 
 
@@ -506,7 +600,8 @@ func _roll_double(t: Vector2i) -> bool:
 
 func _after_pick(item: String, got: int, magic: bool, quiet: bool = false) -> void:
 	var name := content.item_name(item).to_lower()
-	g.took_up()
+	if not content.row("forage", item).has("patch"):
+		g.took_up()   # a patch's come up one by one, each with its own sound
 	if quiet:
 		pass
 	elif magic:
@@ -635,10 +730,29 @@ func compass_trembling() -> bool:
 	return _magic_within(tuning.num("magic.compass_tremble_tiles"), "lodestone_sliver")
 
 
+## The first patch met on a morning after rain, by the ranger's own trail, is
+## worth a line, once a day.
+func _watch_rain_patches() -> void:
+	var today := g.clock.absolute_day()
+	if _rain_noted == today or not wet_days.has(today - 1):
+		return
+	var at := g.place.park_pos()
+	var near := tuning.num("forage.rain_note_tiles")
+	var reach := ceili(near)
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var t := g.place.park_tile() + Vector2i(dx, dy)
+			if spots.has(t) and at.distance_to(Vector2(t)) <= near and rain_patch_on(t, today) and forage_showing(t):
+				_rain_noted = today
+				g.tell(content.text("msg_rain_patch"))
+				return
+
+
 ## The compass trembling, and the Seeker's sense, each said once on coming near.
 func _watch_magic() -> void:
 	if g.place.in_building():
 		return
+	_watch_rain_patches()
 	var tremble := compass_trembling()
 	if tremble and not _trembling:
 		g.tell(content.text("msg_compass_trembles"))

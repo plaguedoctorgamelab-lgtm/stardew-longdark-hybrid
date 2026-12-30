@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 12
+const VERSION := 13
 const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
 const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
@@ -51,6 +51,8 @@ const ID_PLACES: Array[Array] = [
 	["item", "structures.shelves.*.*", "item"],
 	["item", "home.pantry.*", "item"],
 	["item", "home_life.shelters.*.pantry.*", "item"],
+	["item", "home.trunks.*.*", "item"],
+	["item", "home_life.shelters.*.trunks.*.*", "item"],
 	["item", "home.wall", ""],
 	["item", "home.floor", ""],
 	["item", "park.crates.*.*", "item"],
@@ -305,7 +307,7 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 
 
 ## The parts the upgrade steps read.
-const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place"]
+const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place", "forage", "home", "home_life"]
 
 
 ## The upgrade steps (D5): the version a save is at -> what makes it the
@@ -315,7 +317,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -452,6 +454,33 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## Version 13 (29 Dec 2026, Mark's yes to the play notes): what the pet has
+## been told of and brought, mushrooms left in a patch, and trunks that hold
+## things.
+static func _v12_to_v13(d: Dictionary) -> void:
+	d["pet"]["told"] = []
+	d["pet"]["gift_day"] = -1
+	d["pet"]["pictured"] = []
+	d["forage"]["left"] = []
+	d["forage"]["rain"] = []
+	# Two jobs have a new second step (clear the pitches): what is kept by a
+	# step's number moves up one, and a job that's done has it done.
+	for j: Dictionary in d["jobs"]["jobs"]:
+		if not str(j["key"]) in ["open_nose_island", "open_birch_point"]:
+			continue
+		for part: String in ["steps_done", "broken", "counts", "q", "base", "live"]:
+			var moved := {}
+			for key: String in j.get(part, {}):
+				var n := key.get_slice(":", 0)
+				moved[str(int(n) + 1) + key.substr(n.length()) if n.is_valid_int() and int(n) > 0 else key] = j[part][key]
+			j[part] = moved
+		if bool(j["finished"]):
+			j["steps_done"]["1"] = true
+	d["home"]["trunks"] = {}
+	for id: String in d["home_life"]["shelters"]:
+		d["home_life"]["shelters"][id]["trunks"] = {}
 
 
 ## Where the elves' doors stand by the Hollow Giant since version 12.

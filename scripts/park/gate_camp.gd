@@ -484,6 +484,18 @@ func fire_line() -> String:
 	return str(g.content.row("campfire_lines", pick)["text"])
 
 
+## A story from the campers at one of the other campgrounds, or a bit of chat
+## once the stories have all been told today ("" when there's nothing new).
+func camper_story() -> String:
+	var day := s().clock.absolute_day()
+	for kind: String in ["story", "chat"]:
+		var id := _pick_line(kind, day)
+		if id != "":
+			heard[id] = day
+			return str(s().content.row("campfire_lines", id)["text"])
+	return ""
+
+
 func _pick_line(kind: String, day: int) -> String:
 	var rows: Array = s().content.rows("campfire_lines").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == kind)
 	if rows.is_empty():

@@ -1386,6 +1386,11 @@ func register_answers() -> void:
 
 # --- what others ask of this owner (O3c piece c4, D1: no one else writes its fields) ---
 
+## A picture for behind the next notice.
+func set_scene_pic(art: String) -> void:
+	scene_pic = art
+
+
 ## The picture behind the notice has been shown.
 func clear_scene_pic() -> void:
 	scene_pic = ""

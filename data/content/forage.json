@@ -210,9 +210,12 @@
     }
    ],
    "chance": 0.4,
-   "active_share": 0.6,
-   "bake_share": 0.0016,
-   "near_trail_share": 0.0016,
+   "active_share": 0.17,
+   "patch": [3, 5],
+   "tree_tiles": 2,
+   "rain_seasons": ["spring", "summer", "autumn"],
+   "bake_share": 0.0055,
+   "near_trail_share": 0.011,
    "after_weather": [
     "rain",
     "storm"

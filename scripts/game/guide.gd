@@ -192,6 +192,8 @@ func _x_park(s: GameSession, reach: float) -> String:
 		return _t("hint_x_badger")
 	if s.park_work.litter_in_reach().x >= 0:
 		return _t("hint_x_litter")
+	if s.far.in_reach(s.place.park_pos(), reach).get("what", "") == "camp_fire":
+		return _t("hint_x_camp_fire")
 	var gc := s.gate_camp.hint(s.place.park_pos())
 	if gc != "":
 		return gc

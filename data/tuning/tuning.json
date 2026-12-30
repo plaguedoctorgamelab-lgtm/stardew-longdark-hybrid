@@ -721,7 +721,13 @@
     "bush_refruit_days": 4,
     "resin_days": 7,
     "reach_tiles": 1.2,
-    "pick_radius_tiles": 2.5
+    "pick_radius_tiles": 2.5,
+    "_patches": "Play notes of 29 Dec: mushrooms grow in patches at the foot of a tree. patch_seconds: how long the ranger stoops over one; patch_rise_tiles: how far each one comes up. The morning after rain, patches also come up within rain_trail_tiles of trail the ranger dug, this share of the places there (rain_trail_chance); rain_note_tiles: how near the first of the day is met to be worth a line.",
+    "patch_seconds": 1.0,
+    "patch_rise_tiles": 1.0,
+    "rain_trail_tiles": 6,
+    "rain_trail_chance": 0.7,
+    "rain_note_tiles": 5.0
   },
   "magic": {
     "places_per_ingredient": 10,
@@ -1540,6 +1546,30 @@
     "cat_shy_mult": 0.5,
     "cat_night_lantern_add": 1.5,
     "cat_stare_tiles": 12,
+    "_hearts": "Play notes of 29 Dec: from gift_hearts, at most every gift_days days, the dog digs something of dog_gifts up on a walk (gift_chance each second it follows) and the cat brings home a visitor's lost thing, worth cat_gift_money. mark_seconds: how long the mark over the pet stays when it helps.",
+    "full_hearts": 10,
+    "gift_hearts": 5,
+    "gift_days": 4,
+    "gift_chance": 0.02,
+    "dog_gifts": [
+      "feather_crow",
+      "feather_blue_jay",
+      "feather_owl",
+      "lost_button",
+      "odd_sock",
+      "bottle_cap"
+    ],
+    "cat_gifts": [
+      "pet_gift_thing_1",
+      "pet_gift_thing_2",
+      "pet_gift_thing_3",
+      "pet_gift_thing_4"
+    ],
+    "cat_gift_money": [
+      10,
+      25
+    ],
+    "mark_seconds": 4.0,
     "names": {
       "dog": "Biscuit",
       "cat": "Soot"
@@ -1647,6 +1677,8 @@
   },
   "far_sites": {
     "note": "Phase 6b: the far bank's sites (docs/Phase 6b Spec.md). turning_day: the day of each season the Ring of Nine's shadow falls (equinoxes and solstices). shadows: plan points (east, north of the gate) each turning day's shadow points to; shadow_finds: what's found there. teeth_tune: the order the Teeth light in, by stone. lost_off_tiles: how far off a lost visitor sits; lost_tip their thanks.",
+    "_camps": "Play notes of 29 Dec: Nose Island and Birch Point are campgrounds. Tents and the fire keep the Gate Campground's hours; camp_up_from: when campers are up and about.",
+    "camp_up_from": 480,
     "sprite_goods": [
       "starlight_jar",
       "dew_pearl",

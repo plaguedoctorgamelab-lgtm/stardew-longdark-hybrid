@@ -120,7 +120,8 @@
     1
    ],
    "price": 140,
-   "sold": "carpentry"
+   "sold": "carpentry",
+   "holds": 20
   },
   {
    "id": "deco_coat_tree",
@@ -876,6 +877,17 @@
    ],
    "price": 0,
    "_7d": "0.10.9"
+  },
+  {
+   "id": "storage_trunk",
+   "sprite": "furniture_trunk",
+   "place": "floor",
+   "size": [
+    2,
+    1
+   ],
+   "price": 0,
+   "holds": 20
   }
  ]
 }

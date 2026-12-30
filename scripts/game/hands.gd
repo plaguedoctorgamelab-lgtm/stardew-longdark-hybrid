@@ -491,6 +491,9 @@ func _interact_inside() -> void:
 			# The chest stays the ranger's while guests have the bed, so it can
 			# be stocked for them (tracker #57).
 			g.open_storage(content.text("ui_chest"), g.structures.chests[str(f.get("store", g.place.building()))])
+		"trunk":
+			var trunk: Inventory = g.home_life.home_here().trunks[str(f["id"])]
+			g.open_storage(content.text("ui_trunk"), trunk)
 		"stove":
 			if g.structures.stove_lit(g.place.building()):
 				g.open_cooking()

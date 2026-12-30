@@ -464,5 +464,6 @@ func test_a_game_not_here_is_unchanged(t: TestCase) -> void:
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	o["pet"].erase("along")   # version 12, with a place it cut
+	TestCase.before_v13(o)
 	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and nothing else")

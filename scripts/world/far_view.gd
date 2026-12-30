@@ -57,6 +57,13 @@ func _rebuild() -> void:
 	var f := session.far
 	for p: Dictionary in f.props_now():
 		var spr := _sprite(str(p["sprite"]), int(p["frames"]))
+		if p.has("sheet"):   # someone standing: the first picture of a walking sheet
+			spr.hframes = int(p["sheet"][0])
+			spr.vframes = int(p["sheet"][1])
+			spr.offset = Vector2(-spr.texture.get_width() / spr.hframes / 2.0, -spr.texture.get_height() / float(spr.vframes))
+			spr.position = (Vector2(p["pos"]) * TILE).round()
+			_extra.append(spr)
+			continue
 		spr.position = (Vector2(p["pos"]) * TILE).round()
 		# A prop with a set frame (6c: a lamp lit or not) doesn't animate.
 		if p.has("frame"):

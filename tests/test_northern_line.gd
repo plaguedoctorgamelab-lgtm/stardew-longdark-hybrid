@@ -382,6 +382,7 @@ func test_an_older_game_in_the_region_is_shown_its_first_place(t: TestCase) -> v
 	o["home_life"]["shelters"].erase("trapper_shack")
 	o["needs"].erase("fed")   # from version 10
 	o["pet"].erase("along")   # version 12, with a place it cut
+	TestCase.before_v13(o)
 	was["far"].erase("ledge")
 	t.equal(YearSim.first_difference(was, o), "", "and is otherwise unchanged")
 

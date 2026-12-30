@@ -661,6 +661,9 @@ func owned_anywhere(item: String) -> int:
 				n += inv.count(item)
 	for vk: String in ["cart", "canoe", "railcar"]:
 		n += g.regions.storage_of(vk).count(item)
+	for h: Home in [g.home] + g.shelter_homes.values():
+		for id: String in h.trunks:
+			n += (h.trunks[id] as Inventory).count(item)
 	return n
 
 

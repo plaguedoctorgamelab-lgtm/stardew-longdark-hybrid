@@ -20,6 +20,8 @@ var _overlays: Array[Sprite2D] = []   # clothes drawn over the ranger (Phase 4)
 ## sheet (4 rows: down, right, up, left; 32 x 32 frames).
 var vehicle: String = ""
 var _base_texture: Texture2D
+const STOOP_PX := 6
+var _stoop: float = 0.0      # seconds left of a stoop
 var _wave: float = 0.0       # seconds left of a wave (Art Request 37)
 
 
@@ -27,6 +29,12 @@ var _wave: float = 0.0       # seconds left of a wave (Art Request 37)
 func wave(seconds: float = 1.2) -> void:
 	if vehicle == "" and Art.has_picture("ranger_wave"):
 		_wave = seconds
+
+
+## Stoops over something on the ground for a moment. Walking off ends it.
+func stoop(seconds: float) -> void:
+	if motion and vehicle == "":
+		_stoop = seconds
 
 
 ## Shows how the ranger feels for a moment: a picture over the head, and for
@@ -147,10 +155,12 @@ func show_state(pixel_pos: Vector2, facing: int, walking: bool, delta: float) ->
 		_anim = 0.0
 		_still += delta
 	var frame := int(_anim) % 4
-	sprite.region_rect = Rect2(frame * FRAME.x, facing * FRAME.y, FRAME.x, FRAME.y)
+	_stoop = 0.0 if walking else maxf(0.0, _stoop - delta)
+	var down := STOOP_PX if _stoop > 0.0 else 0   # stooped: the body is lower and the legs are folded away
+	sprite.region_rect = Rect2(frame * FRAME.x, facing * FRAME.y, FRAME.x, FRAME.y - down)
 	for o in _overlays:
 		o.region_rect = sprite.region_rect
-	sprite.position.y = -1.0 if bob_up() else 0.0
+	sprite.position.y = float(down) if down > 0 else (-1.0 if bob_up() else 0.0)
 
 
 ## Whether the idle bob has the ranger risen a pixel just now.

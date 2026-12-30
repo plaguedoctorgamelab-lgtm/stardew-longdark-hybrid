@@ -94,6 +94,9 @@ func stores_in_reach() -> Array[Inventory]:
 		out.append(bench_boxes[g.place.building()])
 	if g.structures.shelves.has(g.place.building()):
 		out.append(g.structures.shelves[g.place.building()])
+	if g.place.building() == Home.STATION or g.shelter_homes.has(g.place.building()):
+		for trunk: Inventory in g.home_life.home_here().trunks.values():
+			out.append(trunk)
 	# More Food: the station's pantry, wherever the ranger stands inside.
 	if g.place.building() == Home.STATION:
 		out.append(g.home.pantry)

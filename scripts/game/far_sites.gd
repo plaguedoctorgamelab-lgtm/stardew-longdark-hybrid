@@ -146,6 +146,12 @@ func atom(arg: String) -> bool:
 			return fact(rest) > 0
 		"deal":
 			return deal == rest
+		"campers":
+			return campers(rest, today()) > 0
+		"campers_up":
+			return campers(rest, today()) > 0 and g.clock.minute >= tuning.integer("far_sites.camp_up_from") and not g.gate_camp.quiet()
+		"camp_fire":
+			return camp_fire_lit(rest)
 		"shown":
 			return str(g.creatures.choice.get(rest, "")) in ["hint", "public"]
 	return false
@@ -176,11 +182,52 @@ func props_now() -> Array:
 			if str(p.get("glow", "")) != "" and g.creatures.aurora_now():
 				art = str(p["glow"])
 			out.append({"sprite": art, "pos": pos, "frames": frames, "fps": float(p.get("fps", 2.0)), "site": str(r["id"])})
+			if p.has("sheet"):
+				out[-1]["sheet"] = p["sheet"]
 	# Phase 6c: journal pages' glints, the signal lamp, door lanterns, the heron, Bigfoot.
 	if g.year != null:
 		out.append_array(g.year.props())
 	if g.regions != null:
 		out.append_array(g.regions.props())
+	return out
+
+
+# --- the two campgrounds (Mark, 29 Dec) -------------------------------------------------------
+
+## How many parties camp at a site on a day: none while it's shut, in winter,
+## or on a day nobody came.
+func campers(site: String, day: int) -> int:
+	var r := row(site)
+	if not r.has("camp"):
+		return 0
+	var camp: Dictionary = r["camp"]
+	return earn_for(r, day, camp) / int(content.row("income_sources", str(camp["source"]))["price"])
+
+
+## The campers light their fire of an evening, until quiet hours, unless it's wet.
+func camp_fire_lit(site: String) -> bool:
+	var g := s()
+	return campers(site, today()) > 0 and g.gate_camp.evening() and not (tuning.value("weather.wet") as Array).has(g.current_weather())
+
+
+func camp_fire_pos(site: String) -> Vector2:
+	return _prop_pos(site, {"at": row(site)["camp"]["fire"]}, spot(site))
+
+
+## The site whose campers' fire is lit within r of p, or "".
+func camp_fire_near(p: Vector2, r: float) -> String:
+	for rr: Dictionary in _rows:
+		if rr.has("camp") and p.distance_to(camp_fire_pos(str(rr["id"]))) <= r and camp_fire_lit(str(rr["id"])):
+			return str(rr["id"])
+	return ""
+
+
+## The campgrounds' light at night: [Vector2 tile, radius in tiles, strength].
+func glows() -> Array:
+	var out := []
+	for r: Dictionary in _rows:
+		if r.has("camp") and camp_fire_lit(str(r["id"])):
+			out.append([camp_fire_pos(str(r["id"])) + Vector2(0, -0.4), tuning.num("gate_camp.glow_fire_tiles"), 1.0])
 	return out
 
 
@@ -461,6 +508,9 @@ func in_reach(pos: Vector2, reach: float) -> Dictionary:
 			"nose_island":
 				if pos.distance_to(c + Vector2(0, -0.5)) <= r + 1.5:
 					return {"what": "cave", "site": id}
+	var fire := camp_fire_near(pos, r)
+	if fire != "":
+		return {"what": "camp_fire", "site": fire}
 	# The elf post's boxes at the shelters.
 	if g.creatures.settled("elves"):
 		for sh: String in post_shelters():
@@ -523,6 +573,9 @@ func interact(pos: Vector2, reach: float) -> bool:
 			_lighthouse()
 		"cave":
 			g.year.cave()
+		"camp_fire":
+			var told := g.gate_camp.camper_story()
+			g.tell(told if told != "" else _t("far_camp_nothing"))
 		"telescope":
 			_telescope()
 	return true
@@ -1147,23 +1200,24 @@ func morning() -> void:
 	var total := 0
 	var parts: PackedStringArray = []
 	for r: Dictionary in _rows:
-		var e: Variant = r.get("earn")
-		if e == null:
+		var here := 0
+		for e: Variant in [r.get("earn"), r.get("camp")]:
+			if e == null:
+				continue
+			var amount := earn_for(r, today() - 1, e)
+			here += amount
+			g.park.money.earn(g.park.today(), str((e as Dictionary)["source"]), amount)
+		if here <= 0:
 			continue
-		var amount := earn_for(r, today() - 1)
-		if amount <= 0:
-			continue
-		total += amount
-		parts.append("%s %s" % [_t(str(r["name"])), content.coins(amount)])
-		g.park.money.earn(g.park.today(), str((e as Dictionary)["source"]), amount)
+		total += here
+		parts.append("%s %s" % [_t(str(r["name"])), content.coins(here)])
 	if total > 0:
 		g.tell(_t("far_earned", {"money": total, "list": ", ".join(parts)}))
 
 
-## What a site (or a new piece) earned on a day.
-func earn_for(r: Dictionary, day: int) -> int:
+## What a site (or a new piece) earned on a day, by its "earn" or its "camp".
+func earn_for(r: Dictionary, day: int, e: Dictionary = r["earn"]) -> int:
 	var g := s()
-	var e: Dictionary = r["earn"]
 	if bool(r.get("piece", false)):
 		if not g.jobs.unlocks.has(str(r.get("needs_unlock", ""))):
 			return 0
@@ -1190,7 +1244,7 @@ func earn_for(r: Dictionary, day: int) -> int:
 	if e.has("shows") and not s().conditions.test(str(e["shows"])):
 		return 0
 	var n: Array = e["n"]
-	var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]), day])) % (int(n[1]) - int(n[0]) + 1)
+	var parties := int(n[0]) + absi(hash("%d:%s:%d" % [g.seed_value, str(r["id"]) + ("" if e == r["earn"] else ":camp"), day])) % (int(n[1]) - int(n[0]) + 1)
 	var price := int(e.get("price", 0))
 	if price <= 0:
 		price = int(content.row("income_sources", str(e["source"]))["price"])

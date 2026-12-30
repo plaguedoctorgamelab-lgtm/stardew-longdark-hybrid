@@ -162,6 +162,14 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.96 (29 December 2026): mushroom patches, a fonder pet, two campgrounds and a trunk
+
+- **Mushrooms grow in patches.** Three to five at the foot of a tree, pale caps with a dark edge, never hidden behind another tree. One press picks the patch: the ranger stoops and they come up one by one. Fewer places than before, about as many mushrooms. The morning after rain, patches come up beside trail you dug.
+- **The pet tells you when it helps.** A line the first time in each way, then a mark over its head. From five hearts the dog digs things up on a walk and the cat brings home what visitors lost. At ten hearts there is a picture (a stand-in for now). Rain fills the bowl.
+- **Nose Island and Birch Point are campgrounds.** Clear the pitches as part of opening them. On days campers come there are tents, people about, and a fire of an evening to warm at, cook on and hear a story by. They pay a little. The cave, the beach and the skating are as they were. A game with them open already has the campgrounds at once.
+- **A storage trunk.** Made at the workbench, known from the start: set it down in the station or a shelter and it holds 20 kinds of thing. The Old trunk from the carpentry holds things too.
+- Saves are version 13. Every game since 0.11.57 opens.
+
 ### 0.11.95 (29 December 2026): Mark's play notes, and two places cut
 
 - **A trail that joins up says so.** Dig, clear or board the last gap and a chime plays: "Your trail joins up with the next stretch", or the name of the place it now reaches.

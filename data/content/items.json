@@ -3790,6 +3790,13 @@
    "stack": 20,
    "icon": "item_peat",
    "_rs": "0.11.94"
+  },
+  {
+   "id": "storage_trunk",
+   "name": "item_storage_trunk",
+   "kind": "furniture",
+   "stack": 1,
+   "icon": "furniture_trunk"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

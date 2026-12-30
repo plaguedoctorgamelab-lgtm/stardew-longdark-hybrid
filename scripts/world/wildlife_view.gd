@@ -124,9 +124,28 @@ static func dress_pet(spr: Sprite2D, p: Pet, shown: bool, time: float) -> void:
 	spr.position = (p.pos * TILE).round()
 
 
+## The mark over the pet when it helps, after the first time was told.
+const PET_MARKS := {"dog_sniff": "emote_alarm", "dog_lost": "emote_question", "dog_gift": "emote_happy",
+	"cat_stare": "emote_dots", "cat_shy": "emote_heart", "cat_night": "emote_idea"}
+var _pet_mark: Sprite2D
+
+
+func _draw_pet_mark() -> void:
+	var p := session.pet
+	if _pet_mark == null:
+		_pet_mark = Sprite2D.new()
+		_pet_mark.offset = Vector2(0, -24)
+		_pet.get_parent().add_child(_pet_mark)
+	_pet_mark.visible = _pet.visible and p.mark != ""
+	if _pet_mark.visible:
+		_pet_mark.texture = Art.texture(PET_MARKS[p.mark])
+		_pet_mark.position = _pet.position + Vector2(0, 1)
+
+
 func _draw_pet(outside: bool) -> void:
 	var p := session.pet
 	dress_pet(_pet, p, outside and not p.in_town(), _time)
+	_draw_pet_mark()
 	_bowl.visible = outside and p.has_pet()
 	if not p.has_pet():
 		return

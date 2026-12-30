@@ -1359,6 +1359,11 @@
     },
     {
      "kind": "repair",
+     "label": "js_pitches_birch_point",
+     "spot": "birch_point_pitches"
+    },
+    {
+     "kind": "repair",
      "label": "js_repair_birch_point",
      "spot": "birch_float"
     },
@@ -1922,6 +1927,11 @@
      "kind": "map",
      "label": "js_map_nose_island",
      "site": "nose_island"
+    },
+    {
+     "kind": "repair",
+     "label": "js_pitches_nose_island",
+     "spot": "nose_island_pitches"
     },
     {
      "kind": "sign",

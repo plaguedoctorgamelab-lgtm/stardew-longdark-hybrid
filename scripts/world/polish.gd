@@ -12,6 +12,7 @@ var session: GameSession
 var view: WorldView
 var _chips: Array = []      # {"pos": Vector2, "vel": Vector2, "life": float, "color": Color}
 var _ghosts: Array = []     # {"sprite": Sprite2D, "steps": Array[Vector2], "t": float, "i": int, "restore": Vector2i}
+var _patches: Array = []    # {"sprite": Sprite2D, "tile": Vector2i, "left": int, "wait": float}: a patch being gathered
 var _overlay: Texture2D
 var _drift: float = 0.0
 
@@ -21,6 +22,7 @@ func setup(s: GameSession, v: WorldView) -> void:
 	view = v
 	z_index = 40
 	session.tool_landed.connect(_on_tool_landed)
+	session.forage.patch_picked.connect(_on_patch_picked)
 
 
 func _look(key: String) -> Variant:
@@ -46,6 +48,45 @@ func _on_tool_landed(tool: String, t: Vector2i, kind: String) -> void:
 		_fall(t, away)
 	elif kind in ["tree", "brush", "trunk"]:
 		_jolt(t, away)
+
+
+## A patch of mushrooms was picked (they're in the pack already): they come up
+## out of the ground one after another, each with its sound.
+func _on_patch_picked(t: Vector2i, n: int) -> void:
+	var spr := _picture("obj_mushroom_patch_%d" % clampi(n, 1, Forage.PATCH_PICTURES), Vector2(t) * TILE + Vector2(TILE / 2.0, TILE))
+	_patches.append({"sprite": spr, "tile": t, "left": n, "wait": 0.0, "each": session.tuning.num("forage.patch_seconds") / float(n)})
+
+
+func _picture(art: String, at: Vector2) -> Sprite2D:
+	var spr := Sprite2D.new()
+	spr.centered = false
+	spr.texture = Art.texture(art)
+	spr.position = at
+	spr.offset = Vector2(-spr.texture.get_width() / 2.0, -spr.texture.get_height())
+	view.sort_root.add_child(spr)
+	return spr
+
+
+func _gather(delta: float) -> void:
+	for p: Dictionary in _patches.duplicate():
+		p["wait"] = float(p["wait"]) - delta
+		if float(p["wait"]) > 0.0:
+			continue
+		p["wait"] = float(p["wait"]) + float(p["each"])
+		p["left"] = int(p["left"]) - 1
+		session.took_up()
+		var spr: Sprite2D = p["sprite"]
+		if Settings.flag("motion"):
+			var up := _picture("obj_mushroom_patch_1", spr.position)
+			var steps: Array = []
+			for i in range(1, int(session.tuning.num("forage.patch_rise_tiles") * TILE) + 1, 2):
+				steps.append(Vector2(0, -i))
+			_ghosts.append({"sprite": up, "base": up.position, "steps": steps, "fade": true, "t": 0.0, "i": 0, "restore": Vector2i(-99999, -99999)})
+		if int(p["left"]) <= 0:
+			spr.queue_free()
+			_patches.erase(p)
+		else:
+			spr.texture = Art.texture("obj_mushroom_patch_%d" % mini(int(p["left"]), Forage.PATCH_PICTURES))
 
 
 ## The object's picture over its tile, as drawn there by the world view.
@@ -100,6 +141,7 @@ func _ghost_of_tree(t: Vector2i) -> Sprite2D:
 
 
 func _process(delta: float) -> void:
+	_gather(delta)
 	var step := float(_look("ghost_step_seconds"))
 	for g: Dictionary in _ghosts.duplicate():
 		g["t"] = float(g["t"]) + delta
