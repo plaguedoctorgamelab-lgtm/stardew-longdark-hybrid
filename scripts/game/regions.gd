@@ -476,11 +476,10 @@ func interact(pos: Vector2, reach: float) -> bool:
 			_watch_the_lick()
 			return true
 		if id == "sap_camp":
-			for k in MAPLES:
-				var mid := "sap_maple_%d" % k
-				if g.jobs.spots_done.has(mid) and pos.distance_to(g.jobs.spot_pos(mid)) <= reach + 0.6:
-					_take_sap(mid)
-					return true
+			var maple := tapped_maple(pos, reach)
+			if maple != "":
+				_take_sap(maple)
+				return true
 			if g.jobs.spots_done.has("sap_shack") and pos.distance_to(g.jobs.spot_pos("sap_shack")) <= reach + 1.5:
 				_boil()
 				return true
@@ -966,7 +965,8 @@ func _sit_in_hide() -> void:
 
 ## The new site whose notice post X reads here, or "". The nearer of the
 ## post and a stone takes the press (tracker #156), and the nearer of the
-## post and a site still to map or ready to declare open (#197).
+## post and a site still to map or ready to declare open (#197). The same goes
+## for a thing to work with X: the shed's pallet and a maple stand by posts.
 func notice_for_x(pos: Vector2, reach: float) -> String:
 	var bare := s().hands.bare_site_in_reach(reach)
 	for r: Dictionary in _rows:
@@ -979,7 +979,30 @@ func notice_for_x(pos: Vector2, reach: float) -> String:
 		var stone := hum_stone_for_x(pos, reach) if id == "hum_stones" else -1
 		if stone >= 0 and pos.distance_to(_hum_pos(id, stone)) <= nd:
 			continue
+		if _work_nearer(pos, reach, nd):
+			continue
 		return id
+	return ""
+
+
+## Whether something X works is in reach and nearer than `d`: a job's spot, or
+## a tapped maple.
+func _work_nearer(pos: Vector2, reach: float, d: float) -> bool:
+	var j := s().jobs
+	var spot_id := j.spot_in_reach("x", pos, reach)
+	if spot_id != "" and pos.distance_to(j.spot_pos(spot_id)) <= d:
+		return true
+	var maple := tapped_maple(pos, reach)
+	return maple != "" and pos.distance_to(j.spot_pos(maple)) <= d
+
+
+## The tapped maple in reach, or "".
+func tapped_maple(pos: Vector2, reach: float) -> String:
+	var j := s().jobs
+	for k in MAPLES:
+		var mid := "sap_maple_%d" % k
+		if j.spots_done.has(mid) and pos.distance_to(j.spot_pos(mid)) <= reach + 0.6:
+			return mid
 	return ""
 
 

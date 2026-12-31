@@ -132,8 +132,8 @@ func _drive_to(at: Vector2, spot: String) -> bool:
 	var stuck := 0
 	bot.act("by rail to " + spot)
 	while not s.vehicles.railcar_near(at):
-		if not bot.ok():
-			return false
+		if not bot.ok() or s.place.riding != "railcar":
+			return false   # it fell asleep at the lever, and woke somewhere else
 		var was := bot.pos().x
 		bot.d.step(Vector2(signf(at.x - was), 0), bot.DT)
 		bot.after_frame()
@@ -176,6 +176,21 @@ func _by_rail(k: String, i: int, spot: String) -> bool:
 func _furnish(k: String, i: int, id: String) -> bool:
 	if s.jobs.spot_open("siding_crate"):
 		return _x_at(k, i, s.jobs.spot_pos("siding_crate")) if bot.space() == "park" else bot.go("park", s.jobs.spot_pos("siding_crate"), 1.5, k)
+	# What didn't fit in the pack is on the ground by the crate.
+	for t: Vector2i in s.ground.piles:
+		var pile: Inventory = s.ground.piles[t]
+		if not pile.slots.any(func(x: Dictionary) -> bool: return s.content.has("furniture", str(x.get("item", "")))) or Vector2(t).distance_to(s.jobs.spot_pos("siding_crate")) > 6.0:
+			continue
+		if not bot.go("park", Vector2(t) + Vector2(0.5, 0.5), 0.8, "what lies by the crate"):
+			return false
+		bot.hold_nothing()
+		bot.x("the pile")
+		_make_room()
+		for x: Dictionary in pile.slots.duplicate(true):
+			if s.content.has("furniture", str(x.get("item", ""))):
+				bot.d.take(str(x["item"]))
+		bot.d.close_all()
+		break
 	var home: Home = s.shelter_homes[id]
 	var lay: InteriorLayout = s.interiors[id]
 	for slot in s.backpack.size():
@@ -252,11 +267,9 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 			if s.current_weather() != "clear" or s.creatures.is_full_moon_day() or s.regions.tarn_night == today:
 				not_today[k] = today
 				return true
-			if s.clock.minute < 18 * 60:
-				if not _to_furniture(bot.home(), s.interiors[bot.home()].find("bed")):
-					return false
-				bot.wait_until(18 * 60)
 			var shore: Vector2 = s.regions.spot(site) + Vector2(0.0, -1.5)
+			if not _rest_until_time_for(shore):
+				return false
 			if not bot.go_near("park", shore, k):
 				return false
 			bot.wait_until(21 * 60 + 5)
@@ -271,6 +284,8 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 			if not s.far.hikers_late():
 				if not _x_at(k, i, s.jobs.spot_pos("register_box")):
 					return false
+				if not s.far.lost.is_empty() and not s.far.hikers_late():
+					not_today[k] = today   # somebody else is lost first, it says
 			if s.far.hikers_late():
 				var about := s.far.lost_hint()
 				# Seen from a little way off, as on the screen; then up to them.
@@ -284,6 +299,8 @@ func _settle(k: String, i: int, stp: Dictionary) -> bool:
 					face(at)
 					bot.x("walk them home")
 					bot.d.close_all()
+				elif bot.late():
+					not_today[k] = today   # too dark to go on looking: tomorrow
 		"trapper_shack":
 			for n in 6:
 				if _done(k, i):
@@ -387,13 +404,25 @@ func _search(center: Vector2, radius: float, why: String, found: Callable) -> bo
 	return true
 
 
+## The day of a night's work is spent in the warm, till it's time to set off.
+func _rest_until_time_for(target: Vector2) -> bool:
+	bot.night_work = true
+	var home := bot.home()
+	var leave := bot.leave_for(target, 21 * 60)
+	if s.clock.minute < leave and bot.space() != "inside:" + home and bot.pos().distance_to(target) < 60.0 and bot.space() == "park":
+		return true   # close by already
+	if s.clock.minute < leave:
+		if not _to_furniture(home, s.interiors[home].find("bed")):
+			return false
+		bot.wait_until(bot.leave_for(target, 21 * 60))
+	return true
+
+
 ## River and Swamp's night place: there by nine, then up to each light in turn.
 func _follow_lights(k: String) -> bool:
 	var today := s.clock.absolute_day()
-	if s.clock.minute < 17 * 60:
-		if not _to_furniture(bot.home(), s.interiors[bot.home()].find("bed")):
-			return false
-		bot.wait_until(17 * 60)
+	if not _rest_until_time_for(s.sites.site_door("lantern_hummock")):
+		return false
 	if not bot.go_near("park", s.sites.site_door("lantern_hummock"), k):
 		return false
 	bot.wait_until(21 * 60 + 5)
@@ -653,11 +682,18 @@ func _sign(k: String, i: int, stp: Dictionary) -> bool:
 		return _place(k, i, {"thing": "trail_sign", "r": stp.get("r", 2)})
 	var lm := str(s.content.row("sites", str(stp["site"]))["landmark"])
 	if not s.backpack.has("trail_sign") and not _fetch("trail_sign", 1):
-		return bot.fail("%s step %d: no trail sign to put up" % [k, i])
+		if bot.ok() and not bot.tomorrow:
+			bot.act("no trail sign yet: one is ordered")
+			not_today[k] = s.clock.absolute_day()
+		return false
 	var center := s.sites.site_pos(str(stp["site"]))
 	var r := maxf(1.5, s.tuning.num("sites.sign_distance_tiles") - 1.5)
 	if not bot.go("park", center, r, k) and not bot.ok():
 		return false
+	# A sign wants trail, or the ground beside it: the nearest such to the site.
+	var by := _sign_ground(center)
+	if by.x >= 0:
+		bot.go("park", Vector2(by) + Vector2(0.5, 0.5), 0.6, k)
 	bot.hold("trail_sign")
 	# It didn't take there last time: nearer the site, on each side in turn.
 	var ways: Array[Vector2i] = [Vector2i.ZERO]
@@ -675,6 +711,18 @@ func _sign(k: String, i: int, stp: Dictionary) -> bool:
 		if _done(k, i) or not s.backpack.has("trail_sign"):
 			break
 	return true
+
+
+func _sign_ground(center: Vector2) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var r := int(s.tuning.num("sites.sign_distance_tiles")) - 2
+	for dy in range(-r, r + 1):
+		for dx in range(-r, r + 1):
+			var t := Vector2i(center) + Vector2i(dx, dy)
+			if (best.x < 0 or center.distance_to(Vector2(t)) < center.distance_to(Vector2(best))) and center.distance_to(Vector2(t)) <= r \
+					and s.signs.near_trail(t) and s.signs.place_problem(t, "trail_sign") == "":
+				best = t
+	return best
 
 
 ## Walk to a spot and press X on it until the step is done.
@@ -711,6 +759,8 @@ func _x_indoors(k: String, i: int, row: Dictionary) -> bool:
 				break
 			bot.d.step(Vector2.UP)
 		bot.x("the %s for %s" % [row["furniture"], k])
+		if str(bot.d.pending_choice.get("kind", "")).begins_with("rg_radio"):
+			bot.d.choose("listen")   # a tower's radio asks what for first
 		bot.d.close_all()
 		return true
 	return bot.fail("no %s in %s for %s" % [row["furniture"], where, k])
@@ -1278,6 +1328,20 @@ func _take_from_station(item: String, n: int) -> bool:
 
 ## A full pack, with a shelf or chest open: put away what's only being
 ## carried about (postcards, forage and armfuls of sticks), as a player does.
+## A pack nearly full: what isn't needed goes in the chest of the building it
+## woke in.
+func tidy_pack() -> void:
+	var here := s.place.building()
+	if here == "" or s.backpack.slots.count({}) >= 5:
+		return
+	for row: Dictionary in (s.interiors[here] as InteriorLayout).furniture:
+		if str(row["kind"]) == "chest" and str(row.get("store", here)) == here and _to_furniture(here, row):
+			bot.x("open the chest")
+			_make_room()
+			bot.d.close_all()
+			return
+
+
 func _make_room() -> bool:
 	var put := 0
 	for i in s.backpack.size():

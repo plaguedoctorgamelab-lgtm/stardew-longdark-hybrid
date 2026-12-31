@@ -100,14 +100,29 @@ func _trail_steps_from(a: Vector2i) -> Dictionary:
 	return steps
 
 
-## The trail tile under or right beside the ranger, or (-1, -1).
-func _trail_start() -> Vector2i:
+## The trail tiles a walk can start from, the nearest first: the one under or
+## right beside the ranger, or, at a place the map brings the ranger to, every
+## one the place could be joined by. One of them may be a cut-off scrap.
+func _trail_starts() -> Array[Vector2i]:
 	var grounds: Array = tuning.value("sites.reach_grounds")
 	var here := g.place.park_tile()
 	for d: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 		if grounds.has(world.ground_at(here + d)) and not world.is_solid(here + d):
-			return here + d
-	return Vector2i(-1, -1)
+			return [here + d]
+	var out: Array[Vector2i] = []
+	var r := tuning.integer("sites.spot_reach_tiles")
+	var places := travel_places()
+	for id: String in places:
+		var door := Vector2i(places[id])
+		if Vector2(here).distance_to(Vector2(door)) > r:
+			continue
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var t := door + Vector2i(dx, dy)
+				if Vector2(t).distance_to(Vector2(door)) <= r and grounds.has(world.ground_at(t)) and not world.is_solid(t):
+					out.append(t)
+	out.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.distance_squared_to(here) < b.distance_squared_to(here))
+	return out
 
 
 func travel_minutes_per_tile() -> float:
@@ -122,10 +137,23 @@ func travel_options() -> Array:
 	var out := []
 	if g.place.in_building() or g.place.in_town() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
 		return out
-	var start := _trail_start()
-	if start.x < 0:
-		return out
-	var steps := _trail_steps_from(start)
+	var walked := {}
+	for start in _trail_starts():
+		if walked.has(start):
+			continue
+		var steps := _trail_steps_from(start)
+		walked.merge(steps)
+		out = _joined_by(steps)
+		if not out.is_empty():
+			break
+	out = g.sites._travel_short_list(out)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
+	return out
+
+
+## The places those steps of trail come to: [{id, label, minutes}].
+func _joined_by(steps: Dictionary) -> Array:
+	var out := []
 	var places := travel_places()
 	for id: String in places:
 		if g.place.park_pos().distance_to(places[id]) <= tuning.num("travel.arrive_radius_tiles"):
@@ -144,8 +172,6 @@ func travel_options() -> Array:
 			continue
 		var minutes := roundi(best * travel_minutes_per_tile())
 		out.append({"id": id, "label": content.text("ui_travel_to", {"name": travel_name(id), "time": content.text("ui_hours_minutes", {"h": minutes / 60, "m": minutes % 60})}), "minutes": minutes})
-	out = g.sites._travel_short_list(out)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["minutes"]) < int(b["minutes"]))
 	return out
 
 

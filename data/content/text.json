@@ -3397,6 +3397,10 @@
    "text": "X: read the notice"
   },
   {
+   "id": "hint_x_maple",
+   "text": "X: look in the sap bucket"
+  },
+  {
    "id": "hint_x_note_board",
    "text": "X: read the note board",
    "placeholder": true

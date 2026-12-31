@@ -210,6 +210,12 @@ func craft(recipe: String) -> bool:
 	return s.crafting.craft(recipe)
 
 
+## The map: walk the trail to a place in one go.
+func travel(id: String) -> bool:
+	_count("travel_to")
+	return s.travel.travel_to(id)
+
+
 ## The carving card: the park's name.
 func carve(name: String) -> String:
 	naming = false

@@ -134,6 +134,8 @@ func bed_late() -> bool:
 ## Fails the run with a reason and writes the dump.
 var working := false     # on a job's step, which winter's shut trails may put off
 var snow_shut := false   # that step's way was shut by the snow
+var night_work := false  # that step is done at night: the late start is meant
+var tomorrow := false    # that step's walk was too long to begin so late in the day
 
 
 var side_job := false    # on a job the main way doesn't wait for
@@ -143,6 +145,8 @@ var gave_up := ""        # why that job was left
 func fail(reason: String) -> bool:
 	if failed != "":
 		return false
+	if tomorrow and working:
+		return false   # nothing is wrong: it's only late
 	# A small job it has no way to do is left alone; being stuck never is.
 	if side_job and not ["stuck", "replanned", "walk to", "no way"].any(func(w: String) -> bool: return reason.begins_with(w)):
 		gave_up = reason
@@ -410,6 +414,29 @@ func estimate(path: Array[Vector2i]) -> float:
 	return t
 
 
+## A long way: the map's trail travel, if it's quicker than walking there.
+func _by_map(target: Vector2, path: Array[Vector2i], why: String) -> bool:
+	if s.place.riding != "" or too_cold():
+		return false
+	var best := ""
+	var quickest := estimate(path) * game_minutes_per_second() * 0.9
+	var places := s.travel.travel_places()
+	for o: Dictionary in s.travel.travel_options():
+		var there: Vector2 = places[o["id"]]
+		var took := float(o["minutes"]) + there.distance_to(target) * s.travel.travel_minutes_per_tile() * 1.8
+		if took < quickest:
+			quickest = took
+			best = str(o["id"])
+	if best == "" or (working and not to_bed and not night_work and s.clock.minute >= 17 * 60 and s.clock.minute + quickest > 24 * 60):
+		return false
+	var was := pos()
+	act("the map: the trail to %s, for %s" % [best, why])
+	var went := d.travel(best)
+	after_frame()
+	d.close_all()
+	return went and space() == "park" and pos().distance_to(target) < was.distance_to(target)
+
+
 # --- the verbs ------------------------------------------------------------------
 
 ## Walks to a standable tile within reach of target in the current place.
@@ -430,6 +457,14 @@ func walk_to(target: Vector2, reach: float = 1.0, why: String = "") -> bool:
 			act("no way to %s in the snow %s: leaving it" % [target, why])
 			return false
 		return fail("no way from %s %s to %s (reach %.1f) %s" % [here_space, tile(), target, reach, why])
+	if here_space == "park" and path.size() > 150 and _by_map(target, path, why):
+		return walk_to(target, reach, why)
+	# Nobody sets off in the evening on a walk that ends after midnight.
+	if working and not to_bed and not night_work and here_space == "park" and s.clock.minute >= 17 * 60 and path.size() > 40 \
+			and s.clock.minute + estimate(path) * game_minutes_per_second() * 1.2 > 24 * 60:
+		tomorrow = true
+		act("too late to set off (%d tiles) %s: tomorrow" % [path.size(), why])
+		return false
 	act("walk %s -> %s (%d tiles) %s" % [tile(), path[-1], path.size(), why])
 	var budget := maxf(20.0, estimate(path) * 3.0)
 	var spent := 0.0
@@ -704,6 +739,13 @@ func idle(seconds: float = 1.0) -> void:
 
 
 ## Stand still until a game time today (or the next day if it's passed).
+## When to leave where it is to be at `target` by `minute`, with an hour to spare.
+func leave_for(target: Vector2, minute: int) -> int:
+	var from := s.place.park_pos() if space() == "park" else s.door_front(home())
+	var tiles := from.distance_to(target) * 1.5
+	return clampi(minute - 60 - int(tiles * s.travel.travel_minutes_per_tile() * 1.4), 7 * 60, minute)
+
+
 func wait_until(minute: int) -> void:
 	act("wait until %02d:%02d" % [minute / 60, minute % 60])
 	var day := s.clock.absolute_day()

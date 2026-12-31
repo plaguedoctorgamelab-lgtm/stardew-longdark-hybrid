@@ -53,6 +53,8 @@ var waits: Array[String] = []
 var sessions := 0        # quit-and-continue count (short evenings)
 var real_seconds := 0.0
 var by_canoe := false     # Skull Lake South straight after the Northern Line, down the river
+var years := 0            # play on to the end of this year's winter (0: stop at the goals), and note when each place opens
+var site_day := {}        # site -> day opened
 var stop_site := ""       # stop once this place is found (the canoe's trip)
 var stop_job := ""        # stop once this job is done (the smoke test's first morning)
 
@@ -137,7 +139,10 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 	var reached := 0
 	var session_start := real_seconds
 	var session_day := s.clock.absolute_day()
-	while bot.ok() and s.clock.absolute_day() - start_day < max_days:
+	while bot.ok() and s.clock.absolute_day() - start_day < max_days and not (years > 0 and (s.clock.year > years or (s.clock.year > 1 and reached >= goals_wanted))):
+		for site: String in s.sites.sites_open:
+			if not site_day.has(site):
+				site_day[site] = s.clock.absolute_day()
 		for g: Dictionary in GOALS.slice(0, goals_wanted):
 			if not goal_day.has(g["id"]) and goal_reached(g):
 				goal_day[g["id"]] = s.clock.absolute_day()
@@ -145,12 +150,19 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 				bot.act("GOAL " + str(g["name"]))
 				_checkpoint(str(g["id"]))
 		reached = goal_day.size()
+		# The clock standing still while it tries and tries: caught, not run for ever.
+		var now := s.clock.absolute_day() * 1440 + s.clock.minute
+		_still = _still + 1 if now == _still_at else 0
+		_still_at = now
+		if _still > 400:
+			bot.fail("the clock stood still through 400 tries")
+			break
 		if stop_site != "" and s.sites.sites_found.has(stop_site):
 			break
 		steps.south_now = goal_reached(GOALS[3 if by_canoe else 4])
 		steps.swamp_now = goal_reached(GOALS[5])
 		steps.by_canoe = by_canoe
-		if reached >= goals_wanted or (stop_job != "" and s.jobs.is_done(stop_job)):
+		if (reached >= goals_wanted and years == 0) or (stop_job != "" and s.jobs.is_done(stop_job)):
 			break
 		_real()
 		# Bedtime.
@@ -200,14 +212,24 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 		var g0 := s.clock.absolute_day() * 1440 + s.clock.minute
 		bot.working = true
 		bot.snow_shut = false
+		bot.tomorrow = false
+		bot.night_work = false
 		var slept_out := bot.fire_nights.size()
 		bot.side_job = _optional(k)
 		bot.gave_up = ""
 		steps.work(k, i)
 		bot.side_job = false
+		if bot.tomorrow:
+			_early_bed = s.clock.absolute_day()
+			bot.tomorrow = false
+			# Three evenings too late for the same step: set it aside like any other.
+			_too_late[tk] = int(_too_late.get(tk, 0)) + 1
+			if int(_too_late[tk]) <= 3:
+				steps.tries[tk] = maxi(0, int(steps.tries.get(tk, 1)) - 1)
 		if bot.fire_nights.size() > slept_out or bot.going_in:
 			steps.tries[tk] = maxi(0, int(steps.tries.get(tk, 1)) - 1)   # the night, not the step
 		bot.working = false
+		bot.night_work = false
 		job_seconds[k] = float(job_seconds.get(k, 0.0)) + (_real() - t0)
 		s.jobs.update(true)
 		if bot.gave_up != "":
@@ -232,6 +254,8 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 	return reached
 
 var _dug_before := 0
+var _still := 0
+var _still_at := -1
 
 
 
@@ -263,6 +287,7 @@ func _warm_up() -> void:
 ## packs a sandwich.
 func _pack_for_the_day() -> void:
 	_packed_day = s.clock.absolute_day()
+	steps.tidy_pack()
 	var food := 0
 	for i in s.backpack.size():
 		if s.content.has("foods", s.backpack.item_at(i)):
@@ -382,11 +407,13 @@ func _next_job() -> String:
 			continue
 		# One region at a time: the far bank waits until the line is done, and
 		# then it's the main way.
-		if _area(k) == "skull_lake_north" and (by_canoe or not (goal_reached(GOALS[3]) and k in FAR_WAY)):
+		# The whole year, once every main way is done: whatever is left.
+		var rest := years > 0 and goal_reached(GOALS[-1])
+		if not rest and _area(k) == "skull_lake_north" and (by_canoe or not (goal_reached(GOALS[3]) and k in FAR_WAY)):
 			continue
-		if _area(k) == "skull_lake_south" and not (steps.south_now and k in SOUTH_WAY):
+		if not rest and _area(k) == "skull_lake_south" and not (steps.south_now and k in SOUTH_WAY):
 			continue
-		if _area(k) == "river_and_swamp" and not (steps.swamp_now and k in SWAMP_WAY):
+		if not rest and _area(k) == "river_and_swamp" and not (steps.swamp_now and k in SWAMP_WAY):
 			continue
 		if int(_skip.get(k, -1)) >= today or int(steps.not_today.get(k, -1)) == today:
 			continue
@@ -395,6 +422,8 @@ func _next_job() -> String:
 			continue
 		var stp: Dictionary = s.jobs.def(k)["steps"][i]
 		if not steps.has_solver(str(stp["kind"])):
+			if rest or _optional(k):
+				continue
 			bot.fail("no solver for step kind '%s' (%s step %d)" % [stp["kind"], k, i])
 			return ""
 		return k
@@ -416,10 +445,14 @@ func _optional(k: String) -> bool:
 
 
 func _bedtime() -> bool:
+	if _early_bed == s.clock.absolute_day() and s.clock.minute >= 17 * 60:
+		return true
 	bot.bed_at = 21 * 60 if style == "easy_days" else 23 * 60
 	return bot.bed_late()
 
 
+var _too_late := {}    # step -> evenings it was too late to set off for
+var _early_bed := -1   # the day it was too late to set off anywhere
 var _walk_checked_at := -1
 
 
@@ -521,7 +554,7 @@ func _pack_check() -> void:
 		if not s.jobs.is_active(k):
 			continue
 		for stp: Dictionary in s.jobs.def(k)["steps"]:
-			if stp.has("item"):
+			if stp.has("item") and str(s.content.row("items", str(stp["item"])).get("kind", "")) in ["job", "favor"]:
 				wanted[str(stp["item"])] = int(wanted.get(str(stp["item"]), 0)) + int(stp.get("n", 1))
 	for key: String in s.favors.lost:
 		var it := str((s.favors.lost[key] as Dictionary).get("item", ""))
@@ -539,14 +572,28 @@ func _pack_check() -> void:
 func _morning_check() -> void:
 	_pack_check()
 	var today := s.clock.absolute_day()
+	if years > 0:
+		_note_progress(today)
+		if today - last_progress_day >= 45 and not goal_reached(GOALS[-1]):
+			bot.fail("stall: nothing got done for 45 days (since day %d)" % last_progress_day)
 	var seasonal_wait := false
 	for k: String in SEASONAL:
 		if s.jobs.is_active(k):
 			seasonal_wait = true
 	# Out in the woods a trip for supplies and back takes days.
-	var patience := 6 if s.jobs.is_done("rg_fire_road") else 3
-	if today - last_progress_day >= patience and not seasonal_wait:
+	var patience := 15 if years > 0 else 6 if s.jobs.is_done("rg_fire_road") else 3
+	if today - last_progress_day >= patience and not seasonal_wait and not (years > 0 and goal_reached(GOALS[-1])):
 		bot.fail("stall: nothing on the main chain moved for %d mornings (since day %d)" % [patience, last_progress_day])
+
+
+## A line a day beside the log, so a long run can be looked in on.
+func _note_progress(today: int) -> void:
+	var path := ProjectSettings.globalize_path("res://tests/reports/progress_%d.txt" % seed_value)
+	var f := FileAccess.open(path, FileAccess.READ_WRITE if today > 1 and FileAccess.file_exists(path) else FileAccess.WRITE)
+	if f != null:
+		f.seek_end()
+		f.store_line("d%d %d goals, %d sites, last progress d%d, %d collapses, on: %s" % [today, goal_day.size(), s.sites.sites_open.size(), last_progress_day, collapses.size(), _next_job()])
+		f.close()
 
 
 func _wait_minutes(n: int) -> void:
@@ -602,6 +649,8 @@ func log_text() -> String:
 		else:
 			L.append("| %s | not reached | |" % g["name"])
 	L.append("")
+	if years > 0:
+		L.append_array(_year_table())
 	L.append("Money: %d gold at the start, %d at the end. Collapses: %d. Fires lit in the cold: %d. Nights: %d (%d away from the station). Sessions: %d." % [
 		money_start, s.park.money.wallet, collapses.size(), bot.fires, nights.size(), nights.filter(func(n: Dictionary) -> bool: return str(n["where"]) != "ranger_station").size(), sessions + 1])
 	L.append("")
@@ -650,6 +699,26 @@ func log_text() -> String:
 		L.append(a)
 	L.append("```")
 	return "\n".join(L) + "\n"
+
+
+## The day each region and place opened: day 1 is the first morning.
+func _year_table() -> PackedStringArray:
+	var out: PackedStringArray = ["## The year", "", "| Region | Opened (day) | Its places (day) |", "|---|---|---|"]
+	# A place opened on the last evening, after the day's own look.
+	for site: String in s.sites.sites_open:
+		if not site_day.has(site):
+			site_day[site] = s.clock.absolute_day()
+	for r: Dictionary in s.content.rows("park_regions"):
+		var id := str(r["id"])
+		var places: PackedStringArray = []
+		for site: Dictionary in s.content.rows("sites"):
+			if s.regions.region_at(s.sites.site_door(str(site["id"]))) == id:
+				places.append("%s %s" % [site["id"], str(int(site_day[site["id"]]) + 1) if site_day.has(site["id"]) else "-"])
+		out.append("| %s | %s | %s |" % [id, str(int(s.regions.opened[id]) + 1) if s.regions.opened.has(id) else "-", ", ".join(places)])
+	out.append("")
+	out.append("The game ended on day %d." % (s.clock.absolute_day() + 1))
+	out.append("")
+	return out
 
 
 func _goal_name(id: String) -> String:

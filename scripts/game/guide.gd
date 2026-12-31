@@ -105,6 +105,8 @@ func _x_thing() -> String:
 		return s.regions.fruit_verb(fruit)
 	if s.regions.lick_seat_in_reach(s.place.park_pos(), reach):
 		return _t("rs_verb_watch_lick")
+	if s.regions.tapped_maple(s.place.park_pos(), reach) != "":
+		return _t("hint_x_maple")
 	var bare := s.hands.bare_site_in_reach(reach)
 	if bare != "":
 		return _t("hint_x_open_site" if s.map.is_landmark_mapped(str(s.content.row("sites", bare)["landmark"])) else "hint_x_map")

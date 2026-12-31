@@ -21,6 +21,33 @@ Mark signed off the last four regions on 30 December 2026 and said to go on to t
 | 3 | Given a fault that stopped it, then a test fails without the fix | a test for each |
 | 4 | Given the code, then every file has its row on the map and every count on it is right | `tools/check_system_map.py`, and the read of 30 December |
 
+## What it found (30 and 31 December, 0.11.98)
+
+Two games, each played from New game past the end of winter without a restart, on seeds 2026 and 2027. Nothing in the game stopped either one. Earlier games, stopped and picked up again while the test player was put right, found the faults below.
+
+Days are counted from 1. Winter ends on day 112.
+
+| Region | Opens, first game | Opens, second game | Its main places open on, first game | Second game |
+|---|---|---|---|---|
+| Lantern Meadows | 1 | 1 | 2, 3, 5, 7, 8, 16, 19, 21, 27 | 2, 3, 5, 13, 14, 16, 17, 22, 24 |
+| The Hollowpine Woods | 28 | 26 | 31, 33, 46, 46, 50 | 31, 33, 35, 57, 59 |
+| The Northern Line | 49 | 58 | 55, 61, 62, 63, 65 | 62, 65, 72, 73, 74 |
+| Skull Lake North | 64 | 74 | 68, 70, 72, 75, 79, 81, 84 | 76, 78, 80, 83, 86, 92, 95 |
+| Skull Lake South | 87 | 96 | 91, 96, 97, 97, 98, 100 | 97, 98, 99, 103, 104, 107 |
+| River and Swamp | 100 | 106 | 102, 106, 108, 118, 119, 122 | 109, 114, 117, 121, 122, 125 |
+
+- **All six regions open inside year one, and five are finished in it.** The last one is finished about ten days into the second spring. That is about 19 hours of play at normal speed.
+- **The slowest single place is Star Tarn:** 11 days from its notice to its opening in one game, 23 in the other.
+- **How it differs from a person.** It goes straight for the next place and does little else: no optional places, few favors, no days in town for their own sake. It also plays clumsily: it passed out 5 times in one game and 11 in the other, and seldom takes the railcar.
+- **Not covered:** the optional places (the campgrounds after the first, the islands and the strange ones), and the town's year. Only one of the two ways to play was used for the whole year.
+
+**Faults in the game, both fixed with a test that failed first** (`tests/test_year_check_01198.gd`):
+
+1. A notice post took X from things nearer than itself. One railway job could not be finished from most sides.
+2. The map set you down at some places and then offered nowhere to go on to.
+
+**The code against the map:** every script has its row and the counts are right (`tools/check_system_map.py`).
+
 ## Out of scope
 
 Changing how fast anything opens (Mark decides, from the table). Finished art, sound and townsfolk: M4.

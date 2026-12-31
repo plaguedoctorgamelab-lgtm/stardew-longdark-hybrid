@@ -162,6 +162,12 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.98 (30 December 2026): what the year check found (M3 piece 7)
+
+- **A notice post no longer takes X from what's nearer.** At one place on the railway the job couldn't be finished from most sides, because X kept opening the notice. A maple by another post had the same fault. And a tapped maple now says that X looks in its bucket.
+- **The map goes on from where it brings you.** At some places it set you down just off the trail, and then offered nowhere to go.
+- **For the lab:** the test player can play a whole year and into the next (`SR_GOLDEN_YEAR`), uses the map to travel, sets off for night work in time, and writes the day each region and place opened. Tests: `tests/test_year_check_01198.gd`.
+
 ### 0.11.97 (30 December 2026): a tool belt, and fewer keys (M3 piece 6, #192)
 
 - **Tools hang on a belt.** Each has its own peg, always the same one, and takes no room in the pack. The lantern and the compass hang at the end and work by being there.
