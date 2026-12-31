@@ -4,7 +4,7 @@
 
 ## Decision
 
-Witnessed oddities stay, but every one needs a place condition, at most one a day in town, seen by the ranger, never said by townsfolk. Townsfolk oddity lines stay off.
+Witnessed oddities stay, but every one needs a place condition, at most one a day in town, seen by the ranger, never said by townsfolk. Townsfolk oddity lines stay off. They may mention a sign of it without noticing it's odd. (Added by Mark, 31 December 2026, for the Strange Plan. Such a line is the day's chat line under Town Talk, D9.)
 
 ## Why
 

@@ -1,6 +1,6 @@
 # The Strange Plan: check and estimate
 
-Mark's plan of 31 December 2026, checked against 0.11.98 the same day. **Nothing is built, and nothing here is approved yet.** The friends' build gets none of it. Secret choices (gifts, places, timing, twists) aren't made here; they go in the spoiler files when a piece is specced.
+Mark's plan of 31 December 2026, checked against 0.11.98 the same day. **Mark approved the split on 31 December, with one change: the lake monster's canoe scene can come any time the player has a canoe and can reach the lake before it freezes, year one's autumn included. The M3 addition is specced in `docs/Strange Addition Spec.md`. Nothing is built.** The friends' build gets none of it. Secret choices (gifts, places, timing, twists) aren't made here; they go in the spoiler files when a piece is specced.
 
 ## 1. What exists, and what clashes
 

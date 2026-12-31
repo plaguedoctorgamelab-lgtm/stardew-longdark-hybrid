@@ -54,7 +54,7 @@ Changing how fast anything opens (Mark decides, from the table). Finished art, s
 
 ## The systems in version 1
 
-For Mark to sign off. Each line is something the player meets. The machinery behind them is on `docs/SYSTEM_MAP.md`.
+For Mark to sign off, once the Strange Addition is in (he agreed to hold it, 31 December). That adds three lines: **ranger looks**, **the collecting pages** and **the big story shape** (`docs/Strange Addition Spec.md`). After those, no more new systems before release. Each line is something the player meets. The machinery behind them is on `docs/SYSTEM_MAP.md`.
 
 | Part of the game | Systems |
 |---|---|
