@@ -4,6 +4,8 @@ From the lab, 31 December 2026. **264 pictures in eight parts, in the order the 
 
 **You don't need to draw it all, or all at once.** The game runs on stand-ins until each picture comes, and any part can be sent by itself.
 
+**In already (31 December, 34 of 264):** 1 to 10 (the ranger), 94 to 114 (the winter town), and 173, 175 and 183 (the three story pictures). All of it fits at game size. **230 to go.** The sheets are in `docs/art/ar53/`.
+
 | Part | What | Pictures | Needed for |
 | --- | --- | --- | --- |
 | 1 | The ranger | 10 | the Strange Addition, next |
