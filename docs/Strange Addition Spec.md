@@ -1,9 +1,9 @@
 # The Strange Addition (M3, before M4)
 
-**Written 31 December 2026 for Mark to approve. Nothing is built until he does.** It covers three things from his Strange Plan and nothing else: **ranger looks**, **the collecting page with rocks**, and **the big story shape with the spring story in it**.
+**Approved by Mark 31 December 2026, with three additions, which are in the text below. It's built after his beginner playthrough and its fixes, in the order given here.** It covers three things from his Strange Plan and nothing else: **ranger looks**, **the collecting page with rocks**, and **the big story shape with the spring story in it**.
 
 - **Pillars:** Weird, cozy and unexplained; A big park you open by exploring it; Your day, your whim.
-- **Estimate:** 10.5 lab days. The lab stops and asks at 15.75.
+- **Estimate:** 10.5 lab days. The lab stops and asks at 15.75. **If ranger looks runs past its 3 days, the lab tells Mark then,** and drops hair styles before it lets the build run late.
 - **When:** after the beginner playthrough of 0.11.98 and its fixes.
 - **Spoilers:** Mark chose the kids, their mood and their picture. The lab chose the favor, the place, the timing and one twist. Those are in the sealed notes, and this spec only says that they exist.
 - **The friends' build** gets none of it. Their long games still open when they move to a newer build.
@@ -31,6 +31,7 @@
 
 - **A rock takes no room in the pack.** It goes to the page, and onto a shelf at the station that appears with your first one.
 - **Where you look matters.** Each rock belongs to certain ground or regions, and a grey shape gives a hint. Four can be found in Lantern Meadows, so the first weeks have some.
+- **Looking is never a chore.** Chance decides only how soon. If you keep looking in the right ground, the rock is certain to turn up after a set number of tries. The number is in tuning (`rocks.sure_after`, 12 to start with), and your tries are kept when you save.
 - **One is odd.** Nobody says so.
 - **Nothing is owed.** No job, no gold, no deadline. A full page earns a badge.
 - **Shared, so M4 only adds content:** birds and constellations will use the same page, states and badge.
@@ -79,7 +80,7 @@ Two girls and a boy in patched suits, stranded and loving it. You help them buil
 | The picture | First Days' scenes (48) | It can show one of Mark's full pictures as well as a built scene |
 | Badges | Year (51) | Two rows |
 
-**Saves:** version 15 adds the look, with a numbered step and a sample save (D5). **Numbers** go in tuning and words in the text table (D6). **D11** now has Mark's sentence of 31 December.
+**Saves:** version 15 adds the look, the rocks found and the tries, with a numbered step and a sample save (D5). **Numbers** go in tuning and words in the text table (D6). **D11** now has Mark's sentence of 31 December.
 
 ## Done when
 
@@ -89,7 +90,8 @@ Two girls and a boy in patched suits, stranded and loving it. You help them buil
 | 2 | Given any body, skin, hair and color, when any hat or coat goes on, then every picture it needs exists and lines up | the same, over every combination |
 | 3 | Given a long game from 0.11.57 or later, when it opens, then its ranger looks exactly as before and nothing else has changed | the same, on the sample saves |
 | 4 | Given a look is changed at the station, when the game is saved and loaded, then it stays, and no number in the game has moved | the same |
-| 5 | Given ground where a rock belongs, when stones are picked up there often enough, then the rock is found once, fills its shape, and takes no pack slot | `test_collections.gd` |
+| 5 | Given ground where a rock belongs, when the player looks there, then the rock is found once, fills its shape, and takes no pack slot | `test_collections.gd` |
+| 5a | Given the worst luck there is, when the player has looked in the right ground `rocks.sure_after` times, then the rock turns up on that try, on every seed; and saving and loading between tries loses none of them | the same |
 | 6 | Given a full pack, when a rock is found, then it's still kept | the same |
 | 7 | Given the first rock, when you next enter the station, then the shelf is there with it, and every later rock joins it | the same |
 | 8 | Given all 12 rocks, then the badge is earned; and four of the 12 can be found in Lantern Meadows alone | the same |
@@ -100,8 +102,9 @@ Two girls and a boy in patched suits, stranded and loving it. You help them buil
 | 13 | Given the story is ignored all year, then no job, region or other story is held up | the same, and `test_year_one` |
 | 14 | Given a new game, when the test player follows the spring story, then its picture comes by day 21, on two seeds | the test player |
 | 15 | Given the second spring, when the story was missed in the first, then it can be done whole | `test_big_stories.gd` |
+| 16 | **Mark's play check:** he starts a new game, chooses a look, finds a few rocks and follows the spring story to its picture. It passes if he'd call it warm, strange and never a chore | Mark, on the check build |
 
-Then a fresh reviewer, a full test run and a check build.
+Then a fresh reviewer, a full test run and a check build. Line 16 comes last, on that build.
 
 ## The order it's built in
 
@@ -117,10 +120,11 @@ Your change works, with **one clash: no shore of Skull Lake can be reached in th
 
 - **What fits:** the Dusk River runs into the lake, and its bank was reached on days 23 and 28. His hint and first shadow can be there, from the shore, in the first summer. Nothing moves, not the canoe and not the regions.
 - **The canoe scene fits in the first autumn, but not with much room.** The canoe can be built once the far bank is reached, on days 68 and 76 in those games, and the lake freezes on day 91. A slower player will see it the next summer, as you said.
+- **For M4:** his season runs from the start of summer until the lake freezes.
 
-## Questions
+## Mark's answers (31 December)
 
-1. **Is the river's bank all right as the shore, for the lake monster's first summer?** (Suggested: yes.)
-2. **How should the two bodies be named?** (Suggested: no words, only the pictures. You pick the one you like.)
-3. **Do the three kids have names?** (Suggested: yes. The lab picks them, and you hear them in the game.)
-4. **When you're asked for your look in a new game, may you skip it?** (Suggested: yes. Today's ranger is already standing there, and you can change it at the station any day.)
+1. **The river's bank counts as the shore** in the lake monster's first summer: yes.
+2. **The two bodies have no names,** only pictures: yes.
+3. **The kids have names:** yes. The lab picks them, and Mark hears them in the game.
+4. **Choosing a look can be skipped:** yes.
