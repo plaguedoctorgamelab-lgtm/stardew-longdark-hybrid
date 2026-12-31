@@ -195,9 +195,8 @@ The beginner playthrough, once the year check is done. The time is the player's,
 | # | Piece | What it is | Estimate | Status |
 |---|---|---|---|---|
 | 1 | What to look for | One page: how to play it, 17 questions, and how to watch a friend. `docs/Beginner Playthrough.md` | an hour | done 30 Dec |
-| 2 | The first three weeks, by hand | A new game on the newest check build, played knowing only what the game says | up to about 5 hours of play | next: on 0.11.98 |
-| 3 | A friend who has never played | Watched for one sitting, without help, on the build that has the Strange addition (Mark, 31 Dec) | 60 to 90 minutes | later: after S1 |
-| 4 | Sort and fix | All the notes in one list: before M4, during M4, or leave. What stops a beginner is fixed before M4 | set from the list | later |
+| 2 | The first three weeks, by hand | A new game on the newest check build, played knowing only what the game says | up to about 5 hours of play | now: Mark is playing 0.11.98 |
+| 3 | Sort and fix | All the notes in one list: before the Strange addition, during M4, or leave. What stops a beginner is fixed first | set from the list | later |
 
 ## S1 pieces
 
@@ -209,6 +208,7 @@ The Strange addition: 10.5 lab days in all, and the lab stops and asks at 15.75.
 | 2 | The collecting page, with rocks | A page in the field guide with 12 rocks, and a shelf at the station | 3 lab days | later |
 | 3 | The big story shape | Hint, glimpse, favor or gift, picture, badge: built once for every story | 2.5 lab days | later |
 | 4 | The spring story | The kid astronauts and their portal | 2 lab days | later |
+| 5 | A friend who has never played | Watched for one sitting, without help, on the build that has the Strange addition (Mark, 31 Dec) | 60 to 90 minutes of play | later: if someone can be found |
 
 ## C2 pieces
 
