@@ -108,7 +108,7 @@ Then a fresh reviewer, a full test run and a check build. Line 16 comes last, on
 
 ## The order it's built in
 
-Looks, then the page and rocks, then the story shape, then the spring story. Each is its own commit, and one check build at the end holds all four. **The friend who has never played gets that build.**
+Looks, then the page and rocks, then the story shape, then the spring story. Each is its own commit, and one check build at the end holds all four. **The friend who has never played** waits for the folded map, built right after this (Mark, 31 Dec, later the same day: `docs/Folded Map Brief.md`).
 
 ## Out of scope
 
