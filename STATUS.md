@@ -48,16 +48,14 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 ## Waiting on Mark
 
 - **The beginner playthrough of 0.11.98** (Mark, begun 31 Dec): notes with F9.
-- **Art Request 52, what's left:** a second body, four hair styles and its five mood faces. Not urgent. The first body, the spring story and all the rocks came 31 Dec and fit (`docs/art/ar52/`). One question: is the uniform green now, or today's brown? (Suggested: brown, recolored by the lab.)
+- **Art Request 53, everything version 1 still needs** (`docs/art/art_request_53_everything_left.md`, sent 31 Dec): 264 pictures in eight parts, with reference sheets. Not urgent: the ranger's 10 come first. It takes the place of what was left of Art Request 52. One question still open: is the uniform green now, or today's brown? (Suggested: brown, recolored by the lab.)
 - **Later: sign off the list of version 1's systems,** once the Strange addition is in (held, Mark, 31 Dec).
 - **The days each region opens:** right, or too fast or slow? Nothing changes until he says. The table is below.
 - **Five small things half-built in the town,** in the 31 Dec email: finish or remove each?
 - **One question in the 0.11.96 email:** his winter park and festival pictures are in the project's art folder: put them in the game with M4, as he said, or sooner while it's still winter outside? Suggested: with M4.
-- **Pictures wanted when he can:** the pet at full hearts, one for the dog and one for the cat. Stand-ins are in.
 - **One question in the 0.11.93 email:** look at what work costs now, or after a few days with the food rule? Suggested: after.
 - **Play 0.11.98** when you like (it holds 0.11.93 to 0.11.97): ride the railcar, go a day without a proper meal, and look at the map. Skull Lake North and South are in it too. Your game from any build since 0.11.57 opens in it. What to look at is below, under "Last check build".
 - **Two questions, in the 26 Dec email:** should the reward card use the map's vague name for a place, and do the days each place opened feel right?
-- **Night pictures:** he'll draw the camp on a gray, a rainy and a snowy night, and his window on a gray night, when he can (Mark, 25 Dec). Stand-ins are in.
 - **Still open from 0.11.68:** does every sound match what it plays for, and does the axe need another take? The lab went ahead with its suggestion for `meadow-first-day.wav`: once, on the first morning.
 
 ## Last check build
