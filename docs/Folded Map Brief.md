@@ -8,9 +8,10 @@ Yes to a folded paper park map that the ranger draws, made from small drawings t
 
 - About 80% of its named places are mapped, not counting gates, rounded so that one place can always be missing. Then the whole region fills with color.
 - Places not found yet stay off the map, with no hint that they're missing.
+- A place someone has told the ranger about keeps its rough circle, redrawn in pencil. A place nobody has mentioned shows nothing at all.
 - The game works it out from what is already saved. Nothing new goes in the save.
 
-| Region | Places counted | Needed (the lab's reading) |
+| Region | Places counted | Needed (Mark: right, 31 Dec) |
 |---|---|---|
 | Lantern Meadows | 9 | 7 |
 | Hollowpine Woods | 5 | 4 |
@@ -50,7 +51,7 @@ Yes to a folded paper park map that the ranger draws, made from small drawings t
 
 - A still picture of the full map screen for Lantern Meadows, not built into the game, with the real land and stand-in drawings.
 - Three ways: mostly blank, sketched and complete. One more picture of the whole park zoomed out, with closed regions.
-- Only places Mark has already found.
+- Only places found in both long F9 games, Annie's and Nancy's (Mark, 31 Dec).
 - **One lab day at most**, after the playthrough's fixes.
 
 With it, tell him:
@@ -61,5 +62,5 @@ With it, tell him:
 
 ## What the lab knows already
 
-- **The river and the rock really are that straight.** The map draws one pixel for each tile, so it shows the land as it is. West of the Scenic Outlook the river runs nearly straight north to south for about 55 tiles. The rock band is the wall between two regions, with a flat edge for at least 136 tiles, because region borders are straight lines.
+- **The river and the rock really are that straight.** The map draws one pixel for each tile, so it shows the land as it is. West of the Scenic Outlook the river runs nearly straight north to south for about 55 tiles. The rock band is the wall between two regions, with a flat edge for at least 136 tiles, because region borders are straight lines. Mark will look at both on foot. Tracker #276, polish: when polish starts, tell him what roughening the edges would cost without moving any place or trail, or upsetting old saves.
 - Today's map, in pictures: `docs/map_today/`.
