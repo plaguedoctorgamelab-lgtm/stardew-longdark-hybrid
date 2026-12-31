@@ -23,9 +23,13 @@ The milestones proposed in the research report, settled at M0 step 7 (Mark, 18 D
 | M0 Stabilize and map | done | signed off 18 Dec |
 | M1 Foundation | done | 22 Dec: O1, O3, O4, O2 and O5 done in 29 of 43 lab days. O6, the four file splits and the numbers list moved to M2 (Mark) |
 | M2 Vertical season | later | all built and signed off but its last piece, the friends' spring, after the holidays: `docs/M2 Vertical Season.md` |
-| M3 Feature complete | now | begun 26 Dec: `docs/M3 Feature Complete.md`. Piece 1 of 7 built. It runs beside M2's last piece |
+| M3 Feature complete | now | begun 26 Dec: `docs/M3 Feature Complete.md`. Pieces 1 to 6 built, and the last one, the year check, is under way. It runs beside M2's last piece |
+| C1 Beginner playthrough | later | after the year check, before M4: the first few weeks played by hand as a new player, and ideally a friend who has never played, watched. What to look for: `docs/Beginner Playthrough.md` |
 | M4 Content complete | later | |
+| C2 Polish review | later | at the end of M4, before release: the whole game looked over, ending in one list of fixes |
 | M5 Release candidate | later | |
+
+**The two checks (added 30 Dec).** The lab raises each one when it's due. When the year check is done, C1 becomes the road's "now", and M4 doesn't start until C1 has been played and what stops a beginner is fixed. When M4's last piece is done, C2 becomes "now", and M5 works from its list.
 
 ## M0 steps
 
@@ -161,6 +165,27 @@ Each piece is specced and estimated again before it starts; the lab stops and as
 | 6 | Tools and keys | The tool belt (#192), and fewer keys to learn | 2 lab days (ask at 3) | now: built in 0.11.97, 30 Dec (`docs/Tools and Keys Spec.md`); Mark to play |
 | 7 | A whole year, checked | The test player plays from day 1 to the last day of winter, and the code is checked against the system map. With a table of the day each region opens (Mark, 26 Dec) | 2.5 lab days (ask at 3.75) | now: begun 30 Dec (`docs/Year One Check.md`) |
 
+## C1 pieces
+
+The beginner playthrough, once the year check is done. The time is the player's, not the lab's.
+
+| # | Piece | What it is | Estimate | Status |
+|---|---|---|---|---|
+| 1 | What to look for | One page: how to play it, 17 questions, and how to watch a friend. `docs/Beginner Playthrough.md` | an hour | done 30 Dec |
+| 2 | The first three weeks, by hand | A new game on the newest check build, played knowing only what the game says | up to about 5 hours of play | later |
+| 3 | A friend who has never played | Watched for one sitting, without help | 60 to 90 minutes | later: if someone can be found |
+| 4 | Sort and fix | All the notes in one list: before M4, during M4, or leave. What stops a beginner is fixed before M4 | set from the list | later |
+
+## C2 pieces
+
+The polish review, at the end of M4 and before release.
+
+| # | Piece | What it is | Estimate | Status |
+|---|---|---|---|---|
+| 1 | What to look over | A plan for the whole game: the seasons, every screen, words, art, sound, pace | set when M4 ends | later |
+| 2 | The review | The whole game looked over against it | set when M4 ends | later |
+| 3 | One list of fixes | Everything found, in one order, for M5 | set when M4 ends | later |
+
 ## M2 pieces
 
 Each piece is estimated before it starts; the lab stops and asks at half again over.
@@ -180,7 +205,7 @@ Each piece is estimated before it starts; the lab stops and asks at half again o
 ## Now and next
 
 - **Now:** 0.11.97 is exported for Mark to play. All six regions are in, with 48 sites: Lantern Meadows 9, Hollowpine Woods 5, Northern Line 5, Skull Lake North 13, Skull Lake South 8, River and Swamp 8. Two of Skull Lake North's are campgrounds now. The friends' build (0.11.78.2) is ready to send after the holidays.
-- **Next:** finish the year check: fix what stops the test player, then give Mark the day each region opens and the list of version 1's systems to sign off. If evenings still end with most of the bar left, look at what work costs (Mark, 28 Dec). After the holidays, friends play spring for two weeks, then one round of fixes.
+- **Next:** finish the year check: fix what stops the test player, then give Mark the day each region opens and the list of version 1's systems to sign off. Then, before M4, the beginner playthrough (C1). If evenings still end with most of the bar left, look at what work costs (Mark, 28 Dec). After the holidays, friends play spring for two weeks, then one round of fixes.
 - **Done:** M3 piece 1 of 7 (26 Dec), estimated at 2.5 lab days (ask at 3.75): `docs/M3 Feature Complete.md`.
 - **Done:** M1 Foundation (18 to 22 Dec), `docs/M1 Foundation.md`.
 - **Done:** step 7 (18 Dec): Mark approved the order O1, O3 (D3 first), O2, O5, O4, O6 and decided every parked spec; `ROADMAP.md` retired (kept in `docs/retired/`).
