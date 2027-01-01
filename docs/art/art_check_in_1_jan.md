@@ -11,7 +11,9 @@ His email of 1 Jan (message `1a2d2b0c739a9a26`) asks for: a count per group, a l
 | C | 97 | 97 | 81 | 12 to redraw, 4 the lab makes |
 | D | 21 | 21 | 18 | 3 show other people than asked |
 
-"Fit" is at game size on plain backgrounds. Still to do: in the game, by day and at night.
+"Fit" is at game size. The park pictures were also looked at in the game, by day and at night (`tests/support/screenshots_ar54.gd`). Cut with `tools/cut_ar54.py`. Sent to Mark 1 Jan (message `1a2d2e4f8d8618e2`) with two questions: should C55 stay a cat (suggested yes), and may the lab put the snow on his station and cabin (suggested yes).
+
+34 of them replace what the game shows today; they go in with the first commit of the Strange addition. Their ruined and second versions are still stand-ins, made by the lab in M4.
 
 ## To redraw, worst first
 
