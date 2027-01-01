@@ -1,9 +1,9 @@
 # The folded map (P1, after the Strange Addition)
 
-**For Mark's yes, 1 January 2027. Nothing is built.** It comes from his brief (`docs/Folded Map Brief.md`), the sample he approved (`docs/Folded Map Sample.md`) and his twelve changes of 1 January, which are all below.
+**Approved by Mark, 1 January 2027, with three small changes, which are in the text below. Nothing is built yet.** It comes from his brief (`docs/Folded Map Brief.md`), the sample he approved (`docs/Folded Map Sample.md`) and his twelve changes of 1 January, which are all below.
 
 - **Pillars:** A big park you open by exploring it; Weird, cozy and unexplained.
-- **Estimate:** 7 lab days by the lab's honest count, with Mark's changes in. The aim is his 6, and the lab stops and asks at 8.
+- **Estimate:** 7 lab days (Mark: fine). The lab stops and asks at 8.
 - **When:** after the beginner playthrough's fixes and the Strange Addition.
 - **Speed is built first.** If the map can't open at once, the lab stops and tells Mark before drawing the rest.
 - **Saves:** nothing new is saved. Every game since 0.11.57 opens with the new map.
@@ -60,7 +60,7 @@ You move around with the walking keys, as now. Opened from a job or after a surv
 
 - A name sits **right beside its own icon.** It never covers an icon, a border or another name, and never crosses a trail, river or railway if there's any free space beside its icon. The Trout Pool and The Hum Stones are the two to check by eye.
 - **Your hat never covers a place.** If you're standing at one, it sits beside the icon.
-- **The flag** for the job you follow always shows.
+- **The flag** for the job you follow always shows, and it's always red, whatever kind of job it is. It's the only flag on the map: the two ends of a trail still to dig are small stakes with dashes between.
 - **A place with no icon** gets one of five general marks: a hut, a lookout, a crossing, water or a clearing.
 - **A place someone told you about** keeps its rough circle, in pencil.
 - **Signs and cairns** are tiny, and never on top of a place.
@@ -120,7 +120,7 @@ Numbers go in tuning (D6): `map.sketched_places` (2), `map.complete_share` (0.8,
 | 11 | Given a river that has frozen or a trail snowed in, when the map next opens, then it shows | `test_folded_map.gd` |
 | 12 | Given fog, a storm or night, then the hat shows only when the red square would have | the same |
 | 13 | Given the finished map, then Lantern Meadows is pictured at all three stages with the whole park, beside the sample, and the old icons beside the new ones | four screenshots and one sheet, sent to Mark |
-| 14 | **Mark's play check:** he opens the map in his own long game and right after digging a trail. It passes if he notices no wait, can read every name, and would hang it on a wall | Mark, on the check build |
+| 14 | **Mark's play check, in his words:** he opens the map on a new game, on an old save and after finishing a region. It passes if it opens at once, he can find where he is straight away, and he enjoys looking at it | Mark, on the check build |
 
 Four of today's tests check the old map's colors. They're rewritten to ask the same questions of the new one. Then a fresh reviewer, a full test run and a check build.
 
@@ -132,7 +132,7 @@ Four of today's tests check the old map's colors. They're rewritten to ask the s
 | 2 | The land: forest, shading, rounded borders, railway curves, the three stages | 1.5 |
 | 3 | Names and marks, the three views | 1.25 |
 | 4 | The screen: tabletop, band, travel card, legend, compass | 1 |
-| 5 | Mark's drawings cut in, with the pencil versions | 0.5 |
+| 5 | Mark's drawings cut in, with the pencil versions. Stand-ins stay wherever one hasn't come, so the build never waits for art (Mark) | 0.5 |
 | 6 | Old games, tests, review, check build | 0.75 |
 | | **Total** | **7** |
 
@@ -144,8 +144,10 @@ Mark's changes add about a day: denser forest, shaded colors, unbroken trails, t
 - Clicking places on the map, notes of your own, season colors.
 - The friends' build. Their games get the new map only when they move to a newer build.
 
-## 7. Questions, with suggested answers
+## 7. Mark's answers (1 January)
 
-1. **Humdrum's map,** the one M opens in town: should it get the same paper, band and tabletop, with its plan left as it is? *Suggested: yes, so the two match. It's in the estimate.*
-2. **Places you've seen from a lookout but not reached** show today as a red dot with the name. *Suggested: a small pencil cross with the name.*
-3. **Your footprints off the trails** show today as brown dots. *Suggested: keep them as faint pencil dots, only close up, and leave them out once a region is complete.*
+Yes to all three, as suggested.
+
+1. **Humdrum's map,** the one M opens in town: gets the same paper, band and tabletop, with its plan left as it is.
+2. **Places you've seen from a lookout but not reached** get a small pencil cross with the name.
+3. **Your footprints off the trails** stay as faint pencil dots, only close up, and are left out once a region is complete.

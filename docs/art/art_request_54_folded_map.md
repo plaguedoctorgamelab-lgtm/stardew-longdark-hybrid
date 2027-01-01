@@ -1,6 +1,6 @@
 # Strange Ranger: Art Request 54, the folded map
 
-From the lab, 1 January 2027. **24 small drawings,** for `docs/Folded Map Spec.md`. Draw each once, in color; the lab makes the pencil versions.
+From the lab, 1 January 2027. **28 small drawings,** for `docs/Folded Map Spec.md`. Draw each once, in color; the lab makes the pencil versions.
 
 **No hurry.** The map is built after the Strange Addition, and stand-ins hold each spot until your drawing comes.
 
@@ -10,13 +10,13 @@ From the lab, 1 January 2027. **24 small drawings,** for `docs/Folded Map Spec.m
 - **Simple shapes.** They're seen very small, and the pencil version keeps only the outline and a little shading. One clear shape beats detail.
 - **No lettering and no ground under them,** only the thing itself.
 - **See-through or plain cream background.** Big drafts are fine; the lab cuts and sizes them.
-- **All 24 fit on two sheets:** `ar54_a.png` for 1 to 14 and `ar54_b.png` for 15 to 24, in the table's order.
+- **All 28 fit on two sheets:** `ar54_a.png` for 1 to 14 and `ar54_b.png` for 15 to 28, in the table's order.
 
 **Style line, at the start of every prompt:**
 
 > True pixel art, crisp hard-edged pixels on an exact grid, every pixel a solid square, no anti-aliasing, no blur, no gradients, tiny hand-drawn symbol for an illustrated national park map, soft muted colors, dark brown one-pixel outline, two or three flat colors, light from the top left, no text.
 
-**The reference sheet,** `ref_map_icons.png`, shows your old icons, and ten of the places as the game shows them today.
+**The reference sheet,** `ref_map_icons.png`, shows your old icons (the four to redraw are among them), and ten of the places as the game shows them today.
 
 ## Sheet A: 14 places you've found
 
@@ -37,7 +37,7 @@ From the lab, 1 January 2027. **24 small drawings,** for `docs/Folded Map Spec.m
 | 13 | `map_icon_ridge_cutting` | 16 x 16 | The Ridge Cutting: rails running between two rock walls |
 | 14 | `map_icon_trestle` | 16 x 16 | The Rickety Trestle: a wooden railway bridge on crossed legs |
 
-## Sheet B: general marks, the land and the town
+## Sheet B: general marks, the land, the town and four redraws
 
 The five marks stand for any place without its own icon, so keep them plain.
 
@@ -54,8 +54,17 @@ The five marks stand for any place without its own icon, so keep them plain.
 | 23 | `map_reeds` | 12 x 10 | A tuft of reeds |
 | 24 | `map_icon_humdrum` | 24 x 16 | Humdrum: three small roofs together, red, yellow and blue |
 
+**Four of your old icons, drawn again** (Mark, 1 January). The new ones take their place.
+
+| # | Name | Size | What to draw |
+| --- | --- | --- | --- |
+| 25 | `map_icon_beaver_ponds` | 16 x 16 | The Beaver Ponds: a beaver lodge in water |
+| 26 | `map_icon_logging_camp` | 16 x 16 | The Old Logging Camp: a pile of logs |
+| 27 | `map_icon_scenic_outlook` | 16 x 16 | The Scenic Outlook: a viewing scope on a rock |
+| 28 | `map_icon_static_tower` | 16 x 16 | The Static Tower: a tower with signal lines |
+
 ## Already drawn
 
-- **Used as they are:** the compass, the ranger hat, the job flag and your other map icons. When your new ones are in, the lab sends old and new side by side, and you redraw any that look wrong.
+- **Used as they are:** the compass, the ranger hat and your other map icons. The job flag too, colored red by the lab. When your new ones are in, the lab sends old and new side by side, and you redraw any that look wrong.
 - **The four region emblems:** the lab takes the lettering off, because the game writes the names.
 - **The two emblems still to come** (92 and 93 in Art Request 53): no lettering, as you said.
