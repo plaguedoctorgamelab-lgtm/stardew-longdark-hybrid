@@ -472,7 +472,7 @@ func _process(delta: float) -> void:
 	time_label.text = c.time_text()
 	face.visible = session.wellbeing.is_full()
 	if face.visible:
-		var pic := "face_ranger_" + session.wellbeing.face
+		var pic := session.wardrobe.face_sheet(session.wellbeing.face)
 		if Art.has_picture(pic):
 			face.texture_normal = Art.texture(pic)
 	money_label.text = ContentDB.thousands(session.park.money.wallet)

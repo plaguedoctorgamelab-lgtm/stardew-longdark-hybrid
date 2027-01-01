@@ -6,7 +6,7 @@ extends RefCounted
 
 func _sheet() -> SignInSheet:
 	var sh := SignInSheet.new()
-	sh.setup(ContentDB.new())
+	sh.setup(ContentDB.new(), Tuning.new())
 	sh.open()
 	return sh
 

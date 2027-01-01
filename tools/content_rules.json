@@ -2929,6 +2929,29 @@
    "required": true
   }
  },
+ "ranger_looks": {
+  "colors": {
+   "kinds": [
+    "list"
+   ]
+  },
+  "drawn": {
+   "kinds": [
+    "bool"
+   ]
+  },
+  "kind": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "part": {
+   "kinds": [
+    "string"
+   ]
+  }
+ },
  "reader_tastes": {
   "line": {
    "kinds": [

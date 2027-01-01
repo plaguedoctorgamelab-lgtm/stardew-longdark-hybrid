@@ -295,7 +295,7 @@ func _make_town_and_world() -> void:
 	shops = Shops.new(self)
 	place = Place.new(self)   # its map registry reads the world, the buildings and the town's rooms
 	mb = MooseBeaver.new(self)
-	wardrobe = Wardrobe.new(content)
+	wardrobe = Wardrobe.new(content, tuning)
 	clock.day_started.connect(func(_d: int, _s: int, _y: int) -> void: town.clear_people())
 	life = HeartEvents.new(self)
 	life.scene_started.connect(func(id: String) -> void: scene_started.emit(id))

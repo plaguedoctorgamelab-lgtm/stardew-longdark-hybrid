@@ -77,6 +77,9 @@ var _strip_idle: bool = true
 var _keys: HBoxContainer
 var _warmth: Control
 var _spare_label: Label
+var looks_button: Button   # at the station: how the ranger looks
+var looks: Panel
+var portrait: RangerPortrait
 
 
 func setup(s: GameSession) -> void:
@@ -233,6 +236,12 @@ func tools_up() -> bool:
 
 ## Q turns the hip belt over, as it does the item bar.
 func handle(event: InputEvent) -> bool:
+	if looks != null and looks.visible:
+		if event.is_action_pressed("pause") or event.is_action_pressed("cancel"):
+			_show_looks(false)
+			return true
+		if portrait.handle(event):
+			return true
 	if not event.is_action_pressed("turn_bar") or other != null:
 		return false
 	session.hands.turn_bar()
@@ -405,6 +414,10 @@ func _build_gear_wall() -> void:
 	_spare_label = _label(Vector2(WALL_X + 2, y + 2), session.content.text("ui_gear_spare"), 7)
 	_warmth = Control.new()
 	add_child(_warmth)
+	looks_button = RangerPortrait.small_button(session.content.text("look_change"), _show_looks.bind(true))
+	add_child(looks_button)
+	looks_button.position = Vector2(WALL_X + 32, GEAR_Y + 20)
+	looks_button.size = Vector2(50, 12)
 	_spare_drop = Control.new()
 	_spare_drop.position = Vector2(WALL_X, y + 12)
 	_spare_drop.size = Vector2(WALL_W, 26)
@@ -504,6 +517,31 @@ func _drop_on(_at: Vector2, d: Variant, j: int, is_pack: bool) -> void:
 
 # --- opening and laying out ----------------------------------------------------------
 
+## The card with the ranger in their window and what can be changed
+## (Strange addition). It's made the first time it's asked for.
+func _show_looks(on: bool) -> void:
+	if looks == null and on:
+		looks = Panel.new()
+		looks.size = Vector2(192, 148)
+		looks.position = ((size - looks.size) / 2.0).round()
+		KitStyle.frame(looks)
+		add_child(looks)
+		portrait = RangerPortrait.new()
+		portrait.position = Vector2(12, 14)
+		looks.add_child(portrait)
+		portrait.setup(session.wardrobe, Vector2(56, 88))
+		portrait.look_changed.connect(session.dressed)
+		var first := RangerPortrait.small_button(session.content.text("look_first"), portrait.as_it_was)
+		var done := RangerPortrait.small_button(session.content.text("look_done"), _show_looks.bind(false))
+		for b: Button in [first, done]:
+			looks.add_child(b)
+			b.size = Vector2(70, 14)
+			b.position = Vector2(12 if b == first else 110, 120)
+	if looks != null:
+		looks.visible = on
+		portrait.refresh()
+
+
 func open(storage: Inventory, storage_title: String) -> void:
 	for b in _other_buttons:
 		b.queue_free()
@@ -525,6 +563,7 @@ func open(storage: Inventory, storage_title: String) -> void:
 
 func close() -> void:
 	visible = false
+	_show_looks(false)
 	if other != null and other.changed.is_connected(refresh):
 		other.changed.disconnect(refresh)
 	other = null
@@ -556,6 +595,7 @@ func _layout() -> void:
 		(_wear[slot] as Button).visible = gear
 		(_wear_names[slot] as Label).visible = gear
 	_spare_label.visible = gear
+	looks_button.visible = gear and session.place.building() == Home.STATION
 	_spare_drop.visible = gear
 	for b in _spare_buttons:
 		b.visible = gear

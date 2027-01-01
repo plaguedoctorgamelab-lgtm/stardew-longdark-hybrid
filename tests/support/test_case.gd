@@ -99,6 +99,8 @@ static func drives(s: GameSession, from: float, to: float) -> bool:
 
 ## Takes out of an upgraded save what version 13 added, to compare it with an older one.
 static func before_v13(o: Dictionary, was: Dictionary) -> void:
+	if o["wardrobe"].get("look") == {}:
+		o["wardrobe"].erase("look")   # version 15: no look chosen
 	# Version 14 hangs the tools on the belt (test_tools_and_keys looks at that).
 	o["backpack"] = was["backpack"]
 	o["session"]["selected_slot"] = was["session"]["selected_slot"]

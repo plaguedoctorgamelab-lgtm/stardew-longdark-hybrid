@@ -1,0 +1,28 @@
+{
+ "note": "Strange addition, piece 1 (0.11.101): what the ranger can look like. kind: body, skin, hair, color (of the hair) or hat; the first row of a kind is where choosing starts. part: the picture it names (ranger_body_<part>, ranger_hair_<part>, face_*_<part>). colors: light, middle and dark. drawn: the colors the pictures are drawn in (tools/cut_ranger_looks.py), which the chosen ones take the place of.",
+ "rows": [
+  {"id": "body_a", "kind": "body", "part": "a"},
+  {"id": "body_b", "kind": "body", "part": "b"},
+  {"id": "skin_light", "kind": "skin", "colors": [[246, 178, 122], [220, 140, 90], [168, 92, 62]], "drawn": true},
+  {"id": "skin_pale", "kind": "skin", "colors": [[252, 216, 184], [232, 174, 138], [180, 114, 88]]},
+  {"id": "skin_tan", "kind": "skin", "colors": [[224, 156, 104], [192, 118, 74], [140, 78, 50]]},
+  {"id": "skin_brown", "kind": "skin", "colors": [[186, 118, 76], [154, 90, 56], [108, 60, 40]]},
+  {"id": "skin_deep", "kind": "skin", "colors": [[144, 88, 58], [116, 66, 44], [80, 44, 32]]},
+  {"id": "skin_dark", "kind": "skin", "colors": [[104, 66, 50], [82, 50, 38], [58, 34, 30]]},
+  {"id": "hair_today", "kind": "hair", "part": "today"},
+  {"id": "hair_short", "kind": "hair", "part": "short"},
+  {"id": "hair_curly", "kind": "hair", "part": "curly"},
+  {"id": "hair_long", "kind": "hair", "part": "long"},
+  {"id": "hair_braid", "kind": "hair", "part": "braid"},
+  {"id": "color_dark", "kind": "color", "colors": [[112, 72, 50], [82, 52, 38], [54, 34, 28]]},
+  {"id": "color_brown", "kind": "color", "colors": [[178, 96, 48], [132, 66, 34], [84, 42, 28]], "drawn": true},
+  {"id": "color_black", "kind": "color", "colors": [[74, 66, 84], [46, 40, 54], [30, 26, 36]]},
+  {"id": "color_auburn", "kind": "color", "colors": [[214, 96, 50], [170, 60, 36], [112, 38, 30]]},
+  {"id": "color_blonde", "kind": "color", "colors": [[246, 212, 124], [222, 172, 86], [166, 118, 60]]},
+  {"id": "color_gray", "kind": "color", "colors": [[208, 208, 212], [162, 162, 172], [110, 110, 124]]},
+  {"id": "color_white", "kind": "color", "colors": [[252, 248, 242], [222, 218, 218], [168, 164, 174]]},
+  {"id": "color_teal", "kind": "color", "colors": [[110, 196, 186], [60, 146, 144], [38, 94, 102]]},
+  {"id": "hat_ranger", "kind": "hat", "part": "ranger_hat", "colors": [[232, 182, 116], [199, 144, 95]]},
+  {"id": "hat_none", "kind": "hat", "part": ""}
+ ]
+}

@@ -3,7 +3,9 @@ extends Control
 ## After New Game: the park's sign-in sheet on its clipboard (Improvements
 ## Spec, section 1; Mark's Art Request 30 picture), then (Phase 7) how to
 ## play, in plain steps:
-## 1. the name, up to 16 letters, on the sheet's line; Enter goes on;
+## 1. the name, up to 16 letters, on the sheet's line; Enter goes on. Beside
+##    it the ranger turns round in a small window, and can be given another
+##    look, or not (Strange addition);
 ## 2. the way to play: two big cards, A full life or Just the job, each
 ##    saying what it means (0.10.6: in 0.10.0 this was a small line on the
 ##    sheet that was easy to miss);
@@ -19,6 +21,8 @@ const H := 270.0
 const INK := Color8(40, 44, 60)
 const GREEN := Color8(40, 97, 67)
 const MAX_LETTERS := 16
+const LOOKS_X := 254.0   # the ranger's card, right of the sheet
+const SIDE := 20.0
 
 var content: ContentDB
 var line: LineEdit
@@ -29,11 +33,13 @@ var ranger_name: String = ""
 var mode: String = "full"
 var day_off: int = 6
 var season: int = 0
+var portrait: RangerPortrait
+var _looks: Panel
 var _panel: Panel
 var _box: Control
 
 
-func setup(c: ContentDB) -> void:
+func setup(c: ContentDB, tuning: Tuning) -> void:
 	content = c
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -47,7 +53,7 @@ func setup(c: ContentDB) -> void:
 	_sheet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var sz := Vector2(tex.get_width(), tex.get_height()) if tex != null else Vector2(200, 140)
 	_sheet.size = sz
-	_sheet.position = (Vector2(W, H) - sz) / 2.0 - Vector2(0, 8)
+	_sheet.position = Vector2(LOOKS_X - sz.x - SIDE, (H - sz.y) / 2.0 - 8).round()
 	add_child(_sheet)
 	line = LineEdit.new()
 	line.max_length = MAX_LETTERS
@@ -65,6 +71,29 @@ func setup(c: ContentDB) -> void:
 		line.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	line.text_submitted.connect(_on_submit)
 	add_child(line)
+	_looks = Panel.new()
+	_looks.size = Vector2(192, 140)
+	_looks.position = Vector2(LOOKS_X, _sheet.position.y)
+	KitStyle.frame(_looks)
+	add_child(_looks)
+	var head := Label.new()
+	head.text = content.text("look_title")
+	head.add_theme_font_size_override("font_size", 10)
+	head.add_theme_color_override("font_color", INK)
+	head.position = Vector2(12, 8)
+	_looks.add_child(head)
+	portrait = RangerPortrait.new()
+	portrait.position = Vector2(12, 28)
+	_looks.add_child(portrait)
+	portrait.setup(Wardrobe.new(c, tuning), Vector2(56, 88))
+	var say := Label.new()
+	say.text = content.text("look_hint")
+	say.add_theme_font_size_override("font_size", 7)
+	say.add_theme_color_override("font_color", Color(INK, 0.7))
+	say.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	say.position = Vector2(12, 118)
+	say.size = Vector2(170, 20)
+	_looks.add_child(say)
 	# Steps two and three: a framed card over the sheet.
 	_panel = Panel.new()
 	_panel.size = Vector2(340, 200)
@@ -93,8 +122,24 @@ func open() -> void:
 	mode = "full"
 	day_off = 6
 	season = 0
+	portrait.row = -1
+	portrait.as_it_was()
 	visible = true
 	_go("name")
+
+
+## The look chosen beside the name, or {} if it was left alone.
+func look() -> Dictionary:
+	return portrait.wardrobe.look.duplicate()
+
+
+## The arrow keys go down from the name to the choices, and back up to it.
+## Before the name line sees them: it would take left and right for itself.
+func _input(event: InputEvent) -> void:
+	if not visible or step != "name" or not event is InputEventKey:
+		return
+	if portrait.handle(event):
+		get_viewport().set_input_as_handled()
 
 
 ## The name as signed: trimmed, the first letter a capital.
@@ -119,6 +164,7 @@ func _go(s: String) -> void:
 	var naming := s == "name"
 	_sheet.visible = naming
 	line.visible = naming
+	_looks.visible = naming
 	line.editable = naming
 	_panel.visible = not naming
 	hint.text = content.text("sign_in_hint" if naming else "sign_in_hint_choose")

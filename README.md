@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.101 (1 January 2027): your ranger, your look (Strange addition, piece 1)
+
+- **Choose how your ranger looks** on the sign-in sheet, beside your name: two bodies, six skins, five hair styles, eight hair colors, and the ranger hat or none. They turn round in a small window while you choose. Or leave it alone and keep today's ranger.
+- **Change it any time at the station,** from the pack's clothes page (Your looks). "As it was" brings back today's ranger.
+- **It shows everywhere:** walking, waving, in the canoe, the truck and on the railcar, in every coat and hat, in town, and on the face by the clock.
+- It changes nothing but looks. A game from before keeps its ranger exactly as it was.
+- 34 of Mark's pictures from 1 January take the place of stand-ins: buildings he mended, the loose things at the newer places, and the camp pictures in gray weather, rain and snow.
+- Saves are version 15 (the look).
+
 ### 0.11.100 (1 January 2027): days 4 to 21 of the playthrough (C1, notes #278 to #290)
 
 - **The note board shows one note at a time,** each under a bold heading that says who it's from.

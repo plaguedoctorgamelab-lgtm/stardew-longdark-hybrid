@@ -45,7 +45,7 @@ func _drawn(sh: SignInSheet) -> int:
 ## life, the day off and the season; and again on the way back.
 func test_the_way_to_play_cards_are_drawn(t: TestCase) -> void:
 	var sh := SignInSheet.new()
-	sh.setup(ContentDB.new())
+	sh.setup(ContentDB.new(), Tuning.new())
 	_tree().root.add_child(sh)
 	sh.open()
 	await _frames(2)

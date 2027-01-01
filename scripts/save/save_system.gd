@@ -5,7 +5,7 @@ extends RefCounted
 ## before it is refused in plain words. Anything that cannot be read fails
 ## with a clear message and is never overwritten.
 
-const VERSION := 14
+const VERSION := 15
 const V10_REACH := 12     # how far, in tiles, the step to version 10 looks for clear ground
 const HALF := 0.5
 const FIRST_VERSION := 3   # the fresh start: every save from here on opens
@@ -18,6 +18,7 @@ const FIXED_PARTS: Array[String] = ["park.money", "park.week", "talking.meet", "
 const ID_KINDS: Dictionary = {
 	"item": ["items"],
 	"clothing": ["clothing"],
+	"look": ["ranger_looks"],
 	"furniture": ["furniture"],
 	"recipe": ["recipes"],
 	"idea": ["ideas"],
@@ -80,6 +81,7 @@ const ID_PLACES: Array[Array] = [
 	["catalog", "park.orders.*", "cat"],
 	["clothing", "wardrobe.worn.*", ""],
 	["clothing", "wardrobe.spare.*", ""],
+	["look", "wardrobe.look.*", ""],
 	["furniture", "home.placed.*", "item"],
 	["furniture", "home_life.shelters.*.placed.*", "item"],
 	["recipe", "crafting.recipes.*", ""],
@@ -308,7 +310,7 @@ static func read(path: String, like: Dictionary = {}) -> Dictionary:
 
 
 ## The parts the upgrade steps read.
-const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place", "forage", "home", "home_life", "backpack", "first_days"]
+const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "far", "facts", "sites", "travel", "talking", "archive", "wildlife", "year", "signs", "ground", "place", "forage", "home", "home_life", "backpack", "first_days", "wardrobe"]
 
 
 ## The upgrade steps (D5): the version a save is at -> what makes it the
@@ -318,7 +320,7 @@ const STEP_PARTS: Array[String] = ["session", "map", "jobs", "regions", "pet", "
 ## change once a build with them has gone out, and never use the game's
 ## classes: they must do the same in ten versions' time.
 static func steps() -> Dictionary:
-	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13, _v13_to_v14]
+	var in_order: Array[Callable] = [_v3_to_v4, _v4_to_v5, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13, _v13_to_v14, _v14_to_v15]
 	var out := {}
 	for i in in_order.size():
 		out[FIRST_VERSION + i] = in_order[i]
@@ -455,6 +457,12 @@ static func _v7_to_v8(d: Dictionary) -> void:
 static func _v8_to_v9(d: Dictionary) -> void:
 	for id: String in ["patrol_hut", "south_ridge_tower"]:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
+
+
+## Version 15 (1 Jan 2027, the Strange addition): how the ranger looks. A game
+## from before keeps the ranger it has.
+static func _v14_to_v15(d: Dictionary) -> void:
+	d["wardrobe"]["look"] = {}
 
 
 ## The belt version 14 brought, peg by peg, each kind of tool's best first.

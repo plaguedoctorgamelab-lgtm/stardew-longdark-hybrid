@@ -442,9 +442,11 @@ func _build_title(root: Control) -> void:
 	_put(root, title_screen).setup(session.content, version_text(), actions)
 	title_note = title_screen.note
 	sign_in = SignInSheet.new()
-	_put(root, sign_in).setup(session.content)
+	_put(root, sign_in).setup(session.content, session.tuning)
 	sign_in.signed.connect(func(n: String) -> void:
 		session.set_ranger_name(n)
+		session.wardrobe.wear_look(sign_in.look())
+		session.dressed()
 		session.wellbeing.sign_in(sign_in.mode, sign_in.day_off, sign_in.season)
 		_after_sign_in.call())
 	sign_in.cancelled.connect(func() -> void: title_screen.visible = true)
@@ -562,10 +564,11 @@ func _show_title() -> void:
 
 ## Draws what the ranger wears.
 func _dress_ranger() -> void:
-	var over := session.wardrobe.overlays()
-	if session.festivals.overlay() != "":
-		over.append(session.festivals.overlay())
-	ranger.set_clothes(session.wardrobe.base_sheet(), over)
+	var w := session.wardrobe
+	var poses := w.pose_sheets()
+	ranger.set_clothes(w.base_sheet(), w.overlays(session.festivals.overlay()), poses)
+	world_view.vehicle_view.dress(poses)
+	menu_tabs.show_face(w.face_sheet("content"))
 
 
 func _start_new() -> void:
@@ -694,6 +697,7 @@ func _show_resume_card() -> void:
 
 
 func _begin() -> void:
+	_dress_ranger()   # as this game's ranger is, new or loaded
 	title_screen.visible = false
 	started = true
 	show_place()

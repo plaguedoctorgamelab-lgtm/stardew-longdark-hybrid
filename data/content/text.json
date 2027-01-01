@@ -27468,6 +27468,58 @@
   {
    "id": "signpost_fork",
    "text": "North: the Old Fire Road. East: the rest of Lantern Meadows. West: the station, the gate and Humdrum."
+  },
+  {
+   "id": "look_title",
+   "text": "Your ranger"
+  },
+  {
+   "id": "look_body",
+   "text": "Body"
+  },
+  {
+   "id": "look_skin",
+   "text": "Skin"
+  },
+  {
+   "id": "look_hair",
+   "text": "Hair"
+  },
+  {
+   "id": "look_color",
+   "text": "Hair color"
+  },
+  {
+   "id": "look_hat",
+   "text": "Hat"
+  },
+  {
+   "id": "look_of",
+   "text": "{n} of {all}"
+  },
+  {
+   "id": "look_hat_on",
+   "text": "Ranger hat"
+  },
+  {
+   "id": "look_hat_off",
+   "text": "None"
+  },
+  {
+   "id": "look_hint",
+   "text": "Use the arrows, or leave it as it is."
+  },
+  {
+   "id": "look_change",
+   "text": "Your looks"
+  },
+  {
+   "id": "look_done",
+   "text": "Done"
+  },
+  {
+   "id": "look_first",
+   "text": "As it was"
   }
  ]
 }

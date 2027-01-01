@@ -37,7 +37,7 @@ func test_clothes_take_no_backpack_room(t: TestCase) -> void:
 	t.check(s.hands.put_on("wool_toque"), "a toque from a full backpack")
 	t.check(s.wardrobe.spare.has("ranger_hat"), "the hat kept")
 	var d := s.wardrobe.to_dict()
-	var w := Wardrobe.new(s.content)
+	var w := Wardrobe.new(s.content, s.tuning)
 	w.from_dict(d)
 	t.equal(w.spare.size(), s.wardrobe.spare.size(), "spare clothes are saved")
 

@@ -29,6 +29,7 @@ COVERED = [
     "spoiler_heart_events", "spoiler_magic",
 ]
 IGNORED = {
+    "ranger_looks",  # how the ranger can look: chosen in the game, nothing to look up
     "again_lines", "art_variety", "badger_mischief", "balloon_lines", "book_readers", "campfire_lines",
     "chief_letters", "dialogue", "facts", "fallback_lines", "fortune", "gazette", "gift_tastes", "givers",
     "grapevine", "hester_stock_rules", "hobbies", "humdrum_hour", "ideas", "income_sources",

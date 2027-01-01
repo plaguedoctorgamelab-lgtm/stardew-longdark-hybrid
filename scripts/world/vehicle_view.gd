@@ -34,6 +34,11 @@ func setup(s: GameSession, root: Node2D) -> void:
 	_raft.z_index = -1
 
 
+## The parked cart shows the same driver as the moving one.
+func dress(poses: Dictionary) -> void:
+	_cart.texture = Art.texture(str(poses.get("cart", "vehicle_cart")))
+
+
 func _make(art: String) -> Sprite2D:
 	var spr := Sprite2D.new()
 	spr.centered = false

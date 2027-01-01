@@ -43,6 +43,14 @@ func setup(c: ContentDB) -> void:
 	visible = false
 
 
+## The journal's patch shows the ranger's own face.
+func show_face(pic: String) -> void:
+	for i in TABS.size():
+		if TABS[i][0] == "journal":
+			_icons[i] = Art.texture(pic)
+	queue_redraw()
+
+
 func _center(i: int) -> Vector2:
 	return Vector2(R_OPEN + 2 + i * STEP, R_OPEN + 2)
 

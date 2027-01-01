@@ -2348,5 +2348,15 @@
     "ferry_minutes": 10,
     "load_reach_tiles": 6.0,
     "greased_speed": 1.33
-  }
+  },
+  "ranger_look": {
+  "_note": "How a chosen look is put together (scripts/world/ranger_sprite.gd, 0.11.101), in the pictures' pixels. under_hat_from: under a hat, hair shows from this row down (face_under_hat_from on the mood faces). wave: the arm cleared on the side that waves [x, y, how many rows]. canoe: where the head goes on each of the canoe's eight frames, head_rows of it and hair_rows of hair. turn_seconds: how long the ranger in the small window stands each way.",
+  "under_hat_from": 9,
+  "face_under_hat_from": 11,
+  "wave_clear": [12, 15, 8],
+  "canoe": [[10, 1], [6, 1], [6, 3], [6, 4], [10, 1], [7, 1], [10, 2], [9, 4]],
+  "head_rows": 15,
+  "hair_rows": 18,
+  "turn_seconds": 1.1
+ }
 }

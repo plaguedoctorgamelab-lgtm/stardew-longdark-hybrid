@@ -7,20 +7,27 @@ extends RefCounted
 ## so nothing changes until new clothes are bought.
 
 const SLOTS: Array[String] = ["hat", "coat", "boots"]
+const LOOK_KINDS: Array[String] = ["body", "skin", "hair", "color", "hat"]
 
 var content: ContentDB
+var tuning: Tuning   # where a look's pictures go together
 var worn: Dictionary = {}   # slot -> clothing id
+## How the ranger looks (Strange addition): a row of `ranger_looks` for each
+## of LOOK_KINDS, or {} for the ranger as first drawn. It changes nothing else.
+var look: Dictionary = {}
 var spare: Array[String] = []   # clothes owned but not worn: kept at the station, not in the backpack
 
 
-func _init(c: ContentDB) -> void:
+func _init(c: ContentDB, t: Tuning) -> void:
 	content = c
+	tuning = t
 	new_game()
 
 
 func new_game() -> void:
 	worn = {}
 	spare = []
+	look = {}
 	coat_before = ""
 	for r: Dictionary in content.rows("clothing"):
 		if bool(r.get("start", false)):
@@ -91,11 +98,99 @@ func spares_by_slot() -> Array[String]:
 ## The ranger's picture: without the hat when another hat is worn, and an
 ## overlay for every piece that isn't the starting one, hat last.
 func base_sheet() -> String:
+	if not look.is_empty():
+		return RangerSprite.look_sheet(self, "walk")
 	var hat := str(worn.get("hat", ""))
 	return "ranger_nohat" if hat != "" and not bool(row(hat).get("start", false)) else "ranger"
 
 
-func overlays() -> Array[String]:
+func overlays(festival: String = "") -> Array[String]:
+	var out: Array[String] = _look_overlays(festival) if not look.is_empty() else _drawn_overlays()
+	if festival != "" and look.is_empty():
+		out.append(festival)
+	return out
+
+
+## Over a chosen look: boots, coat, hair, hat, and the festival's own last.
+func _look_overlays(festival: String) -> Array[String]:
+	var out: Array[String] = []
+	for slot: String in ["boots", "coat"]:
+		var over := str(row(str(worn.get(slot, ""))).get("overlay", "")) if worn.has(slot) else ""
+		if over != "":
+			out.append(over)
+	out.append(RangerSprite.look_sheet(self, "hair"))
+	var hat := hat_sheet()
+	if hat != "":
+		out.append(hat)
+	if festival != "":
+		# A crown sits on the head, or on the hat if there is one.
+		out.append(_fitted(festival) if hat == "" else festival)
+	return out
+
+
+## The hat a chosen look has on: the one worn, or the ranger hat if it's wanted, or "".
+func hat_sheet() -> String:
+	var r := row(str(worn["hat"])) if worn.has("hat") else {}
+	if str(r.get("overlay", "")) != "":
+		return _fitted(str(r["overlay"]))
+	return look_part("hat") if bool(r.get("start", false)) else ""
+
+
+## The picture of a hat or crown that fits the new heads, if it has one.
+func _fitted(sheet: String) -> String:
+	return sheet + "_fit" if Art.has_picture(sheet + "_fit") else sheet
+
+
+## The ranger waving, in the canoe or in the cart: {} for today's pictures.
+func pose_sheets() -> Dictionary:
+	var out := {}
+	if not look.is_empty():
+		for kind: String in ["wave", "canoe", "cart"]:
+			out[kind] = RangerSprite.look_sheet(self, kind)
+	return out
+
+
+## The small mood face.
+func face_sheet(mood: String) -> String:
+	return "face_ranger_" + mood if look.is_empty() else RangerSprite.look_sheet(self, "face_" + mood)
+
+
+## Every row of a kind of choice, in order.
+func look_choices(kind: String) -> Array[String]:
+	var out: Array[String] = []
+	for r: Dictionary in content.rows("ranger_looks"):
+		if str(r["kind"]) == kind:
+			out.append(str(r["id"]))
+	return out
+
+
+func look_row(kind: String) -> Dictionary:
+	return content.row("ranger_looks", str(look[kind]))
+
+
+func look_part(kind: String) -> String:
+	return str(look_row(kind)["part"])
+
+
+## Puts a whole look on ({} for the ranger as first drawn). A kind left out,
+## or one the game no longer has, is the first of its kind.
+func wear_look(l: Dictionary) -> void:
+	look = {}
+	for kind: String in LOOK_KINDS if not l.is_empty() else []:
+		var all := look_choices(kind)
+		look[kind] = str(l[kind]) if all.has(str(l.get(kind, ""))) else all[0]
+
+
+## The next or last choice of a kind. The first change of all starts from the
+## first of every kind, so nothing else has to be chosen.
+func change_look(kind: String, by: int) -> void:
+	if look.is_empty():
+		wear_look({kind: look_choices(kind)[0]})
+	var all := look_choices(kind)
+	look[kind] = all[posmod(all.find(str(look[kind])) + by, all.size())]
+
+
+func _drawn_overlays() -> Array[String]:
 	var out: Array[String] = []
 	for slot: String in ["boots", "coat", "hat"]:
 		var id := str(worn.get(slot, ""))
@@ -129,7 +224,7 @@ func rain_shell_step(raining: bool) -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"worn": worn.duplicate(), "spare": spare.duplicate(), "coat_before": coat_before}
+	return {"worn": worn.duplicate(), "spare": spare.duplicate(), "coat_before": coat_before, "look": look.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -142,3 +237,4 @@ func from_dict(d: Dictionary) -> void:
 		if is_clothing(str(id)):
 			spare.append(str(id))
 	coat_before = str(d["coat_before"])
+	wear_look(d["look"])
