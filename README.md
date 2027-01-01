@@ -162,6 +162,17 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.100 (1 January 2027): days 4 to 21 of the playthrough (C1, notes #278 to #290)
+
+- **The note board shows one note at a time,** each under a bold heading that says who it's from.
+- **Two more cards that teach:** what to do with a visitor's question, and digging the gap in a trail with the shovel.
+- **Places say how they are mapped:** where to stand, and to press X. A kit says what it is, where it waits, and to build it with the hammer.
+- **A signpost at the fork by the station** says what lies each way.
+- **Easier to see:** a long name fits on the "New idea" card, a survey's bar is gold and fills smoothly, fog is 15% more see-through, and the buttons on the Make and jobs pages sit above the drawn trees.
+- **A kinder start:** 16 planks in the supply closet, and what was just delivered comes first in it.
+- **Small things:** "Give a gift" in the talk row, a wet picture for a rainy night in the bedroll and mist for a foggy one, a reward card that keeps a place's secret, and the Chief names the river he means, only until you can cross it.
+- Saves are as they were. Tests: `tests/test_beginner_01100.gd`.
+
 ### 0.11.99 (1 January 2027): what stopped a beginner (C1, notes #243 to #277)
 
 - **A job says how.** Each first step says where to go and which key to press, on the clipboard and on the pinned note. A place to map says roughly how long a walk it is, and which way.

@@ -578,14 +578,14 @@ func order(option_id: String) -> String:
 func _deliver() -> void:
 	var shelf: Inventory = s().structures.shelves["ranger_station"]
 	var got_supply := false
-	var got_kit := false
 	var waiting := shelf_waiting.duplicate(true)
 	shelf_waiting = []
 	for o: Dictionary in orders:
 		var r := content.row("catalog", o["cat"])
 		if r["kind"] == "kit":
 			pads[o["pad"]] = {"state": "kit", "done": 0, "clean": tuning.num("upkeep.clean_full")}
-			got_kit = true
+			morning_lines.append(content.text("msg_kit_arrived", {"thing": content.text("facility_" + str(r["facility"])).to_lower(), "place": pad_place(str(o["pad"]))}))
+			changed.emit()
 		elif str(o.get("site", "")) != "":
 			# Site Jobs Rework: to the crate by the site's notice post.
 			var site := str(o["site"])
@@ -603,11 +603,8 @@ func _deliver() -> void:
 		if left > 0:
 			shelf_waiting.append([w[0], left])
 	if got_supply:
+		shelf.to_front(waiting.map(func(w: Array) -> String: return str(w[0])))   # new things first (#260)
 		morning_lines.append(content.text("msg_order_arrived"))
-	if got_kit:
-		morning_lines.append(content.text("msg_kit_arrived"))
-	if got_kit:
-		changed.emit()
 
 
 # --- small placed things ------------------------------------------------------------

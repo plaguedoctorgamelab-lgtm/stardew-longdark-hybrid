@@ -340,7 +340,7 @@ func feel_cold(ctx: Dictionary) -> void:
 
 ## Cards that explain a thing the first time it comes up. The player closes
 ## them, so they can't be missed as a passing line can.
-const LESSONS: Array[String] = ["bars", "garden", "rain", "evening", "town", "pack", "travel"]
+const LESSONS: Array[String] = ["bars", "garden", "rain", "evening", "town", "pack", "travel", "question", "join"]
 
 
 ## Each step: cold's first bite, then whether a card is due. One at a time.
@@ -379,6 +379,10 @@ func _lesson_due(id: String, ctx: Dictionary) -> bool:
 			# Finding the way is slow to work out: only from a trail, once
 			# there is somewhere else to walk to.
 			return outside and g.travel.travel_places().size() > 1 and not g.travel.travel_options().is_empty()
+		"question":
+			return outside and not g.talking.visitors.party_asking_near(g.place.park_pos(), g.tuning.num("talk.visitor_ask_tiles")).is_empty()
+		"join":
+			return outside and g.jobs.pages.trail_to_dig()
 	return false
 
 

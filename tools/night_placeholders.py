@@ -33,7 +33,7 @@ def star(c):
 def camp_sky(im, x, y):
     c = get(im, x, y)
     if y < 52 and not (y > 47 and x > 172):   # clear of the highest peak
-        return y > 1 and (blue(c, 80 if y < 46 else 140) or star(c))
+        return y > 1 and (blue(c, 80 if y < 46 else 140) or star(c))   # the top line is filled in below
     if star(c) and y < 58 and x < 130:
         return True
     return y < 66 and 0xa8 <= c[2] <= 0xd8 and c[0] < 0x78 and c[1] < 0x88
@@ -44,7 +44,32 @@ def window_sky(im, x, y):
     return 56 <= x < 184 and 14 <= y < 101 and (blue(c, 70) or star(c))
 
 
-def gray(src, name, is_sky, bottom, snow=False):
+def mist(im, x, y):
+    """Fog lying in the valley, in flat bands, and thin over the ground."""
+    for mid, deep, most in ((60, 9, 0.62), (74, 6, 0.4), (96, 5, 0.22)):
+        edge = mid + 3 * math.sin(x / 17.0 + mid) + 2 * math.sin(x / 7.0)
+        k = most * max(0.0, 1.0 - abs(y - edge) / deep)
+        k *= min(1.0, max(0.0, (44 - x) / 18.0, (x - 86) / 22.0))   # thins out by the ranger
+        k = int(k * 8) / 8.0
+        if k > 0:
+            c = get(im, x, y)
+            px(im, x, y, tuple(int(a + (b - a) * k) for a, b in zip(c, (150, 158, 172))))
+
+
+def wet(im, x, y):
+    """Rain: all of it darker and bluer, but for the fire."""
+    c = get(im, x, y)
+    flame = 122 < x < 172 and 68 < y < 124 and c[0] > 150
+    if not flame and not (c[0] > 150 and c[0] > c[2] + 50):
+        px(im, x, y, tuple(int(a * k) for a, k in zip(c, (0.68, 0.76, 0.92))))
+
+
+def lit(x, y):
+    """The ranger and the fire, in front of the mist."""
+    return 44 < x < 180 and y > 24 and not (x > 86 and y < 74)
+
+
+def gray(src, name, is_sky, bottom, snow=False, rain=False, fog=False):
     im = load(src)
     sky = {(x, y) for y in range(bottom) for x in range(im[0]) if is_sky(im, x, y)}
     # A speck of star or haze left inside the sky goes with it.
@@ -60,10 +85,21 @@ def gray(src, name, is_sky, bottom, snow=False):
                 if c[1] > c[0] and c[1] > c[2] + 14:   # grass, under snow
                     m = sum(c[:3]) // 3
                     px(im, x, y, tuple(min(255, m + a) for a in (76, 88, 112)))
+    for y in (1, 0):
+        for x in range(im[0]):
+            if bottom == 66:
+                px(im, x, y, get(im, x, y + 1)[:3])
+    for y in range(im[1]):
+        for x in range(im[0]):
+            if fog and not lit(x, y):
+                mist(im, x, y)
+            if rain:
+                wet(im, x, y)
     save(name, im)
 
 
 if __name__ == "__main__":
-    gray("vig_campfire", "vig_camp_gray", camp_sky, 66)
+    gray("vig_campfire", "vig_camp_gray", camp_sky, 66, fog=True)
+    gray("vig_campfire", "vig_camp_rain", camp_sky, 66, rain=True)
     gray("vig_campfire", "vig_camp_snow", camp_sky, 66, True)
     gray("vig_night_clear", "vig_night_gray", window_sky, 101)

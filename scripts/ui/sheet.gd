@@ -21,7 +21,7 @@ const CHIP_END := 14.0       # the sprig at each end of ui_chip
 const DETAIL_X := PAPER.position.x + LIST_W + 8.0
 const DETAIL_W := PAPER.end.x - DETAIL_X - 4.0
 const CLIP_AT := Vector2(232, 14)           # the clip's middle, for a sheet's picture
-const STAMP_Y := PAPER.end.y - 18.0
+const STAMP_Y := PAPER.end.y - 35.0   # clear of the trees drawn along the foot (#288)
 
 var session: GameSession
 var list_scroll: ScrollContainer

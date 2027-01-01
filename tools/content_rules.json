@@ -411,6 +411,12 @@
    "kinds": [
     "string"
    ]
+  },
+  "when": {
+   "condition": true,
+   "kinds": [
+    "string"
+   ]
   }
  },
  "clothing": {

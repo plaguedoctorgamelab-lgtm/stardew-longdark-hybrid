@@ -437,7 +437,7 @@ func test_howto_page(t: TestCase) -> void:
 		"A ! over someone means they'd like to ask you a favor.",
 		"Press F to wave from a distance. They'll stop and wait for you.",
 		"The highlighted choice is always safe to press.",
-		"To give a gift, talk to someone and choose Give…",
+		"To give a gift, talk to someone and choose Give a gift.",   # Mark, 1 Jan 2027 (#254)
 		"Everyone has one real chat a day. Come back tomorrow for more.",
 	]
 	for i in 6:

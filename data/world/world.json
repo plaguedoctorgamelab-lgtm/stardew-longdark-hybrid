@@ -7139,6 +7139,15 @@
    "solid": true,
    "sprite": "obj_rusted_truck"
   },
+  "signpost": {
+   "interact": "sign:fork",
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "sprite": "town_signpost"
+  },
   "stone_bench": {
    "interact": "find:stone_bench",
    "size": [

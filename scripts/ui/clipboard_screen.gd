@@ -84,7 +84,7 @@ func setup(s: GameSession) -> void:
 	var dx := PAPER.position.x + LIST_W + 8
 	_detail_scroll = ScrollContainer.new()
 	_detail_scroll.position = Vector2(dx, PAPER.position.y + 14)
-	_detail_scroll.size = Vector2(PAPER.end.x - dx - 2, PAPER.size.y - 32)
+	_detail_scroll.size = Vector2(PAPER.end.x - dx - 2, Sheet.STAMP_Y - PAPER.position.y - 16)
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(_detail_scroll)
 	_detail = VBoxContainer.new()
@@ -93,7 +93,7 @@ func setup(s: GameSession) -> void:
 	_detail_scroll.add_child(_detail)
 	# Pin and Show on map: Mark's stamps under the detail (0.7.19).
 	_stamps = HBoxContainer.new()
-	_stamps.position = Vector2(dx, PAPER.end.y - 18)
+	_stamps.position = Vector2(dx, Sheet.STAMP_Y)
 	_stamps.add_theme_constant_override("separation", 4)
 	add_child(_stamps)
 	if Art.has_picture("clip_jobs"):

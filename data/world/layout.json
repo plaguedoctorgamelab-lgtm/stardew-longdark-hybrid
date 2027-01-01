@@ -57,6 +57,12 @@
    96
   ]
  },
+ "signpost": {
+  "pos": [
+   32,
+   222
+  ]
+ },
  "cabin_clearing_radius": 7,
  "station_clearing_radius": 14,
  "trail_radius": 1.25,
@@ -377,6 +383,15 @@
    "sprite": "obj_gate",
    "solid": true,
    "interact": "gate"
+  },
+  "signpost": {
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "town_signpost",
+   "solid": true,
+   "interact": "sign:fork"
   },
   "outlook_post": {
    "size": [

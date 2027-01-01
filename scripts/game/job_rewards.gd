@@ -53,7 +53,8 @@ func register(a: Actions) -> void:
 		_card_map(ctx, {"kind": "rumor", "landmark": lm})
 		if job != "" and not g.first.hold_back(job):
 			j.add(job, "unlocked")
-		return _t("jt_r_rumor_got", {"name": _t(g.content.row("landmarks", lm)["name"])}))
+		# The map's own vague name for it: the place keeps its secret (Mark, 1 Jan).
+		return _t("jt_r_rumor_got", {"name": _t(str(g.content.row("landmarks", lm)["hint"]["text"]))}))
 	a.register("sight", "jobs", ["landmark"], func(r: Dictionary, ctx: Dictionary) -> String:
 		var lm := str(r["landmark"])
 		var job := str(r.get("job", ""))

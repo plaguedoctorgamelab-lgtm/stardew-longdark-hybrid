@@ -339,6 +339,17 @@ func join_help(k: String, i: int, brief: bool = false) -> String:
 	return _t("jt_join_clear" + tail, {"what": _t(row["name"]), "tool": g.content.item_name(str(row["tool"])).to_lower()})
 
 
+## Whether a job's next step is a trail with a gap to dig.
+func trail_to_dig() -> bool:
+	for k: String in j.order:
+		if not j.is_active(k):
+			continue
+		var i := next_step(k)
+		if i >= 0 and not join_help(k, i) in ["", _t("jt_join_map_first")] and not g.sites.trail_gap(str(j.def(k)["steps"][i]["site"])).is_empty():
+			return true
+	return false
+
+
 ## Where and how the next step is done, in words that stay on the job's page
 ## (the beginner playthrough, #245 to #273): the words on joining a trail, the
 ## step's own ("how"), how far a place to map is, or how a sign is made and

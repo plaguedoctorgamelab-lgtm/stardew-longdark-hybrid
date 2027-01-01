@@ -51,6 +51,8 @@ Mark's F9 notes from 31 December 2026, days 1 to 3 of a new game on 0.11.98 (#24
 
 Mark has finished days 1 to 21. Thirteen new notes, #278 to #290, the last one from day 16. He asked for three groups and the lab days before anything starts. **He said yes to all of it on 1 January:** the 12 fixes with #254, #260 and the signpost in #269, 4 lab days, stop and ask at 6.
 
+**Built in 0.11.100, 1 January:** all 12, with #254, #260 and the signpost. The survey bar was also green on green grass, which is why it seemed never to move: it is gold now. The card on a visitor's question doesn't say to pick an answer, because the ranger answers with what they know.
+
 ## 1. Fix before the Strange Addition: 3.5 lab days, stop and ask at 5.25
 
 | Note | What is wrong, and what the lab would do | Lab days |

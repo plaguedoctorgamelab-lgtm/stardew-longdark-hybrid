@@ -179,6 +179,7 @@ func _hear_the_talk() -> void:
 	session.radio_heard.connect(func(lines: PackedStringArray) -> void: dialog.open("radio", "\n".join(lines)))
 	session.rest.collapsed.connect(func(text: String) -> void: dialog.open("notice", text))
 	session.note_read.connect(func(text: String) -> void: dialog.open("notice", text))
+	session.boards.notes_up.connect(dialog.open_notes)
 	session.fortune_read.connect(func(r: Dictionary) -> void: fortune_screen.open(r))
 	session.scene_started.connect(_start_scene)
 	scene_player.line.connect(dialog.say_scene)

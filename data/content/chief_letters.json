@@ -76,7 +76,8 @@
   {
    "id": "hint_2",
    "kind": "hint",
-   "text": "chief_hint_2"
+   "text": "chief_hint_2",
+   "when": "not:spot_done:canoe_build and not:spot_done:bridge_mend and not:spot_done:trestle_deck"
   },
   {
    "id": "hint_3",

@@ -427,6 +427,22 @@ func sort_from(first: int) -> void:
 	changed.emit()
 
 
+## These items' slots come first, in this order; the rest keep theirs.
+func to_front(ids: Array) -> void:
+	var first: Array = []
+	var rest: Array = slots
+	for id: String in ids:
+		var left: Array = []
+		for sl: Dictionary in rest:
+			if not sl.is_empty() and str(sl["item"]) == id:
+				first.append(sl)
+			else:
+				left.append(sl)
+		rest = left
+	slots = first + rest
+	changed.emit()
+
+
 func swap(a: int, b: int) -> void:
 	var t: Dictionary = slots[a]
 	slots[a] = slots[b]

@@ -588,6 +588,11 @@ func _done(id: String) -> void:
 		hints[id]["done"] = true
 
 
+## Whether a letter on the station's board is the shop's.
+func wrote(letter: String) -> bool:
+	return letter == _t("hq_hint_h6_letter")
+
+
 ## Each morning: a fog day, a letter, a still lake, a Monday delivery.
 func morning() -> Array[String]:
 	var g := s()

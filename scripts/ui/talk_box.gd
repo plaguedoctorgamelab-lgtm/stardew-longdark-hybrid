@@ -12,6 +12,7 @@ const WIDE := Vector2(320, 70)      # a notice or a question, in the middle
 const LEFT := 80.0
 const FACE_INSET := 76.0            # where words start beside a face
 const PAPER_INSET := 8.0
+const HEAD_Y := 20.0                # where words start under a note's heading
 
 var session: GameSession
 var choice: ChoiceScreen            # the reply row: the picture behind is behind both
@@ -21,6 +22,7 @@ var name_label: Label               # the speaker's name, over their line (Dialo
 var hearts: Control                 # the speaker's row of hearts, top right (Talking and Favors)
 var kind: String = ""               # "talk", "scene", "notice", "radio", or a question's own kind
 var pages: Array[String] = []       # what a long note still has to show
+var _notes: Array = []              # the note board's: those still to show, each under its heading
 var typing: float = -1.0            # characters shown so far while a talk line types out (-1: done)
 var _asking: bool = false           # a yes/no question the session waits on
 var _person: String = ""            # whose hearts are shown
@@ -93,14 +95,20 @@ func say_scene(person: String, mood: String, text: String) -> void:
 	open("scene", head + text)
 
 
+## The note board: one note at a time, each under its own heading (#280).
+func open_notes(notes: Array) -> void:
+	open("notice", str(notes[0]["text"]), str(notes[0]["head"]), notes.slice(1))
+
+
 ## A yes/no question of any kind: closing the box answers it.
 func ask(question: String, text: String) -> void:
 	open(question, text)
 	_asking = true
 
 
-func open(what: String, text: String) -> void:
+func open(what: String, text: String, head: String = "", then: Array = []) -> void:
 	_asking = false
+	_notes = then
 	if what != "talk":
 		hearts.visible = false
 		for c in hearts.get_children():
@@ -118,7 +126,11 @@ func open(what: String, text: String) -> void:
 	# Dialog Rework: a conversation's box sits low, where its row will be;
 	# one short line at a time, typing out, the speaker's name over it.
 	var talk := kind == "talk"
-	name_label.visible = talk
+	name_label.visible = talk or head != ""
+	name_label.remove_theme_font_override("font")
+	if head != "":
+		name_label.text = head
+		name_label.add_theme_font_override("font", KitStyle.bold(label.get_theme_font("font")))
 	if talk:
 		position = ChoiceScreen.ROW.position
 		size = ChoiceScreen.ROW.size
@@ -128,7 +140,9 @@ func open(what: String, text: String) -> void:
 		position.x = LEFT
 	var inset := FACE_INSET if face.visible else PAPER_INSET
 	label.position.x = inset
-	label.position.y = 16.0 if talk else 6.0
+	if head != "":
+		name_label.position = Vector2(inset, 5)
+	label.position.y = 16.0 if talk else (HEAD_Y if head != "" else 6.0)
 	label.size.x = size.x - inset - PAPER_INSET
 	if talk:
 		hearts.position = Vector2(size.x - 6 - 10 * 7, 5)
@@ -141,6 +155,7 @@ func open(what: String, text: String) -> void:
 ## Nothing here waits any more, and nothing is answered (a play-test start).
 func drop() -> void:
 	pages.clear()
+	_notes.clear()
 	kind = ""
 	_asking = false
 	visible = false
@@ -170,6 +185,7 @@ func _gui_input(event: InputEvent) -> void:
 ## Esc, and the key that opened it: closed, whatever is left to read.
 func back() -> void:
 	pages.clear()
+	_notes.clear()
 	answer(false)
 
 
@@ -185,6 +201,9 @@ func answer(yes: bool) -> void:
 		typing = -1.0
 	if not pages.is_empty():
 		_show_page()
+		return
+	if kind == "notice" and not _notes.is_empty():
+		open_notes(_notes)
 		return
 	visible = false
 	hearts.visible = false
@@ -295,7 +314,7 @@ static func _sentences(para: String) -> Array[String]:
 ## can, else between words.
 func dialog_pages(text: String) -> Array[String]:
 	var line_h := label.get_line_height() + label.get_theme_constant("line_spacing")
-	var most := maxi(3, int((VIEW.y - 34) / line_h) - 1)
+	var most := maxi(3, int((VIEW.y - 34) / line_h) - (3 if name_label.visible else 1))
 	var fits := func(t: String) -> bool:
 		label.text = t
 		return label.get_line_count() <= most
@@ -336,7 +355,7 @@ func _show_page() -> void:
 		return
 	label.visible_characters = -1
 	typing = -1.0
-	if not pages.is_empty():
+	if not pages.is_empty() or not _notes.is_empty():
 		text += "\n" + session.content.text("dialog_more")
 	label.text = text
 	visible = true
@@ -344,6 +363,8 @@ func _show_page() -> void:
 	var line_h := label.get_line_height() + label.get_theme_constant("line_spacing")
 	var h := label.get_line_count() * line_h + 14
 	label.size.y = h - 12
+	if name_label.visible:   # a note's heading, over its words
+		h += HEAD_Y - 6.0
 	size.y = maxi(76 if face.visible else 40, h)
 	position.y = (VIEW.y - size.y) / 2.0
 	if kind == "scene":

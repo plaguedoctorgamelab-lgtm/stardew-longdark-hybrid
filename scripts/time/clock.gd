@@ -83,6 +83,11 @@ func process(real_delta: float) -> int:
 	return steps
 
 
+## How far into the ten minutes going by, 0 to 1.
+func step_share() -> float:
+	return clampf(_accum / tuning.num("time.real_seconds_per_step"), 0.0, 1.0)
+
+
 func is_day_over() -> bool:
 	return minute >= tuning.integer("time.day_end_minute")
 

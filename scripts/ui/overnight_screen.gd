@@ -62,6 +62,8 @@ func _full_picture() -> TextureRect:
 ## own fire for a night in the bedroll (tracker #217).
 static func picture_for(w: String, camp: bool = false) -> String:
 	if camp:
+		if w in ["rain", "storm"]:
+			return "vig_camp_rain"
 		return "vig_campfire" if w == "clear" else ("vig_camp_snow" if w in ["snow", "blizzard"] else "vig_camp_gray")
 	if w in ["rain", "storm"]:
 		return "vig_night_rain"

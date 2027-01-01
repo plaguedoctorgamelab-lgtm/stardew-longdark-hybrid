@@ -363,6 +363,7 @@ def bake_ring_one(L, structures):
         raise SystemExit("dead tree sits on the trail; move it in the layout")
     px_, py_ = ol["post"]
     place(px_, py_, "outlook_post")
+    place(*L["signpost"]["pos"], "signpost")   # at the fork by the station (#269)
 
     # --- solidity -------------------------------------------------------------
     otypes = L["object_types"]

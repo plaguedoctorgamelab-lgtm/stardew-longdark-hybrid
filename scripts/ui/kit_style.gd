@@ -155,6 +155,14 @@ static func theme() -> Theme:
 
 
 ## A slider's knob: a small wooden peg.
+## The same letters, heavier: a heading.
+static func bold(font: Font) -> Font:
+	var f := FontVariation.new()
+	f.base_font = font
+	f.variation_embolden = 0.8
+	return f
+
+
 static func _knob(wood: Color) -> Texture2D:
 	var img := Image.create(KNOB.x, KNOB.y, false, Image.FORMAT_RGBA8)
 	img.fill(WOOD_DARK)

@@ -57,6 +57,7 @@ const SURVEY_BAR := Vector2(80, 6)
 const CHIP_Y := 224.0
 const TOAST_SECONDS := 4.0
 const MSG_WIDTH := 300.0         # messages wrap at this width
+const TOAST := Vector2(124, 46)
 const MSG_BOTTOM := 248.0        # just above the item bar
 var _bar_hover: int = -1        # the item-bar slot under the mouse, or -1
 var _message_time: float = 0.0
@@ -246,7 +247,7 @@ func setup(s: GameSession, theme: Theme) -> void:
 	look_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	look_label.add_theme_color_override("font_color", KitStyle.TEXT_DARK)
 	look_tag.add_child(look_label)
-	survey_bar = _bar(Vector2(200, 226), Color8(92, 168, 84))
+	survey_bar = _bar(Vector2(200, 226), Color8(250, 204, 72))   # gold: green could not be seen on grass (#289)
 	survey_bar.fill_mode = ProgressBar.FILL_BEGIN_TO_END
 	survey_bar.max_value = 1.0
 	# A bar is at least as tall as its words would be, even with none.
@@ -302,32 +303,45 @@ func _build_chip() -> void:
 func _build_toast() -> void:
 	toast = Panel.new()
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	toast.size = Vector2(124, 30)
+	toast.size = TOAST
 	toast.position = Vector2(480 - 128, 60)
 	if Art.has_picture("ui_toast_idea"):
 		var b := StyleBoxTexture.new()
 		b.texture = Art.texture("ui_toast_idea")
-		b.set_texture_margin_all(8)
+		b.region_rect = Rect2(24, 0, 49, 28)   # the drawn paper, without the clear sides
+		b.texture_margin_left = 13   # its lamp
+		b.texture_margin_top = 10
+		b.texture_margin_right = 9
+		b.texture_margin_bottom = 7
 		toast.add_theme_stylebox_override("panel", b)
 	else:
 		toast.add_theme_stylebox_override("panel", KitStyle._box(Color8(255, 250, 240), KitStyle.WOOD, 1, 3))
+	# Plain paper over the lines drawn in the middle, which would stretch.
+	var plain := ColorRect.new()
+	plain.color = Color8(255, 250, 240)
+	plain.position = Vector2(4, 9)
+	plain.size = TOAST - Vector2(11, 14)
+	plain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast.add_child(plain)
 	_toast_pic = TextureRect.new()
 	_toast_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_toast_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_toast_pic.position = Vector2(13, 9)
+	_toast_pic.position = Vector2(8, 15)
 	_toast_pic.size = Vector2(16, 16)
 	_toast_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast.add_child(_toast_pic)
 	_toast_title = Label.new()
-	_toast_title.position = Vector2(44, 4)
+	_toast_title.position = Vector2(30, 9)
 	_toast_title.add_theme_font_size_override("font_size", 6)
 	_toast_title.add_theme_color_override("font_color", Color8(180, 60, 40))
 	_toast_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast.add_child(_toast_title)
 	_toast_name = Label.new()
-	_toast_name.position = Vector2(44, 13)
-	_toast_name.size = Vector2(74, 12)
-	_toast_name.clip_text = true
+	_toast_name.position = Vector2(30, 17)
+	_toast_name.size = Vector2(TOAST.x - 38, 22)
+	_toast_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long name takes two lines (#278)
+	_toast_name.max_lines_visible = 2
+	_toast_name.add_theme_constant_override("line_spacing", 0)
 	_toast_name.add_theme_font_size_override("font_size", 8)
 	_toast_name.add_theme_color_override("font_color", KitStyle.TEXT_DARK)
 	_toast_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -451,6 +465,8 @@ func _put_message(text: String) -> void:
 func _process(delta: float) -> void:
 	if session == null:
 		return
+	if survey_bar.visible:
+		survey_bar.value = session.surveys.progress()
 	var c := session.clock
 	date_label.text = session.content.text("hud_date", {"weekday": session.content.text("day_" + c.weekday_key()), "season": session.content.text("season_" + c.season_name()).substr(0, 3), "day": c.day, "year": c.year})
 	time_label.text = c.time_text()

@@ -165,8 +165,9 @@ func _process(delta: float) -> void:
 	last_visibility_px = vis * 16.0
 	fm.set_shader_parameter("center", ranger_screen)
 	fm.set_shader_parameter("radius", last_visibility_px)
-	fm.set_shader_parameter("strength", 1.0 if vis > 0.0 else 0.0)
 	var wid: String = "" if (session.place.in_building() or session.place.in_town_room()) else session.current_weather()
+	var wall := 1.0 if wid == "blizzard" else t.num("look.fog_wall")   # fog can be seen through a little (#283)
+	fm.set_shader_parameter("strength", wall if vis > 0.0 else 0.0)
 	fm.set_shader_parameter("fog", Color(0.93, 0.95, 1.0) if wid == "blizzard" else Color(0.8, 0.82, 0.84))
 	_effect = "none" if (session.place.in_building() or session.place.in_town_room()) else str(session.weather_row().get("effect", "none"))
 	_wind = 0.0 if (session.place.in_building() or session.place.in_town_room()) else session.weather.warning_amount(session.clock.minute)

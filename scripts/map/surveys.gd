@@ -16,6 +16,7 @@ var content: ContentDB
 var tuning: Tuning
 var world: WorldData
 var survey_steps_left: int = 0
+var _begun_at: float = 0.0   # how far into ten minutes it began (clock.step_share)
 
 
 func _init(session: GameSession) -> void:
@@ -69,6 +70,7 @@ func start_survey() -> bool:
 		g.tell(content.text(why))
 		return false
 	survey_steps_left = _survey_total_steps()
+	begin_share()
 	g.tell(content.text("msg_survey_start"))
 	survey_changed.emit(true, 0.0)
 	return true
@@ -143,6 +145,18 @@ func stop() -> void:
 	survey_steps_left = 0
 
 
+## A survey begins part of the way into ten minutes: its bar counts from there.
+func begin_share() -> void:
+	_begun_at = g.clock.step_share()
+
+
+## How much of the survey is done, 0 to 1, moment by moment (#289).
+func progress() -> float:
+	var total := float(_survey_total_steps())
+	var gone := total - float(survey_steps_left) + g.clock.step_share() - _begun_at
+	return clampf(gone / (total - _begun_at), 0.0, 1.0)
+
+
 ## Each ten minutes: a survey under way goes on a step, or stops if the
 ## conditions no longer allow it.
 func step() -> void:
@@ -152,6 +166,6 @@ func step() -> void:
 		_cancel_survey()
 		return
 	survey_steps_left -= 1
-	survey_changed.emit(survey_steps_left > 0, 1.0 - float(survey_steps_left) / float(_survey_total_steps()))
+	survey_changed.emit(survey_steps_left > 0, progress())
 	if survey_steps_left == 0:
 		_finish_survey()

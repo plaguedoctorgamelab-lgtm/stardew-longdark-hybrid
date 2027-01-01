@@ -55,8 +55,8 @@ func test_shelf_stocked_at_start_then_by_orders(t: TestCase) -> void:
 	# Phase 3: the free daily restock is replaced by the supply catalog.
 	var s := TestCase.new_session()
 	var shelf: Inventory = s.structures.shelves["ranger_station"]
-	t.equal(shelf.count("planks"), 10, "shelf stocked at the start")
-	shelf.remove("planks", 10)
+	t.equal(shelf.count("planks"), 16, "shelf stocked at the start")   # 16 since 0.11.100 (#279)
+	shelf.remove("planks", 16)
 	t.equal(shelf.count("planks"), 0, "planks taken")
 	s.rest.sleep()
 	t.equal(shelf.count("planks"), 0, "no free planks next morning")

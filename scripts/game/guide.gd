@@ -166,6 +166,8 @@ func _x_thing() -> String:
 	var what: String = obj["interact"]
 	if what.begins_with("find:"):
 		return _t("hint_x_look")
+	if what.begins_with("sign:"):
+		return _t("hint_x_read_sign")
 	if what.begins_with("landmark:"):
 		var lid := what.substr(9)
 		if not s.map.is_landmark_mapped(lid):

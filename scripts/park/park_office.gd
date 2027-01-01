@@ -323,12 +323,18 @@ func all_oddballs_seen() -> bool:
 	return content.rows("oddballs").all(func(o: Dictionary) -> bool: return oddballs_seen.has(str(o["id"])))
 
 
+## The Chief's hints that still make sense: one with a "when" only while it
+## holds (#287: nothing about the river once it is crossed).
+func hints_now() -> Array:
+	return content.rows("chief_letters").filter(func(r: Dictionary) -> bool: return r["kind"] == "hint" and s().conditions.test(str(r.get("when", ""))))
+
+
 func _send_letter(text: String) -> void:
 	if park.rng.randf() < tuning.num("chief.hint_share"):
-		var hints := content.rows("chief_letters").filter(func(r: Dictionary) -> bool: return r["kind"] == "hint" and not hints_used.has(r["id"]))
+		var hints := hints_now().filter(func(r: Dictionary) -> bool: return not hints_used.has(r["id"]))
 		if hints.is_empty():
 			hints_used = []
-			hints = content.rows("chief_letters").filter(func(r: Dictionary) -> bool: return r["kind"] == "hint")
+			hints = hints_now()
 		var h: Dictionary = hints[park.rng.randi() % hints.size()]
 		hints_used.append(h["id"])
 		text += "\n\n" + content.text(h["text"])
@@ -412,6 +418,14 @@ func _weekly_report() -> void:
 ## A letter from home: it is signed as every one of them is.
 func from_home(l: Dictionary) -> bool:
 	return str(l["text"]).ends_with(content.text("family_sign"))
+
+
+## Who a letter is from, for its heading on the note board: home, the Chief,
+## or only a letter when it is the bookshop's, which says for itself.
+func letter_from(l: Dictionary) -> String:
+	if from_home(l):
+		return "home"
+	return "letter" if s().quill.wrote(str(l["text"])) else "chief"
 
 
 ## The letters from home read so far, oldest first.

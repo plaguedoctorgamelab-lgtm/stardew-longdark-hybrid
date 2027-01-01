@@ -3,6 +3,8 @@ extends RefCounted
 ## The boards and the post office (O3c piece c1, from GameSession): the town
 ## and station boards, letters, parcels and the lost-party notes.
 
+signal notes_up(notes: Array)   # what the note board has: [{"head", "text"}]
+
 var _s: WeakRef
 ## The game, held weakly as Park and Vehicles hold it, so it can be freed.
 var g: GameSession:
@@ -126,12 +128,12 @@ func _not_for_you(person: String, item: String) -> String:
 ## circles on the map around places not yet found.
 func read_note_board() -> String:
 	var here := g.place.building() if g.place.in_building() else "ranger_station"
-	var texts: PackedStringArray = []
+	var notes: Array = []
 	var heard := false
 	for n: Dictionary in content.rows("notes"):
 		if n["at"] != here or not g.structures.is_open(n["needs_open"]):
 			continue
-		texts.append(content.text(n["text"]))
+		notes.append(_note("ranger", content.text(n["text"])))
 		if not g.notes_read.has(n["id"]):
 			g.notes_read[n["id"]] = true
 			for lm: String in n["rumors"]:
@@ -139,18 +141,19 @@ func read_note_board() -> String:
 					g.rumors[lm] = true
 					heard = true
 	if here == "ranger_station":
-		texts.append_array(g.creatures.board_lines())
+		for line: String in g.creatures.board_lines():
+			notes.append(_note("park", line))
 		for l: Dictionary in g.park.office.unread_letters():
-			texts.append(g.park.office.open_letter(l))
+			notes.append(_note(g.park.office.letter_from(l), g.park.office.open_letter(l)))
 		if g.park.visitors.cabin_booked():
-			texts.append(content.text("msg_cabin_booked", {"party": g.park.visitors.booked_by}))
+			notes.append(_note("booked", content.text("msg_cabin_booked", {"party": g.park.visitors.booked_by})))
 		var lp := g.park.visitors.lost_party()
 		if not lp.is_empty():
-			texts.append(content.text("msg_lost_board", {"party": g.park.visitors.party_name(lp), "place": g.park.visitors.lost_place_name()}))
-	if texts.is_empty():
-		texts.append(content.text("msg_note_board_empty"))
-	var text := "\n\n".join(texts)
-	g.show_note(text)
+			notes.append(_note("lost", content.text("msg_lost_board", {"party": g.park.visitors.party_name(lp), "place": g.park.visitors.lost_place_name()})))
+	if notes.is_empty():
+		notes.append(_note("board", content.text("msg_note_board_empty")))
+	var text := "\n\n".join(notes.map(func(n: Dictionary) -> String: return str(n["text"])))
+	notes_up.emit(notes)
 	# Talking and Favors spec: the Chief's jobs pinned here, Take it or Leave it.
 	# Region Development Spec: every shelter's board has the station's notes too.
 	if (here == "ranger_station" or here in Year.SHELTERS) and (not g.jobs.offers.is_empty() or g.jobs.lost_offer >= 0):
@@ -164,6 +167,12 @@ func read_note_board() -> String:
 	if heard:
 		g.tell(content.text("msg_rumor_added"))
 	return text
+
+
+## One note on the board, under a heading of its own (#280).
+func _note(kind: String, text: String) -> Dictionary:
+	var head := content.text("nb_head_" + kind)
+	return {"head": head, "text": text.trim_prefix(head).strip_edges()}   # a letter that begins with the same words
 
 
 # --- answers to what the game asks (O3c piece c2, from GameSession) --------

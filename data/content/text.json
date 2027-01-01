@@ -2390,7 +2390,7 @@
   },
   {
    "id": "chief_hint_2",
-   "text": "P.S. Don't go across the river just yet. Not because of anything. Just don't.",
+   "text": "P.S. Don't go across the Dusk River just yet. That's the big one, out east. Not because of anything. Just don't.",
    "placeholder": true
   },
   {
@@ -2540,7 +2540,7 @@
   },
   {
    "id": "msg_kit_arrived",
-   "text": "A kit is waiting at its pad.",
+   "text": "The {thing} kit is waiting at {place}. Stand at the marked ground there, hold the hammer and press C to build it.",
    "placeholder": true
   },
   {
@@ -5651,7 +5651,7 @@
   },
   {
    "id": "jt_r_rumor_got",
-   "text": "A rumor on your map: {name}?",
+   "text": "A rumor on your map: {name}",
    "placeholder": true
   },
   {
@@ -11339,7 +11339,7 @@
   },
   {
    "id": "js_map_landing",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6a": "0.9.0"
   },
   {
@@ -11419,7 +11419,7 @@
   },
   {
    "id": "js_map_logging_camp",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6a": "0.9.0"
   },
   {
@@ -11930,7 +11930,7 @@
   },
   {
    "id": "js_map_hollow_giant",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_6b": "0.9.10"
   },
   {
@@ -11980,7 +11980,7 @@
   },
   {
    "id": "js_map_beaver_ponds",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12040,7 +12040,7 @@
   },
   {
    "id": "js_map_birch_point",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12100,7 +12100,7 @@
   },
   {
    "id": "js_map_jawbone_campground",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12161,7 +12161,7 @@
   },
   {
    "id": "js_map_hemlock_tower",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_6b": "0.9.10"
   },
   {
@@ -12211,7 +12211,7 @@
   },
   {
    "id": "js_map_left_eye_island",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12256,7 +12256,7 @@
   },
   {
    "id": "js_map_wisp_fen",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12307,7 +12307,7 @@
   },
   {
    "id": "js_map_sprite_market",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12358,7 +12358,7 @@
   },
   {
    "id": "js_map_raccoon_camp",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12409,7 +12409,7 @@
   },
   {
    "id": "js_map_ring_of_nine",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12454,7 +12454,7 @@
   },
   {
    "id": "js_map_teeth",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12504,7 +12504,7 @@
   },
   {
    "id": "js_map_right_eye_island",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -12549,7 +12549,7 @@
   },
   {
    "id": "js_map_nose_island",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_6b": "0.9.10"
   },
   {
@@ -17316,7 +17316,7 @@
   },
   {
    "id": "talk_give_menu",
-   "text": "Give…",
+   "text": "Give a gift",
    "_tf": "0.10.11"
   },
   {
@@ -21751,7 +21751,7 @@
   },
   {
    "id": "ts_give",
-   "text": "Give…",
+   "text": "Give a gift",
    "_ts": "0.10.36"
   },
   {
@@ -21781,7 +21781,7 @@
   },
   {
    "id": "ts_give_how",
-   "text": "To give {name} something, talk to them (X) and choose Give….",
+   "text": "To give {name} something, talk to them (X) and choose Give a gift.",
    "_ts": "0.10.36"
   },
   {
@@ -21831,12 +21831,12 @@
   },
   {
    "id": "ts_howto_2",
-   "text": "2. Then the row: the favor step (named as on your clipboard), Shop at their counter, Ask…, Give…, Spend time, Bye.",
+   "text": "2. Then the row: the favor step (named as on your clipboard), Shop at their counter, Ask…, Give a gift, Spend time, Bye.",
    "_ts": "0.10.36"
   },
   {
    "id": "ts_howto_3",
-   "text": "3. Gifts go through Give… in a talk. Nothing is ever given by accident.",
+   "text": "3. Gifts go through Give a gift in a talk. Nothing is ever given by accident.",
    "_ts": "0.10.36"
   },
   {
@@ -21876,7 +21876,7 @@
   },
   {
    "id": "tt_howto_5",
-   "text": "To give a gift, talk to someone and choose Give…",
+   "text": "To give a gift, talk to someone and choose Give a gift.",
    "_tt": "0.10.39"
   },
   {
@@ -23384,7 +23384,7 @@
   },
   {
    "id": "js_map_picnic_terraces",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rg": "0.10.48"
   },
   {
@@ -23459,7 +23459,7 @@
   },
   {
    "id": "js_map_trout_pool",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rg": "0.10.48"
   },
   {
@@ -23519,7 +23519,7 @@
   },
   {
    "id": "js_map_bird_blind",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rg": "0.10.48"
   },
   {
@@ -23584,7 +23584,7 @@
   },
   {
    "id": "js_map_hum_stones",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rg": "0.10.48"
   },
   {
@@ -23940,7 +23940,7 @@
   },
   {
    "id": "js_map_charcoal_kiln",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_hw": "0.11.0"
   },
   {
@@ -24015,7 +24015,7 @@
   },
   {
    "id": "js_map_cedar_knob",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_hw": "0.11.0"
   },
   {
@@ -24080,7 +24080,7 @@
   },
   {
    "id": "js_map_sap_camp",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_hw": "0.11.0"
   },
   {
@@ -24155,7 +24155,7 @@
   },
   {
    "id": "js_map_star_tarn",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_hw": "0.11.0"
   },
   {
@@ -24205,7 +24205,7 @@
   },
   {
    "id": "js_map_hollowpine_halt",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_hw": "0.11.0"
   },
   {
@@ -25160,7 +25160,7 @@
   },
   {
    "id": "js_map_quarry_pool",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_nl": "0.11.82"
   },
   {
@@ -25195,7 +25195,7 @@
   },
   {
    "id": "js_map_fire_watch",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_nl": "0.11.82"
   },
   {
@@ -25230,7 +25230,7 @@
   },
   {
    "id": "js_map_ridge_cutting",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_nl": "0.11.82"
   },
   {
@@ -25265,7 +25265,7 @@
   },
   {
    "id": "js_map_last_signal",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_nl": "0.11.82"
   },
   {
@@ -25300,7 +25300,7 @@
   },
   {
    "id": "js_map_trestle",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_nl": "0.11.82"
   },
   {
@@ -25735,7 +25735,7 @@
   },
   {
    "id": "js_map_hemlock_siding",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_sk": "0.11.84"
   },
   {
@@ -25760,7 +25760,7 @@
   },
   {
    "id": "js_map_handcar_shed",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_sk": "0.11.84"
   },
   {
@@ -25785,7 +25785,7 @@
   },
   {
    "id": "js_map_cable_ferry",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_sk": "0.11.84"
   },
   {
@@ -26020,7 +26020,7 @@
   },
   {
    "id": "js_map_patrol_hut",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_ss": "0.11.88"
   },
   {
@@ -26035,7 +26035,7 @@
   },
   {
    "id": "js_map_outlet_ford",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_ss": "0.11.88"
   },
   {
@@ -26050,7 +26050,7 @@
   },
   {
    "id": "js_map_barrens",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_ss": "0.11.88"
   },
   {
@@ -26305,7 +26305,7 @@
   },
   {
    "id": "js_map_south_ridge_tower",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_ss": "0.11.89"
   },
   {
@@ -26320,7 +26320,7 @@
   },
   {
    "id": "js_map_trailhead",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_ss": "0.11.89"
   },
   {
@@ -26345,7 +26345,7 @@
   },
   {
    "id": "js_map_suspension_bridge",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_ss": "0.11.90"
   },
   {
@@ -26860,7 +26860,7 @@
   },
   {
    "id": "js_map_swamp_boardwalk",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rs": "0.11.94"
   },
   {
@@ -26875,7 +26875,7 @@
   },
   {
    "id": "js_map_trapper_shack",
-   "text": "Map it",
+   "text": "Map it: press X at its door",
    "_rs": "0.11.94"
   },
   {
@@ -26890,7 +26890,7 @@
   },
   {
    "id": "js_map_moose_lick",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rs": "0.11.94"
   },
   {
@@ -26905,7 +26905,7 @@
   },
   {
    "id": "js_map_lick_footbridge",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rs": "0.11.94"
   },
   {
@@ -26920,7 +26920,7 @@
   },
   {
    "id": "js_map_peat_cutting",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rs": "0.11.94"
   },
   {
@@ -26935,7 +26935,7 @@
   },
   {
    "id": "js_map_lantern_hummock",
-   "text": "Map it",
+   "text": "Map it: stand in the middle and press X",
    "_rs": "0.11.94"
   },
   {
@@ -27424,6 +27424,50 @@
    "id": "jt_next",
    "text": "Next: {step}",
    "_c1": "0.11.99"
+  },
+  {
+   "id": "nb_head_ranger",
+   "text": "From the last ranger"
+  },
+  {
+   "id": "nb_head_chief",
+   "text": "From the Chief"
+  },
+  {
+   "id": "nb_head_letter",
+   "text": "A letter"
+  },
+  {
+   "id": "nb_head_home",
+   "text": "A letter from home"
+  },
+  {
+   "id": "nb_head_booked",
+   "text": "Booked tonight"
+  },
+  {
+   "id": "nb_head_lost",
+   "text": "A lost party"
+  },
+  {
+   "id": "nb_head_park",
+   "text": "About the park"
+  },
+  {
+   "id": "nb_head_board",
+   "text": "The note board"
+  },
+  {
+   "id": "fd_lesson_question",
+   "text": "A visitor has a question.\n\nThe \"?\" over them shows who. Walk up to them and press X to hear it.\n\nYou answer with what you know so far, and a good answer sends them off happy. If you don't know yet, that's all right: the more of the park you open, the more you can tell them."
+  },
+  {
+   "id": "fd_lesson_join",
+   "text": "A trail to join up.\n\nSomewhere between here and the new place the trail has a gap. Two red flags on your map show its ends.\n\nTake the SHOVEL from your belt, stand at one flag and press C to dig, one tile at a time, until you reach the other. Each tile must touch the last one side by side."
+  },
+  {
+   "id": "signpost_fork",
+   "text": "North: the Old Fire Road. East: the rest of Lantern Meadows. West: the station, the gate and Humdrum."
   }
  ]
 }

@@ -396,6 +396,7 @@
   },
   "look": {
     "feeling_seconds": 1.6,
+    "fog_wall": 0.85,
     "arch_seconds": 3.0,
     "arch": {
       "_note": "The arch at the park gate (Polish Pass): where its feet stand from the gate's tile, and its board and lantern in the picture's pixels, from the middle of its foot.",

@@ -427,6 +427,8 @@ func _ix_world_thing(p: Dictionary) -> bool:
 		g.finds.discover(what.substr(5))
 	elif what == "gate":
 		g.visit.use_gate()
+	elif what.begins_with("sign:"):
+		g.tell(content.text("signpost_" + what.trim_prefix("sign:")))
 	elif what.begins_with("landmark:"):
 		_interact_landmark(what.substr(9))
 	return true
