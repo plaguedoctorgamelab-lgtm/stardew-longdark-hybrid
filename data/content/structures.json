@@ -314,7 +314,8 @@
       ],
       "sprite": "furniture_wood_box_0",
       "fill": "wood",
-      "_fd": "0.10.25"
+      "_fd": "0.10.25",
+      "label": "furn_wood_box"
      },
      {
       "id": "kindling_basket",
@@ -330,7 +331,8 @@
       ],
       "sprite": "furniture_kindling_basket",
       "fill": "kindling",
-      "_fd": "0.10.25"
+      "_fd": "0.10.25",
+      "label": "furn_kindling_basket"
      }
     ],
     "note": "The split station (0.9.3, docs/Split Station Spec.md): the Stardew two-room house turned round. The living half on the left (bed, nightstand, table, woodstove, its chest, its own door), an inside wall at x 8 with a doorway at y 7, and the station half on the right (radio, note board, supply closet, employee board, desk, workbench, the station chest, the front door). A tile between pieces and a clear way from both doors."

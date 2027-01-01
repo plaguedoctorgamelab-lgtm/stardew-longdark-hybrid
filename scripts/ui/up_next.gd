@@ -1,7 +1,8 @@
 class_name UpNext
 extends RefCounted
 ## What comes up by itself when play is free: a magical first's scene, then a
-## journal page, then the finishing cards, then the map with what they changed.
+## journal page, then the finishing cards, then the map with what they changed,
+## then a first-days lesson card.
 ## Each waits for the one before it to close. Split from main.gd in M2 piece 2;
 ## main.gd says when play is free, the owners say what is due.
 
@@ -50,6 +51,10 @@ func show_next() -> void:
 	elif not _map_changes.is_empty():
 		map.open_flourish(_map_changes, " ".join(_map_lines))
 		clear()
+	else:
+		var lesson := session.first.take_lesson()
+		if lesson != "":
+			session.show_note(lesson)
 
 
 ## A finishing card closed: its map changes wait for the flourish.

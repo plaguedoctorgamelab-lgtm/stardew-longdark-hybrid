@@ -537,7 +537,12 @@ static func stamp_button(icon: String, t: String, key: String, enabled: bool, ac
 		h.add_child(kc)
 	_ignore_mouse(h)
 	b.add_child(h)
-	b.custom_minimum_size = h.get_combined_minimum_size() + Vector2(4 if round else 8, 0)
+	# Measured again once on the page, in the page's own letters: before that
+	# the words count as bigger than they're drawn, and a row of stamps ran
+	# off the paper (#256).
+	var fit := func() -> void: b.custom_minimum_size = h.get_combined_minimum_size() + Vector2(4 if round else 8, 0)
+	fit.call()
+	b.ready.connect(fit)
 	h.position = Vector2(0 if round else 3, 0)
 	if not enabled:
 		b.modulate = Color(1, 1, 1, 0.45)

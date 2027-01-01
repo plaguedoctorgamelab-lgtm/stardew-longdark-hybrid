@@ -24,6 +24,7 @@ var park_name: String = ""         # "" until the sign is carved
 var night_seen: bool = false       # the first night's picture has played
 var held: Array = []               # job ids the first-week cap held back, oldest first
 var hints: Dictionary = {}         # hint id -> true: each one-line key prompt once
+var _lesson: String = ""           # a card waiting for play to be free
 var _woke := PackedStringArray()   # the morning's lines, told after the picture
 var _greeting: bool = false        # a new game, and the Chief hasn't finished speaking
 
@@ -51,6 +52,7 @@ func new_game() -> void:
 	night_seen = false
 	held = []
 	hints = {}
+	_lesson = ""
 	_woke = PackedStringArray()
 	_greeting = true
 	apply_name()
@@ -66,6 +68,7 @@ func from_dict(d: Dictionary) -> void:
 	night_seen = bool(d["night_seen"])
 	held = (d["held"] as Array).duplicate()
 	hints = {}
+	_lesson = ""
 	_greeting = false
 	for h: Variant in d["hints"]:
 		hints[str(h)] = true
@@ -331,6 +334,62 @@ func feel_cold(ctx: Dictionary) -> void:
 	if g.needs.warmth_delta(ctx) >= 0.0 or g.needs.warmth >= g.needs.max_warmth() * g.tuning.num("first_days.cold_lesson_below"):
 		return
 	hint("cold" if g.tool_in_pack("bedroll") != "" else "cold_chest")
+
+
+# --- lesson cards (the beginner playthrough, 31 Dec) -----------------------------------
+
+## Cards that explain a thing the first time it comes up. The player closes
+## them, so they can't be missed as a passing line can.
+const LESSONS: Array[String] = ["bars", "garden", "rain", "evening", "town", "pack", "travel"]
+
+
+## Each step: cold's first bite, then whether a card is due. One at a time.
+func notice(ctx: Dictionary) -> void:
+	feel_cold(ctx)
+	if not lessons_on() or _lesson != "":
+		return
+	for id: String in LESSONS:
+		if not hints.has("lesson_" + id) and _lesson_due(id, ctx):
+			_lesson = id
+			return
+
+
+## Only as a game begins: a long game's ranger knows all this.
+func lessons_on() -> bool:
+	return on and s().clock.absolute_day() < s().tuning.integer("first_days.lesson_days")
+
+
+func _lesson_due(id: String, ctx: Dictionary) -> bool:
+	var g := s()
+	var outside := not bool(ctx["indoors"]) and not g.place.in_town()
+	match id:
+		"bars":
+			return g.needs.energy < g.needs.max_energy() * g.tuning.num("first_days.lesson_energy_below")
+		"garden":
+			return outside and g.garden.distance_to(g.place.park_pos()) <= g.tuning.num("first_days.lesson_near_tiles")
+		"rain":
+			return outside and g.current_weather() in ["rain", "storm"]
+		"evening":
+			return g.place.building() == Home.STATION and g.clock.minute >= g.tuning.integer("first_days.lesson_evening_from")
+		"town":
+			return g.jobs.is_done("fd_mayor")
+		"pack":
+			return g.jobs.is_done("fd_survey")
+		"travel":
+			# Finding the way is slow to work out: only from a trail, once
+			# there is somewhere else to walk to.
+			return outside and g.travel.travel_places().size() > 1 and not g.travel.travel_options().is_empty()
+	return false
+
+
+## The card waiting, if any: its words, and it won't come again.
+func take_lesson() -> String:
+	if _lesson == "":
+		return ""
+	var id := _lesson
+	_lesson = ""
+	hints["lesson_" + id] = true
+	return _t("fd_lesson_" + id)
 
 
 # --- the downed pine, the wood box and the sign ----------------------------------------

@@ -227,9 +227,12 @@ func sign_direction(t: Vector2i, place_id: String) -> String:
 	var v := place_pos(place_id) - (Vector2(t) + Vector2(0.5, 0.5))
 	if v.length() < 3.0:
 		return "dir_here"
-	var names := ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"]
-	var i := posmod(int(round(v.angle() / (PI / 4.0))), 8)
-	return names[i]
+	return direction_word(v)
+
+
+## The compass word for a way to go, as a text id.
+static func direction_word(v: Vector2) -> String:
+	return ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"][posmod(int(round(v.angle() / (PI / 4.0))), 8)]
 
 
 func read_placed(t: Vector2i) -> String:

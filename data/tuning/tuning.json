@@ -163,7 +163,9 @@
     "shoulder_snow_share": 0.5,
     "shoulder_snow_share_spring": 0.15,
     "shoulder_days": 7,
-    "first_day": "clear"
+    "first_day": "clear",
+    "dry_days": 7,
+    "dry_instead": "overcast"
   },
   "map": {
     "region_sign_minutes": 60,
@@ -979,6 +981,8 @@
     "hover_look_seconds": 0.1
   },
   "jobs": {
+    "_way": "way_winds: a trail's length against the straight line (1.4), over travel.time_mult, which makes trail travel quicker than the walk.",
+    "way_winds": 1.75,
     "notice_radius_tiles": 4,
     "reveal_radius": 30,
     "template_money_spread": 0.2,
@@ -2278,6 +2282,11 @@
     "cap": 4,
     "cap_days": 7,
     "cold_lesson_below": 0.8,
+    "lesson_days": 14,
+    "lesson_energy_below": 0.97,
+    "lesson_near_tiles": 1.8,
+    "lesson_evening_from": 1020,
+    "pantry": {"sandwich": 2, "oat_porridge": 1},
     "spring_upkeep_day": 3,
     "name_min": 3,
     "name_max": 24,

@@ -70,6 +70,13 @@ func stock_larder() -> void:
 		chest.add(item, short)
 
 
+## A game begins: something to eat in the pantry from the first evening (#274).
+func fill_pantry() -> void:
+	var start: Dictionary = s().tuning.value("first_days.pantry")
+	for item: String in start:
+		pantry().add(item, int(start[item]))
+
+
 func to_dict() -> Dictionary:
 	return {"deliveries": deliveries.duplicate(true), "sent_day": sent_day, "bake_day": bake_day, "bought": bought.duplicate(),
 		"saved": saved.keys(), "share_day": share_day}

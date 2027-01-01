@@ -523,7 +523,7 @@ def self_test():
     bad = []
     md = read_status()
     for name, broken in (("no road", md.replace("## The road", "## The roads")),
-                         ("no pieces", re.sub(r"## M(\d+) pieces", r"## M\1 parts", md)),
+                         ("no pieces", re.sub(r"(?m)^## (\w+) pieces", r"## \1 parts", md)),
                          ("no now line", md.replace("- **Now:**", "- Now:")),
                          ("no check build", md.replace("## Last check build", "## Check build"))):
         if not check(broken):

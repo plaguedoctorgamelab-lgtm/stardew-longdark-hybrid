@@ -433,6 +433,7 @@ func new_game(new_seed: int = -1) -> void:
 	_start(["garden", "wellbeing", "pastimes", "people"])
 	home_life._after_home()
 	food.stock_larder()
+	food.fill_pantry()
 	_announce()
 
 
@@ -1096,7 +1097,7 @@ func _on_step(_minute: int) -> void:
 	var ctx := needs_context()
 	needs.set_walk_mult(wellbeing.walk_mult())
 	needs.step(ctx)
-	first.feel_cold(ctx)
+	first.notice(ctx)
 	wellbeing.on_step(bool(ctx["walked"]), not bool(ctx["indoors"]), needs.is_chilled())
 	if place.building() == Home.STATION and home.warmth_bonus() > 0.0:
 		needs.add_warmth(home.warmth_bonus())
@@ -1286,7 +1287,8 @@ func enter_building(structure_id: String, door: String = "") -> bool:
 	# 0.10.7 (tracker #83): the first evening home, a word about T.
 	if structure_id == Home.STATION and not pastimes.intro_told and clock.minute % 1440 >= 17 * 60:
 		pastimes.mark_intro_told()
-		message.emit(content.text("pt_intro"))
+		if not first.lessons_on():   # else its card says it, with supper and bed
+			message.emit(content.text("pt_intro"))
 	# A place whose job is still to come says so (tracker #231).
 	if content.has("sites", structure_id):
 		tell(regions.site_waits(structure_id))

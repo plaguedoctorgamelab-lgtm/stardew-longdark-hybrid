@@ -274,7 +274,7 @@
   },
   {
    "id": "msg_survey_done",
-   "text": "Survey complete.",
+   "text": "Survey complete. The land around you is on your map now.",
    "placeholder": true
   },
   {
@@ -15010,7 +15010,7 @@
   },
   {
    "id": "wb_evening_prompt",
-   "text": "Pick what to write. One is plenty.",
+   "text": "Your journal. Click the lines you want to keep from today. One is plenty.",
    "_7b": "0.10.3"
   },
   {
@@ -20656,7 +20656,7 @@
   },
   {
    "id": "hb_menu_skill",
-   "text": "Ask about skill books",
+   "text": "Skill books",
    "_hb": "0.10.19"
   },
   {
@@ -22296,7 +22296,7 @@
   },
   {
    "id": "fd_hint_fd_firewood",
-   "text": "Your job is pinned at the top left. Get the axe from the station chest.",
+   "text": "Your job is pinned at the top left. Press Tab to read all of it. Get the axe from the station chest.",
    "_fd": "0.10.25"
   },
   {
@@ -22326,7 +22326,7 @@
   },
   {
    "id": "fd_hint_fd_sign",
-   "text": "Press Tab for the menu, and turn to Make. Carve the sign from the good board.",
+   "text": "Open the menu and turn to Make. Carve the sign from the good board.",
    "_fd": "0.10.25"
   },
   {
@@ -27184,6 +27184,246 @@
   {
    "id": "keys_picture",
    "text": "take a picture"
+  },
+  {
+   "id": "fd_how_axe",
+   "text": "Go in at the station's front door with X. The green chest is at the lower right: press X at it, and click the axe.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_axe_brief",
+   "text": "In the green chest inside, lower right",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_cut",
+   "text": "Follow the faint path east from the station to the flag. Hold the axe (1), face the tree and press C until it's cut up.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_cut_brief",
+   "text": "East, at the flag: hold the axe, C",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_stack",
+   "text": "The wood box is beside the stove, in the station's left half. Press X at it, and put the firewood in.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_stack_brief",
+   "text": "X at the box beside the stove",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_light",
+   "text": "Stand beside the stove, in the station's left half, and press X.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_light_brief",
+   "text": "X beside the stove",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_carve",
+   "text": "Anywhere at all: press Tab for the menu, turn to Make, and choose the park sign. It uses the good board you cut.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_carve_brief",
+   "text": "Press Tab, turn to Make",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_put_up",
+   "text": "The place is the red flag across the path from the station door. Press Q to turn the item bar over, hold the sign, face the flag and press C.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_put_up_brief",
+   "text": "At the red flag: hold the sign, C",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_branches",
+   "text": "They lie on the grass round the station. Press X at each one.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_branches_brief",
+   "text": "Round the station: X at each",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_leaves",
+   "text": "Two heaps, on the grass south of the path. Press X at each one.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_leaves_brief",
+   "text": "South of the path: X at each",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_trail_branch",
+   "text": "It lies across the trail, east of the station. Hold the axe, face it and press C.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_trail_branch_brief",
+   "text": "East of the station: the axe, C",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_can",
+   "text": "The trash can is in the supply closet, in the station. Take it to the red flag west of the station, by the park gate. Press Q to turn the item bar over, hold it and press C.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_can_brief",
+   "text": "At the red flag by the gate, west",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_mayor",
+   "text": "Walk west from the station, under the park's big sign, to the end of the trail. Press X there to go through the gate into Humdrum. The mayor is waiting.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_mayor_brief",
+   "text": "West through the park gate: X",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_survey",
+   "text": "Walk to the red flag. Hold the map (5 on your belt), press C and stand still until the bar fills. Your map then shows the land around you. You need daylight and dry weather.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_how_survey_brief",
+   "text": "At the red flag: hold the map, C",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_far",
+   "text": "A long way: about {n} hours' walk {dir}. Take firewood and the bedroll to keep warm, something to eat, and a trail sign.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_far_brief",
+   "text": "About {n} hours' walk {dir}",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_near",
+   "text": "About an hour's walk {dir}, or less.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_near_brief",
+   "text": "An hour's walk {dir}, or less",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_sign",
+   "text": "Hold the trail sign, stand on the trail close to the place and press C. Then choose its name. You need the hammer with you.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_sign_brief",
+   "text": "On the trail there: hold the sign, C",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_sign_make",
+   "text": "You have no trail sign. Make one anywhere: press Tab, turn to Make, and use {n} planks and a nail. The supply closet in the station starts with both.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_how_sign_make_brief",
+   "text": "Make a trail sign: Tab, then Make",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_bars",
+   "text": "The two bars, bottom right.\n\nYellow is ENERGY. Work uses it up. Food and sleep bring it back.\nRed is WARMTH. Cold, rain and night take it. A stove or a fire brings it back.\n\nIf either runs out, your day ends there and you wake at the station. Each flashes well before that.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_garden",
+   "text": "This is your garden.\n\nTurn the soil with the shovel (C), plant seeds from The Corner Grocery, and water them each day. Humdrum Outfitters sells the watering can, and rain waters them too. When something's ripe, pick it with X.\n\nIt can wait. Nothing here is lost by starting late.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_rain",
+   "text": "It's raining. Rain takes your warmth, the red bar, faster than a dry day does.\n\nA fire brings it back anywhere: hold the bedroll and press C, with one firewood in your pack. So does any building with a lit stove.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_evening",
+   "text": "Home for the evening.\n\nEat before bed: a proper meal today means you wake up full. There's something in the pantry (X). In town, Moose & Beaver, in the south-east corner, never shuts.\n\nPress T to pass the time: read, wash up, sit a while. Be in bed by 2:00 am.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_town",
+   "text": "Humdrum is yours to wander.\n\nX talks to people and goes in at doors. F waves: they'll stop and wait for you.\n\nPress Tab for the menu: Town shows who you've met and where they might be, and Book keeps the notes you've found.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_pack",
+   "text": "Before a long walk.\n\nIn your pack: firewood, something to eat, and a trail sign for the place you're going to (Tab, then Make: planks and a nail).\n\nOn your belt: the bedroll and the axe. The chest and the supply closet in the station have them. The job's page says how far it is.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "fd_lesson_travel",
+   "text": "You can walk a whole trail in one go.\n\nWhile you stand on the trail, press Tab and turn to the Map. Places you've been that the trail reaches are listed beside it: click one, and you're there. The walk still takes its time.",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_gate",
+   "text": "X: through the gate to town",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_town_board",
+   "text": "X: read the town notice board",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_town_in",
+   "text": "X: go in, {name}",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_town_shut",
+   "text": "X: {name}, closed now",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_town_look",
+   "text": "X: {name}",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "furn_wood_box",
+   "text": "Wood box",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "furn_kindling_basket",
+   "text": "Kindling",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "hint_x_gate_shut",
+   "text": "X: the road to town, closed for now",
+   "_c1": "0.11.99"
+  },
+  {
+   "id": "jt_next",
+   "text": "Next: {step}",
+   "_c1": "0.11.99"
   }
  ]
 }

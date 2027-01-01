@@ -339,6 +339,46 @@ func join_help(k: String, i: int, brief: bool = false) -> String:
 	return _t("jt_join_clear" + tail, {"what": _t(row["name"]), "tool": g.content.item_name(str(row["tool"])).to_lower()})
 
 
+## Where and how the next step is done, in words that stay on the job's page
+## (the beginner playthrough, #245 to #273): the words on joining a trail, the
+## step's own ("how"), how far a place to map is, or how a sign is made and
+## put up. Brief, for the pinned note, it is a few words.
+func step_help(k: String, i: int, brief: bool = false) -> String:
+	if i < 0:
+		return ""
+	var joined := join_help(k, i, brief)
+	if joined != "":
+		return joined
+	var stp: Dictionary = j.def(k)["steps"][i]
+	var tail := "_brief" if brief else ""
+	if stp.has("how"):
+		return _t(str(stp["how"]) + tail)
+	if not stp.has("site"):
+		return ""
+	match str(stp["kind"]):
+		"map":
+			return _way_help(step_pos(k, i), tail)
+		"sign":
+			if g.backpack.has("trail_sign"):
+				return _t("jt_how_sign" + tail)
+			var made: Dictionary = g.content.row("recipes", "trail_sign")["inputs"]
+			return _t("jt_how_sign_make" + tail, {"n": int(made["planks"])})
+	return ""
+
+
+## About how long a walk it is to a place, and which way: from the ranger in
+## the park, or from the station door.
+func _way_help(to: Vector2, tail: String) -> String:
+	if to == Vector2.INF:
+		return ""
+	var from := g.door_front("ranger_station") if g.place.in_building() or g.place.in_town() else g.place.park_pos()
+	var away := to - from
+	var minutes := away.length() * g.tuning.num("jobs.way_winds") * g.travel.travel_minutes_per_tile()
+	var hours := roundi(minutes / GameClock.HOUR)
+	var said := {"n": hours, "dir": _t(Signs.direction_word(away))}
+	return _t("jt_how_far" + tail, said) if hours > 1 else _t("jt_how_near" + tail, said)
+
+
 ## What active jobs still want cleared, for the marks over them in the world
 ## (tracker #26: the burn's brush was hard to tell from its bushes).
 ## [{pos: tiles, top middle of the thing}]

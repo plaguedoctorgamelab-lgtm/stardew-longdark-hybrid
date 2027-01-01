@@ -18,8 +18,10 @@ signal skills_wanted
 const PAGE_AT := Vector2(80, 44)
 const INK := Color8(58, 44, 40)
 const SOFT := Color8(110, 92, 80)
-const LEFT := Rect2(98, 56, 132, 150)    # the left page's writing space
-const RIGHT := Rect2(250, 56, 134, 150)
+# Inside the pages' red rules (#262: words over a rule were hard to read).
+const LEFT := Rect2(116, 56, 114, 150)    # the left page's writing space
+const RIGHT := Rect2(250, 56, 118, 150)
+const SKY_X := 104.0    # the skies are pictures: they may lie over the rule
 
 var session: GameSession
 var kind: String = "checkin"   # "checkin", "weekly", "evening", "entries", "handbook", "season" or "year"
@@ -195,12 +197,12 @@ func _checkin() -> void:
 	var y := LEFT.position.y + 14
 	for th: String in Wellbeing.THREADS:
 		var row: Dictionary = data[th]
-		_pic("sky_thread_" + str(row["sky"]), Vector2(LEFT.position.x, y), Vector2(40, 20))
-		_pic("thread_" + th, Vector2(LEFT.position.x + 30, y + 12), Vector2(12, 12))
-		_label(c.text("wb_thread_" + th), Vector2(LEFT.position.x, y + 22), 40, 7, SOFT, true)
+		_pic("sky_thread_" + str(row["sky"]), Vector2(SKY_X, y), Vector2(40, 20))
+		_pic("thread_" + th, Vector2(SKY_X + 30, y + 12), Vector2(12, 12))
+		_label(c.text("wb_thread_" + th), Vector2(SKY_X, y + 22), 40, 7, SOFT, true)
 		var lines: Array = row["lines"]
 		if not lines.is_empty():
-			_label(str(lines[0]), Vector2(LEFT.position.x + 45, y - 1), LEFT.size.x - 45, 7)
+			_label(str(lines[0]), Vector2(SKY_X + 45, y - 1), LEFT.end.x - SKY_X - 45, 7)
 		y += 46
 	# The right page: which way things are heading, a look ahead, the week.
 	var r := RIGHT.position
@@ -264,9 +266,9 @@ func _comforts(at: Vector2) -> void:
 	if b != "":
 		_label(c.text("wb_reading_now", {"book": c.row("ranger_books", b)["title"]}), Vector2(at.x, y), RIGHT.size.x, 7, SOFT)
 		y += 10
-	_button(c.text("wb_btn_entries"), Vector2(at.x, y), 48, false, func() -> void: open_page("entries"))
-	_button(c.text("wb_btn_handbook"), Vector2(at.x + 49, y), 54, false, func() -> void: open_page("handbook"))
-	_button(c.text("ui_skills_title"), Vector2(at.x + 104, y), 30, false, func() -> void:
+	_button(c.text("wb_btn_entries"), Vector2(at.x, y), 45, false, func() -> void: open_page("entries"))
+	_button(c.text("wb_btn_handbook"), Vector2(at.x + 46, y), 50, false, func() -> void: open_page("handbook"))
+	_button(c.text("ui_skills_title"), Vector2(at.x + 97, y), 22, false, func() -> void:
 		close()
 		skills_wanted.emit())
 
@@ -276,8 +278,8 @@ func _comforts(at: Vector2) -> void:
 func _evening() -> void:
 	var c := session.content
 	_label(c.text("wb_evening_title"), LEFT.position + Vector2(0, -2), LEFT.size.x, 10, INK, true)
-	_label(c.text("wb_evening_prompt"), LEFT.position + Vector2(0, 14), LEFT.size.x, 7, SOFT)
-	var y := LEFT.position.y + 30
+	var prompt := _label(c.text("wb_evening_prompt"), LEFT.position + Vector2(0, 14), LEFT.size.x, 7, SOFT)
+	var y := LEFT.position.y + 14 + _h(prompt) + 4.0
 	for line: Variant in session.pastimes.evening_lines():
 		var l := str(line)
 		var on := _chosen.has(l)
@@ -290,9 +292,11 @@ func _evening() -> void:
 		b.clip_text = false
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(LEFT.size.x, 22)
-		b.size = Vector2(LEFT.size.x, 22)
-		y += 28
+		# As tall as its words wrap to, so the next starts clear of them.
+		var tall := maxf(12.0, b.get_theme_font("font").get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, LEFT.size.x, b.get_theme_font_size("font_size")).y)
+		b.custom_minimum_size = Vector2(LEFT.size.x, tall)
+		b.size = Vector2(LEFT.size.x, tall)
+		y += tall + 4.0
 	var r := RIGHT.position
 	# The last pages, newest at the foot, as many whole ones as the page has
 	# room for above its buttons (tracker #235: they ran over them).
@@ -450,7 +454,7 @@ func _weekly() -> void:
 	if fest.is_empty():
 		for d in 7:
 			var dd := d
-			_button(_day_name(d).left(2), Vector2(r.x + d * 19, y), 18, d == chosen, func() -> void:
+			_button(_day_name(d).left(2), Vector2(r.x + d * RIGHT.size.x / 7.0, y), 16, d == chosen, func() -> void:
 				wb.choose_day_off(dd)
 				_build(), wb.week_start + d >= session.clock.absolute_day())
 		y += 15

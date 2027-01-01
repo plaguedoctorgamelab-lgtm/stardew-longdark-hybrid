@@ -11,6 +11,7 @@ signal note_clicked(key: String)
 
 const NOTE_SIZE := Vector2(132, 26)
 const STEP_Y := 13.0
+const HOW_H := 8.0             # the line under the step that says where and how
 const TOAST_ICON_X := 7.0      # past the toast flag's ragged left edge
 const TOAST_MOST_W := 230.0
 
@@ -19,6 +20,7 @@ var _note: Panel
 var _icon: TextureRect
 var _name: Label
 var _step: Label
+var _how: Label
 ## 0.10.28 (tracker #138, #142): toasts come through a MessageFeed: in
 ## order, quick to make room when more wait, held while a talk is up.
 var feed := MessageFeed.new()
@@ -72,6 +74,8 @@ func setup(s: GameSession) -> void:
 	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.add_child(pin)
 	_step = _label(Vector2(8, STEP_Y), 6, Color8(52, 60, 110))
+	_how = _label(Vector2(8, STEP_Y + HOW_H), 6, Color(KitStyle.PINE, 0.95))
+	_how.visible = false
 	_bubble = TextureRect.new()
 	_bubble.texture = Art.texture("mark_bubble")
 	_bubble.size = Vector2(12, 12)
@@ -184,15 +188,18 @@ func _make_toast(icon: String, _color: Color, text: String) -> Panel:
 
 
 ## The name on the note. A long one takes a second line, and the step and
-## the note's edge move down to make room (O6a).
-func _say_name(words: String) -> void:
-	if _name.text == words:
-		return
-	_name.text = words
+## the note's edge move down to make room (O6a). How the step is done goes
+## under it and stays there (#245 to #264: a line said once was soon gone).
+func _say_name(words: String, how: String = "") -> void:
+	if _name.text != words:
+		_name.text = words
 	var more := (_name.get_line_count() - 1) * (_name.get_line_height() - 2)
 	_name.size.y = 10 + more
 	_step.position.y = STEP_Y + more
-	_note.size.y = NOTE_SIZE.y + more
+	_how.position.y = STEP_Y + HOW_H + more
+	_how.visible = how != ""
+	_how.text = how
+	_note.size.y = NOTE_SIZE.y + more + (HOW_H if how != "" else 0.0)
 
 
 ## The note follows the pinning rules: the pinned job, else the one last
@@ -220,15 +227,17 @@ func _update_note(delta: float) -> void:
 		var d := jb.def(k)
 		_note.visible = true
 		_icon.texture = Art.texture(jb.type_row(k)["icon"])
-		_say_name(str(d["name"]))
 		var i := jb.pages.next_step(k)
 		var step := ""
+		var under := ""
 		if i >= 0:
 			var how := jb.pages.join_help(k, i, true)
 			step = how if how != "" else jb.step_label(k, i)
+			under = "" if how != "" else jb.pages.step_help(k, i, true)
 			var ck := jb.step_checks.check(k, i)
 			if int(ck["total"]) > 1:
 				step += "  " + c.text("jt_count", {"done": ck["n"], "total": ck["total"]})
+		_say_name(str(d["name"]), under)
 		_step.text = step
 		return
 	var n := jb.pages.active_count()

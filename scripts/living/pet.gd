@@ -250,7 +250,7 @@ func _help() -> void:
 		if not lp.is_empty() and int(_sniffed.get("lost", -1)) != g.clock.absolute_day():
 			_sniffed["lost"] = g.clock.absolute_day()
 			var v: Vector2 = (g.park.visitors.lost["center"] as Vector2) - g.place.park_pos()
-			var dir: String = ["dir_e", "dir_se", "dir_s", "dir_sw", "dir_w", "dir_nw", "dir_n", "dir_ne"][posmod(int(round(v.angle() / (PI / 4.0))), 8)]
+			var dir: String = Signs.direction_word(v)
 			_helped("dog_lost", "pet_dog_lost", {"dir": g.content.text(dir)})   # said every time: the way matters
 	else:
 		var r := tuning.num("pet.cat_stare_tiles")

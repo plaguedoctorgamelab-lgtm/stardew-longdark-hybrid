@@ -53,6 +53,7 @@ var _toast_title: Label
 var _toast_name: Label
 var _toasts: Array = []          # [picture, name] waiting
 var _toast_time: float = 0.0
+const SURVEY_BAR := Vector2(80, 6)
 const CHIP_Y := 224.0
 const TOAST_SECONDS := 4.0
 const MSG_WIDTH := 300.0         # messages wrap at this width
@@ -245,13 +246,13 @@ func setup(s: GameSession, theme: Theme) -> void:
 	look_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	look_label.add_theme_color_override("font_color", KitStyle.TEXT_DARK)
 	look_tag.add_child(look_label)
-	survey_bar = ProgressBar.new()
-	survey_bar.position = Vector2(200, 226)
-	survey_bar.size = Vector2(80, 6)
-	survey_bar.show_percentage = false
+	survey_bar = _bar(Vector2(200, 226), Color8(92, 168, 84))
+	survey_bar.fill_mode = ProgressBar.FILL_BEGIN_TO_END
 	survey_bar.max_value = 1.0
+	# A bar is at least as tall as its words would be, even with none.
+	survey_bar.add_theme_font_size_override("font_size", 1)
+	survey_bar.size = SURVEY_BAR
 	survey_bar.visible = false
-	root.add_child(survey_bar)
 	debug_label = _label(Vector2(2, 2))
 	KitStyle.over_world(debug_label)
 	debug_label.visible = false
@@ -277,7 +278,7 @@ func _build_chip() -> void:
 		b.texture = Art.texture("ui_chip")
 		b.set_texture_margin_all(5)
 		b.content_margin_left = 9
-		b.content_margin_right = 9
+		b.content_margin_right = 14   # clear of the leaf drawn at its end
 		b.content_margin_top = 2
 		b.content_margin_bottom = 2
 		action_chip.add_theme_stylebox_override("panel", b)
@@ -532,8 +533,11 @@ func _update_tip() -> void:
 		if text.length() > 3 and text[1] == ":" and text[0] in ["X", "C", "E"]:
 			key = text[0]
 			text = text.substr(2).strip_edges()
+		elif text != "":
+			key = "X"   # a job's verb on its own ("Pick it up")
 	action_chip.visible = text != ""
 	if not action_chip.visible:
+		_lift_survey_bar(_msg_plate.position.y if _msg_plate.visible else CHIP_Y)
 		return
 	_chip_key.visible = key != ""
 	if key != "":
@@ -545,6 +549,13 @@ func _update_tip() -> void:
 	if _msg_plate.visible:
 		y = minf(CHIP_Y, _msg_plate.position.y - action_chip.size.y - 1.0)
 	action_chip.position = Vector2(round((480.0 - action_chip.size.x) / 2.0), y)
+	_lift_survey_bar(y)
+
+
+## The survey's bar sits just above whatever else is up (#268).
+func _lift_survey_bar(top: float) -> void:
+	survey_bar.size = SURVEY_BAR
+	survey_bar.position.y = top - survey_bar.size.y - 3.0
 
 
 ## Icons are drawn at 32 x 32 and shown in a 16-unit slot; the screen is

@@ -25,12 +25,17 @@ func _t(id: String, args: Dictionary = {}) -> String:
 
 func x_hint() -> String:
 	var s: GameSession = _s.get_ref()
-	var hint := _x_thing()
-	if hint == "" and s.pending_confirm == "" and not s.place.in_building():
-		hint = _x_clear(s)
+	var hint := _x_but_pet(s)
 	# The pet at the ranger's heels comes last, as it does for X.
 	if hint == "" and s.pending_confirm == "" and not s.place.in_building() and s.pet.along and s.garden.faced().x < 0:
 		return _x_pet(s, s.tuning.num("world.interact_reach_tiles"))
+	return hint
+
+
+func _x_but_pet(s: GameSession) -> String:
+	var hint := _x_thing()
+	if hint == "" and s.pending_confirm == "" and not s.place.in_building():
+		hint = _x_clear(s)
 	return hint
 
 
@@ -169,6 +174,38 @@ func _x_thing() -> String:
 		if site != "" and not s.sites.sites_open.has(site) and s.sites.site_ready(site):
 			return _t("hint_x_open_site")
 	return ""
+
+
+## What X does where the ranger stands, mouse or no mouse (the beginner
+## playthrough, #251 and #253): the park gate, a door in town, else x_hint.
+## In a room the thing faced is named already.
+func stand_hint() -> String:
+	var s: GameSession = _s.get_ref()
+	if s.pending_confirm != "" or s.place.in_building() or s.place.in_town_room():
+		return ""
+	if s.place.in_town():
+		return _x_town(s)
+	# The pet at the ranger's heels is left out: it would hide the gate, and
+	# what the mouse is over, all day long.
+	var hint := _x_but_pet(s)
+	if hint == "":
+		var thing := s.world.interactive_near(s.place.park_pos(), s.tuning.num("world.interact_reach_tiles") + 0.5)
+		if not thing.is_empty() and str(thing["interact"]) == "gate":
+			return _t("hint_x_gate" if s.town_open else "hint_x_gate_shut")
+	return hint
+
+
+func _x_town(s: GameSession) -> String:
+	var reach := s.tuning.num("town.door_reach_tiles")
+	if s.town.notice_board_near(s.place.street_pos(), reach):
+		return _t("hint_x_town_board")
+	var door := s.town.door_at(s.place.street_pos(), reach)
+	if door == "" or not s.content.has("town_places", door):
+		return ""
+	var said := {"name": str(s.content.row("town_places", door)["name"])}
+	if s.shops.has_room(door) and (s.town.is_open(door) or s.town.can_visit(door)):
+		return _t("hint_x_town_in", said)
+	return _t("hint_x_town_look" if s.town.is_open(door) or str(s.content.row("town_places", door)["kind"]) == "home" else "hint_x_town_shut", said)
 
 
 ## What X does at a point (in tiles) the mouse is over, as if the ranger

@@ -430,7 +430,7 @@
      "thing": "trash_can",
      "n": 2,
      "at": "pad:gate_kiosk",
-     "r": 5
+     "r": 7
     },
     {
      "kind": "place",
@@ -438,7 +438,7 @@
      "thing": "bench",
      "n": 1,
      "at": "pad:gate_kiosk",
-     "r": 5
+     "r": 7
     }
    ],
    "rewards": [
@@ -2157,7 +2157,8 @@
      "kind": "find_thing",
      "label": "js_fd_axe",
      "item": "axe",
-     "at": "spawn:station"
+     "at": "spawn:station",
+     "how": "fd_how_axe"
     },
     {
      "kind": "clear",
@@ -2165,7 +2166,8 @@
      "spots": [
       "fd_pine"
      ],
-     "tool": "axe"
+     "tool": "axe",
+     "how": "fd_how_cut"
     },
     {
      "kind": "deliver",
@@ -2174,12 +2176,14 @@
      "items": {
       "firewood": 12
      },
-     "keep": true
+     "keep": true,
+     "how": "fd_how_stack"
     },
     {
      "kind": "light",
      "label": "js_fd_light",
-     "structure": "ranger_station"
+     "structure": "ranger_station",
+     "how": "fd_how_light"
     }
    ],
    "rewards": [
@@ -2210,7 +2214,8 @@
    "steps": [
     {
      "kind": "named",
-     "label": "js_fd_carve"
+     "label": "js_fd_carve",
+     "how": "fd_how_carve"
     },
     {
      "kind": "place",
@@ -2218,7 +2223,8 @@
      "thing": "park_sign",
      "n": 1,
      "at": "spot:fd_sign_spot",
-     "r": 3
+     "r": 3,
+     "how": "fd_how_put_up"
     }
    ],
    "rewards": [
@@ -2247,7 +2253,8 @@
       "fd_branch_1",
       "fd_branch_2",
       "fd_branch_3"
-     ]
+     ],
+     "how": "fd_how_branches"
     },
     {
      "kind": "clean",
@@ -2255,7 +2262,8 @@
      "spots": [
       "fd_leaves_1",
       "fd_leaves_2"
-     ]
+     ],
+     "how": "fd_how_leaves"
     },
     {
      "kind": "clear",
@@ -2263,7 +2271,8 @@
      "spots": [
       "station_branch"
      ],
-     "tool": "axe"
+     "tool": "axe",
+     "how": "fd_how_trail_branch"
     },
     {
      "kind": "place",
@@ -2271,7 +2280,8 @@
      "thing": "trash_can",
      "n": 1,
      "at": "spot:gate_marker",
-     "r": 2
+     "r": 2,
+     "how": "fd_how_can"
     }
    ],
    "rewards": [
@@ -2304,7 +2314,8 @@
     {
      "kind": "meet",
      "label": "js_fd_meet_mayor",
-     "person": "lyle"
+     "person": "lyle",
+     "how": "fd_how_mayor"
     }
    ],
    "rewards": [
@@ -2330,19 +2341,22 @@
      "kind": "survey",
      "label": "js_fd_survey_1",
      "at": "point_xy:7,1430",
-     "r": 4
+     "r": 4,
+     "how": "fd_how_survey"
     },
     {
      "kind": "survey",
      "label": "js_fd_survey_2",
      "at": "point_xy:9,1450",
-     "r": 4
+     "r": 4,
+     "how": "fd_how_survey"
     },
     {
      "kind": "survey",
      "label": "js_fd_survey_3",
      "at": "point_xy:22,1456",
-     "r": 4
+     "r": 4,
+     "how": "fd_how_survey"
     }
    ],
    "rewards": [

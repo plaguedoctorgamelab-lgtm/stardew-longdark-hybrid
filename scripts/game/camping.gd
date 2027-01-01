@@ -132,18 +132,19 @@ func feed_campfire() -> bool:
 ## and puts out the fire, and the game saves.
 func camp_sleep() -> void:
 	g.wellbeing.on_sleep(g.wellbeing.bedroll_place())
+	var slept := camp   # the new day packs it up
 	g.clock.start_next_day(tuning.integer("time.day_start_minute"))
-	var ember := bool(camp.get("ember", false))
+	var ember := bool(slept.get("ember", false))
 	var ef := tuning.num("refits.ember_bedroll_restore") if ember else tuning.num("camp.wake_energy_fraction")
 	var wf := tuning.num("refits.ember_bedroll_restore") if ember else tuning.num("camp.wake_warmth_fraction")
 	var extra := g.skills.value("camp_restore", 0.0)
-	var bonus := float(content.row("items", str(camp.get("bedroll", "bedroll"))).get("rest_bonus", 0.0))
+	var bonus := float(content.row("items", str(slept.get("bedroll", "bedroll"))).get("rest_bonus", 0.0))
 	ef += bonus
 	wf += bonus
 	g.rest.wake_with(
 		maxf(g.needs.energy, minf(g.needs.max_energy(), g.needs.max_energy() * ef + extra)),
 		maxf(g.needs.warmth, minf(g.needs.max_warmth(), g.needs.max_warmth() * wf + extra)))
-	g.place.travel({"map": Place.PARK, "pos": Vector2(camp["bed"]) + Vector2(0.5, 0.5), "facing": GameSession.FACING_DOWN}, "camp")
+	g.place.travel({"map": Place.PARK, "pos": Vector2(slept["bed"]) + Vector2(0.5, 0.5), "facing": GameSession.FACING_DOWN}, "camp")
 	camp = {}
 	camp_changed.emit()
 	var woke := g.rest.wake_lines()
@@ -182,10 +183,11 @@ func burn(minutes: int) -> void:
 			camp_changed.emit()
 
 
-## The camp fire goes out (a new day).
+## A new day: a camp nobody slept in is packed up too, the bedroll already on
+## the ranger's belt (#275: one stood by the outlook for days).
 func put_out() -> void:
 	if not camp.is_empty():
-		camp["fire_minutes"] = 0
+		camp = {}
 		camp_changed.emit()
 
 

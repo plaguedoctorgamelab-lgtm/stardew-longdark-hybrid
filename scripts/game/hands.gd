@@ -498,9 +498,10 @@ func furniture_in_reach() -> Dictionary:
 ## The name shown over the piece X would use (Interior Art Guide: "what am I
 ## looking at?"), or "" for a piece with no name to show.
 func furniture_label(f: Dictionary) -> String:
-	if f.is_empty() or not content.has("text", "furn_" + str(f["kind"])):
+	if f.is_empty():
 		return ""
-	return content.text("furn_" + str(f["kind"]))
+	var id := str(f.get("label", "furn_" + str(f["kind"])))
+	return content.text(id) if content.has("text", id) else ""
 
 
 func _interact_inside() -> void:
@@ -544,7 +545,7 @@ func _interact_inside() -> void:
 		"chest":
 			# The chest stays the ranger's while guests have the bed, so it can
 			# be stocked for them (tracker #57).
-			g.open_storage(content.text("ui_chest"), g.structures.chests[str(f.get("store", g.place.building()))])
+			g.open_storage(content.text(str(f.get("label", "ui_chest"))), g.structures.chests[str(f.get("store", g.place.building()))])
 		"trunk":
 			var trunk: Inventory = g.home_life.home_here().trunks[str(f["id"])]
 			g.open_storage(content.text("ui_trunk"), trunk)

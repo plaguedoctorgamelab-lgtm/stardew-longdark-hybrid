@@ -243,8 +243,18 @@ def run_parts(cmd, env, parts):
         n, names = job
         mine = dict(env, APPDATA=os.path.join(home, str(n)))
         os.makedirs(mine["APPDATA"])
-        r = subprocess.run(cmd + ["--", "files=" + ",".join(names)], env=mine, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=3300)
-        return r.returncode, r.stdout
+        # Into a file, so a part that runs out of time still says where it was.
+        log = os.path.join(home, "part_%d.txt" % n)
+        with open(log, "w", encoding="utf-8") as f:
+            try:
+                code = subprocess.run(cmd + ["--", "files=" + ",".join(names)], env=mine, stdout=f, stderr=subprocess.STDOUT, timeout=5400).returncode   # three at once took 53 minutes each, 1 Jan
+            except subprocess.TimeoutExpired:
+                code = 124
+        with open(log, encoding="utf-8", errors="replace") as f:
+            out = f.read()
+        if code == 124:
+            out += "\nERROR: part %d ran out of time; the last test begun: %s\n" % (n + 1, (re.findall(r"^  RUN  (\S+)", out, re.M) or ["none"])[-1])
+        return code, out
     try:
         with concurrent.futures.ThreadPoolExecutor(parts) as pool:
             results = list(pool.map(one, enumerate(split_files(files, times, parts))))

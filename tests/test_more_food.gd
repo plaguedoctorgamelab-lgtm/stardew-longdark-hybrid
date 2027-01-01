@@ -78,9 +78,18 @@ func test_cooking_from_both(t: TestCase) -> void:
 	t.equal(s.backpack.count("milk"), 0, "milk from the pack")
 
 
+## A new game without the first week's meals (0.11.99).
+func _bare_pantry() -> GameSession:
+	var s := TestCase.new_session()
+	var start: Dictionary = s.tuning.value("first_days.pantry")
+	for item: String in start:
+		s.home.pantry.remove(item, int(start[item]))
+	return s
+
+
 ## Leftovers: a stove supper puts one meal in the pantry; a campfire meal doesn't.
 func test_leftovers(t: TestCase) -> void:
-	var s := TestCase.new_session()
+	var s := _bare_pantry()
 	s.crafting.learn_recipe("pancakes")
 	_station(s)
 	for it: String in ["flour", "eggs", "milk"]:
@@ -100,7 +109,7 @@ func test_leftovers(t: TestCase) -> void:
 
 ## Pack a lunch: a packed lunch eaten later restores its full effect.
 func test_pack_a_lunch(t: TestCase) -> void:
-	var s := TestCase.new_session()
+	var s := _bare_pantry()
 	s.home.pantry.add("ham_cheese_sandwich", 1)
 	s.clock.set_minute(480)
 	t.equal(s.food.lunch_item(), "ham_cheese_sandwich", "a lunch to pack")

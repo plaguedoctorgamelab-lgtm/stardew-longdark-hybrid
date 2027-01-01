@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.99 (1 January 2027): what stopped a beginner (C1, notes #243 to #277)
+
+- **A job says how.** Each first step says where to go and which key to press, on the clipboard and on the pinned note. A place to map says roughly how long a walk it is, and which way.
+- **Cards that teach a thing when it matters,** once each, in a game's first two weeks: the two bars, the garden, rain, the evening, the town, a long walk, and traveling by trail.
+- **What X does shows where you stand,** not only under the mouse: at the gate, and at every door in town, with the place's name and whether it's open.
+- **A kinder first week:** seven dry days, and a few meals in the pantry.
+- **Small things:** the wood box has its name, the notice board and a leaf heap are out of the way, a camp nobody slept in is packed up in the morning, the survey bar is thin and in sight, and the journal's words and a shop's buttons stay on their paper.
+- **For the lab:** all 35 notes, sorted: `docs/Beginner Playthrough Notes.md`. Tests: `tests/test_beginner_0199.gd`.
+
 ### 0.11.98 (30 December 2026): what the year check found (M3 piece 7)
 
 - **A notice post no longer takes X from what's nearer.** At one place on the railway the job couldn't be finished from most sides, because X kept opening the notice. A maple by another post had the same fault. And a tapped maple now says that X looks in its bucket.

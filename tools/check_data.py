@@ -606,6 +606,9 @@ def main():
                 ref("job_steps", st["kind"], "%s/%s step" % (table, r["id"]))
                 if st["label"] not in texts_all:
                     problems.append("%s/%s: no text %s" % (table, r["id"], st["label"]))
+                for how in ([st["how"], st["how"] + "_brief"] if "how" in st else []):
+                    if how not in texts_all:
+                        problems.append("%s/%s: no text %s" % (table, r["id"], how))
             for rw in r["rewards"]:
                 ref("rewards", rw["kind"], "%s/%s reward" % (table, r["id"]))
                 if rw["kind"] == "job" and rw["job"] not in data.get("jobs", {}):

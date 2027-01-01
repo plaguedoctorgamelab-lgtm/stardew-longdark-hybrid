@@ -415,6 +415,13 @@ func _fill_detail() -> void:
 	# First Days: in the first week every job says plainly that it can wait.
 	if tab != "done" and session.first.cap_on():
 		_detail.add_child(_text(c.text("fd_can_wait"), 7, Color(KitStyle.PINE, 0.95), w))
+	# What to do now, and how, before any scrolling (#245: the step being done
+	# was below the page's edge).
+	var now_i := jb.pages.next_step(k)
+	var way := jb.pages.step_help(k, now_i) if tab != "done" else ""
+	if way != "":
+		_detail.add_child(_text(c.text("jt_next", {"step": jb.step_label(k, now_i)}), 7, KitStyle.TEXT_DARK, w))
+		_detail.add_child(_text(way, 7, Color8(165, 64, 44), w))
 	if tab == "done":
 		_detail.add_child(_heading(c.text("jt_gave")))
 		_detail.add_child(_text(c.text("jt_finished_on", {"day": session.clock.day_of(int(st["fin_day"])), "season": c.text("season_" + session.clock.season_name_of(int(st["fin_season"])))}), 7, KitStyle.TEXT_DARK, w))
@@ -538,9 +545,6 @@ func _step_row(k: String, i: int, nxt: int, w: float) -> Control:
 		text += "  " + session.content.text("jt_count", {"done": c["n"], "total": c["total"]})
 	if broken:
 		text += "  (" + session.content.text("jt_broken") + ")"
-	var how := jb.pages.join_help(k, i) if i == nxt else ""
-	if how != "":
-		text += "\n" + how
 	var link := jb.pages.link_of(k, i)
 	var l := _text(text, 7, Color(KitStyle.TEXT_DARK, 0.6) if done else KitStyle.TEXT_DARK, w - 16)
 	if link == "":

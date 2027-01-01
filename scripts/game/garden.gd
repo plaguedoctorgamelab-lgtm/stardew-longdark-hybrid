@@ -45,6 +45,12 @@ func in_plot(t: Vector2i) -> bool:
 	return Rect2i(origin, size).has_point(t)
 
 
+## How far a point is from the fence round the plot; 0 inside it.
+func distance_to(p: Vector2) -> float:
+	var near := Vector2(clampf(p.x, origin.x - 1.0, origin.x + size.x + 1.0), clampf(p.y, origin.y - 1.0, origin.y + size.y + 1.0))
+	return near.distance_to(p)
+
+
 ## The fence's ring of tiles round the plot, gate included.
 func fence_tiles() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []

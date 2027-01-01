@@ -250,7 +250,9 @@ func _update_world_hint(delta: float) -> void:
 	# The HUD's layer is the 480 x 270 screen, whatever the window's size.
 	var mouse := hud.root.get_local_mouse_position()
 	var p := world.get_canvas_transform().affine_inverse() * mouse / TILE
-	hud.world_hint = session.guide.x_hint_at(p)
+	# What the ranger stands at comes first: the key works there.
+	var here := session.guide.stand_hint()
+	hud.world_hint = here if here != "" else session.guide.x_hint_at(p)
 	# Over forage the ranger can reach, the cursor shows a plus: a click picks it.
 	_hover_forage = session.forage.forage_at(p)
 	_set_cursor("cursor_pick" if _hover_forage.x >= 0 else "cursor_arrow")

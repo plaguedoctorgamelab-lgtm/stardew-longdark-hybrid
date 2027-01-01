@@ -10,6 +10,7 @@ signal day_started(day: int, season: int, year: int)
 signal season_changed(season: int)
 signal day_end_reached
 
+const HOUR := 60.0         # minutes
 const SEASONS: Array[String] = ["spring", "summer", "autumn", "winter"]
 
 var tuning: Tuning
