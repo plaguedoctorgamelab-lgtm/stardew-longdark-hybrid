@@ -1,0 +1,483 @@
+extends SceneTree
+# A still sample of the folded map. Not part of the game. SR_PIC picks the picture.
+const W := 960
+const H := 540
+const TOP := 88
+const PAPER := Color8(243, 232, 203)
+const INK := Color8(72, 56, 44)
+const PENCIL := Color8(122, 110, 98)
+const WATER := Color8(146, 188, 200)
+const WATER_EDGE := Color8(84, 128, 146)
+const FOREST := Color8(182, 200, 150)
+const TREE := Color8(98, 134, 92)
+const MEADOW := Color8(236, 224, 158)
+const ROCK := Color8(208, 192, 166)
+const TRAIL := Color8(152, 88, 54)
+const RED := Color8(184, 66, 48)
+const BAND := Color8(45, 54, 47)
+var D := ""
+var info: Dictionary
+var bw: int
+var bh: int
+var b0: Vector2
+var k: float
+var mid: Vector2       # tile in the middle
+var at: Vector2        # where the middle lies on the sheet
+var n1 := FastNoiseLite.new()
+var n2 := FastNoiseLite.new()
+var n3 := FastNoiseLite.new()
+var n4 := FastNoiseLite.new()
+var g: PackedByteArray
+var g2: PackedByteArray
+var water: Image
+var rock: Image
+var meadow: Image
+var bog: Image
+var surv: Image
+var reg: PackedByteArray
+var rw: int
+var rids: Array
+var cfg: Dictionary
+var land: Image
+var cls := PackedByteArray()     # what each dot is: 0 nothing 1 forest 2 water 3 meadow 4 rock 5 bog
+var st := PackedByteArray()      # its region's stage: 0 outside 1 closed 2 pencil 3 color
+var line := PackedByteArray()
+var edge := PackedByteArray()
+var taken: Array[Rect2] = []
+var names: Array = []
+var trees: Array = []
+var hills: Array = []
+var boxes: Array = []
+var failed: Array = []
+
+func _initialize() -> void:
+	D = OS.get_environment("SR_DIR") + "/"
+	info = JSON.parse_string(FileAccess.get_file_as_string(D + "info.json"))
+	b0 = Vector2(info["bounds"][0], info["bounds"][1])
+	bw = int(info["bounds"][2])
+	bh = int(info["bounds"][3])
+	for pair: Array in [[n1, 1, 0.012], [n2, 2, 0.012], [n3, 3, 0.05], [n4, 4, 0.02]]:
+		pair[0].seed = pair[1]
+		pair[0].frequency = pair[2]
+	var lm := ["hum_stones", "trout_pool", "picnic_terraces", "scenic_outlook", "test_cabin", "kettle_pond", "bird_blind", "static_tower", "logging_camp"]
+	var north := ["cedar_knob", "charcoal_kiln", "hollowpine_halt", "sap_camp", "star_tarn", "fire_watch", "last_signal", "quarry_pool", "ridge_cutting", "trestle", "beaver_ponds", "dusk_river_landing", "hollow_giant", "ring_of_nine"]
+	var pic := OS.get_environment("SR_PIC")
+	cfg = {
+		"1_blank": {"stage": {"lantern_meadows": 2}, "places": lm.slice(0, 1), "word": "Lantern Meadows: blank", "rumor": ["test_cabin"], "hat": [92, 1366]},
+		"2_sketched": {"stage": {"lantern_meadows": 2}, "places": lm.slice(0, 5), "word": "Lantern Meadows: sketched", "rumor": ["kettle_pond"], "flag": "picnic_terraces", "legend": true, "hat": [357, 1304]},
+		"3_complete": {"stage": {"lantern_meadows": 3, "hollowpine_woods": 2}, "places": lm, "word": "Lantern Meadows: complete", "travel": true, "flag": "static_tower", "hat": [492, 1030]},
+		"4_whole_park": {"stage": {"lantern_meadows": 3, "hollowpine_woods": 3, "northern_line": 3, "skull_lake_north": 2}, "places": lm + north, "word": "The whole park", "whole": true, "hat": [960, 812]},
+	}[pic]
+	var whole := cfg.has("whole")
+	k = 0.474 if whole else 0.645
+	mid = b0 + Vector2(bw, bh) / 2.0 if whole else Vector2(440, 1139)
+	at = Vector2(480, 311) if whole else Vector2(568, 309)
+	g = FileAccess.get_file_as_bytes(D + "g_238.bin")
+	g2 = FileAccess.get_file_as_bytes(D + "g_242.bin")
+	var t0 := Time.get_ticks_msec()
+	_masks()
+	_paint()
+	_lines()
+	_place_things()
+	print(pic, " ", Time.get_ticks_msec() - t0, " ms; no room for: ", failed)
+	_show.call_deferred(pic)
+
+func wob(t: Vector2) -> Vector2:
+	return Vector2(n1.get_noise_2dv(t), n2.get_noise_2dv(t)) * 14.0
+
+func to_px(t: Vector2) -> Vector2:
+	return (t - wob(t) - mid) * k + at
+
+func _mask(of: Array, down: int) -> Image:
+	var ids := of.map(func(s: String) -> int: return (info["kinds"] as Array).find(s))
+	var look := PackedByteArray()
+	look.resize(256)
+	for i: int in ids:
+		look[i] = 255
+	var o := PackedByteArray()
+	o.resize(g.size())
+	for i in g.size():
+		o[i] = look[g[i]]
+	return _soft(o, down)
+
+func _soft(o: PackedByteArray, down: int) -> Image:
+	var im := Image.create_from_data(bw, bh, false, Image.FORMAT_L8, o)
+	im.resize(bw / down, bh / down, Image.INTERPOLATE_TRILINEAR)
+	im.resize(bw / 2, bh / 2, Image.INTERPOLATE_CUBIC)
+	return im
+
+func _masks() -> void:
+	water = _mask(["deep_water", "shallows", "lake"], 4)
+	rock = _mask(["rock"], 32)
+	meadow = _mask(["grass", "tall_grass"], 32)
+	bog = _mask(["bog"], 32)
+	rids = (info["regions"] as Dictionary).keys()
+	rw = bw / 2
+	reg = PackedByteArray()
+	reg.resize(rw * (bh / 2))
+	for r in rids.size():
+		for piece: Array in info["regions"][rids[r]]["land"]:
+			var poly := PackedVector2Array()
+			for p: Array in piece:
+				poly.append(Vector2(p[0], p[1]))
+			var im := Rect2(poly[0], Vector2.ZERO)
+			for p in poly:
+				im = im.expand(p)
+			for y in range(int((im.position.y - b0.y) / 2), mini(bh / 2, int((im.end.y - b0.y) / 2) + 1)):
+				for x in range(int(im.position.x / 2), mini(rw, int(im.end.x / 2) + 1)):
+					if Geometry2D.is_point_in_polygon(Vector2(x * 2 + 1, y * 2 + 1 + b0.y), poly):
+						reg[y * rw + x] = r + 1
+	# What was surveyed: the ground round each mapped place and along the way to it, in both games.
+	var full := int(info["size"][0])
+	var r1 := FileAccess.get_file_as_bytes(D + "r_238.bin")
+	var r2 := FileAccess.get_file_as_bytes(D + "r_242.bin")
+	var o := PackedByteArray()
+	o.resize(bw * bh)
+	var near: Array = cfg["places"].map(func(id: String) -> Vector2: return Vector2(info["places"][id]["pos"][0], info["places"][id]["pos"][1]))
+	near.append(Vector2(info["station"][0], info["station"][1]))
+	var reach := 150.0 if near.size() > 2 else 54.0
+	for y in bh:
+		for x in bw:
+			var i := (y + int(b0.y)) * full + x
+			if r1[i] & r2[i]:
+				var t := Vector2(x, y) + b0
+				for p: Vector2 in near:
+					if t.distance_squared_to(p) < reach * reach:
+						o[y * bw + x] = 255
+						break
+	surv = _soft(o, 8)
+
+func _look(im: Image, t: Vector2) -> float:
+	var x := int((t.x - b0.x) / 2.0)
+	var y := int((t.y - b0.y) / 2.0)
+	if x < 0 or y < 0 or x >= im.get_width() or y >= im.get_height():
+		return 0.0
+	return im.get_pixel(x, y).r
+
+func _paint() -> void:
+	land = Image.create(W, H, false, Image.FORMAT_RGBA8)
+	cls.resize(W * H)
+	st.resize(W * H)
+	var who := PackedByteArray()
+	who.resize(W * H)
+	for y in range(TOP - 30, 536):
+		for x in range(8, 952):
+			var t := (Vector2(x, y) - at) / k + mid
+			t += wob(t)
+			var i := y * W + x
+			# The paper: a little uneven, darker by the folds.
+			var c := PAPER.darkened(0.012 * n3.get_noise_2d(x * 0.6, y * 0.6) + 0.012)
+			for fx: int in [244, 480, 716]:
+				var d := x - fx
+				if d == 0: c = c.darkened(0.11)
+				elif d == 1: c = c.lightened(0.35)
+				elif absi(d) < 16: c = c.darkened(0.035 * (1.0 - absi(d) / 16.0))
+			var dy := y - 309
+			if dy == 0: c = c.darkened(0.11)
+			elif dy == 1: c = c.lightened(0.35)
+			elif absi(dy) < 14: c = c.darkened(0.03 * (1.0 - absi(dy) / 14.0))
+			if (x - 8) % 44 == 0 or (y - 46) % 44 == 0:
+				c = c.lerp(Color8(160, 176, 170), 0.22)
+			var gx := int(t.x - b0.x) / 2
+			var gy := int(t.y - b0.y) / 2
+			var r := 0
+			if t.x >= b0.x + 2 and t.y >= b0.y and gx < rw and gy < bh / 2:
+				r = reg[gy * rw + gx]
+			who[i] = r
+			var stage := 0
+			if r > 0:
+				stage = int((cfg["stage"] as Dictionary).get(rids[r - 1], 1))
+			st[i] = stage
+			if stage == 1:
+				c = c.darkened(0.035)
+				if (x + y + int(n3.get_noise_2d(x, y) * 3.0)) % 9 == 0 and n4.get_noise_2d(x * 2.0, y * 2.0) > -0.35:
+					c = c.lerp(PENCIL, 0.3)
+			elif stage >= 2:
+				var seen := 1.0 if stage == 3 else _look(surv, t) + n3.get_noise_2d(x * 1.3, y * 1.3) * 0.28
+				if stage == 2 and _look(surv, t) < 0.2: seen = 0.0
+				if seen > 0.34:
+					var kind := 1
+					if _look(water, t) > 0.36: kind = 2
+					elif _look(rock, t) > 0.62: kind = 4
+					elif _look(meadow, t) + n3.get_noise_2d(x, y) * 0.15 > 0.5: kind = 3
+					elif _look(bog, t) > 0.45: kind = 5
+					cls[i] = kind
+					if stage == 3:
+						var wash: Color = [FOREST, FOREST, WATER, MEADOW, ROCK, ROCK][kind]
+						c = c.lerp(wash, 0.86 + 0.14 * n4.get_noise_2d(x * 1.5, y * 1.5))
+					else:
+						# A soft-pencil shading that thins out at its edge.
+						var deep := clampf((seen - 0.34) * 1.5, 0.0, 0.55)
+						var rub := 0.10 if kind == 1 else (0.16 if kind == 2 else 0.03)
+						if kind == 1 and (x - y + 2000 + int(n3.get_noise_2d(x * 0.5, y * 0.5) * 6.0)) % 5 == 0 and n3.get_noise_2d(x * 3.0, y * 3.0) > -0.05:
+							rub = 0.34
+						if kind == 2 and (y + int(n4.get_noise_2d(x * 2.0, 0) * 5.0)) % 5 == 0:
+							rub = 0.5
+						c = c.lerp(PENCIL, rub * deep / 0.55)
+			land.set_pixel(x, y, c)
+	edge.resize(W * H)
+	for y in range(TOP - 28, 534):
+		for x in range(10, 950):
+			var i := y * W + x
+			var shore := (cls[i] == 2) != (cls[i + 1] == 2) or (cls[i] == 2) != (cls[i + W] == 2)
+			if shore and cls[i] > 0 and cls[i + 1] > 0 and cls[i + W] > 0:
+				land.set_pixel(x, y, WATER_EDGE if st[i] == 3 else PENCIL)
+			if who[i] != who[i + 1] or who[i] != who[i + W]:
+				var open := maxi(st[i], maxi(st[i + 1], st[i + W]))
+				if open >= 2: edge[i] = 1
+				if open >= 2 and n3.get_noise_2d(x * 2.2, y * 2.2) > -0.22:
+					for q: Vector2i in [Vector2i(x, y), Vector2i(x + 1, y)]:
+						land.set_pixelv(q, land.get_pixelv(q).lerp(INK, 0.62))
+
+
+func _skeleton(kinds: Array, both_seen: bool) -> Dictionary:
+	var full := int(info["size"][0])
+	var t1 := FileAccess.get_file_as_bytes(D + "r_238.bin")
+	var t2 := FileAccess.get_file_as_bytes(D + "r_242.bin")
+	var ids := kinds.map(func(s: String) -> int: return (info["kinds"] as Array).find(s))
+	var m := PackedByteArray()
+	m.resize(W * H)
+	for i in g.size():
+		if g[i] in ids and g2[i] in ids:
+			var t := Vector2(i % bw, i / bw) + b0
+			var f := int(t.y) * full + int(t.x)
+			if both_seen and not (t1[f] and t2[f]):
+				continue
+			var p := to_px(t + Vector2(0.5, 0.5))
+			if p.x > 12 and p.y > TOP and p.x < 946 and p.y < 530:
+				for q: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)]:
+					m[(int(p.y) + q.y) * W + int(p.x) + q.x] = 1
+	var on: Array[int] = []
+	for i in m.size():
+		if m[i]: on.append(i)
+	var ring := [-W, -W + 1, 1, W + 1, W, W - 1, -1, -W - 1]
+	var more := true
+	while more:
+		more = false
+		for step in 2:
+			var off: Array[int] = []
+			for i in on:
+				var v := ring.map(func(o: int) -> int: return m[i + o])
+				var sum := 0
+				var turns := 0
+				for j in 8:
+					sum += v[j]
+					if v[j] == 0 and v[(j + 1) % 8] == 1: turns += 1
+				if sum < 2 or sum > 6 or turns != 1: continue
+				if step == 0 and (v[0] * v[2] * v[4] != 0 or v[2] * v[4] * v[6] != 0): continue
+				if step == 1 and (v[0] * v[2] * v[6] != 0 or v[0] * v[4] * v[6] != 0): continue
+				off.append(i)
+			for i in off: m[i] = 0
+			if not off.is_empty(): more = true
+			on = on.filter(func(i: int) -> bool: return m[i] == 1)
+	# Scraps are left out; each point is numbered along its line, for the dashes.
+	var out := {}
+	var seen := {}
+	for i in on:
+		if seen.has(i): continue
+		var group: Array[int] = [i]
+		seen[i] = 0
+		var head := 0
+		while head < group.size():
+			var a := group[head]
+			head += 1
+			for o: int in ring:
+				if m[a + o] and not seen.has(a + o):
+					seen[a + o] = int(seen[a]) + 1
+					group.append(a + o)
+		if group.size() >= 9:
+			for a in group: out[a] = seen[a]
+	return out
+
+func _lines() -> void:
+	line.resize(W * H)
+	var tr := _skeleton(["trail", "boards"], true)
+	for i: int in tr:
+		if st[i] < 2 or (st[i] == 2 and cls[i] == 0): continue
+		if st[i] == 2 and cfg["stage"].has("hollowpine_woods") and not cfg.has("whole"): continue
+		line[i] = 1
+		var col := TRAIL if st[i] == 3 else INK.lerp(PENCIL, 0.35)
+		if st[i] == 2 and int(tr[i]) % 7 > 4: continue
+		for o: int in [0, 1, W, W + 1]:
+			land.set_pixel((i + o) % W, (i + o) / W, col)
+	var rail := _skeleton(["railbed"], false)
+	for i: int in rail:
+		if st[i] < 2 or (st[i] == 2 and cls[i] == 0): continue
+		if st[i] == 2 and not cfg.has("whole"): continue
+		line[i] = 1
+		var col := INK if st[i] == 3 else PENCIL
+		land.set_pixel(i % W, i / W, col)
+		if (i % W) % 6 == 0:
+			for d in range(-2, 3): land.set_pixel(i % W, i / W + d, col)
+
+func _free(r: Rect2) -> bool:
+	return not taken.any(func(o: Rect2) -> bool: return o.intersects(r))
+
+func _place_things() -> void:
+	var whole := cfg.has("whole")
+	if whole:
+		boxes.append(["ranger_station", to_px(Vector2(info["station"][0], info["station"][1])) + Vector2(8, -10)])
+	else:
+		boxes.append(["ranger_station", to_px(Vector2(info["station"][0], info["station"][1])) + Vector2(10, -12)])
+		for id: String in cfg["places"]:
+			if not (info["places"] as Dictionary).has(id): continue
+			boxes.append([id, to_px(Vector2(info["places"][id]["pos"][0], info["places"][id]["pos"][1]))])
+	boxes.append(["town", to_px(Vector2(info["town"][0], info["town"][1])) + (Vector2(-24, 6) if whole else Vector2(-34, 4))])
+	for b: Array in boxes:
+		taken.append(Rect2((b[1] as Vector2) - Vector2(16, 15), Vector2(32, 30)))
+	if cfg.has("travel"): taken.append(Rect2(20, 100, 206, 164))
+	if cfg.has("legend"): taken.append(Rect2(764, 320, 176, 200))
+	else: taken.append(Rect2(854, 498, 88, 26))
+	var hat := to_px(Vector2(cfg["hat"][0], cfg["hat"][1]))
+	taken.append(Rect2(hat - Vector2(11, 9), Vector2(22, 18)))
+	if cfg.has("flag"):
+		var f := to_px(Vector2(info["places"][cfg["flag"]]["pos"][0], info["places"][cfg["flag"]]["pos"][1])) + Vector2(18, -4)
+		cfg["flag_at"] = f
+		taken.append(Rect2(f + Vector2(-2, -24), Vector2(18, 25)))
+	var font := ThemeDB.fallback_font
+	for id: String in cfg.get("rumor", []):
+		var p: Dictionary = info["places"][id]
+		var c := to_px(Vector2(p["pos"][0] + p["off"][0], p["pos"][1] + p["off"][1]))
+		names.append({"rumor": c, "r": maxf(13.0, float(p["hr"]) * k)})
+		taken.append(Rect2(c - Vector2(15, 15), Vector2(30, 30)))
+		_name(str(p["hint"]), c, 13, font, 15)
+	if whole:
+		for id: String in rids:
+			if not (cfg["stage"] as Dictionary).has(id): continue
+			_region_name(id, font)
+		_name("Ranger station", boxes[0][1], 14, font, 19)
+		_name("Humdrum", boxes[1][1], 14, font, 19)
+	else:
+		for b: Array in boxes:
+			var nm: String = {"ranger_station": "Ranger station", "town": "Humdrum"}.get(b[0], "")
+			_name(nm if nm != "" else str(info["places"][b[0]]["name"]), b[1], 14, font, 19)
+	_scatter(whole)
+
+func _name(s: String, c: Vector2, px: int, font: Font, gap: float) -> void:
+	var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px * 2).x / 2.0
+	var best := 1.0e9
+	var spot := Rect2()
+	for dy in range(-46, 46, 3):
+		for dx in range(int(-w - gap - 24), int(gap + 26), 3):
+			var r := Rect2(c + Vector2(dx, dy), Vector2(w, 17))
+			if r.position.x < 14 or r.end.x > 944 or r.position.y < TOP + 2 or r.end.y > 530 or not _free(r.grow(1)): continue
+			var near := Vector2(clampf(c.x, r.position.x, r.end.x), clampf(c.y, r.position.y + 3, r.end.y - 3))
+			var cost := near.distance_to(c) * 1.4 + absf(r.get_center().y - c.y) * 0.25
+			if cost >= best: continue
+			cost += _inky(r) * 1.2 + _sum(edge, r) * 14.0
+			for b: Array in boxes:
+				var far := Vector2(clampf(b[1].x, r.position.x, r.end.x), clampf(b[1].y, r.position.y, r.end.y)).distance_to(b[1])
+				if b[1] != c and far < near.distance_to(c) + 8.0: cost += 60.0
+			for x in range(int(r.position.x), int(r.end.x), 3):
+				if cls[int(r.get_center().y) * W + x] == 2: cost += 2.0
+			if cost < best:
+				best = cost
+				spot = r
+	if best > 1.0e8:
+		failed.append(s)
+		return
+	if _sum(edge, spot) > 0: failed.append(s + " crosses a border")
+	taken.append(spot)
+	names.append({"s": s, "at": spot.position, "px": px})
+
+func _sum(of: PackedByteArray, r: Rect2) -> int:
+	var n := 0
+	for y in range(int(r.position.y) + 2, int(r.end.y) - 1):
+		for x in range(int(r.position.x), int(r.end.x)):
+			n += of[y * W + x]
+	return n
+
+func _inky(r: Rect2) -> int:
+	var n := 0
+	for y in range(int(r.position.y) + 2, int(r.end.y) - 1):
+		for x in range(int(r.position.x), int(r.end.x)):
+			n += line[y * W + x]
+	return n
+
+func _region_name(id: String, font: Font) -> void:
+	var nm := str(info["regions"][id]["name"])
+	var two := id == "lantern_meadows"
+	var w := 0.0
+	for part: String in (nm.split(" ") if two else PackedStringArray([nm])):
+		w = maxf(w, font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x / 2.0)
+	w = maxf(46.0, w)
+	var tall := 64 if two else 50
+	var best := 1.0e9
+	var spot := Rect2()
+	var want := to_px(Vector2(info["regions"][id]["center"][0], info["regions"][id]["center"][1]))
+	var idx := rids.find(id)
+	for y in range(TOP + 4, 530 - tall, 4):
+		for x in range(14, int(940 - w), 4):
+			var r := Rect2(x, y, w, tall)
+			if not _free(r.grow(3)): continue
+			var ok := true
+			for q: Vector2 in [r.position, r.end, Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), r.get_center()]:
+				var t := (q - at) / k + mid
+				t += wob(t)
+				var i := int((t.y - b0.y) / 2) * rw + int(t.x / 2)
+				if t.x < 0 or t.x >= bw or i < 0 or i >= reg.size() or reg[i] != idx + 1: ok = false
+			if not ok: continue
+			var cost := r.get_center().distance_to(want) + _inky(r) * 30.0 + _sum(edge, r) * 30.0
+			for yy in range(y, y + tall, 6):
+				for xx in range(x, x + int(w), 6):
+					if cls[yy * W + xx] == 2: cost += 12.0
+			if cost < best:
+				best = cost
+				spot = r
+	if best > 1.0e8:
+		failed.append(nm)
+		return
+	taken.append(spot)
+	names.append({"region": id, "s": nm, "box": spot, "two": two, "color": int(cfg["stage"][id]) == 3})
+	if _inky(spot) > 0: failed.append(nm + " lies over a line")
+
+func _scatter(whole: bool) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var gap := 9 if whole else 11
+	for y in range(TOP + 12, 528, gap):
+		for x in range(16, 944, gap):
+			var p := Vector2i(x + rng.randi_range(-4, 4), y + rng.randi_range(-4, 4))
+			var i := p.y * W + p.x
+			if cls[i] not in [1, 4]: continue
+			var r := Rect2(Vector2(p) - Vector2(4, 11), Vector2(9, 12))
+			if not _free(r) or _inky(r) > 0 or cls[i - 5 * W] == 2 or cls[i + 4] == 2 or cls[i - 4] == 2: continue
+			var clump := n4.get_noise_2d(p.x * 2.4, p.y * 2.4)
+			if cls[i] == 4:
+				if (x / gap + y / gap) % 3 == 0 and _sum(edge, r.grow(8)) == 0: hills.append([p, st[i]])
+				continue
+			if clump < (0.02 if st[i] == 3 else 0.1): continue
+			trees.append([p, st[i], rng.randf()])
+	# Shaded hills where the walls between regions stand.
+	for y in range(TOP + 16, 524, 7):
+		for x in range(20, 940, 17):
+			var i := y * W + x
+			if st[i] != 3 or cls[i] != 1 or n4.get_noise_2d(x * 1.1 + 300, y * 1.1) < 0.24: continue
+			var r := Rect2(x - 11, y - 9, 22, 12)
+			if _sum(edge, r.grow(3)) > 0: continue
+			if not _free(r) or _inky(r) > 0 or hills.any(func(h: Array) -> bool: return (Vector2(h[0]) - Vector2(x, y)).length() < 21): continue
+			hills.append([Vector2i(x, y), 3])
+
+func _show(pic: String) -> void:
+	var view := SubViewport.new()
+	view.size = Vector2i(W, H)
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var sheet := Node2D.new()
+	sheet.set_script(load(D + "sheet.gd"))
+	sheet.m = self
+	view.add_child(sheet)
+	root.add_child(view)
+	var words := Node2D.new()
+	words.set_script(load(D + "words.gd"))
+	words.m = self
+	words.pic = view.get_texture()
+	words.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sheet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var big := SubViewport.new()
+	big.size = Vector2i(1920, 1080)
+	big.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	big.add_child(words)
+	root.add_child(big)
+	for i in 8: await process_frame
+	big.get_texture().get_image().save_png(D + pic + ".png")
+	quit()

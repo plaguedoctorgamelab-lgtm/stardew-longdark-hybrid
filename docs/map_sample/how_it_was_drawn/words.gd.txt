@@ -1,0 +1,49 @@
+extends Node2D
+var m
+var pic: Texture2D
+const INK := Color8(58, 44, 34)
+func t(s: String, x: float, y: float, px: int, c: Color = INK, halo: bool = false) -> void:
+	# Given in the sheet's dots: y is the top of the letters' line.
+	var f := ThemeDB.fallback_font
+	var p := Vector2(x, y) * 2.0 + Vector2(0, f.get_ascent(px * 2) * 0.93)
+	if halo: draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px * 2, 7, Color8(243, 232, 203, 225))
+	draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px * 2, c)
+func wide(s: String, px: int) -> float:
+	return ThemeDB.fallback_font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px * 2).x / 2.0
+func _draw() -> void:
+	draw_texture_rect(pic, Rect2(0, 0, 1920, 1080), false)
+	# The menu's own patches, clear of the paper.
+	var x := 108.0
+	for id: String in ["ui_patch_pack", "ui_patch_jobs", "ui_patch_map", "ui_patch_town", "ui_patch_make", "ui_patch_book", "clip_guide"]:
+		if Art.has_picture(id):
+			var big := id == "ui_patch_map"
+			var d := 104.0 if big else 88.0
+			draw_texture_rect(Art.texture(id), Rect2(x - d / 2, 55 - d / 2, d, d), false)
+			if big: draw_arc(Vector2(x, 55), 53, 0, TAU, 40, Color8(255, 226, 120), 4.0, true)
+		x += 110
+	var cream := Color8(248, 240, 216)
+	t("Dusk River Park", 22, 61, 18, cream)
+	var w: String = m.cfg["word"]
+	t(w, 938 - wide(w, 14), 63, 14, cream)
+	for n: Dictionary in m.names:
+		if n.has("region"):
+			var b: Rect2 = n["box"]
+			var y := b.position.y + 32
+			for part: String in (str(n["s"]).split(" ") if n["two"] else PackedStringArray([n["s"]])):
+				t(part, b.get_center().x - wide(part, 15) / 2, y, 15, INK, true)
+				y += 15
+		elif n.has("s"): t(n["s"], n["at"].x, n["at"].y, n["px"], INK, true)
+	if m.cfg.has("travel"):
+		t("Travel by trail", 34, 108, 15)
+		var y := 134
+		for q: Array in [["Ranger station", "3 h 10"], ["Old Cabin", "1 h 50"], ["Scenic Outlook", "2 h 20"], ["The Hum Stones", "2 h 55"], ["Static Tower", "2 h 30"]]:
+			t(q[0], 34, y, 13)
+			t(q[1], 210 - wide(q[1], 13), y, 13, Color8(122, 80, 54))
+			y += 24
+	if m.cfg.has("legend"):
+		t("Legend", 778, 326, 14)
+		var y := 347
+		for k: String in ["a place you mapped", "trail", "water", "forest", "someone told you", "the job you follow", "you"]:
+			t(k, 810, y, 12)
+			y += 23
+	else: t("Legend", 898 - wide("Legend", 13) / 2, 501, 13)

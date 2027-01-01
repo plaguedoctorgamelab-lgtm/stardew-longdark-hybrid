@@ -1,0 +1,52 @@
+extends SceneTree
+const OUT := "C:/Users/pdpgamelab/AppData/Local/Temp/claude/s/012921889778/scratchpad/fm/"
+func _initialize() -> void:
+	var kinds: Array = []
+	var info := {}
+	for n in ["fresh", "238", "242"]:
+		var s := TestCase.new_session()
+		if n != "fresh":
+			var rep: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tracker_data/reports/%s.json" % n))
+			var d: Dictionary = rep["save"]
+			d["version"] = {"238": 9, "242": 11}[n]
+			print(n, " ", SaveSystem.upgrade(d))
+			s.from_dict(d)
+		var b := s.world.baked_bounds()
+		var g := PackedByteArray()
+		for y in range(b.position.y, b.end.y):
+			for x in range(b.position.x, b.end.x):
+				var k := s.world.ground_at(Vector2i(x, y))
+				if not kinds.has(k):
+					kinds.append(k)
+				g.append(kinds.find(k))
+		FileAccess.open(OUT + "g_%s.bin" % n, FileAccess.WRITE).store_buffer(g)
+		if n == "fresh":
+			info["bounds"] = [b.position.x, b.position.y, b.size.x, b.size.y]
+			info["regions"] = {}
+			for id: String in s.regions.region_ids():
+				var ps := []
+				for p: PackedVector2Array in s.regions.land(id):
+					ps.append(Array(p).map(func(v: Vector2) -> Array: return [v.x, v.y]))
+				var c := s.region_banner.center(id)
+				info["regions"][id] = {"name": s.regions.region_name(id), "land": ps, "center": [c.x, c.y]}
+			info["places"] = {}
+			for r: Dictionary in s.content.rows("landmarks"):
+				var p := s.world.landmark_pos(r["id"])
+				info["places"][r["id"]] = {"name": s.content.text(r["name"]), "pos": [p.x, p.y], "region": s.regions.region_strict(p), "barrier": r.get("barrier", false), "site": s.content.rows("sites").any(func(q: Dictionary) -> bool: return q["landmark"] == r["id"]), "radius": r.get("reveal_radius", 0), "hint": s.content.text((r.get("hint", {}) as Dictionary).get("text", "")) if r.has("hint") else "", "off": (r.get("hint", {}) as Dictionary).get("offset", [0, 0]), "hr": (r.get("hint", {}) as Dictionary).get("radius", 0), "icon": Art.has_picture("map_icon_" + str(r["id"]))}
+			var st := s.door_front("ranger_station")
+			info["station"] = [st.x, st.y]
+			s.visit.open_town()
+			var m := MapScreen.new()
+			m.session = s
+			info["town"] = [m.town_mark().x, m.town_mark().y]
+			m.free()
+		else:
+			FileAccess.open(OUT + "r_%s.bin" % n, FileAccess.WRITE).store_buffer(s.map.revealed)
+			FileAccess.open(OUT + "t_%s.bin" % n, FileAccess.WRITE).store_buffer(s.map.traced)
+			info["open_" + n] = Array(s.regions.region_ids()).filter(s.regions.is_open)
+			info["mapped_" + n] = s.map.mapped_landmarks.keys()
+			info["park_" + n] = s.first.park_name
+	info["kinds"] = kinds
+	info["size"] = [1856, 1472]
+	FileAccess.open(OUT + "info.json", FileAccess.WRITE).store_string(JSON.stringify(info))
+	quit()

@@ -1,0 +1,202 @@
+extends Node2D
+var m
+var color := true
+var o := Vector2.ZERO
+var tex: Texture2D
+const LINE := Color8(72, 56, 44)
+const GRAY := Color8(104, 94, 84)
+const P := Color8(243, 232, 203)
+
+func ink() -> Color:
+	return LINE if color else GRAY
+
+# A filled shape with an outline: paper-white inside when it is only pencil.
+func s(pts: Array, c: Color) -> void:
+	var v := PackedVector2Array()
+	for i in range(0, pts.size(), 2): v.append(o + Vector2(pts[i], pts[i + 1]))
+	draw_colored_polygon(v, c if color else P)
+	v.append(v[0])
+	draw_polyline(v, ink(), 1.5)
+
+func l(x0: float, y0: float, x1: float, y1: float, c: Color = Color.TRANSPARENT, w: float = 1.5) -> void:
+	draw_line(o + Vector2(x0, y0), o + Vector2(x1, y1), ink() if c == Color.TRANSPARENT or not color else c, w)
+
+func oval(x: float, y: float, a: float, b: float, c: Color) -> void:
+	var pts := []
+	for i in 18: pts.append_array([x + cos(TAU * i / 18) * a, y + sin(TAU * i / 18) * b])
+	s(pts, c)
+
+func icon(id: String) -> void:
+	var wood := Color8(176, 122, 78)
+	var dark := Color8(122, 80, 54)
+	var roof := Color8(110, 136, 98)
+	var stone := Color8(168, 164, 156)
+	var blue := Color8(128, 178, 196)
+	match id:
+		"ranger_station":
+			s([-12, 11, -12, -1, 12, -1, 12, 11], wood)
+			s([-15, 0, -8, -10, 8, -10, 15, 0], roof)
+			s([-3, 11, -3, 3, 3, 3, 3, 11], dark)
+			s([6, 3, 10, 3, 10, 7, 6, 7], Color8(244, 214, 120))
+			l(9, -10, 9, -17)
+			s([9, -17, 16, -15, 9, -12], Color8(184, 66, 48))
+		"town":
+			for q: Array in [[-10, 2, Color8(184, 96, 74)], [1, -3, Color8(214, 168, 96)], [8, 4, Color8(128, 140, 170)]]:
+				var x: float = q[0]
+				var y: float = q[1]
+				s([x - 5, y + 8, x - 5, y, x + 5, y, x + 5, y + 8], Color8(232, 214, 178))
+				s([x - 7, y, x, y - 7, x + 7, y], q[2])
+		"hum_stones":
+			for q: Array in [[-11, 2, 3, 9], [-4, -3, 3, 9], [4, -3, 3, 10], [11, 2, 3, 9], [0, 7, 3, 6]]:
+				s([q[0] - q[2], q[1] + 4, q[0] - q[2] + 1, q[1] + 4 - q[3], q[0] + 1, q[1] + 2 - q[3], q[0] + q[2], q[1] + 4], stone)
+		"trout_pool":
+			oval(0, 4, 14, 8, blue)
+			s([-8, -1, -2, -6, 5, -4, 9, -8, 9, 2, 5, -1, -2, 2], Color8(206, 132, 96))
+			l(-5, -2, -4, -2)
+		"picnic_terraces":
+			s([-13, -3, -10, -7, 10, -7, 13, -3], wood)
+			l(-8, -3, -12, 9); l(8, -3, 12, 9)
+			s([-15, 3, -15, 1, 15, 1, 15, 3], dark)
+		"scenic_outlook":
+			s([-14, 10, -8, 0, 0, -3, 9, 1, 14, 10], stone)
+			l(0, -3, 0, -7)
+			s([-8, -13, 6, -13, 9, -15, 9, -6, 6, -8, -8, -8], dark)
+		"test_cabin":
+			s([-10, 10, -10, -1, 10, -1, 10, 10], wood)
+			s([-13, 0, 0, -12, 13, 0], dark)
+			s([-3, 10, -3, 3, 3, 3, 3, 10], Color8(90, 62, 46))
+			l(-10, 3, -3, 3); l(-10, 7, -3, 7); l(3, 3, 10, 3); l(3, 7, 10, 7)
+		"kettle_pond":
+			draw_arc(o + Vector2(0, -3), 9, PI + 0.3, TAU - 0.3, 10, ink(), 1.5)
+			s([8, 0, 14, -5, 15, -3, 9, 6], Color8(206, 132, 96))
+			s([-10, 3, -7, -4, 7, -4, 10, 3, 8, 11, -8, 11], Color8(206, 132, 96))
+			l(-2, -6, 2, -6, Color.TRANSPARENT, 2.5)
+		"bird_blind":
+			s([-11, 10, -11, -5, 11, -8, 11, 10], wood)
+			s([-7, 1, -7, -3, 7, -4, 7, 1], Color8(66, 52, 44))
+			l(-13, -4, 13, -8, Color.TRANSPARENT, 2.5)
+			s([1, -9, 5, -14, 9, -13, 12, -14, 8, -9], Color8(206, 92, 66))
+		"static_tower":
+			l(-8, 12, 0, -12); l(8, 12, 0, -12)
+			for y in [8, 2, -4]: l(-8 * (y + 12) / 24.0, y, 8 * (y + 12) / 24.0, y)
+			l(-7, 8, 4, 2); l(6, 8, -4, 2)
+			for a in [[-1, 6], [-1, 10], [1, 6], [1, 10]]:
+				draw_arc(o + Vector2(0, -12), a[1], -0.5 if a[0] > 0 else PI - 0.5, 0.5 if a[0] > 0 else PI + 0.5, 6, Color8(184, 66, 48) if color else GRAY, 1.5)
+		"logging_camp":
+			for q: Array in [[-7, 6], [2, 6], [-3, -1]]: oval(q[0], q[1], 5, 4.5, Color8(214, 168, 112))
+			l(6, 8, 12, -11, dark, 2.0)
+			s([7, -13, 15, -11, 14, -5, 9, -7], stone)
+
+func hat(p: Vector2) -> void:
+	o = p
+	color = true
+	s([-10, 4, -8, 1, 8, 1, 10, 4, 5, 6, -5, 6], Color8(196, 156, 98))
+	s([-5, 2, -4, -6, 0, -4, 4, -6, 5, 2], Color8(196, 156, 98))
+	l(-5, 1, 5, 1, Color8(122, 80, 54), 2.0)
+
+func _draw() -> void:
+	draw_rect(Rect2(0, 0, 960, 540), Color8(70, 92, 66))
+	# The folded sheet, its shadow and the folds' zigzag at the edge.
+	draw_rect(Rect2(13, 63, 940, 476), Color(0, 0, 0, 0.35))
+	draw_rect(Rect2(8, 58, 944, 478), P)
+	tex = ImageTexture.create_from_image(m.land)
+	draw_texture(tex, Vector2.ZERO)
+	var things: Array = []
+	for h: Array in m.hills: things.append([h[0].y, 0, h])
+	for t: Array in m.trees: things.append([t[0].y, 1, t])
+	things.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for q: Array in things:
+		o = Vector2(q[2][0])
+		color = q[2][1] == 3
+		if q[1] == 0:
+			if color:
+				draw_colored_polygon(PackedVector2Array([o + Vector2(0, -8), o + Vector2(10, 0), o + Vector2(2, 0)]), Color8(160, 168, 126))
+			draw_polyline(PackedVector2Array([o + Vector2(-9, 0), o + Vector2(-4, -6), o + Vector2(0, -8), o + Vector2(5, -5), o + Vector2(10, 0)]), Color(LINE, 0.75) if color else GRAY, 1.0)
+			for i in 3: draw_line(o + Vector2(3 + i * 2, -5 + i * 1.5), o + Vector2(2 + i * 2, -1), Color(LINE, 0.45), 1.0)
+		else:
+			var tall: float = 9.0 + roundf(float(q[2][2]) * 3.0)
+			var tip := PackedVector2Array([o + Vector2(0, -tall), o + Vector2(3.5, -2), o + Vector2(-3.5, -2)])
+			if color:
+				draw_colored_polygon(tip, Color8(98, 134, 92) if q[2][2] < 0.6 else Color8(120, 152, 100))
+				draw_line(o + Vector2(1, -tall + 2), o + Vector2(3, -2), Color8(70, 100, 72), 1.0)
+			else:
+				tip.append(tip[0])
+				draw_polyline(tip, Color(GRAY, 0.75), 1.0)
+			draw_line(o + Vector2(0, -2), o, LINE if color else GRAY, 1.0)
+	for n: Dictionary in m.names:
+		if n.has("rumor"):
+			# Drawn by hand: twice round, never quite meeting.
+			var pts := PackedVector2Array()
+			for i in 50:
+				var a := -1.2 + i * TAU * 1.45 / 50.0
+				pts.append(n["rumor"] + Vector2(cos(a), sin(a) * 0.86) * (float(n["r"]) + sin(a * 2.3) * 1.6 + i * 0.05))
+			draw_polyline(pts, Color8(96, 86, 78), 1.5)
+		if n.has("region"): emblem(n)
+	for b: Array in m.boxes:
+		o = Vector2(b[1]).round()
+		var at_stage: int = m.st[int(o.y) * 960 + int(o.x)]
+		color = b[0] in ["ranger_station", "town"] or at_stage == 3
+		icon(b[0])
+	if m.cfg.has("flag_at"):
+		var f: Vector2 = m.cfg["flag_at"]
+		draw_line(f, f + Vector2(0, -22), LINE, 2.0)
+		draw_colored_polygon(PackedVector2Array([f + Vector2(1, -23), f + Vector2(15, -18), f + Vector2(1, -12)]), Color8(184, 66, 48))
+	hat(m.to_px(Vector2(m.cfg["hat"][0], m.cfg["hat"][1])).round())
+	draw_rect(Rect2(8, 58, 944, 28), Color8(34, 32, 30))
+	if m.cfg.has("travel"): card(Rect2(22, 102, 200, 158))
+	if m.cfg.has("legend"): legend()
+	else: card(Rect2(858, 500, 80, 20))
+
+func card(r: Rect2) -> void:
+	draw_rect(Rect2(r.position + Vector2(3, 3), r.size), Color(0.2, 0.15, 0.1, 0.28))
+	draw_rect(r, Color8(250, 243, 222))
+	draw_rect(r, LINE, false, 1.5)
+	if r.size.y > 40:
+		draw_rect(Rect2(r.position + Vector2(r.size.x / 2, 1), Vector2(1, r.size.y - 2)), Color(LINE, 0.12))
+
+func emblem(n: Dictionary) -> void:
+	var b: Rect2 = n["box"]
+	draw_set_transform(Vector2(b.get_center().x, b.position.y + 16).round(), 0.0, Vector2(0.74, 0.74))
+	o = Vector2.ZERO
+	color = n["color"]
+	var back := PackedVector2Array()
+	for i in 6: back.append(o + Vector2(cos(TAU * i / 6), sin(TAU * i / 6)) * Vector2(25, 21))
+	var green := Color8(214, 224, 184)
+	var flat := []
+	for p in back: flat.append_array([p.x - o.x, p.y - o.y])
+	s(flat, green)
+	match str(n["region"]):
+		"lantern_meadows":
+			s([-5, 9, -7, -2, -4, -7, 4, -7, 7, -2, 5, 9], Color8(184, 66, 48))
+			s([-3, 6, -3, -3, 3, -3, 3, 6], Color8(250, 210, 104))
+			draw_arc(o + Vector2(0, -8), 5, PI, TAU, 8, ink(), 1.5)
+		"hollowpine_woods":
+			for x in [-10, 10, 0]:
+				var h := 11 if x == 0 else 7
+				s([x - 6, 9, x, -h, x + 6, 9], Color8(98, 134, 92))
+		"northern_line":
+			l(-7, 12, -2, -11, Color.TRANSPARENT, 2.0); l(7, 12, 2, -11, Color.TRANSPARENT, 2.0)
+			for i in 5: l(-8 + i * 1.3, 10 - i * 4.5, 8 - i * 1.3, 10 - i * 4.5, Color8(152, 88, 54), 2.0)
+		"skull_lake_north":
+			oval(0, 2, 15, 8, Color8(128, 178, 196))
+			l(-7, 1, 1, 1); l(-1, 5, 6, 5)
+
+	draw_set_transform(Vector2.ZERO)
+
+func legend() -> void:
+	card(Rect2(766, 322, 172, 192))
+	var y := 356
+	for k in ["mapped", "trail", "water", "forest", "told", "job", "you"]:
+		o = Vector2(788, y)
+		color = true
+		match k:
+			"mapped": s([-6, 7, -6, 0, 0, -7, 6, 0, 6, 7], Color8(176, 122, 78))
+			"trail": for i in 3: l(-12 + i * 9, 0, -6 + i * 9, 0, Color8(152, 88, 54), 2.0)
+			"water": s([-11, -5, 11, -5, 11, 5, -11, 5], Color8(146, 188, 200))
+			"forest": for x in [-7, 1, 8]: s([x - 4, 5, x, -7, x + 4, 5], Color8(98, 134, 92))
+			"told": draw_arc(o, 8, 0, 5.9, 16, LINE, 1.5)
+			"job":
+				l(-3, 8, -3, -8)
+				s([-3, -8, 8, -4, -3, 0], Color8(184, 66, 48))
+			"you": hat(o)
+		y += 23
