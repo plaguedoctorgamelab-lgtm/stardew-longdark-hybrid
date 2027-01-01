@@ -1,5 +1,7 @@
 # Art Request 53: what the release really needs
 
+**Replaced on 1 January 2027 by `docs/art/art_to_draw.md`,** the one list of what is left to draw.
+
 From the lab, 1 January 2027. Of the 230 pictures left: **94 needed from Mark, 115 the lab can make from ones he has drawn or will draw here, 21 that can wait until after release.** The numbers and sizes are Art Request 53's.
 
 This is the lab's judgment from the list. The lab's own 115 haven't been tried yet. If one looks poor beside his, the lab will ask for it.

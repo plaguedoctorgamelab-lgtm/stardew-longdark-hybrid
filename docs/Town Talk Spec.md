@@ -232,13 +232,16 @@ Only the sources in this table speak in town talk. The content checker rejects a
 | The grocery clerk's lines | At her counter |
 | Wave answers and "on my way" lines | Balloons |
 | Notes about moved plans | The clipboard, and a short pop-up line |
+| A missed plan, mentioned kindly (Mark, 1 January 2027; built in M4) | Their list, as chat, once, the next time you talk |
+| A borrowed book going back (Mark, 1 January 2027; built in M4) | The row, with the person who lent it |
+| Wren's best bits of a Humdrum Hour you missed (Mark, 1 January 2027; built in M4) | Wren's list, as chat |
 | Gord | The creature system's own talk, unchanged |
 | Moose & Beaver staff | Their own talk, unchanged |
 | Park visitors | Their own talk, unchanged |
 
 The ranger's name rule ("Ranger" or their first name) applies to every line, from every source.
 
-**Off for now:** odd things and Gus's weird line, memory lines, missed-plan and postcard lines, pastime moments and gift tips, borrowed books going back, Ask about and Tell about, Spend time and invitations from talk, friends' passing hellos, overheard chatter, people walking over, and the personal question at introductions. Each can return later as its own step, added to this table.
+**Off for now:** odd things and Gus's weird line, memory lines, postcard lines, pastime moments and gift tips, Ask about and Tell about, Spend time and invitations from talk, friends' passing hellos, overheard chatter, people walking over, and the personal question at introductions. Each can return later as its own step, added to this table.
 
 **The dependency check.** Before anything on the off list is removed, the lab lists every favor, job, heart event or other feature that needs it. If anything does, the lab stops and asks Mark. This is the check that would have caught the seven stuck favors.
 

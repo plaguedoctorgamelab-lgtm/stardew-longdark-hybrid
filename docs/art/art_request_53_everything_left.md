@@ -1,5 +1,7 @@
 # Strange Ranger: Art Request 53, everything version 1 still needs
 
+**Replaced on 1 January 2027 by `docs/art/art_to_draw.md`,** the one list of what is left to draw.
+
 From the lab, 31 December 2026. **264 pictures in eight parts, in the order the lab will need them.** It takes the place of what was left of Art Request 52, and holds M4's list too.
 
 **You don't need to draw it all, or all at once.** The game runs on stand-ins until each picture comes, and any part can be sent by itself.

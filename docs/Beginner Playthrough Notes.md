@@ -31,6 +31,8 @@ Mark's F9 notes from 31 December 2026, days 1 to 3 of a new game on 0.11.98 (#24
 
 ## Mark's choice
 
+**Mark said yes to all six on 1 January.** The three marked "before M4" are built with the 12 fixes.
+
 | Note | What it asks | Suggested |
 |---|---|---|
 | #254 | "Give..." should say "Give a gift" | Yes, before M4. It's part of the talk row, which changes only when he says so |
@@ -47,7 +49,7 @@ Mark's F9 notes from 31 December 2026, days 1 to 3 of a new game on 0.11.98 (#24
 
 # Days 4 to 21 (1 January 2027, on 0.11.99)
 
-Mark has finished days 1 to 21. Thirteen new notes, #278 to #290, the last one from day 16. He asked for three groups and the lab days before anything starts. **Nothing here is built until he says yes.**
+Mark has finished days 1 to 21. Thirteen new notes, #278 to #290, the last one from day 16. He asked for three groups and the lab days before anything starts. **He said yes to all of it on 1 January:** the 12 fixes with #254, #260 and the signpost in #269, 4 lab days, stop and ask at 6.
 
 ## 1. Fix before the Strange Addition: 3.5 lab days, stop and ask at 5.25
 
@@ -87,7 +89,7 @@ Read from the saves inside his F9 notes, so up to day 16. No number has changed.
 - Other evenings: day 1, 209 left; day 2, 189; day 7, 263 and day 10, 247, both after supper.
 - He worked about 100 minutes a day on average, and 200 or more on 5 of the 15 days.
 - So energy isn't what ends a day; the clock is. The food rule is what bites: a day like day 12, begun at two thirds (180), would end near 27, inside the last warning.
-- **Suggested: change nothing now,** and look again after the friend's first look. If evenings should feel more tired, digging and repairs could cost a quarter more.
+- **Mark agreed, 1 January: change nothing now,** and look again after the friend's first look. If evenings should feel more tired, digging and repairs could cost a quarter more.
 - Not known: days 17 to 21, and how the 153 spent on day 12 split between walking and work.
 
 ## The five half-built things in the town
@@ -100,4 +102,4 @@ Read from the saves inside his F9 notes, so up to day 16. No number has changed.
 | Someone thanks you for a gift left on their porch | 0.25 | Finish |
 | A bright heart brings a tip in talk, a stormy one shortens talks | 1, as it needs new lines | Remove (0.1) |
 
-The first two are on the Town Talk Spec's "off for now" list, so his yes also puts them on its What speaks table.
+The first two are on the Town Talk Spec's "off for now" list, so his yes also put them on its What speaks table. **He said yes on 1 January:** the first four are finished in M4 and the fifth is removed.

@@ -1,5 +1,7 @@
 # Strange Ranger: Art Request 54, the folded map
 
+**Replaced on 1 January 2027 by `docs/art/art_to_draw.md`,** the one list of what is left to draw.
+
 From the lab, 1 January 2027. **28 small drawings,** for `docs/Folded Map Spec.md`. Draw each once, in color; the lab makes the pencil versions.
 
 **No hurry.** The map is built after the Strange Addition, and stand-ins hold each spot until your drawing comes.
