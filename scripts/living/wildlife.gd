@@ -48,6 +48,8 @@ var guide: Dictionary = {}      # entry id -> {level: "sketch"/"photo", good, co
 var letters_sent: int = 0
 var picked: Dictionary = {}     # "moonflower:i" or "glow:i" -> absolute day picked
 var binoculars_given: bool = false
+var found: Dictionary = {}     # a collected thing (table collections) -> {day, region, near, n: its turn}
+var tries: Dictionary = {}     # a thing not found yet -> how often its ground was looked in
 var looking: bool = false       # through the binoculars
 var _day: int = -1
 var _phase: String = ""
@@ -508,10 +510,15 @@ func frame_of(a: Dictionary, time: float) -> Vector2i:
 # --- the guide ----------------------------------------------------------------------------
 
 func entries(kind: String) -> Array:
+	if collected_pages().has(kind):
+		return content.rows("collections").filter(func(r: Dictionary) -> bool: return str(r["page"]) == kind)
 	return content.rows("animals").filter(func(r: Dictionary) -> bool: return str(r["kind"]) == kind)
 
 
+## "" (not yet), "sketch" or "photo"; a collected thing is "found".
 func level_of(id: String) -> String:
+	if found.has(id):
+		return "found"
 	return str((guide.get(id, {}) as Dictionary).get("level", ""))
 
 
@@ -729,10 +736,98 @@ func take_night_find(key: String) -> bool:
 	return true
 
 
+# --- collecting (Strange addition) -------------------------------------------------------------
+
+## The guide's pages of things to collect, as the table has them.
+func collected_pages() -> Array[String]:
+	var out: Array[String] = []
+	for r: Dictionary in content.rows("collections"):
+		if not out.has(str(r["page"])):
+			out.append(str(r["page"]))
+	return out
+
+
+func page_full(page: String) -> bool:
+	return entries(page).all(func(r: Dictionary) -> bool: return found.has(str(r["id"])))
+
+
+## Whether looking this way at tile t could turn the thing up. `ground`: what
+## the tile was before the look changed it.
+func belongs(r: Dictionary, way: String, t: Vector2i, ground: String = "") -> bool:
+	var g := s()
+	var regions: Array = r["regions"]
+	if not regions.is_empty() and not regions.has(g.regions.region_at(Vector2(t))):
+		return false
+	if not g.conditions.test(str(r.get("when", ""))):
+		return false
+	var on := ground if ground != "" else g.world.ground_at(t)
+	for w: Dictionary in r["where"]:
+		if str(w["way"]) == way and (not w.has("grounds") or (w["grounds"] as Array).has(on)) and (not w.has("beside") or _beside(t, w["beside"])):
+			return true
+	return false
+
+
+func _beside(t: Vector2i, grounds: Array) -> bool:
+	var d := tuning.integer("rocks.beside_tiles")
+	for dy in range(-d, d + 1):
+		for dx in range(-d, d + 1):
+			if grounds.has(s().world.ground_at(t + Vector2i(dx, dy))):
+				return true
+	return false
+
+
+## The ranger picked up stones, dug or broke a boulder at t: each thing not
+## found yet that belongs there has been looked for once more. Chance turns up
+## one at most; whatever has been looked for often enough is certain.
+func turn_up(way: String, t: Vector2i, ground: String = "") -> void:
+	var g := s()
+	var sure: Array[Dictionary] = []
+	var maybe: Array[Dictionary] = []
+	var looks := 0
+	for r: Dictionary in content.rows("collections"):
+		var id := str(r["id"])
+		if found.has(id) or not belongs(r, way, t, ground):
+			continue
+		tries[id] = int(tries.get(id, 0)) + 1
+		looks += int(tries[id])
+		if int(tries[id]) >= tuning.integer("rocks.sure_after"):
+			sure.append(r)
+		else:
+			maybe.append(r)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([g.seed_value, "rocks", found.size(), looks])
+	if not maybe.is_empty() and rng.randf() < tuning.num("rocks.chance"):
+		sure.append(maybe[rng.randi() % maybe.size()])
+	for r: Dictionary in sure:
+		keep_found(str(r["id"]), t)
+		g.tell(content.text("msg_%s_found" % r["page"], {"name": content.text(str(r["name"])).to_lower()}))
+
+
+## What has been found, the first first (a save doesn't keep the order).
+func in_turn(page: String) -> Array:
+	var out := entries(page).filter(func(r: Dictionary) -> bool: return found.has(str(r["id"])))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(found[a["id"]]["n"]) < int(found[b["id"]]["n"]))
+	return out
+
+
+## It goes on its page, and on the station's shelf: never in the pack. The
+## place is remembered by name only if the map has it.
+func keep_found(id: String, t: Vector2i = Vector2i(-1, -1)) -> void:
+	var g := s()
+	if found.has(id):
+		return
+	var at := t if t.x >= 0 else g.place.park_tile()
+	var near := _place_here()
+	found[id] = {"day": g.clock.absolute_day(), "region": g.regions.region_at(Vector2(at)), "near": near if near != "" and g.map.is_landmark_mapped(near) else "", "n": found.size()}
+	tries.erase(id)
+	guide_changed.emit()
+
+
 # --- saving ---------------------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	return {"guide": guide.duplicate(true), "letters": letters_sent, "picked": picked.duplicate(), "binoculars": binoculars_given}
+	return {"guide": guide.duplicate(true), "letters": letters_sent, "picked": picked.duplicate(), "binoculars": binoculars_given,
+		"found": found.duplicate(true), "tries": tries.duplicate()}
 
 
 ## An empty field guide.
@@ -740,6 +835,8 @@ func new_game() -> void:
 	guide = {}
 	letters_sent = 0
 	picked = {}
+	found = {}
+	tries = {}
 	binoculars_given = false
 	_day = -1
 	animals = []
@@ -750,6 +847,10 @@ func from_dict(d: Dictionary) -> void:
 	letters_sent = int(d["letters"])
 	picked = (d["picked"] as Dictionary).duplicate()
 	binoculars_given = bool(d["binoculars"])
+	found = (d["found"] as Dictionary).duplicate(true)
+	tries = {}
+	for id: String in d["tries"]:
+		tries[id] = int(d["tries"][id])
 	_day = -1
 	animals = []
 

@@ -2174,7 +2174,7 @@
   "work_carry": 0.0,
   "year_of_days": 1
  },
- "wildlife": {
+ "wildlife": {"found": {"rock_granite": {"day": 3, "region": "lantern_meadows", "near": "", "n": 0}}, "tries": {"rock_slate": 11},
   "binoculars": true,
   "guide": {},
   "letters": 0,

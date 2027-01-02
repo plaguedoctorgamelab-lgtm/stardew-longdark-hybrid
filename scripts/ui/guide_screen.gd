@@ -1,8 +1,9 @@
 class_name GuideScreen
 extends Sheet
 ## The field guide (Phase 5 Spec, The field guide), on G and the Tab ring:
-## a sheet on the clipboard with three pages, Animals, Strange cousins, and
-## Places and nights.
+## a sheet on the clipboard with a page each for Animals, Birds, Strange
+## cousins, and Places and nights, and one for each kind of thing collected
+## (table collections: rocks).
 ##
 ## Each entry starts as a grey silhouette with a "?", becomes a pencil
 ## sketch once seen through the binoculars, and a photo once photographed
@@ -13,6 +14,8 @@ extends Sheet
 
 const PAGES: Array[String] = ["animal", "bird", "cousin", "place"]
 const TAB_PICS := {"animal": ["guide_tab_animals"], "bird": ["guide_tab_birds"], "cousin": ["guide_tab_strange"], "place": ["guide_tab_places"]}
+
+const UNKNOWN := Color(0.32, 0.3, 0.34, 0.85)   # the grey of a shape not known yet
 
 var page: String = "animal"
 var selected: String = ""
@@ -31,8 +34,17 @@ func open(pg: String = "") -> void:
 	refresh()
 
 
+func pages() -> Array[String]:
+	return PAGES + session.wildlife.collected_pages()
+
+
+func _collected() -> bool:
+	return not PAGES.has(page)
+
+
 func turn(d: int) -> void:
-	page = PAGES[(PAGES.find(page) + PAGES.size() + d) % PAGES.size()]
+	var ps := pages()
+	page = ps[(ps.find(page) + ps.size() + d) % ps.size()]
 	selected = ""
 	refresh()
 
@@ -47,8 +59,8 @@ func refresh() -> void:
 	var c := session.content
 	var w := session.wildlife
 	var tabs := []
-	for pg in PAGES:
-		tabs.append({"id": pg, "label": c.text("guide_tab_" + pg), "icon": pick(TAB_PICS[pg]), "picture_only": true})
+	for pg in pages():
+		tabs.append({"id": pg, "label": c.text("guide_tab_" + pg), "icon": pick(TAB_PICS.get(pg, ["guide_tab_%ss" % pg])), "picture_only": true})
 	set_index_tabs(tabs, page, func(pg: String) -> void:
 		page = pg
 		selected = ""
@@ -72,7 +84,7 @@ func refresh() -> void:
 		var foot := HBoxContainer.new()
 		foot.add_theme_constant_override("separation", 2)
 		foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var lab := text(c.text("guide_level_" + (lv if lv != "" else "none")), 7, KitStyle.TEXT_DARK, LIST_W - 40)
+		var lab := text(c.text("guide_level_" + (lv if lv != "" else ("unfound" if _collected() else "none"))), 7, KitStyle.TEXT_DARK, LIST_W - 40)
 		foot.add_child(lab)
 		if bool((w.guide.get(id, {}) as Dictionary).get("good", false)) and Art.has_picture("guide_good_stamp"):
 			var st := TextureRect.new()
@@ -86,11 +98,29 @@ func refresh() -> void:
 
 
 func _small_pic(r: Dictionary, lv: String) -> String:
+	if _collected():
+		return str(r["art"]) if lv != "" else shape_of(str(r["art"]))
 	if lv == "":
 		return pick(["guide_unknown"])
 	if str(r["kind"]) == "place":
 		return pick(r["chips"])
 	return pick(["sketch_" + str(r["id"]), "guide_sketch_frame"])
+
+
+## A picture's shape, all one grey: made once and kept.
+static func shape_of(art: String) -> String:
+	var name := "shape_" + art
+	if not Art.has_picture(name):
+		var img: Image = Art.image(art).duplicate()
+		if img.is_compressed():
+			img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		for y in img.get_height():
+			for x in img.get_width():
+				if img.get_pixel(x, y).a > 0.0:
+					img.set_pixel(x, y, UNKNOWN)
+		Art.keep(name, img)
+	return name
 
 
 func _choose(id: String) -> void:
@@ -105,6 +135,10 @@ func picture(r: Dictionary, lv: String) -> Control:
 	var box := Control.new()
 	box.custom_minimum_size = Vector2(96, 80)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _collected():
+		box.add_child(Sheet._pic("guide_sketch_frame", Vector2.ZERO, Vector2(96, 80)))
+		box.add_child(Sheet._pic(_small_pic(r, lv), Vector2(24, 10), Vector2(48, 48)))
+		return box
 	var frame := "guide_unknown" if lv == "" else ("guide_photo_frame" if lv == "photo" else "guide_sketch_frame")
 	if Art.has_picture(frame):
 		box.add_child(Sheet._pic(frame, Vector2.ZERO, Vector2(96, 80)))
@@ -129,7 +163,7 @@ func picture(r: Dictionary, lv: String) -> Control:
 			t.position = Vector2(48 - t.size.x / 2.0, 58 - t.size.y)
 			if lv == "":
 				# A silhouette: the shape, all one grey.
-				t.modulate = Color(0.32, 0.3, 0.34, 0.85)
+				t.modulate = UNKNOWN
 				t.position.x -= 14
 			box.add_child(t)
 	return box
@@ -146,7 +180,36 @@ static func stand_frame(r: Dictionary) -> Texture2D:
 	return a
 
 
+## A collected thing in full: its shape and a hint, or its picture, where it
+## was found and what the ranger has to say about it.
+func _fill_collected(progress: String) -> void:
+	var c := session.content
+	var r := c.row("collections", selected)
+	var lv := session.wildlife.level_of(selected)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	top.add_child(picture(r, lv))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	v.add_child(text(c.text(str(r["name"])) if lv != "" else c.text("guide_none_found"), 10, KitStyle.TEXT_DARK, DETAIL_W - 110))
+	v.add_child(text(progress, 7, KitStyle.TEXT_DARK, DETAIL_W - 110))
+	top.add_child(v)
+	detail.add_child(top)
+	if lv == "":
+		detail.add_child(voice(c.text(str(r["hint"]))))
+		return
+	var e: Dictionary = session.wildlife.found[selected]
+	if str(e["near"]) != "":
+		detail.add_child(voice(c.text("guide_found_by", {"place": c.text(c.row("landmarks", str(e["near"]))["name"])})))
+	elif str(e["region"]) != "":
+		detail.add_child(voice(c.text("guide_found_in", {"place": session.regions.region_name(str(e["region"]))})))
+	detail.add_child(voice(c.text(str(r["line"]))))
+
+
 func _fill_detail(progress: String) -> void:
+	if _collected():
+		_fill_collected(progress)
+		return
 	var c := session.content
 	var w := session.wildlife
 	var r := c.row("animals", selected)

@@ -162,6 +162,15 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.102 (1 January 2027): the Rocks page (Strange addition, piece 2)
+
+- **The field guide has a new page, Rocks,** with 12 gray shapes, each with a hint about where to look.
+- **Picking up stones, digging or breaking a boulder** now and then turns up a rock worth keeping. It goes on the page with its name, where you found it and a line of your own, and takes no room in the pack.
+- **Where you look matters:** each rock has its own ground or region. Four can be found in Lantern Meadows.
+- **Looking always pays off:** the 12th look in the right ground is certain to turn it up, and your looks are kept when you save.
+- **A shelf for them** goes up at the station with your first one. All 12 earn a badge. No job, no coins, no deadline.
+- The page comes from a table (`data/content/collections.json`), so birds and constellations can use it in M4.
+
 ### 0.11.101 (1 January 2027): your ranger, your look (Strange addition, piece 1)
 
 - **Choose how your ranger looks** on the sign-in sheet, beside your name: two bodies, six skins, five hair styles, eight hair colors, and the ranger hat or none. They turn round in a small window while you choose. Or leave it alone and keep today's ranger.

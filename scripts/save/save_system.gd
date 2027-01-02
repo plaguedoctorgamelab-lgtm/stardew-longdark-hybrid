@@ -19,6 +19,7 @@ const ID_KINDS: Dictionary = {
 	"item": ["items"],
 	"clothing": ["clothing"],
 	"look": ["ranger_looks"],
+	"collected": ["collections"],
 	"furniture": ["furniture"],
 	"recipe": ["recipes"],
 	"idea": ["ideas"],
@@ -82,6 +83,8 @@ const ID_PLACES: Array[Array] = [
 	["clothing", "wardrobe.worn.*", ""],
 	["clothing", "wardrobe.spare.*", ""],
 	["look", "wardrobe.look.*", ""],
+	["collected", "wildlife.found.*", "key"],
+	["collected", "wildlife.tries.*", "key"],
 	["furniture", "home.placed.*", "item"],
 	["furniture", "home_life.shelters.*.placed.*", "item"],
 	["recipe", "crafting.recipes.*", ""],
@@ -459,10 +462,12 @@ static func _v8_to_v9(d: Dictionary) -> void:
 		d["home_life"]["shelters"][id] = {"level": 0, "building": "", "done_day": -1, "placed": [], "moved": {}, "wall": "", "floor": "", "pantry": [], "next_id": 1}
 
 
-## Version 15 (1 Jan 2027, the Strange addition): how the ranger looks. A game
-## from before keeps the ranger it has.
+## Version 15 (1 Jan 2027, the Strange addition): how the ranger looks, and the
+## rocks found. A game from before keeps the ranger it has, and has none.
 static func _v14_to_v15(d: Dictionary) -> void:
 	d["wardrobe"]["look"] = {}
+	d["wildlife"]["found"] = {}
+	d["wildlife"]["tries"] = {}
 
 
 ## The belt version 14 brought, peg by peg, each kind of tool's best first.

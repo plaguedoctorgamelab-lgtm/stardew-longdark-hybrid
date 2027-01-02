@@ -1090,7 +1090,7 @@ func badges() -> Array:
 		["five_star", any_outstanding()],
 		["famous", status >= 4],
 		["midnight_train", s().facts.has("midnight_train")],
-	]
+	] + g.wildlife.collected_pages().map(func(page: String) -> Array: return [page + "s", g.wildlife.page_full(page)])
 
 
 # --- saving --------------------------------------------------------------------------------

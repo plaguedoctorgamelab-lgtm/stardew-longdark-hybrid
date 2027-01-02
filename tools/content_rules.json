@@ -465,6 +465,66 @@
    "required": true
   }
  },
+ "collections": {
+  "art": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "hint": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "line": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "name": {
+   "kinds": [
+    "string"
+   ],
+   "refers_to": "text",
+   "required": true
+  },
+  "page": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "regions": {
+   "kinds": [
+    "list"
+   ],
+   "refers_to": "park_regions",
+   "required": true
+  },
+  "small": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "condition": true
+  },
+  "where": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  }
+ },
  "creature_jobs": {
   "appears": {
    "kinds": [
@@ -1266,6 +1326,11 @@
   "where": {
    "kinds": [
     "list"
+   ]
+  },
+  "looks": {
+   "kinds": [
+    "string"
    ]
   }
  },
@@ -2458,6 +2523,11 @@
    ],
    "refers_to": "items",
    "required": true
+  },
+  "looks": {
+   "kinds": [
+    "string"
+   ]
   }
  },
  "oddballs": {

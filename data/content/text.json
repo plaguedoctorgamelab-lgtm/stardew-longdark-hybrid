@@ -27506,6 +27506,182 @@
    "text": "None"
   },
   {
+   "id": "rock_name_granite",
+   "text": "Granite"
+  },
+  {
+   "id": "rock_line_granite",
+   "text": "Pink, black and gray, like it couldn't decide. Most of the park is standing on it."
+  },
+  {
+   "id": "rock_hint_granite",
+   "text": "Common as anything. Look among loose stones under a rock face."
+  },
+  {
+   "id": "rock_name_quartz",
+   "text": "White quartz"
+  },
+  {
+   "id": "rock_line_quartz",
+   "text": "Clean as ice, and it doesn't melt. I checked, in case."
+  },
+  {
+   "id": "rock_hint_quartz",
+   "text": "It washes up. Look among loose stones by the water."
+  },
+  {
+   "id": "rock_name_sandstone",
+   "text": "Sandstone"
+  },
+  {
+   "id": "rock_line_sandstone",
+   "text": "Somebody's beach, a very long time ago. It still gets sand in my pocket."
+  },
+  {
+   "id": "rock_hint_sandstone",
+   "text": "Under the open grass of the meadows, where it's easy digging."
+  },
+  {
+   "id": "rock_name_slate",
+   "text": "Slate"
+  },
+  {
+   "id": "rock_line_slate",
+   "text": "Splits into neat pages. Nothing written on any of them yet."
+  },
+  {
+   "id": "rock_hint_slate",
+   "text": "Under the pine needles, close to home. Bring a shovel."
+  },
+  {
+   "id": "rock_name_mica",
+   "text": "Mica"
+  },
+  {
+   "id": "rock_line_mica",
+   "text": "Flakes like pastry. Glitter gets on everything. I may never be rid of it."
+  },
+  {
+   "id": "rock_hint_mica",
+   "text": "Something glitters under the old pines past the fire road. Dig."
+  },
+  {
+   "id": "rock_name_jasper",
+   "text": "Red jasper"
+  },
+  {
+   "id": "rock_line_jasper",
+   "text": "Red as a mailbox. Looks warm and isn't."
+  },
+  {
+   "id": "rock_hint_jasper",
+   "text": "A red one, among the stones at the foot of Hollowpine's rocks."
+  },
+  {
+   "id": "rock_name_rose_quartz",
+   "text": "Rose quartz"
+  },
+  {
+   "id": "rock_line_rose_quartz",
+   "text": "Pink. Unreasonably pink. I've put it where I can see it from the desk."
+  },
+  {
+   "id": "rock_hint_rose_quartz",
+   "text": "The railway crews kept digging up pink ones along the line."
+  },
+  {
+   "id": "rock_name_fools_gold",
+   "text": "Fool's gold"
+  },
+  {
+   "id": "rock_line_fools_gold",
+   "text": "I was rich for about four minutes."
+  },
+  {
+   "id": "rock_hint_fools_gold",
+   "text": "It shines in broken rock up by the railway. Don't spend it yet."
+  },
+  {
+   "id": "rock_name_agate",
+   "text": "Banded agate"
+  },
+  {
+   "id": "rock_line_agate",
+   "text": "Rings inside rings, like a very small, very old tree."
+  },
+  {
+   "id": "rock_hint_agate",
+   "text": "Dig along the north shore of the big lake, near the water's edge."
+  },
+  {
+   "id": "rock_name_geode",
+   "text": "Split geode"
+  },
+  {
+   "id": "rock_line_geode",
+   "text": "Dull as a potato outside. All that purple was in there the whole time, in the dark."
+  },
+  {
+   "id": "rock_hint_geode",
+   "text": "A dull round one, near the rocks south of the big lake. Look twice."
+  },
+  {
+   "id": "rock_name_fern",
+   "text": "Fossil fern"
+  },
+  {
+   "id": "rock_line_fern",
+   "text": "It uncurled one spring and has been holding still ever since."
+  },
+  {
+   "id": "rock_hint_fern",
+   "text": "Something grew down by the river before there was a river. Dig in the woods there."
+  },
+  {
+   "id": "rock_name_star",
+   "text": "Star stone"
+  },
+  {
+   "id": "rock_line_star",
+   "text": "It's always a little warm, even first thing in the morning. Nice on cold hands."
+  },
+  {
+   "id": "rock_hint_star",
+   "text": "No idea. You'd probably have to not be looking for it."
+  },
+  {
+   "id": "guide_tab_rock",
+   "text": "Rocks"
+  },
+  {
+   "id": "guide_none_found",
+   "text": "Not found yet"
+  },
+  {
+   "id": "guide_level_unfound",
+   "text": "not found"
+  },
+  {
+   "id": "guide_level_found",
+   "text": "found"
+  },
+  {
+   "id": "guide_found_in",
+   "text": "Found in {place}."
+  },
+  {
+   "id": "guide_found_by",
+   "text": "Found near {place}."
+  },
+  {
+   "id": "msg_rock_found",
+   "text": "A rock worth keeping: {name}. It's on the Rocks page of your field guide."
+  },
+  {
+   "id": "badge_tip_rocks",
+   "text": "All twelve rocks"
+  },
+  {
    "id": "look_hint",
    "text": "Use the arrows, or leave it as it is."
   },

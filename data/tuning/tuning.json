@@ -2358,5 +2358,14 @@
   "head_rows": 15,
   "hair_rows": 18,
   "turn_seconds": 1.1
+ },
+  "rocks": {
+  "_note": "The collecting page's rocks (Strange addition). chance: that a look in the right ground turns one up. sure_after: the look on which it is certain (Mark, 31 Dec). beside_tiles: how near 'beside' is. shelf_at: where the shelf hangs in the station if the wall is clear there; shelf_slot: a rock's room on it in pixels, shelf_across of them to a board.",
+  "chance": 0.1,
+  "sure_after": 12,
+  "beside_tiles": 3,
+  "shelf_at": [9, 1],
+  "shelf_slot": [8, 10],
+  "shelf_across": 4
  }
 }

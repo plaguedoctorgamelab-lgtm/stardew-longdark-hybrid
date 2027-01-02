@@ -206,6 +206,9 @@ func test_the_step_changes_nothing_else(t: TestCase) -> void:
 	t.check(SaveSystem.upgrade(d, 15), "the step to version 15")
 	t.equal(d["wardrobe"]["look"], {}, "adds an empty look")
 	(d["wardrobe"] as Dictionary).erase("look")
+	for key: String in ["found", "tries"]:
+		t.equal(d["wildlife"][key], {}, "no rocks %s" % key)
+		(d["wildlife"] as Dictionary).erase(key)
 	d["version"] = was["version"]
 	t.equal(YearSim.first_difference(was, d), "", "and nothing else")
 

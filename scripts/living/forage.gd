@@ -530,6 +530,7 @@ func pick_forage_around(first: Vector2i) -> Dictionary:
 		return pick_forage(first)
 	var got := {}
 	var order: Array[String] = []
+	var looked: Array[Array] = []
 	var full := false
 	for t in tiles:
 		var res := pick_forage(t, true)
@@ -540,6 +541,8 @@ func pick_forage_around(first: Vector2i) -> Dictionary:
 			continue
 		if not got.has(res["item"]):
 			order.append(res["item"])
+			if spots.has(t):
+				looked.append([str(spots[t]), t])   # one look for each kind, however many there were
 		got[res["item"]] = int(got.get(res["item"], 0)) + int(res["count"])
 		if patch_left.has(t):   # part of a patch didn't fit
 			full = true
@@ -552,6 +555,8 @@ func pick_forage_around(first: Vector2i) -> Dictionary:
 	for item in order:
 		parts.append(content.text("msg_picked_part", {"n": got[item], "item": content.item_name(item).to_lower()}))
 	g.tell(content.text("msg_picked_many_full" if full else "msg_picked_many", {"list": ", ".join(parts)}))
+	for l in looked:
+		_looked(l[0], l[1])
 	return {"ok": true, "items": got}
 
 
@@ -582,11 +587,19 @@ func pick_forage(t: Vector2i, quiet: bool = false) -> Dictionary:
 	else:
 		take_ground(t, today)
 	_after_pick(item, n - left, magic, quiet or patch)
+	if not quiet:
+		_looked(id, t)
 	if patch:
 		patch_picked.emit(t, n - left)
 		if not quiet:
 			g.tell(content.text("msg_picked_patch_full" if left > 0 else "msg_picked_patch", {"n": n - left}))
 	return {"ok": true, "item": item, "count": n - left}
+
+
+## Some pickings are also a look for rocks (Strange addition).
+func _looked(id: String, t: Vector2i) -> void:
+	if content.row("forage", id).has("looks"):
+		g.wildlife.turn_up(str(content.row("forage", id)["looks"]), t)
 
 
 func _roll_double(t: Vector2i) -> bool:

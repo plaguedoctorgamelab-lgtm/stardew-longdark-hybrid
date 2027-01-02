@@ -274,6 +274,8 @@ func clear_obstacle() -> Dictionary:
 			var over := g.backpack.add(item, int(gives[item]))
 			if over > 0:
 				g.ground.to_ground(item, over)
+		if row.has("looks"):
+			g.wildlife.turn_up(str(row["looks"]), origin)
 	else:
 		clearing_progress[origin] = done
 		g.tell(content.text("msg_clear_progress", {"what": what, "done": done, "total": total}))
@@ -341,6 +343,7 @@ func dig() -> Dictionary:
 		g.home_life.work_minutes(tuning.integer("trail.minutes"))
 		g.rest._check_collapse()
 		return {"ok": true, "tiles": wide}
+	var ground := world.ground_at(t)
 	var dug_out := func() -> void:
 		for i in g.forage.dig_tiles():
 			if not can_dig(t):
@@ -356,6 +359,7 @@ func dig() -> Dictionary:
 	g.skills.act("dig_tile", made.size())
 	if not joined:
 		g.tell(content.text("msg_dug"))
+	g.wildlife.turn_up("dig", made[0], ground)
 	g.home_life.work_minutes(tuning.integer("trail.minutes"))
 	g.rest._check_collapse()
 	return {"ok": true, "tiles": made}

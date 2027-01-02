@@ -24,6 +24,7 @@ extends RefCounted
 ## cover the whole room; the old one comes back.
 
 const STATION := "ranger_station"
+const ROCK_SHELF := "deco_rock_shelf"
 ## Pieces that can be moved but never taken out of the station.
 const FIXED_KINDS: Array[String] = ["bed", "chest", "workbench", "range", "pantry", "reading_chair"]
 ## Pieces the way from the door must always reach.
@@ -268,9 +269,42 @@ func inside_row() -> Dictionary:
 				decor.append({"sprite": sprite_of(str(p["item"])), "pos": (p["pos"] as Array).duplicate(), "placed": str(p["id"])})
 			"rug":
 				rugs.append({"sprite": sprite_of(str(p["item"])), "pos": (p["pos"] as Array).duplicate(), "placed": str(p["id"])})
+	_hang_rock_shelf(decor)
 	d["decor"] = decor
 	d["rugs"] = rugs
 	return d
+
+
+## The shelf for the rocks found (Strange addition), up since the first: in
+## its place, or on the first clear piece of wall if something hangs there.
+func _hang_rock_shelf(decor: Array) -> void:
+	var kept := s().wildlife.in_turn("rock")
+	if room_id != STATION or kept.is_empty():
+		return
+	var at: Array = tuning.value("rocks.shelf_at")
+	var spots: Array[Vector2i] = [Vector2i(int(at[0]), int(at[1]))]
+	var size := _wall_size(ROCK_SHELF)
+	for y in range(layout().wall_height - size.y, -1, -1):
+		for x in range(1, layout().size.x - size.x):
+			spots.append(Vector2i(x, y))
+	for p in spots:
+		var r := Rect2i(p, size)
+		if not _wall_taken(decor, r) and not (r.position.x <= layout().inner_x and r.end.x > layout().inner_x):
+			at = [p.x, p.y]
+			break
+	var holds := kept.map(func(r: Dictionary) -> String: return str(r["small"]))
+	decor.append({"sprite": ROCK_SHELF, "pos": at, "holds": holds})
+
+
+## A wall picture's size in tiles.
+func _wall_size(art: String) -> Vector2i:
+	var tex := Art.texture(art)
+	return Vector2i(maxi(1, ceili(tex.get_width() / 16.0)), maxi(1, ceili(tex.get_height() / 16.0))) if tex != null else Vector2i(1, 1)
+
+
+func _wall_taken(decor: Array, r: Rect2i) -> bool:
+	return decor.any(func(dd: Dictionary) -> bool:
+		return Rect2i(Vector2i(floori(float(dd["pos"][0])), floori(float(dd["pos"][1]))), _wall_size(str(dd["sprite"]))).intersects(r))
 
 
 # --- placing --------------------------------------------------------------------------
@@ -387,13 +421,7 @@ func wall_problem(r: Rect2i) -> String:
 	var lay := layout()
 	if r.position.x < 1 or r.end.x > lay.size.x - 1 or r.position.y < 0 or r.end.y > lay.wall_height:
 		return "home_cant_place"
-	for dd: Dictionary in inside_row()["decor"]:
-		var tex := Art.texture(str(dd["sprite"]))
-		var sz := Vector2i(maxi(1, ceili(tex.get_width() / 16.0)), maxi(1, ceili(tex.get_height() / 16.0))) if tex != null else Vector2i(1, 1)
-		var dr := Rect2i(Vector2i(floori(float(dd["pos"][0])), floori(float(dd["pos"][1]))), sz)
-		if dr.intersects(r):
-			return "home_cant_place"
-	return ""
+	return "home_cant_place" if _wall_taken(inside_row()["decor"], r) else ""
 
 
 func rug_problem(r: Rect2i) -> String:

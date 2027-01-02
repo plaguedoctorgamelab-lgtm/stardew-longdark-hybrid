@@ -29,6 +29,7 @@
   },
   {
    "id": "stones",
+   "looks": "stones",
    "item": "stones",
    "source": "ground",
    "sprite": "obj_forage_stones",

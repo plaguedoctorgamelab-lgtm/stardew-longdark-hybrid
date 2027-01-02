@@ -302,6 +302,11 @@ func _draw_room() -> void:
 		if _sky != "" and dn.contains("window") and not dn.contains("seat"):
 			tex = _weather_window(dn, _sky)
 		_floor.draw_texture(tex, Vector2(float(d["pos"][0]), float(d["pos"][1])) * TILE)
+		var held: Array = d.get("holds", [])   # the rocks on their shelf
+		for i in held.size():
+			var slot: Array = session.tuning.value("rocks.shelf_slot")
+			var across := session.tuning.integer("rocks.shelf_across")
+			_floor.draw_texture(Art.texture(str(held[i])), Vector2(float(d["pos"][0]), float(d["pos"][1])) * TILE + Vector2(float(slot[0]) * (i % across), float(slot[1]) * (i / across)))
 	for r: Dictionary in inside.get("rugs", []):
 		_floor.draw_texture(Art.texture(r["sprite"]), Vector2(float(r["pos"][0]), float(r["pos"][1])) * TILE)
 	# Thin trim round the room, on the inside edge of the border tiles.

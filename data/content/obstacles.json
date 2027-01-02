@@ -17,6 +17,7 @@
   },
   {
    "id": "rockfall",
+   "looks": "boulder",
    "object": "rockfall",
    "tool": "hammer",
    "name": "obstacle_rockfall",
