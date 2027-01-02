@@ -107,7 +107,7 @@
     190,
     1330
    ],
-   "emblem": "map_area_lantern_meadows",
+   "emblem": "map_emblem_lantern_meadows",
    "opens_when": "always",
    "walled": true,
    "open_line": "rg_region_open",
@@ -159,7 +159,7 @@
     220,
     900
    ],
-   "emblem": "map_area_hollowpine_woods",
+   "emblem": "map_emblem_hollowpine_woods",
    "opens_when": "spot_done:fire_road_gate",
    "walled": true,
    "open_line": "rg_region_open",
@@ -225,7 +225,7 @@
     660,
     700
    ],
-   "emblem": "map_area_northern_line",
+   "emblem": "map_emblem_northern_line",
    "opens_when": "spot_done:rail_gate",
    "walled": true,
    "open_line": "hw_nl_reached",
@@ -298,7 +298,7 @@
     1200,
     680
    ],
-   "emblem": "map_area_skull_lake_country",
+   "emblem": "map_emblem_skull_lake_north",
    "opens_when": "spot_done:bridge_mend or spot_done:trestle_deck",
    "walled": false,
    "open_line": "rg_region_open",
@@ -348,7 +348,7 @@
     1180,
     1260
    ],
-   "emblem": "",
+   "emblem": "map_emblem_skull_lake_south",
    "opens_when": "spot_done:creek_jam or spot_done:river_boom",
    "walled": true,
    "open_line": "rg_region_open",
@@ -396,7 +396,7 @@
     640,
     1250
    ],
-   "emblem": "",
+   "emblem": "map_emblem_river_and_swamp",
    "opens_when": "days_since:water_gate,1 or spot_done:span_2",
    "walled": true,
    "open_line": "rg_region_open",

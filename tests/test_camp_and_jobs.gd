@@ -20,14 +20,13 @@ func test_cabin_hint_on_map(t: TestCase) -> void:
 	var cabin := s.world.landmark_pos("test_cabin")
 	t.check((h["center"] as Vector2).distance_to(cabin) < float(h["radius"]), "the circle contains the cabin")
 	t.check((h["center"] as Vector2).distance_to(cabin) > 2.0, "but is only rough, not centred on it")
-	var img := MapScreen.render(s)
-	var red := 0
-	for y in img.get_height():
-		for x in img.get_width():
-			var c := img.get_pixel(x, y)
-			if c.r > 0.5 and c.g < 0.25:
-				red += 1
-	t.check(red > 50, "the dashed circle is drawn on the map")
+	var m := MapScreen.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.setup(s)
+	m.open(true)
+	t.equal(m.marks.circles.size(), 1, "the rough circle is drawn on the map")
+	t.check((m.marks.circles[0]["at"] as Vector2).distance_to(m.paper.dot_of(h["center"])) < 1.0, "in its place")
+	m.free()
 	s.map.mark_landmark("test_cabin")
 	t.equal(MapScreen.hints(s).size(), 0, "the hint goes once the cabin is mapped")
 

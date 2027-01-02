@@ -204,7 +204,7 @@ func _hear_the_lists() -> void:
 		shop_sheet.refresh())
 	session.surveys.survey_finished.connect(func() -> void:
 		if not menu_open():
-			map_screen.open())
+			map_screen.open(true, map_screen.marks.ranger_pos()))
 
 
 ## A list to pick from: a shop or the catalog on its sheet, any other as rows.
@@ -700,6 +700,7 @@ func _begin() -> void:
 	_dress_ranger()   # as this game's ranger is, new or loaded
 	title_screen.visible = false
 	started = true
+	map_screen.get_ready()
 	show_place()
 	world_view.reset_chunks()
 

@@ -1,0 +1,1070 @@
+{
+ "close": {
+  "barrens": [
+   "Blueberry Barrens",
+   [
+    "Blueberry Barrens"
+   ],
+   -81.0,
+   0.5,
+   0
+  ],
+  "beaver_ponds": [
+   "The Beaver Ponds",
+   [
+    "The Beaver Ponds"
+   ],
+   4.0,
+   -27.5,
+   0
+  ],
+  "birch_point": [
+   "Birch Point",
+   [
+    "Birch Point"
+   ],
+   -53.0,
+   0.5,
+   0
+  ],
+  "bird_blind": [
+   "The Meadow Bird Blind",
+   [
+    "The Meadow",
+    "Bird Blind"
+   ],
+   63.0,
+   0.0,
+   0
+  ],
+  "broken_bridge": [
+   "The Old Bridge",
+   [
+    "The Old Bridge"
+   ],
+   -69.0,
+   12.5,
+   5
+  ],
+  "cable_ferry": [
+   "The Cable Ferry",
+   [
+    "The Cable",
+    "Ferry"
+   ],
+   12.0,
+   -36.0,
+   0
+  ],
+  "cave_door": [
+   "The Hollow Mountain Cave",
+   [
+    "The Hollow Mountain Cave"
+   ],
+   110.0,
+   0.5,
+   0
+  ],
+  "cedar_knob": [
+   "Cedar Knob Fire Tower",
+   [
+    "Cedar Knob Fire Tower"
+   ],
+   -96.0,
+   0.5,
+   0
+  ],
+  "charcoal_kiln": [
+   "The Charcoal Kiln",
+   [
+    "The Charcoal Kiln"
+   ],
+   78.0,
+   0.5,
+   0
+  ],
+  "dusk_river_landing": [
+   "Dusk River Landing",
+   [
+    "Dusk River",
+    "Landing"
+   ],
+   -28.0,
+   -32.0,
+   0
+  ],
+  "fire_road_gate": [
+   "The Old Fire Road's gate",
+   [
+    "The Old Fire Road's gate"
+   ],
+   101.0,
+   2.5,
+   0
+  ],
+  "fire_watch": [
+   "Fire Watch Rock Tower",
+   [
+    "Fire Watch Rock Tower"
+   ],
+   96.0,
+   0.5,
+   0
+  ],
+  "handcar_shed": [
+   "The Handcar Shed",
+   [
+    "The Handcar Shed"
+   ],
+   -81.0,
+   0.5,
+   0
+  ],
+  "hemlock_siding": [
+   "Hemlock Siding",
+   [
+    "Hemlock Siding"
+   ],
+   71.0,
+   -15.5,
+   0
+  ],
+  "hemlock_tower": [
+   "Hemlock Tower",
+   [
+    "Hemlock Tower"
+   ],
+   68.0,
+   0.5,
+   0
+  ],
+  "hollow_giant": [
+   "The Hollow Giant",
+   [
+    "The Hollow Giant"
+   ],
+   -73.0,
+   0.5,
+   0
+  ],
+  "hollowpine_halt": [
+   "Hollowpine Halt",
+   [
+    "Hollowpine Halt"
+   ],
+   -74.0,
+   0.5,
+   0
+  ],
+  "hum_stones": [
+   "The Hum Stones",
+   [
+    "The Hum Stones"
+   ],
+   75.0,
+   0.5,
+   0
+  ],
+  "humdrum": [
+   "Humdrum",
+   [
+    "Humdrum"
+   ],
+   -62.0,
+   0.5,
+   0
+  ],
+  "jawbone_campground": [
+   "Jawbone Campground",
+   [
+    "Jawbone Campground"
+   ],
+   -90.0,
+   0.5,
+   0
+  ],
+  "kettle_pond": [
+   "Kettle Pond",
+   [
+    "Kettle Pond"
+   ],
+   -55.0,
+   8.5,
+   0
+  ],
+  "lantern_hummock": [
+   "Lantern Hummock",
+   [
+    "Lantern Hummock"
+   ],
+   83.0,
+   0.5,
+   0
+  ],
+  "last_signal": [
+   "The Last Train Signal",
+   [
+    "The Last Train Signal"
+   ],
+   89.0,
+   0.5,
+   0
+  ],
+  "left_eye_island": [
+   "Left Eye Island",
+   [
+    "Left Eye Island"
+   ],
+   67.0,
+   8.5,
+   0
+  ],
+  "lick_footbridge": [
+   "Moose Lick Footbridge",
+   [
+    "Moose Lick",
+    "Footbridge"
+   ],
+   -24.0,
+   36.0,
+   0
+  ],
+  "logging_camp": [
+   "Old Logging Camp",
+   [
+    "Old Logging Camp"
+   ],
+   -81.0,
+   0.5,
+   0
+  ],
+  "moose_lick": [
+   "The Moose Lick",
+   [
+    "The Moose Lick"
+   ],
+   -71.0,
+   0.5,
+   0
+  ],
+  "nose_island": [
+   "Nose Island",
+   [
+    "Nose Island"
+   ],
+   55.0,
+   0.5,
+   0
+  ],
+  "outlet_ford": [
+   "Outlet Creek Ford",
+   [
+    "Outlet Creek Ford"
+   ],
+   80.0,
+   0.5,
+   0
+  ],
+  "patrol_hut": [
+   "The Old Patrol Hut",
+   [
+    "The Old Patrol Hut"
+   ],
+   82.0,
+   0.5,
+   0
+  ],
+  "peat_cutting": [
+   "Peat Cutting",
+   [
+    "Peat Cutting"
+   ],
+   61.0,
+   0.5,
+   0
+  ],
+  "picnic_terraces": [
+   "The Picnic Terraces",
+   [
+    "The Picnic",
+    "Terraces"
+   ],
+   53.0,
+   -2.0,
+   0
+  ],
+  "quarry_pool": [
+   "The Quarry Pool",
+   [
+    "The Quarry Pool"
+   ],
+   74.0,
+   0.5,
+   0
+  ],
+  "raccoon_camp": [
+   "Raccoon Camp",
+   [
+    "Raccoon Camp"
+   ],
+   65.0,
+   0.5,
+   0
+  ],
+  "ranger_station": [
+   "Ranger station",
+   [
+    "Ranger station"
+   ],
+   20.0,
+   23.5,
+   0
+  ],
+  "ridge_cutting": [
+   "The Ridge Cutting",
+   [
+    "The Ridge Cutting"
+   ],
+   79.0,
+   -11.5,
+   0
+  ],
+  "right_eye_island": [
+   "Right Eye Island",
+   [
+    "Right Eye Island"
+   ],
+   69.0,
+   12.5,
+   0
+  ],
+  "ring_of_nine": [
+   "The Ring of Nine",
+   [
+    "The Ring of Nine"
+   ],
+   71.0,
+   0.5,
+   0
+  ],
+  "sap_camp": [
+   "The Sugarbush Sap Camp",
+   [
+    "The Sugarbush Sap Camp"
+   ],
+   105.0,
+   0.5,
+   0
+  ],
+  "scenic_outlook": [
+   "Scenic Outlook",
+   [
+    "Scenic",
+    "Outlook"
+   ],
+   47.0,
+   0.0,
+   0
+  ],
+  "south_ridge_tower": [
+   "South Ridge Fire Tower",
+   [
+    "South Ridge Fire Tower"
+   ],
+   -97.0,
+   0.5,
+   0
+  ],
+  "sprite_market": [
+   "The Sprite Market",
+   [
+    "The Sprite Market"
+   ],
+   76.0,
+   0.5,
+   0
+  ],
+  "star_tarn": [
+   "The Star Tarn",
+   [
+    "The Star Tarn"
+   ],
+   65.0,
+   0.5,
+   0
+  ],
+  "static_tower": [
+   "Static Tower",
+   [
+    "Static Tower"
+   ],
+   -61.0,
+   0.5,
+   0
+  ],
+  "suspension_bridge": [
+   "Swamp Edge Suspension Bridge",
+   [
+    "Swamp Edge Suspension Bridge"
+   ],
+   126.0,
+   0.5,
+   0
+  ],
+  "swamp_boardwalk": [
+   "Boardwalk",
+   [
+    "Boardwalk"
+   ],
+   56.0,
+   0.5,
+   0
+  ],
+  "teeth": [
+   "The Teeth",
+   [
+    "The Teeth"
+   ],
+   49.0,
+   -15.5,
+   0
+  ],
+  "test_cabin": [
+   "Old Cabin",
+   [
+    "Old Cabin"
+   ],
+   -48.0,
+   0.5,
+   0
+  ],
+  "trailhead": [
+   "Back-Country Trailhead",
+   [
+    "Back-Country Trailhead"
+   ],
+   99.0,
+   6.5,
+   0
+  ],
+  "trapper_shack": [
+   "Trapper's Stilt Shack",
+   [
+    "Trapper's Stilt Shack"
+   ],
+   88.0,
+   -3.5,
+   0
+  ],
+  "trestle": [
+   "The Rickety Trestle",
+   [
+    "The Rickety Trestle"
+   ],
+   -83.0,
+   0.5,
+   0
+  ],
+  "trout_pool": [
+   "The Trout Pool",
+   [
+    "The Trout Pool"
+   ],
+   69.0,
+   0.5,
+   0
+  ],
+  "wisp_fen": [
+   "Wisp Fen",
+   [
+    "Wisp Fen"
+   ],
+   46.0,
+   0.5,
+   0
+  ]
+ },
+ "region": {
+  "barrens": [
+   "Blueberry Barrens",
+   [
+    "Blueberry",
+    "Barrens"
+   ],
+   -53.0,
+   0.0,
+   0
+  ],
+  "beaver_ponds": [
+   "The Beaver Ponds",
+   [
+    "The Beaver Ponds"
+   ],
+   80.0,
+   -13.5,
+   22
+  ],
+  "birch_point": [
+   "Birch Point",
+   [
+    "Birch Point"
+   ],
+   53.0,
+   0.5,
+   0
+  ],
+  "bird_blind": [
+   "The Meadow Bird Blind",
+   [
+    "The Meadow Bird Blind"
+   ],
+   48.0,
+   27.5,
+   8
+  ],
+  "broken_bridge": [
+   "The Old Bridge",
+   [
+    "The Old",
+    "Bridge"
+   ],
+   -24.0,
+   36.0,
+   0
+  ],
+  "cable_ferry": [
+   "The Cable Ferry",
+   [
+    "The Cable Ferry"
+   ],
+   72.0,
+   -3.5,
+   24
+  ],
+  "cave_door": [
+   "The Hollow Mountain Cave",
+   [
+    "The Hollow",
+    "Mountain Cave"
+   ],
+   8.0,
+   -58.0,
+   0
+  ],
+  "cedar_knob": [
+   "Cedar Knob Fire Tower",
+   [
+    "Cedar Knob",
+    "Fire Tower"
+   ],
+   59.0,
+   6.0,
+   15
+  ],
+  "charcoal_kiln": [
+   "The Charcoal Kiln",
+   [
+    "The Charcoal Kiln"
+   ],
+   0.0,
+   -30.5,
+   10
+  ],
+  "dusk_river_landing": [
+   "Dusk River Landing",
+   [
+    "Dusk River Landing"
+   ],
+   44.0,
+   26.5,
+   13
+  ],
+  "fire_road_gate": [
+   "The Old Fire Road's gate",
+   [
+    "The Old Fire Road's gate"
+   ],
+   -104.0,
+   0.5,
+   0
+  ],
+  "fire_watch": [
+   "Fire Watch Rock Tower",
+   [
+    "Fire Watch",
+    "Rock Tower"
+   ],
+   -20.0,
+   -36.0,
+   0
+  ],
+  "handcar_shed": [
+   "The Handcar Shed",
+   [
+    "The Handcar Shed"
+   ],
+   87.0,
+   -3.5,
+   0
+  ],
+  "hemlock_siding": [
+   "Hemlock Siding",
+   [
+    "Hemlock Siding"
+   ],
+   71.0,
+   14.5,
+   18
+  ],
+  "hemlock_tower": [
+   "Hemlock Tower",
+   [
+    "Hemlock Tower"
+   ],
+   68.0,
+   0.5,
+   0
+  ],
+  "hollow_giant": [
+   "The Hollow Giant",
+   [
+    "The Hollow Giant"
+   ],
+   -24.0,
+   -26.5,
+   0
+  ],
+  "hollowpine_halt": [
+   "Hollowpine Halt",
+   [
+    "Hollowpine Halt"
+   ],
+   -74.0,
+   6.5,
+   0
+  ],
+  "hum_stones": [
+   "The Hum Stones",
+   [
+    "The Hum",
+    "Stones"
+   ],
+   0.0,
+   -39.0,
+   3
+  ],
+  "humdrum": [
+   "Humdrum",
+   [
+    "Humdrum"
+   ],
+   -62.0,
+   0.5,
+   0
+  ],
+  "jawbone_campground": [
+   "Jawbone Campground",
+   [
+    "Jawbone Campground"
+   ],
+   -90.0,
+   -5.5,
+   0
+  ],
+  "kettle_pond": [
+   "Kettle Pond",
+   [
+    "Kettle Pond"
+   ],
+   55.0,
+   16.5,
+   0
+  ],
+  "lantern_hummock": [
+   "Lantern Hummock",
+   [
+    "Lantern Hummock"
+   ],
+   83.0,
+   0.5,
+   0
+  ],
+  "last_signal": [
+   "The Last Train Signal",
+   [
+    "The Last Train Signal"
+   ],
+   4.0,
+   27.5,
+   0
+  ],
+  "left_eye_island": [
+   "Left Eye Island",
+   [
+    "Left Eye Island"
+   ],
+   -64.0,
+   0.5,
+   16
+  ],
+  "lick_footbridge": [
+   "Moose Lick Footbridge",
+   [
+    "Moose Lick",
+    "Footbridge"
+   ],
+   57.0,
+   -4.0,
+   0
+  ],
+  "logging_camp": [
+   "Old Logging Camp",
+   [
+    "Old Logging",
+    "Camp"
+   ],
+   28.0,
+   58.0,
+   0
+  ],
+  "moose_lick": [
+   "The Moose Lick",
+   [
+    "The Moose",
+    "Lick"
+   ],
+   -32.0,
+   36.0,
+   0
+  ],
+  "nose_island": [
+   "Nose Island",
+   [
+    "Nose Island"
+   ],
+   55.0,
+   0.5,
+   0
+  ],
+  "outlet_ford": [
+   "Outlet Creek Ford",
+   [
+    "Outlet",
+    "Creek Ford"
+   ],
+   56.0,
+   6.0,
+   0
+  ],
+  "patrol_hut": [
+   "The Old Patrol Hut",
+   [
+    "The Old",
+    "Patrol Hut"
+   ],
+   60.0,
+   -4.0,
+   0
+  ],
+  "peat_cutting": [
+   "Peat Cutting",
+   [
+    "Peat Cutting"
+   ],
+   -61.0,
+   0.5,
+   0
+  ],
+  "picnic_terraces": [
+   "The Picnic Terraces",
+   [
+    "The Picnic",
+    "Terraces"
+   ],
+   20.0,
+   36.0,
+   0
+  ],
+  "quarry_pool": [
+   "The Quarry Pool",
+   [
+    "The Quarry",
+    "Pool"
+   ],
+   -70.0,
+   0.0,
+   0
+  ],
+  "raccoon_camp": [
+   "Raccoon Camp",
+   [
+    "Raccoon Camp"
+   ],
+   -65.0,
+   0.5,
+   0
+  ],
+  "ranger_station": [
+   "Ranger station",
+   [
+    "Ranger",
+    "station"
+   ],
+   -44.0,
+   -29.0,
+   0
+  ],
+  "ridge_cutting": [
+   "The Ridge Cutting",
+   [
+    "The Ridge",
+    "Cutting"
+   ],
+   48.0,
+   -36.0,
+   0
+  ],
+  "right_eye_island": [
+   "Right Eye Island",
+   [
+    "Right Eye Island"
+   ],
+   8.0,
+   23.5,
+   0
+  ],
+  "ring_of_nine": [
+   "The Ring of Nine",
+   [
+    "The Ring of Nine"
+   ],
+   71.0,
+   0.5,
+   0
+  ],
+  "sap_camp": [
+   "The Sugarbush Sap Camp",
+   [
+    "The Sugarbush Sap Camp"
+   ],
+   0.0,
+   -27.5,
+   9
+  ],
+  "scenic_outlook": [
+   "Scenic Outlook",
+   [
+    "Scenic Outlook"
+   ],
+   -70.0,
+   -5.5,
+   12
+  ],
+  "south_ridge_tower": [
+   "South Ridge Fire Tower",
+   [
+    "South Ridge Fire Tower"
+   ],
+   100.0,
+   0.5,
+   0
+  ],
+  "sprite_market": [
+   "The Sprite Market",
+   [
+    "The Sprite Market"
+   ],
+   4.0,
+   23.5,
+   0
+  ],
+  "star_tarn": [
+   "The Star Tarn",
+   [
+    "The Star Tarn"
+   ],
+   65.0,
+   0.5,
+   0
+  ],
+  "static_tower": [
+   "Static Tower",
+   [
+    "Static",
+    "Tower"
+   ],
+   -40.0,
+   0.0,
+   0
+  ],
+  "suspension_bridge": [
+   "Swamp Edge Suspension Bridge",
+   [
+    "Swamp Edge",
+    "Suspension Bridge"
+   ],
+   82.0,
+   0.0,
+   11
+  ],
+  "swamp_boardwalk": [
+   "Boardwalk",
+   [
+    "Boardwalk"
+   ],
+   56.0,
+   0.5,
+   0
+  ],
+  "teeth": [
+   "The Teeth",
+   [
+    "The Teeth"
+   ],
+   -49.0,
+   8.5,
+   0
+  ],
+  "test_cabin": [
+   "Old Cabin",
+   [
+    "Old Cabin"
+   ],
+   54.0,
+   0.5,
+   9
+  ],
+  "trailhead": [
+   "Back-Country Trailhead",
+   [
+    "Back-Country Trailhead"
+   ],
+   -99.0,
+   6.5,
+   11
+  ],
+  "trapper_shack": [
+   "Trapper's Stilt Shack",
+   [
+    "Trapper's",
+    "Stilt Shack"
+   ],
+   20.0,
+   -36.0,
+   0
+  ],
+  "trestle": [
+   "The Rickety Trestle",
+   [
+    "The Rickety",
+    "Trestle"
+   ],
+   48.0,
+   -36.0,
+   36
+  ],
+  "trout_pool": [
+   "The Trout Pool",
+   [
+    "The Trout",
+    "Pool"
+   ],
+   52.0,
+   0.0,
+   0
+  ],
+  "wisp_fen": [
+   "Wisp Fen",
+   [
+    "Wisp Fen"
+   ],
+   0.0,
+   -23.5,
+   0
+  ]
+ },
+ "whole": {
+  "humdrum": [
+   "Humdrum",
+   [
+    "Humdrum"
+   ],
+   -4.0,
+   -27.5,
+   0
+  ],
+  "ranger_station": [
+   "Ranger station",
+   [
+    "Ranger",
+    "station"
+   ],
+   39.0,
+   6.0,
+   0
+  ],
+  "region:hollowpine_woods": [
+   "The Hollowpine Woods",
+   [
+    "The Hollowpine Woods"
+   ],
+   31.0,
+   52.0,
+   178.0,
+   59.0
+  ],
+  "region:lantern_meadows": [
+   "Lantern Meadows",
+   [
+    "Lantern",
+    "Meadows"
+   ],
+   49.0,
+   362.0,
+   74.0,
+   78.0
+  ],
+  "region:northern_line": [
+   "The Northern Line",
+   [
+    "The Northern Line"
+   ],
+   259.0,
+   27.0,
+   142.0,
+   59.0
+  ],
+  "region:river_and_swamp": [
+   "River and Swamp",
+   [
+    "River",
+    "and Swamp"
+   ],
+   297.0,
+   292.0,
+   90.0,
+   78.0
+  ],
+  "region:skull_lake_north": [
+   "Skull Lake North",
+   [
+    "Skull Lake North"
+   ],
+   542.0,
+   18.0,
+   128.0,
+   59.0
+  ],
+  "region:skull_lake_south": [
+   "Skull Lake South",
+   [
+    "Skull",
+    "Lake South"
+   ],
+   496.0,
+   264.0,
+   86.0,
+   78.0
+  ]
+ }
+}

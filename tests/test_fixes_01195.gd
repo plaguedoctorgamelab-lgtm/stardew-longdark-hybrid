@@ -38,9 +38,9 @@ func test_the_map_follows_the_ranger_while_someone_is_lost(t: TestCase) -> void:
 			s.park.visitors.lost = {"party": 1, "center": Vector2(60, 1430), "place": "", "since": 1}
 		m.open()
 		m._layout()
-		m.marker.position = Vector2(-99, -99)
+		m.marks.hat = Vector2(-99, -99)
 		m._layout()
-		t.check(m.marker.position != Vector2(-99, -99), "%s lost: the ranger's dot is placed" % who)
+		t.check(m.marks.hat != Vector2(-99, -99) and m.marks.hat != Vector2.INF, "%s lost: the ranger's dot is placed" % who)
 	for h: Dictionary in MapScreen.hints(s):
 		t.check(h.has("id"), "every circle on the map has an id: %s" % h)
 	s.park.visitors.lost = {}

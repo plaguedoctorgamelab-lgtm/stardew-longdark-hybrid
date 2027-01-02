@@ -6,7 +6,14 @@ extends RefCounted
 ## tile is solid. Only chunks that hold something are baked; the rest of the
 ## region reads as solid rock until its ring is built.
 
+## A tile is not what it was: its ground changed, or it became solid or open.
+## (-1, -1) when the whole park may have changed.
+signal tile_changed(t: Vector2i)
+
+var _quiet := false
+
 const WORLD_DIR := "res://data/world/"
+const EVERYWHERE := Vector2i(-1, -1)
 
 var meta: Dictionary = {}
 var width: int = 0
@@ -178,7 +185,12 @@ func set_land_season(state: Dictionary) -> bool:
 	if fz == frozen and tiles == _season_tiles:
 		return false
 	frozen = fz
+	var was := _season_tiles
 	_season_tiles = tiles
+	# Every tile the season had, or has now.
+	for t: Vector2i in was.merged(tiles):
+		if was.get(t, "") != tiles.get(t, ""):
+			_changed_at(t)
 	return true
 
 
@@ -293,6 +305,7 @@ func set_cleared(t: Vector2i, on: bool) -> void:
 		_cleared[t] = true
 	else:
 		_cleared.erase(t)
+	_changed_at(t)
 
 
 ## Makes a tile solid for this save (a built facility or a placed bench), or
@@ -302,6 +315,7 @@ func set_blocked(t: Vector2i, on: bool) -> void:
 		_blocked[t] = true
 	else:
 		_blocked.erase(t)
+	_changed_at(t)
 
 
 ## Whether set_blocked has made a tile solid.
@@ -315,6 +329,12 @@ func set_ground(t: Vector2i, ground: String) -> void:
 		_ground_override.erase(t)
 	else:
 		_ground_override[t] = ground
+	_changed_at(t)
+
+
+## The tiles whose ground the game or the season has changed.
+func changed_tiles() -> Array:
+	return _ground_override.keys() + _season_tiles.keys()
 
 
 func baked_ground_at(t: Vector2i) -> String:
@@ -326,7 +346,21 @@ func baked_ground_at(t: Vector2i) -> String:
 	return g
 
 
+func _changed_at(t: Vector2i) -> void:
+	if not _quiet:
+		tile_changed.emit(t)
+
+
+## While a save loads the land says nothing. Once it has, it says that
+## anything may have changed.
+func load_quietly(on: bool) -> void:
+	_quiet = on
+	if not on:
+		tile_changed.emit(EVERYWHERE)
+
+
 func clear_runtime_changes() -> void:
 	_cleared.clear()
 	_blocked.clear()
 	_ground_override.clear()
+	_changed_at(EVERYWHERE)

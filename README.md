@@ -162,6 +162,20 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.105 (2 January 2027): the folded map
+
+- The map is a folded paper map on a wooden tabletop, with Mark's drawings.
+  A region starts as blank paper, fills in with pencil as you survey, and
+  turns to color once most of its places are mapped.
+- The wheel turns between three views: the whole park, the region you're in,
+  and close up. Names sit beside their own places, and your hat shows where
+  you are without covering one.
+- The job you follow has the only flag. A trail still to dig is marked with
+  stakes, and the words that said "red flags" now say so.
+- Trail travel is a small card that shows only when there's somewhere to walk
+  to. The legend folds to a tab.
+- It opens within a tenth of a second, in old games too. Nothing new is saved.
+
 ### 0.11.104 (1 January 2027): the spring story (Strange addition, piece 4)
 
 - The first big story is in, in Lantern Meadows, from the second week of

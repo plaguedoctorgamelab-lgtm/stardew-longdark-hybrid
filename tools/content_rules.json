@@ -2282,6 +2282,11 @@
    ],
    "required": true
   },
+  "mark": {
+   "kinds": [
+    "string"
+   ]
+  },
   "name": {
    "kinds": [
     "string"

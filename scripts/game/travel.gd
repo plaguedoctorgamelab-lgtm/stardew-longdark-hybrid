@@ -15,6 +15,12 @@ var tuning: Tuning
 var world: WorldData
 var visits: Dictionary = {}          # travel place id -> times the ranger has arrived there
 var _traveling: bool = false
+var _ways := PackedByteArray()        # by tile, how trail can be walked there: see WALK_, worked out as it's asked for
+
+const WALK_UNKNOWN := 0
+const WALK_NO := 1
+const WALK_TRAIL := 2
+const WALK_FORD := 3
 
 
 func _init(session: GameSession) -> void:
@@ -22,6 +28,14 @@ func _init(session: GameSession) -> void:
 	content = session.content
 	tuning = session.tuning
 	world = session.world
+	world.tile_changed.connect(_on_tile)
+
+
+func _on_tile(t: Vector2i) -> void:
+	if not world.in_bounds(t):
+		_ways.clear()
+	elif not _ways.is_empty():
+		_ways[t.y * world.width + t.x] = WALK_UNKNOWN
 
 
 ## The places trail travel can reach: the station and every site opened, in
@@ -65,49 +79,101 @@ func trail_ground_at(t: Vector2i) -> String:
 
 
 ## Steps along trail, boardwalk and short fords from tile a to every trail
-## tile it joins: {tile: steps}. The same ground site_reached walks on.
-func _trail_steps_from(a: Vector2i) -> Dictionary:
-	var grounds: Array = tuning.value("sites.reach_grounds")
+## tile it joins, by tile; read them with steps_at. The same ground
+## site_reached walks on.
+func _trail_steps_from(a: Vector2i) -> PackedInt32Array:
+	var wide := world.width
+	_fresh_ways()
 	var ford_max := tuning.integer("sites.ford_max_tiles")
-	var steps := {a: 0}
-	var run := {a: 0}
-	var queue: Array[Vector2i] = [a]
+	var grounds: Array = tuning.value("sites.reach_grounds")
+	var steps := PackedInt32Array()
+	steps.resize(_ways.size())       # one more than the steps, so 0 is not reached
+	var queue := PackedInt32Array([a.y * wide + a.x])
+	var runs := PackedInt32Array([0])    # fords waded in a row to get to each in the queue
+	steps[queue[0]] = 1
+	var ferry := g.vehicles.ferry_ends().map(func(p: Vector2) -> int: return int(p.y) * wide + int(p.x))
 	var head := 0
-	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 	while head < queue.size():
-		var t := queue[head]
+		var i := queue[head]
+		var run := runs[head]
 		head += 1
-		for d in dirs:
-			var n := t + d
-			if steps.has(n) or world.is_solid(n):
+		for d: int in [1, -1, wide, -wide]:
+			var n := i + d
+			if n < 0 or n >= steps.size() or steps[n] > 0:
 				continue
-			var gnd := trail_ground_at(n)
-			var r := 0
-			if gnd == "shallows":
-				r = int(run[t]) + 1
-				if r > ford_max:
-					continue
-			elif not grounds.has(gnd):
+			var way := _ways[n]
+			if way == WALK_UNKNOWN:
+				way = _way_at(Vector2i(n % wide, n / wide), grounds)
+			if way == WALK_NO or (way == WALK_FORD and run >= ford_max):
 				continue
-			steps[n] = int(steps[t]) + 1
-			run[n] = r
+			steps[n] = steps[i] + 1
 			queue.append(n)
-		var over := g.vehicles.ferry_over(t)
-		if over.x >= 0 and not steps.has(over):
-			steps[over] = int(steps[t]) + absi(over.y - t.y)
-			run[over] = 0
-			queue.append(over)
+			runs.append(run + 1 if way == WALK_FORD else 0)
+		if ferry.has(i):
+			var over: int = ferry[1 - ferry.find(i)]
+			if steps[over] == 0:
+				steps[over] = steps[i] + absi(over / wide - i / wide)
+				queue.append(over)
+				runs.append(0)
 	return steps
+
+
+func _fresh_ways() -> void:
+	if _ways.is_empty():
+		_ways.resize(world.width * world.height)
+		_ways.fill(WALK_UNKNOWN)
+
+
+## How trail can be walked at any tile: WALK_NO, WALK_TRAIL or WALK_FORD.
+func way(t: Vector2i) -> int:
+	if not world.in_bounds(t):
+		return WALK_NO
+	_fresh_ways()
+	var known := _ways[t.y * world.width + t.x]
+	return known if known != WALK_UNKNOWN else _way_at(t, tuning.value("sites.reach_grounds"))
+
+
+## The steps to a tile, or -1 when they don't come there.
+func steps_at(steps: PackedInt32Array, t: Vector2i) -> int:
+	return steps[t.y * world.width + t.x] - 1 if world.in_bounds(t) else -1
+
+
+## How trail can be walked at a tile. It's kept until the tile changes, but
+## for dug ground: whether a badger's hole is there is the park's to say.
+func _way_at(t: Vector2i, grounds: Array) -> int:
+	var gnd := trail_ground_at(t)
+	var way := WALK_NO
+	if not world.is_solid(t):
+		way = WALK_FORD if gnd == "shallows" else (WALK_TRAIL if grounds.has(gnd) else WALK_NO)
+	if world.ground_at(t) != "dug_earth":
+		_ways[t.y * world.width + t.x] = way
+	return way
+
+
+## Looks at the trails from every place, so the map needn't when it opens.
+func get_ready() -> void:
+	var r := tuning.integer("sites.spot_reach_tiles")
+	var walked: Array[PackedInt32Array] = []
+	for door: Vector2 in travel_places().values():
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var t := Vector2i(door) + Vector2i(dx, dy)
+				if joinable(t) and not walked.any(func(w: PackedInt32Array) -> bool: return steps_at(w, t) >= 0):
+					walked.append(_trail_steps_from(t))
+
+
+## Whether a walk along the trails can start from a tile.
+func joinable(t: Vector2i) -> bool:
+	return (tuning.value("sites.reach_grounds") as Array).has(world.ground_at(t)) and not world.is_solid(t)
 
 
 ## The trail tiles a walk can start from, the nearest first: the one under or
 ## right beside the ranger, or, at a place the map brings the ranger to, every
 ## one the place could be joined by. One of them may be a cut-off scrap.
 func _trail_starts() -> Array[Vector2i]:
-	var grounds: Array = tuning.value("sites.reach_grounds")
 	var here := g.place.park_tile()
 	for d: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		if grounds.has(world.ground_at(here + d)) and not world.is_solid(here + d):
+		if joinable(here + d):
 			return [here + d]
 	var out: Array[Vector2i] = []
 	var r := tuning.integer("sites.spot_reach_tiles")
@@ -119,7 +185,7 @@ func _trail_starts() -> Array[Vector2i]:
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := door + Vector2i(dx, dy)
-				if Vector2(t).distance_to(Vector2(door)) <= r and grounds.has(world.ground_at(t)) and not world.is_solid(t):
+				if Vector2(t).distance_to(Vector2(door)) <= r and joinable(t):
 					out.append(t)
 	out.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.distance_squared_to(here) < b.distance_squared_to(here))
 	return out
@@ -137,12 +203,12 @@ func travel_options() -> Array:
 	var out := []
 	if g.place.in_building() or g.place.in_town() or g.surveys.survey_steps_left > 0 or not bool(tuning.value("travel.enabled")):
 		return out
-	var walked := {}
+	var walked: Array[PackedInt32Array] = []
 	for start in _trail_starts():
-		if walked.has(start):
+		if walked.any(func(w: PackedInt32Array) -> bool: return steps_at(w, start) >= 0):
 			continue
 		var steps := _trail_steps_from(start)
-		walked.merge(steps)
+		walked.append(steps)
 		out = _joined_by(steps)
 		if not out.is_empty():
 			break
@@ -152,7 +218,7 @@ func travel_options() -> Array:
 
 
 ## The places those steps of trail come to: [{id, label, minutes}].
-func _joined_by(steps: Dictionary) -> Array:
+func _joined_by(steps: PackedInt32Array) -> Array:
 	var out := []
 	var places := travel_places()
 	for id: String in places:
@@ -166,8 +232,9 @@ func _joined_by(steps: Dictionary) -> Array:
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
 				var t := door + Vector2i(dx, dy)
-				if steps.has(t) and Vector2(t).distance_to(Vector2(door)) <= r and (best < 0 or int(steps[t]) < best):
-					best = int(steps[t])
+				var n := steps_at(steps, t)
+				if n >= 0 and Vector2(t).distance_to(Vector2(door)) <= r and (best < 0 or n < best):
+					best = n
 		if best < 0:
 			continue
 		var minutes := roundi(best * travel_minutes_per_tile())

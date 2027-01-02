@@ -54,6 +54,7 @@ var scene_pic: String = ""          # a picture behind the next notice (main sho
 var _rows: Array = []
 var _regions: Array = []
 var _land: Dictionary = {}         # region id -> its land as polygons (shapes overlap; the first wins)
+var _places: Dictionary = {}           # region -> its sites' landmarks, looked up once
 
 
 var _train: Dictionary = {}        # the ghost train as it passes: x of its front, seen (never saved)
@@ -285,6 +286,42 @@ func may_show(landmark_id: String) -> bool:
 		if is_open(str(r["id"])) and (r["hints"] as Array).has(landmark_id):
 			return true
 	return false
+
+
+## How far the ranger has drawn a region: "closed" until it opens, "blank",
+## "sketched" from its second mapped place, "complete" once most are mapped
+## (Folded Map Spec, section 1). Worked out from the map, never kept.
+func stage(id: String) -> String:
+	if not is_open(id):
+		return "closed"
+	var places := places_in(id)
+	var mapped := places.filter(func(lm: String) -> bool: return s().map.is_landmark_mapped(lm)).size()
+	var enough := mini(floori(places.size() * s().tuning.num("map.complete_share")), places.size() - 1)
+	if mapped >= enough:
+		return "complete"
+	return "sketched" if mapped >= s().tuning.integer("map.sketched_places") else "blank"
+
+
+## The landmarks of the sites in a region.
+func places_in(id: String) -> Array[String]:
+	if _places.is_empty():
+		for r: Dictionary in content.rows("sites"):
+			var lm := str(r["landmark"])
+			var region := region_at(s().world.landmark_pos(lm))
+			if not _places.has(region):
+				_places[region] = [] as Array[String]
+			(_places[region] as Array[String]).append(lm)
+	return _places.get(id, [] as Array[String])
+
+
+## Where the places the ranger knows nothing of are.
+func unfound_spots() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for r: Dictionary in content.rows("landmarks"):
+		var lm := str(r["id"])
+		if not s().map.is_landmark_mapped(lm) and not s().map.sighted.has(lm):
+			out.append(s().world.landmark_pos(lm))
+	return out
 
 
 func _on_job_done(key: String) -> void:

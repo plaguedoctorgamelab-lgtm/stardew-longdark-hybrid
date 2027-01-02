@@ -85,7 +85,7 @@ func test_a_scrap_of_trail_doesnt_strand_you(t: TestCase) -> void:
 	var door := Vector2i(s.sites.site_door("old_cabin"))
 	var joined := s.travel._trail_steps_from(Vector2i(s.door_front("ranger_station")))
 	var near_trail := func(p: Vector2i) -> bool:
-		return [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)].any(func(d: Vector2i) -> bool: return joined.has(p + d))
+		return [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)].any(func(d: Vector2i) -> bool: return s.travel.steps_at(joined, p + d) >= 0)
 	# Two tiles off the trail, with the scrap two tiles further off.
 	var here := Vector2i(-1, -1)
 	var scrap := here

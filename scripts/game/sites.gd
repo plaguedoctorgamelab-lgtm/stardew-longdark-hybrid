@@ -447,10 +447,10 @@ func trail_reach_near(from: Vector2, to: Vector2, r: int) -> bool:
 
 ## Every tile joined to a by trail, boardwalk and short fords: {tile: run}.
 func _trail_reach_from(a: Vector2i) -> Dictionary:
-	var grounds: Array = tuning.value("sites.reach_grounds")
 	var ford_max := tuning.integer("sites.ford_max_tiles")
-	if world.is_solid(a) or not grounds.has(g.travel.trail_ground_at(a)):
+	if g.travel.way(a) != TrailTravel.WALK_TRAIL:
 		return {}
+	var ferry := g.vehicles.ferry_ends().map(func(p: Vector2) -> Vector2i: return Vector2i(p))
 	var best := {a: 0}   # tile -> fewest shallows waded in a row to get there
 	var queue: Array = [[a, 0]]
 	var head := 0
@@ -461,23 +461,20 @@ func _trail_reach_from(a: Vector2i) -> Dictionary:
 		head += 1
 		for d in dirs:
 			var n := t + d
-			if world.is_solid(n):
+			var way := g.travel.way(n)
+			if way == TrailTravel.WALK_NO:
 				continue
-			var gnd := g.travel.trail_ground_at(n)
-			var r := 0
-			if gnd == "shallows":
-				r = run + 1
-				if r > ford_max:
-					continue
-			elif not grounds.has(gnd):
+			var r := run + 1 if way == TrailTravel.WALK_FORD else 0
+			if r > ford_max:
 				continue
 			if not best.has(n) or int(best[n]) > r:
 				best[n] = r
 				queue.append([n, r])
-		var over := g.vehicles.ferry_over(t)
-		if over.x >= 0 and not best.has(over):
-			best[over] = 0
-			queue.append([over, 0])
+		if ferry.has(t):
+			var over: Vector2i = ferry[1 - ferry.find(t)]
+			if not best.has(over):
+				best[over] = 0
+				queue.append([over, 0])
 	return best
 
 

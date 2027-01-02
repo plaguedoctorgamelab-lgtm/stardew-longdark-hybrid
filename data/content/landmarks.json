@@ -66,6 +66,7 @@
    "id": "broken_bridge",
    "name": "landmark_broken_bridge",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 20,
    "hint": {
     "text": "landmark_hint_broken_bridge",
@@ -82,6 +83,7 @@
    "id": "dusk_river_landing",
    "name": "landmark_dusk_river_landing",
    "kind": "site",
+   "mark": "map_icon_river_landing",
    "reveal_radius": 20,
    "hint": {
     "text": "landmark_hint_dusk_river_landing",
@@ -546,6 +548,7 @@
    "id": "hemlock_siding",
    "name": "landmark_hemlock_siding",
    "kind": "site",
+   "mark": "map_mark_hut",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_hemlock_siding",
@@ -562,6 +565,7 @@
    "id": "handcar_shed",
    "name": "landmark_handcar_shed",
    "kind": "site",
+   "mark": "map_mark_hut",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_handcar_shed",
@@ -578,6 +582,7 @@
    "id": "cable_ferry",
    "name": "landmark_cable_ferry",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_cable_ferry",
@@ -594,6 +599,7 @@
    "id": "cave_door",
    "name": "landmark_cave_door",
    "kind": "site",
+   "mark": "map_mark_clearing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_cave_door",
@@ -611,6 +617,7 @@
    "id": "patrol_hut",
    "name": "landmark_patrol_hut",
    "kind": "site",
+   "mark": "map_mark_hut",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_patrol_hut",
@@ -627,6 +634,7 @@
    "id": "moose_lick",
    "name": "landmark_moose_lick",
    "kind": "site",
+   "mark": "map_mark_water",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_moose_lick",
@@ -643,6 +651,7 @@
    "id": "fire_road_gate",
    "name": "landmark_fire_road_gate",
    "kind": "gate",
+   "mark": "map_mark_clearing",
    "reveal_radius": 8,
    "hint": {
     "text": "landmark_hint_fire_road_gate",
@@ -659,6 +668,7 @@
    "id": "outlet_ford",
    "name": "landmark_outlet_ford",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_outlet_ford",
@@ -675,6 +685,7 @@
    "id": "barrens",
    "name": "landmark_barrens",
    "kind": "site",
+   "mark": "map_mark_clearing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_barrens",
@@ -691,6 +702,7 @@
    "id": "south_ridge_tower",
    "name": "landmark_south_ridge_tower",
    "kind": "site",
+   "mark": "map_mark_lookout",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_south_ridge_tower",
@@ -707,6 +719,7 @@
    "id": "trailhead",
    "name": "landmark_trailhead",
    "kind": "site",
+   "mark": "map_mark_clearing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_trailhead",
@@ -723,6 +736,7 @@
    "id": "suspension_bridge",
    "name": "landmark_suspension_bridge",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_suspension_bridge",
@@ -739,6 +753,7 @@
    "id": "swamp_boardwalk",
    "name": "landmark_swamp_boardwalk",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_swamp_boardwalk",
@@ -755,6 +770,7 @@
    "id": "trapper_shack",
    "name": "landmark_trapper_shack",
    "kind": "site",
+   "mark": "map_mark_hut",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_trapper_shack",
@@ -771,6 +787,7 @@
    "id": "lick_footbridge",
    "name": "landmark_lick_footbridge",
    "kind": "site",
+   "mark": "map_mark_crossing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_lick_footbridge",
@@ -787,6 +804,7 @@
    "id": "peat_cutting",
    "name": "landmark_peat_cutting",
    "kind": "site",
+   "mark": "map_mark_clearing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_peat_cutting",
@@ -803,6 +821,7 @@
    "id": "lantern_hummock",
    "name": "landmark_lantern_hummock",
    "kind": "site",
+   "mark": "map_mark_clearing",
    "reveal_radius": 18,
    "hint": {
     "text": "landmark_hint_lantern_hummock",

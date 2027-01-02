@@ -135,15 +135,15 @@ func test_the_map_in_town_shows_humdrum(t: TestCase) -> void:
 	var m := MapScreen.new()
 	m.setup(s)
 	m.open()
-	t.check(m.visible and m.town_plan.visible, "M in town opens the plan of Humdrum (tracker #41)")
+	t.check(m.visible and m.town_sheet.visible, "M in town opens the plan of Humdrum (tracker #41)")
 	t.check(not m.clip.visible, "not the park's map")
 	t.equal(m.title.text, s.content.text("map_town_title"), "titled for the town")
 	for b: Dictionary in s.town.buildings:
-		t.check(m.map_name(str(b["id"])) != "", "%s is named on it" % b["id"])
+		t.check(m.town_plan.map_name(str(b["id"])) != "", "%s is named on it" % b["id"])
 	m.close()
 	s.visit.leave_town()
 	m.open()
-	t.check(m.clip.visible and not m.town_plan.visible, "back in the park, the park's map")
+	t.check(m.clip.visible and not m.town_sheet.visible, "back in the park, the park's map")
 	m.free()
 
 

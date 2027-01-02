@@ -546,11 +546,13 @@ func from_dict(save: Dictionary) -> void:
 	var d: Dictionary = SaveSystem.whole(save)
 	var dropped := SaveSystem.drop_unknown(d, content)
 	_loading = true
+	world.load_quietly(true)
 	rest.clear_waiting()
 	_own_from_dict(d["session"])
 	for block: String in LOAD_ORDER:
 		(get(LOAD_ORDER[block]) as Object).call("from_dict", d[block])
 	_loading = false
+	world.load_quietly(false)
 	for line in dropped:
 		log_event("dropped", line)
 	_after_load()

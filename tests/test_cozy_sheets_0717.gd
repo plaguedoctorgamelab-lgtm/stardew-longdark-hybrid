@@ -54,14 +54,15 @@ func test_a_chest_takes_the_gear_walls_place(t: TestCase) -> void:
 	inv.free()
 
 
-func test_the_map_sits_on_the_clipboard(t: TestCase) -> void:
+## The folded map left the clipboard for a tabletop of its own.
+func test_the_map_lies_on_the_table(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	var m := MapScreen.new()
 	m.setup(s)
 	t.equal(m.size, Vector2(480, 270), "the map covers the screen like every sheet")
-	t.check(Sheet.FRAME.encloses(Rect2(m.clip.position, m.clip.size)), "the map's window sits on the paper")
-	t.check(m.clip.size.x < Sheet.PAPER.size.x and m.clip.size.y <= Sheet.PAPER.size.y, "never bigger than the paper")
-	t.check(Sheet.FRAME.encloses(Rect2(m.legend_strip.position, m.legend_strip.size)), "the legend sits under it")
+	var sheet := Rect2(m.clip.position, m.clip.size)
+	t.check(Rect2(Vector2.ZERO, m.size).encloses(sheet) and sheet.get_area() > 0.8 * m.size.x * m.size.y, "the paper is nearly all of it")
+	t.check(Rect2(Vector2.ZERO, m.clip.size).encloses(Rect2(m.legend.position, m.legend.size)), "the legend lies on it")
 	m.free()
 
 

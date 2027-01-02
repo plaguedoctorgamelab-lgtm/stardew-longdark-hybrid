@@ -383,11 +383,6 @@
    "placeholder": true
   },
   {
-   "id": "map_title",
-   "text": "Map",
-   "placeholder": true
-  },
-  {
    "id": "key_town_map",
    "text": "park map, town map"
   },
@@ -474,11 +469,6 @@
   {
    "id": "map_house_arden",
    "text": "Sol"
-  },
-  {
-   "id": "map_revealed",
-   "text": "{percent}% mapped",
-   "placeholder": true
   },
   {
    "id": "map_lost",
@@ -3672,7 +3662,7 @@
   },
   {
    "id": "ui_travel_title",
-   "text": "Trail travel (click):",
+   "text": "Travel by trail",
    "placeholder": true
   },
   {
@@ -3714,24 +3704,52 @@
    "placeholder": true
   },
   {
-   "id": "map_legend_landmark",
-   "text": "Landmark",
-   "placeholder": true
+   "id": "map_whole",
+   "text": "The whole park"
   },
   {
-   "id": "map_legend_trail",
-   "text": "Trail",
-   "placeholder": true
+   "id": "map_region_stage",
+   "text": "{region}: {stage}"
   },
   {
-   "id": "map_legend_water",
-   "text": "Water",
-   "placeholder": true
+   "id": "map_stage_blank",
+   "text": "blank"
   },
   {
-   "id": "map_legend_forest",
-   "text": "Forest",
-   "placeholder": true
+   "id": "map_stage_sketched",
+   "text": "sketched"
+  },
+  {
+   "id": "map_stage_complete",
+   "text": "complete"
+  },
+  {
+   "id": "map_stage_closed",
+   "text": "Not open yet"
+  },
+  {
+   "id": "map_legend_pencil",
+   "text": "Trail, in pencil"
+  },
+  {
+   "id": "map_legend_color",
+   "text": "Trail, region complete"
+  },
+  {
+   "id": "map_legend_flag",
+   "text": "The job you follow"
+  },
+  {
+   "id": "map_legend_told",
+   "text": "Someone told you of it"
+  },
+  {
+   "id": "map_legend_seen",
+   "text": "Seen from far off"
+  },
+  {
+   "id": "map_legend_keys",
+   "text": "Wheel: three views. Walk to move it."
   },
   {
    "id": "map_legend_you",
@@ -3845,27 +3863,27 @@
   },
   {
    "id": "jt_join_map_first",
-   "text": "Map it first. Then red flags on your map show where to dig."
+   "text": "Map it first. Then stakes on your map show where to dig."
   },
   {
    "id": "jt_join_dig",
-   "text": "Dig with the shovel from one of the two red flags on your map to the other, about {n} tiles. Trail tiles must touch side by side, not just at the corners. If the flags move, there is another gap to dig."
+   "text": "Dig with the shovel from one of the two stakes on your map to the other, about {n} tiles. Trail tiles must touch side by side, not just at the corners. If the stakes move, there is another gap to dig."
   },
   {
    "id": "jt_join_dig_brief",
-   "text": "Dig between the map's red flags"
+   "text": "Dig between the map's stakes"
   },
   {
    "id": "jt_join_clear",
-   "text": "The digging is done. Still in the way, at the red flag on your map: {what}. Clear it with the {tool}."
+   "text": "The digging is done. Still in the way, at the stake on your map: {what}. Clear it with the {tool}."
   },
   {
    "id": "jt_join_clear_brief",
-   "text": "Clear the {what} (red flag)"
+   "text": "Clear the {what} (stake on map)"
   },
   {
    "id": "job_step_reach",
-   "text": "Join it to the station's trail: dig with the shovel between the two flags on your map, about {n} tiles. Trail tiles must touch side by side, not just at the corners. Saw or chop anything in the way",
+   "text": "Join it to the station's trail: dig with the shovel between the two stakes on your map, about {n} tiles. Trail tiles must touch side by side, not just at the corners. Saw or chop anything in the way",
    "placeholder": true
   },
   {
@@ -3990,7 +4008,7 @@
   },
   {
    "id": "map_legend_dig",
-   "text": "Dig between flags",
+   "text": "Trail still to dig",
    "placeholder": true
   },
   {
@@ -4254,7 +4272,7 @@
   },
   {
    "id": "msg_trail_broken",
-   "text": "The trail to the {name} is broken. Its flags are back on the map.",
+   "text": "The trail to the {name} is broken. Its stakes are back on the map.",
    "placeholder": true
   },
   {
@@ -22266,7 +22284,7 @@
   },
   {
    "id": "jnote_fd_survey",
-   "text": "Good morning, Ranger. Before anyone comes through the gate, we should know what's round it. Three spots near the gate are flagged on your map: hold the map and press C at each one to survey it. The Chief",
+   "text": "Good morning, Ranger. Before anyone comes through the gate, we should know what's round it. Three spots near the gate are marked on your map: hold the map and press C at each one to survey it. The Chief",
    "_fd": "0.10.25"
   },
   {
@@ -22356,7 +22374,7 @@
   },
   {
    "id": "fd_hint_fd_survey",
-   "text": "Hold the map, 5 on your belt, and press C on a flagged spot to survey it.",
+   "text": "Hold the map, 5 on your belt, and press C on a marked spot to survey it.",
    "_fd": "0.10.25"
   },
   {
@@ -27463,7 +27481,7 @@
   },
   {
    "id": "fd_lesson_join",
-   "text": "A trail to join up.\n\nSomewhere between here and the new place the trail has a gap. Two red flags on your map show its ends.\n\nTake the SHOVEL from your belt, stand at one flag and press C to dig, one tile at a time, until you reach the other. Each tile must touch the last one side by side."
+   "text": "A trail to join up.\n\nSomewhere between here and the new place the trail has a gap. Two stakes on your map show its ends.\n\nTake the SHOVEL from your belt, stand at one stake and press C to dig, one tile at a time, until you reach the other. Each tile must touch the last one side by side."
   },
   {
    "id": "signpost_fork",

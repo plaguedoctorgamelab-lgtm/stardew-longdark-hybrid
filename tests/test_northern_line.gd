@@ -612,7 +612,7 @@ func test_joining_a_trail_says_how(t: TestCase) -> void:
 	var help: RefCounted = load("res://tests/test_hollowpine_region.gd").new()
 	var gap: Dictionary = s.sites.trail_gap("quarry_pool")
 	t.check(not gap.is_empty(), "there is digging to do")
-	t.check(s.jobs.pages.join_help(k, i).contains("two red flags"), "it says how: " + s.jobs.pages.join_help(k, i))
+	t.check(s.jobs.pages.join_help(k, i).contains("two stakes"), "it says how: " + s.jobs.pages.join_help(k, i))
 	t.equal(s.sites.trail_block("quarry_pool"), Vector2i(-1, -1), "digging comes first")
 	while not gap.is_empty():
 		help._dig(s, gap["a"], gap["b"])
@@ -628,7 +628,7 @@ func test_joining_a_trail_says_how(t: TestCase) -> void:
 		if cleared == 0:
 			t.check(s.jobs.pages.join_help(k, i).contains(s.content.text("obstacle_" + str(ob["id"]))), "it names it: " + s.jobs.pages.join_help(k, i))
 			t.equal(Vector2i(s.jobs.pages.step_pos(k, i)), at, "Show on map goes there")
-			t.check(s.jobs.pages.dig_gaps().has({"a": at, "b": at}), "a red flag on the map")
+			t.check(s.jobs.pages.dig_gaps().has({"a": at, "b": at}), "a stake on the map")
 			var mark: Array = s.jobs.pages.map_marks().filter(func(m: Dictionary) -> bool: return m["key"] == k)
 			t.check(mark.size() == 1 and bool(mark[0]["red_flags"]), "and no other flag over it")
 			t.check(s.jobs.pages.clear_marks().any(func(m: Dictionary) -> bool: return Vector2i(m["pos"]).distance_to(at) < 3.0), "an arrow over it")

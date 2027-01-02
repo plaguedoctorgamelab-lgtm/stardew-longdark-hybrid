@@ -116,18 +116,17 @@ func test_no_names_overlap_on_the_map(t: TestCase) -> void:
 	var m := MapScreen.new()
 	_tree().root.add_child(m)
 	m.setup(s)
-	for z in MapScreen.ZOOMS.size():
-		m.open()
+	for z in MapScreen.VIEWS.size():
+		m.open(true)
 		m.zoom_index = z
 		m._layout()
-		var boxes: Array = m._taken
+		var boxes: Array = m.marks.names.map(func(n: Dictionary) -> Rect2: return n["rect"])
 		t.check(not boxes.is_empty(), "some are named at zoom %d" % z)
 		for i in boxes.size():
 			for j in i:
-				# The first few are the badges, which lie where their regions do.
-				if i >= s.regions.region_ids().size() and (boxes[i] as Rect2).intersects(boxes[j]):
+				if (boxes[i] as Rect2).intersects(boxes[j]):
 					t.check(false, "two names overlap at zoom %d" % z)
-		t.check(m._named.size() >= s.content.rows("landmarks").size(), "and all can be asked for")
+		t.check(MapScreen.VIEWS[z] == "whole" or m.marks.named.size() >= s.content.rows("landmarks").size(), "and all can be asked for")
 	m.free()
 
 

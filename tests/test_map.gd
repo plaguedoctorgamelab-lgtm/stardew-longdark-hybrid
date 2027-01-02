@@ -168,14 +168,19 @@ func test_hidden_trace_appears_when_marker_returns(t: TestCase) -> void:
 	var lost_tile := path_tiles[path_tiles.size() - 1]
 	t.check(s.map.is_pending(lost_tile), "trace walked while lost is held back")
 	t.check(not s.map.is_traced(lost_tile), "and not drawn")
-	var img := MapScreen.render(s)
-	var px := img.get_pixelv(lost_tile)
-	t.check(absf(px.r - MapScreen.PAPER.r) < 0.01 and absf(px.g - MapScreen.PAPER.g) < 0.01 and absf(px.b - MapScreen.PAPER.b) < 0.01, "the map picture does not show it")
+	var m := MapScreen.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.setup(s)
+	m.open(true)
+	t.equal(roundi(m.paper._feet.get_image().get_pixelv(lost_tile).r * 255.0), 0, "the map has no footprint there")
+	m.close()
 	s.debug.force_weather("clear")
 	s.map.reveal_circle(s.place.park_pos(), 3)
 	s.move(Vector2.LEFT, 0.05)
 	t.check(s.map.is_traced(lost_tile), "trace appears once the marker returns")
 	t.check(not s.map.has_pending(), "nothing left held back")
+	t.check(not (s.map.take_dirty()["chunks"] as Array).is_empty(), "and the map draws it when it next opens")
+	m.free()
 
 
 func test_map_share_and_debug(t: TestCase) -> void:
@@ -261,3 +266,44 @@ func test_closed_regions_are_shaded(t: TestCase) -> void:
 	s.jobs.spots_done["fire_road_gate"] = true
 	s.jobs.refresh_spots()
 	t.equal(MapScreen.opened(s), ["lantern_meadows", "hollowpine_woods"], "opened: named, bordered and unshaded")
+
+
+## Folded Map Spec, line 10: the travel card is there only when it can be used.
+func test_the_travel_card(t: TestCase) -> void:
+	var s := TestCase.new_session()
+	s.debug.force_weather("clear")
+	s.debug.set_time(9 * 60)
+	var m := MapScreen.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.setup(s)
+	var joined := ""
+	TestCase.put(s, s.door_front("ranger_station"))
+	m.open(true)
+	var opts := s.travel.travel_options()
+	t.equal(m.travel_card.visible, not opts.is_empty(), "a card when there's somewhere to walk to")
+	# A place joined to the station's trail.
+	s.debug.sites_open_start(4242)
+	TestCase.put(s, s.door_front("ranger_station"))
+	s.debug.set_time(9 * 60)
+	opts = s.travel.travel_options()
+	t.check(not opts.is_empty(), "somewhere to walk to")
+	m.open(true)
+	t.check(m.travel_card.visible, "so there's a card")
+	var rows := m.travel_box.get_children().filter(func(c: Node) -> bool: return str(c.get_meta("place", "")) != "")
+	t.check(not rows.is_empty(), "with the places on it")
+	if not rows.is_empty():
+		joined = str(rows[0].get_meta("place"))
+		(rows[0] as Button).pressed.emit()
+		t.check(not m.visible, "the map folds away")
+		t.check(s.place.park_pos().distance_to(s.travel.travel_places()[joined]) < 4.0, "and the ranger is at %s" % joined)
+	# Off in the woods there's no card.
+	for r in range(10, 60):
+		var at := s.place.park_tile() + Vector2i(r, r)
+		if s.world.ground_at(at) == "forest_floor":
+			TestCase.put(s, Vector2(at) + Vector2(0.5, 0.5))
+			if s.travel.travel_options().is_empty():
+				break
+	t.check(s.travel.travel_options().is_empty(), "nowhere to walk to from the woods")
+	m.open(true)
+	t.check(not m.travel_card.visible, "so no card")
+	m.free()

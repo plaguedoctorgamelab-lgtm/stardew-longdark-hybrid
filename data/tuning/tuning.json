@@ -168,6 +168,11 @@
     "dry_instead": "overcast"
   },
   "map": {
+    "view_dots": {"whole": 0.474, "region": 0.645, "close": 1.5},
+    "_why_view_dots": "The folded map's three views: dots to a tile (two dots to each of the game's). After a change, run tools/bake_map.gd to draw the land again.",
+    "sketched_places": 2,
+    "complete_share": 0.8,
+    "_why_complete_share": "A region fills with color once this share of its places is mapped, rounded down; one can always be missing.",
     "region_sign_minutes": 60,
     "survey_radius": 50,
     "survey_minutes": 20,

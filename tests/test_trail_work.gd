@@ -119,16 +119,14 @@ func test_digging_trail(t: TestCase) -> void:
 	s2.save_path = s.save_path
 	s2.load_game()
 	t.equal(s2.world.ground_at(g), "trail", "dug trail is kept in the save")
-	var img := MapScreen.render(s2, Rect2i(g - Vector2i(2, 2), Vector2i(5, 5)))
-	var want: Color = MapScreen.GROUND_COLORS["trail"]
-	# A dug tile the ranger hasn't stood on: their dotted trace is drawn over it.
-	var bare := Vector2i(-1, -1)
+	var m := MapScreen.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.setup(s2)
+	m.open(true)
 	for d: Vector2i in res["tiles"]:
-		if not s2.map.is_traced(d):
-			bare = d
-	t.check(bare.x >= 0, "a dug tile not walked on yet")
-	var got := img.get_pixelv(bare)
-	t.check(absf(got.r - want.r) < 0.01 and absf(got.g - want.g) < 0.01 and absf(got.b - want.b) < 0.01, "the map shows it as trail")
+		var at := d - m.paper.bounds.position
+		t.equal(m.paper._mask[at.y * m.paper.bounds.size.x + at.x], 1, "the map has it as trail")
+	m.free()
 
 
 func test_cannot_dig_rock_water_or_solid(t: TestCase) -> void:

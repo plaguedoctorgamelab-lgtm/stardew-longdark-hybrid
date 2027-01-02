@@ -365,12 +365,12 @@ func _steps_to(s: GameSession, from: Vector2i, id: String) -> int:
 				var n := from + Vector2i(x, y)
 				if start == from and grounds.has(s.world.ground_at(n)) and not s.world.is_solid(n):
 					start = n
-	var steps: Dictionary = s.travel._trail_steps_from(start)
+	var steps := s.travel._trail_steps_from(start)
 	var at := Vector2i(s.world.landmark_pos(id))
 	var best := -1
 	for y in range(-8, 9):
 		for x in range(-8, 9):
-			var n: int = steps.get(at + Vector2i(x, y), -1)
+			var n := s.travel.steps_at(steps, at + Vector2i(x, y))
 			if n >= 0 and (best < 0 or n < best):
 				best = n
 	return best
