@@ -984,7 +984,7 @@ static func line_score(r: Dictionary) -> int:
 		return TownLedger.DAY_SCORE
 	if r.has("notice_many"):
 		return 4
-	if r.has("event") or r.has("park_named") or r.has("after_first_night"):
+	if r.has("event") or r.has("park_named") or r.has("after_first_night") or r.has("when"):
 		return 3
 	if r.has("max_hearts") or r.has("romancing"):
 		# Hester and Books: a stage of her romance comes first.
@@ -1034,6 +1034,8 @@ func at_own_work(person: String) -> bool:
 func line_fits(person: String, r: Dictionary) -> bool:
 	var s := session()
 	if r.has("min_hearts") and hearts(person) < int(r["min_hearts"]):
+		return false
+	if r.has("when") and not s.conditions.test(str(r["when"])):   # D3
 		return false
 	# Hester and Books: lines for a stage of hearts, for romancing or not,
 	# and her "darling" lines set aside once the patter has slipped.

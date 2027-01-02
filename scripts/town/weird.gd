@@ -12,6 +12,9 @@ extends RefCounted
 ##   Town mysteries: pieces gathered from asking, telling, the Gazette, the
 ##     Hour, favors and the park; when the key pieces are held, a final
 ##     moment resolves it.
+##   Big stories (Strange addition): one shape, seen in the park. Their rows
+##     are table spoiler_stories; where each stands is a fact
+##     ("story:<id>:<step>", the day the step was done).
 
 var _s: WeakRef
 var seen: Dictionary = {}         # oddity id -> day first seen
@@ -26,6 +29,7 @@ var long_night: int = -1          # the year the four minutes were last seen
 var vane_day: int = -1            # the last foggy morning the weathervane pointed
 var rng := RandomNumberGenerator.new()
 var _wait: float = 0.0
+var _glimpsed: Dictionary = {}    # story -> seconds its glimpse still shows (not saved)
 
 
 func _init(session: GameSession) -> void:
@@ -208,6 +212,153 @@ func showing(id: String) -> bool:
 ## The "odd:" condition head (D3): an oddity showing now.
 func register_conditions(c: Conditions) -> void:
 	c.register("odd", "weird", func(a: String) -> bool: return showing(a))
+	c.register("story", "weird", func(a: String) -> bool:
+		var id := a.get_slice(":", 0)
+		var what := a.get_slice(":", 1)
+		if what != "open":
+			return story_day(id, what) >= 0
+		return _story_open(s().content.row("spoiler_stories", id)) and (story_day(id, "hint") >= 0 or _may_start()))
+
+
+# --- the big stories (Strange addition) ---------------------------------------------------
+# A row: from (its season, D3), at (its place, tiles), badge, and a part for
+# each step: near (tiles), when (D3), after (days since the step before), line
+# (what the ranger sees, never explained), offset. The glimpse has a sprite,
+# shown for secs once seen; the favor its job; things (sprite, when) stand
+# there. The picture is a row of spoiler_first_scenes, when story:<id>; the
+# town's hint a spoiler_dialogue line, when story:<id>:open and
+# not:story:<id>:glimpse. The table comes with the first story.
+
+## The steps, in order. The badge comes with the picture.
+const STORY_STEPS: Array[String] = ["hint", "glimpse", "favor", "picture"]
+
+
+## The day a story's step was done, or -1.
+func story_day(id: String, step: String) -> int:
+	return int(s().facts.value("story:%s:%s" % [id, step], -1))
+
+
+## The step a story is waiting at, or "" when it's over.
+func story_step(id: String) -> String:
+	for k in STORY_STEPS:
+		if story_day(id, k) < 0:
+			return k
+	return ""
+
+
+## Whether it's the story's season. Out of it, it waits where it was left.
+func _story_open(r: Dictionary) -> bool:
+	return s().conditions.test(str(r["from"]))
+
+
+func _story_spot(r: Dictionary, part: Dictionary) -> Vector2:
+	var off: Array = part.get("offset", [0, 0])
+	return Vector2(float(r["at"][0]) + float(off[0]), float(r["at"][1]) + float(off[1]))
+
+
+## Each second in the park: a story's next step, where the ranger is.
+func update_park(delta: float) -> void:
+	var g := s()
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = 1.0
+	for id: String in _glimpsed.keys():
+		_glimpsed[id] = float(_glimpsed[id]) - _wait
+		if float(_glimpsed[id]) <= 0.0:
+			_glimpsed.erase(id)
+			g.far.mark_changed()
+	if g.talking.ui_busy or g.pending_confirm != "" or g.place.in_building():
+		return
+	for r: Dictionary in g.content.rows("spoiler_stories"):
+		if _story_moves(r):
+			return
+
+
+## Takes a story one step on if its moment is now. Returns whether it did.
+func _story_moves(r: Dictionary) -> bool:
+	var g := s()
+	var id := str(r["id"])
+	var k := story_step(id)
+	if k == "":
+		return false
+	var part: Dictionary = r[k]
+	# A favor done is done, in any season and anywhere.
+	if k == "favor" and g.jobs.known.has(str(part["job"])):
+		if not g.jobs.is_done(str(part["job"])):
+			return false
+		_story_done(id, k)
+		return true
+	if not _story_open(r) or not _story_ready(id, k, part):
+		return false
+	if g.place.park_pos().distance_to(_story_spot(r, part)) > float(part["near"]):
+		return false
+	if part.has("line"):
+		g.tell(_fill(g.content.text(str(part["line"]))))
+	if k == "favor":
+		g.jobs.add(str(part["job"]), "asked")
+		return true
+	if k == "glimpse":
+		_glimpsed[id] = float(part.get("secs", 0.0))
+	_story_done(id, k)
+	if k == "picture":
+		g.first.magical_first("story:" + id)
+	return true
+
+
+func _story_done(id: String, step: String) -> void:
+	s().facts.put("story:%s:%s" % [id, step], _day())
+	s().far.mark_changed()   # the park's view draws it again
+
+
+## Whether a step's time has come: days enough since the one before, its own
+## condition, and for a start, a day of its own after the First Days.
+func _story_ready(id: String, step: String, part: Dictionary) -> bool:
+	var g := s()
+	var i := STORY_STEPS.find(step)
+	if i == 0:
+		if not _may_start():
+			return false
+		for r: Dictionary in g.content.rows("spoiler_stories"):
+			if story_day(str(r["id"]), step) == _day():
+				return false
+	elif _day() - story_day(id, STORY_STEPS[i - 1]) < int(part.get("after", 0)):
+		return false
+	return g.conditions.test(str(part.get("when", "")))
+
+
+## A story starts only once the opening and the First Days are over.
+func _may_start() -> bool:
+	return not s().first.cap_on() and s().conditions.test("start_done")
+
+
+## What the stories have standing in the park now, as the far sites' props.
+func park_props() -> Array:
+	var g := s()
+	var out := []
+	for r: Dictionary in g.content.rows("spoiler_stories"):
+		if not _story_open(r):
+			continue
+		var id := str(r["id"])
+		for th: Dictionary in r.get("things", []):
+			if g.conditions.test(str(th.get("when", ""))):
+				out.append(_story_prop(r, th))
+		var gl: Dictionary = r["glimpse"]
+		if gl.has("sprite") and (_glimpsed.has(id) or (story_step(id) == "glimpse" and _story_ready(id, "glimpse", gl))):
+			out.append(_story_prop(r, gl))
+	return out
+
+
+func _story_prop(r: Dictionary, p: Dictionary) -> Dictionary:
+	var d := {"sprite": str(p["sprite"]), "pos": _story_spot(r, p), "frames": int(p.get("frames", 1)), "fps": float(p.get("fps", 1.0)), "site": "story:" + str(r["id"])}
+	if p.has("sheet"):
+		d["sheet"] = p["sheet"]
+	return d
+
+
+## [[badge, earned, kept secret until then]].
+func story_badges() -> Array:
+	return s().content.rows("spoiler_stories").map(func(r: Dictionary) -> Array: return [str(r["badge"]), story_day(str(r["id"]), "picture") >= 0, true])
 
 
 ## The town's details showing now: [{id, sprite, foot}].
@@ -461,11 +612,13 @@ func from_dict(d: Dictionary) -> void:
 		set(f, m)
 	var ts: Array = d["town_seen"]
 	town_seen = [int(ts[0]), int(ts[1])]
+	_glimpsed = {}
 	long_night = int(d["long_night"])
 	vane_day = int(d["vane_day"])
 
 
 func new_game() -> void:
+	_glimpsed = {}
 	seen = {}
 	seen_on = {}
 	pieces = {}

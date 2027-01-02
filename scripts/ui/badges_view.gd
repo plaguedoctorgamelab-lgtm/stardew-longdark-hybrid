@@ -94,6 +94,15 @@ func _art(name: String, c: Vector2, earned: bool) -> bool:
 	return true
 
 
+## What one of the year's badges says. A third part: it keeps its secret until
+## it's earned.
+func tip_for(s: GameSession, b: Array) -> String:
+	var tip := s.content.text("badge_tip_" + str(b[0]))
+	if bool(b[1]):
+		return tip
+	return s.content.text("badge_strange_hidden") if b.size() > 2 else tip + "\n" + s.content.text("badge_locked")
+
+
 ## Small gold pips under a skill patch: one for each level past the first.
 func _pips(c: Vector2, n: int) -> void:
 	for i in n:
@@ -190,8 +199,7 @@ func _draw() -> void:
 		var at := Vector2(x, y)
 		if not _art("badge_" + str(b[0]), at, bool(b[1])):
 			_patch(at, Color8(38, 112, 157), bool(b[1]))
-		var tip := c.text("badge_tip_" + str(b[0]))
-		_spots.append([at, tip if bool(b[1]) else tip + "\n" + c.text("badge_locked")])
+		_spots.append([at, tip_for(session, b)])
 		x += STEP
 		if x > size.x - R:
 			x = 4.0 + R

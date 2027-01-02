@@ -109,6 +109,53 @@ def rules_condition_problems(rules, data, heads):
     return out
 
 
+STORY_STEPS = ("hint", "glimpse", "favor", "picture")
+# A townsperson hints at a story without noticing it is odd (Strange addition, line 12).
+STORY_NEVER = re.compile(r"\b(odd|oddly|strange|strangely|weird|weirdly|mysterious|mystery|peculiar|spooky|eerie|haunted|ghosts?|magic|magical|creepy|uncanny)\b", re.I)
+
+
+def story_problems(data):
+    """The big stories: every step has its place and what it points at is
+    there; the town's hint stops at the glimpse and never says it is odd."""
+    out = []
+    text, jobs = data.get("text", {}), data.get("creature_jobs", {})
+    shown = {r.get("when"): r for r in data.get("spoiler_first_scenes", {}).values()}
+    for sid, r in data.get("spoiler_stories", {}).items():
+        for k in STORY_STEPS:
+            part = r.get(k, {})
+            if "near" not in part:
+                out.append("spoiler_stories/%s %s: needs near" % (sid, k))
+            if part.get("line", "") and part["line"] not in text:
+                out.append("spoiler_stories/%s %s: line points at missing text '%s'" % (sid, k, part["line"]))
+        if r.get("favor", {}).get("job") not in jobs:
+            out.append("spoiler_stories/%s favor: no such creature job" % sid)
+        elif jobs[r["favor"]["job"]].get("appears") != "never":
+            out.append("spoiler_stories/%s favor: its job must appear never, only when asked" % sid)
+        if "picture" not in shown.get("story:" + sid, {}):
+            out.append("spoiler_stories/%s: no picture in spoiler_first_scenes" % sid)
+        if "badge_tip_" + str(r.get("badge")) not in text:
+            out.append("spoiler_stories/%s: its badge has no text" % sid)
+    for pid, r in data.get("spoiler_first_scenes", {}).items():
+        if "picture" not in r and not ("ground" in r and "light" in r and "things" in r):
+            out.append("spoiler_first_scenes/%s: needs a picture, or ground, light and things" % pid)
+        if "picture" in r and not any(os.path.exists(os.path.join(ROOT, "art", d, r["picture"] + ".png")) for d in ("final", "placeholder")):
+            out.append("spoiler_first_scenes/%s: no picture %s" % (pid, r["picture"]))
+    for lid, r in data.get("spoiler_dialogue", {}).items():
+        for sid in re.findall(r"story:([a-z0-9_]+):open", r.get("when", "")):
+            if "not:story:%s:glimpse" % sid not in r["when"]:
+                out.append("spoiler_dialogue/%s: a story's hint stops at the glimpse" % lid)
+            if STORY_NEVER.search(r["text"]):
+                out.append("spoiler_dialogue/%s: a story's hint never says it is odd" % lid)
+    for t in ("spoiler_dialogue", "spoiler_first_scenes", "collections", "spoiler_stories"):
+        for rid, r in data.get(t, {}).items():
+            for sid, step in re.findall(r"story:([a-z0-9_]+)(?::([a-z0-9_]+))?", json.dumps(r)):
+                if sid not in data.get("spoiler_stories", {}):
+                    out.append("%s/%s: no story '%s'" % (t, rid, sid))
+                if step not in STORY_STEPS + ("open",) and not (step == "" and t == "spoiler_first_scenes"):
+                    out.append("%s/%s: story:%s has no step '%s'" % (t, rid, sid, step))
+    return out
+
+
 VERBS = os.path.join(ROOT, "tools", "action_verbs.json")
 
 
@@ -268,6 +315,19 @@ def main():
         if mgot != ["text/msg_a", "text/msg_b", "text/msg_b", "text/msg_c", "text/said_f"]:
             print("data check self-test FAILED: messages gave %s" % mgot)
             got.append("messages")
+        # Strange addition: planted mistakes in a story are named.
+        step = {"near": 4}
+        good = {"text": {"badge_tip_b": {}}, "creature_jobs": {"cj": {"appears": "never"}},
+                "spoiler_first_scenes": {"p": {"when": "story:s", "picture": "vig_camp_rain"}},
+                "spoiler_dialogue": {"d": {"when": "story:s:open and not:story:s:glimpse", "text": "Out of string again."}},
+                "spoiler_stories": {"s": {"badge": "b", "hint": step, "glimpse": step, "favor": {"near": 4, "job": "cj"}, "picture": step}}}
+        bad = {"text": {}, "creature_jobs": {}, "spoiler_first_scenes": {"p": {"when": "story:gone"}},
+               "spoiler_dialogue": {"d": {"when": "story:s:open and not:story:s:glimps", "text": "How strange."}},
+               "spoiler_stories": {"s": {"badge": "b", "hint": {"line": "no"}, "glimpse": step, "favor": step, "picture": step}}}
+        sgot = (len(story_problems(good)), len(story_problems(bad)))
+        if sgot != (0, 10):
+            print("data check self-test FAILED: stories gave %s, %s" % (sgot, story_problems(good) + story_problems(bad)))
+            got.append("stories")
         rules_ok = sorted(got) == sorted(want)
         if not rules_ok:
             print("data check self-test FAILED: rules found %s" % got)
@@ -667,6 +727,7 @@ def main():
     with open(RULES, encoding="utf-8") as f:
         rules = json.load(f)
     problems += rule_problems(rules, data)
+    problems += story_problems(data)
     problems += message_problems(data.get("text", {}), said_ids())
     with open(HEADS, encoding="utf-8") as f:
         heads = set(json.load(f)["heads"])

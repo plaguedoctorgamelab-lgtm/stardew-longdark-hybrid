@@ -162,6 +162,19 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.103 (1 January 2027): the big story shape (Strange addition, piece 3)
+
+- Every big story has the same five steps: a hint in the park, a glimpse, a
+  favor, a full-screen picture and a badge. Each comes once.
+- All of it is optional. A story left at any step waits there until its season
+  comes back, never holds anything up, and never starts on another's day or in
+  the first days.
+- Someone in town may hint at one in the day's chat line, only until it has
+  been glimpsed.
+- A scene can show one of Mark's pictures, full screen, cut to fit and never
+  stretched. A story's badge keeps its secret until it's earned.
+- There is no story in the game yet; the first is the next piece.
+
 ### 0.11.102 (1 January 2027): the Rocks page (Strange addition, piece 2)
 
 - **The field guide has a new page, Rocks,** with 12 gray shapes, each with a hint about where to look.

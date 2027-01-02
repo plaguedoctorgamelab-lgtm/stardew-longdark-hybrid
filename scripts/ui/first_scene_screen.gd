@@ -7,7 +7,8 @@ extends FirstNightScreen
 ##
 ## A row's places are in the art's own pixels, on a small stage enlarged to
 ## fill the screen; a row's `view` is a smaller stage, for a closer look.
-## A thing stands on its foot, the middle of its base.
+## A thing stands on its foot, the middle of its base. A row with `picture`
+## shows that picture instead.
 
 const TILE := 16
 
@@ -51,6 +52,11 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color.BLACK)
 	if row.is_empty():
+		return
+	if row.has("picture"):   # one of Mark's own, full screen
+		var pic := Art.texture(str(row["picture"]))
+		var part := size * minf(pic.get_width() / size.x, pic.get_height() / size.y)   # cut to the screen's shape, never stretched
+		draw_texture_rect_region(pic, Rect2(Vector2.ZERO, size), Rect2((pic.get_size() - part) / 2.0, part))
 		return
 	draw_set_transform(Vector2.ZERO, 0.0, size / _stage)
 	var light := Color(str(row["light"]))

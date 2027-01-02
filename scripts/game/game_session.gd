@@ -882,6 +882,7 @@ func process(real_delta: float) -> void:
 	if place.in_town():
 		weird.update(real_delta)
 	else:
+		weird.update_park(real_delta)
 		talking.visitors.update(real_delta)
 		var tr := talking.update_trip()
 		if tr == "TRIP_SCENE":

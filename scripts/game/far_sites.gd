@@ -189,6 +189,8 @@ func props_now() -> Array:
 		out.append_array(g.year.props())
 	if g.regions != null:
 		out.append_array(g.regions.props())
+	if g.weird != null:
+		out.append_array(g.weird.park_props())
 	return out
 
 

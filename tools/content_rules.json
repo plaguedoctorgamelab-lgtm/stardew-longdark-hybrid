@@ -3641,6 +3641,12 @@
     "string"
    ],
    "required": true
+  },
+  "when": {
+   "kinds": [
+    "string"
+   ],
+   "condition": true
   }
  },
  "spoiler_finds": {
@@ -3686,14 +3692,12 @@
   "ground": {
    "kinds": [
     "list"
-   ],
-   "required": true
+   ]
   },
   "light": {
    "kinds": [
     "string"
-   ],
-   "required": true
+   ]
   },
   "line": {
    "kinds": [
@@ -3722,8 +3726,7 @@
   "things": {
    "kinds": [
     "list"
-   ],
-   "required": true
+   ]
   },
   "view": {
    "kinds": [
@@ -3735,6 +3738,11 @@
     "string"
    ],
    "required": true
+  },
+  "picture": {
+   "kinds": [
+    "string"
+   ]
   }
  },
  "spoiler_heart_events": {
