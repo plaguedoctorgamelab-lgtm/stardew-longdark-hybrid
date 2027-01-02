@@ -219,9 +219,26 @@ func setup(s: GameSession, room: Vector2) -> void:
 	for set_up: Array in [["paper", PAPER], ["ink", INK], ["pencil", PENCIL], ["ice_color", ICE], ["dots", room / DOT], ["first_tile", Vector2(bounds.position)], ["land_tiles", Vector2(bounds.size)],
 			["world_tiles", Vector2(s.world.width, s.world.height)], ["edge", float(EDGE)], ["fold", float(FOLD)], ["wobble", WOBBLE], ["paper_pic", load(DIR + "paper.png")], ["wobble_pic", _wobble_picture()]]:
 		_shade.set_shader_parameter(set_up[0], set_up[1])
+	_draw_ahead()
 	s.world.tile_changed.connect(_on_tile)
 	for t: Vector2i in s.world.changed_tiles():
 		_on_tile(t)
+
+
+## Draws one speck of the paper out of sight as the game starts. The first
+## time a computer meets the shader its graphics card takes a moment to get it
+## ready, and the map would open late for it.
+func _draw_ahead() -> void:
+	var out_of_sight := SubViewport.new()
+	out_of_sight.name = "DrawnAhead"
+	out_of_sight.size = Vector2i(2, 2)
+	out_of_sight.disable_3d = true
+	out_of_sight.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var speck := ColorRect.new()
+	speck.size = Vector2(2, 2)
+	speck.material = _shade
+	out_of_sight.add_child(speck)
+	add_child(out_of_sight)
 
 
 func _wobble_picture() -> ImageTexture:

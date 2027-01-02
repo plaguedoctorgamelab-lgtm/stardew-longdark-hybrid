@@ -82,3 +82,15 @@ func test_the_labs_pictures_are_up_to_date(t: TestCase) -> void:
 			t.check((spots[v] as Dictionary).has(r["id"]), "%s has a spot for its name, %s" % [r["id"], v])
 			if (spots[v] as Dictionary).has(r["id"]):
 				t.equal(spots[v][r["id"]][0], s.content.text(r["name"]), "the name it has now")
+
+
+## The graphics card gets the paper's shader ready as the game starts, not
+## when the map first opens: a speck of it is drawn out of sight. (How long
+## it takes is timed in the exported game: a test has no graphics card.)
+func test_the_paper_is_drawn_ahead(t: TestCase) -> void:
+	var m := MapScreen.new()
+	m.setup(TestCase.new_session())
+	var ahead := m.paper.get_node_or_null("DrawnAhead") as SubViewport
+	t.check(ahead != null and ahead.render_target_update_mode == SubViewport.UPDATE_ONCE, "drawn once, before the map opens")
+	t.check(ahead != null and (ahead.get_child(0) as ColorRect).material == m.paper.land.material, "with the paper's own shader")
+	m.free()

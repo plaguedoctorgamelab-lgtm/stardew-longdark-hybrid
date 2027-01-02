@@ -162,6 +162,13 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.106 (2 January 2027): the map's first open
+
+- The first time a computer ever opened the map it took about 0.12 seconds,
+  while the graphics card got the paper's drawing ready. The game now does
+  that as it starts, so the first open is as quick as the rest: about 0.05
+  seconds in the exported game.
+
 ### 0.11.105 (2 January 2027): the folded map
 
 - The map is a folded paper map on a wooden tabletop, with Mark's drawings.
