@@ -148,6 +148,8 @@ func ready_meals() -> int:
 func pantry_x() -> void:
 	var g := s()
 	var c := g.content
+	if g.weird.look_in_pantry():
+		return
 	var lunch := lunch_item()
 	if lunch == "" or minute() >= int(t("pack_before")):
 		g.open_storage(c.text("ui_pantry"), pantry())

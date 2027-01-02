@@ -140,6 +140,15 @@ def story_problems(data):
             out.append("spoiler_first_scenes/%s: needs a picture, or ground, light and things" % pid)
         if "picture" in r and not any(os.path.exists(os.path.join(ROOT, "art", d, r["picture"] + ".png")) for d in ("final", "placeholder")):
             out.append("spoiler_first_scenes/%s: no picture %s" % (pid, r["picture"]))
+    items = data.get("items", {})
+    for sid, r in data.get("spoiler_stories", {}).items():
+        said = [r.get("favor", {}).get("says", {})] + r.get("favor", {}).get("steps", [])
+        for w in [x[k] for x in said if x for k in ("name", "text")] + r.get("after", {}).get("lines", []):
+            if w not in text:
+                out.append("spoiler_stories/%s: no text '%s'" % (sid, w))
+        for k in ("takes", "gives"):
+            if "after" in r and r["after"].get(k) not in items:
+                out.append("spoiler_stories/%s after: no item '%s'" % (sid, r["after"].get(k)))
     for lid, r in data.get("spoiler_dialogue", {}).items():
         for sid in re.findall(r"story:([a-z0-9_]+):open", r.get("when", "")):
             if "not:story:%s:glimpse" % sid not in r["when"]:
@@ -151,7 +160,7 @@ def story_problems(data):
             for sid, step in re.findall(r"story:([a-z0-9_]+)(?::([a-z0-9_]+))?", json.dumps(r)):
                 if sid not in data.get("spoiler_stories", {}):
                     out.append("%s/%s: no story '%s'" % (t, rid, sid))
-                if step not in STORY_STEPS + ("open",) and not (step == "" and t == "spoiler_first_scenes"):
+                if step not in STORY_STEPS + ("open", "due") and not (step == "" and t == "spoiler_first_scenes"):
                     out.append("%s/%s: story:%s has no step '%s'" % (t, rid, sid, step))
     return out
 

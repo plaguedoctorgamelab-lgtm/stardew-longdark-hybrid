@@ -888,6 +888,16 @@
    ],
    "price": 0,
    "holds": 20
+  },
+  {
+   "id": "kids_drawing",
+   "sprite": "decor_kids_drawing",
+   "place": "wall",
+   "size": [
+    2,
+    2
+   ],
+   "price": 0
   }
  ]
 }

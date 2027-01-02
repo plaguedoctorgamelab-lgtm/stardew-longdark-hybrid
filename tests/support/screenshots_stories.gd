@@ -43,8 +43,8 @@ func _run() -> void:
 		await process_frame
 	_quiet()
 	var step := {"near": 8}
-	var story := {"id": "t_one", "from": "season:spring", "at": [AT.x, AT.y], "badge": "famous", "hint": step,
-		"glimpse": {"near": 1, "sprite": "obj_register_box", "offset": [3, -1], "secs": 3}, "favor": {"near": 1, "job": "cj_gord"}, "picture": step,
+	var story := {"id": "t_one", "season": "season:spring", "from": "season:spring", "at": [AT.x, AT.y], "badge": "famous", "hint": step,
+		"glimpse": {"near": 1, "things": [{"sprite": "obj_register_box", "offset": [3, -1]}], "secs": 3}, "favor": {"near": 1, "job": "cj_gord"}, "picture": step,
 		"things": [{"sprite": "deco_rock_shelf", "offset": [-3, -1]}]}
 	s.content.tables["spoiler_stories"] = [story]
 	s.content.index["spoiler_stories"] = {"t_one": story}

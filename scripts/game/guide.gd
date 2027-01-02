@@ -136,7 +136,7 @@ func _x_thing() -> String:
 		var ts := s.jobs.spot_in_reach(tool, s.place.park_pos(), reach)
 		if ts != "":
 			var verb := _t(str(s.jobs.spot_row(ts)["verb"]))
-			var nd: Dictionary = s.jobs.spot_row(ts).get("needs", {})
+			var nd: Dictionary = s.jobs.step_checks.spot_needs(s.jobs.spot_row(ts))
 			if not nd.is_empty():
 				verb = _t("hint_verb_needs", {"verb": verb, "needs": s.jobs.needs_text(nd)})
 			return _t("hint_x_spot_tool", {"verb": verb, "tool": s.content.item_name(tool).to_lower()})

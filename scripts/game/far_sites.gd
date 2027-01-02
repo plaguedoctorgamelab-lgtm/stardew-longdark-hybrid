@@ -1277,6 +1277,8 @@ func step_pos(stp: Dictionary) -> Vector2:
 				if not laid.has("wisps:%d" % i):
 					return sp[i]
 		return spot(site) if spot(site) != Vector2.INF else s().regions.spot(site)
+	if at.begins_with("story:"):
+		return s().weird.story_pos(at.trim_prefix("story:"))
 	return Vector2.INF
 
 

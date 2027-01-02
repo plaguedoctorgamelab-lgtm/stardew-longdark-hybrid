@@ -422,7 +422,7 @@ func update_backdrop() -> void:
 ## drawn. "" hides it.
 func set_face(person: String, mood: String) -> void:
 	face.texture = null
-	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline" and not MooseBeaver.is_staff(person)):
+	if person == "" or (not session.content.has("townsfolk", person) and person != "gord" and person != "ottoline" and not MooseBeaver.is_staff(person) and not Art.has_picture("portrait_%s_neutral" % person)):
 		return
 	var pic := "portrait_%s_%s" % [person, mood]
 	if not Art.has_picture(pic):

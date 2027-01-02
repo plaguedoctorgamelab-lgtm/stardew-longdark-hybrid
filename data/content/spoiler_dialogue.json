@@ -79,6 +79,12 @@
    "text": "Moss likes a name it can hold on to.",
    "after_first_night": true,
    "_fd": "0.10.25"
+  },
+  {
+   "id": "bev_tin_foil",
+   "speaker": "bev",
+   "text": "Clean sold out of tin foil again. Somebody's got a lot of leftovers.",
+   "when": "story:kid_astronauts:open and not:story:kid_astronauts:glimpse"
   }
  ]
 }

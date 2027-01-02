@@ -251,9 +251,11 @@ func test_nothing_waits_on_a_retired_job(t: TestCase) -> void:
 	var all: Array = c.rows("jobs") + c.rows("spoiler_jobs") + c.rows("town_favors") + c.rows("creature_jobs")
 	var retired := {}
 	var by := {}
+	# A big story asks its favor itself (0.11.104): given, not retired.
+	var given := c.rows("spoiler_stories").map(func(r: Dictionary) -> String: return str(r["favor"]["job"]))
 	for r: Dictionary in all:
 		by[str(r["id"])] = r
-		if str(r.get("appears", "")) == "never" and not r.has("noticed"):
+		if str(r.get("appears", "")) == "never" and not r.has("noticed") and not given.has(str(r["id"])):
 			retired[str(r["id"])] = true
 	t.equal(retired.keys(), ["station_shipshape"], "the one retired job")
 	var grants := {}   # unlock -> jobs that grant it

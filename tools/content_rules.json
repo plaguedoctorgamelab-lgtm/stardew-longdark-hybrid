@@ -583,6 +583,11 @@
     "string"
    ],
    "required": true
+  },
+  "day_off": {
+   "kinds": [
+    "bool"
+   ]
   }
  },
  "creatures": {
@@ -3883,6 +3888,11 @@
     "string"
    ],
    "required": true
+  },
+  "needs_any": {
+   "kinds": [
+    "object"
+   ]
   }
  },
  "spoiler_jobs": {
@@ -5279,6 +5289,83 @@
    "kinds": [
     "string"
    ],
+   "required": true
+  }
+ },
+ "spoiler_stories": {
+  "at": {
+   "kinds": [
+    "list"
+   ],
+   "required": true
+  },
+  "badge": {
+   "kinds": [
+    "string"
+   ],
+   "required": true
+  },
+  "from": {
+   "kinds": [
+    "string"
+   ],
+   "condition": true,
+   "required": true
+  },
+  "hint": {
+   "kinds": [
+    "object"
+   ],
+   "condition_in": [
+    "when"
+   ],
+   "required": true
+  },
+  "glimpse": {
+   "kinds": [
+    "object"
+   ],
+   "condition_in": [
+    "when"
+   ],
+   "required": true
+  },
+  "favor": {
+   "kinds": [
+    "object"
+   ],
+   "condition_in": [
+    "when"
+   ],
+   "required": true
+  },
+  "picture": {
+   "kinds": [
+    "object"
+   ],
+   "condition_in": [
+    "when"
+   ],
+   "required": true
+  },
+  "things": {
+   "kinds": [
+    "list"
+   ],
+   "condition_in": [
+    "when"
+   ]
+  },
+  "after": {
+   "kinds": [
+    "object"
+   ]
+  },
+  "season": {
+   "kinds": [
+    "string"
+   ],
+   "condition": true,
    "required": true
   }
  }

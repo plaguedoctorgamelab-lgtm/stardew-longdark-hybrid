@@ -358,6 +358,22 @@ func _check_clean(key: String, i: int, stp: Dictionary) -> Dictionary:
 	return {"done": n >= pads.size(), "n": n, "total": pads.size() if pads.size() > 1 else 0}
 
 
+## What a spot takes. Of its needs_any, one will do: what's at hand, or the
+## first of them.
+func spot_needs(r: Dictionary) -> Dictionary:
+	var out: Dictionary = (r.get("needs", {}) as Dictionary).duplicate()
+	var any: Dictionary = r.get("needs_any", {})
+	if any.is_empty():
+		return out
+	var pick: String = any.keys()[0]
+	for it: String in any:
+		if g.crafting.have(it) >= int(any[it]):
+			pick = it
+			break
+	out[pick] = int(any[pick])
+	return out
+
+
 ## Everything the steps still to do will need, with counts: {item: count}.
 ## Tools once each; materials added up.
 func needs(key: String) -> Dictionary:
@@ -380,8 +396,9 @@ func needs(key: String) -> Dictionary:
 						continue
 					if str(r.get("action", "")) in ["axe", "hammer"]:
 						need[r["action"]] = 1
-					for it: String in r.get("needs", {}):
-						need[it] = maxi(int(need.get(it, 0)), int(r["needs"][it]))
+					var takes := spot_needs(r)
+					for it: String in takes:
+						need[it] = maxi(int(need.get(it, 0)), int(takes[it]))
 				else:
 					var sid := str(stp["structure"])
 					for rs: Dictionary in g.content.row("structures", sid)["repair_steps"]:

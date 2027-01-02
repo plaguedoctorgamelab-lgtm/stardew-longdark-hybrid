@@ -34,7 +34,9 @@ func _press(m: Node) -> void:
 
 func test_seven_scenes_in_the_table(t: TestCase) -> void:
 	var s := TestCase.new_session()
-	t.equal(s.content.rows(TABLE).size(), 7, "the moments the spec counts")
+	# A big story's picture is a full one (0.11.104): test_big_stories has those.
+	t.equal(s.content.rows(TABLE).filter(func(r: Dictionary) -> bool: return not r.has("picture")).size(), 7, "the moments the spec counts")
+	t.equal(_keys(s, "story:").size(), s.content.rows("spoiler_stories").size(), "and one picture a big story")
 	t.equal(_seen_ids(s).size(), 4, "creatures first seen")
 	t.equal(_keys(s, "job:").size(), 2, "neighbors' first jobs")
 	t.equal(_keys(s, "fact:").size(), 1, "a puzzle solved for good")
@@ -42,6 +44,9 @@ func test_seven_scenes_in_the_table(t: TestCase) -> void:
 		var id := str(r["id"])
 		t.check(s.content.text(str(r["line"])) != str(r["line"]), id + ": its line is written")
 		t.check(s.content.text(str(r["line"])).length() <= 110, id + ": and fits on a line")
+		if r.has("picture"):
+			t.check(Art.has_picture(str(r["picture"])), id + ": its picture is drawn")
+			continue
 		for th: Dictionary in r["things"]:
 			t.check(Art.has_picture(str(th["sprite"])), "%s: %s is drawn" % [id, th["sprite"]])
 		for g: String in r["ground"]:
@@ -130,7 +135,7 @@ func test_a_scene_still_due_outlives_the_save(t: TestCase) -> void:
 func test_nobody_glides(t: TestCase) -> void:
 	var s := TestCase.new_session()
 	for r: Dictionary in s.content.rows(TABLE):
-		for th: Dictionary in r["things"]:
+		for th: Dictionary in r.get("things", []):
 			if not th.has("to"):
 				continue
 			var half := float(th["start"]) + float(th["secs"]) / 2.0

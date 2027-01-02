@@ -56,6 +56,7 @@ var by_canoe := false     # Skull Lake South straight after the Northern Line, d
 var years := 0            # play on to the end of this year's winter (0: stop at the goals), and note when each place opens
 var site_day := {}        # site -> day opened
 var stop_site := ""       # stop once this place is found (the canoe's trip)
+var story: BotStory = null   # a big story to follow on the way (line 14)
 var stop_job := ""        # stop once this job is done (the smoke test's first morning)
 
 
@@ -193,6 +194,12 @@ func run(goals_wanted: int = GOALS.size()) -> int:
 			_pack_for_a_fire()
 		if not planted_lock and _take_road_notes():
 			continue
+		if story != null and story.follow():
+			s.jobs.update(true)
+			last_progress_day = s.clock.absolute_day()
+			continue
+		if story != null and story.over():
+			break
 		var k := "" if planted_lock else _next_job()
 		if (k == "" or _optional(k)) and not planted_lock and bot.ok() and (steps.open_south() or steps.follow_map()):
 			s.jobs.update(true)

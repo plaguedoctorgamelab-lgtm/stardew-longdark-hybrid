@@ -162,6 +162,16 @@ phase is finished; the last number counts every build and runs on past 9
 | 0.16.x | Polish: the friends' build, called "v1" |
 | 1.0.0 | every phase done, the later regions included |
 
+### 0.11.104 (1 January 2027): the spring story (Strange addition, piece 4)
+
+- The first big story is in, in Lantern Meadows, from the second week of
+  spring: three children in patched suits, and what they're building. It uses
+  Mark's pictures throughout.
+- It can be left at any time, and waits for the next spring.
+- A favor can take any one of several things, and someone who isn't a
+  townsperson can speak with their own portrait.
+- The test player can follow a story: `python tools/run_tests.py bot_story`.
+
 ### 0.11.103 (1 January 2027): the big story shape (Strange addition, piece 3)
 
 - Every big story has the same five steps: a hint in the park, a glimpse, a

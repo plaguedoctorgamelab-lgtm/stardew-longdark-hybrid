@@ -27696,6 +27696,22 @@
   {
    "id": "look_first",
    "text": "As it was"
+  },
+  {
+   "id": "item_kids_drawing",
+   "text": "Drawing of you"
+  },
+  {
+   "id": "item_desc_kids_drawing",
+   "text": "You, in crayon. The hat takes up most of the page."
+  },
+  {
+   "id": "badge_tip_spring_story",
+   "text": "A door for three"
+  },
+  {
+   "id": "jt_giver_kids",
+   "text": "Clover, Tamsin and Bo"
   }
  ]
 }

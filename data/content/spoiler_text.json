@@ -975,6 +975,90 @@
    "id": "fs_jackalopes_settled",
    "text": "They had not been lost. They had been waiting to be asked nicely.",
    "_m2": "0.11.59"
+  },
+  {
+   "id": "story_kids_hint",
+   "text": "Small boot prints, three pairs. They begin in the middle of the clearing, with none leading in. Made at dusk, by the look of them."
+  },
+  {
+   "id": "story_kids_glimpse",
+   "text": "Three small figures in patched suits. One waves. Then they run, laughing, into the trees."
+  },
+  {
+   "id": "story_kids_ask",
+   "text": "You came back! We're building a door. Bo did the sums and Tamsin did the wires. All we need is 4 nails, a rope, and something that glows by itself. A glowcap would do. Or a moonflower!"
+  },
+  {
+   "id": "story_kids_machine",
+   "text": "It hums! It never hummed before. Machines must like you."
+  },
+  {
+   "id": "story_kids_magic",
+   "text": "It's glowing back! That's the half I can't do sums for."
+  },
+  {
+   "id": "story_kids_line",
+   "text": "Three waves. Then the light folds up, smelling faintly of your own pantry."
+  },
+  {
+   "id": "story_kids_gift_1",
+   "text": "One tin of beans is gone. Where it stood, there is a drawing of you in a very big hat."
+  },
+  {
+   "id": "story_kids_gift_2",
+   "text": "Another spring, another tin of beans gone. In this drawing you are waving back."
+  },
+  {
+   "id": "story_kids_gift_3",
+   "text": "A tin of beans is gone. In this spring's drawing you have a helmet, and the hat is on top of it."
+  },
+  {
+   "id": "kid_name_clover",
+   "text": "Clover"
+  },
+  {
+   "id": "kid_name_tamsin",
+   "text": "Tamsin"
+  },
+  {
+   "id": "kid_name_bo",
+   "text": "Bo"
+  },
+  {
+   "id": "cj_kid_astronauts",
+   "text": "A door for three"
+  },
+  {
+   "id": "cjnote_kid_astronauts",
+   "text": "Three children in patched suits are building a door in the clearing south of the road. They are only about in spring."
+  },
+  {
+   "id": "cjs_kids_0",
+   "text": "Mend the machine half"
+  },
+  {
+   "id": "cjs_kids_1",
+   "text": "Bring something that glows: a glowcap or a moonflower"
+  },
+  {
+   "id": "cjs_kids_2",
+   "text": "Be at the clearing after dark"
+  },
+  {
+   "id": "kids_verb_machine",
+   "text": "Fix the machine"
+  },
+  {
+   "id": "kids_verb_magic",
+   "text": "Set the light"
+  },
+  {
+   "id": "kids_done_machine",
+   "text": "The pipes line up and the needle jumps."
+  },
+  {
+   "id": "kids_done_magic",
+   "text": "The vines lean in toward the light."
   }
  ]
 }

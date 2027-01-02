@@ -8,10 +8,10 @@ const FROM := "season:spring and season_day_from:8"
 
 
 func _story(id: String) -> Dictionary:
-	return {"id": id, "from": FROM, "at": [AT.x, AT.y], "badge": "famous",
+	return {"id": id, "season": "season:spring", "from": FROM, "at": [AT.x, AT.y], "badge": "famous",
 		"hint": {"near": 6, "line": "msg_dug"},
 		"glimpse": {"when": "time:1080-1230 and dry", "near": 8, "line": "msg_cant_dig", "after": 1,
-			"sprite": "ranger", "offset": [2, 0], "secs": 3},
+			"things": [{"sprite": "ranger", "offset": [2, 0]}], "secs": 3},
 		"favor": {"near": 4, "after": 1, "line": "msg_dug", "job": JOB},
 		"picture": {"when": "time:1140-1560", "near": 4},
 		"things": [{"sprite": "obj_register_box", "offset": [0, 0], "when": "story:%s:glimpse" % id}]}
@@ -30,6 +30,7 @@ func _session(ids: Array[String] = ["t_one"]) -> GameSession:
 	s.jobs.known["station_shipshape"]["finished"] = true
 	s.content.tables["spoiler_stories"] = []
 	s.content.index["spoiler_stories"] = {}
+	s.content.tables["spoiler_dialogue"] = s.content.rows("spoiler_dialogue").filter(func(r: Dictionary) -> bool: return not r.has("when"))
 	_table(s, "spoiler_stories", ids.map(_story))
 	_table(s, "spoiler_first_scenes", ids.map(func(id: String) -> Dictionary:
 		return {"id": "pic_" + id, "when": "story:" + id, "picture": "vig_camp_rain", "line": "msg_dug", "line_at": 1.0, "seconds": 2.0}))

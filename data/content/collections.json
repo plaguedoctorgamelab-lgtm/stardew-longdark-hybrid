@@ -12,6 +12,6 @@
   {"id": "rock_agate", "page": "rock", "name": "rock_name_agate", "line": "rock_line_agate", "hint": "rock_hint_agate", "art": "rock_agate", "small": "rock_small_agate", "regions": ["skull_lake_north"], "where": [{"way": "dig", "grounds": ["forest_floor", "grass"], "beside": ["shallows", "deep_water", "lake", "ice"]}]},
   {"id": "rock_geode", "page": "rock", "name": "rock_name_geode", "line": "rock_line_geode", "hint": "rock_hint_geode", "art": "rock_geode", "small": "rock_small_geode", "regions": ["skull_lake_south"], "where": [{"way": "stones", "beside": ["rock"]}, {"way": "dig", "grounds": ["forest_floor", "grass"], "beside": ["rock"]}]},
   {"id": "rock_fern", "page": "rock", "name": "rock_name_fern", "line": "rock_line_fern", "hint": "rock_hint_fern", "art": "rock_fern", "small": "rock_small_fern", "regions": ["river_and_swamp"], "where": [{"way": "dig", "grounds": ["forest_floor"]}]},
-  {"id": "rock_star", "page": "rock", "name": "rock_name_star", "line": "rock_line_star", "hint": "rock_hint_star", "art": "rock_star", "small": "rock_small_star", "regions": [], "where": [{"way": "dig", "grounds": ["grass", "tall_grass", "forest_floor"]}], "when": "day_at_least:113"}
+  {"id": "rock_star", "page": "rock", "name": "rock_name_star", "line": "rock_line_star", "hint": "rock_hint_star", "art": "rock_star", "small": "rock_small_star", "regions": [], "where": [{"way": "dig", "grounds": ["grass", "tall_grass", "forest_floor"]}], "when": "story:kid_astronauts:picture or day_at_least:113"}
  ]
 }

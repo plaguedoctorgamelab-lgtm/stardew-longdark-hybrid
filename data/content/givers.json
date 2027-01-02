@@ -48,6 +48,12 @@
    "name": "jt_giver_creature",
    "how": "noticed",
    "voice": "The creature itself: what it does says what it wants."
+  },
+  {
+   "id": "kids",
+   "name": "jt_giver_kids",
+   "how": "given",
+   "voice": "Children: quick, certain, delighted; proud of each other."
   }
  ]
 }

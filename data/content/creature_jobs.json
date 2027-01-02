@@ -506,6 +506,41 @@
     }
    ],
    "_6b": "0.9.13"
+  },
+  {
+   "id": "cj_kid_astronauts",
+   "type": "creature",
+   "giver": "kids",
+   "appears": "never",
+   "name": "cj_kid_astronauts",
+   "note": "cjnote_kid_astronauts",
+   "size": "small",
+   "season": "until_done", "day_off": true,
+   "steps": [
+    {
+     "kind": "repair",
+     "label": "cjs_kids_0",
+     "spot": "kids_machine"
+    },
+    {
+     "kind": "repair",
+     "label": "cjs_kids_1",
+     "spot": "kids_magic"
+    },
+    {
+     "kind": "wait_at",
+     "label": "cjs_kids_2",
+     "fact": "kid_astronauts_night",
+     "at": "story:kid_astronauts"
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "xp",
+     "skill": "lore",
+     "n": 40
+    }
+   ]
   }
  ]
 }

@@ -383,6 +383,7 @@ func _wire_events() -> void:
 	region_entered.connect(func(a: String) -> void: log_event("region", a))
 	jobs.job_added.connect(func(k: String, src: String) -> void: log_event("job_offered", "%s (%s)" % [k, src]))
 	jobs.step_done.connect(func(k: String, i: int) -> void: log_event("step_done", "%s #%d" % [k, i]))
+	jobs.step_done.connect(weird.on_job_step)
 	jobs.job_done.connect(func(k: String) -> void: log_event("job_done", k))
 	townsperson_spoke.connect(func(t: Dictionary) -> void: log_event("talk", str(t.get("person", t.get("name", "")))))
 	choice_requested.connect(func(k: String, _t: String, _o: Array) -> void: log_event("choice_shown", k))
@@ -1172,6 +1173,7 @@ func _on_day_started(_day: int, _season: int, _year: int) -> void:
 	home.morning()
 	home_life._after_home()
 	food.stock_larder()
+	weird.morning()
 	garden.morning(int(facts.value("rain_day", -9)) == clock.absolute_day() - 1)
 	for l: String in garden.morning_lines():
 		wellbeing.add_morning_line(l)

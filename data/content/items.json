@@ -3801,6 +3801,13 @@
    "kind": "furniture",
    "stack": 1,
    "icon": "furniture_trunk"
+  },
+  {
+   "id": "kids_drawing",
+   "name": "item_kids_drawing",
+   "kind": "keepsake",
+   "stack": 10,
+   "icon": "decor_kids_drawing"
   }
  ],
  "note": "Everything that goes in the backpack. family: a tool and its refitted versions share one family, and anything that needs the tool takes any of them. refit: the magical ingredient a refitted tool holds. placeable: put on the faced tile (needs_tool: the tool it needs, \"\" for none; on: trail or open ground; map_when_revealed: shown on the map once that ground is revealed; lays: laid as that ground, on the grounds in tuning trail.boardwalk_on). kit: set up inside a building."

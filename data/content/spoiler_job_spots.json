@@ -138,6 +138,52 @@
    "done_text": "jt_spot_nest_done",
    "minutes": 20,
    "shows": "site_open:old_cabin"
+  },
+  {
+   "id": "kids_machine",
+   "where": "outdoor",
+   "pos": [
+    277,
+    1337
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "kids_verb_machine",
+   "needs": {
+    "nails": 4,
+    "rope": 1
+   },
+   "done_text": "kids_done_machine",
+   "minutes": 20,
+   "shows": "job_active:cj_kid_astronauts and season:spring"
+  },
+  {
+   "id": "kids_magic",
+   "where": "outdoor",
+   "pos": [
+    281,
+    1337
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "sprite": "",
+   "sprite_done": "",
+   "action": "x",
+   "verb": "kids_verb_magic",
+   "needs_any": {
+    "glowcap": 1,
+    "moonflower": 1
+   },
+   "done_text": "kids_done_magic",
+   "minutes": 10,
+   "shows": "job_active:cj_kid_astronauts and season:spring"
   }
  ]
 }

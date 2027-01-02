@@ -37,7 +37,7 @@
   "topic": "talking: a topic heard",
   "given": "talking: only ever given by someone (never true by itself)",
   "odd": "weird: an oddity showing now",
-  "story": "weird: a big story's step done (arg: id:step), or its season on (id:open)",
+  "story": "weird: a big story's step done (arg: id:step), its season on (id:open), or the next step's day come (id:due)",
   "book_done": "pastimes",
   "creature": "creatures: creature:<what>",
   "far": "far: far:<what>",

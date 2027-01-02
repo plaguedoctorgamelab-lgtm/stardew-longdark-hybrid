@@ -165,6 +165,7 @@ def spoiler_items():
     """Magic ingredients, the refitted tools and anything made from them."""
     sp = {i for i, r in ITEMS.items() if r["kind"] == "magic" or r.get("refit")}
     sp |= set(SP_MAGIC)
+    sp |= {r["after"]["gives"] for r in rows("spoiler_stories") if "after" in r}   # what a big story leaves
     sp |= {v["result"] for v in MAGIC_VARIANTS.values()}
     changed = True
     while changed:

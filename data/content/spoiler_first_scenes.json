@@ -1235,6 +1235,14 @@
     112,
     63
    ]
+  },
+  {
+   "id": "kid_astronauts",
+   "when": "story:kid_astronauts",
+   "picture": "vig_kid_astronauts",
+   "line": "story_kids_line",
+   "line_at": 2.0,
+   "seconds": 4.0
   }
  ]
 }

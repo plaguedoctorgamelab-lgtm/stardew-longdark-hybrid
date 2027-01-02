@@ -641,7 +641,7 @@ func work_spot(id: String) -> String:
 	if bool(r.get("by_rail", false)) and g.vehicles.rail_refusal(id, r.get("gives", {})) != "":
 		g.tell(g.vehicles.rail_refusal(id, r.get("gives", {})))
 		return ""
-	var needs: Dictionary = r.get("needs", {})
+	var needs := step_checks.spot_needs(r)
 	# Say everything it takes and what's short, not just the first thing
 	# missing (tracker #69: the sawmill took its things without a word).
 	var short := {}
@@ -864,7 +864,7 @@ func update(_force: bool = false) -> void:
 	if g.wellbeing != null and g.wellbeing.is_rest_day():
 		# Favors still finish and pay on a day off; park jobs wait.
 		for k: String in order.duplicate():
-			if is_active(k) and str(def(k)["type"]) == "townsfolk":
+			if is_active(k) and (str(def(k)["type"]) == "townsfolk" or bool(def(k).get("day_off", false))):
 				_update_job(k)
 		return
 	g.first.release()
